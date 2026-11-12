@@ -4,8 +4,8 @@
     "id": "population-4383",
     "inventory_sha256": "66c0f183965995a65b47b97c59055e6eca957e1cff781a5498b4362a8551cd58",
     "gaps_sha256": "b8cf9bc8d07633025048201f3b2f4d7a7e45a6ff8d1f46e6e1064514fab06f38",
-    "historical_population_sha256": "fff1db91a628ae07843b959240c456aab74fe8e7ba2678059f80d66b79be9e1a",
-    "historical_acceptance_sha256": "fc043ddf8f02d6005d64486af6dbc915bc19ccc25afba4c2eff841a816582b73"
+    "historical_population_sha256": "5fbdc39be62bffd0c4ea20cb7aee3868c11026e3349c4d12c95872f040de25fb",
+    "historical_acceptance_sha256": "d75bc85cee45ebd48252c729255d19a99eab71f3cb1c1f8655707566e3b3f573"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -15328,7 +15328,18 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Can_Always_Undeploy@BuildingTypeClass@@QBE_NXZ": 4582464,
+    "?Pause@BinkClass@@QAEX_N@Z": 4391936,
+    "?Advance@MSBinkAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5954080,
+    "?Advance@MSVQAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5955552,
+    "?Advance@MSPCXAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5962000,
+    "?Advance@Anim@Voices@WorldDominationTour@@UAE_NPAVSurface@@PAVRect@@@Z": 7547840,
+    "?Advance@MSPrintAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5959072,
+    "?Advance@MSBitPrintAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5956960,
+    "?Advance@MSFadeAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5951024,
+    "?Advance@MSOverlayAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5952592,
+    "?Advance@MSShapeAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5949520
   },
   "regions": [
     {
@@ -15389,13 +15400,12 @@
           "resolved": 11265216
         }
       ],
-      "source_sha256": "3921a91294dccd1bb22c5dfef3086874d2257478834afc5a1e46d4d91e6bb5c5",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_diagonal_init_006a20e0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_006a20e0",
       "source_order": 232802
     },
     {
@@ -15440,13 +15450,12 @@
           "resolved": 11265512
         }
       ],
-      "source_sha256": "65eb2dca92189b584c0db085149531cb49c9ef15a06a34441d5d4e2d54efd8d3",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_b_init_006a2110.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_006a2110",
       "source_order": 232803
     },
     {
@@ -15491,13 +15500,12 @@
           "resolved": 11265496
         }
       ],
-      "source_sha256": "4bdccd8a59082a85085ec25793c91f8937165c032d69640d49c19ecce5a45dbd",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_c_init_006a2130.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_006a2130",
       "source_order": 232804
     },
     {
@@ -15542,13 +15550,12 @@
           "resolved": 11265480
         }
       ],
-      "source_sha256": "78b7ede1834fd1294364da0f269f672726cc0cf786aabcfa82b730577f4beb04",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_angle45_init_006a2150.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_006a2150",
       "source_order": 232805
     },
     {
@@ -15593,13 +15600,12 @@
           "resolved": 11265232
         }
       ],
-      "source_sha256": "dd8fdf6fe0d4523d42ce41b4eddadaeaa4db00b81810b51203ca14ad53e62d11",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_angle60_init_006a2170.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_006a2170",
       "source_order": 232806
     },
     {
@@ -15644,13 +15650,12 @@
           "resolved": 11265184
         }
       ],
-      "source_sha256": "be2a1e27f2debfff01ed653905eb09dfe3c8085483aa9ec4913065c4baaab92c",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_angle90_init_006a2190.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_006a2190",
       "source_order": 232807
     },
     {
@@ -15727,13 +15732,12 @@
           "resolved": 11265520
         }
       ],
-      "source_sha256": "6024102c8a9fcf73fc353e9333e341921837f37a1fc877d0b2f34e0d8a1b3324",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_g_init_006a21b0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_006a21b0",
       "source_order": 232808
     },
     {
@@ -15786,13 +15790,12 @@
           "resolved": 11265240
         }
       ],
-      "source_sha256": "24961ce2c45c604b94830b0b7f6580ac7cc673143d4670e237208992a93d21f9",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_h_init_006a21f0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_006a21f0",
       "source_order": 232809
     },
     {
@@ -15845,13 +15848,12 @@
           "resolved": 11265368
         }
       ],
-      "source_sha256": "dfa4464125c7460409670e9c3d0231b2605d964ef3eea615d3f877941026d1ae",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_i_init_006a2220.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_006a2220",
       "source_order": 232810
     },
     {
@@ -15904,13 +15906,12 @@
           "resolved": 11265504
         }
       ],
-      "source_sha256": "28c7a89aea22b82c59891bf902b58239d339949f82acf4ffeb8453cbcce0cce7",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_j_init_006a2250.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_006a2250",
       "source_order": 232811
     },
     {
@@ -15947,13 +15948,12 @@
           "resolved": 11265210
         }
       ],
-      "source_sha256": "4ba8e2a468a74d13aa18013e02ed294d4ed8aede9d6f8b6ff49dce881eb5735a",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_k_init_006a2280.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_006a2280",
       "source_order": 232812
     },
     {
@@ -15998,13 +15998,12 @@
           "resolved": 11265352
         }
       ],
-      "source_sha256": "ccd77da792886fcedd2cc9cd98cd13c96e40d15b93ce26cb1690892cab030a4b",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_l_init_006a2290.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_006a2290",
       "source_order": 232813
     },
     {
@@ -16057,13 +16056,12 @@
           "resolved": 11265204
         }
       ],
-      "source_sha256": "cfb17edc20b6806a07f71cc37355594e2ee5525c894d21beb9598dc21b355ffa",
-      "source": "src/recovered/header_statics/006a20e0/HeaderStatics_static_rect_init_006a22b0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_static_rect_init_006a22b0",
       "source_order": 232814
     },
     {
@@ -16116,13 +16114,12 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "bdb0c41180fceecdddac5854745d307ef7eea4f2edebc663ea70a9469f681ef0",
-      "source": "src/recovered/classes/Tactical/Tactical_file_statics_init_006a22d0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_file_statics_init_006a22d0",
       "source_order": 232815
     },
     {
@@ -16223,13 +16220,12 @@
           "resolved": 919135
         }
       ],
-      "source_sha256": "e44df7bbe487df2602376825e869c2a7c1bc2a3c8a31f0704ea1d1d8ea0d0252",
-      "source": "src/recovered/classes/Tactical/Tactical_DirtyAreas_init_006a22f0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_DirtyAreas_init_006a22f0",
       "source_order": 232816
     },
     {
@@ -16249,13 +16245,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "a0accbd37fe468f04b0276f62917faa31defb7bc2c8fa4569bcf8de3b5d29d3a",
-      "source": "src/recovered/classes/Tactical/Tactical_object_pixels_init_006a2390.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_object_pixels_init_006a2390",
       "source_order": 232818
     },
     {
@@ -16356,13 +16351,12 @@
           "resolved": 918959
         }
       ],
-      "source_sha256": "076079c57e39cf458405ec8bcea9053c8a175b090fbcf432052b6fedb510fdd2",
-      "source": "src/recovered/classes/Tactical/Tactical_ShadowControls_init_006a23a0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_ShadowControls_init_006a23a0",
       "source_order": 232819
     },
     {
@@ -16415,13 +16409,12 @@
           "resolved": 8003228
         }
       ],
-      "source_sha256": "7340225cacd850a56d03fdbf1f4bb52597605f260168efe5c98a7ca03d1cd81a",
-      "source": "src/recovered/classes/Tactical/Tactical_GetClassID_006ac2e0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_GetClassID_006ac2e0",
       "source_order": 232891
     },
     {
@@ -16441,13 +16434,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0781ef9da7876896a61cc4f7db55ee00b6d2a460bcd4c78bf90fa81981f371ab",
       "relocations": [],
-      "source_sha256": "b3bcb21ba9d5fa8e1332f4214825ccf96a1e4a095472df98d55ab179dede5f12",
-      "source": "src/recovered/classes/Tactical/Tactical_Kind_Of_006ac7e0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Kind_Of_006ac7e0",
       "source_order": 232893
     },
     {
@@ -16467,13 +16459,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5225355d24be3700f6e79c08b9764bf0476705e63f81517f1a20826dac2d11a2",
       "relocations": [],
-      "source_sha256": "d03f2ed3a608849dadedb28f61660b91f3620a6f5fa2186df5229b295cd24b78",
-      "source": "src/recovered/classes/Tactical/Tactical_Size_Of_006ac7f0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Size_Of_006ac7f0",
       "source_order": 232894
     },
     {
@@ -16493,13 +16484,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "41ac92a47950d3949cbda24d087c96cb7ab38f2a794f3f36a36607cd2fafa2b2",
       "relocations": [],
-      "source_sha256": "d2f8ff3e7455065c98d5e34e440a529c5fd490d7b4273836e50302159958f293",
-      "source": "src/recovered/classes/Tactical/unknown_lepton_projection_006a6800.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_lepton_projection_006a6800",
       "source_order": 232852
     },
     {
@@ -16568,13 +16558,12 @@
           "resolved": 4292270166
         }
       ],
-      "source_sha256": "14e3d5a3aa5654898d51f7c5990e8e6a5be6eb54bf0fda241d583202f4eaa24d",
-      "source": "src/recovered/classes/Tactical/Tactical_destructor_006a2710.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_destructor_006a2710",
       "source_order": 232824
     },
     {
@@ -16659,13 +16648,12 @@
           "resolved": 8599156
         }
       ],
-      "source_sha256": "3aa2307faabd55b03307244a254138abb662654b2ec9664b787279ee8fed286e",
-      "source": "src/recovered/classes/Tactical/Tactical_Detach_006aab60.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Detach_006aab60",
       "source_order": 232880
     },
     {
@@ -16694,13 +16682,12 @@
           "resolved": 4292964535
         }
       ],
-      "source_sha256": "49b08049ec15c4fe70f7be0c26a0f7ad23b4208b9d4bc3f7c15f406aed2bb487",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Fogged_Objects_006a9f50.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Fogged_Objects_006a9f50",
       "source_order": 232870
     },
     {
@@ -16745,13 +16732,12 @@
           "resolved": 903095
         }
       ],
-      "source_sha256": "a3ee4ca01bab1b317491c71c40bb3a1b7b57e4d22862f64a071a5538391b2702",
-      "source": "src/recovered/classes/Tactical/Tactical_unknown_6a2900_006a2900.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_unknown_6a2900_006a2900",
       "source_order": 232828
     },
     {
@@ -16796,13 +16782,12 @@
           "resolved": 903016
         }
       ],
-      "source_sha256": "10ff16a18c9d4a4b0ad17200dbce5c60046a2a797ee94cd25add9b25535e777f",
-      "source": "src/recovered/classes/Tactical/unknown_height_to_pixel_006a2970.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_height_to_pixel_006a2970",
       "source_order": 232829
     },
     {
@@ -16847,13 +16832,12 @@
           "resolved": 902982
         }
       ],
-      "source_sha256": "7eb5aef73e8f8935bf36c8579bf1fda3074effcf4753779c340d912797527f66",
-      "source": "src/recovered/classes/Tactical/unknown_pixel_to_height_006a29b0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_pixel_to_height_006a29b0",
       "source_order": 232830
     },
     {
@@ -16930,13 +16914,12 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "4b7c7d8e0d0a719233cda84e5a400910f96f2e6636f271146396e8deb0558af1",
-      "source": "src/recovered/classes/Tactical/Tactical_unknown_6a9170_006a9170.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_unknown_6a9170_006a9170",
       "source_order": 232866
     },
     {
@@ -17013,13 +16996,12 @@
           "resolved": 4294954378
         }
       ],
-      "source_sha256": "0f381f45deabe5417c5d72cbf0b5300bb0256bb760653eb7c457296c54fbab25",
-      "source": "src/recovered/classes/Tactical/Tactical_Load_006ac320.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Load_006ac320",
       "source_order": 232892
     },
     {
@@ -17104,13 +17086,12 @@
           "resolved": 11265352
         }
       ],
-      "source_sha256": "6773f15ad9a896f809c5ce5d927ab1ad177bb5f93778294857998822809b406e",
-      "source": "src/recovered/classes/Tactical/Tactical_unknown_6a2bf0_006a2bf0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_unknown_6a2bf0_006a2bf0",
       "source_order": 232833
     },
     {
@@ -17171,13 +17152,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "9eb405d726d640db4c50d26a65ca98b84f92a78774662395a902b38575fcf6af",
-      "source": "src/recovered/classes/Tactical/Tactical_terrain_redraw_006a9e10.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_terrain_redraw_006a9e10",
       "source_order": 232869
     },
     {
@@ -17254,13 +17234,12 @@
           "resolved": 8725944
         }
       ],
-      "source_sha256": "cf33b7213d2164414baf3b864ec5d8d0d35d25fe3a7d8308f251ef36e05e2379",
-      "source": "src/recovered/classes/Tactical/Tactical_building_redraw_006a9f60.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_building_redraw_006a9f60",
       "source_order": 232871
     },
     {
@@ -17280,13 +17259,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "0b444dbcbdc8f3c470d5592bca60bc9fec8e7234ca489f79876e81649347d56d",
       "relocations": [],
-      "source_sha256": "b8d8d1b6e49eacd8c295def404cfea8baba18c9120719f999ab0f3ed1edace5a",
-      "source": "src/recovered/classes/Tactical/Tactical_Rectangular_To_Isometric_006a2740.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Rectangular_To_Isometric_006a2740",
       "source_order": 232825
     },
     {
@@ -17347,13 +17325,12 @@
           "resolved": 11265536
         }
       ],
-      "source_sha256": "e8281b34e5f06b84dfcfbbcf167681f64e7b14d972ee9d28afd5f5a7de14c119",
-      "source": "src/recovered/classes/Tactical/Tactical_Add_To_Selectables_006aa510.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Add_To_Selectables_006aa510",
       "source_order": 232875
     },
     {
@@ -17382,13 +17359,12 @@
           "resolved": 11265528
         }
       ],
-      "source_sha256": "1947bcb80d566565f0c7039342d71df42805aa1b8052adf628359cfe5809be83",
-      "source": "src/recovered/classes/Tactical/Tactical_band_has_object_006aa6a0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_band_has_object_006aa6a0",
       "source_order": 232876
     },
     {
@@ -17473,13 +17449,12 @@
           "resolved": 8227030
         }
       ],
-      "source_sha256": "e79e891d06093b868019c91cd5916aa23e6daba5e4f985fe8c6f37b64de3162a",
-      "source": "src/recovered/classes/Tactical/Tactical_band_apply_006aabc0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_band_apply_006aabc0",
       "source_order": 232881
     },
     {
@@ -17572,13 +17547,12 @@
           "resolved": 11265352
         }
       ],
-      "source_sha256": "4a7bbceabd9a67dbd5432451b555d265dea9889ddaf0ba846e6fcf5e04f8b01e",
-      "source": "src/recovered/classes/Tactical/Tactical_Pixel_To_Coord_006a2b10.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Pixel_To_Coord_006a2b10",
       "source_order": 232832
     },
     {
@@ -17679,13 +17653,12 @@
           "resolved": 11265464
         }
       ],
-      "source_sha256": "bb49aa05d2913707c2179a6f7d58fea3e82838117f5c17ebe79f2885ebcbe872",
-      "source": "src/recovered/classes/Tactical/Tactical_DirtyAreas_atexit_006a2330.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_DirtyAreas_atexit_006a2330",
       "source_order": 232817
     },
     {
@@ -17786,13 +17759,12 @@
           "resolved": 11265328
         }
       ],
-      "source_sha256": "da95f1df434c5e39ad4acd66c1aee97d68ac12851dcf40c4324b546b65e167c7",
-      "source": "src/recovered/classes/Tactical/Tactical_ShadowControls_atexit_006a23e0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_ShadowControls_atexit_006a23e0",
       "source_order": 232820
     },
     {
@@ -17877,13 +17849,12 @@
           "resolved": 11265168
         }
       ],
-      "source_sha256": "713ea49ec0a7f8dd3bc12f42523e4d022cf94616190e643c3a75b4e75a295d9a",
-      "source": "src/recovered/classes/Tactical/Tactical_scale_init_006a2440.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_scale_init_006a2440",
       "source_order": 232821
     },
     {
@@ -17952,13 +17923,12 @@
           "resolved": 11265312
         }
       ],
-      "source_sha256": "81feb84ec354fb83869179dd1eb0c7fb2113a206026f0e92caa152a9180c4bef",
-      "source": "src/recovered/classes/Tactical/Tactical_scale_init_006a2480.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_scale_init_006a2480",
       "source_order": 232822
     },
     {
@@ -18011,13 +17981,12 @@
           "resolved": 8623664
         }
       ],
-      "source_sha256": "a2add0297bc022144e4bc9870471edf2fb93d04f3ce9070e6c0f4911e1f2c669",
-      "source": "src/recovered/classes/Tactical/Tactical_Blit_Tiles_006a6570.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Blit_Tiles_006a6570",
       "source_order": 232850
     },
     {
@@ -18037,13 +18006,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "8f0d64c999acb8839a3c79528977373d0c26ab1b4c18c546ca9fccc098f94a17",
       "relocations": [],
-      "source_sha256": "649a754d1cb9bcfe7841c7ac881002ea0e55aeb628d61cbbb942a6162e66aa49",
-      "source": "src/recovered/classes/Tactical/Tactical_Get_Relative_Position_006a67d0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Get_Relative_Position_006a67d0",
       "source_order": 232851
     },
     {
@@ -18112,13 +18080,12 @@
           "resolved": 4293530936
         }
       ],
-      "source_sha256": "38c71cc229b73b7c3a726be7eebd640500e18c59192d46537658ea29b9fc5155",
-      "source": "src/recovered/classes/Tactical/Tactical_Coord_To_Cell_006a6a50.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Coord_To_Cell_006a6a50",
       "source_order": 232853
     },
     {
@@ -18163,13 +18130,12 @@
           "resolved": 4292646340
         }
       ],
-      "source_sha256": "9057590db7c6f4d5cb493a56bd4b86c5801c8b3284b10cd5deffe49761e5a47f",
-      "source": "src/recovered/classes/Tactical/Tactical_Get_Cell_Height_006a70d0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Get_Cell_Height_006a70d0",
       "source_order": 232855
     },
     {
@@ -18270,13 +18236,12 @@
           "resolved": 11265324
         }
       ],
-      "source_sha256": "94b16147a3eae715e8db00c1e210199743c2f21c1f2d3344d4a7676a1d83b468",
-      "source": "src/recovered/classes/Tactical/Tactical_Add_Shadow_Control_006a7130.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Add_Shadow_Control_006a7130",
       "source_order": 232856
     },
     {
@@ -18361,13 +18326,12 @@
           "resolved": 4293528920
         }
       ],
-      "source_sha256": "7eac7dab17b24a4027bc11e3947b1707c0200b475b93c969d2cd61a507befc1f",
-      "source": "src/recovered/classes/Tactical/Tactical_Find_Bridge_Owner_Cell_006a71f0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Find_Bridge_Owner_Cell_006a71f0",
       "source_order": 232857
     },
     {
@@ -18404,13 +18368,12 @@
           "resolved": 10751251
         }
       ],
-      "source_sha256": "daa3b9a2d53502ff20063f1abfba98cdc33f559ab3e24f478c2c999577841b22",
-      "source": "src/recovered/classes/Tactical/Tactical_Clamp_Pixel_To_Tactical_006a8b10.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Clamp_Pixel_To_Tactical_006a8b10",
       "source_order": 232863
     },
     {
@@ -18430,13 +18393,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "7ddef70b88b2a957f265addcba1a1f540c405de0a1c546c07f6c183d14c51952",
       "relocations": [],
-      "source_sha256": "10ad813aa570a2f6c0422e773431364881eb4d1e85e5a2655f6096f09aad9a47",
-      "source": "src/recovered/classes/Tactical/Tactical_Is_Cell_Visible_006a9120.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Is_Cell_Visible_006a9120",
       "source_order": 232865
     },
     {
@@ -18456,13 +18418,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "bbac479b72a4831b455b5dc3def6aa4e13d82b9de22147b65953367ca044f8e6",
       "relocations": [],
-      "source_sha256": "875ead852f56afc96adae139fac2c49f57f641e6b7bf4c06870f4394337a2815",
-      "source": "src/recovered/classes/Tactical/Tactical_End_Rubber_Band_006aa770.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_End_Rubber_Band_006aa770",
       "source_order": 232877
     },
     {
@@ -18482,13 +18443,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "8bac68c1c25fd5223ffc3c2c90633ca964a74ffcd947bd153105c4e7ee266688",
       "relocations": [],
-      "source_sha256": "dbec7298b588050c5e11672d827711746e1e2f76888110eef26273a51f06b190",
-      "source": "src/recovered/classes/Tactical/Tactical_Clamp_Cursor_To_Tactical_006aa970.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Clamp_Cursor_To_Tactical_006aa970",
       "source_order": 232878
     },
     {
@@ -18541,13 +18501,12 @@
           "resolved": 309784
         }
       ],
-      "source_sha256": "9810e33aea2b9229d4b7f9e632405d265467c382572731ea7ef7a7208df0ebae",
-      "source": "src/recovered/classes/Tactical/Tactical_Unselect_All_006aad40.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Unselect_All_006aad40",
       "source_order": 232882
     },
     {
@@ -18600,13 +18559,12 @@
           "resolved": 11265472
         }
       ],
-      "source_sha256": "30182815f47cf388f9423ebe93d93234424bf6ca69c42c68f0b2fe370b94295d",
-      "source": "src/recovered/classes/Tactical/Tactical_Reset_Dirty_Rectangles_006aaf80.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Reset_Dirty_Rectangles_006aaf80",
       "source_order": 232885
     },
     {
@@ -18723,13 +18681,12 @@
           "resolved": 13927
         }
       ],
-      "source_sha256": "ba299e8f8c49b19b0b5e73f28fbf483c7b37e2fe49b3a5537bed7661da2d6b6e",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Overlays_006a3b20.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Overlays_006a3b20",
       "source_order": 232839
     },
     {
@@ -18798,13 +18755,12 @@
           "resolved": 8725944
         }
       ],
-      "source_sha256": "e74bb3c0557b21c8cf4f96afdf5aae975bb7e9b837e45edab9f4a503e8cbbed6",
-      "source": "src/recovered/classes/Tactical/Tactical_Register_Dirty_Buildings_006aa090.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Register_Dirty_Buildings_006aa090",
       "source_order": 232872
     },
     {
@@ -18953,13 +18909,12 @@
           "resolved": 17126
         }
       ],
-      "source_sha256": "fddc7ce14ad15ef238e9fd4fe9acfb538440d2087e1e20905c545bf34f0acb97",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Tiles_006a3670.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Tiles_006a3670",
       "source_order": 232837
     },
     {
@@ -19108,13 +19063,12 @@
           "resolved": 18231
         }
       ],
-      "source_sha256": "b1c6a6d3da1986e190ac097d9ce98b5808e7c976ff3a04a7cd272593551de4cf",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Tile_Shadows_006a38d0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Tile_Shadows_006a38d0",
       "source_order": 232838
     },
     {
@@ -19239,13 +19193,12 @@
           "resolved": 4292989245
         }
       ],
-      "source_sha256": "5396f3a3fbc2c60c5c6ae1e2908f799c6553fc446dca9066b02fc5b84af4c3c2",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Fogged_Objects_006a3d00.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Fogged_Objects_006a3d00",
       "source_order": 232840
     },
     {
@@ -19386,13 +19339,12 @@
           "resolved": 23588
         }
       ],
-      "source_sha256": "65f25aa26bd7631561ca30102210c03e4cffaed126a006fded2c5aced55ab095",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Buildings_006a4100.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Buildings_006a4100",
       "source_order": 232842
     },
     {
@@ -19533,13 +19485,12 @@
           "resolved": 22660
         }
       ],
-      "source_sha256": "511e36f616a08f4646c585476a46bfe3416dbad72091bfd0948ed9947c32e9b5",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Terrain_006a4350.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Terrain_006a4350",
       "source_order": 232843
     },
     {
@@ -19736,13 +19687,12 @@
           "resolved": 4292681322
         }
       ],
-      "source_sha256": "f59f727af14848e0c9f708fe7184b7a8d1d621f7725f603414fa874a7dbf9e8e",
-      "source": "src/recovered/classes/Tactical/Tactical_Wipe_Depth_006a33f0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Wipe_Depth_006a33f0",
       "source_order": 232836
     },
     {
@@ -19867,13 +19817,12 @@
           "resolved": 4292814698
         }
       ],
-      "source_sha256": "e13a3a08545e88b41e0e6b89af7f4757eeb77dd64117fc2ee9ee8922fbe0ad6b",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Timer_006a5280.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Timer_006a5280",
       "source_order": 232844
     },
     {
@@ -19926,13 +19875,12 @@
           "resolved": 4293174527
         }
       ],
-      "source_sha256": "be3e84d1a459fdc8e791ae81938e3c7cf91c8d8a10bea34344a9755b0915c194",
-      "source": "src/recovered/classes/Tactical/Tactical_Unknown_006AAD70_006aad70.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Unknown_006AAD70_006aad70",
       "source_order": 232883
     },
     {
@@ -20185,13 +20133,12 @@
           "resolved": 4292398329
         }
       ],
-      "source_sha256": "f2ffa9b42f5303cf7918085484a7342af0d846e57fcb352db1101db9e6d4b52c",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Screen_Text_006a5460.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Screen_Text_006a5460",
       "source_order": 232845
     },
     {
@@ -20492,13 +20439,12 @@
           "resolved": 8045500
         }
       ],
-      "source_sha256": "666e0e854c428cb43674ca24d6f39ca1cdf1832472e875201d3ca9ff8ba26930",
-      "source": "src/recovered/classes/Tactical/Tactical_Cell_Shadow_006a8d40.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Cell_Shadow_006a8d40",
       "source_order": 232864
     },
     {
@@ -20695,13 +20641,12 @@
           "resolved": 11265460
         }
       ],
-      "source_sha256": "6313a6870e92066d5012b73ac9f6247d4639f528962128a8f5fa23e40ff33f02",
-      "source": "src/recovered/classes/Tactical/Tactical_Register_Dirty_Area_006a3020.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Register_Dirty_Area_006a3020",
       "source_order": 232835
     },
     {
@@ -20746,8 +20691,8 @@
           "resolved": 903356
         }
       ],
-      "source_sha256": "76dd6641260b6f7567ebb460ca6a44d212024ecc8ae3cb3386c61796724d29c4",
-      "source": "src/recovered/x_006a27a0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20771,8 +20716,8 @@
       "full_extent_bytes": 144,
       "full_extent_sha256": "fa00b7d730bb2528299af6a577635a91959550e8020aad90cf339dd8b668da50",
       "relocations": [],
-      "source_sha256": "e4f5f9aeca47af82a52b831c13ad74be56311036a6d77e96a4b30414a679c81f",
-      "source": "src/recovered/x_006a2870.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20837,13 +20782,12 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "39a5fe966ede99e063a560e0c19ee664ccc6c2a5917182da2ad339bf78e32d29",
-      "source": "src/recovered/classes/Tactical/Tactical_Coord_To_Pixel_006a29d0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Coord_To_Pixel_006a29d0",
       "source_order": 232831
     },
     {
@@ -20896,8 +20840,8 @@
           "resolved": 902029
         }
       ],
-      "source_sha256": "2e3282abc03b338c27963e77a2f0a418934487943b3f71d2e4c59450c1cac19f",
-      "source": "src/recovered/x_006a2cb0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21098,13 +21042,12 @@
           "resolved": 11265472
         }
       ],
-      "source_sha256": "e471ae8793939a99c4b9a875cabb793c7a3b47ec6f7f624c23f86bcbfdc2882a",
-      "source": "src/recovered/classes/Tactical/Tactical_Render_Shroud_006a3ef0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Render_Shroud_006a3ef0",
       "source_order": 232841
     },
     {
@@ -21309,13 +21252,12 @@
           "resolved": 8624492
         }
       ],
-      "source_sha256": "c9e8566dd19661d2ea250f7c4b321234f949e7340a06ef0d6ac65c67d9caede8",
-      "source": "src/recovered/classes/Tactical/Tactical_constructor_006a24b0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_constructor_006a24b0",
       "source_order": 232823
     },
     {
@@ -21440,13 +21382,12 @@
           "resolved": 4293514603
         }
       ],
-      "source_sha256": "3a9dcaae5342da36d034666c8a89e8d73b7d27be8f3678c6d3e5e25af5704a87",
-      "source": "src/recovered/classes/Tactical/Tactical_Get_Selectable_Object_006aa990.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Get_Selectable_Object_006aa990",
       "source_order": 232879
     },
     {
@@ -21811,13 +21752,12 @@
           "resolved": 8350036
         }
       ],
-      "source_sha256": "2e036e8a1ec6260297ac7554282040c4962220a2e150816e3b1498bbaeeb13f4",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Rally_Points_006aafd0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Rally_Points_006aafd0",
       "source_order": 232886
     },
     {
@@ -21837,13 +21777,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "19490680be9ab1c3daaaa8604d8a6f41c3230e5d324a64d189333cca75923099",
       "relocations": [],
-      "source_sha256": "20d6f27521713093181cbb40a8571df2f6b0e7a4d5d099079ddcef23c09b659e",
-      "source": "src/recovered/classes/Point2D/Point2D_operator_subtract_assign_006ac850.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Point2D_operator_subtract_assign_006ac850",
       "source_order": 232895
     },
     {
@@ -22312,13 +22251,12 @@
           "resolved": 8624476
         }
       ],
-      "source_sha256": "24293487875dea0f9e83868bc8c9251b41710deea9f48dd0c5b61a9fa2a78ebe",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Waypoints_006ab360.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Waypoints_006ab360",
       "source_order": 232887
     },
     {
@@ -22531,13 +22469,12 @@
           "resolved": 4292839812
         }
       ],
-      "source_sha256": "0dbd0cb1b9d8354034e113cea5a7a5ccc2c27a9cf728e7efbdf16a0060d7c84d",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Wall_Placement_006a6290.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Wall_Placement_006a6290",
       "source_order": 232849
     },
     {
@@ -23142,13 +23079,12 @@
           "resolved": 4292665832
         }
       ],
-      "source_sha256": "0cde6eefa1f9a23d8c0324c37027d489550b5b9145e48b5b8119abdc32c99658",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Placement_006a5670.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Placement_006a5670",
       "source_order": 232846
     },
     {
@@ -23329,13 +23265,12 @@
           "resolved": 4292840552
         }
       ],
-      "source_sha256": "1b9829de7eded3132144c51b1c824a12de20ba346acd876b69eceeeab40092cc",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Firestorm_Wall_Placement_006a6010.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Firestorm_Wall_Placement_006a6010",
       "source_order": 232848
     },
     {
@@ -23404,13 +23339,12 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "749cfae5d52e92bb1ed9c9b822f82c0dd33e75a0a9fee960febfc5241c310ce4",
-      "source": "src/recovered/classes/Tactical/Tactical_Contains_Selectable_Buildings_006aa180.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Contains_Selectable_Buildings_006aa180",
       "source_order": 232873
     },
     {
@@ -23519,13 +23453,12 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "b1c4994a84d705be7f0b0f480ac61083b74d3b307f7e67d45d0fd4a20820a5b0",
-      "source": "src/recovered/classes/Tactical/Tactical_Add_Buildings_To_Selectable_006aa300.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Add_Buildings_To_Selectable_006aa300",
       "source_order": 232874
     },
     {
@@ -23594,13 +23527,12 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "2c85188d715237f16f73919841fd469bcb548aae2374869397884ff4887de5be",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Render_Hooks_006a92a0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Render_Hooks_006a92a0",
       "source_order": 232867
     },
     {
@@ -23821,13 +23753,12 @@
           "resolved": 4292311631
         }
       ],
-      "source_sha256": "8ff12f6624f2b9b32061427e48b12386f652f92c8610113c4e0be1507999b5e9",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Shroud_006a7820.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Shroud_006a7820",
       "source_order": 232859
     },
     {
@@ -24040,13 +23971,12 @@
           "resolved": 4292661422
         }
       ],
-      "source_sha256": "2c72a721cefe8f58f293a3fc96a1600391a3be349fa4a9e471914dc78dbd5f03",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Tile_Shadows_006a8240.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Tile_Shadows_006a8240",
       "source_order": 232861
     },
     {
@@ -24163,13 +24093,12 @@
           "resolved": 8623664
         }
       ],
-      "source_sha256": "1d548c97f9e6d80dcaaa3c86769f020437ee50c816ef2b5cf8d13e089e5352f8",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_3D_Line_006ac160.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_3D_Line_006ac160",
       "source_order": 232890
     },
     {
@@ -24398,13 +24327,12 @@
           "resolved": 4292661324
         }
       ],
-      "source_sha256": "f75858b91015c7b24e078252ce0791c900ece1dcec6f0e0110abeb91415216b0",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Overlays_006a7350.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Overlays_006a7350",
       "source_order": 232858
     },
     {
@@ -24577,13 +24505,12 @@
           "resolved": 4292841201
         }
       ],
-      "source_sha256": "62dd8823bea0d1a884f8da57821b100b4edcde93a7d00aa4f6b5c765a6450226",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Fence_Placement_006a5d70.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Fence_Placement_006a5d70",
       "source_order": 232847
     },
     {
@@ -24924,13 +24851,12 @@
           "resolved": 8623664
         }
       ],
-      "source_sha256": "13c1198de200a5abb6639840779b586cc649539ccf8839d01d9ae2bc0954d547",
-      "source": "src/recovered/classes/Tactical/Tactical_Debug_Draw_Occupier_Links_006ab810.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Debug_Draw_Occupier_Links_006ab810",
       "source_order": 232888
     },
     {
@@ -25471,13 +25397,12 @@
           "resolved": 8726004
         }
       ],
-      "source_sha256": "69932411de77d634c11b3d18fefd87207b383374cbd2eea50917feadacf210a4",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Objects_006a93f0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Objects_006a93f0",
       "source_order": 232868
     },
     {
@@ -25618,13 +25543,12 @@
           "resolved": 4292663356
         }
       ],
-      "source_sha256": "09f8e7c28aba5770d4edc5a6449b6961a09e9d3ca8237dcd0ac9cbd551bd65fb",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Tiles_006a7ba0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Tiles_006a7ba0",
       "source_order": 232860
     },
     {
@@ -25709,13 +25633,12 @@
           "resolved": 8623676
         }
       ],
-      "source_sha256": "e7c5d7313c8c5954461fccdccafa01039745371483caac5d17c10435f5a3def4",
-      "source": "src/recovered/classes/Tactical/Tactical_Flag_Cell_006aadd0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Flag_Cell_006aadd0",
       "source_order": 232884
     },
     {
@@ -25848,13 +25771,12 @@
           "resolved": 4292659962
         }
       ],
-      "source_sha256": "2ba9b7cc7b434eba6395bf1d929f70d70bf99fd3b92f9710c6a2e64212816314",
-      "source": "src/recovered/classes/Tactical/Tactical_Draw_Tile_Shadows_Area_006a88a0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Draw_Tile_Shadows_Area_006a88a0",
       "source_order": 232862
     },
     {
@@ -26171,13 +26093,12 @@
           "resolved": 4293583697
         }
       ],
-      "source_sha256": "f963610bcae1d10bdf902107baaf917c8faf59f75b4e54ccdd755a8dee1011ef",
-      "source": "src/recovered/classes/Tactical/Tactical_Debug_Draw_Occupation_Flags_006abc20.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Debug_Draw_Occupation_Flags_006abc20",
       "source_order": 232889
     },
     {
@@ -26342,13 +26263,12 @@
           "resolved": 4294949005
         }
       ],
-      "source_sha256": "9505c0982af4f8c514e01edc99842645d0641c26d174e4b5bd8179b5dd978ce5",
-      "source": "src/recovered/classes/Tactical/Tactical_Pixel_To_Cell_006a6bd0.cpp",
+      "source_sha256": "6227c9c9e73191dab6bc5563d2f4289525f370bde2d1819d13afd86b9b269cb5",
+      "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Pixel_To_Cell_006a6bd0",
       "source_order": 232854
     }
   ]
