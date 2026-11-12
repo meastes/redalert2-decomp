@@ -43650,5 +43650,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 6
+ },
+ "weapon": {
+  "source": "src/recovered/weapon.cpp",
+  "route": "A",
+  "unit": "weapon.cpp",
+  "data": [],
+  "population": "population-2437",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00732cb0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 32
  }
 }
