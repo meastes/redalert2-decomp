@@ -43722,5 +43722,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 33
+ },
+ "terrtype": {
+  "source": "src/recovered/terrtype.cpp",
+  "route": "A",
+  "unit": "terrtype.cpp",
+  "data": [],
+  "population": "population-3501",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006e4d60",
+    "lines": 8
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 20
  }
 }

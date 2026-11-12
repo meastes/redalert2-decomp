@@ -2908,7 +2908,7 @@
   {"index": 2901, "slot": "0x007CBD58", "entry": "0x006E4D00", "symbol": "_$E32", "source": "src/recovered/header_statics/006e4b70/HeaderStatics_j_init_006e4d00.cpp", "kind": "implicit"},
   {"index": 2902, "slot": "0x007CBD5C", "entry": "0x006E4D30", "symbol": "_$E35", "source": "src/recovered/header_statics/006e4b70/HeaderStatics_k_init_006e4d30.cpp", "kind": "implicit"},
   {"index": 2903, "slot": "0x007CBD60", "entry": "0x006E4D40", "symbol": "_$E38", "source": "src/recovered/header_statics/006e4b70/HeaderStatics_l_init_006e4d40.cpp", "kind": "implicit"},
-  {"index": 2904, "slot": "0x007CBD64", "entry": "0x006E4D60", "symbol": "_$E50", "source": "src/recovered/classes/TerrainTypeClass/TerrainTypeClass_Occupy_Lists_init_006e4d60.cpp", "kind": "implicit"},
+  {"index": 2904, "slot": "0x007CBD64", "entry": "0x006E4D60", "symbol": "_$E56", "source": "src/recovered/terrtype.cpp", "kind": "implicit"},
   {"index": 2905, "slot": "0x007CBD68", "entry": "0x006E5B70", "symbol": "_$E2", "source": "src/recovered/tevent.cpp", "kind": "implicit"},
   {"index": 2906, "slot": "0x007CBD6C", "entry": "0x006E5BA0", "symbol": "_$E5", "source": "src/recovered/tevent.cpp", "kind": "implicit"},
   {"index": 2907, "slot": "0x007CBD70", "entry": "0x006E5BC0", "symbol": "_$E8", "source": "src/recovered/tevent.cpp", "kind": "implicit"},
