@@ -4,8 +4,8 @@
     "id": "population-4024",
     "inventory_sha256": "c734339134e35827fbabdbeba35d05353e0bf3279b8f6187d7f2bd2dd6378f27",
     "gaps_sha256": "623c5c15bcda158362dbaded8cf3118973a0b5b6c6b583129443d8dab6a42099",
-    "historical_population_sha256": "877d21ad639ed78f5a529888b2d277594b4e839c63131b0c1e1dd87ba9fc203d",
-    "historical_acceptance_sha256": "ea1734006031f6632b91c696394aacec3f4b396e4c2d58c89fc502b84de65de5"
+    "historical_population_sha256": "80d45ab1a65e58c8d3bf8ee8bfb410cc6cb4e68d916a477bc8fe68c8bde9c80a",
+    "historical_acceptance_sha256": "8fe466319a03397d7245c3fd2a9de0d8e25d2b66fbe6715cc8fef2f3705c9385"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12169,8 +12169,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c826b0c38d0fc905554442fe25640d95c7e8b7e66c0d87901741ed9127171155",
       "relocations": [],
-      "source_sha256": "0d03ec3655abfed1d9b4d80b832953f6a3837a9b6c29f7d43080fedeec691b45",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Layer_0067a730.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12227,8 +12227,8 @@
           "resolved": 8003580
         }
       ],
-      "source_sha256": "ecd9d722fd778c4f8a5067fa86b079ec00edd9c7879b51c2a886d92da34da968",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_GetClassID_0067a740.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12252,8 +12252,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3004f92f58d17d5816db8b502d475d818e57c2ba54e31a90c4f95edece32ad1b",
       "relocations": [],
-      "source_sha256": "1e77a152c9188fb9ab0df8993f540c70d916d63bb59ff6e92f839b0793d7dc07",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Z_Adjust_0067a780.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12286,8 +12286,8 @@
           "resolved": 4293668118
         }
       ],
-      "source_sha256": "ab7e8cfd947df4ea4aa071980788fb10afa7e4aa6be27c976d8ac2a7edd6a17d",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Z_Gradient_0067a790.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12311,8 +12311,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "bf98d1c72f2d985a39a7a47ff5c5af4ee675d922c2e28ab3ef6c303ba8b50116",
       "relocations": [],
-      "source_sha256": "4d6dffe40ed80ff4d7383f30d8bac09efa6fd79925b160bf4b26dca898a7a7c0",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Lock_0067aaf0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12336,8 +12336,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "349fea8744d9007d1ba873033bb5602915c1f43e8c086733e47ea26f1b233235",
       "relocations": [],
-      "source_sha256": "217fcc6fa9f5c98c25ca1d6d87a3edf0f9007df9073c2e4e1c3c5028b5e90312",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Unlock_0067ab00.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12361,8 +12361,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0b598d0be76b9ece404967873584b63d67c7c63024a976c1705c46af2e505a09",
       "relocations": [],
-      "source_sha256": "9c93792094160ee0dd1305450879a621d96dcc08131df50a4c4d1af3c16159d2",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Get_Track_Number_0067ab10.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12386,8 +12386,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9d12aea7c1770daf9b98d12ee073fc8343a9578f7ede46bee073134beb68e07c",
       "relocations": [],
-      "source_sha256": "71870ec68e57d316ca251cee1b2497a0b25ca6022cc1145dbcb9b5fb7f90a4b3",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Get_Track_Index_0067ab20.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12411,8 +12411,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2bbe2be6a56caa70cc091b30cf3df6898d459b42875be4707ae9952bac093ab3",
       "relocations": [],
-      "source_sha256": "ef4e25a5234f9e34a6b1c6810f72c5a872310d6f4fc6f39694196014d98468ac",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Get_Speed_Accum_0067ab30.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12445,8 +12445,8 @@
           "resolved": 4293666566
         }
       ],
-      "source_sha256": "f16f4144267a31552cc62f362e22ce35c66194b768edc0b82bd2286231c68eeb",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_AddRef_0067ab40.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12479,8 +12479,8 @@
           "resolved": 4293666582
         }
       ],
-      "source_sha256": "1d74bc89728c310c566bcd8e89e1032e1fe346e32c315457b3b822b99b9e7d9f",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Release_0067ab50.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12504,8 +12504,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7f1f716fe5d0d11b9655699b70a561a52ed9596d272008f5ecb28e255a689122",
       "relocations": [],
-      "source_sha256": "897930aa8542e5c360549bddd4b900c622fa1aa7fff44872cd180d38e35c9136",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Size_0067ab80.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12529,8 +12529,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "a59f8bde7a20b84e46ded8a67de51465773b0a8d836a5dc703a2a167fc8009a1",
       "relocations": [],
-      "source_sha256": "c7a5408b2ab57324bcf9a4e0483479c0151fc71989107c7db8938850e5b5b646",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Is_Piggybacking_0067ab60.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12554,8 +12554,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "860e218b0ac6e262ca6082447e72b3517bf7111f8c295fb59eef719b1e213eac",
       "relocations": [],
-      "source_sha256": "a3b018ff39de43f2e2601289f9dca7bb096545a650f01e95d35f207b508a122a",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_End_Piggyback_006759f0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12662,8 +12662,8 @@
           "resolved": 11243940
         }
       ],
-      "source_sha256": "22a18f5a89c431a18b7df44c37340ec84c9b8b6fbab00761a6925cfbf777954a",
-      "source": "src/recovered/header_statics/00675410/HeaderStatics_static_rect_init_006755e0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12720,8 +12720,8 @@
           "resolved": 4293687589
         }
       ],
-      "source_sha256": "8e2f5fdcb0dc51feb0de123165c7347a06377914f741a6c806c1f549e439ce15",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_destructor_006756a0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12762,8 +12762,8 @@
           "resolved": 8003664
         }
       ],
-      "source_sha256": "473863872c4da49ece865464b546bccc5f6ac5cb5125e56dcfdc7f8873a8930f",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_QueryInterface_006757e0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12836,8 +12836,8 @@
           "resolved": 7972332
         }
       ],
-      "source_sha256": "356655e707682ef2fd355099a97e9f6df7e2d3f0059b3d2a44ef95813258a780",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Load_00675840.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12902,8 +12902,8 @@
           "resolved": 7972328
         }
       ],
-      "source_sha256": "82d4d7b99e4b9e54ccc12a95b35d6f76837f8c85dfd99ccc82ec2402cd24c18b",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Save_006758c0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12927,8 +12927,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "a2106ab805d2692127cb837e4a342b1007cb1a46da8d64386bfae7bfd093d50e",
       "relocations": [],
-      "source_sha256": "33824bec6078760bfaf83ebd3f9d8403e455ee583dbe6578cf482020c15eea78",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Begin_Piggyback_006759a0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12952,8 +12952,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d6877f5691ea840771f8fdab33131f81bef2c34f50d73322988b9d4e0e1dbfd0",
       "relocations": [],
-      "source_sha256": "84ef9376f35d795b5d57be11fe323b45d16a600b80843f3bfd21c4aff1c66c5f",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Is_Ok_To_End_00675a30.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12986,8 +12986,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "a50e0fe82b6a755b67e152f32c5e63587f1e56cfd487d03f17d43e95b485457b",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Force_New_Slope_00675bf0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13011,8 +13011,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "38b0424744dfbc6757036051c63cb20d7c7d6744e824b79c8e084c3c30973a2f",
       "relocations": [],
-      "source_sha256": "7d859ba60d93f46454e8eb1db8ef52a42a2f76ed7c71f0335e1e000637d85959",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Destination_00675d40.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13045,8 +13045,8 @@
           "resolved": 4293139169
         }
       ],
-      "source_sha256": "620d9b2b75e697989a623ebf6a5d2b6d0462093bf6c7ced5238ba7df48f4ac87",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Do_Turn_00676f30.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13103,8 +13103,8 @@
           "resolved": 4294951683
         }
       ],
-      "source_sha256": "9f91d4bd631bd973bb507eb4e4256046a58d4efe73c187df3e795d6f52849381",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Mark_All_Occupation_Bits_0067a7e0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13169,8 +13169,8 @@
           "resolved": 1077619
         }
       ],
-      "source_sha256": "f7a433fffbf802449e1721a4ad8920ef9d351e355dbfa565fc0d99cb2056b8cd",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_scalar_deleting_destructor_0067ab90.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13203,8 +13203,8 @@
           "resolved": 4294945782
         }
       ],
-      "source_sha256": "8d2337a783e1f4d4194a20a25591364dbe9f1da17147cb508ec75908683c68f2",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_QueryInterface_adjustor_thunk_0067abe0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13237,8 +13237,8 @@
           "resolved": 4294967110
         }
       ],
-      "source_sha256": "2fd915f125bc9136a7bf513ae24fb553c37efc807a2f9628a5939f8dc118644e",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_AddRef_adjustor_thunk_0067abf0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13271,8 +13271,8 @@
           "resolved": 4294967110
         }
       ],
-      "source_sha256": "a809a63b62709e0f635ea8f94f72a49102f90710b31f3e893a7bb5b303e3a46c",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Release_adjustor_thunk_0067ac00.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13305,8 +13305,8 @@
           "resolved": 4294945734
         }
       ],
-      "source_sha256": "e5df2f004e9af1798f71e0fd0d2737e46864761bcdc7fa10a9b040196c80177a",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_QueryInterface_adjustor_thunk_0067ac10.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13339,8 +13339,8 @@
           "resolved": 4294967062
         }
       ],
-      "source_sha256": "4edf48509cde2f0ae1d94121f1b62ffecc6a60c236713df1a16d0f1e0c594a05",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_AddRef_adjustor_thunk_0067ac20.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13373,8 +13373,8 @@
           "resolved": 4294967062
         }
       ],
-      "source_sha256": "3e15fd73fc6f74dfda94ac3cf8e6a945a5d14eb8b0a607a9bdb5d2746b25b8c3",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Release_adjustor_thunk_0067ac30.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13423,8 +13423,8 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "b0c5a6da3a92fe53bff09e8560833eb4a51992e88f5a23531a227037b1de0744",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Is_Moving_00675c30.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13481,8 +13481,8 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "07614ea0574606805308d8f3b2c278b45892fa0c2f5cfeaa09bcae9c4e3b9d60",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Is_Moving_Now_00675cd0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13531,8 +13531,8 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "5a4076f81f8bca8f69a84b4e9d59bcfacec2e390fa8a0e145a2b3f16ccd498d2",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Head_To_Coord_00675d70.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13605,8 +13605,8 @@
           "resolved": 11244016
         }
       ],
-      "source_sha256": "25017a6d634756c64a75d22cc82055e33c29701828c0b12181bb0803ba4b5af0",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Move_To_00675df0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13687,8 +13687,8 @@
           "resolved": 15035
         }
       ],
-      "source_sha256": "fbf3538559848681ec1019a8f67258f4db7ae7cc13d253225a90601fa9e5e125",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_unknown_676b20_00676b20.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13721,8 +13721,8 @@
           "resolved": 8039928
         }
       ],
-      "source_sha256": "ab16c150835884415a18fa1325feed095ae72d9d35da33efae1c67d9bbffc3a8",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Smooth_Turn_0067a690.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13763,8 +13763,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "d29ad05d0cc63325cf3691ac1c5b731e7df95798a54e7a88e9c22177b7f92152",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Slope_Ratio_00675b50.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13797,8 +13797,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "5a81543c8753d1478eba1289ec21b9db154d850ad44764f67b2d951bc7844439",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Set_Slope_00675bb0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13822,8 +13822,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "1a9b7f48ae0eff7db9b49e8745be6359f84218008a61eba6963ec4923884a82e",
       "relocations": [],
-      "source_sha256": "8e78beb00c6d15ef9df91cbdbaa15ef08ba06006312257f1405bd77748ac41bd",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Unlimbo_00676580.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13888,8 +13888,8 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "af2609df0625eb56ea631c8dca57fcd843aa6b727488242058e84d37440b2753",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Stop_Driver_00676df0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14034,8 +14034,8 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "4f922ed7f511c6c61b370dada33a9aabfe057796eb17e565bc14d58db458021a",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Start_Driver_00676e40.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14132,8 +14132,8 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "fb16816adc1297bed1df09690c07a5f78325b0c43b8fe3c3c1820526fee1a069",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Stop_Moving_00675eb0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14198,8 +14198,8 @@
           "resolved": 7983472
         }
       ],
-      "source_sha256": "e10d112106d6b6fed75fe7510a683ad4470d21791b42a73c7ab07b384a9cf233",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Is_Level_00675f80.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14272,8 +14272,8 @@
           "resolved": 4293684085
         }
       ],
-      "source_sha256": "f86f66bd2579c5fe7a9b3013309e7ad299034fae83b83e51b94fdc52c4169357",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Shadow_Matrix_006764c0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14386,13 +14386,12 @@
           "resolved": 8040728
         }
       ],
-      "source_sha256": "8a439105a298b9a5fdfae67628310a0ce6dd24398e9c3f33885aefb1cdf6d8fa",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_constructor_00675600.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_constructor_00675600",
       "source_order": 193881
     },
     {
@@ -14541,13 +14540,12 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "8a75e9495c3cb86ffc751966ce1562714f329dfcc50fd00b4238ee72abc98d38",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Force_Track_00676c90.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_Force_Track_00676c90",
       "source_order": 193905
     },
     {
@@ -14584,13 +14582,12 @@
           "resolved": 4293789101
         }
       ],
-      "source_sha256": "03e7d88e722ebeb2bc56e1aaa3da46b59b2a21308f039d8fdbc179c146a9be6c",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_unknown_67a710_0067a710.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_unknown_67a710_0067a710",
       "source_order": 193912
     },
     {
@@ -14619,13 +14616,12 @@
           "resolved": 4293210603
         }
       ],
-      "source_sha256": "9372af617f74cdbb8fccad9516a9fed5adc9c3f7921186245499515fa0cba30a",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_unknown_67a7a0_0067a7a0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_unknown_67a7a0_0067a7a0",
       "source_order": 193917
     },
     {
@@ -14718,13 +14714,12 @@
           "resolved": 11244032
         }
       ],
-      "source_sha256": "ee978e50c9d0cac2bae2fb5283234af24843e1beb28e240a411de9be14683c85",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Is_Moving_Here_0067a830.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_Is_Moving_Here_0067a830",
       "source_order": 193919
     },
     {
@@ -14793,13 +14788,12 @@
           "resolved": 668228
         }
       ],
-      "source_sha256": "569b95c3c8195d0678b1551cf6eed032ed7fa3176d82ed6b657a2e1330a64914",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_unknown_675a60_00675a60.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_unknown_675a60_00675a60",
       "source_order": 193890
     },
     {
@@ -14868,13 +14862,12 @@
           "resolved": 1180053
         }
       ],
-      "source_sha256": "cefb18941b2e506163ae06db2391491e4e9a338d922de754b7b9f1a1aff1cba5",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Piggyback_CLSID_006756d0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_Piggyback_CLSID_006756d0",
       "source_order": 193883
     },
     {
@@ -14935,8 +14928,8 @@
           "resolved": 8039704
         }
       ],
-      "source_sha256": "cb977232c056fc411c8090c5ae5e784e71b71dd417258808827c5570876a12f2",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Will_Jump_Tracks_0067aa10.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15201,13 +15194,12 @@
           "resolved": 1118
         }
       ],
-      "source_sha256": "1ae0f7c2725230024f2b03d4e95daa27ea6cf9a6a6a093a4e293117533a2c893",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Process_006765b0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_Process_006765b0",
       "source_order": 193903
     },
     {
@@ -16396,14 +16388,13 @@
           "resolved": 6782551
         }
       ],
-      "source_sha256": "7a91fd2905b7c18807d0a19c3e92025f518df50f5fb2cb7164bfc2f7edf47e63",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_While_Moving_00676f60.cpp",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_While_Moving_00676f60",
       "source_order": 193909
     },
     {
@@ -18760,13 +18751,12 @@
           "resolved": 11243984
         }
       ],
-      "source_sha256": "3ec9d7677170097517e1ec0713db6de281b005c7bb702cdbb9839bda2419ce4d",
-      "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_Start_Of_Move_006785c0.cpp",
+      "source_sha256": "4889dc7c95b44068733b0d8fc82853fa74967dccde78673d85480ce99bac9874",
+      "source": "src/recovered/ship.cpp",
       "population": "population-4024",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShipLocomotionClass_Start_Of_Move_006785c0",
       "source_order": 193910
     }
   ]

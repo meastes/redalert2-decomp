@@ -2496,7 +2496,7 @@
   {"index": 2489, "slot": "0x007CB6E8", "entry": "0x00675580", "symbol": "_$E29", "source": "src/recovered/header_statics/00675410/HeaderStatics_j_init_00675580.cpp", "kind": "implicit"},
   {"index": 2490, "slot": "0x007CB6EC", "entry": "0x006755B0", "symbol": "_$E32", "source": "src/recovered/header_statics/00675410/HeaderStatics_k_init_006755b0.cpp", "kind": "implicit"},
   {"index": 2491, "slot": "0x007CB6F0", "entry": "0x006755C0", "symbol": "_$E35", "source": "src/recovered/header_statics/00675410/HeaderStatics_l_init_006755c0.cpp", "kind": "implicit"},
-  {"index": 2492, "slot": "0x007CB6F4", "entry": "0x006755E0", "symbol": "_$E38", "source": "src/recovered/header_statics/00675410/HeaderStatics_static_rect_init_006755e0.cpp", "kind": "implicit"},
+  {"index": 2492, "slot": "0x007CB6F4", "entry": "0x006755E0", "symbol": "_$E38", "source": "src/recovered/ship.cpp", "kind": "implicit"},
   {"index": 2493, "slot": "0x007CB6F8", "entry": "0x0067AC40", "symbol": "_$E2", "source": "src/recovered/header_statics/0067ac40/HeaderStatics_diagonal_init_0067ac40.cpp", "kind": "implicit"},
   {"index": 2494, "slot": "0x007CB6FC", "entry": "0x0067AC70", "symbol": "_$E5", "source": "src/recovered/header_statics/0067ac40/HeaderStatics_b_init_0067ac70.cpp", "kind": "implicit"},
   {"index": 2495, "slot": "0x007CB700", "entry": "0x0067AC90", "symbol": "_$E8", "source": "src/recovered/header_statics/0067ac40/HeaderStatics_c_init_0067ac90.cpp", "kind": "implicit"},
