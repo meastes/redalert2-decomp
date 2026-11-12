@@ -284,7 +284,7 @@
   {"index": 277, "slot": "0x007C9458", "entry": "0x0041C560", "symbol": "_$E32", "source": "src/recovered/header_statics/0041c3d0/HeaderStatics_j_init_0041c560.cpp", "kind": "implicit"},
   {"index": 278, "slot": "0x007C945C", "entry": "0x0041C590", "symbol": "_$E35", "source": "src/recovered/header_statics/0041c3d0/HeaderStatics_k_init_0041c590.cpp", "kind": "implicit"},
   {"index": 279, "slot": "0x007C9460", "entry": "0x0041C5A0", "symbol": "_$E38", "source": "src/recovered/header_statics/0041c3d0/HeaderStatics_l_init_0041c5a0.cpp", "kind": "implicit"},
-  {"index": 280, "slot": "0x007C9464", "entry": "0x0041E320", "symbol": "_$E6", "source": "src/recovered/classes/AlphaLightingRemapClass/AlphaLightingRemapClass_Array_init_0041e320.cpp", "kind": "implicit"},
+  {"index": 280, "slot": "0x007C9464", "entry": "0x0041E320", "symbol": "_$E6", "source": "src/recovered/alphalighting.cpp", "kind": "implicit"},
   {"index": 281, "slot": "0x007C9468", "entry": "0x0041E970", "symbol": "_$E2", "source": "src/recovered/alphashp.cpp", "kind": "implicit"},
   {"index": 282, "slot": "0x007C946C", "entry": "0x0041E990", "symbol": "_$E5", "source": "src/recovered/alphashp.cpp", "kind": "implicit"},
   {"index": 283, "slot": "0x007C9470", "entry": "0x0041E9C0", "symbol": "_$E8", "source": "src/recovered/alphashp.cpp", "kind": "implicit"},
