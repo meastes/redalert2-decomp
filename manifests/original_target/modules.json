@@ -41482,5 +41482,23 @@
    }
   ],
   "unit_functions": 28
+ },
+ "trigger": {
+  "source": "src/recovered/trigger.cpp",
+  "route": "A",
+  "unit": "trigger.cpp",
+  "data": [],
+  "population": "population-3657",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006ed220",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 28
  }
 }
