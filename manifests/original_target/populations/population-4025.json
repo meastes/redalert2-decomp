@@ -4,8 +4,8 @@
     "id": "population-4025",
     "inventory_sha256": "073d19fa2df52274f2d078f123a23807917ffb1b9a408799f758c7e9184a1314",
     "gaps_sha256": "e5ceebaa31af3c284875d88f93b3fc8fbcc23c071b0bf591cdd43e4a7d40c54c",
-    "historical_population_sha256": "db1fab1543e58bd1e50f1903aa8e4c5516a37a7d0d2acfe1607daa06bb0f7a08",
-    "historical_acceptance_sha256": "772a6575fae0d7df0a8d433e53c0f63d0f3566659078e803bf4d2dc419431268"
+    "historical_population_sha256": "53caad80053aaeaddbade528f0c81744819a70683d661601602825036e809161",
+    "historical_acceptance_sha256": "94bb85ac2cd2ccc05a413ca87353361fe350db3cbff47e4cdc7122de86f7e875"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11603,8 +11603,8 @@
           "resolved": 8726912
         }
       ],
-      "source_sha256": "3bec3f5ae12e7eac1b041e276d2032d517884b227a26d360e31d3fe3a50a1921",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_diagonal_init_0049f450.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11653,8 +11653,8 @@
           "resolved": 8726984
         }
       ],
-      "source_sha256": "81188b6f400e0b97f447f891a2be09ca1ba286eccc34ff60abd7af385b26fee1",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_b_init_0049f480.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11703,8 +11703,8 @@
           "resolved": 8726968
         }
       ],
-      "source_sha256": "03e227e2491e324c7443483ee5d55aa92780e223a56ea9aeec7c96eb28cc2893",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_c_init_0049f4a0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11753,8 +11753,8 @@
           "resolved": 8726960
         }
       ],
-      "source_sha256": "4c291186fcbfe063f24b29788cd05b72944a87c1eedc0ec4a5d7dd5a73b762aa",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_angle45_init_0049f4c0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11803,8 +11803,8 @@
           "resolved": 8726920
         }
       ],
-      "source_sha256": "44c498605e9a6049e4f682606f5a850e7ccca60f1c6a58cc9b4086f346d24866",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_angle60_init_0049f4e0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11853,8 +11853,8 @@
           "resolved": 8726880
         }
       ],
-      "source_sha256": "68f080842b5273958bc3f5980b8a38d8441e164208eddb663871df959fa5202e",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_angle90_init_0049f500.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11935,8 +11935,8 @@
           "resolved": 8726992
         }
       ],
-      "source_sha256": "dc164b18e6755cf25bead6b4cbc9f151007c6251bf4bcf846ef642b6c0f770dd",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_g_init_0049f520.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11993,8 +11993,8 @@
           "resolved": 8726928
         }
       ],
-      "source_sha256": "293554b5246d8409a20dd52aa244e241e8c043fbe565e7a801c0613a94c1c8b2",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_h_init_0049f560.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12051,8 +12051,8 @@
           "resolved": 8726952
         }
       ],
-      "source_sha256": "3005143a07930887eefd218c1d0e560814235f58981442846cb52783e4b82eaf",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_i_init_0049f590.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12109,8 +12109,8 @@
           "resolved": 8726976
         }
       ],
-      "source_sha256": "2323f44901d6f7fef35cf7844eb92374d62545e5ca8c80a387683a89393ed46d",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_j_init_0049f5c0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12151,8 +12151,8 @@
           "resolved": 8726906
         }
       ],
-      "source_sha256": "c76f20d0f105297168449125e630d3166430cc6bc1f476b6cc821c2c7bea2c37",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_k_init_0049f5f0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12201,8 +12201,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "1d2bb86c00bec36cb67eeaf9cc011677845189a72a3a0724bc1caf230100ad49",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_l_init_0049f600.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12259,8 +12259,8 @@
           "resolved": 8726900
         }
       ],
-      "source_sha256": "7c3e389f5e0ad3f8b564af946bcbfb56ff4839393f0145b3db5868f8ef5b7ff3",
-      "source": "src/recovered/header_statics/0049f450/HeaderStatics_static_rect_init_0049f620.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12284,8 +12284,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c826b0c38d0fc905554442fe25640d95c7e8b7e66c0d87901741ed9127171155",
       "relocations": [],
-      "source_sha256": "3ef14b11e8e27b7d75ca1b943fb3226f14252dbf167b549226e9c5fe3ebda8ff",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Layer_004a47e0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12342,8 +12342,8 @@
           "resolved": 8003452
         }
       ],
-      "source_sha256": "c4ded1bdb3e5940fb60608390cbbc14095726fbb4e0399091bd0c6f0dbd29542",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_GetClassID_004a47f0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12367,8 +12367,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3004f92f58d17d5816db8b502d475d818e57c2ba54e31a90c4f95edece32ad1b",
       "relocations": [],
-      "source_sha256": "5b38ac07159499bd4f3980c890352fd55f0faf5a41a57dafbf72e8869473d453",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Z_Adjust_004a4830.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12401,8 +12401,8 @@
           "resolved": 625766
         }
       ],
-      "source_sha256": "6d61046ffdf4765d60142cbd545de7c83b45bb65ba8640fad8fe8c5bab8ff1b7",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Z_Gradient_004a4840.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12426,8 +12426,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "bf98d1c72f2d985a39a7a47ff5c5af4ee675d922c2e28ab3ef6c303ba8b50116",
       "relocations": [],
-      "source_sha256": "d8ac59d21ecfaf6fed7a5297f639a1d8ac19277e662b0710e99fa0b92ed08d5c",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Lock_004a4ba0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12451,8 +12451,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "349fea8744d9007d1ba873033bb5602915c1f43e8c086733e47ea26f1b233235",
       "relocations": [],
-      "source_sha256": "98f5a4f5bc3469532af66badc772e28df5810f15685438667d4d3818fc78d22d",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Unlock_004a4bb0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12476,8 +12476,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0b598d0be76b9ece404967873584b63d67c7c63024a976c1705c46af2e505a09",
       "relocations": [],
-      "source_sha256": "404e3d72b1f751888ab51bc9a00b61420427bc1c9b1338655171c7dca78e028c",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Get_Track_Number_004a4bc0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12501,8 +12501,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9d12aea7c1770daf9b98d12ee073fc8343a9578f7ede46bee073134beb68e07c",
       "relocations": [],
-      "source_sha256": "c166a1a0f8129630b985cb4631c95cca71158e773b19e718390851bcea8d01d5",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Get_Track_Index_004a4bd0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12526,8 +12526,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2bbe2be6a56caa70cc091b30cf3df6898d459b42875be4707ae9952bac093ab3",
       "relocations": [],
-      "source_sha256": "d70fc22f1f366fb02a96ba2780fc766fc87cb8296559bca32539b716c26cc256",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Get_Speed_Accum_004a4be0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12551,8 +12551,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3004f92f58d17d5816db8b502d475d818e57c2ba54e31a90c4f95edece32ad1b",
       "relocations": [],
-      "source_sha256": "25c12643dbe63715a47d9c0f4e02be41d499d8d4547041d5371c3fd4ce4d57d4",
-      "source": "src/recovered/classes/LocomotionClass/LocomotionClass_Get_Status_004a4c20.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12576,8 +12576,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
-      "source_sha256": "bf9c9cea6b9fc492a19c83049196cf821acfda0c119f1fa7a7e7f04529225c92",
-      "source": "src/recovered/classes/LocomotionClass/LocomotionClass_Acquire_Hunter_Seeker_Target_004a4c30.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12601,8 +12601,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
-      "source_sha256": "63fb49f6291e3bb6aa5e01ab69437d24d4c3b8119f983d930b82ebb428c8f163",
-      "source": "src/recovered/classes/LocomotionClass/LocomotionClass_Stop_Movement_Animation_004a4c50.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12635,8 +12635,8 @@
           "resolved": 624102
         }
       ],
-      "source_sha256": "cb74d37acc89838699d6ffa3d8ebb06a2fdb27dd3024c6a2ed3483cd68add116",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_AddRef_004a4c60.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12669,8 +12669,8 @@
           "resolved": 624118
         }
       ],
-      "source_sha256": "93640dd8facb60173556fcbcbfd10656827e96cbbbe98604a9620953c74618ec",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Release_004a4c70.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12694,8 +12694,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7f1f716fe5d0d11b9655699b70a561a52ed9596d272008f5ecb28e255a689122",
       "relocations": [],
-      "source_sha256": "78f99ee92b78540598eff702fb38bd14e9abc9f92a0c2b361ca2df2a960c0b21",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Size_004a4ca0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12719,8 +12719,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "5f29105c053b02ca2b1ddc7000c71b0672a49a0052ad39acc09f60430adf7943",
       "relocations": [],
-      "source_sha256": "3ac71eee544920b0ee0eaefe915cd3629a15766af0aa4be7b9736806b0eded21",
-      "source": "src/recovered/classes/LocomotionClass/LocomotionClass_IsDirty_004a4bf0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12744,8 +12744,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "a59f8bde7a20b84e46ded8a67de51465773b0a8d836a5dc703a2a167fc8009a1",
       "relocations": [],
-      "source_sha256": "71eab98133cbe84c421d5e9d96bbc73f0350c8e124b889610c012143c660f778",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Is_Piggybacking_004a4c80.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12769,8 +12769,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "860e218b0ac6e262ca6082447e72b3517bf7111f8c295fb59eef719b1e213eac",
       "relocations": [],
-      "source_sha256": "c839229fc0760c36f1ce3397031f2d7be6aa88651a08770066cc09975f850baa",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_End_Piggyback_0049fa30.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12794,8 +12794,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9fa697955e6e50ca514c5e17cfc025b33f6dcb749299caabf3bb95c6a10fda65",
       "relocations": [],
-      "source_sha256": "325acd9e364d124ec95cc8f363980f517ba72921d2d56d6ea34d1ce148bbd500",
-      "source": "src/recovered/classes/LocomotionClass/LocomotionClass_Is_Surfacing_004a4c40.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12852,8 +12852,8 @@
           "resolved": 645349
         }
       ],
-      "source_sha256": "aba05c28a5aa027f75de87237e553ae39f485bb6a3c7f68bbb8dbf2f70672f73",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_destructor_0049f6e0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12894,8 +12894,8 @@
           "resolved": 8003664
         }
       ],
-      "source_sha256": "96e71c754683540ecb73d3001b75885cf0e04b7acb1de087f6bf2b9743d41075",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_QueryInterface_0049f820.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12968,8 +12968,8 @@
           "resolved": 7972332
         }
       ],
-      "source_sha256": "058654fa8e4fc9c3845874bcd90d9cd4fe8d6173f96de23803e0739b71c7d178",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Load_0049f880.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13034,8 +13034,8 @@
           "resolved": 7972328
         }
       ],
-      "source_sha256": "66c4d0840f7ae149b078f28a81e6632ac81dbe727a59c8f7a9331c258d76a626",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Save_0049f900.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13059,8 +13059,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "a2106ab805d2692127cb837e4a342b1007cb1a46da8d64386bfae7bfd093d50e",
       "relocations": [],
-      "source_sha256": "1ae26af72e77bde863c2e8d694a7bfb23a184bf242242372236738c22a0a1217",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Begin_Piggyback_0049f9e0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13084,8 +13084,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d6877f5691ea840771f8fdab33131f81bef2c34f50d73322988b9d4e0e1dbfd0",
       "relocations": [],
-      "source_sha256": "375a0d49c7928c11d84a887b49c175e9706b1dbebe870a447f3994ebb293facc",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Is_Ok_To_End_0049fa70.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13118,8 +13118,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "2ce367a47c667fc05345bc10152b34489f97c407a00c488d7a206de5a6e91917",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Force_New_Slope_0049fc30.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13143,8 +13143,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "38b0424744dfbc6757036051c63cb20d7c7d6744e824b79c8e084c3c30973a2f",
       "relocations": [],
-      "source_sha256": "8746c13b6c971346c023b26a5c629122af8cd5b9712a16b43597f691941ddbb0",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Destination_0049fd80.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13177,8 +13177,8 @@
           "resolved": 96833
         }
       ],
-      "source_sha256": "c45c3893371d35ef0a16467a77c1240ff8aca11efb582d730aba0541ff4d9a97",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Do_Turn_004a0fd0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13235,8 +13235,8 @@
           "resolved": 4294951667
         }
       ],
-      "source_sha256": "374f5951e4bcec71d5569843b9539015e33ba04aecb7d71e3b9dc54df8eec14b",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Mark_All_Occupation_Bits_004a4890.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13260,8 +13260,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "57e0540ee4996ad1c7d2dacf3f00aac2c2e2c216e12b9a16f368f8dec6fd4b26",
       "relocations": [],
-      "source_sha256": "49ddf068509d81b79d88dc92072130670ef9bf2e4f0ab612115590b64e185636",
-      "source": "src/recovered/classes/LocomotionClass/LocomotionClass_Is_Really_Moving_Now_004a4c10.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13326,8 +13326,8 @@
           "resolved": 3002451
         }
       ],
-      "source_sha256": "72b1096a5217ab6495d160795f7c26f302b799515c52754e55c793dfed1ede82",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_scalar_deleting_destructor_004a4cb0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13360,8 +13360,8 @@
           "resolved": 4294945494
         }
       ],
-      "source_sha256": "ce9e7c597bd1b808bb652fb6d35f9d49f2874419c6a4b321d509cbb95eb42e21",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_QueryInterface_adjustor_thunk_004a4d40.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13394,8 +13394,8 @@
           "resolved": 4294967046
         }
       ],
-      "source_sha256": "15245e1b1046a82bd57381e83b111cc51ce14e237f2cbaec1b50f30b93c63bed",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_AddRef_adjustor_thunk_004a4d50.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13428,8 +13428,8 @@
           "resolved": 4294967046
         }
       ],
-      "source_sha256": "334ac9466ca3b8d46f3370826c79354b0b9cf522dd858b5f3a9e18b261c587e2",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Release_adjustor_thunk_004a4d60.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13462,8 +13462,8 @@
           "resolved": 4294945446
         }
       ],
-      "source_sha256": "c371ab9a3467b0b66f9927baced5ac20144dd37408e3384807593fc125f924a1",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_QueryInterface_adjustor_thunk_004a4d70.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13496,8 +13496,8 @@
           "resolved": 4294966998
         }
       ],
-      "source_sha256": "1d0ccb12f64790d40a783e60cb0475e90f0358c683bf47d0721d03e23b5d6622",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_AddRef_adjustor_thunk_004a4d80.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13530,8 +13530,8 @@
           "resolved": 4294966998
         }
       ],
-      "source_sha256": "61ca039750bd6df418fd9f29fcb8e2d6476a540433f1c6863e0e0e23cd62de5e",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Release_adjustor_thunk_004a4d90.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13580,8 +13580,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "4e6463d7885a02ccf687ae4cc84592a18f21134c604059401f0209daa4d5f882",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Is_Moving_0049fc70.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13638,8 +13638,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "d3daf4971adcbd7687fa75db4efb90144821ce0d292783ac568dbae70d490092",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Is_Moving_Now_0049fd10.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13688,8 +13688,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "bdb4537150b99418551bb4121cfee1ff7bf85ca85f29f04ced894deb9ea5bc07",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Head_To_Coord_0049fdb0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13762,8 +13762,8 @@
           "resolved": 8726976
         }
       ],
-      "source_sha256": "dc3a085d5352ca7c26395048b352c17fa68c6f6675b1f691062111ef3cc5e30a",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Move_To_0049fe30.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13844,8 +13844,8 @@
           "resolved": 15051
         }
       ],
-      "source_sha256": "1c7b59e8df3ea8f325ca284a1dc26465b9ee9d7b71a992fda7ce5c7ec8bdaecf",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_unknown_4a0bc0_004a0bc0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13878,8 +13878,8 @@
           "resolved": 7995784
         }
       ],
-      "source_sha256": "f04bdc1d349df34c0b0e70ef41ecfc37b6da88739ef7da327c62b5e2951b3786",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Smooth_Turn_004a4740.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13920,8 +13920,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "3212165a13fc1657510386253f1298afec562de96b58665e67a58d8fb21d44a5",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Slope_Ratio_0049fb90.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13954,8 +13954,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "7c15e29ccde52bdb80da8121bb99aa854301abcf2a7a6ab3c1b241f2d1e609c2",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Set_Slope_0049fbf0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14052,8 +14052,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "35bebe33e4b45660b624765ccf4a795331fb7ce8e4b97bb42aaa7eecce792032",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Stop_Moving_0049fef0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14077,8 +14077,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "1a9b7f48ae0eff7db9b49e8745be6359f84218008a61eba6963ec4923884a82e",
       "relocations": [],
-      "source_sha256": "6bbdd81e892864eb8b26fa3ece147116025b9cb7fd7a4481502f56fc751e8f36",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Unlimbo_004a05c0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14143,8 +14143,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "f36cf9b2f547b6860e73c2b06454bb1ea2bb69ea211a07545e949242c07e1412",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Stop_Driver_004a0e90.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14289,8 +14289,8 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "93bb58771c668215141694c4796776b6a0d62ddeb1757389cd333044e68d2639",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Start_Driver_004a0ee0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14355,8 +14355,8 @@
           "resolved": 7983472
         }
       ],
-      "source_sha256": "1f3db5d574aae43b1e1db42168270ea53b48512a9ef5afb80376fe2f24b605fa",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Is_Level_0049ffc0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14429,8 +14429,8 @@
           "resolved": 641845
         }
       ],
-      "source_sha256": "d0980febc3c7609409d288d5410a598b3ef09aa15cbe6a12934a47ed071f2f9b",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Shadow_Matrix_004a0500.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14543,13 +14543,12 @@
           "resolved": 7996584
         }
       ],
-      "source_sha256": "70ee60d42ee3c8572556087bb12284ad96137f46c115d431dd44c8624c077b8b",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_constructor_0049f640.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_constructor_0049f640",
       "source_order": 193950
     },
     {
@@ -14698,13 +14697,12 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "b198fa784aface31596f987afeccdc33a11c51c0d9305b3f2af2ec9d580a44d9",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Force_Track_004a0d30.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_Force_Track_004a0d30",
       "source_order": 193974
     },
     {
@@ -14741,13 +14739,12 @@
           "resolved": 746749
         }
       ],
-      "source_sha256": "6ef9860bc329515c55e55163f3522478617824954af2a010b411396a8a76d04f",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_unknown_4a47c0_004a47c0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_unknown_4a47c0_004a47c0",
       "source_order": 193981
     },
     {
@@ -14776,13 +14773,12 @@
           "resolved": 168251
         }
       ],
-      "source_sha256": "63bca8175f70fd89d321f67377068f5eead48cda6b17504a0467b399c6a676f9",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_unknown_4a4850_004a4850.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_unknown_4a4850_004a4850",
       "source_order": 193986
     },
     {
@@ -14875,13 +14871,12 @@
           "resolved": 8726992
         }
       ],
-      "source_sha256": "edcbf660c31f6c3b268e5c0aeb8cff7ae415a81cf5d7164e67d56d79c71c4a7e",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Is_Moving_Here_004a48e0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_Is_Moving_Here_004a48e0",
       "source_order": 193988
     },
     {
@@ -14950,13 +14945,12 @@
           "resolved": 2593284
         }
       ],
-      "source_sha256": "ba2fcedbec4133ed97a58161cc8261b9ddc3bb841a133f69ba30ac511eb2da8e",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_unknown_49faa0_0049faa0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_unknown_49faa0_0049faa0",
       "source_order": 193959
     },
     {
@@ -15025,13 +15019,12 @@
           "resolved": 3105109
         }
       ],
-      "source_sha256": "e376573ef9a880e22058f0383d63eef061c15b5bb9ca7d13fa7846b627caf84d",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Piggyback_CLSID_0049f710.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_Piggyback_CLSID_0049f710",
       "source_order": 193952
     },
     {
@@ -15092,8 +15085,8 @@
           "resolved": 7995560
         }
       ],
-      "source_sha256": "f99e5eec20c79b144cb309ac793e83c1acd043c82516983f15a805c4672d0f55",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Will_Jump_Tracks_004a4ac0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15117,8 +15110,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2d8680bfffcf74534c3ad8b2508de5c0eaf9cd2fbe557725e7d4d6e4d2abbbf1",
       "relocations": [],
-      "source_sha256": "2a866a0acd797e096fa576ef7366374ece8c80fc3d9d8cc4f9ba5f12fda9696d",
-      "source": "src/recovered/unowned/UnknownComPtr_IPersist_Release_Held_004a4d00.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15142,8 +15135,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2d8680bfffcf74534c3ad8b2508de5c0eaf9cd2fbe557725e7d4d6e4d2abbbf1",
       "relocations": [],
-      "source_sha256": "f00184312208d25bef0cebb55436295050633a12d188bb35c5d2b8c7ada68450",
-      "source": "src/recovered/unowned/UnknownComPtr_IPersistStream_Release_Held_004a4d10.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15416,13 +15409,12 @@
           "resolved": 1117
         }
       ],
-      "source_sha256": "19db1326860ed3744685007c5cb48df30fcf5fed80787157e91d99f53ee41ea7",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Process_004a05f0.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_Process_004a05f0",
       "source_order": 193972
     },
     {
@@ -16611,14 +16603,13 @@
           "resolved": 4857605
         }
       ],
-      "source_sha256": "a2045135c7e2095d6d122d4cff5c44146341f5d18b71c636cf308f8f6fad7f7d",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_While_Moving_004a1000.cpp",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_While_Moving_004a1000",
       "source_order": 193978
     },
     {
@@ -18975,13 +18966,12 @@
           "resolved": 8726944
         }
       ],
-      "source_sha256": "307ac619c1fb1de25880eb048b3d71f47e19b5a2e8096c1f508a8b37c9fca29c",
-      "source": "src/recovered/classes/DriveLocomotionClass/DriveLocomotionClass_Start_Of_Move_004a2670.cpp",
+      "source_sha256": "76ac686ade7cd755d633cae957729203fe81ea0893ba93084c764e5bb6115bb6",
+      "source": "src/recovered/drive.cpp",
       "population": "population-4025",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DriveLocomotionClass_Start_Of_Move_004a2670",
       "source_order": 193979
     }
   ]
