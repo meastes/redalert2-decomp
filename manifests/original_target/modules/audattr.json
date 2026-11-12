@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2704,
+ "compile_group": 2464,
  "code": [
   {
    "symbol": "?Init@AudioLevelSet@@QAIXXZ",
@@ -30,13 +30,19 @@
    "padding_bytes": 12
   },
   {
+   "symbol": "?get@Leaf_401170@@QAEXXZ",
+   "entry": "00401170",
+   "body_bytes": 28,
+   "padding_bytes": 4
+  },
+  {
    "symbol": "?Scale_Frequency@AudioLevelSet@@QAIHH@Z",
    "entry": "00401190",
    "body_bytes": 29,
    "padding_bytes": 3
   }
  ],
- "code_bytes": 368,
+ "code_bytes": 400,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -117,6 +123,54 @@
    "function_entry": true
   },
   {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "0040a8c0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
    "site": "004023f0",
    "symbol": "?Init@AudioLevelSet@@QAIXXZ",
    "target": "00401000",
@@ -136,8 +190,20 @@
   },
   {
    "site": "00402220",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "00402220",
    "symbol": "?Audio_Level_Set_Combine@@YIXPAUAudioLevelSet@@0@Z",
    "target": "004010c0",
+   "function_entry": true
+  },
+  {
+   "site": "00402220",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
    "function_entry": true
   },
   {
@@ -261,9 +327,15 @@
    "function_entry": true
   },
   {
-   "site": "004094d0",
-   "symbol": "?Update@AudioLevelSet@@QAEXXZ",
-   "target": "00401080",
+   "site": "00402f60",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
    "function_entry": true
   },
   {
@@ -306,6 +378,60 @@
    "site": "004094d0",
    "symbol": "?Update@AudioLevelSet@@QAEXXZ",
    "target": "00401080",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Update@AudioLevelSet@@QAEXXZ",
+   "target": "00401080",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "target": "00401170",
    "function_entry": true
   },
   {
@@ -362,7 +488,12 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00401170",
+   "population": "population-4352"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -371,14 +502,6 @@
    "population": "population-40",
    "source": "src/recovered/004010a0.cpp",
    "cause": "held by population-40; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
-  },
-  {
-   "kind": "flipped",
-   "entry": "00401170",
-   "bytes": 28,
-   "population": "population-4352",
-   "source": "src/recovered/00401170.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
   }
  ],
  "unit_functions": 6,
@@ -395,16 +518,136 @@
    "target": "00401000",
    "symbol": "?target@Call_402940_2@@QAEIXZ",
    "module_symbol": "?Init@AudioLevelSet@@QAIXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "0040a8c0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "00402220",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "00402220",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "00402f60",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "00402f60",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
+  },
+  {
+   "site": "004094d0",
+   "target": "00401170",
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "module_symbol": "?get@Leaf_401170@@QAEXXZ"
   }
  ],
- "stand_in_reference_count": 2,
+ "stand_in_reference_count": 22,
  "residual_split": {
   "rows": 1,
   "bytes": 27
  },
  "residual_flipped": {
-  "rows": 1,
-  "bytes": 28
+  "rows": 0,
+  "bytes": 0
  },
  "residual_kept": {
   "rows": 0,
