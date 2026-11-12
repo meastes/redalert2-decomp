@@ -102,10 +102,13 @@ RULES = [
     # pointer-sized and goes to the port's seed free (link/behaviour_m23.cpp),
     # which frees a real heap block and reports a value that was already read
     # through a 32-bit field as a trap instead of freeing a cut address
-    # (Scout1187, M23). Same meaning: free(x).
-    (re.compile(r'\bextern\s+void\s+FUN_00781d3b\s*\(\s*undefined4\s+param_1\s*\)\s*;'),
+    # (Scout1187, M23). Same meaning: free(x). Since the ghidra_types.hpp
+    # replacement (8adb4c64c) the declaration and the casts may spell the builtin
+    # `unsigned int` instead of `undefined4`; both spellings are the same seed free
+    # (C3: 74 scalar deleting destructors had become link-closure traps).
+    (re.compile(r'\bextern\s+void\s+FUN_00781d3b\s*\(\s*(?:undefined4|unsigned\s+int)\s+param_1\s*\)\s*;'),
      r'static inline void FUN_00781d3b(intptr_t block) { ra2port_seed_free(block); }   /* NATIVE: pointer-sized free 0x00781D3B */'),
-    (re.compile(r'\bFUN_00781d3b\(\s*\(\s*undefined4\s*\)'), r'FUN_00781d3b((intptr_t)'),
+    (re.compile(r'\bFUN_00781d3b\(\s*\(\s*(?:undefined4|unsigned\s+int)\s*\)'), r'FUN_00781d3b((intptr_t)'),
     # The dialog stack walk 0x007359B0/0x00735970 (pointer-sized natively:
     # port/fixups.json) is called as `(HWND)unknown_previous_key((int)dialog)`;
     # the HWND goes in at full width (Scout1187, M23).
@@ -381,6 +384,9 @@ def fix_crt_sizes(text):
                                                                  'RA2_SIZE_T', m.group(2)) + ')', text)
 
 
+SEED_FREE_LEFT = re.compile(r'\bextern\s+void\s+FUN_00781d3b\s*\([^)]*\)\s*;|\bFUN_00781d3b\(\s*\(\s*(?!intptr_t\b)[A-Za-z_][\w ]*\)')
+
+
 def port(text):
     text = fix_pointer_width_typedefs(text)
     text = fix_crt_sizes(text)
@@ -391,6 +397,12 @@ def port(text):
         text = rx.sub(ph, text)
     for rx, rep in RULES:
         text = rx.sub(rep, text)
+    # Configure guard (C3): a seed's free 0x00781D3B left in a spelling the rule above
+    # does not take would link as an undefined symbol (a link-closure trap) instead of
+    # the pointer-sized seed free; fail here so a source respelling is caught at once.
+    if SEED_FREE_LEFT.search(text):
+        raise SystemExit('native_units: FUN_00781d3b declared or cast in a spelling the seed-free rule '
+                         'does not rewrite: %s' % SEED_FREE_LEFT.search(text).group(0))
     return text.replace('RA2_LL_PLACEHOLDER', 'long long').replace('RA2_LD_PLACEHOLDER', 'long double')
 
 
