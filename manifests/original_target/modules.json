@@ -29254,5 +29254,40 @@
    }
   ],
   "unit_functions": 52
+ },
+ "partsys": {
+  "source": "src/recovered/partsys.cpp",
+  "route": "A",
+  "unit": "partsys.cpp",
+  "data": [],
+  "population": "population-4207",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0060aa70",
+    "lines": 12
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0060d050",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/0060d050.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   },
+   {
+    "kind": "split",
+    "entry": "0060d0a0",
+    "bytes": 74,
+    "population": "population-16",
+    "source": "src/recovered/classes/VectorClass_ParticleClass_ptr/0060d0a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-16)"
+   }
+  ],
+  "unit_functions": 31
  }
 }
