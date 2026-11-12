@@ -325,6 +325,15 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
             else:
                 screened.append(row)
         candidates = screened
+    if candidates:
+        # A join may not empty a population: the catalog keeps no population without rows
+        # (apply_rename binds each population through its first row). Its rows stay split.
+        sizes = collections.Counter(r['population'] for r in catalog['regions'])
+        leaving = collections.Counter(r['population'] for r in candidates)
+        emptied = {p for p, n in leaving.items() if n == sizes[p]}
+        for row in [r for r in candidates if r['population'] in emptied]:
+            residual(row, 'split', 'held by %s; the join would leave that population without rows' % row['population'])
+        candidates = [r for r in candidates if r['population'] not in emptied]
     foreign = [r for r in catalog['regions'] if r['population'] == pid and r['options'] == options and
                r['entry'] not in set(entries)]
     return dict(unit=unit, population=pid, options=options, members=members, candidates=candidates,
