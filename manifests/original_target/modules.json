@@ -41796,5 +41796,48 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 7
+ },
+ "audio": {
+  "source": "src/recovered/audio.cpp",
+  "route": "A",
+  "unit": "audio.cpp",
+  "data": [],
+  "population": "population-4367",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00406ad0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00406f50",
+    "bytes": 21,
+    "population": "population-39",
+    "source": "src/recovered/00406f50.cpp",
+    "cause": "frozen in another population's inventory pass (population-39)"
+   },
+   {
+    "kind": "split",
+    "entry": "00406f70",
+    "bytes": 23,
+    "population": "population-44",
+    "source": "src/recovered/00406f70.cpp",
+    "cause": "frozen in another population's inventory pass (population-44)"
+   },
+   {
+    "kind": "split",
+    "entry": "00406fc0",
+    "bytes": 18,
+    "population": "population-147",
+    "source": "src/recovered/00406fc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-147)"
+   }
+  ],
+  "unit_functions": 22
  }
 }
