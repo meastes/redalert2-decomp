@@ -37691,7 +37691,12 @@
     "lines": 1
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00401170",
+    "population": "population-4352"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -37700,14 +37705,6 @@
     "population": "population-40",
     "source": "src/recovered/004010a0.cpp",
     "cause": "held by population-40; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
-   },
-   {
-    "kind": "flipped",
-    "entry": "00401170",
-    "bytes": 28,
-    "population": "population-4352",
-    "source": "src/recovered/00401170.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
    }
   ],
   "unit_functions": 6
