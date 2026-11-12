@@ -42511,5 +42511,26 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 17
+ },
+ "wdtterr": {
+  "source": "src/recovered/wdtterr.cpp",
+  "route": "A",
+  "unit": "wdtterr.cpp",
+  "data": [],
+  "population": "population-3572",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "00730990",
+    "lines": 10
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 24
  }
 }
