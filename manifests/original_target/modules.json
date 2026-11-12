@@ -40279,5 +40279,43 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 17
+ },
+ "storage": {
+  "source": "src/recovered/storage.cpp",
+  "route": "A",
+  "unit": "storage.cpp",
+  "data": [],
+  "population": "population-4401",
+  "form": "one include block",
+  "switches": [
+   "STORAGE_CLASS_UNIT"
+  ],
+  "include_blocks": [
+   {
+    "before": "0069abd0",
+    "lines": 4
+   }
+  ],
+  "joined": [
+   {
+    "entry": "0069ae50",
+    "population": "population-3353"
+   },
+   {
+    "entry": "0069ae70",
+    "population": "population-4391"
+   }
+  ],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0069aea0",
+    "bytes": 96,
+    "population": "population-1642",
+    "source": "src/recovered/unowned/unknown_add4_0069aea0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1642)"
+   }
+  ],
+  "unit_functions": 24
  }
 }
