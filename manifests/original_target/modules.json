@@ -39067,5 +39067,40 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 16
+ },
+ "reinf": {
+  "source": "src/recovered/reinf.cpp",
+  "route": "A",
+  "unit": "reinf.cpp",
+  "data": [],
+  "population": "population-4296",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00639970",
+    "lines": 18
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00639960",
+    "bytes": 3,
+    "population": "population-3817",
+    "source": "src/recovered/00639960.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063a680",
+    "bytes": 5,
+    "population": "population-3817",
+    "source": "src/recovered/0063a680.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 5
  }
 }
