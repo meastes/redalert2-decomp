@@ -242,6 +242,18 @@ class NativeRekeyTests(unittest.TestCase):
             text = text.replace(fixup['old'], fixup['new'])
         self.assertEqual(text, 'void A()\n{\n    first(2);\n    go(2);\n}\n\n\nvoid B()\n{\n    go(1);\n}\n')
 
+    def test_several_occurrences_in_one_function(self):
+        body = 'void B()\n{\n    a = (int)x;\n    b = (int)y;\n}'
+        module = 'void A()\n{\n    a = (int)x;\n}\n\n\n' + body + '\n'
+        out, problems = refile_unit.rekey_fixups([dict(source='b', old=' = (int)', new=' = (long)')], {'b': 'm'},
+                                                 module, {'b': body})
+        self.assertEqual(problems, [])
+        text = module
+        for fixup in out:
+            self.assertEqual(text.count(fixup['old']), 1)
+            text = text.replace(fixup['old'], fixup['new'])
+        self.assertEqual(text, 'void A()\n{\n    a = (int)x;\n}\n\n\nvoid B()\n{\n    a = (long)x;\n    b = (long)y;\n}\n')
+
     def test_other_sources_are_untouched(self):
         fixup = dict(source='z', old='q', new='r')
         self.assertEqual(refile_unit.rekey_fixups([fixup], {'a': 'm'}, 'q', {}), ([fixup], []))
