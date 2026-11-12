@@ -43917,5 +43917,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 52
+ },
+ "ldprgmgr": {
+  "source": "src/recovered/ldprgmgr.cpp",
+  "route": "A",
+  "unit": "ldprgmgr.cpp",
+  "data": [],
+  "population": "population-4267",
+  "form": "one include block",
+  "switches": [
+   "RA2_LOAD_PROGRESS_RECTS"
+  ],
+  "include_blocks": [
+   {
+    "before": "00535720",
+    "lines": 12
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 26
  }
 }
