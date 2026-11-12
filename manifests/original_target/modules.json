@@ -42493,5 +42493,23 @@
    }
   ],
   "unit_functions": 27
+ },
+ "gamedlg": {
+  "source": "src/recovered/gamedlg.cpp",
+  "route": "A",
+  "unit": "gamedlg.cpp",
+  "data": [],
+  "population": "population-2792",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004cf730",
+    "lines": 16
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 17
  }
 }
