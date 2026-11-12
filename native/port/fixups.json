@@ -1513,7 +1513,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/EMPulseClass/EMPulseClass_Apply_004b4e30.cpp",
+   "source": "src/recovered/empulse.cpp",
    "old": "aircraft->unknown_slot224((int)source)",
    "new": "aircraft->unknown_slot224((intptr_t)source)",
    "why": "Pointer width (Scout1191, M24): slot 224 (the unit is destroyed, FootClass 0x004CD4B0) takes the killer as an int and passes it on as `(TechnoClass *)source` to slot 55 (TechnoClass 0x006CED90: experience, the killer's house) and 0x006D3040; AircraftClass 0x00415E70 and EMPulseClass::Apply 0x004B4E30 call it with `(int)source`. On VC6 both are 32 bits; natively the cut pointer faulted in slot 55 (killer->House) when an aircraft died to a techno's shot (3-AI soak, frame ~24,000 on MP01T4). The parameter and those two casts are intptr_t natively. Same meaning.",
