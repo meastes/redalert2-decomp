@@ -38910,5 +38910,36 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "mpfreeforall": {
+  "source": "src/recovered/mpfreeforall.cpp",
+  "route": "A",
+  "unit": "mpfreeforall.cpp",
+  "data": [],
+  "population": "population-2865",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [
+   {
+    "before": "005a7150",
+    "lines": 1
+   }
+  ],
+  "held_rows": [
+   {
+    "entry": "005a70c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005a7110",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "005a7110",
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 22
  }
 }
