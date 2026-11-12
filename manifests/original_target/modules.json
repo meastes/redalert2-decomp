@@ -21710,5 +21710,87 @@
    }
   ],
   "unit_functions": 136
+ },
+ "radar": {
+  "source": "src/recovered/radar.cpp",
+  "route": "A",
+  "unit": "radar.cpp",
+  "data": [],
+  "population": "population-4448",
+  "form": "one include block",
+  "switches": [
+   "RA2_COORD_FROM_CELL_INLINE",
+   "RA2_RECT_POINT_INLINE",
+   "RA2_RECT_MINUS_INLINE",
+   "RA2_RADAR_RENDER_VIEW",
+   "RA2_RADAR_BACKGROUND_MEMBERS",
+   "RGB_DECLARE_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "0062eb00",
+    "lines": 50
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0062fbc0",
+    "bytes": 3,
+    "population": "population-3817",
+    "source": "src/recovered/0062fbc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006328d0",
+    "bytes": 23,
+    "population": "population-4352",
+    "source": "src/recovered/006328d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00632ff0",
+    "bytes": 15,
+    "population": "population-3817",
+    "source": "src/recovered/00632ff0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00633110",
+    "bytes": 26,
+    "population": "population-3817",
+    "source": "src/recovered/00633110.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006331c0",
+    "bytes": 27,
+    "population": "population-3817",
+    "source": "src/recovered/006331c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00635040",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_HashObject_RadarTrackingStruct_TechnoClass_ptr/00635040.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "00635090",
+    "bytes": 114,
+    "population": "population-35",
+    "source": "src/recovered/containers/ConstructElementStorage_00635090.cpp",
+    "cause": "frozen in another population's inventory pass (population-35)"
+   }
+  ],
+  "unit_functions": 105
  }
 }
