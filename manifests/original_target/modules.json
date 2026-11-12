@@ -25977,5 +25977,220 @@
    }
   ],
   "unit_functions": 66
+ },
+ "vein": {
+  "source": "src/recovered/vein.cpp",
+  "route": "A",
+  "unit": "vein.cpp",
+  "data": [],
+  "population": "population-4443",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_VEIN_GROWTH_LIFECYCLE",
+   "RA2_VEIN_STAGE_ACCESSORS",
+   "RA2_VEIN_STAGE_GRAPHIC_ASSIGN",
+   "RA2_COORD_FROM_CELL_INLINE",
+   "RA2_CDTIMER_CONVERSION_BODY",
+   "RA2_STAGE_SETTERS",
+   "RA2_CELL_AS_COORD",
+   "RA2_VEIN_MAP_PREDICATE",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "0070f780",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0070f7c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0070f820",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0070f9b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0070fdf0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00710160",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "007101b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "007101f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00710250",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00710820",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00710880",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00710a60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00710b50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00711280",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "007114f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "007115b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00711e20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00711e60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00712150",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00712150",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00712750",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/DynamicVectorClass_VeinholeMonsterClass_ptr_Clear_00712750.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712780",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/DynamicVectorClass_VeinholeMonsterClass_ptr_ID_pointer_00712780.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "007127a0",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/VectorClass_VeinholeMonsterClass_ptr_Fetch_007127a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "007127b0",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/VectorClass_VeinholeMonsterClass_ptr_operator_equal_007127b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "007127f0",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/VectorClass_VeinholeMonsterClass_ptr_Resize_007127f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "007128a0",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/VectorClass_VeinholeMonsterClass_ptr_Clear_007128a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "007128d0",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/VectorClass_VeinholeMonsterClass_ptr_ID_object_007128d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712910",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/VectorClass_VeinholeMonsterClass_ptr_ID_pointer_00712910.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712930",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/DynamicVectorClass_VeinholeMonsterClass_ptr_Resize_00712930.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "007129e0",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/DynamicVectorClass_VeinholeMonsterClass_ptr_ID_object_007129e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712a10",
+    "bytes": 33,
+    "population": "population-3589",
+    "source": "src/recovered/classes/UnknownVeinHeap/UnknownVeinHeap_Clear_00712a10.cpp",
+    "cause": "frozen in another population's inventory pass (population-3589)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712a40",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_VeinholeMonsterClass_ptr/00712a40.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712a90",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/00712a90.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "00712ae0",
+    "bytes": 49,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/DynamicVectorClass_VeinholeMonsterClass_ptr_Delete_index_00712ae0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   }
+  ],
+  "unit_functions": 62
  }
 }
