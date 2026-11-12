@@ -240,8 +240,10 @@ build/gate-UNIT`, `refile_unit.py maps build/gate-UNIT`, the native configure, b
   the strict audit refuses 2,243 rows: a whole-class explicit instantiation then emits members no row accounts for).
   `VECTOR_DECLARATIONS_ONLY` keeps every member undefined in four sources whose text does not reproduce the
   original unit's list uses (ownrdraw, gamedlg, the `VectorClass<DiskID>` constructor, `VectorClass<EMPulseClass *>`
-  Resize); their rows carry `declarations_only` with a note (canonical.validate_declarations_only; a judgment call
-  in STATUS). `apply_rename --header-users` re-verified 14,178 rows exact.
+  Resize); the rows of such a source whose body references a container member the switch leaves undefined (an
+  accepted relocation naming a VectorClass/DynamicVectorClass symbol) carry `declarations_only` with a note
+  (canonical.validate_declarations_only; a judgment call in STATUS; owner ruling: one row, the `VectorClass<DiskID>`
+  constructor, 74 B). `apply_rename --header-users` re-verified 14,178 rows exact.
 - **Joins.** `refile_unit.py join-template UNIT [--into SOURCE] [--dry-run]` and `join-template-batch UNIT...`: a
   split or flipped residual whose file is a `vector_class.hpp` member joins only when the unit's own use of its
   lists emits it (the unit's member switches dropped, no explicit instantiation added); the row keeps its one-line

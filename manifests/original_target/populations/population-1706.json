@@ -2086,9 +2086,7 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "semantic_name": "VectorClass_EMPulseClass_ptr_Resize_004b5550",
-      "source_order": 56798,
-      "declarations_only": true,
-      "declarations_only_note": "keeps its own Resize bodies; the header bodies with their inline accessors emit accessor copies no row accounts for"
+      "source_order": 56798
     },
     {
       "entry": 4937360,
