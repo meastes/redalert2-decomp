@@ -37337,5 +37337,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 3
+ },
+ "audtimer": {
+  "source": "src/recovered/audtimer.cpp",
+  "route": "A",
+  "unit": "audtimer.cpp",
+  "data": [],
+  "population": "population-4364",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00409280",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00409310",
+    "bytes": 123,
+    "population": "population-998",
+    "source": "src/recovered/unowned/Audio_System_Clock_00409310.cpp",
+    "cause": "frozen in another population's inventory pass (population-998)"
+   }
+  ],
+  "unit_functions": 4
  }
 }
