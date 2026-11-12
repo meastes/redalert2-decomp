@@ -4,8 +4,8 @@
     "id": "population-4342",
     "inventory_sha256": "e44a5103f96f828553c158a703572725dc927b2dc2c936b8543884d4d5f1d707",
     "gaps_sha256": "d6127909d40f3ec17894ccd1b80caa77ad3452e4982d4df473ecaa74ab3790bb",
-    "historical_population_sha256": "9b6a6c460f5ad328c54afca967f2935c49ce052c8fec78701b197b4d1ffc24ab",
-    "historical_acceptance_sha256": "23e688ddf28c5ad51f7c5034f1bfd20cfdfdf00bb8edeed4b12b33b3561fae7a"
+    "historical_population_sha256": "8295e97391172cf0bc8bbf5b9184f6e3759a35120fa74b5ea2c10529cbd641d9",
+    "historical_acceptance_sha256": "53f301c398965e94cb73029dd0aead7da4b7f1ca96c02109c4bbb179242a34e1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10940,8 +10940,8 @@
           "resolved": 8710672
         }
       ],
-      "source_sha256": "6771c62fd4115b02a1f6c3489fd8af94bec35f0fa07cf327f136c60b86a0522f",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_diagonal_init_00432dd0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -10990,8 +10990,8 @@
           "resolved": 8710744
         }
       ],
-      "source_sha256": "7f8f5b957adfdd9b95f4ac28491c4627802be15ecf2dc52621e6efa82fc99843",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_b_init_00432e00.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11040,8 +11040,8 @@
           "resolved": 8710728
         }
       ],
-      "source_sha256": "41be4ae7d676fb1308b0f3520a25c01e1799822e18f6ef222796a597e31a1573",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_c_init_00432e20.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11090,8 +11090,8 @@
           "resolved": 8710720
         }
       ],
-      "source_sha256": "462ff66e0b313c9c61a0abd5ecf9871e0df7699bb253ee146e6624dd3decd743",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_angle45_init_00432e40.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11140,8 +11140,8 @@
           "resolved": 8710680
         }
       ],
-      "source_sha256": "3c64ede4be2193e57df69d312623de6a31ec50d8fb1b1884979d5e68deaf21f5",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_angle60_init_00432e60.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11198,8 +11198,8 @@
           "resolved": 8710688
         }
       ],
-      "source_sha256": "6d2a91d7acc7c4295a7bd28bccb8198a5f1886f45fb5ff990b7031e38a16320e",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_h_init_00432ee0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11256,8 +11256,8 @@
           "resolved": 8710712
         }
       ],
-      "source_sha256": "ef306d1df107b0255585018bd88da0953b860081db2757a07fdaf590b8af2dd6",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_i_init_00432f10.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11314,8 +11314,8 @@
           "resolved": 8710736
         }
       ],
-      "source_sha256": "abea4f3febcbd0c6c060b650e3902ca5ad375f2d389c139d3786b85ce19f6134",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_j_init_00432f40.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11356,8 +11356,8 @@
           "resolved": 8710666
         }
       ],
-      "source_sha256": "bc1ded3845c822db9e608ecf61df8c00f25938f7230c7f3c1e20f212f0610360",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_k_init_00432f70.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11406,8 +11406,8 @@
           "resolved": 8710704
         }
       ],
-      "source_sha256": "795b8bedb3965fcd05ebbf92cc84cbafc99e71520b973a2ba082e6a106f2368c",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_l_init_00432f80.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11464,8 +11464,8 @@
           "resolved": 8710660
         }
       ],
-      "source_sha256": "d4a88069642c4f210abb462e006bcb4ff11cccaaae0dc35e57eb3058ca4ed28c",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_static_rect_init_00432fa0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11489,8 +11489,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a907b58aafff460f30ed4348c17566f65f8e3481d9f1956999f118f4f3213ab5",
       "relocations": [],
-      "source_sha256": "cda8d8847f2e89aae035219e42198a071f0077635fd180bc5bfc8f05b535ba27",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Size_Of_00434090.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11547,8 +11547,8 @@
           "resolved": 8002732
         }
       ],
-      "source_sha256": "28c5d373ddc8e4f5cd43b7e56f169a62d5a2396b55332bfd8a6263aca304c629",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_GetClassID_004340a0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11581,8 +11581,8 @@
           "resolved": 4294819676
         }
       ],
-      "source_sha256": "54d3c937b31feb70023099dcf575a8b858665096dc05320b11a0dd327408d9e3",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Save_00434150.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11606,8 +11606,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "33cb7c6b5695e070548b4e7f33d43173b10670c306067b684edf21470a662ef2",
       "relocations": [],
-      "source_sha256": "15799d387753808165523da14e101780ce9ebc580cf0f384ab810a3aad61fa4e",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Class_Of_00434170.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11631,8 +11631,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "4e5a4d15a037f4b61cd89c9a7340ac78aebe6ffd6fb3a271865f643c9fc4d6fc",
       "relocations": [],
-      "source_sha256": "4640430e1b708d536ca61482c6e29ce5031a4d0917e29c360093637f2548ff33",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_In_Which_Layer_00434180.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11656,8 +11656,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "fbe4baecfb52139ca3fea50a6c3659e74957de6d2f458312bc3a550cfbc200ae",
       "relocations": [],
-      "source_sha256": "05d26e0db8acae0e5d00a44e3298370443b08bc851c6d80384da38a66f5e43cd",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Kind_Of_00434840.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11706,8 +11706,8 @@
           "resolved": 1088409
         }
       ],
-      "source_sha256": "a8a5dd417c2f4c3ac790faa6709229285cc514c5e4eb5dbdca427d504795dffe",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Limbo_004347c0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11756,8 +11756,8 @@
           "resolved": 8710640
         }
       ],
-      "source_sha256": "29be95fddd0ee93a3d38c94ca8c284f2528e54e4203dc15c596290b2397f172b",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_angle90_init_00432e80.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11838,8 +11838,8 @@
           "resolved": 8710752
         }
       ],
-      "source_sha256": "4cf86ed837fbf995fec30dbe16f79d42c7b676669f2b7a17b087c28f14ba1b8b",
-      "source": "src/recovered/header_statics/00432dd0/HeaderStatics_g_init_00432ea0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11944,8 +11944,8 @@
           "resolved": 2537948
         }
       ],
-      "source_sha256": "7d2fae718df1fa67edd42424f9952488e33fb85dec279022cd4f9e6c38aa5692",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Load_004340e0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11978,8 +11978,8 @@
           "resolved": 1702445
         }
       ],
-      "source_sha256": "e3f21b8bcdeb861378f4f89cd4bd01cbefdce540d853a996ecd015e32d23dfa6",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Detach_00434190.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12108,8 +12108,8 @@
           "resolved": 391040
         }
       ],
-      "source_sha256": "59a7cacbe8fb143252fc40267f5bfb1bf82aac107686c6d627b9f5291b5e76b5",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Compute_CRC_004346d0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12158,8 +12158,8 @@
           "resolved": 1088299
         }
       ],
-      "source_sha256": "3cb7a6e36a36b79ac04f05829565299f5955efdf36349f5b59fef896c80fd940",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Unlimbo_004347e0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12304,8 +12304,8 @@
           "resolved": 3462235
         }
       ],
-      "source_sha256": "0ab1782d4f1c2f6c77dd5ed56a047660d650253a9035c1faee2d0080ee4bf93e",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_scalar_deleting_destructor_00434850.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12370,8 +12370,8 @@
           "resolved": 3451975
         }
       ],
-      "source_sha256": "e1f05e9a0f6b9dc395f0761af6676cf961be645a971b5bac2e31d4641912fecb",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Set_Behavior_00434370.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12436,8 +12436,8 @@
           "resolved": 3451666
         }
       ],
-      "source_sha256": "fd9689080760dad4372869078d9cd15aa26690436d1bec683762cd31e530cd69",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Detection_Radius_00434530.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12486,8 +12486,8 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "de0902c9caf9ecac1d8ce607032f2c0c997942365f0f66fa3718a5d33b9c4884",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Sweep_Stage_00434610.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12624,13 +12624,12 @@
           "resolved": 3452373
         }
       ],
-      "source_sha256": "eb381b01cb6b8efedc3ba1526b73438a046d79705b002335d285233a38023229",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_Init_Rotation_Arc_004341d0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BuildingLightClass_Init_Rotation_Arc_004341d0",
       "source_order": 229548
     },
     {
@@ -12763,13 +12762,12 @@
           "resolved": 1700285
         }
       ],
-      "source_sha256": "c2342ba1565c29cd0f359659f60bad5b82b534493d015c57f89d05dedbf37edc",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_destructor_004332f0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BuildingLightClass_destructor_004332f0",
       "source_order": 229538
     },
     {
@@ -13126,13 +13124,12 @@
           "resolved": 8806948
         }
       ],
-      "source_sha256": "fd6a5911a5b283e461fe6adeb70caa549cf67873f7a4139bd3439d93610f2d69",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_constructor_00432fc0.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BuildingLightClass_constructor_00432fc0",
       "source_order": 229537
     },
     {
@@ -13457,13 +13454,12 @@
           "resolved": 2620800
         }
       ],
-      "source_sha256": "c5aea03416bd49720e725a040b1b3f6f78aa9353d6654b5c12913804b93b86d8",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_AI_00433970.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BuildingLightClass_AI_00433970",
       "source_order": 229540
     },
     {
@@ -13892,13 +13888,12 @@
           "resolved": 8624476
         }
       ],
-      "source_sha256": "e69e38170a77e2fd6e0c910fe14b42154325ef5f0f1d187a0a601899e2bafc1d",
-      "source": "src/recovered/classes/BuildingLightClass/BuildingLightClass_unknown_slot67_00433380.cpp",
+      "source_sha256": "aaf529d4ff67f3082a59031e9ff6612d553081e77c074a73aad0e51bb65bbe62",
+      "source": "src/recovered/blight.cpp",
       "population": "population-4342",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BuildingLightClass_unknown_slot67_00433380",
       "source_order": 229539
     }
   ]
