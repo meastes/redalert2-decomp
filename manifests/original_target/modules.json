@@ -26192,5 +26192,23 @@
    }
   ],
   "unit_functions": 62
+ },
+ "vqalib_loader": {
+  "source": "src/recovered/vqalib_loader.cpp",
+  "route": "A",
+  "unit": "vqalib_loader.cpp",
+  "data": [],
+  "population": "population-4230",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00778680",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 24
  }
 }
