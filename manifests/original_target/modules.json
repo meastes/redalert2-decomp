@@ -39537,5 +39537,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 46
+ },
+ "fuse": {
+  "source": "src/recovered/fuse.cpp",
+  "route": "A",
+  "unit": "fuse.cpp",
+  "data": [],
+  "population": "population-3587",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004cec20",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004cedf0",
+    "bytes": 40,
+    "population": "population-4352",
+    "source": "src/recovered/004cedf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   }
+  ],
+  "unit_functions": 16
  }
 }
