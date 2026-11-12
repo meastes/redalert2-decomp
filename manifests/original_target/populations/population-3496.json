@@ -4,8 +4,8 @@
     "id": "population-3496",
     "inventory_sha256": "9b8eb02ecb80b6423ced77282142d072c50191403a46461a36c785c05d162440",
     "gaps_sha256": "c3018d206b8641e5fc154e9d77bd1e09f064ed44933cc1360dbb679091634db5",
-    "historical_population_sha256": "59c323fca55da432f4963f775684990654f595e043610946d1771e9fcdebc221",
-    "historical_acceptance_sha256": "c1a4fca5b6a4cfab5157b9e6b6780f5ec5e63de509ea2f63b46a70efa7cca5fd"
+    "historical_population_sha256": "980a115f1d56c3a4d5040ee39a12594e0690143fe77d9e87dcc5c343faa58f12",
+    "historical_acceptance_sha256": "f8acd8eebf32f8d5172b67e93b6cedf01512f1b2c22e8b6284122e625bc65073"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -6387,7 +6387,34 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "?AddRef@TiberianSunClassFactory@@UAGKXZ": 5065040,
+    "?Release@TiberianSunClassFactory@@UAGKXZ": 5065056,
+    "??0HashString@@QAE@XZ": 5116208,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Value@Benchmark@@QBEKXZ": 4387296,
+    "?Key_To_Hotkey@@YIGG@Z": 6129664,
+    "?Get_Count@PlanningBranchClass@@QBEHXZ": 6359344,
+    "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": 4538032,
+    "??0HashString@@QAE@ABV0@@Z": 5116288,
+    "??4HashString@@QAEAAV0@ABV0@@Z": 5116352,
+    "?Play_Movie@RadarClass@@QAEXXZ": 6503728,
+    "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
+    "?Value@?$CDTimerClass@VSystemTimerClass@@@@QBEJXZ": 5104128,
+    "?Dial@PhoneEdit@@QAE_NXZ": 6347904,
+    "?Hotkey_To_Key@@YIHH@Z": 6129616,
+    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?QueryInterface@TiberianSunClassFactory@@UAGJABUGUID@@PAPAX@Z": 4352784,
+    "??0HashString@@QAE@PBD@Z": 5116224,
+    "??8HashString@@QBE_NABV0@@Z": 5116400,
+    "??9HashString@@QBE_NABV0@@Z": 5116480,
+    "??0SchemeNode@@QAE@PBDPAV?$DynamicVectorClass@PAVColorScheme@@@@@Z": 6304256,
+    "??1SchemeNode@@QAE@XZ": 6304320,
+    "_?dir@?4??Edge_Scroll_00669EC0@ScrollClass@@QAEXABUPoint2D@@@Z@4UUnknownFacingDir@@A": 11235488,
+    "?Draw_Trail_Line_4AE9C0@DSurface@@QAE_NABVRect@@ABUPoint2D@@1ABVRGBClass@@HHH@Z": 4909504,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -6440,13 +6467,12 @@
           "resolved": 10948660
         }
       ],
-      "source_sha256": "4cec1c05ee4d4c632d062877fc77b6cf115cd0a9469f4cea51b5f73fdae4690c",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_empty_rect_init_005a0b50.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_empty_rect_init_005a0b50",
       "source_order": 153898
     },
     {
@@ -6507,13 +6533,12 @@
           "resolved": 10948672
         }
       ],
-      "source_sha256": "e9edb8fecbaedd923d9665f60dc671ab2c1e492b28cfb3e9d35ca0cf790f63a1",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_diagonal_init_005a0b70.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_005a0b70",
       "source_order": 153899
     },
     {
@@ -6558,13 +6583,12 @@
           "resolved": 10948744
         }
       ],
-      "source_sha256": "bfe79bd8351e38060aa7a705c6814543809f6873bdb59ad5a3217e287151b675",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_angle45_init_005a0be0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_005a0be0",
       "source_order": 153902
     },
     {
@@ -6609,13 +6633,12 @@
           "resolved": 10948680
         }
       ],
-      "source_sha256": "aecf6bee931eb2a9aa3e964df1e5c7d56682845166a3029e005b5445cd7964c5",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_angle60_init_005a0c00.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_005a0c00",
       "source_order": 153903
     },
     {
@@ -6660,13 +6683,12 @@
           "resolved": 10948640
         }
       ],
-      "source_sha256": "0aed4817188daf8d22f8420d8dd18d71566efd9e2c813f0acab0b08aed864ac7",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_angle90_init_005a0c20.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_005a0c20",
       "source_order": 153904
     },
     {
@@ -6743,13 +6765,12 @@
           "resolved": 10948776
         }
       ],
-      "source_sha256": "35bfc3fa24669e832afde0393920a0eb4622c581a3375744f46ffe0d274a30bd",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_g_init_005a0c40.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_005a0c40",
       "source_order": 153905
     },
     {
@@ -6802,13 +6823,12 @@
           "resolved": 10948712
         }
       ],
-      "source_sha256": "476fd57cbe4aea637a94818c5ccec6df6603a59984eac07d13c5b37f021315b9",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_h_init_005a0c80.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_005a0c80",
       "source_order": 153906
     },
     {
@@ -6861,13 +6881,12 @@
           "resolved": 10948736
         }
       ],
-      "source_sha256": "0ce459519c2ce45c15d3531574d1ef42e12f0850cc853e3eb9084fd281e51347",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_i_init_005a0cb0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_005a0cb0",
       "source_order": 153907
     },
     {
@@ -6920,13 +6939,12 @@
           "resolved": 10948760
         }
       ],
-      "source_sha256": "856db8d731f0ed69aa2e4312a6ff97e7e009f7ceb8f79185d434e3c5ab9ba831",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_j_init_005a0ce0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_005a0ce0",
       "source_order": 153908
     },
     {
@@ -6963,13 +6981,12 @@
           "resolved": 10948666
         }
       ],
-      "source_sha256": "30f6af212aaf40003d32f0194078dc4da9f723ce9b8d4b45608a234be267aabd",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_k_init_005a0d10.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_005a0d10",
       "source_order": 153909
     },
     {
@@ -7014,13 +7031,12 @@
           "resolved": 10948728
         }
       ],
-      "source_sha256": "19e99f10a3c7cf686c069bac7f4a02598ef9533f047b428963a037a54902f657",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_l_init_005a0d20.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_005a0d20",
       "source_order": 153910
     },
     {
@@ -7121,13 +7137,12 @@
           "resolved": 1973263
         }
       ],
-      "source_sha256": "caa81d36146d9e81c8b9f8c0527eacbfa30f530524fa78d293c436b7a975da61",
-      "source": "src/recovered/classes/char_const_ptr/char_const_ptr_list_init_005a0d40.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "char_const_ptr_list_init_005a0d40",
       "source_order": 153911
     },
     {
@@ -7147,13 +7162,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "59526fce2b74a9bd8625d3d5629c439d94851e5234c4deb460e7abc40e69df6e",
       "relocations": [],
-      "source_sha256": "9b7d16a7e2851f132cf47d1ea2f0d659e5670eaaeb38b93acb7687d005de0438",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Is_Finished_005a1850.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Is_Finished_005a1850",
       "source_order": 153930
     },
     {
@@ -7173,13 +7187,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "d5c293314e574665c18516ec84812feb9b65a81fb75f2a8b8b2f83cc173db8fc",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Waiting_005a18a0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Waiting_005a18a0",
       "source_order": 153932
     },
     {
@@ -7208,13 +7221,12 @@
           "resolved": 1022960
         }
       ],
-      "source_sha256": "86403220e23584f2975ee9f1b64c7aec99d5915bd5e50f8cd4f8cbf96820f89e",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_InitSubtitles_005a18f0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_InitSubtitles_005a18f0",
       "source_order": 153934
     },
     {
@@ -7251,13 +7263,12 @@
           "resolved": 1553204
         }
       ],
-      "source_sha256": "356bf91058454a27fb0acf58f9f9c9ceaf556b3c5f4da6a7310a246b6f067b3f",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_SeekToFrame_005a1910.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_SeekToFrame_005a1910",
       "source_order": 153935
     },
     {
@@ -7277,13 +7288,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "6d6b16c4d472c6358de7822265d3c9f8a0ff34c64ba4c7910b90625028f3803a",
       "relocations": [],
-      "source_sha256": "d7993289752109673ce8a700d3c33e0b288de8ecfc572a8b93cfa58eaf6e7629",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Timing_005a1930.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Timing_005a1930",
       "source_order": 153936
     },
     {
@@ -7312,13 +7322,12 @@
           "resolved": 4293454147
         }
       ],
-      "source_sha256": "716119008f7626960355a195dcd01313a77cf4caf599b8e23fa440eb0fd4571f",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Pause_005a1ab0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Pause_005a1ab0",
       "source_order": 153940
     },
     {
@@ -7363,13 +7372,12 @@
           "resolved": 10948784
         }
       ],
-      "source_sha256": "5846a9b5efa3e812f6f2783fd54b6880cf44699f1925b2069f31ecc0307b5e00",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Play_005a1ac0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Play_005a1ac0",
       "source_order": 153941
     },
     {
@@ -7398,13 +7406,12 @@
           "resolved": 4293453662
         }
       ],
-      "source_sha256": "cb21d920e82de2e18568f9a276ffff8cf0343ab692fa51bc2db6bc4767cf3980",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Set_Position_005a1b10.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Set_Position_005a1b10",
       "source_order": 153945
     },
     {
@@ -7433,13 +7440,12 @@
           "resolved": 4293453987
         }
       ],
-      "source_sha256": "ff9cdce2eca157ab03f1edb29f021d98c5099d22c147e8ac5502e7a683db6bc7",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_InitSubtitles_005a1b30.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_InitSubtitles_005a1b30",
       "source_order": 153946
     },
     {
@@ -7468,13 +7474,12 @@
           "resolved": 4293453907
         }
       ],
-      "source_sha256": "614e8cd18ddf67322ef5599fab3700a5640d1b0a9e154c880bf93f4d6855ca61",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_SeekToFrame_005a1b40.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_SeekToFrame_005a1b40",
       "source_order": 153947
     },
     {
@@ -7511,13 +7516,12 @@
           "resolved": 10948784
         }
       ],
-      "source_sha256": "15eeea8ca652c090a444b8d96cb2097713fec6ee09339e9013157ca35140eb41",
-      "source": "src/recovered/Movie/Movie_Is_Movie_Active_005a1ed0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Is_Movie_Active_005a1ed0",
       "source_order": 153954
     },
     {
@@ -7546,8 +7550,8 @@
           "resolved": 10948780
         }
       ],
-      "source_sha256": "0f31295dc899e3aeda4e2dfb99f975418be446712f60cf4c3f44282fb826ef02",
-      "source": "src/recovered/005a0e20.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -7580,13 +7584,12 @@
           "resolved": 10948780
         }
       ],
-      "source_sha256": "d8ac229f3b93dee89779025ef3fe0058e4022fa36635d8db6efb29a01d9357cd",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Is_Playing_005a1620.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Is_Playing_005a1620",
       "source_order": 153921
     },
     {
@@ -7615,13 +7618,12 @@
           "resolved": 8021588
         }
       ],
-      "source_sha256": "b8fcd50801c31989a88ccd9e60dad09e1b3a713a59dbf11787075a5a88989ccf",
-      "source": "src/recovered/classes/MovieHandle/MovieHandle_destructor_005a1ba0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MovieHandle_destructor_005a1ba0",
       "source_order": 153951
     },
     {
@@ -7682,13 +7684,12 @@
           "resolved": 1968264
         }
       ],
-      "source_sha256": "ee12c29644b7334aae3374dca1427291750324872d44417bd9e25f25d5125951",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Close_005a1470.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Close_005a1470",
       "source_order": 153918
     },
     {
@@ -7813,13 +7814,12 @@
           "resolved": 10948780
         }
       ],
-      "source_sha256": "aec62295c55a387dd3e678654a3cd02d4efad36b5648a4f57eb45a812de38a98",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Play_005a14d0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Play_005a14d0",
       "source_order": 153919
     },
     {
@@ -7872,13 +7872,12 @@
           "resolved": 10948780
         }
       ],
-      "source_sha256": "0bc6fea1f52f8250168fdedec4a16ace54fcfaee8e30ceec7575e284d5217e0d",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Unknown_005a15f0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Unknown_005a15f0",
       "source_order": 153920
     },
     {
@@ -7907,13 +7906,12 @@
           "resolved": 1555297
         }
       ],
-      "source_sha256": "ce95d433a676e7035e3baf63b4aa1915c461912d75bddc2443788a0b5c5a23a6",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Pause_005a1630.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Pause_005a1630",
       "source_order": 153922
     },
     {
@@ -7942,13 +7940,12 @@
           "resolved": 1555345
         }
       ],
-      "source_sha256": "754e401073da39a0878dc77c3d74d0d4b844ed0c65db05e266602ae8f2b658be",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Resume_005a1640.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Resume_005a1640",
       "source_order": 153923
     },
     {
@@ -8057,13 +8054,12 @@
           "resolved": 8624464
         }
       ],
-      "source_sha256": "c52582f18737ba3bf5a06edaaded342e377ed1436a6bdcc4d13f90c486914f62",
-      "source": "src/recovered/Movie/Movie_VQA_Movie_Blit_005a1650.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQA_Movie_Blit_005a1650",
       "source_order": 153924
     },
     {
@@ -8083,13 +8079,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "2dd5c5610a839539bdc8535291520cca4a92dcfeb358640d9b11d01c87f277fe",
       "relocations": [],
-      "source_sha256": "b225a2bd97c904cb3f3a025c99fcd7c02e34824b1cbca8206bf5bb7ac2726f9d",
-      "source": "src/recovered/Movie/Movie_VQAMovie_VQAMovie_005a1710.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQAMovie_VQAMovie_005a1710",
       "source_order": 153925
     },
     {
@@ -8150,13 +8145,12 @@
           "resolved": 1967522
         }
       ],
-      "source_sha256": "70d703a1ee3b4b90ecaf6be518e9f9e0057c502085b8e5210eb4d9be3eb921e9",
-      "source": "src/recovered/Movie/Movie_VQAMovie_destructor_005a1760.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_VQAMovie_destructor_005a1760",
       "source_order": 153926
     },
     {
@@ -8201,13 +8195,12 @@
           "resolved": 1555256
         }
       ],
-      "source_sha256": "7e4b849064b0121c9dee178b38629367aa3ff059ce0c0b7e594f2ee976ab6ba7",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_VQMovieHandle_005a17b0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_VQMovieHandle_005a17b0",
       "source_order": 153927
     },
     {
@@ -8244,13 +8237,12 @@
           "resolved": 1554880
         }
       ],
-      "source_sha256": "19a34786c113161bdb93d8c67c2f410bfd7437eee09fbbf2eea94ed50988ca27",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Pause_005a17f0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Pause_005a17f0",
       "source_order": 153928
     },
     {
@@ -8295,13 +8287,12 @@
           "resolved": 10948784
         }
       ],
-      "source_sha256": "e9cff6a4bbfe2cb00b2c617dcfce71ac7f19af09d7954d2ce0e6835bbee6bca8",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Play_005a1830.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Play_005a1830",
       "source_order": 153929
     },
     {
@@ -8354,13 +8345,12 @@
           "resolved": 10948780
         }
       ],
-      "source_sha256": "6aa8d51210b69cadf15acc04d06a923eccd999a53878ad2aba42a8243f8e0cf9",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_AdvanceFrame_005a1860.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_AdvanceFrame_005a1860",
       "source_order": 153931
     },
     {
@@ -8380,13 +8370,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "e61ff31e6dbf297ef1d0462bb27a936a6c35309986b95684592017e851502d26",
       "relocations": [],
-      "source_sha256": "dc3b693f9d5926516c21d457057af73146d72a9304349c535d2b69568283ee37",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Set_Position_005a18b0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Set_Position_005a18b0",
       "source_order": 153933
     },
     {
@@ -8495,13 +8484,12 @@
           "resolved": 8624464
         }
       ],
-      "source_sha256": "eea14d4468e1c71102b1540daf2f90c71c8ffcc7bca1a126d781552acbccf23c",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_Blit_005a1940.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_Blit_005a1940",
       "source_order": 153937
     },
     {
@@ -8586,13 +8574,12 @@
           "resolved": 8021588
         }
       ],
-      "source_sha256": "647099161077329c69896837c0276f6f9fb4856af1c7b9f2dab764ab2bb483bd",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_destructor_005a1a00.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_destructor_005a1a00",
       "source_order": 153938
     },
     {
@@ -8621,13 +8608,12 @@
           "resolved": 8021636
         }
       ],
-      "source_sha256": "114b37838bd43e502e4d48ae918464bd8ca8860427ccb0e4adf50eb345d22e61",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_BinkMovieHandle_005a1a80.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_BinkMovieHandle_005a1a80",
       "source_order": 153939
     },
     {
@@ -8656,13 +8642,12 @@
           "resolved": 4293454136
         }
       ],
-      "source_sha256": "ba1828dfddbdf9bf262b9b53e350a31a40034e2875283a4d04d640c78c598732",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Is_Finished_005a1ae0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Is_Finished_005a1ae0",
       "source_order": 153942
     },
     {
@@ -8691,13 +8676,12 @@
           "resolved": 4293455112
         }
       ],
-      "source_sha256": "38c9f0d424951bab5333a67fe1482943c6dd5c5f03072c7c63831365aec3ee1f",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_AdvanceFrame_005a1af0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_AdvanceFrame_005a1af0",
       "source_order": 153943
     },
     {
@@ -8726,13 +8710,12 @@
           "resolved": 4293455064
         }
       ],
-      "source_sha256": "f29baea17b201324d8d998c686a7419d551914648a09682a7789061d1f666037",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Waiting_005a1b00.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Waiting_005a1b00",
       "source_order": 153944
     },
     {
@@ -8761,13 +8744,12 @@
           "resolved": 4293453928
         }
       ],
-      "source_sha256": "1d86bb05eb1e0bcf17db645d6845a782d4831db08d3dd0beaf1386741367796d",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Timing_005a1b50.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Timing_005a1b50",
       "source_order": 153948
     },
     {
@@ -8796,13 +8778,12 @@
           "resolved": 4293455032
         }
       ],
-      "source_sha256": "f232bfaaea919e26f208543c0ceb950744944459e3d09c545e05ca696859eaef",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_Blit_005a1b60.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_Blit_005a1b60",
       "source_order": 153949
     },
     {
@@ -8855,13 +8836,12 @@
           "resolved": 8021588
         }
       ],
-      "source_sha256": "3ad8b0af99bae7e208ef7e4963db0669c0320cecf6d2c7f36833fd0495d91b94",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_destructor_005a1b70.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_destructor_005a1b70",
       "source_order": 153950
     },
     {
@@ -9002,13 +8982,12 @@
           "resolved": 1553527
         }
       ],
-      "source_sha256": "c561f775f834bee40ded595f794d98cb28e4482e6b9ed8337fc84d9635adc468",
-      "source": "src/recovered/Movie/Movie_Create_Movie_Handle_005a1d30.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Create_Movie_Handle_005a1d30",
       "source_order": 153953
     },
     {
@@ -9037,13 +9016,12 @@
           "resolved": 10948784
         }
       ],
-      "source_sha256": "8bf46afc6c1ba3f5a99003a8f7ece32fd9ac0c425ab660dd11cf41ff6e894e6f",
-      "source": "src/recovered/Movie/Movie_Movie_Handle_Blit_005a1ef0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Movie_Handle_Blit_005a1ef0",
       "source_order": 153955
     },
     {
@@ -9128,13 +9106,12 @@
           "resolved": 1965513
         }
       ],
-      "source_sha256": "8c090b65ceaf8df11f48c17700727905c83a192bfe81120ade3cdcc135424935",
-      "source": "src/recovered/classes/VQMovieHandle/VQMovieHandle_scalar_deleting_destructor_005a1f00.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VQMovieHandle_scalar_deleting_destructor_005a1f00",
       "source_order": 153956
     },
     {
@@ -9195,13 +9172,12 @@
           "resolved": 1965446
         }
       ],
-      "source_sha256": "7c44d0ab7948224ad6163c95fdb88e9ff3c0c05d88a40ec4e8656e4b9f97e9ec",
-      "source": "src/recovered/classes/BinkMovieHandle/BinkMovieHandle_scalar_deleting_destructor_005a1f80.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkMovieHandle_scalar_deleting_destructor_005a1f80",
       "source_order": 153957
     },
     {
@@ -9246,13 +9222,12 @@
           "resolved": 10948768
         }
       ],
-      "source_sha256": "5aa3433abbde1ba531f6257a7e12b470fb0b6225e5200dc3d1cf1967df58583a",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_b_init_005a0ba0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_005a0ba0",
       "source_order": 153900
     },
     {
@@ -9297,13 +9272,12 @@
           "resolved": 10948752
         }
       ],
-      "source_sha256": "7412c3bcce60138137a967d9e8cb8d23d8177f69cbf51ce1b3ec9a2238cf3a50",
-      "source": "src/recovered/header_statics/005a0b50/HeaderStatics_c_init_005a0bc0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_005a0bc0",
       "source_order": 153901
     },
     {
@@ -9388,13 +9362,12 @@
           "resolved": 10948696
         }
       ],
-      "source_sha256": "de8c2db9c6e143142ef39aea32caf132c3497c0e4dbbde7280d199b9a1ab860a",
-      "source": "src/recovered/classes/char_const_ptr/char_const_ptr_list_atexit_destructor_005a0d80.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "char_const_ptr_list_atexit_destructor_005a0d80",
       "source_order": 153912
     },
     {
@@ -9439,13 +9412,12 @@
           "resolved": 1557546
         }
       ],
-      "source_sha256": "c3acf10947aee94c83dcb7697449238365328997d95a301f85fb1629176f8bcb",
-      "source": "src/recovered/Movie/Movie_Lock_Surface_005a0dc0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Lock_Surface_005a0dc0",
       "source_order": 153913
     },
     {
@@ -9522,13 +9494,12 @@
           "resolved": 8624464
         }
       ],
-      "source_sha256": "2a480fb7f7e8fc05453a31b3955e6097cf3684627a693a71f4d47754669b62d5",
-      "source": "src/recovered/Movie/Movie_Blit_To_Screen_005a0e30.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Blit_To_Screen_005a0e30",
       "source_order": 153915
     },
     {
@@ -9661,13 +9632,12 @@
           "resolved": 8624464
         }
       ],
-      "source_sha256": "1e48020c777a354073e85e4d9963a7d8e7f67397a578b277bcb72ae29961813a",
-      "source": "src/recovered/Movie/Movie_Blit_To_Screen_Hidden_005a0ec0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Blit_To_Screen_Hidden_005a0ec0",
       "source_order": 153916
     },
     {
@@ -9800,13 +9770,12 @@
           "resolved": 4293449334
         }
       ],
-      "source_sha256": "ca96061d6b251f91a8be9c30b8468b4894107c191e4c8a7a428fb1f7abbf1e3c",
-      "source": "src/recovered/Movie/Movie_Find_Movie_File_005a1bb0.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Find_Movie_File_005a1bb0",
       "source_order": 153952
     },
     {
@@ -10051,13 +10020,12 @@
           "resolved": 1023307
         }
       ],
-      "source_sha256": "f637c25e52aa4ed9f0eb6fa224e21b8f2cb0d3fd85730def67ff3da331690a73",
-      "source": "src/recovered/Movie/Movie_Create_005a1010.cpp",
+      "source_sha256": "a542e34d5d354abeb67d1cd3b7ed8948e2f1746971d87cd1fde7359a7f4bf398",
+      "source": "src/recovered/movies.cpp",
       "population": "population-3496",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Movie_Create_005a1010",
       "source_order": 153917
     }
   ]
