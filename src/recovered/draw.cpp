@@ -1,7 +1,17 @@
+// draw.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/draw.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #define SHAPE_FILE_EMPTY_RECT draw_cliprect
 #include "shared/palette.hpp"
 #include "shared/surface.hpp"
 #include "shared/blit.hpp"
+#include "shared/surface_blit.hpp"
+#include "shared/convert.hpp"
+
 
 void __fastcall CC_Draw_Shape(Surface *destination, ConvertClass *convert, ShapeFileStruct const *file, int frame,
                               Point2D const &point, Rect const &window, int flags, unsigned char const *remap,
@@ -60,4 +70,15 @@ void __fastcall CC_Draw_Shape(Surface *destination, ConvertClass *convert, Shape
     }
 cleanup:
     if (depth_shape) delete depth_shape;
+}
+
+
+void __fastcall unknown_blit_49f3a0(Surface &dest,void *converter,Surface &source,Rect const &source_rect,
+                                  RectPoint2D const &point,Rect const &window,unsigned char const *remap,Blitter const *blitter,
+                                  int height_offset,int gradient,int intensity,int unknown)
+{
+    ConvertClass *convert=static_cast<ConvertClass *>(converter);
+    convert->ActiveRemap=remap;
+    if(!blitter) blitter=convert->Select_Blitter_00485AA0(remap ? 16 : 0);
+    Bit_Blit(dest,window,Rect(point.X,point.Y,source_rect.Width,source_rect.Height),source,source.Get_Rect(),source_rect,*blitter,height_offset,gradient,intensity,unknown);
 }
