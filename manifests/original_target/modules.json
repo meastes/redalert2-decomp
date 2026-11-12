@@ -38361,5 +38361,23 @@
    }
   ],
   "unit_functions": 37
+ },
+ "dialog": {
+  "source": "src/recovered/dialog.cpp",
+  "route": "A",
+  "unit": "dialog.cpp",
+  "data": [],
+  "population": "population-1623",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00497340",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 14
  }
 }
