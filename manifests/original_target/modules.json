@@ -2498,5 +2498,57 @@
    }
   ],
   "unit_functions": 357
+ },
+ "unit": {
+  "source": "src/recovered/unit.cpp",
+  "route": "A",
+  "unit": "unit.cpp",
+  "data": [],
+  "population": "population-4461",
+  "form": "include blocks held",
+  "switches": [
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "006fa1e0",
+    "lines": 40
+   },
+   {
+    "before": "007013a0",
+    "lines": 21
+   }
+  ],
+  "held_rows": [
+   {
+    "entry": "00700e70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "entry": "006fe5f0",
+    "source": "src/recovered/006fe5f0.cpp",
+    "population": "population-3817",
+    "bytes": 1,
+    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+   },
+   {
+    "entry": "006fe600",
+    "source": "src/recovered/006fe600.cpp",
+    "population": "population-3817",
+    "bytes": 1,
+    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+   },
+   {
+    "entry": "0070a240",
+    "source": "src/recovered/0070a240.cpp",
+    "population": "population-42",
+    "bytes": 27,
+    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+   }
+  ],
+  "unit_functions": 126
  }
 }
