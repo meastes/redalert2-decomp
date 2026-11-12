@@ -3225,7 +3225,7 @@
   {"index": 3218, "slot": "0x007CC24C", "entry": "0x00717F60", "symbol": "_$E58", "source": "src/recovered/unowned/facing_tables_init_00717f60.cpp", "kind": "implicit"},
   {"index": 3219, "slot": "0x007CC250", "entry": "0x00717F70", "symbol": "_$E61", "source": "src/recovered/unowned/facing_tables_init_00717f70.cpp", "kind": "implicit"},
   {"index": 3220, "slot": "0x007CC254", "entry": "0x00717F80", "symbol": "_$E64", "source": "src/recovered/unowned/facing_tables_init_00717f80.cpp", "kind": "implicit"},
-  {"index": 3221, "slot": "0x007CC258", "entry": "0x00719040", "symbol": "_$E2", "source": "src/recovered/header_statics/00719040/HeaderStatics_static_rect_init_00719040.cpp", "kind": "implicit"},
+  {"index": 3221, "slot": "0x007CC258", "entry": "0x00719040", "symbol": "_$E2", "source": "src/recovered/voxlib.cpp", "kind": "implicit"},
   {"index": 3222, "slot": "0x007CC25C", "entry": "0x0071C320", "symbol": "_$E7", "source": "src/recovered/classes/VQA/VQA_empty_rect_init_0071c320.cpp", "kind": "implicit"},
   {"index": 3223, "slot": "0x007CC260", "entry": "0x0071C340", "symbol": "_$E10", "source": "src/recovered/classes/VQA/VQA_geometry_diagonal_init_0071c340.cpp", "kind": "implicit"},
   {"index": 3224, "slot": "0x007CC264", "entry": "0x0071C370", "symbol": "_$E13", "source": "src/recovered/classes/VQA/VQA_geometry_b_init_0071c370.cpp", "kind": "implicit"},
