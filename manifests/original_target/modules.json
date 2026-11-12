@@ -41012,5 +41012,27 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 18
+ },
+ "quat": {
+  "source": "src/recovered/quat.cpp",
+  "route": "A",
+  "unit": "quat.cpp",
+  "data": [],
+  "population": "population-4254",
+  "form": "one include block",
+  "switches": [
+   "RA2_MATRIX3D_INLINE_COPY",
+   "VECTOR3_DECLARE_WWMATH",
+   "SLERP_EPSILON"
+  ],
+  "include_blocks": [
+   {
+    "before": "00622160",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 19
  }
 }

@@ -4,8 +4,8 @@
     "id": "population-4254",
     "inventory_sha256": "1ebffc2c814d7ef813e0d7c51045fe24c764704ea42c63561520cacdcfd212ad",
     "gaps_sha256": "561f58093119eec138f632f7d9d2d1f86796b9888926fca8e63a58218408e8f7",
-    "historical_population_sha256": "75f0d7008c7532d47f754fc65584e1a88c27dbc6b7597d0b52f44ad3b40cf644",
-    "historical_acceptance_sha256": "7421511462cb3397b1e5b252b4e5faf69b9f54d3d907276f43ad32bd48cfb105"
+    "historical_population_sha256": "eabefd1371552ef53804a82342b0249714123f70e69f0b479c9cdd96a9c8ea89",
+    "historical_acceptance_sha256": "e80793de1e0cfd19b67d389da7ffcb8e77fe0285d63560af6236c4727eccf9aa"
   },
   "references": {
     "?get@Leaf_401170@@QAEXXZ": 4198768,
@@ -1711,7 +1711,30 @@
     "?target@Call_76cba0_0@@QAEIXZ": 7778064,
     "__DAT_00ab6478": 11232376,
     "__DAT_00ab9718": 11245336,
-    "?Trackball@@YI?AVQuaternion@@MMMMM@Z": 6432400
+    "?Trackball@@YI?AVQuaternion@@MMMMM@Z": 6432400,
+    "??1Tactical@@UAE@XZ": 6956816,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "_?address@?1??Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z@4V3@A": 11234568,
+    "__real@4@40018000000000000000": 7980236,
+    "__real@4@4002a000000000000000": 7980232,
+    "__real@4@40008000000000000000": 7980228,
+    "__real@8@400d8000000000000000": 7983264,
+    "__real@8@3fffccccccccccccd000": 8020032,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "?AI@BuildingLightClass@@UAEXXZ": 4405616,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "?AI@AnimClass@@UAEXXZ": 4331280,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -1731,13 +1754,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "96ee7f621a8155bb8ff9fe0dc74c72e82e15c1411737187787e891a43f61fa98",
       "relocations": [],
-      "source_sha256": "6e820ca86704b8b87943c2339e843fc08b5e18758d2be06e3f974cb00fe2d9f1",
-      "source": "src/recovered/classes/Quaternion/Quaternion_operator_index_00622230.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_operator_index_00622230",
       "source_order": 220114
     },
     {
@@ -1757,13 +1779,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "5801b4fcec30d50724031e2c14839d525bfb742d3416307fa05abeca88819e28",
       "relocations": [],
-      "source_sha256": "e81a2096d7cac0641381d99815c70e7ba877e9cbdae9301a1467869b3f2412b0",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Scale_00622200.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Scale_00622200",
       "source_order": 220113
     },
     {
@@ -1783,13 +1804,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "24a599c259f2190da68f1713bdbf3ae840f8c443cc9257d3f08c153d9807ef2c",
       "relocations": [],
-      "source_sha256": "dddbe48852fe902eec03d6eb31f46f2249135a4e1b9aa10c7a4f29de9fcf43d6",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Set_00622180.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Set_00622180",
       "source_order": 220111
     },
     {
@@ -1809,13 +1829,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0353668c0e8237f2588e5ece3e4f0635dae972257be2bf5a1eddbb6e5614362b",
       "relocations": [],
-      "source_sha256": "17e4acfe4906b2c149bc4e16c49e5352833e428242c551c7144b3fcecd638b31",
-      "source": "src/recovered/classes/Quaternion/Quaternion_operator_index_00622240.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_operator_index_00622240",
       "source_order": 220115
     },
     {
@@ -1835,13 +1854,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "57f9adde7e32b480059e3fde6242f3705bd9070fa8c41d7ba5f9e6c9838e011d",
       "relocations": [],
-      "source_sha256": "7b7cf0e360fe966184b84ae148ccf2a8a62c38d41d0acae916cd217af54dbe82",
-      "source": "src/recovered/classes/Quaternion/Quaternion_constructor_00622160.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_constructor_00622160",
       "source_order": 220110
     },
     {
@@ -1870,13 +1888,12 @@
           "resolved": 7972664
         }
       ],
-      "source_sha256": "41d4c228f9187531240888e8e8b4d1ae32308693c4899a765d5f2d9a99505d8c",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Normalize_006221a0.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Normalize_006221a0",
       "source_order": 220112
     },
     {
@@ -1896,13 +1913,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "5c8f9de8401294598c80efe0ea6a2d09bc9535382e5ff2e8415c4e0f1e24354a",
       "relocations": [],
-      "source_sha256": "f11bf07b137a9b067b57e0d49d0fa6b954104201d878a7de550989ac4ddf7973",
-      "source": "src/recovered/classes/Quaternion/Quaternion_operator_assign_00622250.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_operator_assign_00622250",
       "source_order": 220116
     },
     {
@@ -1922,13 +1938,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "31060cca56822f2a0cfb069420934b59b17c2dd2db9bdd2e1922023232cfb286",
       "relocations": [],
-      "source_sha256": "0c434df416a7a3f8ea488dfcd81709b476485522dcbe463b143a2482edf11a4c",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Conjugate_006225f0.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Conjugate_006225f0",
       "source_order": 220119
     },
     {
@@ -1948,13 +1963,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "31060cca56822f2a0cfb069420934b59b17c2dd2db9bdd2e1922023232cfb286",
       "relocations": [],
-      "source_sha256": "066b534adbbf06cbe57ea1eec96ba128da1009a3b938c923dc220c3949c5650e",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Inverse_00622640.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Inverse_00622640",
       "source_order": 220120
     },
     {
@@ -1983,13 +1997,12 @@
           "resolved": 4294966839
         }
       ],
-      "source_sha256": "1a99983311404624a9c6cbc6227a31292e9f6ab8b0c2adb01baca347734118f2",
-      "source": "src/recovered/classes/Quaternion/Quaternion_operator_divide_00622570.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_operator_divide_00622570",
       "source_order": 220118
     },
     {
@@ -2130,13 +2143,12 @@
           "resolved": 4293490810
         }
       ],
-      "source_sha256": "be6beeced42fc02b26cb5514ac0c43dd5c335467b1913aad5102fe6115639b60",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Slerp_00622ac0.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Slerp_00622ac0",
       "source_order": 220123
     },
     {
@@ -2237,13 +2249,12 @@
           "resolved": 7972648
         }
       ],
-      "source_sha256": "18376cba76583fa842b3a389269d3b7d09c991b6421cabd8e147d4c3a091d3b0",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Build_Quaternion_00622c60.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Build_Quaternion_00622c60",
       "source_order": 220124
     },
     {
@@ -2304,13 +2315,12 @@
           "resolved": 4293491268
         }
       ],
-      "source_sha256": "9ea6758e6754b9113a2faf01a3a54564504997bff5cfb7c6b396a3ee95c4f67b",
-      "source": "src/recovered/unowned/Axis_To_Quat_006229b0.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Axis_To_Quat_006229b0",
       "source_order": 220122
     },
     {
@@ -2355,13 +2365,12 @@
           "resolved": 7976952
         }
       ],
-      "source_sha256": "8e936c9b32b74c15fdb5bb874db4291124cd0e7f7f47a03369a5e7db2ac1b5b3",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Build_Matrix3D_00622eb0.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Build_Matrix3D_00622eb0",
       "source_order": 220125
     },
     {
@@ -2542,13 +2551,12 @@
           "resolved": 4293491550
         }
       ],
-      "source_sha256": "2dca4b8e3826e5f5e3006cd6944c9773831a27fb95683b40f33d818a60d3ddea",
-      "source": "src/recovered/classes/Quaternion/Quaternion_Trackball_00622690.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_Trackball_00622690",
       "source_order": 220121
     },
     {
@@ -2577,13 +2585,12 @@
           "resolved": 7972664
         }
       ],
-      "source_sha256": "f187781ff421ef42857c0ff8965e0a49f164db9ba2fe38ec05b97d0c6561a6b3",
-      "source": "src/recovered/classes/Quaternion/Quaternion_operator_multiply_00622400.cpp",
+      "source_sha256": "2468f6ce899942733a4026abbebf87006da4042cdb026619d5d7c2982e58e704",
+      "source": "src/recovered/quat.cpp",
       "population": "population-4254",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Quaternion_operator_multiply_00622400",
       "source_order": 220117
     }
   ]
