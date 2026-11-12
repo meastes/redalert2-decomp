@@ -40340,5 +40340,120 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 20
+ },
+ "brain": {
+  "source": "src/recovered/brain.cpp",
+  "route": "A",
+  "unit": "brain.cpp",
+  "data": [],
+  "population": "population-2693",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "00437910",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437a00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437bc0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437c30",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437c70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437cc0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437d30",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437da0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00437f80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00438050",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00438050",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004380e0",
+    "bytes": 13,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/VectorClass_NeuronClass_ptr_Fetch_004380e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004380f0",
+    "bytes": 62,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/VectorClass_NeuronClass_ptr_operator_equal_004380f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "00438130",
+    "bytes": 174,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/VectorClass_NeuronClass_ptr_Resize_00438130.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004381e0",
+    "bytes": 39,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/VectorClass_NeuronClass_ptr_Clear_004381e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "00438210",
+    "bytes": 51,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/VectorClass_NeuronClass_ptr_ID_object_00438210.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "00438250",
+    "bytes": 27,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/VectorClass_NeuronClass_ptr_ID_pointer_00438250.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "00438270",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/00438270.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   }
+  ],
+  "unit_functions": 36
  }
 }
