@@ -93,16 +93,16 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/BuildingClass/ComPtr_IPersist_Query_00454bf0.cpp",
-   "old": "other->QueryInterface(*iid,",
-   "new": "other->QueryInterface(unknown_uuid_IPersist_7cf208,",
+   "source": "src/recovered/building.cpp",
+   "old": "        IPersist *pointer;\n        result = other->QueryInterface(*iid,",
+   "new": "        IPersist *pointer;\n        result = other->QueryInterface(unknown_uuid_IPersist_7cf208,",
    "why": "Inside an explicit specialisation the class template parameter `iid` is not in scope in ISO C++ (VC6 kept it). It is &unknown_uuid_IPersist_7cf208 in this specialisation, so *iid is that GUID.",
    "verified": true
   },
   {
-   "source": "src/recovered/classes/BuildingClass/ComPtr_IPiggyback_Query_00454c70.cpp",
-   "old": "other->QueryInterface(*iid,",
-   "new": "other->QueryInterface(unknown_uuid_IPiggyback_7cfc30,",
+   "source": "src/recovered/building.cpp",
+   "old": "        IPiggyback *pointer;\n        result = other->QueryInterface(*iid,",
+   "new": "        IPiggyback *pointer;\n        result = other->QueryInterface(unknown_uuid_IPiggyback_7cfc30,",
    "why": "As ComPtr_IPersist_Query: iid is &unknown_uuid_IPiggyback_7cfc30 in this specialisation.",
    "verified": true
   },
@@ -688,7 +688,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_Can_Enter_Cell_004453b0.cpp",
+   "source": "src/recovered/building.cpp",
    "old": "struct UnknownBuildingCellArg {\n    char unknown_00[0x24];\n",
    "new": "struct UnknownBuildingCellArg {\n#if defined(__LP64__)\n    char unknown_00[0x32];   // NATIVE: CellClass::MapCoords is at +0x32 on arm64 (in AbstractClass's tail padding; static_assert in behaviour_map_dimensions.cpp)\n#else\n    char unknown_00[0x24];\n#endif\n",
    "why": "The cell argument's view places MapCoords at the VC6 +0x24 (after the 0x24-byte AbstractClass); natively CellClass::MapCoords is at +0x32 (clang places it in AbstractClass's tail padding), so the view read garbage cells (the ASan skirmish run placed map buildings through BuildingClass slot 101 at wrong cells). Native only.",
@@ -954,7 +954,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_Limbo_00442060.cpp",
+   "source": "src/recovered/building.cpp",
    "old": "    char unknown_000[0x44];\n    int Overlay;                                // +0x044 (-1: none)\n    char unknown_048[0x11E - 0x48];\n    unsigned char unknown_11e;                  // +0x11E (overlay data)\n    char unknown_11f[0x122 - 0x11F];\n    char unknown_122;                           // +0x122 (buildings counting on the cell)\n};\n",
    "new": "#if defined(__LP64__)   // NATIVE (Scout1108): CellClass's arm64 offsets\n    char unknown_000[0x70];\n    int Overlay;                                // +0x070 OverlayIndex\n    char unknown_048[0x166 - 0x74];\n    unsigned char unknown_11e;                  // +0x166 OverlayData\n    char unknown_11f[0x16A - 0x167];\n    char unknown_122;                           // +0x16A\n};\nstatic_assert(__builtin_offsetof(UnknownBuildingCell52, Overlay) == 0x70, \"CellClass OverlayIndex (arm64)\");\nstatic_assert(__builtin_offsetof(UnknownBuildingCell52, unknown_11e) == 0x166, \"CellClass OverlayData (arm64)\");\nstatic_assert(__builtin_offsetof(UnknownBuildingCell52, unknown_122) == 0x16A, \"CellClass unknown_122 (arm64)\");\n#else\n    char unknown_000[0x44];\n    int Overlay;                                // +0x044 (-1: none)\n    char unknown_048[0x11E - 0x48];\n    unsigned char unknown_11e;                  // +0x11E (overlay data)\n    char unknown_11f[0x122 - 0x11F];\n    char unknown_122;                           // +0x122 (buildings counting on the cell)\n};\n#endif\n",
    "why": "M11 fault (Scout1108): this view decremented CellClass +0x122 at native +0x122, the third byte of the real class's AltOccupierPtr (+0x120 on arm64), leaving the bridge occupier 0x0000000000FF0000 (a construction yard's adjacent cells, 0x00442060 removing the building's marks); Evaluate_Cell 0x006C6130 then faulted reading it at frame ~1000 on '#5'. CellClass's arm64 offsets (shared/cell_class.hpp's real class, measured by native/tools/view_audit.py, which compares every cell view's i686 and arm64 record layouts with the real class's). ",
@@ -1240,7 +1240,7 @@
    "why": "Pointer width (Scout1177, M22: Allied campaign 4 faulted in TechnoClass slot 25 0x006CF3C0 reading a sign-extended 32-bit house address): ObjectClass slot 25 (Visual_Character, hypothesis) takes the viewing house as a DWORD (arg2; Can_Fire 0x006C9260 passes (int)House, every other caller 0). Natively the parameter is pointer-sized intptr_t in every declaration and override, so the house address survives; the VC6 meaning is kept."
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_unknown_slot25_0044f600.cpp",
+   "source": "src/recovered/building.cpp",
    "old": "int BuildingClass::unknown_slot25(bool arg1, int arg2)\n{",
    "new": "int BuildingClass::unknown_slot25(bool arg1, intptr_t arg2)\n{",
    "why": "Pointer width (Scout1177, M22: Allied campaign 4 faulted in TechnoClass slot 25 0x006CF3C0 reading a sign-extended 32-bit house address): ObjectClass slot 25 (Visual_Character, hypothesis) takes the viewing house as a DWORD (arg2; Can_Fire 0x006C9260 passes (int)House, every other caller 0). Natively the parameter is pointer-sized intptr_t in every declaration and override, so the house address survives; the VC6 meaning is kept."
@@ -2296,7 +2296,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_Docking_Coord_004440e0.cpp",
+   "source": "src/recovered/building.cpp",
    "old": "CoordStruct BuildingClass::unknown_slot41(int dock) const\n",
    "new": "CoordStruct BuildingClass::unknown_slot41(intptr_t dock) const   // NATIVE: pointer-sized\n",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
@@ -2324,37 +2324,44 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_Captured_00444660.cpp",
-   "old": "unknown_slot41((int)",
-   "new": "unknown_slot41((intptr_t)",
+   "source": "src/recovered/building.cpp",
+   "old": "            else if(unknown_slot150(19,contact)==1 && (Type->WeaponsFactory || Coord_Difference(contact->Center_Coord(),unknown_slot41((int)",
+   "new": "            else if(unknown_slot150(19,contact)==1 && (Type->WeaponsFactory || Coord_Difference(contact->Center_Coord(),unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_Find_Exit_Cell_0044a400.cpp",
-   "old": "unknown_slot41((int)",
-   "new": "unknown_slot41((intptr_t)",
+   "source": "src/recovered/building.cpp",
+   "old": "        Cell dock = Cell(unknown_slot41((int)",
+   "new": "        Cell dock = Cell(unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_Receive_Message_004397f0.cpp",
-   "old": "unknown_slot41((int)",
-   "new": "unknown_slot41((intptr_t)",
+   "source": "src/recovered/building.cpp",
+   "old": "                CellClass *cell=&Map[unknown_slot41((int)",
+   "new": "                CellClass *cell=&Map[unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_unknown_slot19_00444340.cpp",
-   "old": "unknown_slot41((int)",
-   "new": "unknown_slot41((intptr_t)",
+   "source": "src/recovered/building.cpp",
+   "old": "    if (Type->Helipad) {\n        return unknown_slot41((int)",
+   "new": "    if (Type->Helipad) {\n        return unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/BuildingClass/BuildingClass_unknown_slot281_004442b0.cpp",
-   "old": "unknown_slot41((int)",
-   "new": "unknown_slot41((intptr_t)",
+   "source": "src/recovered/building.cpp",
+   "old": "    if (Type->UnitRepair) {\n        return unknown_slot41((int)",
+   "new": "    if (Type->UnitRepair) {\n        return unknown_slot41((intptr_t)",
+   "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/building.cpp",
+   "old": "{\n    return unknown_slot41((int)",
+   "new": "{\n    return unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
