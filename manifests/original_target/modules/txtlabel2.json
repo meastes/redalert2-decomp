@@ -31,6 +31,12 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?Unknown_Free_Art_Sets_006F2130@@YIXXZ",
+   "entry": "006f2130",
+   "body_bytes": 239,
+   "padding_bytes": 1
+  },
+  {
    "symbol": "?Unknown_Load_Art_Buffers_006F2260@@YIXXZ",
    "entry": "006f2260",
    "body_bytes": 85,
@@ -41,6 +47,24 @@
    "entry": "006f22f0",
    "body_bytes": 147,
    "padding_bytes": 13
+  },
+  {
+   "symbol": "?Unknown_Free_Art_Sets_006F2510@@YIXXZ",
+   "entry": "006f2510",
+   "body_bytes": 143,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "?Unknown_006F2AB0@@YIXXZ",
+   "entry": "006f2ab0",
+   "body_bytes": 101,
+   "padding_bytes": 11
+  },
+  {
+   "symbol": "?Unknown_006F2C00@@YIXXZ",
+   "entry": "006f2c00",
+   "body_bytes": 55,
+   "padding_bytes": 9
   },
   {
    "symbol": "?Unknown_006F2C40@@YIXXZ",
@@ -151,6 +175,18 @@
    "padding_bytes": 11
   },
   {
+   "symbol": "?Unknown_6F4450@@YIXXZ",
+   "entry": "006f4450",
+   "body_bytes": 113,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Unknown_Reload_Art_006F44D0@@YIXXZ",
+   "entry": "006f44d0",
+   "body_bytes": 184,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?Unknown_Get_Art_006f4590@@YI_NXZ",
    "entry": "006f4590",
    "body_bytes": 6,
@@ -205,7 +241,7 @@
    "padding_bytes": 10
   }
  ],
- "code_bytes": 4960,
+ "code_bytes": 5840,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -226,36 +262,6 @@
    "function_entry": true
   },
   {
-   "site": "006f4450",
-   "symbol": "?Unknown_006F5150@@YIXXZ",
-   "target": "006f5150",
-   "function_entry": true
-  },
-  {
-   "site": "006f4450",
-   "symbol": "?Unknown_006F5400@@YIXXZ",
-   "target": "006f5400",
-   "function_entry": true
-  },
-  {
-   "site": "006f44d0",
-   "symbol": "?Unknown_006F5150@@YIXXZ",
-   "target": "006f5150",
-   "function_entry": true
-  },
-  {
-   "site": "006f44d0",
-   "symbol": "?Unknown_006F5400@@YIXXZ",
-   "target": "006f5400",
-   "function_entry": true
-  },
-  {
-   "site": "006f44d0",
-   "symbol": "?Unknown_006F4B00@@YIXXZ",
-   "target": "006f4b00",
-   "function_entry": true
-  },
-  {
    "site": "006a0c50",
    "symbol": "?Unknown_Get_Art_006f4590@@YI_NXZ",
    "target": "006f4590",
@@ -265,6 +271,24 @@
    "site": "0065bc70",
    "symbol": "?Unknown_Free_Art_Set_006F30F0@@YIXXZ",
    "target": "006f30f0",
+   "function_entry": true
+  },
+  {
+   "site": "00536e20",
+   "symbol": "?Unknown_Free_Art_Sets_006F2510@@YIXXZ",
+   "target": "006f2510",
+   "function_entry": true
+  },
+  {
+   "site": "0051a330",
+   "symbol": "?Unknown_Reload_Art_006F44D0@@YIXXZ",
+   "target": "006f44d0",
+   "function_entry": true
+  },
+  {
+   "site": "00467a20",
+   "symbol": "?Unknown_006F2AB0@@YIXXZ",
+   "target": "006f2ab0",
    "function_entry": true
   },
   {
@@ -319,6 +343,12 @@
    "site": "00656890",
    "symbol": "?Unknown_Free_Art_Set_006F30F0@@YIXXZ",
    "target": "006f30f0",
+   "function_entry": true
+  },
+  {
+   "site": "005aaa40",
+   "symbol": "?Unknown_006F2AB0@@YIXXZ",
+   "target": "006f2ab0",
    "function_entry": true
   },
   {
@@ -394,6 +424,10 @@
   {
    "symbol": "?Unknown_006F4C90@@YIXHH@Z",
    "address": "006f4c90"
+  },
+  {
+   "symbol": "?Unknown_006F5400@@YIXXZ",
+   "address": "006f5400"
   },
   {
    "symbol": "?Unknown_6F42D0@@YIXXZ",
@@ -516,6 +550,10 @@
    "address": "00ac10fc"
   },
   {
+   "symbol": "?unknown_art_ac1104@@3PAXA",
+   "address": "00ac1104"
+  },
+  {
    "symbol": "?unknown_art_ac1120@@3PAXA",
    "address": "00ac1120"
   },
@@ -538,6 +576,38 @@
   {
    "symbol": "?unknown_art_ac113c@@3PAVUnknownArtData_006f2390@@A",
    "address": "00ac113c"
+  },
+  {
+   "symbol": "?unknown_art_ac1140@@3PAXA",
+   "address": "00ac1140"
+  },
+  {
+   "symbol": "?unknown_art_ac1144@@3PAVUnknownArtData_006f2390@@A",
+   "address": "00ac1144"
+  },
+  {
+   "symbol": "?unknown_art_ac1148@@3PAXA",
+   "address": "00ac1148"
+  },
+  {
+   "symbol": "?unknown_art_ac114c@@3PAVUnknownArtData_006f2390@@A",
+   "address": "00ac114c"
+  },
+  {
+   "symbol": "?unknown_art_ac1150@@3PAXA",
+   "address": "00ac1150"
+  },
+  {
+   "symbol": "?unknown_art_ac1154@@3PAVUnknownArtData_006f2390@@A",
+   "address": "00ac1154"
+  },
+  {
+   "symbol": "?unknown_art_ac116c@@3PAXA",
+   "address": "00ac116c"
+  },
+  {
+   "symbol": "?unknown_art_ac1170@@3PAVUnknownArtData_006f2390@@A",
+   "address": "00ac1170"
   },
   {
    "symbol": "?unknown_art_ac1178@@3PAXA",
@@ -808,12 +878,20 @@
    "address": "00ac1124"
   },
   {
+   "symbol": "?unknown_flag_ac1174@@3_NA",
+   "address": "00ac1174"
+  },
+  {
    "symbol": "?unknown_flag_ac119c@@3_NA",
    "address": "00ac119c"
   },
   {
    "symbol": "?unknown_flag_ac11b0@@3_NA",
    "address": "00ac11b0"
+  },
+  {
+   "symbol": "?unknown_flag_ac1217@@3_NA",
+   "address": "00ac1217"
   },
   {
    "symbol": "?unknown_flag_ac1224@@3_NA",
@@ -970,6 +1048,14 @@
   {
    "symbol": "?unknown_name_7f8724@@3QBDB",
    "address": "007f8724"
+  },
+  {
+   "symbol": "?unknown_name_7f8728@@3QBDB",
+   "address": "007f8728"
+  },
+  {
+   "symbol": "?unknown_name_7f872c@@3QBDB",
+   "address": "007f872c"
   },
   {
    "symbol": "?unknown_name_7f8740@@3QBDB",
@@ -1418,14 +1504,6 @@
    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
   },
   {
-   "kind": "kept",
-   "entry": "006f2130",
-   "bytes": 239,
-   "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Free_Art_Sets_006f2130.cpp",
-   "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-  },
-  {
    "kind": "split",
    "entry": "006f2220",
    "bytes": 6,
@@ -1546,14 +1624,6 @@
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
-   "kind": "kept",
-   "entry": "006f2510",
-   "bytes": 143,
-   "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Free_Art_Sets_006f2510.cpp",
-   "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-  },
-  {
    "kind": "split",
    "entry": "006f25a0",
    "bytes": 6,
@@ -1666,14 +1736,6 @@
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
-   "kind": "kept",
-   "entry": "006f2ab0",
-   "bytes": 101,
-   "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Release_Backdrop_006f2ab0.cpp",
-   "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-  },
-  {
    "kind": "split",
    "entry": "006f2b20",
    "bytes": 6,
@@ -1720,14 +1782,6 @@
    "population": "population-3726",
    "source": "src/recovered/unowned/Unknown_Free_Backdrop_006f2bd0.cpp",
    "cause": "held by population-3726 under another option set (/O2 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "kept",
-   "entry": "006f2c00",
-   "bytes": 55,
-   "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Free_Art_Pair_006f2c00.cpp",
-   "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
   },
   {
    "kind": "kept",
@@ -1882,22 +1936,6 @@
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
-   "kind": "kept",
-   "entry": "006f4450",
-   "bytes": 113,
-   "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Release_Art_006f4450.cpp",
-   "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-  },
-  {
-   "kind": "kept",
-   "entry": "006f44d0",
-   "bytes": 184,
-   "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Reload_Art_006f44d0.cpp",
-   "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-  },
-  {
    "kind": "split",
    "entry": "006f45a0",
    "bytes": 54,
@@ -1964,18 +2002,6 @@
    "module_symbol": "?Unknown_Get_Art_006f45e0@@YIPAXXZ"
   },
   {
-   "site": "006f4450",
-   "target": "006f5400",
-   "symbol": "?Unknown_006F5400@@YIXXZ",
-   "module_symbol": "?Unknown_6F5400@@YIXXZ"
-  },
-  {
-   "site": "006f44d0",
-   "target": "006f5400",
-   "symbol": "?Unknown_006F5400@@YIXXZ",
-   "module_symbol": "?Unknown_6F5400@@YIXXZ"
-  },
-  {
    "site": "006f4620",
    "target": "006f4b00",
    "symbol": "?Unknown_Load_Art_Buffers_006F4B00@@YIXXZ",
@@ -1988,7 +2014,7 @@
    "module_symbol": "?Unknown_006F4B00@@YIXXZ"
   }
  ],
- "stand_in_reference_count": 5,
+ "stand_in_reference_count": 3,
  "residual_split": {
   "rows": 78,
   "bytes": 7586
@@ -1998,7 +2024,7 @@
   "bytes": 724
  },
  "residual_kept": {
-  "rows": 13,
-  "bytes": 1713
+  "rows": 7,
+  "bytes": 878
  }
 }
