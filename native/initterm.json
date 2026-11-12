@@ -1466,7 +1466,7 @@
   {"index": 1459, "slot": "0x007CA6D0", "entry": "0x00539320", "symbol": "_$E35", "source": "src/recovered/header_statics/00539170/HeaderStatics_l_init_00539320.cpp", "kind": "implicit"},
   {"index": 1460, "slot": "0x007CA6D4", "entry": "0x00539340", "symbol": "_$E38", "source": "src/recovered/header_statics/00539170/HeaderStatics_static_rect_init_00539340.cpp", "kind": "implicit"},
   {"index": 1461, "slot": "0x007CA6D8", "entry": "0x00539360", "symbol": "_$E43", "source": "src/recovered/classes/LineTrail/LineTrail_list_init_00539360.cpp", "kind": "implicit"},
-  {"index": 1462, "slot": "0x007CA6DC", "entry": "0x00539BD0", "symbol": "_$E2", "source": "src/recovered/header_statics/00539bd0/HeaderStatics_empty_rect_init_00539bd0.cpp", "kind": "implicit"},
+  {"index": 1462, "slot": "0x007CA6DC", "entry": "0x00539BD0", "symbol": "_$E2", "source": "src/recovered/list.cpp", "kind": "implicit"},
   {"index": 1463, "slot": "0x007CA6E0", "entry": "0x0053AEF0", "symbol": "_$E2", "source": "src/recovered/loaddlg.cpp", "kind": "implicit"},
   {"index": 1464, "slot": "0x007CA6E4", "entry": "0x0053AF10", "symbol": "_$E5", "source": "src/recovered/loaddlg.cpp", "kind": "implicit"},
   {"index": 1465, "slot": "0x007CA6E8", "entry": "0x0053AF40", "symbol": "_$E8", "source": "src/recovered/loaddlg.cpp", "kind": "implicit"},
