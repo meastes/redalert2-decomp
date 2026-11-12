@@ -42617,5 +42617,23 @@
    }
   ],
   "unit_functions": 7
+ },
+ "edit": {
+  "source": "src/recovered/edit.cpp",
+  "route": "A",
+  "unit": "edit.cpp",
+  "data": [],
+  "population": "population-1886",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004b2950",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
