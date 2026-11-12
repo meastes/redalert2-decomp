@@ -33256,5 +33256,25 @@
    }
   ],
   "unit_functions": 62
+ },
+ "terrain": {
+  "source": "src/recovered/terrain.cpp",
+  "route": "A",
+  "unit": "terrain.cpp",
+  "data": [],
+  "population": "population-3691",
+  "form": "one include block",
+  "switches": [
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "006e3000",
+    "lines": 14
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 29
  }
 }
