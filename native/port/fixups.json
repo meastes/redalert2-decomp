@@ -2149,14 +2149,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/gdlg_supp/Fill_Side_Combos_4d16d0_004d16d0.cpp",
+   "source": "src/recovered/gdlgsupp.cpp",
    "old": "#include \"shared/gdlg_supp.hpp\"\n",
    "new": "#include \"shared/gdlg_supp.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declarations for the slot-entry handle helpers (native/link/native_event_data.cpp). Scout1242.",
    "verified": false
   },
   {
-   "source": "src/recovered/gdlg_supp/Fill_Side_Combos_4d16d0_004d16d0.cpp",
+   "source": "src/recovered/gdlgsupp.cpp",
    "old": "data == (int)unknown_player_a72d44)",
    "new": "Native_Entry_From_Handle(data) == (void *)unknown_player_a72d44)   /* NATIVE: slot-entry handle */",
    "why": "Lobby slot combos hold a 32-bit handle for their slot entry natively (Refill_Slot_Combos 0x005CA6C0 fixup, native/link/native_event_data.cpp); this reader cast the item data straight back to NodeNameType *, so natively it saw 0x4000000n: never equal to the open/closed/AI/observer sentinels, so every slot read as a seated human and an observer slot never got the observer side list (the int comparison with the observer entry's cut address failed). The handle is decoded here as at the other readers (Join_Lobby_Dialog_Proc 0x005C2330, Host_Dialog_Proc 0x005BEFE0); -1/0 and the other combos' small integers decode to 0 as before. Scout1242 (64/32 audit).",
