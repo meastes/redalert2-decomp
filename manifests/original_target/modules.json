@@ -37658,5 +37658,23 @@
    }
   ],
   "unit_functions": 4
+ },
+ "nullconn": {
+  "source": "src/recovered/nullconn.cpp",
+  "route": "A",
+  "unit": "nullconn.cpp",
+  "data": [],
+  "population": "population-3050",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005cdb40",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 9
  }
 }

@@ -4,8 +4,8 @@
     "id": "population-3050",
     "inventory_sha256": "9beab8513dd053e35fe7193292a02a850206abd6c1f9266ee507ebd8c66f6218",
     "gaps_sha256": "f3fc4f5809587122462251532e8b7751a3da499179cedf49c6020ab784b43ef6",
-    "historical_population_sha256": "bc9badf255bfbe70ece9cd17f7752996a84dd93cf10c0a3c0f58e3752f6d819a",
-    "historical_acceptance_sha256": "118ed2898a0c9e70a69b2fc04124da287d9754ddd89e75743c54d7652cf9cfa6"
+    "historical_population_sha256": "227a43a7c6ffdd4522d4c11812f04f7a854ac22c41fd48f5eb26d37f41ac214a",
+    "historical_acceptance_sha256": "310ed74f0cc24109ed7bafef2eda2b08afebaba837b6b12a37a6b77a2c051921"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4219,7 +4219,22 @@
     "??_EWinModemClass@@UAEPAXI@Z": 7558672,
     "??_EWaveClass@@UAEPAXI@Z": 7489024,
     "??_EBitTextClass@@UAEPAXI@Z": 4402464,
-    "??_EConvertClass@@UAEPAXI@Z": 4743456
+    "??_EConvertClass@@UAEPAXI@Z": 4743456,
+    "?Clear@VoxelLibrary@@QAEXXZ": 7442704,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z": 7336784,
+    "?Render@ObjectClass@@UAE_NPAVRect@@_N1@Z": 6108384,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z": 7393136,
+    "?Render@AnimClass@@UAE_NPAVRect@@_N1@Z": 4328992,
+    "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Message_Handler@ScrollClass@@QAEXPAUHWND__@@AAI1AAJ@Z": 6726656,
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -4248,13 +4263,12 @@
           "resolved": 4293604120
         }
       ],
-      "source_sha256": "0e86a29d49d6240b447767518bf254129cc5514facc1f255c31f5e40c14858cc",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_Init_port_005cdbb0.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_Init_port_005cdbb0",
       "source_order": 119196
     },
     {
@@ -4299,13 +4313,12 @@
           "resolved": 1787029
         }
       ],
-      "source_sha256": "8d70f728173d100f97d2faa82a6ad0485f09235050ff29b2efe6f1874d14c533",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_constructor_005cdb40.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_constructor_005cdb40",
       "source_order": 119194
     },
     {
@@ -4342,13 +4355,12 @@
           "resolved": 1470473
         }
       ],
-      "source_sha256": "f64697a16f555491efc7848ff4edf10a3a11bfb9b57c99a3d2fd66e92afc081d",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_Send_005cdbd0.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_Send_005cdbd0",
       "source_order": 119197
     },
     {
@@ -4377,13 +4389,12 @@
           "resolved": 4293603851
         }
       ],
-      "source_sha256": "b0d365cccacf6f579f3dcde34cf22f898063f146971a9000fee6b2e0a99ecd21",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_Init_005cdcc0.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_Init_005cdcc0",
       "source_order": 119200
     },
     {
@@ -4436,13 +4447,12 @@
           "resolved": 1785922
         }
       ],
-      "source_sha256": "b107d7fc61da7a61eedd72098fbbaf90b82e7402bdcd0e70912740e000f931d5",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_scalar_deleting_destructor_005cdcd0.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_scalar_deleting_destructor_005cdcd0",
       "source_order": 119201
     },
     {
@@ -4462,13 +4472,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "e3c37a6624b86060323eb8496283402a4bb16dfcc54c485416792724a675cbec",
       "relocations": [],
-      "source_sha256": "e2cd7d9a9a00db0513d7b4b277a730c2b09d1aa3c00f8157d1632d4c19ff5b9c",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_Compute_CRC_005cdc80.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_Compute_CRC_005cdc80",
       "source_order": 119198
     },
     {
@@ -4513,13 +4522,12 @@
           "resolved": 4293604084
         }
       ],
-      "source_sha256": "2018bbe38f4fd2afc303a6f98d39a1590dcd64802e7131a6892a8602e019c436",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_destructor_005cdb90.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_destructor_005cdb90",
       "source_order": 119195
     },
     {
@@ -4539,13 +4547,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "ad5e04667b2ef8ae67a15a9b334092beaf248a2e0302531571220d3e8fb3e5b0",
       "relocations": [],
-      "source_sha256": "eacb68915477e4153f8905c97785b6e6caa46cd22aa892314bc6877c3235609d",
-      "source": "src/recovered/classes/NullModemConnClass/NullModemConnClass_Packet_Overhead_Size_005cdcb0.cpp",
+      "source_sha256": "8c751dc8180d48d13d9461cdf66011aebd3cbd9fbbd62ba4ca640511ab1c1d5d",
+      "source": "src/recovered/nullconn.cpp",
       "population": "population-3050",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NullModemConnClass_Packet_Overhead_Size_005cdcb0",
       "source_order": 119199
     }
   ]
