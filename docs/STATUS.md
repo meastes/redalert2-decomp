@@ -17,7 +17,8 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Count-calibrated C/C++ bytes (rows whose named locals were chosen by count calibration under the user's three conditions, 2026-11-09; own category, included in the matched C/C++ bytes above) | 14,606 in 7 regions (0.39% of .text) |
 | Evidenced inline assembly body bytes (cited TibSun `__asm`; own category beside library code, not C/C++ credit) | 2,514 (0.07% of .text) |
 | Frozen padding bytes | 142,993 |
-| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 30 module(s): 475 functions, 124,912 code bytes; **1,583 data bytes compiler-emitted and proven at their original addresses** in 40 sections, 1,472 bytes of vtable/RTTI copies kept elsewhere; 38 header gaps (withheld template details, modules.json header_gaps; no bytes) in 17 module(s); own ledger, no .text credit (b64pipe, b64straw, base64, blowpipe, blwstraw, buff, buffer, building, category, ccfile, cdfile, cstraw, facing, gadget, ipxaddr, lzo1x_c, lzo1x_d, milsectmr, mpu, pipe, radio, random, rawfile, rle, shapebtn, shapipe, shastraw, straw, swizzle, version) |
+| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 31 module(s): 711 functions, 210,684 code bytes; **1,583 data bytes compiler-emitted and proven at their original addresses** in 40 sections, 4,090 bytes of vtable/RTTI copies kept elsewhere; 38 header gaps (withheld template details, modules.json header_gaps; no bytes) in 17 module(s); own ledger, no .text credit (b64pipe, b64straw, base64, blowpipe, blwstraw, buff, buffer, building, category, ccfile, cdfile, cstraw, facing, gadget, house, ipxaddr, lzo1x_c, lzo1x_d, milsectmr, mpu, pipe, radio, random, rawfile, rle, shapebtn, shapipe, shastraw, straw, swizzle, version) |
+| Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 2 unit(s): 458 functions, 185,580 code bytes; residual rows in their own files: **split 174 rows, 11,337 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 0 rows, 0 bytes** (not exact when moved), kept by rule 1 rows, 1,464 bytes; 27 per-unit switches kept; 130 stand-in references from other units |
 | C runtime / library bytes (.text >= 0x781000; library ledger, not source credit) | 87,989 (2.33% of .text; 110 matched) |
 | Linked library bytes (identified archive members built from the pinned SP3 LIBCMT/COMSUPP and VC98 import libraries; manifests/original_target/library.json; not source credit) | 89,127 in 899 sections (2.36% of .text) |
 | Handwritten assembly reproduced from adopted TibSun .asm sources (manifests/original_target/assembly.json; own ledger) | 16,999 in 51 procedures |
@@ -2399,6 +2400,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `89263278d` | 2026-11-11 19:38 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `3a5e362d9` | 2026-11-11 22:18 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `39d820fc3` | 2026-11-11 22:18 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `418f6355a` | 2026-11-11 22:37 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 
 <!-- /generated:status -->
 
