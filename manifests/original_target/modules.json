@@ -25355,5 +25355,34 @@
    }
   ],
   "unit_functions": 57
+ },
+ "animtype": {
+  "source": "src/recovered/animtype.cpp",
+  "route": "A",
+  "unit": "animtype.cpp",
+  "data": [],
+  "population": "population-3599",
+  "form": "one include block",
+  "switches": [
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "00425140",
+    "lines": 9
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00426760",
+    "bytes": 4,
+    "population": "population-42",
+    "source": "src/recovered/classes/ObjectTypeClass/00426760.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   }
+  ],
+  "unit_functions": 24
  }
 }
