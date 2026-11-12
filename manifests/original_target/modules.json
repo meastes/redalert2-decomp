@@ -30632,5 +30632,50 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 69
+ },
+ "stats": {
+  "source": "src/recovered/stats.cpp",
+  "route": "A",
+  "unit": "stats.cpp",
+  "data": [],
+  "population": "population-4089",
+  "form": "one include block",
+  "switches": [
+   "RA2_STATS_UNIT"
+  ],
+  "include_blocks": [
+   {
+    "before": "00698ae0",
+    "lines": 23
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00698cd0",
+    "bytes": 27,
+    "population": "population-124",
+    "source": "src/recovered/00698cd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-124)"
+   },
+   {
+    "kind": "split",
+    "entry": "00698cf0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/00698cf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0069a160",
+    "bytes": 31,
+    "population": "population-3353",
+    "source": "src/recovered/unowned/unknown_restart_timer_0069a160.cpp",
+    "cause": "frozen in another population's inventory pass (population-3353)"
+   }
+  ],
+  "unit_functions": 21
  }
 }

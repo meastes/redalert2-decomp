@@ -1,5 +1,12 @@
-// Send_Statistics_Packet (Stats.CPP, 0x00698D00; keeps its current symbol): builds the game results packet and sends
-// it through the ladder client. `arg` selects the WDT host and SKU.
+// stats.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/stats.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
 #define RA2_STATS_UNIT
 #include "shared/win32_api.hpp"
 #include "shared/directdraw.hpp"
@@ -17,6 +24,68 @@
 #include "shared/unit_tracker.hpp"
 #include "shared/lobby.hpp"
 #include "shared/wol_sink.hpp"
+#define TRACKER(member) (*(UnitTrackerClass *)&player->member)
+#define UNIT_TOTALS(member) TRACKER(member).Get_All_Totals(), unknown_last_used_count_0069a110(TRACKER(member).Get_All_Totals(), TRACKER(member).UnitCount) * 4
+#include "shared/bench.hpp"
+#include "shared/system_timer.hpp"
+
+
+// Header-static dynamic initializers of the unit at 0x00698AE0:  the
+// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
+// (0x00698AE0-0x00698CC6); the other
+// drafts of this plan are emitted by these includes.
+
+
+// Dynamic initializer (0x00698B10, _$E) of b from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698B30, _$E) of c from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698B50, _$E) of angle45 from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698B70, _$E) of angle60 from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698B90, _$E) of angle90 from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698BB0, _$E) of g from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698BF0, _$E) of h from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698C20, _$E) of i from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698C50, _$E) of j from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698C80, _$E) of k from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698C90, _$E) of l from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00698CB0, _$E) of static_rect from the header(s) included
+// by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
+
+
+// Send_Statistics_Packet (Stats.CPP, 0x00698D00; keeps its current symbol): builds the game results packet and sends
+// it through the ladder client. `arg` selects the WDT host and SKU.
 
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(MEMORYSTATUS *status);
 extern "C" unsigned long __stdcall htonl(unsigned long value);
@@ -39,8 +108,6 @@ extern int unknown_elapsed_abd4e0;
 extern void *ProgramInstance;
 extern "C" __declspec(dllimport) int __stdcall GetFileTime(HANDLE file, FILETIME *created, FILETIME *accessed, FILETIME *written);
 
-#define TRACKER(member) (*(UnitTrackerClass *)&player->member)
-#define UNIT_TOTALS(member) TRACKER(member).Get_All_Totals(), unknown_last_used_count_0069a110(TRACKER(member).Get_All_Totals(), TRACKER(member).UnitCount) * 4
 
 int __fastcall unknown_last_used_count_0069a110(int const *slots, int count);
 
@@ -354,59 +421,28 @@ void __fastcall Unknown_00698D00(bool arg)
     delete[] packet;
     unknown_flag_a417c8 = true;
 }
-// @ref ??_C@_03HAAM@V?$CFs?$AA@=007f61b8
-// @ref ??_C@_04CBHN@CRAT?$AA@=007f6214
-// @ref ??_C@_04CDKL@SPED?$AA@=007f61bc
-// @ref ??_C@_04CFBP@TIME?$AA@=007f61dc
-// @ref ??_C@_04CGLJ@OOSY?$AA@=007f6254
-// @ref ??_C@_04CJNM@DATE?$AA@=007f61a8
-// @ref ??_C@_04CLAP@AFPS?$AA@=007f61d4
-// @ref ??_C@_04DAHF@MODE?$AA@=007f6224
-// @ref ??_C@_04DAPI@SHRT?$AA@=007f6234
-// @ref ??_C@_04ECLB@PLRS?$AA@=007f61ec
-// @ref ??_C@_04EJEM@SUPR?$AA@=007f622c
-// @ref ??_C@_04FKCE@IDNO?$AA@=007f6274
-// @ref ??_C@_04FPPO@VERS?$AA@=007f61b0
-// @ref ??_C@_04GKKC@PNGR?$AA@=007f61f4
-// @ref ??_C@_04JIPN@VIDM?$AA@=007f61c4
-// @ref ??_C@_04JNEP@DURA?$AA@=007f6244
-// @ref ??_C@_04KGIF@MEMO?$AA@=007f61cc
-// @ref ??_C@_04KKA@WDTT?$AA@=007f626c
-// @ref ??_C@_04KNPG@AIPL?$AA@=007f620c
-// @ref ??_C@_04MADF@PNGS?$AA@=007f61fc
-// @ref ??_C@_04MDPC@BAMR?$AA@=007f621c
-// @ref ??_C@_04MMFF@SPID?$AA@=007f61e4
-// @ref ??_C@_04NCKH@CRED?$AA@=007f623c
-// @ref ??_C@_04NELF@GSKU?$AA@=007f6264
-// @ref ??_C@_04OJA@TRNY?$AA@=007f625c
-// @ref ??_C@_04PFGM@SCEN?$AA@=007f6204
-// @ref ??_C@_04PPIB@FINI?$AA@=007f624c
-// @ref ??_C@_0CJ@HGG@Sending?5game?5results?4?5?5SawComple@=007f627c
-// @ref _?field_player_buildings_bought@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6148
-// @ref _?field_player_buildings_captured@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6170
-// @ref _?field_player_buildings_killed@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6168
-// @ref _?field_player_buildings_left@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6128
-// @ref _?field_player_clan@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6198
-// @ref _?field_player_color@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f60f8
-// @ref _?field_player_completion@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6188
-// @ref _?field_player_country@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6100
-// @ref _?field_player_crates_found@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6178
-// @ref _?field_player_credits@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6108
-// @ref _?field_player_handle@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f60e0
-// @ref _?field_player_harvested@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6180
-// @ref _?field_player_infantry_bought@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6138
-// @ref _?field_player_infantry_killed@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6158
-// @ref _?field_player_infantry_left@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6118
-// @ref _?field_player_ip@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6190
-// @ref _?field_player_lost_connection@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f61a0
-// @ref _?field_player_planes_bought@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6140
-// @ref _?field_player_planes_killed@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6160
-// @ref _?field_player_planes_left@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6120
-// @ref _?field_player_t_team@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f60f0
-// @ref _?field_player_team@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f60e8
-// @ref _?field_player_units_bought@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6130
-// @ref _?field_player_units_killed@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6150
-// @ref _?field_player_units_left@?4??Unknown_00698D00@@YIX_N@Z@4PADA=007f6110
-// @ref _?packet_size@?4??Unknown_00698D00@@YIX_N@Z@4HA=00abd518
-// @ref ??_C@_04OHGB@UNIT?$AA@=007f3504
-// @ref ??_C@_04CFJE@PROC?$AA@=007d20d0
+
+
+// int __fastcall unknown_last_used_count_0069a110(int const *slots, int count) (0x0069A110; no inventory row, no
+// direct callers): one past the index of the last nonzero entry of slots[0..count), 0 when all are zero.
+int __fastcall unknown_last_used_count_0069a110(int const *slots, int count)
+{
+    int result = 0;
+    for (int index = 0; index < count; index++) {
+        if (slots[index] != 0) {
+            result = index + 1;
+        }
+    }
+    return result;
+}
+
+
+extern BasicTimerClass<SystemTimerClass> GameTimer;
+extern bool GameTimerInUse;
+void Register_Game_Start_Time_0069a130()
+{
+    GameTimer=0;
+    GameTimerInUse=true;
+}
+
+// External relocations checked against original operands.
