@@ -4,8 +4,8 @@
     "id": "population-4301",
     "inventory_sha256": "e3904bfa22cf989d2d26a0e016aa2ca52c5e3d67a4090506b1b079d75be5f0b8",
     "gaps_sha256": "4f9095dc7124eab2120fdf153a9045bf73f463ee8ba9a29887bab38154c7913f",
-    "historical_population_sha256": "a2feb130e9145e54812e1fcd9fd09b226ecf32bf24b89e61cb960c6f8b3a2ed2",
-    "historical_acceptance_sha256": "66887d8f41ad84d097a97aecb8bf45f059357913e6dae2d21e6164215b5d33fe"
+    "historical_population_sha256": "0bfc97248049dff8f12d79f6874bf3a75be7af8bfe08300fc7e3255692dcc4dd",
+    "historical_acceptance_sha256": "9577b384c0a3fec448bc0b0c31d3ddf7d7ecf689d776069d1ad1c7b482384434"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12869,7 +12869,8 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Can_Always_Undeploy@BuildingTypeClass@@QBE_NXZ": 4582464
   },
   "regions": [
     {
@@ -12930,13 +12931,12 @@
           "resolved": 10752224
         }
       ],
-      "source_sha256": "0b433b7dd826b9bad1cb9fff23b83754431e412155054618a1a08a312a6ea7e3",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_diagonal_init_004ff450.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_004ff450",
       "source_order": 224702
     },
     {
@@ -12981,13 +12981,12 @@
           "resolved": 10752296
         }
       ],
-      "source_sha256": "686d0020a3814c534454cedd1860391a081269099476e997d516e0ae7c6a8be1",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_b_init_004ff480.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_004ff480",
       "source_order": 224703
     },
     {
@@ -13032,13 +13031,12 @@
           "resolved": 10752280
         }
       ],
-      "source_sha256": "68acc22b3271cb2a3c7265b5d41c374cc3f9273cd866af027dcfb911c7a683e7",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_c_init_004ff4a0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_004ff4a0",
       "source_order": 224704
     },
     {
@@ -13083,13 +13081,12 @@
           "resolved": 10752272
         }
       ],
-      "source_sha256": "55c4fb687bfc667afb80a5b971b33b9b5e15aafc934d1ba159f58d582f27129e",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_angle45_init_004ff4c0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_004ff4c0",
       "source_order": 224705
     },
     {
@@ -13134,13 +13131,12 @@
           "resolved": 10752232
         }
       ],
-      "source_sha256": "8eecf1020ff0e4ad0d47b14dad6aec18bd047f9b3c9272e0041ce4d6e616e686",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_angle60_init_004ff4e0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_004ff4e0",
       "source_order": 224706
     },
     {
@@ -13185,13 +13181,12 @@
           "resolved": 10752192
         }
       ],
-      "source_sha256": "abcb1ea1e8d861aaead02e4239ae8c0d10bdf45cf0c999d0440fb80977e54d13",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_angle90_init_004ff500.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_004ff500",
       "source_order": 224707
     },
     {
@@ -13268,13 +13263,12 @@
           "resolved": 10752304
         }
       ],
-      "source_sha256": "c62d77201f902ac6a992ac6e1497ae649c814b88e1a8ea7828f59024400b43d5",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_g_init_004ff520.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_004ff520",
       "source_order": 224708
     },
     {
@@ -13327,13 +13321,12 @@
           "resolved": 10752240
         }
       ],
-      "source_sha256": "eee1c554fc544e53153dc590258f7a6d4b442803175e3bece899d1c020287381",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_h_init_004ff560.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_004ff560",
       "source_order": 224709
     },
     {
@@ -13386,13 +13379,12 @@
           "resolved": 10752264
         }
       ],
-      "source_sha256": "848acfc50b6d5cd4081ee77abd1897c4c6a40ba8d0e41ac23d9f6a29840d4e70",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_i_init_004ff590.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_004ff590",
       "source_order": 224710
     },
     {
@@ -13445,13 +13437,12 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "7e807f10ed23b02e71bdbf2deeb1931bab5599563bc8800f14bb0013269f412d",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_j_init_004ff5c0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_004ff5c0",
       "source_order": 224711
     },
     {
@@ -13488,13 +13479,12 @@
           "resolved": 10752218
         }
       ],
-      "source_sha256": "56d56b660a24b4e5b7df4d82a58640f0069def8da2392e297a6f772b2c9e46af",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_k_init_004ff5f0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_004ff5f0",
       "source_order": 224712
     },
     {
@@ -13539,13 +13529,12 @@
           "resolved": 10752256
         }
       ],
-      "source_sha256": "ea0a06c54018738463bc138f37cccbad8d604d3f8d524cd228744dc556c96dd9",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_l_init_004ff600.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_004ff600",
       "source_order": 224713
     },
     {
@@ -13598,13 +13587,12 @@
           "resolved": 10752212
         }
       ],
-      "source_sha256": "2ba0671e636adc45ef532fce47cfc5449a215df677c8eda804518d18bc39c7a0",
-      "source": "src/recovered/header_statics/004ff450/HeaderStatics_static_rect_init_004ff620.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_static_rect_init_004ff620",
       "source_order": 224714
     },
     {
@@ -13624,13 +13612,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "17f9ff962dbe4fee08c7e3265f0c00b5820ad0356a67d7fdf0334886efc82949",
       "relocations": [],
-      "source_sha256": "f0fb5b297509a5d56552c76022d5ee3a6af798033e74f47c574f56ac3f13bddf",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Class_Of_00506950.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Class_Of_00506950",
       "source_order": 224749
     },
     {
@@ -13659,13 +13646,12 @@
           "resolved": 4294711484
         }
       ],
-      "source_sha256": "b42295e36438053c508f0e31bc169fbb3a2bcd4b0f82ba904316683c86ad5e93",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Save_00508710.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Save_00508710",
       "source_order": 224766
     },
     {
@@ -13685,13 +13671,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "064d069f2e06ccb426c95863836751de114581db7176c7a314bdb817aafd81a1",
       "relocations": [],
-      "source_sha256": "61351015d4c8cacbab78e8adfbe4489bd219fd2f5e384dd50c209475b9f72804",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot307_00508730.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot307_00508730",
       "source_order": 224767
     },
     {
@@ -13711,13 +13696,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "084b08f4fb3378bcb69485e25134f0b6c2c3d4201502d49ad723874d500e1845",
       "relocations": [],
-      "source_sha256": "5ba3f85b0bfefd29b90f37282940118a2ee57f9f48558a5407905cf9a9d2edcd",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot294_00508cf0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot294_00508cf0",
       "source_order": 224778
     },
     {
@@ -13737,13 +13721,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "f8f2d001ce57a315a640b5e8083443ae2fe66885ec4c51b02e752224ebbf3154",
       "relocations": [],
-      "source_sha256": "7e5d38bc902c2f2dd718f8edc02513d14242bc7e3d7cc55dc26756aae650559f",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Size_Of_005097b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Size_Of_005097b0",
       "source_order": 224804
     },
     {
@@ -13796,13 +13779,12 @@
           "resolved": 8002556
         }
       ],
-      "source_sha256": "6a1b8d4d420bfd075537dad8388da20e11d3637727ebaba52b35d3c56f5df038",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_GetClassID_005097c0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_GetClassID_005097c0",
       "source_order": 224805
     },
     {
@@ -13822,13 +13804,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a9afa4661cf71c421f9849e1103fce0e2bc6a391a4f0365ced832a6e31d9a0a9",
       "relocations": [],
-      "source_sha256": "9cb34ead0b27ee9e031d0a8c8f5c77f0deaa2f2a4af16ebd0fb8baaa922c33ba",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Kind_Of_00509800.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Kind_Of_00509800",
       "source_order": 224806
     },
     {
@@ -13865,13 +13846,12 @@
           "resolved": 2589974
         }
       ],
-      "source_sha256": "483cd35bbd06c1803c7a4d0bf1c49c69e90f4912100080b3029daddaf4a4bc19",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_scalar_deleting_destructor_00509810.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_scalar_deleting_destructor_00509810",
       "source_order": 224807
     },
     {
@@ -13891,13 +13871,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "999210270408eb63a80496c2a2571d0259f485b75ebd755f65ca14607861bf7d",
       "relocations": [],
-      "source_sha256": "8a540c53a021c0688c104e08bf4c16ff95eeff8da7f16df9f8480831480e25ec",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot296_00508850.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot296_00508850",
       "source_order": 224771
     },
     {
@@ -13917,8 +13896,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "e10e36803fa43e9e57c0378d902a41dfd96fbcbde0ce04d1c5878d270caebf19",
       "relocations": [],
-      "source_sha256": "3daa40e4690782d102e9a938d6f69d56509850c1f15a7a5f43e0bc1c26781964",
-      "source": "src/recovered/00509760.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13942,13 +13921,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "3f2d51500796882bc6e3c9db021fb1dd46c271f89c8b16fb796b659767994afb",
       "relocations": [],
-      "source_sha256": "3695fb72503f4f8aaa049a536173a9c69d7d46c6516b54ac6fc5c0d0cee8e776",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_5090d0_005090d0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_5090d0_005090d0",
       "source_order": 224785
     },
     {
@@ -13968,13 +13946,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c5d1f04fda375e0b5cd1a63e9461aa5c2be9fd31aba33b81c6574c208c1daedf",
       "relocations": [],
-      "source_sha256": "32f83d4e94eccb8fbe8647c6aa9180dcd28a80b0b79fd1f77f1b8445fa92db5c",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot310_00509470.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot310_00509470",
       "source_order": 224796
     },
     {
@@ -13994,8 +13971,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "22454e0fb8a438d335846488f6e4b2ed43b42dab110c43d6d174460faaf0d371",
       "relocations": [],
-      "source_sha256": "efcac23ebf8603ccd1c83da55e15db8d0aab6e7abf45eb211b8c0ae42eb84a51",
-      "source": "src/recovered/00509710.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14019,8 +13996,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d43debc37156b4fcca45478c628306968f9effa6e31e18b49c034248749ae0fc",
       "relocations": [],
-      "source_sha256": "0f2e70352ba95bc22f12254d693699fa2e77638d89b44ffdbc79a170d236fa84",
-      "source": "src/recovered/005096e0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14389,13 +14366,12 @@
           "resolved": 11272028
         }
       ],
-      "source_sha256": "6d3ec141f86b0251f663f70a65a675b6d2e27f007ecd991ccc454173586afd7e",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_constructor_004ff640.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_constructor_004ff640",
       "source_order": 224715
     },
     {
@@ -14448,13 +14424,12 @@
           "resolved": 2178015
         }
       ],
-      "source_sha256": "bcbb722241fbbe3ea1711438096f070d4f38e528d9b02d8c61de7f4603926128",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Init_004ff8b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Init_004ff8b0",
       "source_order": 224716
     },
     {
@@ -14779,13 +14754,12 @@
           "resolved": 4294717777
         }
       ],
-      "source_sha256": "5bad9183e097a179df428f8c97a302355b0e10d090281fc450289b380d68c946",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_destructor_004ff980.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_destructor_004ff980",
       "source_order": 224717
     },
     {
@@ -14814,13 +14788,12 @@
           "resolved": 4294731677
         }
       ],
-      "source_sha256": "e83dbded0b8bda9d57fe94d3d1745198c6c5757e4e2370fd760662185bbe8746",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Detach_00501cb0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Detach_00501cb0",
       "source_order": 224721
     },
     {
@@ -14849,13 +14822,12 @@
           "resolved": 1865170
         }
       ],
-      "source_sha256": "768f3e36aae9068fd5f55d61f81e7ad7ee4601a304b29e270637b0651d322e72",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot220_00502470.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot220_00502470",
       "source_order": 224723
     },
     {
@@ -14932,13 +14904,12 @@
           "resolved": 2694502
         }
       ],
-      "source_sha256": "cd02ef1b7181424ce971368c9f287fdcec9da5806b844e6a62443a0f1ab8539a",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot218_00503a60.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot218_00503a60",
       "source_order": 224726
     },
     {
@@ -15015,13 +14986,12 @@
           "resolved": 1915761
         }
       ],
-      "source_sha256": "1f17aede42888241f062f814f26d89a5b2983cad76a1e93da29cb45cef3b1b75",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot261_00503c00.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot261_00503c00",
       "source_order": 224727
     },
     {
@@ -15090,13 +15060,12 @@
           "resolved": 4294705062
         }
       ],
-      "source_sha256": "5f4864cb850f2ba8dd2787383789dc4b8ddc346b6fdf2f2e40c7fd484c501592",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot291_00504ae0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot291_00504ae0",
       "source_order": 224731
     },
     {
@@ -15133,13 +15102,12 @@
           "resolved": 4294724744
         }
       ],
-      "source_sha256": "db3a8e01597e20b2688e2d4d21cb9f7ae8cd5895cbff6acef1272def74b84c49",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Limbo_00504f00.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Limbo_00504f00",
       "source_order": 224733
     },
     {
@@ -15168,13 +15136,12 @@
           "resolved": 1857828
         }
       ],
-      "source_sha256": "011b586f83d0fe4398c383ae05e7386ee8e1fa58879f43333327c62a1943cb5d",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot221_00504f50.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot221_00504f50",
       "source_order": 224734
     },
     {
@@ -15299,13 +15266,12 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "db7042b5b14391b8b8e5f25fdcbc4266ec89ab6bb5c270f1f55c5254f54a9b29",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Unlimbo_00504fd0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Unlimbo_00504fd0",
       "source_order": 224735
     },
     {
@@ -15398,13 +15364,12 @@
           "resolved": 4294717599
         }
       ],
-      "source_sha256": "b8db6ac759f8779b5ece53d486ce7443c192b984ff20aafd5118d89f6a0c1b48",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot219_00505120.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot219_00505120",
       "source_order": 224736
     },
     {
@@ -15481,14 +15446,13 @@
           "resolved": 5267591
         }
       ],
-      "source_sha256": "d3733b8ce0090689608e9d80ec4a4b77617d4eb0147cb86c0eb7bcc97a09c948",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
       "switch_data_bytes": 73,
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot78_00506050.cpp",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot78_00506050",
       "source_order": 224738
     },
     {
@@ -15549,13 +15513,12 @@
           "resolved": 4294833051
         }
       ],
-      "source_sha256": "f15b8c9a940cfba167dd5adbf7130b5c547d78371eb211f76fa7205ce8388418",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot35_00506160.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot35_00506160",
       "source_order": 224740
     },
     {
@@ -15575,13 +15538,12 @@
       "full_extent_bytes": 176,
       "full_extent_sha256": "f35a9435f088f937d6b53224b4184584203336e0de5d88f441c94c9a0db757d6",
       "relocations": [],
-      "source_sha256": "ea3d4b236638f1418e9038ece333d02c7bb37d7e55d2811e541896f28978ae20",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot240_005061d0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot240_005061d0",
       "source_order": 224741
     },
     {
@@ -15682,13 +15644,12 @@
           "resolved": 4294697187
         }
       ],
-      "source_sha256": "42d004e1f4d3de257a303174c713ee0ec568497b1bf9d5704e836d29cf1f7ab3",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Do_MISSION_ATTACK_00506280.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Do_MISSION_ATTACK_00506280",
       "source_order": 224742
     },
     {
@@ -15733,13 +15694,12 @@
           "resolved": 4294698105
         }
       ],
-      "source_sha256": "fc6f0fb858099d16a8eab40eb53c1b4fb2ffca99077cfbb824d274995295009f",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Do_MISSION_HUNT_005063e0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Do_MISSION_HUNT_005063e0",
       "source_order": 224743
     },
     {
@@ -15776,13 +15736,12 @@
           "resolved": 4294697436
         }
       ],
-      "source_sha256": "76257ca2a85a4b702137362b709e232e607273e3e3959b6721a3d8d21f3a4ded",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Do_MISSION_GUARD_00506470.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Do_MISSION_GUARD_00506470",
       "source_order": 224744
     },
     {
@@ -15819,13 +15778,12 @@
           "resolved": 4294702172
         }
       ],
-      "source_sha256": "7bd80b04efbf3798cd7effc511893f6590e60dde508d375314db9e773c29ac8b",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Do_MISSION_GUARD_AREA_00506490.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Do_MISSION_GUARD_AREA_00506490",
       "source_order": 224745
     },
     {
@@ -15862,13 +15820,12 @@
           "resolved": 4294693794
         }
       ],
-      "source_sha256": "6675717ae25aeffffcc9fe50d4377f15fbfafa32285ac0620324af13737e7699",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Do_MISSION_MOVE_005064b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Do_MISSION_MOVE_005064b0",
       "source_order": 224746
     },
     {
@@ -15897,13 +15854,12 @@
           "resolved": 4294726459
         }
       ],
-      "source_sha256": "ca1209c2bb5a0c67da316c39935fee77f4f1d0f71d9bb960f71065c262152a9b",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Get_Image_Data_00508310.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Get_Image_Data_00508310",
       "source_order": 224759
     },
     {
@@ -15940,13 +15896,12 @@
           "resolved": 2676222
         }
       ],
-      "source_sha256": "1e2169325a84fb59a271ab171c0fcd2b60be9fe829cc4ff5d06fc5dacbf6a932",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot257_00508320.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot257_00508320",
       "source_order": 224760
     },
     {
@@ -15983,13 +15938,12 @@
           "resolved": 4294889252
         }
       ],
-      "source_sha256": "b0211037676418642132ee3a6fc02569f8dc9cab40ea59612d04d0d2325b238c",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot56_005083b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot56_005083b0",
       "source_order": 224761
     },
     {
@@ -16058,13 +16012,12 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "71ebd4f9333abcc21831e5c32920047ba25fd7cfd601e16fc5b9ec1887c9dee6",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Set_Occupy_Bit_00508410.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Set_Occupy_Bit_00508410",
       "source_order": 224762
     },
     {
@@ -16093,13 +16046,12 @@
           "resolved": 1805843
         }
       ],
-      "source_sha256": "52ddc2f24cf870b837761f3575c562b737baf77a535a9acdda553d1893fabdd3",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot174_00508530.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot174_00508530",
       "source_order": 224764
     },
     {
@@ -16119,13 +16071,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "f56d321371e757f246329890007c45525c95b9879e15bbb0663297a449f5ac48",
       "relocations": [],
-      "source_sha256": "30eafd0f2b0338a02af947cb3fb76c624bab573258392907aad1960d715c9376",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot308_00508750.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot308_00508750",
       "source_order": 224768
     },
     {
@@ -16162,13 +16113,12 @@
           "resolved": 8008820
         }
       ],
-      "source_sha256": "981502a69a6a43a3440211dd533f40a951559ee8af04aafde6ec5437b895dbdd",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot122_00508770.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot122_00508770",
       "source_order": 224769
     },
     {
@@ -16197,13 +16147,12 @@
           "resolved": 1896660
         }
       ],
-      "source_sha256": "a3170b82077f75a6d728e12d23a34c0b704a04d957b5a9448b098e0eaf13acaf",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot295_00508820.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot295_00508820",
       "source_order": 224770
     },
     {
@@ -16223,13 +16172,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "5b6c987ac1f12f75192cb3a1f4726f8b5544f4fa93b290b85c0b6ee920517710",
       "relocations": [],
-      "source_sha256": "4adef152d828bf8a4f41038ba443d5024f2b62e9daaac236be5f9f2d6d060291",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot297_00508870.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot297_00508870",
       "source_order": 224772
     },
     {
@@ -16330,13 +16278,12 @@
           "resolved": 4294489413
         }
       ],
-      "source_sha256": "219fab7fb6623ff11aacacad4d9fbd3ec5e969bd3160cd468629d3228a4244c2",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Compute_CRC_005088a0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Compute_CRC_005088a0",
       "source_order": 224773
     },
     {
@@ -16356,13 +16303,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c564102e79b1e504ed6188a43497d4122cdaa07946be0216699511eb5b1b971a",
       "relocations": [],
-      "source_sha256": "76c2dc5f9e2fcbebff7cff46b8f7fec85d0aa76129970d5db070b3bc125f6641",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot181_00508940.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot181_00508940",
       "source_order": 224774
     },
     {
@@ -16431,13 +16377,12 @@
           "resolved": 8003584
         }
       ],
-      "source_sha256": "73f249d31412b39468c72e6ccf9bd7d8eba2966771e0ba6fb7677d49947e53cd",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_508d00_00508d00.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_508d00_00508d00",
       "source_order": 224779
     },
     {
@@ -16594,13 +16539,12 @@
           "resolved": 4294056733
         }
       ],
-      "source_sha256": "aa9ab34270ff7d6fe10aa74043ec8ee4145267cd0452b1e3e82cb8c0d544519b",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_508dd0_00508dd0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_508dd0_00508dd0",
       "source_order": 224780
     },
     {
@@ -16677,13 +16621,12 @@
           "resolved": 1243157
         }
       ],
-      "source_sha256": "1582974bb3d3320eca68d868ea9e5261950590a47374b2638d4a010feda27513",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot304_00508f30.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot304_00508f30",
       "source_order": 224781
     },
     {
@@ -16703,13 +16646,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2c2251aaa9702ebe88cb06238ead55a9c16ffd9cc1960b811dc3e49ab69d42b7",
       "relocations": [],
-      "source_sha256": "33efd1962454623c14dcae2329c68a83028345bd3705492aece4a5e0b7909040",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot193_00509090.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot193_00509090",
       "source_order": 224782
     },
     {
@@ -16729,13 +16671,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a996d42a4d6472cc56e401bd85f0d726cc6294f6a3bba9ad21653524eeb94830",
       "relocations": [],
-      "source_sha256": "64e6b06f297613beae1cb0c1a5d1083f160363dce143aa6a48db89e6d26cbb80",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_5090a0_005090a0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_5090a0_005090a0",
       "source_order": 224783
     },
     {
@@ -16755,13 +16696,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "0e82f91eb08a9ed1190351f483f499851b298992ff4b4d52fb0716fa0b6db040",
       "relocations": [],
-      "source_sha256": "21e7975553973b16ceab5777251f5c131e7c00e5e25cbb2c7dcdd456e3001378",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_5090b0_005090b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_5090b0_005090b0",
       "source_order": 224784
     },
     {
@@ -16781,13 +16721,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c54814981aac061f5a2070446816c8de9f7164a92f936063783f20f272ead8ba",
       "relocations": [],
-      "source_sha256": "794773e96836fc6b9eaa8c2320563006b9821c106debd3d3602f795816f9d825",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_509100_00509100.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_509100_00509100",
       "source_order": 224786
     },
     {
@@ -16864,13 +16803,12 @@
           "resolved": 1242867
         }
       ],
-      "source_sha256": "486d3f8790e6fc5db850a3c69760565bca764f6d9523aad7827a0be1e8940555",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_509110_00509110.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_509110_00509110",
       "source_order": 224787
     },
     {
@@ -16899,13 +16837,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "2ddd3f83c1f21d948c9b2799d919748d6c6e455a700be0a4d884a3a63fa7a29f",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot82_005091c0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot82_005091c0",
       "source_order": 224788
     },
     {
@@ -16966,13 +16903,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "37a7d7a2973598d0509a773d65d87827509082159ea23ce8c44153b3ec703136",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot50_00509200.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot50_00509200",
       "source_order": 224789
     },
     {
@@ -17017,13 +16953,12 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "293092c17c5302b4b94f3938d7205fb435ce794ff859b0372cc3d7f5093e5315",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot51_00509270.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot51_00509270",
       "source_order": 224790
     },
     {
@@ -17052,13 +16987,12 @@
           "resolved": 1897392
         }
       ],
-      "source_sha256": "4b67aed98389d453062689b392cc55ac2e79e5a068d9c6d131c00b48eaebed86",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot255_005092b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot255_005092b0",
       "source_order": 224791
     },
     {
@@ -17087,13 +17021,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "7b840ae69f0571cc38b3bfa1e32f823aa8a31ed14878e3877c0378faf14df31a",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot256_00509330.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot256_00509330",
       "source_order": 224792
     },
     {
@@ -17154,13 +17087,12 @@
           "resolved": 4294820113
         }
       ],
-      "source_sha256": "eb2567564de61d24a3d7c81a372b6664ccf0b6e883d7f9acf3d76953e52d8850",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot49_00509390.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot49_00509390",
       "source_order": 224793
     },
     {
@@ -17197,13 +17129,12 @@
           "resolved": 4294222210
         }
       ],
-      "source_sha256": "61aa0b97b5f8343dc08f71620e9c607074985061b99cc54e2403dc15e563c2d9",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_5094b0_005094b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_5094b0_005094b0",
       "source_order": 224797
     },
     {
@@ -17223,13 +17154,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "85ce1b73e0f25f56de31ec7bc0da95a42f3c75eb8832b25ce64d186a082270fd",
       "relocations": [],
-      "source_sha256": "0149264e2639f464c3d8775d44154503232988569f306fc8ed19c36eb8e31b5b",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot204_00509670.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot204_00509670",
       "source_order": 224799
     },
     {
@@ -17249,13 +17179,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "b037688f4e8056f109e4c129e8adf3c13062c730e7ffcc07113aeff250dec395",
       "relocations": [],
-      "source_sha256": "82517787c802f485f3228ede3c9c0762a79f5c25cdc9197dc598baa21845b4b4",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot205_005096b0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot205_005096b0",
       "source_order": 224800
     },
     {
@@ -17275,13 +17204,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "c5d34184ac2440d309df21fa2d16dcf7c6a38cd73adf1ad06205173bca7cc650",
       "relocations": [],
-      "source_sha256": "148ae27a9e5507d7d4b64e781e3b4564135aff5009f209f76679181c588cf18d",
-      "source": "src/recovered/classes/IndexClass_long_AbstractClass_ptr/IndexClass_long_AbstractClass_ptr_Binary_Search_005098e0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IndexClass_long_AbstractClass_ptr_Binary_Search_005098e0",
       "source_order": 224811
     },
     {
@@ -17326,13 +17254,12 @@
           "resolved": 10752248
         }
       ],
-      "source_sha256": "784180eb03797427e4d923348d9e6e6253b543b6870948041b3e22f2eb60c1d8",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_INoticeSink_Unknown_00509590.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_INoticeSink_Unknown_00509590",
       "source_order": 224798
     },
     {
@@ -17441,13 +17368,12 @@
           "resolved": 8008692
         }
       ],
-      "source_sha256": "cd1e7d9d2bb0491b430f5ccaf140c1db93fad3739624748aef623649e7fb45a7",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_500350_00500350.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_500350_00500350",
       "source_order": 224719
     },
     {
@@ -17620,13 +17546,12 @@
           "resolved": 10706520
         }
       ],
-      "source_sha256": "781a7e091a065d13453903efe77d7e21515ca453e2e4e5eeabdde187a868357a",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Write_INI_00506d70.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Write_INI_00506d70",
       "source_order": 224751
     },
     {
@@ -17695,13 +17620,12 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "c988e1fddbbed5b9e843822e91e416f836e72b379b33f0e23f501809b4dbabb9",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Clear_Occupy_Bit_005084a0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Clear_Occupy_Bit_005084a0",
       "source_order": 224763
     },
     {
@@ -17994,13 +17918,12 @@
           "resolved": 1668134
         }
       ],
-      "source_sha256": "874d38c2064f95495f4bd01f65df9a91d752a5713f77af21c88484d43653c57c",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Load_00508570.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Load_00508570",
       "source_order": 224765
     },
     {
@@ -18029,13 +17952,12 @@
           "resolved": 4294709640
         }
       ],
-      "source_sha256": "b5e8b3575c148d199aeb9d711f2c6a3378c874d4b338b2e9b5ee1ea190198cc0",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot303_00508980.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot303_00508980",
       "source_order": 224775
     },
     {
@@ -18112,13 +18034,12 @@
           "resolved": 2674367
         }
       ],
-      "source_sha256": "5b7b8051fe06613f120fc0533b521b03fd64186dde9a8568cf68fc7ae0cf0eca",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot288_005089d0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot288_005089d0",
       "source_order": 224776
     },
     {
@@ -18243,13 +18164,12 @@
           "resolved": 1261106
         }
       ],
-      "source_sha256": "4fb3daa21eddf7d85d255884c24dbdb41dd5f6049e49d910c1954ed2f031eb94",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot311_00504740.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot311_00504740",
       "source_order": 224730
     },
     {
@@ -18382,13 +18302,12 @@
           "resolved": 4294373518
         }
       ],
-      "source_sha256": "9e77eb2099fa3776790e0764a1cddf2c2d731a981d8b7d37540710ece2adfaf9",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Update_Fire_00507530.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Update_Fire_00507530",
       "source_order": 224755
     },
     {
@@ -18521,13 +18440,12 @@
           "resolved": 8010288
         }
       ],
-      "source_sha256": "b298e7251465ba54d8b73aec6a50696083cc1c2e8dab2f982db3a21c9f08f0a8",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Update_Movement_00507b90.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Update_Movement_00507b90",
       "source_order": 224757
     },
     {
@@ -18564,13 +18482,12 @@
           "resolved": 2670701
         }
       ],
-      "source_sha256": "efb2a68eccd05c31a88e199bce5c3ec94d171df8a076c0122ebbe4e70fec0af5",
-      "source": "src/recovered/classes/UnknownPersistPtr/UnknownPersistPtr_UnknownPersistPtr_00509870.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownPersistPtr_UnknownPersistPtr_00509870",
       "source_order": 224810
     },
     {
@@ -18759,13 +18676,12 @@
           "resolved": 18958
         }
       ],
-      "source_sha256": "43c95bfd9452d942410874a70c0f92433ac9a385bfb149cfbbaf725dc74ade37",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_AI_00502d20.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_AI_00502d20",
       "source_order": 224724
     },
     {
@@ -19122,14 +19038,13 @@
           "resolved": 5259429
         }
       ],
-      "source_sha256": "608982173f90609f414b1c75c6a8d18db84949ceff15054ec966659d7eab9faa",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
       "switch_data_bytes": 40,
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Idle_Actions_00503e00.cpp",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Idle_Actions_00503e00",
       "source_order": 224728
     },
     {
@@ -19670,13 +19585,12 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "902e486fdda607093baaf584d205539c99c01cd4d858100ef3a7f6159a3a793a",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Select_Object_Action_00505390.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Select_Object_Action_00505390",
       "source_order": 224737
     },
     {
@@ -19745,13 +19659,12 @@
           "resolved": 4294715179
         }
       ],
-      "source_sha256": "32b7eef0cbf1fc0b4a130a55453dc09d6e25a51db4ccdba858c0e9e38cfb5e6b",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Deploy_00506530.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Deploy_00506530",
       "source_order": 224747
     },
     {
@@ -20348,13 +20261,12 @@
           "resolved": 4294895071
         }
       ],
-      "source_sha256": "37abf974810f03a199f957eb7397d030d7c5f51f22a2fbbd17c22f06e447c112",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Read_INI_00506960.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Read_INI_00506960",
       "source_order": 224750
     },
     {
@@ -20407,13 +20319,12 @@
           "resolved": 10752248
         }
       ],
-      "source_sha256": "9949bb965ab328ddc571714ecbc75a63e85afbd5ec9f34db96a88b69cbd8f1cf",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Update_Fear_00506f30.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Update_Fear_00506f30",
       "source_order": 224752
     },
     {
@@ -20450,13 +20361,12 @@
           "resolved": 276921
         }
       ],
-      "source_sha256": "a31c7b78666c3509eda1ab919e5ce0fe67c76236fa316acf059e24b5f4c57491",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Update_Team_Target_005070e0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Update_Team_Target_005070e0",
       "source_order": 224753
     },
     {
@@ -20685,13 +20595,12 @@
           "resolved": 1246627
         }
       ],
-      "source_sha256": "32f9712463fb2de5a753eff2868d43e1526b382af0043abfd93259f6dbb593a0",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Update_Deployed_Attack_00507f70.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Update_Deployed_Attack_00507f70",
       "source_order": 224758
     },
     {
@@ -20711,13 +20620,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "41af1f857529919253917151d0c7b1245a6ef7c6ea2666c59b8f5474c2fed812",
       "relocations": [],
-      "source_sha256": "9786418ca278227aa4999bd8c08764fa864b7828f1f1337e44ce249b6a8c76ef",
-      "source": "src/recovered/classes/UnknownComPtr_ILocomotion/UnknownComPtr_ILocomotion_Assign_00509830.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownComPtr_ILocomotion_Assign_00509830",
       "source_order": 224808
     },
     {
@@ -20737,13 +20645,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2d8680bfffcf74534c3ad8b2508de5c0eaf9cd2fbe557725e7d4d6e4d2abbbf1",
       "relocations": [],
-      "source_sha256": "ace436a6184e805653921add4b178733f4d6e69cd9e25453a0e835f05506e192",
-      "source": "src/recovered/classes/UnknownComPtr_IPiggyback/UnknownComPtr_IPiggyback_Release_Held_00509860.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownComPtr_IPiggyback_Release_Held_00509860",
       "source_order": 224809
     },
     {
@@ -20956,13 +20863,12 @@
           "resolved": 4294896042
         }
       ],
-      "source_sha256": "2e3dae4c8a6bc8f2148b7f4c25276b0776a07c91edbcd57c8c955c2bd3ac179e",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot27_00506650.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot27_00506650",
       "source_order": 224748
     },
     {
@@ -20991,13 +20897,12 @@
           "resolved": 1899211
         }
       ],
-      "source_sha256": "8fda095ccc78231c10ba6392fe6581ff3cb5b4aba71cfa0af4f58a0102123a52",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot274_00509450.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot274_00509450",
       "source_order": 224794
     },
     {
@@ -21026,13 +20931,12 @@
           "resolved": 1899227
         }
       ],
-      "source_sha256": "ebe8f8078372e34a052abbcb94d7530bf320da8b2a5a2d9f0479a9bdeca44038",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot275_00509460.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot275_00509460",
       "source_order": 224795
     },
     {
@@ -21061,13 +20965,12 @@
           "resolved": 4294707358
         }
       ],
-      "source_sha256": "47fa8a2b5ae97522501c2c746babf118d34bd42aee77f78db6050616f05373db",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot77_00506100.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot77_00506100",
       "source_order": 224739
     },
     {
@@ -21256,14 +21159,13 @@
           "resolved": 5274188
         }
       ],
-      "source_sha256": "6018a279e06de348fa29b5501baf1643cf824913cea6183a04040b15db43c509",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
       "switch_data_bytes": 54,
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Advance_Animation_005078b0.cpp",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Advance_Animation_005078b0",
       "source_order": 224756
     },
     {
@@ -21460,13 +21362,12 @@
           "resolved": 2679968
         }
       ],
-      "source_sha256": "5e60a41856c4d5c4357e5888e5ba362b1bafabe5e621cc87c028a860a3839e7e",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_00507170.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_00507170",
       "source_order": 224754
     },
     {
@@ -21831,13 +21732,12 @@
           "resolved": 4294704376
         }
       ],
-      "source_sha256": "68c081b257a44399a9971c08007b9ca85e499d4620f6a0f278bc69cdd476d648",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Start_Driver_00504bc0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Start_Driver_00504bc0",
       "source_order": 224732
     },
     {
@@ -22266,14 +22166,13 @@
           "resolved": 5243172
         }
       ],
-      "source_sha256": "0150b2eeab1b5f005d4bf77893134451eb9c9d047ae556db529f6fe8fda538a4",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Take_Damage_004ffb70.cpp",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Take_Damage_004ffb70",
       "source_order": 224718
     },
     {
@@ -22750,13 +22649,12 @@
           "resolved": 4294742318
         }
       ],
-      "source_sha256": "f8ecf9544e82d3a88f251196fea8655045cfbebd270b1b79bc0c2ec51ea09f37",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Draw_It_00500550.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Draw_It_00500550",
       "source_order": 224720
     },
     {
@@ -23065,14 +22963,13 @@
           "resolved": 5257419
         }
       ],
-      "source_sha256": "e2d7605d5fbb0a1924c13b91a090317162c33412bd420e2e448b86c076982ea6",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
       "switch_data_bytes": 31,
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Can_Enter_Cell_00503190.cpp",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Can_Enter_Cell_00503190",
       "source_order": 224725
     },
     {
@@ -23429,13 +23326,12 @@
           "resolved": 4294728650
         }
       ],
-      "source_sha256": "6636e6e2098128fbf032489de830696b6a0a7d9a7e2dfd6419264ef3ea1e09f3",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Assign_Destination_00501ce0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Assign_Destination_00501ce0",
       "source_order": 224722
     },
     {
@@ -23896,13 +23792,12 @@
           "resolved": 276808
         }
       ],
-      "source_sha256": "6d665c6b65d920a64540388b5ec867bfcc4d9b3c9048df0fbc83755409ce1894",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_Scatter_00504120.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_Scatter_00504120",
       "source_order": 224729
     },
     {
@@ -24051,13 +23946,12 @@
           "resolved": 2673844
         }
       ],
-      "source_sha256": "d72d5add27a8d228718ef12cc4c0c584b4258e5d17d767a4f4879897fa3a9071",
-      "source": "src/recovered/classes/InfantryClass/InfantryClass_unknown_slot289_00508ab0.cpp",
+      "source_sha256": "48c6c446af04f0a26a09e7e6c129ca0d51a18fa88918561ad05f32363e7cfc5e",
+      "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "InfantryClass_unknown_slot289_00508ab0",
       "source_order": 224777
     }
   ]

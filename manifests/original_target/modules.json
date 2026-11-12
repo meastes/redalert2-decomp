@@ -19180,5 +19180,29 @@
    }
   ],
   "unit_functions": 160
+ },
+ "infantry": {
+  "source": "src/recovered/infantry.cpp",
+  "route": "A",
+  "unit": "infantry.cpp",
+  "data": [],
+  "population": "population-4301",
+  "form": "one include block",
+  "switches": [
+   "RA2_COORD_AS_CELL",
+   "RA2_SHIP_MOVE_TO_VALUE",
+   "RA2_INFANTRY_COMIP_PERSIST",
+   "RA2_CELL_FROM_COORD_AS_CELL",
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "004ff450",
+    "lines": 46
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 116
  }
 }
