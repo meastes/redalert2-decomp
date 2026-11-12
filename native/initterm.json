@@ -57,7 +57,7 @@
   {"index": 50, "slot": "0x007C90CC", "entry": "0x0040B430", "symbol": "_$E35", "source": "src/recovered/header_statics/0040b280/HeaderStatics_l_init_0040b430.cpp", "kind": "implicit"},
   {"index": 51, "slot": "0x007C90D0", "entry": "0x0040B450", "symbol": "_$E42", "source": "src/recovered/header_statics/0040b280/BombList_init_0040b450.cpp", "kind": "implicit"},
   {"index": 52, "slot": "0x007C90D4", "entry": "0x0040BC60", "symbol": "?get@Leaf_40bc60@@QAEXXZ", "source": "src/recovered/0040bc60.cpp", "kind": "explicit"},
-  {"index": 53, "slot": "0x007C90D8", "entry": "0x0040BC80", "symbol": "_$E4", "source": "src/recovered/unowned/unknown_hotkeys_832380_init_0040bc80.cpp", "kind": "implicit"},
+  {"index": 53, "slot": "0x007C90D8", "entry": "0x0040BC80", "symbol": "_$E4", "source": "src/recovered/_command.cpp", "kind": "implicit"},
   {"index": 54, "slot": "0x007C90DC", "entry": "0x0040BCE0", "symbol": "_$E9", "source": "src/recovered/classes/CommandClass/unknown_commands_832358_init_0040bce0.cpp", "kind": "implicit"},
   {"index": 55, "slot": "0x007C90E0", "entry": "0x0040C0C0", "symbol": "_$E4", "source": "src/recovered/classes/DynamicVectorClass_LightConvertClass_ptr/unknown_LightConvertClass_list_00832398_init_0040c0c0.cpp", "kind": "implicit"},
   {"index": 56, "slot": "0x007C90E4", "entry": "0x0040C4A0", "symbol": "_$E2", "source": "src/recovered/header_statics/0040c4a0/HeaderStatics_diagonal_init_0040c4a0.cpp", "kind": "implicit"},
