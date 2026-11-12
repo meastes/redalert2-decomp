@@ -40317,5 +40317,28 @@
    }
   ],
   "unit_functions": 24
+ },
+ "missile": {
+  "source": "src/recovered/missile.cpp",
+  "route": "A",
+  "unit": "missile.cpp",
+  "data": [],
+  "population": "population-3928",
+  "form": "one include block",
+  "switches": [
+   "RA2_DIR_MISSILE_ANGLES",
+   "RA2_DIR_MISSILE_MEMBERS",
+   "RA2_BULLET_MISSILE_VELOCITY",
+   "RA2_BULLET_MISSILE_SET_PITCH_SOURCE"
+  ],
+  "include_blocks": [
+   {
+    "before": "00593680",
+    "lines": 9
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 20
  }
 }
