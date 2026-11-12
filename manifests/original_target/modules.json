@@ -39603,5 +39603,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 11
+ },
+ "app": {
+  "source": "src/recovered/app.cpp",
+  "route": "A",
+  "unit": "app.cpp",
+  "data": [],
+  "population": "population-4477",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00426b10",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00426b00",
+    "bytes": 11,
+    "population": "population-09",
+    "source": "src/recovered/classes/ApplicationClass/00426b00.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   }
+  ],
+  "unit_functions": 14
  }
 }
