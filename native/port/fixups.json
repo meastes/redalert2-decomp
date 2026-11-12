@@ -1659,7 +1659,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Audio_Ring_Node_Create_00408ca0.cpp",
+   "source": "src/recovered/audstrm.cpp",
    "old": "    node->Base = (char *)(((1 << shift) + (unsigned long)node->Data - 1) & (-1 << shift));",
    "new": "    node->Base = (char *)(((1 << shift) + (uintptr_t)node->Data - 1) & (uintptr_t)(intptr_t)(-1 << shift));   // NATIVE",
    "why": "Audio_Ring_Node_Create (0x00408CA0) aligns the ring buffer through `unsigned long` (b5e7063db, Scout1188 r2). The native dialect keeps Windows' 32-bit long (RA2_LONG), so the cast cut the 64-bit allocation pointer: every audio stream read into a bad address (ReadFile failed or stalled), so Audio_Stream_Open failed: EVA speech never played (Speech_Update: ceva049.WAV opened, no stream) and the theme reopened its song every frame (about 1,000 opens per 1,000 frames; Scout1208 M27, user report: no voices). Pointer-width natively; the same alignment.",
