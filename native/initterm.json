@@ -585,7 +585,7 @@
   {"index": 578, "slot": "0x007C990C", "entry": "0x0046DF60", "symbol": "_$E32", "source": "src/recovered/header_statics/0046ddd0/HeaderStatics_j_init_0046df60.cpp", "kind": "implicit"},
   {"index": 579, "slot": "0x007C9910", "entry": "0x0046DF90", "symbol": "_$E35", "source": "src/recovered/header_statics/0046ddd0/HeaderStatics_k_init_0046df90.cpp", "kind": "implicit"},
   {"index": 580, "slot": "0x007C9914", "entry": "0x0046DFA0", "symbol": "_$E38", "source": "src/recovered/header_statics/0046ddd0/HeaderStatics_l_init_0046dfa0.cpp", "kind": "implicit"},
-  {"index": 581, "slot": "0x007C9918", "entry": "0x0046E4A0", "symbol": "_$E4", "source": "src/recovered/classes/CD/CD_globals_init_0046e4a0.cpp", "kind": "implicit"},
+  {"index": 581, "slot": "0x007C9918", "entry": "0x0046E4A0", "symbol": "_$E10", "source": "src/recovered/cd.cpp", "kind": "implicit"},
   {"index": 582, "slot": "0x007C991C", "entry": "0x0046EA40", "symbol": "_$E4", "source": "src/recovered/classes/CDControlClass/CDControlClass_globals_init_0046ea40.cpp", "kind": "implicit"},
   {"index": 583, "slot": "0x007C9920", "entry": "0x00470490", "symbol": "_$E2", "source": "src/recovered/cell.cpp", "kind": "implicit"},
   {"index": 584, "slot": "0x007C9924", "entry": "0x004704C0", "symbol": "_$E5", "source": "src/recovered/cell.cpp", "kind": "implicit"},
