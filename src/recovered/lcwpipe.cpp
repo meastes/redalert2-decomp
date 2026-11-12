@@ -1,12 +1,54 @@
+// lcwpipe.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/lcwpipe.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/lcw_pipe.hpp"
+#include "shared/crt_string.hpp"
+
+
+// LCWPipe::LCWPipe(CompControl control, int blocksize) (0x00534EE0)
+// Allocates the staging and output buffers with a safety margin of at least
+// 128 bytes for blocks that grow when compressed.
+
+LCWPipe::LCWPipe(CompControl control, int blocksize) :
+    Control(control),
+    Counter(0),
+    Buffer(0),
+    Buffer2(0),
+    BlockSize(blocksize)
+{
+    int margin = BlockSize / 128 + 1;
+    if (margin < 128) {
+        margin = 128;
+    }
+    SafetyMargin = margin;
+    Buffer = new char[BlockSize + SafetyMargin];
+    Buffer2 = new char[BlockSize + SafetyMargin];
+    BlockHeader.CompCount = 0xFFFF;
+}
+
+
+// LCWPipe::~LCWPipe() (0x00534F50)
+// Releases both block buffers.
+
+LCWPipe::~LCWPipe()
+{
+    delete [] Buffer;
+    Buffer = 0;
+
+    delete [] Buffer2;
+    Buffer2 = 0;
+}
+
+
 // LCWPipe::Put(void const *source, int length) (0x00534F90, virtual slot 4)
 // Decompressing: gathers each 4-byte block header and its compressed block,
 // then passes the uncompressed block on. Compressing: gathers BlockSize
 // bytes, then passes the block header and compressed block on. Returns the
 // bytes passed down the chain.
-// @ref ?LCW_Comp@@YIHPBXPAXH@Z=00534d40
-// @ref ?LCW_Uncomp@@YIHPBXPAXK@Z=00534b50
-#include "shared/lcw_pipe.hpp"
-#include "shared/crt_string.hpp"
 
 int LCWPipe::Put(void const *source, int length)
 {
@@ -89,3 +131,42 @@ int LCWPipe::Put(void const *source, int length)
 
     return total;
 }
+
+
+// LCWPipe::Flush() (0x005351C0, virtual slot 1)
+// Passes on whatever partial block or header is held, then flushes the
+// chain. Returns the bytes passed down the chain.
+
+int LCWPipe::Flush()
+{
+    int total = 0;
+
+    if (Counter > 0) {
+        if (Control == DECOMPRESS) {
+            // An incomplete header is passed on as raw data.
+            if (BlockHeader.CompCount == 0xFFFF) {
+                total += Pipe::Put(Buffer, Counter);
+                Counter = 0;
+            }
+            if (Counter > 0) {
+                total += Pipe::Put(&BlockHeader, sizeof(BlockHeader));
+                total += Pipe::Put(Buffer, Counter);
+                Counter = 0;
+                BlockHeader.CompCount = 0xFFFF;
+            }
+        } else {
+            int compressed = LCW_Comp(Buffer, Buffer2, Counter);
+            BlockHeader.CompCount = (unsigned short)compressed;
+            BlockHeader.UncompCount = (unsigned short)Counter;
+            total += Pipe::Put(&BlockHeader, sizeof(BlockHeader));
+            total += Pipe::Put(Buffer2, compressed);
+            Counter = 0;
+        }
+    }
+    total += Pipe::Flush();
+    return total;
+}
+
+
+// LCWPipe scalar deleting destructor (0x00535280, virtual slot 0)
+// Compiler generated with the LCWPipe vtable.
