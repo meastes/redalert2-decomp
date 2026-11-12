@@ -37711,5 +37711,40 @@
    }
   ],
   "unit_functions": 6
+ },
+ "audlists": {
+  "source": "src/recovered/audlists.cpp",
+  "route": "A",
+  "unit": "audlists.cpp",
+  "data": [],
+  "population": "population-993",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004071f0",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004073c0",
+    "bytes": 17,
+    "population": "population-3817",
+    "source": "src/recovered/004073c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004073e0",
+    "bytes": 19,
+    "population": "population-3817",
+    "source": "src/recovered/004073e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 17
  }
 }
