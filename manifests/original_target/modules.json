@@ -7003,5 +7003,90 @@
    }
   ],
   "unit_functions": 161
+ },
+ "queue": {
+  "source": "src/recovered/queue.cpp",
+  "route": "A",
+  "unit": "queue.cpp",
+  "data": [],
+  "population": "population-4343",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_QUEUE_STATICS",
+   "RA2_QUEUE_SAME_TARGET"
+  ],
+  "include_blocks": [
+   {
+    "before": "0062cf40",
+    "lines": 3
+   }
+  ],
+  "held_rows": [
+   {
+    "entry": "0062a360",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "0062a360",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "006231a0",
+    "bytes": 69,
+    "population": "population-2224",
+    "source": "src/recovered/unowned/UnknownState_constructor_006231a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2224)"
+   },
+   {
+    "kind": "split",
+    "entry": "006231f0",
+    "bytes": 18,
+    "population": "population-89",
+    "source": "src/recovered/006231f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-89)"
+   },
+   {
+    "kind": "split",
+    "entry": "00623300",
+    "bytes": 21,
+    "population": "population-3700",
+    "source": "src/recovered/unowned/unknown_stamp_timed_slot_00623300.cpp",
+    "cause": "frozen in another population's inventory pass (population-3700)"
+   },
+   {
+    "kind": "split",
+    "entry": "00627330",
+    "bytes": 28,
+    "population": "population-2332",
+    "source": "src/recovered/unowned/unknown_reset_globals_ab62e0_00627330.cpp",
+    "cause": "frozen in another population's inventory pass (population-2332)"
+   },
+   {
+    "kind": "split",
+    "entry": "0062e520",
+    "bytes": 129,
+    "population": "population-2913",
+    "source": "src/recovered/0062e520.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "0062e5b0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/0062e5b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0062ead0",
+    "bytes": 34,
+    "population": "population-123",
+    "source": "src/recovered/0062ead0.cpp",
+    "cause": "frozen in another population's inventory pass (population-123)"
+   }
+  ],
+  "unit_functions": 72
  }
 }
