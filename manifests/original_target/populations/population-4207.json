@@ -4,8 +4,8 @@
     "id": "population-4207",
     "inventory_sha256": "e2f0b4d381ce0b8414dc743b715ea21ae265ff7fa89ff20f8288e1ba9a6ec396",
     "gaps_sha256": "50df54e4f89cbf47cc885c25505689a8d78e0fb0d2032fba39a09cbebf9a8ccc",
-    "historical_population_sha256": "66e1a1073d4eed008440de8f3ec98eaf8769500563af1d362f70d3535940acf5",
-    "historical_acceptance_sha256": "f616bd26a8c004d39346e22f9f2df7084aaa463a1b8ee0ad77b7a247be887eba"
+    "historical_population_sha256": "68158658253677b3e92fe23b2145b77f99751fc864219ddbb50ce3dd0cbdcdc7",
+    "historical_acceptance_sha256": "4da52e0e0209f284cbd7f03809ba86c30217193378f9c29b4a5803d637a5c9c9"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12292,13 +12292,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "19b223c8571b1c77168d2cce1d14e0e191da4c5d4f24609f4cc5781c903a40a6",
       "relocations": [],
-      "source_sha256": "a05967bd2217d9b5a9c3228ef0c9216fa37d99f150db0904a5ff2f2ed0d9b095",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_In_Which_Layer_0060cc90.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_In_Which_Layer_0060cc90",
       "source_order": 215332
     },
     {
@@ -12351,13 +12350,12 @@
           "resolved": 8002620
         }
       ],
-      "source_sha256": "c135f22ac8cd205c346b05497a16539af1eaa1d0f4d4db12ba4f278122a6d4d9",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_GetClassID_0060cfb0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_GetClassID_0060cfb0",
       "source_order": 215337
     },
     {
@@ -12377,13 +12375,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5d4f791bff2a74b22f7bf3df3d7588c1e69748f42ade7e9435078dd5f43c561e",
       "relocations": [],
-      "source_sha256": "f4533c8f12ef9c67098e3d021a8e1ccd2a40040b65dd4543106aefd710308060",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Delete_Me_0060cff0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Delete_Me_0060cff0",
       "source_order": 215338
     },
     {
@@ -12403,13 +12400,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "18b6c518df7b724bdfc382b0e33163c56f8a259db9612e24c27ccbe9b77c36dd",
       "relocations": [],
-      "source_sha256": "f4752d6dd726effc8571d04228f9c8983d43137825eac053a0a44a1dba870beb",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Size_Of_0060d000.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Size_Of_0060d000",
       "source_order": 215339
     },
     {
@@ -12429,13 +12425,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "ad5e04667b2ef8ae67a15a9b334092beaf248a2e0302531571220d3e8fb3e5b0",
       "relocations": [],
-      "source_sha256": "ae1ad1259f208ad2428ae6206da0de2fed90989005f7ed955d40c65bfec6c3e4",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Kind_Of_0060d010.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Kind_Of_0060d010",
       "source_order": 215340
     },
     {
@@ -12455,13 +12450,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "481c6a7bee7c3498d5d33c7caebaa012418257550fa590bd50f9a042c44a2d33",
       "relocations": [],
-      "source_sha256": "9037f35be714a75a61f3ffb7b7324c819b5cd97802a9f42f884230e3310366e0",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Class_Of_0060d020.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Class_Of_0060d020",
       "source_order": 215341
     },
     {
@@ -12498,13 +12492,12 @@
           "resolved": 1527030
         }
       ],
-      "source_sha256": "99d239fac0e8781524626b97038a3b767b841a5f712cba259cc5a97dd22738a5",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_scalar_deleting_destructor_0060d030.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_scalar_deleting_destructor_0060d030",
       "source_order": 215342
     },
     {
@@ -12524,13 +12517,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "21df3c9f3b36301dc9ffb49eaedffcb4abb6db2984bdf533ad28faf9457eb049",
       "relocations": [],
-      "source_sha256": "7218cfa2fe080f63e03845193a0ed6f8dba4c886a004168bcbea571b4be8160a",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Is_Inactive_0060cc70.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Is_Inactive_0060cc70",
       "source_order": 215331
     },
     {
@@ -12869,13 +12861,12 @@
           "resolved": 11275620
         }
       ],
-      "source_sha256": "a6217b215ecb4e714b7c966e53883cd372a1644cee5ea41531c6c795c0b9d6ea",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_default_constructor_0060ad30.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_default_constructor_0060ad30",
       "source_order": 215318
     },
     {
@@ -13160,13 +13151,12 @@
           "resolved": 4294735012
         }
       ],
-      "source_sha256": "1cd465376673a8b0990a23c3660d87e6f4e1367bdafb30e0fb68553952e250b7",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_destructor_0060ae80.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_destructor_0060ae80",
       "source_order": 215319
     },
     {
@@ -13211,13 +13201,12 @@
           "resolved": 4294955616
         }
       ],
-      "source_sha256": "561d4cf2eb888339f27abeca4bf88f810feb647ee8ec2258e692a5ec1efa1580",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Spawn_Particle_0060b190.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Spawn_Particle_0060b190",
       "source_order": 215321
     },
     {
@@ -13262,13 +13251,12 @@
           "resolved": 4294955475
         }
       ],
-      "source_sha256": "b6e682a52e3817153cad3a68137d8488d34c2fd0d8d4c7ad5e8a292612fe55e3",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Spawn_Held_Particle_0060b240.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Spawn_Held_Particle_0060b240",
       "source_order": 215322
     },
     {
@@ -13288,13 +13276,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "6a856ee27877e2e7b942932597dc901441164ff4bddfe4eb5c13304bd77d205b",
       "relocations": [],
-      "source_sha256": "a6ba01dde5720a5a12ac960a95958acb6ae51b461082755bbf90634fd8658b94",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Remove_Particle_0060b3e0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Remove_Particle_0060b3e0",
       "source_order": 215324
     },
     {
@@ -13314,13 +13301,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "251e484d528a3d3c139c7d638cdfb0f869d4ff3f45682f045093b3fdbfc530f9",
       "relocations": [],
-      "source_sha256": "da3833b5ffeac7d50934955d4cd9647074439b0917317af3944e9828c804d7f5",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Remove_All_Particles_0060b460.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Remove_All_Particles_0060b460",
       "source_order": 215325
     },
     {
@@ -13501,14 +13487,13 @@
           "resolved": 6343599
         }
       ],
-      "source_sha256": "84fdcf9c23b8a2eb21bd978d4d317cbce6315907619242bdd21b6d69bc08256e",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
       "switch_data_bytes": 20,
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_AI_0060cb70.cpp",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_AI_0060cb70",
       "source_order": 215330
     },
     {
@@ -13537,13 +13522,12 @@
           "resolved": 4294733596
         }
       ],
-      "source_sha256": "5ac7e4e79ab4c75d4e56b387e7b5805e8877ee82e801bc9b037ccceee3ba9734",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Detach_0060cca0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Detach_0060cca0",
       "source_order": 215333
     },
     {
@@ -13692,13 +13676,12 @@
           "resolved": 601237
         }
       ],
-      "source_sha256": "fc36fa290bd40b18345101b6ba4c5047df3c4e196211356b81307b98a151a25b",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Load_0060cd30.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Load_0060cd30",
       "source_order": 215334
     },
     {
@@ -13727,13 +13710,12 @@
           "resolved": 4292882953
         }
       ],
-      "source_sha256": "2d694d3a3f9961b581bfac33e46bdf419ba1f4ffeeb17c4461d1e11720db5090",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Save_0060cea0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Save_0060cea0",
       "source_order": 215335
     },
     {
@@ -13802,13 +13784,12 @@
           "resolved": 4293422988
         }
       ],
-      "source_sha256": "f771c5ca9c4ba6bf031ba390d259f9ff11454e8be7c57c50ac18c7bbce7ac337",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Compute_CRC_0060cf10.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Compute_CRC_0060cf10",
       "source_order": 215336
     },
     {
@@ -14093,13 +14074,12 @@
           "resolved": 11275620
         }
       ],
-      "source_sha256": "12a1e28219074e74ed6f08255072c9bff51a753a79876ae9ef545e1250628de1",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_constructor_0060aa70.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_constructor_0060aa70",
       "source_order": 215317
     },
     {
@@ -14216,13 +14196,12 @@
           "resolved": 1534904
         }
       ],
-      "source_sha256": "1cdcb5d6e62656ac0f74f0bf98018b8a17108d97ab577a202b0f380a414b906d",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_unknown_slot67_0060b090.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_unknown_slot67_0060b090",
       "source_order": 215320
     },
     {
@@ -14291,13 +14270,12 @@
           "resolved": 4294962637
         }
       ],
-      "source_sha256": "bca2777f69f9e0b7726f64b2fc60d5cb7658dcb011f9a8eb86f2231b204a6b3a",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Gas_AI_0060b4e0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Gas_AI_0060b4e0",
       "source_order": 215326
     },
     {
@@ -14358,13 +14336,12 @@
           "resolved": 185499
         }
       ],
-      "source_sha256": "1fba7e1b97f2514d588816d5634af3dd2529789d0991f1b72740b330d2e1b38e",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Spawn_Particle_Range_0060b2d0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Spawn_Particle_Range_0060b2d0",
       "source_order": 215323
     },
     {
@@ -14569,13 +14546,12 @@
           "resolved": 4294961012
         }
       ],
-      "source_sha256": "7f41601c63f047a9d5825be158d1c28c9700b6d31e1a224333de605cc64a368d",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Fire_AI_0060c7c0.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Fire_AI_0060c7c0",
       "source_order": 215329
     },
     {
@@ -15036,13 +15012,12 @@
           "resolved": 4294956298
         }
       ],
-      "source_sha256": "10cbcb8183d4f5ef732341ab749d4c1d955ae871e3b437ce20f08baab8cbfbcb",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Railgun_AI_0060c050.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Railgun_AI_0060c050",
       "source_order": 215328
     },
     {
@@ -15327,13 +15302,12 @@
           "resolved": 4294959453
         }
       ],
-      "source_sha256": "6dcee624cfdd5b5b7342dd45d5912b8b5a2e79185277a7884931b98f6b4bc914",
-      "source": "src/recovered/classes/ParticleSystemClass/ParticleSystemClass_Spark_AI_0060b670.cpp",
+      "source_sha256": "16e1160a71940349ce641cdbedb4b7d40e67bbbc95249a739aa833ef0d58e934",
+      "source": "src/recovered/partsys.cpp",
       "population": "population-4207",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ParticleSystemClass_Spark_AI_0060b670",
       "source_order": 215327
     }
   ]
