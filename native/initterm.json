@@ -602,7 +602,7 @@
   {"index": 595, "slot": "0x007C9950", "entry": "0x00470660", "symbol": "_$E38", "source": "src/recovered/cell.cpp", "kind": "implicit"},
   {"index": 596, "slot": "0x007C9954", "entry": "0x0047D130", "symbol": "?get@Leaf_47d130@@QAEXXZ", "source": "src/recovered/0047d130.cpp", "kind": "explicit"},
   {"index": 597, "slot": "0x007C9958", "entry": "0x0047D2C0", "symbol": "_$E2", "source": "src/recovered/cheklist.cpp", "kind": "implicit"},
-  {"index": 598, "slot": "0x007C995C", "entry": "0x0047D7A0", "symbol": "_$E2", "source": "src/recovered/header_statics/0047d7a0/HeaderStatics_empty_rect_init_0047d7a0.cpp", "kind": "implicit"},
+  {"index": 598, "slot": "0x007C995C", "entry": "0x0047D7A0", "symbol": "_$E2", "source": "src/recovered/colrlist.cpp", "kind": "implicit"},
   {"index": 599, "slot": "0x007C9960", "entry": "0x0047DFD0", "symbol": "_$E2", "source": "src/recovered/combat.cpp", "kind": "implicit"},
   {"index": 600, "slot": "0x007C9964", "entry": "0x0047DFF0", "symbol": "_$E5", "source": "src/recovered/combat.cpp", "kind": "implicit"},
   {"index": 601, "slot": "0x007C9968", "entry": "0x0047E020", "symbol": "_$E8", "source": "src/recovered/combat.cpp", "kind": "implicit"},
