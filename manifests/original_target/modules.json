@@ -42140,5 +42140,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 28
+ },
+ "connect": {
+  "source": "src/recovered/connect.cpp",
+  "route": "A",
+  "unit": "connect.cpp",
+  "data": [],
+  "population": "population-1924",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00480c30",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 26
  }
 }

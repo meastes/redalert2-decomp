@@ -4,8 +4,8 @@
     "id": "population-1924",
     "inventory_sha256": "88b73131ae5fd7470212721a661633cf198c46d383f223e3d1681b81667556e5",
     "gaps_sha256": "85f9425efdb51b30d852afe7893fa8ba035f8bd3e342b30ece14559e61ac0627",
-    "historical_population_sha256": "4669e8519a1fdbc5556951a27afa0409d709dab4135018c92468ab8a08143c00",
-    "historical_acceptance_sha256": "dd635b91736ecdddbec8ae62a67e6af72ae16654ce0f0276fc2e2a8078f7a547"
+    "historical_population_sha256": "dc7f36d9e2c738aee5371671e832d34c4efe7a2a359add22e1e2c4b59c51090a",
+    "historical_acceptance_sha256": "29b4dab478023d307c0c22eff1e5e6de72d93980f61870741d9a3bbb8879dc5b"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3645,7 +3645,177 @@
     "??_EBitTextClass@@UAEPAXI@Z": 4402464,
     "??_EMultiplayerGameMode@@UAEPAXI@Z": 6000144,
     "??_EMSPrintAnim@@UAEPAXI@Z": 5963392,
-    "??_EConvertClass@@UAEPAXI@Z": 4743456
+    "??_EConvertClass@@UAEPAXI@Z": 4743456,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "??0ParticleClass@@QAE@XZ": 6326656,
+    "?Adjust@RGBClass@@QAEXHABV1@@Z": 6541088,
+    "?Get_Frame@ShapeFileStruct@@QBEPBUShapeFileFrameStruct@@I@Z": 6423568,
+    "?Difference@RGBClass@@QBEHABV1@@Z": 6541232,
+    "?Load@INIClass@@QAEHAAVFileClass@@_N@Z": 5290976,
+    "?Load@INIClass@@QAEHAAVStraw@@_N@Z": 5291056,
+    "?Difference@HSVClass@@QBEHABV1@@Z": 5238784,
+    "??8HSVClass@@QBE_NABV0@@Z": 5239152,
+    "?Get_Count@PlanningBranchClass@@QBEHXZ": 6359344,
+    "?Clear@VoxelLibrary@@QAEXXZ": 7442704,
+    "?Load@FlyLocomotionClass@@UAGJPAUIStream@@@Z": 4977728,
+    "?Load@LocomotionClass@@UAGJPAUIStream@@@Z": 5493696,
+    "?Load@JumpjetLocomotionClass@@UAGJPAUIStream@@@Z": 5438432,
+    "?Load@MechLocomotionClass@@UAGJPAUIStream@@@Z": 5845344,
+    "?Load@MSFont@@QAE_N_N@Z": 5980112,
+    "?Load@MapSelectData@@QAE_NABVWstring@@@Z": 5963824,
+    "?Load@AbstractClass@@UAGJPAUIStream@@@Z": 4260128,
+    "?Load@ObjectClass@@UAGJPAUIStream@@@Z": 6113120,
+    "?Load@TechnoClass@@UAGJPAUIStream@@@Z": 7170128,
+    "?Load@RadioClass@@UAGJPAUIStream@@@Z": 6515808,
+    "?Load@PaletteName@@QAIPAXXZ": 6304640,
+    "?Load@AnimTypeClass@@UAGJPAUIStream@@@Z": 4350272,
+    "?Load@ObjectTypeClass@@UAGJPAUIStream@@@Z": 6126640,
+    "?Load@CCINIClass@@QAEHAAVFileClass@@_N1@Z": 4626096,
+    "?Load@CCINIClass@@QAEHAAVStraw@@_N1@Z": 4626400,
+    "??_7ParticleClass@@6BIPersistStream@@@": 8027484,
+    "??_7ParticleClass@@6BIRTTITypeInfo@@@": 8027456,
+    "??_7ParticleClass@@6BINoticeSink@@@": 8027448,
+    "??_7ParticleClass@@6BINoticeSource@@@": 8027440,
+    "??1ParticleClass@@UAE@XZ": 6327072,
+    "?Load@ParticleClass@@UAGJPAUIStream@@@Z": 6333920,
+    "??_GParticleClass@@UAEPAXI@Z": 6334432,
+    "?Load@VoxelAnimTypeClass@@UAGJPAUIStream@@@Z": 7400496,
+    "?Load@AircraftTypeClass@@UAGJPAUIStream@@@Z": 4309376,
+    "?Load@TechnoTypeClass@@UAGJPAUIStream@@@Z": 7201376,
+    "?Load@UnitTypeClass@@UAGJPAUIStream@@@Z": 7386240,
+    "?Load@AITriggerTypeClass@@UAGJPAUIStream@@@Z": 4310960,
+    "?Load@CampaignClass@@UAGJPAUIStream@@@Z": 4610272,
+    "?Load@CaptureManagerClass@@UAGJPAUIStream@@@Z": 4620928,
+    "?Load@ParasiteClass@@UAGJPAUIStream@@@Z": 6317376,
+    "?Load@RadSiteClass@@UAGJPAUIStream@@@Z": 6517904,
+    "?Load@TemporalClass@@UAGJPAUIStream@@@Z": 7217424,
+    "?Load@TaskForceClass@@UAGJPAUIStream@@@Z": 7041120,
+    "?Load@ScriptClass@@UAGJPAUIStream@@@Z": 6719904,
+    "?Load@ScriptTypeClass@@UAGJPAUIStream@@@Z": 6721792,
+    "?Load@SuperWeaponTypeClass@@UAGJPAUIStream@@@Z": 6943280,
+    "?Load@SuperClass@@UAGJPAUIStream@@@Z": 6941168,
+    "?Load@TagTypeClass@@UAGJPAUIStream@@@Z": 7032352,
+    "?Load@TriggerTypeClass@@UAGJPAUIStream@@@Z": 7269904,
+    "?Load@TagClass@@UAGJPAUIStream@@@Z": 7029088,
+    "?Load@TEventClass@@UAGJPAUIStream@@@Z": 7236704,
+    "?Load@TActionClass@@UAGJPAUIStream@@@Z": 7023808,
+    "?Load@TriggerClass@@UAGJPAUIStream@@@Z": 7264976,
+    "?Load@TeamTypeClass@@UAGJPAUIStream@@@Z": 7077280,
+    "?Load@TeamClass@@UAGJPAUIStream@@@Z": 7056096,
+    "??0ParticleClass@@QAE@PAVParticleTypeClass@@ABUCoordStruct@@1PAVParticleSystemClass@@@Z": 6325312,
+    "?Load@ParticleSystemClass@@UAGJPAUIStream@@@Z": 6343984,
+    "?Load@RadarClass@@UAEJPAUIStream@@@Z": 6499312,
+    "?Load@DisplayClass@@UAEJPAUIStream@@@Z": 4843536,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Load@RocketLocomotionClass@@UAGJPAUIStream@@@Z": 6548384,
+    "?Load@TunnelLocomotionClass@@UAGJPAUIStream@@@Z": 7279344,
+    "?Load@HoverLocomotionClass@@UAGJPAUIStream@@@Z": 5237952,
+    "?Load@DropPodLocomotionClass@@UAGJPAUIStream@@@Z": 4874688,
+    "?Load@WalkLocomotionClass@@UAGJPAUIStream@@@Z": 7469376,
+    "?Load@DriveLocomotionClass@@UAGJPAUIStream@@@Z": 4847744,
+    "?Load@ShipLocomotionClass@@UAGJPAUIStream@@@Z": 6772800,
+    "?Load@TeleportLocomotionClass@@UAGJPAUIStream@@@Z": 7214960,
+    "?Load@BuildingClass@@UAGJPAUIStream@@@Z": 4517776,
+    "?Load@BuildingTypeClass@@UAGJPAUIStream@@@Z": 4578704,
+    "?Load@LayerClass@@QAEJPAUIStream@@@Z": 5458560,
+    "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z": 7336784,
+    "?Render@ObjectClass@@UAE_NPAVRect@@_N1@Z": 6108384,
+    "?Load@UnitClass@@UAGJPAUIStream@@@Z": 7371808,
+    "?Load@FootClass@@UAGJPAUIStream@@@Z": 5020944,
+    "?Load@BulletClass@@UAGJPAUIStream@@@Z": 4601776,
+    "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@ParticleSystemTypeClass@@UAGJPAUIStream@@@Z": 6425920,
+    "?Load@ParticleTypeClass@@UAGJPAUIStream@@@Z": 6429584,
+    "?Load@IsometricTileTypeClass@@UAGJPAUIStream@@@Z": 5431744,
+    "?Load@InfantryTypeClass@@UAGJPAUIStream@@@Z": 5286720,
+    "?Load@BulletTypeClass@@UAGJPAUIStream@@@Z": 4607920,
+    "?Load@HouseTypeClass@@UAGJPAUIStream@@@Z": 5218144,
+    "?Load@SideClass@@UAGJPAUIStream@@@Z": 6795328,
+    "?Load@WarheadTypeClass@@UAGJPAUIStream@@@Z": 7474608,
+    "?Load@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": 7542688,
+    "?Load@Group@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@HH1@Z": 7545600,
+    "?Load@Group@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@H@Z": 7545024,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Load@AircraftClass@@UAGJPAUIStream@@@Z": 4303744,
+    "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z": 7393136,
+    "?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z": 7396784,
+    "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z": 4407520,
+    "?Render@AnimClass@@UAE_NPAVRect@@_N1@Z": 4328992,
+    "?Load@AnimClass@@UAGJPAUIStream@@@Z": 4336688,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Load@CounterClass@@QAEJPAUIStream@@@Z": 4791824,
+    "?Load@SmudgeClass@@UAGJPAUIStream@@@Z": 6846976,
+    "?Load@IsometricTileClass@@UAGJPAUIStream@@@Z": 5406944,
+    "?Load@InfantryClass@@UAGJPAUIStream@@@Z": 5277040,
+    "?Load@EMPulseClass@@UAGJPAUIStream@@@Z": 4936576,
+    "?Load@FactoryClass@@UAGJPAUIStream@@@Z": 4954688,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@ABU2@@Z": 4951520,
+    "??0RGBClass@@QAE@XZ": 4889328,
+    "??0RGBClass@@QAE@ABV0@0M@Z": 6540416,
+    "?received_ack_format_007d32e8@@3QBDB": 8205032,
+    "?no_ack_queue_full_007d32a0@@3QBDB": 8204960,
+    "?connect_source_007d328c@@3QBDB": 8204940,
+    "?queue_failed_007d325c@@3QBDB": 8204892,
+    "?ack_queue_full_007d3218@@3QBDB": 8204824,
+    "?queue_receive_error_007d31d4@@3QBDB": 8204756,
+    "?sending_ack_format_007d31a0@@3QBDB": 8204704,
+    "?invalid_packet_code_007d3158@@3QBDB": 8204632,
+    "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
+    "?Load@OverlayClass@@UAGJPAUIStream@@@Z": 6143104,
+    "?Load@MouseClass@@UAEJPAUIStream@@@Z": 5895472,
+    "?Load@SidebarClass@@UAEJPAUIStream@@@Z": 6824592,
+    "??9HSVClass@@QBE_NABV0@@Z": 5239200,
+    "?Load@WeaponTypeClass@@UAGJPAUIStream@@@Z": 7552144,
+    "?Load@RulesClass@@QAEXPAUIStream@@@Z": 6612656,
+    "?Load@GraphicMenu@@SIPAV1@ABVWstring@@0@Z": 5104224,
+    "?Load@HouseClass@@UAGJPAUIStream@@@Z": 5167712,
+    "?Load@UnknownHouseCounter@@QAEXPAUIStream@@@Z": 4791824,
+    "?Load@MapSeedClass@@UAE_NPBD@Z": 5738944,
+    "?Load@BombClass@@UAGJPAUIStream@@@Z": 4415808,
+    "?Load@LightSourceClass@@UAGJPAUIStream@@@Z": 5471136,
+    "?Load@OverlayTypeClass@@UAGJPAUIStream@@@Z": 6147600,
+    "?Load@SmudgeTypeClass@@UAGJPAUIStream@@@Z": 6849296,
+    "?Load@TerrainTypeClass@@UAGJPAUIStream@@@Z": 7231824,
+    "?Load@SaveVersionInfo@@QAEJPAUIStorage@@@Z": 6658704,
+    "?Load@UnknownIDSource@@QAEXPAUIStream@@@Z": 6688960,
+    "?Load@TerrainClass@@UAGJPAUIStream@@@Z": 7226736,
+    "?Load@WaypointPathClass@@UAGJPAUIStream@@@Z": 7491664,
+    "?Load@AlphaShapeClass@@UAGJPAUIStream@@@Z": 4321376,
+    "?Load@NeuronClass@@UAGJPAUIStream@@@Z": 4422400,
+    "?Load@BrainClass@@QAEJPAUIStream@@@Z": 4423072,
+    "?Load@SpawnManagerClass@@UAGJPAUIStream@@@Z": 6858704,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "?Load@KamikazeTrackerClass@@QAEJPAUIStream@@@Z": 5446304,
+    "?Get_Frame@AnimFile@@UAEPAXH@Z": 4342704,
+    "?Load@TubeClass@@UAGJPAUIStream@@@Z": 7271328,
+    "?Adjust@HSVClass@@QAEXHABV1@@Z": 5238640,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Load@FoggedObjectClass@@UAGJPAUIStream@@@Z": 4988032,
+    "?Load@Tactical@@UAGJPAUIStream@@@Z": 6996768,
+    "?Load@BaseClass@@UAGJPAUIStream@@@Z": 4376224,
+    "_?path@?1??Build_Final_Path@AStarClass@@QAEPAUPathStruct@@PAURegularOpenNode@@PAH@Z@4U3@A": 8701968,
+    "??0RGBClass@@QAE@EEE@Z": 4402544,
+    "?Load@GraphicMenu@@SIPAV1@AAVINIClass@@ABVWstring@@@Z": 5104512,
+    "?Load@ThemeClass@@QAEJPAUIStream@@@Z": 7242560,
+    "_?address@?1??Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z@4V3@A": 11234568,
+    "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
+    "?Load@MouseClass@@QAEJPAUIStream@@@Z": 5895472,
+    "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
+    "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@TiberiumClass@@UAGJPAUIStream@@@Z": 7246176,
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "?Adjust@PaletteClass@@QAEXH@Z": 6303904,
+    "?Adjust@PaletteClass@@QAEXHABV1@@Z": 6303952,
+    "?Load@CellClass@@UAGJPAUIStream@@@Z": 4689072,
+    "?Load@Map@WorldDominationTour@@QAEXAAVINIClass@@PAVMSEngine@@H@Z": 7509264,
+    "?Load@WaveClass@@UAGJPAUIStream@@@Z": 7479760,
+    "?Load@Map@WorldDominationTour@@QAEXAAVINIClass@@PAVMSEngine@@_N@Z": 7509264,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_7ParticleClass@@6B@": 8027484,
+    "??_EParticleClass@@UAEPAXI@Z": 6334432
   },
   "regions": [
     {
@@ -3698,13 +3868,12 @@
           "resolved": 8719652
         }
       ],
-      "source_sha256": "09e847296accb8e0f2a06e77ef98d83b5a96871fb0948461cba884278c87f36e",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_empty_rect_init_00480c30.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_empty_rect_init_00480c30",
       "source_order": 65102
     },
     {
@@ -3765,13 +3934,12 @@
           "resolved": 8719664
         }
       ],
-      "source_sha256": "b3b6164a2ba5aed8e3973d6b189eda1895522923a60a47da0748496ecb27eee7",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_diagonal_init_00480c50.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_00480c50",
       "source_order": 65103
     },
     {
@@ -3816,13 +3984,12 @@
           "resolved": 8719736
         }
       ],
-      "source_sha256": "61158593f3cc2479b7ce358e115ad62e05fa18c8032851d774ba9f31bc71b6ca",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_b_init_00480c80.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_00480c80",
       "source_order": 65104
     },
     {
@@ -3867,13 +4034,12 @@
           "resolved": 8719720
         }
       ],
-      "source_sha256": "7927d75a60fc89fa44781671d16d061410cab2f5b1127ed6e3f6ca0350837b87",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_c_init_00480ca0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_00480ca0",
       "source_order": 65105
     },
     {
@@ -3918,13 +4084,12 @@
           "resolved": 8719712
         }
       ],
-      "source_sha256": "175fc1591f445788d8049c4fa47a1acd9af28233981fbf79ea77210caf11a939",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_angle45_init_00480cc0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_00480cc0",
       "source_order": 65106
     },
     {
@@ -3969,13 +4134,12 @@
           "resolved": 8719672
         }
       ],
-      "source_sha256": "b34f18110aebab747b4706bdd2b13b180d07ed2897af6724d119551f99e49534",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_angle60_init_00480ce0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_00480ce0",
       "source_order": 65107
     },
     {
@@ -4020,13 +4184,12 @@
           "resolved": 8719632
         }
       ],
-      "source_sha256": "0237458c694fc64688f8173acf395e390f79f7a7ee3dd00037c4989e95b0c740",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_angle90_init_00480d00.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_00480d00",
       "source_order": 65108
     },
     {
@@ -4103,13 +4266,12 @@
           "resolved": 8719744
         }
       ],
-      "source_sha256": "319393b2b447307b2cb62144b93760b256520d5f3d0bf83a27c82b286b21ea9f",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_g_init_00480d20.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_00480d20",
       "source_order": 65109
     },
     {
@@ -4162,13 +4324,12 @@
           "resolved": 8719680
         }
       ],
-      "source_sha256": "ae772ebda64b81cebd126411d2e37cb41d996871ba588f0c6f80e32097dad548",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_h_init_00480d60.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_00480d60",
       "source_order": 65110
     },
     {
@@ -4221,13 +4382,12 @@
           "resolved": 8719704
         }
       ],
-      "source_sha256": "1417d671a0c1066b2b3410655a552cc0993191e2e125d87e1c88869ffdc075d1",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_i_init_00480d90.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_00480d90",
       "source_order": 65111
     },
     {
@@ -4280,13 +4440,12 @@
           "resolved": 8719728
         }
       ],
-      "source_sha256": "fa213f846908d415c39c81cf3143cd423bfc957f36b5d9a14ddda28d8d3591bc",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_j_init_00480dc0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_00480dc0",
       "source_order": 65112
     },
     {
@@ -4323,13 +4482,12 @@
           "resolved": 8719658
         }
       ],
-      "source_sha256": "4a2435615e26bfd6264329aa590ea79cfc212121744e3926a549395057f2bce9",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_k_init_00480df0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_00480df0",
       "source_order": 65113
     },
     {
@@ -4374,13 +4532,12 @@
           "resolved": 8719696
         }
       ],
-      "source_sha256": "2fa1cf88497906aaa6e1ecf287d86eb84997367e0ca0ab6e57ca3296cb739626",
-      "source": "src/recovered/header_statics/00480c30/HeaderStatics_l_init_00480e00.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_00480e00",
       "source_order": 65114
     },
     {
@@ -4400,13 +4557,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "33cb7c6b5695e070548b4e7f33d43173b10670c306067b684edf21470a662ef2",
       "relocations": [],
-      "source_sha256": "0c05a866a881bf3112d793d1502b0c9a66aac902ee69d1a1c6c6658f29cfec5d",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Discard_Undeliverable_Packets_00481550.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Discard_Undeliverable_Packets_00481550",
       "source_order": 65123
     },
     {
@@ -4435,13 +4591,12 @@
           "resolved": 8204508
         }
       ],
-      "source_sha256": "cdaa6bc947b9d39dbe43ef63ab8927a75c6a1c17ab874fc073bbda1b2df3311d",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Command_Name_004815f0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Command_Name_004815f0",
       "source_order": 65126
     },
     {
@@ -4502,13 +4657,12 @@
           "resolved": 8624512
         }
       ],
-      "source_sha256": "57daa752b929a4250c6b00b6ab4ce5e90f764a1449941e8597067de94939e0d9",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Time_004815c0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Time_004815c0",
       "source_order": 65125
     },
     {
@@ -4561,13 +4715,12 @@
           "resolved": 4294963774
         }
       ],
-      "source_sha256": "79a88ec984abc4ed5e9f46853bafb96d81cb5eaf592f381d63dce61a7b459390",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_constructor_00480e20.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_constructor_00480e20",
       "source_order": 65115
     },
     {
@@ -4604,13 +4757,12 @@
           "resolved": 3149449
         }
       ],
-      "source_sha256": "755e70316ec70c9dba145d1b7834ff3fdad8154f6cd78c22de49b7529f1e4699",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_destructor_00480ea0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_destructor_00480ea0",
       "source_order": 65116
     },
     {
@@ -4639,13 +4791,12 @@
           "resolved": 4294964098
         }
       ],
-      "source_sha256": "de0d5488bc44371a7f98b24cfb33cdf6f9c1954d666d7f49b8efd533dcf8f365",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Init_00480ed0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Init_00480ed0",
       "source_order": 65117
     },
     {
@@ -4738,13 +4889,12 @@
           "resolved": 4294964270
         }
       ],
-      "source_sha256": "81b09e231f57c772bd077e7a1d4aa563fc62016ce44a6cc3dab920576a289fd6",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Send_Packet_00480f00.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Send_Packet_00480f00",
       "source_order": 65118
     },
     {
@@ -4773,13 +4923,12 @@
           "resolved": 4294964936
         }
       ],
-      "source_sha256": "f2e65a29ea73b32bccd3c7d306ac57974ee0c1b6af997a39eb64b7bd13e5281e",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Get_Packet_004812e0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Get_Packet_004812e0",
       "source_order": 65120
     },
     {
@@ -4799,13 +4948,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "472b8d72ec9c5a5bd289fbad933a93dc88310fbf6e48b12bd7b7bf0964a9e760",
       "relocations": [],
-      "source_sha256": "ac2f541cc70ca12b6e12458712661cf98e34a5ade6a795d9d9091aaed64b983f",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Service_00481370.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Service_00481370",
       "source_order": 65121
     },
     {
@@ -4962,13 +5110,12 @@
           "resolved": 4294464454
         }
       ],
-      "source_sha256": "41841fad14076e2f94ae192c824fa71691a59d57a83ec19d10b0f1a455a5367d",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Service_Send_Queue_004813a0.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Service_Send_Queue_004813a0",
       "source_order": 65122
     },
     {
@@ -5005,13 +5152,12 @@
           "resolved": 4294963921
         }
       ],
-      "source_sha256": "1734cf117840bc6079e3686ef25d2c1a1279c2dbd81a2b119a98bec9b75459f1",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Service_Receive_Queue_00481560.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Service_Receive_Queue_00481560",
       "source_order": 65124
     },
     {
@@ -5056,13 +5202,12 @@
           "resolved": 3147516
         }
       ],
-      "source_sha256": "69a7587b67ff9e598348fca32b354b59369005e6211f28aaac3a24e0eb2082f3",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_scalar_deleting_destructor_00481610.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_scalar_deleting_destructor_00481610",
       "source_order": 65127
     },
     {
@@ -5259,13 +5404,12 @@
           "resolved": 4294465066
         }
       ],
-      "source_sha256": "7e890906ebf95524bae49eed9a48ac5d3babfeaca8de3847c4a8c2c59e881c07",
-      "source": "src/recovered/classes/ConnectionClass/ConnectionClass_Receive_Packet_00481000.cpp",
+      "source_sha256": "4f67059fac65c56895f5d11649431e98c2c7867acf19c6084280313657378ffb",
+      "source": "src/recovered/connect.cpp",
       "population": "population-1924",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ConnectionClass_Receive_Packet_00481000",
       "source_order": 65119
     }
   ]
