@@ -698,7 +698,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_map_dimensions.cpp",
-   "source": "forwarder: object.hpp view name of the row whose body is the adapted draft native/drafts/004718b0.cpp (Scout998 71.99)"
+   "source": "forwarder: object.hpp view name of CellClass::Is_Clear_To_Build (accepted in src/recovered/cell.cpp; the adapted draft native/drafts/004718b0.cpp, Scout998 71.99, retired by C3 after codex4 r599)"
   },
   {
    "entry": "0x006328D0",
@@ -1383,8 +1383,8 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_m14b_bullet.cpp",
-   "source": "native/drafts/004bbaf0.cpp",
-   "notes": "shared/bullet.hpp's int-returning name forwards to the tracked draft Get_Obstacle_004bbaf0 (same address), as a bool; Scout1121 (M14b)"
+   "source": "src/recovered/findpath2.cpp",
+   "notes": "shared/bullet.hpp's int-returning name forwards to Get_Obstacle_004bbaf0 (same address), as a bool; Scout1121 (M14b). The body was the tracked draft native/drafts/004bbaf0.cpp until accepted in findpath2.cpp (draft retired, C3 after codex4 r597)"
   },
   {
    "entry": "0x00601710",
