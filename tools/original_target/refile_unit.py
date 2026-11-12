@@ -245,12 +245,17 @@ def unit_rows(catalog, entries):
     return sorted((r for r in catalog['regions'] if r['entry'] in wanted), key=lambda r: r['entry'])
 
 
-def main_population(rows):
-    """The unit's canonical compile group: the population holding most of its accepted bytes."""
+def main_group(rows):
+    """The unit's canonical compile group: the (population, option set) holding most of its
+    accepted bytes. One population may record two option sets; each compiles as its own unit."""
     weight = collections.Counter()
     for row in rows:
-        weight[row['population']] += row['body_bytes']
-    return max(sorted(weight), key=lambda pid: weight[pid]) if weight else None
+        weight[row['population'], tuple(row['options'])] += row['body_bytes']
+    return max(sorted(weight), key=lambda key: weight[key]) if weight else (None, None)
+
+
+def main_population(rows):
+    return main_group(rows)[0]
 
 
 def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=None):
@@ -273,14 +278,20 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
             residual(row, 'kept', 'already in the module source %s' % row['source'])
         else:
             free.append(row)
-    pid = main_population(free)
+    pid, options = main_group(free)
+    options = list(options) if options is not None else None
     table = next((r.get('references') or {} for r in free if r['population'] == pid), {})
-    options = next((r['options'] for r in free if r['population'] == pid), None)
+    separate = pid in {p['id'] for p in catalog.get('populations', []) if p.get('separate_units')}
     for row in free:
         if '__asm' in read(row['source']):
             residual(row, 'kept', 'evidenced inline assembly: the row keeps its per-file attribution')
-        elif row['population'] == pid:
+        elif row['population'] == pid and row['options'] == options and separate:
+            residual(row, 'kept', '%s compiles each source alone (separate units): no unit file to join' % pid)
+        elif row['population'] == pid and row['options'] == options:
             members.append(row)
+        elif row['population'] == pid:
+            residual(row, 'split', 'held by %s under another option set (%s), a compile group of its own'
+                     % (pid, ' '.join(row['options'])))
         elif not joins:
             residual(row, 'split', 'held by %s (joins not tried in this run)' % row['population'])
         elif row['options'] != options:
@@ -293,7 +304,8 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
                 residual(row, 'split', 'held by %s; binding: %s' % (row['population'], conflict))
             else:
                 candidates.append(row)
-    foreign = [r for r in catalog['regions'] if r['population'] == pid and r['entry'] not in set(entries)]
+    foreign = [r for r in catalog['regions'] if r['population'] == pid and r['options'] == options and
+               r['entry'] not in set(entries)]
     return dict(unit=unit, population=pid, options=options, members=members, candidates=candidates,
                 residuals=residuals, foreign=len(foreign), module='src/recovered/%s.cpp' % unit)
 
