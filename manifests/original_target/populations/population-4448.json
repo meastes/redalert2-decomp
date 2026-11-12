@@ -4,8 +4,8 @@
     "id": "population-4448",
     "inventory_sha256": "54098f3f0f8b93205801268038ebc6a7cfb4ac77d43853e5fcf7ca588ea27ba7",
     "gaps_sha256": "5995c87da0770257b119363f65e7f32bf0001937526baa0be2c03fc402bc725a",
-    "historical_population_sha256": "ea091641e373fca0305a6249e534b7663f195ad6b82210838a0adc24f8addff4",
-    "historical_acceptance_sha256": "c486989c315e3af5f052eadf9e2837c1bf3072adbccfb79a2d05bd703cc497f5"
+    "historical_population_sha256": "2c62abed2c11fdba7765816046df6c72a9fe2ac5cd8f9d783da85b2e64098adb",
+    "historical_acceptance_sha256": "ff5e15379e75821b410d6befe381fd1ded67bc548d35266dafe60d6530b1a766"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1972,7 +1972,7 @@
     "?RadarButton@RadarClass@@2VRTacticalClass@@A": 11232376,
     "?unknown_button_ab63e8@RadarClass@@2VShapeButtonClass@@A": 11232232,
     "?unknown_button_ab6380@RadarClass@@2VShapeButtonClass@@A": 11232128,
-    "_$E61": 6483232,
+    "_$E81": 6483232,
     "_$E66": 6483392,
     "_$S56": 11232008,
     "?unknown_cell_ab6330@RadarClass@@2VCell@@A": 11232048,
@@ -2078,7 +2078,7 @@
     "?unknown_list_a40c20@@3V?$DynamicVectorClass@PAVTechnoClass@@@@A": 10751008,
     "?Rules@@3PAVRulesClass@@A": 8624200,
     "?unknown_set_frame_rate_0053d820@@YIXH@Z": 5494816,
-    "_$S62": 11232008,
+    "_$S82": 11232008,
     "??_C@_09LBMK@LightGrey?$AA@": 8306628,
     "?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z": 5133696,
     "?Is_Player_Control@HouseClass@@QAE_NXZ": 5198512,
@@ -2170,13 +2170,13 @@
     "_$E32": 6483088,
     "_$E35": 6483136,
     "_$E38": 6483152,
-    "_$E64": 6483184,
-    "_$E67": 6483264,
-    "_$E72": 6483280,
-    "_$E70": 6483312,
-    "_$E75": 6483344,
-    "_$E80": 6483360,
-    "_$E78": 6483392,
+    "_$E84": 6483184,
+    "_$E87": 6483264,
+    "_$E92": 6483280,
+    "_$E90": 6483312,
+    "_$E95": 6483344,
+    "_$E100": 6483360,
+    "_$E98": 6483392,
     "?Queue_Next_Movie@RadarClass@@QAEXXZ": 6484304,
     "?One_Time@RadarClass@@UAEXXZ": 6484336,
     "?DisposeOfArt@RadarClass@@UAEXXZ": 6484496,
@@ -13970,7 +13970,21 @@
     "?Unlimbo@LocomotionClass@@UAGXXZ": 5494048,
     "?Can_Enter_Cell@TunnelLocomotionClass@@UAGHVCell@@@Z": 7279152,
     "?Unlimbo@DriveLocomotionClass@@UAGXXZ": 4851136,
-    "?Unlimbo@ShipLocomotionClass@@UAGXXZ": 6776192
+    "?Unlimbo@ShipLocomotionClass@@UAGXXZ": 6776192,
+    "??8?$VectorClass@PAUDamageGroup@@@@UBE_NABV0@@Z": 4717904,
+    "??_G?$VectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718512,
+    "??_7?$VectorClass@PAUDamageGroup@@@@6B@": 7986524,
+    "??0?$VectorClass@PAUDamageGroup@@@@QAE@IPBQAUDamageGroup@@@Z": 4718672,
+    "?Advance@MSBinkAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5954080,
+    "?Advance@MSVQAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5955552,
+    "?Advance@MSPCXAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5962000,
+    "?Advance@Anim@Voices@WorldDominationTour@@UAE_NPAVSurface@@PAVRect@@@Z": 7547840,
+    "?Advance@MSPrintAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5959072,
+    "?Advance@MSBitPrintAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5956960,
+    "?Advance@MSFadeAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5951024,
+    "?Advance@MSOverlayAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5952592,
+    "?Advance@MSShapeAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5949520,
+    "??_E?$VectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718512
   },
   "regions": [
     {
@@ -14023,8 +14037,8 @@
           "resolved": 11232044
         }
       ],
-      "source_sha256": "3b91613a5261249c91de61fc050c7451208edc70d9196d2945c85c6e08f531be",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_empty_rect_init_0062eb00.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14089,8 +14103,8 @@
           "resolved": 11232072
         }
       ],
-      "source_sha256": "e7e75b2711a446af581b73369f4a21773fae82a7fa0d41b5f61467e00263db76",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_diagonal_init_0062eb20.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14139,8 +14153,8 @@
           "resolved": 11232352
         }
       ],
-      "source_sha256": "9b89fcc78c5ed9b3282076a4aac361698a37afd0f5fa888086e7f8eea7a74c85",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_b_init_0062eb50.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14189,8 +14203,8 @@
           "resolved": 11232336
         }
       ],
-      "source_sha256": "2ae789e2c2da29205a3d69d3d7fc3cd927000c2dc033e2a7503e63f14ceadd8c",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_c_init_0062eb70.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14239,8 +14253,8 @@
           "resolved": 11232328
         }
       ],
-      "source_sha256": "ee8a778855d424574fa9febc9b2b50a3c49b6de40946382e88ad84c7591f658d",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_angle45_init_0062eb90.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14289,8 +14303,8 @@
           "resolved": 11232088
         }
       ],
-      "source_sha256": "b55b5cbb7d4c4a29886fde8dceb444a4abd3117f40aa82f6df4751bb8331967d",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_angle60_init_0062ebb0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14339,8 +14353,8 @@
           "resolved": 11232016
         }
       ],
-      "source_sha256": "2120cf00821f89e14859223fbe36991d3dbb312c7b6d70a68ec2b54fc9f8c85f",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_angle90_init_0062ebd0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14421,8 +14435,8 @@
           "resolved": 11232412
         }
       ],
-      "source_sha256": "6dda42faadc108f2584555a7e6e7f44f38b0a9f3317c1050a147613cd31b72e8",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_g_init_0062ebf0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14479,8 +14493,8 @@
           "resolved": 11232096
         }
       ],
-      "source_sha256": "a50c4e01c385074b0a14ffc00fdc53af1c6cc9e25682036dc394f0c24236c65f",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_h_init_0062ec30.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14537,8 +14551,8 @@
           "resolved": 11232224
         }
       ],
-      "source_sha256": "d9cca79ade9af62b52671813e18771df3b2609fc21d9f8bf3321be4d7d61f06c",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_i_init_0062ec60.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14595,8 +14609,8 @@
           "resolved": 11232344
         }
       ],
-      "source_sha256": "ce05ba1aea258cbc71561c69d947f7f2dafa54c18e44f44de935d797f2cc3333",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_j_init_0062ec90.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14637,8 +14651,8 @@
           "resolved": 11232050
         }
       ],
-      "source_sha256": "09dbf2c7fd5ff63ffff8e2f2360f18cd780ce7a156ae164d19c08198076c190d",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_k_init_0062ecc0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14687,8 +14701,8 @@
           "resolved": 11232120
         }
       ],
-      "source_sha256": "9a0fed487fde1c4414668ef37004c84659c4b0bde594f9a026d9e8a7e192cce7",
-      "source": "src/recovered/header_statics/0062eb00/HeaderStatics_l_init_0062ecd0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14698,8 +14712,8 @@
     {
       "entry": 6483264,
       "method": "0062ed40",
-      "symbol": "_$E67",
-      "symbol_prefix": "_$E67",
+      "symbol": "_$E87",
+      "symbol_prefix": "_$E87",
       "options": [
         "/O2",
         "/Ob2",
@@ -14712,8 +14726,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "2ea420d7214ef08b167161b352c1d04817d9de410ddc96c510e83b8fc599ea6c",
-      "source": "src/recovered/classes/RadarClass/RadarClass_cell_init_0062ed40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14723,8 +14737,8 @@
     {
       "entry": 6483344,
       "method": "0062ed90",
-      "symbol": "_$E75",
-      "symbol_prefix": "_$E75",
+      "symbol": "_$E95",
+      "symbol_prefix": "_$E95",
       "options": [
         "/O2",
         "/Ob2",
@@ -14737,8 +14751,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "bb7bc3fce5f35e67485b6fce77db3703525be1ddca975a7281db213769a06fdc",
-      "source": "src/recovered/classes/RadarClass/RadarClass_coord_init_0062ed90.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14771,13 +14785,12 @@
           "resolved": 4294017479
         }
       ],
-      "source_sha256": "04291c98e39d6358de78e1c4c04eab5f81e5e3741a37396d9530bfebed762b7f",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Set_Map_Dimensions_00630300.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Set_Map_Dimensions_00630300",
       "source_order": 239666
     },
     {
@@ -14797,8 +14810,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0cf11a9203653ec109226ddc28162ba079e252cc8eac14e5ef1bcde634a1817b",
       "relocations": [],
-      "source_sha256": "820157c23ed4884d8bc8c4526883190097701111e0f4eb3133a3ef29bc167135",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Is_Radar_Existing_00633130.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14831,8 +14844,8 @@
           "resolved": 4293303142
         }
       ],
-      "source_sha256": "7aaf896f2513309d6328ba109c1187d3e7c430ab4dc5c39007437c5d149b6896",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Help_Text_00634aa0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14873,8 +14886,8 @@
           "resolved": 1364598
         }
       ],
-      "source_sha256": "3112f05f987a029d25c47cc3dabfd8e3c265fc495c3f08d73f3ea3efe71b3844",
-      "source": "src/recovered/classes/RadarClass__RTacticalClass/RTacticalClass_scalar_deleting_destructor_00634ab0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14907,8 +14920,8 @@
           "resolved": 1364320
         }
       ],
-      "source_sha256": "afd23e44fe947f617584094422f9f85c7756f826e199172fb93f2c696c143a23",
-      "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_RadarTracking_Clear_00634bc0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14932,8 +14945,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "1f5221b6c0a79a542cf65acde3c0aaa961404c61db4cb68f67c1396ad2cb0029",
       "relocations": [],
-      "source_sha256": "408b3788dc84bd0b8d12e9289a99a3d3ba188ae2f9ac659c2446539d4dba063c",
-      "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_RadarTracking_ID_00634bf0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14966,8 +14979,8 @@
           "resolved": 1363843
         }
       ],
-      "source_sha256": "89e79feed8198ff9d5be669cc6eef8781869f8173b50571dd25ce12643a928d2",
-      "source": "src/recovered/classes/VectorClass/VectorClass_RadarTracking_Clear_00634da0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14991,8 +15004,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "1f5221b6c0a79a542cf65acde3c0aaa961404c61db4cb68f67c1396ad2cb0029",
       "relocations": [],
-      "source_sha256": "c89a35e381f6e1398c9f7255128076e97b35e2f84cc3dc0041e56cf5b6a12ea3",
-      "source": "src/recovered/classes/VectorClass/VectorClass_RadarTracking_ID_00634e20.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15016,8 +15029,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "d386627c2a379d4e97367f8c64eecb7a1792f8cc017e062339772b49a7b1db64",
       "relocations": [],
-      "source_sha256": "d0c50bcdee0919e547b3b57b2d316554c519c7ce73cfbd908c46d645714429c5",
-      "source": "src/recovered/classes/VectorClass/VectorClass_RadarTracking_ID_00634dd0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15041,8 +15054,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c8216e932f50cb2e1cb267026fc2fce7cce807f0352f9d960095451a4948102c",
       "relocations": [],
-      "source_sha256": "722defc733c11283126d3779da77c6ea85c91563120c0e0e0abb156cc16dd92e",
-      "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_RadarTracking_ID_00634f50.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15066,8 +15079,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "ec553d261a1786ae3ffc33d848f207fd05272b9c12eb9058ed52852ff3df1a4d",
       "relocations": [],
-      "source_sha256": "7be6d4b15ba9398d4ed294bff993091b5f2c9435526c56c298a4a261072b678d",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Is_Player_Names_006331a0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15091,8 +15104,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "529c1d7aee993e0962e142e46a942b6221a37b8378c57380d17f23bf8b32838f",
       "relocations": [],
-      "source_sha256": "c2e01914a42dae00e3b117037ec8afde72f9adf5e4fdac0571e56f29430a300a",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Queue_Next_Movie_0062f150.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15116,8 +15129,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "89cd6b194d6b98e5dd5e993659d1d9d09df3364ad9e2339536c2c92012f9c4af",
       "relocations": [],
-      "source_sha256": "0b68c10dd6fbdaa80cc37e70178f740ca995b5b8adbaae4ebb938e00a109a53a",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Unknown_00631C40_00631c40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15141,8 +15154,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "26a5b690dcfb7e801c18d43364d1cefe58ecba8fd3441ccca87234aeb9c5d2e5",
       "relocations": [],
-      "source_sha256": "26cf8f64cc7589795106e10f63652fe5f0f3b18806194ace63e06761a034376c",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Unknown_00631C60_00631c60.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15215,8 +15228,8 @@
           "resolved": 4294966891
         }
       ],
-      "source_sha256": "cfbfb6f07cce147f7d063c63a8c45fae811ddcb41b52c47abdef3114a093cbf6",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Toggle_Radar_00633140.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15226,8 +15239,8 @@
     {
       "entry": 6483184,
       "method": "0062ecf0",
-      "symbol": "_$E64",
-      "symbol_prefix": "_$E64",
+      "symbol": "_$E84",
+      "symbol_prefix": "_$E84",
       "options": [
         "/O2",
         "/Ob2",
@@ -15259,7 +15272,7 @@
         {
           "offset": 26,
           "kind": 6,
-          "symbol": "_$E61",
+          "symbol": "_$E81",
           "target": 6483232,
           "addend": 0,
           "resolved": 6483232
@@ -15289,8 +15302,8 @@
           "resolved": 1391725
         }
       ],
-      "source_sha256": "40a1b8062308d0f665bb7508c595332220a40781d95efee5f136b63ec923d08f",
-      "source": "src/recovered/classes/RadarClass/RadarClass_RadarButton_init_0062ecf0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15395,8 +15408,8 @@
           "resolved": 11232024
         }
       ],
-      "source_sha256": "7a134e9c11a03b0b36ce9016616baa7e1dbd79d4f6048ac7fb9ff73023853ad8",
-      "source": "src/recovered/classes/RadarClass/RadarClass_DisposeOfArt_0062f210.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15406,8 +15419,8 @@
     {
       "entry": 6483232,
       "method": "0062ed20",
-      "symbol": "_$E61",
-      "symbol_prefix": "_$E61",
+      "symbol": "_$E81",
+      "symbol_prefix": "_$E81",
       "options": [
         "/O2",
         "/Ob2",
@@ -15423,7 +15436,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "_$S62",
+          "symbol": "_$S82",
           "target": 11232008,
           "addend": 0,
           "resolved": 11232008
@@ -15431,7 +15444,7 @@
         {
           "offset": 16,
           "kind": 6,
-          "symbol": "_$S62",
+          "symbol": "_$S82",
           "target": 11232008,
           "addend": 0,
           "resolved": 11232008
@@ -15453,8 +15466,8 @@
           "resolved": 4293526338
         }
       ],
-      "source_sha256": "db31d04554abc44c5f46d53fd576919df04bf37771d4fe5eb84bd0c7eac403eb",
-      "source": "src/recovered/classes/RadarClass/RadarClass_RadarButton_atexit_destructor_0062ed20.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15464,8 +15477,8 @@
     {
       "entry": 6483280,
       "method": "0062ed50",
-      "symbol": "_$E72",
-      "symbol_prefix": "_$E72",
+      "symbol": "_$E92",
+      "symbol_prefix": "_$E92",
       "options": [
         "/O2",
         "/Ob2",
@@ -15497,7 +15510,7 @@
         {
           "offset": 11,
           "kind": 6,
-          "symbol": "_$E70",
+          "symbol": "_$E90",
           "target": 6483312,
           "addend": 0,
           "resolved": 6483312
@@ -15511,8 +15524,8 @@
           "resolved": 1391654
         }
       ],
-      "source_sha256": "0bee05f2dfc85e7f9daa8899b414a3cef2c2b4ee3e9cbc811931926c1649842a",
-      "source": "src/recovered/classes/RadarClass/RadarClass_button_ab63e8_init_0062ed50.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15522,8 +15535,8 @@
     {
       "entry": 6483312,
       "method": "0062ed70",
-      "symbol": "_$E70",
-      "symbol_prefix": "_$E70",
+      "symbol": "_$E90",
+      "symbol_prefix": "_$E90",
       "options": [
         "/O2",
         "/Ob2",
@@ -15539,7 +15552,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "_$S62",
+          "symbol": "_$S82",
           "target": 11232008,
           "addend": 0,
           "resolved": 11232008
@@ -15547,7 +15560,7 @@
         {
           "offset": 16,
           "kind": 6,
-          "symbol": "_$S62",
+          "symbol": "_$S82",
           "target": 11232008,
           "addend": 0,
           "resolved": 11232008
@@ -15569,8 +15582,8 @@
           "resolved": 287586
         }
       ],
-      "source_sha256": "d9f8b424c3bcec24828c0340868b01417e7276d589b7b33d21af1df7afdd6725",
-      "source": "src/recovered/classes/RadarClass/RadarClass_button_ab63e8_atexit_destructor_0062ed70.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15580,8 +15593,8 @@
     {
       "entry": 6483360,
       "method": "0062eda0",
-      "symbol": "_$E80",
-      "symbol_prefix": "_$E80",
+      "symbol": "_$E100",
+      "symbol_prefix": "_$E100",
       "options": [
         "/O2",
         "/Ob2",
@@ -15613,7 +15626,7 @@
         {
           "offset": 11,
           "kind": 6,
-          "symbol": "_$E78",
+          "symbol": "_$E98",
           "target": 6483392,
           "addend": 0,
           "resolved": 6483392
@@ -15627,8 +15640,8 @@
           "resolved": 1391574
         }
       ],
-      "source_sha256": "53d09fafc2630d2bacce446aa2ea7a39cacbbb50c882756512181a5ba86d5e96",
-      "source": "src/recovered/classes/RadarClass/RadarClass_button_ab6380_init_0062eda0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15638,8 +15651,8 @@
     {
       "entry": 6483392,
       "method": "0062edc0",
-      "symbol": "_$E78",
-      "symbol_prefix": "_$E78",
+      "symbol": "_$E98",
+      "symbol_prefix": "_$E98",
       "options": [
         "/O2",
         "/Ob2",
@@ -15655,7 +15668,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "_$S62",
+          "symbol": "_$S82",
           "target": 11232008,
           "addend": 0,
           "resolved": 11232008
@@ -15663,7 +15676,7 @@
         {
           "offset": 16,
           "kind": 6,
-          "symbol": "_$S62",
+          "symbol": "_$S82",
           "target": 11232008,
           "addend": 0,
           "resolved": 11232008
@@ -15685,8 +15698,8 @@
           "resolved": 287506
         }
       ],
-      "source_sha256": "9c677a3edde0ba894a6823288ad797181c0f515e94c05c70bf8f97970512c1fc",
-      "source": "src/recovered/classes/RadarClass/RadarClass_button_ab6380_atexit_destructor_0062edc0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15919,8 +15932,8 @@
           "resolved": 4292701052
         }
       ],
-      "source_sha256": "6888b20dfee612258d3abf802b976beb2b5ca792407d32f81666dd7d7bf2a6c7",
-      "source": "src/recovered/classes/RadarClass/RadarClass_constructor_0062ede0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16025,8 +16038,8 @@
           "resolved": 4294019654
         }
       ],
-      "source_sha256": "460614f60cf9dedb59b44f17d053487f199c85be4dcd5c5f2a92682650cb9b8c",
-      "source": "src/recovered/classes/RadarClass/RadarClass_destructor_0062f080.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16123,8 +16136,8 @@
           "resolved": 947256
         }
       ],
-      "source_sha256": "0a8733cd46c407ca5c6da0b3e8d13dc122e11ead816da96500f4f0d119112c84",
-      "source": "src/recovered/classes/RadarClass/RadarClass_One_Time_0062f170.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16189,8 +16202,8 @@
           "resolved": 4292703786
         }
       ],
-      "source_sha256": "b4a98998c7d2ee0b9bc7782f36c02476ff64074a7eb040dac1fa9445cdd5bc43",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Init_Clear_0062f260.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16239,8 +16252,8 @@
           "resolved": 11232128
         }
       ],
-      "source_sha256": "601c05c0a69f0dc9844b083d12ad1b1a92457fdba345cb602140061f577beb18",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Set_Buttons_0062f2d0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16537,8 +16550,8 @@
           "resolved": 4293525551
         }
       ],
-      "source_sha256": "eaccf3f72e3f10fe8b0b7d924ce910feb9d524db92b06a1f6ff21d72910b6b77",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Init_IO_0062f490.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16651,8 +16664,8 @@
           "resolved": 11232048
         }
       ],
-      "source_sha256": "1eaf8743fc9b716797c14b827fd3e59f56ca26d748a59dcac4f675d40acb0523",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Click_Cell_Calc_0062fbd0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16685,8 +16698,8 @@
           "resolved": 4293304097
         }
       ],
-      "source_sha256": "98b889e975735222fe5d8207dd20bcaf3ec07b2cd0055dc90ed49a892649cfca",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Map_Cell_0062fc80.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16719,8 +16732,8 @@
           "resolved": 4293305100
         }
       ],
-      "source_sha256": "fca5b6875315184ab3c465ccdfbf3ea9f8e604ba70d210a2983eac8075e0cea5",
-      "source": "src/recovered/classes/RadarClass/RadarClass_RevealFogShroud_0062fca0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16761,8 +16774,8 @@
           "resolved": 484224
         }
       ],
-      "source_sha256": "98150999b029be4f7b88edce398973fb6c5d76388eb0d3143f95f3ce041906d5",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Set_Tactical_Position_00630320.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16795,8 +16808,8 @@
           "resolved": 4294091540
         }
       ],
-      "source_sha256": "0c692ab30f384a253fdffb0d52edf80152d7974a9614a9e30da0a3329d969d10",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Cell_On_Radar_00630340.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16820,8 +16833,8 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "eb55fb6f9c9f63dc7b8a20bea8af44f5666e963b0d0a4a54e3066886c7a81dae",
       "relocations": [],
-      "source_sha256": "3a904b1f5c4eea89abc291371e2aab07df7998fc45a7f855fe6178871986bbfc",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Cell_Radar_Rect_00631400.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16862,8 +16875,8 @@
           "resolved": 1367102
         }
       ],
-      "source_sha256": "8aa8a0d56151813106b8c8b73daf38bc5ab394890765babb3f5c43d0ce9e2c19",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Cell_To_Radar_Pixel_00631470.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16936,8 +16949,8 @@
           "resolved": 1366978
         }
       ],
-      "source_sha256": "39ea690761dc21d1203628d68aafc0e924bb93cd442b0c6f12d75b3ecdb5f11f",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Pixel_To_Cell_00631500.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16961,8 +16974,8 @@
       "full_extent_bytes": 144,
       "full_extent_sha256": "3ef36d27bb1334cc3543a6ad3c8871eadf65eb6626dbe1d70ef7008c2cebd610",
       "relocations": [],
-      "source_sha256": "facb7c46838d22ccbb906450dfd9e86447a3e34fd99bb84ac7351c7db010b193",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Background_00631570.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16995,8 +17008,8 @@
           "resolved": 2706
         }
       ],
-      "source_sha256": "30982bbf24f45cab7ae36f8de73746b49f75fd31d91f741cc0ea21d8b61dafe3",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Untrack_00631af0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17053,8 +17066,8 @@
           "resolved": 1365267
         }
       ],
-      "source_sha256": "32e28d71b0496477eabf69792a45b42fb7e444c61bd9aadac1a38a631810ccdf",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Coord_To_Radar_Pixel_00631ba0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17119,8 +17132,8 @@
           "resolved": 8030212
         }
       ],
-      "source_sha256": "e513e7329ef623de64cc8f40330d7fa1c365c4dec8e4705b5232ab463ce5a03d",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Init_Radar_00631c80.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17169,8 +17182,8 @@
           "resolved": 1375865
         }
       ],
-      "source_sha256": "ed30338896b4e404654b6a2d7cbf3ddf31d10101d12056bef50fd3cf5f21339c",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Clear_Radar_00631e40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17283,8 +17296,8 @@
           "resolved": 1364372
         }
       ],
-      "source_sha256": "0bff7cf7fafe2fd115e6952ca5337d22477c444a7d69b792b43d92576d1d7ada",
-      "source": "src/recovered/classes/RadarClass/RadarClass_scalar_deleting_destructor_00634ad0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17308,8 +17321,8 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "c08e9e2acdb28dc1ce1a39802ea3e19fedb3ed486955fc47259b6843cf6c8931",
       "relocations": [],
-      "source_sha256": "547581105e7ec9fddbf8675cb55b5e4c005d61ece531f2ccfb8fd2823e0959e6",
-      "source": "src/recovered/classes/VectorClass/VectorClass_RadarTracking_operator_equal_00634c40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17350,8 +17363,8 @@
           "resolved": 1363921
         }
       ],
-      "source_sha256": "ed309649b77c9d2f6ba9dbdf38e476e398c49a81c064f5223640e4c7c65b94ec",
-      "source": "src/recovered/classes/VectorClass/VectorClass_RadarTracking_Resize_00634ca0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17392,8 +17405,8 @@
           "resolved": 1363510
         }
       ],
-      "source_sha256": "052bf3c643c130207dc56c681e91b005dfeb7e317d4c24fe03dcb03ffdc51f45",
-      "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_RadarTracking_Resize_00634e40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17442,8 +17455,8 @@
           "resolved": 8030212
         }
       ],
-      "source_sha256": "4abea0235dda650b931c014a17cecdaad4fbe4a6dbe716620eff5afa97975144",
-      "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_RadarTracking_constructor_00635110.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17796,8 +17809,8 @@
           "resolved": 766002
         }
       ],
-      "source_sha256": "6678c0f8439016b4edc2f95bcc14910bc5ecc97f89d1cda4798d3f5dffd052b6",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Reposition_Sidebar_006306d0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17886,8 +17899,8 @@
           "resolved": 4292685295
         }
       ],
-      "source_sha256": "527fc4fe952fdedac681a91cac7d151cd08fc83bab337f5d64119ca93f27e80f",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Load_00632bf0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17920,8 +17933,8 @@
           "resolved": 4293311009
         }
       ],
-      "source_sha256": "2918dd72fdafc7011627de219c28b253dd9b9d24df810662031b6598206b28e7",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Save_00632e10.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17945,8 +17958,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "1b0766e89bd0af3a6b471d25b0dfd34660f4d1e2aec37f55426fc625f9a25873",
       "relocations": [],
-      "source_sha256": "987e3cd7f7f5f27ea210fb1f603fbdf84b8c5c7cb8170ce63655bb6182d5266e",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Redraw_Radar_006331e0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17995,8 +18008,8 @@
           "resolved": 4294958900
         }
       ],
-      "source_sha256": "736e7ee6b42511155fbe9ea64bfa83c4b788901682c17a735f513c1f52aff1c6",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Complete_Radar_Refresh_00634030.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18077,8 +18090,8 @@
           "resolved": 4294966397
         }
       ],
-      "source_sha256": "50d8ca117e1a95f73d84e1135e7603e5c3b0e13e3af2c46c329490a517c3eb6e",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Unknown_00634970_00634970.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18151,8 +18164,8 @@
           "resolved": 7071
         }
       ],
-      "source_sha256": "ca041149e0be60b1734acb781db9a661c65a5a38d2555856ce2ccbb5ac8ecbf7",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Compute_Radar_Image_00630a00.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18273,8 +18286,8 @@
           "resolved": 10751024
         }
       ],
-      "source_sha256": "cd45314102dbb2c08e5b6a37e3de5715ed92545151ecf10697ec9a0cbce2cea5",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Reset_Radar_00631d40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18411,8 +18424,8 @@
           "resolved": 4293965872
         }
       ],
-      "source_sha256": "7b9048cbc48c128611d40b8396d09d59f9cf508c5fa3c8b8b30dec29ca9ab27d",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Post_Load_Radar_Fixup_00631ed0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18517,8 +18530,8 @@
           "resolved": 4292688148
         }
       ],
-      "source_sha256": "e4409ebc2623741900ccb210d1f0f044d4df69f0befb86a686346f6fa03068b3",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Set_Radar_State_00632f30.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18591,8 +18604,8 @@
           "resolved": 1363218
         }
       ],
-      "source_sha256": "b69774e27c605bf1ca38ae0c3e331637d3ac6777c1662ee1f5edf28b28a762a0",
-      "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_RadarTracking_vector_deleting_destructor_00634f90.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18817,8 +18830,8 @@
           "resolved": 944941
         }
       ],
-      "source_sha256": "c702feec74102d0d056001fbaaf74fa69ed0d66ccec7f92ecf4e575d04942057",
-      "source": "src/recovered/classes/RadarClass/RadarClass_AI_0062fcc0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18867,8 +18880,8 @@
           "resolved": 2886
         }
       ],
-      "source_sha256": "2a8611ff499e76048214882d8cdb01fa2e7a78da622ad2079acb5ae50fdef868",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Track_00631910.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19029,8 +19042,8 @@
           "resolved": 1362193
         }
       ],
-      "source_sha256": "76bc37d97426d217d9755dcfcca9f55e4ca1debd14dc5b3d8f63e3059787cbd7",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Compute_Foundations_00632700.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19199,8 +19212,8 @@
           "resolved": 928811
         }
       ],
-      "source_sha256": "42972f79e0195348297c441d5ba1b8abc889b804485902347bfdeec027b5633d",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Update_Transmission_00633c40.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19833,14 +19846,13 @@
           "resolved": 6486365
         }
       ],
-      "source_sha256": "210b45dd4ce790e7d4b5aba762297bc277d349126240c9d061d86ca254cab6af",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
       "switch_data_bytes": 16,
-      "source": "src/recovered/classes/RadarClass/RadarClass_Draw_It_0062f580.cpp",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Draw_It_0062f580",
       "source_order": 239660
     },
     {
@@ -20213,13 +20225,12 @@
           "resolved": 10691240
         }
       ],
-      "source_sha256": "046606fb2ec5971e080aba2610df01efae73b22d8d96df72ed41c499bcdaace1",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Draw_Names_00630350.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Draw_Names_00630350",
       "source_order": 239669
     },
     {
@@ -20544,13 +20555,12 @@
           "resolved": 164599
         }
       ],
-      "source_sha256": "065da72c96ad06f2a9e2bf79be32c6e97672b95c0417669f2c0cab328f63b834",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Play_Movie_00633d30.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Play_Movie_00633d30",
       "source_order": 239705
     },
     {
@@ -20603,13 +20613,12 @@
           "resolved": 202628
         }
       ],
-      "source_sha256": "432efca682abb78848bcf9d8105d458f00d04f07e34eb3e3b8a9922caa207838",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Render_Tracked_Objects_006324a0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Render_Tracked_Objects_006324a0",
       "source_order": 239690
     },
     {
@@ -20629,13 +20638,12 @@
       "full_extent_bytes": 224,
       "full_extent_sha256": "9d58f7976725df468ad1970872e5294f173ef2e7511337ae73df4132bd653ed5",
       "relocations": [],
-      "source_sha256": "01ca39114c31185480e5c852ee11d79d0d0f8c61f4373aaa1edcb5c97018f67a",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Pixel_00632620.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Radar_Pixel_00632620",
       "source_order": 239691
     },
     {
@@ -20704,13 +20712,12 @@
           "resolved": 4294966170
         }
       ],
-      "source_sha256": "78e12e7d7ac4d43b2090f84eb7faf738a970cbf5ec58410852755956ada55e63",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Cell_006328f0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Radar_Cell_006328f0",
       "source_order": 239693
     },
     {
@@ -20851,13 +20858,12 @@
           "resolved": 4293574413
         }
       ],
-      "source_sha256": "a854e027a491b78179e77427346be6b9f45e13d758bc7865224fd1fe4d02200f",
-      "source": "src/recovered/classes/RadarClass/Radar_Statistics_Dialog_00634a00.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Radar_Statistics_Dialog_00634a00",
       "source_order": 239709
     },
     {
@@ -20950,13 +20956,12 @@
           "resolved": 4294086832
         }
       ],
-      "source_sha256": "72db5a28448050f606879b265a550d1847b47ba81c654df66e60e5f63c00c05e",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Fill_In_Background_00631250.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Fill_In_Background_00631250",
       "source_order": 239674
     },
     {
@@ -21025,13 +21030,12 @@
           "resolved": 4294966830
         }
       ],
-      "source_sha256": "e7349ec198ca3538f4581236a079cfc0eb31a4d83ba267739a5773e9576df8e4",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Radar_Activate_00633000.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Radar_Activate_00633000",
       "source_order": 239698
     },
     {
@@ -21100,13 +21104,12 @@
           "resolved": 4294964070
         }
       ],
-      "source_sha256": "f328f510a6e437bbab250cb63c9b5f25bb9ce21be1d1f47e292265f593106437",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Plot_Radar_Background_00631600.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Plot_Radar_Background_00631600",
       "source_order": 239679
     },
     {
@@ -21126,13 +21129,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "9facc2335c8fc1b78dbf9deaef12fb627d1f530263f56a69484be1fb1e1000f9",
       "relocations": [],
-      "source_sha256": "162fd66acaab9c800f35bccb0f6bacdd9a3857aad5c7a4621d7e8f0461829bcb",
-      "source": "src/recovered/classes/VectorClass/VectorClass_RadarTracking_Fetch_00634c10.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RadarTracking_Fetch_00634c10",
       "source_order": 239715
     },
     {
@@ -21465,13 +21467,12 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "1ab342bdea36070e83edab972789fe513f0fbcb00169d84f99e4a2a4263e0bd3",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Plot_Radar_Pixel_00632000.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Plot_Radar_Pixel_00632000",
       "source_order": 239689
     },
     {
@@ -21540,13 +21541,12 @@
           "resolved": 1361219
         }
       ],
-      "source_sha256": "cb8d82014585d918504159ab95c23d2ee5cd02e8b4c6966cc007a5a36e516332",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Resolve_Radar_Point_00632aa0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Resolve_Radar_Point_00632aa0",
       "source_order": 239694
     },
     {
@@ -21839,13 +21839,12 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "84a3036f395742e797c1b149e95e48d228c9645d2d4c805eb406bd5fe5fcb06e",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Init_For_House_0062f310.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Init_For_House_0062f310",
       "source_order": 239658
     },
     {
@@ -21914,13 +21913,12 @@
           "resolved": 4294089389
         }
       ],
-      "source_sha256": "cfba574f9053b4b006fe96a6736626e2ec5512008b7ebf84f899804ce4a6ff31",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Set_Local_Dimensions_00630840.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Set_Local_Dimensions_00630840",
       "source_order": 239671
     },
     {
@@ -22293,13 +22291,12 @@
           "resolved": 33586
         }
       ],
-      "source_sha256": "ef9ebfb175a7fef007d3db0cbc03d1bb84d1ee6f0ed56e2e305bec5c3c380cd3",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Render_Radar_00633210.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Render_Radar_00633210",
       "source_order": 239703
     },
     {
@@ -22928,13 +22925,12 @@
           "resolved": 10744097
         }
       ],
-      "source_sha256": "1ed7c2b59e548027ef873bc270101e9824da751c09cc2ca3ad2d84d8ec17ac72",
-      "source": "src/recovered/classes/RadarClass/Diplomacy_Dialog_006340f0.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Diplomacy_Dialog_006340f0",
       "source_order": 239707
     },
     {
@@ -23259,13 +23255,12 @@
           "resolved": 1379881
         }
       ],
-      "source_sha256": "3fceb3b9dff0860bc21f6060b709c5102741f1d51dbabcc3eb0691c2cd133aec",
-      "source": "src/recovered/classes/RadarClass/RadarClass_Compute_Background_00630b70.cpp",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarClass_Compute_Background_00630b70",
       "source_order": 239673
     },
     {
@@ -23686,14 +23681,13 @@
           "resolved": 6488207
         }
       ],
-      "source_sha256": "60e98940fe5cd4138a31e22f85132ec7fe999dd496744edd3d7c1162520e2e63",
+      "source_sha256": "f0e7ffb3fe42c8a7861f36d454a69df4853a5e05fe9c974545bdc32e5b4f00fc",
       "switch_data_bytes": 73,
-      "source": "src/recovered/classes/RadarClass__RTacticalClass/RTacticalClass_Action_0062fe30.cpp",
+      "source": "src/recovered/radar.cpp",
       "population": "population-4448",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RTacticalClass_Action_0062fe30",
       "source_order": 239665
     }
   ]
