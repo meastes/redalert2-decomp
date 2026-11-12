@@ -40100,5 +40100,23 @@
    }
   ],
   "unit_functions": 38
+ },
+ "audstrm": {
+  "source": "src/recovered/audstrm.cpp",
+  "route": "A",
+  "unit": "audstrm.cpp",
+  "data": [],
+  "population": "population-4275",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00408710",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 33
  }
 }
