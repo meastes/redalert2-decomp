@@ -17,8 +17,8 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Count-calibrated C/C++ bytes (rows whose named locals were chosen by count calibration under the user's three conditions, 2026-11-09; own category, included in the matched C/C++ bytes above) | 14,606 in 7 regions (0.39% of .text) |
 | Evidenced inline assembly body bytes (cited TibSun `__asm`; own category beside library code, not C/C++ credit) | 2,514 (0.07% of .text) |
 | Frozen padding bytes | 142,993 |
-| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 154 module(s): 8,320 functions, 2,450,798 code bytes; **1,583 data bytes compiler-emitted and proven at their original addresses** in 40 sections, 134,379 bytes of vtable/RTTI copies kept elsewhere; 38 header gaps (withheld template details, modules.json header_gaps; no bytes) in 17 module(s); own ledger, no .text credit (aircraft, anim, animtype, astar, auddev, audevent, b64pipe, b64straw, base, base64, beacon, blowpipe, blwstraw, buff, buffer, building, builtype, bullet, campscor, category, ccfile, ccini, cdfile, cell, combat, convert, coopcamp, cpoint, cstraw, display, drive, dropship, drv_dsnd, dsurface, ebolt, facing, factory, fly, fog, foot, gadget, globals, house, houstype, hover, infantry, infatype, ini, init, ion, ipxaddr, ipxmgr, isotype, jumpjet, laser, light, loaddlg, lzo1x_c, lzo1x_d, mainloop, mainopt, map, mapgen, matrix3d, milsectmr, modemgst, modemhst, motlib, movies, mpcoop, mpmath, mpu, msanim, mschoice, msglist, multiplayer, multiplayerteam2, netdlg2, netshare, nulldlg, nullmgr, object, objtype, options, ownrdraw, palette, parasite, particle, partsys, pipe, planmgr, preview, progress, queue, radar, radio, random, rawfile, revent, rle, rocket, rocket2, rules, saveload, savever, scenario, score, scroll, serialed, session, shapebtn, shapipe, shastraw, ship, sidebar, smartdeform, startup, stats, straw, super, swizzle, tab, tactical, taction, target, team, teamtype, techno, techtype, teleport, tevent, tiberium, tunnel, uicmnds, unit, vein, version, vox, voxlib, vqa, vqalib_loader, vqalib_task, vqalib_unvqtran, wave, waypoint, wdtcampaign, wdtmap, wdtnet, wdtsel, wdtvoice, wincomm, wolpersonainformation, wonline, wstring) |
-| Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 125 unit(s): 8,067 functions, 2,425,694 code bytes; residual rows in their own files: **split 3,169 rows, 237,099 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 313 rows, 24,599 bytes** (not exact when moved), kept by rule 2 rows, 1,534 bytes; 482 per-unit switches kept; 1,123 stand-in references from other units. Split rows by cause (read from each row's file, no compile): template members 1,282 rows, 87,396 bytes (the file sets a container implementation switch such as VECTOR_IMPLEMENT_* or instantiates a template); needs another unit's header state 522 rows, 36,916 bytes (another switch, another include or ghidra_types.hpp); stand-ins 686 rows, 45,628 bytes (placeholder-form rows); not yet classified 679 rows, 67,159 bytes (nothing in the text decides). |
+| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 177 module(s): 8,737 functions, 2,524,590 code bytes; **1,583 data bytes compiler-emitted and proven at their original addresses** in 40 sections, 140,733 bytes of vtable/RTTI copies kept elsewhere; 38 header gaps (withheld template details, modules.json header_gaps; no bytes) in 17 module(s); own ledger, no .text credit (_command, _logic, _rect, _warhead, aircraft, aitrig, anim, animtype, astar, auddev, audevent, b64pipe, b64straw, base, base64, beacon, blight, blowpipe, blwstraw, buff, buffer, building, builtype, bullet, campscor, category, ccfile, ccini, cdfile, cell, combat, conquer, convert, coopcamp, cpoint, crcpipe, crcstraw, cstraw, display, drive, dropship, drv_dsnd, dsurface, ebolt, facing, factory, fly, fog, foot, gadget, gametime, gdlgsupp, getcd, globals, house, houstype, hover, infantry, infatype, ini, init, ion, ipxaddr, ipxmgr, isotype, jumpjet, laser, light, loaddlg, lzo1x_c, lzo1x_d, mainloop, mainopt, map, mapgen, matrix3d, milsectmr, modemgst, modemhst, motlib, movies, mpcoop, mpmath, mpu, msanim, mschoice, msglist, mstimer, multiplayer, multiplayerteam2, netdlg2, netshare, nulldlg, nullmgr, object, objtype, options, overlay, ownrdraw, palette, parasite, particle, partsys, pipe, planmgr, preview, progress, queue, radar, radio, random, rawfile, revent, rle, rocket, rocket2, rules, saveload, savever, scenario, score, scroll, serialed, session, shapebtn, shapipe, shastraw, ship, sidebar, smartdeform, spawnmanager, startup, stats, stimer, straw, super, swizzle, tab, tactical, taction, target, team, teamtype, techno, techtype, teleport, terrain, tevent, tiberium, toggle, tunnel, uicmnds, unit, vein, version, voc, vox, voxlib, vqa, vqalib_loader, vqalib_task, vqalib_timer, vqalib_unvqtran, wave, waypoint, wdtcampaign, wdtmap, wdtnet, wdtsel, wdtvoice, wincomm, wolpersonainformation, wonline, wspudp, wstring, wwmouse, xsurface) |
+| Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 148 unit(s): 8,484 functions, 2,499,486 code bytes; residual rows in their own files: **split 3,227 rows, 240,371 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 314 rows, 24,604 bytes** (not exact when moved), kept by rule 5 rows, 3,107 bytes; 501 per-unit switches kept; 1,197 stand-in references from other units. Split rows by cause (read from each row's file, no compile): template members 1,319 rows, 89,752 bytes (the file sets a container implementation switch such as VECTOR_IMPLEMENT_* or instantiates a template); needs another unit's header state 530 rows, 37,091 bytes (another switch, another include or ghidra_types.hpp); stand-ins 699 rows, 46,369 bytes (placeholder-form rows); not yet classified 679 rows, 67,159 bytes (nothing in the text decides). |
 | C runtime / library bytes (.text >= 0x781000; library ledger, not source credit) | 87,989 (2.33% of .text; 110 matched) |
 | Linked library bytes (identified archive members built from the pinned SP3 LIBCMT/COMSUPP and VC98 import libraries; manifests/original_target/library.json; not source credit) | 89,127 in 899 sections (2.36% of .text) |
 | Handwritten assembly reproduced from adopted TibSun .asm sources (manifests/original_target/assembly.json; own ledger) | 16,999 in 51 procedures |
@@ -2551,6 +2551,34 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `9bd1ff6b2` | 2026-11-12 04:31 -0600 | 17,905 | 3,271,575 | +0 |  |
 | `ee4aad602` | 2026-11-12 04:31 -0600 | 17,905 | 3,271,575 | +0 |  |
 | `474a7603f` | 2026-11-12 04:31 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `5f1b9fbde` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `789d5bea5` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `5ad136b73` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `98f3bd16d` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `f446d9498` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `67ddf7cb2` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `d3067037d` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `eb7f0cb2f` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `e7ef159c3` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `eb28d1ec4` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `d194597cf` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `7c11d77f5` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `cde2b7043` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `e1a02895a` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `259a6c6e5` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `458156786` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `dc9683e41` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `2f8aa3c0f` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `acf48076d` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `b675a04ac` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `3e201e9f3` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `d60426dc1` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `27b8e7525` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `018359a90` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `ed6743c18` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `ffc39ae8c` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `11d999a9a` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `11a18fe41` | 2026-11-12 04:59 -0600 | 17,905 | 3,271,575 | +0 |  |
 
 <!-- /generated:status -->
 
