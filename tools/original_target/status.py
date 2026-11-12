@@ -259,7 +259,7 @@ def text_bytes(executable):
     return next(s.Misc_VirtualSize for s in pe.sections if s.Characteristics & 0x20)
 
 
-def module_form(repository=REPOSITORY):
+def module_form(repository=REPOSITORY, catalog=None):
     """Modules in original-translation-unit form (manifests/original_target/modules/*.json, written by
     module_ledger.py from a kept-intermediates build): functions, code bytes and compiler-emitted data
     bytes proven at their original addresses. The data line is its own ledger, not .text credit."""
@@ -275,7 +275,7 @@ def module_form(repository=REPOSITORY):
                 data_bytes=sum(e['data_bytes_proven'] for e in entries),
                 data_sections=sum(len(e['data']) - len(e['kept_elsewhere']) for e in entries),
                 kept_elsewhere_bytes=sum(c['bytes'] for e in entries for c in e['kept_elsewhere']),
-                names=[e['module'] for e in entries], **route_a_form(entries, source_reader(repository)))
+                names=[e['module'] for e in entries], **route_a_form(entries, source_reader(repository), catalog))
 
 
 LOCAL_PATH_MARK = re.compile(r'(?<![\w.\-])(?:[A-Za-z]:)?[\\/]{1,2}(?:Users|home|private|var|tmp|Volumes)[\\/]'
@@ -312,14 +312,15 @@ def source_reader(repository):
     return read
 
 
-def route_a_form(entries, read=None):
+def route_a_form(entries, read=None, catalog=None):
     """Route A units among the module maps (refile_unit.py): rows of those units that stay in
     their own files, by kind. 'split' rows are held by another frozen population (their bytes
     are the known ceiling of what joining can still move into unit files); 'flipped' rows were
     moved and were not exact; 'kept' rows stay by rule. Stand-in references are other units'
     spellings of a unit's functions (the declaration-cleanup work list). With `read`
     (path -> text or None) the split rows are also broken down by cause, read statically
-    from each row's file against its unit's header state (refile_unit.split_class)."""
+    from each row's file against its unit's header state (refile_unit.split_class); with `catalog`
+    too, the rows the text does not decide are classed by their holding population."""
     units = [e for e in entries if e.get('route') == 'A']
     out = dict(route_a_units=len(units), route_a_functions=sum(len(e['code']) for e in units),
                route_a_code_bytes=sum(e['code_bytes'] for e in units),
@@ -331,7 +332,7 @@ def route_a_form(entries, read=None):
         out['route_a_%s_bytes' % kind] = sum(r['bytes'] for r in rows)
     if read is not None:
         import refile_unit
-        classes = refile_unit.split_classes(units, read)
+        classes = refile_unit.split_classes(units, read, catalog)
         for key, _ in refile_unit.SPLIT_CLASSES:
             out['route_a_split_%s_rows' % key], out['route_a_split_%s_bytes' % key] = classes[key]
     return out
@@ -345,8 +346,16 @@ def route_a_split_causes(modules):
     notes = dict(template='the file sets a container implementation switch such as VECTOR_IMPLEMENT_* or '
                           'instantiates a template',
                  header_state='another switch, another include or ghidra_types.hpp',
-                 stand_in='placeholder-form rows', unclassified='nothing in the text decides')
-    return ' Split rows by cause (read from each row\'s file, no compile): ' + '; '.join(
+                 stand_in='placeholder-form rows',
+                 emitted='comment-only files: an inline constructor, dynamic initialiser or compiler-generated '
+                         'destructor another source emits; moves only with its emitter',
+                 separate_units='the holding population compiles each source alone',
+                 option_set='compiled under another option set than the unit\'s group',
+                 own_population='every row of the holding population is this unit\'s: a second compile group a '
+                                'join would empty',
+                 frozen_bound='a mixed population; the unit\'s frozen inventory pass gives no equal bound',
+                 unclassified='nothing in the text or the holding population decides')
+    return ' Split rows by cause (read from each row\'s file and its holding population, no compile): ' + '; '.join(
         '{} {:,} rows, {:,} bytes ({})'.format(label, modules['route_a_split_%s_rows' % key],
                                                modules['route_a_split_%s_bytes' % key], notes[key])
         for key, label in refile_unit.SPLIT_CLASSES) + '.'
@@ -367,7 +376,7 @@ def route_a_line(modules):
 
 def render(catalog, text, rows, funcs=None, lib=None, asm=None):
     now = coverage(catalog)
-    modules = module_form()
+    modules = module_form(catalog=catalog)
     calibrated = calibrated_coverage(catalog)
     judgment = judgment_coverage(catalog)
     scaffold = text - now['body'] - now['padding'] - now['evidenced_inline_asm'] - (lib['bytes'] if lib else 0) - (asm['bytes'] if asm else 0)
