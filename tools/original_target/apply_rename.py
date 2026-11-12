@@ -28,6 +28,14 @@ semantic name dropped), and the population recompiles as one unit like any
 other. `options` sets a population's recorded option set (one of
 canonical.RECORDED_OPTIONS), e.g. /GR for a unit whose emitted RTTI and
 vtable are then compared with the original's.
+A module item may list `joins`: accepted regions of the same original unit that live
+in other populations (acceptance history split the unit). A joining row moves into the
+module's population only as it is: same option set, the same frozen bound and padding
+provenance in the module population's inventory pass (so no private input changes), and
+no name its accepted relocations bind at another address than the module population's
+table does (the unit's own table has precedence; a joining row adds only names the table
+lacks, never a compiler-numbered one). Both populations recompile and every region of
+both must still reproduce its complete extent (refile_unit.py drives this).
 A module item may also give `inline_asm_citation`: {entry: [citation, ...]} for its
 evidenced inline-assembly rows, restated for the per-function attribution (an asm-only
 archive macro counts once per invocation: docs/DECISIONS.md).
@@ -169,17 +177,87 @@ def planned_files(spec):
     return files, removed
 
 
-def apply_modules(catalog, spec, files, removed):
+COMPILER_NUMBERED = re.compile(r'^(?:_?\$[ES]\d+|\$T\d+)$')
+
+
+def frozen_bounds(config):
+    """bound(population, row): what the population's frozen inventory pass says about
+    the row's extent (its inventory row and the gap row behind its body), or None when
+    the pass has no row at that entry. Equal values mean the audit reads the same
+    independent bound for the row under either population."""
+    parsed = {}
+
+    def table(path, key):
+        if (path, key) not in parsed:
+            rows = {}
+            for line in (REPOSITORY / path).read_text().splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    rows[int(row[key], 16)] = json.dumps(row, sort_keys=True)
+            parsed[path, key] = rows
+        return parsed[path, key]
+
+    def bound(pid, row):
+        inputs = config['populations'][pid]
+        inventory = table(inputs['inventory'], 'entry')
+        if row['entry'] not in inventory:
+            return None
+        return inventory[row['entry']], table(inputs['gaps'], 'start').get(row['entry'] + row['body_bytes'])
+    return bound
+
+
+def join_rows(catalog, module, rows, joins, config):
+    """Move the `joins` rows into the module's population (see the module docstring);
+    return the populations they leave."""
+    home = {r['population'] for r in rows if r['entry'] not in joins}
+    if len(home) != 1:
+        raise SystemExit('%s: regions of several populations' % module)
+    pid = home.pop()
+    members = [r for r in catalog['regions'] if r['population'] == pid]
+    table = dict(members[0].get('references') or {})
+    options = members[0]['options']
+    bound = frozen_bounds(config)
+    left = set()
+    for row in rows:
+        if row['entry'] not in joins or row['population'] == pid:
+            continue
+        name = '%s: join %08x' % (module, row['entry'])
+        if row['options'] != options:
+            raise SystemExit('%s: recorded under another option set' % name)
+        here = bound(pid, row)
+        if here is None or here != bound(row['population'], row):
+            raise SystemExit('%s: %s holds no equal frozen bound for it' % (name, pid))
+        own = {}
+        for relocation in row.get('relocations') or []:
+            own.setdefault(relocation['symbol'], relocation['target'])
+        for symbol, target in sorted(own.items()):
+            if not COMPILER_NUMBERED.match(symbol) and table.get(symbol, target) != target:
+                raise SystemExit('%s: %s is %08x in %s and %08x in the row' % (name, symbol, table[symbol], pid, target))
+        for symbol, target in sorted({**(row.get('references') or {}), **own}.items()):
+            if not COMPILER_NUMBERED.match(symbol):
+                table.setdefault(symbol, target)
+        left.add(row['population'])
+        row['population'] = pid
+    for row in catalog['regions']:
+        if row['population'] == pid:
+            row['references'] = table
+    return left
+
+
+def apply_modules(catalog, spec, files, removed, config=None):
     """Point the listed regions at their module source (see the module docstring);
     return the affected population ids."""
     from canonical import RECORDED_OPTIONS
     affected = set()
     for module, item in spec.get('modules', {}).items():
         source_path(REPOSITORY, module)
-        entries = {int(e, 16) for e in item['regions']}
+        joins = {int(e, 16) for e in item.get('joins', [])}
+        entries = {int(e, 16) for e in item['regions']} | joins
         rows = [r for r in catalog['regions'] if r['entry'] in entries]
         if len(rows) != len(entries):
             raise SystemExit('%s: %d of %d regions are accepted' % (module, len(rows), len(entries)))
+        if joins:
+            affected |= join_rows(catalog, module, rows, joins, config)
         if len({r['population'] for r in rows}) != 1:
             raise SystemExit('%s: regions of several populations' % module)
         files[module] = (REPOSITORY / item['draft']).read_bytes()
@@ -446,7 +524,7 @@ def main():
     phase('load')
     files, removed = planned_files(spec)
     moves = spec.get('moves', {})
-    modules = apply_modules(catalog, spec, files, removed)
+    modules = apply_modules(catalog, spec, files, removed, config)
     sources = {p: d for p, d in files.items() if p.startswith('src/recovered/')}
     headers = sorted(p for p in files if p.startswith('src/shared/'))
     populations = rename_catalog(catalog, spec['renames'], sources, moves) | modules
@@ -527,8 +605,8 @@ def main():
             accepted.setdefault(row['population'], []).append(row)
         for population in catalog['populations']:
             pid = population['id']
-            if pid not in populations:
-                continue
+            if pid not in populations or pid not in accepted:
+                continue        # (a population every row left through `joins` keeps its record, without rows)
             folder = output / pid; folder.mkdir()
             rows = [{k: v for k, v in r.items() if k != 'references'}
                     for r in catalog['regions'] if r['population'] == pid]

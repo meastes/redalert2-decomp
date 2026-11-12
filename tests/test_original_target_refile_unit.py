@@ -1,0 +1,263 @@
+"""refile_unit.py (Route A) contracts on synthetic text and catalogs; no game bytes, no compiler."""
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools' / 'original_target'))
+import apply_rename
+import module_check
+import refile_unit
+
+OPTIONS = ['/O2', '/Ob2', '/G5', '/Gy']
+
+
+def row(entry, population, source, order=None, **extra):
+    base = dict(entry=entry, population=population, source=source, source_order=order or entry,
+                symbol='?F%x@@YAXXZ' % entry, symbol_prefix='?F%x@@' % entry, options=list(OPTIONS),
+                body_bytes=16, references={}, relocations=[])
+    base.update(extra)
+    return base
+
+
+A = ('// first\n#define RA2_SWITCH_A   // why\n#include "shared/a.hpp"\n#include "shared/b.hpp"\n'
+     '// @ref ?G@@3HA=00800000\nint F1() { return 1; }\n')
+B = ('// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;\n'
+     '// delete this line when editing it by hand.\n'
+     '#include "shared/b.hpp"\n#define RA2_SWITCH_B\n#include "shared/c.hpp"\n'
+     '#ifndef RA2_LOCAL\n#define RA2_LOCAL\n#include "shared/guarded.hpp"\n#endif\n'
+     '#pragma auto_inline(off)\nint F2() { return 2; }\n#pragma auto_inline(on)\n')
+C = '#define RA2_SWITCH_A\n#include "shared/a.hpp"\n#include "shared/d.hpp"\nint F3() { return 3; }\n'
+FILES = [(0x1000, 'src/recovered/a_00001000.cpp', A), (0x2000, 'src/recovered/b_00002000.cpp', B),
+         (0x3000, 'src/recovered/c_00003000.cpp', C)]
+
+
+class SplitLinesTests(unittest.TestCase):
+    def test_kinds_and_depth(self):
+        kinds = [k for k, _ in refile_unit.split_lines(B)]
+        self.assertEqual(kinds.count('marker'), 2)
+        self.assertEqual(kinds.count('include'), 2)      # the guarded include stays where it is
+        self.assertEqual(kinds.count('define'), 1)
+        self.assertEqual([k for k, _ in refile_unit.split_lines(A)].count('ref'), 1)
+
+    def test_continued_define_is_one_line(self):
+        lines = refile_unit.split_lines('#define M(a) \\\n    ((a) + 1)\nint x;\n')
+        self.assertEqual(lines[0], ('define', '#define M(a) \\\n    ((a) + 1)'))
+        self.assertEqual(lines[1], ('other', 'int x;'))
+
+
+class PourTests(unittest.TestCase):
+    def test_one_block_in_original_order_without_repeats(self):
+        text, info = refile_unit.pour(FILES)
+        self.assertEqual(info['blocks'], [(0x1000, [
+            '#define RA2_SWITCH_A   // why', '#include "shared/a.hpp"', '#include "shared/b.hpp"',
+            '#define RA2_SWITCH_B', '#include "shared/c.hpp"', '#include "shared/d.hpp"'])])
+        self.assertEqual(info['switches'], ['RA2_SWITCH_A', 'RA2_SWITCH_B', 'RA2_LOCAL'])
+        self.assertNotIn('@ref', text)
+        self.assertNotIn('seed-generated', text)
+        # bodies in address order after the block; guarded lines and pragmas in place
+        self.assertLess(text.index('shared/d.hpp'), text.index('int F1()'))
+        self.assertLess(text.index('int F1()'), text.index('#ifndef RA2_LOCAL'))
+        self.assertLess(text.index('#pragma auto_inline(off)'), text.index('int F2()'))
+        self.assertLess(text.index('int F2()'), text.index('int F3()'))
+        self.assertEqual(text.count('#include "shared/a.hpp"'), 1)
+
+    def test_a_held_row_keeps_later_lines_behind_it(self):
+        text, info = refile_unit.pour(FILES, held={0x2000})
+        self.assertEqual([first for first, _ in info['blocks']], [0x1000, 0x3000])
+        self.assertEqual(info['blocks'][1][1], ['#include "shared/d.hpp"'])
+        self.assertLess(text.index('int F2()'), text.index('shared/d.hpp'))
+        self.assertLess(text.index('shared/c.hpp'), text.index('int F1()'))
+
+    def test_in_place_files_keep_their_lines(self):
+        text, info = refile_unit.pour(FILES, held={0x1000}, in_place={0x1000})
+        self.assertLess(text.index('// first'), text.index('#define RA2_SWITCH_A'))
+        self.assertLess(text.index('int F1()'), text.index('#define RA2_SWITCH_B'))
+
+    def test_inplace_form_only_drops_repeats(self):
+        text, info = refile_unit.pour(FILES, form='inplace')
+        self.assertEqual(info['blocks'], [])
+        self.assertEqual(text.count('#include "shared/b.hpp"'), 1)
+        self.assertEqual(text.count('#define RA2_SWITCH_A'), 1)
+        self.assertLess(text.index('int F2()'), text.index('shared/d.hpp'))
+
+    def test_verbatim_form_keeps_every_directive(self):
+        text, _ = refile_unit.pour(FILES, form='verbatim')
+        self.assertEqual(text.count('#include "shared/b.hpp"'), 2)
+        self.assertEqual(text.count('#define RA2_SWITCH_A'), 2)
+
+    def test_a_define_after_undef_is_kept(self):
+        files = [(1, 'a', '#define X 1\nint a;\n'), (2, 'b', '#undef X\n#define X 1\nint b;\n')]
+        text, _ = refile_unit.pour(files, form='inplace')
+        self.assertEqual(text.count('#define X 1'), 2)
+
+    def test_chunks_are_contiguous_in_the_module(self):
+        text, info = refile_unit.pour(FILES)
+        for chunk in info['chunks'].values():
+            self.assertIn(chunk, text)
+
+
+class PlanTests(unittest.TestCase):
+    def setUp(self):
+        self.texts = {'src/recovered/a.cpp': 'int a;', 'src/recovered/b.cpp': 'int b;',
+                      'src/recovered/c.cpp': 'void f() { __asm { nop } }', 'src/recovered/d.cpp': 'int d;',
+                      'src/recovered/e.cpp': 'int e;', 'src/recovered/f.cpp': 'int f;',
+                      'src/recovered/g.cpp': 'int g;', 'src/recovered/m.cpp': 'int m;', 'src/recovered/o.cpp': 'int o;'}
+        table = {'?G@@3HA': 0x800000}
+        self.catalog = dict(regions=[
+            row(0x10, 'population-1', 'src/recovered/a.cpp', references=table),
+            row(0x20, 'population-1', 'src/recovered/b.cpp', references=table),
+            row(0x30, 'population-1', 'src/recovered/c.cpp', references=table),
+            row(0x40, 'population-2', 'src/recovered/d.cpp'),
+            row(0x50, 'population-2', 'src/recovered/e.cpp', options=OPTIONS + ['/GR']),
+            row(0x60, 'population-3', 'src/recovered/f.cpp',
+                relocations=[dict(symbol='?G@@3HA', target=0x900000)]),
+            row(0x70, 'population-4', 'src/recovered/g.cpp'),
+            row(0x80, 'population-5', 'src/recovered/m.cpp'), row(0x90, 'population-5', 'src/recovered/m.cpp'),
+            row(0x99, 'population-1', 'src/recovered/o.cpp', references=table)])
+        self.entries = [0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80]
+
+    def plan(self, **more):
+        bounds = lambda pid, r: None if (pid, r['entry']) == ('population-1', 0x70) else 'same'
+        return refile_unit.plan_unit(self.catalog, 'u', self.entries, self.texts.__getitem__, {}, bounds=bounds, **more)
+
+    def test_members_candidates_and_residual_causes(self):
+        plan = self.plan()
+        self.assertEqual(plan['population'], 'population-1')
+        self.assertEqual([r['entry'] for r in plan['members']], [0x10, 0x20])
+        self.assertEqual([r['entry'] for r in plan['candidates']], [0x40])
+        causes = {r['entry']: r['cause'] for r in plan['residuals']}
+        self.assertIn('inline assembly', causes['00000030'])
+        self.assertIn('another option set', causes['00000050'])
+        self.assertIn('?G@@3HA is 00800000 in the unit and 00900000', causes['00000060'])
+        self.assertIn('frozen bound', causes['00000070'])
+        self.assertIn('already in the module source', causes['00000080'])
+        self.assertEqual(plan['foreign'], 1)     # the other unit's row in the group stays in its file
+
+    def test_no_joins(self):
+        plan = self.plan(joins=False)
+        self.assertEqual(plan['candidates'], [])
+        self.assertIn('joins not tried', {r['entry']: r['cause'] for r in plan['residuals']}['00000040'])
+
+    def test_compiler_numbered_names_never_conflict_and_are_never_carried(self):
+        joining = row(0x40, 'population-2', 'x', relocations=[dict(symbol='_$E12', target=5), dict(symbol='$S7', target=6),
+                                                              dict(symbol='?New@@3HA', target=7)])
+        self.assertIsNone(refile_unit.join_conflict(joining, {'_$E12': 99, '$S7': 98}, ''))
+        self.assertEqual(refile_unit.join_references(joining, {'_$E12': 99}), {'?New@@3HA': 7})
+
+    def test_ref_comment_conflict(self):
+        joining = row(0x40, 'population-2', 'x')
+        self.assertIn('?G@@3HA', refile_unit.join_conflict(joining, {'?G@@3HA': 1}, '// @ref ?G@@3HA=00000002\n'))
+
+
+class JoinRowsTests(unittest.TestCase):
+    """apply_rename `joins`: the unit's table has precedence, bounds must be equal."""
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        root = pathlib.Path(self.folder.name)
+        def write(name, rows):
+            (root / name).write_text('\n'.join(json.dumps(r) for r in rows) + '\n')
+            return str(root / name)
+        bound = dict(entry='00000040', ranges=[dict(start='00000040', length=16)])
+        self.config = dict(populations={
+            'population-1': dict(inventory=write('i1', [dict(entry='00000010'), bound]), gaps=write('g1', [dict(start='00000050', length=3)])),
+            'population-2': dict(inventory=write('i2', [bound, dict(entry='00000060')]), gaps=write('g2', [dict(start='00000050', length=3)])),
+            'population-3': dict(inventory=write('i3', [dict(bound, name='other')]), gaps=write('g3', []))})
+        table = {'?G@@3HA': 0x800000}
+        self.catalog = dict(regions=[
+            row(0x10, 'population-1', 'a', references=table),
+            row(0x40, 'population-2', 'd', references={'?H@@3HA': 0x810000, '_$E3': 0x40},
+                relocations=[dict(symbol='?G@@3HA', target=0x800000), dict(symbol='?K@@3HA', target=0x820000)])])
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def test_join_moves_the_row_and_extends_the_table(self):
+        rows = self.catalog['regions']
+        left = apply_rename.join_rows(self.catalog, 'm', rows, {0x40}, self.config)
+        self.assertEqual(left, {'population-2'})
+        self.assertEqual(rows[1]['population'], 'population-1')
+        self.assertIs(rows[0]['references'], rows[1]['references'])
+        self.assertEqual(rows[0]['references'], {'?G@@3HA': 0x800000, '?H@@3HA': 0x810000, '?K@@3HA': 0x820000})
+
+    def test_refuses_a_name_bound_elsewhere_by_the_unit(self):
+        self.catalog['regions'][1]['relocations'][0]['target'] = 0x900000
+        with self.assertRaises(SystemExit):
+            apply_rename.join_rows(self.catalog, 'm', self.catalog['regions'], {0x40}, self.config)
+
+    def test_refuses_another_frozen_bound(self):
+        self.catalog['regions'][1]['population'] = 'population-3'
+        with self.assertRaises(SystemExit):
+            apply_rename.join_rows(self.catalog, 'm', self.catalog['regions'], {0x40}, self.config)
+
+    def test_refuses_another_option_set(self):
+        self.catalog['regions'][1]['options'] = OPTIONS + ['/GR']
+        with self.assertRaises(SystemExit):
+            apply_rename.join_rows(self.catalog, 'm', self.catalog['regions'], {0x40}, self.config)
+
+
+class NativeRekeyTests(unittest.TestCase):
+    def test_unique_text_is_only_re_keyed(self):
+        module = 'x = 1;\n\n\ny = long_call(2);\n'
+        chunks = {'a': 'x = 1;', 'b': 'y = long_call(2);'}
+        out, problems = refile_unit.rekey_fixups([dict(source='b', old='long_call(2)', new='call(2)', why='w')],
+                                                 {'a': 'm', 'b': 'm'}, module, chunks)
+        self.assertEqual(problems, [])
+        self.assertEqual(out, [dict(source='m', old='long_call(2)', new='call(2)', why='w')])
+
+    def test_text_that_recurs_in_another_function_is_widened(self):
+        module = 'void A()\n{\n    go(1);\n}\n\n\nvoid B()\n{\n    go(1);\n}\n'
+        chunks = {'a': 'void A()\n{\n    go(1);\n}', 'b': 'void B()\n{\n    go(1);\n}'}
+        out, problems = refile_unit.rekey_fixups([dict(source='b', old='go(1)', new='go(2)')], {'a': 'm', 'b': 'm'},
+                                                 module, chunks)
+        self.assertEqual(problems, [])
+        self.assertEqual(len(out), 1)
+        self.assertEqual(module.count(out[0]['old']), 1)
+        fixed = module.replace(out[0]['old'], out[0]['new'])
+        self.assertEqual(fixed, 'void A()\n{\n    go(1);\n}\n\n\nvoid B()\n{\n    go(2);\n}\n')
+
+    def test_gathered_line_and_missing_text(self):
+        module = '#include "shared/a.hpp"\n\n\nint a;\n'
+        out, problems = refile_unit.rekey_fixups(
+            [dict(source='a', old='#include "shared/a.hpp"', new='#include "port/a.hpp"'),
+             dict(source='a', old='gone', new='x')], {'a': 'm'}, module, {'a': 'int a;'})
+        self.assertEqual([f['source'] for f in out], ['m'])
+        self.assertEqual(len(problems), 1)
+
+    def test_other_sources_are_untouched(self):
+        fixup = dict(source='z', old='q', new='r')
+        self.assertEqual(refile_unit.rekey_fixups([fixup], {'a': 'm'}, 'q', {}), ([fixup], []))
+
+
+class UnitMapTests(unittest.TestCase):
+    def test_round_trip_and_duplicate_refusal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = pathlib.Path(folder) / 'unit_map.json'
+            refile_unit.write_unit_map({'b': [dict(entry='0x00000020')], 'a': [dict(entry='0x00000030'), dict(entry='0x10')]},
+                                       target)
+            self.assertEqual(refile_unit.load_unit_map(target), {'a': [0x10, 0x30], 'b': [0x20]})
+            with self.assertRaises(SystemExit):
+                refile_unit.write_unit_map({'a': [dict(entry='0x10')], 'b': [dict(entry='0x10')]}, target)
+
+
+class RouteAModuleCheckTests(unittest.TestCase):
+    def catalog(self):
+        return dict(regions=[
+            dict(entry=0x10, source='src/recovered/u.cpp', symbol='?Real@@YAXXZ', relocations=[]),
+            dict(entry=0x90, source='src/recovered/other.cpp', symbol='?O@@YAXXZ',
+                 relocations=[dict(symbol='?StandIn@@YAXXZ', target=0x10)])])
+
+    def test_route_a_counts_stand_in_references(self):
+        problems, known = module_check.check(self.catalog(), {'u': dict(source='src/recovered/u.cpp', data=[], route='A')})
+        self.assertEqual(problems, [])
+        self.assertEqual(len(known), 1)
+        self.assertIn('Route A keeps names', known[0])
+
+    def test_other_modules_still_refuse(self):
+        problems, _ = module_check.check(self.catalog(), {'u': dict(source='src/recovered/u.cpp', data=[])})
+        self.assertEqual(len(problems), 1)
+
+
+if __name__ == '__main__':
+    unittest.main()
