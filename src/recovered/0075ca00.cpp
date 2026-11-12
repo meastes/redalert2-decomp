@@ -9,6 +9,7 @@
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
+#include "shared/win32_types.hpp"
 
 namespace seed_0075ca00 {
 
@@ -18,10 +19,10 @@ extern "C" __declspec(dllimport) unsigned int __stdcall SendMessageA(int, int, i
 
 void  FUN_0075ca00(void)
 {
-    void * pHVar1;
+    HWND pHVar1;
 
-    pHVar1 = (void *)FUN_00735b10();
-    pHVar1 = (void *)(GetDlgItem((int)(pHVar1), (int)(0x59f)));
+    pHVar1 = (HWND)FUN_00735b10();
+    pHVar1 = (HWND)(GetDlgItem((int)(pHVar1), (int)(0x59f)));
                                         /* WARNING: Subroutine does not return */
     SendMessageA((int)(pHVar1), (int)(0x4dc), (int)(0), (int)(0));
 }

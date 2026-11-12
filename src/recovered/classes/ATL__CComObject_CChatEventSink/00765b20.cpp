@@ -8,6 +8,7 @@
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
+#include "shared/win32_types.hpp"
 
 namespace seed_00765b20 {
 
@@ -15,7 +16,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall InterlockedIncrement(int
 
 void __stdcall FUN_00765b20(int param_1)
 {
-    InterlockedIncrement((int)((long *)(param_1 + 4)));
+    InterlockedIncrement((int)((LONG *)(param_1 + 4)));
     return;
 }
 
