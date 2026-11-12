@@ -282,12 +282,12 @@
  "joined": [],
  "residuals": [
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "0040caf0",
    "bytes": 5,
    "population": "population-40",
    "source": "src/recovered/classes/LayerClass/0040caf0.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: com_api.hpp(14) : error C2011: 'GUID' : 'struct' type redefinition)"
+   "cause": "held by population-40; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
   }
  ],
  "unit_functions": 3,
@@ -300,12 +300,12 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 0,
-  "bytes": 0
- },
- "residual_flipped": {
   "rows": 1,
   "bytes": 5
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
  },
  "residual_kept": {
   "rows": 0,
