@@ -1,3 +1,13 @@
+// lightcalc.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/lightcalc.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/unknown_globals.hpp"
+
+
 // Normalize tile tint and scale light intensity, exact-target 005383C0.
 // RA2 adds an upper clamp to all three channels before normalization.
 void __fastcall Adjust_Tile_RGB(int &intensity, int &light, int &red, int &green, int &blue)
@@ -56,5 +66,47 @@ void __fastcall Adjust_Tile_RGB(int &intensity, int &light, int &red, int &green
     }
     light = light >= 2000 ? 2000 : light;
 }
-// @ref __real@8@400f8000000000000000=007a55c0
-// @ref __real@8@3ff583126e978d4fe000=0079c528
+
+
+// void __fastcall Unknown_Quantize_Color_005385a0(int *red, int *green, int *blue) (0x005385A0)
+// Clamps three colour components to 0..1000 and drops their low bits by the detail level
+// (0x00A40B2C: 0 keeps multiples of 128, 1 of 64, 2 of 32, anything else keeps them).
+
+void __fastcall Unknown_Quantize_Color_005385a0(int *red, int *green, int *blue)
+{
+    int value = *red;
+    if (value >= 1000) {
+        value = 1000;
+    }
+    *red = value;
+    value = *green;
+    if (value >= 1000) {
+        value = 1000;
+    }
+    *green = value;
+    value = *blue;
+    if (value >= 1000) {
+        value = 1000;
+    }
+    *blue = value;
+    *red = (*red <= 0 ? 0 : *red);
+    *green = (*green <= 0 ? 0 : *green);
+    *blue = (*blue <= 0 ? 0 : *blue);
+    switch (unknown_a40b2c) {
+    case 0:
+        *red &= ~127;
+        *green &= ~127;
+        *blue &= ~127;
+        break;
+    case 1:
+        *red &= ~63;
+        *green &= ~63;
+        *blue &= ~63;
+        break;
+    case 2:
+        *red &= ~31;
+        *green &= ~31;
+        *blue &= ~31;
+        break;
+    }
+}
