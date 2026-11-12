@@ -7088,5 +7088,1399 @@
    }
   ],
   "unit_functions": 72
+ },
+ "planmgr": {
+  "source": "src/recovered/planmgr.cpp",
+  "route": "A",
+  "unit": "planmgr.cpp",
+  "data": [],
+  "population": "population-4439",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_PLANNING_COMMIT_PLANS",
+   "RA2_PLANNING_PICK_ROWS",
+   "RA2_COORD_EQUAL_MEMBER",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "006103a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006103e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610440",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610480",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006104e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610520",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610580",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006105c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610620",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610660",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006106c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610700",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610af0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610c60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610ce0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610d60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00610e70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611050",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611090",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006110a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006110d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611120",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611170",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611180",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006111c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611230",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611310",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611360",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006113f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611440",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611470",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006114c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611500",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611530",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611560",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611570",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006115d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611640",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611730",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611770",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006118e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611bd0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611e20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611ee0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00611fd0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612090",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006120c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006120f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612230",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612300",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006125d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006127e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006129b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612b50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612b90",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612c30",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612cc0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612d20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00612ec0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006130b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613310",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613330",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613550",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613720",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006138f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613ba0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613c00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613c50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613ca0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613d20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00613e50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614010",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614350",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006143e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006144f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614550",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006145e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614650",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006146c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614850",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614aa0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00614ec0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615360",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615480",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006155e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615820",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615bc0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615c00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615de0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615ed0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00615fb0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616070",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616140",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616210",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616280",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616350",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006164e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006165a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006167f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616960",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616b40",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00616bd0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006171e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00617680",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00617860",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006178a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00617a10",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00617af0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00617e40",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00617ef0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006182f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00618c00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00619420",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00619870",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00619bd0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00619ca0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00619d50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00619e80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0061a060",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0061a750",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0061ac20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "0061ac20",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00610760",
+    "bytes": 1,
+    "population": "population-09",
+    "source": "src/recovered/00610760.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00610c10",
+    "bytes": 4,
+    "population": "population-3817",
+    "source": "src/recovered/00610c10.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00610c20",
+    "bytes": 4,
+    "population": "population-3817",
+    "source": "src/recovered/00610c20.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00612eb0",
+    "bytes": 3,
+    "population": "population-3817",
+    "source": "src/recovered/00612eb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006132c0",
+    "bytes": 5,
+    "population": "population-3817",
+    "source": "src/recovered/006132c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006132d0",
+    "bytes": 5,
+    "population": "population-3817",
+    "source": "src/recovered/006132d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006132e0",
+    "bytes": 4,
+    "population": "population-3817",
+    "source": "src/recovered/006132e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006132f0",
+    "bytes": 32,
+    "population": "population-3817",
+    "source": "src/recovered/006132f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613b30",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00613b30.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613b60",
+    "bytes": 4,
+    "population": "population-4352",
+    "source": "src/recovered/00613b60.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613b70",
+    "bytes": 15,
+    "population": "population-3817",
+    "source": "src/recovered/00613b70.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613b80",
+    "bytes": 20,
+    "population": "population-3817",
+    "source": "src/recovered/00613b80.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613d40",
+    "bytes": 30,
+    "population": "population-3817",
+    "source": "src/recovered/00613d40.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613d60",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00613d60.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613d70",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00613d70.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613da0",
+    "bytes": 14,
+    "population": "population-3817",
+    "source": "src/recovered/00613da0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613db0",
+    "bytes": 14,
+    "population": "population-3817",
+    "source": "src/recovered/00613db0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613dc0",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00613dc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613dd0",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00613dd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00613e00",
+    "bytes": 7,
+    "population": "population-4352",
+    "source": "src/recovered/00613e00.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "006142f0",
+    "bytes": 92,
+    "population": "population-3353",
+    "source": "src/recovered/unowned/unknown_delete_all_a76648_006142f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3353)"
+   },
+   {
+    "kind": "split",
+    "entry": "00614840",
+    "bytes": 6,
+    "population": "population-42",
+    "source": "src/recovered/00614840.cpp",
+    "cause": "held by population-42 under another option set (/O1 /Ob2 /G5 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "006157c0",
+    "bytes": 88,
+    "population": "population-3048",
+    "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_6157c0_006157c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3048)"
+   },
+   {
+    "kind": "split",
+    "entry": "006158f0",
+    "bytes": 24,
+    "population": "population-3817",
+    "source": "src/recovered/006158f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "006159c0",
+    "bytes": 24,
+    "population": "population-3817",
+    "source": "src/recovered/006159c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00615b60",
+    "bytes": 88,
+    "population": "population-3048",
+    "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_615b60_00615b60.cpp",
+    "cause": "frozen in another population's inventory pass (population-3048)"
+   },
+   {
+    "kind": "split",
+    "entry": "00616d00",
+    "bytes": 17,
+    "population": "population-3817",
+    "source": "src/recovered/00616d00.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00617240",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00617240.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00617a00",
+    "bytes": 6,
+    "population": "population-4352",
+    "source": "src/recovered/00617a00.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00617ad0",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00617ad0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00617ae0",
+    "bytes": 6,
+    "population": "population-3817",
+    "source": "src/recovered/00617ae0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00617e20",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00617e20.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00617e30",
+    "bytes": 11,
+    "population": "population-3817",
+    "source": "src/recovered/00617e30.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a290",
+    "bytes": 22,
+    "population": "population-3817",
+    "source": "src/recovered/0061a290.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a2b0",
+    "bytes": 22,
+    "population": "population-3817",
+    "source": "src/recovered/0061a2b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a8e0",
+    "bytes": 58,
+    "population": "population-123",
+    "source": "src/recovered/0061a8e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-123)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a920",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Clear_0061a920.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a950",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_ID_pointer_0061a950.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a970",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningMemberClass_ptr/VectorClass_PlanningMemberClass_ptr_Fetch_0061a970.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a980",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningBranchClass_ptr/DynamicVectorClass_PlanningBranchClass_ptr_Clear_0061a980.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a9b0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningBranchClass_ptr/DynamicVectorClass_PlanningBranchClass_ptr_ID_pointer_0061a9b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a9d0",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/VectorClass_PlanningBranchClass_ptr_Fetch_0061a9d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061a9e0",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/DynamicVectorClass_PlanningNodeClass_ptr_Clear_0061a9e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aa10",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/DynamicVectorClass_PlanningNodeClass_ptr_ID_pointer_0061aa10.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aa30",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_Fetch_0061aa30.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aa40",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_EventClass_ptr/DynamicVectorClass_EventClass_ptr_Clear_0061aa40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aa70",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_EventClass_ptr/DynamicVectorClass_EventClass_ptr_ID_pointer_0061aa70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aa90",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/VectorClass_EventClass_ptr_Fetch_0061aa90.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aaa0",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/DynamicVectorClass_PlanningTokenClass_ptr_Clear_0061aaa0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aad0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/DynamicVectorClass_PlanningTokenClass_ptr_ID_pointer_0061aad0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aaf0",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/VectorClass_PlanningTokenClass_ptr_Fetch_0061aaf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ab00",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningMemberClass_ptr/VectorClass_PlanningMemberClass_ptr_operator_equal_0061ab00.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ab40",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningMemberClass_ptr/VectorClass_PlanningMemberClass_ptr_Resize_0061ab40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061abf0",
+    "bytes": 39,
+    "population": "population-130",
+    "source": "src/recovered/classes/VectorClass_PlanningMemberClass_ptr/0061abf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-130)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ac60",
+    "bytes": 27,
+    "population": "population-43",
+    "source": "src/recovered/0061ac60.cpp",
+    "cause": "frozen in another population's inventory pass (population-43)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ac80",
+    "bytes": 93,
+    "population": "population-28",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/0061ac80.cpp",
+    "cause": "frozen in another population's inventory pass (population-28)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ace0",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Resize_0061ace0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ad90",
+    "bytes": 65,
+    "population": "population-3300",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Delete_object_0061ad90.cpp",
+    "cause": "frozen in another population's inventory pass (population-3300)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ade0",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_ID_object_0061ade0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ae10",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/VectorClass_PlanningBranchClass_ptr_operator_equal_0061ae10.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ae50",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/VectorClass_PlanningBranchClass_ptr_Resize_0061ae50.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061af00",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/VectorClass_PlanningBranchClass_ptr_Clear_0061af00.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061af30",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/VectorClass_PlanningBranchClass_ptr_ID_object_0061af30.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061af70",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/VectorClass_PlanningBranchClass_ptr_ID_pointer_0061af70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061af90",
+    "bytes": 93,
+    "population": "population-28",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningBranchClass_ptr/0061af90.cpp",
+    "cause": "frozen in another population's inventory pass (population-28)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061aff0",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningBranchClass_ptr/DynamicVectorClass_PlanningBranchClass_ptr_Resize_0061aff0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b0a0",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningBranchClass_ptr/DynamicVectorClass_PlanningBranchClass_ptr_ID_object_0061b0a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b0d0",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_operator_equal_0061b0d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b110",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_Resize_0061b110.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b1c0",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_Clear_0061b1c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b1f0",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_ID_object_0061b1f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b230",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_ID_pointer_0061b230.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b250",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/DynamicVectorClass_PlanningNodeClass_ptr_Resize_0061b250.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b300",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/0061b300.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b350",
+    "bytes": 49,
+    "population": "population-2640",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/DynamicVectorClass_PlanningNodeClass_ptr_Delete_index_0061b350.cpp",
+    "cause": "frozen in another population's inventory pass (population-2640)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b390",
+    "bytes": 65,
+    "population": "population-2640",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/DynamicVectorClass_PlanningNodeClass_ptr_Delete_object_0061b390.cpp",
+    "cause": "frozen in another population's inventory pass (population-2640)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b3e0",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/DynamicVectorClass_PlanningNodeClass_ptr_ID_object_0061b3e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b410",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/VectorClass_EventClass_ptr_operator_equal_0061b410.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b450",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/VectorClass_EventClass_ptr_Resize_0061b450.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b500",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/VectorClass_EventClass_ptr_Clear_0061b500.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b530",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/VectorClass_EventClass_ptr_ID_object_0061b530.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b570",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/VectorClass_EventClass_ptr_ID_pointer_0061b570.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b590",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_EventClass_ptr/DynamicVectorClass_EventClass_ptr_Resize_0061b590.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b640",
+    "bytes": 80,
+    "population": "population-3293",
+    "source": "src/recovered/classes/DynamicVectorClass_EventClass_ptr/DynamicVectorClass_EventClass_ptr_Add_0061b640.cpp",
+    "cause": "frozen in another population's inventory pass (population-3293)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b690",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_EventClass_ptr/DynamicVectorClass_EventClass_ptr_ID_object_0061b690.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b6c0",
+    "bytes": 65,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_TechnoClass_ptr/DynamicVectorClass_TechnoClass_ptr_Delete_object_0061b6c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b710",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/VectorClass_PlanningTokenClass_ptr_operator_equal_0061b710.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b750",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/VectorClass_PlanningTokenClass_ptr_Resize_0061b750.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b800",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/VectorClass_PlanningTokenClass_ptr_Clear_0061b800.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b830",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/VectorClass_PlanningTokenClass_ptr_ID_object_0061b830.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b870",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/VectorClass_PlanningTokenClass_ptr_ID_pointer_0061b870.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b890",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/DynamicVectorClass_PlanningTokenClass_ptr_Resize_0061b890.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b940",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/0061b940.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b990",
+    "bytes": 65,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/DynamicVectorClass_PlanningTokenClass_ptr_Delete_object_0061b990.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061b9e0",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/DynamicVectorClass_PlanningTokenClass_ptr_ID_object_0061b9e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ba10",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_PlanningMemberClass_ptr/0061ba10.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061ba60",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/0061ba60.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bab0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_PlanningBranchClass_ptr/0061bab0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bb00",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningBranchClass_ptr/0061bb00.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bb50",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/0061bb50.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bba0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningNodeClass_ptr/0061bba0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bbf0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_EventClass_ptr/0061bbf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bc40",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_EventClass_ptr/0061bc40.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bc90",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_PlanningTokenClass_ptr/0061bc90.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bce0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/0061bce0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bd30",
+    "bytes": 49,
+    "population": "population-3300",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Delete_index_0061bd30.cpp",
+    "cause": "frozen in another population's inventory pass (population-3300)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bd70",
+    "bytes": 74,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_PlanningNodeClass_ptr/VectorClass_PlanningNodeClass_ptr_constructor_0061bd70.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061bdc0",
+    "bytes": 49,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_TechnoClass_ptr/DynamicVectorClass_TechnoClass_ptr_Delete_index_0061bdc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   },
+   {
+    "kind": "split",
+    "entry": "0061be00",
+    "bytes": 49,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_PlanningTokenClass_ptr/DynamicVectorClass_PlanningTokenClass_ptr_Delete_index_0061be00.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   }
+  ],
+  "unit_functions": 347
  }
 }
