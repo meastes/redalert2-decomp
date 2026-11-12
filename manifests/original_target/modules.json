@@ -41205,5 +41205,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 2
+ },
+ "coord": {
+  "source": "src/recovered/coord.cpp",
+  "route": "A",
+  "unit": "coord.cpp",
+  "data": [],
+  "population": "population-3654",
+  "form": "one include block",
+  "switches": [
+   "RA2_COORD_PLUS_POINT2D"
+  ],
+  "include_blocks": [
+   {
+    "before": "00491430",
+    "lines": 11
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 17
  }
 }
