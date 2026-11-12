@@ -37831,5 +37831,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 8
+ },
+ "const": {
+  "source": "src/recovered/const.cpp",
+  "route": "A",
+  "unit": "const.cpp",
+  "data": [],
+  "population": "population-204",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004831a0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00483390",
+    "bytes": 116,
+    "population": "population-4456",
+    "source": "src/recovered/unowned/Initialize_Cell_Offsets_00483390.cpp",
+    "cause": "frozen in another population's inventory pass (population-4456)"
+   }
+  ],
+  "unit_functions": 15
  }
 }
