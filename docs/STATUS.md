@@ -17,8 +17,8 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Count-calibrated C/C++ bytes (rows whose named locals were chosen by count calibration under the user's three conditions, 2026-11-09; own category, included in the matched C/C++ bytes above) | 14,606 in 7 regions (0.39% of .text) |
 | Evidenced inline assembly body bytes (cited TibSun `__asm`; own category beside library code, not C/C++ credit) | 2,514 (0.07% of .text) |
 | Frozen padding bytes | 142,993 |
-| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 51 module(s): 3,632 functions, 1,370,554 code bytes; **1,583 data bytes compiler-emitted and proven at their original addresses** in 40 sections, 63,703 bytes of vtable/RTTI copies kept elsewhere; 38 header gaps (withheld template details, modules.json header_gaps; no bytes) in 17 module(s); own ledger, no .text credit (aircraft, b64pipe, b64straw, base64, blowpipe, blwstraw, buff, buffer, building, builtype, category, ccfile, cdfile, cell, convert, cstraw, facing, foot, gadget, globals, house, infantry, init, ipxaddr, lzo1x_c, lzo1x_d, map, mapgen, milsectmr, mpu, ownrdraw, pipe, planmgr, queue, radio, random, rawfile, rle, rules, scenario, shapebtn, shapipe, shastraw, startup, straw, swizzle, tactical, techno, unit, version, wonline) |
-| Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 22 unit(s): 3,379 functions, 1,345,450 code bytes; residual rows in their own files: **split 1,924 rows, 162,388 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 302 rows, 23,887 bytes** (not exact when moved), kept by rule 2 rows, 1,534 bytes; 151 per-unit switches kept; 740 stand-in references from other units |
+| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 58 module(s): 4,038 functions, 1,476,024 code bytes; **1,583 data bytes compiler-emitted and proven at their original addresses** in 40 sections, 67,966 bytes of vtable/RTTI copies kept elsewhere; 38 header gaps (withheld template details, modules.json header_gaps; no bytes) in 17 module(s); own ledger, no .text credit (aircraft, anim, astar, b64pipe, b64straw, base64, blowpipe, blwstraw, buff, buffer, building, builtype, category, ccfile, cdfile, cell, convert, cstraw, dropship, facing, fly, foot, gadget, globals, house, infantry, init, ipxaddr, lzo1x_c, lzo1x_d, map, mapgen, milsectmr, modemhst, mpu, msanim, ownrdraw, pipe, planmgr, queue, radio, random, rawfile, rle, rules, scenario, shapebtn, shapipe, shastraw, startup, straw, swizzle, tactical, techno, unit, version, wonline, wstring) |
+| Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 29 unit(s): 3,785 functions, 1,450,920 code bytes; residual rows in their own files: **split 2,015 rows, 166,613 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 302 rows, 23,887 bytes** (not exact when moved), kept by rule 2 rows, 1,534 bytes; 185 per-unit switches kept; 767 stand-in references from other units |
 | C runtime / library bytes (.text >= 0x781000; library ledger, not source credit) | 87,989 (2.33% of .text; 110 matched) |
 | Linked library bytes (identified archive members built from the pinned SP3 LIBCMT/COMSUPP and VC98 import libraries; manifests/original_target/library.json; not source credit) | 89,127 in 899 sections (2.36% of .text) |
 | Handwritten assembly reproduced from adopted TibSun .asm sources (manifests/original_target/assembly.json; own ledger) | 16,999 in 51 procedures |
@@ -2423,6 +2423,13 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `6055b8ffb` | 2026-11-12 00:30 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `e61b8fd8f` | 2026-11-12 00:30 -0600 | 17,905 | 3,271,575 | +0 |  |
 | `fa2683c7c` | 2026-11-12 00:30 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `28b847e92` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `c51b3b4c8` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `2d1d9bae0` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `5df3cbd80` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `d63cb5f6f` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `271a055ce` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 |  |
+| `0b19f9991` | 2026-11-12 00:39 -0600 | 17,905 | 3,271,575 | +0 |  |
 
 <!-- /generated:status -->
 
