@@ -2443,7 +2443,7 @@
   {"index": 2436, "slot": "0x007CB614", "entry": "0x00669530", "symbol": "_$E32", "source": "src/recovered/header_statics/006693a0/HeaderStatics_j_init_00669530.cpp", "kind": "implicit"},
   {"index": 2437, "slot": "0x007CB618", "entry": "0x00669560", "symbol": "_$E35", "source": "src/recovered/header_statics/006693a0/HeaderStatics_k_init_00669560.cpp", "kind": "implicit"},
   {"index": 2438, "slot": "0x007CB61C", "entry": "0x00669570", "symbol": "_$E38", "source": "src/recovered/header_statics/006693a0/HeaderStatics_l_init_00669570.cpp", "kind": "implicit"},
-  {"index": 2439, "slot": "0x007CB620", "entry": "0x00669590", "symbol": "_$E84", "source": "src/recovered/classes/ScrollClass/ScrollClass_Counter_init_00669590.cpp", "kind": "implicit"},
+  {"index": 2439, "slot": "0x007CB620", "entry": "0x00669590", "symbol": "_$E92", "source": "src/recovered/scroll.cpp", "kind": "implicit"},
   {"index": 2440, "slot": "0x007CB624", "entry": "0x0066ACB0", "symbol": "_$E2", "source": "src/recovered/header_statics/0066acb0/HeaderStatics_empty_rect_init_0066acb0.cpp", "kind": "implicit"},
   {"index": 2441, "slot": "0x007CB628", "entry": "0x0066ACD0", "symbol": "_$E5", "source": "src/recovered/header_statics/0066acb0/HeaderStatics_diagonal_init_0066acd0.cpp", "kind": "implicit"},
   {"index": 2442, "slot": "0x007CB62C", "entry": "0x0066AD00", "symbol": "_$E8", "source": "src/recovered/header_statics/0066acb0/HeaderStatics_b_init_0066ad00.cpp", "kind": "implicit"},
