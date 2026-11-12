@@ -39582,5 +39582,26 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 9
+ },
+ "counter": {
+  "source": "src/recovered/counter.cpp",
+  "route": "A",
+  "unit": "counter.cpp",
+  "data": [],
+  "population": "population-1701",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_CONSTRUCTOR",
+   "VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR"
+  ],
+  "include_blocks": [
+   {
+    "before": "00491c00",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
