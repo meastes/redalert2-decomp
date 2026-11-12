@@ -58,14 +58,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/UnknownIDSource/UnknownIDSource_Save_00660f60.cpp",
-   "old": "ElapsedTimer = %ld\\n\", ElapsedTime);",
-   "new": "ElapsedTimer = %ld\\n\", ElapsedTime.Started);",
+   "source": "src/recovered/scenario.cpp",
+   "old": "    Debug_Printf(\"Scenario Save: ElapsedTimer = %ld\\n\", ElapsedTime);",
+   "new": "    Debug_Printf(\"Scenario Save: ElapsedTimer = %ld\\n\", ElapsedTime.Started);",
    "why": "TTimerClass<SystemTimerClass> through Debug_Printf varargs: VC6 pushes the 12-byte object and %ld reads its first dword, Started (+0x00).",
    "verified": true
   },
   {
-   "source": "src/recovered/classes/UnknownIDSource/UnknownIDSource_Load_006610c0.cpp",
+   "source": "src/recovered/scenario.cpp",
    "old": "ElapsedTimer = %ld\\n\", ElapsedTime);",
    "new": "ElapsedTimer = %ld\\n\", ElapsedTime.Started);",
    "why": "TTimerClass<SystemTimerClass> through Debug_Printf varargs: VC6 pushes the 12-byte object and %ld reads its first dword, Started (+0x00).",
@@ -415,21 +415,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Clear_Scenario_0065d370.cpp",
+   "source": "src/recovered/scenario.cpp",
    "old": "inline void __fastcall FUN_00663220(int scenario)",
    "new": "inline void __fastcall FUN_00663220(UnknownIDSource *scenario)",
    "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Clear_Scenario_0065d370.cpp",
+   "source": "src/recovered/scenario.cpp",
    "old": "(unsigned int *)(scenario + 0x632);",
    "new": "(unsigned int *)scenario->Waypoints;   // NATIVE",
    "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Clear_Scenario_0065d370.cpp",
+   "source": "src/recovered/scenario.cpp",
    "old": "FUN_00663220((int)unknown_id_source_a3d290);",
    "new": "FUN_00663220(unknown_id_source_a3d290);   // NATIVE",
    "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
