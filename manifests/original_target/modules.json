@@ -32943,5 +32943,35 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 30
+ },
+ "overlay": {
+  "source": "src/recovered/overlay.cpp",
+  "route": "A",
+  "unit": "overlay.cpp",
+  "data": [],
+  "population": "population-3950",
+  "form": "one include block",
+  "switches": [
+   "RA2_ADJACENT_CELL",
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "0049f430",
+    "lines": 25
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005dbce0",
+    "bytes": 23,
+    "population": "population-18",
+    "source": "src/recovered/classes/OverlayClass/005dbce0.cpp",
+    "cause": "frozen in another population's inventory pass (population-18)"
+   }
+  ],
+  "unit_functions": 35
  }
 }
