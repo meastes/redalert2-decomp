@@ -381,7 +381,7 @@
   {"index": 374, "slot": "0x007C95DC", "entry": "0x0042D930", "symbol": "_$E35", "source": "src/recovered/beacon.cpp", "kind": "implicit"},
   {"index": 375, "slot": "0x007C95E0", "entry": "0x0042D940", "symbol": "_$E38", "source": "src/recovered/beacon.cpp", "kind": "implicit"},
   {"index": 376, "slot": "0x007C95E4", "entry": "0x0042D960", "symbol": "_$E109", "source": "src/recovered/beacon.cpp", "kind": "implicit"},
-  {"index": 377, "slot": "0x007C95E8", "entry": "0x0042F0A0", "symbol": "_$E2", "source": "src/recovered/header_statics/0042f0a0/HeaderStatics_empty_rect_init_0042f0a0.cpp", "kind": "implicit"},
+  {"index": 377, "slot": "0x007C95E8", "entry": "0x0042F0A0", "symbol": "_$E2", "source": "src/recovered/bench.cpp", "kind": "implicit"},
   {"index": 378, "slot": "0x007C95EC", "entry": "0x0042FE50", "symbol": "_$E7", "source": "src/recovered/classes/BinkClass/BinkClass_globals_init_0042fe50.cpp", "kind": "implicit"},
   {"index": 379, "slot": "0x007C95F0", "entry": "0x00431020", "symbol": "?get@Leaf_431020@@QAEXXZ", "source": "src/recovered/00431020.cpp", "kind": "explicit"},
   {"index": 380, "slot": "0x007C95F4", "entry": "0x00432270", "symbol": "?get@Leaf_432270@@QAEXXZ", "source": "src/recovered/00432270.cpp", "kind": "explicit"},
