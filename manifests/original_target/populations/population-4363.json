@@ -4,8 +4,8 @@
     "id": "population-4363",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "8e645210b2edb3048adf26fb20b7c7ed5361faeae48dd6434cb3581527053f4c",
-    "historical_acceptance_sha256": "14e033c7b060cdae75a72d67f3f2cf69a1e0cef8d75ddb7dfd7662499431bbcb"
+    "historical_population_sha256": "9bf9b28cb5fde1c0b270d7395503cf22a54c1ddef7092d8f60055b9c2bd9bba3",
+    "historical_acceptance_sha256": "d08be8fc7eef9d2ec08278553602d8715cff5db5a4c1f107aa05cab8f7257d38"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -2383,7 +2383,43 @@
     "??_EMapClass@@UAEPAXI@Z": 5679568,
     "??_ETacticalClass@DisplayClass@@UAEPAXI@Z": 4844768,
     "??_EMSShapeAnim@@UAEPAXI@Z": 5962944,
-    "??_EMSPrintAnim@@UAEPAXI@Z": 5963392
+    "??_EMSPrintAnim@@UAEPAXI@Z": 5963392,
+    "?Quit@ApplicationClass@@UAGJXZ": 4353440,
+    "?Timing@VQMovieHandle@@UAEHXZ": 5904688,
+    "?Pause@BinkClass@@QAEX_N@Z": 4391936,
+    "?Play@BinkClass@@QAEXXZ": 4391984,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?Detach@TeamClass@@UAEXPAVAbstractClass@@_N@Z": 7050640,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "?Detach@Tactical@@UAEXPAVAbstractClass@@_N@Z": 6990688,
+    "?Timing@BinkMovieHandle@@UAEHXZ": 5905232,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "?Read@WinsockInterfaceClass@@UAEHPAXPAH01PAG@Z": 7779744,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Init@VeinholeMonsterClass@@SIXH@Z": 7407680,
+    "?Reset@VeinholeMonsterClass@@SAXXZ": 7408464,
+    "?Update@ZBuffer@@QAEXVRect@@@Z": 7823808,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Pan@ZBuffer@@QAEXHHG@Z": 7822688,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?Pan@ABuffer@@QAEXHHG@Z": 4262992,
+    "?Update@ABuffer@@QAEXVRect@@@Z": 4264112,
+    "?Reset@AStarClass@@QAEXXZ": 4364944,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "_WinMain@16": 6873728,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -2403,13 +2439,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "4ed140027b041aec27cdb24c36e90c2d851051097c34983ae537e4be2790b339",
       "relocations": [],
-      "source_sha256": "e7965f4969303cd0fa8347f315b5aca9fd245d9ad0a2633eb91c46d2afb991da",
-      "source": "src/recovered/unowned/AudioLevelSet_Scale_Frequency_00401190.cpp",
+      "source_sha256": "ca0adca62d5bc70a28357d18f97e342505c1976232f2cee4ab23ff675a1386cb",
+      "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AudioLevelSet_Scale_Frequency_00401190",
       "source_order": 231648
     },
     {
@@ -2454,13 +2489,12 @@
           "resolved": 24663
         }
       ],
-      "source_sha256": "f0290d87528164f0aba6622b23b9644e65350ab432a2166892e46bf3600da1c1",
-      "source": "src/recovered/unowned/AudioLevelSet_Update_00401080.cpp",
+      "source_sha256": "ca0adca62d5bc70a28357d18f97e342505c1976232f2cee4ab23ff675a1386cb",
+      "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AudioLevelSet_Update_00401080",
       "source_order": 231646
     },
     {
@@ -2537,13 +2571,12 @@
           "resolved": 24587
         }
       ],
-      "source_sha256": "493955d104d074849f6a7a98adc6b5ccd06deb248398152066065cd7276df6a0",
-      "source": "src/recovered/unowned/AudioLevelSet_Init_00401000.cpp",
+      "source_sha256": "ca0adca62d5bc70a28357d18f97e342505c1976232f2cee4ab23ff675a1386cb",
+      "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AudioLevelSet_Init_00401000",
       "source_order": 231645
     },
     {
@@ -2628,13 +2661,12 @@
           "resolved": 24460
         }
       ],
-      "source_sha256": "80c034967d15e61b19ae38a289b93a8523cae18084e260feaaf385606ca48fd5",
-      "source": "src/recovered/unowned/Audio_Level_Set_Combine_004010c0.cpp",
+      "source_sha256": "ca0adca62d5bc70a28357d18f97e342505c1976232f2cee4ab23ff675a1386cb",
+      "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Level_Set_Combine_004010c0",
       "source_order": 231647
     }
   ]

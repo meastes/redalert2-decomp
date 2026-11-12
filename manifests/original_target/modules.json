@@ -37676,5 +37676,40 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 9
+ },
+ "audattr": {
+  "source": "src/recovered/audattr.cpp",
+  "route": "A",
+  "unit": "audattr.cpp",
+  "data": [],
+  "population": "population-4363",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00401000",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "flipped",
+    "entry": "004010a0",
+    "bytes": 27,
+    "population": "population-40",
+    "source": "src/recovered/004010a0.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "00401170",
+    "bytes": 28,
+    "population": "population-4352",
+    "source": "src/recovered/00401170.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   }
+  ],
+  "unit_functions": 6
  }
 }
