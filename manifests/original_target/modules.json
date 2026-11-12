@@ -23789,5 +23789,79 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 44
+ },
+ "wdtvoice": {
+  "source": "src/recovered/wdtvoice.cpp",
+  "route": "A",
+  "unit": "wdtvoice.cpp",
+  "data": [],
+  "population": "population-3558",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX",
+   "WDT_VOICES_DECLARE_SET_NAME"
+  ],
+  "include_blocks": [
+   {
+    "before": "007312d0",
+    "lines": 10
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "007320b0",
+    "bytes": 13,
+    "population": "population-3353",
+    "source": "src/recovered/unowned/unknown_set_name_007320b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3353)"
+   },
+   {
+    "kind": "split",
+    "entry": "007329d0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/007329d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "007329e0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/007329e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00732c30",
+    "bytes": 32,
+    "population": "population-2913",
+    "source": "src/recovered/classes/DynamicVectorClass_unsigned_int/00732c30.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "00732c50",
+    "bytes": 45,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_unsigned_int/VectorClass_unsigned_int_destructor_00732c50.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "00732c80",
+    "bytes": 36,
+    "population": "population-66",
+    "source": "src/recovered/classes/WorldDominationTour__Voices__Anim/00732c80.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   }
+  ],
+  "unit_functions": 56
  }
 }
