@@ -2254,7 +2254,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/TagClass/TagClass_Spring_006b3df0.cpp",
+   "source": "src/recovered/tag.cpp",
    "old": "bool TagClass::Spring(int event, ObjectClass *object, Cell cell, bool forced, int source)\n",
    "new": "bool TagClass::Spring(int event, ObjectClass *object, Cell cell, bool forced, intptr_t source)   // NATIVE: pointer-sized source\n",
    "why": "The trigger 'source' (the attacking TechnoClass; TS TechnoClass *source) is passed through TagClass::Spring 0x006B3DF0 and TriggerClass::Should_Spring 0x006ED740 to TEventClass 0x006E6050 as an int, and event 0x2C dereferences it (((TechnoClass *)source)->House->ArrayIndex). Natively the int cut the 64-bit address, so an object whose tag has event 0x2C faulted when damaged (ObjectClass::Take_Damage 0x005D3D20, the bullet path 0x00462110). Natively the parameter is pointer-sized (intptr_t); the VC6 int is the same 32 bits on x86. Scout1242 (64/32 audit).",
