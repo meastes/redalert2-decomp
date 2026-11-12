@@ -31538,5 +31538,304 @@
    }
   ],
   "unit_functions": 39
+ },
+ "auddev": {
+  "source": "src/recovered/auddev.cpp",
+  "route": "A",
+  "unit": "auddev.cpp",
+  "data": [],
+  "population": "population-4369",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00402f60",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00402860",
+    "bytes": 75,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Add_Channel_00402860.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "004028b0",
+    "bytes": 78,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Channel_Detach_004028b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402900",
+    "bytes": 56,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_Update_Devices_00402900.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402940",
+    "bytes": 70,
+    "population": "population-03",
+    "source": "src/recovered/00402940.cpp",
+    "cause": "frozen in another population's inventory pass (population-03)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402990",
+    "bytes": 347,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_System_Shutdown_00402990.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402af0",
+    "bytes": 142,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Create_Driver_00402af0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402b80",
+    "bytes": 44,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_Destroy_Driver_00402b80.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402bb0",
+    "bytes": 80,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_Destroy_Drivers_00402bb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402c00",
+    "bytes": 18,
+    "population": "population-02",
+    "source": "src/recovered/00402c00.cpp",
+    "cause": "frozen in another population's inventory pass (population-02)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402c20",
+    "bytes": 20,
+    "population": "population-4364",
+    "source": "src/recovered/unowned/Audio_List_Cursor_Next_00402c20.cpp",
+    "cause": "frozen in another population's inventory pass (population-4364)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402c40",
+    "bytes": 40,
+    "population": "population-4364",
+    "source": "src/recovered/unowned/Audio_Ready_Driver_Count_00402c40.cpp",
+    "cause": "frozen in another population's inventory pass (population-4364)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402c70",
+    "bytes": 632,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_Create_Device_00402c70.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402ef0",
+    "bytes": 108,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Device_Destroy_00402ef0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "004031b0",
+    "bytes": 17,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Device_Set_Format_004031b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "004031d0",
+    "bytes": 20,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_First_Device_004031d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "004031f0",
+    "bytes": 20,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_Cursor_Advance_004031f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403210",
+    "bytes": 251,
+    "population": "population-4133",
+    "source": "src/recovered/unowned/Audio_Destroy_Devices_00403210.cpp",
+    "cause": "frozen in another population's inventory pass (population-4133)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403310",
+    "bytes": 174,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Device_Release_00403310.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "004033c0",
+    "bytes": 157,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Device_Remove_004033c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403460",
+    "bytes": 6,
+    "population": "population-3817",
+    "source": "src/recovered/00403460.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403470",
+    "bytes": 8,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Device_Set_Volume_00403470.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403480",
+    "bytes": 8,
+    "population": "population-3592",
+    "source": "src/recovered/unowned/Audio_Device_Fade_Volume_00403480.cpp",
+    "cause": "frozen in another population's inventory pass (population-3592)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403490",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/00403490.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004034a0",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/004034a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004034b0",
+    "bytes": 115,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_New_Channel_004034b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403530",
+    "bytes": 118,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_New_Channels_00403530.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "004035b0",
+    "bytes": 18,
+    "population": "population-953",
+    "source": "src/recovered/unowned/Audio_Device_First_Channel_004035b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-953)"
+   },
+   {
+    "kind": "split",
+    "entry": "004035d0",
+    "bytes": 20,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/AudioListIterator_Next_004035d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "004035f0",
+    "bytes": 202,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Find_Channel_004035f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "004036c0",
+    "bytes": 34,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Create_Channel_004036c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "004036f0",
+    "bytes": 62,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Destroy_Channels_004036f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403730",
+    "bytes": 60,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Stop_Channels_00403730.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403770",
+    "bytes": 67,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Pause_Channels_00403770.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "004037c0",
+    "bytes": 67,
+    "population": "population-1331",
+    "source": "src/recovered/unowned/Audio_Device_Resume_Channels_004037c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1331)"
+   },
+   {
+    "kind": "split",
+    "entry": "00403810",
+    "bytes": 6,
+    "population": "population-40",
+    "source": "src/recovered/00403810.cpp",
+    "cause": "held by population-40 under another option set (/O1 /Ob2 /G5 /Gy)"
+   }
+  ],
+  "unit_functions": 47
  }
 }
