@@ -1,9 +1,17 @@
-// @ref ?Rasterize_Line_Span_0061c0a0@@YIXHHHHHHAAPAUPoint2D@@@Z=0061c0a0
-// Convert a closed polygon into left/right scanline spans,0061BE40.
+// polygon.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/polygon.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #define RA2_TRACK_POINT_STRUCT
 #include "shared/wave_geometry.hpp"
+#include "shared/rect.hpp"
+
+
+// Convert a closed polygon into left/right scanline spans,0061BE40.
 void __fastcall Rasterize_Line_Span_0061c0a0(int x, int y, int end_x, int end_y, int side, int skip, Point2D *&cursor);
-// @ref ??2@YAPAXI@Z=00782017
 
 // Westwood swap operation: both endpoints are passed by reference.
 template<class T> inline void Swap_Polygon_Endpoints(T &first, T &second)
@@ -95,5 +103,82 @@ void __fastcall Rasterize_Polygon_0061be40(WavePolygonInput const &shape, WaveSc
                 } while (current_right != high_index);
             }
         }
+    }
+}
+
+
+// Rasterize one polygon edge into successive left or right scanline bounds,0061C0A0.
+extern "C" int __cdecl abs(int);
+
+void __fastcall Rasterize_Line_Span_0061c0a0(int x, int y, int end_x, int end_y, int side, int skip, Point2D *&cursor)
+{
+    Point2D *out = cursor;
+    int direction = end_x - x > 0 ? 1 : -1;
+    int dx = end_x - x;
+    int dy = end_y - y;
+    if (dy > 0) {
+        int width = abs(dx);
+        if (width == 0) {
+            int rows = dy - skip;
+            while (rows-- > 0) {
+                if (side == 1) out->X = x;
+                else out->Y = x;
+                ++out;
+            }
+        } else if (dy == width) {
+            if (skip) x += direction;
+            int rows = dy - skip;
+            while (rows-- > 0) {
+                if (side == 1) out->X = x;
+                else out->Y = x;
+                x += direction;
+                ++out;
+            }
+        } else if (dy > width) {
+            int error = dx >= 0 ? 0 : 1 - dy;
+            if (skip) {
+                error += width;
+                if (error > 0) {
+                    x += direction;
+                    error -= dy;
+                }
+            }
+            int rows = dy - skip;
+            while (rows-- > 0) {
+                if (side == 1) out->X = x;
+                else out->Y = x;
+                error += width;
+                if (error > 0) {
+                    x += direction;
+                    error -= dy;
+                }
+                ++out;
+            }
+        } else {
+            int step = width / dy * direction;
+            int remainder = width % dy;
+            int error = dx >= 0 ? 0 : 1 - dy;
+            if (skip) {
+                error += remainder;
+                x += step;
+                if (error > 0) {
+                    x += direction;
+                    error -= dy;
+                }
+            }
+            int rows = dy - skip;
+            while (rows-- > 0) {
+                if (side == 1) out->X = x;
+                else out->Y = x;
+                error += remainder;
+                x += step;
+                if (error > 0) {
+                    x += direction;
+                    error -= dy;
+                }
+                ++out;
+            }
+        }
+        cursor = out;
     }
 }

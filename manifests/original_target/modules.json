@@ -41185,5 +41185,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "polygon": {
+  "source": "src/recovered/polygon.cpp",
+  "route": "A",
+  "unit": "polygon.cpp",
+  "data": [],
+  "population": "population-4111",
+  "form": "one include block",
+  "switches": [
+   "RA2_TRACK_POINT_STRUCT"
+  ],
+  "include_blocks": [
+   {
+    "before": "0061be40",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
