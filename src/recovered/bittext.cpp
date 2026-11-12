@@ -1,3 +1,103 @@
+// bittext.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/bittext.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#define RGB_DECLARE_ACCESSORS
+#include "shared/text_print.hpp"
+#include "shared/hicolor_pixel.hpp"
+#include "shared/rgb_globals.hpp"
+#include "shared/hicolor.hpp"
+
+
+// RGB accessors for Print_Box 0x00432490.
+// BitTextClass::BitTextClass() (0x00432290)
+// Loads the game font.
+
+BitTextClass::BitTextClass()
+{
+    BitFont = new BitFontClass("GAME.FNT");
+}
+
+
+// BitTextClass::~BitTextClass() (0x004322D0)
+// Releases the game font.
+
+BitTextClass::~BitTextClass()
+{
+    BitFontClass *font = BitFont;
+    delete font;
+    if (font == BitFont) {
+        BitFont = 0;
+    }
+}
+
+
+// int BitTextClass::Print_Char(BitFontClass *font, Surface *surface, wchar_t character, int x, int y) (0x00432300)
+// Draws one character into the surface; returns the x after it.
+
+int BitTextClass::Print_Char(BitFontClass *font, Surface *surface, wchar_t character, int x, int y)
+{
+    int result = x;
+    if (font) {
+        font->Set_Surface(surface);
+        font->Set_Tab_Origin(x);
+        result = font->Draw_Char(character, x, y, -1);
+        font->Release_Surface(surface);
+    }
+    return result;
+}
+
+
+// int BitTextClass::Print(BitFontClass *font, Surface *surface, wchar_t const *text, int x, int y, int arg6, int arg7) (0x00432350)
+// Draws a string into the surface; returns what Draw_String does (x without a font).
+
+int BitTextClass::Print(BitFontClass *font, Surface *surface, wchar_t const *text, int x, int y, int arg6, int arg7)
+{
+    int result = x;
+    if (font) {
+        font->Set_Surface(surface);
+        font->Set_Tab_Origin(x);
+        result = font->Draw_String(text, x, y, arg6, arg7);
+        font->Release_Surface(surface);
+    }
+    return result;
+}
+
+
+// int BitTextClass::Print_Bold(BitFontClass *font, Surface *surface, wchar_t const *text, int x, int y, int count) (0x004323B0)
+// Draws the string; with the font's unknown_40 set it is drawn twice, one
+// pixel apart, with one more pixel between characters.
+
+int BitTextClass::Print_Bold(BitFontClass *font, Surface *surface, wchar_t const *text, int x, int y, int count)
+{
+    int result = 0;
+    if (font) {
+        if (font->unknown_40) {
+            font->unknown_2c = 2;
+            font->Set_Surface(surface);
+            font->Set_Tab_Origin(x);
+            font->Draw_String(text, x, y, count, 0);
+            font->Release_Surface(surface);
+            int next = x + 1;
+            font->Set_Surface(surface);
+            font->Set_Tab_Origin(next);
+            result = font->Draw_String(text, next, y, count, 0);
+            font->Release_Surface(surface);
+            font->unknown_2c = 1;
+        } else {
+            font->Set_Surface(surface);
+            font->Set_Tab_Origin(x);
+            result = font->Draw_String(text, x, y, count, 0);
+            font->Release_Surface(surface);
+        }
+    }
+    return result;
+}
+
+
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
@@ -6,10 +106,6 @@
 // flags 1 centres, 2 right-aligns each line; with limit, at most limit characters are drawn and the last fade
 // of them fade toward unknown_rgb_ab6849. False without a font or text.
 // From ra2-decomp BitText::DrawText (YR 0x00434CD0), adapted to our names.
-// @ref ?unknown_rgb_ab6849@@3VRGBClass@@A=00ab6849
-#include "shared/text_print.hpp"
-#include "shared/hicolor_pixel.hpp"
-#include "shared/rgb_globals.hpp"
 
 // A hicolor pixel as its three channels.
 inline RGBClass Int_To_RGB(int color)
@@ -215,4 +311,90 @@ bool BitTextClass::Print_Box(BitFontClass *font, Surface *surface, wchar_t const
     }
     font->Release_Surface(surface);
     return true;
+}
+
+
+// bool BitTextClass::Print_Box_Shadow(...) (0x00432B00): Print_Box in the font's unknown_26 colour one pixel
+// down and right, then in its own colour. Names are hypotheses.
+
+bool BitTextClass::Print_Box_Shadow(BitFontClass *font, Surface *surface, wchar_t const *text, int x, int y,
+                                    int width, int height, int arg8, int arg9, int arg10)
+{
+    if (font == 0) {
+        return false;
+    }
+    font->Set_Tab_Origin(x);
+    unsigned short shadow = font->unknown_26;
+    unsigned short color = font->Set_Color(shadow);
+    Print_Box(font, surface, text, x + 1, y + 1, width, height, arg8, arg9, arg10);
+    font->Set_Color(color);
+    return Print_Box(font, surface, text, x, y, width, height, arg8, arg9, arg10);
+}
+
+
+// bool BitTextClass::Print_Box_Bold(...) (0x00432BB0): Print_Box; with the font's unknown_40 set it is drawn
+// twice, one pixel apart, with one more pixel between characters (as Print_Bold). Names are hypotheses.
+
+bool BitTextClass::Print_Box_Bold(BitFontClass *font, Surface *surface, wchar_t const *text, int x, int y,
+                                  int width, int height, int arg8, int arg9, int arg10)
+{
+    if (font == 0) {
+        return false;
+    }
+    font->Set_Tab_Origin(x);
+    bool result;
+    if (font->unknown_40) {
+        font->unknown_2c = 2;
+        Print_Box(font, surface, text, x, y, width, height, arg8, arg9, arg10);
+        result = Print_Box(font, surface, text, x + 1, y, width, height, arg8, arg9, arg10);
+        font->unknown_2c = 1;
+    } else {
+        result = Print_Box(font, surface, text, x, y, width, height, arg8, arg9, arg10);
+    }
+    return result;
+}
+
+
+// void BitTextClass::Load_Game_Font() (0x00432C90): loads GAME.FNT into BitFont, as the constructor. No callers.
+
+void BitTextClass::Load_Game_Font()
+{
+    BitFont = new BitFontClass("GAME.FNT");
+}
+
+
+// void BitTextClass::Free_Game_Font() (0x00432CC0): releases the game font, as the destructor. No callers.
+
+void BitTextClass::Free_Game_Font()
+{
+    BitFontClass *font = BitFont;
+    delete font;
+    if (font == BitFont) {
+        BitFont = 0;
+    }
+}
+
+
+// void BitTextClass::Free_Font(BitFontClass *font) (0x00432CF0): deletes a font; BitFont is cleared when it was
+// the game font. No callers.
+
+void BitTextClass::Free_Font(BitFontClass *font)
+{
+    delete font;
+    if (font == BitFont) {
+        BitFont = 0;
+    }
+}
+
+
+// void *BitTextClass::`scalar deleting destructor'(unsigned int flags) (0x00432D20)
+// Compiler-generated with the vtable (the destructor inlined). No source of its own.
+
+
+// The out-of-line RGB screen-pixel packing body after BitText.cpp, 00432D90.
+int __fastcall RGB_To_Pixel_00432d90(int red, int green, int blue)
+{
+    return ((red >> unknown_shift_852fbc) << unknown_shift_852fb8)
+         | ((green >> unknown_shift_852fcc) << unknown_shift_852fc8)
+         | ((blue >> unknown_shift_852fc4) << unknown_shift_852fc0);
 }
