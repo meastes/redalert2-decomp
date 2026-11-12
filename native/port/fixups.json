@@ -1120,7 +1120,7 @@
    "why": "Reads the block 0x005ECB00 stores in GWL_USERDATA (class name pointer, style): pointer-sized words natively (see that fixup). Same meaning (Scout1119, M14)."
   },
   {
-   "source": "src/recovered/unowned/unknown_set_dialog_wide_text_005c3450.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "    SendMessageA(item, 0x4b2, 0, (LPARAM)owner->unknown_text_20.unknown_text_770430());",
    "new": "    // native: the owner is a MultiplayerGameMode (lobby.hpp's Unknown_005c3450 0x005C3450, bound to this\n    // definition); its name (+0x20 on VC6) through the real class's member.\n    extern unsigned short const *Native_Game_Mode_Name_005c3450(void const *mode);\n    SendMessageA(item, 0x4b2, 0, (LPARAM)Native_Game_Mode_Name_005c3450(owner));",
    "why": "The in-file view UnknownTextOwner_005c3450 puts the game mode's name WideString at VC6 +0x20; natively MultiplayerGameMode's unknown_name_20 sits after an 8-byte vptr, so the view read a wrong word (0x100000000) and the skirmish dialog faulted in the owner-draw text compare; the (long) cast also truncated the pointer. Same meaning: the mode's name buffer or the empty string (link/behaviour_m14_session.cpp reads the real member). Scout1119, M14."
@@ -2002,28 +2002,28 @@
    "verified": true
   },
   {
-   "source": "src/recovered/netshare/Refill_Slot_Combos_005ca6c0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "    SendMessageA(combo, CB_SETITEMDATA, index, (LPARAM)entry);\n",
    "new": "    SendMessageA(combo, CB_SETITEMDATA, index, (LPARAM)Native_Entry_Handle(entry));\n",
    "why": "Lobby slot combos keep a slot entry (NodeNameType *) as their 32-bit item data; natively the address is 64 bits and was cut (the joiner's slot tool tip and the host's slot type change read it back as a pointer). The data is a 32-bit handle natively (native/link/native_event_data.cpp, Native_Entry_Handle / Native_Entry_From_Handle); the other combos' small integers are below the handle range. Scout1209 r14.",
    "verified": true
   },
   {
-   "source": "src/recovered/netshare/Refill_Slot_Combos_005ca6c0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "#include \"shared/string_table.hpp\"\n",
    "new": "#include \"shared/string_table.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declares the handle functions the row above uses (Scout1209 r14).",
    "verified": true
   },
   {
-   "source": "src/recovered/netshare/Select_Entry_Kind_005cc700.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "    unknown_combo_select_by_data_005c9950(dialog, id, (int)entry);\n",
    "new": "    unknown_combo_select_by_data_005c9950(dialog, id, Native_Entry_Handle(entry));\n",
    "why": "Lobby slot combos keep a slot entry (NodeNameType *) as their 32-bit item data; natively the address is 64 bits and was cut (the joiner's slot tool tip and the host's slot type change read it back as a pointer). The data is a 32-bit handle natively (native/link/native_event_data.cpp, Native_Entry_Handle / Native_Entry_From_Handle); the other combos' small integers are below the handle range. Scout1209 r14.",
    "verified": true
   },
   {
-   "source": "src/recovered/netshare/Select_Entry_Kind_005cc700.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "#include \"shared/lobby.hpp\"\n",
    "new": "#include \"shared/lobby.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declares the handle functions the row above uses (Scout1209 r14).",
@@ -2093,56 +2093,56 @@
    "verified": false
   },
   {
-   "source": "src/recovered/netshare/Refill_Slots_005cb3f0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "#include \"shared/lobby.hpp\"\n",
    "new": "#include \"shared/lobby.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declarations for the slot-entry handle helpers (native/link/native_event_data.cpp). Scout1242.",
    "verified": false
   },
   {
-   "source": "src/recovered/netshare/Refill_Slots_005cb3f0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "        NodeNameType *entry = (NodeNameType *)SendDlgItemMessageA(dialog, id, 0x150, index, 0);\n",
    "new": "        LRESULT data = SendDlgItemMessageA(dialog, id, 0x150, index, 0);   // NATIVE: slot-entry handle\n        NodeNameType *entry = data == -1 ? (NodeNameType *)-1 : (NodeNameType *)Native_Entry_From_Handle((int)data);\n",
    "why": "Lobby slot combos hold a 32-bit handle for their slot entry natively (Refill_Slot_Combos 0x005CA6C0 fixup, native/link/native_event_data.cpp); this reader cast the item data straight back to NodeNameType *, so natively it saw 0x4000000n: never equal to the open/closed/AI/observer sentinels, so every slot read as a seated human and Unknown_005cbf20 then stored the handle as a slot entry pointer (unknown_player_slots_a3fa98) for the rows past the old player count, dereferenced later (->Team, ->Name) when the host changes to a map with more start positions (Change_Scenario_Slots 0x005CB8D0). The handle is decoded here as at the other readers (Join_Lobby_Dialog_Proc 0x005C2330, Host_Dialog_Proc 0x005BEFE0); -1/0 and the other combos' small integers decode to 0 as before. Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/netshare/Slots_Need_Confirm_005cbdb0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "#include \"shared/lobby.hpp\"\n",
    "new": "#include \"shared/lobby.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declarations for the slot-entry handle helpers (native/link/native_event_data.cpp). Scout1242.",
    "verified": false
   },
   {
-   "source": "src/recovered/netshare/Slots_Need_Confirm_005cbdb0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "            entry = (NodeNameType *)data;\n",
    "new": "            entry = (NodeNameType *)Native_Entry_From_Handle(data);   // NATIVE: slot-entry handle\n",
    "why": "Lobby slot combos hold a 32-bit handle for their slot entry natively (Refill_Slot_Combos 0x005CA6C0 fixup, native/link/native_event_data.cpp); this reader cast the item data straight back to NodeNameType *, so natively it saw 0x4000000n: never equal to the open/closed/AI/observer sentinels, so every slot read as a seated human and entry->unknown_66e290() dereferenced the handle (address below 4 GiB: the arm64 page zero) for every slot at or past the new map's player count: a LAN host accepting a map with fewer than eight start positions (Accept_Map_Selection 0x005C71F0 -> Unknown_005bc430) faulted. The handle is decoded here as at the other readers (Join_Lobby_Dialog_Proc 0x005C2330, Host_Dialog_Proc 0x005BEFE0); -1/0 and the other combos' small integers decode to 0 as before. Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/netshare/Save_Lobby_Options_005cc890.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "#include \"shared/lobby.hpp\"\n",
    "new": "#include \"shared/lobby.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declarations for the slot-entry handle helpers (native/link/native_event_data.cpp). Scout1242.",
    "verified": false
   },
   {
-   "source": "src/recovered/netshare/Save_Lobby_Options_005cc890.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "Entry_Kind_005c9650((NodeNameType *)(data == -1 ? 0 : data));",
    "new": "Entry_Kind_005c9650((NodeNameType *)Native_Entry_From_Handle(data == -1 ? 0 : data));   /* NATIVE: slot-entry handle */",
    "why": "Lobby slot combos hold a 32-bit handle for their slot entry natively (Refill_Slot_Combos 0x005CA6C0 fixup, native/link/native_event_data.cpp); this reader cast the item data straight back to NodeNameType *, so natively it saw 0x4000000n: never equal to the open/closed/AI/observer sentinels, so every slot read as a seated human and Entry_Kind saved every slot as kind 2 (open) in the remembered lobby options. The handle is decoded here as at the other readers (Join_Lobby_Dialog_Proc 0x005C2330, Host_Dialog_Proc 0x005BEFE0); -1/0 and the other combos' small integers decode to 0 as before. Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Clear_Closed_Slots_005cacb0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "#include \"shared/lobby.hpp\"\n",
    "new": "#include \"shared/lobby.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declarations for the slot-entry handle helpers (native/link/native_event_data.cpp). Scout1242.",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Clear_Closed_Slots_005cacb0.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "        LRESULT data = SendDlgItemMessageA(dialog, id, 0x150, selected, 0);\n",
    "new": "        LRESULT data = (LRESULT)Native_Entry_From_Handle((int)SendDlgItemMessageA(dialog, id, 0x150, selected, 0));   // NATIVE: slot-entry handle\n",
    "why": "Lobby slot combos hold a 32-bit handle for their slot entry natively (Refill_Slot_Combos 0x005CA6C0 fixup, native/link/native_event_data.cpp); this reader cast the item data straight back to NodeNameType *, so natively it saw 0x4000000n: never equal to the open/closed/AI/observer sentinels, so every slot read as a seated human and the computer-player slots were never found (the comparison with the AI entries' addresses failed), so they were not cleared. The handle is decoded here as at the other readers (Join_Lobby_Dialog_Proc 0x005C2330, Host_Dialog_Proc 0x005BEFE0); -1/0 and the other combos' small integers decode to 0 as before. Scout1242 (64/32 audit).",
