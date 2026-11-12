@@ -1,3 +1,157 @@
+// ovrlight.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/ovrlight.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/spot_light.hpp"
+#include "shared/always.hpp"
+#include "shared/surface.hpp"
+#include "shared/rules.hpp"
+#define RGB_DECLARE_ACCESSORS
+#include "shared/hicolor.hpp"
+#include "shared/cpu_info.hpp"
+#include "shared/combat.hpp"
+#include "shared/frame_rate.hpp"
+#include "shared/unknown_globals.hpp"
+#include "shared/blit.hpp"
+#include "shared/tactical.hpp"
+#include "shared/map_view.hpp"
+#include "shared/id_source.hpp"
+#define SL_MIN(a, b) ((a) < (b) ? (a) : (b))
+
+
+// Dynamic initializer (0x005DD510, _$E) emitted by HeaderStatics_diagonal_init_005dd320.cpp; no source of its own.
+
+
+// Dynamic initializer (0x005DD550, _$E) emitted by HeaderStatics_diagonal_init_005dd320.cpp; no source of its own.
+
+
+// SpotLightClass::SpotLightClass(CoordStruct coord, int size) (0x005DD590)
+
+SpotLightClass::SpotLightClass(CoordStruct coord, int size) :
+    Coord(coord),
+    unknown_0c(0),
+    unknown_10(size),
+    unknown_14(0)
+{
+    unknown_SpotLightClass_list_00a731c0.Add(this);
+}
+
+
+// SpotLightClass::~SpotLightClass() (0x005DD610)
+
+SpotLightClass::~SpotLightClass()
+{
+    unknown_SpotLightClass_list_00a731c0.Delete(this);
+}
+
+
+// void SpotLightClass::AI() (0x005DD660)
+
+void SpotLightClass::AI()
+{
+    unknown_0c += 8;
+    if (unknown_0c >= 80) {
+        delete this;
+    }
+}
+
+
+// void SpotLightClass::Update_All() (0x005DD6D0)
+
+void SpotLightClass::Update_All()
+{
+    for (int index = unknown_SpotLightClass_list_00a731c0.Count() - 1; index >= 0; index--) {
+        unknown_SpotLightClass_list_00a731c0[index]->AI();
+    }
+}
+
+
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026 OpenTS contributors
+// Derived from TibSun code/ovrlight.cpp; modified for the supplied RA2 executable.
+// EA's additional GPL Section 7 terms apply; see the upstream LICENSE.md.
+extern bool unknown_spotlight_ready_a73374;
+extern "C" Surface *SpotLight_Surfaces[];
+extern "C" void *SpotLight_MMX_Buffer;
+extern "C" int SpotLight_Color_Mode;
+// SpotLightClass::One_Time; preserve the already bound caller symbol.
+void __fastcall Unknown_005DD760()
+{
+    int i;
+    int j;
+    if (!unknown_spotlight_ready_a73374) {
+        for (i = 0; i < 64; i++) {
+            if (SpotLight_Surfaces[i] == 0) SpotLight_Surfaces[i] = new BSurface(256,128,1);
+            SpotLight_Surfaces[i]->Fill(0);
+            BSurface surface(256,256,1);
+            surface.Fill(0);
+            Point2D center(128,128);
+            Rect bounds(0,0,255,255);
+            int radius = i*2+1;
+            int ring;
+            if ((ring = radius) > 0) {
+                for (int color = 12; ring > 0; ring -= 2, color += 4)
+                    surface.Fill_Circle(center,ring,bounds,(color <= 255 ? color : 255));
+            }
+            for (j = 0; j < 128; j++)
+                SpotLight_Surfaces[i]->Copy_From(Rect(0,j,255,1),surface,Rect(0,2*j,255,1),false,true);
+        }
+        for (i = 0; i < 10; i++) {
+            if (SpotLight_Surfaces[i+64] == 0) SpotLight_Surfaces[i+64] = new BSurface(256,128,1);
+            SpotLight_Surfaces[i+64]->Fill(0);
+            BSurface surface(256,256,1);
+            surface.Fill(0);
+            Point2D center(128,128);
+            Rect bounds(0,0,255,255);
+            int radius = 60*Rules->unknown_6d0;
+            surface.Fill_Circle(center,i-int(radius/-358.4),bounds,128-i*6);
+            for (j = 0; j < 128; j++)
+                SpotLight_Surfaces[i+64]->Copy_From(Rect(0,j,255,1),surface,Rect(0,2*j,255,1),false,true);
+        }
+        unknown_spotlight_ready_a73374 = true;
+    }
+    SpotLight_Color_Mode = Get_Unknown_7d6290();
+    int cpu_type = 5;
+    unsigned char mmx = 0;
+    Get_CPU_Info(&cpu_type,&mmx,0,0);
+    if (mmx && SpotLight_MMX_Buffer == 0) {
+        SpotLight_MMX_Buffer = new int[65536];
+        for (int color = 0; color < 65536; color++) {
+            RGBClass rgb = Deconstruct_Hicolor_Pixel((unsigned short)color);
+            ((int *)SpotLight_MMX_Buffer)[color] = (rgb.Get_Red()<<16)|(rgb.Get_Green()<<8)|rgb.Get_Blue();
+        }
+    }
+}
+
+
+// The CRT free (lobby.hpp and main_opt.hpp declare it too; neither belongs in this unit).
+void Free_Memory_00781d3b(void *block);
+
+// A polymorphic object the SpotLight unit keeps in a 74-entry table (0x00A731E0; type not recovered).
+class UnknownSpotLightObject_a731e0 {
+public:
+    virtual ~UnknownSpotLightObject_a731e0();
+};
+extern UnknownSpotLightObject_a731e0 *unknown_objects_a731e0[74];
+// A block freed by Unknown_005DDB40 (0x00A73378).
+extern void *unknown_block_a73378;
+
+void Unknown_005DDB40()
+{
+    if (unknown_block_a73378 != 0) {
+        Free_Memory_00781d3b(unknown_block_a73378);
+        unknown_block_a73378 = 0;
+    }
+    for (int i = 0; i < 74; i++) {
+        delete unknown_objects_a731e0[i];
+        unknown_objects_a731e0[i] = 0;
+    }
+}
+
+
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
@@ -8,32 +162,6 @@
 // lights, darkens or tints the pixels under the spot light through the type's falloff
 // surface for the light's current radius; the plain light uses the asm blitters.
 // From ra2-decomp SpotLightClass::Draw_It (YR 0x005FF850), adapted to our names.
-// @ref _SpotLight_Index_Table=007e8c50
-// @ref _SpotLight_Color_Mode=007e8c4c
-// @ref _SpotLight_MMX_Buffer=00a73378
-// @ref _SpotLight_Surfaces=00a731e0
-// @ref _Brighten_Color_555=007983d1
-// @ref _Brighten_Color_556=007982f4
-// @ref _Brighten_Color_565=0079813a
-// @ref _Brighten_Color_655=00798217
-// @ref _MMX_Brighten_Color_555=00798602
-// @ref _MMX_Brighten_Color_556=00798740
-// @ref _MMX_Brighten_Color_565=007984c0
-// @ref _MMX_Brighten_Color_655=00798880
-// @ref ?Unknown_0053D840@@YAIXZ=0053d840
-// @ref ?unknown_a6eb1c@@3IA=00a6eb1c
-// @ref ?unknown_surface_83995c@@3PAVSurface@@A=0083995c
-// @ref ?unknown_rect_839630@@3URect@@A=00839630
-#include "shared/spot_light.hpp"
-#include "shared/combat.hpp"
-#include "shared/frame_rate.hpp"
-#include "shared/unknown_globals.hpp"
-#include "shared/surface.hpp"
-#include "shared/blit.hpp"
-#include "shared/tactical.hpp"
-#include "shared/hicolor.hpp"
-#include "shared/map_view.hpp"
-#include "shared/id_source.hpp"
 extern Rect unknown_rect_839630;        // 0x00839630 tactical X, Y, width, height
 extern "C" char SpotLight_Index_Table[];        // 0x007E8C50
 extern "C" int SpotLight_Color_Mode;            // 0x007E8C4C
@@ -48,7 +176,6 @@ extern "C" void __cdecl MMX_Brighten_Color_556(void *sptr, void *dptr, int spitc
 extern "C" void __cdecl MMX_Brighten_Color_565(void *sptr, void *dptr, int spitch, int dpitch, int width, int height, void *buffer);   // 0x007984C0
 extern "C" void __cdecl MMX_Brighten_Color_655(void *sptr, void *dptr, int spitch, int dpitch, int width, int height, void *buffer);   // 0x00798880
 
-#define SL_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 void SpotLightClass::unknown_func_5ddb90()
 {
@@ -193,5 +320,15 @@ void SpotLightClass::unknown_func_5ddb90()
                 ssurf->Unlock();
             }
         }
+    }
+}
+
+
+// void SpotLightClass::Draw_All() (0x005DE2E0)
+
+void SpotLightClass::Draw_All()
+{
+    for (int index = unknown_SpotLightClass_list_00a731c0.Count() - 1; index >= 0; index--) {
+        unknown_SpotLightClass_list_00a731c0[index]->unknown_func_5ddb90();
     }
 }

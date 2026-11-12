@@ -2052,7 +2052,7 @@
   {"index": 2045, "slot": "0x007CAFF8", "entry": "0x005DD4C0", "symbol": "_$E32", "source": "src/recovered/header_statics/005dd320/HeaderStatics_k_init_005dd4c0.cpp", "kind": "implicit"},
   {"index": 2046, "slot": "0x007CAFFC", "entry": "0x005DD4D0", "symbol": "_$E35", "source": "src/recovered/header_statics/005dd320/HeaderStatics_l_init_005dd4d0.cpp", "kind": "implicit"},
   {"index": 2047, "slot": "0x007CB000", "entry": "0x005DD4F0", "symbol": "_$E38", "source": "src/recovered/header_statics/005dd320/HeaderStatics_static_rect_init_005dd4f0.cpp", "kind": "implicit"},
-  {"index": 2048, "slot": "0x007CB004", "entry": "0x005DD510", "symbol": "_$E43", "source": "src/recovered/classes/SpotLightClass/SpotLightClass_list_init_005dd510.cpp", "kind": "implicit"},
+  {"index": 2048, "slot": "0x007CB004", "entry": "0x005DD510", "symbol": "_$E43", "source": "src/recovered/ovrlight.cpp", "kind": "implicit"},
   {"index": 2049, "slot": "0x007CB008", "entry": "0x005DE660", "symbol": "_$E2", "source": "src/recovered/ownrdraw.cpp", "kind": "implicit"},
   {"index": 2050, "slot": "0x007CB00C", "entry": "0x005DE680", "symbol": "_$E5", "source": "src/recovered/ownrdraw.cpp", "kind": "implicit"},
   {"index": 2051, "slot": "0x007CB010", "entry": "0x005DE6B0", "symbol": "_$E8", "source": "src/recovered/ownrdraw.cpp", "kind": "implicit"},
