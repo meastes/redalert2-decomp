@@ -35598,5 +35598,23 @@
    }
   ],
   "unit_functions": 41
+ },
+ "unittype": {
+  "source": "src/recovered/unittype.cpp",
+  "route": "A",
+  "unit": "unittype.cpp",
+  "data": [],
+  "population": "population-4124",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0070a410",
+    "lines": 14
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 38
  }
 }
