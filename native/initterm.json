@@ -1020,7 +1020,7 @@
   {"index": 1013, "slot": "0x007C9FD8", "entry": "0x004CF8F0", "symbol": "_$E35", "source": "src/recovered/header_statics/004cf730/HeaderStatics_k_init_004cf8f0.cpp", "kind": "implicit"},
   {"index": 1014, "slot": "0x007C9FDC", "entry": "0x004CF900", "symbol": "_$E38", "source": "src/recovered/header_statics/004cf730/HeaderStatics_l_init_004cf900.cpp", "kind": "implicit"},
   {"index": 1015, "slot": "0x007C9FE0", "entry": "0x004D0030", "symbol": "_$E2", "source": "src/recovered/gametime.cpp", "kind": "implicit"},
-  {"index": 1016, "slot": "0x007C9FE4", "entry": "0x004D00D0", "symbol": "_$E2", "source": "src/recovered/header_statics/004d00d0/HeaderStatics_empty_rect_init_004d00d0.cpp", "kind": "implicit"},
+  {"index": 1016, "slot": "0x007C9FE4", "entry": "0x004D00D0", "symbol": "_$E2", "source": "src/recovered/gauge.cpp", "kind": "implicit"},
   {"index": 1017, "slot": "0x007C9FE8", "entry": "0x004D0CF0", "symbol": "_$E2", "source": "src/recovered/gdlgsupp.cpp", "kind": "implicit"},
   {"index": 1018, "slot": "0x007C9FEC", "entry": "0x004D0D10", "symbol": "_$E5", "source": "src/recovered/gdlgsupp.cpp", "kind": "implicit"},
   {"index": 1019, "slot": "0x007C9FF0", "entry": "0x004D0D40", "symbol": "_$E8", "source": "src/recovered/gdlgsupp.cpp", "kind": "implicit"},

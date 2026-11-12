@@ -4,8 +4,8 @@
     "id": "population-2702",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "7cb93481c5769b3b896221ecdfd727c0987d5363607524dbab9bea8b5efa6242",
-    "historical_acceptance_sha256": "263b655ff87cddd3955e587d1dda943b2672e12ba94e3690ff5b12a942f08b07"
+    "historical_population_sha256": "ae6a6c8d6d2ede5a48724d3daa6e0e5dbbdb0b4f0026a41e990b3bfb862fc09d",
+    "historical_acceptance_sha256": "96d640bb723ad16891350a27f0fda0bbdf14911d37da84b5b4125eeb986fb994"
   },
   "references": {
     "_unknown_empty_rect": 8806520,
@@ -4411,7 +4411,11 @@
     "??_EWaveClass@@UAEPAXI@Z": 7489024,
     "??_EMultiplayerGameMode@@UAEPAXI@Z": 6000144,
     "??_EMSPrintAnim@@UAEPAXI@Z": 5963392,
-    "??_EConvertClass@@UAEPAXI@Z": 4743456
+    "??_EConvertClass@@UAEPAXI@Z": 4743456,
+    "?Get_Frame@ShapeFileStruct@@QBEPBUShapeFileFrameStruct@@I@Z": 6423568,
+    "?Get_Count@PlanningBranchClass@@QBEHXZ": 6359344,
+    "?Get_Frame@AnimFile@@UAEPAXH@Z": 4342704,
+    "_?address@?1??Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z@4V3@A": 11234568
   },
   "regions": [
     {
@@ -4464,13 +4468,12 @@
           "resolved": 8806532
         }
       ],
-      "source_sha256": "0cfcbfc470723de3a40548e80120c2d73b892ff61f4e081c69af00b922ad033a",
-      "source": "src/recovered/header_statics/004d00d0/HeaderStatics_empty_rect_init_004d00d0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_empty_rect_init_004d00d0",
       "source_order": 104886
     },
     {
@@ -4490,13 +4493,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3500270645271a553625b69eaea7002580a82d5d7dd2eb604d73fd1537a3ca09",
       "relocations": [],
-      "source_sha256": "3aa74ef90d402e81e3a19a26fda4c3e3667e17257a39df64ba289341d5d215d4",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Get_Value_004d0c80.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Get_Value_004d0c80",
       "source_order": 104899
     },
     {
@@ -4516,13 +4518,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5905aca689084d39b183f9d8fd13ce15ed9cb7d75af8d0f7f1ec5e3225f8e88e",
       "relocations": [],
-      "source_sha256": "5120885a6d4c7c1c8555101815a740e5be2d33ef7305255542799bf82955ed2d",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Thumb_Pixels_004d0ca0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Thumb_Pixels_004d0ca0",
       "source_order": 104901
     },
     {
@@ -4559,13 +4560,12 @@
           "resolved": 2822262
         }
       ],
-      "source_sha256": "a8a56dd6282156f6c4c3be7986e13628daae0a8aaef47de9277b7d380771347d",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_scalar_deleting_destructor_004d0cb0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_scalar_deleting_destructor_004d0cb0",
       "source_order": 104902
     },
     {
@@ -4585,13 +4585,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "815bf2c5496b4386aff38161c15e4704c5a1586c9f7a6bbcd91a60dd0e9f5e7e",
       "relocations": [],
-      "source_sha256": "a5cd4cfba443d6424f6e29b74c7b09afeb47b3cc3dcbaf0c4fe4b66312f63a5b",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Set_Maximum_004d0170.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Set_Maximum_004d0170",
       "source_order": 104888
     },
     {
@@ -4611,13 +4610,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "dcf1aab1842466cdd03e3af43730214b4e631dcecfa19e9e768d94a818020998",
       "relocations": [],
-      "source_sha256": "768541c8cc906bfcf94ad096800befb1d2e1c11a68293d25032386fecf387900",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Use_Thumb_004d0c90.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Use_Thumb_004d0c90",
       "source_order": 104900
     },
     {
@@ -4654,13 +4652,12 @@
           "resolved": 2822230
         }
       ],
-      "source_sha256": "860e13eab7682e5f6cf1581554a9d7fcf9b5e54bb2aa732e717ab150c3057a23",
-      "source": "src/recovered/classes/TriColorGaugeClass/TriColorGaugeClass_scalar_deleting_destructor_004d0cd0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TriColorGaugeClass_scalar_deleting_destructor_004d0cd0",
       "source_order": 104903
     },
     {
@@ -4680,13 +4677,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "c33db389727d83ef5e76ffed65c611b76a2648e50a832da3629694d919b310a0",
       "relocations": [],
-      "source_sha256": "b123eaac8a29a9ecb4f07d5f2d729da566987905c2474bd91abb751f2d9ccb73",
-      "source": "src/recovered/classes/TriColorGaugeClass/TriColorGaugeClass_Set_Red_Limit_004d06d0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TriColorGaugeClass_Set_Red_Limit_004d06d0",
       "source_order": 104896
     },
     {
@@ -4706,13 +4702,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d71f6b38d6bc3b460b5e8b61b3ce5a4dfa61fad842db3372dcf1e6f4c775d03c",
       "relocations": [],
-      "source_sha256": "3bed7ceb7561118742c0fae1c284a9a3586d6c85d9ec61579844004209c31d84",
-      "source": "src/recovered/classes/TriColorGaugeClass/TriColorGaugeClass_Set_Yellow_Limit_004d0700.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TriColorGaugeClass_Set_Yellow_Limit_004d0700",
       "source_order": 104897
     },
     {
@@ -4757,13 +4752,12 @@
           "resolved": 8001852
         }
       ],
-      "source_sha256": "e35e823512673e41e30acf7de889a7e5149c146756e98e1886689a515094d521",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_constructor_004d00f0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_constructor_004d00f0",
       "source_order": 104887
     },
     {
@@ -4783,13 +4777,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "bf6ddf17becb6f199d4f92abed7bdee1b080f859efac9a153956b185102d4361",
       "relocations": [],
-      "source_sha256": "d599d6d42507674cd6592aee82e995d7ed11e4c5268dceb8ef1453ffe5a20951",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Set_Value_004d0190.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Set_Value_004d0190",
       "source_order": 104889
     },
     {
@@ -4826,13 +4819,12 @@
           "resolved": 2813655
         }
       ],
-      "source_sha256": "50d44462e9744a97e91709f04b44543fefc2019eedd20beac85c0aefb7dacea4",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Pixel_To_Value_004d01c0.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Pixel_To_Value_004d01c0",
       "source_order": 104890
     },
     {
@@ -4861,13 +4853,12 @@
           "resolved": 2813593
         }
       ],
-      "source_sha256": "6d61cb7b608d39126bfce7d780808aa06538c6a98559edeafa6e71bcc9f966f1",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Value_To_Pixel_004d0240.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Value_To_Pixel_004d0240",
       "source_order": 104891
     },
     {
@@ -4920,13 +4911,12 @@
           "resolved": 8001952
         }
       ],
-      "source_sha256": "befd8999da29ef621e3f46407ed7342f7d42cc8a970c76eb00f035c479b322fe",
-      "source": "src/recovered/classes/TriColorGaugeClass/TriColorGaugeClass_constructor_004d0630.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TriColorGaugeClass_constructor_004d0630",
       "source_order": 104895
     },
     {
@@ -5035,13 +5025,12 @@
           "resolved": 8625256
         }
       ],
-      "source_sha256": "ecf9a8785f656ad4e2988ca8c5b4da62b25e0db82361623057274aef9d830010",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Draw_Me_004d0280.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Draw_Me_004d0280",
       "source_order": 104892
     },
     {
@@ -5118,13 +5107,12 @@
           "resolved": 4294651715
         }
       ],
-      "source_sha256": "e54bd3019f0f10a13858b6b11f1dfb5a6f527eb80178cd69a8176d78cffc5e68",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Action_004d0420.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Action_004d0420",
       "source_order": 104893
     },
     {
@@ -5161,13 +5149,12 @@
           "resolved": 4294733226
         }
       ],
-      "source_sha256": "c06092c8e61e945174ea7f440134317cdf8b39009b7cdc337dfa61b8e7154539",
-      "source": "src/recovered/classes/GaugeClass/GaugeClass_Draw_Thumb_004d0580.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GaugeClass_Draw_Thumb_004d0580",
       "source_order": 104894
     },
     {
@@ -5396,13 +5383,12 @@
           "resolved": 8625256
         }
       ],
-      "source_sha256": "8251217d4f8165caee3eaa1b7377711f55c643c0a7f3a486c66cac9dd5e94d49",
-      "source": "src/recovered/classes/TriColorGaugeClass/TriColorGaugeClass_Draw_Me_004d0730.cpp",
+      "source_sha256": "8d435ccd912e0f4145c8830ae405f4b0cd887e3acbb6cbf196bb275002ce4823",
+      "source": "src/recovered/gauge.cpp",
       "population": "population-2702",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TriColorGaugeClass_Draw_Me_004d0730",
       "source_order": 104898
     }
   ]
