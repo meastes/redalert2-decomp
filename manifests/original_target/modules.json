@@ -29900,5 +29900,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 27
+ },
+ "ipxmgr": {
+  "source": "src/recovered/ipxmgr.cpp",
+  "route": "A",
+  "unit": "ipxmgr.cpp",
+  "data": [],
+  "population": "population-3820",
+  "form": "one include block",
+  "switches": [
+   "RA2_IPX_MANAGER_CUR_DATA_BUF"
+  ],
+  "include_blocks": [
+   {
+    "before": "00524e40",
+    "lines": 18
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 74
  }
 }
