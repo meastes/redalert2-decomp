@@ -131,7 +131,12 @@ class PlanTests(unittest.TestCase):
         self.assertIn('inline assembly', causes['00000030'])
         self.assertIn('another option set', causes['00000050'])
         self.assertIn('?G@@3HA is 00800000 in the unit and 00900000', causes['00000060'])
-        self.assertIn('frozen bound', causes['00000070'])
+        self.assertIn("frozen in another population's inventory pass (population-4)", causes['00000070'])
+        kinds = {r['entry']: r['kind'] for r in plan['residuals']}
+        self.assertEqual(kinds, {'00000030': 'kept', '00000050': 'split', '00000060': 'split', '00000070': 'split',
+                                 '00000080': 'kept'})
+        held = next(r for r in plan['residuals'] if r['entry'] == '00000070')
+        self.assertEqual((held['bytes'], held['population']), (16, 'population-4'))
         self.assertIn('already in the module source', causes['00000080'])
         self.assertEqual(plan['foreign'], 1)     # the other unit's row in the group stays in its file
 
@@ -228,6 +233,41 @@ class NativeRekeyTests(unittest.TestCase):
     def test_other_sources_are_untouched(self):
         fixup = dict(source='z', old='q', new='r')
         self.assertEqual(refile_unit.rekey_fixups([fixup], {'a': 'm'}, 'q', {}), ([fixup], []))
+
+
+class NativeTableRekeyTests(unittest.TestCase):
+    def test_vtable_views_path_column(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            (root / 'native/data').mkdir(parents=True)
+            (root / 'src/recovered').mkdir(parents=True)
+            (root / 'src/recovered/m.cpp').write_text('x')
+            tsv = root / 'native/data/vtable_views.tsv'
+            tsv.write_text('# c\npath\tclass\tverdict\nsrc/recovered/a.cpp\tV\tdead\nsrc/shared/h.hpp\tW\tdead\n')
+            summary, problems = refile_unit.rekey_native({'src/recovered/a.cpp': 'src/recovered/m.cpp'}, root)
+            self.assertEqual((summary['vtable_views'], problems), (1, []))
+            self.assertEqual(tsv.read_text(), '# c\npath\tclass\tverdict\nsrc/recovered/m.cpp\tV\tdead\nsrc/shared/h.hpp\tW\tdead\n')
+
+
+class StatusLineTests(unittest.TestCase):
+    def test_split_and_flipped_residuals_are_reported_separately(self):
+        import status
+        entries = [
+            dict(module='plain', code=[1], code_bytes=10),
+            dict(module='u', route='A', code=[1, 2], code_bytes=300, switches=['A', 'B'],
+                 stand_in_references=[dict(site='1')],
+                 residuals=[dict(kind='split', bytes=40), dict(kind='split', bytes=2), dict(kind='flipped', bytes=7),
+                            dict(kind='kept', bytes=5)])]
+        form = status.route_a_form(entries)
+        self.assertEqual((form['route_a_units'], form['route_a_functions'], form['route_a_code_bytes']), (1, 2, 300))
+        self.assertEqual((form['route_a_split_rows'], form['route_a_split_bytes']), (2, 42))
+        self.assertEqual((form['route_a_flipped_rows'], form['route_a_flipped_bytes']), (1, 7))
+        self.assertEqual((form['route_a_kept_rows'], form['route_a_kept_bytes']), (1, 5))
+        line = status.route_a_line(form)
+        self.assertIn('split 2 rows, 42 bytes', line)
+        self.assertIn('flipped 1 rows, 7 bytes', line)
+        self.assertIn('known ceiling', line)
+        self.assertIn('1 stand-in references', line)
 
 
 class UnitMapTests(unittest.TestCase):
