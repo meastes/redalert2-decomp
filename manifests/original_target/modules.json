@@ -40940,5 +40940,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 18
+ },
+ "sha": {
+  "source": "src/recovered/sha.cpp",
+  "route": "A",
+  "unit": "sha.cpp",
+  "data": [],
+  "population": "population-112",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00674bf0",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }
