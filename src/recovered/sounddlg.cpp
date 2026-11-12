@@ -1,3 +1,58 @@
+// sounddlg.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/sounddlg.json carries the addresses and the rows that
+// stay in their own files.
+
+
+// Header-static dynamic initializer of the Sound Controls unit (0x00688CB0, _$E): the shape_file.hpp
+// empty rect; emitted by this include.
+#include "shared/shape_file.hpp"
+
+
+// void SoundControlsDialog::Run_00688CD0() (0x00688CD0)
+// TS SoundControlsClass::Dialog: shows the sound controls (a cut down dialog outside a game) and services
+// the owner draw dialog handler until the player dismisses them.
+#include "shared/sound_controls.hpp"
+#include "shared/dialog_create.hpp"
+#include "shared/ms_message_box.hpp"
+#include "shared/debug_printf.hpp"
+#include "shared/options.hpp"
+#include "shared/unknown_globals.hpp"
+
+void SoundControlsDialog::Run_00688CD0()
+{
+    int rc = -1;
+    Debug_Printf("SoundControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n", Options.GameSpeed,
+                 Options.ScrollRate, Options.DetailLevel);
+    DialogInitialized = false;
+
+    HWND dialog;
+    if (!unknown_flag_a40958) {
+        dialog = unknown_create_dialog_5ff610(0xD6, Sound_Option_Dialog_Func, 0);
+    } else {
+        dialog = unknown_create_dialog_5ff610(0xB8, Sound_Option_Dialog_Func, 0);
+    }
+
+    if (dialog) {
+        SetWindowLongA(dialog, 8, (LONG)&rc);
+        unknown_dialog_5ff7c0(dialog);
+        while (rc == -1) {
+            if (unknown_6000d0() == true) {
+                rc = 2;
+            }
+            if (!unknown_flag_a40958) {
+                unknown_517370(false);
+            }
+        }
+        unknown_dialog_5ff6e0(dialog);
+    }
+
+    Debug_Printf("SoundControls: GameSpeed = %d, ScrollRate = %d, Detail = %d\n", Options.GameSpeed,
+                 Options.ScrollRate, Options.DetailLevel);
+}
+
+
 // int SoundControlsDialog::Sound_Option_Dialog_Func(HWND, UINT, WPARAM, LPARAM) (0x00688DA0)
 // TS SoundControlsClass::Sound_Option_Dialog_Func: the common owner draw handler first; then the
 // init message (0x497) sets up the three volume sliders and, in a game, the shuffle/repeat buttons
@@ -8,39 +63,10 @@
 #define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
 #endif
 #include "shared/vector_class.hpp"
-#include "shared/sound_controls.hpp"
-#include "shared/ms_message_box.hpp"
 #include "shared/sound_available.hpp"
 #include "shared/string_table.hpp"
 #include "shared/theme.hpp"
-#include "shared/options.hpp"
 #include "shared/main_loop.hpp"
-#include "shared/unknown_globals.hpp"
-// @ref ?DialogInitialized@SoundControlsDialog@@2_NA=00abcfb0
-// @ref ?Options@@3VOptionsClass@@A=00a40b18
-// @ref ?Theme@@3VThemeClass@@A=00a35d78
-// @ref ?unknown_flag_a40958@@3_NA=00a40958
-// @ref ?unknown_flag_a40b51@@3_NA=00a40b51
-// @ref ?unknown_dialog_proc_5ffb00@@YIHPAUHWND__@@IIJ@Z=005ffb00
-// @ref ?unknown_check_406f30@@YAHXZ=00406f30
-// @ref ?Full_Name@ThemeClass@@QBEPBGI@Z=006e7cb0
-// @ref ?unknown_theme_length@ThemeClass@@QBEHI@Z=006e8150
-// @ref ?unknown_6e8440@ThemeClass@@QAE_NI@Z=006e8440
-// @ref ?Stop@ThemeClass@@QAEX_N@Z=006e81a0
-// @ref ?Queue_Song@ThemeClass@@QAEXH@Z=006e7e20
-// @ref ?Set_Shuffle@OptionsClass@@QAEX_N@Z=005d8920
-// @ref ?Set_Repeat@OptionsClass@@QAEX_N@Z=005d8950
-// @ref ?Set_Score_Volume@OptionsClass@@QAEXM_N@Z=005d8980
-// @ref ?Set_Sound_Volume@OptionsClass@@QAEXM_N@Z=005d89f0
-// @ref ?Set_Voice_Volume@OptionsClass@@QAEXM_N@Z=005d8a70
-// @ref _swprintf=00783764
-// @ref __ftol=0077f110
-// @ref ??_C@_1CI@CPJJ@?$AA?$CF?$AA0?$AA2?$AAd?$AA?5?$AA?9?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$FL?$AA?$CF?$AAd?$AA?3?$AA?$CF?$AA0?$AA2?$AAd?$AA?$FN?$AA?$AA@=007f42c8
-// @ref __imp__GetDlgItem@8=0079a49c
-// @ref __imp__SendMessageA@16=0079a4a0
-// @ref __imp__EnableWindow@8=0079a490
-// @ref __imp__SendDlgItemMessageA@20=0079a484
-// @ref __imp__GetWindowLongA@8=0079a48c
 
 int __stdcall SoundControlsDialog::Sound_Option_Dialog_Func(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
