@@ -32925,5 +32925,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 21
+ },
+ "aitrig": {
+  "source": "src/recovered/aitrig.cpp",
+  "route": "A",
+  "unit": "aitrig.cpp",
+  "data": [],
+  "population": "population-2478",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0041c5c0",
+    "lines": 9
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 30
  }
 }
