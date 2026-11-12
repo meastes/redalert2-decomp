@@ -33597,5 +33597,42 @@
    }
   ],
   "unit_functions": 54
+ },
+ "xsurface": {
+  "source": "src/recovered/xsurface.cpp",
+  "route": "A",
+  "unit": "xsurface.cpp",
+  "data": [],
+  "population": "population-4431",
+  "form": "one include block",
+  "switches": [
+   "RA2_RECT_POINT_INLINE"
+  ],
+  "include_blocks": [
+   {
+    "before": "00773930",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "kept",
+    "entry": "007743c0",
+    "bytes": 748,
+    "population": "population-4431",
+    "source": "src/recovered/classes/XSurface/XSurface_Fill_Rect_007743c0.cpp",
+    "cause": "evidenced inline assembly: the row keeps its per-file attribution"
+   },
+   {
+    "kind": "kept",
+    "entry": "00775980",
+    "bytes": 45,
+    "population": "population-4431",
+    "source": "src/recovered/classes/Blitter/BlitTrans_uchar_BlitForward_00775980.cpp",
+    "cause": "evidenced inline assembly: the row keeps its per-file attribution"
+   }
+  ],
+  "unit_functions": 45
  }
 }
