@@ -4,8 +4,8 @@
     "id": "population-4198",
     "inventory_sha256": "306e112bef3fac042712256d4d3afaed4243a54693993cae9c8f97f77228dd0b",
     "gaps_sha256": "811079cfdc960679047d708a2dbb17d3567141f9e2e3120d676e4cfdc0b71d8a",
-    "historical_population_sha256": "37a1e2ed3e3cd2e4012af19798ae3c5ba69b4907d6ec19ebbc411fb3a9dcc058",
-    "historical_acceptance_sha256": "27c52965a164013bf5a67ebc05eeb876ed8aa5a77f64ef5ff02b299789bda470"
+    "historical_population_sha256": "9861ceaf9d26d56e803224332ea368451ec5643eb3d0404c4269c176c32604f2",
+    "historical_acceptance_sha256": "2641e00cd10580dc0464ca9e37cfabe5d9cdae9dabdbc17493ec7d84c58c4810"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -10585,7 +10585,14 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "?Missing_Glyph@BitFontClass@@QAEPAXPAG@Z": 4398928,
+    "?Link@TagTypeClass@@QAE_NPAVTriggerTypeClass@@@Z": 7030752,
+    "?Draw_All@VeinholeMonsterClass@@SAXXZ": 7407648,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
+    "_Keys": 7973488
   },
   "regions": [
     {
@@ -10614,13 +10621,12 @@
           "resolved": 2
         }
       ],
-      "source_sha256": "825222712d89f56808659ddce39ccf90573c468d4df4092170402ce47ab55869",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Reset_005b4c40.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Reset_005b4c40",
       "source_order": 214597
     },
     {
@@ -10640,13 +10646,12 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "d75d4b70de06d14bb366c8a01d02f3bb25ecb20ec8d0530be5771995adc94c35",
       "relocations": [],
-      "source_sha256": "ef4326b45f1e56757f4bc1edd9bf37082fed338205ea8d6b3f877f8208172c22",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_MessageListClass_005b4bd0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_MessageListClass_005b4bd0",
       "source_order": 214596
     },
     {
@@ -10758,13 +10763,12 @@
           "resolved": 4293205107
         }
       ],
-      "source_sha256": "aeef32b4625215366f683a63ce2868a64a2df3d0a4ffd031a753b82f1fa89c40",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Init_005b4c60.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Init_005b4c60",
       "source_order": 214598
     },
     {
@@ -10931,13 +10935,12 @@
           "resolved": 8624512
         }
       ],
-      "source_sha256": "aba052e75774499de71aefcea0effca28a6098a6ba598e9051c707eae5d52ff1",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Update_Messages_005b5610.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Update_Messages_005b5610",
       "source_order": 214607
     },
     {
@@ -10957,13 +10960,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "f5dff20a2f42bc3da4ec3e61a8407d540e51fae3ad731c1de385a5eb17dbeda3",
       "relocations": [],
-      "source_sha256": "e4053f0913d6a93bda28d42a2a3002d7ba859250b53aa534d8d7ce0a460bd2de",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Get_Message_005b5160.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Get_Message_005b5160",
       "source_order": 214600
     },
     {
@@ -10983,13 +10985,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "3d21238acc0ca6d50d0eec776044c9b5dac76fc505b24e2a20bb5b7f477ba248",
       "relocations": [],
-      "source_sha256": "f76eb3f53ace3ed3ead8483e84cad765ad8451747c4105ab2fe55b7ceee13677",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Get_Label_005b5190.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Get_Label_005b5190",
       "source_order": 214601
     },
     {
@@ -11009,13 +11010,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e21b2e73580aaa3870ce10e59b70a7734940c1764e8b33ecffd85c48f42e76fb",
       "relocations": [],
-      "source_sha256": "806531b355441ca1c993ccc820d810a1e3c1ded64299722b20ffc048b379adbf",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Set_Edit_Focus_005b53e0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Set_Edit_Focus_005b53e0",
       "source_order": 214603
     },
     {
@@ -11076,13 +11076,12 @@
           "resolved": 1294512
         }
       ],
-      "source_sha256": "23eb6a24637d2fe5846174d94a7c4f637ce5a4e7dec0f4f47923143a9c1c8de6",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Add_Edit_005b5410.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Add_Edit_005b5410",
       "source_order": 214605
     },
     {
@@ -11111,13 +11110,12 @@
           "resolved": 1583968
         }
       ],
-      "source_sha256": "e40e5fa83f1a95fdd6edb5d970c1f7cf7de9255fb5ec44ab2d5dc585597591a1",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Remove_Edit_005b5580.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Remove_Edit_005b5580",
       "source_order": 214606
     },
     {
@@ -11137,13 +11135,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "91b18a89abaa86cd0b98a82347fe1537bfba24f11b822451be229c43900f0af1",
       "relocations": [],
-      "source_sha256": "a08c7d56a3a5c2c126f8b7948e3919ff211550ffc6750ef578a560a7d5977a32",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Num_Messages_005b5c30.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Num_Messages_005b5c30",
       "source_order": 214608
     },
     {
@@ -11180,13 +11177,12 @@
           "resolved": 4293201012
         }
       ],
-      "source_sha256": "55f86e3ae72152027cd6b43703abfa4255ff68f11410f4f664abcca900959505",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Set_Width_005b5c60.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Set_Width_005b5c60",
       "source_order": 214609
     },
     {
@@ -11223,13 +11219,12 @@
           "resolved": 1889567
         }
       ],
-      "source_sha256": "83346fef30f5176a3295bf3b2b60676cbaf3d2fa5022b134a8e1c351b6ffaf40",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Trim_Message_005b5cb0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Trim_Message_005b5cb0",
       "source_order": 214610
     },
     {
@@ -11314,13 +11309,12 @@
           "resolved": 8625256
         }
       ],
-      "source_sha256": "c444ec52a3f488111ced7a412fe628458f58612e30323fed79492ae87c7c09a8",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Draw_005b5b30.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Draw_005b5b30",
       "source_order": 214623
     },
     {
@@ -11413,13 +11407,12 @@
           "resolved": 1582674
         }
       ],
-      "source_sha256": "328faadcad8d36b5f501e54388a6df2f07a8afa67aa3fb34036035a6c52d639d",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Input_005b56f0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Input_005b56f0",
       "source_order": 214624
     },
     {
@@ -17129,13 +17122,12 @@
           "resolved": 8624512
         }
       ],
-      "source_sha256": "537779e461a608a08cdad81c5e3740d10b340ba3b2b58c16cb18c7b39ecd1360",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Concat_Message_005b51c0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Concat_Message_005b51c0",
       "source_order": 214602
     },
     {
@@ -17155,13 +17147,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "06e244647a1428281a4f91472f63b61ea1f6f7cbc0f8536adb5d945c72bc26b5",
       "relocations": [],
-      "source_sha256": "1d25dc95a6ff0414b876890918e428d6feb173a0b3eee9247826439ae097693e",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Has_Edit_Focus_005b53f0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Has_Edit_Focus_005b53f0",
       "source_order": 214604
     },
     {
@@ -26780,13 +26771,12 @@
           "resolved": 4294966359
         }
       ],
-      "source_sha256": "dfa5707e5e57787686c68986d506883ca37b594a9407ac9cc65feb2ad7667608",
-      "source": "src/recovered/classes/MessageListClass/MessageListClass_Add_Message_005b4da0.cpp",
+      "source_sha256": "cbcb8fa4ba1dfdbf9ad80a0c315f488af0b104c7f520e17d3e105232a46fcc54",
+      "source": "src/recovered/msglist.cpp",
       "population": "population-4198",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MessageListClass_Add_Message_005b4da0",
       "source_order": 214599
     },
     {
