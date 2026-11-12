@@ -295,6 +295,18 @@ if(RA2_NATIVE_SDL)
       add_test(NAME native-vtable-views COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/vtable_views.py"
                --build "${CMAKE_CURRENT_BINARY_DIR}")
       set_tests_properties(native-vtable-views PROPERTIES TIMEOUT 600)
+      # 10. Link-closure baseline (C3): the undefined set of the link closure may not
+      #     grow past data/link_closure_baseline.json (total, per-kind counts and the
+      #     symbols; the failure names each new symbol). The baseline is the Mac game
+      #     link's, so the iOS build skips it. A self-test proves the check fails on a
+      #     grown set.
+      if(RA2_NATIVE_LINK_CLOSURE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+        add_test(NAME native-link-closure COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/link_closure_baseline.py"
+                 --build "${CMAKE_CURRENT_BINARY_DIR}")
+        set_tests_properties(native-link-closure PROPERTIES SKIP_RETURN_CODE 77)
+        add_test(NAME native-link-closure-selftest COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/link_closure_baseline.py"
+                 --self-test)
+      endif()
     else()
       add_executable(ra2-native platform/sdl/main.cpp)
       target_link_libraries(ra2-native PRIVATE SDL3::SDL3 ra2_port)

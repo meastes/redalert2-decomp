@@ -1,5 +1,5 @@
 {
- "about": "Unmatched launch-path functions carried in the native tree as their best parked draft (Scout1050 trace table, plans 'draft as-is' (score >= 95) and 'draft, verify'). NON-EXACT: never exact-match credit. score = misses_index best; last_lane_score = the last score a lane reported; draft_found_by: index = misses_index names this draft, search = newest/highest .cpp naming the entry (unconfirmed). The draft text is appended to the compile group of host_source (the neighbouring accepted row's unit), as the exact-tree join does. Each included draft is tracked as native/drafts/<entry>.cpp (header: entry, score, origin lane, NON-EXACT DRAFT); origin = the lane scratch path it was copied from (provenance only, never read by the build); author = the lane or worker that wrote it. Blocked rows carry no file (draft null). native: 'compiles' = the draft passes clang (arm64) inside its host group and is appended; 'blocked: <first error>' = not appended (it needs header declarations or macros from the lane's private overlay, or it repeats neighbouring definitions); raw_seed = the path is a Ghidra seed (seed_ namespace, Ghidra types), not the scored draft, so it does not define the real symbol. host_source null = the draft is its own unit (linked after the initialiser units); adapted = a native adaptation of the scored draft (private headers inlined, non-portable statements replaced, each marked NATIVE in the text). behaviour_verdict (null | 'same' | 'differs' | 'cannot tell'), behaviour_checked_by (worker/lane and delivery, e.g. codex4 r474), behaviour_checked_date (YYYY-MM-DD) and behaviour_checked_head (the main commit the draft was compiled and diffed at) record a behaviour check of the draft against the original (Windows pilot 2026-11-11); null = not checked. A 'differs' verdict's patch is applied to native/drafts/<entry>.cpp.",
+ "about": "Unmatched launch-path functions carried in the native tree as their best parked draft (Scout1050 trace table, plans 'draft as-is' (score >= 95) and 'draft, verify'). NON-EXACT: never exact-match credit. score = misses_index best; last_lane_score = the last score a lane reported; draft_found_by: index = misses_index names this draft, search = newest/highest .cpp naming the entry (unconfirmed). The draft text is appended to the compile group of host_source (the neighbouring accepted row's unit), as the exact-tree join does. Each included draft is tracked as native/drafts/<entry>.cpp (header: entry, score, origin lane, NON-EXACT DRAFT); origin = the lane scratch path it was copied from (provenance only, never read by the build); author = the lane or worker that wrote it. Blocked rows carry no file (draft null). native: 'compiles' = the draft passes clang (arm64) inside its host group and is appended; 'blocked: <first error>' = not appended (it needs header declarations or macros from the lane's private overlay, or it repeats neighbouring definitions); raw_seed = the path is a Ghidra seed (seed_ namespace, Ghidra types), not the scored draft, so it does not define the real symbol. host_source null = the draft is its own unit (linked after the initialiser units); adapted = a native adaptation of the scored draft (private headers inlined, non-portable statements replaced, each marked NATIVE in the text). behaviour_verdict (null | 'same' | 'differs' | 'cannot tell'), behaviour_checked_by (worker/lane and delivery, e.g. codex4 r474), behaviour_checked_date (YYYY-MM-DD) and behaviour_checked_head (the main commit the draft was compiled and diffed at) record a behaviour check of the draft against the original (Windows pilot 2026-11-11); null = not checked. A 'differs' verdict's patch is applied to native/drafts/<entry>.cpp. native_fix_rechecks lists codex4 behaviour rechecks of native fixes that are not drafts (fixups and behaviour rows): delivery, subject, fix commit, verdict and its scope.",
  "drafts": [
   {
    "entry": "0x525F60",
@@ -222,10 +222,11 @@
    "author": "Scout765 (keep/ed6_9792.cpp 97.92; Scout767 w/ed7.cpp; native adaptation Scout1108)",
    "draft": "native/drafts/0047e2c0.cpp",
    "adapted": "its own unit: the lane's private overlay (vector Reset, Vector3::Normalize, MapClass 0x0055DCA0/0x0055EDB0 on map_view.hpp's Map) spelled as file-local functions; Unknown_00472540 is Recalc_Attributes",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r596",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r596 (supersession check at 7dda07af0): native_units.load_drafts reports 0x47E2C0 superseded by the accepted src/recovered/combat.cpp Unknown_0047E2C0 and leaves this draft out of the build, so the draft never runs; verdict on the stale draft: cannot tell (not executed), not a native-equivalence claim for the accepted replacement. The row may be retired."
   },
   {
    "entry": "0x4BBAF0",
@@ -243,10 +244,11 @@
    "author": "Scout535",
    "draft": "native/drafts/004bbaf0.cpp",
    "adapted": true,
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r597",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r597 (supersession check at 7dda07af0): native_units.load_drafts reports 0x4BBAF0 superseded by the accepted src/recovered/findpath2.cpp Get_Obstacle_004bbaf0 and leaves this draft out of the build, so the draft never runs; verdict on the stale draft: cannot tell (not executed), not a native-equivalence claim for the accepted replacement. The row may be retired."
   },
   {
    "entry": "0x52C230",
@@ -593,10 +595,11 @@
    "author": "Scout708",
    "draft": "native/drafts/006ca890.cpp",
    "adapted": true,
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r598",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r598 (supersession check at 7dda07af0): native_units.load_drafts reports 0x6CA890 superseded by the accepted src/recovered/techno.cpp TechnoClass::unknown_slot221 and leaves this draft out of the build, so the draft never runs; verdict on the stale draft: cannot tell (not executed), not a native-equivalence claim for the accepted replacement. The row may be retired."
   },
   {
    "entry": "0x6D5F40",
@@ -1002,10 +1005,11 @@
    "origin": "build/class-work/Scout974/best_8676.cpp",
    "author": "Scout974",
    "draft": "native/drafts/006ff690.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r604",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r604: overall cannot tell; same on 1,656 complete caller executions for a unit with no turret/barrel/shadow and a locomotor-invalidated cache key (matrix copy/view/multiply bodies executed under PC53 chop); 234 of 1,076 original root instructions covered; turret, barrel and shadow paths not compared."
   },
   {
    "entry": "0x6D0990",
@@ -1044,10 +1048,11 @@
    "author": "Scout958",
    "draft": "native/drafts/006a45a0.cpp",
    "adapted": true,
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r602",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r602: overall cannot tell; same on 14,436 complete caller executions (14,400 pass-zero, 36 pass-one no-redraw); 261 of 904 original root instructions covered; raster output and other pass-one paths not compared."
   },
   {
    "entry": "0x521A90",
@@ -1085,10 +1090,11 @@
    "author": "OwnrDraw389/OwnrDraw406",
    "draft": "native/drafts/005ffb00.cpp",
    "adapted": "OwnrDraw406's scratch-overlay declarations spelled locally (as the accepted ownrdraw rows declare them); unknown_prepare_dialog copied from 0x5FF7E0's accepted inline",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r600",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r600: overall cannot tell; same on 1,872 complete original-versus-draft caller executions (default/unhandled, destroy, draw-item, erase, stock objects, forwarded messages, empty child enumeration, hit-test without tooltip, null/non-null initialisation, both session-mode answers, ten dialog kinds, paint with absent/present records). Unexecuted: tooltip string construction, non-empty child callbacks; i686 caller evidence, no arm64 run."
   },
   {
    "entry": "0x5484E0",
@@ -1268,10 +1274,11 @@
    "origin": "build/class-work/Scout998/w/ctb0.cpp",
    "author": "Scout998",
    "draft": "native/drafts/004718b0.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r599",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r599 (supersession check at 7dda07af0): native_units.load_drafts reports 0x4718B0 superseded by the accepted src/recovered/cell.cpp CellClass::Is_Clear_To_Build and leaves this draft out of the build, so the draft never runs; verdict on the stale draft: cannot tell (not executed), not a native-equivalence claim for the accepted replacement. The row may be retired."
   },
   {
    "entry": "0x6C3F00",
@@ -1545,10 +1552,11 @@
    "author": "Scout949/Scout1004",
    "draft": "native/drafts/0045f710.cpp",
    "adapted": "lane overlay guards and declarations inlined (NATIVE block): unknown_coord_none_850310 = unknown_geometry_l, Slope_Matrix via Unknown_00718D60, Projectile_Motion through the 0x593870 draft's C adapter",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r601",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r601 (repeats r573 at current headers): overall cannot tell; same on 1,134 complete caller cases (lifecycle 360, ballistic 204, homing 570) under PC53 round toward zero, plus 1,440 motion-argument/bridge ABI cases. Unclassified: trailer allocation, building/techno collision, firestorm, nuke animation/light, exceptional FP, non-identity slopes, native arm64."
   },
   {
    "entry": "0x593870",
@@ -1649,10 +1657,11 @@
    "origin": "build/class-work/Scout783/keep/d1_8822.cpp",
    "author": "Scout783",
    "draft": "native/drafts/005919a0.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r603",
+   "behaviour_checked_date": "2026-11-12",
+   "behaviour_checked_head": "7dda07af06c136b1d949463cce35eed3e0a780fe",
+   "notes": "codex4 r603: overall cannot tell; same on 6,048 complete caller executions (rotating, active path-wait timer, expired-timer restart with blocked walkable/entry answers and destination clearing) under PC53 round toward zero; 109 root instructions covered; other movement paths not compared."
   },
   {
    "entry": "0x5025C0",
@@ -1821,6 +1830,106 @@
    "behaviour_checked_by": "codex4 r569",
    "behaviour_checked_date": "2026-11-11",
    "behaviour_checked_head": "ce72465323407d4578037e1dd7b15fa42db2453e"
+  }
+ ],
+ "native_fix_rechecks": [
+  {
+   "delivery": "codex4 r605",
+   "subject": "BaseClass::Get_Node 0x0042C350 view at arm64 offsets (Unknown42C350Table fixup)",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "same",
+   "scope": "11,232 complete calls of the fixed 64-bit host source against the whole original body (35/35 instructions): counts -1..7, signed cell boundaries, duplicates, misses, alignments; arm64 frontend measures Vector +0x10 / ActiveCount +0x20 as the fixed view. No arm64 execution or game run."
+  },
+  {
+   "delivery": "codex4 r606",
+   "subject": "dialog creation 0x005FF610 pointer-sized Param and the locale chooser 0x00751190 WM_INITDIALOG",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "same",
+   "scope": "7,290 complete creator calls (66/66 creator, 40/210 locale instructions), Param values above 4 GB kept whole; native block Param at +8, size 16 (arm64 frontend). Other locale-chooser messages not checked."
+  },
+  {
+   "delivery": "codex4 r607",
+   "subject": "TechnoClass 0x006D40C0 capture-manager target scan (UnknownTechno230 view +0x38)",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "same",
+   "scope": "16,384 complete calls, 65/65 instructions; held pointer at arm64 +0x38, former house +0x40. Callees are ABI spies; no game run."
+  },
+  {
+   "delivery": "codex4 r608",
+   "subject": "BuildingClass::Do_MISSION_MISSILE case 2 invalid-index guard",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "cannot tell",
+   "scope": "An intended native change (no original equivalent for out-of-range indices); same as its authored contract in 240 calls (ends the launch, state 3). Valid launches, other states and the arm64 game not run here."
+  },
+  {
+   "delivery": "codex4 r609",
+   "subject": "HouseClass 0x004E7DF0 captured-owner destruction (UnknownTechno230View padded to +0x40)",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "same",
+   "scope": "9,216 complete calls, 51/51 instructions; damage/destruction callees are spies."
+  },
+  {
+   "delivery": "codex4 r610",
+   "subject": "TechnoClass 0x006D3B60 retaliation capture-busy check",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "cannot tell",
+   "scope": "Same in 720 early-return calls (30/219 instructions); later retaliation logic not checked."
+  },
+  {
+   "delivery": "codex4 r611",
+   "subject": "UnitClass::Receive_Message 0x006FC1F0 radio 15 capture-busy refusal",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "cannot tell",
+   "scope": "Same in 4,024 radio-15 refusal calls (59 instructions); other messages and capacity success not checked."
+  },
+  {
+   "delivery": "codex4 r612",
+   "subject": "BuildingClass::Receive_Message 0x004397F0 radio 15 Armory/Hospital capture-busy permission",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "cannot tell",
+   "scope": "Same in 1,440 radio-15 permission calls (132 instructions); other messages not checked."
+  },
+  {
+   "delivery": "codex4 r613",
+   "subject": "SuperClass::Place 0x0069D850 silo index store through the BuildingClass member",
+   "fix": "15bdc88ae850e402862643da3c2bd83accf3c29f",
+   "verdict": "cannot tell",
+   "scope": "Component check: the fixed expression compiles to an arm64 store at +0x660 (the real layout; the pre-fix store was +0x4CC) in 144 memory profiles; the whole producer not run."
+  },
+  {
+   "delivery": "codex4 r614",
+   "subject": "eleven WOnline dialog procedures WM_INITDIALOG (block Param through ra2port_set_dialog_user)",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "cannot tell",
+   "scope": "Same in 3,960 WM_INITDIALOG calls (360 per procedure), full user pointer kept above 4 GB; the rest of each procedure not checked."
+  },
+  {
+   "delivery": "codex4 r615",
+   "subject": "WDT faction dialog 0x007689C0 WM_INITDIALOG",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "cannot tell",
+   "scope": "Same in 360 WM_INITDIALOG calls; the rest of the procedure not checked."
+  },
+  {
+   "delivery": "codex4 r616",
+   "subject": "OwnerDraw::unknown_controlled_dialog_6011a0 (Run_Control_Dialog) passes its DialogControl * whole",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "same",
+   "scope": "4,020 complete calls, 69/69 instructions; creator, window and keyboard calls are contracts."
+  },
+  {
+   "delivery": "codex4 r617",
+   "subject": "buddy entry 0x00759370 (intptr_t)&control",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "cannot tell",
+   "scope": "Same in 960 immediate-cancel calls (82 root instructions); the rest of the function not checked."
+  },
+  {
+   "delivery": "codex4 r618",
+   "subject": "account login 0x00742FD0 (intptr_t)&control",
+   "fix": "53fe2e881495de7fcf7a2a3cd791605aebf3baa3",
+   "verdict": "cannot tell",
+   "scope": "Same in 288 complete cancel callers (157 root instructions, the stack control pointer above 4 GB passed whole); whole account function cannot tell."
   }
  ]
 }
