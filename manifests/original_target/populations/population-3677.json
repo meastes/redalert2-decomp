@@ -4,8 +4,8 @@
     "id": "population-3677",
     "inventory_sha256": "8535431e2c9b37c4adf37b4dcfcb1eb5d0f5a0ebfdc71311641cf304291e7e94",
     "gaps_sha256": "b0a1e5f40995e97d2243b8d9440b83858472ecc0c30f595ece2cb1dd37590608",
-    "historical_population_sha256": "35db36ad60fff281b6ba3d654b2113fa4492155f5a60c1c8ac9d265a9b46a60c",
-    "historical_acceptance_sha256": "1ba00c21ced01b2c018094f95479b6bec7be86fa220b8b486af4c863563b04d1"
+    "historical_population_sha256": "712d0ce77760412150c1ad8ba3b50fb616a0db1ee0fe8372f3a46dcd347c5f39",
+    "historical_acceptance_sha256": "bbdb384d8a58f2eefacda88ca572225324d5d2e07eadf35140b4a8b22444643d"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10366,7 +10366,18 @@
     "??_7?$DynamicVectorClass@PAUDamageGroup@@@@6B@": 7986568,
     "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592,
     "??_E?$DynamicVectorClass@VHSVClass@@@@UAEPAXI@Z": 6313824,
-    "??_E?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z": 5212320
+    "??_E?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z": 5212320,
+    "??RRandomClass@@QAEHXZ": 6522624,
+    "??RRandomClass@@QAEHHH@Z": 6522656,
+    "?Mix1@Random3Class@@1PAHA": 8316076,
+    "?Mix2@Random3Class@@1PAHA": 8316156,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "??0RandomClass@@QAE@I@Z": 6522608,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -10419,13 +10430,12 @@
           "resolved": 10947972
         }
       ],
-      "source_sha256": "3b9077ccdcab95a1183370c211fbee0a335aaa7a2fae0fea8d7e65137597d6f7",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_empty_rect_init_00598c20.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_empty_rect_init_00598c20",
       "source_order": 162458
     },
     {
@@ -10486,13 +10496,12 @@
           "resolved": 10947984
         }
       ],
-      "source_sha256": "e6cfada76e6439a88934e53e7f8982e77a48ef9d8b875208193c98e0a6ad18ff",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_diagonal_init_00598c40.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_00598c40",
       "source_order": 162459
     },
     {
@@ -10537,13 +10546,12 @@
           "resolved": 10948056
         }
       ],
-      "source_sha256": "6e732ab91376c83c607162f879306f46be37700a32798a83fd7539fa298bd72c",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_b_init_00598c70.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_00598c70",
       "source_order": 162460
     },
     {
@@ -10588,13 +10596,12 @@
           "resolved": 10948040
         }
       ],
-      "source_sha256": "195fd3de9ff454948a1c6bc1d3731ef37fdd4f3fe0b23e1f141c1d5c0cd3e548",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_c_init_00598c90.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_00598c90",
       "source_order": 162461
     },
     {
@@ -10639,13 +10646,12 @@
           "resolved": 10947952
         }
       ],
-      "source_sha256": "8bbc0962a6505cba315ed6e05e42a1444f5dbc2750fe32cccf08d512db537aea",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_angle90_init_00598cf0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_00598cf0",
       "source_order": 162464
     },
     {
@@ -10722,13 +10728,12 @@
           "resolved": 10948064
         }
       ],
-      "source_sha256": "0cda9f53d1c7c3c4b803fb8f7cac9b4a2f8565120be06f81f41d1a26f46db336",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_g_init_00598d10.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_00598d10",
       "source_order": 162465
     },
     {
@@ -10781,13 +10786,12 @@
           "resolved": 10948000
         }
       ],
-      "source_sha256": "451f884b97ecaf9165266047235c5f5db86ca40ef29d842ebd41f40f8c534f84",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_h_init_00598d50.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_00598d50",
       "source_order": 162466
     },
     {
@@ -10840,13 +10844,12 @@
           "resolved": 10948024
         }
       ],
-      "source_sha256": "980eafbb1e1f1ed3249033e96293ca492721f032f9001bd2ee78c089f53802c0",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_i_init_00598d80.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_00598d80",
       "source_order": 162467
     },
     {
@@ -10899,13 +10902,12 @@
           "resolved": 10948048
         }
       ],
-      "source_sha256": "49fa655807d6adfb9a7f423dd9ea770474aec542694af83cc6cf2fd6bd66f894",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_j_init_00598db0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_00598db0",
       "source_order": 162468
     },
     {
@@ -10942,13 +10944,12 @@
           "resolved": 10947978
         }
       ],
-      "source_sha256": "fcebd60e3182f1200c9b8049e182c9bf8b98e9051430a9d95f40dd6620320cf3",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_k_init_00598de0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_00598de0",
       "source_order": 162469
     },
     {
@@ -10993,13 +10994,12 @@
           "resolved": 10948016
         }
       ],
-      "source_sha256": "b032409ce705ba9d18747b75e809e3ee17f7145203988daf59b27b15bf6ba2f6",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_l_init_00598df0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_00598df0",
       "source_order": 162470
     },
     {
@@ -11127,13 +11127,12 @@
           "resolved": 10948032
         }
       ],
-      "source_sha256": "af706cd24c341779b45adb16e5857d42a72cf058bdb9dd1b60ccc97bc3d9ba56",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_angle45_init_00598cb0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_00598cb0",
       "source_order": 162462
     },
     {
@@ -11178,13 +11177,12 @@
           "resolved": 10947992
         }
       ],
-      "source_sha256": "fdcc9e08c7536f5a211a4a820710f1b94920178426d7627f08f7054d6c244790",
-      "source": "src/recovered/header_statics/00598c20/HeaderStatics_angle60_init_00598cd0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_00598cd0",
       "source_order": 162463
     },
     {
@@ -11501,13 +11499,12 @@
           "resolved": 4293319004
         }
       ],
-      "source_sha256": "cc6ac1c305e697c7e01ce752c556b495c32b944f69fa793df473de50113923bd",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Dialog_00598e10.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Dialog_00598e10",
       "source_order": 162471
     },
     {
@@ -12416,13 +12413,12 @@
           "resolved": 4293312649
         }
       ],
-      "source_sha256": "06df4d52b286c26736d749f9d8b422bcf31dfcf8508904483cc08163a9225506",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Dialog_0059a310.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Dialog_0059a310",
       "source_order": 162474
     },
     {
@@ -12603,13 +12599,12 @@
           "resolved": 164757
         }
       ],
-      "source_sha256": "6f3ee8f4e3e31f942c70a759b47fcc5306bf9027a34809da9f893286562a2f6f",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Send_Chat_0059a880.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Send_Chat_0059a880",
       "source_order": 162475
     },
     {
@@ -12654,13 +12649,12 @@
           "resolved": 10736572
         }
       ],
-      "source_sha256": "88d63b9cff3e3fbdce3469eb1d21f00ed8ecc7a563eab877c066cf383af8ae20",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Color_Entry_0059aa20.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Color_Entry_0059aa20",
       "source_order": 162476
     },
     {
@@ -12721,13 +12715,12 @@
           "resolved": 8024956
         }
       ],
-      "source_sha256": "4b774f9a3358a7614c966847a05a4c9ff2d65ef4c29ed19a9a81fb872bbc6dde",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Color_0059aa80.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Color_0059aa80",
       "source_order": 162477
     },
     {
@@ -12788,13 +12781,12 @@
           "resolved": 10736544
         }
       ],
-      "source_sha256": "e3189bb004e6fa19e29d5e2d9a81dbea39435bb471e7a4d8b8721bbe1fe3a194",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Name_0059aaf0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Name_0059aaf0",
       "source_order": 162478
     },
     {
@@ -12903,13 +12895,12 @@
           "resolved": 1544521
         }
       ],
-      "source_sha256": "70864e64f38ae036466db6d451afad2e3dcf1bdad18356e16919e357739ee00a",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Set_Guest_0059ab80.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Set_Guest_0059ab80",
       "source_order": 162479
     },
     {
@@ -12954,13 +12945,12 @@
           "resolved": 10736336
         }
       ],
-      "source_sha256": "88d5c8aa4fc44ecf2e039bc8d225352e79e042054bea1b0924e80ee677a970c9",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Unit_Count_0059ac80.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Unit_Count_0059ac80",
       "source_order": 162480
     },
     {
@@ -13005,13 +12995,12 @@
           "resolved": 8227032
         }
       ],
-      "source_sha256": "d5482ce9f9fa413e2dd3ee43849fa878573b10b7ce88e827a0da0dc873fb0e14",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Tech_Level_0059acb0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Tech_Level_0059acb0",
       "source_order": 162481
     },
     {
@@ -13056,13 +13045,12 @@
           "resolved": 10736316
         }
       ],
-      "source_sha256": "7bc5c50ca10a877cd0b0fdb2a00b3021fd4ca43781e3d8e83c0bd1052eeac4ae",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Credits_0059ace0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Credits_0059ace0",
       "source_order": 162482
     },
     {
@@ -13107,13 +13095,12 @@
           "resolved": 10736340
         }
       ],
-      "source_sha256": "c82686664675396fa4d601c39001d2e4d81600d4186b9d1c585de17349b483e2",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_AI_Players_0059ad10.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_AI_Players_0059ad10",
       "source_order": 162483
     },
     {
@@ -13158,13 +13145,12 @@
           "resolved": 10736328
         }
       ],
-      "source_sha256": "37d4f08cd6aa140ca81969fd91cee38835b65caa5b848bbcd9ba6e3a3abc7bed",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Game_Speed_0059ad40.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Game_Speed_0059ad40",
       "source_order": 162484
     },
     {
@@ -13209,13 +13195,12 @@
           "resolved": 10736344
         }
       ],
-      "source_sha256": "ad5b2edddd40e3a2be8632772ec2e400dfde94c650fb3c00a1c284dce675b2b4",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_AI_Difficulty_0059ad80.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_AI_Difficulty_0059ad80",
       "source_order": 162485
     },
     {
@@ -13260,13 +13245,12 @@
           "resolved": 10736448
         }
       ],
-      "source_sha256": "4f5e231831c492749028a9494b8bb87e84fc7142e493fe021e86c73b53041fa3",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_MCV_Redeploy_0059adb0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_MCV_Redeploy_0059adb0",
       "source_order": 162486
     },
     {
@@ -13327,13 +13311,12 @@
           "resolved": 7971972
         }
       ],
-      "source_sha256": "47b57832903712ceba66fc3737a2738d80ee9bf6be1b9a5e2f59941b55d378e4",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Bases_0059adf0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Bases_0059adf0",
       "source_order": 162487
     },
     {
@@ -13378,13 +13361,12 @@
           "resolved": 10736321
         }
       ],
-      "source_sha256": "7a488d1e10ed104a308836a2251709591115bac6a0909d1cc85cca1cc7de14e7",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Crates_0059ae60.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Crates_0059ae60",
       "source_order": 162488
     },
     {
@@ -13429,13 +13411,12 @@
           "resolved": 10736447
         }
       ],
-      "source_sha256": "1b206c1bc73600cdd4416b1c64acfbe61e94c27e3b8db4455c6dcbe03be7e28d",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Fog_Of_War_0059aea0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Fog_Of_War_0059aea0",
       "source_order": 162489
     },
     {
@@ -13480,13 +13461,12 @@
           "resolved": 10736320
         }
       ],
-      "source_sha256": "14651047e804fb68d6428da166500cbf5ee571b526a3b15fb5146ac9b6a3f13f",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Bridge_Destroy_0059aee0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Bridge_Destroy_0059aee0",
       "source_order": 162490
     },
     {
@@ -13531,13 +13511,12 @@
           "resolved": 10736445
         }
       ],
-      "source_sha256": "c50d3803492accba61222e434b19c93a7ed98accd231a8a9e79257ef59385ef0",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Harvester_Truce_0059af20.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Harvester_Truce_0059af20",
       "source_order": 162491
     },
     {
@@ -13606,13 +13585,12 @@
           "resolved": 7971972
         }
       ],
-      "source_sha256": "953a203db21ff6fc566140eced8665019c9596c1c2aa9b6277a317085541f105",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Short_Game_0059af60.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Short_Game_0059af60",
       "source_order": 162492
     },
     {
@@ -13657,13 +13635,12 @@
           "resolved": 10736323
         }
       ],
-      "source_sha256": "1027e54e9abfa4086c19b26fefa9e085ddfea84d2f944fc35bd0c65ff0c9d4ee",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_unknown_2b_0059afd0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_unknown_2b_0059afd0",
       "source_order": 162493
     },
     {
@@ -13708,13 +13685,12 @@
           "resolved": 10736322
         }
       ],
-      "source_sha256": "7221df2966e32275f7acf00d2cf9b9688161e3709ae04e96f4dbfa1ef2909cca",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Short_Game_0059b010.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Short_Game_0059b010",
       "source_order": 162494
     },
     {
@@ -13759,13 +13735,12 @@
           "resolved": 10736332
         }
       ],
-      "source_sha256": "7ec501227034fe31ebfcb82bd9aa65d043110143481cf6725093c38e2ce68654",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Read_Crap_Engineers_0059b050.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Read_Crap_Engineers_0059b050",
       "source_order": 162495
     },
     {
@@ -14010,13 +13985,12 @@
           "resolved": 8624512
         }
       ],
-      "source_sha256": "214be33b1701f22f2052383c84022572ab44c29311b62e476d784a2c9a91b85c",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Service_0059b560.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Service_0059b560",
       "source_order": 162498
     },
     {
@@ -14165,13 +14139,12 @@
           "resolved": 158981
         }
       ],
-      "source_sha256": "607ac35aaa6752afa2a8e9b15ae058ed6b5d59f7a5c88d9ef92cd7edcd15e4db",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Send_Chat_0059bfa0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Send_Chat_0059bfa0",
       "source_order": 162501
     },
     {
@@ -14240,13 +14213,12 @@
           "resolved": 158850
         }
       ],
-      "source_sha256": "47648b511a258b5b5e5d83a1663ee24e1221fa4169fd25bb7cb10415598c132d",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Show_Chat_0059c0b0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Show_Chat_0059c0b0",
       "source_order": 162502
     },
     {
@@ -14523,13 +14495,12 @@
           "resolved": 406631
         }
       ],
-      "source_sha256": "ea67e4499cb3b30a360943a3292cde7dfc9b51b02259c1866c875a4f40eae8bb",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Sign_Off_0059c130.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Sign_Off_0059c130",
       "source_order": 162503
     },
     {
@@ -14590,13 +14561,12 @@
           "resolved": 4293809933
         }
       ],
-      "source_sha256": "ef57697e3f5a2c11d01229302c84e078a3ef96a97b084c75b90cabc43dd3a97e",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Idle_0059c880.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Idle_0059c880",
       "source_order": 162505
     },
     {
@@ -15697,14 +15667,13 @@
           "resolved": 5880881
         }
       ],
-      "source_sha256": "e91bed6fb75cb25ad1ae398ab32418a5e64d34645cce0ff2b2012611d0ae5242",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
       "switch_data_bytes": 51,
-      "source": "src/recovered/classes/ModemHost/ModemHost_Process_Messages_0059b690.cpp",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Process_Messages_0059b690",
       "source_order": 162499
     },
     {
@@ -16141,13 +16110,12 @@
           "resolved": 466678
         }
       ],
-      "source_sha256": "1b30ac04bb3cdb56feaec50d7309cc3c35f6212cdac3eab9da5a8bb947b4b1d3",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Send_Preview_0059c8b0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Send_Preview_0059c8b0",
       "source_order": 162506
     },
     {
@@ -17768,13 +17736,12 @@
           "resolved": 4293314032
         }
       ],
-      "source_sha256": "c2452cccc41a6563624b16ba443e39894e80e894aacae611bd76fdb5bfcc12d2",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Init_Dialog_00599920.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Init_Dialog_00599920",
       "source_order": 162473
     },
     {
@@ -18987,13 +18954,12 @@
           "resolved": 4293304450
         }
       ],
-      "source_sha256": "3866b0bf2602adeec5141c6c95f52a98f541ec9d00dccb39004bf078ed4b2ccc",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Start_Game_0059c290.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Start_Game_0059c290",
       "source_order": 162504
     },
     {
@@ -20199,13 +20165,12 @@
           "resolved": 4293310017
         }
       ],
-      "source_sha256": "7a1bbe2c00b624ccd1ccc39c2e4cb0a27f30701410eee4163269cf05b593f5a7",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Select_Multi_Map_0059b090.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Select_Multi_Map_0059b090",
       "source_order": 162496
     },
     {
@@ -20722,13 +20687,12 @@
           "resolved": 4293309348
         }
       ],
-      "source_sha256": "d5f445ce96fa971afbb2ad4bf9060e152b8b28ed496febe0d76d9155694d29a8",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Select_Random_Map_0059b2c0.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Select_Random_Map_0059b2c0",
       "source_order": 162497
     },
     {
@@ -21165,13 +21129,12 @@
           "resolved": 4293473221
         }
       ],
-      "source_sha256": "5a7a86d78d224326969aa0795b5ccf5c12be398dca18db0bef67a0b45d54bc42",
-      "source": "src/recovered/classes/ModemHost/ModemHost_Send_Options_0059bc90.cpp",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Send_Options_0059bc90",
       "source_order": 162500
     },
     {
@@ -21872,14 +21835,13 @@
           "resolved": 5871603
         }
       ],
-      "source_sha256": "445926a3854415bbd6cc4f4d121c6ac74ebc56d86af5cd6cd8dc99443b2fbe66",
+      "source_sha256": "718f9e317985bd387c91840a8869fecaf783876df3eafc190efa449b27c03377",
       "switch_data_bytes": 280,
-      "source": "src/recovered/classes/ModemHost/ModemHost_Dialog_Proc_00598fa0.cpp",
+      "source": "src/recovered/modemhst.cpp",
       "population": "population-3677",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ModemHost_Dialog_Proc_00598fa0",
       "source_order": 162472
     }
   ]
