@@ -8,6 +8,7 @@
     refile_unit.py native [--check]                    re-key native path-keyed data after a run
     refile_unit.py causes                              re-state recorded causes: no absolute local paths; refused
                                                        joins that the plan's header-state screen now holds back
+    refile_unit.py join UNIT ENTRY                     retry one residual row of a re-filed unit alone
     refile_unit.py maps BUILD_DIR                      module maps from a --keep-intermediates build
 
 The canonical build already compiles each population as one translation unit (its
@@ -905,6 +906,80 @@ LOCAL_TYPE = re.compile(r'^[ \t]*(?:class|struct)[ \t]+\w+[ \t]*(?::[^;{]*)?\{',
 SEED_NAMESPACE = re.compile(r'^[ \t]*namespace[ \t]+seed_[0-9a-fA-F]{8}\b', re.M)
 
 
+def place_joined(module_text, entries, chunks, entry, chunk):
+    """The module text with `chunk` (the joining row's own text) placed in address order:
+    before the part of the first row above `entry`, else at the end. `entries` are the
+    module's rows in address order and `chunks` their parts in the same order (the pour's
+    record); a part that is no longer found verbatim refuses (returns None)."""
+    later = [c for e, c in zip(entries, chunks) if e > entry]
+    if not later:
+        return module_text.rstrip('\n') + '\n\n\n' + chunk.strip('\n') + '\n'
+    at = module_text.find(later[0])
+    if at < 0 or module_text.count(later[0]) != 1:
+        return None
+    return module_text[:at] + chunk.strip('\n') + '\n\n\n' + module_text[at:]
+
+
+def join_one(unit, entry, config_path):
+    """Retry one residual row of a re-filed unit alone (a row dropped together with other
+    joins was never tested by itself): the row's text goes into the unit's file in address
+    order and the batch runs as any join (apply_rename `joins`: same option set, equal
+    frozen bound, the unit's table first, both populations re-verified). Exact: the row
+    joins and leaves the residual list. Not exact: the tree is unchanged and the row's
+    recorded cause becomes what this attempt showed."""
+    modules = json.loads(MODULES.read_text())
+    item = modules.get(unit)
+    if not item or item.get('route') != 'A':
+        raise SystemExit('%s is not a re-filed unit' % unit)
+    residual = next((r for r in item.get('residuals', []) if int(r['entry'], 16) == entry), None)
+    if residual is None:
+        raise SystemExit('%08x is not a residual row of %s' % (entry, unit))
+    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    module = item['source']
+    rows = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
+    row = next(r for r in catalog['regions'] if r['entry'] == entry)
+    record_path = REPOSITORY / PENDING / unit / 'moved.json'
+    record = json.loads(record_path.read_text()) if record_path.exists() else dict(unit=unit, module=module, moved={}, chunks={})
+    chunks = list(record.get('chunks', {}).values())
+    entries = [r['entry'] for r in rows]
+    if len(chunks) != len(entries):
+        if any(e > entry for e in entries):
+            raise SystemExit('%s: no pour record to place %08x in address order (re-pour the unit instead)' % (unit, entry))
+        chunks = [''] * len(entries)
+    module_text = (REPOSITORY / module).read_text(errors='replace')
+    text, info = pour([(entry, row['source'], (REPOSITORY / row['source']).read_text(errors='replace'))], 'inplace')
+    # (directives the unit's file already holds are repeats there too)
+    state = module_state(module_text)
+    chunk = '\n'.join(line for kind, line in split_lines(text)
+                      if not (kind in ('include', 'define') and directive_key(kind, line) in state)).strip('\n')
+    placed = place_joined(module_text, entries, chunks, entry, chunk)
+    if placed is None:
+        raise SystemExit('%s: the unit\'s file changed since its pour; cannot place %08x' % (unit, entry))
+    folder = REPOSITORY / PENDING / unit
+    number = 1 + max([int(p.name.split('-')[1]) for p in folder.glob('attempt-*')] or [0])
+    ok, misses, tail, seconds = apply_attempt(unit, number, module, placed, entries, [entry], config_path)
+    if not ok:
+        cause = flipped_cause(next((m for m in misses if int(m['entry'], 16) == entry), misses[0])) if misses else \
+            'tried alone, the unit does not compile or verify with it: ' + refusal_reason(tail)
+        if misses and all(int(m['entry'], 16) != entry for m in misses):
+            cause = 'tried alone: other rows differ when it joins (%s)' % ', '.join(m['entry'] for m in misses[:4])
+        residual.update(kind='flipped', cause=scrub_cause(cause))
+        catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
+        print('%s %08x: not exact alone (%.0fs): %s' % (unit, entry, seconds, residual['cause']))
+        return False
+    item['residuals'] = [r for r in item['residuals'] if r is not residual]
+    item.setdefault('joined', []).append(dict(entry='%08x' % entry, population=row['population']))
+    catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
+    record.setdefault('moved', {})[row['source']] = module
+    record.setdefault('chunks', {})[row['source']] = chunk
+    catalog_io.write_text_lf(record_path, json.dumps(record, indent=1) + '\n')
+    summary, problems = rekey_native({row['source']: module})
+    subprocess.run([sys.executable, '-B', str(REPOSITORY / 'native/tools/initterm_manifest.py')], cwd=REPOSITORY,
+                   capture_output=True, text=True)
+    print('%s %08x: joined exact (%.0fs); native %s %s' % (unit, entry, seconds, summary, problems or ''))
+    return True
+
+
 def include_names(text, read, base='src'):
     """Quoted headers a text includes, transitively: names relative to src/ (shared/x.hpp).
     read(path) -> text or None. A name is looked up under src/, then beside the header that
@@ -1023,8 +1098,9 @@ def main():
                    help='leave this row in its own file, listed as a residual of kind "kept" with the cause')
     p = sub.add_parser('native'); p.add_argument('--check', action='store_true')
     sub.add_parser('causes')
+    p = sub.add_parser('join'); p.add_argument('unit'); p.add_argument('entry')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
-    for name in ('plan', 'run', 'native', 'maps'):
+    for name in ('plan', 'run', 'native', 'maps', 'join'):
         sub.choices[name].add_argument('--config', type=Path, default=catalog_io.config_path(REPOSITORY),
                                        help='compiler config (default: RA2_CONFIG, else private/original-target.local.json)')
     args = parser.parse_args()
@@ -1084,6 +1160,8 @@ def main():
                 catalog_io.write_text_lf(path, json.dumps(entry, indent=1) + '\n')
                 maps += 1
         print('%d causes re-stated in modules.json, %d module maps re-stated' % (len(changed), maps))
+    elif args.command == 'join':
+        raise SystemExit(0 if join_one(args.unit, int(args.entry, 16), args.config) else 1)
     elif args.command == 'maps':
         raise SystemExit(subprocess.call([sys.executable, '-B', str(Path(__file__).with_name('module_ledger.py')),
                                           str(args.build_dir), '--write', '--config', str(args.config)], cwd=REPOSITORY))
