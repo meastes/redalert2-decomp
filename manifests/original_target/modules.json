@@ -37813,5 +37813,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 12
+ },
+ "pixelfx": {
+  "source": "src/recovered/pixelfx.cpp",
+  "route": "A",
+  "unit": "pixelfx.cpp",
+  "data": [],
+  "population": "population-3582",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0060eb20",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 8
  }
 }
