@@ -23863,5 +23863,90 @@
    }
   ],
   "unit_functions": 56
+ },
+ "drv_dsnd": {
+  "source": "src/recovered/drv_dsnd.cpp",
+  "route": "A",
+  "unit": "drv_dsnd.cpp",
+  "data": [],
+  "population": "population-4274",
+  "form": "one include block",
+  "switches": [
+   "RA2_AUDIO_DS_START"
+  ],
+  "include_blocks": [
+   {
+    "before": "00409390",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004097a0",
+    "bytes": 954,
+    "population": "population-2212",
+    "source": "src/recovered/unowned/Audio_DS_Fill_004097a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2212)"
+   },
+   {
+    "kind": "split",
+    "entry": "00409d00",
+    "bytes": 524,
+    "population": "population-997",
+    "source": "src/recovered/unowned/Audio_DS_Decode_Blocks_00409d00.cpp",
+    "cause": "frozen in another population's inventory pass (population-997)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040a690",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/0040a690.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040a6a0",
+    "bytes": 14,
+    "population": "population-2913",
+    "source": "src/recovered/0040a6a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040a6b0",
+    "bytes": 14,
+    "population": "population-2913",
+    "source": "src/recovered/0040a6b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040a6c0",
+    "bytes": 6,
+    "population": "population-4352",
+    "source": "src/recovered/0040a6c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040a6d0",
+    "bytes": 6,
+    "population": "population-3817",
+    "source": "src/recovered/0040a6d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040a990",
+    "bytes": 606,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_DS_Decode_Adpcm_Block_0040a990.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   }
+  ],
+  "unit_functions": 30
  }
 }
