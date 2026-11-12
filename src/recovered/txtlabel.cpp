@@ -1,7 +1,10 @@
-// int TextLabelClass::Draw_Me(int forced) (0x006F1620, slot 27)
-// Prints the label (Tiberian Sun txtlabel.cpp's Draw_Me with RA2's edit text printer): nothing while
-// hidden; clipped to the drawing surface's right edge; with IsRevealed one more character every
-// 16 ms, with the message typing sound while characters remain. The caret shows while focused.
+// txtlabel.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/txtlabel.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #include "shared/text_label.hpp"
 #include "shared/color_scheme.hpp"
 #include "shared/rules.hpp"
@@ -9,15 +12,33 @@
 #include "shared/unknown_globals.hpp"
 #include "shared/surface.hpp"
 #include "shared/win32_api.hpp"
-// @ref ?Draw_Me@GadgetClass@@UAEHH@Z=004cf240
-// @ref ?ColorSchemes@@3V?$DynamicVectorClass@PAVColorScheme@@@@A=00ab6ef8
-// @ref ?unknown_surface_83995c@@3PAVSurface@@A=0083995c
-// @ref ?Font_For_Style@@YIPAVBitFontClass@@H@Z=00497a50
-// @ref ?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ=004ff050
-// @ref ?Voc_Play@@YIPAUAudioEvent@@HMHPAUAudioEventHandle@@@Z=00713db0
-// @ref ?Rules@@3PAVRulesClass@@A=00839848
-// @ref _wcslen=00783605
-// @ref ?unknown_draw_edit_text_600830@OwnerDraw@@YIXPAVSurface@@AAVRect@@PBGHPAVBitFontClass@@IPAHHHHH@Z=00600830
+
+
+// TextLabelClass::TextLabelClass(wchar_t const *text, int x, int y, int color, unsigned style) (0x006F15C0)
+// A one-pixel gadget at x, y printing text in colour scheme color with print style style; the
+// width is the surface's (PixWidth -1) and the text is shown at once (no reveal).
+
+TextLabelClass::TextLabelClass(wchar_t const *text, int x, int y, int color, unsigned style) :
+    GadgetClass(x, y, 1, 1, 0, 0),
+    UserData1(0),
+    UserData2(0),
+    Style(style),
+    Text(text),
+    Color(color),
+    PixWidth(-1),
+    Scroll(0),
+    IsHidden(false),
+    IsRevealed(false),
+    RevealCount(0),
+    RevealTime(0)
+{
+}
+
+
+// int TextLabelClass::Draw_Me(int forced) (0x006F1620, slot 27)
+// Prints the label (Tiberian Sun txtlabel.cpp's Draw_Me with RA2's edit text printer): nothing while
+// hidden; clipped to the drawing surface's right edge; with IsRevealed one more character every
+// 16 ms, with the message typing sound while characters remain. The caret shows while focused.
 
 int TextLabelClass::Draw_Me(int forced)
 {
@@ -68,3 +89,11 @@ int TextLabelClass::Draw_Me(int forced)
     }
     return false;
 }
+
+
+// void TextLabelClass::Set_Text(wchar_t const *text) (0x006F17E0, slot 33)
+// Compiler-emitted from shared/text_label.hpp (the inline Set_Text) in this unit; no source of its own.
+
+
+// void *TextLabelClass::`scalar deleting destructor'(unsigned int) (0x006F17F0)
+// Compiler-emitted from shared/text_label.hpp in this unit; no source of its own.
