@@ -38172,5 +38172,26 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 15
+ },
+ "restate": {
+  "source": "src/recovered/restate.cpp",
+  "route": "A",
+  "unit": "restate.cpp",
+  "data": [],
+  "population": "population-3459",
+  "form": "one include block",
+  "switches": [
+   "GENERIC_LIST_IMPLEMENT_CONSTRUCTOR",
+   "INDEX_DECLARE_CONSTRUCTOR"
+  ],
+  "include_blocks": [
+   {
+    "before": "0063b090",
+    "lines": 12
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
