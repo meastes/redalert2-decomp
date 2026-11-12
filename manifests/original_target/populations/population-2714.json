@@ -4,8 +4,8 @@
     "id": "population-2714",
     "inventory_sha256": "e9427ee195f4b7818d59f75e3baeaafd0d3e5bb288d7ac6337a4da82c4139595",
     "gaps_sha256": "8a402390be28360d1c36face73aa8a2a8c584ba0743c9287cdca6e48aa330dbe",
-    "historical_population_sha256": "66493bb88d755030867c34c1e3c5ea858c988e5fdd22882095c77dc4cf4cbbd6",
-    "historical_acceptance_sha256": "8d982bc05abfb206ceed523e20923c21f8c125cff9c3f5748f2996bf5552a966"
+    "historical_population_sha256": "227e0719c60474b1d42741963c547799ec3c988451dd5fd2da4b023239e3b2c9",
+    "historical_acceptance_sha256": "90b6986c07c0c71b9f42de62a953770535b40d03118975ac7ac83bb33dd66700"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -10792,8 +10792,8 @@
           "resolved": 11259864
         }
       ],
-      "source_sha256": "a17b2eb4706a60236ebfa693baaceff363b98bb76c7125b322faa6e9160d99ed",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_diagonal_init_006894a0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -10842,8 +10842,8 @@
           "resolved": 11259936
         }
       ],
-      "source_sha256": "dd6e05f4f1f1e7859ed87554439bd186058ba9704af83e242f3a11e821dfcce0",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_b_init_006894d0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -10892,8 +10892,8 @@
           "resolved": 11259920
         }
       ],
-      "source_sha256": "2b1d01668c710aa41349957411c44b739b68e22e501a0d57d95f8fbae00a39ae",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_c_init_006894f0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -10942,8 +10942,8 @@
           "resolved": 11259912
         }
       ],
-      "source_sha256": "4090930b7991525fcc4c3b2fc62f1400048066d146f04fa32f4725d191db3fb3",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_angle45_init_00689510.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -10992,8 +10992,8 @@
           "resolved": 11259872
         }
       ],
-      "source_sha256": "e86303112bcbaa978fd342425b05f0e7a3893672764e76d6a47f73a81e43602d",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_angle60_init_00689530.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11042,8 +11042,8 @@
           "resolved": 11259832
         }
       ],
-      "source_sha256": "ef93284046d25d94664ab17547c8648f07734d129a053f22c1eafa06a50cd9fc",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_angle90_init_00689550.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11124,8 +11124,8 @@
           "resolved": 11259968
         }
       ],
-      "source_sha256": "ffc004951828f01229b3d673c4ef28c348b6a82e9e53229236dd28a237ccb660",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_g_init_00689570.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11182,8 +11182,8 @@
           "resolved": 11259880
         }
       ],
-      "source_sha256": "bf4cfef59683e67ac7f2a4f9502589d47cb8656e615e26ba74f8f470076c09fe",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_h_init_006895b0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11240,8 +11240,8 @@
           "resolved": 11259904
         }
       ],
-      "source_sha256": "3f4ec16d15cf82a55d80e01f0a493437fc0f4aea0cf45fe6e09615ca8e1e50b3",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_i_init_006895e0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11298,8 +11298,8 @@
           "resolved": 11259928
         }
       ],
-      "source_sha256": "bb0a4783accb0cac7817e8ac5cb93109071013001d721fd50a62144e3c2d68da",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_j_init_00689610.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11340,8 +11340,8 @@
           "resolved": 11259858
         }
       ],
-      "source_sha256": "9e1c8b06551eabbf5915af829604b447cd61aff33fbd293a13cb8c8379711291",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_k_init_00689640.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11390,8 +11390,8 @@
           "resolved": 11259896
         }
       ],
-      "source_sha256": "786c8a22bb9a6fa36a4202f81944015327025c5523a7b200549d6f9ec5b9eed5",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_l_init_00689650.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11448,8 +11448,8 @@
           "resolved": 11259852
         }
       ],
-      "source_sha256": "16aecbc8698e14cd03b5aa778e24401ff3f61479ae5dda5ad9d6ac403f5eb591",
-      "source": "src/recovered/header_statics/006894a0/HeaderStatics_static_rect_init_00689670.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11554,8 +11554,8 @@
           "resolved": 1020607
         }
       ],
-      "source_sha256": "4c835c6b6d663a28533edf32349324430bdd3992b3f8690402ac4c77fbccfd1d",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_list_init_00689690.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11579,13 +11579,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "54bd634821aa450f8933b715c33ed9fe4a92f0ebc68cebdb935e75237c446304",
       "relocations": [],
-      "source_sha256": "4f72a5f9fe2bcce49a820930a9eb9e8da7cafa527afb1f2813f86eb11eab2739",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Set_Target_0068a490.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Set_Target_0068a490",
       "source_order": 105295
     },
     {
@@ -11638,8 +11637,8 @@
           "resolved": 8003036
         }
       ],
-      "source_sha256": "f18f4f3e5865b18c8eefb660842f859093257f6df0f80213c5958c941acab61d",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_GetClassID_0068a790.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11663,8 +11662,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "b30b4d1bcf9bd83a253e60abe10ccbd81d11b62e5af81a2ea7e3b411a9bfff8b",
       "relocations": [],
-      "source_sha256": "596ea9e5c5bea034192e009c73940fe3947bcf10f742c7d21873f940fefbd030",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Size_Of_0068a9e0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11688,8 +11687,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "39bf9b0c0f84fba46b3903bd6873a665d0b233054ffe552ee556e1bb343b4bf1",
       "relocations": [],
-      "source_sha256": "f07fd41ddb8672d81bcddc23eb33b180ee814713aaf9895033f5498a5f6d9e09",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Kind_Of_0068a9f0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11730,13 +11729,12 @@
           "resolved": 1012518
         }
       ],
-      "source_sha256": "be055b3d400cdf9125977b41726329d7511e2c56d1502d1aa48252876adc9d72",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_scalar_deleting_destructor_0068aa00.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_scalar_deleting_destructor_0068aa00",
       "source_order": 105308
     },
     {
@@ -11756,13 +11754,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "b689923155aea94486474f58c0247301a01aaef64e685b8ae47c5d4d85656fb5",
       "relocations": [],
-      "source_sha256": "73b3c68a08116f04f90d3a91acc6e97f0544c7b9efebeead39d4bacb3bef7ec5",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Alive_Count_0068a630.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Alive_Count_0068a630",
       "source_order": 105299
     },
     {
@@ -11782,13 +11779,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "044805a25951451779d6dc62fa7a66d31d7773c470d8b2b3d42f9b6242480756",
       "relocations": [],
-      "source_sha256": "d182714c95e51d4e074f3e15aee786def779931d6ed5d0fe8f51459e79c56126",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Docked_Count_0068a650.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Docked_Count_0068a650",
       "source_order": 105300
     },
     {
@@ -11808,13 +11804,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "ce8c24eeb8527140f0617673bb0b32d67a4760e19d202e585d1a2b18bb4e7720",
       "relocations": [],
-      "source_sha256": "9cb5112179f66d20d9691024b55ad0c2cb3bc8d695f9dce5f6e3d12adfe85e4b",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Launching_Count_0068a680.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Launching_Count_0068a680",
       "source_order": 105301
     },
     {
@@ -11899,8 +11894,8 @@
           "resolved": 11259952
         }
       ],
-      "source_sha256": "0d0a36902e027e6164ed0571a76b8663407a7e09084bd0c5ca7c6307025349f7",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_list_atexit_destructor_006896d0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12021,8 +12016,8 @@
           "resolved": 4292908979
         }
       ],
-      "source_sha256": "5f33141739d7c9d6961fb5151a748847b506c537994133f633b09f98f1bb9c9a",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Compute_CRC_0068a6a0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12239,13 +12234,12 @@
           "resolved": 11259948
         }
       ],
-      "source_sha256": "b20c613e0a2921f5b3dbed4e9c28c06675e3d58c5f9a25096487b9eefeba8c88",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_constructor_00689710.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_constructor_00689710",
       "source_order": 105289
     },
     {
@@ -12426,13 +12420,12 @@
           "resolved": 11259948
         }
       ],
-      "source_sha256": "c7e6794038be3ba2ab619a679cc93645effc5b9d30bdb0cab70b963bc98bc40f",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_default_constructor_00689910.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_default_constructor_00689910",
       "source_order": 105290
     },
     {
@@ -12517,13 +12510,12 @@
           "resolved": 8042652
         }
       ],
-      "source_sha256": "67ae30ef86cba009f3ea0e971b30262eecf8db77093edde93fa905e18f652960",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_NoInit_constructor_00689a10.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_NoInit_constructor_00689a10",
       "source_order": 105291
     },
     {
@@ -12672,13 +12664,12 @@
           "resolved": 4292371501
         }
       ],
-      "source_sha256": "ec58ce018a246a47abc81882c05be34f5caf1ae35ddc6d911495be2b752cac20",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_destructor_00689a80.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_destructor_00689a80",
       "source_order": 105292
     },
     {
@@ -12755,13 +12746,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "135db0e80f4c8f5a6d14378d5c1dfc0ce2a47a72d3aab18fd5b4ad40f4010d84",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Kill_Nodes_00689b70.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Kill_Nodes_00689b70",
       "source_order": 105293
     },
     {
@@ -12838,13 +12828,12 @@
           "resolved": 69
         }
       ],
-      "source_sha256": "855aec8ff142ee7a97b7ba610bbfb01962ab8b468580164bce3043b33e1434ac",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Abandon_Target_0068a4b0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Abandon_Target_0068a4b0",
       "source_order": 105296
     },
     {
@@ -12864,13 +12853,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "dc3df521732c94e925407631270a26b26508f5c0ad776d7a026328c4a080b8e6",
       "relocations": [],
-      "source_sha256": "16259b45d3a0c354ebe6f25811dda830f8b15d404834f87362b7d55594771e06",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Next_Target_0068a540.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Next_Target_0068a540",
       "source_order": 105297
     },
     {
@@ -12923,13 +12911,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "d2074131e92c9126a06814eea42f4c86d728ac156e0422bdb064868b82a4f900",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Unlink_0068a560.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Unlink_0068a560",
       "source_order": 105298
     },
     {
@@ -13142,13 +13129,12 @@
           "resolved": 86462
         }
       ],
-      "source_sha256": "c2ce6ed6eb2fe91318e72c087042d1b4468dc80f82f9f170cc05f46797f0463f",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Load_0068a7d0.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Load_0068a7d0",
       "source_order": 105304
     },
     {
@@ -13177,13 +13163,12 @@
           "resolved": 4292368185
         }
       ],
-      "source_sha256": "0de8d7d88623f739a255df6f7f7f217f283a63fb5a1f1766e827be3975d05636",
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_Save_0068a970.cpp",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_Save_0068a970",
       "source_order": 105305
     },
     {
@@ -13524,14 +13509,13 @@
           "resolved": 6857152
         }
       ],
-      "source_sha256": "4ef1117bdbd8ef99af94acbc7bde19c206ebb6eb96232edac208317888fed3a8",
+      "source_sha256": "f5f9a9386c8a792783a1696a5902aa1166fea25a9d28eb4945baed299ef15365",
       "switch_data_bytes": 32,
-      "source": "src/recovered/classes/SpawnManagerClass/SpawnManagerClass_AI_00689c90.cpp",
+      "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpawnManagerClass_AI_00689c90",
       "source_order": 105294
     }
   ]
