@@ -39034,5 +39034,23 @@
    }
   ],
   "unit_functions": 18
+ },
+ "copyprotection": {
+  "source": "src/recovered/copyprotection.cpp",
+  "route": "A",
+  "unit": "copyprotection.cpp",
+  "data": [],
+  "population": "population-1993",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004918f0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 6
  }
 }
