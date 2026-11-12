@@ -42792,5 +42792,76 @@
    }
   ],
   "unit_functions": 21
+ },
+ "mpsiege": {
+  "source": "src/recovered/mpsiege.cpp",
+  "route": "A",
+  "unit": "mpsiege.cpp",
+  "data": [],
+  "population": "population-2866",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "005ab5f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005ab640",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005ab770",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005ab970",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005aba80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "005aba80",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005ab5a0",
+    "bytes": 52,
+    "population": "population-124",
+    "source": "src/recovered/classes/MultiplayerSiege/005ab5a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-124)"
+   },
+   {
+    "kind": "split",
+    "entry": "005ab5e0",
+    "bytes": 11,
+    "population": "population-2913",
+    "source": "src/recovered/classes/MultiplayerSiege/005ab5e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "005ab750",
+    "bytes": 3,
+    "population": "population-09",
+    "source": "src/recovered/classes/MultiplayerSiege/005ab750.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abba0",
+    "bytes": 36,
+    "population": "population-66",
+    "source": "src/recovered/classes/MultiplayerSiege/005abba0.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   }
+  ],
+  "unit_functions": 11
  }
 }
