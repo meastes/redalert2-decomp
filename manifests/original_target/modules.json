@@ -42532,5 +42532,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 24
+ },
+ "ipxconn": {
+  "source": "src/recovered/ipxconn.cpp",
+  "route": "A",
+  "unit": "ipxconn.cpp",
+  "data": [],
+  "population": "population-4241",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00523980",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 25
  }
 }
