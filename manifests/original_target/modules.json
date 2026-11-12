@@ -35816,5 +35816,25 @@
    }
   ],
   "unit_functions": 23
+ },
+ "trigtype": {
+  "source": "src/recovered/trigtype.cpp",
+  "route": "A",
+  "unit": "trigtype.cpp",
+  "data": [],
+  "population": "population-3668",
+  "form": "one include block",
+  "switches": [
+   "RA2_TRIGGER_TYPE_REMOVE_ACTION"
+  ],
+  "include_blocks": [
+   {
+    "before": "006edcc0",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 44
  }
 }
