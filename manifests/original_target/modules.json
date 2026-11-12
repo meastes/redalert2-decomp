@@ -44035,5 +44035,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 27
+ },
+ "vqalib_drawer": {
+  "source": "src/recovered/vqalib_drawer.cpp",
+  "route": "A",
+  "unit": "vqalib_drawer.cpp",
+  "data": [],
+  "population": "population-3128",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00777870",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
