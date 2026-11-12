@@ -41839,5 +41839,23 @@
    }
   ],
   "unit_functions": 22
+ },
+ "wolpersonainformation2": {
+  "source": "src/recovered/wolpersonainformation2.cpp",
+  "route": "A",
+  "unit": "wolpersonainformation2.cpp",
+  "data": [],
+  "population": "population-3565",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0073a110",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 15
  }
 }
