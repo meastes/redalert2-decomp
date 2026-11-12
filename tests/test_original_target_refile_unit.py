@@ -682,6 +682,24 @@ class StatusLineTests(unittest.TestCase):
         self.assertIn('1 stand-in references', line)
 
 
+class PlaceJoinedTests(unittest.TestCase):
+    MODULE = '#include "a.hpp"\n\n\nint f1() { return 1; }\n\n\nint f3() { return 3; }\n'
+
+    def test_between_rows_in_address_order(self):
+        out = refile_unit.place_joined(self.MODULE, [0x10, 0x30], ['int f1() { return 1; }', 'int f3() { return 3; }'],
+                                       0x20, 'int f2() { return 2; }')
+        self.assertLess(out.index('f1()'), out.index('f2()'))
+        self.assertLess(out.index('f2()'), out.index('f3()'))
+
+    def test_after_the_last_row(self):
+        out = refile_unit.place_joined(self.MODULE, [0x10, 0x30], ['x', 'y'], 0x40, 'int f4() { return 4; }')
+        self.assertTrue(out.endswith('int f3() { return 3; }\n\n\nint f4() { return 4; }\n'))
+
+    def test_refuses_when_the_next_part_is_not_found(self):
+        self.assertIsNone(refile_unit.place_joined(self.MODULE, [0x10, 0x30], ['int f1() { return 1; }', 'changed'],
+                                                   0x20, 'int f2() { return 2; }'))
+
+
 class UnitMapTests(unittest.TestCase):
     def test_round_trip_and_duplicate_refusal(self):
         with tempfile.TemporaryDirectory() as folder:
