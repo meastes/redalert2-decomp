@@ -44017,5 +44017,23 @@
    }
   ],
   "unit_functions": 28
+ },
+ "campaign": {
+  "source": "src/recovered/campaign.cpp",
+  "route": "A",
+  "unit": "campaign.cpp",
+  "data": [],
+  "population": "population-2520",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00465280",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 27
  }
 }
