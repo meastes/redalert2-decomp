@@ -4,8 +4,8 @@
     "id": "population-3996",
     "inventory_sha256": "9c2cc29d53bf5e0a74879e29a1570d5e22fd5b0dcdb6d3a5a78d79a133f9e22e",
     "gaps_sha256": "c4ac89e142618510b04ff241bf6036e58580c8675ece1fc8b1f8cf8a67f24196",
-    "historical_population_sha256": "dd5e57cb9f986d485f97dcb6330a3bff72f8079247247fe135112ff88abc462c",
-    "historical_acceptance_sha256": "10f1bf1a0e9ec3e78175e8dd0b5a5abc13af3aa787414031d2984ee945d4655f"
+    "historical_population_sha256": "a603eb26fa4cf9edd93afaf0848faa2649efae2c5cf0deb2f87d8936b31d57b2",
+    "historical_acceptance_sha256": "4946227a98983c56ca5c12735788e8ebed6a08d97453a2b06775daeacab764aa"
   },
   "references": {
     "?Map@@3VMouseClass@@A": 8594656,
@@ -8571,7 +8571,94 @@
     "??_EWaveClass@@UAEPAXI@Z": 7489024,
     "??_EMouseClass@@UAEPAXI@Z": 4247904,
     "?Speed@?$TVelocity2D@N@@QBENXZ": 4306768,
-    "?Speed@?$TVelocity3D@N@@QBENXZ": 4306880
+    "?Speed@?$TVelocity3D@N@@QBENXZ": 4306880,
+    "?Clear@?$DynamicVectorClass@PAUDamageGroup@@@@UAEXXZ": 4717808,
+    "?ID@?$DynamicVectorClass@PAUDamageGroup@@@@UAEHPBQAUDamageGroup@@@Z": 4717856,
+    "?Fetch@?$VectorClass@PAUDamageGroup@@@@UBEPAUDamageGroup@@H@Z": 4717888,
+    "?Clear@?$VectorClass@PAUDamageGroup@@@@UAEXXZ": 4718144,
+    "?ID@?$VectorClass@PAUDamageGroup@@@@UAEHABQAUDamageGroup@@@Z": 4718192,
+    "?ID@?$VectorClass@PAUDamageGroup@@@@UAEHPBQAUDamageGroup@@@Z": 4718256,
+    "?ID@?$DynamicVectorClass@PAUDamageGroup@@@@UAEHABQAUDamageGroup@@@Z": 4718464,
+    "?Set_Position@BinkClass@@QAEXHH@Z": 4391552,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "?Compute_CRC@TiberiumClass@@UBEXAAVWWCRCEngine@@@Z": 7245984,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?ID@?$DynamicVectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": 4378064,
+    "?ID@?$VectorClass@VCell@@@@UAEHABVCell@@@Z": 4378592,
+    "?ID@?$DynamicVectorClass@VCell@@@@UAEHABVCell@@@Z": 4378912,
+    "?ID@?$VectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": 4379344,
+    "?ID@?$VectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z": 4642992,
+    "?ID@?$DynamicVectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z": 4643376,
+    "?ID@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4989632,
+    "?ID@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4990016,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5039776,
+    "?ID@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5040560,
+    "?ID@?$VectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207200,
+    "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207568,
+    "?ID@?$VectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208016,
+    "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208384,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHABV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z": 5210704,
+    "?ID@?$VectorClass@UZoneConnectionClass@@@@UAEHABUZoneConnectionClass@@@Z": 5681840,
+    "?ID@?$DynamicVectorClass@UZoneConnectionClass@@@@UAEHABUZoneConnectionClass@@@Z": 5682304,
+    "?ID@?$VectorClass@USubzoneTrackingStruct@@@@UAEHABUSubzoneTrackingStruct@@@Z": 5683136,
+    "?ID@?$DynamicVectorClass@USubzoneTrackingStruct@@@@UAEHABUSubzoneTrackingStruct@@@Z": 5683696,
+    "?ID@?$VectorClass@U?$TRect@H@@@@UAEHABU?$TRect@H@@@Z": 5826240,
+    "?ID@?$VectorClass@UAcceleratorTracker@@@@UAEHABUAcceleratorTracker@@@Z": 5990080,
+    "?ID@?$DynamicVectorClass@UAcceleratorTracker@@@@UAEHABUAcceleratorTracker@@@Z": 5990448,
+    "?ID@?$VectorClass@UUndoInfoStruct@@@@UAEHABUUndoInfoStruct@@@Z": 6844768,
+    "?ID@?$DynamicVectorClass@UUndoInfoStruct@@@@UAEHABUUndoInfoStruct@@@Z": 6845168,
+    "?ID@?$VectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6998848,
+    "?ID@?$DynamicVectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6999296,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEHABV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z": 7079408,
+    "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHABUCentroid@WorldDominationTour@@@Z": 7518288,
+    "?Resize@?$VectorClass@PAUDamageGroup@@@@UAE_NHPBQAUDamageGroup@@@Z": 4717968,
+    "?Clear@VoxelLibrary@@QAEXXZ": 7442704,
+    "?Redraw@BinkClass@@QAEXXZ": 4392992,
+    "?Link@TagTypeClass@@QAE_NPAVTriggerTypeClass@@@Z": 7030752,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "?Normalize@Quaternion@@QAEXXZ": 6431136,
+    "?Help_Text@StripClass@SidebarClass@@QAEPBGH@Z": 6813056,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z": 7336784,
+    "?Render@ObjectClass@@UAE_NPAVRect@@_N1@Z": 6108384,
+    "?Is_Techno@AbstractClass@@QBE_NXZ": 7309936,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z": 7393136,
+    "?Draw_All@VeinholeMonsterClass@@SAXXZ": 7407648,
+    "?Draw_It@VeinholeMonsterClass@@QAEXXZ": 7407744,
+    "?Init@VeinholeMonsterClass@@SIXH@Z": 7407680,
+    "?Reset@VeinholeMonsterClass@@SAXXZ": 7408464,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "?Incoming@CellClass@@QAEXPBX_N11@Z": 4679968,
+    "?Render@AnimClass@@UAE_NPAVRect@@_N1@Z": 4328992,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?Reset@AStarClass@@QAEXXZ": 4364944,
+    "?Update_All@VeinholeMonsterClass@@SAXXZ": 7406064,
+    "?Place_Tiberium@CellClass@@QAE_NHH@Z": 4703136,
+    "?Goodie_Check@CellClass@@QAE_NPAVObjectClass@@@Z": 4680896,
+    "?Write_INI@MapPreviewClass@@QAE_NAAVCCINIClass@@@Z": 6413440,
+    "?Overlay_Shadow_Render_Rect@CellClass@@QBE?AVRect@@XZ": 4673792,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
+    "?Clear@AStarClass@@QAEXXZ": 4357776,
+    "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
+    "?Draw_Overlay_Shadow@CellClass@@QAEXABUPoint2D@@ABVRect@@@Z": 4671536,
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "?Message_Handler@WWKeyboardClass@@QAEHPAUHWND__@@IIJ@Z": 5450336,
+    "?Draw_Trail_Line_4AE9C0@DSurface@@QAE_NABVRect@@ABUPoint2D@@1ABVRGBClass@@HHH@Z": 4909504,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -8608,8 +8695,8 @@
           "resolved": 4294930293
         }
       ],
-      "source_sha256": "f58dc8394d58910167399ffc63ed8ae97b1f989208e201dca73ac6e914957514",
-      "source": "src/recovered/0063b6a0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -8642,13 +8729,12 @@
           "resolved": 8031576
         }
       ],
-      "source_sha256": "389bcff6347c5ffce30dcd458dd657e6311bd014bfb12a8aaf72cdd9c23e1d59",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_type_00_0063c630.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_type_00_0063c630",
       "source_order": 191252
     },
     {
@@ -8677,13 +8763,12 @@
           "resolved": 8031580
         }
       ],
-      "source_sha256": "3b71a64e7fc1aa8d9295300f50a1fb3169acb7300bce4d584d80dc1dd1b7f553",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_type_04_0063c610.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_type_04_0063c610",
       "source_order": 191250
     },
     {
@@ -8712,13 +8797,12 @@
           "resolved": 8031584
         }
       ],
-      "source_sha256": "4a0b621c8006e4a1eb255d63a6b4041009c7fb1a30ac6e7b1a49efeaf4f853fa",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_type_08_0063c620.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_type_08_0063c620",
       "source_order": 191251
     },
     {
@@ -8771,13 +8855,12 @@
           "resolved": 11233304
         }
       ],
-      "source_sha256": "01a5a8d1528b5da5827f962e2345a12b665b239ab2801a80434361326c4a0be7",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_remember_cell_0063c6c0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_remember_cell_0063c6c0",
       "source_order": 191253
     },
     {
@@ -8830,13 +8913,12 @@
           "resolved": 11233272
         }
       ],
-      "source_sha256": "814ba02d3ac9f10754050151e7ca2829bf87f0e975aa8fab93cfb395bae316de",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_all_0063b910.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_all_0063b910",
       "source_order": 191239
     },
     {
@@ -8982,13 +9064,12 @@
           "resolved": 11233272
         }
       ],
-      "source_sha256": "651824fd9e2fd848204cc3a6c6db34d2b8022ee8f5bb72803bb6a79d33e420c5",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_destructor_0063b840.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_destructor_0063b840",
       "source_order": 191238
     },
     {
@@ -9049,13 +9130,12 @@
           "resolved": 11233272
         }
       ],
-      "source_sha256": "4bc1f33339d4dcd158657d80e788ecfebd820ac30ec2036e2c7d27610e93f081",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Draw_Events_0063bb40.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Draw_Events_0063bb40",
       "source_order": 191241
     },
     {
@@ -9164,13 +9244,12 @@
           "resolved": 11233260
         }
       ],
-      "source_sha256": "32d2504c3e920872b50f288688c38b2f9712aa4ffd06e4c602d7cea0300b293c",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Remove_Finished_0063bef0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Remove_Finished_0063bef0",
       "source_order": 191243
     },
     {
@@ -9271,13 +9350,12 @@
           "resolved": 65
         }
       ],
-      "source_sha256": "26b870c2bea4415d331067ccb832980d1f3fa3159be47c158e1c2ebf6560c238",
-      "source": "src/recovered/classes/RadarEventClass/Submit_Radar_Event_0063b5b0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Submit_Radar_Event_0063b5b0",
       "source_order": 191234
     },
     {
@@ -9306,13 +9384,12 @@
           "resolved": 8031588
         }
       ],
-      "source_sha256": "47a65ca1ec22a14c0b394033e238d667fbbf14822b0a53211f75d0d43fa3c1dd",
-      "source": "src/recovered/classes/RadarEventClass/Can_Suppress_Radar_Event_0063b6b0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Can_Suppress_Radar_Event_0063b6b0",
       "source_order": 191236
     },
     {
@@ -9621,14 +9698,13 @@
           "resolved": 6536310
         }
       ],
-      "source_sha256": "bc4ebd7bf0de4d7b769571a18f08b3cd60210dc16179d58a332ed2913e0c2a38",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
       "switch_data_bytes": 61,
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Draw_0063bb90.cpp",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Draw_0063bb90",
       "source_order": 191242
     },
     {
@@ -9713,13 +9789,12 @@
           "resolved": 11233272
         }
       ],
-      "source_sha256": "8ed3f86ef71f26857b348999d418b29ec84080dd6c491817bdf5f5cd401b2c61",
-      "source": "src/recovered/classes/RadarEventClass/Try_Suppress_Radar_Event_0063bfa0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Try_Suppress_Radar_Event_0063bfa0",
       "source_order": 191244
     },
     {
@@ -9900,13 +9975,12 @@
           "resolved": 8599284
         }
       ],
-      "source_sha256": "2d973c19a4a8f200ed072845612eed6884c7675f086276acb4f041bcccae110b",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Plot_0063c080.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Plot_0063c080",
       "source_order": 191245
     },
     {
@@ -9967,13 +10041,12 @@
           "resolved": 1322547
         }
       ],
-      "source_sha256": "e4fc1bec92ce0a2350b706ab9af449d4efc0e2a2d894e4a8b38d0f3d0da5c07d",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Get_Event_Rect_0063c270.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Get_Event_Rect_0063c270",
       "source_order": 191246
     },
     {
@@ -10114,13 +10187,12 @@
           "resolved": 11233208
         }
       ],
-      "source_sha256": "c721a58160516ac5c507db8fcd50275a1a012745bb6a8f28d57c53dd618964d5",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_load_all_0063c380.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_load_all_0063c380",
       "source_order": 191247
     },
     {
@@ -10189,14 +10261,13 @@
           "resolved": 6538508
         }
       ],
-      "source_sha256": "cc26ad40ae6a3e92f5f5346eff0676c2f405dab86b0ca1d2d755c0eaad4f293c",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
       "switch_data_bytes": 29,
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Get_Max_Color_0063c490.cpp",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Get_Max_Color_0063c490",
       "source_order": 191248
     },
     {
@@ -10265,14 +10336,13 @@
           "resolved": 6538700
         }
       ],
-      "source_sha256": "1fe967ea16c489f445e30f9da329df87e6cefa1ca7faa2cd0661ae52ba4f8903",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
       "switch_data_bytes": 29,
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Get_Min_Color_0063c550.cpp",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Get_Min_Color_0063c550",
       "source_order": 191249
     },
     {
@@ -10325,13 +10395,12 @@
           "resolved": 11233304
         }
       ],
-      "source_sha256": "a63f8b1765d8fa219d35d83663fc516ebdc0effee6d7c20f69f85751e5dd4c8c",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_newest_cell_0063c6f0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_newest_cell_0063c6f0",
       "source_order": 191254
     },
     {
@@ -10440,13 +10509,12 @@
           "resolved": 11233304
         }
       ],
-      "source_sha256": "e4f0408b8270531a8fd56d1e46384808add5e3cf5d6b8c39ed28dff25c3c494d",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_previous_cell_0063c720.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_unknown_previous_cell_0063c720",
       "source_order": 191255
     },
     {
@@ -10643,13 +10711,12 @@
           "resolved": 7972664
         }
       ],
-      "source_sha256": "be7ad1de7bf96fed6b3818eb4b2003d42938ce320f08da0c3179287137ab3fef",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_Process_0063b940.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_Process_0063b940",
       "source_order": 191240
     },
     {
@@ -10854,13 +10921,12 @@
           "resolved": 11233260
         }
       ],
-      "source_sha256": "9ec63b3633c6265277a054ae55229c53041fcb5a7372977383de7ad86596539f",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_constructor_0063b6c0.cpp",
+      "source_sha256": "49b8ec803e504a80e14a03899425848d4fb18abb5b7e04c7a452bb85950acbad",
+      "source": "src/recovered/revent.cpp",
       "population": "population-3996",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_constructor_0063b6c0",
       "source_order": 191237
     }
   ]
