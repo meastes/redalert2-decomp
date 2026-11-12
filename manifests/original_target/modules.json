@@ -36829,5 +36829,32 @@
    }
   ],
   "unit_functions": 21
+ },
+ "ahandle": {
+  "source": "src/recovered/ahandle.cpp",
+  "route": "A",
+  "unit": "ahandle.cpp",
+  "data": [],
+  "population": "population-4182",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00411420",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00411400",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/00411400.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   }
+  ],
+  "unit_functions": 17
  }
 }

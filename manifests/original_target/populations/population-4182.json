@@ -4,8 +4,8 @@
     "id": "population-4182",
     "inventory_sha256": "a9397d24c9d7941a9445b82383ce1a36c4cd6706d3e55f562efe39def8bfcf67",
     "gaps_sha256": "d2d34769a4abc1022b8b69d400106ea3b075dbc1c96dcd3b9c094ed886ed8e5d",
-    "historical_population_sha256": "dece874da77068299425a43295b6d50d84598f29be0502be064ef1007c316ac0",
-    "historical_acceptance_sha256": "34b8251f49b228c47f50d6c29d2fb1b03fbdf60149f4d12c36e6d007bcbf0fcf"
+    "historical_population_sha256": "112541332297837d26f700f6ee63c01bce7d041dadca9e113ea20e2cf42401ee",
+    "historical_acceptance_sha256": "a164054f479b6e040dbf57009fa8a62cebe09d76ce28a3a0943a3a12c3743377"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -6987,7 +6987,128 @@
     "?Pause@VocStaticSound@@QAEXXZ": 7423072,
     "?Pause@ScoreAnimClass@@UAEXXZ": 6718208,
     "?Pause@MSAnim@@UAEXXZ": 5962768,
-    "?Pause@Anim@Voices@WorldDominationTour@@UAEXXZ": 7547728
+    "?Pause@Anim@Voices@WorldDominationTour@@UAEXXZ": 7547728,
+    "?Draw_Frame@BinkClass@@QAE_NPAVSurface@@HH@Z": 4392448,
+    "?ID@?$DynamicVectorClass@PAUDamageGroup@@@@UAEHPBQAUDamageGroup@@@Z": 4717856,
+    "?ID@?$VectorClass@PAUDamageGroup@@@@UAEHABQAUDamageGroup@@@Z": 4718192,
+    "?ID@?$VectorClass@PAUDamageGroup@@@@UAEHPBQAUDamageGroup@@@Z": 4718256,
+    "?ID@?$DynamicVectorClass@PAUDamageGroup@@@@UAEHABQAUDamageGroup@@@Z": 4718464,
+    "?Pause@BinkClass@@QAEX_N@Z": 4391936,
+    "?Play@BinkClass@@QAEXXZ": 4391984,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?CreateInstance@?$TClassFactory@VTerrainTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6887600,
+    "?CreateInstance@?$TClassFactory@VTerrainClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6887984,
+    "?CreateInstance@?$TClassFactory@VSuperClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6888752,
+    "?CreateInstance@?$TClassFactory@VTactical@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6889136,
+    "?CreateInstance@?$TClassFactory@VEMPulseClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6889904,
+    "?CreateInstance@?$TClassFactory@VLightSourceClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6890288,
+    "?CreateInstance@?$TClassFactory@VSideClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6890672,
+    "?CreateInstance@?$TClassFactory@VTiberiumClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6891056,
+    "?CreateInstance@?$TClassFactory@VTubeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6891440,
+    "?CreateInstance@?$TClassFactory@VBuildingLightClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6892208,
+    "?CreateInstance@?$TClassFactory@VWaypointPathClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6892592,
+    "?CreateInstance@?$TClassFactory@VTemporalClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6892976,
+    "?CreateInstance@?$TClassFactory@VSpawnManagerClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6893360,
+    "?CreateInstance@?$TClassFactory@VCaptureManagerClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6893744,
+    "?CreateInstance@?$TClassFactory@VParasiteClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6894128,
+    "?CreateInstance@?$TClassFactory@VRadSiteClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6894896,
+    "?CreateInstance@?$TClassFactory@VTEventClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6895280,
+    "?CreateInstance@?$TClassFactory@VVoxelAnimClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6896048,
+    "?CreateInstance@?$TClassFactory@VTActionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6896432,
+    "?CreateInstance@?$TClassFactory@VTriggerTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6897200,
+    "?CreateInstance@?$TClassFactory@VScriptTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6897968,
+    "?CreateInstance@?$TClassFactory@VTagClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6898352,
+    "?CreateInstance@?$TClassFactory@VTagTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6898736,
+    "?CreateInstance@?$TClassFactory@VTeamTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6899504,
+    "?CreateInstance@?$TClassFactory@VTaskForceClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6899888,
+    "?CreateInstance@?$TClassFactory@VUnitTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6900272,
+    "?CreateInstance@?$TClassFactory@VBuildingTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6900656,
+    "?CreateInstance@?$TClassFactory@VAircraftTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6901040,
+    "?CreateInstance@?$TClassFactory@VInfantryTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6901424,
+    "?CreateInstance@?$TClassFactory@VBulletTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6901808,
+    "?CreateInstance@?$TClassFactory@VIsometricTileTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6902192,
+    "?CreateInstance@?$TClassFactory@VOverlayTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6902576,
+    "?CreateInstance@?$TClassFactory@VUnitClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6903344,
+    "?CreateInstance@?$TClassFactory@VBuildingClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6903728,
+    "?CreateInstance@?$TClassFactory@VInfantryClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6904496,
+    "?CreateInstance@?$TClassFactory@VAnimClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6904880,
+    "?CreateInstance@?$TClassFactory@VAnimTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6905264,
+    "?CreateInstance@?$TClassFactory@VHouseTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6905648,
+    "?CreateInstance@?$TClassFactory@VHouseClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6906032,
+    "?CreateInstance@?$TClassFactory@VDriveLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6906416,
+    "?CreateInstance@?$TClassFactory@VJumpjetLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6906800,
+    "?CreateInstance@?$TClassFactory@VHoverLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6907184,
+    "?CreateInstance@?$TClassFactory@VRocketLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6907568,
+    "?CreateInstance@?$TClassFactory@VWalkLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6908336,
+    "?CreateInstance@?$TClassFactory@VDropPodLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6908720,
+    "?CreateInstance@?$TClassFactory@VFlyLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6909104,
+    "?CreateInstance@?$TClassFactory@VMechLocomotionClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6909872,
+    "?CreateInstance@?$TClassFactory@VBulletClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6910640,
+    "?CreateInstance@?$TClassFactory@VFactoryClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6911024,
+    "?CreateInstance@?$TClassFactory@VWeaponTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6911792,
+    "?CreateInstance@?$TClassFactory@VParticleClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6912176,
+    "?CreateInstance@?$TClassFactory@VParticleTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6912560,
+    "?CreateInstance@?$TClassFactory@VParticleSystemClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6912944,
+    "?CreateInstance@?$TClassFactory@VParticleSystemTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6913328,
+    "?CreateInstance@?$TClassFactory@VAITriggerTypeClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6913712,
+    "?CreateInstance@?$TClassFactory@VNeuronClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6914096,
+    "?CreateInstance@?$TClassFactory@VFoggedObjectClass@@@@UAGJPAUIUnknown@@ABUGUID@@PAPAX@Z": 6914480,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?ID@?$DynamicVectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": 4378064,
+    "?ID@?$VectorClass@VCell@@@@UAEHABVCell@@@Z": 4378592,
+    "?ID@?$DynamicVectorClass@VCell@@@@UAEHABVCell@@@Z": 4378912,
+    "?ID@?$VectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": 4379344,
+    "?ID@?$VectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z": 4642992,
+    "?ID@?$DynamicVectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z": 4643376,
+    "?ID@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4989632,
+    "?ID@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4990016,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5039776,
+    "?ID@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5040560,
+    "?ID@?$VectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207200,
+    "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207568,
+    "?ID@?$VectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208016,
+    "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208384,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHABV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z": 5210704,
+    "?ID@?$VectorClass@UZoneConnectionClass@@@@UAEHABUZoneConnectionClass@@@Z": 5681840,
+    "?ID@?$DynamicVectorClass@UZoneConnectionClass@@@@UAEHABUZoneConnectionClass@@@Z": 5682304,
+    "?ID@?$VectorClass@USubzoneTrackingStruct@@@@UAEHABUSubzoneTrackingStruct@@@Z": 5683136,
+    "?ID@?$DynamicVectorClass@USubzoneTrackingStruct@@@@UAEHABUSubzoneTrackingStruct@@@Z": 5683696,
+    "?ID@?$VectorClass@U?$TRect@H@@@@UAEHABU?$TRect@H@@@Z": 5826240,
+    "?ID@?$VectorClass@UAcceleratorTracker@@@@UAEHABUAcceleratorTracker@@@Z": 5990080,
+    "?ID@?$DynamicVectorClass@UAcceleratorTracker@@@@UAEHABUAcceleratorTracker@@@Z": 5990448,
+    "?ID@?$VectorClass@UUndoInfoStruct@@@@UAEHABUUndoInfoStruct@@@Z": 6844768,
+    "?ID@?$DynamicVectorClass@UUndoInfoStruct@@@@UAEHABUUndoInfoStruct@@@Z": 6845168,
+    "?ID@?$VectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6998848,
+    "?ID@?$DynamicVectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6999296,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEHABV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z": 7079408,
+    "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHABUCentroid@WorldDominationTour@@@Z": 7518288,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "??1IUnknownPtr@@QAE@XZ": 6915040,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__real@4@4003f000000000000000": 8030272,
+    "__real@4@40068c00000000000000": 8030200,
+    "__real@4@4005d800000000000000": 8030196,
+    "__real@4@40018000000000000000": 7980236,
+    "__real@4@4002a000000000000000": 7980232,
+    "__real@4@40008000000000000000": 7980228,
+    "__real@8@400d8000000000000000": 7983264,
+    "__real@8@3fffccccccccccccd000": 8020032,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "_WinMain@16": 6873728,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -7007,13 +7128,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5a9bd1333a736806794087fa4c01765e17a6ad5adb9bf4b29fe6565e591b0e6f",
       "relocations": [],
-      "source_sha256": "7246465a3661d51528e1bc7b2dfae7b86833c6d96b5a70a191b2e009a0753f24",
-      "source": "src/recovered/vqa/Ahandle_Lock_Audio_Handler_00412370.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Lock_Audio_Handler_00412370",
       "source_order": 213035
     },
     {
@@ -7033,13 +7153,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5a9bd1333a736806794087fa4c01765e17a6ad5adb9bf4b29fe6565e591b0e6f",
       "relocations": [],
-      "source_sha256": "54594df1f668c4f4c32102d6d966d488e28cc159aaecc12988ae5ab8a4cd46d2",
-      "source": "src/recovered/vqa/Ahandle_Unlock_Audio_Handler_00412380.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Unlock_Audio_Handler_00412380",
       "source_order": 213036
     },
     {
@@ -7116,13 +7235,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "e196818d12fccc6fcf0b5e87b12a3a531760977f3d30ac9c8b5b195000329e26",
-      "source": "src/recovered/vqa/Ahandle_Timer_Callback_Audio_Handler_00411420.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Timer_Callback_Audio_Handler_00411420",
       "source_order": 213022
     },
     {
@@ -7535,14 +7653,13 @@
           "resolved": 4265848
         }
       ],
-      "source_sha256": "3b0ac9f9950a71efa8d879cb6af9b7325d2ca7a8a4b41ccb77ffece0fae00701",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
       "switch_data_bytes": 32,
-      "source": "src/recovered/vqa/Ahandle_Stream_Audio_Handler_004115a0.cpp",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Stream_Audio_Handler_004115a0",
       "source_order": 213023
     },
     {
@@ -7755,13 +7872,12 @@
           "resolved": 4294921906
         }
       ],
-      "source_sha256": "1fdbc8399ad8399b0885e5351856af18494d116c968504d7c1936901ed7fc63c",
-      "source": "src/recovered/vqa/Ahandle_Open_Audio_Handler_004118a0.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Open_Audio_Handler_004118a0",
       "source_order": 213024
     },
     {
@@ -7950,13 +8066,12 @@
           "resolved": 4294921610
         }
       ],
-      "source_sha256": "58e992a2098f7b0e0816249f94b7cde0d7ef53ba1e2bb51f2f99dfb436003555",
-      "source": "src/recovered/vqa/Ahandle_Close_Audio_Handler_00411a60.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Close_Audio_Handler_00411a60",
       "source_order": 213025
     },
     {
@@ -8121,13 +8236,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "57c9dcd3f39dabc76b92de9ceef0a4d8c74fb32f1f43fce9b374fe5cabd1f3d5",
-      "source": "src/recovered/vqa/Ahandle_Start_Audio_Handler_00411b70.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Start_Audio_Handler_00411b70",
       "source_order": 213026
     },
     {
@@ -8244,13 +8358,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "0f3a65932495c40532a1b23c273c0c69330bd41878ec69a652fa9f0cc097cc88",
-      "source": "src/recovered/vqa/Ahandle_Load_Audio_Handler_00411d80.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Load_Audio_Handler_00411d80",
       "source_order": 213027
     },
     {
@@ -8295,13 +8408,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "1f52e3c6fbaf9803f44012a5227b244c09cbf6ccc42ffe9627db426e677d41ee",
-      "source": "src/recovered/vqa/Ahandle_Pause_Audio_Handler_00411fb0.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Pause_Audio_Handler_00411fb0",
       "source_order": 213028
     },
     {
@@ -8386,13 +8498,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "8ff76c8e1af04bb771c9017743a0b835f874577108a94c110085df7b81630231",
-      "source": "src/recovered/vqa/Ahandle_Play_Audio_Handler_00412000.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Play_Audio_Handler_00412000",
       "source_order": 213029
     },
     {
@@ -8445,13 +8556,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "e18190496daac5f7a4abb2ccf3feda2c09d4694c03da0efd9e5cc7ededef4d87",
-      "source": "src/recovered/vqa/Ahandle_Stop_Audio_Handler_004120a0.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Stop_Audio_Handler_004120a0",
       "source_order": 213030
     },
     {
@@ -8544,13 +8654,12 @@
           "resolved": 7971264
         }
       ],
-      "source_sha256": "4675dd5ade02b5ffef5fab7bff6e4be3d0c2431a4865550702f8e68705686bba",
-      "source": "src/recovered/vqa/Ahandle_AudioCallback_00412120.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_AudioCallback_00412120",
       "source_order": 213031
     },
     {
@@ -8579,13 +8688,12 @@
           "resolved": 777675
         }
       ],
-      "source_sha256": "5008f8a7257c4458e59dfe1784d3cb049a21a747f1d042a05a720ab0d899bd82",
-      "source": "src/recovered/vqa/Ahandle_Simple_Timer_Callback_Audio_Handler_004122c0.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Simple_Timer_Callback_Audio_Handler_004122c0",
       "source_order": 213032
     },
     {
@@ -8678,13 +8786,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "154ffc87282e0364f3be12246598bf1da742c2fa10136a19497ec003b7b5a74d",
-      "source": "src/recovered/vqa/Ahandle_Suspend_Movie_Audio_004122d0.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Suspend_Movie_Audio_004122d0",
       "source_order": 213033
     },
     {
@@ -8777,13 +8884,12 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "4ec99bacabc8715ae86f6b22745d67ed81273a9079bdd067c2296c7563b27aaf",
-      "source": "src/recovered/vqa/Ahandle_Resume_Movie_Audio_00412320.cpp",
+      "source_sha256": "d3aed3e6f8e880c616e089367965b622e37535bf89290ec19265d3189d2c73eb",
+      "source": "src/recovered/ahandle.cpp",
       "population": "population-4182",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Ahandle_Resume_Movie_Audio_00412320",
       "source_order": 213034
     }
   ]
