@@ -1715,7 +1715,7 @@
   {"index": 1708, "slot": "0x007CAAB4", "entry": "0x0059EF80", "symbol": "_$E32", "source": "src/recovered/header_statics/0059ede0/HeaderStatics_k_init_0059ef80.cpp", "kind": "implicit"},
   {"index": 1709, "slot": "0x007CAAB8", "entry": "0x0059EF90", "symbol": "_$E35", "source": "src/recovered/header_statics/0059ede0/HeaderStatics_l_init_0059ef90.cpp", "kind": "implicit"},
   {"index": 1710, "slot": "0x007CAABC", "entry": "0x0059EFB0", "symbol": "_$E38", "source": "src/recovered/header_statics/0059ede0/HeaderStatics_static_rect_init_0059efb0.cpp", "kind": "implicit"},
-  {"index": 1711, "slot": "0x007CAAC0", "entry": "0x0059EFD0", "symbol": "_$E87", "source": "src/recovered/classes/MouseClass/MouseClass_Timer_init_0059efd0.cpp", "kind": "implicit"},
+  {"index": 1711, "slot": "0x007CAAC0", "entry": "0x0059EFD0", "symbol": "_$E87", "source": "src/recovered/mouse.cpp", "kind": "implicit"},
   {"index": 1712, "slot": "0x007CAAC4", "entry": "0x005A0060", "symbol": "_$E2", "source": "src/recovered/header_statics/005a0060/HeaderStatics_empty_rect_init_005a0060.cpp", "kind": "implicit"},
   {"index": 1713, "slot": "0x007CAAC8", "entry": "0x005A0080", "symbol": "_$E5", "source": "src/recovered/header_statics/005a0060/HeaderStatics_diagonal_init_005a0080.cpp", "kind": "implicit"},
   {"index": 1714, "slot": "0x007CAACC", "entry": "0x005A00B0", "symbol": "_$E8", "source": "src/recovered/header_statics/005a0060/HeaderStatics_b_init_005a00b0.cpp", "kind": "implicit"},
