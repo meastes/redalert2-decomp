@@ -37795,5 +37795,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 7
+ },
+ "link": {
+  "source": "src/recovered/link.cpp",
+  "route": "A",
+  "unit": "link.cpp",
+  "data": [],
+  "population": "population-1627",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00538f60",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 12
  }
 }
