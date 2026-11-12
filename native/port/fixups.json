@@ -961,21 +961,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Bank_Create_004019e0.cpp",
+   "source": "src/recovered/audcache.cpp",
    "old": "    bank->Pieces = Audio_Pool_Create(bytes / (block + 0x1c), block + 0x1c);\n    bank->Entries = Audio_Pool_Create(entries, 100);\n",
    "new": "    bank->Pieces = Audio_Pool_Create(bytes / (block + (int)sizeof(AudioSourceInfo) + 4), block + (int)sizeof(AudioSourceInfo) + 4);   // NATIVE: was block + 0x1c\n    bank->Entries = Audio_Pool_Create(entries, (int)sizeof(AudioBankEntry));   // NATIVE: was 100\n",
    "why": "The audio pools are sized with VC6 struct sizes: bank pieces block + 0x1C (an AudioSourceInfo header, 0x18 bytes, plus 4, with the data after it), bank entries 100 (sizeof(AudioBankEntry) 0x64) and events 0x280 (sizeof(AudioEvent)). Natively the structs are 0x30, 0x98 and 0x338 bytes, so pieces' data overwrote their own headers and entries/events overran their pool slots (Scout1098: skirmish with audio faulted copying sample data from a garbage piece address). The native view sizes them from the structs (the piece data after the header plus the same 4 bytes). Same meaning.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Bank_Load_00401c00.cpp",
+   "source": "src/recovered/audcache.cpp",
    "old": "            piece->Init((char *)piece + 0x1c, size);\n",
    "new": "            piece->Init((char *)piece + sizeof(AudioSourceInfo) + 4, size);   // NATIVE: was + 0x1c\n",
    "why": "The audio pools are sized with VC6 struct sizes: bank pieces block + 0x1C (an AudioSourceInfo header, 0x18 bytes, plus 4, with the data after it), bank entries 100 (sizeof(AudioBankEntry) 0x64) and events 0x280 (sizeof(AudioEvent)). Natively the structs are 0x30, 0x98 and 0x338 bytes, so pieces' data overwrote their own headers and entries/events overran their pool slots (Scout1098: skirmish with audio faulted copying sample data from a garbage piece address). The native view sizes them from the structs (the piece data after the header plus the same 4 bytes). Same meaning.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Bank_Load_00401c00.cpp",
+   "source": "src/recovered/audcache.cpp",
    "old": "            int read = Audio_Bag_Read(bank->Bag, (char *)piece + 0x1c, size);\n",
    "new": "            int read = Audio_Bag_Read(bank->Bag, (char *)piece + sizeof(AudioSourceInfo) + 4, size);   // NATIVE: was + 0x1c\n",
    "why": "The audio pools are sized with VC6 struct sizes: bank pieces block + 0x1C (an AudioSourceInfo header, 0x18 bytes, plus 4, with the data after it), bank entries 100 (sizeof(AudioBankEntry) 0x64) and events 0x280 (sizeof(AudioEvent)). Natively the structs are 0x30, 0x98 and 0x338 bytes, so pieces' data overwrote their own headers and entries/events overran their pool slots (Scout1098: skirmish with audio faulted copying sample data from a garbage piece address). The native view sizes them from the structs (the piece data after the header plus the same 4 bytes). Same meaning.",
