@@ -30558,5 +30558,79 @@
    }
   ],
   "unit_functions": 101
+ },
+ "vqa": {
+  "source": "src/recovered/vqa.cpp",
+  "route": "A",
+  "unit": "vqa.cpp",
+  "data": [],
+  "population": "population-3510",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "0071c510",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071c550",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d7c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d7f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d810",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d820",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d860",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d910",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d940",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d980",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071d9a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071da50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071da80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0071dad0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "0071dad0",
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 69
  }
 }
