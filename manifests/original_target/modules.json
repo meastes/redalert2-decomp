@@ -23948,5 +23948,45 @@
    }
   ],
   "unit_functions": 30
+ },
+ "progress": {
+  "source": "src/recovered/progress.cpp",
+  "route": "A",
+  "unit": "progress.cpp",
+  "data": [],
+  "population": "population-3898",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_SHAPE_FRAME_RESULT",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [
+   {
+    "before": "006201c0",
+    "lines": 1
+   }
+  ],
+  "held_rows": [
+   {
+    "entry": "0061ee80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0061eed0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0061fc20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00620050",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00620050",
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 51
  }
 }
