@@ -120,6 +120,12 @@
    "padding_bytes": 15
   },
   {
+   "symbol": "?get@Leaf_4131d0@@QAEXI@Z",
+   "entry": "004131d0",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?Unknown_004131E0@UnknownTracker839EA0@@QAEXPAVFootClass@@@Z",
    "entry": "004131e0",
    "body_bytes": 236,
@@ -150,7 +156,7 @@
    "padding_bytes": 13
   }
  ],
- "code_bytes": 4160,
+ "code_bytes": 4176,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -376,6 +382,12 @@
    "function_entry": true
   },
   {
+   "site": "006ecb90",
+   "symbol": "?Unknown_004131D0@UnknownTracker839EA0@@QAEXPAVAbstractClass@@@Z",
+   "target": "004131d0",
+   "function_entry": true
+  },
+  {
    "site": "006c6530",
    "symbol": "?Unknown_004128A0@UnknownTracker839EA0@@QAEXPAVCellClass@@H@Z",
    "target": "004128a0",
@@ -501,6 +513,10 @@
   {
    "entry": "00413590",
    "population": "population-3943"
+  },
+  {
+   "entry": "004131d0",
+   "population": "population-4352"
   }
  ],
  "residuals": [
@@ -519,14 +535,6 @@
    "population": "population-3943",
    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
    "cause": "held by population-3943; needs header state the unit does not have: #define RA2_AIRCRAFT_OWNER_FIRE; #define RA2_LOCOMOTION_COM_VALUE_TYPES"
-  },
-  {
-   "kind": "flipped",
-   "entry": "004131d0",
-   "bytes": 3,
-   "population": "population-4352",
-   "source": "src/recovered/004131d0.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
   },
   {
    "kind": "split",
@@ -568,15 +576,22 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "006ecb90",
+   "target": "004131d0",
+   "symbol": "?Unknown_004131D0@UnknownTracker839EA0@@QAEXPAVAbstractClass@@@Z",
+   "module_symbol": "?get@Leaf_4131d0@@QAEXI@Z"
+  }
+ ],
+ "stand_in_reference_count": 1,
  "residual_split": {
   "rows": 5,
   "bytes": 431
  },
  "residual_flipped": {
-  "rows": 2,
-  "bytes": 80
+  "rows": 1,
+  "bytes": 77
  },
  "residual_kept": {
   "rows": 0,
