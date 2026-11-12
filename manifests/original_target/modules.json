@@ -40793,5 +40793,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 21
+ },
+ "volinfo": {
+  "source": "src/recovered/volinfo.cpp",
+  "route": "A",
+  "unit": "volinfo.cpp",
+  "data": [],
+  "population": "population-3962",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00715090",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }
