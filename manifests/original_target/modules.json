@@ -38193,5 +38193,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 2
+ },
+ "audplay": {
+  "source": "src/recovered/audplay.cpp",
+  "route": "A",
+  "unit": "audplay.cpp",
+  "data": [],
+  "population": "population-3431",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00407480",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 34
  }
 }
