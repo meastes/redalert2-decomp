@@ -43990,5 +43990,32 @@
    }
   ],
   "unit_functions": 30
+ },
+ "smudge": {
+  "source": "src/recovered/smudge.cpp",
+  "route": "A",
+  "unit": "smudge.cpp",
+  "data": [],
+  "population": "population-2933",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006873d0",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "006877e0",
+    "bytes": 3,
+    "population": "population-3817",
+    "source": "src/recovered/006877e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 28
  }
 }
