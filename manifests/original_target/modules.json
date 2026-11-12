@@ -37364,5 +37364,23 @@
    }
   ],
   "unit_functions": 4
+ },
+ "control": {
+  "source": "src/recovered/control.cpp",
+  "route": "A",
+  "unit": "control.cpp",
+  "data": [],
+  "population": "population-1628",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00483410",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 9
  }
 }
