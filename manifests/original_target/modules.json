@@ -41167,5 +41167,23 @@
    }
   ],
   "unit_functions": 32
+ },
+ "modemreg": {
+  "source": "src/recovered/modemreg.cpp",
+  "route": "A",
+  "unit": "modemreg.cpp",
+  "data": [],
+  "population": "population-3677",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0059cba0",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }

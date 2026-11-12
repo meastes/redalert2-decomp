@@ -1,43 +1,62 @@
-// ModemRegistryEntryClass::ModemRegistryEntryClass (0x0059CD00)
-#include "shared/null_modem.hpp"
+// modemreg.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/modemreg.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/win_modem.hpp"
 #include "shared/crt_string.hpp"
+#include "shared/null_modem.hpp"
 #include "shared/crt_memory.hpp"
 #include "shared/crt_tokens.hpp"
 #include "shared/debug_printf.hpp"
 #include "shared/unknown_globals.hpp"
-// @ref ?Search_Registry_Key@@YIPAUHKEY__@@PAU1@PBD1@Z=0059cba0
-// @ref ?unknown_flag_839c4c@@3_NA=00839c4c
-// @ref ??_C@_04MBMK@?$CF04d?$AA@=007e2abc
-// @ref ??_C@_05LCAF@Class?$AA@=007e29a4
-// @ref ??_C@_05LDDB@Model?$AA@=007e2994
-// @ref ??_C@_06LCIG@Driver?$AA@=007e2800
-// @ref ??_C@_08BIGC@Settings?$AA@=007e2940
-// @ref ??_C@_08IDAB@PORTNAME?$AA@=007e27f4
-// @ref ??_C@_0BA@LKPI@Compression_Off?$AA@=007e2884
-// @ref ??_C@_0BA@MKJO@ErrorControl_On?$AA@=007e2930
-// @ref ??_C@_0BB@FGMM@ErrorControl_Off?$AA@=007e28f4
-// @ref ??_C@_0BB@LGEI@FlowControl_Hard?$AA@=007e2848
-// @ref ??_C@_0BC@INBJ@Modem?5name?5is?5?$CFs?6?$AA@=007e2980
-// @ref ??_C@_0BG@FEH@Modem?5attached?5to?5?$CFs?6?$AA@=007e294c
-// @ref ??_C@_0BK@JAHE@PNP?5Modem?5attached?5to?5?$CFs?6?$AA@=007e27d8
-// @ref ??_C@_0CD@JMLE@Failed?5to?5find?5port?5for?5device?5?$CF@=007e27b4
-// @ref ??_C@_0CF@LIPE@Modem?5compression?5enable?5string?3@=007e2894
-// @ref ??_C@_0CG@BALI@Modem?5compression?5disable?5string@=007e285c
-// @ref ??_C@_0CH@BJBL@Modem?5error?5control?5enable?5strin@=007e2908
-// @ref ??_C@_0CH@OBIP@System?2CurrentControlSet?2Control@=007e2a18
-// @ref ??_C@_0CI@DKLF@System?2CurrentControlSet?2Control@=007e29ac
-// @ref ??_C@_0CI@PFBJ@Modem?5error?5control?5disable?5stri@=007e28cc
-// @ref ??_C@_0CO@PGCH@System?2CurrentControlSet?2Service@=007e2a8c
-// @ref ??_C@_0CP@GHI@Modem?5hardware?5flow?5control?5enab@=007e2818
-// @ref ??_C@_0ED@KIFK@Unable?5to?5find?5System?2CurrentCon@=007e29d4
-// @ref ??_C@_0EK@LGKK@Unable?5to?5find?5System?2CurrentCon@=007e2a40
-// @ref ??_C@_0L@LPIL@AttachedTo?$AA@=007e2974
-// @ref ??_C@_0O@DNPK@PnPAttachedTo?$AA@=007e2964
-// @ref ??_C@_0P@POLI@Compression_On?$AA@=007e28bc
-// @ref ??_C@_06KIEN@Modem?2?$AA@=007e2810
-// @ref ??_C@_01PCFE@?2?$AA@=007cc944
-// @ref ??_C@_04KFCP@Enum?$AA@=007e2808
-// @ref ??_C@_05BJKG@Modem?$AA@=007e299c
+
+
+// HKEY __fastcall Search_Registry_Key(HKEY key, char const *value_name, char const *value) (0x0059CBA0)
+
+HKEY __fastcall Search_Registry_Key(HKEY key, char const *value_name, char const *value)
+{
+    DWORD index = 0;
+    char *sub_key_name = new char[256];
+    DWORD sub_key_name_size = 256;
+    FILETIME last_write_time;
+    DWORD value_type;
+    unsigned char *key_value = new unsigned char[256];
+    DWORD key_value_size = 256;
+    LONG result;
+    do {
+        sub_key_name_size = 256;
+        result = RegEnumKeyExA(key, index++, sub_key_name, &sub_key_name_size, 0, 0, 0, &last_write_time);
+        if (result == 0) {
+            HKEY sub_key = Get_Registry_Sub_Key(key, sub_key_name, false);
+            if (sub_key) {
+                key_value_size = 256;
+                if (RegQueryValueExA(sub_key, value_name, 0, &value_type, key_value, &key_value_size) == 0) {
+                    if (value_type == REG_SZ && !strcmp((char *)key_value, value)) {
+                        delete[] sub_key_name;
+                        delete[] key_value;
+                        return sub_key;
+                    }
+                }
+                HKEY found = Search_Registry_Key(sub_key, value_name, value);
+                RegCloseKey(sub_key);
+                if (found) {
+                    delete[] sub_key_name;
+                    delete[] key_value;
+                    return found;
+                }
+            }
+        }
+    } while (result == 0);
+    delete[] sub_key_name;
+    delete[] key_value;
+    return 0;
+}
+
+
+// ModemRegistryEntryClass::ModemRegistryEntryClass (0x0059CD00)
 
 ModemRegistryEntryClass::ModemRegistryEntryClass(int modem_number)
 {
@@ -191,5 +210,48 @@ ModemRegistryEntryClass::ModemRegistryEntryClass(int modem_number)
             ModemDeviceName = 0;
         }
         RegCloseKey(key);
+    }
+}
+
+
+// ModemRegistryEntryClass::~ModemRegistryEntryClass (0x0059D4F0)
+
+ModemRegistryEntryClass::~ModemRegistryEntryClass()
+{
+    Clear_0059d500();
+}
+
+
+// ModemRegistryEntryClass::Clear_0059d500 (0x0059D500)
+
+void ModemRegistryEntryClass::Clear_0059d500()
+{
+    if (ModemName) {
+        delete[] ModemName;
+        ModemName = 0;
+    }
+    if (ModemDeviceName) {
+        delete[] ModemDeviceName;
+        ModemDeviceName = 0;
+    }
+    if (ErrorCorrectionEnable) {
+        delete[] ErrorCorrectionEnable;
+        ErrorCorrectionEnable = 0;
+    }
+    if (ErrorCorrectionDisable) {
+        delete[] ErrorCorrectionDisable;
+        ErrorCorrectionDisable = 0;
+    }
+    if (CompressionEnable) {
+        delete[] CompressionEnable;
+        CompressionEnable = 0;
+    }
+    if (CompressionDisable) {
+        delete[] CompressionDisable;
+        CompressionDisable = 0;
+    }
+    if (HardwareFlowControl) {
+        delete[] HardwareFlowControl;
+        HardwareFlowControl = 0;
     }
 }
