@@ -2478,7 +2478,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/GraphicMenu/GraphicMenu_Run_004de9e0.cpp",
+   "source": "src/recovered/grphmenu.cpp",
    "old": "selected->Play_Sound((int)&Engine);",
    "new": "selected->Play_Sound((intptr_t)&Engine);   /* NATIVE: pointer-sized */",
    "why": "GraphicMenu::Run 0x004DE9E0 passes the menu's MSEngine to the selected item's Play_Sound (slot 3) as (int)&Engine and GraphicMenuImageItem::Play_Sound 0x004DFE70 casts it back (MSEngine *) to queue the item's movie on engine->Anims and wait for it. Natively the int cut the 64-bit address (a main-menu item with a select movie faulted). The slot's argument is pointer-sized natively. Scout1246 (64/32 audit, Scout1242 finding).",
