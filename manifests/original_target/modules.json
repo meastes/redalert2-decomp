@@ -28710,5 +28710,392 @@
    }
   ],
   "unit_functions": 62
+ },
+ "houstype": {
+  "source": "src/recovered/houstype.cpp",
+  "route": "A",
+  "unit": "houstype.cpp",
+  "data": [],
+  "population": "population-3625",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004f90f0",
+    "lines": 8
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004fa570",
+    "bytes": 42,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_InfantryTypeClass_ptr/DynamicVectorClass_InfantryTypeClass_ptr_Clear_004fa570.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa5a0",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_InfantryTypeClass_ptr/DynamicVectorClass_InfantryTypeClass_ptr_ID_pointer_004fa5a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa5c0",
+    "bytes": 13,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/VectorClass_InfantryTypeClass_ptr_Fetch_004fa5c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa5d0",
+    "bytes": 42,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_UnitTypeClass_ptr/DynamicVectorClass_UnitTypeClass_ptr_Clear_004fa5d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa600",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_UnitTypeClass_ptr/DynamicVectorClass_UnitTypeClass_ptr_ID_pointer_004fa600.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa620",
+    "bytes": 13,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/VectorClass_UnitTypeClass_ptr_Fetch_004fa620.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa630",
+    "bytes": 34,
+    "population": "population-1621",
+    "source": "src/recovered/classes/TypeList_AircraftTypeClass_ptr/TypeList_AircraftTypeClass_ptr_default_constructor_004fa630.cpp",
+    "cause": "frozen in another population's inventory pass (population-1621)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa660",
+    "bytes": 42,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AircraftTypeClass_ptr/DynamicVectorClass_AircraftTypeClass_ptr_Clear_004fa660.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa690",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AircraftTypeClass_ptr/DynamicVectorClass_AircraftTypeClass_ptr_ID_pointer_004fa690.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa6b0",
+    "bytes": 13,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/VectorClass_AircraftTypeClass_ptr_Fetch_004fa6b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa6c0",
+    "bytes": 73,
+    "population": "population-1621",
+    "source": "src/recovered/classes/TypeList_InfantryTypeClass_ptr/TypeList_InfantryTypeClass_ptr_scalar_deleting_destructor_004fa6c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1621)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa710",
+    "bytes": 73,
+    "population": "population-1621",
+    "source": "src/recovered/classes/TypeList_UnitTypeClass_ptr/TypeList_UnitTypeClass_ptr_scalar_deleting_destructor_004fa710.cpp",
+    "cause": "frozen in another population's inventory pass (population-1621)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa760",
+    "bytes": 73,
+    "population": "population-1621",
+    "source": "src/recovered/classes/TypeList_AircraftTypeClass_ptr/TypeList_AircraftTypeClass_ptr_scalar_deleting_destructor_004fa760.cpp",
+    "cause": "frozen in another population's inventory pass (population-1621)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa910",
+    "bytes": 62,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/VectorClass_InfantryTypeClass_ptr_operator_equal_004fa910.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fa950",
+    "bytes": 174,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/VectorClass_InfantryTypeClass_ptr_Resize_004fa950.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004faa00",
+    "bytes": 39,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/VectorClass_InfantryTypeClass_ptr_Clear_004faa00.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004faa30",
+    "bytes": 51,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/VectorClass_InfantryTypeClass_ptr_ID_object_004faa30.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004faa70",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/VectorClass_InfantryTypeClass_ptr_ID_pointer_004faa70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004faa90",
+    "bytes": 93,
+    "population": "population-28",
+    "source": "src/recovered/word_storage/InitializeWordStorage_004faa90.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in /Users/user/Code/redalert2-native/.claude/worktrees/agent-a5218496cd4834951/build/refile/houstype/attempt)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fab40",
+    "bytes": 176,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_InfantryTypeClass_ptr/DynamicVectorClass_InfantryTypeClass_ptr_Resize_004fab40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fabf0",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/004fabf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fac40",
+    "bytes": 38,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_InfantryTypeClass_ptr/DynamicVectorClass_InfantryTypeClass_ptr_ID_object_004fac40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004face0",
+    "bytes": 62,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/VectorClass_UnitTypeClass_ptr_operator_equal_004face0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fad20",
+    "bytes": 174,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/VectorClass_UnitTypeClass_ptr_Resize_004fad20.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fadd0",
+    "bytes": 39,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/VectorClass_UnitTypeClass_ptr_Clear_004fadd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fae00",
+    "bytes": 51,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/VectorClass_UnitTypeClass_ptr_ID_object_004fae00.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fae40",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/VectorClass_UnitTypeClass_ptr_ID_pointer_004fae40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004fae60",
+    "bytes": 93,
+    "population": "population-28",
+    "source": "src/recovered/word_storage/InitializeWordStorage_004fae60.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in /Users/user/Code/redalert2-native/.claude/worktrees/agent-a5218496cd4834951/build/refile/houstype/attempt)"
+   },
+   {
+    "kind": "split",
+    "entry": "004faf10",
+    "bytes": 176,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_UnitTypeClass_ptr/DynamicVectorClass_UnitTypeClass_ptr_Resize_004faf10.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fafc0",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/004fafc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb010",
+    "bytes": 38,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_UnitTypeClass_ptr/DynamicVectorClass_UnitTypeClass_ptr_ID_object_004fb010.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb0b0",
+    "bytes": 62,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/VectorClass_AircraftTypeClass_ptr_operator_equal_004fb0b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb0f0",
+    "bytes": 174,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/VectorClass_AircraftTypeClass_ptr_Resize_004fb0f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb1a0",
+    "bytes": 39,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/VectorClass_AircraftTypeClass_ptr_Clear_004fb1a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb1d0",
+    "bytes": 51,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/VectorClass_AircraftTypeClass_ptr_ID_object_004fb1d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb210",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/VectorClass_AircraftTypeClass_ptr_ID_pointer_004fb210.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004fb230",
+    "bytes": 93,
+    "population": "population-28",
+    "source": "src/recovered/word_storage/InitializeWordStorage_004fb230.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in /Users/user/Code/redalert2-native/.claude/worktrees/agent-a5218496cd4834951/build/refile/houstype/attempt)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb2e0",
+    "bytes": 176,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AircraftTypeClass_ptr/DynamicVectorClass_AircraftTypeClass_ptr_Resize_004fb2e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb390",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/004fb390.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb3e0",
+    "bytes": 38,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AircraftTypeClass_ptr/DynamicVectorClass_AircraftTypeClass_ptr_ID_object_004fb3e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb410",
+    "bytes": 136,
+    "population": "population-1621",
+    "source": "src/recovered/classes/TypeList_AircraftTypeClass_ptr/TypeList_AircraftTypeClass_ptr_copy_constructor_004fb410.cpp",
+    "cause": "frozen in another population's inventory pass (population-1621)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004fb4a0",
+    "bytes": 136,
+    "population": "population-29",
+    "source": "src/recovered/word_storage/CopyWordStorage_004fb4a0.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in /Users/user/Code/redalert2-native/.claude/worktrees/agent-a5218496cd4834951/build/refile/houstype/attempt)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004fb530",
+    "bytes": 136,
+    "population": "population-29",
+    "source": "src/recovered/word_storage/CopyWordStorage_004fb530.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in /Users/user/Code/redalert2-native/.claude/worktrees/agent-a5218496cd4834951/build/refile/houstype/attempt)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb5c0",
+    "bytes": 74,
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_InfantryTypeClass_ptr/004fb5c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-22)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004fb610",
+    "bytes": 74,
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/004fb610.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in /Users/user/Code/redalert2-native/.claude/worktrees/agent-a5218496cd4834951/build/refile/houstype/attempt)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fb660",
+    "bytes": 74,
+    "population": "population-16",
+    "source": "src/recovered/classes/VectorClass_AircraftTypeClass_ptr/004fb660.cpp",
+    "cause": "frozen in another population's inventory pass (population-16)"
+   }
+  ],
+  "unit_functions": 77
  }
 }
