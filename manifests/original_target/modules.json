@@ -43440,5 +43440,56 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 8
+ },
+ "audcache": {
+  "source": "src/recovered/audcache.cpp",
+  "route": "A",
+  "unit": "audcache.cpp",
+  "data": [],
+  "population": "population-3481",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004019e0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00401be0",
+    "bytes": 22,
+    "population": "population-3817",
+    "source": "src/recovered/00401be0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00401fb0",
+    "bytes": 4,
+    "population": "population-3817",
+    "source": "src/recovered/00401fb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402020",
+    "bytes": 4,
+    "population": "population-3817",
+    "source": "src/recovered/00402020.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402030",
+    "bytes": 4,
+    "population": "population-4362",
+    "source": "src/recovered/unowned/AudioBankEntry_Get_Source_00402030.cpp",
+    "cause": "frozen in another population's inventory pass (population-4362)"
+   }
+  ],
+  "unit_functions": 12
  }
 }
