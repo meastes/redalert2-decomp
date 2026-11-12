@@ -43012,5 +43012,28 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 30
+ },
+ "sounddlg": {
+  "source": "src/recovered/sounddlg.cpp",
+  "route": "A",
+  "unit": "sounddlg.cpp",
+  "data": [],
+  "population": "population-3539",
+  "form": "include blocks held",
+  "switches": [
+   "THEME_SOUND_CONTROLS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "00688da0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00688da0",
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 3
  }
 }
