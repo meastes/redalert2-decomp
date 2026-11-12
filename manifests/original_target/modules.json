@@ -23988,5 +23988,31 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 51
+ },
+ "preview": {
+  "source": "src/recovered/preview.cpp",
+  "route": "A",
+  "unit": "preview.cpp",
+  "data": [],
+  "population": "population-4458",
+  "form": "one include block",
+  "switches": [
+   "RA2_CELL_OCCUPIER",
+   "RA2_COORD_FROM_CELL",
+   "MAP_PREVIEW_DECLARE_INTERNALS",
+   "TACTICAL_DECLARE_LEPTON_TO_MAP_PIXEL",
+   "CELL_DECLARE_PREVIEW_CELL_COLOR",
+   "RGB_DECLARE_ACCESSORS",
+   "RA2_CELL_AS_COORD"
+  ],
+  "include_blocks": [
+   {
+    "before": "0061d240",
+    "lines": 34
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 26
  }
 }
