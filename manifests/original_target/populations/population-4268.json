@@ -4,8 +4,8 @@
     "id": "population-4268",
     "inventory_sha256": "485b092d5b87135b0babcf0dadccf6bdb77f25d1165a844f13d4dac7d7fd896b",
     "gaps_sha256": "8b1bf65ff6c857e10b73481db364645274d1756d77a33acf54a1d3dc27a45cf0",
-    "historical_population_sha256": "a9f62ccf7aabde85aa6edd98608021316a1fa0adc6b67d4232f0e042c1cd5e16",
-    "historical_acceptance_sha256": "fafc990e1c823160312bc0453b41d6dc9656c9a3e61eed5a18e2cd66104803b5"
+    "historical_population_sha256": "ff21fd245eeb12b696937070b96dcb6c380931e44a16d6210dbfea446b80f12f",
+    "historical_acceptance_sha256": "b8ee96ef940c1bbdc14c660ea7802a75ddcee9b78ecd082b1cfb4780034919c9"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11353,7 +11353,18 @@
     "?Write_INI@MapPreviewClass@@QAE_NAAVCCINIClass@@@Z": 6413440,
     "?Read_File@VoxelPaletteLibrary@@QAEHPAVFileClass@@@Z": 7454176,
     "?Message_Handler@WWKeyboardClass@@QAEHPAUHWND__@@IIJ@Z": 5450336,
-    "?Is_Techno@AbstractClass@@QBE_NXZ": 7309936
+    "?Is_Techno@AbstractClass@@QBE_NXZ": 7309936,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -11414,8 +11425,8 @@
           "resolved": 11276056
         }
       ],
-      "source_sha256": "23fce15af21fd3c4a4cf4ba63eef95d249cbf9448c21452bfd27d037f41bec06",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_diagonal_init_006ef9f0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11464,8 +11475,8 @@
           "resolved": 11276128
         }
       ],
-      "source_sha256": "3f4f7744f02fe8fb673141939c1b49925241c9caece66d9bdd77ad5fda531cdc",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_b_init_006efa20.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11514,8 +11525,8 @@
           "resolved": 11276112
         }
       ],
-      "source_sha256": "b4afddca1274a644a011fcc5aa38f192b48e68e921c5887004a9bdfda28efbe9",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_c_init_006efa40.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11564,8 +11575,8 @@
           "resolved": 11276104
         }
       ],
-      "source_sha256": "3ea0b6090252ae3c5286d3d3743c42e28ef07ea7096477fb60435beef7652630",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_angle45_init_006efa60.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11614,8 +11625,8 @@
           "resolved": 11276064
         }
       ],
-      "source_sha256": "8372b17347192daa2b83f1b3a2296155c32786b84c0650fd0fdb9863e5008056",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_angle60_init_006efa80.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11664,8 +11675,8 @@
           "resolved": 11276024
         }
       ],
-      "source_sha256": "296c9be7948f6212ac3d77ccf59bce6eb5fa771f94f980a3df4f3fc4892351a9",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_angle90_init_006efaa0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11746,8 +11757,8 @@
           "resolved": 11276136
         }
       ],
-      "source_sha256": "e578834e78eea1e8a1455a68f24192746e48422fc8b12dab66b711e01562af68",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_g_init_006efac0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11804,8 +11815,8 @@
           "resolved": 11276120
         }
       ],
-      "source_sha256": "d2c29a64d972d896ed4afb19a17d3007a628d740e2d911d31c835df43d7ddd99",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_j_init_006efb60.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11846,8 +11857,8 @@
           "resolved": 11276050
         }
       ],
-      "source_sha256": "456649be4d0cd6c8b2cabff79b19dfabb205729799abb109419b4da39166d5dd",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_k_init_006efb90.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11896,8 +11907,8 @@
           "resolved": 11276088
         }
       ],
-      "source_sha256": "65e3c71da1b76b4f3a8300bf43b354230059d13a2ccde0f446d7b3dff1e5cb89",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_l_init_006efba0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11954,8 +11965,8 @@
           "resolved": 11276044
         }
       ],
-      "source_sha256": "36afb75488a2dbbe4d6aedc8ae739145b58ee0d3e615586f3ab27be7a4e14faf",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_static_rect_init_006efbc0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12012,8 +12023,8 @@
           "resolved": 8003484
         }
       ],
-      "source_sha256": "98eee93636aa77141c9e41cd12536d6d93d8b1d24c85d10713415f4dd22ffd73",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_GetClassID_006f12b0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12037,8 +12048,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "42601c1d26d3611c6675a28058a47fa61785aa2df2b02a40e15c89edf2aa34f0",
       "relocations": [],
-      "source_sha256": "3ef53c3245a56cf03702bb8ab5ea9a14486690d1445df17cb2afcb2d32c1af19",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Size_006f13a0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12071,8 +12082,8 @@
           "resolved": 4293182101
         }
       ],
-      "source_sha256": "45ffd436e642d742d82b0cfa076a0085d37c3274c50ca842bc789e6b9c9bf6fa",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_State_006f1360.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12113,8 +12124,8 @@
           "resolved": 592246
         }
       ],
-      "source_sha256": "06409abab0ab2c6f9ccc581ce65ff596bbb9238982eb76548c19f68a55815891",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_scalar_deleting_destructor_006f13b0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12147,8 +12158,8 @@
           "resolved": 4293182154
         }
       ],
-      "source_sha256": "dbb032777983709a6f92c587df6bed8a69352eb5f6e63c6b88a5457cf33df79f",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Z_Gradient_006f11c0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12172,8 +12183,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "bfb18853d77e87c2d0ea539e14966fceb950a6b732e4911608085ef036d9ae22",
       "relocations": [],
-      "source_sha256": "c8d7d9e0d439416330af461001eb47ab2d9714661805fe09f8a82b8dd34a29fd",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Is_Surfacing_006f1380.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12230,8 +12241,8 @@
           "resolved": 11276072
         }
       ],
-      "source_sha256": "185beaa5e8e03a2faa906b638821223bf1d6a4df848a14a23347f8f8d3bf8cbf",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_h_init_006efb00.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12288,8 +12299,8 @@
           "resolved": 11276096
         }
       ],
-      "source_sha256": "04302a8281c95e3f1e221180eb1995969c8e6e667041a18481da694a593e2d62",
-      "source": "src/recovered/header_statics/006ef9f0/HeaderStatics_i_init_006efb30.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12370,8 +12381,8 @@
           "resolved": 8051628
         }
       ],
-      "source_sha256": "5788c1d095587f1565c836a35591d8e46fd13f7be81975bb29168f2cad5ce081",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_constructor_006efbe0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12395,8 +12406,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "23c5f11b98e69262a2c5761a0fb58712fefa48d9495cbe7ee855f945a925fde8",
       "relocations": [],
-      "source_sha256": "387334661c0b7ba866a201e42a690cae8b670a2c4abf249f3d6656a0c9fbd515",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Is_Moving_006efc30.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12420,8 +12431,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "123d4e7f6df0b34941b5c12716a6c182c54f7d75bce4427edec96416b39d66b1",
       "relocations": [],
-      "source_sha256": "a93ccf84cd93be6df53bd97a9f402eeac1fc214203e706a2a7823fe682a4c2e8",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Is_Moving_Now_006efc40.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12445,8 +12456,8 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "ca3df6f9a1e2af295845ba04b62096f0deb6df9fdd6c19a9c2abfe1a5c0103d7",
       "relocations": [],
-      "source_sha256": "c8ee2fa41c6abf8fc52f26f44017f3e1ecfe22406b755878e2351109a88b965d",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Destination_006efc70.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12470,8 +12481,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "fb0409222d96e1d3a065db79066b0344c427d9bc3cd3e3f944e712f52f94c58c",
       "relocations": [],
-      "source_sha256": "05b70098f76b85a0e49284d5ac3ff421ed593cb2fcf52f3f951824f7b507d784",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Visual_Character_006f0390.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12495,8 +12506,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d9aaefeae3394cdbe08d26d14a45fd5aee3f8f0f5cf92514f81273d471fc7d5b",
       "relocations": [],
-      "source_sha256": "e636eb5efff7009808245651718a8a55bae5c8fcd165d40b8bfab924fa5e2fbe",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Is_To_Have_Shadow_006f1200.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12553,8 +12564,8 @@
           "resolved": 4292390812
         }
       ],
-      "source_sha256": "beee0a924638d5ba33dec183e8a735af42e652c5aec8a484171679d3c3270dc5",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Can_Enter_Cell_006f1230.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12587,8 +12598,8 @@
           "resolved": 4292638609
         }
       ],
-      "source_sha256": "dd91148d34131d517100cf53c48f6783f3d4ebb4fdd0cdd14f80d9d4ab246ae2",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Do_Turn_006f1280.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12661,8 +12672,8 @@
           "resolved": 8051628
         }
       ],
-      "source_sha256": "c12e80715a43f9b162c824c153101e5d6e9e93a23160d6363d963f91d3666b1e",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Load_006f12f0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12686,8 +12697,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "895c85061bff067153fb5dbad71d5cc57fc68b6612ac2bd33e191352a011da59",
       "relocations": [],
-      "source_sha256": "950ce3842cf74fa7aec047de6a680f282df6a6ce5e536b5241d79a1bf46cf81a",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Layer_006f1340.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12736,8 +12747,8 @@
           "resolved": 11276088
         }
       ],
-      "source_sha256": "0d6303e8839a9ca5bb299d6920936649df269bb4585ace5dcdedae7f8303f8e2",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Move_To_006efcd0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12882,8 +12893,8 @@
           "resolved": 4292017133
         }
       ],
-      "source_sha256": "5ae820e6801e2a310d320cfcd991df7317a394967685a5fdfe2d8267375b7016",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Turning_006f03b0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12964,8 +12975,8 @@
           "resolved": 4292016884
         }
       ],
-      "source_sha256": "5d1f1823d9ee2da1e868e88c936bb526dd89486bc1470a082befef932dddc619",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Digging_In_006f0530.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13014,8 +13025,8 @@
           "resolved": 4292727592
         }
       ],
-      "source_sha256": "16be62756bca75755866e4ff767aeacfae7825e09f9df4eaf6209b7cab74260c",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Aborting_006f0630.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13056,8 +13067,8 @@
           "resolved": 584244
         }
       ],
-      "source_sha256": "a35b91befd299632da01e67e7f76269b498261a9b0c138b9fb26b3e224bddde3",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Descending_006f0690.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13178,8 +13189,8 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "666e653182dcd8ea9e278b95c1bf4204726054720a44c5a4c8470c202f2ca5cb",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Ascending_006f0aa0.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13228,8 +13239,8 @@
           "resolved": 4292725976
         }
       ],
-      "source_sha256": "61fc21819e67c5614651864e3602288b12212e6352c64e6b555b46a6200437ff",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Emerging_006f0c50.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13454,9 +13465,9 @@
           "resolved": 7278834
         }
       ],
-      "source_sha256": "05218128ca2e9343a1e05222ff7cfd99599f212ecfa118840bf209f5b4e5e520",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
       "switch_data_bytes": 20,
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Z_Adjust_006f0ff0.cpp",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13745,14 +13756,13 @@
           "resolved": 7278324
         }
       ],
-      "source_sha256": "e14ea9e48747bde3fe3595c755a5f8f667dacf4ac97e5a2bfec3b7728df29ba0",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
       "switch_data_bytes": 24,
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Draw_Matrix_006f0ce0.cpp",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TunnelLocomotionClass_Draw_Matrix_006f0ce0",
       "source_order": 221415
     },
     {
@@ -14029,14 +14039,13 @@
           "resolved": 7275132
         }
       ],
-      "source_sha256": "c1bd88f76586d039c04f213e5c2446a8f25d8c6dc5510589f175c2b8bd17d068",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
       "switch_data_bytes": 36,
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_006f0000.cpp",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TunnelLocomotionClass_Process_006f0000",
       "source_order": 221406
     },
     {
@@ -14289,13 +14298,12 @@
           "resolved": 583328
         }
       ],
-      "source_sha256": "4fbed14cc3ab8a482d9ecdd8e45c906fe61a3a0950a806c01c04e06701a1934f",
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Process_Tunneling_006f0730.cpp",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TunnelLocomotionClass_Process_Tunneling_006f0730",
       "source_order": 221412
     },
     {
@@ -14540,14 +14548,13 @@
           "resolved": 7274429
         }
       ],
-      "source_sha256": "2d43f233f6b7b35bdaef4d6002c66d6256292a0e5583aa9294e06c89f419018d",
+      "source_sha256": "0d8a99281021a018950198f85050343e341e7da8d6f5bf10ae834ae505adc655",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/TunnelLocomotionClass/TunnelLocomotionClass_Stop_Moving_006efde0.cpp",
+      "source": "src/recovered/tunnel.cpp",
       "population": "population-4268",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TunnelLocomotionClass_Stop_Moving_006efde0",
       "source_order": 221405
     }
   ]
