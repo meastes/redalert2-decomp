@@ -1,8 +1,17 @@
-// Allocate an 8-bit Windows DIB and a BSurface over its pixel backing.
+// dib.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/dib.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #include "shared/gdi_bitmap_surface.hpp"
 #include "shared/convert.hpp"
 #include "shared/surface.hpp"
 #include "shared/crt_memory.hpp"
+
+
+// Allocate an 8-bit Windows DIB and a BSurface over its pixel backing.
 GdiBitmapSurface_004981C0::GdiBitmapSurface_004981C0(HWND window, int width, int height, PaletteClass const &palette)
     : Error(false), Info(0), Bitmap(0), Bits(0), Width(width), Height(height), Origin(0), Stride(0), BackingSurface(0)
 {
@@ -46,4 +55,20 @@ GdiBitmapSurface_004981C0::GdiBitmapSurface_004981C0(HWND window, int width, int
         }
     }
     Error = true;
+}
+
+
+// Release palette storage, the DIB handle, then the BSurface object.
+GdiBitmapSurface_004981C0::~GdiBitmapSurface_004981C0()
+{
+    if (Info) delete[] (unsigned char *)Info;
+    if (Bitmap) DeleteObject(Bitmap);
+    if (BackingSurface) delete BackingSurface;
+}
+
+
+// Fill only logical Width*Height bytes, preserving the original tight-size count.
+void GdiBitmapSurface_004981C0::Clear(unsigned char color)
+{
+    if (Bits) memset(Bits, color, (unsigned int)Height * (unsigned int)Width);
 }

@@ -38014,5 +38014,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 3
+ },
+ "dib": {
+  "source": "src/recovered/dib.cpp",
+  "route": "A",
+  "unit": "dib.cpp",
+  "data": [],
+  "population": "population-1925",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004981c0",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004981a0",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/004981a0.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   }
+  ],
+  "unit_functions": 5
  }
 }
