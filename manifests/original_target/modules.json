@@ -30834,5 +30834,25 @@
    }
   ],
   "unit_functions": 50
+ },
+ "mainopt": {
+  "source": "src/recovered/mainopt.cpp",
+  "route": "A",
+  "unit": "mainopt.cpp",
+  "data": [],
+  "population": "population-3628",
+  "form": "one include block",
+  "switches": [
+   "FIREWALL_SETTINGS_DECLARE_CLEAR"
+  ],
+  "include_blocks": [
+   {
+    "before": "00541f60",
+    "lines": 29
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 25
  }
 }
