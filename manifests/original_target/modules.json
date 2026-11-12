@@ -37631,5 +37631,32 @@
    }
   ],
   "unit_functions": 3
+ },
+ "checkbox": {
+  "source": "src/recovered/checkbox.cpp",
+  "route": "A",
+  "unit": "checkbox.cpp",
+  "data": [],
+  "population": "population-3502",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0047d150",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0047d130",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/0047d130.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   }
+  ],
+  "unit_functions": 4
  }
 }
