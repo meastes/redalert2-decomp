@@ -34222,5 +34222,158 @@
    }
   ],
   "unit_functions": 55
+ },
+ "ionblast": {
+  "source": "src/recovered/ionblast.cpp",
+  "route": "A",
+  "unit": "ionblast.cpp",
+  "data": [],
+  "population": "population-4039",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL",
+   "RA2_ION_BLAST_LIST",
+   "VECTOR3_DECLARE_WWMATH"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "005211d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00521210",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00521270",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005212f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00521340",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00521a70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00521fb0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00521fb0",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005221a0",
+    "bytes": 42,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/DynamicVectorClass_IonBlastClass_ptr_Clear_005221a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005221d0",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/DynamicVectorClass_IonBlastClass_ptr_ID_pointer_005221d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005221f0",
+    "bytes": 13,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/VectorClass_IonBlastClass_ptr_Fetch_005221f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522200",
+    "bytes": 62,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/VectorClass_IonBlastClass_ptr_operator_equal_00522200.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522240",
+    "bytes": 174,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/VectorClass_IonBlastClass_ptr_Resize_00522240.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005222f0",
+    "bytes": 39,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/VectorClass_IonBlastClass_ptr_Clear_005222f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522320",
+    "bytes": 51,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/VectorClass_IonBlastClass_ptr_ID_object_00522320.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522360",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/VectorClass_IonBlastClass_ptr_ID_pointer_00522360.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522380",
+    "bytes": 176,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/DynamicVectorClass_IonBlastClass_ptr_Resize_00522380.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522430",
+    "bytes": 38,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/DynamicVectorClass_IonBlastClass_ptr_ID_object_00522430.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522460",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/00522460.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "005224b0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/005224b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "00522500",
+    "bytes": 49,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/DynamicVectorClass_IonBlastClass_ptr_Delete_index_00522500.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   }
+  ],
+  "unit_functions": 42
  }
 }
