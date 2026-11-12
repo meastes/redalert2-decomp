@@ -27117,5 +27117,23 @@
    }
   ],
   "unit_functions": 98
+ },
+ "mschoice": {
+  "source": "src/recovered/mschoice.cpp",
+  "route": "A",
+  "unit": "mschoice.cpp",
+  "data": [],
+  "population": "population-2668",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005afef0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 92
  }
 }
