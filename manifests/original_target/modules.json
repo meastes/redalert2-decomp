@@ -37227,5 +37227,25 @@
    }
   ],
   "unit_functions": 31
+ },
+ "rc_ptr_base": {
+  "source": "src/recovered/rc_ptr_base.cpp",
+  "route": "A",
+  "unit": "rc_ptr_base.cpp",
+  "data": [],
+  "population": "population-3751",
+  "form": "one include block",
+  "switches": [
+   "RA2_RC_PTR_UNIT"
+  ],
+  "include_blocks": [
+   {
+    "before": "006394e0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 6
  }
 }
