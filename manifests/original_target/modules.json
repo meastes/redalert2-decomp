@@ -40588,5 +40588,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 31
+ },
+ "tracker": {
+  "source": "src/recovered/tracker.cpp",
+  "route": "A",
+  "unit": "tracker.cpp",
+  "data": [],
+  "population": "population-3646",
+  "form": "one include block",
+  "switches": [
+   "MAP_VIEW_DECLARE_DETACH"
+  ],
+  "include_blocks": [
+   {
+    "before": "006ec590",
+    "lines": 12
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 27
  }
 }

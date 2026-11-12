@@ -121,7 +121,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Process_Deferred_Deletion_006ecf10.cpp",
+   "source": "src/recovered/tracker.cpp",
    "old": "#include \"shared/object.hpp\"\n",
    "new": "#include \"shared/object.hpp\"\n#include \"shared/infantry.hpp\"\n#include \"shared/aircraft.hpp\"\n",
    "why": "typeid of a class the unit only declares: VC6 emits the type descriptor by name; ISO C++ needs the complete class. Including the class headers gives the same type identity.",
