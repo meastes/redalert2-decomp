@@ -36498,5 +36498,146 @@
    }
   ],
   "unit_functions": 22
+ },
+ "bomb": {
+  "source": "src/recovered/bomb.cpp",
+  "route": "A",
+  "unit": "bomb.cpp",
+  "data": [],
+  "population": "population-3847",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_MAP_BOMB_BRIDGE",
+   "BOMB_LIST_DECLARE_LOAD",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "00435b60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00435ba0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00435be0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00435c80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "004361f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00436470",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00436630",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00436680",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "004366d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00436710",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00436750",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "004367c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00436860",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "004369f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "004369f0",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00435fb0",
+    "bytes": 49,
+    "population": "population-1691",
+    "source": "src/recovered/unowned/Unknown435FB0Owner_unknown_435fb0_00435fb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1691)"
+   },
+   {
+    "kind": "split",
+    "entry": "00435ff0",
+    "bytes": 4,
+    "population": "population-4352",
+    "source": "src/recovered/00435ff0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00436100",
+    "bytes": 56,
+    "population": "population-4429",
+    "source": "src/recovered/classes/BombClass/00436100.cpp",
+    "cause": "frozen in another population's inventory pass (population-4429)"
+   },
+   {
+    "kind": "split",
+    "entry": "004361d0",
+    "bytes": 23,
+    "population": "population-18",
+    "source": "src/recovered/classes/BombClass/004361d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-18)"
+   },
+   {
+    "kind": "split",
+    "entry": "00436460",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/00436460.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004369d0",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/BombClass/004369d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "004369e0",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/BombClass/004369e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "006edb80",
+    "bytes": 6,
+    "population": "population-3657",
+    "source": "src/recovered/classes/TriggerClass/TriggerClass_Size_Of_006edb80.cpp",
+    "cause": "frozen in another population's inventory pass (population-3657)"
+   }
+  ],
+  "unit_functions": 42
  }
 }
