@@ -41332,5 +41332,23 @@
    }
   ],
   "unit_functions": 11
+ },
+ "sprite": {
+  "source": "src/recovered/sprite.cpp",
+  "route": "A",
+  "unit": "sprite.cpp",
+  "data": [],
+  "population": "population-3508",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0068b7e0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 3
  }
 }
