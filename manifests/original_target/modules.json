@@ -43575,5 +43575,23 @@
    }
   ],
   "unit_functions": 8
+ },
+ "slider": {
+  "source": "src/recovered/slider.cpp",
+  "route": "A",
+  "unit": "slider.cpp",
+  "data": [],
+  "population": "population-3537",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006846e0",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 13
  }
 }
