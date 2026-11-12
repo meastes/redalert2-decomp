@@ -44260,14 +44260,6 @@
     "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
    },
    {
-    "kind": "kept",
-    "entry": "006f2130",
-    "bytes": 239,
-    "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Free_Art_Sets_006f2130.cpp",
-    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-   },
-   {
     "kind": "split",
     "entry": "006f2220",
     "bytes": 6,
@@ -44388,14 +44380,6 @@
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
-    "kind": "kept",
-    "entry": "006f2510",
-    "bytes": 143,
-    "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Free_Art_Sets_006f2510.cpp",
-    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-   },
-   {
     "kind": "split",
     "entry": "006f25a0",
     "bytes": 6,
@@ -44508,14 +44492,6 @@
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
-    "kind": "kept",
-    "entry": "006f2ab0",
-    "bytes": 101,
-    "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Release_Backdrop_006f2ab0.cpp",
-    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-   },
-   {
     "kind": "split",
     "entry": "006f2b20",
     "bytes": 6,
@@ -44562,14 +44538,6 @@
     "population": "population-3726",
     "source": "src/recovered/unowned/Unknown_Free_Backdrop_006f2bd0.cpp",
     "cause": "held by population-3726 under another option set (/O2 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "kept",
-    "entry": "006f2c00",
-    "bytes": 55,
-    "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Free_Art_Pair_006f2c00.cpp",
-    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
    },
    {
     "kind": "kept",
@@ -44722,22 +44690,6 @@
     "population": "population-4337",
     "source": "src/recovered/unowned/Unknown_Init_Sidebar_Art_006f4400.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "kept",
-    "entry": "006f4450",
-    "bytes": 113,
-    "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Release_Art_006f4450.cpp",
-    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
-   },
-   {
-    "kind": "kept",
-    "entry": "006f44d0",
-    "bytes": 184,
-    "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Reload_Art_006f44d0.cpp",
-    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
    },
    {
     "kind": "split",

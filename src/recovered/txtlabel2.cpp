@@ -157,6 +157,63 @@ void __fastcall Unknown_Free_All_Art_006F1D20()
 }
 
 
+// void Unknown_Free_Art_Sets_006F2130() -- 0x006F2130
+// Frees the four flagged buffers and the two art pairs of the shell (hypothesis).
+
+extern bool unknown_flag_ac1224;
+extern bool unknown_flag_ac1225;
+extern bool unknown_flag_ac1226;
+extern bool unknown_flag_ac1227;
+extern void * unknown_art_ac1218;
+extern void * unknown_art_ac121c;
+extern void * unknown_art_ac1220;
+extern void * unknown_art_ac10c0;
+extern void * unknown_art_ac1130;
+extern UnknownArtData_006f2390 * unknown_art_ac1134;
+extern void * unknown_art_ac1138;
+extern UnknownArtData_006f2390 * unknown_art_ac113c;
+
+void __fastcall Unknown_Free_Art_Sets_006F2130()
+{
+    if (unknown_flag_ac1224) {
+        operator delete(unknown_art_ac1218);
+        unknown_flag_ac1224 = false;
+    }
+    unknown_art_ac1218 = 0;
+    if (unknown_flag_ac1225) {
+        operator delete(unknown_art_ac121c);
+        unknown_flag_ac1225 = false;
+    }
+    unknown_art_ac121c = 0;
+    if (unknown_flag_ac1226) {
+        operator delete(unknown_art_ac1220);
+        unknown_flag_ac1226 = false;
+    }
+    unknown_art_ac1220 = 0;
+    if (unknown_flag_ac1227) {
+        operator delete(unknown_art_ac10c0);
+        unknown_flag_ac1227 = false;
+    }
+    unknown_art_ac10c0 = 0;
+    if (unknown_art_ac1130 != 0) {
+        operator delete(unknown_art_ac1130);
+        unknown_art_ac1130 = 0;
+    }
+    if (unknown_art_ac1134 != 0) {
+        delete [] unknown_art_ac1134;
+        unknown_art_ac1134 = 0;
+    }
+    if (unknown_art_ac1138 != 0) {
+        operator delete(unknown_art_ac1138);
+        unknown_art_ac1138 = 0;
+    }
+    if (unknown_art_ac113c != 0) {
+        delete [] unknown_art_ac113c;
+        unknown_art_ac113c = 0;
+    }
+}
+
+
 // void Unknown_Load_Art_Buffers_006F2260() -- 0x
 // Loads the four flagged buffers of the shell (hypothesis).
 
@@ -218,6 +275,98 @@ void __fastcall Unknown_Free_Art_Buffers_006F22F0()
         unknown_flag_ac1227 = false;
     }
     unknown_art_ac10c0 = 0;
+}
+
+
+// void Unknown_Free_Art_Sets_006F2510()
+// Frees the three art pairs 0x006F24A0 loads (hypothesis).
+
+extern void *unknown_art_ac1140;
+extern UnknownArtData_006f2390 *unknown_art_ac1144;
+extern void *unknown_art_ac1148;
+extern UnknownArtData_006f2390 *unknown_art_ac114c;
+extern void *unknown_art_ac1150;
+extern UnknownArtData_006f2390 *unknown_art_ac1154;
+
+void __fastcall Unknown_Free_Art_Sets_006F2510()
+{
+    if (unknown_art_ac1140 != 0) {
+        operator delete(unknown_art_ac1140);
+        unknown_art_ac1140 = 0;
+    }
+    if (unknown_art_ac1144 != 0) {
+        delete unknown_art_ac1144;
+        unknown_art_ac1144 = 0;
+    }
+    if (unknown_art_ac1148 != 0) {
+        operator delete(unknown_art_ac1148);
+        unknown_art_ac1148 = 0;
+    }
+    if (unknown_art_ac114c != 0) {
+        delete unknown_art_ac114c;
+        unknown_art_ac114c = 0;
+    }
+    if (unknown_art_ac1150 != 0) {
+        operator delete(unknown_art_ac1150);
+        unknown_art_ac1150 = 0;
+    }
+    if (unknown_art_ac1154 != 0) {
+        delete unknown_art_ac1154;
+        unknown_art_ac1154 = 0;
+    }
+}
+
+
+// void Unknown_006F2AB0() -- 0x006F2AB0
+// Once loaded (flag 0x00AC1174): clears the flag, releases the backdrop shape at 0x00AC1104
+// (freed only when it was allocated, flag 0x00AC1217) and the art pair at
+// 0x00AC116C/0x00AC1170 that 0x006F2A30 loads (hypothesis).
+
+extern bool unknown_flag_ac1174;
+extern bool unknown_flag_ac1217;
+extern void *unknown_art_ac1104;
+extern void *unknown_art_ac116c;
+extern UnknownArtData_006f2390 *unknown_art_ac1170;
+
+void __fastcall Unknown_006F2AB0()
+{
+    if (unknown_flag_ac1174) {
+        unknown_flag_ac1174 = false;
+        if (unknown_flag_ac1217) {
+            operator delete(unknown_art_ac1104);
+            unknown_flag_ac1217 = false;
+        }
+        unknown_art_ac1104 = 0;
+        if (unknown_art_ac116c != 0) {
+            operator delete(unknown_art_ac116c);
+            unknown_art_ac116c = 0;
+        }
+        if (unknown_art_ac1170 != 0) {
+            delete unknown_art_ac1170;
+            unknown_art_ac1170 = 0;
+        }
+    }
+}
+
+
+// void Unknown_006F2C00() -- 0x006F2C00
+// Frees the art block at 0x00AC116C (operator delete) and the companion object at
+// 0x00AC1170 (delete through its virtual destructor), clearing each pointer
+// (hypothesis; the same pair 0x006F2A30 loads).
+
+extern void *unknown_art_ac116c;
+extern UnknownArtData_006f2390 *unknown_art_ac1170;
+
+void __fastcall Unknown_006F2C00()
+{
+    if (unknown_art_ac116c != 0) {
+        operator delete(unknown_art_ac116c);
+        unknown_art_ac116c = 0;
+    }
+    if (unknown_art_ac1170 != 0) {
+        delete unknown_art_ac1170;
+        unknown_art_ac1170 = 0;
+    }
 }
 
 
@@ -851,6 +1000,88 @@ void __fastcall Unknown_6F4360()
     unknown_art_acac11cc = 0;
     operator delete(unknown_art_acac11d0);
     unknown_art_acac11d0 = 0;
+}
+
+
+// void Unknown_6F4450() -- 0x006F4450
+// Releases the two art pairs 0x006F4C60 loads and the blocks 0x006F5400 frees (hypothesis).
+
+void __fastcall Unknown_006F5150();
+void __fastcall Unknown_006F5400();
+extern bool unknown_flag_ac11b0;
+extern void *unknown_art_ac11a0;
+extern UnknownArtData_006f2390 *unknown_art_ac11a4;
+extern void *unknown_art_ac11a8;
+extern UnknownArtData_006f2390 *unknown_art_ac11ac;
+
+void __fastcall Unknown_6F4450()
+{
+    Unknown_006F5150();
+    if (unknown_art_ac11a0 != 0) {
+        operator delete(unknown_art_ac11a0);
+        unknown_art_ac11a0 = 0;
+    }
+    if (unknown_art_ac11a4 != 0) {
+        delete unknown_art_ac11a4;
+        unknown_art_ac11a4 = 0;
+    }
+    if (unknown_art_ac11a8 != 0) {
+        operator delete(unknown_art_ac11a8);
+        unknown_art_ac11a8 = 0;
+    }
+    if (unknown_art_ac11ac != 0) {
+        delete unknown_art_ac11ac;
+        unknown_art_ac11ac = 0;
+    }
+    Unknown_006F5400();
+    unknown_flag_ac11b0 = false;
+}
+
+
+// void Unknown_Reload_Art_006F44D0() -- 0x006F44D0
+// Releases the two art pairs 0x006F4C60 loads and the blocks 0x006F5400 frees (hypothesis).
+
+void __fastcall Unknown_006F5150();
+void __fastcall Unknown_006F4B00();
+void __fastcall Unknown_006F4C90(int arg1, int arg2);
+extern int unknown_value_8523e0;
+extern int unknown_value_8523e4;
+void __fastcall unknown_load_art_6f1fa0(char const *name, void **shape, void **data);   // 0x006F1FA0
+extern char const * const unknown_name_7f8728;
+extern char const * const unknown_name_7f872c;
+void __fastcall Unknown_006F5400();
+extern bool unknown_flag_ac11b0;
+extern void *unknown_art_ac11a0;
+extern UnknownArtData_006f2390 *unknown_art_ac11a4;
+extern void *unknown_art_ac11a8;
+extern UnknownArtData_006f2390 *unknown_art_ac11ac;
+
+void __fastcall Unknown_Reload_Art_006F44D0()
+{
+    Unknown_006F5150();
+    if (unknown_art_ac11a0 != 0) {
+        operator delete(unknown_art_ac11a0);
+        unknown_art_ac11a0 = 0;
+    }
+    if (unknown_art_ac11a4 != 0) {
+        delete unknown_art_ac11a4;
+        unknown_art_ac11a4 = 0;
+    }
+    if (unknown_art_ac11a8 != 0) {
+        operator delete(unknown_art_ac11a8);
+        unknown_art_ac11a8 = 0;
+    }
+    if (unknown_art_ac11ac != 0) {
+        delete unknown_art_ac11ac;
+        unknown_art_ac11ac = 0;
+    }
+    Unknown_006F5400();
+    unknown_flag_ac11b0 = false;
+    Unknown_006F4B00();
+    unknown_load_art_6f1fa0(unknown_name_7f8728, &unknown_art_ac11a0, (void **)&unknown_art_ac11a4);
+    unknown_load_art_6f1fa0(unknown_name_7f872c, &unknown_art_ac11a8, (void **)&unknown_art_ac11ac);
+    Unknown_006F4C90(unknown_value_8523e0, unknown_value_8523e4);
+    unknown_flag_ac11b0 = true;
 }
 
 
