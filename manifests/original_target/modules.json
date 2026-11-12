@@ -40225,5 +40225,23 @@
    }
   ],
   "unit_functions": 8
+ },
+ "enviro": {
+  "source": "src/recovered/enviro.cpp",
+  "route": "A",
+  "unit": "enviro.cpp",
+  "data": [],
+  "population": "population-3643",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004b5830",
+    "lines": 8
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 21
  }
 }
