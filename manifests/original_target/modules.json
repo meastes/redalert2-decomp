@@ -43593,5 +43593,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 13
+ },
+ "crate": {
+  "source": "src/recovered/crate.cpp",
+  "route": "A",
+  "unit": "crate.cpp",
+  "data": [],
+  "population": "population-3531",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00493740",
+    "lines": 11
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 18
  }
 }
