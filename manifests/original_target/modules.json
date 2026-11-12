@@ -30854,5 +30854,80 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 25
+ },
+ "wincomm": {
+  "source": "src/recovered/wincomm.cpp",
+  "route": "A",
+  "unit": "wincomm.cpp",
+  "data": [],
+  "population": "population-4409",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00734120",
+    "lines": 8
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "007348a0",
+    "bytes": 10,
+    "population": "population-09",
+    "source": "src/recovered/classes/WinModemClass/007348a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "007348b0",
+    "bytes": 65,
+    "population": "population-3817",
+    "source": "src/recovered/classes/WinModemClass/007348b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00734950",
+    "bytes": 41,
+    "population": "population-3817",
+    "source": "src/recovered/00734950.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "007354a0",
+    "bytes": 10,
+    "population": "population-09",
+    "source": "src/recovered/classes/WinModemClass/007354a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "007354b0",
+    "bytes": 10,
+    "population": "population-09",
+    "source": "src/recovered/classes/WinModemClass/007354b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "007354c0",
+    "bytes": 4,
+    "population": "population-4352",
+    "source": "src/recovered/007354c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "007354d0",
+    "bytes": 317,
+    "population": "population-45",
+    "source": "src/recovered/007354d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-45)"
+   }
+  ],
+  "unit_functions": 23
  }
 }
