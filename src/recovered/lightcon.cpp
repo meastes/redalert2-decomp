@@ -1,12 +1,76 @@
+// lightcon.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/lightcon.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/light_convert.hpp"
+#include "shared/id_source.hpp"
+#include "shared/hicolor.hpp"
+
+
+// LightConvertClass::LightConvertClass(...) (0x00538860)
+// A tinted converter: ConvertClass, the palettes, the light colour (current and stored), then the tint for a
+// scenario that has shadow levels.
+bool Unknown_0051FC50();
+bool Unknown_0051FC60();
+extern "C" unsigned char DAT_007df768[];
+extern "C" int DAT_007df868;
+
+LightConvertClass::LightConvertClass(PaletteClass const &artpalette, PaletteClass const &screenpalette, Surface *surface,
+                                     int red, int green, int blue, bool skip_blitters, unsigned char const *remap,
+                                     int unknown_shadow_count)
+    : ConvertClass(artpalette, screenpalette, surface, unknown_shadow_count, true),
+      ArtPalette(&artpalette), ScreenPalette(&screenpalette), unknown_190(remap), unknown_194(0),
+      Red(red), Green(green), Blue(blue), StoredRed(red), StoredGreen(green), StoredBlue(blue), unknown_1b0(false)
+{
+    if (this->unknown_shadow_count >= 1) {
+        if (remap == 0) {
+            unknown_190 = DAT_007df768;
+        }
+        if (DAT_007df868 == -1) {
+            DAT_007df868 = Get_Unknown_7d6290();
+        }
+        if (Unknown_0051FC50()) {
+            if (red == -1) {
+                Red = 1000;
+                Green = 1000;
+                Blue = 1000;
+            } else {
+                Red = red;
+                Green = green;
+                Blue = blue;
+            }
+            Set_Tint(unknown_id_source_a3d290->IonRed * 1000 / 100, unknown_id_source_a3d290->IonGreen * 1000 / 100,
+                     unknown_id_source_a3d290->IonBlue * 1000 / 100, true);
+        } else if (Unknown_0051FC60()) {
+            if (red == -1) {
+                Red = 1000;
+                Green = 1000;
+                Blue = 1000;
+            } else {
+                Red = red;
+                Green = green;
+                Blue = blue;
+            }
+            Set_Tint(unknown_id_source_a3d290->unknown_22e4 * 1000 / 100, unknown_id_source_a3d290->unknown_22e8 * 1000 / 100,
+                     unknown_id_source_a3d290->unknown_22ec * 1000 / 100, true);
+        } else {
+            Set_Tint(red, green, blue, false);
+        }
+        if (!skip_blitters) {
+            Initialize_Blitters_00483B00();
+        }
+    }
+}
+
+
 // LightConvertClass::Set_Tint(int, int, int, bool) (0x00538AA0, vtable slot 1)
 // Clamps the tint to 0..2000 (1000 = neutral), records it as the current or stored colour, then fills one
 // 256-entry pixel table per shadow level: the remapped colours scale by the tint, the others by the level
 // brightness, both rising from black to double over the levels.  The four table builders (0x0079777A..)
 // are selected by the pixel format code 0x007DF868; any other format builds the table inline.
-#include "shared/light_convert.hpp"
-#include "shared/hicolor.hpp"
-// @ref ?Set_Tint@LightConvertClass@@UAEXHHH_N@Z=00538aa0
-// @ref __real@8@3ffb8637bd05af6c6800=007a55e8
 extern "C" unsigned char DAT_007df768[];
 extern "C" int DAT_007df868;
 void __cdecl FUN_0079777a(PaletteClass const *palette, unsigned short *table, int red, int green, int blue, int level, unsigned char const *remap);
@@ -122,4 +186,11 @@ void LightConvertClass::Set_Tint(int red, int green, int blue, bool stored)
             }
         }
     }
+}
+
+
+// LightConvertClass::~LightConvertClass() (0x00538f20)
+
+LightConvertClass::~LightConvertClass()
+{
 }
