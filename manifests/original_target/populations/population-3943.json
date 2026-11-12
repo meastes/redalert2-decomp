@@ -4,8 +4,8 @@
     "id": "population-3943",
     "inventory_sha256": "fa25448e4455e604b027056d8f46436c1b25fbcc1f3c1b7ee08d722896aece56",
     "gaps_sha256": "57480b68f1ddfbf7ad69c897684c743a762962f4de40560ebfbc5a7768a78971",
-    "historical_population_sha256": "c58a4c86069f4382ba059a75dd63acab730bc38a45e4c61baa22342824c1f709",
-    "historical_acceptance_sha256": "1d733b4c2a92b166fad2ffd23084ec69aff8e58178aaf23e7eb4cdadb8d52ee9"
+    "historical_population_sha256": "2c38937ec5bd5730a0e7516e38f0f0129f6d10e09fc912edb98752be2aa6d2cd",
+    "historical_acceptance_sha256": "0755e14fad3ea7a6e726114cf31573f464d4b74536fa9d9a42d23714b1ddf48d"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -21576,32 +21576,6 @@
       "source_order": 183978
     },
     {
-      "entry": 4273376,
-      "method": "004134e0",
-      "symbol": "?Fetch_Next_004134e0@UnknownTracker839EA0@@QAEPAVTechnoClass@@XZ",
-      "symbol_prefix": "?Fetch_Next_004134e0@UnknownTracker839EA0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 91,
-      "body_sha256": "69b48477a82027ae2b3dea2ddd12bea5530669cc9b3d61f8987acccdc423ff01",
-      "padding_bytes": 5,
-      "full_extent_bytes": 96,
-      "full_extent_sha256": "51487f3fe60462daf8095b527ec83a531b36e2eaad912d6c4520d6c36fd7191d",
-      "relocations": [],
-      "source_sha256": "8ce04df820254cbf7cbe71503ab905efaa96cf3197d6cc1d0ff91c07d8dc3e25",
-      "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Fetch_Next_004134e0.cpp",
-      "population": "population-3943",
-      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "UnknownTracker839EA0_Fetch_Next_004134e0",
-      "source_order": 183979
-    },
-    {
       "entry": 4273472,
       "method": "00413540",
       "symbol": "?Clear_00413540@UnknownTracker839EA0@@QAEXXZ",
@@ -21626,32 +21600,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "UnknownTracker839EA0_Clear_00413540",
       "source_order": 183980
-    },
-    {
-      "entry": 4273552,
-      "method": "00413590",
-      "symbol": "?Save_00413590@UnknownTracker839EA0@@QAEJPAUIStream@@@Z",
-      "symbol_prefix": "?Save_00413590@UnknownTracker839EA0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 99,
-      "body_sha256": "7af01e58873b1727b5f9f233f1346270609a2aadd9a11ed6916a0d6c70363776",
-      "padding_bytes": 13,
-      "full_extent_bytes": 112,
-      "full_extent_sha256": "27e385c1821b9f5cbbc29cd216993f3215481032e75ceff04ed905231970698c",
-      "relocations": [],
-      "source_sha256": "d1c8b595f38f406df031aa50a9a74ccddb8918007ea1f3f86885f90e1dffbed8",
-      "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Save_00413590.cpp",
-      "population": "population-3943",
-      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "UnknownTracker839EA0_Save_00413590",
-      "source_order": 183981
     },
     {
       "entry": 4276672,
