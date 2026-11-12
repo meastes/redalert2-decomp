@@ -72,14 +72,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/MapSelectData/MapSelectData_Load_005b0030.cpp",
+   "source": "src/recovered/mschoice.cpp",
    "old": "\"MapSelect: Failed to create stage %s\\n\", value);",
    "new": "\"MapSelect: Failed to create stage %s\\n\", value.Buffer);",
    "why": "Wstring through Debug_Printf varargs: %s reads Wstring::Buffer (+0x00).",
    "verified": true
   },
   {
-   "source": "src/recovered/classes/MapSelectData/MapSelectData_Load_005b0030.cpp",
+   "source": "src/recovered/mschoice.cpp",
    "old": "\"Failed to create anim %s\\n\", value);",
    "new": "\"Failed to create anim %s\\n\", value.Buffer);",
    "why": "Wstring through Debug_Printf varargs: %s reads Wstring::Buffer (+0x00).",
