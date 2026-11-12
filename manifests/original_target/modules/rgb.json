@@ -1,0 +1,167 @@
+{
+ "module": "rgb",
+ "source": "src/recovered/rgb.cpp",
+ "header": null,
+ "population": "population-3447",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2027,
+ "code": [
+  {
+   "symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+   "entry": "0063cdf0",
+   "body_bytes": 290,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+   "entry": "0063d000",
+   "body_bytes": 321,
+   "padding_bytes": 15
+  }
+ ],
+ "code_bytes": 640,
+ "data": [
+  {
+   "symbol": "__real@4@00000000000000000000",
+   "address": "0079a738",
+   "bytes": 4,
+   "kind": "table",
+   "section": 3
+  },
+  {
+   "symbol": "__real@4@4006ff00000000000000",
+   "address": "0079b0a8",
+   "bytes": 4,
+   "kind": "table",
+   "section": 4
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "__real@4@00000000000000000000",
+   "address": "0079a738",
+   "bytes": 4,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@4@4006ff00000000000000",
+   "address": "0079b0a8",
+   "bytes": 4,
+   "kind": "table"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "0052e3d0",
+   "symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+   "target": "0063cdf0",
+   "function_entry": true
+  },
+  {
+   "site": "0052e3d0",
+   "symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+   "target": "0063cdf0",
+   "function_entry": true
+  },
+  {
+   "site": "00483650",
+   "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+   "target": "0063d000",
+   "function_entry": true
+  },
+  {
+   "site": "00483650",
+   "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+   "target": "0063d000",
+   "function_entry": true
+  },
+  {
+   "site": "0051ea50",
+   "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+   "target": "0063d000",
+   "function_entry": true
+  },
+  {
+   "site": "004712c0",
+   "symbol": "?Set@RGBClass@@QAEAAV1@ABV1@M@Z",
+   "target": "0063cdf0",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "__fltused",
+   "address": null
+  },
+  {
+   "symbol": "__ftol",
+   "address": "0077f110"
+  }
+ ],
+ "route": "A",
+ "unit": "rgb.cpp",
+ "form": "one include block",
+ "switches": [
+  "RGB_DECLARE_BRIGHTEN",
+  "RGB_DECLARE_TO_HSV"
+ ],
+ "include_blocks": [
+  {
+   "before": "0063cdf0",
+   "lines": 6
+  }
+ ],
+ "held_rows": [],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "split",
+   "entry": "0063cc80",
+   "bytes": 355,
+   "population": "population-4380",
+   "source": "src/recovered/classes/RGBClass/RGBClass_interpolation_constructor_0063cc80.cpp",
+   "cause": "held by population-4380; the join would leave that population without rows"
+  },
+  {
+   "kind": "split",
+   "entry": "0063cf20",
+   "bytes": 134,
+   "population": "population-4380",
+   "source": "src/recovered/classes/RGBClass/RGBClass_Adjust_0063cf20.cpp",
+   "cause": "held by population-4380; the join would leave that population without rows"
+  },
+  {
+   "kind": "split",
+   "entry": "0063cfb0",
+   "bytes": 70,
+   "population": "population-4380",
+   "source": "src/recovered/classes/RGBClass/RGBClass_Difference_0063cfb0.cpp",
+   "cause": "held by population-4380; the join would leave that population without rows"
+  }
+ ],
+ "unit_functions": 5,
+ "data_unproven": [],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 3,
+  "bytes": 559
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
