@@ -40455,5 +40455,120 @@
    }
   ],
   "unit_functions": 36
+ },
+ "radbeam": {
+  "source": "src/recovered/radbeam.cpp",
+  "route": "A",
+  "unit": "radbeam.cpp",
+  "data": [],
+  "population": "population-4358",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006357b0",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "006362e0",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadBeam_ptr/DynamicVectorClass_RadBeam_ptr_Clear_006362e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636310",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadBeam_ptr/DynamicVectorClass_RadBeam_ptr_ID_pointer_00636310.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636330",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/VectorClass_RadBeam_ptr_Fetch_00636330.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636340",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/VectorClass_RadBeam_ptr_operator_equal_00636340.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636380",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/VectorClass_RadBeam_ptr_Resize_00636380.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636430",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/VectorClass_RadBeam_ptr_Clear_00636430.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636460",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/VectorClass_RadBeam_ptr_ID_object_00636460.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006364a0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/VectorClass_RadBeam_ptr_ID_pointer_006364a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006364c0",
+    "bytes": 176,
+    "population": "population-2187",
+    "source": "src/recovered/classes/DynamicVectorClass_RadBeam_ptr/DynamicVectorClass_RadBeam_ptr_Resize_006364c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "00636570",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadBeam_ptr/DynamicVectorClass_RadBeam_ptr_ID_object_00636570.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006365a0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_RadBeam_ptr/006365a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "006365f0",
+    "bytes": 73,
+    "population": "population-12",
+    "source": "src/recovered/classes/DynamicVectorClass_RadBeam_ptr/006365f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
+   }
+  ],
+  "unit_functions": 27
  }
 }
