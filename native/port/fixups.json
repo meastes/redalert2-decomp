@@ -1225,14 +1225,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/startup/WinMain_0068e280.cpp",
+   "source": "src/recovered/startup.cpp",
    "old": "            __try {\n                Debug_Printf(\"Main_Game\\n\");\n                Main_Game(argc, argv);\n            } __except (Handle_Exception_004b87f0(_exception_code(), (_EXCEPTION_POINTERS *)_exception_info())) {\n            }\n",
    "new": "            // NATIVE: no SEH on arm64: the __try/__except around Main_Game (handler\n            // Handle_Exception_004b87f0) is dropped, as the M10 draft did; the host's crash trace reports faults.\n            Debug_Printf(\"Main_Game\\n\");\n            Main_Game(argc, argv);\n",
    "why": "WinMain 0x0068E280 is accepted exact (b10418049) and supersedes the native draft, which had dropped the SEH block; clang has no __try/__except on arm64 macOS.",
    "verified": false
   },
   {
-   "source": "src/recovered/startup/WinMain_0068e280.cpp",
+   "source": "src/recovered/startup.cpp",
    "old": "\nint __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int command_show)\n{",
    "new": "\nextern \"C\" int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int command_show)\n{",
    "why": "The host's main calls WinMain with C linkage (as the Win32 CRT's entry does, by the undecorated name); the accepted source declares it C++, so natively it is given C linkage.",

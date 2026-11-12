@@ -1,9 +1,187 @@
+// startup.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/startup.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#define RA2_IUNKNOWN_PTR_LIFETIME  // startup unit (WinMain 0x68E280) uses IUnknownPtr locals; see shared/iunknown_ptr.hpp
+// Header-static dynamic initializers of the unit at 0x0068D950 and its
+// list globals (unsigned_long); the other drafts of this plan are emitted by this file.
+#include "shared/shape_file.hpp"
+#include "shared/unknown_geometry.hpp"
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/vector_class.hpp"
+#include "shared/com_registration.hpp"
+
+
+// The unit's list of unsigned long (0x00ABD428; name is a hypothesis).
+DynamicVectorClass<unsigned long> unknown_unsigned_long_list_00abd428;
+
+
+// Dynamic initializer (0x0068D970, _$E5) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068D9A0, _$E8) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068D9C0, _$E11) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068D9E0, _$E14) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DA00, _$E17) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DA20, _$E20) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DA40, _$E23) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DA80, _$E26) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DAB0, _$E29) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DAE0, _$E32) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DB10, _$E35) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DB20, _$E38) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0068DB40, _$E43) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// atexit destructor (0x0068DB80, _$E41) emitted by HeaderStatics_empty_rect_init_0068d950.cpp; no source of its own.
+
+
+// bool __fastcall Set_Class_Root_Key(char const *key, char const *subkey, char const *value) (0x0068DBC0)
+// Creates HKEY_CLASSES_ROOT\key (\subkey when given) and sets its default
+// value to value when one is given; false when a registry call fails.
+// The constant-first tests (`0 != subkey`) show in the copies Register_Com_Server
+// inlines: `xor reg, reg; cmp reg, offset string`.
+#include "shared/win32_api.hpp"
+
+bool __fastcall Set_Class_Root_Key(char const *key, char const *subkey, char const *value)
+{
+    HKEY handle;
+    char path[260];
+    bool result = false;
+
+    lstrcpyA(path, key);
+    if (0 != subkey) {
+        lstrcatA(path, "\\");
+        lstrcatA(path, subkey);
+    }
+    if (RegCreateKeyExA(HKEY_CLASSES_ROOT, path, 0, 0, 0, KEY_ALL_ACCESS, 0, &handle, 0) == 0) {
+        if (0 == value || RegSetValueExA(handle, 0, 0, REG_SZ, (BYTE const *)value, lstrlenA(value) + 1) == 0) {
+            result = true;
+        }
+        RegCloseKey(handle);
+    }
+    return result;
+}
+
+
+// int __fastcall Register_Com_Server() (0x0068DC70)
+// Registers the game's COM server under HKEY_CLASSES_ROOT: the ProgIDs
+// WW.TiberianSun.1 and WW.TiberianSun (with CurVer and CLSID), and the class
+// key with its ProgIDs, module path and type library; then loads RA2.TLB.
+// The first five keys inline Set_Class_Root_Key; the inline budget leaves
+// the class key calls out of line.
+#include "shared/win32_window.hpp"
+
+static void Guid_To_String(GUID const &guid, char *string, int length)
+{
+    wchar_t wide[40];
+
+    StringFromGUID2(guid, wide, 39);
+    WideCharToMultiByte(0, 0, wide, -1, string, length, 0, 0);
+}
+
+int __fastcall Register_Com_Server()
+{
+    char module_path[260];
+    char libid_string[40];
+    char class_key[48];
+    char clsid_string[40];
+    IUnknown *library;
+
+    GetModuleFileNameA(ProgramInstance, module_path, sizeof(module_path));
+    Guid_To_String(CLSID_TiberianSun, clsid_string, 39);
+    Guid_To_String(LIBID_TiberianSun, libid_string, 39);
+    lstrcpyA(class_key, "CLSID\\");
+    lstrcatA(class_key, clsid_string);
+
+    Set_Class_Root_Key("WW.TiberianSun.1", 0, "Tiberian Sun");
+    Set_Class_Root_Key("WW.TiberianSun.1", "CLSID", clsid_string);
+    Set_Class_Root_Key("WW.TiberianSun", 0, "Tiberian Sun");
+    Set_Class_Root_Key("WW.TiberianSun", "CurVer", "WW.TiberianSun.1");
+    Set_Class_Root_Key("WW.TiberianSun", "CLSID", clsid_string);
+    Set_Class_Root_Key(class_key, 0, "Tiberian Sun");
+    Set_Class_Root_Key(class_key, "ProgID", "WW.TiberianSun.1");
+    Set_Class_Root_Key(class_key, "VersionIndependentProgID", "WW.TiberianSun");
+    Set_Class_Root_Key(class_key, "NotInsertable", 0);
+    Set_Class_Root_Key(class_key, "InprocServer32", module_path);
+    Set_Class_Root_Key(class_key, "Typelib", libid_string);
+
+    library = 0;
+    LoadTypeLib(L"RA2.TLB", &library);
+    if (library != 0) {
+        library->Release();
+    }
+    return 0;
+}
+
+
+// int __fastcall Unregister_Com_Server() (0x0068E040)
+// Deletes the keys Register_Com_Server writes: the two ProgIDs (subkeys
+// first), the class key's subkeys and the class key itself.
+
+int __fastcall Unregister_Com_Server()
+{
+    char path[300];
+    wchar_t wide[40];
+    char clsid_string[40];
+    char class_key[72];
+
+    StringFromGUID2(CLSID_TiberianSun, wide, 39);
+    WideCharToMultiByte(0, 0x20, wide, -1, clsid_string, 39, 0, 0);
+    lstrcpyA(class_key, "CLSID\\");
+    lstrcatA(class_key, clsid_string);
+
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, "WW.TiberianSun\\CurVer");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, "WW.TiberianSun\\CLSID");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, "WW.TiberianSun");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, "WW.TiberianSun.1\\CLSID");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, "WW.TiberianSun.1");
+    wsprintfA(path, "%s\\%s", class_key, "ProgID");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, path);
+    wsprintfA(path, "%s\\%s", class_key, "VersionIndependentProgID");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, path);
+    wsprintfA(path, "%s\\%s", class_key, "NotInsertable");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, path);
+    wsprintfA(path, "%s\\%s", class_key, "InprocServer32");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, path);
+    wsprintfA(path, "%s\\%s", class_key, "Typelib");
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, path);
+    RegDeleteKeyA(HKEY_CLASSES_ROOT, class_key);
+    return 0;
+}
+
+
 // int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int command_show) (0x0068E280)
 // Scout1146 (Scout1144 r1 + TibSun REGISTER_CLASS block; lineage Startup226/232, Scout1130-1144). Flags: see the round README.
 #include "shared/iunknown_ptr.hpp"
 #include "shared/debug_printf.hpp"
-#include "shared/win32_api.hpp"
-#include "shared/win32_window.hpp"
 #include "shared/unknown_globals.hpp"
 #include "shared/ccini_class.hpp"
 #include "shared/raw_file_class.hpp"
@@ -14,59 +192,6 @@
 #include "shared/crt_string.hpp"
 #include "shared/mix_file_class.hpp"
 #include "shared/ini_class.hpp"
-// @ref ?main_thread_00b25f78@@3KA=00b25f78
-// @ref ??_H@YGXPAXIHP6EX0@Z@Z=0040aed0
-// @ref ??_I@YGXPAXIHP6EX0@Z@Z=0040af00
-// @ref ??0INIClass@@QAE@XZ=0051ad50
-// @ref ??_GGenericNode@@UAEPAXI@Z=0040e1d0
-// @ref ??_GGenericList@@UAEPAXI@Z=0040e220
-// @ref ??_GINIClass@@UAEPAXI@Z=004deef0
-// @ref ??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z=0040e300
-// @ref ?Add@?$DynamicVectorClass@K@@QAE_NABK@Z=00698620
-// @ref ??_7INIClass@@6B@=007a2b34
-// @ref ??_7?$List@PAUINISection@INIClass@@@@6B@=0079aaec
-// @ref ??_7GenericList@@6B@=0079aaf4
-// @ref ??_7GenericNode@@6B@=0079aafc
-// @ref ??_C@_01FCOA@?5?$AA@=007e613c
-// @ref ??_C@_01PJCK@?4?$AA@=007dbe44
-// @ref ??_C@_02JDLK@?$CFx?$AA@=007db4b4
-// @ref ??_C@_04NHBG@Play?$AA@=007db8c0
-// @ref ??_C@_05HAHE@Video?$AA@=007e8860
-// @ref ??_C@_05MDNJ@Intro?$AA@=007d9d98
-// @ref ??_C@_06BHPO@Socket?$AA@=007e871c
-// @ref ??_C@_07HKHC@Network?$AA@=007e8760
-// @ref ??_C@_07IBND@RA2?4INI?$AA@=007db8b8
-// @ref ??_C@_07OPOK@DestNet?$AA@=007e870c
-// @ref ??_C@_0BA@EOHF@AllowModeToggle?$AA@=007e87dc
-// @ref ??_C@_0BA@GICH@TXT_SHORT_TITLE?$AA@=007d33cc
-// @ref ??_C@_0M@ECB@Red?5Alert?52?$AA@=007f4f84
-// @ref ??_C@_0M@KHJK@ScreenWidth?$AA@=007e8868
-// @ref ??_C@_0N@PIKM@ScreenHeight?$AA@=007e8850
-// @ref ?Main_Game@@YIHHQAPAD@Z=00481bf0
-// @ref ?Handle_Exception@@YIHIPAU_EXCEPTION_POINTERS@@@Z=004b87f0
-// @ref ??_C@_0L@IPGI@Main_Game?6?$AA@=007f4e34
-// @ref ?CopyProtection_Check_Already_Running_004918f0@@YA_NXZ=004918f0
-// @ref ?Query_Free_Disk_Kilobytes_00482c80@@YAIXZ=00482c80
-// @ref ?Wide_Message_Box@@YIHPAUHWND__@@PBG1I@Z=006fa040
-// @ref ?Parse_Command_Line@@YI_NHQAPAD@Z=00515110
-// @ref ?Set_FPU_Control@@YAXII@Z=00785049
-// @ref ?Unknown_0077F0F4@@YAXXZ=0077f0f4
-// @ref _video_back_buffer_7f4cc4=007f4cc4
-// @ref ?unknown_screen_width_a40b38@@3HA=00a40b38
-// @ref ?unknown_screen_height_a40b3c@@3HA=00a40b3c
-// @ref ??_C@_0BA@KCAE@VideoBackBuffer?$AA@=007f5060
-// @ref ??_C@_0BD@CMK@TXT_CRITICALLY_LOW?$AA@=007f5038
-// @ref ??_C@_0BD@GILP@D?3?2Ra2?2Startup?4CPP?$AA@=007f504c
-// @ref ??_C@_0BH@EFMA@Create?5AppMutex?5okay?4?6?$AA@=007f5110
-// @ref ??_C@_0BH@HKLN@Create?5AutoPlayMutex?4?6?$AA@=007f508c
-// @ref ??_C@_0BJ@HBMF@Got?5AutoPlayMutex?5okay?4?6?$AA@=007f5070
-// @ref ??_C@_0BP@OILI@Waiting?5for?5Autoplay?5to?5quit?$CB?6?$AA@=007f50c8
-// @ref ??_C@_0BP@PKEA@Launcher?5not?5running?4?4?4?4Bail?$CB?6?$AA@=007f5174
-// @ref ??_C@_0CC@DDHA@Failed?5waiting?5for?5AutoPlayMutex@=007f50a4
-// @ref ??_C@_0CD@GIPM@TibSun?5is?5already?5running?4?4?4Bail@=007f5128
-// @ref ??_C@_0CF@CAEB@29e3bb2a?92f36?911d3?9a72c?90090272f@=007f514c
-// @ref ??_C@_0CF@GGBC@01AF9993?93492?911d3?98F6F?90060089C@=007f50e8
-// @ref ??_C@_06LGNF@?$CFd?9?$CFd?6?$AA@=007f5194
 
 extern unsigned long main_thread_00b25f78;
 struct _EXCEPTION_POINTERS;
@@ -93,7 +218,6 @@ extern "C" __declspec(dllimport) long __stdcall OleInitialize(void *reserved);
 extern "C" __declspec(dllimport) void __stdcall OleUninitialize();
 
 #include "shared/com_api.hpp"
-#include "shared/com_registration.hpp"
 #include "shared/class_factory.hpp"
 #include "shared/cd.hpp"
 #include "shared/ram_file_class.hpp"
@@ -102,27 +226,6 @@ extern "C" __declspec(dllimport) void __stdcall OleUninitialize();
 #include "shared/pkey.hpp"
 class MouseClass;
 extern MouseClass Map;
-// @ref $T=007ab990
-// @ref ??_C@_0BA@POEB@TXT_DLL_INVALID?$AA@=007f4e88
-// @ref ??_C@_0BC@CHMN@Init_Keys?5?9?5Load?6?$AA@=007f4fc4
-// @ref ??_C@_0BH@NGDK@Init?5Encryption?5Keys?4?6?$AA@=007f4ff4
-// @ref ??_C@_0BK@CLJH@Init_Keys?5?9?5declarations?6?$AA@=007f4fd8
-// @ref ??_C@_0BL@HKMO@Init_Keys?5?9?5Init?5fast?5key?6?$AA@=007f4fa8
-// @ref ??_C@_0N@FDEG@comctl32?4dll?$AA@=007f4e98
-// @ref ??_C@_0N@FKEK@LANGUAGE?4MIX?$AA@=007f4f98
-// @ref __imp__RegisterActiveObject@16=0079a364
-// @ref __except_handler3=007852d4
-// @ref ??_C@_0L@HOJK@Main_Game?6?$AA@=007f4e34
-// @ref _exit=00784edc
-// @ref _atexit=0078298a
-// @ref ?Load_String_File@@YIHPBD@Z=006f8e30
-// @ref ?Unknown_00495590@@YI_N_N@Z=00495590
-// @ref ?Query_DLL_Version@@YIIPBD@Z=0049ee00
-// @ref _Keys=0079aa70
-// @ref _unknown_string_7f4ea8=007f4ea8
-// @ref ??0IUnknownPtr@@QAE@XZ=006983e0
-// @ref ??1IUnknownPtr@@QAE@XZ=006983e0
-// @ref _register_dlls_7ab988=007ab988
 extern "C" void __cdecl exit(int code);
 extern "C" int __cdecl atexit(void (__cdecl *function)());
 int __fastcall Load_String_File(char const *name);
@@ -236,19 +339,6 @@ class AlphaShapeClass; extern "C" GUID const CLSID_AlphaShapeClass; // @ref _CLS
 #include "shared/startup_exceptions.hpp"
 #include "shared/mouse_class.hpp"
 #include "shared/multiplayer_game_mode.hpp"
-// @ref ??_C@_07MHCP@ra2?4str?$AA@=007f4f90
-// @ref ??_C@_0BA@BALO@TXT_INVALIDMODE?$AA@=007f4e5c
-// @ref ??_C@_0BA@POIP@TXT_VIDEO_ERROR?$AA@=007f4e6c
-// @ref ??_C@_0BC@GLC@DllRegisterServer?$AA@=007f5024
-// @ref ??_C@_0BD@JFP@TXT_MOUSE_REQUIRED?$AA@=007f4e20
-// @ref ??_C@_0BG@FPEE@TXT_PREPARECOM_FAILED?$AA@=007f500c
-// @ref ??_C@_0BL@EIFG@Failed?5to?5notify?5launcher?6?$AA@=007f4e40
-// @ref ??_C@_0M@KFPM@session?4ipb?$AA@=007f4e7c
-// @ref ?Audio_File_Open_Stream@@YIXPBD@Z=00522cb0
-// @ref ?Audio_File_Record@@YIXPBD@Z=00522c50
-// @ref ?unknown_audio_mode_a41664@@3HA=00a41664
-// @ref ?unknown_depth_8523e8@@3HA=008523e8
-// @ref ?unknown_no_exception_handler_a4168c@@3_NA=00a4168c
 extern bool unknown_hicolor_7ce008;
 extern int unknown_depth_8523e8;
 extern int unknown_audio_mode_a41664;
@@ -360,7 +450,6 @@ void Shutdown_Network_005bc4d0();
 
 class TiberianSunClassFactory;
 extern TiberianSunClassFactory TibSunFactory;
-// @ref ?TibSunFactory@@3VTiberianSunClassFactory@@A=00a4088c
 
 struct KeyboardClass : public WWKeyboardClass {
     KeyboardClass() : IsLibrary(true) {}
@@ -847,4 +936,420 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
     OleUninitialize();
     return retval;
 
+}
+
+
+// void __cdecl Prog_End() (0x006909E0): the program's exit cleanup, registered with atexit by
+// WinMain and reached from the shutdown path 0x00691320. Frees the palettes, converters,
+// surfaces, mixfiles, INI databases, lists and libraries the start-up made, then stops the
+// mouse thread.
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/session_state.hpp"
+#include "shared/color_scheme.hpp"
+#include "shared/movie_list.hpp"
+#include "shared/command.hpp"
+#include "shared/radar.hpp"
+#include "shared/tab.hpp"
+#include "shared/map_view.hpp"
+#include "shared/text_print.hpp"
+#include "shared/convert.hpp"
+#include "shared/light_convert.hpp"
+#include "shared/gadget.hpp"
+#include "shared/unit_type.hpp"
+#include "shared/building_type_class.hpp"
+#include "shared/surface.hpp"
+#include "shared/tactical.hpp"
+#include "shared/buffer.hpp"
+#include "shared/rules.hpp"
+#include "shared/id_source.hpp"
+#include "shared/lobby.hpp"
+#include "shared/crt_memory.hpp"
+
+// Template copies the unit emits (UnknownIDSource's lists; radar.hpp's and map.hpp's list members),
+// bound to the kept copies.
+
+
+// (Query_DLL_Version 0x0049EE00 declares it with a strict HMODULE.)
+WIN32_IMPORT BOOL WINAPI FreeLibrary(HANDLE module);
+
+void Unknown_Free_Screen_Surfaces_0068E1C0();
+void __fastcall Delete_All_Objects_00519960();
+void RadarEventClass_unknown_delete_all_63b890();
+void __fastcall Unknown_Free_All_Art_006F1D20();
+void Speech_Free_All();
+void Audio_Shutdown();
+void Unknown_006F9D90();
+void __cdecl CopyProtection_Shutdown_00491b00();
+
+void __cdecl Prog_End()
+{
+    unknown_flag_a40958 = false;
+    if (unknown_grfxtxt_shape_a41674) {
+        delete unknown_grfxtxt_shape_a41674;
+        unknown_grfxtxt_shape_a41674 = 0;
+    }
+    if (unknown_grfxtxt_drawer_a41678) {
+        delete unknown_grfxtxt_drawer_a41678;
+        unknown_grfxtxt_drawer_a41678 = 0;
+    }
+    if (unknown_grfxtxt_palette_a41670) {
+        delete unknown_grfxtxt_palette_a41670;
+        unknown_grfxtxt_palette_a41670 = 0;
+    }
+    unknown_session_a3d298.Free_Scenario_Descriptions();
+
+    while (ColorSchemes.Count()) {
+        delete ColorSchemes[0];
+    }
+    ColorSchemes.Clear();
+
+    Delete_All_Objects_00519960();
+
+    while (unknown_names_a71050.Count()) {
+        free((void *)unknown_names_a71050[0]);
+        unknown_names_a71050.Delete(0);
+    }
+    unknown_names_a71050.Clear();
+
+    for (int index = 0; index < unknown_commands_832358.Count(); index++) {
+        delete unknown_commands_832358[index];
+    }
+    unknown_commands_832358.Clear();
+
+    if (unknown_ini_8396d0) {
+        delete unknown_ini_8396d0;
+        unknown_ini_8396d0 = 0;
+    }
+    unknown_ini_8397a0.Clear();
+    ArtINI.Clear();
+    unknown_ini_839860.Clear();
+    unknown_ini_8396e0.Clear();
+    unknown_ini_839740.Clear();
+    unknown_ini_839740.Clear();
+    Unknown_005DDB40();
+    Unknown_00521CB0();
+
+    if (WWMouse) {
+        delete WWMouse;
+        WWMouse = 0;
+    }
+    Map.unknown_slot23();
+    Map.Clear_Radar();
+    Unknown_Free_Screen_Surfaces_0068E1C0();
+    if (DepthBuffer) {
+        delete DepthBuffer;
+        DepthBuffer = 0;
+    }
+    if (AlphaBuffer) {
+        delete AlphaBuffer;
+        AlphaBuffer = 0;
+    }
+    if (BitText) {
+        delete BitText;
+        BitText = 0;
+    }
+    if (unknown_drawer_8323b8) {
+        delete unknown_drawer_8323b8;
+        unknown_drawer_8323b8 = 0;
+    }
+    if (Unit_Draw_Convert_008323C0) {
+        delete Unit_Draw_Convert_008323C0;
+        Unit_Draw_Convert_008323C0 = 0;
+    }
+    if (unknown_drawer_8323c4) {
+        delete unknown_drawer_8323c4;
+        unknown_drawer_8323c4 = 0;
+    }
+    if (unknown_drawer_8323b4) {
+        delete unknown_drawer_8323b4;
+        unknown_drawer_8323b4 = 0;
+    }
+    if (unknown_convert_8323c8) {
+        delete (ConvertClass *)unknown_convert_8323c8;
+        unknown_convert_8323c8 = 0;
+    }
+    if (unknown_drawer_8323cc) {
+        delete unknown_drawer_8323cc;
+        unknown_drawer_8323cc = 0;
+    }
+    if (unknown_drawer_8323b0) {
+        delete unknown_drawer_8323b0;
+        unknown_drawer_8323b0 = 0;
+    }
+    if (unknown_drawer_ad0608) {
+        delete unknown_drawer_ad0608;
+        unknown_drawer_ad0608 = 0;
+    }
+    if (unknown_surface_ad0604) {
+        delete unknown_surface_ad0604;
+        unknown_surface_ad0604 = 0;
+    }
+    if (unknown_cloak_surface_8502a0) {
+        delete unknown_cloak_surface_8502a0;
+        unknown_cloak_surface_8502a0 = 0;
+    }
+    if (unknown_building_depth_shape_85029c) {
+        delete unknown_building_depth_shape_85029c;
+        unknown_building_depth_shape_85029c = 0;
+    }
+    Map.Unknown_00562EA0();
+
+    for (int light = 0; light < unknown_LightConvertClass_list_00832398.Count(); light++) {
+        delete unknown_LightConvertClass_list_00832398[light];
+    }
+    unknown_LightConvertClass_list_00832398.Clear();
+
+    if (unknown_theater_mix_8374c0) {
+        delete unknown_theater_mix_8374c0;
+        unknown_theater_mix_8374c0 = 0;
+    }
+    if (unknown_theater_mix_8374c4) {
+        delete unknown_theater_mix_8374c4;
+        unknown_theater_mix_8374c4 = 0;
+    }
+    if (unknown_theater_mix_8374c8) {
+        delete unknown_theater_mix_8374c8;
+        unknown_theater_mix_8374c8 = 0;
+    }
+    if (unknown_theater_mix_8374cc) {
+        delete unknown_theater_mix_8374cc;
+        unknown_theater_mix_8374cc = 0;
+    }
+    if (unknown_theater_mix_8374d0) {
+        delete unknown_theater_mix_8374d0;
+        unknown_theater_mix_8374d0 = 0;
+    }
+    if (unknown_block_a6e38c) {
+        delete unknown_block_a6e38c;
+        unknown_block_a6e38c = 0;
+    }
+    if (unknown_block_a52eb0) {
+        delete unknown_block_a52eb0;
+        unknown_block_a52eb0 = 0;
+    }
+    if (unknown_block_a52eb4) {
+        delete unknown_block_a52eb4;
+        unknown_block_a52eb4 = 0;
+    }
+    if (unknown_block_a52eb8) {
+        delete unknown_block_a52eb8;
+        unknown_block_a52eb8 = 0;
+    }
+    if (unknown_block_a52ebc) {
+        delete unknown_block_a52ebc;
+        unknown_block_a52ebc = 0;
+    }
+    if (unknown_surface_839968) {
+        delete unknown_surface_839968;
+        unknown_surface_839968 = 0;
+    }
+    if (MoviesMix) {
+        delete MoviesMix;
+        MoviesMix = 0;
+    }
+    if (unknown_mix_8374d8) {
+        delete unknown_mix_8374d8;
+        unknown_mix_8374d8 = 0;
+    }
+    if (MainMix) {
+        delete MainMix;
+        MainMix = 0;
+    }
+    if (ConquerMix) {
+        delete ConquerMix;
+        ConquerMix = 0;
+    }
+    if (CameoMix) {
+        delete CameoMix;
+        CameoMix = 0;
+    }
+    while (unknown_expansion_mixes_837450.Count() > 0) {
+        delete unknown_expansion_mixes_837450[0];
+        unknown_expansion_mixes_837450.Delete(0);
+    }
+    if (unknown_cache_mix_8374e8) {
+        delete unknown_cache_mix_8374e8;
+        unknown_cache_mix_8374e8 = 0;
+    }
+    if (unknown_local_mix_8374ec) {
+        delete unknown_local_mix_8374ec;
+        unknown_local_mix_8374ec = 0;
+    }
+    if (unknown_mix_8374f0) {
+        delete unknown_mix_8374f0;
+        unknown_mix_8374f0 = 0;
+    }
+    if (unknown_mix_8374f8) {
+        delete unknown_mix_8374f8;
+        unknown_mix_8374f8 = 0;
+    }
+    if (unknown_mix_8374fc) {
+        delete unknown_mix_8374fc;
+        unknown_mix_8374fc = 0;
+    }
+    while (unknown_mixes_837480.Count() > 0) {
+        delete unknown_mixes_837480[0];
+        unknown_mixes_837480.Delete(0);
+    }
+    if (MapsMix) {
+        delete MapsMix;
+        MapsMix = 0;
+    }
+    if (MultiMix) {
+        delete MultiMix;
+        MultiMix = 0;
+    }
+    if (unknown_side_mix_837500) {
+        delete unknown_side_mix_837500;
+        unknown_side_mix_837500 = 0;
+    }
+    if (unknown_side_nc_mix_837504) {
+        delete unknown_side_nc_mix_837504;
+        unknown_side_nc_mix_837504 = 0;
+    }
+    if (unknown_ra2_mix_8374b8) {
+        delete unknown_ra2_mix_8374b8;
+        unknown_ra2_mix_8374b8 = 0;
+    }
+    if (unknown_language_mix_8374bc) {
+        delete unknown_language_mix_8374bc;
+        unknown_language_mix_8374bc = 0;
+    }
+    if (unknown_tactical_83996c) {
+        delete unknown_tactical_83996c;
+        unknown_tactical_83996c = 0;
+    }
+    RadarEventClass_unknown_delete_all_63b890();
+    Map.DisposeOfArt();
+    Unknown_00603FA0();
+    Unknown_0059D900();
+    Unknown_005D5F40();
+    Unknown_005EAC20();
+    Unknown_00613E40();
+    Unknown_Free_All_Art_006F1D20();
+    Unknown_006F57E0();
+    Unknown_00535970();
+    MouseClass::Unknown_0059FEF0();
+    Shutdown_Network_005bc4d0();
+    Unknown_00714860();
+    Speech_Free_All();
+    CDFileClass::Clear_Search_Drives();
+    if (WWKeyboard) {
+        delete WWKeyboard;
+        WWKeyboard = 0;
+    }
+    Unknown_005BB5A0();
+    if (unknown_buffer_a35e20) {
+        delete unknown_buffer_a35e20;
+        unknown_buffer_a35e20 = 0;
+    }
+    if (Rules) {
+        delete Rules;
+        Rules = 0;
+    }
+    if (unknown_id_source_a3d290) {
+        delete unknown_id_source_a3d290;
+        unknown_id_source_a3d290 = 0;
+    }
+
+    for (int com = 0; com < unknown_unsigned_long_list_00abd428.Count(); com++) {
+        CoRevokeClassObject(unknown_unsigned_long_list_00abd428[com]);
+    }
+    unknown_unsigned_long_list_00abd428.Clear();
+    RevokeActiveObject(unknown_active_object_abd484, 0);
+    if (unknown_instance_00851ca8) {
+        FreeLibrary(unknown_instance_00851ca8);
+    }
+    if (unknown_handle_abd480) {
+        CloseHandle(unknown_handle_abd480);
+        unknown_handle_abd480 = 0;
+    }
+    if (unknown_handle_abd47c) {
+        CloseHandle(unknown_handle_abd47c);
+        unknown_handle_abd47c = 0;
+    }
+    Unknown_00522930();
+    Theme.Unknown_006E7A70();
+    Audio_Shutdown();
+    Unknown_006F9D90();
+    CopyProtection_Shutdown_00491b00();
+    Kill_Mouse_Thread();
+}
+
+
+#include "shared/queue.hpp"
+
+
+// void __fastcall Emergency_Exit(int code) (0x00691310): ends the program with an exit code; its
+// callers run the orderly shutdown 0x00691320 first (Red Alert's Emergency_Exit, split in two).
+
+void __fastcall Emergency_Exit(int code)
+{
+    exit(code);
+}
+
+
+// void Unknown_00691320() (0x00691320): the orderly shutdown before Emergency_Exit. Sets ReadyToQuit,
+// posts WM_DESTROY to the game window and pumps messages until the window procedure has handled it,
+// revokes and disconnects the application object, uninitializes OLE, removes the mouse, frees a
+// pending block, posts WM_QUIT and ends with Prog_End.
+
+void Unknown_00691320()
+{
+    ReadyToQuit = 1;
+    PostMessageA(MainWindow, 0x0002, 0, 0);  // WM_DESTROY
+    while (MainWindow) {
+        Unknown_005B5EE0();
+        if (ReadyToQuit != 1) {
+            break;
+        }
+    }
+    if (unknown_active_object_7f4ccc != -1) {
+        RevokeActiveObject(unknown_active_object_7f4ccc, 0);
+        unknown_active_object_7f4ccc = -1;
+    }
+    CoDisconnectObject((IUnknown *)&unknown_application_84c7dc, 0);
+    OleUninitialize();
+    if (WWMouse) {
+        WWMouse->Release_Mouse();
+        delete WWMouse;
+    }
+    WWMouse = 0;
+    if (unknown_flag_abd48c) {
+        delete unknown_block_abd488;
+        unknown_flag_abd48c = false;
+    }
+    PostQuitMessage(0);
+    Unknown_005BB5A0();
+    Prog_End();
+}
+
+
+// HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned long context) (0x00691450)
+// comip.h's _com_ptr_t::CreateInstance for IUnknown: releases the held
+// interface, then creates the object (a local or remote server is created
+// as IUnknown, run and queried).
+
+HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned long context)
+{
+    HRESULT result;
+
+    _Release();
+    if (context & (CLSCTX_LOCAL_SERVER | 0x10)) {
+        IUnknown *unknown;
+        result = CoCreateInstance(clsid, outer, context, IID_IUnknown, (void **)&unknown);
+        if (FAILED(result)) {
+            return result;
+        }
+        result = OleRun(unknown);
+        if (SUCCEEDED(result)) {
+            result = unknown->QueryInterface(IID_IUnknown, (void **)&Interface);
+        }
+        unknown->Release();
+    } else {
+        result = CoCreateInstance(clsid, outer, context, IID_IUnknown, (void **)&Interface);
+    }
+    return result;
 }
