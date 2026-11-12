@@ -34693,5 +34693,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 37
+ },
+ "cdcntrl": {
+  "source": "src/recovered/cdcntrl.cpp",
+  "route": "A",
+  "unit": "cdcntrl.cpp",
+  "data": [],
+  "population": "population-4068",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0046ea70",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 28
  }
 }
