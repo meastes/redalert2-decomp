@@ -4,8 +4,8 @@
     "id": "population-3808",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "8a41e1e0bba1603cc1758205168711ada88b9a39c3e9a77e63563cc6e3728102",
-    "historical_acceptance_sha256": "e94c3e8d28c49c247d4fcb55db3fd3f5942dc8fc51684fd50ce6bc63dbb1e82b"
+    "historical_population_sha256": "720db988bd6effbf0bacc94884391ef20f93db2a36da8ea574222c779a2617ca",
+    "historical_acceptance_sha256": "18540f5a86df4a0d9f37b15fd4d9441682010db87dca67c414baac58c582e47c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4336,7 +4336,22 @@
     "?Action@RTacticalClass@@UAEHIAAI@Z": 6487600,
     "?AI@BuildingLightClass@@UAEXXZ": 4405616,
     "?AI@AnimClass@@UAEXXZ": 4331280,
-    "??_EXSurface@@UAEPAXI@Z": 4264736
+    "??_EXSurface@@UAEPAXI@Z": 4264736,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z": 7336784,
+    "?Render@ObjectClass@@UAE_NPAVRect@@_N1@Z": 6108384,
+    "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z": 7393136,
+    "?Render@AnimClass@@UAE_NPAVRect@@_N1@Z": 4328992,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
+    "?Draw_It@OverlayTypeClass@@UAEXPBUPoint2D@@PBVRect@@H@Z": 6146272,
+    "?Draw_It@SmudgeTypeClass@@UAEXPBUPoint2D@@PBVRect@@HHPBVCell@@@Z": 6848720,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -4365,13 +4380,12 @@
           "resolved": 11416584
         }
       ],
-      "source_sha256": "d264fe308d89eacdb999026144084ec8652981d659edfcec717c2d38fd04672d",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Get_Surface_Buffer_00717030.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Get_Surface_Buffer_00717030",
       "source_order": 169262
     },
     {
@@ -4400,13 +4414,12 @@
           "resolved": 11416584
         }
       ],
-      "source_sha256": "b6539ab2ba3e5bdc66d1f118797f63ee7a71ce4e2b4eb4970ff9fc3be6ed0874",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Clear_Buffer_00717af0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Clear_Buffer_00717af0",
       "source_order": 169270
     },
     {
@@ -4435,13 +4448,12 @@
           "resolved": 11340400
         }
       ],
-      "source_sha256": "f5d38fffb3707f363fe54f267399a88cd3d3138d1977ab4906fc07737a60f11c",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Clear_Z_Buffer_00717c10.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Clear_Z_Buffer_00717c10",
       "source_order": 169272
     },
     {
@@ -4494,13 +4506,12 @@
           "resolved": 18781
         }
       ],
-      "source_sha256": "0959af2009301ef5ba0dd7df3b5cf339ad97a401d0f6f181cd2f46797353ed20",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Precalculate_Light_00717050.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Precalculate_Light_00717050",
       "source_order": 169263
     },
     {
@@ -4569,13 +4580,12 @@
           "resolved": 18665
         }
       ],
-      "source_sha256": "d26196de85d11f54024b77cbce1f5c9e7b6f8cc819134d0e9a75f78e2574cb7e",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Precalculate_Light_007170d0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Precalculate_Light_007170d0",
       "source_order": 169264
     },
     {
@@ -4788,13 +4798,12 @@
           "resolved": 11406816
         }
       ],
-      "source_sha256": "3e4392a9a0ae66cd28809ec06ec69495ab8567505b10dcc194010bab4f474a60",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Reset_007171d0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Reset_007171d0",
       "source_order": 169265
     },
     {
@@ -4935,13 +4944,12 @@
           "resolved": 11415552
         }
       ],
-      "source_sha256": "0ec162135fff48e472f80e0e4a351d15424c91ce1b74f9c2c104da0413bfcaaa",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Prep_For_Shadow_00717360.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Prep_For_Shadow_00717360",
       "source_order": 169266
     },
     {
@@ -5106,13 +5114,12 @@
           "resolved": 11406512
         }
       ],
-      "source_sha256": "eb069cbdbf0c268da25f98e4ea124247c45274f9d7f5db541a67a55c00ece236",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Prep_For_Object_007174c0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Prep_For_Object_007174c0",
       "source_order": 169267
     },
     {
@@ -5149,13 +5156,12 @@
           "resolved": 11416584
         }
       ],
-      "source_sha256": "1b52329e7e82457faebbf0ca45353bac82bb1d0b575faa7cf967dce391d77161",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Clear_Buffer_00717b90.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Clear_Buffer_00717b90",
       "source_order": 169271
     },
     {
@@ -5184,13 +5190,12 @@
           "resolved": 11340400
         }
       ],
-      "source_sha256": "b06129a2aec1c784751912c74a27a2ae42c1ee65020278d83e870c378f8657f5",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Clear_Z_Buffer_00717c30.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Clear_Z_Buffer_00717c30",
       "source_order": 169273
     },
     {
@@ -5499,13 +5504,12 @@
           "resolved": 424015
         }
       ],
-      "source_sha256": "d98b95bf54c5a1f054224875eb276687e1370056071279d4989086a8beb168df",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Render_007176c0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Render_007176c0",
       "source_order": 169268
     },
     {
@@ -5814,13 +5818,12 @@
           "resolved": 423522
         }
       ],
-      "source_sha256": "0e69fe4060a68553515c6aff8b31f2aeef37dfffac3e95ad3c83e5df9c9e74a5",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Render_007178e0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Render_007178e0",
       "source_order": 169269
     },
     {
@@ -5865,13 +5868,12 @@
           "resolved": 11416329
         }
       ],
-      "source_sha256": "624b8e2f074213dbf7675e43ed45f2b59c168313c85aefa9457535868199ce76",
-      "source": "src/recovered/classes/VoxelDrawSystem/VoxelDrawSystem_Convert_Voxel_Colors_00716fc0.cpp",
+      "source_sha256": "8431bbf1690ae562eaea74f8dfd729350db52584e6b85b3444f65a0925b9a519",
+      "source": "src/recovered/voxdrsys.cpp",
       "population": "population-3808",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelDrawSystem_Convert_Voxel_Colors_00716fc0",
       "source_order": 169261
     }
   ]
