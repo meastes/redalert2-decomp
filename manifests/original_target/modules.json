@@ -43071,5 +43071,112 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 10
+ },
+ "audchanl": {
+  "source": "src/recovered/audchanl.cpp",
+  "route": "A",
+  "unit": "audchanl.cpp",
+  "data": [],
+  "population": "population-4364",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00402550",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00402040",
+    "bytes": 302,
+    "population": "population-1332",
+    "source": "src/recovered/unowned/Audio_Channel_Create_00402040.cpp",
+    "cause": "frozen in another population's inventory pass (population-1332)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402170",
+    "bytes": 23,
+    "population": "population-4244",
+    "source": "src/recovered/unowned/unknown_release_and_delete_00402170.cpp",
+    "cause": "frozen in another population's inventory pass (population-4244)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402190",
+    "bytes": 137,
+    "population": "population-02",
+    "source": "src/recovered/00402190.cpp",
+    "cause": "frozen in another population's inventory pass (population-02)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402220",
+    "bytes": 155,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_Channel_Update_Settings_00402220.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   },
+   {
+    "kind": "split",
+    "entry": "004022c0",
+    "bytes": 108,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_Channel_Next_Piece_004022c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402330",
+    "bytes": 178,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_Channel_Source_Ended_00402330.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   },
+   {
+    "kind": "split",
+    "entry": "004023f0",
+    "bytes": 64,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_Channel_Finished_004023f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402430",
+    "bytes": 10,
+    "population": "population-3817",
+    "source": "src/recovered/00402430.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402440",
+    "bytes": 87,
+    "population": "population-995",
+    "source": "src/recovered/unowned/Audio_Channel_Release_00402440.cpp",
+    "cause": "frozen in another population's inventory pass (population-995)"
+   },
+   {
+    "kind": "split",
+    "entry": "004024a0",
+    "bytes": 165,
+    "population": "population-1332",
+    "source": "src/recovered/unowned/Audio_Channel_Reuse_004024a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1332)"
+   },
+   {
+    "kind": "split",
+    "entry": "00402850",
+    "bytes": 9,
+    "population": "population-3817",
+    "source": "src/recovered/00402850.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 23
  }
 }

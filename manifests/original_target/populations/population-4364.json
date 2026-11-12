@@ -4,8 +4,8 @@
     "id": "population-4364",
     "inventory_sha256": "a2ca12dbb0ad1622bd8f7be6d2257cb2dec60b994a9e40eca98da634173ace94",
     "gaps_sha256": "1b6da73f6516d3da739fa6a90b068354ff80f5c0bc97bb852e5b155d8f7a5f0b",
-    "historical_population_sha256": "0fbbb055a224eabf47e4b6e4ef17f2eea8fea62d7da57867fea9d9129ab7052c",
-    "historical_acceptance_sha256": "65013a1c256bde8cd566086f4ab10d6b55c0b0b437f4298df251216f254079f6"
+    "historical_population_sha256": "8baf7eced72043bc873c31284419873075b13224b19e5d9254e43c8a3c7eb73e",
+    "historical_acceptance_sha256": "d33dd9cde4b05959063191184cbd059e4e2717e816ff8c09cbc42ed42ec08bb0"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -1976,13 +1976,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "4a7b10c96c5b7cb6b72a609004f8696c4eb22329f8c711c6f1ac155a02c791d1",
       "relocations": [],
-      "source_sha256": "3526bda855ab9320c9039b54e7e9733077c10b2cd3844304cdd9a262861d8f71",
-      "source": "src/recovered/unowned/Audio_Channel_Lock_004026a0.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Lock_004026a0",
       "source_order": 231653
     },
     {
@@ -2002,13 +2001,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0bdc9549fff4d54fe450d675330d006477495dc47fb52fc394af2ca9a76fc565",
       "relocations": [],
-      "source_sha256": "cce680f616fe2268d5f5a97bab4837286ae86a7bd34678e2f15eccc26d557241",
-      "source": "src/recovered/unowned/Audio_Channel_Unlock_004026b0.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Unlock_004026b0",
       "source_order": 231654
     },
     {
@@ -2028,13 +2026,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "90e0815e77a7ab5b0dda7ce1734dfaaea8396382c7f6f9babfd4d711e7402216",
       "relocations": [],
-      "source_sha256": "0befdadc1da8829772cb39bc14b7245f6cf35a6dbba8e81742df29bf1c3886a8",
-      "source": "src/recovered/unowned/Audio_Channel_Clear_Flag_10_004026f0.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Clear_Flag_10_004026f0",
       "source_order": 231656
     },
     {
@@ -2071,13 +2068,12 @@
           "resolved": 3667856
         }
       ],
-      "source_sha256": "4fbd01143dcd5d5b94e76994acaeec3938bfadc13e6a1a458d1402e0019009ac",
-      "source": "src/recovered/unowned/Audio_Channel_Destroy_00402550.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Destroy_00402550",
       "source_order": 231649
     },
     {
@@ -2097,13 +2093,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "3d4544eafc08de8674d1619b684aafd13e5b12821dce6c6f2ae99bc1b97d81e3",
       "relocations": [],
-      "source_sha256": "759ecdac72d826cd0008cfe6d1692a5af5cbcf465a0e4791902725d92a8dd14b",
-      "source": "src/recovered/unowned/Audio_Channel_Pause_00402600.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Pause_00402600",
       "source_order": 231651
     },
     {
@@ -2123,13 +2118,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "28e8922871ce5341c1f412106cde1c43b97645969389bd6643641d3516427ff2",
       "relocations": [],
-      "source_sha256": "fa3be62e42c6f57d9b4d1804433470311f4773dc63ad8ae527aa621147916c3f",
-      "source": "src/recovered/unowned/Audio_Channel_Resume_00402650.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Resume_00402650",
       "source_order": 231652
     },
     {
@@ -2149,13 +2143,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "515b162f9f72ea413bd6745abec9a765ee104443f6187d2d2ca18c5002426f31",
       "relocations": [],
-      "source_sha256": "f1ca2ffceaf2784cd0cb7c3a5d1e49191273606f72c6c185a552413f08e70117",
-      "source": "src/recovered/unowned/Audio_Channel_Set_Flag_10_004026c0.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Set_Flag_10_004026c0",
       "source_order": 231655
     },
     {
@@ -2175,13 +2168,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "e2529a5260b94d99b270f83f7699329e96481de9b879bc0a1d986b13e6d29fd3",
       "relocations": [],
-      "source_sha256": "d95e26e973575f470db256306056d1eaac77e84645fee21285b84c1cbc67caa5",
-      "source": "src/recovered/unowned/Audio_Channel_Set_Format_00402800.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Set_Format_00402800",
       "source_order": 231659
     },
     {
@@ -2210,13 +2202,12 @@
           "resolved": 23705
         }
       ],
-      "source_sha256": "626ea77a0a28a733fdbd03e11503277189777fe17419913642dc320747c8466a",
-      "source": "src/recovered/unowned/Audio_Channel_Set_Source_00402790.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Set_Source_00402790",
       "source_order": 231658
     },
     {
@@ -2253,13 +2244,12 @@
           "resolved": 4294965964
         }
       ],
-      "source_sha256": "ed13e00cef4d55a1db0573c69648657b9b776efc890ee1a6302267c5266ce596",
-      "source": "src/recovered/unowned/Audio_Channel_Start_00402720.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Start_00402720",
       "source_order": 231657
     },
     {
@@ -2279,13 +2269,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "48c3ecb657d35334324bf90f61730c944ac1c7bf236883925e84d7b31663b6c7",
       "relocations": [],
-      "source_sha256": "217c9ea5956e0f7995f93f67ad0d1ed5270384cb25eecbb1f503c858498f8bc9",
-      "source": "src/recovered/unowned/Audio_Channel_Stop_004025b0.cpp",
+      "source_sha256": "fffe4fbc566cb2b8eb4264e43eed467dcbfe9383cab3fee2d4d742146a5fe2b9",
+      "source": "src/recovered/audchanl.cpp",
       "population": "population-4364",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Channel_Stop_004025b0",
       "source_order": 231650
     },
     {
