@@ -4,8 +4,8 @@
     "id": "population-4463",
     "inventory_sha256": "701995512cd92635a10191bc6a1af00ce13b8d1fd8908a2616676afff1944366",
     "gaps_sha256": "c171e1e3cec4dcea43b74fbbe4fc3aeb76a97bf4401cbfac43594120a7542154",
-    "historical_population_sha256": "2aad2d09ef34742a1d59506cf65311b5db529fa763384cb3b552e844273afea9",
-    "historical_acceptance_sha256": "68e80c8e02b74a6c68635e70219e7309e654c2f01238c8888c795c128a7ebf81"
+    "historical_population_sha256": "7c74420b474d1dfb325dd509e7f88d5867eaebc3e16e6f2f5827bf4e5ba73025",
+    "historical_acceptance_sha256": "41bd9998256e8b13f868a0068227b077e3e8ff6747730cc5975d51df899d256f"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -7847,7 +7847,16 @@
     "??_EParticleSystemTypeClass@@UAEPAXI@Z": 6426304,
     "??_EParticleTypeClass@@UAEPAXI@Z": 6430336,
     "??_ESmudgeTypeClass@@UAEPAXI@Z": 6851616,
-    "??_ETerrainTypeClass@@UAEPAXI@Z": 7232224
+    "??_ETerrainTypeClass@@UAEPAXI@Z": 7232224,
+    "?Index@FoggedObjectClass@@2V?$IndexClass@HPAVFoggedObjectClass@@@@A": 8805952,
+    "??RRandomClass@@QAEHXZ": 6522624,
+    "??RRandomClass@@QAEHHH@Z": 6522656,
+    "?Mix1@Random3Class@@1PAHA": 8316076,
+    "?Mix2@Random3Class@@1PAHA": 8316156,
+    "??0RandomClass@@QAE@I@Z": 6522608,
+    "?RDTSC@@YAXXZ": 5947232,
+    "?TSC_Low@@3KA": 10950528,
+    "?TSC_High@@3KA": 10950524
   },
   "regions": [
     {
@@ -8541,13 +8550,12 @@
           "resolved": 1725503
         }
       ],
-      "source_sha256": "e1479558772559d79f3b4a0ed4aae192ec809982bf4178165573a7cf1f7cb73a",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_list_init_005dd510.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_list_init_005dd510",
       "source_order": 240837
     },
     {
@@ -8774,13 +8782,12 @@
           "resolved": 10957256
         }
       ],
-      "source_sha256": "9699d4a442a28b6d44a33b64f35e9be85e3be9919784090be4631dd1bfdfc108",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_list_atexit_destructor_005dd550.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_list_atexit_destructor_005dd550",
       "source_order": 240838
     },
     {
@@ -8873,13 +8880,12 @@
           "resolved": 10957252
         }
       ],
-      "source_sha256": "1c976c02c995a83540ec4d25ae6ff65b2042774100dac78ecbd7c09af5a39554",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_constructor_005dd590.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_constructor_005dd590",
       "source_order": 240839
     },
     {
@@ -8948,13 +8954,12 @@
           "resolved": 10957264
         }
       ],
-      "source_sha256": "caa787d6c97c0564ebd673f5a4d435b1f136f907c158bcc87125a5e7ae89e6b3",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_destructor_005dd610.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_destructor_005dd610",
       "source_order": 240840
     },
     {
@@ -9031,13 +9036,12 @@
           "resolved": 1721972
         }
       ],
-      "source_sha256": "c5430245cda3b19d2e8c31bc257ec94524c272298be0372b801e82a1f3aa230a",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_AI_005dd660.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_AI_005dd660",
       "source_order": 240841
     },
     {
@@ -9130,13 +9134,12 @@
           "resolved": 1721841
         }
       ],
-      "source_sha256": "23939237b9183733a8c6b0d2ee2a623532bbc16fde93700a457a34eb75ccb1a7",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_Update_All_005dd6d0.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_Update_All_005dd6d0",
       "source_order": 240842
     },
     {
@@ -9181,13 +9184,12 @@
           "resolved": 4294965397
         }
       ],
-      "source_sha256": "f8fdabfaec8053f6ca4e5afdbd87d4a28bb59bda8f247da5e4080343907980c3",
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_Draw_All_005de2e0.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_Draw_All_005de2e0",
       "source_order": 240846
     },
     {
@@ -9248,13 +9250,12 @@
           "resolved": 10957576
         }
       ],
-      "source_sha256": "87d3ae727a51f61e822b3fd05a600eb6d03ecfb26fdb7cbfd39de3e1082dc61a",
-      "source": "src/recovered/classes/SpotLightClass/Unknown_005DDB40_005ddb40.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_005DDB40_005ddb40",
       "source_order": 240844
     },
     {
@@ -9779,14 +9780,13 @@
           "resolved": 6151699
         }
       ],
-      "source_sha256": "e017e0cc8d6a6aef12e7a5c231599f55fd4e20bd6316816380fb662b71762649",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
       "switch_data_bytes": 16,
-      "source": "src/recovered/classes/SpotLightClass/SpotLightClass_Draw_It_005ddb90.cpp",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SpotLightClass_Draw_It_005ddb90",
       "source_order": 240845
     },
     {
@@ -10175,13 +10175,12 @@
           "resolved": 10957688
         }
       ],
-      "source_sha256": "a4dea19434ae274ab1ae9c7aa1a440eb0146a9e420714935c0d1c8c83033cb3d",
-      "source": "src/recovered/classes/SpotLightClass/One_Time_005dd760.cpp",
+      "source_sha256": "cf794bcbd1afd07a52fd66e2a30a71d9f4099cdf82d84d4c0d3f46c8367a4fd0",
+      "source": "src/recovered/ovrlight.cpp",
       "population": "population-4463",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "One_Time_005dd760",
       "source_order": 240843
     }
   ]
