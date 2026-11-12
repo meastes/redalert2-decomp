@@ -42550,5 +42550,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 25
+ },
+ "effects": {
+  "source": "src/recovered/effects.cpp",
+  "route": "A",
+  "unit": "effects.cpp",
+  "data": [],
+  "population": "population-1933",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004b2f50",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 20
  }
 }
