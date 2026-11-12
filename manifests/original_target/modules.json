@@ -22641,5 +22641,39 @@
    }
   ],
   "unit_functions": 80
+ },
+ "saveload": {
+  "source": "src/recovered/saveload.cpp",
+  "route": "A",
+  "unit": "saveload.cpp",
+  "data": [],
+  "population": "population-3463",
+  "form": "one include block",
+  "switches": [
+   "MAP_VIEW_DECLARE_SAVELOAD",
+   "BOMB_LIST_DECLARE_LOAD",
+   "COM_PTR_IMPLEMENT_RELEASE",
+   "COM_PTR_RELEASE_IN_DESTRUCTOR",
+   "LOBBY_STATE_SAVELOAD",
+   "THEME_SAVELOAD"
+  ],
+  "include_blocks": [
+   {
+    "before": "00654a50",
+    "lines": 96
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00658040",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/00658040.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 64
  }
 }
