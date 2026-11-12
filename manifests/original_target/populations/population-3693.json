@@ -4,8 +4,8 @@
     "id": "population-3693",
     "inventory_sha256": "eac0e7b8819d7d7696da399ae1d6b95433b2a65179ad9560a66e904a336e932a",
     "gaps_sha256": "76d6a40aaecad0ee58e528f55c594efafc248df0b94a324e16f4a2c78c632f60",
-    "historical_population_sha256": "ddd76d8aa15a69314d06123fbcdcec4f07cd2495c7ff1181c5be2591c0bc11ca",
-    "historical_acceptance_sha256": "4a3763ea01764d3a6011b94bf93165910cc71c36b39db8fa126f04e73c958554"
+    "historical_population_sha256": "31d4b91cbb851b56487b2c1a0faad5cd3a39f5f3b0b4034ee08007174e63ef3e",
+    "historical_acceptance_sha256": "9130500e5d38834a1b6a273aedb6ed75fcb6828a7038a7822c79462f08e5070d"
   },
   "references": {
     "_unknown_empty_rect": 11710240,
@@ -4021,7 +4021,96 @@
     "??_7WaveClass@@6B@": 8056016,
     "??_EWDTState@@": 7522816,
     "??_GWDTState@@": 7522816,
-    "??_EWaveClass@@UAEPAXI@Z": 7489024
+    "??_EWaveClass@@UAEPAXI@Z": 7489024,
+    "?FUN_006f8a20@": 7309856,
+    "?Clear@?$DynamicVectorClass@PAUDamageGroup@@@@UAEXXZ": 4717808,
+    "?ID@?$DynamicVectorClass@PAUDamageGroup@@@@UAEHPBQAUDamageGroup@@@Z": 4717856,
+    "?Fetch@?$VectorClass@PAUDamageGroup@@@@UBEPAUDamageGroup@@H@Z": 4717888,
+    "?Clear@?$VectorClass@PAUDamageGroup@@@@UAEXXZ": 4718144,
+    "?ID@?$VectorClass@PAUDamageGroup@@@@UAEHABQAUDamageGroup@@@Z": 4718192,
+    "?ID@?$VectorClass@PAUDamageGroup@@@@UAEHPBQAUDamageGroup@@@Z": 4718256,
+    "?ID@?$DynamicVectorClass@PAUDamageGroup@@@@UAEHABQAUDamageGroup@@@Z": 4718464,
+    "?unknown_slot6@CommandClass@@UBE_NH@Z": 5353088,
+    "?Load_String@StringTable@@SIPBGPBDPAD0H@Z": 7315136,
+    "?unknown_slot7@PlanningModeCommandClass@@UBE_NH@Z": 5356000,
+    "?unknown_slot5@CombatantSelectCommandClass@@UBE_NH@Z": 5356160,
+    "?unknown_slot5@TypeSelectCommandClass@@UBE_NH@Z": 5356320,
+    "?unknown_slot7@TypeSelectCommandClass@@UBE_NH@Z": 5356352,
+    "?unknown_slot5@HealthNavCommandClass@@UBE_NH@Z": 5356512,
+    "?unknown_slot5@VeterancyNavCommandClass@@UBE_NH@Z": 5356672,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "?ID@?$DynamicVectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": 4378064,
+    "?ID@?$VectorClass@VCell@@@@UAEHABVCell@@@Z": 4378592,
+    "?ID@?$DynamicVectorClass@VCell@@@@UAEHABVCell@@@Z": 4378912,
+    "?ID@?$VectorClass@VBaseNodeClass@@@@UAEHABVBaseNodeClass@@@Z": 4379344,
+    "?ID@?$VectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z": 4642992,
+    "?ID@?$DynamicVectorClass@VRGBClass@@@@UAEHABVRGBClass@@@Z": 4643376,
+    "?ID@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4989632,
+    "?ID@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4990016,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5039776,
+    "?ID@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5040560,
+    "?ID@?$VectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207200,
+    "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207568,
+    "?ID@?$VectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208016,
+    "?ID@?$DynamicVectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208384,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEHABV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z": 5210704,
+    "?ID@?$VectorClass@UZoneConnectionClass@@@@UAEHABUZoneConnectionClass@@@Z": 5681840,
+    "?ID@?$DynamicVectorClass@UZoneConnectionClass@@@@UAEHABUZoneConnectionClass@@@Z": 5682304,
+    "?ID@?$VectorClass@USubzoneTrackingStruct@@@@UAEHABUSubzoneTrackingStruct@@@Z": 5683136,
+    "?ID@?$DynamicVectorClass@USubzoneTrackingStruct@@@@UAEHABUSubzoneTrackingStruct@@@Z": 5683696,
+    "?ID@?$VectorClass@U?$TRect@H@@@@UAEHABU?$TRect@H@@@Z": 5826240,
+    "?ID@?$VectorClass@UAcceleratorTracker@@@@UAEHABUAcceleratorTracker@@@Z": 5990080,
+    "?ID@?$DynamicVectorClass@UAcceleratorTracker@@@@UAEHABUAcceleratorTracker@@@Z": 5990448,
+    "?ID@?$VectorClass@UUndoInfoStruct@@@@UAEHABUUndoInfoStruct@@@Z": 6844768,
+    "?ID@?$DynamicVectorClass@UUndoInfoStruct@@@@UAEHABUUndoInfoStruct@@@Z": 6845168,
+    "?ID@?$VectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6998848,
+    "?ID@?$DynamicVectorClass@UDirtyAreaStruct@@@@UAEHABUDirtyAreaStruct@@@Z": 6999296,
+    "?Detach@TeamClass@@UAEXPAVAbstractClass@@_N@Z": 7050640,
+    "?ID@?$VectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEHABV?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@Z": 7079408,
+    "?ID@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEHABUCentroid@WorldDominationTour@@@Z": 7518288,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "?unknown_slot5@CommandClass@@UBE_NH@Z": 5353072,
+    "?unknown_slot7@CommandClass@@UBE_NH@Z": 5353104,
+    "?unknown_slot6@PlanningModeCommandClass@@UBE_NH@Z": 5355984,
+    "?unknown_slot6@TypeSelectCommandClass@@UBE_NH@Z": 5356336,
+    "?Resize@?$VectorClass@PAUDamageGroup@@@@UAE_NHPBQAUDamageGroup@@@Z": 4717968,
+    "?Clear@VoxelLibrary@@QAEXXZ": 7442704,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "??1Tactical@@UAE@XZ": 6956816,
+    "?Detach@Tactical@@UAEXPAVAbstractClass@@_N@Z": 6990688,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Place_Tiberium@HouseClass@@QAEXHH@Z": 5132784,
+    "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z": 7336784,
+    "?Render@ObjectClass@@UAE_NPAVRect@@_N1@Z": 6108384,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z": 7393136,
+    "?Draw_It@VeinholeMonsterClass@@QAEXXZ": 7407744,
+    "?Reset@VeinholeMonsterClass@@SAXXZ": 7408464,
+    "?Render@AnimClass@@UAE_NPAVRect@@_N1@Z": 4328992,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?Addition@RulesClass@@QAE_NAAVCCINIClass@@@Z": 6567920,
+    "?Reset@AStarClass@@QAEXXZ": 4364944,
+    "?Place_Tiberium@CellClass@@QAE_NHH@Z": 4703136,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "?Delete_All@LineTrail@@SAXXZ": 5478320,
+    "?Overlay_Shadow_Render_Rect@CellClass@@QBE?AVRect@@XZ": 4673792,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Clear@AStarClass@@QAEXXZ": 4357776,
+    "?Draw_Overlay_Shadow@CellClass@@QAEXABUPoint2D@@ABVRect@@@Z": 4671536,
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "_WinMain@16": 6873728,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "?AI@AnimClass@@UAEXXZ": 4331280,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -4100,13 +4189,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "12317eb303316d8831c7ed92c4a91857b88631ec58f701eb5457986c24e0d3ee",
       "relocations": [],
-      "source_sha256": "243b8675349cd0a6206378b9b65b8f44a2fd50010d42228d079b3ba22802937f",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Get_Mouse_State_00771ce0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Get_Mouse_State_00771ce0",
       "source_order": 163015
     },
     {
@@ -4126,13 +4214,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5814b53fff93020fcd5d3787926ad31c05e14fe4c1fd0453f7213a25973cff37",
       "relocations": [],
-      "source_sha256": "b7f5a0b7e82aeeae3b86efbde6519bb7a629f3d39755536bfb66f17e55f19f7a",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Conditional_Hide_Mouse_007730e0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Conditional_Hide_Mouse_007730e0",
       "source_order": 163031
     },
     {
@@ -4152,13 +4239,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "641bf93dba4021987fcb19e168184e731adfb64333c88caca746ba7cb90a1631",
       "relocations": [],
-      "source_sha256": "d0dabf450579891554075e1b236b8ff60c5106a80c6e80775640d92e93714879",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Is_Captured_007736a0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Is_Captured_007736a0",
       "source_order": 163041
     },
     {
@@ -4178,13 +4264,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "73a9d9f6200e41975c4a518eded1b1a7b3b3e14046665b5c8c32fc13e2a14a6b",
       "relocations": [],
-      "source_sha256": "5c4e37efb697776b49b271bccaf9601f74fa8e9e5a1dbd92f946b10cecb65a18",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Get_Mouse_X_007736b0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Get_Mouse_X_007736b0",
       "source_order": 163042
     },
     {
@@ -4204,13 +4289,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "8546b43d5b510c6009c42f2a507f67cac3acc3c7cdc6f1f80a5b07646a816580",
       "relocations": [],
-      "source_sha256": "c0038b5edc9325d044e7725b0e66ca843cfda453b389f32d6fb1d531aaddfef6",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Get_Mouse_Y_007736c0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Get_Mouse_Y_007736c0",
       "source_order": 163043
     },
     {
@@ -4230,13 +4314,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "d1fdfb768be69a50a1994a464765ec970a991a1fc7bbe2f69c13d83a2d875aab",
       "relocations": [],
-      "source_sha256": "badb4c803166174b4f2997ffe617e72df47d5db7f1d21735b18081267381a787",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Set_Mouse_XY_007736f0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Set_Mouse_XY_007736f0",
       "source_order": 163045
     },
     {
@@ -4273,13 +4356,12 @@
           "resolved": 58902
         }
       ],
-      "source_sha256": "f9fa49721c84932072a4b5a244d5a51f9efde7fdfb3523ea55a83cb8c690c2e6",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_scalar_deleting_destructor_00773710.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_scalar_deleting_destructor_00773710",
       "source_order": 163046
     },
     {
@@ -4299,13 +4381,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "d47061f04645cabebe488b05036506f6390a4fd2abbec3784569023a540d0a76",
       "relocations": [],
-      "source_sha256": "9956fde26d54bc22abef9a402c7303cfb3c0309df452ee37c74ff4e0266086aa",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Conditional_Show_Mouse_007730f0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Conditional_Show_Mouse_007730f0",
       "source_order": 163032
     },
     {
@@ -4325,13 +4406,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "fae23724c2722b37e4c81f7cd76b2160e4fade01b11a8465861128d40e27aa95",
       "relocations": [],
-      "source_sha256": "1b3c9b541c7045cbdf7d9cccc80b825f05886101deefe6ac4eea858a2de59c3f",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Is_Hidden_00773690.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Is_Hidden_00773690",
       "source_order": 163040
     },
     {
@@ -4435,13 +4515,12 @@
           "resolved": 4291375764
         }
       ],
-      "source_sha256": "71cdadc3970d1f6e02d44156026e1bcec9bc10c579016db489fa25dfa2975fa9",
-      "source": "src/recovered/classes/WWMouseClass/WWMouse_Block_Mouse_00773630.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouse_Block_Mouse_00773630",
       "source_order": 163037
     },
     {
@@ -4478,13 +4557,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "c24b4fe3c893484fb09c7e102f173f61334e6facbfca1a56dfc33b1abc727006",
-      "source": "src/recovered/classes/WWMouseClass/WWMouse_Unblock_Mouse_00773660.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouse_Unblock_Mouse_00773660",
       "source_order": 163038
     },
     {
@@ -5475,13 +5553,12 @@
           "resolved": 4291382302
         }
       ],
-      "source_sha256": "e626c608f8601fdb1db248a489d3485038b0e23fc09a470157e2412cf962af1a",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Calc_Confining_Rect_00771c50.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Calc_Confining_Rect_00771c50",
       "source_order": 163014
     },
     {
@@ -5678,13 +5755,12 @@
           "resolved": 11710304
         }
       ],
-      "source_sha256": "51cb98d1c5fffb3fb091659850066cf74bfbaafab2c7f5c9e1d287d58386fbbf",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Set_Cursor_00771cf0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Set_Cursor_00771cf0",
       "source_order": 163016
     },
     {
@@ -5704,13 +5780,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0cb7ad34245e6ce679c61fe98a24dfc27d13e393b627adde87711ccbdf4da987",
       "relocations": [],
-      "source_sha256": "018842a7b03cfbfe7c730fe98e288ac153653d35aff219c477025b9cc4994ee8",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Has_Cursor_00771f40.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Has_Cursor_00771f40",
       "source_order": 163017
     },
     {
@@ -5827,13 +5902,12 @@
           "resolved": 7974648
         }
       ],
-      "source_sha256": "5d1e3b45dd46c41f1f4f17bfdab59c88f852ad6dd0869907e4a8a9cb44717d4e",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Validate_Backgrounds_00771f50.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Validate_Backgrounds_00771f50",
       "source_order": 163018
     },
     {
@@ -5942,13 +6016,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "9c46e4a5c815e3079a19bbf2cfb55bae650599e2011663fee5db50670fcfdce8",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Get_Cursor_Rect_00772170.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Get_Cursor_Rect_00772170",
       "source_order": 163019
     },
     {
@@ -6065,13 +6138,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "ade4cdf60631e9786b75d7da35e0c5ee3dc573c4c6c4e32e6bb6173b6171391b",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Save_Background_00772250.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Save_Background_00772250",
       "source_order": 163020
     },
     {
@@ -6091,13 +6163,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "a10f4049e70056cbafd121b44c2d4801ccd9231eca859f992d2658c6c6d812b0",
       "relocations": [],
-      "source_sha256": "0b9aa481c9bba3074edeba232672522b1a4960e09683ff160a07fcd9439ea76a",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Restore_Background_00772390.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Restore_Background_00772390",
       "source_order": 163021
     },
     {
@@ -6230,13 +6301,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "71c0d6285c3511aaf379274df1a57a40e66269ab0326277b8526c01ac7af54b0",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Draw_Mouse_00772410.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Draw_Mouse_00772410",
       "source_order": 163022
     },
     {
@@ -6313,13 +6383,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "d6f89ccf81834725a144273b7278a6e9638aae59019ff30254678c89a7a26e99",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Erase_Mouse_00772620.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Erase_Mouse_00772620",
       "source_order": 163023
     },
     {
@@ -6404,13 +6473,12 @@
           "resolved": 4291582848
         }
       ],
-      "source_sha256": "42a0cb36eec1d56cb4e60a08311290df4f95e98abeed2eca8b78252dbf4641e6",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Draw_Cursor_00772740.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Draw_Cursor_00772740",
       "source_order": 163024
     },
     {
@@ -6567,13 +6635,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "af13c49147bdc7a4e0110d3b44b94cbfd92a0735b8758e2a22891cb96d19d424",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Low_Show_Mouse_007728a0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Low_Show_Mouse_007728a0",
       "source_order": 163025
     },
     {
@@ -6650,13 +6717,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "20572d599bae9958735e527783ad1e6c6ecdefc0dedae74a7735f5e80a02fc7a",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Low_Hide_Mouse_00772a00.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Low_Hide_Mouse_00772a00",
       "source_order": 163026
     },
     {
@@ -6837,13 +6903,12 @@
           "resolved": 11710304
         }
       ],
-      "source_sha256": "1b1bb0d97d0cf0780aa8c9685a7bdfe846995dfab7f7c0182a64ce51637fe6e3",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Show_Mouse_00772ac0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Show_Mouse_00772ac0",
       "source_order": 163027
     },
     {
@@ -6976,13 +7041,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "b699bb985ac45359f9f2f12d20675f168ef0ea658cae8c5c9246ded4406d9daa",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Hide_Mouse_00772ca0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Hide_Mouse_00772ca0",
       "source_order": 163028
     },
     {
@@ -7179,13 +7243,12 @@
           "resolved": 11710304
         }
       ],
-      "source_sha256": "ebf5441fb1fe40133e20c65f496c9b1601628ee606e9f1f90f07359f9bd42ad9",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Capture_Mouse_00772dd0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Capture_Mouse_00772dd0",
       "source_order": 163029
     },
     {
@@ -7334,13 +7397,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "3c5ccfbe6cb1fa327dfb3e8e802a321404895a1c89bcc5d737e07bb45557b8e8",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Release_Mouse_00772fa0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Release_Mouse_00772fa0",
       "source_order": 163030
     },
     {
@@ -7369,13 +7431,12 @@
           "resolved": 11710296
         }
       ],
-      "source_sha256": "abcf81a7b7f68de2d6c9c19dfd8080fe33229ce61a1af07d866c2f5c6e3fe6e3",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Convert_Coordinate_00773100.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Convert_Coordinate_00773100",
       "source_order": 163033
     },
     {
@@ -7404,13 +7465,12 @@
           "resolved": 7971752
         }
       ],
-      "source_sha256": "93520e6a1480b7fbeb254696b5a3836fb587b8a2f3dca39b4e696c93700771ef",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Get_Cursor_Position_00773160.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Get_Cursor_Position_00773160",
       "source_order": 163034
     },
     {
@@ -7631,13 +7691,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "1b64d5b8865041c2fc4156acc87acde7c17e13598ed7145aa0f547da48f62928",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Move_Cursor_007731a0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Move_Cursor_007731a0",
       "source_order": 163035
     },
     {
@@ -7657,13 +7716,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "3d2132430978eb9d38912a15ec35d3a78b935950d101d8faaf340d32fae34ca7",
       "relocations": [],
-      "source_sha256": "4cda572ba978469513f14662579cbc9fce831b891069bd593de3c87e56b33a0f",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Get_Mouse_XY_007736d0.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Get_Mouse_XY_007736d0",
       "source_order": 163044
     },
     {
@@ -8030,13 +8088,12 @@
           "resolved": 7971216
         }
       ],
-      "source_sha256": "f092dfe09c4196430af36e78140c55a263b93439fbb1835ae804c7eeefef8199",
-      "source": "src/recovered/classes/WWMouseClass/WWMouseClass_Process_Mouse_00773400.cpp",
+      "source_sha256": "64bdf81f21df6279251405374272c1d9f0a09bea01b08deb05a608657dff7b4b",
+      "source": "src/recovered/wwmouse.cpp",
       "population": "population-3693",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WWMouseClass_Process_Mouse_00773400",
       "source_order": 163036
     }
   ]
