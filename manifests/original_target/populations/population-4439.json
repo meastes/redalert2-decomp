@@ -4,8 +4,8 @@
     "id": "population-4439",
     "inventory_sha256": "a8e8ee0a982936e3257d5cfc3ff32a19ca6f0afb2e2fb73aada98b68ca26a551",
     "gaps_sha256": "66bb3f0691ffa9509aa5d663dd0354cd3e10bc6fee895ea0ffd704aaf0dbd9fc",
-    "historical_population_sha256": "032692e7e41147f992fca469c8ee07336e369bc6124d9afd373adc557153c537",
-    "historical_acceptance_sha256": "fd476444ad37d299ffa8395a14268f634b42f4bdb886a611ff7302ed736a11b1"
+    "historical_population_sha256": "cabfbd417044295b7c7d7c84ddcbec538e037c65b4b8c9f9ff682f7ae34365ac",
+    "historical_acceptance_sha256": "9a44080491c38a0d86b6dcb0852ea049f4e1b2ff32dd7a9e6408dc42188a5a12"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -13971,7 +13971,15 @@
     "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
     "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
     "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
-    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "?Is_Bridge_Here@CellClass@@QBE_NXZ": 4688080,
+    "?Can_Burrow_Here@UnknownLocoCellObject@@QAE_NXZ": 4702720,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Message_Handler@WWKeyboardClass@@QAEHPAUHWND__@@IIJ@Z": 5450336,
+    "?Cell_Object@UnknownCellObjectMap@@QAEPAVObjectClass@@ABVCell@@ABUPoint2D@@@Z": 4826544,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -14032,8 +14040,8 @@
           "resolved": 10970792
         }
       ],
-      "source_sha256": "0fdc60dedb4b9bf4f3344f721c9df05849d8e6297d7e3eb7bb18895bedd0cdc1",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_diagonal_init_006101b0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14082,8 +14090,8 @@
           "resolved": 10971032
         }
       ],
-      "source_sha256": "0f271b5858145ddadfbfce8503d0b698ca365b805d17ed392dff0356a8431e5e",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_b_init_006101e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14132,8 +14140,8 @@
           "resolved": 10971008
         }
       ],
-      "source_sha256": "521de4c441edce25c022c4f1e1b2a4b36998ee93b9cdb21c7028cdf16195acc3",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_c_init_00610200.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14182,8 +14190,8 @@
           "resolved": 10971000
         }
       ],
-      "source_sha256": "ff82147a03792ada26ec47b5404d804c9a50d092711179766363ccb9f6a5c684",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_angle45_init_00610220.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14232,8 +14240,8 @@
           "resolved": 10970832
         }
       ],
-      "source_sha256": "571064409116d7fa186fc2f7191f14ff83cc3d4f9000e8d5fec188e6cfb1f0c6",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_angle60_init_00610240.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14282,8 +14290,8 @@
           "resolved": 10970728
         }
       ],
-      "source_sha256": "03e7e7a273c431ed8aaaa35249b433f9059900fa11a7b5a98b521e4880474ff4",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_angle90_init_00610260.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14364,8 +14372,8 @@
           "resolved": 10971040
         }
       ],
-      "source_sha256": "1ea31d152f18f0733f717f446d91541e184b765a8608607e737f3d05f2e37fde",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_g_init_00610280.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14422,8 +14430,8 @@
           "resolved": 10970864
         }
       ],
-      "source_sha256": "aa26763b8019b85e4d336e50b9f52a1bcd688c74f28e2cc3680dcc02c5e20fd6",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_h_init_006102c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14480,8 +14488,8 @@
           "resolved": 10970928
         }
       ],
-      "source_sha256": "999a7a514e2e5c76e8dc500694fad7624733c9068c559ef06c337a86d3374851",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_i_init_006102f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14538,8 +14546,8 @@
           "resolved": 10971028
         }
       ],
-      "source_sha256": "251135f044192ec18708c9fe3cafac48a38b8997bae8e3aa5f43818ff69ae5e4",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_j_init_00610320.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14580,8 +14588,8 @@
           "resolved": 10970790
         }
       ],
-      "source_sha256": "1e56978fb765f85d3630e8bab581713409f4f40be3c7670714d1168f076e7c9e",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_k_init_00610350.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14630,8 +14638,8 @@
           "resolved": 10970912
         }
       ],
-      "source_sha256": "7c5649cd78afcaa9164536ea000c70f7fb4ca450cbe397089cf4a6e981d822cd",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_l_init_00610360.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14688,8 +14696,8 @@
           "resolved": 10970748
         }
       ],
-      "source_sha256": "543e4733297606ef5fe8d68ebc897e07afc925b36ff2cdc43979939b3ece23ac",
-      "source": "src/recovered/header_statics/006101b0/HeaderStatics_static_rect_init_00610380.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14794,8 +14802,8 @@
           "resolved": 1516975
         }
       ],
-      "source_sha256": "2219769e19611405788d3cbeef2fea8d7d8be6b803f262aa3cad58c54ea829d8",
-      "source": "src/recovered/classes/EventClass/EventClass_list_init_006103a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14900,8 +14908,8 @@
           "resolved": 1516815
         }
       ],
-      "source_sha256": "91624d26395b49def31341744685e4e882616672cd8db760892de9f6bef5f6b6",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_list_init_00610440.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15006,8 +15014,8 @@
           "resolved": 1516655
         }
       ],
-      "source_sha256": "0c14c7007cf20d85b9a4143aabc442aac32e5661767997f8d3e1a9641a0a00b2",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_list_init_006104e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15112,8 +15120,8 @@
           "resolved": 1516495
         }
       ],
-      "source_sha256": "3c27c7ea926c7ea9475c49e4b2d999f606cde41567c5368a39fdf7dc4fd33707",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_list_init_00610580.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15218,8 +15226,8 @@
           "resolved": 1516335
         }
       ],
-      "source_sha256": "304eaf45ebfbc375894e3fc752f4cf5c43abeb420fc53533df64ea4d1acb8b5c",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_list_init_00610620.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15324,8 +15332,8 @@
           "resolved": 1516175
         }
       ],
-      "source_sha256": "8e12c00f4b6f80bb114dcac76b70337fe0ce3a0b242dc25e0cc3d1cdb76d5e03",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_list_init_006106c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15349,13 +15357,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "f49c5d8a6fdab01d7eb8a409faf1d473283de801b0831ed5f31e4cabe562292f",
       "relocations": [],
-      "source_sha256": "59815971ff8272eb5a179fc7e903abe5089a6ff33eb8f9ef3aa79e59e7c414fc",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Member_Owner_00611090.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Member_Owner_00611090",
       "source_order": 238074
     },
     {
@@ -15375,13 +15382,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "a76144cb094e53e0b353a0cc3ec2580993a8b3986154502dd87e6e8bf94233c0",
       "relocations": [],
-      "source_sha256": "83e2ceedf3302b63d2a4ca70c5cf9a9ed0c56d432e6733c111f5b4e47982b7ff",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Has_Started_00613310.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_Has_Started_00613310",
       "source_order": 238129
     },
     {
@@ -15401,8 +15407,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "fa59985a6ca165c6a871617f19e0a641f275f7be7a9bf6efeda3cc73fe0730c4",
       "relocations": [],
-      "source_sha256": "9b843136eafa3ccaabd68feb7c44c6ee69033dd5d118738dac03ce3c8686ebc6",
-      "source": "src/recovered/00613c50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15426,8 +15432,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "895cba5f4557d8dcf2f5d97c212aea88f191fc89d03aed398240a60520da8f24",
       "relocations": [],
-      "source_sha256": "4596e4ca4d2de5f44739d02f458cf0b3a3448865fb04dfb79bab33250aa260ba",
-      "source": "src/recovered/006159e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15451,8 +15457,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "5ef490ed0c0012d11785f2202e2b13f5ac937ffa46caf446e43e9b2fb802f6f2",
       "relocations": [],
-      "source_sha256": "9bdd6d5f19293da4389c999acaaed305c8ddebfca1d258f72ca774de87e544e3",
-      "source": "src/recovered/classes/CoordStruct/CoordStruct_operator_equal_0061a8b0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15476,8 +15482,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "8788f8d4bac1dc2299b244b459331f941e3b250de11d1ac09fab5a7cd28ab9c3",
       "relocations": [],
-      "source_sha256": "e6285b03b8b40ee21d1c64c472a332c1ea223a0cbd82a6383696146785b7ae22",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611fa0_00611fa0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15501,8 +15507,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "7cdad6ba7a602266c40bc9623c3700650c30b9359d8736bcce6d4236c200e5c0",
       "relocations": [],
-      "source_sha256": "e8cb3caf5344f6ccf138c3da90625e3f1cc2327215784943910f8f00ad69d773",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_612b50_00612b50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15526,8 +15532,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7ce004fe0e443a484e98e623372d63bc34598348dc179cef07512d7bf63c98b3",
       "relocations": [],
-      "source_sha256": "49cc1ea21ff02ea286876d6f43773a4d259536d3c9986798f16a2943bb51a60b",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Set_Owner_00610800.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15551,8 +15557,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c527e3808437af2a5e839f2a88b1a2d17d6a25569e476174e1625a3ab7988b3d",
       "relocations": [],
-      "source_sha256": "53c54439b4e36d3eee01f13c902ebf2f508604a7f3158c914c3ce25565c90156",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Set_Event_00610810.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15576,8 +15582,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7a5cfdc09810a355c63713540ae122ebd582fcd6b27c3d2e25b50cbee36696cb",
       "relocations": [],
-      "source_sha256": "e5e21403f0113449f3863affe2d7cf734a34f6d1215c93cdb47cce0608ca554d",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Set_BranchIndex_00610820.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15601,8 +15607,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "981034c549592fac2ee33bc35613a14834b3d19c4afaf97930db43df41edea5d",
       "relocations": [],
-      "source_sha256": "80ba9117f38f479c246ec76072b37948fceb5063b9794ce6b44e5d354e820f46",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Set_unknown_0c_00610830.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15626,8 +15632,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "bd7cd4955fa02479f8816b459860e3b85fb4e9b430490e1c6dcc6c553603eb63",
       "relocations": [],
-      "source_sha256": "3c07206054c22c8243901cc17ae463439121cbf4ef0d66892e1b45b1fa807817",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Get_Owner_00610840.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15651,8 +15657,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "edffa6a9ad2a86d361d0a1c1371cd7428d9deb7c52ce700d1eff366e73ec882d",
       "relocations": [],
-      "source_sha256": "2ecf2b9848c8aef306aa5f6b371189b0f7531e969ccbb9ea95d62b8fbd966256",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Get_Event_00610850.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15676,8 +15682,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9caddd791e666b2dbc4e00b8f0188f5c642fe3367388600e0555dd65ab88e390",
       "relocations": [],
-      "source_sha256": "c7cebcf9449b2790afb960b1a58563a98cc801e3a4a19c96a93775f2dc3671d2",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Get_BranchIndex_00610860.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15701,8 +15707,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "54d45e540dbf92715b39e775c087152ba2cdb3645821243d8edbf0cc5d7aaa19",
       "relocations": [],
-      "source_sha256": "fe06d01a72b0daf6e8e3a23052aea5a87a0998c0c551812cad7e59be8a2c3f4a",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_Get_unknown_0c_00610870.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15726,8 +15732,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "aced097b2d38b8b3b10c7dd808fed9f1cba4c68033498266fe2d7904e894a8a1",
       "relocations": [],
-      "source_sha256": "00c4b924c9a37055b15d714a2ca4ea324628aa4e0c93b38c0a126a71dd4c4c0a",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Set_Count_006108c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15751,8 +15757,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5ec8ae840435dc723a856b9410637e4d71f92698e3bbad3514bc721f3f13f484",
       "relocations": [],
-      "source_sha256": "ab92129abbb41a95142ecf22c0b73c25d6e19b2c40ebed004de38a363609ee38",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Set_unknown_74_006108d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15776,8 +15782,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "cee30dddd9350b69dc4e571c81416c9a20d2d125404ccb9e0a55af5b40f52408",
       "relocations": [],
-      "source_sha256": "5b38fa2da21166d645ad30373da38994f419c09301c17e207633f143b2c6e413",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Clear_Count_006108e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15801,8 +15807,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "b85d71f666946c21ce7e9191366157c6b9685f775238560dce060956bf81fa2f",
       "relocations": [],
-      "source_sha256": "b19e394409fac079d3e5e3a971a97c997f09f4c9d0cf9be8636fe2a70b86e525",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Get_Count_00610930.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15826,8 +15832,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "175079294f79772f8dab0cb8886344a2d62d41479c302dc9b907d382d0c3ec37",
       "relocations": [],
-      "source_sha256": "ef1c0e506f16c7a4792ee25a469036dd7eec26b5378e854338cf3b9be9131407",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Get_unknown_74_00610940.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15851,8 +15857,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "b68ceb0f0417f8881dc7de03eaf5b06d842bcd3417a3d86122238aea1b5a5e27",
       "relocations": [],
-      "source_sha256": "a174d3a6eaacf5751b161874064f6cdd1c327966f55f3deec79cc7cd463c63e5",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_House_00611170.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15876,8 +15882,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "16ac0f0d884611eab06fb22f5b92bce194daac9ff7fb66e4cba676160fc2c3cb",
       "relocations": [],
-      "source_sha256": "455b03c2da5f0fe789cc74243cf49a7b4fce85aa5d9e72e161351f5535359fda",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611440_00611440.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15901,8 +15907,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "cddc6ef2c7b4e08c4c25f4fd190a1ab160fe57a2f87c2e2a07aba0a8180233d8",
       "relocations": [],
-      "source_sha256": "abe676843a96dd552c5b03282f53858d68fb67276b347bb32b2e1ba1488b04a2",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_Count_006114c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15926,8 +15932,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3ecc49c36255d6f1fdf6687b6351fb4e8e419bffff8dc27f632425715b3432e3",
       "relocations": [],
-      "source_sha256": "2ba9309ea5a6f19a95f996c9630039f9877b8378a1dd78f735e8ef5cf460ab04",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Has_Branch_Members_006114d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15951,8 +15957,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "1b4a4470318dcc917acbe6fadba984158674e547628cc81535614c7076af5857",
       "relocations": [],
-      "source_sha256": "4eb2a10cfcfde88d64aaff81a5cda3d2e4ef3b7a93ef6b13d19bef96b8159b5c",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_6114e0_006114e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15976,8 +15982,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "63e668927c3c198f847350e3b60877ba7d33a2a0625c75b8768d95f4ea28ddb7",
       "relocations": [],
-      "source_sha256": "c7e085f42b8b6853eccaf15c62935c6e2caafe656b0ac908a31f8814f7bcefb5",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_At_00611560.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16001,8 +16007,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "72178763ce465fa9f9a7242e067363d20120ca98f803abc52bcb63bea917f7f2",
       "relocations": [],
-      "source_sha256": "a24fba8a0e9f24f84016d930c3e13a73d1341004d2074ec2f8cfd2b291e96d5f",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Own_Branch_006115c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16026,8 +16032,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "b75797065317319d51f70ff14523f0b8bf41bd4fd1733824fd7b4d42784752c9",
       "relocations": [],
-      "source_sha256": "c175b9810f06f830b580fb9f0df6c12040f00e53254075ad203bba90f30959b7",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Set_Queued_00611710.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16051,8 +16057,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e78db5f02beb1b2741c74bad986f6b3e85968ddb471cf9bd12406817d615004c",
       "relocations": [],
-      "source_sha256": "d2334d9960c4c8deefdad490dbebe4d1081ecb8668765c856d7468001b6055e3",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Is_Queued_00611720.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16076,13 +16082,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "66ecb8b7e76462f689574ad4943faaf9f86153540236189bc92648796c8f7478",
       "relocations": [],
-      "source_sha256": "ded81de5124067632b2c7b45b977ec3d87f4f3a65570ed21994c9c3059b938d4",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Loop_Node_00613d20.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_Loop_Node_00613d20",
       "source_order": 238143
     },
     {
@@ -16102,8 +16107,8 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "308ddf08a8eda37ff5c12620d9db47be1ba9875ec5509de4cd42f3ef4a17e812",
       "relocations": [],
-      "source_sha256": "d7ebeab2efe004de753bd8dd61e7a5ce4d68f612ed178ffc7fa42c143ec38548",
-      "source": "src/recovered/classes/Planning/Planning_Inflate_00612570.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16136,13 +16141,12 @@
           "resolved": 10971044
         }
       ],
-      "source_sha256": "1d066307ee131719b10642ded1ffba1e76707c2cda53c50d4a8eebec087726a0",
-      "source": "src/recovered/unowned/Infantry_Action_Allowed_00614b50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Infantry_Action_Allowed_00614b50",
       "source_order": 238161
     },
     {
@@ -16243,8 +16247,8 @@
           "resolved": 10970704
         }
       ],
-      "source_sha256": "716ccd5d25dcb5e1c8efd50b00176c75a9aa17668f8e6a170f341ae7b103afe8",
-      "source": "src/recovered/classes/EventClass/EventClass_list_atexit_destructor_006103e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16349,8 +16353,8 @@
           "resolved": 10970976
         }
       ],
-      "source_sha256": "81e63231c4d08d328fd81058e63b43377ccf2d9762a78e2c2d0c71809c030d83",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_list_atexit_destructor_00610480.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16455,8 +16459,8 @@
           "resolved": 10970888
         }
       ],
-      "source_sha256": "62767dd7082cf0b246e8c4cdadd26ba94ab17799d9e1709b02c1cc4946007717",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_list_atexit_destructor_00610520.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16561,8 +16565,8 @@
           "resolved": 10970672
         }
       ],
-      "source_sha256": "403be3a2eeb8b0adfa008ead254741ccb88e72c646d62120bbf6ff071a02d67b",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_list_atexit_destructor_006105c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16667,8 +16671,8 @@
           "resolved": 10970848
         }
       ],
-      "source_sha256": "a7f58d09bfb110aa437af95847aa0ce2f9aceee8562214f36cde2a3dd9e892d6",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_list_atexit_destructor_00610660.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16773,8 +16777,8 @@
           "resolved": 10970944
         }
       ],
-      "source_sha256": "4ae88cd2a3f7a51d37c69bcefd2f0a68c2aa127043acf3eff7b97f25093ba3ad",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_list_atexit_destructor_00610700.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16815,13 +16819,12 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "0d322b5de0061732e57ff64ff9d125bec917192ee3a478064b1f3cc3cabd1a0f",
-      "source": "src/recovered/unowned/Planning_House_00610770.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_House_00610770",
       "source_order": 238042
     },
     {
@@ -16850,8 +16853,8 @@
           "resolved": 10970756
         }
       ],
-      "source_sha256": "fbccc941c4ed4b18c96f858a7b21078bd557cabb6033b76b81a5c8f3d5e1e9d7",
-      "source": "src/recovered/unowned/Planning_Count_00616d50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16900,8 +16903,8 @@
           "resolved": 19
         }
       ],
-      "source_sha256": "4ed210f38f4a0ff8a3776ebd6f755ac5a4b0a70dba505ed16608259fd9d7b539",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611730_00611730.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16934,13 +16937,12 @@
           "resolved": 4294964063
         }
       ],
-      "source_sha256": "89c53d5d8bae802f27d9c10b5b3d968485a2084b0812eedaa16c1e3694397e10",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Own_Branch_Coord_00611610.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Own_Branch_Coord_00611610",
       "source_order": 238097
     },
     {
@@ -16960,8 +16962,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "334aba600d2a7295937572cae6dc5e01dda195db45ada6bc6924af44c2ccc0f5",
       "relocations": [],
-      "source_sha256": "8eac0c116d10f596cae106a04af6160be733d125e346731cd3644cccda9a2516",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Node_At_00613c00.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17058,8 +17060,8 @@
           "resolved": 10970972
         }
       ],
-      "source_sha256": "7cfeb111b04f01490778fa630cdf990c8a4af531f0ff6748b722bbbe8c766ef4",
-      "source": "src/recovered/unowned/Planning_Queue_Node_00614650.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17156,8 +17158,8 @@
           "resolved": 10970972
         }
       ],
-      "source_sha256": "a39121fc10e823154b7e6578f2be134c219e1d75946487c480e4fbca0472a7eb",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611e20_00611e20.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17238,13 +17240,12 @@
           "resolved": 10970952
         }
       ],
-      "source_sha256": "d676ea4c4bdbc830cc99e6ff995281f2d9661c44088cda4e1483576bb60432f7",
-      "source": "src/recovered/unowned/Planning_Unlist_Token_006144f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Unlist_Token_006144f0",
       "source_order": 238152
     },
     {
@@ -17297,13 +17298,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "18c4388d9f4ef1c3bd9dacbd9451d7e213f6f59fe2767786c65dedd733e93913",
-      "source": "src/recovered/unowned/Planning_Coord_Pixel_006107a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Coord_Pixel_006107a0",
       "source_order": 238043
     },
     {
@@ -17323,8 +17323,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "8b75d5fe9064a51c26f00a2cf902a3fa72a0996276b0a7a5e50c111e0f269701",
       "relocations": [],
-      "source_sha256": "c843c0673d09872341e45c8420286d91c7a9d851be7e6ead6d66c932a7c386e3",
-      "source": "src/recovered/classes/PlanningMemberClass/PlanningMemberClass_constructor_006107e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17348,8 +17348,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "2ef1b8e6de9bfa973710a6f198ef02f746e04b0b6cbc0e899f8a079bdd05c682",
       "relocations": [],
-      "source_sha256": "652b32611968da09271a33d1d30e6ce0672bd58747ef93bf611e36924f8fb185",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_constructor_00610880.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17373,8 +17373,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "8df5b6d32000a2196dd364c3010d2ef4a043732b0a3aa94b5e28604e56d345f1",
       "relocations": [],
-      "source_sha256": "fa2f75aa6b6caf2cebb78cc442645d30d383c6f21b07f953891a0d5f98f32198",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Set_Event_006108a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17398,8 +17398,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "097a202b51c9b0d3888d3e9ad27954dda64e1977d96f16f0344a0c1c9c83acad",
       "relocations": [],
-      "source_sha256": "19a52f282ad3743d7ee6e1fe743fed3e9d44c11ebfb43e358612d3f78e18b98e",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Increment_Count_006108f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17423,8 +17423,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e75e7c857e099821dd53bab6a212424e0c590f388b7dd72b9ce966b09a1b4377",
       "relocations": [],
-      "source_sha256": "f2993871ff5b11d27c52e6ff334a241ddb8cd87130dddb3de3ff07a41eb9c00d",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Decrement_Count_00610900.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17448,8 +17448,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "840728e3e6d6a19dcece1d8c40c2a5aac69fa581abce4ac40050f259277ec2d8",
       "relocations": [],
-      "source_sha256": "2823a11e82e75d95a635e4272b115639b7d866909894d98737ca0ac0704d4d00",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Get_Event_00610910.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17482,8 +17482,8 @@
           "resolved": 32
         }
       ],
-      "source_sha256": "f2ada744d5be0c21ad46828a351cd2badea8c2846aebd7b548cf209f808ae17f",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Coord_00610950.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17532,8 +17532,8 @@
           "resolved": 675391
         }
       ],
-      "source_sha256": "89a177eccfa15f1eeab1068acbde751bcd4f3088251488c828ef2472e9579999",
-      "source": "src/recovered/classes/Planning/Planning_Event_Coord_00610980.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17574,8 +17574,8 @@
           "resolved": 8028828
         }
       ],
-      "source_sha256": "de904cfe01d7ff860e9bffe2f1b18163a84eff105cefa2ef19d7b6a92aba0b60",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_constructor_00610a80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17608,8 +17608,8 @@
           "resolved": 788468
         }
       ],
-      "source_sha256": "49e951bf38a7b73430d12421e46150c5727509b258c66858f706fb3cd35c56fb",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Index_For_00610c30.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17642,8 +17642,8 @@
           "resolved": 788418
         }
       ],
-      "source_sha256": "a3381fdb3fb7c3778beecd9d8a3e43e2022eb7915960c074b3bd549d460661c5",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Previous_00610c60.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17676,8 +17676,8 @@
           "resolved": 788290
         }
       ],
-      "source_sha256": "fafec213e1ed85df291d271f55272fdf451fc86e35a6111d362b7cd3281ec395",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Next_00610ce0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17734,8 +17734,8 @@
           "resolved": 3439
         }
       ],
-      "source_sha256": "567e9f225d1d9412b49e902cf84c0ef7b4ea35e6872f5fe519cb44f40c636e41",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Add_Member_00610d60.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17759,8 +17759,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "02a113102dc367047e44776d7edd3a372cf6a7c24ade3f9ba26dd8144ce99bb2",
       "relocations": [],
-      "source_sha256": "b5604b70b31c103d6c2bee0155c7d166617c62a56c01a57f904d99f44b61bf5f",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Member_Index_00611050.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17784,8 +17784,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d1689f21857c2d52b200d1e2e343f08342caa3960554e0bda55467d8e91ac4a4",
       "relocations": [],
-      "source_sha256": "1f65449564fdaf6f2825292256cb77a3c7bac5cda1878b1231b722108f4778ac",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Member_Event_006110a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17809,8 +17809,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "e5966e561b90b107e9a97fdc61f42d68855e8f7c505212d231bbed35e38b81c6",
       "relocations": [],
-      "source_sha256": "deeb352282244df645845e650cae9f10069c098a73671f330f95dd05bfc7a8f8",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Event_For_006110d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17834,8 +17834,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "9f2013099bb554310ea40c30a5da7bb31184dc10a7fa2ac179ef973ddf36bd5a",
       "relocations": [],
-      "source_sha256": "7c5dfde444242308b747f42eb0223f08b4d422362ec964089f45973ca21ae8cc",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Has_Member_00611120.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17868,8 +17868,8 @@
           "resolved": 4294965226
         }
       ],
-      "source_sha256": "bcae6f93739e9c870f95ab9a695f97c2e142f356b7b2a3f98e39b825554b66c7",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Coord_00611180.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -17934,13 +17934,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "8559f483229b2ff4c95a272db6f3f442eb1d9dd9fcdcb51682d72c2bd28797d7",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Pixel_006111c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Pixel_006111c0",
       "source_order": 238080
     },
     {
@@ -17960,13 +17959,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "a516915e877efb98ec472aa5f53c60c54405cea3b8d393b0a8580512f02d1693",
       "relocations": [],
-      "source_sha256": "f7cde54af17458386dc061fd7547a933e12dee6664767c76f5515e857221d8fc",
-      "source": "src/recovered/unowned/Planning_Centered_Rect_006112d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Centered_Rect_006112d0",
       "source_order": 238082
     },
     {
@@ -17995,13 +17993,12 @@
           "resolved": 4294964827
         }
       ],
-      "source_sha256": "b2a2fb44c733e4fe02c896df88a4b3b9945eed4be132ff0687ab45d6ff666e7a",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Is_At_00611310.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Is_At_00611310",
       "source_order": 238083
     },
     {
@@ -18062,13 +18059,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "c54403fd834bc245acb51b90088b5e0fd9aca465301fdbd94055f8f948ece2a0",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Rect_00611360.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Rect_00611360",
       "source_order": 238084
     },
     {
@@ -18088,8 +18084,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "2457a1c9d7baf84e6e7b7cfb5cceaf54a412420a8dcad0daf5cac939d91c9860",
       "relocations": [],
-      "source_sha256": "192a2011846b6e540b557a1662d3560a107a6ac1d1a8a5f0f4fcf12e4b79a4dd",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Member_For_00611470.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18113,8 +18109,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "0458158ca561d381c5c34c7b02ea9966e8142a1fc4f29f40e3382184f4e34333",
       "relocations": [],
-      "source_sha256": "3af4f87183703d7b86fc5c86052637952fc856a23b0ce4f6a46d4b85612f4ae9",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_Owner_00611500.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18138,8 +18134,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "5baeb5d2a2e5d257753541c17e9256835f7e594f2ad605de5e8a4ab2a1b6d82e",
       "relocations": [],
-      "source_sha256": "272d410e550bfb4aa7dfc8bec5077a67a72e964ee2a8fbba91904337aec08305",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_First_Counted_Owner_00611530.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18163,8 +18159,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "7f22386fb6dd764e8728e38b4866a0a39a30b62e7abb97e2ba4bf67c5d152010",
       "relocations": [],
-      "source_sha256": "62ff874e5df322edb470a34d89d16dec02c870e93fc394f77a8abbbad1e8fdee",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_For_00611570.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18197,13 +18193,12 @@
           "resolved": 4294964120
         }
       ],
-      "source_sha256": "46e737da1464c4356fb360b74b710e945805cd6fc2bbedcf7684ac01b68cc8c7",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_Coord_006115d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Branch_Coord_006115d0",
       "source_order": 238096
     },
     {
@@ -18304,8 +18299,8 @@
           "resolved": 4292824720
         }
       ],
-      "source_sha256": "b5e09ab39e70bf785edbeec03f097df6a2bddbdb16408826ff61a7e946d14097",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Dump_006118e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18338,8 +18333,8 @@
           "resolved": 1506878
         }
       ],
-      "source_sha256": "fc3ad1a8b629371047e5d59050043f0487470ba00882712a643ce2a87b545c28",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611ee0_00611ee0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18372,8 +18367,8 @@
           "resolved": 783555
         }
       ],
-      "source_sha256": "861e92cbe414ccea66e69f85a5b16f71dc816831315d702557b4e736e96d4be5",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Is_Loop_Start_00611f60.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18397,8 +18392,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "38b64d1a0e6db6019375797458042773d61242c89f371566e25aaf4d4bfa8688",
       "relocations": [],
-      "source_sha256": "a633d101f8087cf41d27a02d74f5e0cda0a2f04075315047e19772f53810a563",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_612090_00612090.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18422,8 +18417,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "29042f56f36a81348d927e87bf86e203dffa9ad24bbb0a71191898602fd80624",
       "relocations": [],
-      "source_sha256": "7918874509d778efcf7e26d9aa079b2d52ccdfd66d8202d4ab9e1253cf4d29de",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_6120c0_006120c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18504,8 +18499,8 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "bfecf6cfd0a37854da846b313acb8fa136dd7806745acd53158e0e6459e92a7d",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Fill_Marker_00612230.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18570,8 +18565,8 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "0d3e2c8fc755bf37fa886d730755bccaebb05fa298085081a7c4d6d036c6c156",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Outer_Rect_00612b90.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18604,8 +18599,8 @@
           "resolved": 8028700
         }
       ],
-      "source_sha256": "19835b728f83d3c902845f1105edf11fd603c2bd09b7e6cbff68d0923994fbf7",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_constructor_00612cc0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18830,8 +18825,8 @@
           "resolved": 1511747
         }
       ],
-      "source_sha256": "fa6b62430b1503d5a5cc7f3995a1612913841aa26e8230266dc7e758019312c7",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_destructor_00610af0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18872,8 +18867,8 @@
           "resolved": 4294961454
         }
       ],
-      "source_sha256": "3a653aeeac52a0bdf791d26a2e4d75332e45581cb1acc1818782c93b893694d8",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611fd0_00611fd0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19106,8 +19101,8 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "0340691d913017fe6e399d5f9d44a6a12c646357701cbdafbac5d183736304c8",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Color_006125d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19131,8 +19126,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "bec8029b294fcd2b394263054771d265e6dbdb29149720363f0eb399aad9e902",
       "relocations": [],
-      "source_sha256": "320b6061887bdc0d6bc0fc126ff533cd5156f1ff2534995e33dbc9c652cc4a60",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Reached_00613b40.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19156,8 +19151,8 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "4430893aa16b917d330a9e33706888788d61b7be18369b79607192be55f6bf88",
       "relocations": [],
-      "source_sha256": "02b171d8b5c5712f234aef53ef26cf665e1351b095b01dfe898c8b0488075340",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Add_Node_00613ba0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19181,8 +19176,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "d33de450c9ab9e558ae29d58fa0f42103cd65435cc370da504959c5b00c6b58d",
       "relocations": [],
-      "source_sha256": "95e91b6aa08eac8d2d1785f347d67d62de5a23fa2f8a032c84ecc66d58595bb2",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Has_Node_00613c60.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19206,8 +19201,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "fb4c43ab4a78abd596c37361b2fff175c8407efca806140c0223fdb3ac377953",
       "relocations": [],
-      "source_sha256": "316f6f4972a2670e318f39fda378451c9b9355c199bbf8fbf95ce27242dfc506",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_unknown_613c80_00613c80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19231,8 +19226,8 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "42162af0c720a24e10b7d8334898dac0e2a614d25a1c43d591413dcaa5454312",
       "relocations": [],
-      "source_sha256": "10f03b2636d49be728f03ab791ac86b6b2cb5848d3710b519726b2f716bc5f8d",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Event_At_00613ca0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19256,8 +19251,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "aa77551ae1691c65dbd2cc1adf8be475cd53845edf47d6093edf60a413a7163e",
       "relocations": [],
-      "source_sha256": "70790d3e982f50e163a6dc998a7cb2be6e8f5d29cde0029329e828e47adbbc91",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Get_Event_00613d00.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19281,8 +19276,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "bf35844cbe17e5ba15df719b1584b5ca2d4cafb9480d3c3d15220d270c572f94",
       "relocations": [],
-      "source_sha256": "fb0b87c0995f5ffcb519172e099563fc513e0af8ccffeafe774451b7dda102c3",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_unknown_613d80_00613d80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19306,8 +19301,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "8d3a71d2e4d5c93fb7b273176ecedd598470c8c5c8dc03d19650ed4eacbc2de4",
       "relocations": [],
-      "source_sha256": "2490ea19a3997c90a2c779a720cdbd286a32ca74d2534757e4c858ad7bde9402",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_unknown_613de0_00613de0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19524,8 +19519,8 @@
           "resolved": 10970800
         }
       ],
-      "source_sha256": "cc605bf4d62b580c5e61f91b85d21cddc0bc1bbb167b55fac31b77de170663c9",
-      "source": "src/recovered/unowned/Planning_Unlist_Node_006143e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19630,8 +19625,8 @@
           "resolved": 10970896
         }
       ],
-      "source_sha256": "d82a4ffe9b691bb0827e3d865e1f7b66b99df5d0e2934f122a866cc068aaff99",
-      "source": "src/recovered/unowned/Planning_Unlist_Techno_00614550.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19696,8 +19691,8 @@
           "resolved": 10971046
         }
       ],
-      "source_sha256": "8e4c6e17a4a46f1963c6db40e4c2f3ab75e2afcf11c744f6b346d82693dbac71",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_unknown_6145e0_006145e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19818,8 +19813,8 @@
           "resolved": 10970981
         }
       ],
-      "source_sha256": "35b72ab391163e27a0163e9c52352296461d87ce01f9cd92b538dbafb45cfde1",
-      "source": "src/recovered/unowned/Planning_Process_Queue_006146c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19884,8 +19879,8 @@
           "resolved": 10970752
         }
       ],
-      "source_sha256": "937209f4d96236452baed5e038a86d5b9f15f751fff0c7c7f3d1ce0c082695c6",
-      "source": "src/recovered/unowned/Planning_Begin_00614760.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -19998,8 +19993,8 @@
           "resolved": 10970752
         }
       ],
-      "source_sha256": "39113a7fe03511853787ff5d1b12e55d6d041cbae9cc08065e37c8f002afb13f",
-      "source": "src/recovered/unowned/Planning_End_006147b0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20064,8 +20059,8 @@
           "resolved": 105269
         }
       ],
-      "source_sha256": "31da50e66bbfc6ccd1a131bf0fcf0cca5bb940c86d2ad51c559fc5fd0edeb0bf",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_614aa0_00614aa0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20098,8 +20093,8 @@
           "resolved": 105174
         }
       ],
-      "source_sha256": "a9ecbad1347a4da2fae200e8ba452aaef294e51b5fce309d8f88bd93d0e0ee0f",
-      "source": "src/recovered/unowned/Planning_Send_Event_00614b70.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20220,8 +20215,8 @@
           "resolved": 768834
         }
       ],
-      "source_sha256": "4878a5892e16c295d31e8e70921b1f2fc3bf28f95de11101c6a9513889bc797a",
-      "source": "src/recovered/unowned/Planning_New_Token_00615820.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20254,8 +20249,8 @@
           "resolved": 653918
         }
       ],
-      "source_sha256": "63ea03fd07f6e934e3b2e5ff0d073202cd28da2fd5f7af08c5e2d999abcb86aa",
-      "source": "src/recovered/unowned/Planning_Mission_Allows_00615a10.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20336,8 +20331,8 @@
           "resolved": 10970848
         }
       ],
-      "source_sha256": "726c04197b546627bdf2e0de76b219599923603ba3b3cb94810e3a8fd46581b5",
-      "source": "src/recovered/unowned/Planning_Clear_Drawn_00615bc0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20402,13 +20397,12 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "a9e7226a52b3786aa8ad4532a3040af29fffe6e980a718d0b07001765e0dc9b5",
-      "source": "src/recovered/unowned/Planning_Find_Node_00615fb0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Find_Node_00615fb0",
       "source_order": 238177
     },
     {
@@ -20453,8 +20447,8 @@
           "resolved": 4294944576
         }
       ],
-      "source_sha256": "399b5dc7228f0bc7088522e103577651e028aeb52846dc5933ec918e4b24b9cc",
-      "source": "src/recovered/unowned/Planning_Find_Drawn_00616210.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20527,8 +20521,8 @@
           "resolved": 99129
         }
       ],
-      "source_sha256": "f29e790c074fb08bea9eb904926c1fd7fe5a533686e0bcb4218b67cd51fa0c8c",
-      "source": "src/recovered/unowned/Planning_Send_Pair_00616280.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20569,8 +20563,8 @@
           "resolved": 10970756
         }
       ],
-      "source_sha256": "719f29bbb10be141d952ce8e229fba7c9013d9023a9b22511f696040a9a9e1a1",
-      "source": "src/recovered/unowned/Planning_Uncount_00616d20.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20675,8 +20669,8 @@
           "resolved": 10970804
         }
       ],
-      "source_sha256": "9d1b377153cce17de6c0285f0c3ad6474b037fc23e784bb7b0245a526befd029",
-      "source": "src/recovered/unowned/Planning_Intro_00616ec0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20765,8 +20759,8 @@
           "resolved": 10970804
         }
       ],
-      "source_sha256": "3b9503d6955b2923dd1e3370bcfcf5e3071b4ac1eced6928a74383854147667f",
-      "source": "src/recovered/unowned/Planning_Help_00616f50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20815,8 +20809,8 @@
           "resolved": 911635
         }
       ],
-      "source_sha256": "978bc4d9fcc80f9effa03171dd5147a6138639f43ac7fb4859564d18bd267cb5",
-      "source": "src/recovered/unowned/Planning_Message_00616fb0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -20897,8 +20891,8 @@
           "resolved": 1035671
         }
       ],
-      "source_sha256": "59d1d7f007c4c34a4f206eff5438cb4d4a5bfe1db79ece4a8219973d5db79f04",
-      "source": "src/recovered/unowned/Planning_Refuse_00616fd0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21083,8 +21077,8 @@
           "resolved": 1035220
         }
       ],
-      "source_sha256": "229c07178d659b8d06b60c538eb3c33ffa232a2f1d7999874af9b56a472145a5",
-      "source": "src/recovered/unowned/Planning_Refuse_Selection_00617100.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21285,8 +21279,8 @@
           "resolved": 1034869
         }
       ],
-      "source_sha256": "415e3a4229581d0c96c5f7573d4c8df15da31441ec427935cbef183f2954832c",
-      "source": "src/recovered/unowned/Planning_Refuse_Command_00617250.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21367,8 +21361,8 @@
           "resolved": 10970800
         }
       ],
-      "source_sha256": "6bcc35612be56901be9d87db4432c38da4b51936f37628e375d06587c2cb8b93",
-      "source": "src/recovered/unowned/Planning_Mouse_Up_006178a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21529,8 +21523,8 @@
           "resolved": 1034
         }
       ],
-      "source_sha256": "63f16cd033393d0835b8b5ea86908b22d8b87c1f5c8cc29d5823ada71f6491cd",
-      "source": "src/recovered/unowned/Planning_Redraw_00617e40.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21554,8 +21548,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "c79265ee0472645ee0cec1c7a8ca4a75156ca7f09264b97f5fe353f188d8d8f4",
       "relocations": [],
-      "source_sha256": "016c4935849f1f79e9b4c4c0b8e586b023c05b6dd5e3b78ac13aa0eb5a22fd65",
-      "source": "src/recovered/unowned/Planning_Idle_Mover_00618bb0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21588,13 +21582,12 @@
           "resolved": 4294930784
         }
       ],
-      "source_sha256": "cbf27c442aeb848f91850fd6c90b390586708e93d7d62280ded6954a6e21dbf9",
-      "source": "src/recovered/unowned/Planning_Event_Or_Object_Coord_00619810.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Event_Or_Object_Coord_00619810",
       "source_order": 238215
     },
     {
@@ -21703,8 +21696,8 @@
           "resolved": 8728520
         }
       ],
-      "source_sha256": "43cef991cfd64a8b251f74fa20345a5664a9419f10651fe0eaa5db6768a6bab5",
-      "source": "src/recovered/unowned/Planning_Dim_Color_00619ca0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21817,8 +21810,8 @@
           "resolved": 8728520
         }
       ],
-      "source_sha256": "71721d827c314ecb890f2cddb88b6780afd6503163778c7c064074ea921df78b",
-      "source": "src/recovered/unowned/Planning_Bright_Color_00619d50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -21899,8 +21892,8 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "4e7909af7a7d25c12bbf45370b46fa771220f3e64a87385873996aaa4618efa8",
-      "source": "src/recovered/unowned/Planning_Adjusted_Pixel_00619e00.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -22021,13 +22014,12 @@
           "resolved": 8728512
         }
       ],
-      "source_sha256": "184a68df4107939419897853cc0c8280f4301e7620f569b0ccd7d39a2f415b67",
-      "source": "src/recovered/unowned/Planning_Techno_Color_00619e80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Techno_Color_00619e80",
       "source_order": 238221
     },
     {
@@ -22088,8 +22080,8 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "750acdfed19fa5eb5f3fcb876ce106f28134bbe7de5391ab72acb5d694b88399",
-      "source": "src/recovered/unowned/Planning_Event_Pixel_00619fa0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -22210,8 +22202,8 @@
           "resolved": 8728512
         }
       ],
-      "source_sha256": "de19c2276108fb9e17ec026d9fa933911ccb69251c4a985f00af3eb7b739c480",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Highlight_Color_0061a060.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -22252,13 +22244,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "785b5c2abf35b2383f4b304e8033d628933089519653d3ad8ecd0a06c813dcd1",
-      "source": "src/recovered/unowned/Planning_Draw_Dot_0061a190.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Dot_0061a190",
       "source_order": 238224
     },
     {
@@ -22295,13 +22286,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "4ea4050f36d54d75258bb6aba5955a11739480fda5922725e6f0431600bf43e7",
-      "source": "src/recovered/unowned/Planning_Fill_Dot_0061a210.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Fill_Dot_0061a210",
       "source_order": 238225
     },
     {
@@ -22338,8 +22328,8 @@
           "resolved": 902248
         }
       ],
-      "source_sha256": "410fe625ec9a0558da26c7c9609add235ac642104818355468d4fa82c558e2a6",
-      "source": "src/recovered/classes/PlanningEventTargets/PlanningEventTargets_unknown_61a2d0_0061a2d0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -22436,8 +22426,8 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "9352047afa90f712bfcd3d6b4622aad4eff28d0988453268e60be1de8db56722",
-      "source": "src/recovered/unowned/Planning_Draw_Line_0061a5a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -22510,13 +22500,12 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "c16c9803277a51cdad4e6a3558c9c31753544868390884786b158ec6c58f02da",
-      "source": "src/recovered/unowned/Planning_Pixel_0061a860.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Pixel_0061a860",
       "source_order": 238233
     },
     {
@@ -22536,13 +22525,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c6868881439f371398a306736b476d92acc4acea388f0261fff975e3b7d52e82",
       "relocations": [],
-      "source_sha256": "4dd391969cb60206c6854d1d725350a157bc764b6c6b13162a0af1d005e9de86",
-      "source": "src/recovered/classes/VectorClass_PlanningMemberClass_ptr/VectorClass_PlanningMemberClass_ptr_ID_object_0061ac20.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_PlanningMemberClass_ptr_ID_object_0061ac20",
       "source_order": 238235
     },
     {
@@ -22562,13 +22550,12 @@
       "full_extent_bytes": 176,
       "full_extent_sha256": "b5c8f7de5a5b4418915ca1bddef836416a550f383a348e52b985988127f66fee",
       "relocations": [],
-      "source_sha256": "88217dbfdb3884d94308aee3ab9f94ff9c52a70e008f5663cb068d4d23fb9fb2",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_unknown_613a80_00613a80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_unknown_613a80_00613a80",
       "source_order": 238134
     },
     {
@@ -22653,13 +22640,12 @@
           "resolved": 10970992
         }
       ],
-      "source_sha256": "73e2e40d2506871f0950ce20becf3a3d4cd8d25ead2d106fb405b1d1b2cd544a",
-      "source": "src/recovered/unowned/Planning_Reset_00613e10.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Reset_00613e10",
       "source_order": 238146
     },
     {
@@ -22760,13 +22746,12 @@
           "resolved": 10970700
         }
       ],
-      "source_sha256": "6511019caf69bc2c5f59f7377ca0a686640f11887fca202e0db3e622d27b803d",
-      "source": "src/recovered/unowned/Planning_Store_Event_00614350.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Store_Event_00614350",
       "source_order": 238150
     },
     {
@@ -22883,13 +22868,12 @@
           "resolved": 10970700
         }
       ],
-      "source_sha256": "f0fa8ffa8faf1abe340a9a61a4c3ede71b6b310d42880f4921c825947632ff29",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_unknown_615360_00615360.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TechnoClass_unknown_615360_00615360",
       "source_order": 238164
     },
     {
@@ -22926,13 +22910,12 @@
           "resolved": 655254
         }
       ],
-      "source_sha256": "75a637191787b1b459ce7f166d4cefaf62efdc7e0e7e2415c723f1edb56ebe70",
-      "source": "src/recovered/unowned/Planning_Order_Stays_Put_00615910.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Order_Stays_Put_00615910",
       "source_order": 238168
     },
     {
@@ -22952,13 +22935,12 @@
       "full_extent_bytes": 304,
       "full_extent_sha256": "48dc648243502449b2edb1f830ca7b424c9b0665c549d4b36f17b0a0d7faacfd",
       "relocations": [],
-      "source_sha256": "88c166fe6a38648f3017fe66f46c22a81f4aae238df524b5e4c69efc34b484dc",
-      "source": "src/recovered/unowned/Planning_Same_Last_Node_00616bd0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Same_Last_Node_00616bd0",
       "source_order": 238188
     },
     {
@@ -23147,13 +23129,12 @@
           "resolved": 1036112
         }
       ],
-      "source_sha256": "9083d55966ba6cfa86b7be991232661a03abc2f2b3ac66f4d351161c75c16b18",
-      "source": "src/recovered/unowned/Planning_Refuse_Event_00616d70.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Refuse_Event_00616d70",
       "source_order": 238191
     },
     {
@@ -23238,13 +23219,12 @@
           "resolved": 1036018
         }
       ],
-      "source_sha256": "588561ad64f44764d20d93a7f440692adaab41ef4a7f1e08b105bf9849546806",
-      "source": "src/recovered/unowned/Planning_Refuse_No_Guard_Area_00616e70.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Refuse_No_Guard_Area_00616e70",
       "source_order": 238192
     },
     {
@@ -23425,13 +23405,12 @@
           "resolved": 1035449
         }
       ],
-      "source_sha256": "6734e4ea10624459a7a695b1f8e4bc395331b4ecb2f9309eb817c8af2fdaf147",
-      "source": "src/recovered/unowned/Planning_Refuse_Order_00617020.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Refuse_Order_00617020",
       "source_order": 238197
     },
     {
@@ -23508,13 +23487,12 @@
           "resolved": 10970924
         }
       ],
-      "source_sha256": "4e650e3470a3f60379840aca532a9e49d53bf4030b7e09492e03ca046f5dd787",
-      "source": "src/recovered/unowned/Planning_Mouse_Down_00617860.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Mouse_Down_00617860",
       "source_order": 238202
     },
     {
@@ -23559,13 +23537,12 @@
           "resolved": 760298
         }
       ],
-      "source_sha256": "8dc64a2d93fdabe4bca37c3e0998a73b2153c86cc6fa339d40f196b6af91291a",
-      "source": "src/recovered/unowned/Planning_Selection_Node_State_00617a10.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Selection_Node_State_00617a10",
       "source_order": 238205
     },
     {
@@ -23610,13 +23587,12 @@
           "resolved": 645617
         }
       ],
-      "source_sha256": "a025b2d3bfefd1b6338b9f178b348da8bc7c57e642c904ad62c7fa0c17940e40",
-      "source": "src/recovered/classes/PlanningEventTargets/PlanningEventTargets_First_Target_Object_00617df0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningEventTargets_First_Target_Object_00617df0",
       "source_order": 238207
     },
     {
@@ -23677,13 +23653,12 @@
           "resolved": 4294947485
         }
       ],
-      "source_sha256": "dbae5d889f5b201cf7689b797b9b6f4e43e02a7c22a9b8a00dc11fcbea644b57",
-      "source": "src/recovered/unowned/Planning_Copy_Members_006167f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Copy_Members_006167f0",
       "source_order": 238185
     },
     {
@@ -23816,13 +23791,12 @@
           "resolved": 1039889
         }
       ],
-      "source_sha256": "92b4fe0642ed2b6f28526a408515473d903655c0878e519e44978a7accdbb462",
-      "source": "src/recovered/unowned/Planning_Can_Add_00615ed0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Can_Add_00615ed0",
       "source_order": 238176
     },
     {
@@ -23883,13 +23857,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "d4e303d9f9d1fc81b0b155f7693ec4d80012c6f9d23d31095c64ecbb424f150a",
-      "source": "src/recovered/classes/PlanningBranchClass/PlanningBranchClass_Pixel_00610a20.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningBranchClass_Pixel_00610a20",
       "source_order": 238065
     },
     {
@@ -23950,13 +23923,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "71b7f122e1c172e5f47071df6640f9ac2b2580a944fabe6876e58b0fa8035823",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_Pixel_00611640.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Branch_Pixel_00611640",
       "source_order": 238098
     },
     {
@@ -24017,13 +23989,12 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "04018a24561dafad1de4f7d223122fdf4092f1b91a96c4abf77db52ae46b3dd8",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Own_Branch_Pixel_006116b0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Own_Branch_Pixel_006116b0",
       "source_order": 238099
     },
     {
@@ -24076,13 +24047,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "fcfea79f47cd3d14ca46002ebd970d1e6e76a51dc24e3230547419ba31dc5cf9",
-      "source": "src/recovered/unowned/Planning_Draw_Midpoint_0061a2f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Midpoint_0061a2f0",
       "source_order": 238227
     },
     {
@@ -24255,13 +24225,12 @@
           "resolved": 2946
         }
       ],
-      "source_sha256": "a98423786a178fe4981c1c942bdf5bd24cde65742c67b44ee71255b11c2f0b6e",
-      "source": "src/recovered/unowned/Planning_Draw_All_00617ef0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_All_00617ef0",
       "source_order": 238209
     },
     {
@@ -24306,13 +24275,12 @@
           "resolved": 84
         }
       ],
-      "source_sha256": "a6b6013af819cd70a07f54af98cbf1f008df17df77a2ae52865d0a82a221a8ae",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Is_At_Pixel_00611230.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Is_At_Pixel_00611230",
       "source_order": 238081
     },
     {
@@ -24373,13 +24341,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "99a26c2cb78d58e07b8b4738970b88f94ed010aa40cea0f7f1d69a1dd8db06b8",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Draw_Outer_Outline_00612300.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Draw_Outer_Outline_00612300",
       "source_order": 238116
     },
     {
@@ -24448,13 +24415,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "317dd98e3bfed05a40885cb2ac5aa8558b94af387341af8be572544061b79e3c",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Draw_Marker_Outline_00612420.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Draw_Marker_Outline_00612420",
       "source_order": 238117
     },
     {
@@ -24499,13 +24465,12 @@
           "resolved": 4294960723
         }
       ],
-      "source_sha256": "0f471c34f80218ef3e777355fedb220e75d129886075a922be1ef3f7a8f9dd84",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Outer_Rect2_00612c30.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Outer_Rect2_00612c30",
       "source_order": 238124
     },
     {
@@ -24630,13 +24595,12 @@
           "resolved": 10970844
         }
       ],
-      "source_sha256": "9d00e0361f98994772e2ef22905a88b35d9c1c27d66730079774cf2b794ccfcb",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Draw_Marker_006120f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Draw_Marker_006120f0",
       "source_order": 238114
     },
     {
@@ -24665,13 +24629,12 @@
           "resolved": 786467
         }
       ],
-      "source_sha256": "85992208da64b336df6389e7b455f7c05a95e2a600eb046c8a705b4c52f310bb",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Is_In_Loop_006113f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Is_In_Loop_006113f0",
       "source_order": 238085
     },
     {
@@ -24740,13 +24703,12 @@
           "resolved": 4294959886
         }
       ],
-      "source_sha256": "5a62241dd5add9ad0e713ea8425736c6bb6a1c70e0f53d5b46c33e4e6c303e09",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Copy_Nodes_To_00613720.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_Copy_Nodes_To_00613720",
       "source_order": 238132
     },
     {
@@ -24775,13 +24737,12 @@
           "resolved": 11
         }
       ],
-      "source_sha256": "939560c3f0aaa719e10e85f5034aa5e1e1e5946085f6048fcadfdd8e8ff7b4c7",
-      "source": "src/recovered/unowned/Planning_Shutdown_00613e40.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Shutdown_00613e40",
       "source_order": 238147
     },
     {
@@ -24850,13 +24811,12 @@
           "resolved": 4294960348
         }
       ],
-      "source_sha256": "3d8528a90450fa37988397f0f3756edcc3b583888b97e362b9f977c2015b7832",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Copy_Nodes_To_00613550.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_Copy_Nodes_To_00613550",
       "source_order": 238131
     },
     {
@@ -25077,13 +25037,12 @@
           "resolved": 1510651
         }
       ],
-      "source_sha256": "d1a625cc130b3f999054ebe9beeb47abbd5163980836f9c7c076e44c5bec2519",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Remove_Member_00610e70.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Remove_Member_00610e70",
       "source_order": 238072
     },
     {
@@ -25272,13 +25231,12 @@
           "resolved": 1502886
         }
       ],
-      "source_sha256": "664385ce4424ec4c6266967f35099421261f7433a778699f0cdf7b58fce033c0",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_destructor_00612d20.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_destructor_00612d20",
       "source_order": 238126
     },
     {
@@ -25491,13 +25449,12 @@
           "resolved": 10970896
         }
       ],
-      "source_sha256": "b52132769da40158ffed8feaa1c7b3cbef673f3abaff61872f06961b9e7bbcb9",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Cancel_Owner_00612ec0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_Cancel_Owner_00612ec0",
       "source_order": 238127
     },
     {
@@ -25950,13 +25907,12 @@
           "resolved": 10970820
         }
       ],
-      "source_sha256": "9ff31382dcbe799559f2fc7384270107a6377a536edcaeedb05e7e2bb65d01b9",
-      "source": "src/recovered/unowned/Unknown_00613E50_00613e50.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_00613E50_00613e50",
       "source_order": 238148
     },
     {
@@ -26169,13 +26125,12 @@
           "resolved": 1471722
         }
       ],
-      "source_sha256": "02c748205fb5772008ad398fffff227c511c74232a6771ca22a26a4586dfb7b1",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_scalar_deleting_destructor_0061a750.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_scalar_deleting_destructor_0061a750",
       "source_order": 238232
     },
     {
@@ -26195,13 +26150,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "b52ddacb0f951c6d2d321ca0534251c5eac284bc359131fe6ee900388d097a6f",
       "relocations": [],
-      "source_sha256": "3e4a1cb4f28069baf769507036a03e5b6d87faff3ff1218a2c9de3dd139ac4bd",
-      "source": "src/recovered/unowned/Planning_Event_Result_006171e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Event_Result_006171e0",
       "source_order": 238199
     },
     {
@@ -26270,13 +26224,12 @@
           "resolved": 4294946092
         }
       ],
-      "source_sha256": "5dbe396787ff90221ec763814610cc22625bee90bf1c347c465f6999ce160557",
-      "source": "src/recovered/unowned/Planning_Remove_Node_00616960.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Remove_Node_00616960",
       "source_order": 238186
     },
     {
@@ -26337,13 +26290,12 @@
           "resolved": 4294963424
         }
       ],
-      "source_sha256": "5e66ce41fdb036e0b0f2e360502600f3b64ce600645d977cd3c898eff0b3ef6b",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611770_00611770.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_unknown_611770_00611770",
       "source_order": 238103
     },
     {
@@ -26412,13 +26364,12 @@
           "resolved": 4294962686
         }
       ],
-      "source_sha256": "763de5344a947e75df55ebf7bb83e9f5af0c3a54127161ae1ed137a89a5889f1",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611a80_00611a80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_unknown_611a80_00611a80",
       "source_order": 238105
     },
     {
@@ -26551,13 +26502,12 @@
           "resolved": 1499897
         }
       ],
-      "source_sha256": "acf18eb8242f0f9f8ae5de9e90cdb525e0ed32908cd8fe22966f43b87ad109c0",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_unknown_6138f0_006138f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_unknown_6138f0_006138f0",
       "source_order": 238133
     },
     {
@@ -26738,13 +26688,12 @@
           "resolved": 10970896
         }
       ],
-      "source_sha256": "7b9fd5ba3dec5b6bf3d07bf413464f64ac383a083afc3d65005ff53c0b806885",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_unknown_6155e0_006155e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TechnoClass_unknown_6155e0_006155e0",
       "source_order": 238166
     },
     {
@@ -26773,13 +26722,12 @@
           "resolved": 4294966985
         }
       ],
-      "source_sha256": "6d4da1f8e6ef4205bbef4c841a659d198c4f96bea75f08934e890334134762be",
-      "source": "src/recovered/unowned/Planning_Draw_Thick_Line_0061a6a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Thick_Line_0061a6a0",
       "source_order": 238230
     },
     {
@@ -26808,13 +26756,12 @@
           "resolved": 4294966887
         }
       ],
-      "source_sha256": "7b74aae377a8b69980218c4779e4c25dbdfad1ebbf34f519d1e11b4116c5c0d3",
-      "source": "src/recovered/unowned/Planning_Draw_Dashed_Thick_Line_0061a6f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Dashed_Thick_Line_0061a6f0",
       "source_order": 238231
     },
     {
@@ -26907,13 +26854,12 @@
           "resolved": 4293413137
         }
       ],
-      "source_sha256": "45ad40ddbf8afd6417a43530cfc052f74a4fe767fa153f10b8e3b9b2434bc6b5",
-      "source": "src/recovered/unowned/Planning_Draw_Midpoint_Shape_0061a3c0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Midpoint_Shape_0061a3c0",
       "source_order": 238228
     },
     {
@@ -27510,13 +27456,12 @@
           "resolved": 5973
         }
       ],
-      "source_sha256": "f39f8da3c3bd04bf2a84b72a01dcb745db576de33c169079d7336bc73725aea8",
-      "source": "src/recovered/unowned/Planning_Draw_Techno_006182f0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Techno_006182f0",
       "source_order": 238211
     },
     {
@@ -28161,13 +28106,12 @@
           "resolved": 4015
         }
       ],
-      "source_sha256": "9e8be467e17e6e3e628dd1d4a813ebad1908e16d9d700dcceae927e388b6ce99",
-      "source": "src/recovered/unowned/Planning_Draw_Techno_618c00_00618c00.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Techno_618c00_00618c00",
       "source_order": 238213
     },
     {
@@ -28444,13 +28388,12 @@
           "resolved": 4294936832
         }
       ],
-      "source_sha256": "af2ab27b2e32ec87e42fb7af0e78f57fbfa6b517debb25a93181edef9ac5abca",
-      "source": "src/recovered/unowned/Planning_Draw_Node_619420_00619420.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Node_619420_00619420",
       "source_order": 238214
     },
     {
@@ -28711,13 +28654,12 @@
           "resolved": 4294936190
         }
       ],
-      "source_sha256": "316da19eacbea4023fb32c44c02efd1a14daf603c374539817000840336e136e",
-      "source": "src/recovered/unowned/Planning_Draw_Node_619870_00619870.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Node_619870_00619870",
       "source_order": 238216
     },
     {
@@ -28890,13 +28832,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "11027298dfc3f22000c9962f1eb9a9a5b339f11a04fd4529067f803714fbc4ee",
-      "source": "src/recovered/unowned/Planning_Draw_Remembered_00618090.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Draw_Remembered_00618090",
       "source_order": 238210
     },
     {
@@ -28981,13 +28922,12 @@
           "resolved": 8624484
         }
       ],
-      "source_sha256": "afc776bb4220a2c60695d0a44b797dacb6620637d1ba81301d5f3fbb1e4751d6",
-      "source": "src/recovered/unowned/Planning_Fill_Node_00619bd0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Fill_Node_00619bd0",
       "source_order": 238217
     },
     {
@@ -29128,13 +29068,12 @@
           "resolved": 215
         }
       ],
-      "source_sha256": "e833091cbbf6b294ee05093f475cda026a9bce17c00489397ed96cc950e8d98a",
-      "source": "src/recovered/unowned/Planning_Path_Add_00616350.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Path_Add_00616350",
       "source_order": 238182
     },
     {
@@ -29259,13 +29198,12 @@
           "resolved": 24874
         }
       ],
-      "source_sha256": "32469ee4a1b1d2e29b05e24a2c8a70e4efe44fa6d7a426cf24b65aece2316377",
-      "source": "src/recovered/unowned/Planning_Techno_00615480.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Techno_00615480",
       "source_order": 238165
     },
     {
@@ -29310,13 +29248,12 @@
           "resolved": 4294948194
         }
       ],
-      "source_sha256": "7cb264aa6f8462c460afccf4f159206811b2e185b8ff2b0024b528d1056fe24c",
-      "source": "src/recovered/unowned/Planning_Order_Kind_00615a80.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Order_Kind_00615a80",
       "source_order": 238171
     },
     {
@@ -29465,13 +29402,12 @@
           "resolved": 4294949823
         }
       ],
-      "source_sha256": "e86ce86d76f75261e0842ce80e7aa380a4e22e0d6d905c2b2554017335aee5fc",
-      "source": "src/recovered/unowned/Planning_Hover_00615c00.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Hover_00615c00",
       "source_order": 238173
     },
     {
@@ -29508,13 +29444,12 @@
           "resolved": 10751076
         }
       ],
-      "source_sha256": "846b7bf9620baad5d647afdc5dcffd957a0f7bb45a0aa2ca2489732a10b1c853",
-      "source": "src/recovered/unowned/Planning_Selection_Kind_00616b40.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Selection_Kind_00616b40",
       "source_order": 238187
     },
     {
@@ -29671,13 +29606,12 @@
           "resolved": 34966
         }
       ],
-      "source_sha256": "095f5c18ff899334ddcc6d47825de7992a1c011722d1b66197fc046e5547046f",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_unknown_613330_00613330.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_unknown_613330_00613330",
       "source_order": 238130
     },
     {
@@ -29770,13 +29704,12 @@
           "resolved": 35575
         }
       ],
-      "source_sha256": "6ea61d67782071675627c34d033c7130e108cdb211523e68370b31c5529501b7",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_unknown_611bd0_00611bd0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_unknown_611bd0_00611bd0",
       "source_order": 238106
     },
     {
@@ -29837,13 +29770,12 @@
           "resolved": 10971020
         }
       ],
-      "source_sha256": "1a15bf2536d9f373cd24bc8e7e22b4cd7c997e5f01bdff19da573d99401e24d1",
-      "source": "src/recovered/unowned/Planning_Node_At_00615d30.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Node_At_00615d30",
       "source_order": 238174
     },
     {
@@ -29904,13 +29836,12 @@
           "resolved": 4292959217
         }
       ],
-      "source_sha256": "ec9d8db14b65fa9efda4ca9733a3e614c49c1fe5bd81f1a0fa8e1e60b488be4e",
-      "source": "src/recovered/unowned/Planning_Pick_Node_00616070.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Pick_Node_00616070",
       "source_order": 238178
     },
     {
@@ -29971,13 +29902,12 @@
           "resolved": 4292959009
         }
       ],
-      "source_sha256": "18a229ac86402682b80257685db728e4ca38035f87ec8942954156c57f6402e0",
-      "source": "src/recovered/unowned/Planning_Pick_Drawn_00616140.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Pick_Drawn_00616140",
       "source_order": 238179
     },
     {
@@ -30078,13 +30008,12 @@
           "resolved": 4294473325
         }
       ],
-      "source_sha256": "603e3ad961bd7138ed272a0ede107197629b84ed87a29f57190eca5fdc9c7a31",
-      "source": "src/recovered/unowned/Planning_Mouse_Move_00617900.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Mouse_Move_00617900",
       "source_order": 238204
     },
     {
@@ -30241,13 +30170,12 @@
           "resolved": 10970872
         }
       ],
-      "source_sha256": "41996fefb11ae005bc9140ecd4e486a4a3cdb1d83cd332492f1ba9b92b67d0c1",
-      "source": "src/recovered/unowned/Planning_Left_Up_00617680.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Left_Up_00617680",
       "source_order": 238201
     },
     {
@@ -30812,13 +30740,12 @@
           "resolved": 1043037
         }
       ],
-      "source_sha256": "203a30046862f1f5862df97051ab7817e346b232df1af080dd56101da51c0713",
-      "source": "src/recovered/unowned/Planning_Add_Order_00614ec0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Add_Order_00614ec0",
       "source_order": 238163
     },
     {
@@ -31207,13 +31134,12 @@
           "resolved": 10970824
         }
       ],
-      "source_sha256": "981f505082dabc82f6a68549152ec470a756f881e7f4b1a87a039d05e76b6467",
-      "source": "src/recovered/unowned/Planning_Update_00614010.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Update_00614010",
       "source_order": 238149
     },
     {
@@ -31330,13 +31256,12 @@
           "resolved": 27601
         }
       ],
-      "source_sha256": "042001ef8618ea2547d03405160d67613cc213b2b88b87c3aa3a7ca475524dae",
-      "source": "src/recovered/unowned/Commit_Plans_00614850.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Commit_Plans_00614850",
       "source_order": 238159
     },
     {
@@ -31549,13 +31474,12 @@
           "resolved": 4294963575
         }
       ],
-      "source_sha256": "16d088f38fafa4831c32f0cc8bc27cd4786734ba9a81e5c605407b386dbed0ec",
-      "source": "src/recovered/unowned/Planning_Unknown_617af0_00617af0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Unknown_617af0_00617af0",
       "source_order": 238206
     },
     {
@@ -31744,13 +31668,12 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "21b28d6752983fd77ff1346abd9a4d45089960a7afdc42baf9bb96763f17c193",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Branch_Color_006127e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Branch_Color_006127e0",
       "source_order": 238120
     },
     {
@@ -31939,13 +31862,12 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "f371af6cafa47499e1ae937a2826d01a9d1e19e499eb7983d7787b79a21f1631",
-      "source": "src/recovered/classes/PlanningNodeClass/PlanningNodeClass_Loop_Color_006129b0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningNodeClass_Loop_Color_006129b0",
       "source_order": 238121
     },
     {
@@ -32086,13 +32008,12 @@
           "resolved": 1040114
         }
       ],
-      "source_sha256": "76b94ce75caf53e2098565a0e5a7fb4a2b8e37d8a001337f028c63f38dace5eb",
-      "source": "src/recovered/unowned/Unknown_Planning_00615DE0_00615de0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_Planning_00615DE0_00615de0",
       "source_order": 238175
     },
     {
@@ -32209,13 +32130,12 @@
           "resolved": 10971024
         }
       ],
-      "source_sha256": "6a0d2de1d2aa691869f60c9097c9676a5f304d2f973c0d1f4fb27c3cc2354e43",
-      "source": "src/recovered/unowned/Planning_Path_Append_006165a0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Path_Append_006165a0",
       "source_order": 238184
     },
     {
@@ -32436,13 +32356,12 @@
           "resolved": 1501845
         }
       ],
-      "source_sha256": "7219f3db7b5451b368a7b02740b24145f74fb5f78cfc85540fec16e3a291a6dc",
-      "source": "src/recovered/classes/PlanningTokenClass/PlanningTokenClass_Destroy_006130b0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "PlanningTokenClass_Destroy_006130b0",
       "source_order": 238128
     },
     {
@@ -32519,13 +32438,12 @@
           "resolved": 4294947298
         }
       ],
-      "source_sha256": "0cdb2bcd947e75973a503276d0ef6d216b5c631a61fd1ddea0c749979f3713ae",
-      "source": "src/recovered/unowned/Planning_Close_Loop_Copy_006164e0.cpp",
+      "source_sha256": "169c589f6d91d76018c8b8d867a802af14a4d8680270200705c8f06302075454",
+      "source": "src/recovered/planmgr.cpp",
       "population": "population-4439",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Planning_Close_Loop_Copy_006164e0",
       "source_order": 238183
     }
   ]
