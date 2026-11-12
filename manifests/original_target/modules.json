@@ -29638,5 +29638,206 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 50
+ },
+ "ion": {
+  "source": "src/recovered/ion.cpp",
+  "route": "A",
+  "unit": "ion.cpp",
+  "data": [],
+  "population": "population-4379",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL",
+   "RA2_ION_STORM_LISTS",
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "0051f110",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f150",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f1b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f1f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f250",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f290",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f2f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f3f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f5e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051f930",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051fc90",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0051fe50",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00520200",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00520a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00520b00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00520b00",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0051fc60",
+    "bytes": 15,
+    "population": "population-1987",
+    "source": "src/recovered/0051fc60.cpp",
+    "cause": "frozen in another population's inventory pass (population-1987)"
+   },
+   {
+    "kind": "split",
+    "entry": "0051fc70",
+    "bytes": 15,
+    "population": "population-42",
+    "source": "src/recovered/0051fc70.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "0051fc80",
+    "bytes": 3,
+    "population": "population-4352",
+    "source": "src/recovered/0051fc80.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520c40",
+    "bytes": 42,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AnimClass_ptr/DynamicVectorClass_AnimClass_ptr_Clear_00520c40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520c70",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AnimClass_ptr/DynamicVectorClass_AnimClass_ptr_ID_pointer_00520c70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520c90",
+    "bytes": 13,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/VectorClass_AnimClass_ptr_Fetch_00520c90.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520ca0",
+    "bytes": 62,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/VectorClass_AnimClass_ptr_operator_equal_00520ca0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520ce0",
+    "bytes": 174,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/VectorClass_AnimClass_ptr_Resize_00520ce0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520d90",
+    "bytes": 39,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/VectorClass_AnimClass_ptr_Clear_00520d90.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520dc0",
+    "bytes": 51,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/VectorClass_AnimClass_ptr_ID_object_00520dc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520e00",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/VectorClass_AnimClass_ptr_ID_pointer_00520e00.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520e20",
+    "bytes": 176,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AnimClass_ptr/DynamicVectorClass_AnimClass_ptr_Resize_00520e20.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520ed0",
+    "bytes": 38,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_AnimClass_ptr/DynamicVectorClass_AnimClass_ptr_ID_object_00520ed0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520f00",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_AnimClass_ptr/00520f00.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "00520f50",
+    "bytes": 73,
+    "population": "population-12",
+    "source": "src/recovered/classes/DynamicVectorClass_AnimClass_ptr/00520f50.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
+   }
+  ],
+  "unit_functions": 55
  }
 }
