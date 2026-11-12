@@ -1174,25 +1174,25 @@
    "why": "Pointer width (Scout1177, M22: Allied campaign 2 faulted in UnitClass slot 280, reading through a sign-extended 32-bit techno address): FootClass/UnitClass slots 280/281 (0x00709A20/0x00709AE0, IFV gunner hand-over) take the passenger techno as a DWORD argument, and UnknownTechno208 (the TemporalClass at TechnoClass +0x208; temporal.hpp: +0x24 Owner, +0x28 Target) keeps both as 32-bit ints. Natively the argument and the two fields are pointer-sized intptr_t, so the view's fields lie on TemporalClass's Owner/Target and the address survives; the VC6 meaning (the same techno address) is kept."
   },
   {
-   "source": "src/recovered/classes/UnitClass/UnitClass_unknown_slot280_00709a20.cpp",
+   "source": "src/recovered/unit.cpp",
    "old": "void UnitClass::unknown_slot280(int arg1)\n{",
    "new": "void UnitClass::unknown_slot280(intptr_t arg1)\n{",
    "why": "Pointer width (Scout1177, M22: Allied campaign 2 faulted in UnitClass slot 280, reading through a sign-extended 32-bit techno address): FootClass/UnitClass slots 280/281 (0x00709A20/0x00709AE0, IFV gunner hand-over) take the passenger techno as a DWORD argument, and UnknownTechno208 (the TemporalClass at TechnoClass +0x208; temporal.hpp: +0x24 Owner, +0x28 Target) keeps both as 32-bit ints. Natively the argument and the two fields are pointer-sized intptr_t, so the view's fields lie on TemporalClass's Owner/Target and the address survives; the VC6 meaning (the same techno address) is kept."
   },
   {
-   "source": "src/recovered/classes/UnitClass/UnitClass_unknown_slot280_00709a20.cpp",
+   "source": "src/recovered/unit.cpp",
    "old": "object->unknown_24 = (int)this;",
    "new": "object->unknown_24 = (intptr_t)this;",
    "why": "Pointer width (Scout1177, M22: Allied campaign 2 faulted in UnitClass slot 280, reading through a sign-extended 32-bit techno address): FootClass/UnitClass slots 280/281 (0x00709A20/0x00709AE0, IFV gunner hand-over) take the passenger techno as a DWORD argument, and UnknownTechno208 (the TemporalClass at TechnoClass +0x208; temporal.hpp: +0x24 Owner, +0x28 Target) keeps both as 32-bit ints. Natively the argument and the two fields are pointer-sized intptr_t, so the view's fields lie on TemporalClass's Owner/Target and the address survives; the VC6 meaning (the same techno address) is kept."
   },
   {
-   "source": "src/recovered/classes/UnitClass/UnitClass_unknown_slot281_00709ae0.cpp",
+   "source": "src/recovered/unit.cpp",
    "old": "void UnitClass::unknown_slot281(int arg1)\n{",
    "new": "void UnitClass::unknown_slot281(intptr_t arg1)\n{",
    "why": "Pointer width (Scout1177, M22: Allied campaign 2 faulted in UnitClass slot 280, reading through a sign-extended 32-bit techno address): FootClass/UnitClass slots 280/281 (0x00709A20/0x00709AE0, IFV gunner hand-over) take the passenger techno as a DWORD argument, and UnknownTechno208 (the TemporalClass at TechnoClass +0x208; temporal.hpp: +0x24 Owner, +0x28 Target) keeps both as 32-bit ints. Natively the argument and the two fields are pointer-sized intptr_t, so the view's fields lie on TemporalClass's Owner/Target and the address survives; the VC6 meaning (the same techno address) is kept."
   },
   {
-   "source": "src/recovered/classes/UnitClass/UnitClass_unknown_slot281_00709ae0.cpp",
+   "source": "src/recovered/unit.cpp",
    "old": "unknown_208->unknown_24 = (int)to;",
    "new": "unknown_208->unknown_24 = (intptr_t)to;",
    "why": "Pointer width (Scout1177, M22: Allied campaign 2 faulted in UnitClass slot 280, reading through a sign-extended 32-bit techno address): FootClass/UnitClass slots 280/281 (0x00709A20/0x00709AE0, IFV gunner hand-over) take the passenger techno as a DWORD argument, and UnknownTechno208 (the TemporalClass at TechnoClass +0x208; temporal.hpp: +0x24 Owner, +0x28 Target) keeps both as 32-bit ints. Natively the argument and the two fields are pointer-sized intptr_t, so the view's fields lie on TemporalClass's Owner/Target and the address survives; the VC6 meaning (the same techno address) is kept."
@@ -2373,7 +2373,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/UnitClass/UnitClass_Per_Cell_Process_006fe610.cpp",
+   "source": "src/recovered/unit.cpp",
    "old": "unknown_slot41((int)",
    "new": "unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
