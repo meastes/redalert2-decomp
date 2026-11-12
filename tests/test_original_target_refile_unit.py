@@ -227,6 +227,63 @@ class ManifestLocalPathTests(unittest.TestCase):
         self.assertEqual(status.manifest_local_paths(), [])
 
 
+class ConfigAndNewlineTests(unittest.TestCase):
+    def test_config_default_honours_RA2_CONFIG(self):
+        import catalog_io
+        root = pathlib.Path('/repo')
+        self.assertEqual(catalog_io.config_path(root, {}), root / 'private/original-target.local.json')
+        self.assertEqual(catalog_io.config_path(root, {'RA2_CONFIG': ''}), root / 'private/original-target.local.json')
+        self.assertEqual(catalog_io.config_path(root, {'RA2_CONFIG': 'C:/ra2/private/original-target.win.json'}),
+                         pathlib.Path('C:/ra2/private/original-target.win.json'))
+
+    def test_every_command_takes_its_config_default_from_RA2_CONFIG(self):
+        import os
+        from unittest import mock
+        seen = {}
+
+        def fake_run(unit, form, joins, attempts, config, name=None, keep=None):
+            seen['config'] = config
+        with mock.patch.dict(os.environ, {'RA2_CONFIG': '/somewhere/original-target.win.json'}), \
+                mock.patch.object(refile_unit, 'run', fake_run), mock.patch.object(sys, 'argv', ['refile_unit.py', 'run', 'u']):
+            refile_unit.main()
+        self.assertEqual(seen['config'], pathlib.Path('/somewhere/original-target.win.json'))
+        with mock.patch.dict(os.environ, {'RA2_CONFIG': '/somewhere/original-target.win.json'}), \
+                mock.patch.object(refile_unit, 'run', fake_run), \
+                mock.patch.object(sys, 'argv', ['refile_unit.py', 'run', 'u', '--config', '/explicit.json']):
+            refile_unit.main()
+        self.assertEqual(seen['config'], pathlib.Path('/explicit.json'))
+
+    def test_generated_files_are_written_with_lf_on_every_platform(self):
+        import catalog_io
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / 'm.cpp'
+            catalog_io.write_text_lf(path, 'int a;\nint b;\n')
+            self.assertEqual(path.read_bytes(), b'int a;\nint b;\n')
+            # the line-end translation is switched off by the open call itself, whatever the platform
+            with mock.patch('builtins.open', mock.mock_open()) as opened:
+                catalog_io.write_text_lf(path, 'x\n')
+            self.assertEqual(opened.call_args.kwargs.get('newline'), '\n')
+
+    def test_the_draft_module_source_is_written_through_the_lf_writer(self):
+        from unittest import mock
+        written = []
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(refile_unit, 'REPOSITORY', pathlib.Path(folder)), \
+                mock.patch.object(refile_unit.catalog_io, 'write_text_lf', lambda path, text: written.append(pathlib.Path(path).name)), \
+                mock.patch.object(refile_unit.subprocess, 'run',
+                                  lambda *a, **k: mock.Mock(returncode=1, stdout='', stderr='refused')):
+            refile_unit.apply_attempt('u', 1, 'src/recovered/u.cpp', 'int a;\n', [0x10], [], 'config.json')
+        self.assertEqual(written, ['u.cpp', 'spec.json', 'apply.log'])
+
+    def test_no_platform_newline_write_is_left_in_the_route_a_tools(self):
+        tools = pathlib.Path(__file__).resolve().parents[1] / 'tools' / 'original_target'
+        for name in ('refile_unit.py', 'module_ledger.py'):
+            self.assertNotIn('.write_text(', (tools / name).read_text(), name)
+        native = pathlib.Path(__file__).resolve().parents[1] / 'native' / 'tools' / 'initterm_manifest.py'
+        self.assertNotIn('.write_text(', native.read_text())
+
+
 class PlanTests(unittest.TestCase):
     def setUp(self):
         self.texts = {'src/recovered/a.cpp': 'int a;', 'src/recovered/b.cpp': 'int b;',
