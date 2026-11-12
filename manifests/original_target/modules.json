@@ -22102,5 +22102,34 @@
    }
   ],
   "unit_functions": 177
+ },
+ "dsurface": {
+  "source": "src/recovered/dsurface.cpp",
+  "route": "A",
+  "unit": "dsurface.cpp",
+  "data": [],
+  "population": "population-4437",
+  "form": "one include block",
+  "switches": [
+   "RA2_DSURFACE_DRAW_TRAIL_LINE"
+  ],
+  "include_blocks": [
+   {
+    "before": "004aa2b0",
+    "lines": 14
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0047d060",
+    "bytes": 38,
+    "population": "population-4453",
+    "source": "src/recovered/classes/Point2D/Point2D_Length_0047d060.cpp",
+    "cause": "frozen in another population's inventory pass (population-4453)"
+   }
+  ],
+  "unit_functions": 60
  }
 }

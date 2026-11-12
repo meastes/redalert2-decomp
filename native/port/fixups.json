@@ -1918,7 +1918,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/DSurface/DSurface_Lock_004aac80.cpp",
+   "source": "src/recovered/dsurface.cpp",
    "old": "    if (unknown_flag_851cb0 || unknown_flag_a40d28) {\n",
    "new": "    // native: the port's surfaces are never lost (IsLost is always DD_OK), so a lock is safe whether\n    // or not the application is active; the port also keeps the game running in the background.\n    if (unknown_flag_851cb0 || unknown_flag_a40d28 || true) {\n",
    "why": "Restore_Check's body (0x004AAF00, expanded in Lock 0x004AAC80) refuses every lock while the application is inactive in full-screen mode (0x00A40D28 clear, 0x00851CB0 clear), because a DirectDraw video surface may be lost then. The original's game loop stops while inactive; the native port keeps it running (a LAN host must keep answering), and with the lock refused the LAN host dialog's map preview (MapPreviewClass::Read_INI 0x0061DED0) decoded its PreviewPack into a null surface pointer and LZO overran memory (crashes on the mouse and audio threads, Scout1209 r9). Port surfaces cannot be lost, so the restoration test always passes, as it does in the original while active.",
