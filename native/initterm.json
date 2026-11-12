@@ -1225,7 +1225,7 @@
   {"index": 1218, "slot": "0x007CA30C", "entry": "0x005115C0", "symbol": "_$E35", "source": "src/recovered/init.cpp", "kind": "implicit"},
   {"index": 1219, "slot": "0x007CA310", "entry": "0x005115D0", "symbol": "_$E38", "source": "src/recovered/init.cpp", "kind": "implicit"},
   {"index": 1220, "slot": "0x007CA314", "entry": "0x0051E7F0", "symbol": "_$E6", "source": "src/recovered/interpal/Int_statics_init_0051e7f0.cpp", "kind": "implicit"},
-  {"index": 1221, "slot": "0x007CA318", "entry": "0x0051E800", "symbol": "_$E9", "source": "src/recovered/interpal/HeaderStatics_static_rect_init_0051e800.cpp", "kind": "implicit"},
+  {"index": 1221, "slot": "0x007CA318", "entry": "0x0051E800", "symbol": "_$E9", "source": "src/recovered/interpal.cpp", "kind": "implicit"},
   {"index": 1222, "slot": "0x007CA31C", "entry": "0x0051ECF0", "symbol": "_$E2", "source": "src/recovered/intro.cpp", "kind": "implicit"},
   {"index": 1223, "slot": "0x007CA320", "entry": "0x0051ED20", "symbol": "_$E5", "source": "src/recovered/intro.cpp", "kind": "implicit"},
   {"index": 1224, "slot": "0x007CA324", "entry": "0x0051ED40", "symbol": "_$E8", "source": "src/recovered/intro.cpp", "kind": "implicit"},
