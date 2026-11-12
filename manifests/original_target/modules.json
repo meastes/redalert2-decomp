@@ -25046,5 +25046,314 @@
    }
   ],
   "unit_functions": 58
+ },
+ "revent": {
+  "source": "src/recovered/revent.cpp",
+  "route": "A",
+  "unit": "revent.cpp",
+  "data": [],
+  "population": "population-3996",
+  "form": "one include block",
+  "switches": [
+   "RA2_RADAR_ADD_THREADED",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX",
+   "RA2_RECT_POINT_INLINE",
+   "RA2_POINT_LENGTH",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [
+   {
+    "before": "0063b5b0",
+    "lines": 19
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0063b300",
+    "bytes": 40,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_diagonal_init_0063b300.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b330",
+    "bytes": 19,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_b_init_0063b330.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b350",
+    "bytes": 19,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_c_init_0063b350.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b370",
+    "bytes": 19,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_angle45_init_0063b370.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b390",
+    "bytes": 19,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_angle60_init_0063b390.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b3b0",
+    "bytes": 19,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_angle90_init_0063b3b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b3d0",
+    "bytes": 49,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_g_init_0063b3d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b410",
+    "bytes": 33,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_h_init_0063b410.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b440",
+    "bytes": 44,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_i_init_0063b440.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b470",
+    "bytes": 39,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_j_init_0063b470.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b4a0",
+    "bytes": 15,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_k_init_0063b4a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b4b0",
+    "bytes": 18,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_l_init_0063b4b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b4d0",
+    "bytes": 23,
+    "population": "population-1617",
+    "source": "src/recovered/header_statics/0063b300/HeaderStatics_static_rect_init_0063b4d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b4f0",
+    "bytes": 61,
+    "population": "population-1617",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_init_0063b4f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b530",
+    "bytes": 88,
+    "population": "population-1617",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_atexit_destructor_0063b530.cpp",
+    "cause": "frozen in another population's inventory pass (population-1617)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b590",
+    "bytes": 15,
+    "population": "population-08",
+    "source": "src/recovered/0063b590.cpp",
+    "cause": "frozen in another population's inventory pass (population-08)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b5a0",
+    "bytes": 1,
+    "population": "population-09",
+    "source": "src/recovered/0063b5a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063b890",
+    "bytes": 116,
+    "population": "population-3353",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_delete_all_0063b890.cpp",
+    "cause": "frozen in another population's inventory pass (population-3353)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c070",
+    "bytes": 11,
+    "population": "population-4391",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_none_0063c070.cpp",
+    "cause": "frozen in another population's inventory pass (population-4391)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c310",
+    "bytes": 106,
+    "population": "population-1648",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_save_all_0063c310.cpp",
+    "cause": "frozen in another population's inventory pass (population-1648)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c640",
+    "bytes": 116,
+    "population": "population-3353",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_delete_all_0063c640.cpp",
+    "cause": "frozen in another population's inventory pass (population-3353)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c790",
+    "bytes": 33,
+    "population": "population-3357",
+    "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_reset_cells_0063c790.cpp",
+    "cause": "frozen in another population's inventory pass (population-3357)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c7c0",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Clear_0063c7c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c7f0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_ID_pointer_0063c7f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c810",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Fetch_0063c810.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c820",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_operator_equal_0063c820.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c860",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Resize_0063c860.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c910",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Clear_0063c910.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c940",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_ID_object_0063c940.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c980",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_ID_pointer_0063c980.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063c9a0",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Resize_0063c9a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063ca50",
+    "bytes": 49,
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Delete_index_0063ca50.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063ca90",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_ID_object_0063ca90.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063cac0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/0063cac0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0063cb10",
+    "bytes": 73,
+    "population": "population-12",
+    "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/0063cb10.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
+   }
+  ],
+  "unit_functions": 57
  }
 }
