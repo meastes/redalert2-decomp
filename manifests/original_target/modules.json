@@ -37483,5 +37483,48 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 7
+ },
+ "blowfish": {
+  "source": "src/recovered/blowfish.cpp",
+  "route": "A",
+  "unit": "blowfish.cpp",
+  "data": [],
+  "population": "population-97",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00435580",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00434920",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/00434920.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "00435540",
+    "bytes": 32,
+    "population": "population-4166",
+    "source": "src/recovered/classes/Blit/Blit_Point2D_operator_plus_00435540.cpp",
+    "cause": "frozen in another population's inventory pass (population-4166)"
+   },
+   {
+    "kind": "split",
+    "entry": "00435560",
+    "bytes": 17,
+    "population": "population-4166",
+    "source": "src/recovered/classes/Blit/Blit_Rect_Top_Left_00435560.cpp",
+    "cause": "frozen in another population's inventory pass (population-4166)"
+   }
+  ],
+  "unit_functions": 8
  }
 }
