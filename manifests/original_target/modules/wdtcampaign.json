@@ -1,0 +1,1036 @@
+{
+ "module": "wdtcampaign",
+ "source": "src/recovered/wdtcampaign.cpp",
+ "header": null,
+ "population": "population-4088",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2390,
+ "code": [
+  {
+   "symbol": "_$E2",
+   "entry": "00725bf0",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E5",
+   "entry": "00725c10",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "_$E8",
+   "entry": "00725c40",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E11",
+   "entry": "00725c60",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E14",
+   "entry": "00725c80",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E17",
+   "entry": "00725ca0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E20",
+   "entry": "00725cc0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E23",
+   "entry": "00725ce0",
+   "body_bytes": 49,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "_$E26",
+   "entry": "00725d20",
+   "body_bytes": 33,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "_$E29",
+   "entry": "00725d50",
+   "body_bytes": 44,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "_$E32",
+   "entry": "00725d80",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E35",
+   "entry": "00725db0",
+   "body_bytes": 15,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "_$E38",
+   "entry": "00725dc0",
+   "body_bytes": 18,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "?Saved_ID@Campaign@WorldDominationTour@@SIHABVWstring@@@Z",
+   "entry": "00725de0",
+   "body_bytes": 256,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVWstring@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z",
+   "entry": "00725ee0",
+   "body_bytes": 95,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "??0Campaign@WorldDominationTour@@QAE@ABVWstring@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z",
+   "entry": "00725f40",
+   "body_bytes": 914,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "??1Campaign@WorldDominationTour@@UAE@XZ",
+   "entry": "007262e0",
+   "body_bytes": 103,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?ID_Differs@Campaign@WorldDominationTour@@QBE_NXZ",
+   "entry": "00726350",
+   "body_bytes": 25,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?Progress_Differs@Campaign@WorldDominationTour@@QBE_NH@Z",
+   "entry": "00726370",
+   "body_bytes": 47,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "?Last_Day@Campaign@WorldDominationTour@@QBEHH@Z",
+   "entry": "007263a0",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Save_Progress@Campaign@WorldDominationTour@@QAEXH@Z",
+   "entry": "007263b0",
+   "body_bytes": 450,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "?Reset_Progress@Campaign@WorldDominationTour@@QAEXXZ",
+   "entry": "00726580",
+   "body_bytes": 417,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Find_Conflict@Campaign@WorldDominationTour@@QAE?AV?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@H@Z",
+   "entry": "00726730",
+   "body_bytes": 129,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Set_Player_Faction@Campaign@WorldDominationTour@@QAEXH@Z",
+   "entry": "007267c0",
+   "body_bytes": 359,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?Load_History@Campaign@WorldDominationTour@@QAEXAAVINIClass@@@Z",
+   "entry": "00726930",
+   "body_bytes": 125,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "??_GCampaign@WorldDominationTour@@UAEPAXI@Z",
+   "entry": "007269b0",
+   "body_bytes": 123,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Fetch@?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UBE?AV?$rc_ptr@VConflict@WorldDominationTour@@@@H@Z",
+   "entry": "00726a80",
+   "body_bytes": 47,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "??8?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UBE_NABV0@@Z",
+   "entry": "00726ba0",
+   "body_bytes": 70,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?Resize@?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAE_NHPBV?$rc_ptr@VConflict@WorldDominationTour@@@@@Z",
+   "entry": "00726bf0",
+   "body_bytes": 282,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEXXZ",
+   "entry": "00726d10",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "?ID@?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEHABV?$rc_ptr@VConflict@WorldDominationTour@@@@@Z",
+   "entry": "00726d40",
+   "body_bytes": 55,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?ID@?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEHPBV?$rc_ptr@VConflict@WorldDominationTour@@@@@Z",
+   "entry": "00726d80",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "??_G?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEPAXI@Z",
+   "entry": "00726f10",
+   "body_bytes": 74,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "??_E?$rc_ptr@VConflict@WorldDominationTour@@@@UAEPAXI@Z",
+   "entry": "00726f60",
+   "body_bytes": 106,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "??_G?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEPAXI@Z",
+   "entry": "00726fd0",
+   "body_bytes": 74,
+   "padding_bytes": 6
+  }
+ ],
+ "code_bytes": 4480,
+ "data": [
+  {
+   "symbol": "??_7CDFileClass@@6B@",
+   "address": "0079a658",
+   "bytes": 68,
+   "kind": "vtable",
+   "section": 40
+  },
+  {
+   "symbol": "__real@8@40008000000000000000",
+   "address": "0079a6f8",
+   "bytes": 8,
+   "kind": "table",
+   "section": 8
+  },
+  {
+   "symbol": "__real@8@40078000000000000000",
+   "address": "0079a700",
+   "bytes": 8,
+   "kind": "table",
+   "section": 9
+  },
+  {
+   "symbol": "__real@8@3fff8000000000000000",
+   "address": "0079a708",
+   "bytes": 8,
+   "kind": "table",
+   "section": 14
+  },
+  {
+   "symbol": "__real@8@4004b400000000000000",
+   "address": "0079a710",
+   "bytes": 8,
+   "kind": "table",
+   "section": 17
+  },
+  {
+   "symbol": "__real@8@4004f000000000000000",
+   "address": "0079a718",
+   "bytes": 8,
+   "kind": "table",
+   "section": 20
+  },
+  {
+   "symbol": "__real@8@4005b400000000000000",
+   "address": "0079a720",
+   "bytes": 8,
+   "kind": "table",
+   "section": 23
+  },
+  {
+   "symbol": "__real@8@3ffe8000000000000000",
+   "address": "0079a728",
+   "bytes": 8,
+   "kind": "table",
+   "section": 26
+  },
+  {
+   "symbol": "__real@8@3ff78000000000000000",
+   "address": "0079a730",
+   "bytes": 8,
+   "kind": "table",
+   "section": 29
+  },
+  {
+   "symbol": "??_7GenericList@@6B@",
+   "address": "0079aaf4",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 44
+  },
+  {
+   "symbol": "??_7GenericNode@@6B@",
+   "address": "0079aafc",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 48
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007a452c",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 70
+  },
+  {
+   "symbol": "??_7ReferenceCounted@@6B@",
+   "address": "007a8d14",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 74
+  },
+  {
+   "symbol": "_unknown_geometry_sixty",
+   "address": "007aefc8",
+   "bytes": 16,
+   "kind": "table",
+   "section": 3
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VState@WorldDominationTour@@@@6B@",
+   "address": "007aefe4",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 68
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VConflict@WorldDominationTour@@@@6B@",
+   "address": "007aefec",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 69
+  },
+  {
+   "symbol": "??_7Campaign@WorldDominationTour@@6B@",
+   "address": "007aeff4",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 71
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VHistory@WorldDominationTour@@@@6B@",
+   "address": "007af02c",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 81
+  },
+  {
+   "symbol": "??_7?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@6B@",
+   "address": "007af034",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 82
+  },
+  {
+   "symbol": "??_7?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@6B@",
+   "address": "007af054",
+   "bytes": 16,
+   "kind": "vtable",
+   "section": 98
+  },
+  {
+   "symbol": "??_C@_0L@JMNM@CampaignID?$AA@",
+   "address": "007fb528",
+   "bytes": 11,
+   "kind": "string",
+   "section": 41
+  },
+  {
+   "symbol": "??_C@_0M@BFKD@WDTHist?4INI?$AA@",
+   "address": "007fb534",
+   "bytes": 12,
+   "kind": "string",
+   "section": 45
+  },
+  {
+   "symbol": "??_C@_0O@GJOC@PlayerFaction?$AA@",
+   "address": "007fb6f4",
+   "bytes": 14,
+   "kind": "string",
+   "section": 66
+  },
+  {
+   "symbol": "??_C@_07PHIG@LastDay?$AA@",
+   "address": "007fb704",
+   "bytes": 8,
+   "kind": "string",
+   "section": 67
+  },
+  {
+   "symbol": "??_C@_0M@NAME@WDTHist?4ini?$AA@",
+   "address": "007fb748",
+   "bytes": 12,
+   "kind": "string",
+   "section": 93
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "??_7CDFileClass@@6B@",
+   "address": "0079a658",
+   "bytes": 68,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "__real@8@40008000000000000000",
+   "address": "0079a6f8",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@40078000000000000000",
+   "address": "0079a700",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3fff8000000000000000",
+   "address": "0079a708",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4004b400000000000000",
+   "address": "0079a710",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4004f000000000000000",
+   "address": "0079a718",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4005b400000000000000",
+   "address": "0079a720",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3ffe8000000000000000",
+   "address": "0079a728",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3ff78000000000000000",
+   "address": "0079a730",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "??_7GenericList@@6B@",
+   "address": "0079aaf4",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7GenericNode@@6B@",
+   "address": "0079aafc",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007a452c",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7ReferenceCounted@@6B@",
+   "address": "007a8d14",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "_unknown_geometry_sixty",
+   "address": "007aefc8",
+   "bytes": 16,
+   "kind": "table"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VState@WorldDominationTour@@@@6B@",
+   "address": "007aefe4",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VConflict@WorldDominationTour@@@@6B@",
+   "address": "007aefec",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7Campaign@WorldDominationTour@@6B@",
+   "address": "007aeff4",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VHistory@WorldDominationTour@@@@6B@",
+   "address": "007af02c",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@6B@",
+   "address": "007af034",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@6B@",
+   "address": "007af054",
+   "bytes": 16,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_C@_0L@JMNM@CampaignID?$AA@",
+   "address": "007fb528",
+   "bytes": 11,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0M@BFKD@WDTHist?4INI?$AA@",
+   "address": "007fb534",
+   "bytes": 12,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0O@GJOC@PlayerFaction?$AA@",
+   "address": "007fb6f4",
+   "bytes": 14,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_07PHIG@LastDay?$AA@",
+   "address": "007fb704",
+   "bytes": 8,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0M@NAME@WDTHist?4ini?$AA@",
+   "address": "007fb748",
+   "bytes": 12,
+   "kind": "string"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "0072f5a0",
+   "symbol": "?Last_Day@Campaign@WorldDominationTour@@QBEHH@Z",
+   "target": "007263a0",
+   "function_entry": true
+  },
+  {
+   "site": "0072f5a0",
+   "symbol": "?Save_Progress@Campaign@WorldDominationTour@@QAEXH@Z",
+   "target": "007263b0",
+   "function_entry": true
+  },
+  {
+   "site": "0072fa00",
+   "symbol": "?Last_Day@Campaign@WorldDominationTour@@QBEHH@Z",
+   "target": "007263a0",
+   "function_entry": true
+  },
+  {
+   "site": "00768e90",
+   "symbol": "?Set_Player_Faction@Campaign@WorldDominationTour@@QAEXH@Z",
+   "target": "007267c0",
+   "function_entry": true
+  },
+  {
+   "site": "00768e90",
+   "symbol": "?ID_Differs@Campaign@WorldDominationTour@@QBE_NXZ",
+   "target": "00726350",
+   "function_entry": true
+  },
+  {
+   "site": "00768e90",
+   "symbol": "?ID_Differs@Campaign@WorldDominationTour@@QBE_NXZ",
+   "target": "00726350",
+   "function_entry": true
+  },
+  {
+   "site": "00769520",
+   "symbol": "?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVWstring@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z",
+   "target": "00725ee0",
+   "function_entry": true
+  },
+  {
+   "site": "007695a0",
+   "symbol": "?Create@Campaign@WorldDominationTour@@SI?AV?$rc_ptr@VCampaign@WorldDominationTour@@@@ABVWstring@@ABV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@Z",
+   "target": "00725ee0",
+   "function_entry": true
+  },
+  {
+   "site": "00769690",
+   "symbol": "?Find_Conflict@Campaign@WorldDominationTour@@QAE?AV?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@H@Z",
+   "target": "00726730",
+   "function_entry": true
+  },
+  {
+   "site": "0072d560",
+   "symbol": "?Progress_Differs@Campaign@WorldDominationTour@@QBE_NH@Z",
+   "target": "00726370",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "??0CDFileClass@@QAE@PBD@Z",
+   "address": "0046fd30"
+  },
+  {
+   "symbol": "??0CDFileClass@@QAE@XZ",
+   "address": "0046fd90"
+  },
+  {
+   "symbol": "??0Wstring@@QAE@ABV0@@Z",
+   "address": "0076d980"
+  },
+  {
+   "symbol": "??0Wstring@@QAE@PBD@Z",
+   "address": "0076d920"
+  },
+  {
+   "symbol": "??0rc_ptr_base@@QAE@XZ",
+   "address": "006394e0"
+  },
+  {
+   "symbol": "??1BufferIOFileClass@@UAE@XZ",
+   "address": "0042f350"
+  },
+  {
+   "symbol": "??1INIClass@@UAE@XZ",
+   "address": "0050b8d0"
+  },
+  {
+   "symbol": "??1ReferenceCounted@@UAE@XZ",
+   "address": "00639710"
+  },
+  {
+   "symbol": "??1Wstring@@QAE@XZ",
+   "address": "0076d9e0"
+  },
+  {
+   "symbol": "??1rc_ptr_base@@UAE@XZ",
+   "address": "00639510"
+  },
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "??HWstring@@QBE?AV0@ABV0@@Z",
+   "address": "0076e1c0"
+  },
+  {
+   "symbol": "??_G?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEPAXI@Z",
+   "address": null
+  },
+  {
+   "symbol": "??_G?$List@PAUINISection@INIClass@@@@UAEPAXI@Z",
+   "address": "0040e300"
+  },
+  {
+   "symbol": "??_G?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@UAEPAXI@Z",
+   "address": "00726b20"
+  },
+  {
+   "symbol": "??_G?$rc_ptr@VCampaign@WorldDominationTour@@@@UAEPAXI@Z",
+   "address": "00726b40"
+  },
+  {
+   "symbol": "??_G?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@UAEPAXI@Z",
+   "address": "00726ac0"
+  },
+  {
+   "symbol": "??_G?$rc_ptr@VHistory@WorldDominationTour@@@@UAEPAXI@Z",
+   "address": "00726af0"
+  },
+  {
+   "symbol": "??_G?$rc_ptr@VState@WorldDominationTour@@@@UAEPAXI@Z",
+   "address": "00726b70"
+  },
+  {
+   "symbol": "??_GCDFileClass@@UAEPAXI@Z",
+   "address": "00401950"
+  },
+  {
+   "symbol": "??_GGenericList@@UAEPAXI@Z",
+   "address": "0040e220"
+  },
+  {
+   "symbol": "??_GGenericNode@@UAEPAXI@Z",
+   "address": "0040e1d0"
+  },
+  {
+   "symbol": "??_GINIClass@@UAEPAXI@Z",
+   "address": "004deef0"
+  },
+  {
+   "symbol": "??_GReferenceCounted@@UAEPAXI@Z",
+   "address": "00639750"
+  },
+  {
+   "symbol": "?Close@BufferIOFileClass@@UAEXXZ",
+   "address": "0042fda0"
+  },
+  {
+   "symbol": "?Create@Conflict@WorldDominationTour@@SI?AV?$rc_ptr@VConflict@WorldDominationTour@@@@ABV?$rc_ptr@VWDTTerritory@@@@@Z",
+   "address": "007272f0"
+  },
+  {
+   "symbol": "?Create@History@WorldDominationTour@@SI?AV?$rc_ptr@VHistory@WorldDominationTour@@@@ABV?$rc_ptr@VWDTState@@@@@Z",
+   "address": "00728e50"
+  },
+  {
+   "symbol": "?Create@RawFileClass@@UAEHXZ",
+   "address": "00639200"
+  },
+  {
+   "symbol": "?Delete@RawFileClass@@UAEHXZ",
+   "address": "00639240"
+  },
+  {
+   "symbol": "?Error@RawFileClass@@UAEXHHPBD@Z",
+   "address": "00638b30"
+  },
+  {
+   "symbol": "?Faction_Code@@YIABVWstring@@H@Z",
+   "address": "007686d0"
+  },
+  {
+   "symbol": "?Get_Date_Time@RawFileClass@@UAEKXZ",
+   "address": "006392a0"
+  },
+  {
+   "symbol": "?Get_Int@INIClass@@QBEHABVWstring@@0H@Z",
+   "address": "0050d9d0"
+  },
+  {
+   "symbol": "?Get_State@History@WorldDominationTour@@QBE?AV?$rc_ptr@VState@WorldDominationTour@@@@H@Z",
+   "address": "00728f00"
+  },
+  {
+   "symbol": "?Is_Available@BufferIOFileClass@@UAE_NH@Z",
+   "address": "0042f6e0"
+  },
+  {
+   "symbol": "?Is_Open@BufferIOFileClass@@UBE_NXZ",
+   "address": "0042f700"
+  },
+  {
+   "symbol": "?Last_Conflict@CampaignProperties@WorldDominationTour@@QBEHXZ",
+   "address": "0072d2d0"
+  },
+  {
+   "symbol": "?Load@INIClass@@QAEHAAVFileClass@@_N@Z",
+   "address": "0050bbe0"
+  },
+  {
+   "symbol": "?Open@CDFileClass@@UAEHH@Z",
+   "address": "0046fe10"
+  },
+  {
+   "symbol": "?Open@CDFileClass@@UAEHPBDH@Z",
+   "address": "00470250"
+  },
+  {
+   "symbol": "?Owner_Of@State@WorldDominationTour@@QBEHI@Z",
+   "address": "00730890"
+  },
+  {
+   "symbol": "?Put_Int@INIClass@@QAE_NABVWstring@@0HH@Z",
+   "address": "0050d760"
+  },
+  {
+   "symbol": "?Read@BufferIOFileClass@@UAEJPAXJ@Z",
+   "address": "0042fa80"
+  },
+  {
+   "symbol": "?Release@ReferenceCounted@@UAEXXZ",
+   "address": "00639720"
+  },
+  {
+   "symbol": "?Save@INIClass@@QBEHAAVFileClass@@@Z",
+   "address": "0050c5e0"
+  },
+  {
+   "symbol": "?Seek@BufferIOFileClass@@UAEJJH@Z",
+   "address": "0042fc90"
+  },
+  {
+   "symbol": "?Set@rc_ptr_base@@QAEXPAVReferenceCounted@@@Z",
+   "address": "00639530"
+  },
+  {
+   "symbol": "?Set_Date_Time@RawFileClass@@UAE_NK@Z",
+   "address": "006392f0"
+  },
+  {
+   "symbol": "?Set_Name@CDFileClass@@UAEPBDPBD@Z",
+   "address": "00470150"
+  },
+  {
+   "symbol": "?Size@BufferIOFileClass@@UAEJXZ",
+   "address": "0042fd80"
+  },
+  {
+   "symbol": "?Write@BufferIOFileClass@@UAEJPBXJ@Z",
+   "address": "0042f830"
+  },
+  {
+   "symbol": "?unknown_18@CampaignProperties@WorldDominationTour@@QBEHXZ",
+   "address": "0072d290"
+  },
+  {
+   "symbol": "?unknown_7273f0@Conflict@WorldDominationTour@@QBEHXZ",
+   "address": "007273f0"
+  },
+  {
+   "symbol": "?unknown_math_4ba520@@YANN@Z",
+   "address": "004ba520"
+  },
+  {
+   "symbol": "?unknown_math_4ba5b0@@YANN@Z",
+   "address": "004ba5b0"
+  },
+  {
+   "symbol": "?unknown_slot1@ReferenceCounted@@UAE_NH@Z",
+   "address": "00639740"
+  },
+  {
+   "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
+   "address": "004ba410"
+  },
+  {
+   "symbol": "__CIpow",
+   "address": "007821b0"
+  },
+  {
+   "symbol": "__fltused",
+   "address": null
+  },
+  {
+   "symbol": "__ftol",
+   "address": "0077f110"
+  }
+ ],
+ "route": "A",
+ "unit": "wdtcampaign.cpp",
+ "form": "one include block",
+ "switches": [
+  "VECTOR_IMPLEMENT_ALL"
+ ],
+ "include_blocks": [
+  {
+   "before": "00725bf0",
+   "lines": 5
+  }
+ ],
+ "held_rows": [],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "split",
+   "entry": "00726a30",
+   "bytes": 43,
+   "population": "population-2187",
+   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict_Clear_00726a30.cpp",
+   "cause": "frozen in another population's inventory pass (population-2187)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726a60",
+   "bytes": 27,
+   "population": "population-1622",
+   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict_ID_pointer_00726a60.cpp",
+   "cause": "frozen in another population's inventory pass (population-1622)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726ab0",
+   "bytes": 14,
+   "population": "population-42",
+   "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Conflict_DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/00726ab0.cpp",
+   "cause": "frozen in another population's inventory pass (population-42)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726ac0",
+   "bytes": 36,
+   "population": "population-66",
+   "source": "src/recovered/00726ac0.cpp",
+   "cause": "frozen in another population's inventory pass (population-66)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726af0",
+   "bytes": 36,
+   "population": "population-66",
+   "source": "src/recovered/00726af0.cpp",
+   "cause": "frozen in another population's inventory pass (population-66)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726b20",
+   "bytes": 32,
+   "population": "population-66",
+   "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Conflict_DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/00726b20.cpp",
+   "cause": "frozen in another population's inventory pass (population-66)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726b40",
+   "bytes": 36,
+   "population": "population-66",
+   "source": "src/recovered/00726b40.cpp",
+   "cause": "frozen in another population's inventory pass (population-66)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726b70",
+   "bytes": 36,
+   "population": "population-66",
+   "source": "src/recovered/00726b70.cpp",
+   "cause": "frozen in another population's inventory pass (population-66)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726da0",
+   "bytes": 285,
+   "population": "population-2187",
+   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict_Resize_00726da0.cpp",
+   "cause": "frozen in another population's inventory pass (population-2187)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726ec0",
+   "bytes": 42,
+   "population": "population-2187",
+   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict_ID_object_00726ec0.cpp",
+   "cause": "frozen in another population's inventory pass (population-2187)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726ef0",
+   "bytes": 6,
+   "population": "population-09",
+   "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Conflict_DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/00726ef0.cpp",
+   "cause": "frozen in another population's inventory pass (population-09)"
+  },
+  {
+   "kind": "split",
+   "entry": "00726f00",
+   "bytes": 6,
+   "population": "population-09",
+   "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Conflict_DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/00726f00.cpp",
+   "cause": "frozen in another population's inventory pass (population-09)"
+  },
+  {
+   "kind": "split",
+   "entry": "00727020",
+   "bytes": 18,
+   "population": "population-02",
+   "source": "src/recovered/00727020.cpp",
+   "cause": "frozen in another population's inventory pass (population-02)"
+  },
+  {
+   "kind": "split",
+   "entry": "00727040",
+   "bytes": 189,
+   "population": "population-3296",
+   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Conflict/VectorClass_rc_ptr_Conflict_constructor_00727040.cpp",
+   "cause": "frozen in another population's inventory pass (population-3296)"
+  }
+ ],
+ "unit_functions": 51,
+ "data_unproven": [
+  {
+   "symbol": "_$S3",
+   "reason": "no original address bound"
+  },
+  {
+   "symbol": "??_7INIClass@@6B@",
+   "reason": "relocation target unbound: ??_EINIClass@@UAEPAXI@Z"
+  },
+  {
+   "symbol": "??_7?$List@PAUINISection@INIClass@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$List@PAUINISection@INIClass@@@@UAEPAXI@Z"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VCampaign@WorldDominationTour@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$rc_ptr@VCampaign@WorldDominationTour@@@@UAEPAXI@Z"
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@UAEPAXI@Z"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@UAEPAXI@Z"
+  }
+ ],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 14,
+  "bytes": 806
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
