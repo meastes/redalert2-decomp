@@ -26571,5 +26571,25 @@
    }
   ],
   "unit_functions": 58
+ },
+ "mainloop": {
+  "source": "src/recovered/mainloop.cpp",
+  "route": "A",
+  "unit": "mainloop.cpp",
+  "data": [],
+  "population": "population-3960",
+  "form": "one include block",
+  "switches": [
+   "UNKNOWN_SESSION_DECLARE_SLOT34_ARG"
+  ],
+  "include_blocks": [
+   {
+    "before": "0053f270",
+    "lines": 53
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 30
  }
 }
