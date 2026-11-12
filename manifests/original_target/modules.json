@@ -33859,5 +33859,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 2
+ },
+ "crcstraw": {
+  "source": "src/recovered/crcstraw.cpp",
+  "route": "A",
+  "unit": "crcstraw.cpp",
+  "data": [],
+  "population": "population-1897",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00494290",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
