@@ -40902,5 +40902,43 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 7
+ },
+ "layer": {
+  "source": "src/recovered/layer.cpp",
+  "route": "A",
+  "unit": "layer.cpp",
+  "data": [],
+  "population": "population-2713",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "005348a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00534920",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00534980",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00534a10",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00534a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "00534a80",
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 18
  }
 }
