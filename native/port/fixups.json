@@ -947,14 +947,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Events_Update_004041b0.cpp",
+   "source": "src/recovered/audevent.cpp",
    "old": "        event = (AudioEvent *)((char *)node - 0x0c);\n",
    "new": "        event = (AudioEvent *)((char *)node - __builtin_offsetof(AudioEvent, Local));   // NATIVE: was 0x0c (VC6 offset of Local)\n",
    "why": "The event of a Local list node is found by subtracting Local's VC6 offset (0x0C) from the node; natively Local is at offsetof(AudioEvent, Local) (0x18), so the event pointer was 12 bytes early and Audio_List_Remove faulted on a null link (skirmish with audio, Scout1091/Scout1098). Same meaning.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Events_Update_004041b0.cpp",
+   "source": "src/recovered/audevent.cpp",
    "old": "        event = (AudioEvent *)((char *)head->Prev - 0x0c);\n",
    "new": "        event = (AudioEvent *)((char *)head->Prev - __builtin_offsetof(AudioEvent, Local));   // NATIVE: was 0x0c (VC6 offset of Local)\n",
    "why": "The event of a Local list node is found by subtracting Local's VC6 offset (0x0C) from the node; natively Local is at offsetof(AudioEvent, Local) (0x18), so the event pointer was 12 bytes early and Audio_List_Remove faulted on a null link (skirmish with audio, Scout1091/Scout1098). Same meaning.",
@@ -982,7 +982,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Events_Init_00403eb0.cpp",
+   "source": "src/recovered/audevent.cpp",
    "old": "        Audio_Event_Pool = Audio_Pool_Create(100, 0x280);\n",
    "new": "        Audio_Event_Pool = Audio_Pool_Create(100, (int)sizeof(AudioEvent));   // NATIVE: was 0x280\n",
    "why": "The audio pools are sized with VC6 struct sizes: bank pieces block + 0x1C (an AudioSourceInfo header, 0x18 bytes, plus 4, with the data after it), bank entries 100 (sizeof(AudioBankEntry) 0x64) and events 0x280 (sizeof(AudioEvent)). Natively the structs are 0x30, 0x98 and 0x338 bytes, so pieces' data overwrote their own headers and entries/events overran their pool slots (Scout1098: skirmish with audio faulted copying sample data from a garbage piece address). The native view sizes them from the structs (the piece data after the header plus the same 4 bytes). Same meaning.",
