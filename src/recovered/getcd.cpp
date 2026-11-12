@@ -1,15 +1,18 @@
-// GetCDClass::GetCDClass() (0x004D2940)
-// Lists the CD-ROM drives: C: to Z: first; when there is none, A: and B:.
+// getcd.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/getcd.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #include "shared/get_cd.hpp"
 #include "shared/debug_printf.hpp"
 #include "shared/cd_control.hpp"
 #include "shared/crt_string.hpp"
-// @ref __imp__GetDriveTypeA@4=0079a24c
-// @ref ?Debug_Printf@@YAXPBDZZ=004068f0
-// @ref ??_C@_03EAMH@a?3?2?$AA@=007d8834
-// @ref ??_C@_0BI@BEOA@GetCDClass?5constructor?6?$AA@=007d881c
-// @ref ??_C@_0BG@LLIE@CD?5drive?5found?5?9?5?$CFc?3?6?$AA@=007d8804
-// @ref ??_C@_0BE@PMAC@No?5CD?5drives?5found?6?$AA@=007d87f0
+
+
+// GetCDClass::GetCDClass() (0x004D2940)
+// Lists the CD-ROM drives: C: to Z: first; when there is none, A: and B:.
 
 GetCDClass::GetCDClass()
 {
@@ -39,4 +42,11 @@ GetCDClass::GetCDClass()
             Debug_Printf("No CD drives found\n");
         }
     }
+}
+
+
+// GetCDClass::~GetCDClass() (0x004D2A10): nothing to release.
+
+GetCDClass::~GetCDClass()
+{
 }

@@ -33953,5 +33953,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 3
+ },
+ "getcd": {
+  "source": "src/recovered/getcd.cpp",
+  "route": "A",
+  "unit": "getcd.cpp",
+  "data": [],
+  "population": "population-3038",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004d2940",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
