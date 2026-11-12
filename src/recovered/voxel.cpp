@@ -1,3 +1,127 @@
+// voxel.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/voxel.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#define RA2_MATRIX3D_INLINE_COPY
+#include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
+#include "shared/quaternion.hpp"
+#include "shared/object_type.hpp"
+#include "shared/facing.hpp"
+#include "shared/fast_math.hpp"
+
+
+// Header-static dynamic initializers of the unit at 0x00717CE0:  the
+// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
+// (0x00717CE0-0x00717EC6); the other
+// drafts of this plan are emitted by these includes.
+
+
+// Dynamic initializer (0x00717D10, _$E) of b from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717D30, _$E) of c from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717D50, _$E) of angle45 from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717D70, _$E) of angle60 from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717D90, _$E) of angle90 from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717DB0, _$E) of g from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717DF0, _$E) of h from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717E20, _$E) of i from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717E50, _$E) of j from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717E80, _$E) of k from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717E90, _$E) of l from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x00717EB0, _$E) of static_rect from the header(s) included
+// by HeaderStatics_diagonal_init_00717ce0.cpp; no source of its own.
+
+
+// The facing tables of the voxel draw (0x00717ED0-0x00719033): matrices and
+// quaternions per facing and per ramp, built by Unknown_00718060 (0x00718060).
+// The 8 class-type statics below are this unit's dynamic initializers
+// 0x00717ED0-0x00717F80 in definition order (Matrix3D and Vector3 arrays
+// have empty inline constructors: one-ret initializers).
+
+Matrix3D unknown_matrices_af73a0[21];
+
+
+Matrix3D unknown_matrices_af8608[21];
+
+
+Quaternion unknown_quaternions_af77d8[21];
+
+
+Quaternion unknown_quaternions_af6618[21];
+
+
+Matrix3D unknown_matrix_af77a8;
+
+
+Matrix3D unknown_matrices_af8538[4];
+
+
+Vector3 unknown_vectors_af7930[256];
+
+
+Vector3 unknown_vectors_af6768[256];
+
+
+// Matrix3D __fastcall Unknown_00717F90() -- 0x00717F90: the isometric view matrix (unknown_matrix_af77a8) by value
+// (callers: BulletClass 0x004610D0, UnitClass 0x007005B0, AircraftClass 0x004141C0, BuildingClass 0x0043ABD0;
+// the copy constructor is inline in this unit, RA2_MATRIX3D_INLINE_COPY in its first row).
+Matrix3D __fastcall Unknown_00717F90()
+{
+    return unknown_matrix_af77a8;
+}
+
+
+extern float unknown_839aac;
+extern Vector3 unknown_839ab0;
+extern Vector3 unknown_839a60;
+
+void __stdcall Unknown_00717FB0(float angle)
+{
+    Matrix3D matrix;
+    matrix.Make_Identity();
+    unknown_839aac = angle;
+    matrix.Rotate_Y(angle);
+    unknown_839ab0 = matrix * Vector3(-0.70710599f, -0.70710599f, 0.0f);
+    unknown_839a60 = Vector3(unknown_839ab0.X * -6.0f, 0.0f, 0.0f);
+}
+
+
 // void __fastcall Unknown_00718060() (0x00718060; Tiberian Sun Init_Voxel_Matrices, called by Init_Game 0x005116A0)
 // Builds the per-facing and per-ramp voxel matrices and quaternions of this unit's tables. One body of 3,290 bytes
 // to the ret at 0x00718D39 (the inventory row stops at 0x00718B80 inside the quaternion sequence). __fastcall: as
@@ -127,4 +251,105 @@ void __fastcall Unknown_00718060()
     unknown_matrices_af8538[3].Row[0][1] = -1.0f;
     unknown_matrices_af8538[3].Row[1][0] = -1.0f;
     unknown_matrices_af8538[3].Row[1][1] = 0.0f;
+}
+
+
+void __fastcall Unknown_00718D40(int index, Matrix3D *matrix)
+{
+    *matrix = unknown_matrices_af73a0[index];
+}
+
+
+Matrix3D * __fastcall Unknown_00718D60(Matrix3D *matrix, int ramp)
+{
+    *matrix = unknown_matrices_af8608[ramp];
+    return matrix;
+}
+
+
+void __fastcall Unknown_00718D80(int from, int to, Matrix3D *matrix, double alpha)
+{
+    if (from == to) {
+        *matrix = unknown_matrices_af73a0[to];
+    } else {
+        *matrix = Build_Matrix3D(Slerp(unknown_quaternions_af77d8[from], unknown_quaternions_af77d8[to], (float)alpha));
+    }
+}
+
+
+Matrix3D * __fastcall Unknown_00718DF0(Matrix3D *matrix, int from, int to, double alpha)
+{
+    if (from != to) {
+        *matrix = Build_Matrix3D(Slerp(unknown_quaternions_af6618[from], unknown_quaternions_af6618[to], (float)alpha));
+        return matrix;
+    }
+    *matrix = unknown_matrices_af8608[to];
+    return matrix;
+}
+
+
+// int __fastcall unknown_table_entry_7f9d9c(int index) -- 0x00718E70
+// Purpose: entry `index` of the word table at 0x007F9D9C.
+// Assumptions: what the table holds is unknown.
+
+extern int unknown_table_7f9d9c[];
+
+int __fastcall unknown_table_entry_7f9d9c(int index)
+{
+    return unknown_table_7f9d9c[index];
+}
+
+
+extern double const unknown_facing_scale_79b628;
+extern double const unknown_facing_origin_79b630;
+// The 256-step facing from one coordinate to another, measured from 0x20
+// (the UnknownFacingDir(from, to) formula of 0x00423EF0 without its
+// equal-coordinates case).
+char __fastcall Unknown_00718E80(CoordStruct const &from, CoordStruct const &to)
+{
+    int x1 = from.X;
+    int x2 = to.X;
+    UnknownFacingDir dir;
+    dir = UnknownFacingDir((unsigned short)(int)((Fast_Atan2(double(from.Y) - to.Y, double(x2) - x1) - unknown_facing_origin_79b630) * unknown_facing_scale_79b628));
+    char facing = Dir_To_256(dir);
+    facing = 0x20 - facing;
+    return facing;
+}
+
+
+extern float unknown_angles_7f9d84[];
+
+void __fastcall Unknown_00718EE0(Matrix3D *matrix, int index, int angle)
+{
+    Matrix3D rotation(unknown_vectors_af7930[index], unknown_angles_7f9d84[angle]);
+    *matrix = *matrix * rotation;
+    matrix->Translate(unknown_vectors_af6768[index] * -3.0f);
+    matrix->Translate(0.0f, 0.0f, 3.0f);
+}
+
+
+// Vector3 __fastcall unknown_scaled_vector(int index, int arg2) -- 0x00718FA0
+// Purpose: entry `index` of the vector table 0x00AF6768, scaled by 1.5
+// (each component through a float temporary). arg2 is unused.
+
+Vector3 __fastcall unknown_scaled_vector(int index, int arg2)
+{
+    Vector3 &entry = unknown_vectors_af6768[index];
+    return Vector3(entry.X * 1.5f, entry.Y * 1.5f, entry.Z * 1.5f);
+}
+
+
+void Unknown_00719000()
+{
+    ObjectTypeClass::Clear_Voxel_Indexes();
+}
+
+
+Matrix3D * __fastcall Unknown_00719010(Matrix3D *matrix, int index)
+{
+    if (index >= 4) {
+        index -= 4;
+    }
+    *matrix = unknown_matrices_af8538[index];
+    return matrix;
 }

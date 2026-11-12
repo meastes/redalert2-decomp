@@ -34673,5 +34673,25 @@
    }
   ],
   "unit_functions": 57
+ },
+ "voxel": {
+  "source": "src/recovered/voxel.cpp",
+  "route": "A",
+  "unit": "voxel.cpp",
+  "data": [],
+  "population": "population-3512",
+  "form": "one include block",
+  "switches": [
+   "RA2_MATRIX3D_INLINE_COPY"
+  ],
+  "include_blocks": [
+   {
+    "before": "00717ce0",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 37
  }
 }
