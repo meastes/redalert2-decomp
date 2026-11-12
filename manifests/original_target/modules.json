@@ -40261,5 +40261,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 33
+ },
+ "credits": {
+  "source": "src/recovered/credits.cpp",
+  "route": "A",
+  "unit": "credits.cpp",
+  "data": [],
+  "population": "population-3470",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00494320",
+    "lines": 12
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 17
  }
 }
