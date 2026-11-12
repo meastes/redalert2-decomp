@@ -43629,5 +43629,26 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 18
+ },
+ "findpath2": {
+  "source": "src/recovered/findpath2.cpp",
+  "route": "A",
+  "unit": "findpath2.cpp",
+  "data": [],
+  "population": "population-4434",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "004bb890",
+    "lines": 10
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 6
  }
 }
