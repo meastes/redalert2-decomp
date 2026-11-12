@@ -1894,7 +1894,7 @@
    "bytes": 74,
    "population": "population-22",
    "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/004fb610.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+   "cause": "tried alone, the unit does not compile or verify with it: Unsupported allocatable data section .CRT$XCU #2 in accepted.obj (['.CRT$XCU', '_$S41', '_$S36', '_$S33']) [row 004FB6D0 004fb6d0, source src/recovered/houstype.cpp, object accepted.obj]"
   },
   {
    "kind": "split",
