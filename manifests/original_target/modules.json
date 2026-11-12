@@ -33877,5 +33877,27 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 2
+ },
+ "_logic": {
+  "source": "src/recovered/_logic.cpp",
+  "route": "A",
+  "unit": "_logic.cpp",
+  "data": [],
+  "population": "population-3779",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "flipped",
+    "entry": "0040caf0",
+    "bytes": 5,
+    "population": "population-40",
+    "source": "src/recovered/classes/LayerClass/0040caf0.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: com_api.hpp(14) : error C2011: 'GUID' : 'struct' type redefinition)"
+   }
+  ],
+  "unit_functions": 3
  }
 }
