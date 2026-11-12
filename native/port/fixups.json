@@ -2030,14 +2030,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/netdlg2/Join_Lobby_Dialog_Proc_005c2330.cpp",
+   "source": "src/recovered/netdlg2.cpp",
    "old": "Entry_Type_Name_005c9870((NodeNameType *)unknown_combo_selected_data_005c99d0(window, id, request->Item))",
    "new": "Entry_Type_Name_005c9870((NodeNameType *)Native_Entry_From_Handle(unknown_combo_selected_data_005c99d0(window, id, request->Item)))",
    "why": "Lobby slot combos keep a slot entry (NodeNameType *) as their 32-bit item data; natively the address is 64 bits and was cut (the joiner's slot tool tip and the host's slot type change read it back as a pointer). The data is a 32-bit handle natively (native/link/native_event_data.cpp, Native_Entry_Handle / Native_Entry_From_Handle); the other combos' small integers are below the handle range. Scout1209 r14.",
    "verified": true
   },
   {
-   "source": "src/recovered/netdlg2/Join_Lobby_Dialog_Proc_005c2330.cpp",
+   "source": "src/recovered/netdlg2.cpp",
    "old": "#include \"shared/string_table.hpp\"\n",
    "new": "#include \"shared/string_table.hpp\"\nint Native_Entry_Handle(void const *entry);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Entry_From_Handle(int handle);\n",
    "why": "Declares the handle functions the row above uses (Scout1209 r14).",
@@ -2604,7 +2604,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Net2_Encode_Game_Options_005bc940.cpp",
+   "source": "src/recovered/netdlg2.cpp",
    "old": "net2_useroptions_a71bdc[strlen(net2_useroptions_a71bdc)-1]=':';",
    "new": "{ unsigned int length=strlen(net2_useroptions_a71bdc); if(length!=0) net2_useroptions_a71bdc[length-1]=':'; }   /* NATIVE: the empty-list index wrap (Scout1246) */",
    "why": "The player loop leaves the options text empty when the session player list is empty, and the original then writes ':' at [strlen - 1]: strlen is unsigned 32-bit, so the index is 0xFFFFFFFF and the 32-bit address wraps to the byte before the buffer (0x00A71BDB / 0x00B29AD3), a stray but harmless store. Natively the unsigned index is zero-extended and the store lands 4 GiB past the buffer: the intermittent LAN host fault Build_Game_Options_005bc940+564 (fault address = net2_useroptions + 0xFFFFFFFF, Scout1242 crawl lan-054: the lobby's periodic options send, Net_Join_Dialog 0x005BD070 -> Unknown_005C3810, with the host's list emptied). Natively the stray store before the buffer is skipped; the text is unchanged in every case. Scout1246.",
