@@ -39416,5 +39416,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 16
+ },
+ "mission": {
+  "source": "src/recovered/mission.cpp",
+  "route": "A",
+  "unit": "mission.cpp",
+  "data": [],
+  "population": "population-2519",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00594310",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 61
  }
 }
