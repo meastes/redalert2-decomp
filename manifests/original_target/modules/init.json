@@ -11886,165 +11886,188 @@
  "joined": [],
  "residuals": [
   {
+   "kind": "split",
    "entry": "00513260",
+   "bytes": 1,
+   "population": "population-3817",
    "source": "src/recovered/00513260.cpp",
-   "population": "population-3817",
-   "bytes": 1,
-   "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+   "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
+   "kind": "split",
    "entry": "00513270",
+   "bytes": 1,
+   "population": "population-3817",
    "source": "src/recovered/00513270.cpp",
-   "population": "population-3817",
-   "bytes": 1,
-   "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+   "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
+   "kind": "split",
    "entry": "00513280",
+   "bytes": 1,
+   "population": "population-3817",
    "source": "src/recovered/00513280.cpp",
-   "population": "population-3817",
-   "bytes": 1,
-   "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+   "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
+   "kind": "split",
    "entry": "005173a0",
-   "source": "src/recovered/005173a0.cpp",
+   "bytes": 1,
    "population": "population-4352",
-   "bytes": 1,
-   "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+   "source": "src/recovered/005173a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4352)"
   },
   {
+   "kind": "split",
    "entry": "005173b0",
-   "source": "src/recovered/005173b0.cpp",
-   "population": "population-3817",
    "bytes": 1,
-   "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-3817",
+   "source": "src/recovered/005173b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
+   "kind": "split",
    "entry": "0051a870",
-   "source": "src/recovered/0051a870.cpp",
-   "population": "population-124",
    "bytes": 16,
-   "cause": "lives in population-124; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-124",
+   "source": "src/recovered/0051a870.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
   },
   {
+   "kind": "split",
    "entry": "0051b5f0",
-   "source": "src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp",
-   "population": "population-2774",
    "bytes": 559,
-   "cause": "lives in population-2774; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-2774",
+   "source": "src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-2774)"
   },
   {
+   "kind": "split",
    "entry": "0051e0a0",
-   "source": "src/recovered/0051e0a0.cpp",
-   "population": "population-10",
    "bytes": 42,
-   "cause": "lives in population-10; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-10",
+   "source": "src/recovered/0051e0a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-10)"
   },
   {
+   "kind": "split",
    "entry": "0051e0d0",
-   "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0051e0d0.cpp",
+   "bytes": 27,
    "population": "population-11",
-   "bytes": 27,
-   "cause": "lives in population-11; the unit's inventory pass does not hold the same frozen bound for it"
+   "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0051e0d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-11)"
   },
   {
+   "kind": "split",
    "entry": "0051e0f0",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Fetch_0051e0f0.cpp",
-   "population": "population-1597",
    "bytes": 13,
-   "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Fetch_0051e0f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
+   "kind": "split",
    "entry": "0051e100",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_operator_equal_0051e100.cpp",
-   "population": "population-1597",
    "bytes": 62,
-   "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_operator_equal_0051e100.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
+   "kind": "split",
    "entry": "0051e140",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Resize_0051e140.cpp",
-   "population": "population-1597",
    "bytes": 174,
-   "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Resize_0051e140.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
+   "kind": "split",
    "entry": "0051e1f0",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Clear_0051e1f0.cpp",
-   "population": "population-1597",
    "bytes": 39,
-   "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Clear_0051e1f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
+   "kind": "split",
    "entry": "0051e220",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_object_0051e220.cpp",
-   "population": "population-1597",
    "bytes": 51,
-   "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
-  },
-  {
-   "entry": "0051e260",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_pointer_0051e260.cpp",
    "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_object_0051e220.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "0051e260",
    "bytes": 27,
-   "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_pointer_0051e260.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
+   "kind": "split",
    "entry": "0051e280",
-   "source": "src/recovered/classes/DynamicVectorClass_CCINIClass_ptr/DynamicVectorClass_CCINIClass_ptr_Resize_0051e280.cpp",
-   "population": "population-2685",
    "bytes": 176,
-   "cause": "lives in population-2685; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-2685",
+   "source": "src/recovered/classes/DynamicVectorClass_CCINIClass_ptr/DynamicVectorClass_CCINIClass_ptr_Resize_0051e280.cpp",
+   "cause": "frozen in another population's inventory pass (population-2685)"
   },
   {
+   "kind": "split",
    "entry": "0051e330",
-   "source": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
-   "population": "population-14",
    "bytes": 38,
-   "cause": "lives in population-14; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-14",
+   "source": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
+   "cause": "frozen in another population's inventory pass (population-14)"
   },
   {
+   "kind": "split",
    "entry": "0051e360",
-   "source": "src/recovered/0051e360.cpp",
-   "population": "population-19",
    "bytes": 80,
-   "cause": "lives in population-19; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-19",
+   "source": "src/recovered/0051e360.cpp",
+   "cause": "frozen in another population's inventory pass (population-19)"
   },
   {
+   "kind": "split",
    "entry": "0051e600",
-   "source": "src/recovered/classes/rc_ptr_WDTTerritory/rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600.cpp",
-   "population": "population-4088",
    "bytes": 106,
-   "cause": "lives in population-4088; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-4088",
+   "source": "src/recovered/classes/rc_ptr_WDTTerritory/rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600.cpp",
+   "cause": "frozen in another population's inventory pass (population-4088)"
   },
   {
+   "kind": "split",
    "entry": "0051e670",
+   "bytes": 73,
+   "population": "population-15",
    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e670.cpp",
-   "population": "population-15",
-   "bytes": 73,
-   "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+   "cause": "frozen in another population's inventory pass (population-15)"
   },
   {
+   "kind": "split",
    "entry": "0051e6c0",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e6c0.cpp",
-   "population": "population-15",
    "bytes": 73,
-   "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-15",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e6c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-15)"
   },
   {
+   "kind": "split",
    "entry": "0051e710",
-   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e710.cpp",
-   "population": "population-22",
    "bytes": 74,
-   "cause": "lives in population-22; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-22",
+   "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e710.cpp",
+   "cause": "frozen in another population's inventory pass (population-22)"
   },
   {
+   "kind": "split",
    "entry": "0051e7f0",
-   "source": "src/recovered/interpal/Int_statics_init_0051e7f0.cpp",
-   "population": "population-3701",
    "bytes": 15,
-   "cause": "lives in population-3701; the unit's inventory pass does not hold the same frozen bound for it"
+   "population": "population-3701",
+   "source": "src/recovered/interpal/Int_statics_init_0051e7f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3701)"
   }
  ],
  "unit_functions": 449,
@@ -12074,5 +12097,223 @@
    "reason": "relocation target unbound: ??_E?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z"
   }
  ],
- "stand_in_references": 34
+ "stand_in_references": [
+  {
+   "site": "006f30f0",
+   "target": "0051a270",
+   "symbol": "?Unknown_0051A270@@YIXXZ",
+   "module_symbol": "?Unknown_0051A270@@YA_NXZ"
+  },
+  {
+   "site": "006f1b60",
+   "target": "0051a2b0",
+   "symbol": "?Unknown_0051A2B0@@YIXXZ",
+   "module_symbol": "?Unknown_0051A2B0@@YA_NXZ"
+  },
+  {
+   "site": "006f2fb0",
+   "target": "0051a2b0",
+   "symbol": "?Unknown_0051A2B0@@YIXXZ",
+   "module_symbol": "?Unknown_0051A2B0@@YA_NXZ"
+  },
+  {
+   "site": "006f3650",
+   "target": "0051a2b0",
+   "symbol": "?Unknown_0051A2B0@@YIXXZ",
+   "module_symbol": "?Unknown_0051A2B0@@YA_NXZ"
+  },
+  {
+   "site": "006f1d20",
+   "target": "0051a270",
+   "symbol": "?Unknown_0051A270@@YIXXZ",
+   "module_symbol": "?Unknown_0051A270@@YA_NXZ"
+  },
+  {
+   "site": "006f31b0",
+   "target": "0051a270",
+   "symbol": "?Unknown_0051A270@@YIXXZ",
+   "module_symbol": "?Unknown_0051A270@@YA_NXZ"
+  },
+  {
+   "site": "006f31b0",
+   "target": "0051a2b0",
+   "symbol": "?Unknown_0051A2B0@@YIXXZ",
+   "module_symbol": "?Unknown_0051A2B0@@YA_NXZ"
+  },
+  {
+   "site": "0061ef40",
+   "target": "00515a80",
+   "symbol": "?Unknown_00515A80@@YIXPBX_N@Z",
+   "module_symbol": "?Unknown_00515A80@@YIXPBD_N@Z"
+  },
+  {
+   "site": "004cf920",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "005d1350",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "005d16e0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00598e10",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00596010",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00542210",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00543a70",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "0066ca70",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00577490",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00577880",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00542460",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00542460",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00683bf0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00688cd0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "005da360",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "007359e0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "0060d970",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "0060e4c0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "0053b770",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "005b46b0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "005bd070",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "006011a0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00742fd0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00759370",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  },
+  {
+   "site": "00481bf0",
+   "target": "005116a0",
+   "symbol": "?Init_Game@@YIHHQAPAD@Z",
+   "module_symbol": "?Init_Game@@YIHXZ"
+  },
+  {
+   "site": "00481bf0",
+   "target": "00517370",
+   "symbol": "?unknown_517370@@YIX_N@Z",
+   "module_symbol": "?Unknown_00517370@@YIX_N@Z"
+  }
+ ],
+ "stand_in_reference_count": 34,
+ "residual_split": {
+  "rows": 23,
+  "bytes": 1650
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
 }
