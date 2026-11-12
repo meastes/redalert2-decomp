@@ -4,8 +4,8 @@
     "id": "population-4107",
     "inventory_sha256": "d3236998f6fc340b5517322c89b6788a52273f1926683d82baf03ef8320f59ca",
     "gaps_sha256": "5ee124693bbd15a7350caf9a2abc750a4c20f2812854a28c563d2e3ed9116ff9",
-    "historical_population_sha256": "f8730d085ca254a720f7e7895f9e39f136562a081c15aec06589f2a6089c4951",
-    "historical_acceptance_sha256": "ede36e31097b929174b1765345624b79766b7357490f5173cc34918812c49e62"
+    "historical_population_sha256": "dda5c81ea118da155a760f3ade21ac44ccf4c668e151ab6cb454ac470de478b9",
+    "historical_acceptance_sha256": "6b705c91fadfdf298651465b5f58b5cd96270afcfbe19ad35f35a334f4ff1f80"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6528,7 +6528,26 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "??_ENode@?$WolDictionary@VWstring@@ULadder@WOL@@@@QAEPAXI@Z": 7759744,
     "??_ENode@?$WolDictionary@VWstring@@UChannel@WOL@@@@QAEPAXI@Z": 7759840,
-    "??_EWinModemClass@@UAEPAXI@Z": 7558672
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Render@UnitClass@@UAE_NPAVRect@@_N1@Z": 7336784,
+    "?Render@ObjectClass@@UAE_NPAVRect@@_N1@Z": 6108384,
+    "?Render@VoxelAnimClass@@UAE_NPAVRect@@_N1@Z": 7393136,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "?Render@AnimClass@@UAE_NPAVRect@@_N1@Z": 4328992,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Update@ZBuffer@@QAEXVRect@@@Z": 7823808,
+    "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
+    "?Update@ABuffer@@QAEXVRect@@@Z": 4264112,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
+    "?unknown_write_wdtmap_ini_72a880@@YIXABVWstring@@0@Z": 7514240,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -7340,13 +7359,12 @@
           "resolved": 8057324
         }
       ],
-      "source_sha256": "5c648466c6b4060e799a3065a1bd3455ef95faa8755935b412d4d2e1a3330a70",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_constructor_00729330.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_constructor_00729330",
       "source_order": 203287
     },
     {
@@ -7383,13 +7401,12 @@
           "resolved": 353290
         }
       ],
-      "source_sha256": "e93684e5e914ca95980700fe0197c687d4dacd4d7ecdcf43493a083a6965c525",
-      "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_scalar_deleting_destructor_0072b8f0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_rc_ptr_WorldDominationTour__Territory_scalar_deleting_destructor_0072b8f0",
       "source_order": 203299
     },
     {
@@ -7458,13 +7475,12 @@
           "resolved": 353179
         }
       ],
-      "source_sha256": "c2a69fa80a760b6119b78d5fa802d197904cdecb8fcbac50b835bee7a4c2dd3b",
-      "source": "src/recovered/classes/rc_ptr_WorldDominationTour__Territory/rc_ptr_WorldDominationTour__Territory_vector_deleting_destructor_0072b940.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "rc_ptr_WorldDominationTour__Territory_vector_deleting_destructor_0072b940",
       "source_order": 203300
     },
     {
@@ -7501,13 +7517,12 @@
           "resolved": 353098
         }
       ],
-      "source_sha256": "ef8def80cc32618b250c42b9d7681c339edbd6bab84e2423df612e5519a801be",
-      "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory_scalar_deleting_destructor_0072b9b0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_rc_ptr_WorldDominationTour__Territory_scalar_deleting_destructor_0072b9b0",
       "source_order": 203301
     },
     {
@@ -7576,13 +7591,12 @@
           "resolved": 8057468
         }
       ],
-      "source_sha256": "8e4f58648e0c102374ac26b0617c5c9cda17e1e506ab860c014d1d37e7bd3755",
-      "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_constructor_0072bb10.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_rc_ptr_WorldDominationTour__Territory_constructor_0072bb10",
       "source_order": 203302
     },
     {
@@ -7619,13 +7633,12 @@
           "resolved": 8057276
         }
       ],
-      "source_sha256": "7ba1945e68a1bb201c9e912b001d1b9dd32553a3edd7944eb68e901c35f1259d",
-      "source": "src/recovered/classes/MSFrameAnim/MSFrameAnim_constructor_007291c0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MSFrameAnim_constructor_007291c0",
       "source_order": 203283
     },
     {
@@ -7670,13 +7683,12 @@
           "resolved": 4294747054
         }
       ],
-      "source_sha256": "f83ef7a324997c9d2859dcfd351135cec2ba293b2e712f236f73cbfad99ef993",
-      "source": "src/recovered/classes/MSFrameAnim/MSFrameAnim_Draw_00729220.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MSFrameAnim_Draw_00729220",
       "source_order": 203284
     },
     {
@@ -7696,13 +7708,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "0fbf81cba6c48282d3e4d366f28e4b10360f573bee4afef5389aea50b998a5be",
       "relocations": [],
-      "source_sha256": "4aa84247ebcd3aba9fab4dde68b54257cd06a27b9ec4a19a5f95a7eb6a567063",
-      "source": "src/recovered/classes/MSFrameAnim/MSFrameAnim_Get_Rect_007292b0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MSFrameAnim_Get_Rect_007292b0",
       "source_order": 203285
     },
     {
@@ -7763,13 +7774,12 @@
           "resolved": 4293984780
         }
       ],
-      "source_sha256": "3b462abf329235b1571c3774c1e35725f983cc2201daf62586a840d2efb18a37",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_Create_007292e0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_Create_007292e0",
       "source_order": 203286
     },
     {
@@ -7886,13 +7896,12 @@
           "resolved": 4293984783
         }
       ],
-      "source_sha256": "a6160c016ec8b7f5b2eb26d2c41d39ea324a6d07f6431e5ba82f465390af3f79",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_destructor_007293f0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_destructor_007293f0",
       "source_order": 203288
     },
     {
@@ -7945,13 +7954,12 @@
           "resolved": 275479
         }
       ],
-      "source_sha256": "319906bbb63756617f508f48aeb7b72b644cf796939d3f4aba7d146638553fff",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_Get_Drawer_0072a510.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_Get_Drawer_0072a510",
       "source_order": 203291
     },
     {
@@ -7980,13 +7988,12 @@
           "resolved": 275401
         }
       ],
-      "source_sha256": "016b8313198f7763e0556505d5cf053b9e5baf96b14e6f2535dad47c4238a3f7",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_AnimationPalette_destructor_0072a600.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_AnimationPalette_destructor_0072a600",
       "source_order": 203292
     },
     {
@@ -8023,13 +8030,12 @@
           "resolved": 4293429477
         }
       ],
-      "source_sha256": "638586cba0e7da8828ae51cc267c69d39968e84ab0ddb162d0c93358922e9a01",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_unknown_72a620_0072a620.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_unknown_72a620_0072a620",
       "source_order": 203293
     },
     {
@@ -8049,13 +8055,12 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "7af837dc2d4b2aaee2739a4265dd38dcb8f7f35c8ab50abffd579fdb44958c3d",
       "relocations": [],
-      "source_sha256": "f5fc8d39e4667f19f0a4ec5b8e0441e58cdbe6f678784f458a06d94db6c00cee",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_Territory_At_0072a660.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_Territory_At_0072a660",
       "source_order": 203294
     },
     {
@@ -8452,13 +8457,12 @@
           "resolved": 275684
         }
       ],
-      "source_sha256": "4a0d97fdeecf5fc8ba8dbb5a1fb29164f1a23e223c79a93943e042ea9fda45c5",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_Load_Anim_0072a280.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_Load_Anim_0072a280",
       "source_order": 203290
     },
     {
@@ -8478,13 +8482,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "cff958f44239dedd438ebd0e0a4a26eaa3b9b6897714c124bae700a74bb60167",
       "relocations": [],
-      "source_sha256": "cf4f5e445f025baf940e8b70b14328825d324ed739a18a5d9641655953b9dad7",
-      "source": "src/recovered/classes/WorldDominationTour__Centroid/WorldDominationTour_Centroid_operator_add_assign_0072a7c0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Centroid_operator_add_assign_0072a7c0",
       "source_order": 203296
     },
     {
@@ -8504,13 +8507,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "f0ffe284a19ee6222dde6b6b271bb99a233a86354e8ad59702bd0de986ec9122",
       "relocations": [],
-      "source_sha256": "72a4426754acd2fa7d6246a29660661bfbd2e4cd37d64ba6c88f551f325cee05",
-      "source": "src/recovered/classes/WorldDominationTour__Centroid/WorldDominationTour_Centroid_Average_0072a7f0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Centroid_Average_0072a7f0",
       "source_order": 203297
     },
     {
@@ -8530,13 +8532,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "98b4b73d3ab83a9851170d7c7bcd8fcacb6654a89f1814fa5606484ec5367dbe",
       "relocations": [],
-      "source_sha256": "dbdc239d56d188c8f8e24c26c40357cc991e3a2036e6539a2b29708c0dc1d309",
-      "source": "src/recovered/classes/WorldDominationTour__Centroid/WorldDominationTour_Centroid_constructor_0072a7b0.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Centroid_constructor_0072a7b0",
       "source_order": 203295
     },
     {
@@ -10373,13 +10374,12 @@
           "resolved": 276333
         }
       ],
-      "source_sha256": "ae726c25afd09d56232562141b8b0ebbee540f9d4119f8768da7206ae7b9ab46",
-      "source": "src/recovered/classes/WorldDominationTour__Map/WorldDominationTour_Map_Load_00729510.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WorldDominationTour_Map_Load_00729510",
       "source_order": 203289
     },
     {
@@ -10888,13 +10888,12 @@
           "resolved": 4292804135
         }
       ],
-      "source_sha256": "34962cf2a0d69542a63b46e9b4b2c3297771dd0834c48d1dc759d5967090ea46",
-      "source": "src/recovered/unowned/unknown_write_wdtmap_ini_0072a880.cpp",
+      "source_sha256": "a73fc7aa500873c741d29fd81695ace95014d4b6f5bf1a67c676be29573835ca",
+      "source": "src/recovered/wdtmap.cpp",
       "population": "population-4107",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_write_wdtmap_ini_0072a880",
       "source_order": 203298
     }
   ]
