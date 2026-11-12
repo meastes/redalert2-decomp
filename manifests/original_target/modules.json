@@ -35616,5 +35616,88 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 38
+ },
+ "bfiofile2": {
+  "source": "src/recovered/bfiofile2.cpp",
+  "route": "A",
+  "unit": "bfiofile2.cpp",
+  "data": [],
+  "population": "population-3404",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0042fe70",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00430ba0",
+    "bytes": 11,
+    "population": "population-3817",
+    "source": "src/recovered/00430ba0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430d20",
+    "bytes": 11,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Read_Start_00430d20.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430d30",
+    "bytes": 48,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Read_Next_00430d30.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430d60",
+    "bytes": 15,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Write_Start_00430d60.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430d70",
+    "bytes": 44,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Write_Next_00430d70.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430da0",
+    "bytes": 217,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Expand_7_00430da0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430e80",
+    "bytes": 169,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Compress_7_00430e80.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   },
+   {
+    "kind": "split",
+    "entry": "00430f30",
+    "bytes": 232,
+    "population": "population-3401",
+    "source": "src/recovered/unowned/Bit_Compress_7_String_00430f30.cpp",
+    "cause": "frozen in another population's inventory pass (population-3401)"
+   }
+  ],
+  "unit_functions": 30
  }
 }
