@@ -34834,5 +34834,91 @@
    }
   ],
   "unit_functions": 48
+ },
+ "wdtconflict": {
+  "source": "src/recovered/wdtconflict.cpp",
+  "route": "A",
+  "unit": "wdtconflict.cpp",
+  "data": [],
+  "population": "population-2538",
+  "form": "one include block",
+  "switches": [
+   "RA2_VECTOR_UNSIGNED_INDEX",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [
+   {
+    "before": "00727100",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00727b90",
+    "bytes": 43,
+    "population": "population-2187",
+    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_Clear_00727b90.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "00727bc0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_ID_pointer_00727bc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00727be0",
+    "bytes": 47,
+    "population": "population-2187",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_Fetch_00727be0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "00727f50",
+    "bytes": 70,
+    "population": "population-2187",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_operator_equal_00727f50.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "00727fa0",
+    "bytes": 282,
+    "population": "population-2187",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_Resize_00727fa0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "007280c0",
+    "bytes": 40,
+    "population": "population-2187",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_Clear_007280c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "00728150",
+    "bytes": 285,
+    "population": "population-2187",
+    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_Resize_00728150.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "007282d0",
+    "bytes": 42,
+    "population": "population-2187",
+    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_ID_object_007282d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   }
+  ],
+  "unit_functions": 62
  }
 }
