@@ -39282,5 +39282,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 20
+ },
+ "script": {
+  "source": "src/recovered/script.cpp",
+  "route": "A",
+  "unit": "script.cpp",
+  "data": [],
+  "population": "population-1659",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00668540",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00668ea0",
+    "bytes": 1,
+    "population": "population-4352",
+    "source": "src/recovered/00668ea0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   }
+  ],
+  "unit_functions": 47
  }
 }
