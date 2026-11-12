@@ -40958,5 +40958,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "warhead": {
+  "source": "src/recovered/warhead.cpp",
+  "route": "A",
+  "unit": "warhead.cpp",
+  "data": [],
+  "population": "population-3520",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0071fef0",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 27
  }
 }
