@@ -40570,5 +40570,23 @@
    }
   ],
   "unit_functions": 27
+ },
+ "suprtype": {
+  "source": "src/recovered/suprtype.cpp",
+  "route": "A",
+  "unit": "suprtype.cpp",
+  "data": [],
+  "population": "population-2421",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0069edd0",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 31
  }
 }
