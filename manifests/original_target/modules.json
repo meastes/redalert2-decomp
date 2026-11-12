@@ -37996,5 +37996,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 16
+ },
+ "vqalib_dstream": {
+  "source": "src/recovered/vqalib_dstream.cpp",
+  "route": "A",
+  "unit": "vqalib_dstream.cpp",
+  "data": [],
+  "population": "population-3129",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00778450",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 3
  }
 }
