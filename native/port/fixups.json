@@ -2751,6 +2751,104 @@
    "new": "struct UnknownTechno230View {\n#if defined(__LP64__)   // NATIVE (NativeFix2): CaptureManagerClass::unknown_28 is at arm64 +0x40 (check_real_offsets_techno.cpp)\n    char unknown_00[0x40];\n#else\n    char unknown_00[0x28];\n#endif\n",
    "why": "TechnoClass +0x230 is the owned CaptureManagerClass (TechnoClass::Init news one for a mind-controller; shared/capture_manager.hpp), whose +0x24 is the controlled techno and +0x28 its former house. Natively CaptureManagerClass's members follow AbstractClass (arm64 sizeof 0x38): unknown_24 at +0x38, unknown_28 at +0x40 (check_real_offsets_techno.cpp). HouseClass 0x004E7DF0 reads the controlled techno's original house (+0x28) through this padded view, at native +0x28 inside AbstractClass, so the owner test compared a wrong word. Native only: the padding is the real class's arm64 offset. The i686 branch keeps the VC6 text.",
    "verified": false
+  },
+  {
+   "source": "src/shared/ms_message_box.hpp",
+   "old": "struct UnknownDialogCreateParam {\n    unsigned short Resource;    // +0x00\n    int Param;                  // +0x04\n};\n",
+   "new": "// NATIVE (C3): UnknownDialogCreateParam is defined in shared/dialog_create.hpp (included above) natively.\n",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the block moves to shared/dialog_create.hpp natively (this header includes it), so the WOnline unit, which includes only dialog_create.hpp, reads the same Param member.",
+   "verified": false
+  },
+  {
+   "source": "src/shared/dialog_create.hpp",
+   "old": "HWND __fastcall unknown_create_dialog_5ff610(int resource, DialogProc proc, int unknown3);",
+   "new": "// NATIVE (C3): the WM_INITDIALOG block (moved here from shared/ms_message_box.hpp natively).\nstruct UnknownDialogCreateParam {\n    unsigned short Resource;    // +0x00\n    intptr_t Param;             // +0x04 (NATIVE: pointer-sized; arm64 +0x08)\n};\nHWND __fastcall unknown_create_dialog_5ff610(int resource, DialogProc proc, intptr_t unknown3);   // NATIVE: pointer-sized third argument",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the declaration, and the block with its pointer-sized Param (moved from shared/ms_message_box.hpp so every reader sees it).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "HWND __fastcall unknown_create_dialog_5ff610(int resource, DialogProc proc, int unknown3)",
+   "new": "HWND __fastcall unknown_create_dialog_5ff610(int resource, DialogProc proc, intptr_t unknown3)",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the definition 0x005FF610.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "HWND window=unknown_create_dialog_5ff610(resource,procedure,(int)control);",
+   "new": "HWND window=unknown_create_dialog_5ff610(resource,procedure,(intptr_t)control);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: Run_Control_Dialog 0x006011A0 passes its DialogControl *.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "HWND __fastcall unknown_create_dialog_5ff610(int, DLGPROC, int);",
+   "new": "HWND __fastcall unknown_create_dialog_5ff610(int, DLGPROC, intptr_t);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: two in-file declarations.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "HWND __fastcall unknown_create_dialog_5ff610(int,int (__stdcall *)(HWND,UINT,WPARAM,LPARAM),int);",
+   "new": "HWND __fastcall unknown_create_dialog_5ff610(int,int (__stdcall *)(HWND,UINT,WPARAM,LPARAM),intptr_t);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: an in-file declaration.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "HWND __fastcall unknown_create_dialog_5ff610(int,DLGPROC,int);",
+   "new": "HWND __fastcall unknown_create_dialog_5ff610(int,DLGPROC,intptr_t);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: an in-file declaration.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "(DLGPROC)Wonline_Account_Dialog_007540a0, (int)&control);",
+   "new": "(DLGPROC)Wonline_Account_Dialog_007540a0, (intptr_t)&control);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the account dialog's &control.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "Buddy_Dialog_Proc_00758750, (int)&control);",
+   "new": "Buddy_Dialog_Proc_00758750, (intptr_t)&control);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the buddy dialog's &control.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "SetWindowLongA(window,8,*(long *)(lparam+4));",
+   "new": "ra2port_set_dialog_user(window,(void *)((UnknownDialogCreateParam *)lparam)->Param);   /* NATIVE: the block's Param, pointer-sized */",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: nine procedures read the block's Param as *(long *)(lparam+4) (VC6 +0x04); natively it is the struct member (arm64 +0x08).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "SetWindowLongA(window, 8, *(long *)(lparam + 4));",
+   "new": "ra2port_set_dialog_user(window, (void *)((UnknownDialogCreateParam *)lparam)->Param);   /* NATIVE: the block's Param, pointer-sized */",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: two procedures (spaced spelling) read the block's Param as *(long *)(lparam + 4).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wonline.cpp",
+   "old": "        long initialization=lparam;\n        if(initialization) SetWindowLongA(window,8,((long *)initialization)[1]);",
+   "new": "        LPARAM initialization=lparam;   // NATIVE: pointer-sized (long is the 32-bit RA2_LONG natively)\n        if(initialization) ra2port_set_dialog_user(window,(void *)((UnknownDialogCreateParam *)initialization)->Param);",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the locale chooser Wonline_Dialog_FE 0x00751190 kept lparam in a long (natively the 32-bit RA2_LONG, which cut the block's address) and read ((long *)initialization)[1] (VC6 +0x04, the Param). NativeFix2 listed this read as an unproven raw offset assuming an 8-byte long; natively long is RA2_LONG, so the +4 offset itself matched the int Param: the cut block address and the cut Param were the native defects.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/worlddom.cpp",
+   "old": "SetWindowLongA(window, 8, ((UnknownDialogCreateParam *)lparam)->Param);",
+   "new": "ra2port_set_dialog_user(window, (void *)((UnknownDialogCreateParam *)lparam)->Param);   // NATIVE: pointer-sized DWL_USER",
+   "why": "Dialog creation 0x005FF610 passes its third argument to the dialog procedure in the WM_INITDIALOG block {unsigned short Resource; Param}; the online dialogs (Run_Control_Dialog 0x006011A0 with its DialogControl *, the account dialog 0x007540A0 and the buddy dialog 0x00758750 with &control) put a pointer there and their procedures keep it as the DWL_USER value. On VC6 int and pointers are 32 bits. Natively an int Param cut the 64-bit pointer, so every such dialog read back a cut DialogControl * through ra2port_get_dialog_user. Native only (C3): Param, the argument and the casts are pointer-sized (intptr_t, which is int on i686, so the i686 text and mangling are unchanged); the readers keep the pointer through the port's pointer-sized DWL_USER store. Same meaning. This row: the WDT faction dialog 0x007689C0 keeps its FactionSelectDialogControl *.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/unowned/Unknown42C350Table_Find_0042c350.cpp",
+   "old": "struct Unknown42C350Table {\n    Unknown42C350Record *Find(Cell const &cell) const;\n    char unknown_pad0[8];\n    Unknown42C350Record *Data;   // +0x08\n    char unknown_pad1[8];\n    int Count;                      // +0x14\n};\n",
+   "new": "struct Unknown42C350Table {\n    Unknown42C350Record *Find(Cell const &cell) const;\n#if defined(__LP64__)   // NATIVE (C3): BaseClass's arm64 layout (vtable 8, Nodes at +0x08: Vector +0x10, ActiveCount +0x20)\n    char unknown_pad0[0x10];\n    Unknown42C350Record *Data;   // +0x10\n    char unknown_pad1[8];\n    int Count;                      // +0x20\n#else\n    char unknown_pad0[8];\n    Unknown42C350Record *Data;   // +0x08\n    char unknown_pad1[8];\n    int Count;                      // +0x14\n#endif\n};\n",
+   "why": "Native only (C3; NativeFix2 listed Count as unproven). 0x0042C350 lives in the Base module (manifests/original_target/modules/base.json) and its view matches BaseClass exactly on VC6: vtable +0x00, Nodes (DynamicVectorClass<BaseNodeClass>) at +0x04, so Nodes.Vector +0x08, ActiveCount +0x14, 16-byte BaseNodeClass records with the cell at +0x04 (TibSun base.cpp BaseClass::Get_Node(Cell)). Natively (clang arm64, the build's dialect flags, measured on shared/base.hpp) Nodes is at +0x08, Vector +0x10, ActiveCount +0x20 and BaseNodeClass is still 16 bytes; the padded view read Data at +0x08 and Count at +0x18, both wrong. Nothing reaches it today: game.exe has no call, jump or pointer to 0x0042C350 and no src/ or native/ source calls it. The padding now follows the real arm64 layout so a future caller reads the right fields. The i686 branch keeps the VC6 text.",
+   "verified": false
   }
  ]
 }
