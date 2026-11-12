@@ -299,6 +299,12 @@ void SchemeTable::Set_Theater(int theater)
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ColorScheme *>::Clear (0x00604CD0; DynamicVectorClass<ColorScheme *> vtable 0x007a7b98 slot 3).
+// DynamicVectorClass<ColorScheme *>::ID_pointer (0x00604D00; DynamicVectorClass<ColorScheme *> vtable 0x007a7b98 slot 5).
+// VectorClass<ColorScheme *>::Fetch (0x00604D20; VectorClass<ColorScheme *> vtable 0x007a7bb8 slot 6).
+
+
 // ?Clear@?$DynamicVectorClass@VHSVClass@@@@UAEXXZ (0x604D30): template instance emitted by the colour-scheme table unit from its shared headers
 // (vector_class.hpp, hash_table.hpp, hash_object.hpp).
 
@@ -309,6 +315,16 @@ void SchemeTable::Set_Theater(int theater)
 
 // ?Fetch@?$VectorClass@VHSVClass@@@@UBE?AVHSVClass@@H@Z (0x604D90): template instance emitted by the colour-scheme table unit from its shared headers
 // (vector_class.hpp, hash_table.hpp, hash_object.hpp).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<ColorScheme *>::operator equal (0x00604DC0; VectorClass<ColorScheme *> vtable 0x007a7bb8 slot 1).
+// VectorClass<ColorScheme *>::Resize (0x00604E00; VectorClass<ColorScheme *> vtable 0x007a7bb8 slot 2).
+// VectorClass<ColorScheme *>::Clear (0x00604EB0; VectorClass<ColorScheme *> vtable 0x007a7bb8 slot 3).
+// VectorClass<ColorScheme *>::ID_object (0x00604EE0; VectorClass<ColorScheme *> vtable 0x007a7bb8 slot 4).
+// VectorClass<ColorScheme *>::ID_pointer (0x00604F20; VectorClass<ColorScheme *> vtable 0x007a7bb8 slot 5).
+// DynamicVectorClass<ColorScheme *>::Resize (0x00604F40; DynamicVectorClass<ColorScheme *> vtable 0x007a7b98 slot 2).
+// DynamicVectorClass<ColorScheme *>::ID_object (0x00604FF0; DynamicVectorClass<ColorScheme *> vtable 0x007a7b98 slot 4).
 
 
 // ??0?$HashTableClass@VHashString@@PAVSchemeNode@@@@QAE@HHP6IHABVHashString@@@Z@Z (0x605020): template instance emitted by the colour-scheme table unit from its shared headers
@@ -432,6 +448,12 @@ HashString *HashTableClass<HashString, SchemeNode *>::Next(UnknownSchemeListIter
 
 // ?Resize@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAE_NHPBU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z (0x605B60): template instance emitted by the colour-scheme table unit from its shared headers
 // (vector_class.hpp, hash_table.hpp, hash_object.hpp).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<HashObject<HashString, SchemeNode *>>::Add (0x00605CC0).
+// Layout and behaviour: shared/vector_class.hpp, element shared/hash_string.hpp
+// (0x00603577 adds a color scheme's hash entry).
 
 
 // ?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z (0x605D30): template instance emitted by the colour-scheme table unit from its shared headers

@@ -217,3 +217,16 @@ void LineTrail::Delete_All()
     }
     unknown_LineTrail_list_00a6e970.Clear();
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<LineTrail *>::Clear (0x00539870; DynamicVectorClass<LineTrail *> vtable 0x007a5604 slot 3).
+// DynamicVectorClass<LineTrail *>::ID_pointer (0x005398A0; DynamicVectorClass<LineTrail *> vtable 0x007a5604 slot 5).
+// VectorClass<LineTrail *>::Fetch (0x005398C0; VectorClass<LineTrail *> vtable 0x007a5624 slot 6).
+// VectorClass<LineTrail *>::operator equal (0x005398D0; VectorClass<LineTrail *> vtable 0x007a5624 slot 1).
+// VectorClass<LineTrail *>::Resize (0x00539910; VectorClass<LineTrail *> vtable 0x007a5624 slot 2).
+// VectorClass<LineTrail *>::Clear (0x005399C0; VectorClass<LineTrail *> vtable 0x007a5624 slot 3).
+// VectorClass<LineTrail *>::ID_object (0x005399F0; VectorClass<LineTrail *> vtable 0x007a5624 slot 4).
+// VectorClass<LineTrail *>::ID_pointer (0x00539A30; VectorClass<LineTrail *> vtable 0x007a5624 slot 5).
+// DynamicVectorClass<LineTrail *>::Resize (0x00539A50; DynamicVectorClass<LineTrail *> vtable 0x007a5604 slot 2).
+// DynamicVectorClass<LineTrail *>::ID_object (0x00539B00; DynamicVectorClass<LineTrail *> vtable 0x007a5604 slot 4).

@@ -329,6 +329,12 @@ void Campaign::Load_History(INIClass &ini)
 // (0x007269B0): vtable 0x007AEFF4 slot 0; compiler generated from the virtual destructor.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>::Clear (0x00726A30).
+// Pointer index in the campaign conflict list (0x00726A60; vtable007AF004 slot5).
+// Use the recovered eight-byte rc_ptr class shared by the complete campaign unit.
+
+
 // VectorClass<rc_ptr<WorldDominationTour::Conflict>>::Fetch
 // (0x00726A80): compiler generated with the unit's DynamicVectorClass<rc_ptr<Conflict>> (shared/vector_class.hpp); no source of its own.
 
@@ -353,6 +359,11 @@ void Campaign::Load_History(INIClass &ini)
 // (0x00726D80): compiler generated with the unit's DynamicVectorClass<rc_ptr<Conflict>> (shared/vector_class.hpp); no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>::Resize (0x00726DA0).
+// DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>::ID_object (0x00726EC0).
+
+
 // VectorClass<rc_ptr<WorldDominationTour::Conflict>> scalar deleting destructor
 // (0x00726F10): compiler generated with the unit's DynamicVectorClass<rc_ptr<Conflict>> (shared/vector_class.hpp); no source of its own.
 
@@ -363,3 +374,11 @@ void Campaign::Load_History(INIClass &ini)
 
 // Compiler-generated scalar deleting destructor of VectorClass<rc_ptr<WorldDominationTour::Conflict>>.
 // Emitted by the complete actual campaign translation unit; no helper call is hand-written.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<rc_ptr<WorldDominationTour::Conflict>>::VectorClass(unsigned, rc_ptr<Conflict> const *) (0x00727040).
+// The generic body of shared/vector_class.hpp written as an explicit specialization (VC6 cannot
+// explicitly instantiate a constructor alone, and the whole-class instantiation would emit an
+// out-of-line ~VectorClass the original does not have). The Campaign unit's copy (the
+// Campaign constructor 0x00725F40 calls it); its vtable 0x007AF034 comes with it.

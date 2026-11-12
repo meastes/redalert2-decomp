@@ -62,10 +62,6 @@ DynamicVectorClass<EBolt *> unknown_EBolt_list_00853050;
 // Dynamic initializer (0x004B17B0, _$E) emitted by HeaderStatics_diagonal_init_004b1580.cpp; no source of its own.
 
 
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_VECTOR_CLEAR
-#define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
 EBolt::EBolt() : Start(CoordStruct(0,0,0)),End(CoordStruct(0,0,0)),unknown_18(0),unknown_28(65536),unknown_2c(false) { unknown_1c=0; Owner=0; unknown_24=0; }
 
 
@@ -263,7 +259,6 @@ void EBolt::Delete_All_004B23B0()
 }
 
 
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #include "shared/random.hpp"
 #include "shared/particle_system.hpp"
 void EBolt::Setup_004B2430(CoordStruct start,CoordStruct end,int value)
@@ -297,3 +292,16 @@ void EBolt::Attach_004B2580(TechnoClass *owner,int index)
 // Inline empty constructor in shared/coord.hpp, emitted out of line by this unit: the vector
 // constructor iterator of Draw_Bolt_004B1900's BoltSegment stack calls it.
 // No source of its own: emitted by this unit (the EBolt unit).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<EBolt *>::Clear (0x004B25F0; DynamicVectorClass<EBolt *> vtable 0x007a0c9c slot 3).
+// DynamicVectorClass<EBolt *>::ID_pointer (0x004B2620; DynamicVectorClass<EBolt *> vtable 0x007a0c9c slot 5).
+// VectorClass<EBolt *>::Fetch (0x004B2640; VectorClass<EBolt *> vtable 0x007a0cbc slot 6).
+// VectorClass<EBolt *>::operator equal (0x004B2650; VectorClass<EBolt *> vtable 0x007a0cbc slot 1).
+// VectorClass<EBolt *>::Resize (0x004B2690; VectorClass<EBolt *> vtable 0x007a0cbc slot 2).
+// VectorClass<EBolt *>::Clear (0x004B2740; VectorClass<EBolt *> vtable 0x007a0cbc slot 3).
+// VectorClass<EBolt *>::ID_object (0x004B2770; VectorClass<EBolt *> vtable 0x007a0cbc slot 4).
+// VectorClass<EBolt *>::ID_pointer (0x004B27B0; VectorClass<EBolt *> vtable 0x007a0cbc slot 5).
+// DynamicVectorClass<EBolt *>::Resize (0x004B27D0; DynamicVectorClass<EBolt *> vtable 0x007a0c9c slot 2).
+// DynamicVectorClass<EBolt *>::ID_object (0x004B2880; DynamicVectorClass<EBolt *> vtable 0x007a0c9c slot 4).

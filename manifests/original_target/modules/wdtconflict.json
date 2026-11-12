@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1400,
+ "compile_group": 889,
  "code": [
   {
    "symbol": "_$E2",
@@ -174,6 +174,18 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?Clear@?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAEXXZ",
+   "entry": "00727b90",
+   "body_bytes": 43,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Fetch@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UBE?AV?$rc_ptr@VGameOption@WorldDominationTour@@@@H@Z",
+   "entry": "00727be0",
+   "body_bytes": 47,
+   "padding_bytes": 1
+  },
+  {
    "symbol": "?Create@?$ValueGameOption@E@WorldDominationTour@@SI?AV?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@HP6IHPBVWDTTerritory@@@ZVWstring@@H@Z",
    "entry": "00727c10",
    "body_bytes": 98,
@@ -264,6 +276,24 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "??8?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UBE_NABV0@@Z",
+   "entry": "00727f50",
+   "body_bytes": 70,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?Resize@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAE_NHPBV?$rc_ptr@VGameOption@WorldDominationTour@@@@@Z",
+   "entry": "00727fa0",
+   "body_bytes": 282,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAEXXZ",
+   "entry": "007280c0",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?ID@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAEHABV?$rc_ptr@VGameOption@WorldDominationTour@@@@@Z",
    "entry": "007280f0",
    "body_bytes": 55,
@@ -276,10 +306,22 @@
    "padding_bytes": 5
   },
   {
+   "symbol": "?Resize@?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAE_NHPBV?$rc_ptr@VGameOption@WorldDominationTour@@@@@Z",
+   "entry": "00728150",
+   "body_bytes": 285,
+   "padding_bytes": 3
+  },
+  {
    "symbol": "?Add@?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@QAE_NABV?$rc_ptr@VGameOption@WorldDominationTour@@@@@Z",
    "entry": "00728270",
    "body_bytes": 87,
    "padding_bytes": 9
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAEHABV?$rc_ptr@VGameOption@WorldDominationTour@@@@@Z",
+   "entry": "007282d0",
+   "body_bytes": 42,
+   "padding_bytes": 6
   },
   {
    "symbol": "??0?$rc_ptr@VGameOption@WorldDominationTour@@@@QAE@ABVrc_ptr_base@@@Z",
@@ -324,7 +366,7 @@
    "padding_bytes": 14
   }
  ],
- "code_bytes": 4112,
+ "code_bytes": 4960,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -738,12 +780,6 @@
  "failures": [],
  "references_in": [
   {
-   "site": "00728150",
-   "symbol": "??0?$rc_ptr@VGameOption@WorldDominationTour@@@@QAE@XZ",
-   "target": "00728460",
-   "function_entry": true
-  },
-  {
    "site": "00726730",
    "symbol": "?unknown_7273f0@Conflict@WorldDominationTour@@QBEHXZ",
    "target": "007273f0",
@@ -932,71 +968,58 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00727b90",
    "bytes": 43,
    "population": "population-2187",
-   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_Clear_00727b90.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "bound": "own frozen bound (population-2187)"
   },
+  {
+   "entry": "00727be0",
+   "bytes": 47,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "00727f50",
+   "bytes": 70,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "00727fa0",
+   "bytes": 282,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "007280c0",
+   "bytes": 40,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "00728150",
+   "bytes": 285,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "007282d0",
+   "bytes": 42,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "00727bc0",
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_ID_pointer_00727bc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "00727be0",
-   "bytes": 47,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_Fetch_00727be0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "00727f50",
-   "bytes": 70,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_operator_equal_00727f50.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "00727fa0",
-   "bytes": 282,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_Resize_00727fa0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "007280c0",
-   "bytes": 40,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__GameOption/VectorClass_rc_ptr_WorldDominationTour__GameOption_Clear_007280c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "00728150",
-   "bytes": 285,
-   "population": "population-2187",
-   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_Resize_00728150.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "007282d0",
-   "bytes": 42,
-   "population": "population-2187",
-   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption/DynamicVectorClass_rc_ptr_WorldDominationTour__GameOption_ID_object_007282d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   }
  ],
  "unit_functions": 62,
@@ -1021,8 +1044,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 8,
-  "bytes": 836
+  "rows": 1,
+  "bytes": 27
  },
  "residual_flipped": {
   "rows": 0,

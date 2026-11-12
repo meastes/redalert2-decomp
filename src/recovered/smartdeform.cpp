@@ -741,7 +741,34 @@ int __fastcall Get_Deformable_Cell_Corners_00686dd0(CellClass *cell, int directi
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<UndoInfoStruct>::Clear (0x00686F40; DynamicVectorClass<UndoInfoStruct> vtable 0x007ab50c slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<UndoInfoStruct>::ID_pointer (0x00686F70; DynamicVectorClass<UndoInfoStruct> vtable 0x007ab50c slot 5).
+// UndoInfoStruct is a size-only stand-in (12 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<UndoInfoStruct>::Fetch (0x00686FA0; VectorClass<UndoInfoStruct> vtable 0x007ab52c slot 6).
+// UndoInfoStruct is a size-only stand-in (12 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<UndoInfoStruct>::operator== (0x00686FD0).
+
+
 // VectorClass<UndoInfoStruct>::Resize (0x00687030), emitted by HeaderStatics_diagonal_init_00684d50.cpp; no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<UndoInfoStruct>::Clear (0x00687130; VectorClass<UndoInfoStruct> vtable 0x007ab52c slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<UndoInfoStruct>::ID_object (0x00687160; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/vector_elements.hpp.
+// VectorClass<UndoInfoStruct>::ID_pointer (0x006871B0; VectorClass<UndoInfoStruct> vtable 0x007ab52c slot 5).
+// UndoInfoStruct is a size-only stand-in (12 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+
+
 // DynamicVectorClass<UndoInfoStruct>::Resize (0x006871E0), emitted by HeaderStatics_diagonal_init_00684d50.cpp; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<UndoInfoStruct>::ID_object (0x006872F0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/vector_elements.hpp.

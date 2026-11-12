@@ -448,3 +448,44 @@ int BaseClass::unknown_42cb70(BaseNodeClass *node)
     }
     return ++node->unknown_0c;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<BaseNodeClass>::Clear (0x0042CB90; DynamicVectorClass<BaseNodeClass> vtable 0x0079c5c0 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<BaseNodeClass>::ID_pointer (0x0042CBC0; DynamicVectorClass<BaseNodeClass> vtable 0x0079c5c0 slot 5).
+// BaseNodeClass is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<BaseNodeClass>::Fetch (0x0042CBE0).
+// DynamicVectorClass<Cell>::Clear (0x0042CC10; DynamicVectorClass<Cell> vtable 0x0079c5a0 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<Cell>::ID_pointer (0x0042CC40; DynamicVectorClass<Cell> vtable 0x0079c5a0 slot 5).
+// Cell is a size-only stand-in (4 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<Cell>::Fetch (0x0042CC60; VectorClass<Cell> vtable 0x0079c5e0 slot 6).
+// Cell is a size-only stand-in (4 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<BaseNodeClass>::operator== (0x0042CC80).
+// DynamicVectorClass<BaseNodeClass>::Resize (0x0042CCE0).
+// DynamicVectorClass<BaseNodeClass>::ID_object (0x0042CDD0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; BaseNodeClass comparison: shared/house_nodes.hpp.
+// VectorClass<Cell>::operator== (0x0042CE10).
+// VectorClass<Cell>::Resize (0x0042CEE0).
+// VectorClass<Cell>::Clear (0x0042CFB0; VectorClass<Cell> vtable 0x0079c5e0 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<Cell>::ID_object (0x0042CFE0; VectorClass<Cell> vtable 0x0079c5e0 slot 4).
+// Layout and behaviour: shared/vector_class.hpp; Cell's member-wise comparison: shared/coord.hpp.
+// VectorClass<Cell>::ID_pointer (0x0042D030; VectorClass<Cell> vtable 0x0079c5e0 slot 5).
+// Cell is a size-only stand-in (4 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// DynamicVectorClass<Cell>::Resize (0x0042D050).
+// DynamicVectorClass<Cell>::ID_object (0x0042D120; DynamicVectorClass<Cell> vtable 0x0079c5a0 slot 4).
+// Layout and behaviour: shared/vector_class.hpp; Cell's member-wise comparison: shared/coord.hpp.
+// VectorClass<BaseNodeClass>::Resize (0x0042D1B0).
+// VectorClass<BaseNodeClass>::Clear (0x0042D2A0; VectorClass<BaseNodeClass> vtable 0x0079c600 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<BaseNodeClass>::ID_object (0x0042D2D0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; BaseNodeClass comparison: shared/house_nodes.hpp.
+// VectorClass<BaseNodeClass>::ID_pointer (0x0042D320; VectorClass<BaseNodeClass> vtable 0x0079c600 slot 5).
+// BaseNodeClass is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.

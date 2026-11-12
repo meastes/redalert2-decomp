@@ -77,7 +77,6 @@ IndexClass<int, FoggedObjectClass *> FoggedObjectClass::Index;
 // Original004BFF90 guarded cleanup emitted naturally by FoggedObjectClass::Index.
 
 
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
 FoggedObjectClass::FoggedObjectClass(NoInitClass const &noinit)
     : AbstractClass(noinit)
 {
@@ -577,6 +576,25 @@ HRESULT __stdcall FoggedObjectClass::GetClassID(GUID *classid)
 
 // Naturally emitted by the shared VectorClass/DrawRecord template context
 // of this cumulative Fogged unit; no explicit helper call or replacement.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<FoggedObjectClass::DrawRecord>::Clear (0x004C20A0; DynamicVectorClass<FoggedObjectClass::DrawRecord> vtable 0x007a11b0 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<FoggedObjectClass::DrawRecord>::ID_pointer (0x004C20D0; DynamicVectorClass<FoggedObjectClass::DrawRecord> vtable 0x007a11b0 slot 5).
+// FoggedObjectClass::DrawRecord is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<FoggedObjectClass::DrawRecord>::Clear (0x004C2290; VectorClass<FoggedObjectClass::DrawRecord> vtable 0x007a11d0 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<FoggedObjectClass::DrawRecord>::ID_object (0x004C22C0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp. DrawRecord as shared/fogged_object.hpp declares it (that header's
+// statics would add an initializer to this instance unit); the comparison is TibSun fog.h's (type, then frame).
+// VectorClass<FoggedObjectClass::DrawRecord>::ID_pointer (0x004C2310; VectorClass<FoggedObjectClass::DrawRecord> vtable 0x007a11d0 slot 5).
+// FoggedObjectClass::DrawRecord is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// DynamicVectorClass<FoggedObjectClass::DrawRecord>::ID_object (0x004C2440; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp. DrawRecord as shared/fogged_object.hpp declares it (that header's
+// statics would add an initializer to this instance unit); the comparison is TibSun fog.h's (type, then frame).
 
 
 // IndexClass<int, FoggedObjectClass *>::Increase_Table_Size (0x004C25B0)

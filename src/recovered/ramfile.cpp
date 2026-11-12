@@ -358,3 +358,14 @@ void RadSiteClass::Update_Light()
 // DynamicVectorClass<RadSiteClass *>::ID(RadSiteClass * const *) (0x00637FE0)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2333).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<RadSiteClass *>::Fetch (0x00638000; VectorClass<RadSiteClass *> vtable 0x007a8b84 slot 6).
+// VectorClass<RadSiteClass *>::operator equal (0x00638010; VectorClass<RadSiteClass *> vtable 0x007a8b84 slot 1).
+// VectorClass<RadSiteClass *>::Resize (0x00638050; VectorClass<RadSiteClass *> vtable 0x007a8b84 slot 2).
+// VectorClass<RadSiteClass *>::Clear (0x00638100; VectorClass<RadSiteClass *> vtable 0x007a8b84 slot 3).
+// VectorClass<RadSiteClass *>::ID_object (0x00638130; VectorClass<RadSiteClass *> vtable 0x007a8b84 slot 4).
+// VectorClass<RadSiteClass *>::ID_pointer (0x00638170; VectorClass<RadSiteClass *> vtable 0x007a8b84 slot 5).
+// DynamicVectorClass<RadSiteClass *>::Resize (0x00638190; DynamicVectorClass<RadSiteClass *> vtable 0x007a8b64 slot 2).
+// DynamicVectorClass<RadSiteClass *>::ID_object (0x00638240; DynamicVectorClass<RadSiteClass *> vtable 0x007a8b64 slot 4).

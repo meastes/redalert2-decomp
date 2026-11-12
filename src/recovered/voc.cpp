@@ -712,3 +712,16 @@ void __fastcall Voc_Handle_Set(AudioEventHandle *handle, int voc)
         Audio_Event_Handle_Set(handle, 0, unknown_VocClass_list_00ad0818[voc]->Event);
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<VocClass *>::Clear (0x00714D30; DynamicVectorClass<VocClass *> vtable 0x007ae98c slot 3).
+// DynamicVectorClass<VocClass *>::ID_pointer (0x00714D60; DynamicVectorClass<VocClass *> vtable 0x007ae98c slot 5).
+// VectorClass<VocClass *>::Fetch (0x00714D80; VectorClass<VocClass *> vtable 0x007ae9ac slot 6).
+// VectorClass<VocClass *>::operator equal (0x00714D90; VectorClass<VocClass *> vtable 0x007ae9ac slot 1).
+// VectorClass<VocClass *>::Resize (0x00714DD0; VectorClass<VocClass *> vtable 0x007ae9ac slot 2).
+// VectorClass<VocClass *>::Clear (0x00714E80; VectorClass<VocClass *> vtable 0x007ae9ac slot 3).
+// VectorClass<VocClass *>::ID_object (0x00714EB0; VectorClass<VocClass *> vtable 0x007ae9ac slot 4).
+// VectorClass<VocClass *>::ID_pointer (0x00714EF0; VectorClass<VocClass *> vtable 0x007ae9ac slot 5).
+// DynamicVectorClass<VocClass *>::Resize (0x00714F10; DynamicVectorClass<VocClass *> vtable 0x007ae98c slot 2).
+// DynamicVectorClass<VocClass *>::ID_object (0x00714FC0; DynamicVectorClass<VocClass *> vtable 0x007ae98c slot 4).

@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2054,
+ "compile_group": 1516,
  "code": [
   {
    "symbol": "?Create@WDTTerritory@@SI?AV?$rc_ptr@VWDTTerritory@@@@XZ",
@@ -560,7 +560,7 @@
    "bytes": 43,
    "population": "population-2187",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_Clear_0072ca20.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -568,7 +568,7 @@
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_ID_pointer_0072ca50.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -576,7 +576,7 @@
    "bytes": 47,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Fetch_0072ca70.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -592,7 +592,7 @@
    "bytes": 185,
    "population": "population-3297",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_operator_assign_0072cac0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3297)"
+   "cause": "held by population-3297; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -600,7 +600,7 @@
    "bytes": 70,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_operator_equal_0072cb80.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -608,7 +608,7 @@
    "bytes": 282,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Resize_0072cbd0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -616,7 +616,7 @@
    "bytes": 40,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Clear_0072ccf0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -624,7 +624,7 @@
    "bytes": 55,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_ID_object_0072cd20.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -632,7 +632,7 @@
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_ID_pointer_0072cd60.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -640,7 +640,7 @@
    "bytes": 285,
    "population": "population-2187",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_Resize_0072cd80.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -648,7 +648,7 @@
    "bytes": 42,
    "population": "population-2187",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_ID_object_0072cea0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",

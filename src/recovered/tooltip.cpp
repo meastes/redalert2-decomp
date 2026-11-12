@@ -6,12 +6,6 @@
 
 
 #define TOOL_TIP_UNIT
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 #include "shared/tool_tip.hpp"
 #include "shared/debug_printf.hpp"
 #include "shared/display.hpp"
@@ -356,6 +350,19 @@ bool ToolTipManager::Is_Active() const
 // ToolTipManager scalar deleting destructor (0x006EBEF0): compiler generated
 // (the destructor body is 0x006EB390; flag 1 also frees the object). It is
 // the virtual destructor slot of the vtable at 0x007AD934.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ToolTip *>::Clear (0x006EBF10; DynamicVectorClass<ToolTip *> vtable 0x007ad950 slot 3).
+// DynamicVectorClass<ToolTip *>::ID_pointer (0x006EBF40; DynamicVectorClass<ToolTip *> vtable 0x007ad950 slot 5).
+// VectorClass<ToolTip *>::Fetch (0x006EBF60; VectorClass<ToolTip *> vtable 0x007ad970 slot 6).
+// VectorClass<ToolTip *>::operator equal (0x006EBF70; VectorClass<ToolTip *> vtable 0x007ad970 slot 1).
+// VectorClass<ToolTip *>::Resize (0x006EBFB0; VectorClass<ToolTip *> vtable 0x007ad970 slot 2).
+// VectorClass<ToolTip *>::Clear (0x006EC060; VectorClass<ToolTip *> vtable 0x007ad970 slot 3).
+// VectorClass<ToolTip *>::ID_object (0x006EC090; VectorClass<ToolTip *> vtable 0x007ad970 slot 4).
+// VectorClass<ToolTip *>::ID_pointer (0x006EC0D0; VectorClass<ToolTip *> vtable 0x007ad970 slot 5).
+// DynamicVectorClass<ToolTip *>::Resize (0x006EC0F0; DynamicVectorClass<ToolTip *> vtable 0x007ad950 slot 2).
+// DynamicVectorClass<ToolTip *>::ID_object (0x006EC1A0; DynamicVectorClass<ToolTip *> vtable 0x007ad950 slot 4).
 
 
 // ToolTipIndexNode::ToolTipIndexNode() (0x006EC270)

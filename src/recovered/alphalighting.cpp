@@ -85,3 +85,16 @@ AlphaLightingRemapClass::AlphaLightingRemapClass(int level)
         Table[index] = (unsigned short)((unsigned char)value << 8);
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AlphaLightingRemapClass *>::Clear (0x0041E610; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 3).
+// DynamicVectorClass<AlphaLightingRemapClass *>::ID_pointer (0x0041E640; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 5).
+// VectorClass<AlphaLightingRemapClass *>::Fetch (0x0041E660; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 6).
+// VectorClass<AlphaLightingRemapClass *>::operator equal (0x0041E670; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 1).
+// VectorClass<AlphaLightingRemapClass *>::Resize (0x0041E6B0; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 2).
+// VectorClass<AlphaLightingRemapClass *>::Clear (0x0041E760; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 3).
+// VectorClass<AlphaLightingRemapClass *>::ID_object (0x0041E790; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 4).
+// VectorClass<AlphaLightingRemapClass *>::ID_pointer (0x0041E7D0; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 5).
+// DynamicVectorClass<AlphaLightingRemapClass *>::Resize (0x0041E7F0; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 2).
+// DynamicVectorClass<AlphaLightingRemapClass *>::ID_object (0x0041E8A0; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 4).

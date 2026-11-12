@@ -736,3 +736,16 @@ void __fastcall Storm_Active_Message_00520BF0()
     }
     unknown_session_a3d298.Messages.Add_Message(0, 0, text, color, 0x4046, 150, false);
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AnimClass *>::Clear (0x00520C40; DynamicVectorClass<AnimClass *> vtable 0x007a4554 slot 3).
+// DynamicVectorClass<AnimClass *>::ID_pointer (0x00520C70; DynamicVectorClass<AnimClass *> vtable 0x007a4554 slot 5).
+// VectorClass<AnimClass *>::Fetch (0x00520C90; VectorClass<AnimClass *> vtable 0x007a4574 slot 6).
+// VectorClass<AnimClass *>::operator equal (0x00520CA0; VectorClass<AnimClass *> vtable 0x007a4574 slot 1).
+// VectorClass<AnimClass *>::Resize (0x00520CE0; VectorClass<AnimClass *> vtable 0x007a4574 slot 2).
+// VectorClass<AnimClass *>::Clear (0x00520D90; VectorClass<AnimClass *> vtable 0x007a4574 slot 3).
+// VectorClass<AnimClass *>::ID_object (0x00520DC0; VectorClass<AnimClass *> vtable 0x007a4574 slot 4).
+// VectorClass<AnimClass *>::ID_pointer (0x00520E00; VectorClass<AnimClass *> vtable 0x007a4574 slot 5).
+// DynamicVectorClass<AnimClass *>::Resize (0x00520E20; DynamicVectorClass<AnimClass *> vtable 0x007a4554 slot 2).
+// DynamicVectorClass<AnimClass *>::ID_object (0x00520ED0; DynamicVectorClass<AnimClass *> vtable 0x007a4554 slot 4).

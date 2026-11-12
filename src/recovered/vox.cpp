@@ -790,3 +790,16 @@ void Speech_Reset()
     unknown_countdown_ad08c8 = 0;
     unknown_vox_ad0878 = 0;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<VoxClass *>::Clear (0x00716A20; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 3).
+// DynamicVectorClass<VoxClass *>::ID_pointer (0x00716A50; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 5).
+// VectorClass<VoxClass *>::Fetch (0x00716A70; VectorClass<VoxClass *> vtable 0x007aea04 slot 6).
+// VectorClass<VoxClass *>::operator equal (0x00716A80; VectorClass<VoxClass *> vtable 0x007aea04 slot 1).
+// VectorClass<VoxClass *>::Resize (0x00716AC0; VectorClass<VoxClass *> vtable 0x007aea04 slot 2).
+// VectorClass<VoxClass *>::Clear (0x00716B70; VectorClass<VoxClass *> vtable 0x007aea04 slot 3).
+// VectorClass<VoxClass *>::ID_object (0x00716BA0; VectorClass<VoxClass *> vtable 0x007aea04 slot 4).
+// VectorClass<VoxClass *>::ID_pointer (0x00716BE0; VectorClass<VoxClass *> vtable 0x007aea04 slot 5).
+// DynamicVectorClass<VoxClass *>::Resize (0x00716C00; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 2).
+// DynamicVectorClass<VoxClass *>::ID_object (0x00716CB0; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 4).

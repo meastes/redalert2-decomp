@@ -4,8 +4,8 @@
     "id": "population-3656",
     "inventory_sha256": "bca4212c9f33ab320ddefaafc28bbeaacbf8c02c2368666a1c13e6f479689dcc",
     "gaps_sha256": "27377281842e8d3ea1c459b50f490ff2ad639c975eedc3d9308c0c1e48461455",
-    "historical_population_sha256": "f3ae7f6565448075795cb963bd72b5b3c9f5b10d5052bc88fe436d67b9bcc3a1",
-    "historical_acceptance_sha256": "e182e381946dcce59030fbf74cdf10a00ba40f93d51a173f906dc436e87468e5"
+    "historical_population_sha256": "208ec46f1dc54da50bfccbb4301144b66286a6b9b6a59f25f89c12cb63c877cc",
+    "historical_acceptance_sha256": "acbd8a7b8b6aabe626fdadfd4ed9f904227678237d77077ff95743100f7a4a90"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12390,6 +12390,318 @@
       "source_order": 161518
     },
     {
+      "entry": 5446528,
+      "method": "00531b80",
+      "symbol": "?Clear@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEXXZ",
+      "symbol_prefix": "?Clear@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 42,
+      "body_sha256": "f372a2059679e7eb47243ba1559cb686ac23da5d55c18906c2f55e629cda1768",
+      "padding_bytes": 6,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "5386155c241b2ccebdc0fd0f2b61545282f965cf65f752a51df7f4c7deed5986",
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2425248
+        }
+      ],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241787,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446576,
+      "method": "00531bb0",
+      "symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
+      "symbol_prefix": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 27,
+      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
+      "relocations": [],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241788,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446608,
+      "method": "00531bd0",
+      "symbol": "?Fetch@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z",
+      "symbol_prefix": "?Fetch@?$VectorClass@PAVKamikazeControl@@@@UBEPAVKamikazeControl@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 13,
+      "body_sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93",
+      "padding_bytes": 3,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
+      "relocations": [],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241789,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446624,
+      "method": "00531be0",
+      "symbol": "??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z",
+      "symbol_prefix": "??8?$VectorClass@PAVKamikazeControl@@@@UBE_NABV0@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 62,
+      "body_sha256": "99fe6bd84f8a1f0d9572ae92ea81f06a015346609cbad0891ad8ecc2749ac66d",
+      "padding_bytes": 2,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "0eef8d7862a022f5ef32d9410122878a63096e608afd76a915433c41963b522d",
+      "relocations": [],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241790,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446864,
+      "method": "00531cd0",
+      "symbol": "?Clear@?$VectorClass@PAVKamikazeControl@@@@UAEXXZ",
+      "symbol_prefix": "?Clear@?$VectorClass@PAVKamikazeControl@@@@UAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 39,
+      "body_sha256": "8e2329df9cb84d3e45b626a33c95711ccdc919e39eb0def3d54e8c9eb21ea362",
+      "padding_bytes": 9,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "172c789c59d1e01c6070f6045fa514633d09aa52e25a5e2e9cdef4821ac73d53",
+      "relocations": [
+        {
+          "offset": 20,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2424915
+        }
+      ],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241791,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446912,
+      "method": "00531d00",
+      "symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
+      "symbol_prefix": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 51,
+      "body_sha256": "e3e3573314364fc9fddd251c2209250fe9494b30d9deba04de380312643513d3",
+      "padding_bytes": 13,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "c6868881439f371398a306736b476d92acc4acea388f0261fff975e3b7d52e82",
+      "relocations": [],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241792,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446976,
+      "method": "00531d40",
+      "symbol": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
+      "symbol_prefix": "?ID@?$VectorClass@PAVKamikazeControl@@@@UAEHPBQAVKamikazeControl@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 27,
+      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
+      "relocations": [],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241793,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5447184,
+      "method": "00531e10",
+      "symbol": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
+      "symbol_prefix": "?ID@?$DynamicVectorClass@PAVKamikazeControl@@@@UAEHABQAVKamikazeControl@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 38,
+      "body_sha256": "f26d5ad5016911e9e8163dda6581e871aa8f94e75e09d2fd64ca9407bd4ef804",
+      "padding_bytes": 10,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "7f245f62d175c76d575c8b9ee7ac4dab5e79472b63942de246ae5c90719b8ef4",
+      "relocations": [],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241794,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5446688,
+      "method": "00531c20",
+      "symbol": "?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
+      "symbol_prefix": "?Resize@?$VectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 174,
+      "body_sha256": "dbdce239fbf95493a91cbe334bd84a050c2e5101c1bcda444cae9c7e801ae992",
+      "padding_bytes": 2,
+      "full_extent_bytes": 176,
+      "full_extent_sha256": "819964ba1368f814324329d2cf81836aaf42926e887fd1b787d074286de28d8f",
+      "relocations": [
+        {
+          "offset": 39,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2425804
+        },
+        {
+          "offset": 119,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2424992
+        }
+      ],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241795,
+      "bound_population": "population-1597"
+    },
+    {
+      "entry": 5447008,
+      "method": "00531d60",
+      "symbol": "?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
+      "symbol_prefix": "?Resize@?$DynamicVectorClass@PAVKamikazeControl@@@@UAE_NHPBQAVKamikazeControl@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 176,
+      "body_sha256": "3362bc2962dcbe3cadbc2ea4a8d21e188e4363047b770eb098c42c2968f99f14",
+      "padding_bytes": 0,
+      "full_extent_bytes": 176,
+      "full_extent_sha256": "3362bc2962dcbe3cadbc2ea4a8d21e188e4363047b770eb098c42c2968f99f14",
+      "relocations": [
+        {
+          "offset": 35,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2425488
+        },
+        {
+          "offset": 106,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2424685
+        }
+      ],
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
+      "source": "src/recovered/kamikaze.cpp",
+      "population": "population-3656",
+      "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 241796,
+      "bound_population": "population-1597"
+    },
+    {
       "entry": 5444944,
       "method": "00531550",
       "symbol": "_$E43",
@@ -12527,7 +12839,7 @@
           "resolved": 2429902
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -12681,7 +12993,7 @@
           "resolved": 10937404
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -12731,7 +13043,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -12781,7 +13093,7 @@
           "resolved": 2425709
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -12823,7 +13135,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -12848,7 +13160,7 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "d7c59486b71f0cc87c71b47d094d979c6616c7841228808098b5d1fe22368c41",
       "relocations": [],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12914,7 +13226,7 @@
           "resolved": 1499148
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -12980,7 +13292,7 @@
           "resolved": 92427
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13030,7 +13342,7 @@
           "resolved": 91948
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -13080,7 +13392,7 @@
           "resolved": 4294201971
         }
       ],
-      "source_sha256": "1a783fedb0661ab9843147c8e5247da6dc932f1e0ba08bdaec6dd27d3c4ac0d1",
+      "source_sha256": "0d4261062f9fcea64466ac7c19bcaa4cd4acc452f063dbcd534f498e3fb33512",
       "source": "src/recovered/kamikaze.cpp",
       "population": "population-3656",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",

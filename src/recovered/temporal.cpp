@@ -438,3 +438,16 @@ int TemporalClass::Kind_Of() const
 
 // ??_GTemporalClass@@UAEPAXI@Z (0x006E2A20)
 // Compiler generated (the destructor is expanded inline).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TemporalClass *>::Clear (0x006E2AB0; DynamicVectorClass<TemporalClass *> vtable 0x007ad2b4 slot 3).
+// DynamicVectorClass<TemporalClass *>::ID_pointer (0x006E2AE0; DynamicVectorClass<TemporalClass *> vtable 0x007ad2b4 slot 5).
+// VectorClass<TemporalClass *>::Fetch (0x006E2B00; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 6).
+// VectorClass<TemporalClass *>::operator equal (0x006E2B10; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 1).
+// VectorClass<TemporalClass *>::Resize (0x006E2B50; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 2).
+// VectorClass<TemporalClass *>::Clear (0x006E2C00; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 3).
+// VectorClass<TemporalClass *>::ID_object (0x006E2C30; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 4).
+// VectorClass<TemporalClass *>::ID_pointer (0x006E2C70; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 5).
+// DynamicVectorClass<TemporalClass *>::Resize (0x006E2C90; DynamicVectorClass<TemporalClass *> vtable 0x007ad2b4 slot 2).
+// DynamicVectorClass<TemporalClass *>::ID_object (0x006E2D40; DynamicVectorClass<TemporalClass *> vtable 0x007ad2b4 slot 4).

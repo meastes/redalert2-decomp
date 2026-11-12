@@ -1424,12 +1424,42 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
 // its own (shared/sha_pipe.hpp).
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<int>::Clear (0x0046CC80; TypeList<int> vtable 0x0079d9f4 slot 3).
+// DynamicVectorClass<int>::ID_pointer (0x0046CCB0; TypeList<int> vtable 0x0079d9f4 slot 5).
+// VectorClass<int>::Fetch (0x0046CCD0; VectorClass<int> vtable 0x0079d9d4 slot 6).
+// DynamicVectorClass<TechnoTypeClass *>::Clear (0x0046CCE0; TypeList<TechnoTypeClass *> vtable 0x0079da34 slot 3).
+// DynamicVectorClass<TechnoTypeClass *>::ID_pointer (0x0046CD10; TypeList<TechnoTypeClass *> vtable 0x0079da34 slot 5).
+// VectorClass<TechnoTypeClass *>::Fetch (0x0046CD30; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 6).
+
+
 // VectorClass<int> copy constructor (0x0046CFA0): instantiated in the CCINI unit by the CCINIClass list readers
 // from shared/vector_class.hpp; no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<int>::VectorClass(unsigned size, int const *array) (0x0046D020; stores the VectorClass<int> vtable 0x0079d9d4).
+// VectorClass<int>::operator equal (0x0046D070; VectorClass<int> vtable 0x0079d9d4 slot 1).
+// VectorClass<int>::Resize (0x0046D0B0; VectorClass<int> vtable 0x0079d9d4 slot 2).
+// VectorClass<int>::Clear (0x0046D160; VectorClass<int> vtable 0x0079d9d4 slot 3).
+// VectorClass<int>::ID_object (0x0046D190; VectorClass<int> vtable 0x0079d9d4 slot 4).
+// VectorClass<int>::ID_pointer (0x0046D1D0; VectorClass<int> vtable 0x0079d9d4 slot 5).
+// DynamicVectorClass<int>::Resize (0x0046D250; TypeList<int> vtable 0x0079d9f4 slot 2).
+// DynamicVectorClass<int>::ID_object (0x0046D350; TypeList<int> vtable 0x0079d9f4 slot 4).
+
+
 // VectorClass<TechnoTypeClass *> copy constructor (0x0046D380): instantiated in the CCINI unit by the CCINIClass list readers
 // from shared/vector_class.hpp; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TechnoTypeClass *>::operator equal (0x0046D400; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 1).
+// VectorClass<TechnoTypeClass *>::Resize (0x0046D440; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 2).
+// VectorClass<TechnoTypeClass *>::Clear (0x0046D4F0; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 3).
+// VectorClass<TechnoTypeClass *>::ID_object (0x0046D520; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 4).
+// VectorClass<TechnoTypeClass *>::ID_pointer (0x0046D560; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 5).
+// DynamicVectorClass<TechnoTypeClass *>::Resize (0x0046D580; TypeList<TechnoTypeClass *> vtable 0x0079da34 slot 2).
+// DynamicVectorClass<TechnoTypeClass *>::ID_object (0x0046D630; TypeList<TechnoTypeClass *> vtable 0x0079da34 slot 4).
 
 
 // VectorClass<RGBClass> copy constructor (0x0046D660): instantiated in the CCINI unit by the CCINIClass list readers
@@ -1444,8 +1474,18 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
 // from shared/vector_class.hpp; no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<RGBClass>::ID_object (0x0046D8B0; VectorClass<RGBClass> vtable 0x0079da54 slot 4).
+// Layout and behaviour: shared/vector_class.hpp; RGBClass::operator== compares the three bytes (shared/rgb_class.hpp).
+
+
 // DynamicVectorClass<RGBClass> Resize (0x0046D930): instantiated in the CCINI unit by the CCINIClass list readers
 // from shared/vector_class.hpp; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<RGBClass>::ID_object (0x0046DA30; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; RGBClass::operator== compares the three bytes (shared/rgb_class.hpp).
 
 
 // VectorClass<int> operator assign (0x0046DB60): instantiated in the CCINI unit by the CCINIClass list readers

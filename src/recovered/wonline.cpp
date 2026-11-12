@@ -740,7 +740,6 @@ void __fastcall Encode_Game_Options_0073ccb0(char *out)
 #include "shared/network_statistics.hpp"
 #include "shared/dialog_default_proc.hpp"
 #include "shared/wol_chat.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #include "shared/wol_list_text.hpp"
 #include "shared/mouse.hpp"
 #include "shared/wdt_campaign_layout.hpp"
@@ -981,6 +980,15 @@ bool __fastcall Request_Game_Channel_List_0073df10(unsigned char autoping,bool w
     if(wait) return Get_Channel_List_0073d8f0();
     return true;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<tConnInfoStruct *>::Fetch (0x00765E50; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 6).
+// VectorClass<tConnInfoStruct *>::operator equal (0x00766520; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 1).
+// VectorClass<tConnInfoStruct *>::Resize (0x00766560; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 2).
+// VectorClass<tConnInfoStruct *>::Clear (0x00766610; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 3).
+// VectorClass<tConnInfoStruct *>::ID_object (0x00766640; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 4).
+// VectorClass<tConnInfoStruct *>::ID_pointer (0x00766680; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 5).
 
 
 // void Reset_WOL_Globals() (0x0073E8D0): puts every Westwood Online global back to its start state (wonline.cpp,

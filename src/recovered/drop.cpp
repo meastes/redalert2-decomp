@@ -6,7 +6,6 @@
 
 
 #include "shared/gadget.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_ASSIGN
 
 
 // DropListClass::DropListClass(int id, wchar_t *text, int max_len, unsigned flags, int x, int y, int w, int h, void const *up, void const *down) (0x004A4DC0)
@@ -254,3 +253,7 @@ GadgetClass &GadgetClass::operator=(GadgetClass const &gadget)
  Flags=gadget.Flags;
  return *this;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<wchar_t *>::operator=; called by ListClass copy construction.

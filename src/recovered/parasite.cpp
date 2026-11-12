@@ -6,7 +6,6 @@
 
 
 #define PARASITE_GRAPPLE_COUNTERS
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #define RA2_FACING_LEFT90
 // Header-static dynamic initializers of the unit at 0x00605F30 and the
 // unit's ParasiteClass list; the other drafts of this plan are emitted by this file.
@@ -130,8 +129,6 @@ void ParasiteClass::Compute_CRC(WWCRCEngine &crc) const
 
 // void ParasiteClass::Unknown_006064C0() (0x006064C0)
 // Clears the counters, releases the victim and leaves the update list.
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 
 void ParasiteClass::Unknown_006064C0()
 {
@@ -710,3 +707,16 @@ int ParasiteClass::Kind_Of() const
 // void *ParasiteClass::`scalar deleting destructor'(unsigned int flags) (0x00607DF0)
 // Compiler-generated with the vtable; it expands ~ParasiteClass (whose body
 // is the Unknown_006064C0 release plus the unit-list removal) inline.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ParasiteClass *>::Clear (0x00607EF0; DynamicVectorClass<ParasiteClass *> vtable 0x007a7c2c slot 3).
+// DynamicVectorClass<ParasiteClass *>::ID_pointer (0x00607F20; DynamicVectorClass<ParasiteClass *> vtable 0x007a7c2c slot 5).
+// VectorClass<ParasiteClass *>::Fetch (0x00607F40; VectorClass<ParasiteClass *> vtable 0x007a7c4c slot 6).
+// VectorClass<ParasiteClass *>::operator equal (0x00607F50; VectorClass<ParasiteClass *> vtable 0x007a7c4c slot 1).
+// VectorClass<ParasiteClass *>::Resize (0x00607F90; VectorClass<ParasiteClass *> vtable 0x007a7c4c slot 2).
+// VectorClass<ParasiteClass *>::Clear (0x00608040; VectorClass<ParasiteClass *> vtable 0x007a7c4c slot 3).
+// VectorClass<ParasiteClass *>::ID_object (0x00608070; VectorClass<ParasiteClass *> vtable 0x007a7c4c slot 4).
+// VectorClass<ParasiteClass *>::ID_pointer (0x006080B0; VectorClass<ParasiteClass *> vtable 0x007a7c4c slot 5).
+// DynamicVectorClass<ParasiteClass *>::Resize (0x006080D0; DynamicVectorClass<ParasiteClass *> vtable 0x007a7c2c slot 2).
+// DynamicVectorClass<ParasiteClass *>::ID_object (0x00608180; DynamicVectorClass<ParasiteClass *> vtable 0x007a7c2c slot 4).

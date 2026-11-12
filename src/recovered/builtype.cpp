@@ -16,7 +16,6 @@
 #include "shared/shape_file.hpp"
 #include "shared/surface.hpp"
 #include "shared/anim_type.hpp"
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/unit.hpp"
 #include "shared/unit_type.hpp"
 #include "shared/rules.hpp"
@@ -1973,6 +1972,12 @@ int BuildingTypeClass::Fetch_Heap_ID() const
 // Compiler generated after the unit's last member (calls the destructor).
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TPoint3D<int>>::Fetch (0x0045EDC0; VectorClass<TPoint3D<int>> vtable 0x0079d2c0 slot 6).
+// TPoint3D<int> is a size-only stand-in (12 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+
+
 // VectorClass<TPoint3D<int> >::operator== (slot 1) (0x0045EDF0; vtable 0x0079D2C0)
 // Instantiated from shared/vector_class.hpp by DockingOffsets.
 // @symbol ??8?$VectorClass@U?$TPoint3D@H@@@@UBE_NABV0@@Z
@@ -1983,9 +1988,20 @@ int BuildingTypeClass::Fetch_Heap_ID() const
 // @symbol ?Resize@?$VectorClass@U?$TPoint3D@H@@@@UAE_NHPBU?$TPoint3D@H@@@Z
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TPoint3D<int>>::Clear (0x0045EF30; VectorClass<TPoint3D<int>> vtable 0x0079d2c0 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+
+
 // VectorClass<TPoint3D<int> >::ID(T const &) (slot 4) (0x0045EF60; vtable 0x0079D2C0)
 // Instantiated from shared/vector_class.hpp by DockingOffsets.
 // @symbol ?ID@?$VectorClass@U?$TPoint3D@H@@@@UAEHABU?$TPoint3D@H@@@Z
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TPoint3D<int>>::ID_pointer (0x0045EFB0; VectorClass<TPoint3D<int>> vtable 0x0079d2c0 slot 5).
+// TPoint3D<int> is a size-only stand-in (12 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
 
 
 // VectorClass<TPoint3D<int>> scalar deleting destructor (0x0045F0D0; vtable 0x0079D2C0 slot 0)

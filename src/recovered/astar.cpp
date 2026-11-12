@@ -74,12 +74,7 @@
 // AStarClass::Follow_Path() (0x00427060): the cell at the end
 // of count steps along a list of facings.
 #ifndef VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
 #endif
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/path_estimator.hpp"
 #include "shared/cell.hpp"
 #include "shared/subzone_tracking.hpp"
@@ -314,10 +309,8 @@ bool AStarClass::Is_Visited(int unused, bool first, int index)
 
 // AStarClass::AStarClass() (0x00427FB0)
 #ifndef VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
 #endif
 #ifndef VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
 #endif
 
 AStarClass::AStarClass()
@@ -351,10 +344,8 @@ AStarClass::AStarClass()
 // Frees the estimator's blocks and tables; the three vectors at +0x74 are
 // destroyed as members.
 #ifndef VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
 #endif
 #ifndef VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
 #endif
 
 AStarClass::~AStarClass()
@@ -1507,6 +1498,27 @@ Cell __fastcall AStarClass::Next_Cell(Cell const &cell, int facing)
     }
     return cell + AdjacentCell[facing];
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<unsigned int>::Clear (0x0042AE00; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 3).
+// DynamicVectorClass<unsigned int>::ID_pointer (0x0042AE30; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 5).
+// VectorClass<unsigned int>::Fetch (0x0042AE50; VectorClass<unsigned int> vtable 0x0079c4fc slot 6).
+// VectorClass<unsigned short>::Fetch (0x0042AEB0; VectorClass<unsigned short> vtable 0x0079c534 slot 6).
+// VectorClass<unsigned int>::operator equal (0x0042AEC0; VectorClass<unsigned int> vtable 0x0079c4fc slot 1).
+// VectorClass<unsigned int>::Resize (0x0042AF00; VectorClass<unsigned int> vtable 0x0079c4fc slot 2).
+// VectorClass<unsigned int>::Clear (0x0042AFB0; VectorClass<unsigned int> vtable 0x0079c4fc slot 3).
+// VectorClass<unsigned int>::ID_object (0x0042AFE0; VectorClass<unsigned int> vtable 0x0079c4fc slot 4).
+// VectorClass<unsigned int>::ID_pointer (0x0042B020; VectorClass<unsigned int> vtable 0x0079c4fc slot 5).
+// DynamicVectorClass<unsigned int>::Resize (0x0042B040; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 2).
+// DynamicVectorClass<unsigned int>::ID_object (0x0042B140; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 4).
+// VectorClass<unsigned short>::operator equal (0x0042B170; VectorClass<unsigned short> vtable 0x0079c534 slot 1).
+// VectorClass<unsigned short>::Resize (0x0042B1B0; VectorClass<unsigned short> vtable 0x0079c534 slot 2).
+// VectorClass<unsigned short>::Clear (0x0042B260; VectorClass<unsigned short> vtable 0x0079c534 slot 3).
+// VectorClass<unsigned short>::ID_object (0x0042B290; VectorClass<unsigned short> vtable 0x0079c534 slot 4).
+// VectorClass<unsigned short>::ID_pointer (0x0042B2D0; VectorClass<unsigned short> vtable 0x0079c534 slot 5).
+// DynamicVectorClass<unsigned short>::Resize (vtable 0x0079C554 slot 2, named by its RTTI) (0x0042B2F0).
+// DynamicVectorClass<unsigned short>::ID(unsigned short const &) (vtable 0x0079C554 slot 4) (0x0042B3A0).
 
 
 // UnknownPathEstimatorBlock::Heapify (0x0042B560)

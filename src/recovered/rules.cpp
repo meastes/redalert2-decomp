@@ -657,9 +657,6 @@ RulesClass::~RulesClass()
 // animation, particle, particle system, house and house type; reads
 // [Maximums] Players, then Addition(ini), then LANGRULE.INI when present
 // (a load result above 1 stops here), then the multiplayer session's INI.
-#define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
 #include "shared/rules_sections.hpp"
 #include "shared/cc_file_class.hpp"
 #include "shared/color_scheme.hpp"
@@ -3205,6 +3202,12 @@ void __fastcall Read_Art_INI()
 // @symbol ?Save@?$TypeList@PAVVoxelAnimTypeClass@@@@QAEXPAUIStream@@@Z
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<VoxelAnimTypeClass *>::Clear (0x00652AF0; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 3).
+// DynamicVectorClass<VoxelAnimTypeClass *>::ID_pointer (0x00652B20; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 5).
+// VectorClass<VoxelAnimTypeClass *>::Fetch (0x00652B40; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 6).
+
+
 // void TypeList<AnimTypeClass *>::Save(IStream *stream) (0x00652B80)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
@@ -3223,11 +3226,20 @@ void __fastcall Read_Art_INI()
 // @symbol ?Save@?$TypeList@PAVSmudgeTypeClass@@@@QAEXPAUIStream@@@Z
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SmudgeTypeClass *>::Clear (0x00652CD0; TypeList<SmudgeTypeClass *> vtable 0x007a90d8 slot 3).
+// DynamicVectorClass<SmudgeTypeClass *>::ID_pointer (0x00652D00; TypeList<SmudgeTypeClass *> vtable 0x007a90d8 slot 5).
+
+
 // DynamicVectorClass<SmudgeTypeClass *> &DynamicVectorClass<SmudgeTypeClass *>::operator=(DynamicVectorClass<SmudgeTypeClass *> const &) (0x00652D20)
 // The Rules unit's copy of DynamicVectorClass<T>::operator= (shared/vector_class.hpp),
 // emitted where RulesClass::Combat_Damage (0x00646C60) assigns the Scorches4 list.
 #include "shared/vector_class.hpp"
 // @symbol ??4?$DynamicVectorClass@PAVSmudgeTypeClass@@@@QAEAAV0@ABV0@@Z
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<SmudgeTypeClass *>::Fetch (0x00652DB0; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 6).
 
 
 // void TypeList<UnitTypeClass *>::Save(IStream *stream) (0x00652DF0)
@@ -3254,9 +3266,53 @@ void __fastcall Read_Art_INI()
 // @symbol ?Save@?$TypeList@PAVTerrainTypeClass@@@@QAEXPAUIStream@@@Z
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TerrainTypeClass *>::Clear (0x00652F90; TypeList<TerrainTypeClass *> vtable 0x007a90b8 slot 3).
+// DynamicVectorClass<TerrainTypeClass *>::ID_pointer (0x00652FC0; TypeList<TerrainTypeClass *> vtable 0x007a90b8 slot 5).
+// VectorClass<TerrainTypeClass *>::Fetch (0x00652FE0; VectorClass<TerrainTypeClass *> vtable 0x007a9158 slot 6).
+// VectorClass<BuildingTypeClass *>::operator=(VectorClass<BuildingTypeClass *> const &) -- 0x006530E0
+// Replaces the contents with an owned copy (shared/vector_class.hpp); the
+// copy kept out of line in the Rules unit. Element type from the callers:
+// the source lists are TypeList<BuildingTypeClass *> copies (0x0058EED0, e.g. at 0x00643C6E).
+// VectorClass<VoxelAnimTypeClass *>::operator=(VectorClass<VoxelAnimTypeClass *> const &) -- 0x00653150
+// Replaces the contents with an owned copy (shared/vector_class.hpp); the
+// copy kept out of line in the Rules unit. Element type from the callers:
+// the source lists are TypeList<VoxelAnimTypeClass *> copies (0x00654570, e.g. at 0x00644024).
+// VectorClass<VoxelAnimTypeClass *>::operator equal (0x006531C0; VectorClass<VoxelAnimTypeClass *> vtable 0x007a9118 slot 1).
+// VectorClass<VoxelAnimTypeClass *>::Resize (0x00653200; VectorClass<VoxelAnimTypeClass *> vtable 0x007a9118 slot 2).
+
+
 // VectorClass<VoxelAnimTypeClass *>::ID(VoxelAnimTypeClass * const &) (0x006532E0)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2554).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<VoxelAnimTypeClass *>::Resize (0x006533A0; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 2).
+// DynamicVectorClass<VoxelAnimTypeClass *>::ID_object (0x006534A0; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 4).
+// VectorClass<AnimTypeClass *>::operator=(VectorClass<AnimTypeClass *> const &) -- 0x006534D0
+// Replaces the contents with an owned copy (shared/vector_class.hpp); the
+// copy kept out of line in the Rules unit. Element type from the callers:
+// the source lists are TypeList<AnimTypeClass *> copies (0x0050B7D0, e.g. at 0x006442FF).
+// VectorClass<SmudgeTypeClass *>::operator=(VectorClass<SmudgeTypeClass *> const &) -- 0x00653540
+// Replaces the contents with an owned copy (shared/vector_class.hpp); the
+// copy kept out of line in the Rules unit. Element type from the callers:
+// the source lists are TypeList<SmudgeTypeClass *> copies (0x00654600, e.g. at 0x00646DEA).
+// VectorClass<SmudgeTypeClass *>::operator equal (0x006535B0; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 1).
+// VectorClass<SmudgeTypeClass *>::Resize (0x006535F0; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 2).
+// VectorClass<SmudgeTypeClass *>::Clear (0x006536A0; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 3).
+// VectorClass<SmudgeTypeClass *>::ID_object (0x006536D0; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 4).
+// VectorClass<SmudgeTypeClass *>::ID_pointer (0x00653710; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 5).
+// DynamicVectorClass<SmudgeTypeClass *>::Resize (0x00653790; TypeList<SmudgeTypeClass *> vtable 0x007a90d8 slot 2).
+// DynamicVectorClass<SmudgeTypeClass *>::ID_object (0x00653890; TypeList<SmudgeTypeClass *> vtable 0x007a90d8 slot 4).
+// VectorClass<TerrainTypeClass *>::operator equal (0x006538C0; VectorClass<TerrainTypeClass *> vtable 0x007a9158 slot 1).
+// VectorClass<TerrainTypeClass *>::Resize (0x00653900; VectorClass<TerrainTypeClass *> vtable 0x007a9158 slot 2).
+// VectorClass<TerrainTypeClass *>::Clear (0x006539B0; VectorClass<TerrainTypeClass *> vtable 0x007a9158 slot 3).
+// VectorClass<TerrainTypeClass *>::ID_object (0x006539E0; VectorClass<TerrainTypeClass *> vtable 0x007a9158 slot 4).
+// VectorClass<TerrainTypeClass *>::ID_pointer (0x00653A20; VectorClass<TerrainTypeClass *> vtable 0x007a9158 slot 5).
+// DynamicVectorClass<TerrainTypeClass *>::Resize (0x00653AA0; TypeList<TerrainTypeClass *> vtable 0x007a90b8 slot 2).
+// DynamicVectorClass<TerrainTypeClass *>::ID_object (0x00653BA0).
+// DynamicVectorClass<TerrainTypeClass *>::ID_object (0x00653BA0; TypeList<TerrainTypeClass *> vtable 0x007a90b8 slot 4).
 
 
 // TypeListReader<BuildingTypeClass>::Get (0x00653BD0).
@@ -3312,3 +3368,10 @@ template TerrainTypeClass *__fastcall Get_Type<TerrainTypeClass>(CCINIClass &ini
 // Layout and behaviour: shared/ccini_class.hpp.
 
 template class TypeListReader<TerrainTypeClass>;
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TerrainTypeClass *>::operator=(VectorClass<TerrainTypeClass *> const &) -- 0x00654320
+// Replaces the contents with an owned copy (shared/vector_class.hpp); the
+// copy kept out of line in the Rules unit. Element type from the callers:
+// its one caller, the TypeList<TerrainTypeClass *> copy constructor expanded in 0x00654150, calls it on an object whose vptr was just set to VectorClass<TerrainTypeClass *> (0x007A9158).

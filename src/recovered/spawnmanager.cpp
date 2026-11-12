@@ -663,3 +663,16 @@ int SpawnManagerClass::Kind_Of() const
 
 // void *SpawnManagerClass::`scalar deleting destructor'(unsigned int flags) (0x0068AA00)
 // Compiler-generated with the vtable. No source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SpawnManagerClass *>::Clear (0x0068AA80; DynamicVectorClass<SpawnManagerClass *> vtable 0x007ab85c slot 3).
+// DynamicVectorClass<SpawnManagerClass *>::ID_pointer (0x0068AAB0; DynamicVectorClass<SpawnManagerClass *> vtable 0x007ab85c slot 5).
+// VectorClass<SpawnManagerClass *>::Fetch (0x0068AAD0; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 6).
+// VectorClass<SpawnManagerClass *>::operator equal (0x0068AD40; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 1).
+// VectorClass<SpawnManagerClass *>::Resize (0x0068AD80; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 2).
+// VectorClass<SpawnManagerClass *>::Clear (0x0068AE30; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 3).
+// VectorClass<SpawnManagerClass *>::ID_object (0x0068AE60; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 4).
+// VectorClass<SpawnManagerClass *>::ID_pointer (0x0068AEA0; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 5).
+// DynamicVectorClass<SpawnManagerClass *>::Resize (0x0068AEC0; DynamicVectorClass<SpawnManagerClass *> vtable 0x007ab85c slot 2).
+// DynamicVectorClass<SpawnManagerClass *>::ID_object (0x0068AF70; DynamicVectorClass<SpawnManagerClass *> vtable 0x007ab85c slot 4).

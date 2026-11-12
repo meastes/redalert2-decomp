@@ -4,8 +4,8 @@
     "id": "population-3585",
     "inventory_sha256": "d1449619dc9f8ba754538573ac9758efe42b4aa99d68e39a073c7651d954d2b6",
     "gaps_sha256": "bf902963bdc44bd7b549c8ba21a79675645c924786df6781787dad762410794b",
-    "historical_population_sha256": "3cdb57265cb8a92f755c006330615140943bfa17d0a72d8bf1de3478a691a238",
-    "historical_acceptance_sha256": "a8a95365dcc0f3e201b54f2f6eb2259118a367c905c33c496a4d1996eb98e592"
+    "historical_population_sha256": "50692e5c2c61ead0ae706304465e291c0dbc115977a891b3dc790dc2fd07eeb0",
+    "historical_acceptance_sha256": "0aab1843cebf8379c44e13f82f5fea1b0579dca99c6d50dc0b444f1dddcca961"
   },
   "references": {
     "?Array@AlphaLightingRemapClass@@2V?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@A": 8635864,
@@ -5352,7 +5352,7 @@
           "resolved": 3556911
         }
       ],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -5377,13 +5377,325 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "29f4ac27c274a9f1c52a282cbe6f8a57ec6e073cc0936fc0a2cbac85290fbfd4",
       "relocations": [],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 158092
+    },
+    {
+      "entry": 4318736,
+      "method": "0041e610",
+      "symbol": "?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ",
+      "symbol_prefix": "?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 42,
+      "body_sha256": "7e2d8419f289cfb788996f2f9d30a62d2b36562e85748f2a8c3317a97ef1ccce",
+      "padding_bytes": 6,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "22bd0b417871be7c78bbb875c633f03fec42c089635a2efdfe602996492802b9",
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3553040
+        }
+      ],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239156,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4318784,
+      "method": "0041e640",
+      "symbol": "?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z",
+      "symbol_prefix": "?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 27,
+      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
+      "relocations": [],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239157,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4318816,
+      "method": "0041e660",
+      "symbol": "?Fetch@?$VectorClass@PAVAlphaLightingRemapClass@@@@UBEPAVAlphaLightingRemapClass@@H@Z",
+      "symbol_prefix": "?Fetch@?$VectorClass@PAVAlphaLightingRemapClass@@@@UBEPAVAlphaLightingRemapClass@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 13,
+      "body_sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93",
+      "padding_bytes": 3,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
+      "relocations": [],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239158,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4318832,
+      "method": "0041e670",
+      "symbol": "??8?$VectorClass@PAVAlphaLightingRemapClass@@@@UBE_NABV0@@Z",
+      "symbol_prefix": "??8?$VectorClass@PAVAlphaLightingRemapClass@@@@UBE_NABV0@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 62,
+      "body_sha256": "99fe6bd84f8a1f0d9572ae92ea81f06a015346609cbad0891ad8ecc2749ac66d",
+      "padding_bytes": 2,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "0eef8d7862a022f5ef32d9410122878a63096e608afd76a915433c41963b522d",
+      "relocations": [],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239159,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4319072,
+      "method": "0041e760",
+      "symbol": "?Clear@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ",
+      "symbol_prefix": "?Clear@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 39,
+      "body_sha256": "20a4db679c1a4ca4477f5c9507149259cdad5a0ba50e41cc760bb56e81beb07c",
+      "padding_bytes": 9,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "a5f0ff4bf4cf80851872dc81207d23f6c0fe93eeacdb9664d37a32742f38d52b",
+      "relocations": [
+        {
+          "offset": 20,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3552707
+        }
+      ],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239161,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4319120,
+      "method": "0041e790",
+      "symbol": "?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z",
+      "symbol_prefix": "?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 51,
+      "body_sha256": "e3e3573314364fc9fddd251c2209250fe9494b30d9deba04de380312643513d3",
+      "padding_bytes": 13,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "c6868881439f371398a306736b476d92acc4acea388f0261fff975e3b7d52e82",
+      "relocations": [],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239162,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4319184,
+      "method": "0041e7d0",
+      "symbol": "?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z",
+      "symbol_prefix": "?ID@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAEHPBQAVAlphaLightingRemapClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 27,
+      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
+      "relocations": [],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239163,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4319392,
+      "method": "0041e8a0",
+      "symbol": "?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z",
+      "symbol_prefix": "?ID@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEHABQAVAlphaLightingRemapClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 38,
+      "body_sha256": "f26d5ad5016911e9e8163dda6581e871aa8f94e75e09d2fd64ca9407bd4ef804",
+      "padding_bytes": 10,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "7f245f62d175c76d575c8b9ee7ac4dab5e79472b63942de246ae5c90719b8ef4",
+      "relocations": [],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239165,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4318896,
+      "method": "0041e6b0",
+      "symbol": "?Resize@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z",
+      "symbol_prefix": "?Resize@?$VectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 174,
+      "body_sha256": "c2eb34e602ea6770e7ff4cc7fb1e0e32e3e970d2009349a459af34932a187001",
+      "padding_bytes": 2,
+      "full_extent_bytes": 176,
+      "full_extent_sha256": "2354a344f8f325094e980adbd36aa47a386c7bcd829e78a4326725f917938672",
+      "relocations": [
+        {
+          "offset": 39,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 3553596
+        },
+        {
+          "offset": 119,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3552784
+        }
+      ],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239160,
+      "bound_population": "population-4442"
+    },
+    {
+      "entry": 4319216,
+      "method": "0041e7f0",
+      "symbol": "?Resize@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z",
+      "symbol_prefix": "?Resize@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAE_NHPBQAVAlphaLightingRemapClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy"
+      ],
+      "body_bytes": 176,
+      "body_sha256": "ccf931811e7c8e44c7d2f65311bbf9550cfa6f70ced27f196c2195b18abb0160",
+      "padding_bytes": 0,
+      "full_extent_bytes": 176,
+      "full_extent_sha256": "ccf931811e7c8e44c7d2f65311bbf9550cfa6f70ced27f196c2195b18abb0160",
+      "relocations": [
+        {
+          "offset": 35,
+          "kind": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 3553280
+        },
+        {
+          "offset": 106,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3552477
+        }
+      ],
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
+      "source": "src/recovered/alphalighting.cpp",
+      "population": "population-3585",
+      "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 239164,
+      "bound_population": "population-4442"
     },
     {
       "entry": 4318048,
@@ -5483,7 +5795,7 @@
           "resolved": 8635872
         }
       ],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -5508,7 +5820,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -5533,7 +5845,7 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "70f2ef6245d1f990f880dbbc214fcaa5a36e2162d8cb16b20f4c6a1924baad33",
       "relocations": [],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -5663,7 +5975,7 @@
           "resolved": 8635868
         }
       ],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -5745,7 +6057,7 @@
           "resolved": 3553201
         }
       ],
-      "source_sha256": "687af4ea32ca589843a05bf11f461b0915de15cea4e7358ad038025ea954a75f",
+      "source_sha256": "9fe81efd301c00d4b47e1ba661b274db712effa3e84a32da6d0007850d37516f",
       "source": "src/recovered/alphalighting.cpp",
       "population": "population-3585",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",

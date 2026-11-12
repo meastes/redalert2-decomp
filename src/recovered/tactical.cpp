@@ -2701,3 +2701,34 @@ int Tactical::Size_Of() const
 
 // Point2D &Point2D::operator-=(Point2D const &point) (0x006AC850): the out-of-line copy of the inline in
 // shared/rect.hpp, emitted by the Tactical unit where /Ob2 refuses it (Draw_Rally_Points, Draw_Waypoints).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<DirtyAreaStruct>::Clear (0x006AC870; DynamicVectorClass<DirtyAreaStruct> vtable 0x007ac4c4 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<DirtyAreaStruct>::ID_pointer (0x006AC8A0; DynamicVectorClass<DirtyAreaStruct> vtable 0x007ac4c4 slot 5).
+// DirtyAreaStruct is a size-only stand-in (20 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<DirtyAreaStruct>::Fetch (0x006AC8D0).
+// DynamicVectorClass<ShadowControlClass *>::Clear (0x006AC910; DynamicVectorClass<ShadowControlClass *> vtable 0x007ac504 slot 3).
+// DynamicVectorClass<ShadowControlClass *>::ID_pointer (0x006AC940; DynamicVectorClass<ShadowControlClass *> vtable 0x007ac504 slot 5).
+// VectorClass<ShadowControlClass *>::Fetch (0x006AC960; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 6).
+// VectorClass<DirtyAreaStruct>::operator== (0x006AC970).
+// VectorClass<DirtyAreaStruct>::Resize (0x006AC9F0).
+// VectorClass<DirtyAreaStruct>::Clear (0x006ACB10; VectorClass<DirtyAreaStruct> vtable 0x007ac4e4 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<DirtyAreaStruct>::ID_object (0x006ACB40; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/vector_elements.hpp.
+// VectorClass<DirtyAreaStruct>::ID_pointer (0x006ACBB0; VectorClass<DirtyAreaStruct> vtable 0x007ac4e4 slot 5).
+// DirtyAreaStruct is a size-only stand-in (20 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// DynamicVectorClass<DirtyAreaStruct>::Resize (0x006ACBE0).
+// DynamicVectorClass<DirtyAreaStruct>::ID_object (0x006ACD00; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/vector_elements.hpp.
+// VectorClass<ShadowControlClass *>::operator equal (0x006ACD60; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 1).
+// VectorClass<ShadowControlClass *>::Resize (0x006ACDA0; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 2).
+// VectorClass<ShadowControlClass *>::Clear (0x006ACE50; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 3).
+// VectorClass<ShadowControlClass *>::ID_object (0x006ACE80; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 4).
+// VectorClass<ShadowControlClass *>::ID_pointer (0x006ACEC0; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 5).
+// DynamicVectorClass<ShadowControlClass *>::Resize (0x006ACEE0; DynamicVectorClass<ShadowControlClass *> vtable 0x007ac504 slot 2).
+// DynamicVectorClass<ShadowControlClass *>::ID_object (0x006ACF90; DynamicVectorClass<ShadowControlClass *> vtable 0x007ac504 slot 4).

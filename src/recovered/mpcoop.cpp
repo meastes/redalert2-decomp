@@ -5,10 +5,6 @@
 // stay in their own files.
 
 
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
 #include "shared/multiplayer_game_mode.hpp"
 #include "shared/coop_campaign.hpp"
 #include "shared/unknown_description_list.hpp"
@@ -20,8 +16,6 @@
 #include "shared/lobby.hpp"
 #include "shared/abstract_type.hpp"
 #include "shared/debug_printf.hpp"
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_CLEAR
 #include "shared/mplayer_score_type.hpp"
 #include "shared/gdlg_supp.hpp"
 #include "shared/id_source.hpp"
@@ -39,7 +33,6 @@
 #include "shared/win32_api.hpp"
 #include "shared/unknown_player_entry.hpp"
 #include "shared/wol_sink.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 #include "shared/network_statistics.hpp"
 #include "shared/ipx_manager.hpp"
 #include "shared/connection.hpp"
@@ -1557,6 +1550,43 @@ bool MPCooperative::unknown_slot2()
 {
     return true;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<MPlayerScoreType *>::Clear (0x005A63B0; DynamicVectorClass<MPlayerScoreType *> vtable 0x007a68e4 slot 3).
+// DynamicVectorClass<MPlayerScoreType *>::ID_pointer (0x005A63E0; DynamicVectorClass<MPlayerScoreType *> vtable 0x007a68e4 slot 5).
+// VectorClass<MPlayerScoreType *>::Fetch (0x005A6400; VectorClass<MPlayerScoreType *> vtable 0x007a68c4 slot 6).
+// DynamicVectorClass<NodeNameType *>::Clear (0x005A6410; DynamicVectorClass<NodeNameType *> vtable 0x007a6864 slot 3).
+// DynamicVectorClass<NodeNameType *>::ID_pointer (0x005A6440; DynamicVectorClass<NodeNameType *> vtable 0x007a6864 slot 5).
+// VectorClass<NodeNameType *>::Fetch (0x005A6460; VectorClass<NodeNameType *> vtable 0x007a6884 slot 6).
+// DynamicVectorClass<CoopCampaignClass *>::Clear (0x005A6470; DynamicVectorClass<CoopCampaignClass *> vtable 0x007a6844 slot 3).
+// DynamicVectorClass<CoopCampaignClass *>::ID_pointer (0x005A64A0; DynamicVectorClass<CoopCampaignClass *> vtable 0x007a6844 slot 5).
+// VectorClass<CoopCampaignClass *>::Fetch (0x005A64C0; VectorClass<CoopCampaignClass *> vtable 0x007a68a4 slot 6).
+// VectorClass<MPlayerScoreType *>::operator equal (0x005A64D0; VectorClass<MPlayerScoreType *> vtable 0x007a68c4 slot 1).
+// VectorClass<MPlayerScoreType *>::Resize (0x005A6510; VectorClass<MPlayerScoreType *> vtable 0x007a68c4 slot 2).
+// VectorClass<MPlayerScoreType *>::Clear (0x005A65C0; VectorClass<MPlayerScoreType *> vtable 0x007a68c4 slot 3).
+// VectorClass<MPlayerScoreType *>::ID_object (0x005A65F0; VectorClass<MPlayerScoreType *> vtable 0x007a68c4 slot 4).
+// VectorClass<MPlayerScoreType *>::ID_pointer (0x005A6630; VectorClass<MPlayerScoreType *> vtable 0x007a68c4 slot 5).
+// DynamicVectorClass<MPlayerScoreType *>::Resize (0x005A6650; DynamicVectorClass<MPlayerScoreType *> vtable 0x007a68e4 slot 2).
+// DynamicVectorClass<MPlayerScoreType *>::ID_object (0x005A6700; DynamicVectorClass<MPlayerScoreType *> vtable 0x007a68e4 slot 4).
+// VectorClass<NodeNameType *>::operator equal (0x005A6730; VectorClass<NodeNameType *> vtable 0x007a6884 slot 1).
+// VectorClass<NodeNameType *>::Resize (0x005A6770; VectorClass<NodeNameType *> vtable 0x007a6884 slot 2).
+// VectorClass<NodeNameType *>::Clear (0x005A6820; VectorClass<NodeNameType *> vtable 0x007a6884 slot 3).
+// VectorClass<NodeNameType *>::ID_object (0x005A6850; VectorClass<NodeNameType *> vtable 0x007a6884 slot 4).
+// VectorClass<NodeNameType *>::ID_pointer (0x005A6890; VectorClass<NodeNameType *> vtable 0x007a6884 slot 5).
+// DynamicVectorClass<NodeNameType *>::Resize (0x005A68B0; DynamicVectorClass<NodeNameType *> vtable 0x007a6864 slot 2).
+// DynamicVectorClass<NodeNameType *>::ID_object (0x005A6960; DynamicVectorClass<NodeNameType *> vtable 0x007a6864 slot 4).
+// VectorClass<CoopCampaignClass *>::operator equal (0x005A6990; VectorClass<CoopCampaignClass *> vtable 0x007a68a4 slot 1).
+// VectorClass<CoopCampaignClass *>::Resize (0x005A69D0; VectorClass<CoopCampaignClass *> vtable 0x007a68a4 slot 2).
+// VectorClass<CoopCampaignClass *>::Clear (0x005A6A80; VectorClass<CoopCampaignClass *> vtable 0x007a68a4 slot 3).
+// VectorClass<CoopCampaignClass *>::ID_object (0x005A6AB0; VectorClass<CoopCampaignClass *> vtable 0x007a68a4 slot 4).
+// VectorClass<CoopCampaignClass *>::ID_pointer (0x005A6AF0; VectorClass<CoopCampaignClass *> vtable 0x007a68a4 slot 5).
+// DynamicVectorClass<CoopCampaignClass *>::Resize (0x005A6B10; DynamicVectorClass<CoopCampaignClass *> vtable 0x007a6844 slot 2).
+// DynamicVectorClass<CoopCampaignClass *>::ID_object (0x005A6BC0).
+// DynamicVectorClass<CoopCampaignClass *>::ID_object (0x005A6BC0; DynamicVectorClass<CoopCampaignClass *> vtable 0x007a6844 slot 4).
+// VectorClass<NodeNameType *>::VectorClass(unsigned size, NodeNameType * const *array) (0x005A6DD0; stores the
+// VectorClass<NodeNameType *> vtable 0x007a6884, whose slot 0 is the deleting destructor 0x005A6C40). Layout and
+// behaviour: shared/vector_class.hpp.
 
 
 // VectorClass<CoopCampaignClass *>::VectorClass(unsigned int, CoopCampaignClass * const *) (0x005A6E20)

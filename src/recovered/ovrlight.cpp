@@ -332,3 +332,16 @@ void SpotLightClass::Draw_All()
         unknown_SpotLightClass_list_00a731c0[index]->unknown_func_5ddb90();
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SpotLightClass *>::Clear (0x005DE300; DynamicVectorClass<SpotLightClass *> vtable 0x007a7ac4 slot 3).
+// DynamicVectorClass<SpotLightClass *>::ID_pointer (0x005DE330; DynamicVectorClass<SpotLightClass *> vtable 0x007a7ac4 slot 5).
+// VectorClass<SpotLightClass *>::Fetch (0x005DE350; VectorClass<SpotLightClass *> vtable 0x007a7ae4 slot 6).
+// VectorClass<SpotLightClass *>::operator equal (0x005DE360; VectorClass<SpotLightClass *> vtable 0x007a7ae4 slot 1).
+// VectorClass<SpotLightClass *>::Resize (0x005DE3A0; VectorClass<SpotLightClass *> vtable 0x007a7ae4 slot 2).
+// VectorClass<SpotLightClass *>::Clear (0x005DE450; VectorClass<SpotLightClass *> vtable 0x007a7ae4 slot 3).
+// VectorClass<SpotLightClass *>::ID_object (0x005DE480; VectorClass<SpotLightClass *> vtable 0x007a7ae4 slot 4).
+// VectorClass<SpotLightClass *>::ID_pointer (0x005DE4C0; VectorClass<SpotLightClass *> vtable 0x007a7ae4 slot 5).
+// DynamicVectorClass<SpotLightClass *>::Resize (0x005DE4E0; DynamicVectorClass<SpotLightClass *> vtable 0x007a7ac4 slot 2).
+// DynamicVectorClass<SpotLightClass *>::ID_object (0x005DE590; DynamicVectorClass<SpotLightClass *> vtable 0x007a7ac4 slot 4).

@@ -983,3 +983,11 @@ int SuperClass::Size_Of() const
 
 // SuperClass scalar deleting destructor (0x0069ECD0): compiler generated,
 // calls ~SuperClass (0x0069C8B0) out of line.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// bool DynamicVectorClass<AbstractClass *>::Delete(AbstractClass * const &object) (0x0069ED40).
+// Instantiated from shared/vector_class.hpp; called by the SuperClass code (0x0069D333 and three more) for the AbstractClass list at 0x00AC0BF8 (vtable 0x007A177C).
+// Expands Delete(int); this unit's own copy of Delete(int) is the one at 0x00454B20.
+// bool DynamicVectorClass<SuperClass *>::Delete(int index) (0x0069ED90).
+// Instantiated from shared/vector_class.hpp; called at 0x0069D25E for the SuperClass list (0x00A35DB8).

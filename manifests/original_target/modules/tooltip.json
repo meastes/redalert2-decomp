@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1634,
+ "compile_group": 1096,
  "code": [
   {
    "symbol": "??0ToolTipManager@@QAE@PAUHWND__@@@Z",
@@ -156,6 +156,66 @@
    "padding_bytes": 2
   },
   {
+   "symbol": "?Clear@?$DynamicVectorClass@PAVToolTip@@@@UAEXXZ",
+   "entry": "006ebf10",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHPBQAVToolTip@@@Z",
+   "entry": "006ebf40",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Fetch@?$VectorClass@PAVToolTip@@@@UBEPAVToolTip@@H@Z",
+   "entry": "006ebf60",
+   "body_bytes": 13,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "??8?$VectorClass@PAVToolTip@@@@UBE_NABV0@@Z",
+   "entry": "006ebf70",
+   "body_bytes": 62,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "?Resize@?$VectorClass@PAVToolTip@@@@UAE_NHPBQAVToolTip@@@Z",
+   "entry": "006ebfb0",
+   "body_bytes": 174,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@PAVToolTip@@@@UAEXXZ",
+   "entry": "006ec060",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?ID@?$VectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z",
+   "entry": "006ec090",
+   "body_bytes": 51,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "?ID@?$VectorClass@PAVToolTip@@@@UAEHPBQAVToolTip@@@Z",
+   "entry": "006ec0d0",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Resize@?$DynamicVectorClass@PAVToolTip@@@@UAE_NHPBQAVToolTip@@@Z",
+   "entry": "006ec0f0",
+   "body_bytes": 176,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z",
+   "entry": "006ec1a0",
+   "body_bytes": 38,
+   "padding_bytes": 10
+  },
+  {
    "symbol": "??0ToolTipIndexNode@@QAE@XZ",
    "entry": "006ec270",
    "body_bytes": 3,
@@ -186,7 +246,7 @@
    "padding_bytes": 12
   }
  ],
- "code_bytes": 3424,
+ "code_bytes": 4128,
  "data": [
   {
    "symbol": "??_7ToolTipManager@@6B@",
@@ -737,10 +797,6 @@
    "address": "00781d3b"
   },
   {
-   "symbol": "??8?$VectorClass@PAVToolTip@@@@UBE_NABV0@@Z",
-   "address": "006ebf70"
-  },
-  {
    "symbol": "??_G?$DynamicVectorClass@PAVToolTip@@@@UAEPAXI@Z",
    "address": "006ec220"
   },
@@ -749,44 +805,16 @@
    "address": "006ec1d0"
   },
   {
-   "symbol": "?Clear@?$DynamicVectorClass@PAVToolTip@@@@UAEXXZ",
-   "address": "006ebf10"
+   "symbol": "??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z",
+   "address": null
   },
   {
    "symbol": "?Debug_Printf@@YAXPBDZZ",
    "address": "004068f0"
   },
   {
-   "symbol": "?Fetch@?$VectorClass@PAVToolTip@@@@UBEPAVToolTip@@H@Z",
-   "address": "006ebf60"
-  },
-  {
-   "symbol": "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z",
-   "address": "006ec1a0"
-  },
-  {
-   "symbol": "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHPBQAVToolTip@@@Z",
-   "address": "006ebf40"
-  },
-  {
-   "symbol": "?ID@?$VectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z",
-   "address": "006ec090"
-  },
-  {
-   "symbol": "?ID@?$VectorClass@PAVToolTip@@@@UAEHPBQAVToolTip@@@Z",
-   "address": "006ec0d0"
-  },
-  {
    "symbol": "?Load_String@StringTable@@SIPBGPBDPAD0H@Z",
    "address": "006f9ec0"
-  },
-  {
-   "symbol": "?Resize@?$DynamicVectorClass@PAVToolTip@@@@UAE_NHPBQAVToolTip@@@Z",
-   "address": "006ec0f0"
-  },
-  {
-   "symbol": "?Resize@?$VectorClass@PAVToolTip@@@@UAE_NHPBQAVToolTip@@@Z",
-   "address": "006ebfb0"
   },
   {
    "symbol": "?unknown_show_cursor_position_a416bc@@3_NA",
@@ -844,7 +872,68 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "006ebf10",
+   "bytes": 42,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ebf40",
+   "bytes": 27,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ebf60",
+   "bytes": 13,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ebf70",
+   "bytes": 62,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ebfb0",
+   "bytes": 174,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ec060",
+   "bytes": 39,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ec090",
+   "bytes": 51,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ec0d0",
+   "bytes": 27,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ec0f0",
+   "bytes": 176,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "006ec1a0",
+   "bytes": 38,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -853,86 +942,6 @@
    "population": "population-09",
    "source": "src/recovered/006eb2c0.cpp",
    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ebf10",
-   "bytes": 42,
-   "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ToolTip_ptr/DynamicVectorClass_ToolTip_ptr_Clear_006ebf10.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ebf40",
-   "bytes": 27,
-   "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ToolTip_ptr/DynamicVectorClass_ToolTip_ptr_ID_pointer_006ebf40.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ebf60",
-   "bytes": 13,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ToolTip_ptr/VectorClass_ToolTip_ptr_Fetch_006ebf60.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ebf70",
-   "bytes": 62,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ToolTip_ptr/VectorClass_ToolTip_ptr_operator_equal_006ebf70.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ebfb0",
-   "bytes": 174,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ToolTip_ptr/VectorClass_ToolTip_ptr_Resize_006ebfb0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ec060",
-   "bytes": 39,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ToolTip_ptr/VectorClass_ToolTip_ptr_Clear_006ec060.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ec090",
-   "bytes": 51,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ToolTip_ptr/VectorClass_ToolTip_ptr_ID_object_006ec090.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ec0d0",
-   "bytes": 27,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ToolTip_ptr/VectorClass_ToolTip_ptr_ID_pointer_006ec0d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ec0f0",
-   "bytes": 176,
-   "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ToolTip_ptr/DynamicVectorClass_ToolTip_ptr_Resize_006ec0f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006ec1a0",
-   "bytes": 38,
-   "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ToolTip_ptr/DynamicVectorClass_ToolTip_ptr_ID_object_006ec1a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {
    "kind": "split",
@@ -952,7 +961,12 @@
   }
  ],
  "unit_functions": 42,
- "data_unproven": [],
+ "data_unproven": [
+  {
+   "symbol": "??_7?$VectorClass@USubzoneConnectionStruct@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z"
+  }
+ ],
  "stand_in_references": [
   {
    "site": "00738420",
@@ -963,8 +977,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 13,
-  "bytes": 818
+  "rows": 3,
+  "bytes": 169
  },
  "residual_flipped": {
   "rows": 0,

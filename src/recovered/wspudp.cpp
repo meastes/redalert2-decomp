@@ -675,6 +675,15 @@ unsigned int UDPInterfaceClass::Protocol_Event_Message(int socket)
 // Compiler-generated with the vtable (the destructor inlined). No source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<unsigned char *>::Fetch (0x0076D600; VectorClass<unsigned char *> vtable 0x007afbcc slot 6).
+// VectorClass<unsigned char *>::operator equal (0x0076D610; VectorClass<unsigned char *> vtable 0x007afbcc slot 1).
+// VectorClass<unsigned char *>::Resize (0x0076D650; VectorClass<unsigned char *> vtable 0x007afbcc slot 2).
+// VectorClass<unsigned char *>::Clear (0x0076D700; VectorClass<unsigned char *> vtable 0x007afbcc slot 3).
+// VectorClass<unsigned char *>::ID_object (0x0076D730; VectorClass<unsigned char *> vtable 0x007afbcc slot 4).
+// VectorClass<unsigned char *>::ID_pointer (0x0076D770; VectorClass<unsigned char *> vtable 0x007afbcc slot 5).
+
+
 // DynamicVectorClass<unsigned char *>::Resize (0x0076D790)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2641).

@@ -998,3 +998,9 @@ void ScoreAnimClass::Pause()
 
 // void *ScorePrintClass::`scalar deleting destructor'(unsigned int flags) (0x006683B0)
 // Compiler-generated with the vtable. No source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ScoreAnimClass *>::Add (0x006684F0).
+// Layout and behaviour: shared/vector_class.hpp. The Score unit's out-of-line copy
+// (ScoreClass::Anims; called six times from 0x006647F2-0x00664ECF).

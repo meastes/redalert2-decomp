@@ -7,10 +7,6 @@
 
 #include "shared/shape_file.hpp"
 #include "shared/unknown_geometry.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/map_seed.hpp"
 #include "shared/load_dlg.hpp"
 #include "shared/dialog_create.hpp"
@@ -808,3 +804,16 @@ extern "C" void __cdecl recover_53c9d0() { request_53c9d0((unsigned int)receiver
 
 // LoadOptionsClass::`scalar deleting destructor'(unsigned int) (0x0053C9F0)
 // Compiler-generated with the vtable; the destructor 0x0053B130 and the VectorClass destructor are expanded inline.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<FileEntryClass *>::Clear (0x0053CA70; DynamicVectorClass<FileEntryClass *> vtable 0x007a5844 slot 3).
+// DynamicVectorClass<FileEntryClass *>::ID_pointer (0x0053CAA0; DynamicVectorClass<FileEntryClass *> vtable 0x007a5844 slot 5).
+// VectorClass<FileEntryClass *>::Fetch (0x0053CAC0; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 6).
+// VectorClass<FileEntryClass *>::operator equal (0x0053CAD0; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 1).
+// VectorClass<FileEntryClass *>::Resize (0x0053CB10; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 2).
+// VectorClass<FileEntryClass *>::Clear (0x0053CBC0; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 3).
+// VectorClass<FileEntryClass *>::ID_object (0x0053CBF0; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 4).
+// VectorClass<FileEntryClass *>::ID_pointer (0x0053CC30; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 5).
+// DynamicVectorClass<FileEntryClass *>::Resize (0x0053CC50; DynamicVectorClass<FileEntryClass *> vtable 0x007a5844 slot 2).
+// DynamicVectorClass<FileEntryClass *>::ID_object (0x0053CD00; DynamicVectorClass<FileEntryClass *> vtable 0x007a5844 slot 4).

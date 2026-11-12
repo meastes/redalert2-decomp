@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2063,
+ "compile_group": 1525,
  "code": [
   {
    "symbol": "_$E2",
@@ -204,6 +204,18 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?Clear@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEXXZ",
+   "entry": "004c20a0",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHPBUDrawRecord@FoggedObjectClass@@@Z",
+   "entry": "004c20d0",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
    "symbol": "?Fetch@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UBE?AUDrawRecord@FoggedObjectClass@@H@Z",
    "entry": "004c20f0",
    "body_bytes": 41,
@@ -222,10 +234,34 @@
    "padding_bytes": 13
   },
   {
+   "symbol": "?Clear@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UAEXXZ",
+   "entry": "004c2290",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?ID@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z",
+   "entry": "004c22c0",
+   "body_bytes": 70,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?ID@?$VectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHPBUDrawRecord@FoggedObjectClass@@@Z",
+   "entry": "004c2310",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
    "symbol": "?Resize@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAE_NHPBUDrawRecord@FoggedObjectClass@@@Z",
    "entry": "004c2330",
    "body_bytes": 269,
    "padding_bytes": 3
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z",
+   "entry": "004c2440",
+   "body_bytes": 54,
+   "padding_bytes": 10
   },
   {
    "symbol": "?Increase_Table_Size@?$IndexClass@HPAVFoggedObjectClass@@@@QAE_NH@Z",
@@ -246,7 +282,7 @@
    "padding_bytes": 12
   }
  ],
- "code_bytes": 9840,
+ "code_bytes": 10144,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -931,7 +967,44 @@
    "cause": "differs when the lines of later files are gathered ahead of it"
   }
  ],
- "joined": [],
+ "joined": [
+  {
+   "entry": "004c20a0",
+   "bytes": 42,
+   "population": "population-4442",
+   "bound": "own frozen bound (population-4442)"
+  },
+  {
+   "entry": "004c20d0",
+   "bytes": 27,
+   "population": "population-4442",
+   "bound": "own frozen bound (population-4442)"
+  },
+  {
+   "entry": "004c2290",
+   "bytes": 39,
+   "population": "population-4442",
+   "bound": "own frozen bound (population-4442)"
+  },
+  {
+   "entry": "004c22c0",
+   "bytes": 70,
+   "population": "population-4442",
+   "bound": "own frozen bound (population-4442)"
+  },
+  {
+   "entry": "004c2310",
+   "bytes": 27,
+   "population": "population-4442",
+   "bound": "own frozen bound (population-4442)"
+  },
+  {
+   "entry": "004c2440",
+   "bytes": 54,
+   "population": "population-4442",
+   "bound": "own frozen bound (population-4442)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -964,54 +1037,6 @@
    "population": "population-4352",
    "source": "src/recovered/classes/FoggedObjectClass/004c2080.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c20a0",
-   "bytes": 42,
-   "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_FoggedObjectClass__DrawRecord/DynamicVectorClass_FoggedObjectClass__DrawRecord_Clear_004c20a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c20d0",
-   "bytes": 27,
-   "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_FoggedObjectClass__DrawRecord/DynamicVectorClass_FoggedObjectClass__DrawRecord_ID_pointer_004c20d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c2290",
-   "bytes": 39,
-   "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_FoggedObjectClass__DrawRecord/VectorClass_FoggedObjectClass__DrawRecord_Clear_004c2290.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c22c0",
-   "bytes": 70,
-   "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_FoggedObjectClass__DrawRecord/VectorClass_FoggedObjectClass__DrawRecord_ID_object_004c22c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c2310",
-   "bytes": 27,
-   "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_FoggedObjectClass__DrawRecord/VectorClass_FoggedObjectClass__DrawRecord_ID_pointer_004c2310.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c2440",
-   "bytes": 54,
-   "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_FoggedObjectClass__DrawRecord/DynamicVectorClass_FoggedObjectClass__DrawRecord_ID_object_004c2440.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
    "kind": "split",
@@ -1059,8 +1084,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 13,
-  "bytes": 823
+  "rows": 7,
+  "bytes": 564
  },
  "residual_flipped": {
   "rows": 0,

@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2006,
+ "compile_group": 1468,
  "code": [
   {
    "symbol": "_$E2",
@@ -244,9 +244,15 @@
    "entry": "006683b0",
    "body_bytes": 32,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?Add@?$DynamicVectorClass@PAVScoreAnimClass@@@@QAE_NABQAVScoreAnimClass@@@Z",
+   "entry": "006684f0",
+   "body_bytes": 80,
+   "padding_bytes": 0
   }
  ],
- "code_bytes": 15968,
+ "code_bytes": 16048,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -1424,7 +1430,14 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "006684f0",
+   "bytes": 80,
+   "population": "population-3299",
+   "bound": "own frozen bound (population-3299)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1561,14 +1574,6 @@
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreBigFontClass/ScoreBigFontClass_scalar_deleting_destructor_00668490.cpp",
    "cause": "frozen in another population's inventory pass (population-3086)"
-  },
-  {
-   "kind": "split",
-   "entry": "006684f0",
-   "bytes": 80,
-   "population": "population-3299",
-   "source": "src/recovered/classes/DynamicVectorClass_ScoreAnimClass_ptr/DynamicVectorClass_ScoreAnimClass_ptr_Add_006684f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3299)"
   }
  ],
  "unit_functions": 66,
@@ -1585,8 +1590,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 18,
-  "bytes": 2215
+  "rows": 17,
+  "bytes": 2135
  },
  "residual_flipped": {
   "rows": 0,

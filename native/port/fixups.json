@@ -177,20 +177,6 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/DynamicVectorClass_HashObject_unsigned_int_unsigned_int/DynamicVectorClass_HashObject_unsigned_int_unsigned_int_Clear_0056ad40.cpp",
-   "old": "template <class A0, class A1>\nstruct HashObject;",
-   "new": "#include \"shared/hash_object.hpp\"",
-   "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way).",
-   "verified": true
-  },
-  {
-   "source": "src/recovered/classes/VectorClass_HashObject_unsigned_int_unsigned_int/VectorClass_HashObject_unsigned_int_unsigned_int_Clear_0056c590.cpp",
-   "old": "template <class A0, class A1>\nstruct HashObject;",
-   "new": "#include \"shared/hash_object.hpp\"",
-   "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way).",
-   "verified": true
-  },
-  {
    "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/DynamicVectorClass_SubzoneConnectionHash_Clear_0056adb0.cpp",
    "old": "class SubzoneConnectionStruct;\n\ntemplate <class A0, class A1>\nstruct HashObject;",
    "new": "#include \"shared/map_elements.hpp\"\n#include \"shared/hash_object.hpp\"",
@@ -202,13 +188,6 @@
    "old": "class SubzoneConnectionStruct;\n\ntemplate <class A0, class A1>\nstruct HashObject;",
    "new": "#include \"shared/map_elements.hpp\"\n#include \"shared/hash_object.hpp\"",
    "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way).",
-   "verified": true
-  },
-  {
-   "source": "src/recovered/classes/VectorClass_TPoint3D_int/VectorClass_TPoint3D_int_Clear_0045ef30.cpp",
-   "old": "template <class A0>\nstruct TPoint3D;",
-   "new": "#define RA2_COORD_TPOINT3D\n#include \"shared/coord.hpp\"",
-   "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way). TPoint3D<T> is shared/coord.hpp's, enabled by RA2_COORD_TPOINT3D (this group holds this file only).",
    "verified": true
   },
   {

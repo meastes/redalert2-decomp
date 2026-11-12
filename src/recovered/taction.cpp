@@ -1522,8 +1522,6 @@ bool TActionClass::unknown_func_6b1710(HouseClass *house, ObjectClass *object, T
 
 // bool TActionClass::unknown_weapon_explosion_at_waypoint(...) (0x006B1810)
 // The explosion of weapon type Data.Value at waypoint +0x44 (ground height, raised on a bridge): its warhead's damage animation, Unknown_0047F600 and Unknown_0047E2C0 with the weapon's +0xA4 damage; always true.
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
 #include "shared/weapon_type.hpp"
 
 bool TActionClass::unknown_weapon_explosion_at_waypoint(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
@@ -2518,3 +2516,16 @@ template<> FixedString<32> FixedString<32>::operator=(FixedString<32> const &oth
     if (&other != this) memcpy(Buffer, other.Buffer, 32);
     return *this;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TActionClass *>::Clear (0x006B3260; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 3).
+// DynamicVectorClass<TActionClass *>::ID_pointer (0x006B3290; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 5).
+// VectorClass<TActionClass *>::Fetch (0x006B32B0; VectorClass<TActionClass *> vtable 0x007ac610 slot 6).
+// VectorClass<TActionClass *>::operator equal (0x006B3300; VectorClass<TActionClass *> vtable 0x007ac610 slot 1).
+// VectorClass<TActionClass *>::Resize (0x006B3340; VectorClass<TActionClass *> vtable 0x007ac610 slot 2).
+// VectorClass<TActionClass *>::Clear (0x006B33F0; VectorClass<TActionClass *> vtable 0x007ac610 slot 3).
+// VectorClass<TActionClass *>::ID_object (0x006B3420; VectorClass<TActionClass *> vtable 0x007ac610 slot 4).
+// VectorClass<TActionClass *>::ID_pointer (0x006B3460; VectorClass<TActionClass *> vtable 0x007ac610 slot 5).
+// DynamicVectorClass<TActionClass *>::Resize (0x006B3480; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 2).
+// DynamicVectorClass<TActionClass *>::ID_object (0x006B3530; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 4).

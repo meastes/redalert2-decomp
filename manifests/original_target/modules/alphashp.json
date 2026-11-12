@@ -682,7 +682,7 @@
    "bytes": 42,
    "population": "population-4442",
    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_Clear_0041fa90.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_CLEAR"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -690,7 +690,7 @@
    "bytes": 27,
    "population": "population-4442",
    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_ID_pointer_0041fac0.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_ID_POINTER"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -698,7 +698,7 @@
    "bytes": 13,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Fetch_0041fae0.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_FETCH"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -706,7 +706,7 @@
    "bytes": 62,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_operator_equal_0041faf0.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_EQUAL"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -714,7 +714,7 @@
    "bytes": 174,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Resize_0041fb30.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_RESIZE"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -722,7 +722,7 @@
    "bytes": 39,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Clear_0041fbe0.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_CLEAR"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -730,7 +730,7 @@
    "bytes": 51,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_ID_object_0041fc10.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_ID_OBJECT"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -738,7 +738,7 @@
    "bytes": 27,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_ID_pointer_0041fc50.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_ID_POINTER"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -746,7 +746,7 @@
    "bytes": 176,
    "population": "population-4442",
    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_Resize_0041fc70.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_RESIZE"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",
@@ -754,7 +754,7 @@
    "bytes": 38,
    "population": "population-4442",
    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_ID_object_0041fd20.cpp",
-   "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_ID_OBJECT"
+   "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
    "kind": "split",

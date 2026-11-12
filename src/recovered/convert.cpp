@@ -31,9 +31,6 @@ DynamicVectorClass<ConvertClass *> ConvertClass::Drawers;
 
 
 // Builds indexed or hicolor translation tables and registers the converter.
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
 
 ConvertClass::ConvertClass(PaletteClass const &artpalette, PaletteClass const &screenpalette,
                           Surface *surface, int levels, bool quick)
@@ -1119,3 +1116,16 @@ void BlitTranslucentWriteAlpha<unsigned short>::BlitForward(void *target, void c
 
 // 0048d4d0: RLEBlitTransLucent25ZReadWrite_unsigned_short scalar deleting destructor.
 // Emitted naturally by its new expression in ConvertClass_Initialize_Blitters_00483b00.cpp.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ConvertClass *>::Clear (0x00486240; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 3).
+// DynamicVectorClass<ConvertClass *>::ID_pointer (0x00486270; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 5).
+// VectorClass<ConvertClass *>::Fetch (0x00486290; VectorClass<ConvertClass *> vtable 0x0079df50 slot 6).
+// VectorClass<ConvertClass *>::operator equal (0x0048D970; VectorClass<ConvertClass *> vtable 0x0079df50 slot 1).
+// VectorClass<ConvertClass *>::Resize (0x0048D9B0; VectorClass<ConvertClass *> vtable 0x0079df50 slot 2).
+// VectorClass<ConvertClass *>::Clear (0x0048DA60; VectorClass<ConvertClass *> vtable 0x0079df50 slot 3).
+// VectorClass<ConvertClass *>::ID_object (0x0048DA90; VectorClass<ConvertClass *> vtable 0x0079df50 slot 4).
+// VectorClass<ConvertClass *>::ID_pointer (0x0048DAD0; VectorClass<ConvertClass *> vtable 0x0079df50 slot 5).
+// DynamicVectorClass<ConvertClass *>::Resize (0x0048DAF0; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 2).
+// DynamicVectorClass<ConvertClass *>::ID_object (0x0048DBA0; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 4).

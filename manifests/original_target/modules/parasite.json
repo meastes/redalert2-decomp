@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2024,
+ "compile_group": 1486,
  "code": [
   {
    "symbol": "_$E2",
@@ -238,9 +238,69 @@
    "entry": "00607df0",
    "body_bytes": 246,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?Clear@?$DynamicVectorClass@PAVParasiteClass@@@@UAEXXZ",
+   "entry": "00607ef0",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@PAVParasiteClass@@@@UAEHPBQAVParasiteClass@@@Z",
+   "entry": "00607f20",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Fetch@?$VectorClass@PAVParasiteClass@@@@UBEPAVParasiteClass@@H@Z",
+   "entry": "00607f40",
+   "body_bytes": 13,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "??8?$VectorClass@PAVParasiteClass@@@@UBE_NABV0@@Z",
+   "entry": "00607f50",
+   "body_bytes": 62,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "?Resize@?$VectorClass@PAVParasiteClass@@@@UAE_NHPBQAVParasiteClass@@@Z",
+   "entry": "00607f90",
+   "body_bytes": 174,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@PAVParasiteClass@@@@UAEXXZ",
+   "entry": "00608040",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?ID@?$VectorClass@PAVParasiteClass@@@@UAEHABQAVParasiteClass@@@Z",
+   "entry": "00608070",
+   "body_bytes": 51,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "?ID@?$VectorClass@PAVParasiteClass@@@@UAEHPBQAVParasiteClass@@@Z",
+   "entry": "006080b0",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Resize@?$DynamicVectorClass@PAVParasiteClass@@@@UAE_NHPBQAVParasiteClass@@@Z",
+   "entry": "006080d0",
+   "body_bytes": 176,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@PAVParasiteClass@@@@UAEHABQAVParasiteClass@@@Z",
+   "entry": "00608180",
+   "body_bytes": 38,
+   "padding_bytes": 10
   }
  ],
- "code_bytes": 8128,
+ "code_bytes": 8832,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -927,88 +987,69 @@
    "cause": "differs when the lines of later files are gathered ahead of it"
   }
  ],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00607ef0",
    "bytes": 42,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ParasiteClass_ptr/DynamicVectorClass_ParasiteClass_ptr_Clear_00607ef0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00607f20",
    "bytes": 27,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ParasiteClass_ptr/DynamicVectorClass_ParasiteClass_ptr_ID_pointer_00607f20.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00607f40",
    "bytes": 13,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ParasiteClass_ptr/VectorClass_ParasiteClass_ptr_Fetch_00607f40.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00607f50",
    "bytes": 62,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ParasiteClass_ptr/VectorClass_ParasiteClass_ptr_operator_equal_00607f50.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00607f90",
    "bytes": 174,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ParasiteClass_ptr/VectorClass_ParasiteClass_ptr_Resize_00607f90.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00608040",
    "bytes": 39,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ParasiteClass_ptr/VectorClass_ParasiteClass_ptr_Clear_00608040.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00608070",
    "bytes": 51,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ParasiteClass_ptr/VectorClass_ParasiteClass_ptr_ID_object_00608070.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "006080b0",
    "bytes": 27,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_ParasiteClass_ptr/VectorClass_ParasiteClass_ptr_ID_pointer_006080b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "006080d0",
    "bytes": 176,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ParasiteClass_ptr/DynamicVectorClass_ParasiteClass_ptr_Resize_006080d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "bound": "own frozen bound (population-1622)"
   },
   {
-   "kind": "split",
    "entry": "00608180",
    "bytes": 38,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ParasiteClass_ptr/DynamicVectorClass_ParasiteClass_ptr_ID_object_00608180.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
+   "bound": "own frozen bound (population-1622)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "006081b0",
@@ -1036,8 +1077,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 12,
-  "bytes": 795
+  "rows": 2,
+  "bytes": 146
  },
  "residual_flipped": {
   "rows": 0,

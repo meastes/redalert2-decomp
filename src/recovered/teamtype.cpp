@@ -7,9 +7,6 @@
 
 #define TYPELIST_IMPLEMENT_DEFAULT_CONSTRUCTOR
 #define TYPELIST_IMPLEMENT_COPY_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
-#define VECTOR_IMPLEMENT_VECTOR_CLEAR
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
 #include "shared/team_type.hpp"
@@ -824,5 +821,18 @@ void __fastcall Unknown_006c0220()
 // Compiler-emitted from shared/team_type.hpp in this unit; no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>::Fetch (0x006C03C0).
+// VectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>::operator== (0x006C0440).
+// VectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>::Resize (0x006C04A0).
+// VectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>::Clear (0x006C05B0).
+
+
 // DynamicVectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>> scalar deleting destructor (0x006C08D0; vtable 0x007ACA80 slot 0):
 // compiler generated in this unit with the vtable TeamTypeClass::Suggested_New_Teams (0x006BED50) constructs (shared/vector_class.hpp); no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TeamTypeClass const *>::operator= (0x006C0930).
+// Called at 0x006BF12F, where a VectorClass<TeamTypeClass const *> (vtable
+// 0x007A2EE4, named by its RTTI) is copy-constructed inline.

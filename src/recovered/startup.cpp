@@ -1327,6 +1327,12 @@ void Unknown_00691320()
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<unsigned long>::Clear (0x006913F0; DynamicVectorClass<unsigned long> vtable 0x007ab9a0 slot 3).
+// DynamicVectorClass<unsigned long>::ID_pointer (0x00691420; DynamicVectorClass<unsigned long> vtable 0x007ab9a0 slot 5).
+// VectorClass<unsigned long>::Fetch (0x00691440; VectorClass<unsigned long> vtable 0x007ab9c0 slot 6).
+
+
 // HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned long context) (0x00691450)
 // comip.h's _com_ptr_t::CreateInstance for IUnknown: releases the held
 // interface, then creates the object (a local or remote server is created
@@ -1353,3 +1359,14 @@ HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned
     }
     return result;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<unsigned long>::operator equal (0x006983F0; VectorClass<unsigned long> vtable 0x007ab9c0 slot 1).
+// VectorClass<unsigned long>::Resize (0x00698430; VectorClass<unsigned long> vtable 0x007ab9c0 slot 2).
+// VectorClass<unsigned long>::Clear (0x006984E0; VectorClass<unsigned long> vtable 0x007ab9c0 slot 3).
+// VectorClass<unsigned long>::ID_object (0x00698510; VectorClass<unsigned long> vtable 0x007ab9c0 slot 4).
+// VectorClass<unsigned long>::ID_pointer (0x00698550; VectorClass<unsigned long> vtable 0x007ab9c0 slot 5).
+// DynamicVectorClass<unsigned long>::Resize (0x00698570; DynamicVectorClass<unsigned long> vtable 0x007ab9a0 slot 2).
+// Original00698620: appends CoRegisterClassObject registration cookies.
+// DynamicVectorClass<unsigned long>::ID_object (0x00698670; DynamicVectorClass<unsigned long> vtable 0x007ab9a0 slot 4).

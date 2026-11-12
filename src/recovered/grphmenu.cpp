@@ -272,3 +272,16 @@ void GraphicMenu::Set_Background(Wstring const &background)
 {
     Background = background;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<GraphicMenuItem *>::Clear (0x004DEF30; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 3).
+// DynamicVectorClass<GraphicMenuItem *>::ID_pointer (0x004DEF60; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 5).
+// VectorClass<GraphicMenuItem *>::Fetch (0x004DEF80; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 6).
+// VectorClass<GraphicMenuItem *>::operator equal (0x004DEFC0; VectorClass<GraphicMenuItem *> vtable 0x007a2b64 slot 1).
+// VectorClass<GraphicMenuItem *>::Resize (0x004DF000; VectorClass<GraphicMenuItem *> vtable 0x007a2b64 slot 2).
+// VectorClass<GraphicMenuItem *>::Clear (0x004DF0B0; VectorClass<GraphicMenuItem *> vtable 0x007a2b64 slot 3).
+// VectorClass<GraphicMenuItem *>::ID_object (0x004DF0E0; VectorClass<GraphicMenuItem *> vtable 0x007a2b64 slot 4).
+// VectorClass<GraphicMenuItem *>::ID(GraphicMenuItem * const *) (vtable 0x007A2B64 slot 5) (0x004DF120).
+// DynamicVectorClass<GraphicMenuItem *>::Resize (0x004DF140; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 2).
+// DynamicVectorClass<GraphicMenuItem *>::ID_object (0x004DF1F0; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 4).

@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2023,
+ "compile_group": 1485,
  "code": [
   {
    "symbol": "_$E2",
@@ -394,9 +394,15 @@
    "entry": "00663440",
    "body_bytes": 68,
    "padding_bytes": 12
+  },
+  {
+   "symbol": "??4?$VectorClass@VCell@@@@QAEAAV0@ABV0@@Z",
+   "entry": "00663590",
+   "body_bytes": 124,
+   "padding_bytes": 4
   }
  ],
- "code_bytes": 31152,
+ "code_bytes": 31280,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -5373,7 +5379,14 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00663590",
+   "bytes": 124,
+   "population": "population-3287",
+   "bound": "own frozen bound (population-3287)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -5486,14 +5499,6 @@
    "population": "population-19",
    "source": "src/recovered/00663540.cpp",
    "cause": "frozen in another population's inventory pass (population-19)"
-  },
-  {
-   "kind": "split",
-   "entry": "00663590",
-   "bytes": 124,
-   "population": "population-3287",
-   "source": "src/recovered/classes/VectorClass_Cell/VectorClass_Cell_operator_assign_00663590.cpp",
-   "cause": "frozen in another population's inventory pass (population-3287)"
   }
  ],
  "unit_functions": 83,
@@ -5539,8 +5544,8 @@
  ],
  "stand_in_reference_count": 4,
  "residual_split": {
-  "rows": 15,
-  "bytes": 1495
+  "rows": 14,
+  "bytes": 1371
  },
  "residual_flipped": {
   "rows": 0,
