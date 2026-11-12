@@ -2528,25 +2528,28 @@
   "joined": [],
   "residuals": [
    {
+    "kind": "split",
     "entry": "006fe5f0",
+    "bytes": 1,
+    "population": "population-3817",
     "source": "src/recovered/006fe5f0.cpp",
-    "population": "population-3817",
-    "bytes": 1,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "006fe600",
-    "source": "src/recovered/006fe600.cpp",
-    "population": "population-3817",
     "bytes": 1,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-3817",
+    "source": "src/recovered/006fe600.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "0070a240",
-    "source": "src/recovered/0070a240.cpp",
-    "population": "population-42",
     "bytes": 27,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-42",
+    "source": "src/recovered/0070a240.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
    }
   ],
   "unit_functions": 126
@@ -2571,165 +2574,188 @@
   "joined": [],
   "residuals": [
    {
+    "kind": "split",
     "entry": "00513260",
+    "bytes": 1,
+    "population": "population-3817",
     "source": "src/recovered/00513260.cpp",
-    "population": "population-3817",
-    "bytes": 1,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "00513270",
+    "bytes": 1,
+    "population": "population-3817",
     "source": "src/recovered/00513270.cpp",
-    "population": "population-3817",
-    "bytes": 1,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "00513280",
+    "bytes": 1,
+    "population": "population-3817",
     "source": "src/recovered/00513280.cpp",
-    "population": "population-3817",
-    "bytes": 1,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "005173a0",
-    "source": "src/recovered/005173a0.cpp",
+    "bytes": 1,
     "population": "population-4352",
-    "bytes": 1,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "source": "src/recovered/005173a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "005173b0",
-    "source": "src/recovered/005173b0.cpp",
-    "population": "population-3817",
     "bytes": 1,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-3817",
+    "source": "src/recovered/005173b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "0051a870",
-    "source": "src/recovered/0051a870.cpp",
-    "population": "population-124",
     "bytes": 16,
-    "cause": "lives in population-124; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-124",
+    "source": "src/recovered/0051a870.cpp",
+    "cause": "frozen in another population's inventory pass (population-124)"
    },
    {
+    "kind": "split",
     "entry": "0051b5f0",
-    "source": "src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp",
-    "population": "population-2774",
     "bytes": 559,
-    "cause": "lives in population-2774; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-2774",
+    "source": "src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2774)"
    },
    {
+    "kind": "split",
     "entry": "0051e0a0",
-    "source": "src/recovered/0051e0a0.cpp",
-    "population": "population-10",
     "bytes": 42,
-    "cause": "lives in population-10; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-10",
+    "source": "src/recovered/0051e0a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-10)"
    },
    {
+    "kind": "split",
     "entry": "0051e0d0",
-    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0051e0d0.cpp",
+    "bytes": 27,
     "population": "population-11",
-    "bytes": 27,
-    "cause": "lives in population-11; the unit's inventory pass does not hold the same frozen bound for it"
+    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0051e0d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-11)"
    },
    {
+    "kind": "split",
     "entry": "0051e0f0",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Fetch_0051e0f0.cpp",
-    "population": "population-1597",
     "bytes": 13,
-    "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Fetch_0051e0f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
+    "kind": "split",
     "entry": "0051e100",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_operator_equal_0051e100.cpp",
-    "population": "population-1597",
     "bytes": 62,
-    "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_operator_equal_0051e100.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
+    "kind": "split",
     "entry": "0051e140",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Resize_0051e140.cpp",
-    "population": "population-1597",
     "bytes": 174,
-    "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Resize_0051e140.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
+    "kind": "split",
     "entry": "0051e1f0",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Clear_0051e1f0.cpp",
-    "population": "population-1597",
     "bytes": 39,
-    "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_Clear_0051e1f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
+    "kind": "split",
     "entry": "0051e220",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_object_0051e220.cpp",
-    "population": "population-1597",
     "bytes": 51,
-    "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0051e260",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_pointer_0051e260.cpp",
     "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_object_0051e220.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "0051e260",
     "bytes": 27,
-    "cause": "lives in population-1597; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/VectorClass_CCINIClass_ptr_ID_pointer_0051e260.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
+    "kind": "split",
     "entry": "0051e280",
-    "source": "src/recovered/classes/DynamicVectorClass_CCINIClass_ptr/DynamicVectorClass_CCINIClass_ptr_Resize_0051e280.cpp",
-    "population": "population-2685",
     "bytes": 176,
-    "cause": "lives in population-2685; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-2685",
+    "source": "src/recovered/classes/DynamicVectorClass_CCINIClass_ptr/DynamicVectorClass_CCINIClass_ptr_Resize_0051e280.cpp",
+    "cause": "frozen in another population's inventory pass (population-2685)"
    },
    {
+    "kind": "split",
     "entry": "0051e330",
-    "source": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
-    "population": "population-14",
     "bytes": 38,
-    "cause": "lives in population-14; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-14",
+    "source": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
+    "cause": "frozen in another population's inventory pass (population-14)"
    },
    {
+    "kind": "split",
     "entry": "0051e360",
-    "source": "src/recovered/0051e360.cpp",
-    "population": "population-19",
     "bytes": 80,
-    "cause": "lives in population-19; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-19",
+    "source": "src/recovered/0051e360.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
    },
    {
+    "kind": "split",
     "entry": "0051e600",
-    "source": "src/recovered/classes/rc_ptr_WDTTerritory/rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600.cpp",
-    "population": "population-4088",
     "bytes": 106,
-    "cause": "lives in population-4088; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4088",
+    "source": "src/recovered/classes/rc_ptr_WDTTerritory/rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600.cpp",
+    "cause": "frozen in another population's inventory pass (population-4088)"
    },
    {
+    "kind": "split",
     "entry": "0051e670",
+    "bytes": 73,
+    "population": "population-15",
     "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e670.cpp",
-    "population": "population-15",
-    "bytes": 73,
-    "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-15)"
    },
    {
+    "kind": "split",
     "entry": "0051e6c0",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e6c0.cpp",
-    "population": "population-15",
     "bytes": 73,
-    "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e6c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
    },
    {
+    "kind": "split",
     "entry": "0051e710",
-    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e710.cpp",
-    "population": "population-22",
     "bytes": 74,
-    "cause": "lives in population-22; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_CCINIClass_ptr/0051e710.cpp",
+    "cause": "frozen in another population's inventory pass (population-22)"
    },
    {
+    "kind": "split",
     "entry": "0051e7f0",
-    "source": "src/recovered/interpal/Int_statics_init_0051e7f0.cpp",
-    "population": "population-3701",
     "bytes": 15,
-    "cause": "lives in population-3701; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-3701",
+    "source": "src/recovered/interpal/Int_statics_init_0051e7f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3701)"
    }
   ],
   "unit_functions": 449
@@ -2863,396 +2889,452 @@
   "joined": [],
   "residuals": [
    {
+    "kind": "split",
     "entry": "004c7ac0",
-    "source": "src/recovered/classes/FootClass/004c7ac0.cpp",
-    "population": "population-02",
     "bytes": 56,
-    "cause": "lives in population-02; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-02",
+    "source": "src/recovered/classes/FootClass/004c7ac0.cpp",
+    "cause": "frozen in another population's inventory pass (population-02)"
    },
    {
+    "kind": "split",
     "entry": "004c9bc0",
+    "bytes": 3,
+    "population": "population-4352",
     "source": "src/recovered/classes/FootClass/004c9bc0.cpp",
-    "population": "population-4352",
-    "bytes": 3,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "004cd060",
+    "bytes": 3,
+    "population": "population-09",
     "source": "src/recovered/004cd060.cpp",
-    "population": "population-09",
-    "bytes": 3,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
+    "kind": "split",
     "entry": "004cd070",
+    "bytes": 3,
+    "population": "population-09",
     "source": "src/recovered/004cd070.cpp",
-    "population": "population-09",
-    "bytes": 3,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
+    "kind": "split",
     "entry": "004cd9b0",
+    "bytes": 15,
+    "population": "population-4352",
     "source": "src/recovered/004cd9b0.cpp",
-    "population": "population-4352",
-    "bytes": 15,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "004cda80",
-    "source": "src/recovered/004cda80.cpp",
-    "population": "population-42",
     "bytes": 31,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-42",
+    "source": "src/recovered/004cda80.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
+    "kind": "split",
     "entry": "004cdaa0",
+    "bytes": 15,
+    "population": "population-42",
     "source": "src/recovered/004cdaa0.cpp",
-    "population": "population-42",
-    "bytes": 15,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
+    "kind": "split",
     "entry": "004cdab0",
+    "bytes": 7,
+    "population": "population-09",
     "source": "src/recovered/004cdab0.cpp",
-    "population": "population-09",
-    "bytes": 7,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
+    "kind": "split",
     "entry": "004cdac0",
-    "source": "src/recovered/004cdac0.cpp",
-    "population": "population-09",
     "bytes": 7,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-09",
+    "source": "src/recovered/004cdac0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
+    "kind": "split",
     "entry": "004cdbd0",
-    "source": "src/recovered/004cdbd0.cpp",
-    "population": "population-42",
     "bytes": 15,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-42",
+    "source": "src/recovered/004cdbd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
+    "kind": "split",
     "entry": "004cddd0",
+    "bytes": 3,
+    "population": "population-09",
     "source": "src/recovered/classes/ObjectClass/004cddd0.cpp",
-    "population": "population-09",
-    "bytes": 3,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
+    "kind": "split",
     "entry": "004cdde0",
-    "source": "src/recovered/classes/MissionClass/004cdde0.cpp",
-    "population": "population-09",
     "bytes": 3,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-09",
+    "source": "src/recovered/classes/MissionClass/004cdde0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
+    "kind": "split",
     "entry": "004cde10",
-    "source": "src/recovered/classes/FootClass/004cde10.cpp",
-    "population": "population-4352",
     "bytes": 30,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4352",
+    "source": "src/recovered/classes/FootClass/004cde10.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "004cde30",
+    "bytes": 42,
+    "population": "population-4442",
     "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/DynamicVectorClass_AbstractClass_ptr_Clear_004cde30.cpp",
-    "population": "population-4442",
-    "bytes": 42,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004cde60",
+    "bytes": 27,
+    "population": "population-4442",
     "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/DynamicVectorClass_AbstractClass_ptr_ID_pointer_004cde60.cpp",
-    "population": "population-4442",
-    "bytes": 27,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004cde80",
+    "bytes": 13,
+    "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/VectorClass_AbstractClass_ptr_Fetch_004cde80.cpp",
-    "population": "population-4442",
-    "bytes": 13,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004cde90",
-    "source": "src/recovered/004cde90.cpp",
-    "population": "population-45",
     "bytes": 22,
-    "cause": "lives in population-45; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-45",
+    "source": "src/recovered/004cde90.cpp",
+    "cause": "frozen in another population's inventory pass (population-45)"
    },
    {
+    "kind": "split",
     "entry": "004cdeb0",
-    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_Clear_004cdeb0.cpp",
-    "population": "population-4442",
     "bytes": 42,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_Clear_004cdeb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004cdee0",
+    "bytes": 27,
+    "population": "population-4442",
     "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_ID_pointer_004cdee0.cpp",
-    "population": "population-4442",
-    "bytes": 27,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004cdf00",
-    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_Fetch_004cdf00.cpp",
-    "population": "population-4442",
     "bytes": 13,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_Fetch_004cdf00.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004cdf10",
-    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_Fetch_004cdf10.cpp",
-    "population": "population-1683",
     "bytes": 28,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1683",
+    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_Fetch_004cdf10.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
    },
    {
+    "kind": "split",
     "entry": "004cdf30",
+    "bytes": 73,
+    "population": "population-15",
     "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/004cdf30.cpp",
-    "population": "population-15",
-    "bytes": 73,
-    "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-15)"
    },
    {
+    "kind": "split",
     "entry": "004cdf90",
-    "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/004cdf90.cpp",
+    "bytes": 73,
     "population": "population-12",
-    "bytes": 73,
-    "cause": "lives in population-12; the unit's inventory pass does not hold the same frozen bound for it"
+    "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/004cdf90.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
    },
    {
+    "kind": "split",
     "entry": "004cdfe0",
+    "bytes": 62,
+    "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/VectorClass_AbstractClass_ptr_operator_equal_004cdfe0.cpp",
-    "population": "population-4442",
-    "bytes": 62,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce020",
+    "bytes": 174,
+    "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/VectorClass_AbstractClass_ptr_Resize_004ce020.cpp",
-    "population": "population-4442",
-    "bytes": 174,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce0d0",
+    "bytes": 39,
+    "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/VectorClass_AbstractClass_ptr_Clear_004ce0d0.cpp",
-    "population": "population-4442",
-    "bytes": 39,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce100",
+    "bytes": 51,
+    "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/VectorClass_AbstractClass_ptr_ID_object_004ce100.cpp",
-    "population": "population-4442",
-    "bytes": 51,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce140",
+    "bytes": 27,
+    "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/VectorClass_AbstractClass_ptr_ID_pointer_004ce140.cpp",
-    "population": "population-4442",
-    "bytes": 27,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce160",
+    "bytes": 176,
+    "population": "population-4442",
     "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/DynamicVectorClass_AbstractClass_ptr_Resize_004ce160.cpp",
-    "population": "population-4442",
-    "bytes": 176,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce210",
-    "source": "src/recovered/004ce210.cpp",
-    "population": "population-19",
     "bytes": 80,
-    "cause": "lives in population-19; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-19",
+    "source": "src/recovered/004ce210.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
    },
    {
+    "kind": "split",
     "entry": "004ce260",
+    "bytes": 38,
+    "population": "population-4442",
     "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/DynamicVectorClass_AbstractClass_ptr_ID_object_004ce260.cpp",
-    "population": "population-4442",
-    "bytes": 38,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce290",
-    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_operator_equal_004ce290.cpp",
-    "population": "population-4442",
     "bytes": 62,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_operator_equal_004ce290.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce2d0",
-    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_Resize_004ce2d0.cpp",
-    "population": "population-4442",
     "bytes": 174,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_Resize_004ce2d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce380",
-    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_Clear_004ce380.cpp",
-    "population": "population-4442",
     "bytes": 39,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_Clear_004ce380.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce3b0",
-    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_ID_object_004ce3b0.cpp",
-    "population": "population-1704",
     "bytes": 51,
-    "cause": "lives in population-1704; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce3f0",
-    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_ID_pointer_004ce3f0.cpp",
     "population": "population-1704",
-    "bytes": 27,
-    "cause": "lives in population-1704; the unit's inventory pass does not hold the same frozen bound for it"
+    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_ID_object_004ce3b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1704)"
    },
    {
+    "kind": "split",
+    "entry": "004ce3f0",
+    "bytes": 27,
+    "population": "population-1704",
+    "source": "src/recovered/classes/VectorClass_FootClass_ptr/VectorClass_FootClass_ptr_ID_pointer_004ce3f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1704)"
+   },
+   {
+    "kind": "split",
     "entry": "004ce410",
-    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_Resize_004ce410.cpp",
-    "population": "population-4442",
     "bytes": 176,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_Resize_004ce410.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce4c0",
-    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_ID_object_004ce4c0.cpp",
-    "population": "population-4442",
     "bytes": 38,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/DynamicVectorClass_FootClass_ptr_ID_object_004ce4c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce4f0",
-    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_operator_equal_004ce4f0.cpp",
-    "population": "population-1683",
     "bytes": 82,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1683",
+    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_operator_equal_004ce4f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
    },
    {
+    "kind": "split",
     "entry": "004ce550",
-    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_Resize_004ce550.cpp",
-    "population": "population-2146",
     "bytes": 257,
-    "cause": "lives in population-2146; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-2146",
+    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_Resize_004ce550.cpp",
+    "cause": "frozen in another population's inventory pass (population-2146)"
    },
    {
+    "kind": "split",
     "entry": "004ce660",
-    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_Clear_004ce660.cpp",
-    "population": "population-1683",
     "bytes": 50,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-1683",
+    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_Clear_004ce660.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
    },
    {
+    "kind": "split",
     "entry": "004ce6a0",
-    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_ID_object_004ce6a0.cpp",
-    "population": "population-4442",
     "bytes": 70,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce6f0",
-    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_ID_pointer_004ce6f0.cpp",
-    "population": "population-1683",
-    "bytes": 27,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce710",
-    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_constructor_004ce710.cpp",
-    "population": "population-3307",
-    "bytes": 165,
-    "cause": "lives in population-3307; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce7c0",
-    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_Clear_004ce7c0.cpp",
-    "population": "population-1683",
-    "bytes": 53,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce800",
-    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_ID_pointer_004ce800.cpp",
-    "population": "population-1683",
-    "bytes": 27,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce820",
-    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_Resize_004ce820.cpp",
-    "population": "population-2187",
-    "bytes": 285,
-    "cause": "lives in population-2187; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce940",
-    "source": "src/recovered/004ce940.cpp",
-    "population": "population-67",
-    "bytes": 1,
-    "cause": "lives in population-67; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce950",
-    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_Add_004ce950.cpp",
-    "population": "population-1683",
-    "bytes": 87,
-    "cause": "lives in population-1683; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ce9b0",
-    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_ID_object_004ce9b0.cpp",
     "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_ID_object_004ce6a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce6f0",
+    "bytes": 27,
+    "population": "population-1683",
+    "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_ID_pointer_004ce6f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce710",
+    "bytes": 165,
+    "population": "population-3307",
+    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_constructor_004ce710.cpp",
+    "cause": "frozen in another population's inventory pass (population-3307)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce7c0",
+    "bytes": 53,
+    "population": "population-1683",
+    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_Clear_004ce7c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce800",
+    "bytes": 27,
+    "population": "population-1683",
+    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_ID_pointer_004ce800.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce820",
+    "bytes": 285,
+    "population": "population-2187",
+    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_Resize_004ce820.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce940",
+    "bytes": 1,
+    "population": "population-67",
+    "source": "src/recovered/004ce940.cpp",
+    "cause": "frozen in another population's inventory pass (population-67)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce950",
+    "bytes": 87,
+    "population": "population-1683",
+    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_Add_004ce950.cpp",
+    "cause": "frozen in another population's inventory pass (population-1683)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ce9b0",
     "bytes": 54,
-    "cause": "lives in population-4442; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_ID_object_004ce9b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
+    "kind": "split",
     "entry": "004ce9f0",
+    "bytes": 73,
+    "population": "population-15",
     "source": "src/recovered/classes/VectorClass_FootClass_ptr/004ce9f0.cpp",
-    "population": "population-15",
-    "bytes": 73,
-    "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-15)"
    },
    {
+    "kind": "split",
     "entry": "004cea40",
-    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/004cea40.cpp",
-    "population": "population-15",
     "bytes": 73,
-    "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/004cea40.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
    },
    {
+    "kind": "split",
     "entry": "004cea90",
+    "bytes": 84,
+    "population": "population-3307",
     "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_scalar_deleting_destructor_004cea90.cpp",
-    "population": "population-3307",
-    "bytes": 84,
-    "cause": "lives in population-3307; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-3307)"
    },
    {
+    "kind": "split",
     "entry": "004ceaf0",
-    "source": "src/recovered/classes/CellDistribution/CellDistribution_vector_deleting_destructor_004ceaf0.cpp",
-    "population": "population-3307",
     "bytes": 59,
-    "cause": "lives in population-3307; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "004ceb30",
-    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_scalar_deleting_destructor_004ceb30.cpp",
     "population": "population-3307",
-    "bytes": 84,
-    "cause": "lives in population-3307; the unit's inventory pass does not hold the same frozen bound for it"
+    "source": "src/recovered/classes/CellDistribution/CellDistribution_vector_deleting_destructor_004ceaf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3307)"
    },
    {
+    "kind": "split",
+    "entry": "004ceb30",
+    "bytes": 84,
+    "population": "population-3307",
+    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_scalar_deleting_destructor_004ceb30.cpp",
+    "cause": "frozen in another population's inventory pass (population-3307)"
+   },
+   {
+    "kind": "split",
     "entry": "004ceb90",
-    "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/004ceb90.cpp",
-    "population": "population-22",
     "bytes": 74,
-    "cause": "lives in population-22; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/004ceb90.cpp",
+    "cause": "frozen in another population's inventory pass (population-22)"
    }
   ],
   "unit_functions": 191
@@ -3295,165 +3377,188 @@
   "joined": [],
   "residuals": [
    {
+    "kind": "split",
     "entry": "0045efe0",
-    "source": "src/recovered/classes/BuildingTypeClass/BuildingTypeClass_Union_0045efe0.cpp",
-    "population": "population-4462",
     "bytes": 240,
-    "cause": "lives in population-4462; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4462",
+    "source": "src/recovered/classes/BuildingTypeClass/BuildingTypeClass_Union_0045efe0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4462)"
    },
    {
+    "kind": "split",
     "entry": "00479c90",
-    "source": "src/recovered/00479c90.cpp",
+    "bytes": 13,
     "population": "population-3817",
-    "bytes": 13,
-    "cause": "lives in population-3817; the unit's inventory pass does not hold the same frozen bound for it"
+    "source": "src/recovered/00479c90.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
+    "kind": "split",
     "entry": "00479ca0",
-    "source": "src/recovered/00479ca0.cpp",
-    "population": "population-148",
     "bytes": 22,
-    "cause": "lives in population-148; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-148",
+    "source": "src/recovered/00479ca0.cpp",
+    "cause": "frozen in another population's inventory pass (population-148)"
    },
    {
+    "kind": "split",
     "entry": "0047a120",
-    "source": "src/recovered/0047a120.cpp",
-    "population": "population-67",
     "bytes": 5,
-    "cause": "lives in population-67; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-67",
+    "source": "src/recovered/0047a120.cpp",
+    "cause": "frozen in another population's inventory pass (population-67)"
    },
    {
+    "kind": "split",
     "entry": "0047a130",
-    "source": "src/recovered/classes/CellClass/CellClass_Cell_Tube_0047a130.cpp",
-    "population": "population-4395",
     "bytes": 38,
-    "cause": "lives in population-4395; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4395",
+    "source": "src/recovered/classes/CellClass/CellClass_Cell_Tube_0047a130.cpp",
+    "cause": "frozen in another population's inventory pass (population-4395)"
    },
    {
+    "kind": "split",
     "entry": "0047a410",
-    "source": "src/recovered/classes/CellClass/0047a410.cpp",
-    "population": "population-4429",
     "bytes": 56,
-    "cause": "lives in population-4429; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4429",
+    "source": "src/recovered/classes/CellClass/0047a410.cpp",
+    "cause": "frozen in another population's inventory pass (population-4429)"
    },
    {
+    "kind": "split",
     "entry": "0047c2e0",
-    "source": "src/recovered/0047c2e0.cpp",
-    "population": "population-42",
     "bytes": 17,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-42",
+    "source": "src/recovered/0047c2e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
+    "kind": "split",
     "entry": "0047c300",
-    "source": "src/recovered/0047c300.cpp",
-    "population": "population-42",
     "bytes": 20,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-42",
+    "source": "src/recovered/0047c300.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
+    "kind": "split",
     "entry": "0047c360",
+    "bytes": 12,
+    "population": "population-4352",
     "source": "src/recovered/0047c360.cpp",
-    "population": "population-4352",
-    "bytes": 12,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "0047c370",
-    "source": "src/recovered/0047c370.cpp",
-    "population": "population-4352",
     "bytes": 12,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4352",
+    "source": "src/recovered/0047c370.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "0047c380",
+    "bytes": 15,
+    "population": "population-4352",
     "source": "src/recovered/0047c380.cpp",
-    "population": "population-4352",
-    "bytes": 15,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "0047c390",
-    "source": "src/recovered/0047c390.cpp",
-    "population": "population-4352",
     "bytes": 15,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4352",
+    "source": "src/recovered/0047c390.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "0047c900",
-    "source": "src/recovered/0047c900.cpp",
-    "population": "population-42",
     "bytes": 39,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047ce30",
-    "source": "src/recovered/0047ce30.cpp",
-    "population": "population-4352",
-    "bytes": 13,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047ce40",
-    "source": "src/recovered/0047ce40.cpp",
-    "population": "population-4352",
-    "bytes": 7,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047cea0",
-    "source": "src/recovered/0047cea0.cpp",
     "population": "population-42",
+    "source": "src/recovered/0047c900.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047ce30",
+    "bytes": 13,
+    "population": "population-4352",
+    "source": "src/recovered/0047ce30.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047ce40",
+    "bytes": 7,
+    "population": "population-4352",
+    "source": "src/recovered/0047ce40.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047cea0",
     "bytes": 19,
-    "cause": "lives in population-42; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-42",
+    "source": "src/recovered/0047cea0.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
+    "kind": "split",
     "entry": "0047cf10",
-    "source": "src/recovered/classes/CellClass/CellClass_Bridge_Adjusted_Height_0047CF10.cpp",
-    "population": "population-4352",
     "bytes": 23,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047cf70",
-    "source": "src/recovered/0047cf70.cpp",
-    "population": "population-09",
-    "bytes": 8,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047cf80",
-    "source": "src/recovered/classes/CellClass/0047cf80.cpp",
-    "population": "population-09",
-    "bytes": 6,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047cf90",
-    "source": "src/recovered/classes/CellClass/0047cf90.cpp",
-    "population": "population-09",
-    "bytes": 6,
-    "cause": "lives in population-09; the unit's inventory pass does not hold the same frozen bound for it"
-   },
-   {
-    "entry": "0047cfa0",
-    "source": "src/recovered/classes/CellClass/0047cfa0.cpp",
     "population": "population-4352",
+    "source": "src/recovered/classes/CellClass/CellClass_Bridge_Adjusted_Height_0047CF10.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047cf70",
+    "bytes": 8,
+    "population": "population-09",
+    "source": "src/recovered/0047cf70.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047cf80",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/CellClass/0047cf80.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047cf90",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/CellClass/0047cf90.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047cfa0",
     "bytes": 30,
-    "cause": "lives in population-4352; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-4352",
+    "source": "src/recovered/classes/CellClass/0047cfa0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
+    "kind": "split",
     "entry": "0047d090",
-    "source": "src/recovered/classes/DynamicVectorClass_ObjectClass_ptr/0047d090.cpp",
-    "population": "population-15",
     "bytes": 73,
-    "cause": "lives in population-15; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_ObjectClass_ptr/0047d090.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
    },
    {
+    "kind": "split",
     "entry": "0047d0e0",
-    "source": "src/recovered/classes/VectorClass_FoggedObjectClass_ptr/0047d0e0.cpp",
-    "population": "population-16",
     "bytes": 74,
-    "cause": "lives in population-16; the unit's inventory pass does not hold the same frozen bound for it"
+    "population": "population-16",
+    "source": "src/recovered/classes/VectorClass_FoggedObjectClass_ptr/0047d0e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-16)"
    }
   ],
   "unit_functions": 174
