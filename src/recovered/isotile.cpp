@@ -1,3 +1,17 @@
+// isotile.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/isotile.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/isometric_tile.hpp"
+#include "shared/isometric_tile_type.hpp"
+#include "shared/cell.hpp"
+#include "shared/map_view.hpp"
+#include "shared/anim.hpp"
+
+
 // bool IsometricTileClass::Mark(int mark) (0x00527A80)
 // Takes the tile off the map (mark 0) or puts it on (marks 1 and 3): for
 // every cell of the type's grid that has an image tile, the cell's tile
@@ -5,17 +19,6 @@
 // cleared (removing the overlay's cell animation sitting on the cell) and the
 // cell and its four straight neighbours are recomputed. Placing a tile then
 // deletes the object (the tile lives on in the cells).
-#include "shared/isometric_tile.hpp"
-#include "shared/isometric_tile_type.hpp"
-#include "shared/cell.hpp"
-#include "shared/map_view.hpp"
-#include "shared/anim.hpp"
-// @ref ?Ramp_Type@IsometricTileTypeClass@@QAEHH@Z=0052b6f0
-// @ref ?Fixup_LAT@CellClass@@QAEXXZ=00471d10
-// @ref ?unknown_tileset_a52ee8@@3HA=00a52ee8
-// @ref ?unknown_tileset_a52eec@@3HA=00a52eec
-// @ref ?unknown_tileset_a52f00@@3HA=00a52f00
-// @ref ?unknown_tileset_a6e038@@3HA=00a6e038
 
 bool IsometricTileClass::Mark(int mark)
 {
@@ -111,3 +114,104 @@ bool IsometricTileClass::Mark(int mark)
     }
     return true;
 }
+
+
+// IsometricTileClass::IsometricTileClass(int type, Cell const &cell) (0x00527ED0)
+// A tile of the given type; unless the cell is the "no cell" value it is
+// placed at the middle of the cell by slot 53 (qualified, expanded inline).
+
+IsometricTileClass::IsometricTileClass(int type, Cell const &cell) :
+    Type(IsoTileTypes[type])
+{
+    if (cell != unknown_geometry_k) {
+        CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
+        IsometricTileClass::Unlimbo(&coord, 0);
+    }
+    IsoTiles.Add(this);
+}
+
+
+// IsometricTileClass::~IsometricTileClass() (0x00527FD0)
+// Leaves the map (slot 52), then the tile list and the object list.
+
+IsometricTileClass::~IsometricTileClass()
+{
+    Unknown_006ECB90(this, true);
+    IsometricTileClass::Limbo();
+    Type = 0;
+    IsoTiles.Delete(this);
+    unknown_objects_ac0cb0.Delete(this);
+}
+
+
+// HRESULT __stdcall IsometricTileClass::Load(IStream *stream) (0x005280E0)
+
+HRESULT __stdcall IsometricTileClass::Load(IStream *stream)
+{
+    HRESULT result = ObjectClass::Load(stream);
+    if (SUCCEEDED(result)) {
+        new (this) IsometricTileClass(NoInitClass());
+        Swizzler.Swizzle((void **)&Type);
+    }
+    return result;
+}
+
+
+// HRESULT __stdcall IsometricTileClass::Save(IStream *stream, BOOL clear_dirty) (0x00528140)
+
+HRESULT __stdcall IsometricTileClass::Save(IStream *stream, BOOL clear_dirty)
+{
+    HRESULT result = AbstractClass::Save(stream, clear_dirty);
+    if (SUCCEEDED(result)) {
+        result = S_OK;
+    }
+    return result;
+}
+
+
+// bool IsometricTileClass::Unlimbo(CoordStruct const *coord, int dir) (0x00528160)
+// Places the tile at the coordinate and marks it mapped (slot 71).
+
+bool IsometricTileClass::Unlimbo(CoordStruct const *coord, int dir)
+{
+    unknown_76 = false;
+    Set_Coord(*coord);
+    return Mark(1);
+}
+
+
+// bool IsometricTileClass::Limbo() (0x00528190)
+// Takes the tile off the map (only while the 0x00A40958 flag is set).
+
+bool IsometricTileClass::Limbo()
+{
+    if (unknown_flag_a40958 && !unknown_76) {
+        Unselect();
+        unknown_slot54(true);
+        Mark(0);
+        unknown_76 = true;
+        unknown_75 = false;
+        return true;
+    }
+    return false;
+}
+
+
+// int IsometricTileClass::Size_Of() const (0x005281E0)
+// Compiler-emitted from shared/isometric_tile.hpp in this unit; no source of its own.
+
+
+// int IsometricTileClass::Kind_Of() const (0x005281F0)
+// Compiler-emitted from shared/isometric_tile.hpp in this unit; no source of its own.
+
+
+// HRESULT __stdcall IsometricTileClass::GetClassID(GUID *clsid) (0x00528200)
+// Compiler-emitted from shared/isometric_tile.hpp in this unit; no source of its own.
+
+
+// ObjectTypeClass *IsometricTileClass::Class_Of() const (0x00528240)
+// Compiler-emitted from shared/isometric_tile.hpp in this unit; no source of its own.
+
+
+// void IsometricTileClass::unknown_slot67(Point2D const &point, Rect const &window) (0x00528250)
+// Compiler-emitted from shared/isometric_tile.hpp in this unit; no source of its own.
