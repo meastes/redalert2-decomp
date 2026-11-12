@@ -98,6 +98,51 @@ class PourTests(unittest.TestCase):
             self.assertIn(chunk, text)
 
 
+class AfterMissTests(unittest.TestCase):
+    ENTRIES = [0x1000, 0x2000, 0x3000]
+
+    def test_a_fresh_miss_is_held(self):
+        self.assertEqual(refile_unit.after_miss('hoist', set(), set(), {0x2000}, self.ENTRIES),
+                         ('hoist', {0x2000}, set(), set()))
+
+    def test_a_held_row_that_still_differs_puts_the_files_up_to_it_in_place(self):
+        self.assertEqual(refile_unit.after_miss('hoist', {0x2000}, set(), {0x2000}, self.ENTRIES),
+                         ('hoist', {0x2000}, {0x1000, 0x2000}, set()))
+
+    def test_stalled_holding_reaches_the_plainer_forms(self):
+        # Every file already in place and the same rows still differ: nothing grows, so the
+        # loop must leave the gathered form instead of repeating it (unit globals).
+        everything = set(self.ENTRIES)
+        form, held, in_place, flipped = refile_unit.after_miss('hoist', {0x3000}, everything, {0x3000}, self.ENTRIES)
+        self.assertEqual((form, flipped), ('inplace', set()))
+        form, held, in_place, flipped = refile_unit.after_miss(form, held, in_place, {0x3000}, self.ENTRIES)
+        self.assertEqual((form, flipped), ('verbatim', set()))
+
+    def test_rows_that_differ_in_the_canonical_text_are_flipped_and_the_rest_start_again(self):
+        self.assertEqual(refile_unit.after_miss('verbatim', {0x3000}, set(self.ENTRIES), {0x3000}, self.ENTRIES),
+                         ('hoist', set(), set(), {0x3000}))
+        self.assertEqual(refile_unit.after_miss('verbatim', set(), set(), {0x3000}, self.ENTRIES, start='inplace')[0],
+                         'inplace')
+
+    def test_the_walk_always_ends(self):
+        # Whatever keeps differing, the forms run out and the rows flip within a bounded number of steps.
+        form, held, in_place, steps = 'hoist', set(), set(), 0
+        while True:
+            steps += 1
+            form, held, in_place, flipped = refile_unit.after_miss(form, held, in_place, {0x1000, 0x3000}, self.ENTRIES)
+            if flipped:
+                break
+            self.assertLess(steps, 8)
+        self.assertEqual(flipped, {0x1000, 0x3000})
+
+    def test_flipped_cause_carries_the_comparator_reason(self):
+        cause = refile_unit.flipped_cause(dict(entry='00003000', status='comparison-refused',
+                                               reason='Function symbol ambiguous/missing: ?Clear@X@@UAEXXZ'))
+        self.assertIn('not exact in the unit\'s text in any form', cause)
+        self.assertIn('Function symbol ambiguous/missing: ?Clear@X@@UAEXXZ', cause)
+        self.assertIn('differs', refile_unit.flipped_cause(dict(entry='00003000')))
+
+
 class PlanTests(unittest.TestCase):
     def setUp(self):
         self.texts = {'src/recovered/a.cpp': 'int a;', 'src/recovered/b.cpp': 'int b;',
