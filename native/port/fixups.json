@@ -1094,14 +1094,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/SidebarClass/SidebarClass_StripClass_SelectClass_Action_006809f0.cpp",
+   "source": "src/recovered/sidebar.cpp",
    "old": "if (((UnknownSidebarIHouse *)((char *)unknown_player_a35db4 + 0x24))->Available_Money() >= ",
    "new": "if (Native_House_Available_Money(unknown_player_a35db4) >= ",
    "why": "The sidebar's start-production click reaches the player's IHouse interface at the VC6 offset HouseClass +0x24 (slot 6 Available_Money 0x004E2B30). On arm64 the interface's vtable pointer is elsewhere: the first cameo click of the M13 input script faulted at 0x30 (slot 6 of a null vtable; Scout1115). Natively the call goes through native/link/native_house_iface.cpp, which calls HouseClass::Available_Money on the real class. Same value; the exact build is untouched.",
    "verified": true
   },
   {
-   "source": "src/recovered/classes/SidebarClass/SidebarClass_StripClass_SelectClass_Action_006809f0.cpp",
+   "source": "src/recovered/sidebar.cpp",
    "old": "int SidebarClass::StripClass::SelectClass::Action(unsigned flags, unsigned &key)\n{\n",
    "new": "long Native_House_Available_Money(HouseClass *house);   // NATIVE: native/link/native_house_iface.cpp\nint SidebarClass::StripClass::SelectClass::Action(unsigned flags, unsigned &key)\n{\n",
    "why": "Declares the adapter the IHouse call above uses (native only).",
