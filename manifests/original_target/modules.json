@@ -37429,5 +37429,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 11
+ },
+ "wdthistory": {
+  "source": "src/recovered/wdthistory.cpp",
+  "route": "A",
+  "unit": "wdthistory.cpp",
+  "data": [],
+  "population": "population-1677",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00728e50",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 6
  }
 }
