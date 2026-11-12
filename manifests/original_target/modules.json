@@ -40198,5 +40198,32 @@
    }
   ],
   "unit_functions": 4
+ },
+ "bar": {
+  "source": "src/recovered/bar.cpp",
+  "route": "A",
+  "unit": "bar.cpp",
+  "data": [],
+  "population": "population-3092",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0042b950",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0042bcd0",
+    "bytes": 32,
+    "population": "population-3693",
+    "source": "src/recovered/classes/Rect/Rect_Construct_0042bcd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3693)"
+   }
+  ],
+  "unit_functions": 8
  }
 }
