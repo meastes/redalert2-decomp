@@ -1,24 +1,86 @@
-// int __fastcall Wonline_Main(bool first_time) (0x0073A300)
-// Runs the online screens until a game starts (1) or the player leaves
-// online (0, or the lobby's -1/-2): logs in for the session kind a state
-// needs, logs out when the kind changes, and shuts the online layer down on
-// the way out. first_time opens the buddy list over the first screen.
+// wolpersonainformation2.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/wolpersonainformation2.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/wol_main.hpp"
 #include "shared/mouse.hpp"
 #include "shared/theme.hpp"
 #include "shared/wol_settings.hpp"
 #include "shared/wol_registry_options.hpp"
 #include "shared/wol_sink.hpp"
-#include "shared/wol_main.hpp"
-// @ref ?unknown_a3d2a8@@3HA=00a3d2a8
-// @ref ?unknown_b264f0@@3HA=00b264f0
-// @ref ?Unknown_00753F10@@YAXXZ=00753f10
-// @ref ?Unknown_0073C990@@YAXXZ=0073c990
-// @ref ?Login_Wonline_00742fd0@@YIHXZ=00742fd0
-// @ref ?Unknown_00759E20@@YAHXZ=00759e20
-// @ref ?Unknown_00743720@@YIHPAUHWND__@@_N@Z=00743720
-// @ref ?Unknown_00759370@@YIH_N@Z=00759370
-// @ref ??_C@_05KMPM@INTRO?$AA@=007dbc90
-// @ref ?unknown_close_all_dialogs@@YIXXZ=00753f50
+
+
+// Dynamic initializer (0x0073A110, _$E) of diagonal from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A140, _$E) of b from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A160, _$E) of c from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A180, _$E) of angle45 from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A1A0, _$E) of angle60 from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A1C0, _$E) of angle90 from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A1E0, _$E) of g from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A220, _$E) of h from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A250, _$E) of i from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A280, _$E) of j from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A2B0, _$E) of k from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0073A2C0, _$E) of l from the header(s) included
+// by HeaderStatics_empty_rect_init_0073a0f0.cpp; no source of its own.
+
+
+// int unknown_session_kind() -- 0x0073A2E0
+// Purpose: the session kind the online state at 0x00A3D2A4 needs: 0 when the
+// state is 0 or 5 (no login), 2 for state 2 and 1 for any other state. Inline
+// helper of Wonline_Main 0x0073A300 (same unit), also emitted out of line.
+// Assumptions: the state's meaning is a hypothesis (shared/wol_main.hpp).
+
+int unknown_session_kind()
+{
+    if (unknown_a3d2a4 != 0 && unknown_a3d2a4 != 5) {
+        return (unknown_a3d2a4 == 2) + 1;
+    }
+    return 0;
+}
+
+
+// int __fastcall Wonline_Main(bool first_time) (0x0073A300)
+// Runs the online screens until a game starts (1) or the player leaves
+// online (0, or the lobby's -1/-2): logs in for the session kind a state
+// needs, logs out when the kind changes, and shuts the online layer down on
+// the way out. first_time opens the buddy list over the first screen.
 
 int __fastcall Wonline_Main(bool first_time)
 {
