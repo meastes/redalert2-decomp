@@ -4,8 +4,8 @@
     "id": "population-4454",
     "inventory_sha256": "b7af94f6537ec610a75ecf9c3267be31ec20a9418c7f5e7c77557db0df4540f6",
     "gaps_sha256": "95a23856959aae32954a28c625316245a5dfb6498f4da1f656b5bb8d2d584f2a",
-    "historical_population_sha256": "3a83a4131bb9184f723f86d649eb6cee76efaa413f18fb2a0f345fc8f1fdcb01",
-    "historical_acceptance_sha256": "13da551e8ce4cff2a6d537c8b6d005484495963bcd13585573b746034fa6654a"
+    "historical_population_sha256": "b69cbc0600c440c1dfb5a1ea83dc975a36390d67bb09fb1863174e346b9d3f21",
+    "historical_acceptance_sha256": "15fdda96d726fb1759beb9d6fbcf664bef9f8aabf6af4fd6c672afafb202cc4a"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11525,7 +11525,11 @@
     "?Draw_All@VeinholeMonsterClass@@SAXXZ": 7407648,
     "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
     "??_7?$DynamicVectorClass@PAUDamageGroup@@@@6B@": 7986568,
-    "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592
+    "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -12171,13 +12175,12 @@
           "resolved": 8003548
         }
       ],
-      "source_sha256": "e93166d8f5ed61a436183425c9940f6bcc6601ea4a7f2fe2e91f883539e58a86",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_GetClassID_006e1730.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_GetClassID_006e1730",
       "source_order": 240378
     },
     {
@@ -12197,13 +12200,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c826b0c38d0fc905554442fe25640d95c7e8b7e66c0d87901741ed9127171155",
       "relocations": [],
-      "source_sha256": "c0a9dfcee6b8521c7a7440fbffb8a489b3ef26928d3d0475828afea5dce2d021",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Layer_006e18f0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Layer_006e18f0",
       "source_order": 240381
     },
     {
@@ -12232,13 +12234,12 @@
           "resolved": 4293244582
         }
       ],
-      "source_sha256": "c05bc05447da94a30a3a517b2e644eecde92466e67eaf77928a24aed9b355a8d",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_AddRef_006e1ba0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_AddRef_006e1ba0",
       "source_order": 240388
     },
     {
@@ -12267,13 +12268,12 @@
           "resolved": 4293244598
         }
       ],
-      "source_sha256": "8730fb935b8e6b9fd441a0fd0b006bd995f71ca4c4eb1af70fbdb31adecc7822",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Release_006e1bb0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Release_006e1bb0",
       "source_order": 240389
     },
     {
@@ -12293,13 +12293,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a149db0a5d2cd3f45ad254bcef61043b9207396d3f9420960db71a1ecef78a33",
       "relocations": [],
-      "source_sha256": "844413e4fc0cbb8fcc9960f24c2666a1123c28a0e934cf3b3bd47290a97af878",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Size_006e1be0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Size_006e1be0",
       "source_order": 240391
     },
     {
@@ -12319,13 +12318,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "eac99fc0549d34a4e34c7ad8eb5f1673d50572e162795c9e9db4b77d213c6a36",
       "relocations": [],
-      "source_sha256": "b4257aa872ba694a11dcf05d7987cd828d2a89e9a61b1ceb728361fbdf0a1960",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Is_Piggybacking_006e1bc0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Is_Piggybacking_006e1bc0",
       "source_order": 240390
     },
     {
@@ -12345,13 +12343,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "b9549d8e72fbd1f386d29659adbdfb4cd76ac962c7e0aaace9a3ce0f0aefc445",
       "relocations": [],
-      "source_sha256": "84d2b9e8a213eff4424199a38b0d1dbfad9e2cae04a4cd2e84c82b7ee7ffb9eb",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_End_Piggyback_006e19b0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_End_Piggyback_006e19b0",
       "source_order": 240384
     },
     {
@@ -12602,13 +12599,12 @@
           "resolved": 8049028
         }
       ],
-      "source_sha256": "556c8694b2586522378fde5a1ab586ae0f5522fe92718c2258629c2ea15f4c60",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_constructor_006dfca0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_constructor_006dfca0",
       "source_order": 240366
     },
     {
@@ -12628,13 +12624,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3bfa944ea936da246bcfce49cc2231a1480686c7a8db30e959f25d28835ad717",
       "relocations": [],
-      "source_sha256": "00cf1027d2ae63b2bca906d85fa3d5accb1329ad4b556b0398826a4b50eb4518",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Is_Moving_006dfd20.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Is_Moving_006dfd20",
       "source_order": 240367
     },
     {
@@ -12654,13 +12649,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "ca3df6f9a1e2af295845ba04b62096f0deb6df9fdd6c19a9c2abfe1a5c0103d7",
       "relocations": [],
-      "source_sha256": "ee66cdd68b47c7c2bcc0729e7831b439593bfa66a0d33dbb27aba2ed3be42947",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Destination_006dfd40.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Destination_006dfd40",
       "source_order": 240369
     },
     {
@@ -12705,13 +12699,12 @@
           "resolved": 11272840
         }
       ],
-      "source_sha256": "a247938147e9979d854b7b1dc12eef6be55c75cffbc96617ef77fd0576442576",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Stop_Moving_006dfed0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Stop_Moving_006dfed0",
       "source_order": 240371
     },
     {
@@ -12740,13 +12733,12 @@
           "resolved": 4292705329
         }
       ],
-      "source_sha256": "6391892b416c041abe7ba5041cff2655cd0244c91592a93b4a9356bb79cc4e5d",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Do_Turn_006e0de0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Do_Turn_006e0de0",
       "source_order": 240375
     },
     {
@@ -12839,13 +12831,12 @@
           "resolved": 7972332
         }
       ],
-      "source_sha256": "a580313b0a16d36ca9c980c4bf8afa000f2b6a72c204cd411ac703dd3ee1e619",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Load_006e1770.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Load_006e1770",
       "source_order": 240379
     },
     {
@@ -12906,13 +12897,12 @@
           "resolved": 7972328
         }
       ],
-      "source_sha256": "c1ed900a3f3308a9b670cbccc867953557bba52da2422f2a84ad41cdf3c1711e",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Save_006e1810.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Save_006e1810",
       "source_order": 240380
     },
     {
@@ -12949,13 +12939,12 @@
           "resolved": 8003664
         }
       ],
-      "source_sha256": "2c669f590145d4cab5bbcd9b9e1806b0fbd4e82fe1570faf590c0e407dd44a37",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_QueryInterface_006e1900.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_QueryInterface_006e1900",
       "source_order": 240382
     },
     {
@@ -12975,13 +12964,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "3d52f8ae7eef425a6a4d0dfbe72a94e6bfbaea28b930db36db2fe5e64b08d7fa",
       "relocations": [],
-      "source_sha256": "c204895b2d138e0cca756e8e4db09a22a7aa08cdd621eac495e16e091d8cb608",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Begin_Piggyback_006e1960.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Begin_Piggyback_006e1960",
       "source_order": 240383
     },
     {
@@ -13001,13 +12989,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "902f8107061fbc29a1acd918614c579e81d31f6656a20142edca02cafd373c05",
       "relocations": [],
-      "source_sha256": "b46d962fffa45ea6eb2585f278621382da68be0d1cc7435a5881ab4bce863415",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Is_Ok_To_End_006e19f0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Is_Ok_To_End_006e19f0",
       "source_order": 240385
     },
     {
@@ -13044,13 +13031,12 @@
           "resolved": 655655
         }
       ],
-      "source_sha256": "2261f9d3b62f23d538c335fb067801c7f9e4660080912efb3f33f0f4f249384d",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_scalar_deleting_destructor_006e1bf0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_scalar_deleting_destructor_006e1bf0",
       "source_order": 240392
     },
     {
@@ -13079,13 +13065,12 @@
           "resolved": 4294966486
         }
       ],
-      "source_sha256": "90dfc27a2540e2f2acc7dd00487ca427256ffa55f492de0b1db41f95a29ad9a8",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_QueryInterface_adjustor_thunk_006e1c20.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_QueryInterface_adjustor_thunk_006e1c20",
       "source_order": 240393
     },
     {
@@ -13114,13 +13099,12 @@
           "resolved": 4294967142
         }
       ],
-      "source_sha256": "a127739b8030ff703125c761ebfe7406aa517c94db94822559670b75b82fee63",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_AddRef_adjustor_thunk_006e1c30.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_AddRef_adjustor_thunk_006e1c30",
       "source_order": 240394
     },
     {
@@ -13149,13 +13133,12 @@
           "resolved": 4294967142
         }
       ],
-      "source_sha256": "4cff714b12a3481a33a0a3035c55888ee62b9e03a5b7fbbad4d62c86a523275a",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Release_adjustor_thunk_006e1c40.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Release_adjustor_thunk_006e1c40",
       "source_order": 240395
     },
     {
@@ -13184,13 +13167,12 @@
           "resolved": 4294966438
         }
       ],
-      "source_sha256": "d9b00a70a1d3a1d9b9a95ce7dd0d1e0d0fa0e736a41eb4fd2a27f26ddc978789",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_QueryInterface_adjustor_thunk_006e1c50.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_QueryInterface_adjustor_thunk_006e1c50",
       "source_order": 240396
     },
     {
@@ -13219,13 +13201,12 @@
           "resolved": 4294967094
         }
       ],
-      "source_sha256": "3b0b70c39819d73274d44dc2f3e78c352cf50323ab1748b7b22c68303abaf289",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_AddRef_adjustor_thunk_006e1c60.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_AddRef_adjustor_thunk_006e1c60",
       "source_order": 240397
     },
     {
@@ -13254,13 +13235,12 @@
           "resolved": 4294967094
         }
       ],
-      "source_sha256": "f4314cf47a05bce4bdc3b2b0a7e0f6d2f3dc80126b45b85ed7722300a5faef79",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Release_adjustor_thunk_006e1c70.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Release_adjustor_thunk_006e1c70",
       "source_order": 240398
     },
     {
@@ -13280,13 +13260,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5942cb52bf8c913beee350f521acbcc2efc4869c6ee6e2c14f743604a06c9951",
       "relocations": [],
-      "source_sha256": "74ba2d80a8420dd8c1ea03916965dffc56d3ddb85bc90509b7f9c60815de1a97",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_unknown_slot11_006dfd30.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_unknown_slot11_006dfd30",
       "source_order": 240368
     },
     {
@@ -13371,13 +13350,12 @@
           "resolved": 11272840
         }
       ],
-      "source_sha256": "d148db9866fa12bf309b6d6dcc7f40057dc877e0ea977757211a045765d04f67",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Move_To_006dfda0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Move_To_006dfda0",
       "source_order": 240370
     },
     {
@@ -13406,13 +13384,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "2b2e11bad7a60aece303a3b9493f2987e7fdd34337a694e7e4396a825952881b",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_unknown_slot10_006e16f0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_unknown_slot10_006e16f0",
       "source_order": 240377
     },
     {
@@ -13481,13 +13458,12 @@
           "resolved": 736805
         }
       ],
-      "source_sha256": "978ade26e05b834377283d2dc6be16ef4dd91b9ebc437a7cde261729916e1ad9",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Piggyback_CLSID_006e1a40.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Piggyback_CLSID_006e1a40",
       "source_order": 240386
     },
     {
@@ -13507,13 +13483,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "6fbd4e7494e486044aa040a6bd69012b2b100e1fed5468c63f3d548644ef5477",
       "relocations": [],
-      "source_sha256": "eafb0a54cd847003875422950a4aef5b8d2754a29355c4403d4adbe21192fc8a",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Mark_All_Occupation_Bits_006e1b50.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Mark_All_Occupation_Bits_006e1b50",
       "source_order": 240387
     },
     {
@@ -13854,13 +13829,12 @@
           "resolved": 11272840
         }
       ],
-      "source_sha256": "8f06c5e83a8a15154b5a75ce2b2004f9e2667604fd7c0fda64f51b0c70d33a25",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_unknown_6dff00_006dff00.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_unknown_6dff00_006dff00",
       "source_order": 240372
     },
     {
@@ -14033,13 +14007,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "6b50a94b15b0f3b4220edbcf01ef394730a333b98fce06b19a9b8984a6360adb",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_unknown_6e0430_006e0430.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_unknown_6e0430_006e0430",
       "source_order": 240373
     },
     {
@@ -14532,13 +14505,12 @@
           "resolved": 11272840
         }
       ],
-      "source_sha256": "8de6c49fe7bf8e05ddd768f17f393605258e83b0a2dae1f0d1379e738cd522f5",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_unknown_6e06b0_006e06b0.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_unknown_6e06b0_006e06b0",
       "source_order": 240374
     },
     {
@@ -14983,13 +14955,12 @@
           "resolved": 4294924175
         }
       ],
-      "source_sha256": "034870df2b81101181486d7df870bcb6351579082c56d452f9eeefdc253bb392",
-      "source": "src/recovered/classes/TeleportLocomotionClass/TeleportLocomotionClass_Process_006e0e10.cpp",
+      "source_sha256": "04c3368ece5955465a517100553848aa1a0a582893b1b37fb05ca039b5f2c26b",
+      "source": "src/recovered/teleport.cpp",
       "population": "population-4454",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TeleportLocomotionClass_Process_006e0e10",
       "source_order": 240376
     }
   ]
