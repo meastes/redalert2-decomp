@@ -43668,5 +43668,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 32
+ },
+ "smudtype": {
+  "source": "src/recovered/smudtype.cpp",
+  "route": "A",
+  "unit": "smudtype.cpp",
+  "data": [],
+  "population": "population-2570",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00687bb0",
+    "lines": 13
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 32
  }
 }
