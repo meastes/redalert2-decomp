@@ -77,8 +77,8 @@ bool UnknownCellClass::Is_Sensed(int house)
 
 // 0x004718B0 under object.hpp's placement view (TechnoTypeClass slot 42 and
 // BuildingClass/TerrainClass slot 101 call it on Map[cell]): the cell's
-// Is_Clear_To_Build, carried as the adapted draft native/drafts/004718b0.cpp
-// (CellClass::Is_Clear_To_Build; the type is a BuildingTypeClass there).
+// Is_Clear_To_Build (accepted in src/recovered/cell.cpp; the type is a
+// BuildingTypeClass there).
 bool UnknownPlacementCellView::Unknown_004718B0(int speed, TechnoTypeClass const *type, HouseClass *house)
 {
     return ((CellClass *)this)->Is_Clear_To_Build(speed, (BuildingTypeClass const *)type, house);
