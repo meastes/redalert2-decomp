@@ -170,7 +170,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/HashTableClass_unsigned_SubzoneConnectionStruct/HashTableClass_unsigned_SubzoneConnectionStruct_Add_Object_0056bc00.cpp",
+   "source": "src/recovered/map.cpp",
    "old": "template <> bool HashTableClass<unsigned int, SubzoneConnectionStruct>::Add_Object(int bucket_index, HashObject<unsigned int, SubzoneConnectionStruct> const &object)\n{\n    DynamicVectorClass<HashObject<unsigned int, SubzoneConnectionStruct> > &bucket = Buckets[bucket_index];\n    HashObject<unsigned int, SubzoneConnectionStruct> *item = &bucket[0];\n    for (int remaining = bucket.Count() - 1; remaining >= 0; --remaining) {\n        if (object.Key == item->Key) return false;\n        ++item;\n    }\n    bucket.Add(object);\n    return true;\n}",
    "new": "template <class K, class V> bool HashTableClass<K, V>::Add_Object(int bucket_index, HashObject<K, V> const &object)\n{\n    DynamicVectorClass<HashObject<K, V> > &bucket = Buckets[bucket_index];\n    HashObject<K, V> *item = &bucket[0];\n    for (int remaining = bucket.Count() - 1; remaining >= 0; --remaining) {\n        if (object.Key == item->Key) return false;\n        ++item;\n    }\n    bucket.Add(object);\n    return true;\n}",
    "why": "RA2_MAP_HASH_ADD_SOURCE declares Add_Object only; MapClass 0x00564B60 (earlier in the group) calls it before this explicit specialisation, which ISO C++ forbids. Native states the same body as the member template's generic definition; the only instantiation in the tree is <unsigned int, SubzoneConnectionStruct>, so the code is the same.",
