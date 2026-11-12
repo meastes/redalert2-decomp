@@ -29839,5 +29839,23 @@
    }
   ],
   "unit_functions": 55
+ },
+ "teleport": {
+  "source": "src/recovered/teleport.cpp",
+  "route": "A",
+  "unit": "teleport.cpp",
+  "data": [],
+  "population": "population-4454",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006dfca0",
+    "lines": 12
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 33
  }
 }
