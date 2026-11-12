@@ -42635,5 +42635,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 11
+ },
+ "rndstraw": {
+  "source": "src/recovered/rndstraw.cpp",
+  "route": "A",
+  "unit": "rndstraw.cpp",
+  "data": [],
+  "population": "population-102",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0063d2d0",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
