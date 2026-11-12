@@ -33917,5 +33917,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 6
+ },
+ "vqalib_timer": {
+  "source": "src/recovered/vqalib_timer.cpp",
+  "route": "A",
+  "unit": "vqalib_timer.cpp",
+  "data": [],
+  "population": "population-3121",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0077cb20",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }
