@@ -43035,5 +43035,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 3
+ },
+ "zbuffer": {
+  "source": "src/recovered/zbuffer.cpp",
+  "route": "A",
+  "unit": "zbuffer.cpp",
+  "data": [],
+  "population": "population-2275",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00775b60",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
