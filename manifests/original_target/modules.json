@@ -41079,5 +41079,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 29
+ },
+ "combuf": {
+  "source": "src/recovered/combuf.cpp",
+  "route": "A",
+  "unit": "combuf.cpp",
+  "data": [],
+  "population": "population-602",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004800a0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00480b00",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/00480b00.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   }
+  ],
+  "unit_functions": 18
  }
 }

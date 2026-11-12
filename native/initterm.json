@@ -616,7 +616,7 @@
   {"index": 609, "slot": "0x007C9988", "entry": "0x0047E160", "symbol": "_$E32", "source": "src/recovered/combat.cpp", "kind": "implicit"},
   {"index": 610, "slot": "0x007C998C", "entry": "0x0047E190", "symbol": "_$E35", "source": "src/recovered/combat.cpp", "kind": "implicit"},
   {"index": 611, "slot": "0x007C9990", "entry": "0x0047E1A0", "symbol": "_$E38", "source": "src/recovered/combat.cpp", "kind": "implicit"},
-  {"index": 612, "slot": "0x007C9994", "entry": "0x004800A0", "symbol": "_$E2", "source": "src/recovered/classes/HeaderStatics/HeaderStatics_empty_rect_init_004800a0.cpp", "kind": "implicit"},
+  {"index": 612, "slot": "0x007C9994", "entry": "0x004800A0", "symbol": "_$E2", "source": "src/recovered/combuf.cpp", "kind": "implicit"},
   {"index": 613, "slot": "0x007C9998", "entry": "0x00480B00", "symbol": "?get@Leaf_480b00@@QAEXXZ", "source": "src/recovered/00480b00.cpp", "kind": "explicit"},
   {"index": 614, "slot": "0x007C999C", "entry": "0x00480C30", "symbol": "_$E2", "source": "src/recovered/header_statics/00480c30/HeaderStatics_empty_rect_init_00480c30.cpp", "kind": "implicit"},
   {"index": 615, "slot": "0x007C99A0", "entry": "0x00480C50", "symbol": "_$E5", "source": "src/recovered/header_statics/00480c30/HeaderStatics_diagonal_init_00480c50.cpp", "kind": "implicit"},
