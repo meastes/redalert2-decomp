@@ -41034,5 +41034,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 19
+ },
+ "walk": {
+  "source": "src/recovered/walk.cpp",
+  "route": "A",
+  "unit": "walk.cpp",
+  "data": [],
+  "population": "population-3514",
+  "form": "one include block",
+  "switches": [
+   "RA2_COORD_AS_CELL"
+  ],
+  "include_blocks": [
+   {
+    "before": "0071dc10",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 50
  }
 }
