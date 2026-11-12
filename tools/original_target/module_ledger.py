@@ -223,9 +223,17 @@ def ledger(build_dir, catalog, original, modules):
                          unit_functions=item.get('unit_functions'),
                          data_unproven=[dict(symbol=f.get('symbol'), reason=f['reason']) for f in entry['failures']],
                          failures=[])
-            entry['stand_in_references'] = sum(
-                1 for hit in entry['references_in'] if hit['function_entry'] and
-                hit['symbol'] != next(r['symbol'] for r in rows if r['entry'] == int(hit['target'], 16)))
+            # Other units' spellings of the unit's functions that are not its own symbols
+            # (module_check counts them for a Route A module instead of refusing): the work
+            # list for a later declaration cleanup, with the count.
+            own = {r['entry']: r['symbol'] for r in rows}
+            entry['stand_in_references'] = [
+                dict(site=hit['site'], target=hit['target'], symbol=hit['symbol'], module_symbol=own[int(hit['target'], 16)])
+                for hit in entry['references_in'] if hit['function_entry'] and hit['symbol'] != own[int(hit['target'], 16)]]
+            entry['stand_in_reference_count'] = len(entry['stand_in_references'])
+            for kind in ('split', 'flipped', 'kept'):
+                kept = [r for r in entry['residuals'] if r.get('kind') == kind]
+                entry['residual_' + kind] = dict(rows=len(kept), bytes=sum(r['bytes'] for r in kept))
     return out
 
 

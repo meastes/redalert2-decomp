@@ -33,8 +33,12 @@ listed in the map as residuals with the cause:
   - a row of the unit living in another population: it joins only if it is exact
     under the unit's state (same option set, the same frozen bound in the unit's
     inventory pass, no name bound to another address by the unit's own table, and
-    the strict comparison after the move, in both populations);
-  - a row whose native fixup cannot be re-keyed unambiguously.
+    the strict comparison after the move, in both populations). The map lists a row
+    held back before any compile as kind "split" (entry, bytes, holding population:
+    the work list for a later script) and one that was moved and differed as kind
+    "flipped" with its cause; rows that stay by rule are kind "kept";
+  - a row the lane names with --keep ENTRY=CAUSE (for example a native check that
+    reads per file and would misread the row inside the unit's file).
 
 Binding precedence is the unit's own: the population's reference table (header
 file-statics and the compiler-numbered `$S`/`_$E` names bind to the unit's accepted
@@ -42,8 +46,9 @@ relocation targets; apply_rename re-binds renumbered names by content and positi
 A joining row adds only names the unit's table does not bind; there is no name-map
 binding.
 
-`native` re-keys native/port/fixups.json, native/drafts.json host paths and
-native/port/view_layouts.json to the module path and regenerates native/initterm.json,
+`native` re-keys native/port/fixups.json, native/drafts.json host paths,
+native/port/view_layouts.json, native/behaviour_rewrites.json and the path column of
+native/data/vtable_views.tsv to the module path and regenerates native/initterm.json,
 so the native configure checks stay green. `maps` runs module_ledger.py --write.
 """
 import argparse
@@ -257,13 +262,12 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
     module_sources = {item['source'] for item in (modules or {}).values()}
     residuals, members, candidates = [], [], []
 
-    def residual(row, cause):
-        residuals.append(dict(entry='%08x' % row['entry'], source=row['source'], population=row['population'],
-                              bytes=row['body_bytes'], cause=cause))
+    def residual(row, kind, cause):
+        residuals.append(residual_row(row, kind, cause))
     free = []
     for row in rows:
         if row['source'] in module_sources or counts[row['source']] > 1:
-            residual(row, 'already in the module source %s' % row['source'])
+            residual(row, 'kept', 'already in the module source %s' % row['source'])
         else:
             free.append(row)
     pid = main_population(free)
@@ -271,25 +275,33 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
     options = next((r['options'] for r in free if r['population'] == pid), None)
     for row in free:
         if '__asm' in read(row['source']):
-            residual(row, 'evidenced inline assembly: the row keeps its per-file attribution')
+            residual(row, 'kept', 'evidenced inline assembly: the row keeps its per-file attribution')
         elif row['population'] == pid:
             members.append(row)
         elif not joins:
-            residual(row, 'lives in %s (joins not tried in this run)' % row['population'])
+            residual(row, 'split', 'held by %s (joins not tried in this run)' % row['population'])
         elif row['options'] != options:
-            residual(row, 'lives in %s under another option set (%s)' % (row['population'], ' '.join(row['options'])))
+            residual(row, 'split', 'held by %s under another option set (%s)' % (row['population'], ' '.join(row['options'])))
         elif bounds is not None and (bounds(pid, row) is None or bounds(pid, row) != bounds(row['population'], row)):
-            residual(row, 'lives in %s; the unit\'s inventory pass does not hold the same frozen bound for it'
-                     % row['population'])
+            residual(row, 'split', 'frozen in another population\'s inventory pass (%s)' % row['population'])
         else:
             conflict = join_conflict(row, table, read(row['source']))
             if conflict:
-                residual(row, 'lives in %s; binding: %s' % (row['population'], conflict))
+                residual(row, 'split', 'held by %s; binding: %s' % (row['population'], conflict))
             else:
                 candidates.append(row)
     foreign = [r for r in catalog['regions'] if r['population'] == pid and r['entry'] not in set(entries)]
     return dict(unit=unit, population=pid, options=options, members=members, candidates=candidates,
                 residuals=residuals, foreign=len(foreign), module='src/recovered/%s.cpp' % unit)
+
+
+def residual_row(row, kind, cause):
+    """A row of the unit that stays in its own file. kind: 'split' = held by another frozen
+    population (entry, bytes and the holding population are what a later script needs to
+    pick it up); 'flipped' = not exact when moved into the unit's file; 'kept' = stays by
+    rule (evidenced inline assembly, a row already in another module source)."""
+    return dict(kind=kind, entry='%08x' % row['entry'], bytes=row['body_bytes'], population=row['population'],
+                source=row['source'], cause=cause)
 
 
 def join_conflict(row, table, text):
@@ -444,6 +456,20 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
         if write and count:
             json.loads(text)
             path.write_text(text)
+    path = repository / 'native/data/vtable_views.tsv'
+    if path.exists():
+        lines = path.read_text().split('\n')
+        count = 0
+        for index, line in enumerate(lines):
+            first, tab, rest = line.partition('\t')
+            if tab and first in moved:
+                lines[index] = moved[first] + tab + rest
+                count += 1
+        keys = collections.Counter(tuple(l.split('\t')[:2]) for l in lines if '\t' in l and not l.startswith('#'))
+        problems += ['vtable_views.tsv: %s %s is listed %d times' % (k[0], k[1], n) for k, n in keys.items() if n > 1]
+        summary['vtable_views'] = count
+        if write and count:
+            path.write_text('\n'.join(lines))
     return summary, problems
 
 
@@ -474,7 +500,7 @@ def apply_attempt(unit, number, module, text, regions, joins, config_path):
     return result.returncode == 0, misses, (result.stdout + result.stderr)[-1500:], seconds
 
 
-def run(unit, form, joins, attempts, config_path, name=None):
+def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
@@ -490,10 +516,14 @@ def run(unit, form, joins, attempts, config_path, name=None):
     if (REPOSITORY / module).exists():
         raise SystemExit('%s exists' % module)
     members = plan['members']
+    residuals = plan['residuals']
+    for row in [r for r in members if r['entry'] in (keep or {})]:
+        # Stated by the lane with its cause (e.g. a native check that reads per file).
+        members.remove(row)
+        residuals.append(residual_row(row, 'kept', keep[row['entry']]))
     if len(members) < 2:
         raise SystemExit('%s: %d row(s) in its canonical group; nothing to re-file' % (unit, len(members)))
-    residuals = plan['residuals']
-    candidates = {r['entry']: r for r in plan['candidates']}
+    candidates = {r['entry']: r for r in plan['candidates'] if r['entry'] not in (keep or {})}
     by_entry = {r['entry']: r for r in members + plan['candidates']}
     held, in_place, log = set(), set(), []
     number = 0
@@ -522,10 +552,9 @@ def run(unit, form, joins, attempts, config_path, name=None):
             # A compile error or another refusal: a join is the first suspect, then the form.
             if candidates:
                 for row in candidates.values():
-                    residuals.append(dict(entry='%08x' % row['entry'], source=row['source'], population=row['population'],
-                                          bytes=row['body_bytes'],
-                                          cause='lives in %s; the unit does not compile or verify with the joins '
-                                                '(attempt %d: %s)' % (row['population'], number, tail.strip().splitlines()[-1][:160])))
+                    residuals.append(residual_row(
+                        row, 'flipped', 'the unit does not compile or verify with the rows joining from other '
+                        'populations (attempt %d: %s)' % (number, tail.strip().splitlines()[-1][:160])))
                 candidates = {}
             elif form == 'hoist':
                 form = 'inplace'
@@ -542,8 +571,7 @@ def run(unit, form, joins, attempts, config_path, name=None):
                 row = candidates.pop(entry)
                 cause = ('differs under the unit\'s state' if entry in joined_missed else
                          'its population changes when it leaves (%s)' % ', '.join('%08x' % e for e in sorted(outside)[:4]))
-                residuals.append(dict(entry='%08x' % entry, source=row['source'], population=row['population'],
-                                      bytes=row['body_bytes'], cause='lives in %s; %s' % (row['population'], cause)))
+                residuals.append(residual_row(row, 'flipped', cause))
             continue
         if outside:
             # Rows of other units in the same compile group differ: try the next plainer form.
@@ -597,7 +625,10 @@ def run(unit, form, joins, attempts, config_path, name=None):
     seconds = round(time.monotonic() - started, 1)
     report = dict(unit=unit, module=module, population=plan['population'], functions=len(rows),
                   bytes=sum(r['body_bytes'] for r in rows), joined=len(joined), residual_rows=len(residuals),
-                  residual_bytes=sum(r['bytes'] for r in residuals), switches=len(info['switches']),
+                  residual_bytes=sum(r['bytes'] for r in residuals),
+                  **{kind + '_rows': sum(1 for r in residuals if r['kind'] == kind) for kind in ('split', 'flipped', 'kept')},
+                  **{kind + '_bytes': sum(r['bytes'] for r in residuals if r['kind'] == kind) for kind in ('split', 'flipped', 'kept')},
+                  switches=len(info['switches']),
                   include_blocks=len(info['blocks']), held=len(held), in_place=len(in_place), form=entry['form'],
                   attempts=number, seconds=seconds, native=summary, native_problems=problems)
     (REPOSITORY / PENDING / unit / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
@@ -642,6 +673,8 @@ def main():
     p.add_argument('--no-joins', action='store_true')
     p.add_argument('--attempts', type=int, default=8)
     p.add_argument('--name', help='file stem when it differs from the unit name')
+    p.add_argument('--keep', action='append', default=[], metavar='ENTRY=CAUSE',
+                   help='leave this row in its own file, listed as a residual of kind "kept" with the cause')
     p = sub.add_parser('native'); p.add_argument('--check', action='store_true')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
     for name in ('plan', 'run', 'native', 'maps'):
@@ -665,7 +698,13 @@ def main():
                               join_candidate_bytes=sum(r['body_bytes'] for r in plan['candidates']),
                               other_rows_in_group=plan['foreign'], residuals=plan['residuals']), indent=1))
     elif args.command == 'run':
-        run(args.unit, args.form, not args.no_joins, args.attempts, args.config, args.name)
+        keep = {}
+        for item in args.keep:
+            entry, _, cause = item.partition('=')
+            if not cause.strip():
+                raise SystemExit('--keep needs ENTRY=CAUSE')
+            keep[int(entry, 16)] = cause.strip()
+        run(args.unit, args.form, not args.no_joins, args.attempts, args.config, args.name, keep)
     elif args.command == 'native':
         moved = {}
         for record in sorted((REPOSITORY / PENDING).glob('*/moved.json')):

@@ -274,7 +274,38 @@ def module_form(repository=REPOSITORY):
                 data_bytes=sum(e['data_bytes_proven'] for e in entries),
                 data_sections=sum(len(e['data']) - len(e['kept_elsewhere']) for e in entries),
                 kept_elsewhere_bytes=sum(c['bytes'] for e in entries for c in e['kept_elsewhere']),
-                names=[e['module'] for e in entries])
+                names=[e['module'] for e in entries], **route_a_form(entries))
+
+
+def route_a_form(entries):
+    """Route A units among the module maps (refile_unit.py): rows of those units that stay in
+    their own files, by kind. 'split' rows are held by another frozen population (their bytes
+    are the known ceiling of what joining can still move into unit files); 'flipped' rows were
+    moved and were not exact; 'kept' rows stay by rule. Stand-in references are other units'
+    spellings of a unit's functions (the declaration-cleanup work list)."""
+    units = [e for e in entries if e.get('route') == 'A']
+    out = dict(route_a_units=len(units), route_a_functions=sum(len(e['code']) for e in units),
+               route_a_code_bytes=sum(e['code_bytes'] for e in units),
+               route_a_switches=sum(len(e.get('switches', [])) for e in units),
+               route_a_stand_in_references=sum(len(e.get('stand_in_references', [])) for e in units))
+    for kind in ('split', 'flipped', 'kept'):
+        rows = [r for e in units for r in e.get('residuals', []) if r.get('kind') == kind]
+        out['route_a_%s_rows' % kind] = len(rows)
+        out['route_a_%s_bytes' % kind] = sum(r['bytes'] for r in rows)
+    return out
+
+
+def route_a_line(modules):
+    return ('| Route A units (one source per original translation unit under its own header state, refile_unit.py; '
+            'part of the Module form line) | {:,} unit(s): {:,} functions, {:,} code bytes; residual rows in their own '
+            'files: **split {:,} rows, {:,} bytes** (held by another frozen population; the known ceiling of what '
+            'joining can still move), **flipped {:,} rows, {:,} bytes** (not exact when moved), kept by rule {:,} rows, '
+            '{:,} bytes; {:,} per-unit switches kept; {:,} stand-in references from other units |'.format(
+                modules['route_a_units'], modules['route_a_functions'], modules['route_a_code_bytes'],
+                modules['route_a_split_rows'], modules['route_a_split_bytes'],
+                modules['route_a_flipped_rows'], modules['route_a_flipped_bytes'],
+                modules['route_a_kept_rows'], modules['route_a_kept_bytes'],
+                modules['route_a_switches'], modules['route_a_stand_in_references']))
 
 
 def render(catalog, text, rows, funcs=None, lib=None, asm=None):
@@ -312,6 +343,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None):
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),
