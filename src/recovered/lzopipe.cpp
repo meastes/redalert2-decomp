@@ -1,12 +1,50 @@
+// lzopipe.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/lzopipe.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/lzo_pipe.hpp"
+#include "shared/crt_string.hpp"
+
+
+// LZOPipe::LZOPipe(CompControl control, int blocksize) (0x0053EB40)
+// Allocates the staging and output buffers, each with a safety margin of a
+// whole block for data that grows when compressed.
+
+LZOPipe::LZOPipe(CompControl control, int blocksize) :
+    Control(control),
+    Counter(0),
+    Buffer(0),
+    Buffer2(0),
+    BlockSize(blocksize)
+{
+    SafetyMargin = BlockSize;
+    Buffer = new char[BlockSize + SafetyMargin];
+    Buffer2 = new char[BlockSize + SafetyMargin];
+    BlockHeader.CompCount = 0xFFFF;
+}
+
+
+// LZOPipe::~LZOPipe() (0x0053EBA0)
+// Releases both block buffers.
+
+LZOPipe::~LZOPipe()
+{
+    delete [] Buffer;
+    Buffer = 0;
+
+    delete [] Buffer2;
+    Buffer2 = 0;
+}
+
+
 // LZOPipe::Put(void const *source, int length) (0x0053EBE0, virtual slot 4)
 // Decompressing: gathers each 4-byte block header and its compressed block,
 // then passes the uncompressed block on. Compressing: gathers BlockSize
 // bytes, then passes the block header and compressed block on. Returns the
 // bytes passed down the chain.
-// @ref ?lzo1x_1_compress@@YIHPBEIPAEPAIPAX@Z=0053e420
-// @ref ?lzo1x_decompress@@YIHPBEIPAEPAIPAX@Z=0053e970
-#include "shared/lzo_pipe.hpp"
-#include "shared/crt_string.hpp"
 
 int LZOPipe::Put(void const *source, int length)
 {
@@ -96,3 +134,45 @@ int LZOPipe::Put(void const *source, int length)
 
     return total;
 }
+
+
+// LZOPipe::Flush() (0x0053EE70, virtual slot 1)
+// Passes on whatever partial block or header is held, then flushes the
+// chain. Returns the bytes passed down the chain.
+
+int LZOPipe::Flush()
+{
+    int total = 0;
+
+    if (Counter > 0) {
+        if (Control == DECOMPRESS) {
+            // An incomplete header is passed on as raw data.
+            if (BlockHeader.CompCount == 0xFFFF) {
+                total += Pipe::Put(Buffer, Counter);
+                Counter = 0;
+            }
+            if (Counter > 0) {
+                total += Pipe::Put(&BlockHeader, sizeof(BlockHeader));
+                total += Pipe::Put(Buffer, Counter);
+                Counter = 0;
+                BlockHeader.CompCount = 0xFFFF;
+            }
+        } else {
+            unsigned int compressed = 0;
+            void *dictionary = new char[64 * 1024];
+            lzo1x_1_compress((unsigned char *)Buffer, Counter, (unsigned char *)Buffer2, &compressed, dictionary);
+            delete [] dictionary;
+            BlockHeader.CompCount = (unsigned short)compressed;
+            BlockHeader.UncompCount = (unsigned short)Counter;
+            total += Pipe::Put(&BlockHeader, sizeof(BlockHeader));
+            total += Pipe::Put(Buffer2, compressed);
+            Counter = 0;
+        }
+    }
+    total += Pipe::Flush();
+    return total;
+}
+
+
+// LZOPipe scalar deleting destructor (0x0053EF60, virtual slot 0)
+// Compiler generated with the LZOPipe vtable.
