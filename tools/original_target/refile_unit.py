@@ -373,8 +373,11 @@ def rekey_fixups(fixups, moved, module_text, chunks):
         if chunk not in current:
             problems.append('%s: its text is not contiguous in %s' % (path, module))
             continue
-        widened = []
-        for hit in hits:
+        # Last occurrence first: a widened text reaches backwards only, so placing the later
+        # occurrences first leaves the earlier ones' positions and context as they are, and
+        # the fixups apply in the order they are listed.
+        for hit in reversed(hits):
+            chunk = chunks[path]
             start = hit
             wide_old, wide_new = old, new
             while current.count(wide_old) != 1 and start > 0:
@@ -382,20 +385,12 @@ def rekey_fixups(fixups, moved, module_text, chunks):
                 start = previous + 1 if previous >= 0 else 0
                 wide_old = chunk[start:hit] + old
                 wide_new = chunk[start:hit] + new
-            if current.count(wide_old) != 1:
+            if current.count(wide_old) != 1 or chunk.count(wide_old) != 1:
                 problems.append('%s: fixup text %r cannot be made unique in %s' % (path, old[:50], module))
-                widened = None
-                break
-            widened.append((wide_old, wide_new))
-        if widened is None:
-            continue
-        for wide_old, wide_new in widened:
-            if current.count(wide_old) != 1:      # (an earlier occurrence of this fixup changed its context)
-                problems.append('%s: occurrences of fixup text %r overlap in %s' % (path, old[:50], module))
                 break
             out.append(dict(fixup, source=module, old=wide_old, new=wide_new))
             current = current.replace(wide_old, wide_new)
-            chunks[path] = chunks[path].replace(wide_old, wide_new)
+            chunks[path] = chunk.replace(wide_old, wide_new)
     return out, problems
 
 
