@@ -337,6 +337,78 @@ class NativeTableRekeyTests(unittest.TestCase):
             self.assertEqual(tsv.read_text(), '# c\npath\tclass\tverdict\nsrc/recovered/m.cpp\tV\tdead\nsrc/shared/h.hpp\tW\tdead\n')
 
 
+class SplitClassTests(unittest.TestCase):
+    MODULE = '#define UNIT_SWITCH\n#include "shared/unit.hpp"\nint Unit_Function() { return 1; }\n'
+    FILES = {
+        'src/recovered/u.cpp': MODULE,
+        'src/shared/unit.hpp': '#include "shared/inner.hpp"\n#include "beside.hpp"\nclass Unit;\n',
+        'src/shared/inner.hpp': 'class Inner;\n',
+        'src/shared/beside.hpp': 'class Beside;\n',
+        'src/shared/ghidra_types.hpp': 'typedef unsigned char undefined1;\n',
+        # a container member: its own implementation switch, one explicit instantiation
+        'a.cpp': '#define VECTOR_IMPLEMENT_VECTOR_FETCH\n#include "shared/vector_class.hpp"\nclass T;\n'
+                 'template class VectorClass<T *>;\n',
+        # an explicit instantiation without a switch is still one member per file
+        'b.cpp': '#include "shared/inner.hpp"\ntemplate class TypeList<int>;\n',
+        # another unit's switch; another header; the seed header
+        'c.cpp': '#define OTHER_SWITCH\n#include "shared/unit.hpp"\nint C() { return 2; }\n',
+        'd.cpp': '#include "shared/other.hpp"\nint D() { return 3; }\n',
+        'e.cpp': '#include "shared/ghidra_types.hpp"\nnamespace seed_00001000 {\nvoid FUN_00001000(void) {}\n}\n',
+        # placeholder form: a type the file defines for itself; a seed namespace under the unit's own headers
+        'f.cpp': '\nclass Leaf_1000 { public: bool get(); };\nbool Leaf_1000::get() { return false; }\n',
+        'g.cpp': '#include "shared/inner.hpp"\nnamespace seed_00002000 {\nint FUN_00002000(void) { return 1; }\n}\n',
+        # the unit's own lines and types only: nothing in the text decides
+        'h.cpp': '#define UNIT_SWITCH\n#include "shared/beside.hpp"\nclass Unit;\nint H(Unit *u) { return u != 0; }\n',
+    }
+
+    def read(self, path):
+        return self.FILES.get(path)
+
+    def state(self):
+        return refile_unit.module_state(self.MODULE, refile_unit.include_names(self.MODULE, self.read))
+
+    def test_the_unit_state_holds_its_include_closure(self):
+        self.assertEqual(refile_unit.include_names(self.MODULE, self.read),
+                         ['shared/beside.hpp', 'shared/inner.hpp', 'shared/unit.hpp'])
+        self.assertIn(('include', '"shared/inner.hpp"'), self.state())
+
+    def test_each_class_is_read_from_the_row_text(self):
+        state = self.state()
+        got = {name: refile_unit.split_class(self.FILES[name], state) for name in self.FILES if len(name) == 5}
+        self.assertEqual(got, {'a.cpp': 'template', 'b.cpp': 'template', 'c.cpp': 'header_state',
+                               'd.cpp': 'header_state', 'e.cpp': 'header_state', 'f.cpp': 'stand_in',
+                               'g.cpp': 'stand_in', 'h.cpp': 'unclassified'})
+
+    def test_a_forward_declaration_is_not_a_stand_in(self):
+        self.assertEqual(refile_unit.split_class('class Unit;\nstruct Other;\nint F();\n', self.state()), 'unclassified')
+
+    def test_rows_and_bytes_per_class_and_only_split_rows(self):
+        entry = dict(source='src/recovered/u.cpp', residuals=[
+            dict(kind='split', source='a.cpp', bytes=13), dict(kind='split', source='b.cpp', bytes=2),
+            dict(kind='split', source='c.cpp', bytes=40), dict(kind='split', source='f.cpp', bytes=3),
+            dict(kind='split', source='h.cpp', bytes=5), dict(kind='split', source='gone.cpp', bytes=7),
+            dict(kind='flipped', source='a.cpp', bytes=100), dict(kind='kept', source='c.cpp', bytes=100)])
+        self.assertEqual(refile_unit.split_classes([entry, dict(source='src/recovered/none.cpp', residuals=[])], self.read),
+                         dict(template=[2, 15], header_state=[1, 40], stand_in=[1, 3], unclassified=[2, 12]))
+
+    def test_status_line_carries_the_breakdown(self):
+        import status
+        entry = dict(module='u', route='A', code=[1], code_bytes=10, source='src/recovered/u.cpp', residuals=[
+            dict(kind='split', source='a.cpp', bytes=13), dict(kind='split', source='e.cpp', bytes=1),
+            dict(kind='split', source='f.cpp', bytes=3), dict(kind='flipped', source='a.cpp', bytes=9)])
+        form = status.route_a_form([entry], self.read)
+        self.assertEqual((form['route_a_split_rows'], form['route_a_split_bytes']), (3, 17))
+        self.assertEqual(sum(form['route_a_split_%s_rows' % key] for key, _ in refile_unit.SPLIT_CLASSES), 3)
+        self.assertEqual(sum(form['route_a_split_%s_bytes' % key] for key, _ in refile_unit.SPLIT_CLASSES), 17)
+        line = status.route_a_line(form)
+        self.assertIn('template members 1 rows, 13 bytes', line)
+        self.assertIn('needs another unit\'s header state 1 rows, 1 bytes', line)
+        self.assertIn('stand-ins 1 rows, 3 bytes', line)
+        self.assertIn('not yet classified 0 rows, 0 bytes', line)
+        # without a reader the line is as before
+        self.assertNotIn('by cause', status.route_a_line(status.route_a_form([entry])))
+
+
 class StatusLineTests(unittest.TestCase):
     def test_split_and_flipped_residuals_are_reported_separately(self):
         import status

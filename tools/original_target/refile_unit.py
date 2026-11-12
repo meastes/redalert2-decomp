@@ -709,6 +709,101 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
                          '\n  '.join(problems))
 
 
+# ----------------------------------------------------------------------------- split rows by cause
+
+# Read-only classification of "split" residuals (status.py's Route A line): what a row's own
+# file shows, against the header state of the unit's module. No compile, nothing is written.
+SPLIT_CLASSES = (
+    ('template', 'template members'),
+    ('header_state', 'needs another unit\'s header state'),
+    ('stand_in', 'stand-ins'),
+    ('unclassified', 'not yet classified'),
+)
+CONTAINER_SWITCH = re.compile(r'^\w+_IMPLEMENT(?:_\w+)?$')
+EXPLICIT_INSTANTIATION = re.compile(r'^[ \t]*template[ \t]+(?:class|struct)[ \t]+\w+[ \t]*<', re.M)
+LOCAL_TYPE = re.compile(r'^[ \t]*(?:class|struct)[ \t]+\w+[ \t]*(?::[^;{]*)?\{', re.M)
+SEED_NAMESPACE = re.compile(r'^[ \t]*namespace[ \t]+seed_[0-9a-fA-F]{8}\b', re.M)
+
+
+def include_names(text, read, base='src'):
+    """Quoted headers a text includes, transitively: names relative to src/ (shared/x.hpp).
+    read(path) -> text or None. A name is looked up under src/, then beside the header that
+    includes it; a header that is not there is skipped."""
+    seen, pending = set(), [(text, '')]
+    while pending:
+        current, folder = pending.pop()
+        for kind, line in split_lines(current):
+            match = INCLUDE.match(line) if kind == 'include' else None
+            if not match or not match.group(1).startswith('"'):
+                continue
+            name = match.group(1).strip('"')
+            for candidate in (name, (folder + '/' + name) if folder else name):
+                if candidate in seen:
+                    break
+                body = read('%s/%s' % (base, candidate))
+                if body is not None:
+                    seen.add(candidate)
+                    pending.append((body, candidate.rpartition('/')[0]))
+                    break
+    return sorted(seen)
+
+
+def module_state(text, closure=()):
+    """Directive keys a module text already holds at top level (its header state): every
+    include/define/undef line, plus the headers of its include closure (names relative to
+    src/, e.g. shared/x.hpp)."""
+    keys = {directive_key(kind, line) for kind, line in split_lines(text) if kind in ('include', 'define', 'undef')}
+    keys |= {('include', '"%s"' % name) for name in closure}
+    return keys
+
+
+def own_lines(text, state):
+    """Top-level include/define/undef lines of a row's file that the unit's state lacks."""
+    return [line for kind, line in split_lines(text)
+            if kind in ('include', 'define', 'undef') and directive_key(kind, line) not in state]
+
+
+def split_class(text, state):
+    """The cause class of one split row, read from its own file (first that applies):
+      template      the file sets a container implementation switch (VECTOR_IMPLEMENT_* and the
+                    like) or explicitly instantiates a template: one member per file;
+      header_state  the file has a top-level include/define/undef line the unit's module does not
+                    hold (another switch, another header, shared/ghidra_types.hpp);
+      stand_in      placeholder form: the function is written on a type the file defines for
+                    itself, or inside a seed namespace;
+      unclassified  none of these shows in the text."""
+    for kind, line in split_lines(text):
+        match = DEFINE.match(line) if kind == 'define' else None
+        if match and CONTAINER_SWITCH.match(match.group(1)):
+            return 'template'
+    if EXPLICIT_INSTANTIATION.search(text):
+        return 'template'
+    if own_lines(text, state):
+        return 'header_state'
+    if LOCAL_TYPE.search(text) or SEED_NAMESPACE.search(text):
+        return 'stand_in'
+    return 'unclassified'
+
+
+def split_classes(entries, read):
+    """{class: [rows, bytes]} over the split residuals of the Route A module entries
+    (each with `source` and `residuals`). read(path) -> text or None (a missing file leaves
+    the row unclassified)."""
+    out = {key: [0, 0] for key, _ in SPLIT_CLASSES}
+    for entry in entries:
+        split = [r for r in entry.get('residuals', []) if r.get('kind') == 'split']
+        if not split:
+            continue
+        module = read(entry['source']) if entry.get('source') else None
+        state = module_state(module, include_names(module, read)) if module is not None else None
+        for row in split:
+            text = read(row['source']) if row.get('source') and state is not None else None
+            key = split_class(text, state) if text is not None else 'unclassified'
+            out[key][0] += 1
+            out[key][1] += row['bytes']
+    return out
+
+
 def list_units(top):
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
     units = load_unit_map()
