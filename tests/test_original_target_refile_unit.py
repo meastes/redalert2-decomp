@@ -164,8 +164,11 @@ class PlanTests(unittest.TestCase):
         self.entries = [0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80]
 
     def plan(self, **more):
+        return self.plan_entries(self.entries, **more)
+
+    def plan_entries(self, entries, **more):
         bounds = lambda pid, r: None if (pid, r['entry']) == ('population-1', 0x70) else 'same'
-        return refile_unit.plan_unit(self.catalog, 'u', self.entries, self.texts.__getitem__, {}, bounds=bounds, **more)
+        return refile_unit.plan_unit(self.catalog, 'u', entries, self.texts.__getitem__, {}, bounds=bounds, **more)
 
     def test_members_candidates_and_residual_causes(self):
         plan = self.plan()
@@ -184,6 +187,22 @@ class PlanTests(unittest.TestCase):
         self.assertEqual((held['bytes'], held['population']), (16, 'population-4'))
         self.assertIn('already in the module source', causes['00000080'])
         self.assertEqual(plan['foreign'], 1)     # the other unit's row in the group stays in its file
+
+    def test_two_option_sets_in_one_population_are_two_groups(self):
+        gr = OPTIONS + ['/Gr']
+        self.catalog['regions'].append(row(0x15, 'population-1', 'src/recovered/h.cpp', options=gr))
+        self.catalog['regions'].append(dict(row(0x16, 'population-1', 'src/recovered/i.cpp', options=gr), body_bytes=1))
+        self.texts.update({'src/recovered/h.cpp': 'int h;', 'src/recovered/i.cpp': 'int i;'})
+        plan = self.plan_entries(self.entries + [0x15])
+        self.assertEqual([r['entry'] for r in plan['members']], [0x10, 0x20])
+        self.assertIn('a compile group of its own', {r['entry']: r['cause'] for r in plan['residuals']}['00000015'])
+        self.assertEqual(plan['foreign'], 1)
+
+    def test_separate_unit_population_has_no_unit_file(self):
+        self.catalog['populations'] = [dict(id='population-1', separate_units=True)]
+        plan = self.plan()
+        self.assertEqual(plan['members'], [])
+        self.assertIn('each source alone', {r['entry']: r['cause'] for r in plan['residuals']}['00000010'])
 
     def test_no_joins(self):
         plan = self.plan(joins=False)
