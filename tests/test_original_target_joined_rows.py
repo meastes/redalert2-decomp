@@ -338,19 +338,25 @@ class ContainerJoinTests(unittest.TestCase):
 
 class DeclarationsOnlyFlagTests(unittest.TestCase):
     SOURCE = b'// unit\n#define VECTOR_DECLARATIONS_ONLY\n#include "shared/vector_class.hpp"\n'
+    MEMBER = [dict(symbol='??_7?$VectorClass@W4DiskID@@@@6B@', target=0x7d0000)]
+    NOTE = dict(declarations_only=True, declarations_only_note='the generic members stay undefined here')
 
-    def test_a_source_defining_the_switch_needs_the_flag_on_every_row(self):
+    def test_only_rows_referencing_a_container_member_carry_the_flag(self):
         from canonical import validate_declarations_only
         with self.assertRaisesRegex(ValueError, 'needs declarations_only'):
-            validate_declarations_only(dict(entry=0x10), self.SOURCE)
-        self.assertTrue(validate_declarations_only(dict(entry=0x10, declarations_only=True,
-                                                        declarations_only_note='its text does not use the lists'), self.SOURCE))
+            validate_declarations_only(dict(entry=0x10, relocations=self.MEMBER), self.SOURCE)
+        self.assertTrue(validate_declarations_only(dict(entry=0x10, relocations=self.MEMBER, **self.NOTE), self.SOURCE))
+        # a row of the same source that names no container member is not a judgment call
+        other = [dict(symbol='?Draw@@YAXXZ', target=0x401000)]
+        self.assertFalse(validate_declarations_only(dict(entry=0x20, relocations=other), self.SOURCE))
+        with self.assertRaisesRegex(ValueError, 'does not reference'):
+            validate_declarations_only(dict(entry=0x20, relocations=other, **self.NOTE), self.SOURCE)
 
     def test_no_flag_without_the_switch(self):
         from canonical import validate_declarations_only
-        self.assertFalse(validate_declarations_only(dict(entry=0x10), b'int F() { return 0; }\n'))
-        with self.assertRaisesRegex(ValueError, 'does not define'):
-            validate_declarations_only(dict(entry=0x10, declarations_only=True, declarations_only_note='x'), b'int F();\n')
+        self.assertFalse(validate_declarations_only(dict(entry=0x10, relocations=self.MEMBER), b'int F() { return 0; }\n'))
+        with self.assertRaisesRegex(ValueError, 'does not reference'):
+            validate_declarations_only(dict(entry=0x10, relocations=self.MEMBER, **self.NOTE), b'int F();\n')
 
 if __name__ == '__main__':
     unittest.main()

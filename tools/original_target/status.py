@@ -65,6 +65,26 @@ def own_bound_line(catalog):
             .format(rows, body, donors))
 
 
+DECLARATIONS_ONLY_DEFINE = re.compile(rb'^[ \t]*#[ \t]*define[ \t]+VECTOR_DECLARATIONS_ONLY\b', re.M)
+
+
+def declarations_only_files(catalog, read=None):
+    """Accepted sources that define VECTOR_DECLARATIONS_ONLY (they depend on the switch whether or
+    not a row of theirs carries the declarations_only flag; owner ruling 2026-11-12)."""
+    def disk(source):
+        path = REPOSITORY / source
+        return path.read_bytes() if path.is_file() else b''
+    read = read or disk
+    return sorted(s for s in {r['source'] for r in catalog['regions'] if r.get('source')}
+                  if DECLARATIONS_ONLY_DEFINE.search(read(s)))
+
+
+def declarations_only_line(catalog, read=None):
+    files = declarations_only_files(catalog, read)
+    return ('| Files depending on VECTOR_DECLARATIONS_ONLY (container members left undefined; per file, no bytes '
+            'counted) | {:,} ({}) |'.format(len(files), ', '.join(Path(f).name for f in files) or 'none'))
+
+
 def calibrated_coverage(catalog):
     """(regions, body bytes) of count-calibrated rows; a subset of the matched C/C++ body bytes."""
     rows = [r for r in catalog['regions'] if count_calibrated(r)]
@@ -426,7 +446,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None):
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
-             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog)] + local_path_lines() + [
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), declarations_only_line(catalog)] + local_path_lines() + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),

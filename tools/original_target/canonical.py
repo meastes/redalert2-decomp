@@ -357,24 +357,34 @@ def validate_split_declaration(row):
 
 # VECTOR_DECLARATIONS_ONLY (docs/DECISIONS.md "Container member joins on their own frozen
 # bound"): a source that keeps every shared/vector_class.hpp member undefined because its text
-# does not reproduce the original unit's list uses. A judgment call: each row of such a source
-# carries `declarations_only: true` and a non-empty `declarations_only_note`, and no other row may.
+# does not reproduce the original unit's list uses. A judgment call only for the rows whose body
+# references a container member the switch leaves undefined (an accepted relocation naming a
+# VectorClass/DynamicVectorClass symbol, the class's vtable included): exactly those rows carry
+# `declarations_only: true` and a non-empty `declarations_only_note`, and no other row may
+# (owner ruling 2026-11-12).
 DECLARATIONS_ONLY_SWITCH = re.compile(rb'^[ \t]*#[ \t]*define[ \t]+VECTOR_DECLARATIONS_ONLY\b', re.M)
 DECLARATIONS_ONLY_KEYS = ('declarations_only', 'declarations_only_note')
+CONTAINER_MEMBER_SYMBOL = re.compile(r'\?\$(?:Dynamic)?VectorClass@')
+
+
+def references_container_member(row):
+    """Whether the row's accepted relocations name a container member or vtable."""
+    return any(CONTAINER_MEMBER_SYMBOL.search(r['symbol']) for r in row.get('relocations') or [])
 
 
 def validate_declarations_only(row, data):
-    """Refuse a declarations-only flag that disagrees with the row's source text; return
-    whether the row is flagged."""
-    defined = bool(DECLARATIONS_ONLY_SWITCH.search(data))
+    """Refuse a declarations-only flag that disagrees with the row's source text and body;
+    return whether the row is flagged."""
+    expected = bool(DECLARATIONS_ONLY_SWITCH.search(data)) and references_container_member(row)
     flag, note = row.get('declarations_only'), row.get('declarations_only_note')
-    if not defined:
+    if not expected:
         require(flag is None and note is None,
-                'declarations_only flag on a row whose source does not define VECTOR_DECLARATIONS_ONLY: %08x' % row['entry'])
+                'declarations_only flag on a row that does not reference a container member left undefined by '
+                'VECTOR_DECLARATIONS_ONLY: %08x' % row['entry'])
         return False
     require(flag is True and isinstance(note, str) and note.strip() != '',
-            'a source defining VECTOR_DECLARATIONS_ONLY needs declarations_only: true and a note on every row: %08x'
-            % row['entry'])
+            'a row referencing a container member that VECTOR_DECLARATIONS_ONLY leaves undefined needs '
+            'declarations_only: true and a note: %08x' % row['entry'])
     return True
 
 
