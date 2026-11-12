@@ -33841,5 +33841,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "crcpipe": {
+  "source": "src/recovered/crcpipe.cpp",
+  "route": "A",
+  "unit": "crcpipe.cpp",
+  "data": [],
+  "population": "population-1897",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00494210",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
