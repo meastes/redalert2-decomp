@@ -4,8 +4,8 @@
     "id": "population-3055",
     "inventory_sha256": "f173aecbb9993dc0518c3bf0fa2b7725710b3af064600997a3fa2eee7215458e",
     "gaps_sha256": "b8a953af5966440214c650992e3d84ffae5b356ae60b5f8a154c34cdfe443a1a",
-    "historical_population_sha256": "f18aa3f06445a69b85290ce1909cba7246cb67fbd5be3c014451a7ec75d98fa9",
-    "historical_acceptance_sha256": "6a31dd6cd68d14e992feb6c50891977ba8bd7c43e0d7185c9bcfe8d9fee57e4c"
+    "historical_population_sha256": "8391fa605877d14938f41d6fc465be3940292786b8b5b10872e60779848999c5",
+    "historical_acceptance_sha256": "aa0c62d14125cad3c252ef1718f3745b2d1bfa19af9c012c042a41cc32b28aa0"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11569,7 +11569,12 @@
     "??_EParasiteClass@@UAEPAXI@Z": 6323696,
     "??_E?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEPAXI@Z": 7080144,
     "??_E?$DynamicVectorClass@V?$rc_ptr@VWDTTerritory@@@@@@UAEPAXI@Z": 7524128,
-    "??_E?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z": 5212320
+    "??_E?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z": 5212320,
+    "?Can_Always_Undeploy@BuildingTypeClass@@QBE_NXZ": 4582464,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -12341,13 +12346,12 @@
           "resolved": 3247782
         }
       ],
-      "source_sha256": "8e6807c343f887fbeb0bd856307ef1b1e573baa325e983c682d4c928698529ee",
-      "source": "src/recovered/classes/CarryoverClass/CarryoverClass_scalar_deleting_destructor_00468e80.cpp",
+      "source_sha256": "72392c77b9dcdd28d1610376b66b7412a77ed1f835596c0158f53d3d3c486ae9",
+      "source": "src/recovered/carry.cpp",
       "population": "population-3055",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "CarryoverClass_scalar_deleting_destructor_00468e80",
       "source_order": 119387
     },
     {
@@ -12376,13 +12380,12 @@
           "resolved": 7985212
         }
       ],
-      "source_sha256": "7637a63234d529b87fbc1ec2c01db418bc2451a37aad284250ae87b8c1fce960",
-      "source": "src/recovered/classes/CarryoverClass/CarryoverClass_constructor_00468cb0.cpp",
+      "source_sha256": "72392c77b9dcdd28d1610376b66b7412a77ed1f835596c0158f53d3d3c486ae9",
+      "source": "src/recovered/carry.cpp",
       "population": "population-3055",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "CarryoverClass_constructor_00468cb0",
       "source_order": 119385
     },
     {
@@ -12507,13 +12510,12 @@
           "resolved": 10749812
         }
       ],
-      "source_sha256": "7f497a3af5fbeaa2de673f8d1b65ae0d819cbef4b0df599ca5c2afc5ba2bb387",
-      "source": "src/recovered/classes/CarryoverClass/CarryoverClass_Create_00468d50.cpp",
+      "source_sha256": "72392c77b9dcdd28d1610376b66b7412a77ed1f835596c0158f53d3d3c486ae9",
+      "source": "src/recovered/carry.cpp",
       "population": "population-3055",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "CarryoverClass_Create_00468d50",
       "source_order": 119386
     }
   ]
