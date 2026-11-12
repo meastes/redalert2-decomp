@@ -230,6 +230,18 @@ class NativeRekeyTests(unittest.TestCase):
         self.assertEqual([f['source'] for f in out], ['m'])
         self.assertEqual(len(problems), 1)
 
+    def test_later_fixups_are_placed_against_the_text_earlier_ones_leave(self):
+        module = 'void A()\n{\n    first(1);\n    go(1);\n}\n\n\nvoid B()\n{\n    go(1);\n}\n'
+        chunks = {'a': 'void A()\n{\n    first(1);\n    go(1);\n}', 'b': 'void B()\n{\n    go(1);\n}'}
+        fixups = [dict(source='a', old='first(1)', new='first(2)'), dict(source='a', old='go(1)', new='go(2)')]
+        out, problems = refile_unit.rekey_fixups(fixups, {'a': 'm', 'b': 'm'}, module, chunks)
+        self.assertEqual(problems, [])
+        text = module
+        for fixup in out:
+            self.assertIn(fixup['old'], text)       # native_units.py refuses a stale fixup
+            text = text.replace(fixup['old'], fixup['new'])
+        self.assertEqual(text, 'void A()\n{\n    first(2);\n    go(2);\n}\n\n\nvoid B()\n{\n    go(1);\n}\n')
+
     def test_other_sources_are_untouched(self):
         fixup = dict(source='z', old='q', new='r')
         self.assertEqual(refile_unit.rekey_fixups([fixup], {'a': 'm'}, 'q', {}), ([fixup], []))

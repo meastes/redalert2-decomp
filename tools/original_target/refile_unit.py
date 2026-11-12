@@ -344,8 +344,12 @@ def rekey_fixups(fixups, moved, module_text, chunks):
 
     A fixup is a replace-all of `old` in its file; in the module the same text may occur
     in other functions, so each occurrence in the file's own chunk is widened backwards
-    by whole lines until it is unique in the module. Returns (new fixups, problems)."""
+    by whole lines until it is unique in the module. Fixups apply in list order, so each
+    is placed against the text the earlier ones leave (a widened text may hold a line an
+    earlier fixup already changed). Returns (new fixups, problems)."""
     out, problems = [], []
+    current = module_text
+    chunks = dict(chunks)
     for fixup in fixups:
         path = fixup['source']
         if path not in moved:
@@ -355,29 +359,43 @@ def rekey_fixups(fixups, moved, module_text, chunks):
         chunk = chunks.get(path, '')
         hits = [m.start() for m in re.finditer(re.escape(old), chunk)]
         if not hits:
-            if module_text.count(old) == 1:       # a gathered line (the include block)
+            if current.count(old) == 1:       # a gathered line (the include block)
                 out.append(dict(fixup, source=module))
+                current = current.replace(old, new)
             else:
                 problems.append('%s: fixup text %r is not in its part of %s' % (path, old[:50], module))
             continue
-        if module_text.count(old) == len(hits):
+        if current.count(old) == len(hits):
             out.append(dict(fixup, source=module))
+            current = current.replace(old, new)
+            chunks[path] = chunk.replace(old, new)
             continue
-        base = module_text.find(chunk)
-        if base < 0:
+        if chunk not in current:
             problems.append('%s: its text is not contiguous in %s' % (path, module))
             continue
+        widened = []
         for hit in hits:
             start = hit
             wide_old, wide_new = old, new
-            while module_text.count(wide_old) != 1 and start > 0:
-                start = chunk.rfind('\n', 0, start - 1) + 1 if chunk.rfind('\n', 0, start - 1) >= 0 else 0
+            while current.count(wide_old) != 1 and start > 0:
+                previous = chunk.rfind('\n', 0, start - 1)
+                start = previous + 1 if previous >= 0 else 0
                 wide_old = chunk[start:hit] + old
                 wide_new = chunk[start:hit] + new
-            if module_text.count(wide_old) != 1:
+            if current.count(wide_old) != 1:
                 problems.append('%s: fixup text %r cannot be made unique in %s' % (path, old[:50], module))
-                continue
+                widened = None
+                break
+            widened.append((wide_old, wide_new))
+        if widened is None:
+            continue
+        for wide_old, wide_new in widened:
+            if current.count(wide_old) != 1:      # (an earlier occurrence of this fixup changed its context)
+                problems.append('%s: occurrences of fixup text %r overlap in %s' % (path, old[:50], module))
+                break
             out.append(dict(fixup, source=module, old=wide_old, new=wide_new))
+            current = current.replace(wide_old, wide_new)
+            chunks[path] = chunks[path].replace(wide_old, wide_new)
     return out, problems
 
 
@@ -394,12 +412,27 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
         raw = path.read_text()
         document = json.loads(raw)
         before = document['fixups']
+        # One pass per module over its fixups in list order (they apply in that order);
+        # each re-keyed fixup (or the fixups it widens into) keeps its place in the list.
+        placed = {}
+        for module in sorted(set(moved.values())):
+            subset = {p: m for p, m in moved.items() if m == module}
+            for index, fixup in enumerate(before):
+                if fixup['source'] in subset:
+                    placed.setdefault(module, []).append(index)
+            pending = [before[i] for i in placed.get(module, [])]
+            state_text, state_chunks = texts[module], dict(chunks)
+            for index, fixup in zip(placed.get(module, []), pending):
+                fixed, errors = rekey_fixups([fixup], subset, state_text, state_chunks)
+                problems += errors
+                for item in fixed:
+                    state_text = state_text.replace(item['old'], item['new'])
+                    state_chunks[fixup['source']] = state_chunks.get(fixup['source'], '').replace(item['old'], item['new'])
+                placed[module, index] = fixed
         after = []
-        for fixup in before:
+        for index, fixup in enumerate(before):
             if fixup['source'] in moved:
-                module = moved[fixup['source']]
-                fixed, errors = rekey_fixups([fixup], {fixup['source']: module}, texts[module], chunks)
-                after += fixed; problems += errors
+                after += placed.get((moved[fixup['source']], index), [])
             else:
                 after.append(fixup)
         summary['fixups'] = sum(1 for f in before if f['source'] in moved)
