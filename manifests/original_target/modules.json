@@ -25749,5 +25749,25 @@
    }
   ],
   "unit_functions": 63
+ },
+ "cpoint": {
+  "source": "src/recovered/cpoint.cpp",
+  "route": "A",
+  "unit": "cpoint.cpp",
+  "data": [],
+  "population": "population-1702",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [
+   {
+    "before": "00491f50",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 71
  }
 }
