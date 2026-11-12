@@ -333,56 +333,56 @@
    "address": "0079b608",
    "bytes": 8,
    "kind": "table",
-   "section": 285
+   "section": 328
   },
   {
    "symbol": "??_7?$VectorClass@VCell@@@@6B@",
    "address": "0079c5e0",
    "bytes": 28,
    "kind": "vtable",
-   "section": 260
+   "section": 178
   },
   {
    "symbol": "??_7?$VectorClass@H@@6B@",
    "address": "0079d9d4",
    "bytes": 28,
    "kind": "vtable",
-   "section": 231
+   "section": 276
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVUnitTypeClass@@@@6B@",
    "address": "007a27e4",
    "bytes": 28,
    "kind": "vtable",
-   "section": 344
+   "section": 191
   },
   {
    "symbol": "??_7?$VectorClass@PAVUnitTypeClass@@@@6B@",
    "address": "007a2804",
    "bytes": 28,
    "kind": "vtable",
-   "section": 341
+   "section": 188
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVInfantryTypeClass@@@@6B@",
    "address": "007a2864",
    "bytes": 28,
    "kind": "vtable",
-   "section": 343
+   "section": 190
   },
   {
    "symbol": "??_7?$VectorClass@PAVInfantryTypeClass@@@@6B@",
    "address": "007a2884",
    "bytes": 28,
    "kind": "vtable",
-   "section": 342
+   "section": 189
   },
   {
    "symbol": "??_7INIClass@@6B@",
    "address": "007a2b34",
    "bytes": 4,
    "kind": "vtable",
-   "section": 190
+   "section": 209
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
@@ -396,14 +396,14 @@
    "address": "007a68c4",
    "bytes": 28,
    "kind": "vtable",
-   "section": 307
+   "section": 350
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVMPlayerScoreType@@@@6B@",
    "address": "007a68e4",
    "bytes": 28,
    "kind": "vtable",
-   "section": 308
+   "section": 351
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -445,329 +445,329 @@
    "address": "007a72b0",
    "bytes": 8,
    "kind": "vtable",
-   "section": 181
+   "section": 200
   },
   {
    "symbol": "??_7?$Initializer@VMPCooperative@@@MultiplayerGameMode@@6B@",
    "address": "007a72bc",
    "bytes": 8,
    "kind": "vtable",
-   "section": 348
+   "section": 218
   },
   {
    "symbol": "??_7?$Initializer@VFreeForAll@@@MultiplayerGameMode@@6B@",
    "address": "007a72c8",
    "bytes": 8,
    "kind": "vtable",
-   "section": 350
+   "section": 220
   },
   {
    "symbol": "??_7?$Initializer@VUnholyAlliance@@@MultiplayerGameMode@@6B@",
    "address": "007a72d4",
    "bytes": 8,
    "kind": "vtable",
-   "section": 352
+   "section": 222
   },
   {
    "symbol": "??_7?$Initializer@VMultiplayerSiege@@@MultiplayerGameMode@@6B@",
    "address": "007a72e0",
    "bytes": 8,
    "kind": "vtable",
-   "section": 354
+   "section": 224
   },
   {
    "symbol": "??_7?$Initializer@VMultiplayerManBattle@@@MultiplayerGameMode@@6B@",
    "address": "007a72ec",
    "bytes": 8,
    "kind": "vtable",
-   "section": 356
+   "section": 226
   },
   {
    "symbol": "??_7?$Initializer@VMultiplayerBattle@@@MultiplayerGameMode@@6B@",
    "address": "007a72f8",
    "bytes": 8,
    "kind": "vtable",
-   "section": 357
+   "section": 227
   },
   {
    "symbol": "??_R0?AVObjectClass@@@8",
    "address": "007ce548",
    "bytes": 26,
    "kind": "rtti",
-   "section": 339
+   "section": 186
   },
   {
    "symbol": "??_R0?AVTechnoClass@@@8",
    "address": "007ce5a8",
    "bytes": 26,
    "kind": "rtti",
-   "section": 340
+   "section": 187
   },
   {
    "symbol": "??_C@_01KMAE@?0?$AA@",
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 189
+   "section": 208
   },
   {
    "symbol": "??_C@_04IOAL@Hard?$AA@",
    "address": "007ceadc",
    "bytes": 5,
    "kind": "string",
-   "section": 265
+   "section": 308
   },
   {
    "symbol": "??_C@_06BILL@Normal?$AA@",
    "address": "007d1b30",
    "bytes": 7,
    "kind": "string",
-   "section": 266
+   "section": 309
   },
   {
    "symbol": "??_C@_05NAGO@false?$AA@",
    "address": "007d24d0",
    "bytes": 6,
    "kind": "string",
-   "section": 186
+   "section": 205
   },
   {
    "symbol": "??_C@_0L@CIDM@?$EA?$EA?$EA?$EA?5Sent?6?$AA@",
    "address": "007d5024",
    "bytes": 11,
    "kind": "string",
-   "section": 249
+   "section": 294
   },
   {
    "symbol": "??_C@_0BC@DFJB@D?3?2Ra2?2MPCoop?4cpp?$AA@",
    "address": "007e34e4",
    "bytes": 18,
    "kind": "string",
-   "section": 218
+   "section": 263
   },
   {
    "symbol": "??_C@_0BA@FFI@NAME?3COOPDESC?$CFd?$AA@",
    "address": "007e34f8",
    "bytes": 16,
    "kind": "string",
-   "section": 219
+   "section": 264
   },
   {
    "symbol": "??_C@_0BD@HCAC@?$EA?$EA?$EA?5Looking?5for?5?$CFs?$AA@",
    "address": "007e3508",
    "bytes": 19,
    "kind": "string",
-   "section": 220
+   "section": 265
   },
   {
    "symbol": "??_C@_02NBIM@O8?$AA@",
    "address": "007e351c",
    "bytes": 3,
    "kind": "string",
-   "section": 221
+   "section": 266
   },
   {
    "symbol": "??_C@_0BL@OAOD@Sending?5observer?5slot?5of?58?$AA@",
    "address": "007e3520",
    "bytes": 27,
    "kind": "string",
-   "section": 222
+   "section": 267
   },
   {
    "symbol": "??_C@_0L@KAA@GUI?3Random?$AA@",
    "address": "007e353c",
    "bytes": 11,
    "kind": "string",
-   "section": 240
+   "section": 285
   },
   {
    "symbol": "??_C@_0CM@BBG@?$EA?$EA?$EA?$EA?5Sending?5campaign?5game?5AI?5se@",
    "address": "007e3548",
    "bytes": 44,
    "kind": "string",
-   "section": 250
+   "section": 295
   },
   {
    "symbol": "??_C@_06FOAE@?0?$CFd?0?$CFd?$AA@",
    "address": "007e3574",
    "bytes": 7,
    "kind": "string",
-   "section": 251
+   "section": 296
   },
   {
    "symbol": "??_C@_05GNBO@C1?0?$CFd?$AA@",
    "address": "007e357c",
    "bytes": 6,
    "kind": "string",
-   "section": 252
+   "section": 297
   },
   {
    "symbol": "??_C@_0CN@PHGH@Assigning?5Starting?5Points?5for?5ho@",
    "address": "007e3584",
    "bytes": 45,
    "kind": "string",
-   "section": 261
+   "section": 179
   },
   {
    "symbol": "??_C@_0BM@IBMO@?$EA?$EA?$EA?$EA?5?5?5?5?5AI?5difficulty?3?5?$CFd?6?$AA@",
    "address": "007e35b4",
    "bytes": 28,
    "kind": "string",
-   "section": 264
+   "section": 307
   },
   {
    "symbol": "??_C@_0BN@HBMM@?$EA?$EA?$EA?$EA?5Setting?5slot?5?$CFd?5for?5AI?6?$AA@",
    "address": "007e35d0",
    "bytes": 29,
    "kind": "string",
-   "section": 267
+   "section": 310
   },
   {
    "symbol": "??_C@_0BL@JPHD@?$EA?$EA?$EA?$EA?5Adding?5?$CFd?5AI?5players?6?$AA@",
    "address": "007e35f0",
    "bytes": 27,
    "kind": "string",
-   "section": 268
+   "section": 311
   },
   {
    "symbol": "??_C@_0DF@ODDM@?$EA?$EA?$EA?$EA?5Making?5Allies?5of?5?$CFs?$CI?$CFd?1?$CFd?1?$CF@",
    "address": "007e360c",
    "bytes": 53,
    "kind": "string",
-   "section": 271
+   "section": 314
   },
   {
    "symbol": "??_C@_0BK@BPGO@?$EA?$EA?$EA?$EA?5?5?5?5?5?5?5?5?5House2?5?$DN?5?$CFs?6?$AA@",
    "address": "007e3644",
    "bytes": 26,
    "kind": "string",
-   "section": 272
+   "section": 315
   },
   {
    "symbol": "??_C@_0BG@DOKC@?$EA?$EA?$EA?$EA?5?5?5?5?5House1?5?$DN?5?$CFs?6?$AA@",
    "address": "007e3660",
    "bytes": 22,
    "kind": "string",
-   "section": 273
+   "section": 316
   },
   {
    "symbol": "??_C@_0BH@BAIP@?$EA?$EA?$EA?$EA?5Making?5Alliances?6?$AA@",
    "address": "007e3678",
    "bytes": 23,
    "kind": "string",
-   "section": 274
+   "section": 317
   },
   {
    "symbol": "??_C@_0CN@CPHF@?$EA?$EA?$EA?$EA?5Choosing?5a?5random?5player?5ho@",
    "address": "007e3690",
    "bytes": 45,
    "kind": "string",
-   "section": 277
+   "section": 320
   },
   {
    "symbol": "??_C@_0CJ@LBI@?$EA?$EA?$EA?$EA?5Choosing?5a?5random?5AI?5house?3@",
    "address": "007e36c0",
    "bytes": 41,
    "kind": "string",
-   "section": 280
+   "section": 323
   },
   {
    "symbol": "??_C@_0BF@KKKM@TXT_COOP_SAVE_FAILED?$AA@",
    "address": "007e36ec",
    "bytes": 21,
    "kind": "string",
-   "section": 283
+   "section": 326
   },
   {
    "symbol": "??_C@_0BG@HJAK@TXT_COOP_SAVE_SUCCESS?$AA@",
    "address": "007e3704",
    "bytes": 22,
    "kind": "string",
-   "section": 284
+   "section": 327
   },
   {
    "symbol": "??_C@_0CJ@IEBL@?$EA?$EA?$EA?$EA?5End?9of?9Game?3?5PlayerWins?3?$CFd?0@",
    "address": "007e371c",
    "bytes": 41,
    "kind": "string",
-   "section": 286
+   "section": 329
   },
   {
    "symbol": "??_C@_0BC@IPCP@TXT_COOP_USE_SAVE?$AA@",
    "address": "007e3748",
    "bytes": 18,
    "kind": "string",
-   "section": 290
+   "section": 333
   },
   {
    "symbol": "??_C@_04OANC@?4MAP?$AA@",
    "address": "007e375c",
    "bytes": 5,
    "kind": "string",
-   "section": 291
+   "section": 334
   },
   {
    "symbol": "??_C@_0BP@DFDM@?$EA?$EA?$EA?$EA?5Could?5not?5find?5?$CFs?5for?5?$CFs?6?$AA@",
    "address": "007e3764",
    "bytes": 31,
    "kind": "string",
-   "section": 292
+   "section": 335
   },
   {
    "symbol": "??_C@_1O@FBCE@?$AA?$CF?$AAd?$AA?4?$AA?5?$AA?$CF?$AAs?$AA?$AA@",
    "address": "007e3784",
    "bytes": 14,
    "kind": "string",
-   "section": 293
+   "section": 336
   },
   {
    "symbol": "??_C@_06HIDC@?$CFs?4MAP?$AA@",
    "address": "007e3794",
    "bytes": 7,
    "kind": "string",
-   "section": 294
+   "section": 337
   },
   {
    "symbol": "??_C@_0BI@MBLD@TXT_SAVE_CAMP_AVAILABLE?$AA@",
    "address": "007e379c",
    "bytes": 24,
    "kind": "string",
-   "section": 304
+   "section": 347
   },
   {
    "symbol": "??_C@_0DI@DFCB@?$EA?$EA?$EA?$EA?5After?5destroying?5connection@",
    "address": "007e382c",
    "bytes": 56,
    "kind": "string",
-   "section": 317
+   "section": 360
   },
   {
    "symbol": "??_C@_0DJ@PLDA@?$EA?$EA?$EA?$EA?5Before?5destroying?5connectio@",
    "address": "007e3864",
    "bytes": 57,
    "kind": "string",
-   "section": 318
+   "section": 361
   },
   {
    "symbol": "??_C@_0BK@HFDA@Ping?5times?5not?5available?6?$AA@",
    "address": "007e38a0",
    "bytes": 26,
    "kind": "string",
-   "section": 319
+   "section": 362
   },
   {
    "symbol": "??_C@_0BD@LFFN@Max?5ping?5is?5?$CFd?5ms?6?$AA@",
    "address": "007e38bc",
    "bytes": 19,
    "kind": "string",
-   "section": 320
+   "section": 363
   },
   {
    "symbol": "??_C@_0BA@FOMN@xxx?4xxx?4xxx?4xxx?$AA@",
    "address": "007e38d0",
    "bytes": 16,
    "kind": "string",
-   "section": 321
+   "section": 364
   },
   {
    "symbol": "??_C@_0BK@IOIK@MultiplayerDialogSettings?$AA@",
@@ -788,91 +788,91 @@
    "address": "007e6024",
    "bytes": 37,
    "kind": "string",
-   "section": 332
+   "section": 173
   },
   {
    "symbol": "??_C@_0CB@EDCI@Starting?5cell?5taken?3?5?$CFd?5?$CI?$CFd?0?$CFd?$CJ?6@",
    "address": "007e604c",
    "bytes": 33,
    "kind": "string",
-   "section": 333
+   "section": 174
   },
   {
    "symbol": "??_C@_0CM@MPLO@Observer?5observing?5random?5cell?3?5@",
    "address": "007e6070",
    "bytes": 44,
    "kind": "string",
-   "section": 334
+   "section": 175
   },
   {
    "symbol": "??_C@_0BO@KPNI@First?5cell?5taken?3?5?$CFd?5?$CI?$CFd?0?$CFd?$CJ?6?$AA@",
    "address": "007e609c",
    "bytes": 30,
    "kind": "string",
-   "section": 335
+   "section": 176
   },
   {
    "symbol": "??_C@_0BH@ODPE@D?3?2Ra2?2Multiplayer?4cpp?$AA@",
    "address": "007e6124",
    "bytes": 23,
    "kind": "string",
-   "section": 187
+   "section": 206
   },
   {
    "symbol": "??_C@_01FCOA@?5?$AA@",
    "address": "007e613c",
    "bytes": 2,
    "kind": "string",
-   "section": 188
+   "section": 207
   },
   {
    "symbol": "??_C@_0M@JELC@MPModes?4ini?$AA@",
    "address": "007e6140",
    "bytes": 12,
    "kind": "string",
-   "section": 191
+   "section": 210
   },
   {
    "symbol": "??_C@_0M@CHM@Cooperative?$AA@",
    "address": "007e62f8",
    "bytes": 12,
    "kind": "string",
-   "section": 347
+   "section": 217
   },
   {
    "symbol": "??_C@_0L@PICL@FreeForAll?$AA@",
    "address": "007e6304",
    "bytes": 11,
    "kind": "string",
-   "section": 349
+   "section": 219
   },
   {
    "symbol": "??_C@_06DAKK@Unholy?$AA@",
    "address": "007e6310",
    "bytes": 7,
    "kind": "string",
-   "section": 351
+   "section": 221
   },
   {
    "symbol": "??_C@_05COBB@Siege?$AA@",
    "address": "007e6318",
    "bytes": 6,
    "kind": "string",
-   "section": 353
+   "section": 223
   },
   {
    "symbol": "??_C@_09PAOG@ManBattle?$AA@",
    "address": "007e6320",
    "bytes": 10,
    "kind": "string",
-   "section": 355
+   "section": 225
   },
   {
    "symbol": "??_C@_06BJJB@Battle?$AA@",
    "address": "007e632c",
    "bytes": 7,
    "kind": "string",
-   "section": 358
+   "section": 228
   }
  ],
  "data_ranges": [],
