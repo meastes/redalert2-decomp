@@ -272,3 +272,29 @@ void UnknownTracker839EA0::Unknown_00413310(TechnoClass *foot)
     foot->unknown_slot179(unknown_geometry_k);
     Bins[Region_Index_00412820(cell)].Delete(static_cast<TechnoClass *>(foot));
 }
+
+
+// Return and remove the first airborne object selected by the tracker.
+TechnoClass *UnknownTracker839EA0::Fetch_Next_004134e0()
+{
+    if (Working.Count()==0) return 0;
+    TechnoClass *object=Working[0];
+    Working.Delete(object);
+    return object;
+}
+
+
+// Serialize the airborne spatial bins; the temporary query list is not stored.
+long UnknownTracker839EA0::Save_00413590(IStream *stream)
+{
+    for (int i=0;i<400;++i) {
+        int count=Bins[i].Count();
+        long result=stream->Write(&count,sizeof(count),0);
+        if (result<0) return result;
+        for (int j=0;j<count;++j) {
+            result=stream->Write(&Bins[i][j],sizeof(Bins[i][j]),0);
+            if (result<0) return result;
+        }
+    }
+    return 0;
+}

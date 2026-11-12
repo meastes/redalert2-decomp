@@ -29085,7 +29085,7 @@
     "bytes": 74,
     "population": "population-22",
     "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/004fb610.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+    "cause": "tried alone, the unit does not compile or verify with it: Unsupported allocatable data section .CRT$XCU #2 in accepted.obj (['.CRT$XCU', '_$S41', '_$S36', '_$S33']) [row 004FB6D0 004fb6d0, source src/recovered/houstype.cpp, object accepted.obj]"
    },
    {
     "kind": "split",
@@ -35199,7 +35199,16 @@
     "lines": 17
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004134e0",
+    "population": "population-3943"
+   },
+   {
+    "entry": "00413590",
+    "population": "population-3943"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -35243,27 +35252,11 @@
    },
    {
     "kind": "flipped",
-    "entry": "004134e0",
-    "bytes": 91,
-    "population": "population-3943",
-    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Fetch_Next_004134e0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
-   },
-   {
-    "kind": "flipped",
     "entry": "00413540",
     "bytes": 77,
     "population": "population-3943",
     "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Clear_00413540.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
-   },
-   {
-    "kind": "flipped",
-    "entry": "00413590",
-    "bytes": 99,
-    "population": "population-3943",
-    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Save_00413590.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "tried alone, the unit does not compile or verify with it: compile failed: accepted.cpp(289) : error C2084: function 'void __thiscall UnknownTracker839EA0::Clear_00413540(void)' already has a body"
    },
    {
     "kind": "split",
@@ -37223,7 +37216,7 @@
     "bytes": 3,
     "population": "population-3516",
     "source": "src/recovered/classes/Vector3/Vector3_default_constructor_00717cd0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #3 in accepted.obj (['.CRT$XCU', '_$S27', '_$S24', '_$S21']) [row 00717CD0 00717cd0, source src/recovered/voxdrsys.cpp, object accepted.obj])"
+    "cause": "not exact in the unit's text in any form (one include block, blocks held, lines in place, canonical text): Function symbol ambiguous/missing: ??0Vector3@@QAE@XZ"
    }
   ],
   "unit_functions": 31
