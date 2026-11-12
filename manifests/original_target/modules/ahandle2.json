@@ -462,12 +462,12 @@
    "cause": "frozen in another population's inventory pass (population-130)"
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "00412720",
    "bytes": 119,
    "population": "population-3943",
    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   "cause": "held by population-3943; needs header state the unit does not have: #define RA2_AIRCRAFT_OWNER_FIRE; #define RA2_LOCOMOTION_COM_VALUE_TYPES"
   },
   {
    "kind": "flipped",
@@ -478,20 +478,20 @@
    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "004132d0",
    "bytes": 6,
    "population": "population-3817",
    "source": "src/recovered/004132d0.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "00413400",
    "bytes": 218,
    "population": "population-3943",
    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Load_00413400.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   "cause": "held by population-3943; needs header state the unit does not have: #include \"shared/swizzle.hpp\""
   },
   {
    "kind": "flipped",
@@ -536,12 +536,12 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 2,
-  "bytes": 88
+  "rows": 5,
+  "bytes": 431
  },
  "residual_flipped": {
-  "rows": 7,
-  "bytes": 613
+  "rows": 4,
+  "bytes": 270
  },
  "residual_kept": {
   "rows": 0,

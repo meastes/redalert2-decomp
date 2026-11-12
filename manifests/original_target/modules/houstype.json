@@ -1681,12 +1681,12 @@
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "004faa90",
    "bytes": 93,
    "population": "population-28",
    "source": "src/recovered/word_storage/InitializeWordStorage_004faa90.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+   "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
   },
   {
    "kind": "split",
@@ -1753,12 +1753,12 @@
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "004fae60",
    "bytes": 93,
    "population": "population-28",
    "source": "src/recovered/word_storage/InitializeWordStorage_004fae60.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+   "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
   },
   {
    "kind": "split",
@@ -1825,12 +1825,12 @@
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "004fb230",
    "bytes": 93,
    "population": "population-28",
    "source": "src/recovered/word_storage/InitializeWordStorage_004fb230.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+   "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
   },
   {
    "kind": "split",
@@ -1865,20 +1865,20 @@
    "cause": "frozen in another population's inventory pass (population-1621)"
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "004fb4a0",
    "bytes": 136,
    "population": "population-29",
    "source": "src/recovered/word_storage/CopyWordStorage_004fb4a0.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+   "cause": "held by population-29; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
   },
   {
-   "kind": "flipped",
+   "kind": "split",
    "entry": "004fb530",
    "bytes": 136,
    "population": "population-29",
    "source": "src/recovered/word_storage/CopyWordStorage_004fb530.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+   "cause": "held by population-29; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
   },
   {
    "kind": "split",
@@ -1915,12 +1915,12 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 40,
-  "bytes": 2724
+  "rows": 45,
+  "bytes": 3275
  },
  "residual_flipped": {
-  "rows": 6,
-  "bytes": 625
+  "rows": 1,
+  "bytes": 74
  },
  "residual_kept": {
   "rows": 0,
