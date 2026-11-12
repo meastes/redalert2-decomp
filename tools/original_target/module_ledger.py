@@ -256,7 +256,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('build_dir', type=Path)
     parser.add_argument('--write', action='store_true', help='write manifests/original_target/modules/<name>.json')
-    parser.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
+    parser.add_argument('--config', type=Path, default=catalog_io.config_path(REPOSITORY))
     args = parser.parse_args()
     import pefile
     config = json.loads(args.config.read_text())
@@ -279,7 +279,7 @@ def main():
         failed |= bool(entry['failures']) or not entry['data_complete']
         if args.write:
             MAPS.mkdir(parents=True, exist_ok=True)
-            (MAPS / (name + '.json')).write_text(json.dumps(entry, indent=1) + '\n')
+            catalog_io.write_text_lf(MAPS / (name + '.json'), json.dumps(entry, indent=1) + '\n')
     if failed:
         raise SystemExit(1)
 

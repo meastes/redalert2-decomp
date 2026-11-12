@@ -117,7 +117,7 @@ def write_unit_map(functions, target=UNIT_MAP):
                                 '' if index == len(units) - 1 else ',')
               for index, (unit, entries) in enumerate(units.items())]
     lines += [' }', '}']
-    Path(target).write_text('\n'.join(lines) + '\n')
+    catalog_io.write_text_lf(Path(target), '\n'.join(lines) + '\n')
     return units
 
 
@@ -583,7 +583,7 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
             for style in (dict(indent=1, ensure_ascii=False), dict(indent=1), dict(indent=2, ensure_ascii=False)):
                 if json.dumps(dict(document, fixups=before), **style) + '\n' == raw:
                     break
-            path.write_text(json.dumps(document, **style) + '\n')
+            catalog_io.write_text_lf(path, json.dumps(document, **style) + '\n')
     path = repository / 'native/drafts.json'
     if path.exists():
         text = path.read_text()
@@ -598,7 +598,7 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
         summary['draft_hosts'] = count
         if write and count:
             json.loads(text)
-            path.write_text(text)
+            catalog_io.write_text_lf(path, text)
     path = repository / 'native/port/view_layouts.json'
     if path.exists():
         text = path.read_text()
@@ -616,7 +616,7 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
         summary['views'] = count
         if write and count:
             json.loads(text)
-            path.write_text(text)
+            catalog_io.write_text_lf(path, text)
     path = repository / 'native/behaviour_rewrites.json'
     if path.exists():
         text = path.read_text()
@@ -629,7 +629,7 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
         summary['behaviour_rewrites'] = count
         if write and count:
             json.loads(text)
-            path.write_text(text)
+            catalog_io.write_text_lf(path, text)
     path = repository / 'native/data/vtable_views.tsv'
     if path.exists():
         lines = path.read_text().split('\n')
@@ -643,7 +643,7 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
         problems += ['vtable_views.tsv: %s %s is listed %d times' % (k[0], k[1], n) for k, n in keys.items() if n > 1]
         summary['vtable_views'] = count
         if write and count:
-            path.write_text('\n'.join(lines))
+            catalog_io.write_text_lf(path, '\n'.join(lines))
     return summary, problems
 
 
@@ -678,18 +678,18 @@ def apply_attempt(unit, number, module, text, regions, joins, config_path):
         raise SystemExit('%s exists (an earlier run of this unit): remove build/refile/%s first' % (folder, unit))
     folder.mkdir(parents=True)
     draft = folder / Path(module).name
-    draft.write_text(text)
+    catalog_io.write_text_lf(draft, text)
     item = dict(draft=draft.relative_to(REPOSITORY).as_posix(), regions=['%08x' % e for e in regions])
     if joins:
         item['joins'] = ['%08x' % e for e in joins]
     spec = dict(name='refile-%s-%02d' % (unit, number), modules={module: item})
-    (folder / 'spec.json').write_text(json.dumps(spec, indent=1) + '\n')
+    catalog_io.write_text_lf((folder / 'spec.json'), json.dumps(spec, indent=1) + '\n')
     started = time.monotonic()
     result = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('apply_rename.py')),
                              str(folder / 'spec.json'), '--config', str(config_path), '--output', str(folder / 'out')],
                             cwd=REPOSITORY, capture_output=True, text=True)
     seconds = round(time.monotonic() - started, 1)
-    (folder / 'apply.log').write_text(result.stdout + result.stderr)
+    catalog_io.write_text_lf((folder / 'apply.log'), result.stdout + result.stderr)
     misses = None
     if (folder / 'out/misses.json').exists():
         misses = json.loads((folder / 'out/misses.json').read_text())
@@ -843,7 +843,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     joined = [r for r in rows if r['population'] != plan['population']]
     moved = {r['source']: module for r in rows}
     record = dict(unit=unit, module=module, moved=moved, chunks=info['chunks'], attempts=log)
-    (REPOSITORY / PENDING / unit / 'moved.json').write_text(json.dumps(record, indent=1) + '\n')
+    catalog_io.write_text_lf((REPOSITORY / PENDING / unit / 'moved.json'), json.dumps(record, indent=1) + '\n')
     entry = collections.OrderedDict(source=module, route='A', unit=unit + '.cpp', data=[])
     entry['population'] = plan['population']
     entry['form'] = dict(hoist='one include block', inplace='lines in place', verbatim='canonical text')[form] \
@@ -859,7 +859,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     entry['residuals'] = sorted(residuals, key=lambda r: r['entry'])
     entry['unit_functions'] = len(units[unit])
     modules[unit] = entry
-    MODULES.write_text(json.dumps(modules, indent=1) + '\n')
+    catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
     summary, problems = rekey_native(moved)
     initterm = subprocess.run([sys.executable, '-B', str(REPOSITORY / 'native/tools/initterm_manifest.py')],
                               cwd=REPOSITORY, capture_output=True, text=True)
@@ -873,7 +873,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
                   switches=len(info['switches']),
                   include_blocks=len(info['blocks']), held=len(held), in_place=len(in_place), form=entry['form'],
                   attempts=number, seconds=seconds, native=summary, native_problems=problems)
-    (REPOSITORY / PENDING / unit / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
+    catalog_io.write_text_lf((REPOSITORY / PENDING / unit / 'report.json'), json.dumps(report, indent=1) + '\n')
     print(json.dumps(report, indent=1))
     if problems:
         raise SystemExit('native re-key problems (the exact tree is converted; fix native data by hand):\n  ' +
@@ -1016,7 +1016,8 @@ def main():
     sub.add_parser('causes')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
     for name in ('plan', 'run', 'native', 'maps'):
-        sub.choices[name].add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
+        sub.choices[name].add_argument('--config', type=Path, default=catalog_io.config_path(REPOSITORY),
+                                       help='compiler config (default: RA2_CONFIG, else private/original-target.local.json)')
     args = parser.parse_args()
     if args.command == 'unit-map':
         units = write_unit_map(json.loads(args.functions.read_text()))
@@ -1063,7 +1064,7 @@ def main():
             print('%d refused joins re-stated as split (run `maps` on a kept-intermediates build to refresh the '
                   'module maps)' % len(screened))
         if changed or screened:
-            MODULES.write_text(json.dumps(modules, indent=1) + '\n')
+            catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
         for unit, entry, old, new in changed:
             print('%s %s: %s' % (unit, entry, new))
         # The module maps repeat each unit's residuals: the same re-statement, file by file.
@@ -1071,7 +1072,7 @@ def main():
         for path in sorted((MODULES.parent / 'modules').glob('*.json')):
             entry = json.loads(path.read_text(), object_pairs_hook=collections.OrderedDict)
             if restate_causes({path.stem: entry}):
-                path.write_text(json.dumps(entry, indent=1) + '\n')
+                catalog_io.write_text_lf(path, json.dumps(entry, indent=1) + '\n')
                 maps += 1
         print('%d causes re-stated in modules.json, %d module maps re-stated' % (len(changed), maps))
     elif args.command == 'maps':
