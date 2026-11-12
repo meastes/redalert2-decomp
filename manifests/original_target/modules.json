@@ -37247,5 +37247,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 6
+ },
+ "vqoption": {
+  "source": "src/recovered/vqoption.cpp",
+  "route": "A",
+  "unit": "vqoption.cpp",
+  "data": [],
+  "population": "population-3076",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0071db20",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 6
  }
 }
