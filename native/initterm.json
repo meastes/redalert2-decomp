@@ -2964,7 +2964,7 @@
   {"index": 2957, "slot": "0x007CBE38", "entry": "0x006EAF10", "symbol": "_$E32", "source": "src/recovered/header_statics/006ead70/HeaderStatics_k_init_006eaf10.cpp", "kind": "implicit"},
   {"index": 2958, "slot": "0x007CBE3C", "entry": "0x006EAF20", "symbol": "_$E35", "source": "src/recovered/header_statics/006ead70/HeaderStatics_l_init_006eaf20.cpp", "kind": "implicit"},
   {"index": 2959, "slot": "0x007CBE40", "entry": "0x006EAF40", "symbol": "_$E38", "source": "src/recovered/header_statics/006ead70/HeaderStatics_static_rect_init_006eaf40.cpp", "kind": "implicit"},
-  {"index": 2960, "slot": "0x007CBE44", "entry": "0x006EB100", "symbol": "_$E2", "source": "src/recovered/header_statics/006eb100/HeaderStatics_empty_rect_init_006eb100.cpp", "kind": "implicit"},
+  {"index": 2960, "slot": "0x007CBE44", "entry": "0x006EB100", "symbol": "_$E2", "source": "src/recovered/toggle.cpp", "kind": "implicit"},
   {"index": 2961, "slot": "0x007CBE48", "entry": "0x006EB2C0", "symbol": "?get@Leaf_6eb2c0@@QAEXXZ", "source": "src/recovered/006eb2c0.cpp", "kind": "explicit"},
   {"index": 2962, "slot": "0x007CBE4C", "entry": "0x006EC3A0", "symbol": "_$E2", "source": "src/recovered/header_statics/006ec3a0/HeaderStatics_diagonal_init_006ec3a0.cpp", "kind": "implicit"},
   {"index": 2963, "slot": "0x007CBE50", "entry": "0x006EC3D0", "symbol": "_$E5", "source": "src/recovered/header_statics/006ec3a0/HeaderStatics_b_init_006ec3d0.cpp", "kind": "implicit"},
