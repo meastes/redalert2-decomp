@@ -40243,5 +40243,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 21
+ },
+ "abstract": {
+  "source": "src/recovered/abstract.cpp",
+  "route": "A",
+  "unit": "abstract.cpp",
+  "data": [],
+  "population": "population-1694",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0040ff10",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 33
  }
 }
