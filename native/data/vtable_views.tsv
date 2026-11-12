@@ -86,20 +86,14 @@ src/recovered/unowned/UnknownLayoutList_Layout_005b5d80.cpp	UnknownLayoutItem_00
 src/recovered/txtlabel2.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Free_Art_Flagged_006f2750.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Free_Art_Pair_006f29f0.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/Unknown_Free_Art_Pair_006f2c00.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Free_Art_Pair_006f2f70.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/Unknown_Free_Art_Sets_006f2130.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/Unknown_Free_Art_Sets_006f2510.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/txtlabel2.cpp	UnknownOwnedObject	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Load_Art_Flagged_006f2840.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Load_Art_Once_006f2710.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Load_Interface_Art_006f1b60.cpp	UnknownOwnedObject	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/Unknown_Release_Art_006f4450.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Release_Art_Pairs_006f42d0.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/Unknown_Release_Backdrop_006f2ab0.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Release_Reload_Art_Pairs_006f5540.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Release_Shapes_006f2d00.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/Unknown_Reload_Art_006f44d0.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/unknown_frame_extent_0052dfa0.cpp	UnknownImageOwner_0052dfa0	of	ObjectTypeClass	shared/object_type.hpp	the tile owner is an ObjectTypeClass; behaviour_m18.cpp calls its slot 39 through the real class (README)
 src/recovered/unowned/unknown_frame_table_value_00529300.cpp	UnknownImageOwner_00529300	of	ObjectTypeClass	shared/object_type.hpp	the tile owner is an ObjectTypeClass; behaviour_m18.cpp calls its slot 39 through the real class (README)
 src/recovered/unowned/unknown_free_art_006f2390.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
