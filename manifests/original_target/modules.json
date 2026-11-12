@@ -35207,6 +35207,10 @@
    {
     "entry": "00413590",
     "population": "population-3943"
+   },
+   {
+    "entry": "004131d0",
+    "population": "population-4352"
    }
   ],
   "residuals": [
@@ -35225,14 +35229,6 @@
     "population": "population-3943",
     "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
     "cause": "held by population-3943; needs header state the unit does not have: #define RA2_AIRCRAFT_OWNER_FIRE; #define RA2_LOCOMOTION_COM_VALUE_TYPES"
-   },
-   {
-    "kind": "flipped",
-    "entry": "004131d0",
-    "bytes": 3,
-    "population": "population-4352",
-    "source": "src/recovered/004131d0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
    },
    {
     "kind": "split",
