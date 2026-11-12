@@ -29289,5 +29289,25 @@
    }
   ],
   "unit_functions": 31
+ },
+ "nullmgr": {
+  "source": "src/recovered/nullmgr.cpp",
+  "route": "A",
+  "unit": "nullmgr.cpp",
+  "data": [],
+  "population": "population-2949",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "005cfdd0",
+    "lines": 14
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 57
  }
 }
