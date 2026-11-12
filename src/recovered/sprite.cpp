@@ -1,8 +1,20 @@
+// sprite.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/sprite.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/unknown_static_rect.hpp"
+#include "shared/sprite.hpp"
+
+
+// sprite.cpp (0x0068B7E0-0x0068BC4F; TibSun sprite.cpp): the scaled and rotated bitmap blitter.
+// Its first line: the dynamic initializer of shared/unknown_static_rect.hpp's file-local constant (0x0068B7E0).
+
+
 // void __fastcall Scale_Rotate(Surface &surf, BitmapClass &bmp, Point2D const &pt, int scale, unsigned char angle) (0x0068B800)
 // Draws a scaled and rotated 8-bit bitmap centred on pt (TibSun sprite.cpp shape; no clipping, no callers).
-#include "shared/sprite.hpp"
-// @ref ?_SineTab@@3PAHA=007f44c4
-// @ref ?_CosineTab@@3PAHA=007f48c4
 
 void __fastcall Scale_Rotate(Surface &surf, BitmapClass &bmp, Point2D const &pt, int scale, unsigned char angle)
 {
