@@ -2415,21 +2415,21 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/ColorScheme/Build_Light_Converter_00663690.cpp",
+   "source": "src/recovered/scheme.cpp",
    "old": "void *base, int unknown_b, RGBClass *remapped,",
    "new": "void *base, intptr_t unknown_b, RGBClass *remapped,   /* NATIVE: pointer-sized palette */",
    "why": "Build_Light_Converter 0x00663690 takes the screen palette (PaletteClass *) as an int and dereferences it for the LightConvertClass; the callers (ColorScheme constructor 0x006639F0, Unknown_00663B40 0x00663B40) pass (int)palette. Natively the int cut the 64-bit address. The parameter is pointer-sized natively. Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/ColorScheme/ColorScheme_constructor_006639f0.cpp",
-   "old": "unknown_a, (int)palette, Palette,",
-   "new": "unknown_a, (intptr_t)palette, Palette,",
+   "source": "src/recovered/scheme.cpp",
+   "old": "    unknown_0x338 = 0x15;\n    Converter = Unknown_00663690(&BaseColor, unknown_a, (int)palette, Palette,",
+   "new": "    unknown_0x338 = 0x15;\n    Converter = Unknown_00663690(&BaseColor, unknown_a, (intptr_t)palette, Palette,",
    "why": "Build_Light_Converter 0x00663690 takes the screen palette (PaletteClass *) as an int and dereferences it for the LightConvertClass; the callers (ColorScheme constructor 0x006639F0, Unknown_00663B40 0x00663B40) pass (int)palette. Natively the int cut the 64-bit address. The parameter is pointer-sized natively. Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/ColorScheme/ColorScheme_Build_Light_Converters_00663b40.cpp",
+   "source": "src/recovered/scheme.cpp",
    "old": "unknown_a, (int)palette, Palette,",
    "new": "unknown_a, (intptr_t)palette, Palette,",
    "why": "Build_Light_Converter 0x00663690 takes the screen palette (PaletteClass *) as an int and dereferences it for the LightConvertClass; the callers (ColorScheme constructor 0x006639F0, Unknown_00663B40 0x00663B40) pass (int)palette. Natively the int cut the 64-bit address. The parameter is pointer-sized natively. Scout1246 (64/32 audit, Scout1242 finding).",
