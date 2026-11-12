@@ -26444,5 +26444,132 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 36
+ },
+ "objtype": {
+  "source": "src/recovered/objtype.cpp",
+  "route": "A",
+  "unit": "objtype.cpp",
+  "data": [],
+  "population": "population-4378",
+  "form": "one include block",
+  "switches": [
+   "OBJECT_TYPE_DECLARE_OBJECT_TYPES",
+   "VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR",
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "005d5560",
+    "lines": 18
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005d5f40",
+    "bytes": 120,
+    "population": "population-150",
+    "source": "src/recovered/005d5f40.cpp",
+    "cause": "frozen in another population's inventory pass (population-150)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8010",
+    "bytes": 42,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_ObjectTypeClass_ptr/DynamicVectorClass_ObjectTypeClass_ptr_Clear_005d8010.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8040",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_ObjectTypeClass_ptr/DynamicVectorClass_ObjectTypeClass_ptr_ID_pointer_005d8040.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8060",
+    "bytes": 13,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/VectorClass_ObjectTypeClass_ptr_Fetch_005d8060.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8090",
+    "bytes": 62,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/VectorClass_ObjectTypeClass_ptr_operator_equal_005d8090.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d80d0",
+    "bytes": 174,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/VectorClass_ObjectTypeClass_ptr_Resize_005d80d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8180",
+    "bytes": 39,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/VectorClass_ObjectTypeClass_ptr_Clear_005d8180.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d81b0",
+    "bytes": 51,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/VectorClass_ObjectTypeClass_ptr_ID_object_005d81b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d81f0",
+    "bytes": 27,
+    "population": "population-1597",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/VectorClass_ObjectTypeClass_ptr_ID_pointer_005d81f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8210",
+    "bytes": 176,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_ObjectTypeClass_ptr/DynamicVectorClass_ObjectTypeClass_ptr_Resize_005d8210.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d82c0",
+    "bytes": 38,
+    "population": "population-1597",
+    "source": "src/recovered/classes/DynamicVectorClass_ObjectTypeClass_ptr/DynamicVectorClass_ObjectTypeClass_ptr_ID_object_005d82c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1597)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d82f0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_ObjectTypeClass_ptr/005d82f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "005d8340",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_ObjectTypeClass_ptr/005d8340.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   }
+  ],
+  "unit_functions": 58
  }
 }
