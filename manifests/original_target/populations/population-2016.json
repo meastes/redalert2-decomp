@@ -4,8 +4,8 @@
     "id": "population-2016",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "c698bfd9509e46b9bfd2b0210472ab5b9bafad408b3dac3e29a09fd83eeaa236",
-    "historical_acceptance_sha256": "3cc227e8e51508efd172f18921d0f75caf0b9801d241a82c64676fc687a01822",
+    "historical_population_sha256": "15c3a156ddbbf7a731ca7714cb49ca4dbb351d8fb25f13dcc73e54b1f8a849db",
+    "historical_acceptance_sha256": "3cda3d9db72f9fe6153fb05e641dc9375a819b5ff7cb442384ad920043316ae1",
     "separate_units": true
   },
   "references": {
@@ -1625,75 +1625,6 @@
       "source_order": 70635
     },
     {
-      "entry": 5210048,
-      "method": "004f7fc0",
-      "symbol": "?Resize@?$DynamicVectorClass@_N@@UAE_NHPB_N@Z",
-      "symbol_prefix": "?Resize@?$DynamicVectorClass@_N@@UAE_NHPB_N@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 169,
-      "body_sha256": "8fb530e456631a825d2b5b69c3e7d18032f1049c4912b2948db5da11266e3d5b",
-      "padding_bytes": 7,
-      "full_extent_bytes": 176,
-      "full_extent_sha256": "ed5ef5f434ef2075eed53941d3742729be7efb14d12fd7c8afc6ac3f18a1965c",
-      "relocations": [
-        {
-          "offset": 28,
-          "kind": 20,
-          "symbol": "??2@YAPAXI@Z",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2662455
-        },
-        {
-          "offset": 99,
-          "kind": 20,
-          "symbol": "??3@YAXPAX@Z",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 2661652
-        }
-      ],
-      "source_sha256": "e0f1d1085cf94c9593528b27f31ad428c7b44a0530afc5c7d99bb6e2726a927e",
-      "source": "src/recovered/classes/DynamicVectorClass_bool/DynamicVectorClass_bool_Resize_004f7fc0.cpp",
-      "population": "population-2016",
-      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_bool_Resize_004f7fc0",
-      "source_order": 70636
-    },
-    {
-      "entry": 5210224,
-      "method": "004f8070",
-      "symbol": "?ID@?$DynamicVectorClass@_N@@UAEHAB_N@Z",
-      "symbol_prefix": "?ID@?$DynamicVectorClass@_N@@UAEHAB_N@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 36,
-      "body_sha256": "f3d68e8df09dd6f3977dc21c4fadedf0283a2b241f2065bef95073eb9cccda03",
-      "padding_bytes": 12,
-      "full_extent_bytes": 48,
-      "full_extent_sha256": "ac8fffea46b430354b59d98099b4952e647b9fb6576cf8ae80f8d3f26d70414b",
-      "relocations": [],
-      "source_sha256": "a30ac0a7732d2475c097c9ee53231a5c67efdd1e96a503cb142e5f56786be553",
-      "source": "src/recovered/classes/DynamicVectorClass_bool/DynamicVectorClass_bool_ID_object_004f8070.cpp",
-      "population": "population-2016",
-      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_bool_ID_object_004f8070",
-      "source_order": 70637
-    },
-    {
       "entry": 5210272,
       "method": "004f80a0",
       "symbol": "??8?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UBE_NABV0@@Z",
@@ -1822,32 +1753,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "DynamicVectorClass_BuildingTypeDistribution_Add_004f83f0",
       "source_order": 70641
-    },
-    {
-      "entry": 5213216,
-      "method": "004f8c20",
-      "symbol": "?Delete@?$DynamicVectorClass@PAVHouseClass@@@@QAE_NH@Z",
-      "symbol_prefix": "?Delete@?$DynamicVectorClass@PAVHouseClass@@@@QAE_NH@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 49,
-      "body_sha256": "e5dcf659a32b8282fe49c79a5bb461bedcd94ef7e4528d5ebcb9ba3d225d3005",
-      "padding_bytes": 15,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "f22477776f7356c2bfdd03ed5a5aebc8dc8d6e74d002e296ff415d39fcc13d2f",
-      "relocations": [],
-      "source_sha256": "2a4b0c4648275e0f49a42a5db699170c40256832c32775c0f1d20131a0ada91b",
-      "source": "src/recovered/classes/DynamicVectorClass_HouseClass_ptr/DynamicVectorClass_HouseClass_ptr_Delete_index_004f8c20.cpp",
-      "population": "population-2016",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_HouseClass_ptr_Delete_index_004f8c20",
-      "source_order": 70642
     }
   ]
 }

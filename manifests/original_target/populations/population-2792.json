@@ -4,8 +4,8 @@
     "id": "population-2792",
     "inventory_sha256": "d8264f12c10910f023f07e4111d1a563322f63354c8dda321e5f88fd6e685da2",
     "gaps_sha256": "e7224a98023fdaa02cd5c91264577c9ef1aaaa036f6d9492fd5242d1e99c7d4f",
-    "historical_population_sha256": "cf1416a325146819ca8eec68068736baa59aa96ad6cd701d646d10ed4e9168d3",
-    "historical_acceptance_sha256": "bc702209fa739fb8e83e95cd39b4a4c7c484cdf346c0e1a6f56210565b4b37fc"
+    "historical_population_sha256": "0fb8877bf5b711ea93ed0755000b51a2bd97873848fb1d6b88159f4633662795",
+    "historical_acceptance_sha256": "2c306bcdfd678cefb0579d62fd620c91fcb4eb9577344197581f0027716bcf5e"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10613,13 +10613,15 @@
           "resolved": 8806420
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107832
+      "source_order": 107832,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044048,
@@ -10679,13 +10681,15 @@
           "resolved": 8806432
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107833
+      "source_order": 107833,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044096,
@@ -10729,13 +10733,15 @@
           "resolved": 8806504
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107834
+      "source_order": 107834,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044128,
@@ -10779,13 +10785,15 @@
           "resolved": 8806488
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107835
+      "source_order": 107835,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044160,
@@ -10829,13 +10837,15 @@
           "resolved": 8806480
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107836
+      "source_order": 107836,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044192,
@@ -10879,13 +10889,15 @@
           "resolved": 8806440
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107837
+      "source_order": 107837,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044224,
@@ -10929,13 +10941,15 @@
           "resolved": 8806400
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107838
+      "source_order": 107838,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044256,
@@ -11011,13 +11025,15 @@
           "resolved": 8806512
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107839
+      "source_order": 107839,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044320,
@@ -11069,13 +11085,15 @@
           "resolved": 8806448
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107840
+      "source_order": 107840,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044368,
@@ -11127,13 +11145,15 @@
           "resolved": 8806472
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107841
+      "source_order": 107841,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044416,
@@ -11185,13 +11205,15 @@
           "resolved": 8806496
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107842
+      "source_order": 107842,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044464,
@@ -11227,13 +11249,15 @@
           "resolved": 8806426
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107843
+      "source_order": 107843,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044480,
@@ -11277,13 +11301,15 @@
           "resolved": 8806464
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107844
+      "source_order": 107844,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044512,
@@ -11479,13 +11505,15 @@
           "resolved": 4294143739
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107845
+      "source_order": 107845,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5044736,
@@ -11769,13 +11797,15 @@
           "resolved": 10750748
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107846
+      "source_order": 107846,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5045248,
@@ -12051,13 +12081,15 @@
           "resolved": 10751304
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107847
+      "source_order": 107847,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5046192,
@@ -12117,13 +12149,15 @@
           "resolved": 10751304
         }
       ],
-      "source_sha256": "133c1a39f05810da765001f776b359d52db44910fc02f67aecd7d756ce80ef6c",
+      "source_sha256": "a5453a10cfb28c817bdb37e992631ba05c90fa6f393416f69c24cacabe6c8ce7",
       "source": "src/recovered/gamedlg.cpp",
       "population": "population-2792",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "source_order": 107848
+      "source_order": 107848,
+      "declarations_only": true,
+      "declarations_only_note": "gamedlg text does not reproduce the original unit's list uses: with every member defined it emits a VectorClass<SubzoneConnectionStruct> vtable that is not an original copy"
     },
     {
       "entry": 5103392,

@@ -3867,6 +3867,78 @@ bool CoordStruct::operator==(CoordStruct const &coord) const
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<PlanningMemberClass *>::Clear (0x0061A920; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 3).
+// DynamicVectorClass<PlanningMemberClass *>::ID_pointer (0x0061A950; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 5).
+// VectorClass<PlanningMemberClass *>::Fetch (0x0061A970; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 6).
+// DynamicVectorClass<PlanningBranchClass *>::Clear (0x0061A980; DynamicVectorClass<PlanningBranchClass *> vtable 0x007a829c slot 3).
+// DynamicVectorClass<PlanningBranchClass *>::ID_pointer (0x0061A9B0; DynamicVectorClass<PlanningBranchClass *> vtable 0x007a829c slot 5).
+// VectorClass<PlanningBranchClass *>::Fetch (0x0061A9D0; VectorClass<PlanningBranchClass *> vtable 0x007a82fc slot 6).
+// DynamicVectorClass<PlanningNodeClass *>::Clear (0x0061A9E0; DynamicVectorClass<PlanningNodeClass *> vtable 0x007a821c slot 3).
+// DynamicVectorClass<PlanningNodeClass *>::ID_pointer (0x0061AA10; DynamicVectorClass<PlanningNodeClass *> vtable 0x007a821c slot 5).
+// VectorClass<PlanningNodeClass *>::Fetch (0x0061AA30; VectorClass<PlanningNodeClass *> vtable 0x007a823c slot 6).
+// DynamicVectorClass<EventClass *>::Clear (0x0061AA40; DynamicVectorClass<EventClass *> vtable 0x007a81dc slot 3).
+// DynamicVectorClass<EventClass *>::ID_pointer (0x0061AA70; DynamicVectorClass<EventClass *> vtable 0x007a81dc slot 5).
+// VectorClass<EventClass *>::Fetch (0x0061AA90; VectorClass<EventClass *> vtable 0x007a81fc slot 6).
+// DynamicVectorClass<PlanningTokenClass *>::Clear (0x0061AAA0; DynamicVectorClass<PlanningTokenClass *> vtable 0x007a825c slot 3).
+// DynamicVectorClass<PlanningTokenClass *>::ID_pointer (0x0061AAD0; DynamicVectorClass<PlanningTokenClass *> vtable 0x007a825c slot 5).
+// VectorClass<PlanningTokenClass *>::Fetch (0x0061AAF0; VectorClass<PlanningTokenClass *> vtable 0x007a827c slot 6).
+// VectorClass<PlanningMemberClass *>::operator equal (0x0061AB00; VectorClass<PlanningMemberClass *> vtable 0x007a82dc slot 1).
+// VectorClass<PlanningMemberClass *>::Resize (0x0061AB40; VectorClass<PlanningMemberClass *> vtable 0x007a82dc slot 2).
+
+
 // VectorClass<PlanningMemberClass *>::ID(PlanningMemberClass * const &) (0x0061AC20)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2430).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<PlanningMemberClass *>::Resize (0x0061ACE0; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 2).
+// DynamicVectorClass<PlanningMemberClass *>::ID_object (0x0061ADE0; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 4).
+// VectorClass<PlanningBranchClass *>::operator equal (0x0061AE10; VectorClass<PlanningBranchClass *> vtable 0x007a82fc slot 1).
+// VectorClass<PlanningBranchClass *>::Resize (0x0061AE50; VectorClass<PlanningBranchClass *> vtable 0x007a82fc slot 2).
+// VectorClass<PlanningBranchClass *>::Clear (0x0061AF00; VectorClass<PlanningBranchClass *> vtable 0x007a82fc slot 3).
+// VectorClass<PlanningBranchClass *>::ID_object (0x0061AF30; VectorClass<PlanningBranchClass *> vtable 0x007a82fc slot 4).
+// VectorClass<PlanningBranchClass *>::ID_pointer (0x0061AF70; VectorClass<PlanningBranchClass *> vtable 0x007a82fc slot 5).
+// DynamicVectorClass<PlanningBranchClass *>::Resize (0x0061AFF0; DynamicVectorClass<PlanningBranchClass *> vtable 0x007a829c slot 2).
+// DynamicVectorClass<PlanningBranchClass *>::ID_object (0x0061B0A0; DynamicVectorClass<PlanningBranchClass *> vtable 0x007a829c slot 4).
+// VectorClass<PlanningNodeClass *>::operator equal (0x0061B0D0; VectorClass<PlanningNodeClass *> vtable 0x007a823c slot 1).
+// VectorClass<PlanningNodeClass *>::Resize (0x0061B110; VectorClass<PlanningNodeClass *> vtable 0x007a823c slot 2).
+// VectorClass<PlanningNodeClass *>::Clear (0x0061B1C0; VectorClass<PlanningNodeClass *> vtable 0x007a823c slot 3).
+// VectorClass<PlanningNodeClass *>::ID_object (0x0061B1F0; VectorClass<PlanningNodeClass *> vtable 0x007a823c slot 4).
+// VectorClass<PlanningNodeClass *>::ID_pointer (0x0061B230; VectorClass<PlanningNodeClass *> vtable 0x007a823c slot 5).
+// DynamicVectorClass<PlanningNodeClass *>::Resize (0x0061B250; DynamicVectorClass<PlanningNodeClass *> vtable 0x007a821c slot 2).
+// DynamicVectorClass<PlanningNodeClass *>::Delete(int index) (0x0061B350).
+// Instantiated for the planning code (0x00616xxx calls it out of line).
+// DynamicVectorClass<PlanningNodeClass *>::Delete(PlanningNodeClass * const &object) (0x0061B390).
+// Expands Delete(int); this unit's own copy of Delete(int) is the one at 0x0061B350.
+// DynamicVectorClass<PlanningNodeClass *>::ID_object (0x0061B3E0; DynamicVectorClass<PlanningNodeClass *> vtable 0x007a821c slot 4).
+// VectorClass<EventClass *>::operator equal (0x0061B410; VectorClass<EventClass *> vtable 0x007a81fc slot 1).
+// VectorClass<EventClass *>::Resize (0x0061B450; VectorClass<EventClass *> vtable 0x007a81fc slot 2).
+// VectorClass<EventClass *>::Clear (0x0061B500; VectorClass<EventClass *> vtable 0x007a81fc slot 3).
+// VectorClass<EventClass *>::ID_object (0x0061B530; VectorClass<EventClass *> vtable 0x007a81fc slot 4).
+// VectorClass<EventClass *>::ID_pointer (0x0061B570; VectorClass<EventClass *> vtable 0x007a81fc slot 5).
+// DynamicVectorClass<EventClass *>::Resize (0x0061B590; DynamicVectorClass<EventClass *> vtable 0x007a81dc slot 2).
+// DynamicVectorClass<EventClass *>::Add (0x0061B640).
+// Layout and behaviour: shared/vector_class.hpp. The out-of-line copy of the planning unit
+// (0x00614A6A appends to PlanningLists::unknown_list_00a76648).
+// DynamicVectorClass<EventClass *>::ID_object (0x0061B690; DynamicVectorClass<EventClass *> vtable 0x007a81dc slot 4).
+// bool DynamicVectorClass<TechnoClass *>::Delete(TechnoClass * const &object) (0x0061B6C0).
+// Instantiated from shared/vector_class.hpp; called by the planning code (0x00612E46 and three more) for the PlanningLists TechnoClass list (0x00A76700).
+// Expands Delete(int); this unit's own copy of Delete(int) is the one at 0x0061BDC0.
+// VectorClass<PlanningTokenClass *>::operator equal (0x0061B710; VectorClass<PlanningTokenClass *> vtable 0x007a827c slot 1).
+// VectorClass<PlanningTokenClass *>::Resize (0x0061B750; VectorClass<PlanningTokenClass *> vtable 0x007a827c slot 2).
+// VectorClass<PlanningTokenClass *>::Clear (0x0061B800; VectorClass<PlanningTokenClass *> vtable 0x007a827c slot 3).
+// VectorClass<PlanningTokenClass *>::ID_object (0x0061B830; VectorClass<PlanningTokenClass *> vtable 0x007a827c slot 4).
+// VectorClass<PlanningTokenClass *>::ID_pointer (0x0061B870; VectorClass<PlanningTokenClass *> vtable 0x007a827c slot 5).
+// DynamicVectorClass<PlanningTokenClass *>::Resize (0x0061B890; DynamicVectorClass<PlanningTokenClass *> vtable 0x007a825c slot 2).
+// bool DynamicVectorClass<PlanningTokenClass *>::Delete(PlanningTokenClass * const &object) (0x0061B990).
+// Instantiated from shared/vector_class.hpp; called at 0x00613EA5 for the PlanningTokenClass list (0x00A76738).
+// Expands Delete(int); this unit's own copy of Delete(int) is the one at 0x0061BE00.
+// DynamicVectorClass<PlanningTokenClass *>::ID_object (0x0061B9E0; DynamicVectorClass<PlanningTokenClass *> vtable 0x007a825c slot 4).
+// VectorClass<PlanningNodeClass *>::VectorClass(unsigned size, PlanningNodeClass * const *array) (0x0061BD70; stores the
+// VectorClass<PlanningNodeClass *> vtable 0x007a823c). Layout and behaviour: shared/vector_class.hpp.
+// bool DynamicVectorClass<TechnoClass *>::Delete(int index) (0x0061BDC0).
+// Instantiated from shared/vector_class.hpp; emitted identically by the TechnoClass unit, whose references bind it here.
+// bool DynamicVectorClass<PlanningTokenClass *>::Delete(int index) (0x0061BE00).
+// Instantiated from shared/vector_class.hpp; called at 0x006131FC for the PlanningTokenClass list (0x00A76738).

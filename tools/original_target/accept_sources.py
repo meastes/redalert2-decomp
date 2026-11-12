@@ -556,7 +556,8 @@ def main():
             for candidate_pass in PASSES + sorted(INVENTORY.glob('composite-*')):
                 rows = inventory.rows(candidate_pass)
                 if entry in rows and sha((candidate_pass / 'functions.jsonl').read_bytes()) == next(
-                        p['inventory_sha256'] for p in catalog['populations'] if p['id'] == old['population']):
+                        p['inventory_sha256'] for p in catalog['populations']
+                        if p['id'] == old.get('bound_population', old['population'])):    # a joined row: its own frozen pass
                     directory, bound = candidate_pass, rows[entry]
         aligned = directory.with_name(directory.name + '-aligned')
         by_pass.setdefault(aligned if aligned.exists() else directory, []).append((entry, bound, item))

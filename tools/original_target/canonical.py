@@ -355,6 +355,29 @@ def validate_split_declaration(row):
     return True
 
 
+# VECTOR_DECLARATIONS_ONLY (docs/DECISIONS.md "Container member joins on their own frozen
+# bound"): a source that keeps every shared/vector_class.hpp member undefined because its text
+# does not reproduce the original unit's list uses. A judgment call: each row of such a source
+# carries `declarations_only: true` and a non-empty `declarations_only_note`, and no other row may.
+DECLARATIONS_ONLY_SWITCH = re.compile(rb'^[ \t]*#[ \t]*define[ \t]+VECTOR_DECLARATIONS_ONLY\b', re.M)
+DECLARATIONS_ONLY_KEYS = ('declarations_only', 'declarations_only_note')
+
+
+def validate_declarations_only(row, data):
+    """Refuse a declarations-only flag that disagrees with the row's source text; return
+    whether the row is flagged."""
+    defined = bool(DECLARATIONS_ONLY_SWITCH.search(data))
+    flag, note = row.get('declarations_only'), row.get('declarations_only_note')
+    if not defined:
+        require(flag is None and note is None,
+                'declarations_only flag on a row whose source does not define VECTOR_DECLARATIONS_ONLY: %08x' % row['entry'])
+        return False
+    require(flag is True and isinstance(note, str) and note.strip() != '',
+            'a source defining VECTOR_DECLARATIONS_ONLY needs declarations_only: true and a note on every row: %08x'
+            % row['entry'])
+    return True
+
+
 # RA2_SDK_HEADERS migration switch (docs/DECISIONS.md "SDK headers for a unit"):
 # the one pinned system header set (manifests/toolchain.json "sdk_headers") and
 # the only tracked headers that may name it with angle includes, each inside an
@@ -503,6 +526,18 @@ def compile_group_key(row, separate_populations):
     return key + (row['source'],) if row['population'] in separate_populations else key
 
 
+def bound_population(row):
+    """Population whose independently frozen inventory pass holds a row's bound.
+
+    Normally the row's own population. A row that joined another unit's translation unit
+    (docs/DECISIONS.md "Route A split rows", option (ii)) compiles in that unit's population
+    (`population`: compile group, option set, reference table) and keeps the population it
+    was frozen and accepted under as `bound_population`: its bound, gap padding and
+    provenance are still read from that population's inventory pass, never from the unit's
+    pass and never from the candidate."""
+    return row.get('bound_population', row['population'])
+
+
 def separate_unit_populations(catalog):
     return {p['id'] for p in catalog.get('populations', []) if p.get('separate_units')}
 
@@ -529,8 +564,12 @@ def validate_catalog(repository, catalog, modules=True):
     module_rows, module_blocks = {}, {}
     for row in catalog['regions']:
         module_rows.setdefault(row['source'], []).append(row)
+    policies = {p['id'] for p in catalog['populations'] if p.get('compiler_output_policy')}
     for row in sorted(catalog['regions'], key=lambda r: r['entry']):
         va = row['entry']
+        # One region, one unit: a second row at an accepted entry (a function claimed by the
+        # population that froze it and by a unit it joined, or by two units) refuses.
+        require(va not in entries, 'Region claimed by two units: %08x' % va)
         require(va >= cursor and row['body_bytes'] > 0 and 0 <= row['padding_bytes'] <= 15,
                 'Overlapping/invalid canonical extent')
         require(row['full_extent_bytes'] == row['body_bytes'] + row['padding_bytes'], 'Extent size differs')
@@ -546,6 +585,12 @@ def validate_catalog(repository, catalog, modules=True):
                     row['semantic_name'].endswith('_%08x' % va),
                     'Understood operation requires descriptive filename and purpose directory')
         require(row['population'] in ids, 'Missing bound population')
+        if 'bound_population' in row:
+            # A row compiled in another unit's translation unit keeps its own frozen population.
+            require(row['bound_population'] in ids and row['bound_population'] != row['population'],
+                    'Joined row without its own frozen population: %08x' % va)
+            require(row['population'] not in policies and row['bound_population'] not in policies,
+                    'Joined row in a closed compiler-output population: %08x' % va)
         require(row['options'] in RECORDED_OPTIONS, 'Unsupported accepted options')
         resolved = source_path(repository, row['source'])
         data = read[resolved] = resolved.read_bytes()
@@ -561,6 +606,7 @@ def validate_catalog(repository, catalog, modules=True):
             validate_inline_asm(data, row, repository / TIBSUN_ARCHIVE)
         validate_count_calibrated(row)
         validate_split_declaration(row)
+        validate_declarations_only(row, data)
         entries.add(va); orders.add(row['source_order'])
         cursor = va + row['full_extent_bytes']
     require(bool(entries), 'Empty canonical source catalog')
@@ -620,6 +666,25 @@ class CanonicalAudit(Audit):
         rows = self.groups[key]
         pid = rows[0]['population']
         inventory, gaps = self.bounds[pid]
+        if any(bound_population(row) != pid for row in rows):
+            # Rows joined from other populations: each is checked against the bound and the
+            # gap row of its OWN frozen pass. The unit's pass says nothing about them (its
+            # rows at those addresses, if any, are replaced for this group's audit); a
+            # joined row whose own pass holds no bound refuses.
+            inventory, gaps = dict(inventory), dict(gaps)
+            for row in rows:
+                own = bound_population(row)
+                if own == pid:
+                    continue
+                require(own in self.bounds, 'Joined row names an unknown frozen population')
+                own_inventory, own_gaps = self.bounds[own]
+                require(row['entry'] in own_inventory,
+                        'Joined row has no frozen bound in its own population %s: %08x' % (own, row['entry']))
+                inventory[row['entry']] = own_inventory[row['entry']]
+                end = row['entry'] + row['body_bytes']
+                gaps.pop(end, None)
+                if end in own_gaps:
+                    gaps[end] = own_gaps[end]
         candidates, cases = {}, {}
         for row in rows:
             body = self.original(row['entry'], row['body_bytes'])
@@ -638,6 +703,8 @@ class CanonicalAudit(Audit):
         population = next((p for p in populations if p['id'] == pid), {})
         reference = population.get('compiler_output_policy')
         if reference is None: return []
+        require(all(bound_population(c) == pid for c in candidates.values()),
+                'Joined row in a closed compiler-output population')
         compiler = self.document('manifests/toolchain.json')['compiler']
         return classify(self, coff, reference, list(candidates.values()), case['options'], compiler,
                         population['inventory_sha256'], population['gaps_sha256'],
@@ -671,7 +738,12 @@ class CanonicalAudit(Audit):
             group = []
             for canonical in rows:
                 symbol, section, start, end = coff.function(canonical['symbol_prefix'])
-                bound, gaps = self.bounds[canonical['population']]
+                own = bound_population(canonical)
+                require(own in self.bounds, 'Row names an unknown frozen population: %s' % own)
+                bound, gaps = self.bounds[own]
+                require(canonical['entry'] in bound,
+                        ('Joined row has no frozen bound in its own population %s: %08x' if own != canonical['population']
+                         else 'Row has no frozen bound in %s: %08x') % (own, canonical['entry']))
                 pad = self.original(canonical['entry']+canonical['body_bytes'], canonical['padding_bytes']) if canonical['padding_bytes'] else b''
                 # Empty padding provenance has multiple historical representations;
                 # absence is canonical here, consistently passed to candidate and row.

@@ -939,6 +939,9 @@ class Audit:
         require(padding == bytes.fromhex(candidate['padding_hex']) and len(padding) == row['padding_bytes'], 'Padding accounting differs')
         if padding:
             require(len(padding) <= 15 and padding == b'\x90' * len(padding), 'Unsupported frozen padding')
+            # A row with padding whose frozen pass has no gap row behind its body refuses
+            # (a joined row's own pass included), never a KeyError.
+            require(va + body_size in gaps, 'Padding with no gap row in the frozen pass: %08x' % va)
             require(candidate['padding_provenance'] == gaps.get(va + body_size), 'Padding not from independent gap inventory')
             require(gaps[va + body_size]['length'] == len(padding), 'Partial inferred gap padding')
         expected = self.original(va, body_size + len(padding))

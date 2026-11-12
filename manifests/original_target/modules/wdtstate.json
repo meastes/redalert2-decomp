@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2066,
+ "compile_group": 1679,
  "code": [
   {
    "symbol": "_$E2",
@@ -197,6 +197,13 @@
    "section": 29
   },
   {
+   "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007a452c",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 66
+  },
+  {
    "symbol": "??_7ReferenceCounted@@6B@",
    "address": "007a8d14",
    "bytes": 12,
@@ -283,6 +290,12 @@
    "address": "0079a730",
    "bytes": 8,
    "kind": "table"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007a452c",
+   "bytes": 4,
+   "kind": "vtable"
   },
   {
    "symbol": "??_7ReferenceCounted@@6B@",

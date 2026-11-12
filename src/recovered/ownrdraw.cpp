@@ -5,6 +5,9 @@
 // stay in their own files.
 
 
+// Container members stay undefined here: this text does not yet reproduce the original
+// unit's list uses (shared/vector_class.hpp).
+#define VECTOR_DECLARATIONS_ONLY
 #define RA2_OWNERDRAW_COPY_LIST_SOURCE
 #define PCX_CACHE_DECLARE_DRAWS
 #define RA2_OWNERDRAW_BUTTON_FIELDS

@@ -1,3 +1,6 @@
+// Container members stay undefined from the header here: this file keeps its own Resize
+// bodies (shared/vector_class.hpp).
+#define VECTOR_DECLARATIONS_ONLY
 #include "shared/vector_class.hpp"
 // Original RTTI type descriptors at 0x7D6518 and 0x7D6548 identify
 // VectorClass<EMPulseClass *> and DynamicVectorClass<EMPulseClass *>.
