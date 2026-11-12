@@ -2723,6 +2723,34 @@
    "old": "class UnknownPaletteSource {\npublic:\n    virtual void unknown_slot0();",
    "new": "#if defined(__LP64__)\nclass UnknownPaletteSource {\npublic:\n    virtual ~UnknownPaletteSource();   /* NATIVE: slot 0 is DynamicVectorClass's virtual destructor (two arm64 entries) */\n#else\nclass UnknownPaletteSource {\npublic:\n    virtual void unknown_slot0();\n#endif",
    "why": "Native only (Scout1288): PaletteName::Load 0x00603380 returns a DynamicVectorClass<ColorScheme *> (the scheme table's list); AnimClass::Load 0x00422C30 calls its slot 6 (VectorClass::Fetch) through this view. VectorClass's slot 0 is its virtual destructor, two arm64 vtable entries, so through the view slot 6 reached ID(T const &) (native entry 6) and the loaded animation's colour scheme was an index read as a pointer. Declaring slot 0 as the destructor keeps slot 6 on Fetch. Nothing calls slot 0 through the view. The i686 branch keeps the VC6 text (member_aliases.py, vtable_views.py read it)."
+  },
+  {
+   "source": "src/recovered/super.cpp",
+   "old": "                        *(int *)((char *)site + 0x4CC) = Type->Type;   // TODO: BuildingClass +0x4CC (building_class.hpp unknown_4cc; the BuildingClass in scope differs)\n",
+   "new": "#if defined(__LP64__)   // NATIVE (NativeFix2): through the view member at the real class's arm64 offset, not the raw VC6 +0x4CC\n                        static_assert(__builtin_offsetof(BuildingClass, unknown_4cc) == 0x660, \"BuildingClass +0x4CC super-weapon index (arm64 +0x660)\");\n                        *(int *)site->unknown_4cc = Type->Type;\n#else\n                        *(int *)((char *)site + 0x4CC) = Type->Type;   // TODO: BuildingClass +0x4CC (building_class.hpp unknown_4cc; the BuildingClass in scope differs)\n#endif\n",
+   "why": "SuperClass::Place 0x0069D850 (the nuke branch) stores the silo's super-weapon index in BuildingClass +0x4CC (shared/building_class.hpp unknown_4cc; -1 from the constructor) through a raw (char *)site + 0x4CC. Natively that member is at +0x660, so the raw store left the index -1 and overwrote an unrelated member at native +0x4CC; BuildingClass::Do_MISSION_MISSILE 0x00448400 case 2 then read SuperWeaponTypes[-1] and crashed (PlayCheck3). Native only: the store goes through techno.hpp's BuildingClass view member unknown_4cc, which view_layouts.json's RA2_NATIVE_PAD rows place at the real class's arm64 offset (static_assert); the same int store as VC6. The i686 branch keeps the VC6 text.",
+   "verified": false
+  },
+  {
+   "source": "src/shared/techno.hpp",
+   "old": "    int unknown_24;                     // +0x24\n};\n\nclass SpawnManagerClass;",
+   "new": "#if defined(__LP64__)   // NATIVE (NativeFix2): CaptureManagerClass::unknown_24, a pointer at arm64 +0x38 (check_light_views_techno.cpp)\n    void *unknown_24;                   // +0x24\n#else\n    int unknown_24;                     // +0x24\n#endif\n};\n\nclass SpawnManagerClass;",
+   "why": "TechnoClass +0x230 is the owned CaptureManagerClass (TechnoClass::Init news one for a mind-controller; shared/capture_manager.hpp), whose +0x24 is the controlled techno and +0x28 its former house. Natively CaptureManagerClass's members follow AbstractClass (arm64 sizeof 0x38): unknown_24 at +0x38, unknown_28 at +0x40 (check_real_offsets_techno.cpp). This view of it (UnknownTechno230) put an int right after AbstractClass, at native +0x34 (tail padding), so the mind-control busy tests that read it (BuildingClass::Receive_Message 0x004397F0, TechnoClass 0x006D3B60 and 0x006D40C0) never saw a controlled techno. Native only: the member is pointer-sized, which places it at +0x38; every reader only tests it against 0, as VC6 does. The i686 branch keeps the VC6 text.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/unit.cpp",
+   "old": "                    *(int const *)((char const *)sender->unknown_230 + 0x24) != 0) return 0;\n",
+   "new": "#if defined(__LP64__)   // NATIVE (NativeFix2): CaptureManagerClass +0x24 through techno.hpp's view member, not the raw VC6 offset\n                    static_cast<UnknownTechno230 const *>(sender->unknown_230)->unknown_24 != 0) return 0;\n#else\n                    *(int const *)((char const *)sender->unknown_230 + 0x24) != 0) return 0;\n#endif\n",
+   "why": "TechnoClass +0x230 is the owned CaptureManagerClass (TechnoClass::Init news one for a mind-controller; shared/capture_manager.hpp), whose +0x24 is the controlled techno and +0x28 its former house. Natively CaptureManagerClass's members follow AbstractClass (arm64 sizeof 0x38): unknown_24 at +0x38, unknown_28 at +0x40 (check_real_offsets_techno.cpp). UnitClass's radio case 15 (a passenger asks to enter a transport; UnitClass::Receive_Message) refuses a sender that controls a techno, reading the sender's capture manager at the raw VC6 +0x24, which natively lies inside AbstractClass. Native only: the same test through techno.hpp's UnknownTechno230 view member (respelled to arm64 +0x38 in its own fixup). The i686 branch keeps the VC6 text.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/house.cpp",
+   "old": "struct UnknownTechno230View {\n    char unknown_00[0x28];\n",
+   "new": "struct UnknownTechno230View {\n#if defined(__LP64__)   // NATIVE (NativeFix2): CaptureManagerClass::unknown_28 is at arm64 +0x40 (check_real_offsets_techno.cpp)\n    char unknown_00[0x40];\n#else\n    char unknown_00[0x28];\n#endif\n",
+   "why": "TechnoClass +0x230 is the owned CaptureManagerClass (TechnoClass::Init news one for a mind-controller; shared/capture_manager.hpp), whose +0x24 is the controlled techno and +0x28 its former house. Natively CaptureManagerClass's members follow AbstractClass (arm64 sizeof 0x38): unknown_24 at +0x38, unknown_28 at +0x40 (check_real_offsets_techno.cpp). HouseClass 0x004E7DF0 reads the controlled techno's original house (+0x28) through this padded view, at native +0x28 inside AbstractClass, so the owner test compared a wrong word. Native only: the padding is the real class's arm64 offset. The i686 branch keeps the VC6 text.",
+   "verified": false
   }
  ]
 }
