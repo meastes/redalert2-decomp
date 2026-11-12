@@ -4,8 +4,8 @@
     "id": "population-3766",
     "inventory_sha256": "a654ef992da11eca0f96ce4e84cb9246477d7eba1a06423be7639f251f50c498",
     "gaps_sha256": "71556148ad33fcac9e0376bb86676715f632bdca0f504ff0cfd8f5e41b873178",
-    "historical_population_sha256": "04fb4502dc23df871ca235536a7306f1195d2ddf99aa0cd363052a8f6b1bcf33",
-    "historical_acceptance_sha256": "b37dc417736fe86ecdd38350050d5fc22bd9a445c26835bd410b81a33dacb946"
+    "historical_population_sha256": "ccc303b6a4d603232b37c2a944c10666e4699be3d0edacdfbbc5fe08ddabe6d4",
+    "historical_acceptance_sha256": "a520a3c4d9d937c981dc799d9b71f9fb91ef9cd815f38249968be4db791f39bf"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3611,7 +3611,68 @@
     "?Save@MouseClass@@UAEJPAUIStream@@@Z": 5897344,
     "?Save@SidebarClass@@UAEJPAUIStream@@@Z": 6824608,
     "?unknown_slot27@MapClass@@UAEXXZ": 5563136,
-    "?Reposition_Sidebar@SidebarClass@@UAEXXZ": 6822304
+    "?Reposition_Sidebar@SidebarClass@@UAEXXZ": 6822304,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "_?as@?1??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709748,
+    "__real@8@c0058000000000000000": 8027384,
+    "__real@8@3ffca2f9836e4e441800": 7983464,
+    "__real@8@400196cbe3f9990e9000": 7983456,
+    "__real@8@3ff2d1b71758e2196800": 8013344,
+    "__real@8@40049800000000000000": 8013336,
+    "__real@8@4000e000000000000000": 8013328,
+    "__real@8@40039000000000000000": 7979656,
+    "__real@8@3ffe9999999999999800": 7979632,
+    "__real@8@40028000000000000000": 7984472,
+    "__real@8@3fe2f0000000f0000000": 8020056,
+    "__real@8@40059600000000000000": 8019760,
+    "__real@4@400c9c3c000000000000": 8027432,
+    "__real@8@3fe2b0000000b0000000": 8020072,
+    "__real@8@3fe3a8000000a8000000": 8019984,
+    "__real@8@4005a000000000000000": 8019976,
+    "__real@8@3ff1d1b71758e2196800": 8019944,
+    "__real@8@3ff6a3d70a3d70a3d800": 8019936,
+    "__real@8@c0008000000000000000": 8019928,
+    "__real@8@bffe8000000000000000": 7981488,
+    "__real@8@4001afeddf4ddd3ba800": 8019824,
+    "__real@8@3ffe860a91c16b9b2800": 8019816,
+    "__real@8@3ffb8f5c28f5c28f6000": 8019808,
+    "__real@8@3fe5b6000000b6000000": 8019800,
+    "__real@8@4000a78d3631c681f800": 8019784,
+    "__real@8@bffda0d97bb4e7870000": 8019776,
+    "__real@4@3ff9a72f050000000000": 8048688,
+    "__deaccel": 8033976,
+    "__sinking_scale": 8033992,
+    "__sinking": 8033984,
+    "__real@8@3ffbba2e8ba2e8ba3000": 7996880,
+    "__real@8@4001e000000000000000": 7996872,
+    "__real@8@3ffc9249249249249000": 7996864,
+    "__real@8@40039800000000000000": 8051880,
+    "__real@4@3ffeb504f30000000000": 8029784,
+    "__real@4@3ffeb504f367f3bcd800": 8029780,
+    "__real@4@bfff8000000000000000": 8029776,
+    "__real@4@40069600000000000000": 7981736,
+    "__real@8@400f8000000000000000": 8017344,
+    "__real@8@4003f000000000000000": 8053472,
+    "__real@4@4003f000000000000000": 8030272,
+    "__real@4@40068c00000000000000": 8030200,
+    "__real@4@4005d800000000000000": 8030196,
+    "__real@4@40018000000000000000": 7980236,
+    "__real@4@4002a000000000000000": 7980232,
+    "__real@4@40008000000000000000": 7980228,
+    "__real@8@400d8000000000000000": 7983264,
+    "__real@8@3fffccccccccccccd000": 8020032,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -3640,13 +3701,12 @@
           "resolved": 7972132
         }
       ],
-      "source_sha256": "606f7fa714c08d0806bee443e7189e3aa7938bdc5f0e452ab4e71e18e1bbfdca",
-      "source": "src/recovered/unowned/UnknownTimeStamp_constructor_004d0040.cpp",
+      "source_sha256": "456c8612a3a4dfbf1ccb2ecfb672959a69be6c5e81f34564a953ba8a45df3b24",
+      "source": "src/recovered/gametime.cpp",
       "population": "population-3766",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownTimeStamp_constructor_004d0040",
       "source_order": 166829
     },
     {
@@ -3675,13 +3735,12 @@
           "resolved": 7972132
         }
       ],
-      "source_sha256": "f9abcee95b5615f294f2727e79ada048272ce3c974724e852c5cf1cac0d5ff77",
-      "source": "src/recovered/unowned/UnknownTimeStamp_Elapsed_004d0050.cpp",
+      "source_sha256": "456c8612a3a4dfbf1ccb2ecfb672959a69be6c5e81f34564a953ba8a45df3b24",
+      "source": "src/recovered/gametime.cpp",
       "population": "population-3766",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownTimeStamp_Elapsed_004d0050",
       "source_order": 166830
     },
     {
@@ -3718,13 +3777,12 @@
           "resolved": 8806516
         }
       ],
-      "source_sha256": "baa813e10deff4becdca488dd5ab347958f272f4663cb69a1bda1aedc6b97f93",
-      "source": "src/recovered/unowned/unknown_time_stamp_866074_init_004d0030.cpp",
+      "source_sha256": "456c8612a3a4dfbf1ccb2ecfb672959a69be6c5e81f34564a953ba8a45df3b24",
+      "source": "src/recovered/gametime.cpp",
       "population": "population-3766",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_time_stamp_866074_init_004d0030",
       "source_order": 166828
     },
     {
@@ -3761,13 +3819,12 @@
           "resolved": 8806516
         }
       ],
-      "source_sha256": "91b0c5ec10f434874483a9265c20a27add7cd61b21ff88b3ce11d41767a7cd45",
-      "source": "src/recovered/unowned/unknown_ticks_004d0090.cpp",
+      "source_sha256": "456c8612a3a4dfbf1ccb2ecfb672959a69be6c5e81f34564a953ba8a45df3b24",
+      "source": "src/recovered/gametime.cpp",
       "population": "population-3766",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_ticks_004d0090",
       "source_order": 166831
     },
     {
@@ -3804,13 +3861,12 @@
           "resolved": 8806516
         }
       ],
-      "source_sha256": "492ea958f7b7131f8f59d15fbca1915f21ecff419e2e7922c946e526ad84ae43",
-      "source": "src/recovered/unowned/unknown_milliseconds_004d0070.cpp",
+      "source_sha256": "456c8612a3a4dfbf1ccb2ecfb672959a69be6c5e81f34564a953ba8a45df3b24",
+      "source": "src/recovered/gametime.cpp",
       "population": "population-3766",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_milliseconds_004d0070",
       "source_order": 166832
     }
   ]
