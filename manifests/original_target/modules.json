@@ -43532,5 +43532,48 @@
   ],
   "residuals": [],
   "unit_functions": 19
+ },
+ "dial8": {
+  "source": "src/recovered/dial8.cpp",
+  "route": "A",
+  "unit": "dial8.cpp",
+  "data": [],
+  "population": "population-4445",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00496d30",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00496d10",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/00496d10.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "004972d0",
+    "bytes": 7,
+    "population": "population-3817",
+    "source": "src/recovered/004972d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00497320",
+    "bytes": 30,
+    "population": "population-4471",
+    "source": "src/recovered/classes/Dial8Class/00497320.cpp",
+    "cause": "frozen in another population's inventory pass (population-4471)"
+   }
+  ],
+  "unit_functions": 8
  }
 }
