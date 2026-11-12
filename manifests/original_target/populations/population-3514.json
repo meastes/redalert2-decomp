@@ -4,8 +4,8 @@
     "id": "population-3514",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "3624753543bb6ebaef340ab93fff49c0dc17256db896937d0cf1b43bbebcfa7f",
-    "historical_acceptance_sha256": "523aaaf766adcf80ed0da689054b0fa303c4566d13b4428f31f21ae47b1cec6f"
+    "historical_population_sha256": "231e7205434827a5423034c09d3eeb7762daf950f62e3edc50c5030e96349027",
+    "historical_acceptance_sha256": "ad2e876834793979394a1b376b7afe0d3c50aacf8fe7f38b8f9b76da9d049514"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11010,7 +11010,12 @@
     "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
     "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
     "?Draw_All@VeinholeMonsterClass@@SAXXZ": 7407648,
-    "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312
+    "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
+    "?Get_Count@PlanningBranchClass@@QBEHXZ": 6359344,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -11063,8 +11068,8 @@
           "resolved": 11505724
         }
       ],
-      "source_sha256": "3e9bfd8b08c72d74be17ec46af4f94e3c1ac656164b5925d0f4dec7b355a3f6d",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_empty_rect_init_0071dc10.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11129,8 +11134,8 @@
           "resolved": 11505736
         }
       ],
-      "source_sha256": "6a71354a35d3e12e13f00d12fe519b46b592820fadf4e8b3c1eb8a48d50c1cf9",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_diagonal_init_0071dc30.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11179,8 +11184,8 @@
           "resolved": 11505808
         }
       ],
-      "source_sha256": "e11a2036f2d086d61bfa5a3ff709e9bf7eaf970b10c39f95b9d86e8f5ba27959",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_b_init_0071dc60.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11229,8 +11234,8 @@
           "resolved": 11505792
         }
       ],
-      "source_sha256": "ae24762fa267d1dd8884967ad168cb8a8f7147a5e57dcc410db07d68df2ab5c3",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_c_init_0071dc80.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11279,8 +11284,8 @@
           "resolved": 11505784
         }
       ],
-      "source_sha256": "141da077b980fb0b2bbabf4e688dc993b5ef3221c34db7bd9fbf644063eebc44",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_angle45_init_0071dca0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11329,8 +11334,8 @@
           "resolved": 11505744
         }
       ],
-      "source_sha256": "1b96e09ad541c7d5a7dc013c5a45f8461fd48565d31d918a89402180270ff0a4",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_angle60_init_0071dcc0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11379,8 +11384,8 @@
           "resolved": 11505704
         }
       ],
-      "source_sha256": "2f96785c788d76f7235307cf43082c678d16e083146d70bebb3aaff556eb3f7e",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_angle90_init_0071dce0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11461,8 +11466,8 @@
           "resolved": 11505816
         }
       ],
-      "source_sha256": "cd3ac4ba12e68d6003eb74e7c5eca92e803ebb12333926ea36eec2196b51cdbb",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_g_init_0071dd00.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11519,8 +11524,8 @@
           "resolved": 11505752
         }
       ],
-      "source_sha256": "834900ea65bc50658c5554d5d9e008f0475531da57db6d31cca5495677ac8d2b",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_h_init_0071dd40.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11577,8 +11582,8 @@
           "resolved": 11505776
         }
       ],
-      "source_sha256": "8facca354fb48ab9c2505800b7924ec78402a93d7469cfb75db4b04ff819239b",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_i_init_0071dd70.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11635,8 +11640,8 @@
           "resolved": 11505800
         }
       ],
-      "source_sha256": "87b4733e81a1f7cb18ac3c63d87fd40fd2621b835068b86e94d345ef9dad1ab3",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_j_init_0071dda0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11677,8 +11682,8 @@
           "resolved": 11505730
         }
       ],
-      "source_sha256": "125ca4a3e413b9e8d1b4f4bb91aab9b2148444d2a57f3d42c96e01971eb4e97a",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_k_init_0071ddd0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11727,8 +11732,8 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "d62a10a5f8985cc30aa77b9c3a341ca76bb0a721d984e4300115707a387de575",
-      "source": "src/recovered/header_statics/0071dc10/HeaderStatics_l_init_0071dde0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11785,8 +11790,8 @@
           "resolved": 8003500
         }
       ],
-      "source_sha256": "671ebf94a43d86bcb2f6bd62cb6957c4ead45c9c2e52b2e2d2d14c344729a928",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_GetClassID_0071f900.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11810,8 +11815,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c826b0c38d0fc905554442fe25640d95c7e8b7e66c0d87901741ed9127171155",
       "relocations": [],
-      "source_sha256": "45a5f19053924338d6699fcc5d647bacea67b1c665c3e5ad2be57ca24ca1dc9d",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Layer_0071faa0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11844,8 +11849,8 @@
           "resolved": 4292990054
         }
       ],
-      "source_sha256": "d81e4de0ded4e94b0e9d323051ee964d90302166f1a2b5249327960e46286287",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_AddRef_0071fde0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11878,8 +11883,8 @@
           "resolved": 4292990070
         }
       ],
-      "source_sha256": "3f159b199602b649063d6b22b1a82ea219e8b6c98b486ac73da4d07d4245a8f2",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Release_0071fdf0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11903,8 +11908,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "f5ab8734add09b3557d37dca468b2a1380d485f7e6f6dc1f958acc716eed7655",
       "relocations": [],
-      "source_sha256": "b25d14d14b142ee597d8e261df173b25449754bee73bb7d5ac07c075f6907339",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Stop_Movement_Animation_0071fe20.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11928,8 +11933,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "42601c1d26d3611c6675a28058a47fa61785aa2df2b02a40e15c89edf2aa34f0",
       "relocations": [],
-      "source_sha256": "3160d56fb2bc8ecda1f5c1140fcd720eded5f6eca0d1d300291857d539c6488b",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Size_0071fe30.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11953,8 +11958,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0faeaa7c06521f081bf5a56e718cd6105062858f40d3ac29bf76e3c64218118e",
       "relocations": [],
-      "source_sha256": "20e9b8c88beed9f7a0478d19a936ab99d1e836d103f311c770fd55672efc2ea7",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Is_Moving_0071dea0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11978,8 +11983,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "01371935a95266c4307384adced02c0fdd31cd56b637721826b3e648ec6d4ee7",
       "relocations": [],
-      "source_sha256": "266f11b83ed426a5c8598de0d3f0d2883893285734a5376a859da03347f31242",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Is_Really_Moving_Now_0071fdd0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12003,8 +12008,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "327b1c0aab81bdab3621cc9780246b0e08d02da6e7815fbf32acadc9504fdb25",
       "relocations": [],
-      "source_sha256": "e6d80cbbc9fbb4ffa4a0b770007e9e681d8a384ba5aee1d0c51539b01991f618",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Is_Piggybacking_0071fe00.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12028,8 +12033,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "422660391e47d95f7aa6819e89c32438e8f8d4f287b00dfc581ce7220f7bdb6e",
       "relocations": [],
-      "source_sha256": "782a96ef510bdd39e36a95eaf29c33115b496dd795e52753896608a3ba62c568",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_End_Piggyback_0071fb60.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12134,8 +12139,8 @@
           "resolved": 8055476
         }
       ],
-      "source_sha256": "32db6334b4dc1ff7e6006607c833fdb20f97e2667ac51ea85a08edd079ee286f",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_constructor_0071de00.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12192,8 +12197,8 @@
           "resolved": 4292997461
         }
       ],
-      "source_sha256": "e0178193d1ec9ba444d5d4b5aed452a16c9ba744d5c6a91b2472faab99c2210b",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_destructor_0071de70.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12242,8 +12247,8 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "77e69d82266fecaec06aabf7bdbc942339142b4ccc8aa85a1108e1473faeaa84",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Destination_0071df10.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12292,8 +12297,8 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "63df335bbecd69697b9cf39e07d733c800f463d8f4ecb279e9816c080f4d95c0",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Head_To_Coord_0071df70.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12326,8 +12331,8 @@
           "resolved": 541
         }
       ],
-      "source_sha256": "de389d50440a4bbaf37711c0b6a5e010f7ace3aa0eb3b52a75f6a2825943ba6d",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Process_0071dff0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12400,8 +12405,8 @@
           "resolved": 4294461673
         }
       ],
-      "source_sha256": "e50c56f0e5b6b7848e8f13dd131463db62301a55275c214bf46171fe6c1077ae",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Move_To_0071e020.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12474,8 +12479,8 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "6ebd32cd7d4eaaa4c7a8e8d8236553be02615ed5477ae9d7bdc4296e8784fd5b",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Stop_Moving_0071e110.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12508,8 +12513,8 @@
           "resolved": 4292454785
         }
       ],
-      "source_sha256": "28cfc68894f478981ed48fa6143c0c39ef8ef3ed04ff4e067c547f5be4a1938f",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Do_Turn_0071e170.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12582,8 +12587,8 @@
           "resolved": 7972332
         }
       ],
-      "source_sha256": "b0860028168529f166ba03b9497591df238dc00cf50e033e01f0af2a4871b3c6",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Load_0071f940.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12648,8 +12653,8 @@
           "resolved": 7972328
         }
       ],
-      "source_sha256": "4583a359ac4ac4182a306c4c77aa5dd68b1dcca79f316c66611ca651839dbb7b",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Save_0071f9c0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12690,8 +12695,8 @@
           "resolved": 8003664
         }
       ],
-      "source_sha256": "d551fa5d3c0819601b9755527cfc1eed0270c804f213acc81efba7ffad1303e0",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_QueryInterface_0071fab0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12715,8 +12720,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "289c048f79f726b380c1f0dc2f1d7d9f8fd80f284d7ecef216bbf901e81664ba",
       "relocations": [],
-      "source_sha256": "cd62e621928e0c72f9cfe0eb5e42b2e50b096b61835ab81a5b043ebfd1e43b04",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Begin_Piggyback_0071fb10.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12740,8 +12745,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "229df5aa373eee1aa814db2046cbcf4a2c3d1e0c3f0af00939f2f306633a53b7",
       "relocations": [],
-      "source_sha256": "3de9be181c2fbcceb4c774a200ccf0ae785812d251da133f521511128d2b259a",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Is_Ok_To_End_0071fba0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12806,8 +12811,8 @@
           "resolved": 401091
         }
       ],
-      "source_sha256": "0ec7fb70a4944a332d0ca7adb3b17dabb1deefa4c7e6abb5f43d1e8b9e801a93",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_scalar_deleting_destructor_0071fe40.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12840,8 +12845,8 @@
           "resolved": 4294966294
         }
       ],
-      "source_sha256": "4d68c9bcd59774f5633bcb95b79ffda57848cd898e52ce484adff0b105ab11b9",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_QueryInterface_adjustor_thunk_0071fe90.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12874,8 +12879,8 @@
           "resolved": 4294967094
         }
       ],
-      "source_sha256": "7718d8c3dd24edbc89a7b4374eec6a8f67509e1ca0c84a8093981d286d4782bb",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_AddRef_adjustor_thunk_0071fea0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12908,8 +12913,8 @@
           "resolved": 4294967094
         }
       ],
-      "source_sha256": "a9dd327de9be80db566f2f36076f714ffa19278515ec4304258a12bdd626980c",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Release_adjustor_thunk_0071feb0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12942,8 +12947,8 @@
           "resolved": 4294966246
         }
       ],
-      "source_sha256": "e5937115108f1723098d7d024864bff3b834829282b0735500d62a2322dd3cfb",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_QueryInterface_adjustor_thunk_0071fec0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12976,8 +12981,8 @@
           "resolved": 4294967046
         }
       ],
-      "source_sha256": "ef920eb9c7cfa4fde79fe53cf601797615256c10f3adbcf28059558490a959c2",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_AddRef_adjustor_thunk_0071fed0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13010,8 +13015,8 @@
           "resolved": 4294967046
         }
       ],
-      "source_sha256": "cb84475dc7cad50ceae8795c5242807c33e68b49803cfc7b4e21dfb9ed59d380",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Release_adjustor_thunk_0071fee0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13068,13 +13073,12 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "a7a0b8e856b29ecf8086c755ab8be7cb51d1007006ea3daebee2663c43ef1b5b",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Is_Moving_Now_0071deb0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WalkLocomotionClass_Is_Moving_Now_0071deb0",
       "source_order": 154719
     },
     {
@@ -13119,13 +13123,12 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "2cff68072a0e1b4471c69a20c1045b484fcf1ad21ae875c6afa59d26769ebc98",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Force_Immediate_Destination_0071e1a0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WalkLocomotionClass_Force_Immediate_Destination_0071e1a0",
       "source_order": 154726
     },
     {
@@ -13154,13 +13157,12 @@
           "resolved": 11505816
         }
       ],
-      "source_sha256": "5d3fd90564ba3f8e2a09ce60363a605271a63b169a41cf424b29c38331c459ee",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Is_Moving_Here_0071fd30.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WalkLocomotionClass_Is_Moving_Here_0071fd30",
       "source_order": 154738
     },
     {
@@ -13229,13 +13231,12 @@
           "resolved": 482453
         }
       ],
-      "source_sha256": "cd6898f3352cbffe1a218094ed60cd7ef64cc981f8e5c5b2c129d819877b9588",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Piggyback_CLSID_0071fbd0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WalkLocomotionClass_Piggyback_CLSID_0071fbd0",
       "source_order": 154736
     },
     {
@@ -13255,13 +13256,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "6fbd4e7494e486044aa040a6bd69012b2b100e1fed5468c63f3d548644ef5477",
       "relocations": [],
-      "source_sha256": "3435825565e80870c286331a487476017ca927ad9406d8e16c0e37d77f35a87b",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Mark_All_Occupation_Bits_0071fce0.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WalkLocomotionClass_Mark_All_Occupation_Bits_0071fce0",
       "source_order": 154737
     },
     {
@@ -13490,13 +13490,12 @@
           "resolved": 11505768
         }
       ],
-      "source_sha256": "e25f3cceaa686eef90057db41ea855ebb321c67683f10559765a6c8801853f0f",
-      "source": "src/recovered/classes/WalkLocomotionClass/WalkLocomotionClass_Mark_Head_To_0071f590.cpp",
+      "source_sha256": "51d226a5a0ddeab51a3dd8904a9c943e5a2add6a61c01570cfc0c769675892fb",
+      "source": "src/recovered/walk.cpp",
       "population": "population-3514",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WalkLocomotionClass_Mark_Head_To_0071f590",
       "source_order": 154727
     }
   ]
