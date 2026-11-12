@@ -1,0 +1,654 @@
+{
+ "module": "laser",
+ "source": "src/recovered/laser.cpp",
+ "header": null,
+ "population": "population-4300",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2443,
+ "code": [
+  {
+   "symbol": "_$E2",
+   "entry": "00532e80",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "_$E5",
+   "entry": "00532eb0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E8",
+   "entry": "00532ed0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E11",
+   "entry": "00532ef0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E14",
+   "entry": "00532f10",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E17",
+   "entry": "00532f30",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E20",
+   "entry": "00532f50",
+   "body_bytes": 49,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "_$E23",
+   "entry": "00532f90",
+   "body_bytes": 33,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "_$E26",
+   "entry": "00532fc0",
+   "body_bytes": 44,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "_$E29",
+   "entry": "00532ff0",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E32",
+   "entry": "00533020",
+   "body_bytes": 15,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "_$E35",
+   "entry": "00533030",
+   "body_bytes": 18,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "_$E38",
+   "entry": "00533050",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E45",
+   "entry": "00533070",
+   "body_bytes": 61,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "_$E42",
+   "entry": "005330b0",
+   "body_bytes": 88,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "??0LaserDrawClass@@QAE@UCoordStruct@@0H_NVRGBClass@@22H11MM@Z",
+   "entry": "00533110",
+   "body_bytes": 329,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "??1LaserDrawClass@@QAE@XZ",
+   "entry": "00533260",
+   "body_bytes": 76,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "?Clear_All@LaserDrawClass@@SAXXZ",
+   "entry": "005332b0",
+   "body_bytes": 116,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?Update@LaserDrawClass@@QAEXXZ",
+   "entry": "00533330",
+   "body_bytes": 187,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Update_All@LaserDrawClass@@SAXXZ",
+   "entry": "005333f0",
+   "body_bytes": 220,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "?Draw_All@LaserDrawClass@@SAXXZ",
+   "entry": "005334d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Draw_It@LaserDrawClass@@QAEXXZ",
+   "entry": "005334f0",
+   "body_bytes": 1906,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "_$E50",
+   "entry": "00533c70",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Draw_House_Color@LaserDrawClass@@QAEXXZ",
+   "entry": "00533c80",
+   "body_bytes": 1724,
+   "padding_bytes": 4
+  }
+ ],
+ "code_bytes": 5312,
+ "data": [
+  {
+   "symbol": "__real@8@40008000000000000000",
+   "address": "0079a6f8",
+   "bytes": 8,
+   "kind": "table",
+   "section": 6
+  },
+  {
+   "symbol": "__real@8@40078000000000000000",
+   "address": "0079a700",
+   "bytes": 8,
+   "kind": "table",
+   "section": 7
+  },
+  {
+   "symbol": "__real@8@3fff8000000000000000",
+   "address": "0079a708",
+   "bytes": 8,
+   "kind": "table",
+   "section": 12
+  },
+  {
+   "symbol": "__real@8@4004b400000000000000",
+   "address": "0079a710",
+   "bytes": 8,
+   "kind": "table",
+   "section": 15
+  },
+  {
+   "symbol": "__real@8@4004f000000000000000",
+   "address": "0079a718",
+   "bytes": 8,
+   "kind": "table",
+   "section": 18
+  },
+  {
+   "symbol": "__real@8@4005b400000000000000",
+   "address": "0079a720",
+   "bytes": 8,
+   "kind": "table",
+   "section": 21
+  },
+  {
+   "symbol": "__real@8@3ffe8000000000000000",
+   "address": "0079a728",
+   "bytes": 8,
+   "kind": "table",
+   "section": 24
+  },
+  {
+   "symbol": "__real@8@3ff78000000000000000",
+   "address": "0079a730",
+   "bytes": 8,
+   "kind": "table",
+   "section": 27
+  },
+  {
+   "symbol": "__real@4@4006ff00000000000000",
+   "address": "0079b0a8",
+   "bytes": 4,
+   "kind": "table",
+   "section": 64
+  },
+  {
+   "symbol": "_unknown_geometry_sixty",
+   "address": "007a5400",
+   "bytes": 16,
+   "kind": "table",
+   "section": 3
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVLaserDrawClass@@@@6B@",
+   "address": "007a5414",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 40
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVLaserDrawClass@@@@6B@",
+   "address": "007a5434",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 43
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "__real@8@40008000000000000000",
+   "address": "0079a6f8",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@40078000000000000000",
+   "address": "0079a700",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3fff8000000000000000",
+   "address": "0079a708",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4004b400000000000000",
+   "address": "0079a710",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4004f000000000000000",
+   "address": "0079a718",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4005b400000000000000",
+   "address": "0079a720",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3ffe8000000000000000",
+   "address": "0079a728",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3ff78000000000000000",
+   "address": "0079a730",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@4@4006ff00000000000000",
+   "address": "0079b0a8",
+   "bytes": 4,
+   "kind": "table"
+  },
+  {
+   "symbol": "_unknown_geometry_sixty",
+   "address": "007a5400",
+   "bytes": 16,
+   "kind": "table"
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVLaserDrawClass@@@@6B@",
+   "address": "007a5414",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVLaserDrawClass@@@@6B@",
+   "address": "007a5434",
+   "bytes": 28,
+   "kind": "vtable"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "00446820",
+   "symbol": "??0LaserDrawClass@@QAE@UCoordStruct@@0H_NVRGBClass@@22H11MM@Z",
+   "target": "00533110",
+   "function_entry": true
+  },
+  {
+   "site": "00519960",
+   "symbol": "?Clear_All@LaserDrawClass@@SAXXZ",
+   "target": "005332b0",
+   "function_entry": true
+  },
+  {
+   "site": "0053d890",
+   "symbol": "?Update_All@LaserDrawClass@@SAXXZ",
+   "target": "005333f0",
+   "function_entry": true
+  },
+  {
+   "site": "0060c050",
+   "symbol": "??0LaserDrawClass@@QAE@UCoordStruct@@0H_NVRGBClass@@22H11MM@Z",
+   "target": "00533110",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "??RRandom2Class@@QAEHHH@Z",
+   "address": "006388a0"
+  },
+  {
+   "symbol": "??_G?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z",
+   "address": "00534660"
+  },
+  {
+   "symbol": "??_G?$VectorClass@PAVLaserDrawClass@@@@UAEPAXI@Z",
+   "address": "00534610"
+  },
+  {
+   "symbol": "?Adjust@RGBClass@@QAEXHABV1@@Z",
+   "address": "0063cf20"
+  },
+  {
+   "symbol": "?Coord_To_Pixel@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z",
+   "address": "006a29d0"
+  },
+  {
+   "symbol": "?Fast_Atan2@@YAMNN@Z",
+   "address": "004ba600"
+  },
+  {
+   "symbol": "?Frame@@3HA",
+   "address": "00a40d2c"
+  },
+  {
+   "symbol": "?Unknown_0053D840@@YAIXZ",
+   "address": "0053d840"
+  },
+  {
+   "symbol": "?Unknown_006A2970@@YIHH@Z",
+   "address": "006a2970"
+  },
+  {
+   "symbol": "?unknown_a40b2c@@3HA",
+   "address": "00a40b2c"
+  },
+  {
+   "symbol": "?unknown_a6eb1c@@3IA",
+   "address": "00a6eb1c"
+  },
+  {
+   "symbol": "?unknown_facing_origin_79b630@@3NB",
+   "address": "0079b630"
+  },
+  {
+   "symbol": "?unknown_facing_scale_79b628@@3NB",
+   "address": "0079b628"
+  },
+  {
+   "symbol": "?unknown_math_4ba520@@YANN@Z",
+   "address": "004ba520"
+  },
+  {
+   "symbol": "?unknown_math_4ba5b0@@YANN@Z",
+   "address": "004ba5b0"
+  },
+  {
+   "symbol": "?unknown_random_839218@@3VRandom2Class@@A",
+   "address": "00839218"
+  },
+  {
+   "symbol": "?unknown_rect_839630@@3VRect@@A",
+   "address": "00839630"
+  },
+  {
+   "symbol": "?unknown_shift_852fb8@@3HA",
+   "address": "00852fb8"
+  },
+  {
+   "symbol": "?unknown_shift_852fbc@@3HA",
+   "address": "00852fbc"
+  },
+  {
+   "symbol": "?unknown_shift_852fc0@@3HA",
+   "address": "00852fc0"
+  },
+  {
+   "symbol": "?unknown_shift_852fc4@@3HA",
+   "address": "00852fc4"
+  },
+  {
+   "symbol": "?unknown_shift_852fc8@@3HA",
+   "address": "00852fc8"
+  },
+  {
+   "symbol": "?unknown_shift_852fcc@@3HA",
+   "address": "00852fcc"
+  },
+  {
+   "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
+   "address": "004ba410"
+  },
+  {
+   "symbol": "?unknown_surface_83995c@@3PAVSurface@@A",
+   "address": "0083995c"
+  },
+  {
+   "symbol": "?unknown_tactical_83996c@@3PAVTactical@@A",
+   "address": "0083996c"
+  },
+  {
+   "symbol": "__CIpow",
+   "address": "007821b0"
+  },
+  {
+   "symbol": "__fltused",
+   "address": null
+  },
+  {
+   "symbol": "__ftol",
+   "address": "0077f110"
+  },
+  {
+   "symbol": "_atexit",
+   "address": "0078298a"
+  }
+ ],
+ "route": "A",
+ "unit": "laser.cpp",
+ "form": "include blocks held",
+ "switches": [
+  "VECTOR_IMPLEMENT_ALL"
+ ],
+ "include_blocks": [
+  {
+   "before": "005334f0",
+   "lines": 10
+  }
+ ],
+ "held_rows": [
+  {
+   "entry": "00533070",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005330b0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00533110",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00533260",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005332b0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00533330",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005333f0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005334d0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  }
+ ],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "split",
+   "entry": "00534340",
+   "bytes": 1,
+   "population": "population-130",
+   "source": "src/recovered/00534340.cpp",
+   "cause": "frozen in another population's inventory pass (population-130)"
+  },
+  {
+   "kind": "split",
+   "entry": "00534350",
+   "bytes": 42,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LaserDrawClass_ptr/DynamicVectorClass_LaserDrawClass_ptr_Clear_00534350.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00534380",
+   "bytes": 27,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LaserDrawClass_ptr/DynamicVectorClass_LaserDrawClass_ptr_ID_pointer_00534380.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005343a0",
+   "bytes": 13,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/VectorClass_LaserDrawClass_ptr_Fetch_005343a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005343b0",
+   "bytes": 62,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/VectorClass_LaserDrawClass_ptr_operator_equal_005343b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005343f0",
+   "bytes": 174,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/VectorClass_LaserDrawClass_ptr_Resize_005343f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005344a0",
+   "bytes": 39,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/VectorClass_LaserDrawClass_ptr_Clear_005344a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005344d0",
+   "bytes": 51,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/VectorClass_LaserDrawClass_ptr_ID_object_005344d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00534510",
+   "bytes": 27,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/VectorClass_LaserDrawClass_ptr_ID_pointer_00534510.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00534530",
+   "bytes": 176,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LaserDrawClass_ptr/DynamicVectorClass_LaserDrawClass_ptr_Resize_00534530.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005345e0",
+   "bytes": 38,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LaserDrawClass_ptr/DynamicVectorClass_LaserDrawClass_ptr_ID_object_005345e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00534610",
+   "bytes": 73,
+   "population": "population-15",
+   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/00534610.cpp",
+   "cause": "frozen in another population's inventory pass (population-15)"
+  },
+  {
+   "kind": "split",
+   "entry": "00534660",
+   "bytes": 73,
+   "population": "population-12",
+   "source": "src/recovered/classes/DynamicVectorClass_LaserDrawClass_ptr/00534660.cpp",
+   "cause": "frozen in another population's inventory pass (population-12)"
+  }
+ ],
+ "unit_functions": 38,
+ "data_unproven": [
+  {
+   "symbol": "_$S3",
+   "reason": "no original address bound"
+  }
+ ],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 13,
+  "bytes": 796
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
