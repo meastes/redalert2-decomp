@@ -39452,5 +39452,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 12
+ },
+ "blit": {
+  "source": "src/recovered/blit.cpp",
+  "route": "A",
+  "unit": "blit.cpp",
+  "data": [],
+  "population": "population-4166",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00434940",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 8
  }
 }
