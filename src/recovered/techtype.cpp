@@ -1,288 +1,12 @@
-// TechnoTypeClass::Read_INI (0x006DAF60)
-// Reads the type's rules section (ini), then its art section (ArtINI,
-// section Image=): image and cameo shapes, palette, weapon fire offsets.
-// @ref ??0?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE@IPBQAVBuildingTypeClass@@@Z=0058e170
-// @ref ??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@IPBQAVVoxelAnimTypeClass@@@Z=00653340
-// @ref ??_C@_04BBDK@Size?$AA@=007d5e28
-// @ref ??_C@_04DAEP@Dock?$AA@=007f7d78
-// @ref ??_C@_04EMIP@Ammo?$AA@=007d1ba4
-// @ref ??_C@_05DNPE@?$CFsFLH?$AA@=007f7318
-// @ref ??_C@_05FNNK@Sight?$AA@=007f7b40
-// @ref ??_C@_05HJMP@Naval?$AA@=007f7880
-// @ref ??_C@_05LKKC@Cameo?$AA@=007f732c
-// @ref ??_C@_05LKOI@Owner?$AA@=007f78b8
-// @ref ??_C@_06CHPN@Gunner?$AA@=007f7888
-// @ref ??_C@_06CPBB@Turret?$AA@=007f7d28
-// @ref ??_C@_06EBJB@Weight?$AA@=007f7f98
-// @ref ??_C@_06KIJA@Reload?$AA@=007f793c
-// @ref ??_C@_06OBCK@Crewed?$AA@=007f7890
-// @ref ??_C@_06PKIA@Points?$AA@=007f78cc
-// @ref ??_C@_07BOEP@Storage?$AA@=007f7d98
-// @ref ??_C@_07CENM@Primary?$AA@=007f7eb8
-// @ref ??_C@_07CJBK@PipWrap?$AA@=007f7b70
-// @ref ??_C@_07DIIK@JumpJet?$AA@=007f7610
-// @ref ??_C@_07FIPD@Sensors?$AA@=007f7b84
-// @ref ??_C@_07GMNO@Organic?$AA@=007f76d4
-// @ref ??_C@_07JADG@Spawned?$AA@=007f7790
-// @ref ??_C@_07KJJB@Nominal?$AA@=007f7be0
-// @ref ??_C@_07LIOD@IsTrain?$AA@=007f807c
-// @ref ??_C@_07NEFF@IFVMode?$AA@=007f79b4
-// @ref ??_C@_07NNDI@Soylent?$AA@=007f79d8
-// @ref ??_C@_07POH@VHPScan?$AA@=007f7f68
-// @ref ??_C@_07PPNB@Crusher?$AA@=007d1b28
-// @ref ??_C@_08CPI@Category?$AA@=007f7d80
-// @ref ??_C@_08EEGD@NoShadow?$AA@=007f76b0
-// @ref ??_C@_08FCMA@VoiceDie?$AA@=007f7e48
-// @ref ??_C@_08FFAN@Warpable?$AA@=007f7714
-// @ref ??_C@_08HBNM@RotCount?$AA@=007f7380
-// @ref ??_C@_08IFIN@WalkRate?$AA@=007f80a0
-// @ref ??_C@_08IFOG@Weapon?$CFd?$AA@=007f7ed0
-// @ref ??_C@_08JAIB@AltCameo?$AA@=007f7320
-// @ref ??_C@_08KDMB@IdleRate?$AA@=007f8094
-// @ref ??_C@_08KKHD@PipScale?$AA@=007f7b78
-// @ref ??_C@_08LAIG@Explodes?$AA@=007e8c20
-// @ref ??_C@_08MACI@DieSound?$AA@=007f7cd4
-// @ref ??_C@_09DAHP@MinDebris?$AA@=007f7f50
-// @ref ??_C@_09DKMA@Invisible?$AA@=007f7868
-// @ref ??_C@_09EDDM@SizeLimit?$AA@=007f7f7c
-// @ref ??_C@_09EDMA@MoveSound?$AA@=007f7ce0
-// @ref ??_C@_09FKGL@Remapable?$AA@=007f7374
-// @ref ??_C@_09FMFK@VoiceMove?$AA@=007f7e80
-// @ref ??_C@_09FPHJ@SpeedType?$AA@=007f80b8
-// @ref ??_C@_09GKLM@AuxSound1?$AA@=007f7e2c
-// @ref ??_C@_09HAOM@AutoCrush?$AA@=007f1a40
-// @ref ??_C@_09HHHN@Explosion?$AA@=007d3850
-// @ref ??_C@_09HICA@FireAngle?$AA@=007f7834
-// @ref ??_C@_09HKEH@Crashable?$AA@=007f7604
-// @ref ??_C@_09HPCM@MaxDebris?$AA@=007f7f5c
-// @ref ??_C@_09JFAF@AuxSound2?$AA@=007f7e20
-// @ref ??_C@_09JMHE@BombSight?$AA@=007f7ae8
-// @ref ??_C@_09KBCF@Secondary?$AA@=007f7eac
-// @ref ??_C@_09KHEO@RollAngle?$AA@=007f8024
-// @ref ??_C@_09KPOE@Locomotor?$AA@=007f800c
-// @ref ??_C@_09LMA@Cloakable?$AA@=007f7bd4
-// @ref ??_C@_09NGKJ@ToProtect?$AA@=007f7800
-// @ref ??_C@_09NKB@Trainable?$AA@=007f7898
-// @ref ??_C@_09OBFO@CloakStop?$AA@=007f7da0
-// @ref ??_C@_0BA@BJNB@DistributedFire?$AA@=007f7944
-// @ref ??_C@_0BA@DMGG@SpawnReloadRate?$AA@=007f7744
-// @ref ??_C@_0BA@GLFO@JumpjetTurnRate?$AA@=007f76a0
-// @ref ??_C@_0BA@IMPA@ClearAllWeapons?$AA@=007f7edc
-// @ref ??_C@_0BA@JPHL@ForbiddenHouses?$AA@=007f79e0
-// @ref ??_C@_0BA@LPLK@OpportunityFire?$AA@=007f7954
-// @ref ??_C@_0BA@MPOB@ReloadIncrement?$AA@=007f7920
-// @ref ??_C@_0BA@PGHM@ImpactLandSound?$AA@=007ef6f0
-// @ref ??_C@_0BB@BAIC@SecondaryFireFLH?$AA@=007f729c
-// @ref ??_C@_0BB@CJNK@VeteranAbilities?$AA@=007f74b4
-// @ref ??_C@_0BB@DEKJ@DeployFireWeapon?$AA@=007f797c
-// @ref ??_C@_0BB@EAKM@CanPassiveAquire?$AA@=007f7a74
-// @ref ??_C@_0BB@ECLL@ImpactWaterSound?$AA@=007ef700
-// @ref ??_C@_0BB@ELOD@DamSmkOffScrnRel?$AA@=007f7c24
-// @ref ??_C@_0BB@EOGD@GapRadiusInCells?$AA@=007f7bb0
-// @ref ??_C@_0BB@GMFL@SBarrelThickness?$AA@=007f7278
-// @ref ??_C@_0BB@HBEJ@BarrelHoldFrames?$AA@=007f7538
-// @ref ??_C@_0BB@HFOF@JumpjetDeviation?$AA@=007f7618
-// @ref ??_C@_0BB@HFOK@TurretHoldFrames?$AA@=007f7588
-// @ref ??_C@_0BB@HGKA@LeadershipRating?$AA@=007f7ad4
-// @ref ??_C@_0BB@HICE@SlowdownDistance?$AA@=007f7fcc
-// @ref ??_C@_0BB@IFOJ@TiltsWhenCrushes?$AA@=007f7510
-// @ref ??_C@_0BB@KGBA@JumpjetNoWobbles?$AA@=007f762c
-// @ref ??_C@_0BB@MABP@AttackFriendlies?$AA@=007f75f0
-// @ref ??_C@_0BB@OBM@PBarrelThickness?$AA@=007f72b0
-// @ref ??_C@_0BB@PDHB@ImmuneToPsionics?$AA@=007f76f0
-// @ref ??_C@_0BC@CNGM@DisguiseWhenStill?$AA@=007f7a88
-// @ref ??_C@_0BC@CNML@ReselectIfLimboed?$AA@=007f7b2c
-// @ref ??_C@_0BC@EPCP@HasTurretTooltips?$AA@=007f7f14
-// @ref ??_C@_0BC@HEPP@DisableVoxelCache?$AA@=007f7348
-// @ref ??_C@_0BC@KFKB@PreventAttackMove?$AA@=007f78d4
-// @ref ??_C@_0BC@NKBB@CanApproachTarget?$AA@=007f7a50
-// @ref ??_C@_0BC@OFCH@ImmuneToRadiation?$AA@=007f7798
-// @ref ??_C@_0BC@OFFG@DamageSmokeOffset?$AA@=007f7c38
-// @ref ??_C@_0BC@PEJB@?$CFsBarrelThickness?$AA@=007f72f4
-// @ref ??_C@_0BC@PJOC@TurretRotateSound?$AA@=007f7d14
-// @ref ??_C@_0BD@COHB@EliteSBarrelLength?$AA@=007f720c
-// @ref ??_C@_0BD@GAAP@ConsideredAircraft?$AA@=007f76dc
-// @ref ??_C@_0BD@HFED@DestroySmokeOffset?$AA@=007f7c10
-// @ref ??_C@_0BD@HHCM@AccelerationFactor?$AA@=007f7fa0
-// @ref ??_C@_0BD@HJOO@DefaultToGuardArea?$AA@=007f7720
-// @ref ??_C@_0BD@HPIL@RefnSmokeOffsetTwo?$AA@=007f7be8
-// @ref ??_C@_0BD@IDNF@RadialFireSegments?$AA@=007f7990
-// @ref ??_C@_0BD@MAOK@AIBasePlanningSide?$AA@=007f78a4
-// @ref ??_C@_0BD@NNMH@ElitePBarrelLength?$AA@=007f7250
-// @ref ??_C@_0BD@OBGP@SpecialThreatValue?$AA@=007f73fc
-// @ref ??_C@_0BD@OEAL@VoiceSpecialAttack?$AA@=007f7e54
-// @ref ??_C@_0BD@OPGD@DisableShadowCache?$AA@=007f7334
-// @ref ??_C@_0BD@PAKO@RefnSmokeOffsetOne?$AA@=007f7bfc
-// @ref ??_C@_0BE@BHIF@LeaveTransportSound?$AA@=007f7cec
-// @ref ??_C@_0BE@COAI@RejoinTeamIfLimboed?$AA@=007f7b18
-// @ref ??_C@_0BE@DHDJ@DetectDisguiseRange?$AA@=007f7af4
-// @ref ??_C@_0BE@FIGJ@BarrelRecoverFrames?$AA@=007f7524
-// @ref ??_C@_0BE@HFPJ@ElitePrimaryFireFLH?$AA@=007f7264
-// @ref ??_C@_0BE@LCEF@TurretRecoverFrames?$AA@=007f7574
-// @ref ??_C@_0BE@PHDB@EnterTransportSound?$AA@=007f7d00
-// @ref ??_C@_0BF@COME@SuppressionThreshold?$AA@=007f76bc
-// @ref ??_C@_0BF@EHCD@TurretCompressFrames?$AA@=007f759c
-// @ref ??_C@_0BF@HIFE@DeaccelerationFactor?$AA@=007f7fb4
-// @ref ??_C@_0BF@MEFJ@PrerequisiteOverride?$AA@=007f7b48
-// @ref ??_C@_0BF@NGMJ@BarrelCompressFrames?$AA@=007f754c
-// @ref ??_C@_0BG@BHCO@EliteSBarrelThickness?$AA@=007f71f4
-// @ref ??_C@_0BG@BIOE@SuperGapRadiusInCells?$AA@=007f7b98
-// @ref ??_C@_0BG@CICI@NaturalParticleSystem?$AA@=007f7c94
-// @ref ??_C@_0BG@GLPH@EliteSecondaryFireFLH?$AA@=007f7220
-// @ref ??_C@_0BG@GPOD@IsSelectableCombatant?$AA@=007f73e4
-// @ref ??_C@_0BG@HFGJ@ElitePBarrelThickness?$AA@=007f7238
-// @ref ??_C@_0BG@NDFL@DamageParticleSystems?$AA@=007f7c64
-// @ref ??_C@_0BH@IHKL@DestroyParticleSystems?$AA@=007f7c4c
-// @ref ??_C@_0BH@LFA@DamageReducesReadiness?$AA@=007f7908
-// @ref ??_C@_0BI@DNEJ@CanRecalcApproachTarget?$AA@=007f7a38
-// @ref ??_C@_0BI@INLB@NaturalParticleLocation?$AA@=007f7c7c
-// @ref ??_C@_0BJ@BMBB@AttackCursorOnFriendlies?$AA@=007f75d4
-// @ref ??_C@_0BJ@CJDM@RequiresStolenSovietTech?$AA@=007f7a1c
-// @ref ??_C@_0BJ@NNNB@RequiresStolenAlliedTech?$AA@=007f7a00
-// @ref ??_C@_0BK@BMBP@TurretNotExportedOnGround?$AA@=007f71d8
-// @ref ??_C@_0BK@FKPM@TargetStrengthCoefficient?$AA@=007f742c
-// @ref ??_C@_0BK@IEP@DeathWeaponDamageModifier?$AA@=007f8048
-// @ref ??_C@_0BK@NFLG@TargetDistanceCoefficient?$AA@=007f7410
-// @ref ??_C@_0BL@INNB@MyEffectivenessCoefficient?$AA@=007f7488
-// @ref ??_C@_0BL@OLCL@ThreatAvoidanceCoefficient?$AA@=007f7fe0
-// @ref ??_C@_0BM@CHLC@AllowedToStartInMultiplayer?$AA@=007f77d4
-// @ref ??_C@_0BN@CCKJ@ReadinessReductionMultiplier?$AA@=007f78e8
-// @ref ??_C@_0BP@IODG@TargetSpecialThreatCoefficient?$AA@=007f7448
-// @ref ??_C@_0BP@MMII@TargetEffectivenessCoefficient?$AA@=007f7468
-// @ref ??_C@_0EI@LFNF@You?5have?5violated?5the?5limit?5of?5h@=007f739c
-// @ref ??_C@_0L@CHH@VoiceEnter?$AA@=007f7dbc
-// @ref ??_C@_0L@CNML@PitchSpeed?$AA@=007f8018
-// @ref ??_C@_0L@DCNK@Teleporter?$AA@=007f7b8c
-// @ref ??_C@_0L@DNPE@DeployTime?$AA@=007f7828
-// @ref ??_C@_0L@DPKL@Passengers?$AA@=007d1b98
-// @ref ??_C@_0L@EAKF@MobileFire?$AA@=007f7964
-// @ref ??_C@_0L@GCMN@PitchAngle?$AA@=007f8030
-// @ref ??_C@_0L@JMIA@NoAutoFire?$AA@=007f7840
-// @ref ??_C@_0L@JMNJ@DeployFire?$AA@=007f7970
-// @ref ??_C@_0L@KCOL@Repairable?$AA@=007f7874
-// @ref ??_C@_0L@KGGK@GuardRange?$AA@=007f8064
-// @ref ??_C@_0L@LCAL@StupidHunt?$AA@=007f77c8
-// @ref ??_C@_0L@LKBN@Underwater?$AA@=007f7784
-// @ref ??_C@_0L@NHOA@IsDropship?$AA@=007f803c
-// @ref ??_C@_0L@NNNE@TypeImmune?$AA@=007f80ac
-// @ref ??_C@_0L@PDBI@BuildLimit?$AA@=007f7d8c
-// @ref ??_C@_0M@BIIO@ThreatPosed?$AA@=007f78c0
-// @ref ??_C@_0M@BKME@EmptyReload?$AA@=007f7930
-// @ref ??_C@_0M@BODL@VoiceSelect?$AA@=007f7e74
-// @ref ??_C@_0M@CEPI@Accelerates?$AA@=007f7504
-// @ref ??_C@_0M@CFLM@VisibleLoad?$AA@=007f7368
-// @ref ??_C@_0M@DAGH@DoubleOwned?$AA@=007f8070
-// @ref ??_C@_0M@DIAD@HoverAttack?$AA@=007f7f70
-// @ref ??_C@_0M@DKHF@DeathWeapon?$AA@=007efd30
-// @ref ??_C@_0M@EIOB@InitialAmmo?$AA@=007f79bc
-// @ref ??_C@_0M@EMOA@ZFudgeCliff?$AA@=007f74f8
-// @ref ??_C@_0M@ENDA@FlightLevel?$AA@=007f1100
-// @ref ??_C@_0M@FCMP@VoiceAttack?$AA@=007f7e68
-// @ref ??_C@_0M@GHNF@DebrisAnims?$AA@=007f7f28
-// @ref ??_C@_0M@HOF@WeaponCount?$AA@=007f7efc
-// @ref ??_C@_0M@IMCD@DeploySound?$AA@=007f7cc8
-// @ref ??_C@_0M@LCEP@DamageSound?$AA@=007f7e08
-// @ref ??_C@_0M@LMDC@DebrisTypes?$AA@=007f7f44
-// @ref ??_C@_0M@MDCH@CreateSound?$AA@=007f7e14
-// @ref ??_C@_0M@MDJD@TurretCount?$AA@=007f7f08
-// @ref ??_C@_0M@MEPC@ShadowIndex?$AA@=007f735c
-// @ref ??_C@_0M@MKBK@SelfHealing?$AA@=007f784c
-// @ref ??_C@_0M@MLPM@CanDisguise?$AA@=007f7abc
-// @ref ??_C@_0M@ODGK@DeploysInto?$AA@=007f7d6c
-// @ref ??_C@_0M@ODMB@TargetLaser?$AA@=007f77bc
-// @ref ??_C@_0M@OFPK@DestroyAnim?$AA@=007f7cac
-// @ref ??_C@_0M@OHBF@RevealToAll?$AA@=007f7ac8
-// @ref ??_C@_0M@OIKJ@TurretSpins?$AA@=007f7d30
-// @ref ??_C@_0M@PANJ@Disableable?$AA@=007f780c
-// @ref ??_C@_0N@BBAP@JumpjetCrash?$AA@=007f7670
-// @ref ??_C@_0N@BCOO@LightningRod?$AA@=007f7d4c
-// @ref ??_C@_0N@BFFM@Parasiteable?$AA@=007f7704
-// @ref ??_C@_0N@BLBP@TurretTravel?$AA@=007f75b4
-// @ref ??_C@_0N@CFDA@VoiceFalling?$AA@=007f7de8
-// @ref ??_C@_0N@CIE@MissileSpawn?$AA@=007f7734
-// @ref ??_C@_0N@DCBB@JumpjetAccel?$AA@=007f7650
-// @ref ??_C@_0N@DGPM@BarrelTravel?$AA@=007f7564
-// @ref ??_C@_0N@ECOD@TurretRecoil?$AA@=007f75c4
-// @ref ??_C@_0N@ENMM@GapGenerator?$AA@=007f7bc4
-// @ref ??_C@_0N@EPFM@VoiceSinking?$AA@=007f7dc8
-// @ref ??_C@_0N@FFLN@BalloonHover?$AA@=007f7774
-// @ref ??_C@_0N@FOMO@SensorsSight?$AA@=007f7b08
-// @ref ??_C@_0N@GEFE@VoiceCapture?$AA@=007f7dac
-// @ref ??_C@_0N@GJJP@PhysicalSize?$AA@=007f7f88
-// @ref ??_C@_0N@HMBF@HunterSeeker?$AA@=007f77ac
-// @ref ??_C@_0N@IIHD@JumpjetClimb?$AA@=007f7680
-// @ref ??_C@_0N@IJKM@SinkingSound?$AA@=007ef6e0
-// @ref ??_C@_0N@IOEE@ZFudgeTunnel?$AA@=007f74d8
-// @ref ??_C@_0N@JCCJ@ZFudgeColumn?$AA@=007f74e8
-// @ref ??_C@_0N@JM@RadarVisible?$AA@=007f7858
-// @ref ??_C@_0N@KOBB@Prerequisite?$AA@=007f7b60
-// @ref ??_C@_0N@LNIM@MovementZone?$AA@=007f71c8
-// @ref ??_C@_0N@MDLC@TiberiumHeal?$AA@=007f14c8
-// @ref ??_C@_0N@MFDE@SpawnsNumber?$AA@=007f7754
-// @ref ??_C@_0N@MNAG@TurretOffset?$AA@=007f738c
-// @ref ??_C@_0N@NECA@ZFudgeBridge?$AA@=007f74c8
-// @ref ??_C@_0N@NHOB@MoveToShroud?$AA@=007f8084
-// @ref ??_C@_0N@OBDC@ElitePrimary?$AA@=007f7e9c
-// @ref ??_C@_0N@OCHO@ManualReload?$AA@=007f7d3c
-// @ref ??_C@_0N@OLOK@CanRetaliate?$AA@=007f7a64
-// @ref ??_C@_0N@PCBG@JumpjetSpeed?$AA@=007f7690
-// @ref ??_C@_0O@CPDF@UndeploysInto?$AA@=007f7d5c
-// @ref ??_C@_0O@DAME@AirRangeBonus?$AA@=007f79a4
-// @ref ??_C@_0O@DEMB@VoiceFeedback?$AA@=007f7e38
-// @ref ??_C@_0O@EAHM@UndeploySound?$AA@=007f7cb8
-// @ref ??_C@_0O@ECCD@EliteWeapon?$CFd?$AA@=007f7ec0
-// @ref ??_C@_0O@GIEP@SBarrelLength?$AA@=007f728c
-// @ref ??_C@_0O@IABC@ImmuneToVeins?$AA@=007f77f0
-// @ref ??_C@_0O@IICM@UndeployDelay?$AA@=007f7818
-// @ref ??_C@_0O@IPFA@ChronoInSound?$AA@=007ef6d0
-// @ref ??_C@_0O@JEMD@PermaDisguise?$AA@=007f7aac
-// @ref ??_C@_0O@JLPJ@PBarrelLength?$AA@=007f72c4
-// @ref ??_C@_0O@KIOL@CloakingSpeed?$AA@=007f7ffc
-// @ref ??_C@_0O@LPPJ@VoiceCrashing?$AA@=007f7dd8
-// @ref ??_C@_0O@NBIA@CrashingSound?$AA@=007f7df8
-// @ref ??_C@_0O@NGKL@LandTargeting?$AA@=007f80d4
-// @ref ??_C@_0O@PCPD@JumpjetHeight?$AA@=007f7660
-// @ref ??_C@_0P@BBAA@DetectDisguise?$AA@=007f7a9c
-// @ref ??_C@_0P@DGDG@UnloadingClass?$AA@=007f79c8
-// @ref ??_C@_0P@EEJC@RequiredHouses?$AA@=007f79f0
-// @ref ??_C@_0P@GHDN@DebrisMaximums?$AA@=007f7f34
-// @ref ??_C@_0P@GOML@?$CFsBarrelLength?$AA@=007f7308
-// @ref ??_C@_0P@IJHB@IsChargeTurret?$AA@=007f7eec
-// @ref ??_C@_0P@JJIJ@ChronoOutSound?$AA@=007ef6c0
-// @ref ??_C@_0P@KBOC@EliteSecondary?$AA@=007f7e8c
-// @ref ??_C@_0P@LHED@JumpjetWobbles?$AA@=007f7640
-// @ref ??_C@_0P@MBFL@EliteAbilities?$AA@=007f74a4
-// @ref ??_C@_0P@MCMK@?$CFsTurretLocked?$AA@=007f72e4
-// @ref ??_C@_0P@NDGK@NavalTargeting?$AA@=007f80c4
-// @ref ??_C@_0P@PDLP@PrimaryFireFLH?$AA@=007f72d4
-// @ref ??_C@_0P@PNDO@SpawnRegenRate?$AA@=007f7764
-// @ref ?Add@?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE_NABQAVBuildingTypeClass@@@Z=0058eff0
-// @ref ?Add@?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE_NABQAVVoxelAnimTypeClass@@@Z=00653450
-// @ref ?Emergency_Exit@@YIXH@Z=00691310
-// @ref ?Get_Point@INIClass@@QBE?AUINIPoint3D@@PBD0ABU2@@Z=0050fa40
-// @ref ?Get_UUID@INIClass@@QBE?AUGUID@@PBD0U2@@Z=0050da00
-// @ref ?Unknown_00603D50@@YAHXZ=00603d50
-// @ref __real@8@3ff98efa351294e9c800=007ad160
-// @ref ?Clear@?$VectorClass@PAVVoxelAnimTypeClass@@@@UAEXXZ=006532b0
-// @ref ?Clear@?$VectorClass@PAVAnimTypeClass@@@@UAEXXZ=0050b3f0
-// @ref ?Clear@?$VectorClass@PAVBuildingTypeClass@@@@UAEXXZ=004f7100
-// @ref ??_C@_00A@?$AA@=0083c55c
-// @ref ??_C@_01KMAE@?0?$AA@=007ce9c0
-// @ref ??_C@_03NIKF@ROT?$AA@=007d1404
-// @ref ??_C@_04BOIE@?4SHP?$AA@=007ced14
-// @ref ??_C@_04IHF@Cost?$AA@=007dae28
-// @ref ??_C@_05PDDA@Speed?$AA@=007d381c
-// @ref ??_C@_06BMBE@Spawns?$AA@=007cee70
-// @ref ??_C@_07NBFD@Palette?$AA@=007d9e2c
-// @ref ??_C@_09FKED@TechLevel?$AA@=007da8bc
-// @ref ??_C@_0L@CLCE@Normalized?$AA@=007cefc8
-// @ref ??_C@_0L@PJAI@XXICON?4SHP?$AA@=007d61bc
-// @ref __real@4@3ffe8000000000000000=0079dd80
-// @ref __real@8@00000000000000000000=0079b610
-// @ref __real@8@3ffe8000000000000000=0079a728
-// @ref __real@8@bfff8000000000000000=0079d578
-// @ref ??B?$FixedString@$0BJ@@@QBEPBDXZ=0050b0e0
+// techtype.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/techtype.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 #include "shared/ccini_class.hpp"
 #include "shared/cc_file_class.hpp"
 #include "shared/mix_file_class.hpp"
@@ -298,6 +22,161 @@
 #include "shared/particle_system.hpp"
 #include "shared/debug_printf.hpp"
 #include "shared/exit.hpp"
+#include "shared/object.hpp"
+#include "shared/map_view.hpp"
+#include "shared/building_type_class.hpp"
+#include "shared/fast_math.hpp"
+#include "shared/tactical.hpp"
+
+
+// bool TechnoTypeClass::CanUseWaypoint() const (0x006DACB0)
+// Always true (meaning unknown).
+
+bool TechnoTypeClass::CanUseWaypoint() const
+{
+    return true;
+}
+
+
+// bool TechnoTypeClass::CanAttackMove() const (0x006DACC0)
+// True when the primary weapon exists and PreventAttackMove is clear.
+
+bool TechnoTypeClass::CanAttackMove() const
+{
+    if (Weapon[0].WeaponType && !PreventAttackMove) {
+        return true;
+    }
+    return false;
+}
+
+
+// int TechnoTypeClass::Raw_Cost() const (0x006DACE0)
+// Cost= (slot 43).
+
+int TechnoTypeClass::Raw_Cost() const
+{
+    return Cost;
+}
+
+
+// int TechnoTypeClass::unknown_slot28() const (0x006DACF0)
+// Who may own the type (hypothesis: RA1 Get_Ownable): every house when
+// DoubleOwned in a non-zero game mode, else the Owner= house set.
+
+int TechnoTypeClass::unknown_slot28() const
+{
+    if (DoubleOwned && unknown_game_mode_a3d298) {
+        return 0x7FFFFFFF;
+    }
+    return Owner;
+}
+
+
+// int TechnoTypeClass::unknown_slot34() const (0x006DAD10)
+// Cost scaled by the rules factor at +0x13B0 and 0.9 (meaning unknown).
+
+int TechnoTypeClass::unknown_slot34() const
+{
+    return (int)(Cost * Rules->unknown_13b0 * 0.9);
+}
+
+
+// int TechnoTypeClass::Cost_Of(HouseClass *house) const (0x006DAD30)
+// Cost for a house (hypothesis: RA1 Cost_Of): Raw_Cost scaled by the
+// house's multiplier.
+
+int TechnoTypeClass::Cost_Of(HouseClass *house) const
+{
+    if (house) {
+        float factor = house->Cost_Multiplier(this);
+        return (int)(Raw_Cost() * factor);
+    }
+    return Raw_Cost();
+}
+
+
+// int TechnoTypeClass::unknown_slot46(HouseClass *house, bool full) const (0x006DAD80)
+// Sell value (hypothesis): Soylent= when set, else the house cost scaled by
+// the rules refund factor (1.0 when full).
+
+int TechnoTypeClass::unknown_slot46(HouseClass *house, bool full) const
+{
+    float percent = (float)Rules->unknown_13a0;
+    if (full) {
+        percent = 1.0f;
+    }
+    if (house) {
+        float factor = house->Cost_Multiplier(this);
+        if (Soylent) {
+            return (int)(Soylent * factor);
+        }
+        int cost = (int)(Raw_Cost() * factor);
+        if (house->Unknown_004F52F0()) {
+            cost = (int)(cost * percent);
+        }
+        return cost;
+    }
+    return (int)(Raw_Cost() * percent);
+}
+
+
+// void const *TechnoTypeClass::unknown_slot38() const (0x006DAE40)
+// Cameo data (hypothesis: RA1 Get_Cameo_Data): the alternate cameo for
+// kinds 0x10 and 0x28 when the player's house flags allow it.
+
+void const *TechnoTypeClass::unknown_slot38() const
+{
+    if (unknown_player_a35db4 && unknown_player_a35db4->unknown_206 && Kind_Of() == 0x10 && AltCameoData && Trainable) {
+        return AltCameoData;
+    }
+    if (unknown_player_a35db4 && unknown_player_a35db4->unknown_207 && Kind_Of() == 0x28 && AltCameoData && Trainable) {
+        return AltCameoData;
+    }
+    return CameoData;
+}
+
+
+// int TechnoTypeClass::Repair_Cost() const (0x006DAEC0)
+// Cost of one repair step (slot 44; RA1 formula): at least 1.
+
+int TechnoTypeClass::Repair_Cost() const
+{
+    int result = (int)((Raw_Cost() / (MaxStrength / Rules->unknown_1334)) * Rules->unknown_1338);
+    if (result <= 1) {
+        result = 1;
+    }
+    return result;
+}
+
+
+// int TechnoTypeClass::Repair_Step() const (0x006DAF10)
+// The rules repair step (slot 45).
+
+int TechnoTypeClass::Repair_Step() const
+{
+    return Rules->unknown_1334;
+}
+
+
+// bool TechnoTypeClass::Is_Two_Shooter() const (0x006DAF20)
+// True when the primary fires twice: same secondary or a burst above one.
+
+bool TechnoTypeClass::Is_Two_Shooter() const
+{
+    WeaponTypeClass *primary = Weapon[0].WeaponType;
+    if (primary) {
+        WeaponTypeClass *secondary = Weapon[1].WeaponType;
+        if (primary == secondary || primary->Burst > 1 || (secondary && secondary->Burst > 1)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+// TechnoTypeClass::Read_INI (0x006DAF60)
+// Reads the type's rules section (ini), then its art section (ArtINI,
+// section Image=): image and cameo shapes, palette, weapon fire offsets.
 
 // A recoil timing value (TurretTravel=, BarrelTravel=); the default is the
 // current value.
@@ -689,6 +568,593 @@ bool TechnoTypeClass::Read_INI(CCINIClass &ini)
             unknown_338 = unknown_b0.unknown_00->Get_Layer_Info(0, 0)->unknown_a0 * 0.5f;
         }
 
+        return true;
+    }
+    return false;
+}
+
+
+// bool TechnoTypeClass::Legal_Placement(Cell const &cell, HouseClass *house) const (0x006DE0E0, slot 42)
+// Whether the type can be placed at a cell (hypothesis: Legal_Placement):
+// every cell of its occupy list (slot 36) must be open for it, by
+// 0x004718B0 for building types (Kind_Of 7) and 0x00478760 otherwise; a
+// building type with a +0xBF0 tile type (BuildingTypeClass::unknown_bf0) needs only
+// one open cell.
+
+// Member-wise sum of two cells: shared/coord.hpp.
+
+bool TechnoTypeClass::Legal_Placement(Cell const &cell, HouseClass *house) const
+{
+    if (cell == unknown_geometry_k) {
+        return false;
+    }
+    Cell const *offset = Occupy_List(1);
+    bool building = Kind_Of() == 7;
+    bool blocked = false;
+    bool open = false;
+    while (offset && *offset != Cell(0x7FFF, 0x7FFF)) {
+        Cell place = cell + *offset++;
+        if (building) {
+            if (!((UnknownPlacementCellView &)Map[place]).Unknown_004718B0(SpeedType, this, house)) {
+                blocked = true;
+            } else {
+                open = true;
+            }
+        } else {
+            if (!((UnknownPlacementCellView &)Map[place]).Unknown_00478760(SpeedType, false, false, -1, 0, -1, true)) {
+                blocked = true;
+            } else {
+                open = true;
+            }
+        }
+    }
+    if (building && static_cast<BuildingTypeClass const *>(this)->unknown_bf0) {
+        return open;
+    }
+    return !blocked;
+}
+
+
+// int TechnoTypeClass::Max_Pips() const (0x006DE220)
+// Pip count for PipScale= (hypothesis: RA1 Max_Pips); the jump table follows
+// the code (0x006DE250, 4 entries).
+
+int TechnoTypeClass::Max_Pips() const
+{
+    switch (PipScale) {
+    case 4:
+        return 10;
+    case 1:
+        return Ammo;
+    case 2:
+        return 5;
+    case 3:
+        return Passengers;
+    }
+    return 0;
+}
+
+
+// HRESULT __stdcall TechnoTypeClass::Load(IStream *stream) (0x006DE260)
+// Empties the lists, loads the object type, fixes up the type pointers,
+// rebuilds every list from its saved count and elements and fixes up the
+// pointer lists and weapons, then reloads the image, the cameos (XXICON when
+// none) and the palette from the art INI.
+
+extern CCINIClass unknown_art_ini_8397f0;
+extern "C" void __cdecl _makepath(char *path, char const *drive, char const *dir, char const *fname, char const *ext);
+extern "C" int __cdecl _stricmp(char const *string1, char const *string2);
+
+// Rebuilds a list in place from its saved count and elements.
+template <class T>
+static inline void Load_List(IStream *stream, TypeList<T> &list)
+{
+    new (&list) TypeList<T>;
+    int count;
+    stream->Read(&count, sizeof(count), 0);
+    for (int index = 0; index < count; index++) {
+        T value;
+        stream->Read(&value, sizeof(value), 0);
+        list.Add(value);
+    }
+}
+
+HRESULT __stdcall TechnoTypeClass::Load(IStream *stream)
+{
+    Dock.Clear();
+    DebrisTypes.Clear();
+    DebrisAnims.Clear();
+    VoiceSelect.Clear();
+    VoiceMove.Clear();
+    VoiceAttack.Clear();
+    VoiceSpecialAttack.Clear();
+    VoiceDie.Clear();
+    VoiceFeedback.Clear();
+    MoveSound.Clear();
+    DieSound.Clear();
+    Explosion.Clear();
+    DestroyAnim.Clear();
+    Prerequisite.Clear();
+    PrerequisiteOverride.Clear();
+    DebrisMaximums.Clear();
+
+    HRESULT result = ObjectTypeClass::Load(stream);
+    if (SUCCEEDED(result)) {
+
+    Swizzle_Pointer(DeploysInto);
+    Swizzle_Pointer(UndeploysInto);
+    Swizzle_Pointer(NaturalParticleSystem);
+    Swizzle_Pointer(Spawns);
+    Swizzle_Pointer(DeathWeapon);
+    Swizzle_Pointer(UnloadingClass);
+
+    Load_List(stream, Dock);
+    Load_List(stream, DebrisTypes);
+    Load_List(stream, DebrisAnims);
+    Load_List(stream, VoiceSelect);
+    Load_List(stream, VoiceMove);
+    Load_List(stream, VoiceAttack);
+    Load_List(stream, VoiceSpecialAttack);
+    Load_List(stream, VoiceDie);
+    Load_List(stream, VoiceFeedback);
+    Load_List(stream, MoveSound);
+    Load_List(stream, DieSound);
+    Load_List(stream, Explosion);
+    Load_List(stream, DestroyAnim);
+    Load_List(stream, DebrisMaximums);
+    Load_List(stream, Prerequisite);
+    Load_List(stream, PrerequisiteOverride);
+    Load_List(stream, DamageParticleSystems);
+    Load_List(stream, DestroyParticleSystems);
+
+    int index;
+    for (index = 0; index < Dock.Count(); index++) {
+        Swizzle_Pointer(Dock[index]);
+    }
+    for (index = 0; index < Explosion.Count(); index++) {
+        Swizzle_Pointer(Explosion[index]);
+    }
+    for (index = 0; index < DestroyAnim.Count(); index++) {
+        Swizzle_Pointer(DestroyAnim[index]);
+    }
+    for (index = 0; index < DebrisTypes.Count(); index++) {
+        Swizzle_Pointer(DebrisTypes[index]);
+    }
+    for (index = 0; index < DebrisAnims.Count(); index++) {
+        Swizzle_Pointer(DebrisAnims[index]);
+    }
+    for (index = 0; index < 15; index++) {
+        Swizzle_Pointer(Weapon[index].WeaponType);
+    }
+    for (index = 0; index < 15; index++) {
+        Swizzle_Pointer(EliteWeapon[index].WeaponType);
+    }
+    for (index = 0; index < DamageParticleSystems.Count(); index++) {
+        Swizzle_Pointer(DamageParticleSystems[index]);
+    }
+    for (index = 0; index < DestroyParticleSystems.Count(); index++) {
+        Swizzle_Pointer(DestroyParticleSystems[index]);
+    }
+
+    char name[256];
+    char filename[260];
+    _makepath(filename, 0, 0, unknown_1c8, ".SHP");
+    unknown_a4 = (void *)MixFileClass::Retrieve(filename);
+
+    unknown_art_ini_8397f0.Get_String(unknown_1c8, "Cameo", "XXICON", name, sizeof(name));
+    if (_stricmp(name, "XXICON") == 0) {
+        unknown_art_ini_8397f0.Get_String(ID, "Cameo", "XXICON", name, sizeof(name));
+    }
+    _makepath(filename, 0, 0, name, ".SHP");
+    CameoData = 0;
+    CameoData = (void *)MixFileClass::Retrieve(filename);
+    if (CameoData == 0) {
+        CameoData = (void *)MixFileClass::Retrieve("XXICON.SHP");
+    }
+
+    unknown_art_ini_8397f0.Get_String(unknown_1c8, "AltCameo", unknown_string_83c55c, name, sizeof(name));
+    _makepath(filename, 0, 0, name, ".SHP");
+    AltCameoData = 0;
+    AltCameoData = (void *)MixFileClass::Retrieve(filename);
+    PaletteName *palette = &PaletteFile;
+
+    unknown_art_ini_8397f0.Get_String(unknown_1c8, "Palette", unknown_string_83c55c, palette->Buffer, sizeof(palette->Buffer));
+    if (palette->Buffer[0] != 0) {
+        Palette = palette->Load();
+    }
+    result = S_OK;
+    }
+    return result;
+}
+
+
+// HRESULT __stdcall TechnoTypeClass::Save(IStream *stream, BOOL clear_dirty) (0x006DEC10)
+// The base, then every list (count and elements).
+
+HRESULT __stdcall TechnoTypeClass::Save(IStream *stream, BOOL clear_dirty)
+{
+    HRESULT result = ObjectTypeClass::Save(stream, clear_dirty);
+    if (FAILED(result)) {
+        return result;
+    }
+    Dock.Save(stream);
+    DebrisTypes.Save(stream);
+    DebrisAnims.Save(stream);
+    VoiceSelect.Save(stream);
+    VoiceMove.Save(stream);
+    VoiceAttack.Save(stream);
+    VoiceSpecialAttack.Save(stream);
+    VoiceDie.Save(stream);
+    VoiceFeedback.Save(stream);
+    MoveSound.Save(stream);
+    DieSound.Save(stream);
+    Explosion.Save(stream);
+    DestroyAnim.Save(stream);
+    DebrisMaximums.Save(stream);
+    Prerequisite.Save(stream);
+    PrerequisiteOverride.Save(stream);
+    DamageParticleSystems.Save(stream);
+    DestroyParticleSystems.Save(stream);
+    return S_OK;
+}
+
+
+// HRESULT __stdcall TechnoTypeClass::GetSizeMax(ULARGE_INTEGER *size) (0x006DEEE0)
+// The base size plus a count and the elements of sixteen lists.
+
+HRESULT __stdcall TechnoTypeClass::GetSizeMax(ULARGE_INTEGER *size)
+{
+    HRESULT result = ObjectTypeClass::GetSizeMax(size);
+    if (FAILED(result)) {
+        return result;
+    }
+    size->LowPart += VoiceSelect.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += VoiceMove.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += VoiceAttack.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += VoiceSpecialAttack.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += VoiceDie.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += VoiceFeedback.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += MoveSound.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += DieSound.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += Explosion.Count() * sizeof(AnimTypeClass *) + sizeof(int);
+    size->LowPart += DestroyAnim.Count() * sizeof(AnimTypeClass *) + sizeof(int);
+    size->LowPart += DebrisTypes.Count() * sizeof(VoxelAnimTypeClass *) + sizeof(int);
+    size->LowPart += DebrisAnims.Count() * sizeof(AnimTypeClass *) + sizeof(int);
+    size->LowPart += Dock.Count() * sizeof(BuildingTypeClass *) + sizeof(int);
+    size->LowPart += DebrisMaximums.Count() * sizeof(int) + sizeof(int);
+    size->LowPart += DamageParticleSystems.Count() * sizeof(ParticleSystemTypeClass *) + sizeof(int);
+    size->LowPart += DestroyParticleSystems.Count() * sizeof(ParticleSystemTypeClass *) + sizeof(int);
+    return S_OK;
+}
+
+
+// void TechnoTypeClass::Compute_CRC(WWCRCEngine &crc) const (0x006DEFD0)
+// The base CRC, then the rules values in Westwood's order (list counts,
+// not their elements).
+
+void TechnoTypeClass::Compute_CRC(WWCRCEngine &crc) const
+{
+    AbstractTypeClass::Compute_CRC(crc);
+    crc(ThreatAvoidanceCoefficient);
+    crc((long)SlowdownDistance);
+    crc(DeaccelerationFactor);
+    crc(AccelerationFactor);
+    crc((long)CloakingSpeed);
+    crc((long)DebrisTypes.Count());
+    crc((long)DebrisAnims.Count());
+    crc((long)Dock.Count());
+    crc((long)DebrisMaximums.Count());
+    crc(&Locomotor, sizeof(Locomotor));
+    crc(unknown_330);
+    crc(unknown_338);
+    crc(Weight);
+    crc(PhysicalSize);
+    crc(Size);
+    crc(SizeLimit);
+    crc(HoverAttack);
+    crc((long)unknown_368);
+    crc(ImmuneToVeins);
+    crc(TiberiumHeal);
+    crc(TargetLaser);
+    crc(RollAngle);
+    crc(PitchAngle);
+    crc(PitchSpeed);
+    crc((long)FlightLevel);
+    crc((long)BuildLimit);
+    crc((long)Category);
+    crc(DeployTime);
+    crc((long)FireAngle);
+    crc((long)PipScale);
+    crc((long)VoiceSelect.Count());
+    crc((long)VoiceMove.Count());
+    crc((long)VoiceAttack.Count());
+    crc((long)VoiceSpecialAttack.Count());
+    crc((long)VoiceDie.Count());
+    crc((long)VoiceFeedback.Count());
+    crc((long)MoveSound.Count());
+    crc((long)DieSound.Count());
+    crc((long)DamageParticleSystems.Count());
+    crc((long)DestroyParticleSystems.Count());
+    crc((long)MovementZone);
+    crc((long)GuardRange.Value);
+    crc((long)MaxDebris);
+    crc((long)MinDebris);
+    crc((long)Passengers);
+    crc((long)Sight);
+    crc((long)Cost);
+    crc((long)Soylent);
+    crc((long)TechLevel);
+    crc((long)Prerequisite.Count());
+    crc((long)PrerequisiteOverride.Count());
+    crc((long)ThreatPosed);
+    crc((long)unknown_59c);
+    crc((long)Speed);
+    crc((long)SpeedType);
+    crc((long)Ammo);
+    crc((long)AirRangeBonus);
+    crc((long)Owner);
+    crc((long)AIBasePlanningSide);
+    crc((long)RotCount);
+    crc((long)ROT);
+    crc((long)TurretOffset);
+    crc((long)Points);
+    crc((long)Explosion.Count());
+    crc((long)DestroyAnim.Count());
+    crc((long)ShadowIndex);
+    crc((long)Storage);
+    crc(IsTrain);
+    crc(IsDropship);
+    crc(ToProtect);
+    crc(Disableable);
+    crc(unknown_aa4);
+    crc(DoubleOwned);
+    crc(Invisible);
+    crc(RadarVisible);
+    crc(unknown_aa8);
+    crc(Sensors);
+    crc(Nominal);
+    crc(Turret);
+    crc(Repairable);
+    crc(Crewed);
+    crc(Remapable);
+    crc(Cloakable);
+    crc(GapGenerator);
+    crc(GapRadiusInCells);
+    crc(SuperGapRadiusInCells);
+    crc(Teleporter);
+    crc(SelfHealing);
+    crc(Explodes);
+    crc(NoAutoFire);
+    crc(TurretSpins);
+    crc(Normalized);
+    crc(ManualReload);
+    crc(VisibleLoad);
+    crc(LightningRod);
+    crc(DisableVoxelCache);
+    crc(DisableShadowCache);
+    crc(MobileFire);
+    crc(OpportunityFire);
+    crc(DistributedFire);
+}
+
+
+// WeaponStruct *TechnoTypeClass::Get_Weapon(int index) (0x006DF5C0)
+// Weapon slot `index`.
+
+WeaponStruct *TechnoTypeClass::Get_Weapon(int index)
+{
+    return &Weapon[index];
+}
+
+
+// WeaponStruct *TechnoTypeClass::Get_Elite_Weapon(int index) (0x006DF5E0)
+// Elite weapon slot `index`.
+
+WeaponStruct *TechnoTypeClass::Get_Elite_Weapon(int index)
+{
+    return &EliteWeapon[index];
+}
+
+
+// int TechnoTypeClass::Flight_Level() const (0x006DF600)
+// FlightLevel=, or the rules default when unset (-1) (slot 47).
+
+int TechnoTypeClass::Flight_Level() const
+{
+    if (FlightLevel == -1) {
+        return Rules->unknown_6dc;
+    }
+    return FlightLevel;
+}
+
+
+// void TechnoTypeClass::Load_Palette() (0x006DF620)
+// Loads Palette= when named.
+
+void TechnoTypeClass::Load_Palette()
+{
+    if (PaletteFile.Buffer[0]) {
+        Palette = PaletteFile.Load();
+    }
+}
+
+
+// static void __fastcall TechnoTypeClass::Load_Palettes() (0x006DF640; __fastcall: Init_Theater 0x00519E70 sets the next call's ecx before its push)
+// Load_Palette for every type. Not in the function inventory: the gap
+// 0x006DF640-0x006DF67F holds this body (61 bytes) and padding.
+
+void __fastcall TechnoTypeClass::Load_Palettes()
+{
+    for (int index = 0; index < TechnoTypes.Count(); index++) {
+        TechnoTypes[index]->Load_Palette();
+    }
+}
+
+
+// bool TechnoTypeClass::Has_Turret_Weapons() const (0x006DF680)
+// TurretCount= is positive.
+
+bool TechnoTypeClass::Has_Turret_Weapons() const
+{
+    return TurretCount > 0;
+}
+
+
+// void TechnoTypeClass::Set_Turret_Weapon(int weapon, int index) (0x006DF690)
+
+void TechnoTypeClass::Set_Turret_Weapon(int weapon, int index)
+{
+    unknown_710[index] = weapon;
+}
+
+
+// int TechnoTypeClass::Get_Turret_Weapon(int index) const (0x006DF6B0)
+
+int TechnoTypeClass::Get_Turret_Weapon(int index) const
+{
+    return unknown_710[index];
+}
+
+
+// CoordStruct TechnoTypeClass::Damage_Smoke_Offset() const (0x006DF6C0)
+// The damage smoke offset; when it is given relative to the screen
+// (DamSmkOffScrnRel) its x/y are converted through the tactical view and
+// its height (in tenths) is applied as a diagonal shift and a lift.
+
+// The projected screen point as a coordinate on the ground plane (the same
+// inline helper the BuildingClass fire-coordinate units use, 0x0043BBD0).
+static inline CoordStruct Projected_Coord_006df6c0(Point2D const &point) { return CoordStruct(point.X, point.Y, 0); }
+
+CoordStruct TechnoTypeClass::Damage_Smoke_Offset() const
+{
+    if (DamSmkOffScrnRel) {
+        Point2D screen = Point2D(DamageSmokeOffset.X, DamageSmokeOffset.Y);
+        CoordStruct offset = Projected_Coord_006df6c0(unknown_tactical_83996c->Unknown_006A2900(screen));
+        int height = DamageSmokeOffset.Z * 10;
+        offset.X -= height;
+        offset.Y -= height;
+        double side = height;
+        int lift = (int)(Fast_Sqrt(side * side + side * side) * 0.58);
+        if (DamageSmokeOffset.Z < 0) {
+            offset.Z = lift;
+        } else {
+            offset.Z -= lift;
+        }
+        return offset;
+    }
+    return DamageSmokeOffset;
+}
+
+
+// TechnoTypeClass scalar deleting destructor (0x006DF7A0)
+// Compiler generated after the unit's last member: ~TechnoTypeClass,
+// then operator delete when bit 0 of the flags is set.
+
+
+// void TypeList<ParticleSystemTypeClass *>::Save(IStream *stream) (0x006DF7F0)
+// TechnoType.cpp's copy of TypeList<T>::Save (shared/techno_type.hpp),
+// called by TechnoTypeClass::Save for the particle-system lists.
+// @symbol ?Save@?$TypeList@PAVParticleSystemTypeClass@@@@QAEXPAUIStream@@@Z
+
+
+// TypeList<ParticleSystemTypeClass *> scalar deleting destructor (0x006DF840)
+// Compiler generated (vtable 0x007AD144 slot 0); the base destructor and
+// Clear inlined.
+// @symbol ??_G?$TypeList@PAVParticleSystemTypeClass@@@@UAEPAXI@Z
+
+
+// DynamicVectorClass<VoxelAnimTypeClass *>::DynamicVectorClass(NoInitClass const &) (0x006DF890)
+// Instantiated from shared/vector_class.hpp by TechnoTypeClass's load
+// constructor.
+// @symbol ??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@ABVNoInitClass@@@Z
+
+
+// DynamicVectorClass<int>::DynamicVectorClass(NoInitClass const &) (0x006DF8A0)
+// Instantiated from shared/vector_class.hpp by TechnoTypeClass's load
+// constructor.
+// @symbol ??0?$DynamicVectorClass@H@@QAE@ABVNoInitClass@@@Z
+
+
+// DynamicVectorClass<BuildingTypeClass *>::DynamicVectorClass(NoInitClass const &) (0x006DF8B0)
+// Instantiated from shared/vector_class.hpp by TechnoTypeClass's load
+// constructor.
+// @symbol ??0?$DynamicVectorClass@PAVBuildingTypeClass@@@@QAE@ABVNoInitClass@@@Z
+
+
+// VectorClass<ParticleSystemTypeClass *>::operator=(VectorClass const &) (0x006DF8C0)
+// Instantiated from shared/vector_class.hpp for TechnoTypeClass::Read_INI and
+// Load, which copy the particle-system lists (DamageParticleSystems,
+// DestroyParticleSystems) through it.
+
+// The generic body of shared/vector_class.hpp, written as an explicit
+// specialization (VC6 cannot explicitly instantiate an operator).
+template <>
+VectorClass<ParticleSystemTypeClass *> &VectorClass<ParticleSystemTypeClass *>::operator=(VectorClass<ParticleSystemTypeClass *> const &vector)
+{
+    if (this != &vector) {
+        Clear();
+        VectorMax = vector.VectorMax;
+        if (VectorMax) {
+            Vector = new ParticleSystemTypeClass *[VectorMax];
+            if (Vector) {
+                IsAllocated = true;
+                for (int index = 0; index < VectorMax; index++) {
+                    Vector[index] = vector.Vector[index];
+                }
+            }
+        } else {
+            Vector = 0;
+            IsAllocated = false;
+        }
+    }
+    return *this;
+}
+
+
+// DynamicVectorClass<ParticleSystemTypeClass *>::DynamicVectorClass(unsigned size, ParticleSystemTypeClass * const *array) (0x006DF930)
+// Instantiated from shared/vector_class.hpp (the base constructor inlined)
+// by the default TypeList constructions in TechnoTypeClass's load constructor.
+// @symbol ??0?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@QAE@IPBQAVParticleSystemTypeClass@@@Z
+
+
+// DynamicVectorClass<ParticleSystemTypeClass *>::Add(ParticleSystemTypeClass * const &object) (0x006DF990)
+// Instantiated from shared/vector_class.hpp for TechnoTypeClass::Read_INI
+// and Load, which append to the particle-system lists through it.
+
+// The generic body of shared/vector_class.hpp, written as an explicit
+// specialization (VC6 emits no code for an explicit member instantiation).
+template <>
+bool DynamicVectorClass<ParticleSystemTypeClass *>::Add(ParticleSystemTypeClass * const &object)
+{
+    if (ActiveCount >= Length()) {
+        if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
+            if (!Resize(Length() + GrowthStep)) {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    int index = ActiveCount++;
+    Vector[index] = object;
+    return true;
+}
+
+
+// DynamicVectorClass<TechnoTypeClass *>::Delete(int index) (0x006DFA70)
+// Instantiated from shared/vector_class.hpp by TechnoTypeClass's destructor,
+// whose TechnoTypes.Delete(this) expands Delete(T const &) and calls this.
+
+// The generic body of shared/vector_class.hpp, written as an explicit
+// specialization (VC6 emits no code for an explicit member instantiation).
+template <>
+bool DynamicVectorClass<TechnoTypeClass *>::Delete(int index)
+{
+    if (index < ActiveCount) {
+        ActiveCount--;
+        for (int i = index; i < ActiveCount; i++) {
+            Vector[i] = Vector[i + 1];
+        }
         return true;
     }
     return false;
