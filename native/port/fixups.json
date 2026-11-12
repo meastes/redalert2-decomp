@@ -1862,21 +1862,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Unknown_Visit_Type_006f7800.cpp",
+   "source": "src/recovered/uicmnds.cpp",
    "old": "    UnknownTest test = (UnknownTest)Unknown_006F7190;\n",
    "new": "",
    "why": "0x006F7800 hands the type name to the test 0x006F7190 through UnknownTest, whose argument is an int: VC6's int holds the pointer, arm64's cuts it. Natively the test is called directly with the name pointer and 0x006F69F0's loop (the selection list 0x0083996C, IsTechno) is written out, as the 0x006F7020 behaviour row does (Scout1209 r6). Same meaning; the exact build is untouched. No caller reaches 0x006F7800 today.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Unknown_Visit_Type_006f7800.cpp",
+   "source": "src/recovered/uicmnds.cpp",
    "old": "            if (test(techno, (int)name)) {\n",
    "new": "            if ((char)Unknown_006F7190(techno, name)) {   // NATIVE: the name pointer itself\n",
    "why": "0x006F7800 hands the type name to the test 0x006F7190 through UnknownTest, whose argument is an int: VC6's int holds the pointer, arm64's cuts it. Natively the test is called directly with the name pointer and 0x006F69F0's loop (the selection list 0x0083996C, IsTechno) is written out, as the 0x006F7020 behaviour row does (Scout1209 r6). Same meaning; the exact build is untouched. No caller reaches 0x006F7800 today.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Unknown_Visit_Type_006f7800.cpp",
+   "source": "src/recovered/uicmnds.cpp",
    "old": "        list = Unknown_006F69F0(test, (int)name);\n",
    "new": "        list = new DynamicVectorClass<TechnoClass *>(0, 0);   // NATIVE: 0x006F69F0's loop with the name pointer\n        int count = unknown_selected_83996c->Count();\n        for (int index = 0; index < count; index++) {\n            ObjectClass *object = unknown_selected_83996c->Get(index);\n            if (object != 0 && object->AbstractFlags.IsTechno && (char)Unknown_006F7190((TechnoClass *)object, name)) {\n                list->Add((TechnoClass *)object);\n            }\n        }\n",
    "why": "0x006F7800 hands the type name to the test 0x006F7190 through UnknownTest, whose argument is an int: VC6's int holds the pointer, arm64's cuts it. Natively the test is called directly with the name pointer and 0x006F69F0's loop (the selection list 0x0083996C, IsTechno) is written out, as the 0x006F7020 behaviour row does (Scout1209 r6). Same meaning; the exact build is untouched. No caller reaches 0x006F7800 today.",
@@ -2296,30 +2296,30 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Selected_Where_006f69f0.cpp",
+   "source": "src/recovered/uicmnds.cpp",
    "old": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument)\n",
    "new": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument)   // NATIVE: pointer-sized argument\n",
    "why": "The selection-filter commands pass their argument through UnknownTest/Unknown_006F69F0 0x006F69F0 as an int; the type-select path (Unknown_006F71E0 0x006F71E0 from a double click, DisplayClass::Mouse_Left_Release 0x0049BB20, and the band apply 0x006AABC0; Unknown_006F7800 0x006F7800) passes the type's ID string (char const *) and the test Unknown_006F7190 reads it as a pointer (techno->unknown_func_5d27d0(name)). Natively (int)name cut the 64-bit address and the test dereferenced it. The argument is pointer-sized natively (intptr_t); the integer arguments (0, flags) are unchanged. Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Command_Experience_006f7ec0.cpp",
-   "old": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
-   "new": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
+   "source": "src/recovered/uicmnds.cpp",
+   "old": "extern int unknown_state_7f8bdc;\nextern bool unknown_flag_ac1330;\nextern wchar_t const unknown_empty_wide_839d4c[];\nvoid __fastcall Unknown_006F6810(wchar_t *buffer, wchar_t const *name);\nint __fastcall Unknown_006F7DF0(TechnoClass *techno, int argument);\nDynamicVectorClass<TechnoClass *> *Unknown_006F6AD0();\nvoid Unknown_006F79C0();\nDynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
+   "new": "extern int unknown_state_7f8bdc;\nextern bool unknown_flag_ac1330;\nextern wchar_t const unknown_empty_wide_839d4c[];\nvoid __fastcall Unknown_006F6810(wchar_t *buffer, wchar_t const *name);\nint __fastcall Unknown_006F7DF0(TechnoClass *techno, int argument);\nDynamicVectorClass<TechnoClass *> *Unknown_006F6AD0();\nvoid Unknown_006F79C0();\nDynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
    "why": "The selection-filter commands pass their argument through UnknownTest/Unknown_006F69F0 0x006F69F0 as an int; the type-select path (Unknown_006F71E0 0x006F71E0 from a double click, DisplayClass::Mouse_Left_Release 0x0049BB20, and the band apply 0x006AABC0; Unknown_006F7800 0x006F7800) passes the type's ID string (char const *) and the test Unknown_006F7190 reads it as a pointer (techno->unknown_func_5d27d0(name)). Natively (int)name cut the 64-bit address and the test dereferenced it. The argument is pointer-sized natively (intptr_t); the integer arguments (0, flags) are unchanged. Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Rebuild_List_006f79c0.cpp",
-   "old": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
-   "new": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
+   "source": "src/recovered/uicmnds.cpp",
+   "old": "DynamicVectorClass<TechnoClass *> *Unknown_006F6AD0();\nDynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
+   "new": "DynamicVectorClass<TechnoClass *> *Unknown_006F6AD0();\nDynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
    "why": "The selection-filter commands pass their argument through UnknownTest/Unknown_006F69F0 0x006F69F0 as an int; the type-select path (Unknown_006F71E0 0x006F71E0 from a double click, DisplayClass::Mouse_Left_Release 0x0049BB20, and the band apply 0x006AABC0; Unknown_006F7800 0x006F7800) passes the type's ID string (char const *) and the test Unknown_006F7190 reads it as a pointer (techno->unknown_func_5d27d0(name)). Natively (int)name cut the 64-bit address and the test dereferenced it. The argument is pointer-sized natively (intptr_t); the integer arguments (0, flags) are unchanged. Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Command_Select_006f7b80.cpp",
-   "old": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
-   "new": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
+   "source": "src/recovered/uicmnds.cpp",
+   "old": "void Unknown_006F79C0();\nDynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
+   "new": "void Unknown_006F79C0();\nDynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
    "why": "The selection-filter commands pass their argument through UnknownTest/Unknown_006F69F0 0x006F69F0 as an int; the type-select path (Unknown_006F71E0 0x006F71E0 from a double click, DisplayClass::Mouse_Left_Release 0x0049BB20, and the band apply 0x006AABC0; Unknown_006F7800 0x006F7800) passes the type's ID string (char const *) and the test Unknown_006F7190 reads it as a pointer (techno->unknown_func_5d27d0(name)). Natively (int)name cut the 64-bit address and the test dereferenced it. The argument is pointer-sized natively (intptr_t); the integer arguments (0, flags) are unchanged. Scout1242 (64/32 audit).",
    "verified": false
   },
@@ -2674,7 +2674,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Unknown_Command_Combatants_006f6d00.cpp",
+   "source": "src/recovered/uicmnds.cpp",
    "old": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
    "new": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
    "why": "The selection-filter commands pass their argument through UnknownTest/Unknown_006F69F0 0x006F69F0 as an int; the type-select path (Unknown_006F71E0 0x006F71E0 from a double click, DisplayClass::Mouse_Left_Release 0x0049BB20, and the band apply 0x006AABC0; Unknown_006F7800 0x006F7800) passes the type's ID string (char const *) and the test Unknown_006F7190 reads it as a pointer (techno->unknown_func_5d27d0(name)). Natively (int)name cut the 64-bit address and the test dereferenced it. The argument is pointer-sized natively (intptr_t); the integer arguments (0, flags) are unchanged. Scout1242 (64/32 audit). Unknown_006F6D00 0x006F6D00 (the select-combatants command) was the one declaration left with int, so it linked to a link-closure trap instead of the definition (Scout1281).",
