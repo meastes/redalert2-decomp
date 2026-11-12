@@ -39052,5 +39052,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 6
+ },
+ "tmission": {
+  "source": "src/recovered/tmission.cpp",
+  "route": "A",
+  "unit": "tmission.cpp",
+  "data": [],
+  "population": "population-3661",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006ead70",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 16
  }
 }
