@@ -40757,5 +40757,23 @@
    }
   ],
   "unit_functions": 18
+ },
+ "crc": {
+  "source": "src/recovered/crc.cpp",
+  "route": "A",
+  "unit": "crc.cpp",
+  "data": [],
+  "population": "population-2509",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00493df0",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
