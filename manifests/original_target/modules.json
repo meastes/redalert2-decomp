@@ -43740,5 +43740,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 20
+ },
+ "abstype": {
+  "source": "src/recovered/abstype.cpp",
+  "route": "A",
+  "unit": "abstype.cpp",
+  "data": [],
+  "population": "population-1716",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004103b0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 21
  }
 }
