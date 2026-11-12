@@ -10208,5 +10208,68 @@
    }
   ],
   "unit_functions": 301
+ },
+ "builtype": {
+  "source": "src/recovered/builtype.cpp",
+  "route": "A",
+  "unit": "builtype.cpp",
+  "data": [],
+  "population": "population-4462",
+  "form": "one include block",
+  "switches": [
+   "RA2_SHAPE_RECORD_RECT",
+   "SHAPE_FILE_EMPTY_RECT",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "00454cf0",
+    "lines": 36
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0045ecf0",
+    "bytes": 3,
+    "population": "population-67",
+    "source": "src/recovered/0045ecf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-67)"
+   },
+   {
+    "kind": "split",
+    "entry": "0045ed50",
+    "bytes": 108,
+    "population": "population-3534",
+    "source": "src/recovered/classes/ShapeFileStruct/ShapeFileStruct_Get_Frame_Rect_0045ed50.cpp",
+    "cause": "frozen in another population's inventory pass (population-3534)"
+   },
+   {
+    "kind": "split",
+    "entry": "0045edc0",
+    "bytes": 40,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_TPoint3D_int/VectorClass_TPoint3D_int_Fetch_0045edc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "0045ef30",
+    "bytes": 39,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_TPoint3D_int/VectorClass_TPoint3D_int_Clear_0045ef30.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "0045efb0",
+    "bytes": 36,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_TPoint3D_int/VectorClass_TPoint3D_int_ID_pointer_0045efb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   }
+  ],
+  "unit_functions": 85
  }
 }
