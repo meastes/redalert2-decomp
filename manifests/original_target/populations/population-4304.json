@@ -4,8 +4,8 @@
     "id": "population-4304",
     "inventory_sha256": "8846afd6e81536f62a87eb1fd08d96e34907c9e41725b51187f53f93ac94a7d5",
     "gaps_sha256": "a5ae73248cbf6ad2c48cea37f365397a261dba8cc7ddee79b3bd82d572300466",
-    "historical_population_sha256": "75a75faf423569f01c86e882d78300f8c933735d19b6bdc9be3d89ad7630f02f",
-    "historical_acceptance_sha256": "438ebd772436083bef2c79fff466c8a06aed2ddecaed64843b11475e24cff535"
+    "historical_population_sha256": "71feb0c23802d6c34024d2dd17b1e77aa4594a6d37c59ecdc034ea1c9a113b24",
+    "historical_acceptance_sha256": "4db5b1c5df1ddae90f8a2f9c029e85113a5b106ca49a7a9508c57ddee781dd68"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12363,8 +12363,8 @@
           "resolved": 8805856
         }
       ],
-      "source_sha256": "9422aff6a64d9316cc5450ee4e751c7d1d535b67de0feca94d47c455ecd8b343",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_diagonal_init_004bbf20.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12413,8 +12413,8 @@
           "resolved": 8805928
         }
       ],
-      "source_sha256": "9a466c0a433e6328436ac9d21b778a7a2ecffa9423810a55018798f05680733c",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_b_init_004bbf50.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12463,8 +12463,8 @@
           "resolved": 8805912
         }
       ],
-      "source_sha256": "6f062e8d77f5b57a2b03fe443874ca489d7ec00c12ed92a0edb20e9e7f83a12b",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_c_init_004bbf70.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12513,8 +12513,8 @@
           "resolved": 8805904
         }
       ],
-      "source_sha256": "f09f726360ea7541281b75a324494932d541d5c1b88644430f644a185731f714",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_angle45_init_004bbf90.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12563,8 +12563,8 @@
           "resolved": 8805864
         }
       ],
-      "source_sha256": "b9ca35e36e4d1167fe1c88c17ce2d74a899bb4d603ebe8f696ae6984b2f8f1ac",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_angle60_init_004bbfb0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12613,8 +12613,8 @@
           "resolved": 8805824
         }
       ],
-      "source_sha256": "5908d5f07cfd124593e4c452d3b8f22bd12d354355a16322fdfbfcaaa5804bd8",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_angle90_init_004bbfd0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12695,8 +12695,8 @@
           "resolved": 8805936
         }
       ],
-      "source_sha256": "f78e9a67912ef149c983a66ef4fab6fa1997383d1b9e50d227b8a9f94ddccd21",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_g_init_004bbff0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12753,8 +12753,8 @@
           "resolved": 8805872
         }
       ],
-      "source_sha256": "72e1b99680a139c1ab6a0e35ffc85be88ffb014819165d223152c2f29b5b6d93",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_h_init_004bc030.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12811,8 +12811,8 @@
           "resolved": 8805896
         }
       ],
-      "source_sha256": "4339f92e9ce3ab7d48c6594fdf1420fb03dcd67291716b0b86c0181ea7b10e6c",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_i_init_004bc060.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12869,8 +12869,8 @@
           "resolved": 8805920
         }
       ],
-      "source_sha256": "bf290b0eba88c34662542ec22e9c6672c4e05ec904ba986052a3f145dacee3e6",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_j_init_004bc090.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12911,8 +12911,8 @@
           "resolved": 8805850
         }
       ],
-      "source_sha256": "854043cd12cf511787a79197c9166ff40cede63322c0190ec2a8eb3446fa1a4c",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_k_init_004bc0c0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12961,8 +12961,8 @@
           "resolved": 8805888
         }
       ],
-      "source_sha256": "3d39288cf2862f5b856958159a1a18ac263bea90d001045792851022dc019962",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_l_init_004bc0d0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13019,8 +13019,8 @@
           "resolved": 8805844
         }
       ],
-      "source_sha256": "e1132607bd9818be57eab2a17a3836ea2c4c25687362860c117fe27c2608507c",
-      "source": "src/recovered/header_statics/004bbf20/HeaderStatics_static_rect_init_004bc0f0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13077,8 +13077,8 @@
           "resolved": 8003532
         }
       ],
-      "source_sha256": "54d64545416b6532debe600f1ad596ffb521b3ac8f557f43c9e313eaff307d3a",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_GetClassID_004bf400.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13111,8 +13111,8 @@
           "resolved": 515350
         }
       ],
-      "source_sha256": "13d0169a043097f4ef242d462c35e6fc4ecb7a6a9fa5187e33bd8e3c736cb9dd",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Is_Powered_004bf510.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13136,8 +13136,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "35cdfd1dcb986df7effec0307b8de8d680638b69a08cae759709118490d450d0",
       "relocations": [],
-      "source_sha256": "d5df248f9ea8185a0e9bb49310949ffabd38988bbfb42943323711418e6f12fb",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Layer_004bf470.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13161,8 +13161,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "e42f8d7da4f4223c95931113a1604347a3dc06d1178c9d951b85a8e0751671ef",
       "relocations": [],
-      "source_sha256": "664a64ceb177d791069fd71f65c1c7404cccf426b14a1df5cfb0d809ee5763d9",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Is_Ion_Sensitive_004bf520.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13195,13 +13195,12 @@
           "resolved": 2973083
         }
       ],
-      "source_sha256": "bb5ff395bf62c78f9a6bc7762af81b5660c0888a235362676cd5f1f8b7fe1101",
-      "source": "src/recovered/classes/FlyLocomotionClass/IFlyControl_Null_004bfb90.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IFlyControl_Null_004bfb90",
       "source_order": 225102
     },
     {
@@ -13254,8 +13253,8 @@
           "resolved": 2892313
         }
       ],
-      "source_sha256": "f977b32b3a50b4c395a6cbf7104f3220aa283298d4b338383212305b16fe9eb5",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_scalar_deleting_destructor_004bfb00.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13304,8 +13303,8 @@
           "resolved": 7999492
         }
       ],
-      "source_sha256": "09356c503c08f9b9325fbb0439460125c6e1fbb9a21e364dc5a8de77bd8622a7",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Load_004bf440.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13329,8 +13328,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a8f8fbbad64f7b608768446def5d0a79d168288edbea6a7392986f77e58d7cae",
       "relocations": [],
-      "source_sha256": "23ba5c67bf71edcc9c28be1b0057fa383aacabb5ab329c87927c58f05e3adbd1",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Size_004bfaf0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13363,8 +13362,8 @@
           "resolved": 527982
         }
       ],
-      "source_sha256": "34c303c7671cbdd55cb3c13b1b1d93744dc909a9dd4fad96b9f1a5e77f718c8d",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Link_To_Object_004bc190.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13413,8 +13412,8 @@
           "resolved": 527870
         }
       ],
-      "source_sha256": "2c966fc55e4e01c6ec18212a741217900fcbb5717de77ea61b1a480fe906ac47",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_destructor_004bc1e0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13447,8 +13446,8 @@
           "resolved": 7976464
         }
       ],
-      "source_sha256": "9a695406e0f016de8616a48a9132e50a2d76f070520799679801a55a7ac63fa8",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Is_Moving_Now_004bc230.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13497,8 +13496,8 @@
           "resolved": 8805888
         }
       ],
-      "source_sha256": "c3dbb882847ae991e1dc49dd0660d120ce4faac14fe77c64b1a5fe22fbeeb3da",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Destination_004bc250.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13522,8 +13521,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "16c8d9b9d3c8b3d7c5e4f6fbe7b680e9cffc4bbd38cb994cae828b734779f917",
       "relocations": [],
-      "source_sha256": "e87f0ec5caa31171638b2353de333857a7f30d29ff4ccb8c1db75d7d7dc2a7e4",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Shadow_Point_004bf0c0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13556,8 +13555,8 @@
           "resolved": 4294940513
         }
       ],
-      "source_sha256": "1f55c8e1a5d9a88e3ef133dfb7149ef67dd9a6b62057c40b453c71352ad84c3b",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Do_Turn_004bf390.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13622,8 +13621,8 @@
           "resolved": 515344
         }
       ],
-      "source_sha256": "f34489c45c34ea64afdd4eb75fc13afc50e96c6ec54e9679dabb629546f4ccc3",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Power_Off_004bf4a0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13656,8 +13655,8 @@
           "resolved": 2882386
         }
       ],
-      "source_sha256": "26d9b04935fecbd62e48dd638450ed1e1cd41d2e46f8d108a73ccc7e4a254eae",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Apparent_Speed_004bf5a0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13681,8 +13680,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "357d182e689ceaaab98421fbbac6697a314ccee74da376a661de335034d887d9",
       "relocations": [],
-      "source_sha256": "9638fde5b7e92b3f0001d549f55db3b842dd66b20fb73be3844193d9b977cf7d",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Get_Status_004bf5d0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13715,8 +13714,8 @@
           "resolved": 7972664
         }
       ],
-      "source_sha256": "befbf39ee902e1aee5436a82498a18fa1cbe072e55945b26b55b6f8264951e7b",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Is_Moving_004bc200.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13740,8 +13739,8 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "85592b3fae9457a64ba1175d545d4280b2864a3cc53164de6065b7f2803b364f",
       "relocations": [],
-      "source_sha256": "1a632945eab129e48bc81cd38dd01f696172ef7e361bdb4ff445bbc1f9badcf9",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Is_In_Flight_004bf3c0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13798,8 +13797,8 @@
           "resolved": 1544989
         }
       ],
-      "source_sha256": "ca6415a7e2ed396ee90ddccf39d9600cdb2557c0d327d470b9396975d14bd8b8",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Start_Drift_004bf550.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13928,8 +13927,8 @@
           "resolved": 858071
         }
       ],
-      "source_sha256": "05d55ebf7a06a280475d20bc5c434577fbca1ee546238d7e9ebe23c289f8a98a",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Draw_Matrix_004bed90.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14010,8 +14009,8 @@
           "resolved": 4294940806
         }
       ],
-      "source_sha256": "4c4fe6df10354ee4d834e6842f7de462c687a2be60c646f8c678a352ae9a98a9",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Shadow_Matrix_004bf280.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14108,8 +14107,8 @@
           "resolved": 7999492
         }
       ],
-      "source_sha256": "59155fdb617a1fbd6f08df21f77e06da3042ec68592b6df6c7ed68eac209a43e",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_constructor_004bc110.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14158,13 +14157,12 @@
           "resolved": 1539046
         }
       ],
-      "source_sha256": "7a892d865f3c5f8f33530deab89bdccd2dd1665f17863e503f4c1474e84d5797",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_unknown_4bf1f0_004bf1f0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_unknown_4bf1f0_004bf1f0",
       "source_order": 225084
     },
     {
@@ -14193,13 +14191,12 @@
           "resolved": 513542
         }
       ],
-      "source_sha256": "4f72618c826521338b201882d0c28a147f2e9dcf71c04c9e71b8af423d063e4f",
-      "source": "src/recovered/classes/FlyLocomotionClass/LocomotionClass_QueryInterface_adjustor_thunk_004bfca0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "LocomotionClass_QueryInterface_adjustor_thunk_004bfca0",
       "source_order": 225105
     },
     {
@@ -14228,13 +14225,12 @@
           "resolved": 513430
         }
       ],
-      "source_sha256": "c1d11b5c771af1fedb97f409beb2d5a914ee2bc45ace19c86b60f1235236ae25",
-      "source": "src/recovered/classes/FlyLocomotionClass/LocomotionClass_AddRef_adjustor_thunk_004bfcb0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "LocomotionClass_AddRef_adjustor_thunk_004bfcb0",
       "source_order": 225106
     },
     {
@@ -14263,13 +14259,12 @@
           "resolved": 513446
         }
       ],
-      "source_sha256": "9faa0f0c49ded820bb967a42562eb7e8018b50068cd8a23d5ca52c1878db9c1d",
-      "source": "src/recovered/classes/FlyLocomotionClass/LocomotionClass_Release_adjustor_thunk_004bfcc0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "LocomotionClass_Release_adjustor_thunk_004bfcc0",
       "source_order": 225107
     },
     {
@@ -14370,13 +14365,12 @@
           "resolved": 2883710
         }
       ],
-      "source_sha256": "b25dd2cd9ce4e100769a5bd2eb0f811551e53843df5fbeec9c0548b7ef3cc62f",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Draw_Point_004befb0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Draw_Point_004befb0",
       "source_order": 225081
     },
     {
@@ -14429,13 +14423,12 @@
           "resolved": 4294274331
         }
       ],
-      "source_sha256": "e97ead8d1bbf27728eaa17adddf618ae66f7b68410890e45ce0a9f3bc79e56e4",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Edge_Of_World_AI_004bcc60.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Edge_Of_World_AI_004bcc60",
       "source_order": 225073
     },
     {
@@ -14528,13 +14521,12 @@
           "resolved": 2189
         }
       ],
-      "source_sha256": "2b96698a6d8ad910076b003c9496b8696f265950f6bb72540eb824ad2614b9b1",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Process_004bc2b0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Process_004bc2b0",
       "source_order": 225069
     },
     {
@@ -14707,13 +14699,12 @@
           "resolved": 2892890
         }
       ],
-      "source_sha256": "f9b9f588008459bd146e015545b0649adfe3b43c43d5fec921e0a967b39418ab",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Acquire_Hunter_Seeker_Target_004bf600.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Acquire_Hunter_Seeker_Target_004bf600",
       "source_order": 225097
     },
     {
@@ -14830,8 +14821,8 @@
           "resolved": 4294823417
         }
       ],
-      "source_sha256": "8412e23027b882eb9f951d002c02af1216983571a1c893c0c107ea557ff3c4cc",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Landing_Takeoff_004bca00.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14896,8 +14887,8 @@
           "resolved": 4294696275
         }
       ],
-      "source_sha256": "1d69f088016020f20564e8d219c61e5e611973eae230246a3e645edec75f8671",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Rotation_AI_004bdd10.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15034,8 +15025,8 @@
           "resolved": 4294945460
         }
       ],
-      "source_sha256": "1cfdf3df0f2215dfd0b6805dfe9960dd161700a4d0c6905b8919d9475ba4213d",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Process_Take_Off_004bddf0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15116,8 +15107,8 @@
           "resolved": 2444411
         }
       ],
-      "source_sha256": "2adebc7802967547a333bd6ecbb41776871eefad96dc924ab3bde1956a5fe9e5",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Take_Off_004bf0d0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15662,8 +15653,8 @@
           "resolved": 8805888
         }
       ],
-      "source_sha256": "f8839671cc90d0e3d24df024136882881db15d5c8eef35562db32bd9df4771cf",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Process_Landing_004bdfb0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15744,8 +15735,8 @@
           "resolved": 576957
         }
       ],
-      "source_sha256": "3b4d80aa53575151e1f9f899b491d6443272d433dd2dcb4a3559568aad44cb35",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Physics_004bdc20.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15818,13 +15809,12 @@
           "resolved": 2973329
         }
       ],
-      "source_sha256": "3c08926331e16868a3ff97b022a44f3b61ca52a1e51d775345bbf352d013fad3",
-      "source": "src/recovered/classes/FlyLocomotionClass/Is_Locked_To_Straight_Flight_004bfa10.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Is_Locked_To_Straight_Flight_004bfa10",
       "source_order": 225099
     },
     {
@@ -16069,13 +16059,12 @@
           "resolved": 8805888
         }
       ],
-      "source_sha256": "dadd0f150ce02d2f387b990de5c0b73032d60da69859ad4dd3ca03ab61ff1dc5",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Stop_Moving_004bc730.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Stop_Moving_004bc730",
       "source_order": 225071
     },
     {
@@ -16095,13 +16084,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2d8680bfffcf74534c3ad8b2508de5c0eaf9cd2fbe557725e7d4d6e4d2abbbf1",
       "relocations": [],
-      "source_sha256": "26d5bceceb421939b2699947850d1b4cc83ddfc3b36e0ded1987545d3cb88236",
-      "source": "src/recovered/classes/UnknownComPtr_IFlyControl/UnknownComPtr_IFlyControl_Release_Held_004bfbc0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownComPtr_IFlyControl_Release_Held_004bfbc0",
       "source_order": 225103
     },
     {
@@ -16130,13 +16118,12 @@
           "resolved": 8224936
         }
       ],
-      "source_sha256": "b2388befaaef65c966aa362c3574c60fb7b74b755f75254903f4317554d28333",
-      "source": "src/recovered/classes/FlyLocomotionClass/IFlyControl_Query_From_004bfc20.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IFlyControl_Query_From_004bfc20",
       "source_order": 225104
     },
     {
@@ -16925,13 +16912,12 @@
           "resolved": 7980400
         }
       ],
-      "source_sha256": "692a6a6b1efa95a260300691465b0ca7c5fef7fd3397747993aa9c10db69907d",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Movement_AI_004bcd50.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Movement_AI_004bcd50",
       "source_order": 225074
     },
     {
@@ -17272,13 +17258,12 @@
           "resolved": 693864
         }
       ],
-      "source_sha256": "6fe89f42f929dbcbbd643303fd531ebb4173a54b3f48b68f2ae6f6457fdf6a1e",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Nearing_Target_004be720.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Nearing_Target_004be720",
       "source_order": 225079
     },
     {
@@ -17339,13 +17324,12 @@
           "resolved": 2973574
         }
       ],
-      "source_sha256": "ae178b4121afc55d67bd60fe76391752a1561be59d42083059b41f83d4765de3",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_unknown_4bf8f0_004bf8f0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_unknown_4bf8f0_004bf8f0",
       "source_order": 225098
     },
     {
@@ -17542,13 +17526,12 @@
           "resolved": 13532
         }
       ],
-      "source_sha256": "7c398b541c86a7465d712b11e16042c94bf890ad45cc69a4f126776f1e2c5f0e",
-      "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Move_To_004bc3e0.cpp",
+      "source_sha256": "57916572a2d8b56966160acb7bf1e755655291dd54cd160385bce03485ec893c",
+      "source": "src/recovered/fly.cpp",
       "population": "population-4304",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FlyLocomotionClass_Move_To_004bc3e0",
       "source_order": 225070
     }
   ]
