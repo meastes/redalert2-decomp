@@ -114,7 +114,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/AnimTypeClass/AnimTypeClass_unknown_slot40_00425490.cpp",
+   "source": "src/recovered/animtype.cpp",
    "old": "(char const *)unknown_1c8 : ID, \".SHP\")",
    "new": "(char const *)unknown_1c8 : (char const *)ID, \".SHP\")",
    "why": "ISO ambiguity (char const * <-> FixedString<25>). VC6 converts ID to its buffer pointer: 0x004254F1 lea eax,[ebp+0x24] selects ID in place, no FixedString temporary.",
