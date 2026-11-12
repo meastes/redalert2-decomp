@@ -4,8 +4,8 @@
     "id": "population-3123",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "672461e56053853e35613e458a65c6fae7750242d6d58e6fa4fead4793730127",
-    "historical_acceptance_sha256": "f42e90f91ab4a748e881052cd51b7b96be7d5fdde0f3b3e7a9251ba0ef383da5"
+    "historical_population_sha256": "d4e0a513ce241a40db56278fbc30b0153e2c79c0b2b2e1eda6e2973538149715",
+    "historical_acceptance_sha256": "73ee58b1b158b95c3ae3aad6f4b9b92b2542457588fce7ba70b61fbb3c0a3120"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11072,7 +11072,11 @@
     "?Read_File@VoxelPaletteLibrary@@QAEHPAVFileClass@@@Z": 7454176,
     "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
     "?Message_Handler@WWKeyboardClass@@QAEHPAUHWND__@@IIJ@Z": 5450336,
-    "__real@8@3ffefd70a3d70a3d7000": 7986552
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -11133,8 +11137,8 @@
           "resolved": 10947328
         }
       ],
-      "source_sha256": "4a7e5f9e6ecc5a488a9a9df6e9541bec12473b1d93274648e7292c45a6561411",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_diagonal_init_005914e0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11183,8 +11187,8 @@
           "resolved": 10947400
         }
       ],
-      "source_sha256": "488510b3314a74bae0803d93e4438c0c44f33f956896050faebbb5718c274f85",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_b_init_00591510.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11233,8 +11237,8 @@
           "resolved": 10947384
         }
       ],
-      "source_sha256": "20956ae16cf46a0ba09916fedfc1f043e0b56900ebc022c4534f0e160decbe4c",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_c_init_00591530.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11283,8 +11287,8 @@
           "resolved": 10947376
         }
       ],
-      "source_sha256": "34bb9f5c454d97b6c853599d194038f8b5c115b8ca9d90281ca733e121b25a14",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_angle45_init_00591550.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11333,8 +11337,8 @@
           "resolved": 10947336
         }
       ],
-      "source_sha256": "0c3bc55ba60ac732f55d06d9569cd388c4854e31daf9f932c5e1991e8d0b8dc3",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_angle60_init_00591570.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11383,8 +11387,8 @@
           "resolved": 10947296
         }
       ],
-      "source_sha256": "d5fd94619c9a50323cf85f9199457269f66dbb71a6f201541ac416e759ccb97f",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_angle90_init_00591590.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11465,8 +11469,8 @@
           "resolved": 10947408
         }
       ],
-      "source_sha256": "6b0532b4d42f2d6cd03c5e31422ed6a95f1621145f55db30fab1b4ee6d388bae",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_g_init_005915b0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11523,8 +11527,8 @@
           "resolved": 10947344
         }
       ],
-      "source_sha256": "65f8debbf986f2206caf69bb1c085bc93f1f2d8923d69f575164508c40486721",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_h_init_005915f0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11581,8 +11585,8 @@
           "resolved": 10947368
         }
       ],
-      "source_sha256": "8fc496873d79e91fe1dc6257fad19cc3cfc890b163929dfaed40402a10ce9228",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_i_init_00591620.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11639,8 +11643,8 @@
           "resolved": 10947392
         }
       ],
-      "source_sha256": "3351d18855a322ba19fd1f65d336087da61b57e0a10fe55f568e2cce4a90d321",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_j_init_00591650.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11681,8 +11685,8 @@
           "resolved": 10947322
         }
       ],
-      "source_sha256": "031eee6f8a4ddb248d7f86ea058e4f5210feb9ef30b269bf592507d281127a2a",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_k_init_00591680.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11731,8 +11735,8 @@
           "resolved": 10947360
         }
       ],
-      "source_sha256": "304b9a9bb2e8b9c8af5194670aa18f5f01ed1042481b6e41947c207f04238cb2",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_l_init_00591690.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11789,8 +11793,8 @@
           "resolved": 10947316
         }
       ],
-      "source_sha256": "53cc6c220b4903068ed1af7f0cf5419ac8de255ff673f6206b53c76ea4ed0dda",
-      "source": "src/recovered/header_statics/005914e0/HeaderStatics_static_rect_init_005916b0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11847,8 +11851,8 @@
           "resolved": 8003564
         }
       ],
-      "source_sha256": "7e761a771c057cfbd45d8bf5757929eb5c50dfe94b9d2cf8f41e6c16219f82e9",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_GetClassID_00593120.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11872,8 +11876,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c826b0c38d0fc905554442fe25640d95c7e8b7e66c0d87901741ed9127171155",
       "relocations": [],
-      "source_sha256": "497b7ecdbd646169ba2462496d0330c0afb648377e1a3cece4f1b5c215338587",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Layer_00593190.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11897,8 +11901,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "8358889164954be2abc24694261e6d741aec86999adbbc7d9f9df1df2215c7f7",
       "relocations": [],
-      "source_sha256": "1c30ea53ae38d6dc85818973676052885bb55e28b367bd134e38c4d7a70b4fee",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Size_00593300.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11922,8 +11926,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "af3612d79a2f2e9c1e6b8eb314ab70d8faae94629ac0dcd595b5d1a86077fa65",
       "relocations": [],
-      "source_sha256": "3d5676645b2d150ee0cb38366fc6147f1aebe5c3990711dd7f54056c5dac957f",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Is_Moving_00591750.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11980,8 +11984,8 @@
           "resolved": 2025993
         }
       ],
-      "source_sha256": "9618314d55e8ec9d47854da4f9a8a97b863f2a155925518d664c21fc08d811ca",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_scalar_deleting_destructor_00593310.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12030,8 +12034,8 @@
           "resolved": 4294621358
         }
       ],
-      "source_sha256": "58c21f05f23cde960252b8b94236db99fb2e68039e812fad28a8572837336071",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_destructor_00591730.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12080,8 +12084,8 @@
           "resolved": 8020140
         }
       ],
-      "source_sha256": "8197f04aecb0bf16230833890860fe287d49f15363c7b8169da8fdc6402652a7",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Load_00593160.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12178,8 +12182,8 @@
           "resolved": 8020140
         }
       ],
-      "source_sha256": "87bd38c6f9dde8c4b1829c503f18477483d7adf08c355c565b5f99827c02ad95",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_constructor_005916d0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12228,8 +12232,8 @@
           "resolved": 10947360
         }
       ],
-      "source_sha256": "edce9e2f8d4c6540a2366fd29fee9ebbef2a4f0a405d169db3333666a6b9d8b8",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Destination_00591760.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12278,8 +12282,8 @@
           "resolved": 10947360
         }
       ],
-      "source_sha256": "4f6e19a7d57524d4d1f81fbff7906a7230df4c9420ff86b135323083d080cb04",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Head_To_Coord_005917c0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12312,8 +12316,8 @@
           "resolved": 337
         }
       ],
-      "source_sha256": "846599aa2f525121a6a39db73227e75cee97bca0a6549a14ffc0ae2d877b31f2",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Process_00591840.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12362,8 +12366,8 @@
           "resolved": 1118406
         }
       ],
-      "source_sha256": "a158d834a9d76e218f4e2731a7cf61188fa04fd18f9b6f518a2cc30111f8c379",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Move_To_00591860.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12436,8 +12440,8 @@
           "resolved": 10947360
         }
       ],
-      "source_sha256": "29e8d190c1f792b0d744ebacc6c7f86d4548a1b417b5d8ba1ceb0175cd3f20c5",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Stop_Moving_00591900.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12470,8 +12474,8 @@
           "resolved": 4294078657
         }
       ],
-      "source_sha256": "44c5e9a3960ff5d70ec5e5d0b6fa4184636d53e086b26f787f7af08c8469ccca",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Do_Turn_00591950.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12495,8 +12499,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "54e81d6e4dcbb722f6f64e5f1bf3756d81d415b9d9c7496ce8b95a4495647819",
       "relocations": [],
-      "source_sha256": "e1d5bd2d5c27afdf62d0986b37c3d107a3af7dcbbfbf249fbdac30636c588f06",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Force_Immediate_Destination_00591980.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12553,8 +12557,8 @@
           "resolved": 10947360
         }
       ],
-      "source_sha256": "75f234c9ca5f0f6216c2686457e549fc0735fbdf103204bd8e34d5df62ad14ba",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Is_Moving_Now_005931a0.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12587,8 +12591,8 @@
           "resolved": 10947408
         }
       ],
-      "source_sha256": "1de86a4b23f0f995a10bde0d35beca27c775efe68e720cc423cb131f16839a84",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Is_Moving_Here_00593260.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12781,13 +12785,12 @@
           "resolved": 10947360
         }
       ],
-      "source_sha256": "93cd3b7710b88cc300dae0b799ffa56a5eb1016af46a65c5a92dc44aaca7a634",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Mark_Head_To_00592f70.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MechLocomotionClass_Mark_Head_To_00592f70",
       "source_order": 123118
     },
     {
@@ -12807,13 +12810,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "6fbd4e7494e486044aa040a6bd69012b2b100e1fed5468c63f3d548644ef5477",
       "relocations": [],
-      "source_sha256": "8647aba715e0b0a2115ceee2604e320fcc1fe41d021fdab7811e2e90864ead6a",
-      "source": "src/recovered/classes/MechLocomotionClass/MechLocomotionClass_Mark_All_Occupation_Bits_00593210.cpp",
+      "source_sha256": "4c3796cbf89a83d7e1b94afccee49e7834eb4b68258abe08fa653e76a72dca94",
+      "source": "src/recovered/mech.cpp",
       "population": "population-3123",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MechLocomotionClass_Mark_All_Occupation_Bits_00593210",
       "source_order": 123123
     }
   ]
