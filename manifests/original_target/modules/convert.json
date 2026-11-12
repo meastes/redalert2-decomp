@@ -1,0 +1,4407 @@
+{
+ "module": "convert",
+ "source": "src/recovered/convert.cpp",
+ "header": null,
+ "population": "population-3623",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2142,
+ "code": [
+  {
+   "symbol": "_$E2",
+   "entry": "00483590",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E9",
+   "entry": "004835b0",
+   "body_bytes": 61,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "_$E6",
+   "entry": "004835f0",
+   "body_bytes": 88,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "entry": "00483650",
+   "body_bytes": 1185,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Initialize_Blitters_00483B00@ConvertClass@@QAEXXZ",
+   "entry": "00483b00",
+   "body_bytes": 6145,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "??1ConvertClass@@UAE@XZ",
+   "entry": "00485310",
+   "body_bytes": 137,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?Delete_Blitters_004853A0@ConvertClass@@QAEXXZ",
+   "entry": "004853a0",
+   "body_bytes": 1787,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "entry": "00485aa0",
+   "body_bytes": 695,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?RLEBlitter_From_Flags_00485d60@ConvertClass@@QBEPBVRLEBlitter@@I@Z",
+   "entry": "00485d60",
+   "body_bytes": 676,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?Unknown_00486010@@YIXHHHHHH@Z",
+   "entry": "00486010",
+   "body_bytes": 268,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "??_GConvertClass@@UAEPAXI@Z",
+   "entry": "00486120",
+   "body_bytes": 157,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTranslucentWriteAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "entry": "004884c0",
+   "body_bytes": 501,
+   "padding_bytes": 11
+  },
+  {
+   "symbol": "??_G?$BlitPlainXlat@E@@UAEPAXI@Z",
+   "entry": "0048c7d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransXlat@E@@UAEPAXI@Z",
+   "entry": "0048c7f0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlat@E@@UAEPAXI@Z",
+   "entry": "0048c810",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransRemapDest@E@@UAEPAXI@Z",
+   "entry": "0048c830",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransRemapXlat@E@@UAEPAXI@Z",
+   "entry": "0048c850",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlat@E@@UAEPAXI@Z",
+   "entry": "0048c870",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlat@E@@UAEPAXI@Z",
+   "entry": "0048c8b0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransRemapDest@E@@UAEPAXI@Z",
+   "entry": "0048c8d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransRemapXlat@E@@UAEPAXI@Z",
+   "entry": "0048c8f0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatZRead@E@@UAEPAXI@Z",
+   "entry": "0048c910",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatZRead@E@@UAEPAXI@Z",
+   "entry": "0048c930",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransRemapDestZRead@E@@UAEPAXI@Z",
+   "entry": "0048c950",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransRemapXlatZRead@E@@UAEPAXI@Z",
+   "entry": "0048c970",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatZReadWrite@E@@UAEPAXI@Z",
+   "entry": "0048c990",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatZReadWrite@E@@UAEPAXI@Z",
+   "entry": "0048c9b0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransRemapDestZReadWrite@E@@UAEPAXI@Z",
+   "entry": "0048c9d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransRemapXlatZReadWrite@E@@UAEPAXI@Z",
+   "entry": "0048c9f0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitPlainXlat@G@@UAEPAXI@Z",
+   "entry": "0048ca10",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlat@G@@UAEPAXI@Z",
+   "entry": "0048ca30",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransDarken@G@@UAEPAXI@Z",
+   "entry": "0048ca50",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75@G@@UAEPAXI@Z",
+   "entry": "0048ca70",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50@G@@UAEPAXI@Z",
+   "entry": "0048ca90",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25@G@@UAEPAXI@Z",
+   "entry": "0048cab0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitPlainXlatZRead@G@@UAEPAXI@Z",
+   "entry": "0048cad0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatZRead@G@@UAEPAXI@Z",
+   "entry": "0048caf0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlatZRead@G@@UAEPAXI@Z",
+   "entry": "0048cb10",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransDarkenZRead@G@@UAEPAXI@Z",
+   "entry": "0048cb30",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75ZRead@G@@UAEPAXI@Z",
+   "entry": "0048cb50",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50ZRead@G@@UAEPAXI@Z",
+   "entry": "0048cb70",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25ZRead@G@@UAEPAXI@Z",
+   "entry": "0048cb90",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75ZReadWarp@G@@UAEPAXI@Z",
+   "entry": "0048cbb0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50ZReadWarp@G@@UAEPAXI@Z",
+   "entry": "0048cbd0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25ZReadWarp@G@@UAEPAXI@Z",
+   "entry": "0048cbf0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitPlainXlatZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048cc10",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048cc30",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlatZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048cc50",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransDarkenZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048cc70",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75ZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048cc90",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50ZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048ccb0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25ZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048ccd0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatMultWriteAlpha@G@@UAEPAXI@Z",
+   "entry": "0048ce90",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTranslucentWriteAlpha@G@@UAEPAXI@Z",
+   "entry": "0048ceb0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTranslucent50NonzeroAlpha@G@@UAEPAXI@Z",
+   "entry": "0048ced0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$BlitTranslucent50ZeroAlpha@G@@UAEPAXI@Z",
+   "entry": "0048cef0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlat@G@@UAEPAXI@Z",
+   "entry": "0048d270",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransDarken@G@@UAEPAXI@Z",
+   "entry": "0048d290",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75@G@@UAEPAXI@Z",
+   "entry": "0048d2b0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50@G@@UAEPAXI@Z",
+   "entry": "0048d2d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25@G@@UAEPAXI@Z",
+   "entry": "0048d2f0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatZRead@G@@UAEPAXI@Z",
+   "entry": "0048d310",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatZRead@G@@UAEPAXI@Z",
+   "entry": "0048d330",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransDarkenZRead@G@@UAEPAXI@Z",
+   "entry": "0048d350",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75ZRead@G@@UAEPAXI@Z",
+   "entry": "0048d370",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50ZRead@G@@UAEPAXI@Z",
+   "entry": "0048d390",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25ZRead@G@@UAEPAXI@Z",
+   "entry": "0048d3b0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75ZReadWarp@G@@UAEPAXI@Z",
+   "entry": "0048d3d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50ZReadWarp@G@@UAEPAXI@Z",
+   "entry": "0048d3f0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25ZReadWarp@G@@UAEPAXI@Z",
+   "entry": "0048d410",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048d430",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048d450",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransDarkenZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048d470",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75ZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048d490",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50ZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048d4b0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25ZReadWrite@G@@UAEPAXI@Z",
+   "entry": "0048d4d0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  }
+ ],
+ "code_bytes": 13872,
+ "data": [
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVConvertClass@@@@6B@",
+   "address": "0079df30",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 8
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVConvertClass@@@@6B@",
+   "address": "0079df50",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 11
+  },
+  {
+   "symbol": "??_7ConvertClass@@6B@",
+   "address": "0079df70",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 14
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25AlphaZReadWrite@G@@6B@",
+   "address": "0079df78",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 19
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50AlphaZReadWrite@G@@6B@",
+   "address": "0079df84",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 20
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75AlphaZReadWrite@G@@6B@",
+   "address": "0079df90",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 21
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079df9c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 22
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079dfa8",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 23
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25AlphaZReadWarp@G@@6B@",
+   "address": "0079dfb4",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 24
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50AlphaZReadWarp@G@@6B@",
+   "address": "0079dfc0",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 25
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75AlphaZReadWarp@G@@6B@",
+   "address": "0079dfcc",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 26
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25AlphaZRead@G@@6B@",
+   "address": "0079dfd8",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 27
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50AlphaZRead@G@@6B@",
+   "address": "0079dfe4",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 28
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75AlphaZRead@G@@6B@",
+   "address": "0079dff0",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 29
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatAlphaZRead@G@@6B@",
+   "address": "0079dffc",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 30
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatAlphaZRead@G@@6B@",
+   "address": "0079e008",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 31
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25Alpha@G@@6B@",
+   "address": "0079e014",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 32
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50Alpha@G@@6B@",
+   "address": "0079e020",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 33
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75Alpha@G@@6B@",
+   "address": "0079e02c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 34
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatAlpha@G@@6B@",
+   "address": "0079e038",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 35
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatAlpha@G@@6B@",
+   "address": "0079e044",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 36
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25ZReadWrite@G@@6B@",
+   "address": "0079e050",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 37
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50ZReadWrite@G@@6B@",
+   "address": "0079e05c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 38
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75ZReadWrite@G@@6B@",
+   "address": "0079e068",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 39
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransDarkenZReadWrite@G@@6B@",
+   "address": "0079e074",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 40
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZReadWrite@G@@6B@",
+   "address": "0079e080",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 41
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZReadWrite@G@@6B@",
+   "address": "0079e08c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 42
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25ZReadWarp@G@@6B@",
+   "address": "0079e098",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 43
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50ZReadWarp@G@@6B@",
+   "address": "0079e0a4",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 44
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75ZReadWarp@G@@6B@",
+   "address": "0079e0b0",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 45
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25ZRead@G@@6B@",
+   "address": "0079e0bc",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 46
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50ZRead@G@@6B@",
+   "address": "0079e0c8",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 47
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75ZRead@G@@6B@",
+   "address": "0079e0d4",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 48
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransDarkenZRead@G@@6B@",
+   "address": "0079e0e0",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 49
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZRead@G@@6B@",
+   "address": "0079e0ec",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 50
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZRead@G@@6B@",
+   "address": "0079e0f8",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 51
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25@G@@6B@",
+   "address": "0079e104",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 52
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50@G@@6B@",
+   "address": "0079e110",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 53
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75@G@@6B@",
+   "address": "0079e11c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 54
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransDarken@G@@6B@",
+   "address": "0079e128",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 55
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlat@G@@6B@",
+   "address": "0079e134",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 56
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlat@G@@6B@",
+   "address": "0079e140",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 57
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25AlphaZReadWrite@G@@6B@",
+   "address": "0079e14c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 58
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50AlphaZReadWrite@G@@6B@",
+   "address": "0079e15c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 59
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75AlphaZReadWrite@G@@6B@",
+   "address": "0079e16c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 60
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079e17c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 61
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079e18c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 62
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25AlphaZReadWarp@G@@6B@",
+   "address": "0079e19c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 63
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50AlphaZReadWarp@G@@6B@",
+   "address": "0079e1ac",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 64
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75AlphaZReadWarp@G@@6B@",
+   "address": "0079e1bc",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 65
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25AlphaZRead@G@@6B@",
+   "address": "0079e1cc",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 66
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50AlphaZRead@G@@6B@",
+   "address": "0079e1dc",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 67
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75AlphaZRead@G@@6B@",
+   "address": "0079e1ec",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 68
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatAlphaZRead@G@@6B@",
+   "address": "0079e1fc",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 69
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatAlphaZRead@G@@6B@",
+   "address": "0079e20c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 70
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatWriteAlpha@G@@6B@",
+   "address": "0079e25c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 75
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25Alpha@G@@6B@",
+   "address": "0079e26c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 76
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50Alpha@G@@6B@",
+   "address": "0079e27c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 77
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75Alpha@G@@6B@",
+   "address": "0079e28c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 78
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatAlpha@G@@6B@",
+   "address": "0079e29c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 79
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatAlpha@G@@6B@",
+   "address": "0079e2ac",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 80
+  },
+  {
+   "symbol": "??_7?$BlitPlainXlatAlpha@G@@6B@",
+   "address": "0079e2bc",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 81
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50ZRead@G@@6B@",
+   "address": "0079e37c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 93
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapXlatZReadWrite@E@@6B@",
+   "address": "0079e44c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 106
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapDestZReadWrite@E@@6B@",
+   "address": "0079e458",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 107
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZReadWrite@E@@6B@",
+   "address": "0079e464",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 108
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZReadWrite@E@@6B@",
+   "address": "0079e470",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 109
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapXlatZRead@E@@6B@",
+   "address": "0079e47c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 110
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapDestZRead@E@@6B@",
+   "address": "0079e488",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 111
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZRead@E@@6B@",
+   "address": "0079e494",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 112
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZRead@E@@6B@",
+   "address": "0079e4a0",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 113
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapXlat@E@@6B@",
+   "address": "0079e4ac",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 114
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapDest@E@@6B@",
+   "address": "0079e4b8",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 115
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlat@E@@6B@",
+   "address": "0079e4c4",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 116
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlat@E@@6B@",
+   "address": "0079e4d0",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 117
+  },
+  {
+   "symbol": "??_7Blitter@@6B@",
+   "address": "0079e52c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 177
+  },
+  {
+   "symbol": "??_7RLEBlitter@@6B@",
+   "address": "0079e53c",
+   "bytes": 8,
+   "kind": "vtable",
+   "section": 190
+  },
+  {
+   "symbol": "_?z_read_flags@?1??Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z@4IA",
+   "address": "007d3a74",
+   "bytes": 8,
+   "kind": "static",
+   "section": 2
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVConvertClass@@@@6B@",
+   "address": "0079df30",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVConvertClass@@@@6B@",
+   "address": "0079df50",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7ConvertClass@@6B@",
+   "address": "0079df70",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25AlphaZReadWrite@G@@6B@",
+   "address": "0079df78",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50AlphaZReadWrite@G@@6B@",
+   "address": "0079df84",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75AlphaZReadWrite@G@@6B@",
+   "address": "0079df90",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079df9c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079dfa8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25AlphaZReadWarp@G@@6B@",
+   "address": "0079dfb4",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50AlphaZReadWarp@G@@6B@",
+   "address": "0079dfc0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75AlphaZReadWarp@G@@6B@",
+   "address": "0079dfcc",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25AlphaZRead@G@@6B@",
+   "address": "0079dfd8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50AlphaZRead@G@@6B@",
+   "address": "0079dfe4",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75AlphaZRead@G@@6B@",
+   "address": "0079dff0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatAlphaZRead@G@@6B@",
+   "address": "0079dffc",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatAlphaZRead@G@@6B@",
+   "address": "0079e008",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25Alpha@G@@6B@",
+   "address": "0079e014",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50Alpha@G@@6B@",
+   "address": "0079e020",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75Alpha@G@@6B@",
+   "address": "0079e02c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatAlpha@G@@6B@",
+   "address": "0079e038",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatAlpha@G@@6B@",
+   "address": "0079e044",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25ZReadWrite@G@@6B@",
+   "address": "0079e050",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50ZReadWrite@G@@6B@",
+   "address": "0079e05c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75ZReadWrite@G@@6B@",
+   "address": "0079e068",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransDarkenZReadWrite@G@@6B@",
+   "address": "0079e074",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZReadWrite@G@@6B@",
+   "address": "0079e080",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZReadWrite@G@@6B@",
+   "address": "0079e08c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25ZReadWarp@G@@6B@",
+   "address": "0079e098",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50ZReadWarp@G@@6B@",
+   "address": "0079e0a4",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75ZReadWarp@G@@6B@",
+   "address": "0079e0b0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25ZRead@G@@6B@",
+   "address": "0079e0bc",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50ZRead@G@@6B@",
+   "address": "0079e0c8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75ZRead@G@@6B@",
+   "address": "0079e0d4",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransDarkenZRead@G@@6B@",
+   "address": "0079e0e0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZRead@G@@6B@",
+   "address": "0079e0ec",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZRead@G@@6B@",
+   "address": "0079e0f8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent25@G@@6B@",
+   "address": "0079e104",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent50@G@@6B@",
+   "address": "0079e110",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransLucent75@G@@6B@",
+   "address": "0079e11c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransDarken@G@@6B@",
+   "address": "0079e128",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlat@G@@6B@",
+   "address": "0079e134",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlat@G@@6B@",
+   "address": "0079e140",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25AlphaZReadWrite@G@@6B@",
+   "address": "0079e14c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50AlphaZReadWrite@G@@6B@",
+   "address": "0079e15c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75AlphaZReadWrite@G@@6B@",
+   "address": "0079e16c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079e17c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatAlphaZReadWrite@G@@6B@",
+   "address": "0079e18c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25AlphaZReadWarp@G@@6B@",
+   "address": "0079e19c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50AlphaZReadWarp@G@@6B@",
+   "address": "0079e1ac",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75AlphaZReadWarp@G@@6B@",
+   "address": "0079e1bc",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25AlphaZRead@G@@6B@",
+   "address": "0079e1cc",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50AlphaZRead@G@@6B@",
+   "address": "0079e1dc",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75AlphaZRead@G@@6B@",
+   "address": "0079e1ec",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatAlphaZRead@G@@6B@",
+   "address": "0079e1fc",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatAlphaZRead@G@@6B@",
+   "address": "0079e20c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatWriteAlpha@G@@6B@",
+   "address": "0079e25c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25Alpha@G@@6B@",
+   "address": "0079e26c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50Alpha@G@@6B@",
+   "address": "0079e27c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75Alpha@G@@6B@",
+   "address": "0079e28c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatAlpha@G@@6B@",
+   "address": "0079e29c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatAlpha@G@@6B@",
+   "address": "0079e2ac",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitPlainXlatAlpha@G@@6B@",
+   "address": "0079e2bc",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50ZRead@G@@6B@",
+   "address": "0079e37c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapXlatZReadWrite@E@@6B@",
+   "address": "0079e44c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapDestZReadWrite@E@@6B@",
+   "address": "0079e458",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZReadWrite@E@@6B@",
+   "address": "0079e464",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZReadWrite@E@@6B@",
+   "address": "0079e470",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapXlatZRead@E@@6B@",
+   "address": "0079e47c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapDestZRead@E@@6B@",
+   "address": "0079e488",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlatZRead@E@@6B@",
+   "address": "0079e494",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlatZRead@E@@6B@",
+   "address": "0079e4a0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapXlat@E@@6B@",
+   "address": "0079e4ac",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransRemapDest@E@@6B@",
+   "address": "0079e4b8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransZRemapXlat@E@@6B@",
+   "address": "0079e4c4",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$RLEBlitTransXlat@E@@6B@",
+   "address": "0079e4d0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7Blitter@@6B@",
+   "address": "0079e52c",
+   "bytes": 12,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7RLEBlitter@@6B@",
+   "address": "0079e53c",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "_?z_read_flags@?1??Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z@4IA",
+   "address": "007d3a74",
+   "bytes": 8,
+   "kind": "static"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "00538f30",
+   "symbol": "?FUN_00485310@seed_00538f30@@YIXXZ",
+   "target": "00485310",
+   "function_entry": true
+  },
+  {
+   "site": "005b3fd0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005ac560",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "0067bd90",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "004a97b0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "00463a00",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "0070a900",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "00538860",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "00538860",
+   "symbol": "?Initialize_Blitters_00483B00@ConvertClass@@QAEXXZ",
+   "target": "00483b00",
+   "function_entry": true
+  },
+  {
+   "site": "00538f20",
+   "symbol": "??1ConvertClass@@UAE@XZ",
+   "target": "00485310",
+   "function_entry": true
+  },
+  {
+   "site": "006ff3e0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "005434e0",
+   "symbol": "?Unknown_00486010@@YIXHHHHHH@Z",
+   "target": "00486010",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "006d24e0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "006d2810",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "006d29d0",
+   "symbol": "?RLEBlitter_From_Flags_00485d60@ConvertClass@@QBEPBVRLEBlitter@@I@Z",
+   "target": "00485d60",
+   "function_entry": true
+  },
+  {
+   "site": "006637e0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "00516560",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "0049f3a0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "0049eea0",
+   "symbol": "?RLEBlitter_From_Flags_00485d60@ConvertClass@@QBEPBVRLEBlitter@@I@Z",
+   "target": "00485d60",
+   "function_entry": true
+  },
+  {
+   "site": "0049eea0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "00738190",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "0070cfc0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "0070cfc0",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "00663fe0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "00663fe0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "004a6b90",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "004a6b90",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "004a6b90",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  },
+  {
+   "site": "004a6b90",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "004a6b90",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "004a6b90",
+   "symbol": "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z",
+   "target": "00485aa0",
+   "function_entry": true
+  },
+  {
+   "site": "006f1fa0",
+   "symbol": "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z",
+   "target": "00483650",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "??BRGBClass@@QBE?AVHSVClass@@XZ",
+   "address": "0063d000"
+  },
+  {
+   "symbol": "??_G?$BlitPlainXlatAlpha@G@@UAEPAXI@Z",
+   "address": "0048ccf0"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25Alpha@G@@UAEPAXI@Z",
+   "address": "0048ce30"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25AlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048d010"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25AlphaZReadWarp@G@@UAEPAXI@Z",
+   "address": "0048d0d0"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent25AlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d210"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50Alpha@G@@UAEPAXI@Z",
+   "address": "0048cdf0"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50AlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048cfd0"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50AlphaZReadWarp@G@@UAEPAXI@Z",
+   "address": "0048d090"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent50AlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d1d0"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75Alpha@G@@UAEPAXI@Z",
+   "address": "0048cdb0"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75AlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048cf90"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75AlphaZReadWarp@G@@UAEPAXI@Z",
+   "address": "0048d050"
+  },
+  {
+   "symbol": "??_G?$BlitTransLucent75AlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d190"
+  },
+  {
+   "symbol": "??_G?$BlitTransXlat@G@@UAEPAXI@Z",
+   "address": "0048c790"
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatAlpha@G@@UAEPAXI@Z",
+   "address": "0048cd30"
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatAlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048cf10"
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatAlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d110"
+  },
+  {
+   "symbol": "??_G?$BlitTransXlatWriteAlpha@G@@UAEPAXI@Z",
+   "address": "0048ce70"
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlatAlpha@G@@UAEPAXI@Z",
+   "address": "0048cd70"
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlatAlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048cf50"
+  },
+  {
+   "symbol": "??_G?$BlitTransZRemapXlatAlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d150"
+  },
+  {
+   "symbol": "??_G?$DynamicVectorClass@PAVConvertClass@@@@UAEPAXI@Z",
+   "address": "0048dc20"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25Alpha@G@@UAEPAXI@Z",
+   "address": "0048d5f0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25AlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048d730"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25AlphaZReadWarp@G@@UAEPAXI@Z",
+   "address": "0048d7f0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent25AlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d930"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50Alpha@G@@UAEPAXI@Z",
+   "address": "0048d5b0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50AlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048d6f0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50AlphaZReadWarp@G@@UAEPAXI@Z",
+   "address": "0048d7b0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent50AlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d8f0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75Alpha@G@@UAEPAXI@Z",
+   "address": "0048d570"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75AlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048d6b0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75AlphaZReadWarp@G@@UAEPAXI@Z",
+   "address": "0048d770"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransLucent75AlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d8b0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlat@G@@UAEPAXI@Z",
+   "address": "0048d250"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatAlpha@G@@UAEPAXI@Z",
+   "address": "0048d4f0"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatAlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048d630"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransXlatAlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d830"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatAlpha@G@@UAEPAXI@Z",
+   "address": "0048d530"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatAlphaZRead@G@@UAEPAXI@Z",
+   "address": "0048d670"
+  },
+  {
+   "symbol": "??_G?$RLEBlitTransZRemapXlatAlphaZReadWrite@G@@UAEPAXI@Z",
+   "address": "0048d870"
+  },
+  {
+   "symbol": "??_G?$VectorClass@PAVConvertClass@@@@UAEPAXI@Z",
+   "address": "0048dbd0"
+  },
+  {
+   "symbol": "??_GBlitter@@UAEPAXI@Z",
+   "address": "0048c7b0"
+  },
+  {
+   "symbol": "??_GRLEBlitter@@UAEPAXI@Z",
+   "address": "0048c890"
+  },
+  {
+   "symbol": "?AlphaBuffer@@3PAVABuffer@@A",
+   "address": "008315b4"
+  },
+  {
+   "symbol": "?AlphaTableCache_008315B8@@3VUnknownAlphaTableCache_008315B8@@A",
+   "address": "008315b8"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransDarken@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489940"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransDarkenZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489d90"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransDarkenZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a6c0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489b00"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25Alpha@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048af90"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25AlphaZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048b760"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25AlphaZReadWarp@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048bcb0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25AlphaZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048c5c0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25ZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a070"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25ZReadWarp@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a3a0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent25ZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a9d0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489a60"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50Alpha@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048ae60"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50AlphaZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048b5b0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50AlphaZReadWarp@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048baf0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50AlphaZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048c3d0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50ZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489f70"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50ZReadWarp@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a290"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent50ZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a8c0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "004899c0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75Alpha@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048ad30"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75AlphaZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048b3f0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75AlphaZReadWarp@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048b920"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75AlphaZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048c200"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75ZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489e60"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75ZReadWarp@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a180"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransLucent75ZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a7a0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransRemapDest@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486600"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransRemapDestZRead@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "004868e0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransRemapDestZReadWrite@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486ca0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransRemapXlat@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486680"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransRemapXlatZRead@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "004869b0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransRemapXlatZReadWrite@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486d80"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlat@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "004864f0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlat@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489810"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatAlpha@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048aaf0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatAlphaZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048b0c0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatAlphaZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048be80"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatZRead@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486710"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489ba0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatZReadWrite@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486aa0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransXlatZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a4b0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlat@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486570"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlat@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "004898a0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatAlpha@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048ac00"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatAlphaZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048b240"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatAlphaZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048c020"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatZRead@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "004867e0"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatZRead@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00489c80"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatZReadWrite@E@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "00486b90"
+  },
+  {
+   "symbol": "?Blit@?$RLEBlitTransZRemapXlatZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z",
+   "address": "0048a5a0"
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitPlainXlat@E@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitPlainXlat@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitPlainXlatZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitPlainXlatZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransDarken@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransDarkenZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransDarkenZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent25@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent25ZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent25ZReadWarp@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent25ZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent50ZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": "00487570"
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent50ZReadWarp@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent50ZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent75@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent75ZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent75ZReadWarp@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransLucent75ZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransRemapDest@E@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransRemapXlat@E@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransXlat@E@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransXlat@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransXlatMultWriteAlpha@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransXlatZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransXlatZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransZRemapXlat@E@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransZRemapXlat@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransZRemapXlatZRead@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTransZRemapXlatZReadWrite@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTranslucent50NonzeroAlpha@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTranslucent50ZeroAlpha@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitBackward@?$BlitTranslucentWriteAlpha@G@@UBEXPAXPBXHH00H@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitForward@?$BlitPlainXlat@E@@UBEXPAXPBXHH00HH@Z",
+   "address": "004862a0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitPlainXlat@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486e90"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitPlainXlatAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487df0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitPlainXlatZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004871a0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitPlainXlatZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004878d0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransDarken@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486f80"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransDarkenZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487390"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransDarkenZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487110"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25Alpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488280"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25AlphaZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488d20"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25AlphaZReadWarp@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004890e0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25AlphaZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004896d0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25ZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004875a0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25ZReadWarp@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487800"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent25ZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00HH@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50Alpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488190"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50AlphaZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488bf0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50AlphaZReadWarp@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488fa0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50AlphaZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00489590"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50ZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004874e0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50ZReadWarp@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487730"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent50ZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487c50"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486ff0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75Alpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488090"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75AlphaZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488ab0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75AlphaZReadWarp@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488e60"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75AlphaZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00489450"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75ZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487420"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75ZReadWarp@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487660"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransLucent75ZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": null
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransRemapDest@E@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486400"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransRemapXlat@E@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486470"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlat@E@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486310"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlat@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004861c0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487ec0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatAlphaZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488870"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatAlphaZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00489220"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatMultWriteAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488420"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatWriteAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488380"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487230"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransXlatZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487970"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlat@E@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486380"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlat@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00486f00"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlatAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487fa0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlatAlphaZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00488980"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlatAlphaZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00489340"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlatZRead@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004872d0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTransZRemapXlatZReadWrite@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "00487a20"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTranslucent50NonzeroAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004886f0"
+  },
+  {
+   "symbol": "?BlitForward@?$BlitTranslucent50ZeroAlpha@G@@UBEXPAXPBXHH00HH@Z",
+   "address": "004887b0"
+  },
+  {
+   "symbol": "?Build_Brightness_Tables@@YIXPAGHABVPaletteClass@@@Z",
+   "address": "004aba00"
+  },
+  {
+   "symbol": "?Closest_Color@PaletteClass@@QBEHABVRGBClass@@@Z",
+   "address": "006031b0"
+  },
+  {
+   "symbol": "?Get@UnknownAlphaTableCache_008315B8@@QAEPAY0BAA@$$CBGH@Z",
+   "address": "0041e3e0"
+  },
+  {
+   "symbol": "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z",
+   "address": "0041e510"
+  },
+  {
+   "symbol": "?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ",
+   "address": "004ff050"
+  },
+  {
+   "symbol": "?unknown_half_mask_852fd0@@3GA",
+   "address": "00852fd0"
+  },
+  {
+   "symbol": "?unknown_quarter_mask_852fd2@@3GA",
+   "address": "00852fd2"
+  },
+  {
+   "symbol": "?unknown_shift_852fb8@@3HA",
+   "address": "00852fb8"
+  },
+  {
+   "symbol": "?unknown_shift_852fbc@@3HA",
+   "address": "00852fbc"
+  },
+  {
+   "symbol": "?unknown_shift_852fc0@@3HA",
+   "address": "00852fc0"
+  },
+  {
+   "symbol": "?unknown_shift_852fc4@@3HA",
+   "address": "00852fc4"
+  },
+  {
+   "symbol": "?unknown_shift_852fc8@@3HA",
+   "address": "00852fc8"
+  },
+  {
+   "symbol": "?unknown_shift_852fcc@@3HA",
+   "address": "00852fcc"
+  },
+  {
+   "symbol": "__purecall",
+   "address": "004b8960"
+  },
+  {
+   "symbol": "_atexit",
+   "address": "0078298a"
+  }
+ ],
+ "route": "A",
+ "unit": "convert.cpp",
+ "form": "include blocks held",
+ "switches": [
+  "CONVERT_NAMED_BLITTERS",
+  "RGB_DECLARE_TO_HSV",
+  "CONVERT_DECLARE_DRAWERS",
+  "VECTOR_IMPLEMENT_ALL",
+  "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+  "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+  "VECTOR_IMPLEMENT_DYNAMIC_ADD"
+ ],
+ "include_blocks": [
+  {
+   "before": "004884c0",
+   "lines": 2
+  }
+ ],
+ "held_rows": [
+  {
+   "entry": "004835b0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "004835f0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00483650",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00485310",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00486010",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00486120",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  }
+ ],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "kept",
+   "entry": "004861c0",
+   "bytes": 70,
+   "population": "population-4331",
+   "source": "src/recovered/classes/BlitTransXlat_unsigned_short/BlitTransXlat_BlitForward_004861c0.cpp",
+   "cause": "evidenced inline assembly: the row keeps its per-file attribution"
+  },
+  {
+   "kind": "split",
+   "entry": "00486210",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransXlat_unsigned_short/00486210.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486240",
+   "bytes": 42,
+   "population": "population-4442",
+   "source": "src/recovered/classes/DynamicVectorClass_ConvertClass_ptr/DynamicVectorClass_ConvertClass_ptr_Clear_00486240.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486270",
+   "bytes": 27,
+   "population": "population-4442",
+   "source": "src/recovered/classes/DynamicVectorClass_ConvertClass_ptr/DynamicVectorClass_ConvertClass_ptr_ID_pointer_00486270.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486290",
+   "bytes": 13,
+   "population": "population-4442",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/VectorClass_ConvertClass_ptr_Fetch_00486290.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "004862a0",
+   "bytes": 57,
+   "population": "population-1581",
+   "source": "src/recovered/classes/BlitPlainXlat_unsigned_char/BlitPlainXlat_uchar_BlitForward_004862a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1581)"
+  },
+  {
+   "kind": "split",
+   "entry": "004862e0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004862e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486310",
+   "bytes": 59,
+   "population": "population-1581",
+   "source": "src/recovered/classes/BlitTransXlat_unsigned_char/BlitTransXlat_uchar_BlitForward_00486310.cpp",
+   "cause": "frozen in another population's inventory pass (population-1581)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486350",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00486350.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486380",
+   "bytes": 71,
+   "population": "population-1581",
+   "source": "src/recovered/classes/BlitTransZRemapXlat_unsigned_char/BlitTransZRemapXlat_uchar_BlitForward_00486380.cpp",
+   "cause": "frozen in another population's inventory pass (population-1581)"
+  },
+  {
+   "kind": "split",
+   "entry": "004863d0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004863d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486400",
+   "bytes": 50,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTransRemapDest_unsigned_char/BlitTransRemapDest_uchar_BlitForward_00486400.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486440",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00486440.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486470",
+   "bytes": 70,
+   "population": "population-1581",
+   "source": "src/recovered/classes/BlitTransRemapXlat_unsigned_char/BlitTransRemapXlat_uchar_BlitForward_00486470.cpp",
+   "cause": "frozen in another population's inventory pass (population-1581)"
+  },
+  {
+   "kind": "split",
+   "entry": "004864c0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004864c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004864f0",
+   "bytes": 126,
+   "population": "population-1587",
+   "source": "src/recovered/classes/RLEBlitTransXlat_unsigned_char/RLEBlitTransXlat_uchar_Blit_004864f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486570",
+   "bytes": 137,
+   "population": "population-1587",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlat_unsigned_char/RLEBlitTransZRemapXlat_uchar_Blit_00486570.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486600",
+   "bytes": 116,
+   "population": "population-1587",
+   "source": "src/recovered/classes/RLEBlitTransRemapDest_unsigned_char/RLEBlitTransRemapDest_uchar_Blit_00486600.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486680",
+   "bytes": 136,
+   "population": "population-1587",
+   "source": "src/recovered/classes/RLEBlitTransRemapXlat_unsigned_char/RLEBlitTransRemapXlat_uchar_Blit_00486680.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486710",
+   "bytes": 207,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransXlatZRead_unsigned_char/RLEBlitTransXlatZRead_uchar_Blit_00486710.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "004867e0",
+   "bytes": 246,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatZRead_unsigned_char/RLEBlitTransZRemapXlatZRead_uchar_Blit_004867e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "004868e0",
+   "bytes": 202,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransRemapDestZRead_unsigned_char/RLEBlitTransRemapDestZRead_uchar_Blit_004868e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "004869b0",
+   "bytes": 233,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransRemapXlatZRead_unsigned_char/RLEBlitTransRemapXlatZRead_uchar_Blit_004869b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486aa0",
+   "bytes": 225,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransXlatZReadWrite_unsigned_char/RLEBlitTransXlatZReadWrite_uchar_Blit_00486aa0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486b90",
+   "bytes": 264,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatZReadWrite_unsigned_char/RLEBlitTransZRemapXlatZReadWrite_uchar_Blit_00486b90.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486ca0",
+   "bytes": 221,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransRemapDestZReadWrite_unsigned_char/RLEBlitTransRemapDestZReadWrite_uchar_Blit_00486ca0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486d80",
+   "bytes": 265,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransRemapXlatZReadWrite_unsigned_char/RLEBlitTransRemapXlatZReadWrite_uchar_Blit_00486d80.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486e90",
+   "bytes": 61,
+   "population": "population-1582",
+   "source": "src/recovered/classes/BlitPlainXlat_unsigned_short/BlitPlainXlat_ushort_BlitForward_00486e90.cpp",
+   "cause": "frozen in another population's inventory pass (population-1582)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486ed0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00486ed0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486f00",
+   "bytes": 75,
+   "population": "population-1582",
+   "source": "src/recovered/classes/BlitTransZRemapXlat_unsigned_short/BlitTransZRemapXlat_ushort_BlitForward_00486f00.cpp",
+   "cause": "frozen in another population's inventory pass (population-1582)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486f50",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00486f50.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486f80",
+   "bytes": 51,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTransDarken_unsigned_short/BlitTransDarken_ushort_BlitForward_00486f80.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486fc0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00486fc0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00486ff0",
+   "bytes": 90,
+   "population": "population-1582",
+   "source": "src/recovered/classes/BlitTransLucent75_unsigned_short/BlitTransLucent75_ushort_BlitForward_00486ff0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1582)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487050",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487050.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004870e0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004870e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487110",
+   "bytes": 90,
+   "population": "population-1582",
+   "source": "src/recovered/classes/BlitTransLucent25_unsigned_short/BlitTransLucent25_ushort_BlitForward_00487110.cpp",
+   "cause": "frozen in another population's inventory pass (population-1582)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487170",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487170.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004871a0",
+   "bytes": 90,
+   "population": "population-1583",
+   "source": "src/recovered/classes/BlitPlainXlatZRead_unsigned_short/BlitPlainXlatZRead_ushort_BlitForward_004871a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1583)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487200",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487200.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487230",
+   "bytes": 106,
+   "population": "population-1583",
+   "source": "src/recovered/classes/BlitTransXlatZRead_unsigned_short/BlitTransXlatZRead_ushort_BlitForward_00487230.cpp",
+   "cause": "frozen in another population's inventory pass (population-1583)"
+  },
+  {
+   "kind": "split",
+   "entry": "004872a0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004872a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004872d0",
+   "bytes": 140,
+   "population": "population-1583",
+   "source": "src/recovered/classes/BlitTransZRemapXlatZRead_unsigned_short/BlitTransZRemapXlatZRead_ushort_BlitForward_004872d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1583)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487360",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487360.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487390",
+   "bytes": 94,
+   "population": "population-1583",
+   "source": "src/recovered/classes/BlitTransDarkenZRead_unsigned_short/BlitTransDarkenZRead_ushort_BlitForward_00487390.cpp",
+   "cause": "frozen in another population's inventory pass (population-1583)"
+  },
+  {
+   "kind": "split",
+   "entry": "004873f0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004873f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487420",
+   "bytes": 142,
+   "population": "population-1583",
+   "source": "src/recovered/classes/BlitTransLucent75ZRead_unsigned_short/BlitTransLucent75ZRead_ushort_BlitForward_00487420.cpp",
+   "cause": "frozen in another population's inventory pass (population-1583)"
+  },
+  {
+   "kind": "split",
+   "entry": "004874b0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004874b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004874e0",
+   "bytes": 138,
+   "population": "population-1583",
+   "source": "src/recovered/classes/BlitTransLucent50ZRead_unsigned_short/BlitTransLucent50ZRead_ushort_BlitForward_004874e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1583)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487570",
+   "bytes": 45,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTransLucent50ZRead_unsigned_short/BlitTransLucent50ZRead_ushort_BlitBackward_00487570.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "004875a0",
+   "bytes": 142,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTransLucent25ZRead_unsigned_short/BlitTransLucent25ZRead_ushort_BlitForward_004875a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487630",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487630.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487660",
+   "bytes": 151,
+   "population": "population-1585",
+   "source": "src/recovered/classes/BlitTransLucent75ZReadWarp_unsigned_short/BlitTransLucent75ZReadWarp_ushort_BlitForward_00487660.cpp",
+   "cause": "frozen in another population's inventory pass (population-1585)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487700",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487700.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487730",
+   "bytes": 147,
+   "population": "population-1585",
+   "source": "src/recovered/classes/BlitTransLucent50ZReadWarp_unsigned_short/BlitTransLucent50ZReadWarp_ushort_BlitForward_00487730.cpp",
+   "cause": "frozen in another population's inventory pass (population-1585)"
+  },
+  {
+   "kind": "split",
+   "entry": "004877d0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004877d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487800",
+   "bytes": 151,
+   "population": "population-1585",
+   "source": "src/recovered/classes/BlitTransLucent25ZReadWarp_unsigned_short/BlitTransLucent25ZReadWarp_ushort_BlitForward_00487800.cpp",
+   "cause": "frozen in another population's inventory pass (population-1585)"
+  },
+  {
+   "kind": "split",
+   "entry": "004878a0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004878a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004878d0",
+   "bytes": 111,
+   "population": "population-1584",
+   "source": "src/recovered/classes/BlitPlainXlatZReadWrite_unsigned_short/BlitPlainXlatZReadWrite_ushort_BlitForward_004878d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1584)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487940",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487940.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487970",
+   "bytes": 121,
+   "population": "population-1584",
+   "source": "src/recovered/classes/BlitTransXlatZReadWrite_unsigned_short/BlitTransXlatZReadWrite_ushort_BlitForward_00487970.cpp",
+   "cause": "frozen in another population's inventory pass (population-1584)"
+  },
+  {
+   "kind": "split",
+   "entry": "004879f0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004879f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487a20",
+   "bytes": 141,
+   "population": "population-1584",
+   "source": "src/recovered/classes/BlitTransZRemapXlatZReadWrite_unsigned_short/BlitTransZRemapXlatZReadWrite_ushort_BlitForward_00487a20.cpp",
+   "cause": "frozen in another population's inventory pass (population-1584)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487ab0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487ab0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487ae0",
+   "bytes": 109,
+   "population": "population-123",
+   "source": "src/recovered/00487ae0.cpp",
+   "cause": "frozen in another population's inventory pass (population-123)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487b50",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487b50.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487b80",
+   "bytes": 157,
+   "population": "population-1397",
+   "source": "src/recovered/unowned/Remap_Alpha_Blend_Destination_75_00487b80.cpp",
+   "cause": "frozen in another population's inventory pass (population-1397)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487c20",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487c20.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487c50",
+   "bytes": 151,
+   "population": "population-1584",
+   "source": "src/recovered/classes/BlitTransLucent50ZReadWrite_unsigned_short/BlitTransLucent50ZReadWrite_ushort_BlitForward_00487c50.cpp",
+   "cause": "frozen in another population's inventory pass (population-1584)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487cf0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487cf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487d20",
+   "bytes": 157,
+   "population": "population-1397",
+   "source": "src/recovered/unowned/Remap_Alpha_Blend_Source_75_00487d20.cpp",
+   "cause": "frozen in another population's inventory pass (population-1397)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487dc0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00487dc0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487df0",
+   "bytes": 156,
+   "population": "population-1441",
+   "source": "src/recovered/classes/BlitPlainXlatAlpha_unsigned_short/BlitPlainXlatAlpha_ushort_BlitForward_00487df0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1441)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487e90",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitPlainXlatAlpha_unsigned_short/00487e90.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487ec0",
+   "bytes": 167,
+   "population": "population-1572",
+   "source": "src/recovered/classes/BlitTransXlatAlpha_unsigned_short/BlitTransXlatAlpha_ushort_BlitForward_00487ec0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1572)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487f70",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransXlatAlpha_unsigned_short/00487f70.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00487fa0",
+   "bytes": 186,
+   "population": "population-1573",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlpha_unsigned_short/BlitTransZRemapXlatAlpha_ushort_BlitForward_00487fa0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1573)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488060",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlpha_unsigned_short/00488060.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488090",
+   "bytes": 197,
+   "population": "population-1571",
+   "source": "src/recovered/classes/BlitTransLucent75Alpha_unsigned_short/BlitTransLucent75Alpha_ushort_BlitForward_00488090.cpp",
+   "cause": "frozen in another population's inventory pass (population-1571)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488160",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent75Alpha_unsigned_short/00488160.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488190",
+   "bytes": 191,
+   "population": "population-1571",
+   "source": "src/recovered/classes/BlitTransLucent50Alpha_unsigned_short/BlitTransLucent50Alpha_ushort_BlitForward_00488190.cpp",
+   "cause": "frozen in another population's inventory pass (population-1571)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488250",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent50Alpha_unsigned_short/00488250.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488280",
+   "bytes": 197,
+   "population": "population-1571",
+   "source": "src/recovered/classes/BlitTransLucent25Alpha_unsigned_short/BlitTransLucent25Alpha_ushort_BlitForward_00488280.cpp",
+   "cause": "frozen in another population's inventory pass (population-1571)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488350",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent25Alpha_unsigned_short/00488350.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488380",
+   "bytes": 98,
+   "population": "population-1579",
+   "source": "src/recovered/classes/BlitTransXlatWriteAlpha_unsigned_short/BlitTransXlatWriteAlpha_ushort_BlitForward_00488380.cpp",
+   "cause": "frozen in another population's inventory pass (population-1579)"
+  },
+  {
+   "kind": "split",
+   "entry": "004883f0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransXlatWriteAlpha_unsigned_short/004883f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488420",
+   "bytes": 107,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTransXlatMultWriteAlpha_unsigned_short/BlitTransXlatMultWriteAlpha_ushort_BlitForward_00488420.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488490",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00488490.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004886c0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/004886c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004886f0",
+   "bytes": 131,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTranslucent50NonzeroAlpha_unsigned_short/BlitTranslucent50NonzeroAlpha_ushort_BlitForward_004886f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488780",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00488780.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004887b0",
+   "bytes": 131,
+   "population": "population-1587",
+   "source": "src/recovered/classes/BlitTranslucent50ZeroAlpha_unsigned_short/BlitTranslucent50ZeroAlpha_ushort_BlitForward_004887b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1587)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488840",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/00488840.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488870",
+   "bytes": 218,
+   "population": "population-1576",
+   "source": "src/recovered/classes/BlitTransXlatAlphaZRead_unsigned_short/BlitTransXlatAlphaZRead_ushort_BlitForward_00488870.cpp",
+   "cause": "frozen in another population's inventory pass (population-1576)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488950",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransXlatAlphaZRead_unsigned_short/00488950.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488980",
+   "bytes": 248,
+   "population": "population-1576",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZRead_unsigned_short/BlitTransZRemapXlatAlphaZRead_ushort_BlitForward_00488980.cpp",
+   "cause": "frozen in another population's inventory pass (population-1576)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488a80",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZRead_unsigned_short/00488a80.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488ab0",
+   "bytes": 267,
+   "population": "population-1576",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZRead_unsigned_short/BlitTransLucent75AlphaZRead_ushort_BlitForward_00488ab0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1576)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488bc0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZRead_unsigned_short/00488bc0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488bf0",
+   "bytes": 256,
+   "population": "population-1576",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZRead_unsigned_short/BlitTransLucent50AlphaZRead_ushort_BlitForward_00488bf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1576)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488cf0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZRead_unsigned_short/00488cf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488d20",
+   "bytes": 267,
+   "population": "population-1576",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZRead_unsigned_short/BlitTransLucent25AlphaZRead_ushort_BlitForward_00488d20.cpp",
+   "cause": "frozen in another population's inventory pass (population-1576)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488e30",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZRead_unsigned_short/00488e30.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488e60",
+   "bytes": 272,
+   "population": "population-1578",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWarp_unsigned_short/BlitTransLucent75AlphaZReadWarp_ushort_BlitForward_00488e60.cpp",
+   "cause": "frozen in another population's inventory pass (population-1578)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488f70",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWarp_unsigned_short/00488f70.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00488fa0",
+   "bytes": 262,
+   "population": "population-1578",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWarp_unsigned_short/BlitTransLucent50AlphaZReadWarp_ushort_BlitForward_00488fa0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1578)"
+  },
+  {
+   "kind": "split",
+   "entry": "004890b0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWarp_unsigned_short/004890b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004890e0",
+   "bytes": 272,
+   "population": "population-1578",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWarp_unsigned_short/BlitTransLucent25AlphaZReadWarp_ushort_BlitForward_004890e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1578)"
+  },
+  {
+   "kind": "split",
+   "entry": "004891f0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWarp_unsigned_short/004891f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489220",
+   "bytes": 225,
+   "population": "population-1574",
+   "source": "src/recovered/classes/BlitTransXlatAlphaZReadWrite_unsigned_short/BlitTransXlatAlphaZReadWrite_ushort_BlitForward_00489220.cpp",
+   "cause": "frozen in another population's inventory pass (population-1574)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489310",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransXlatAlphaZReadWrite_unsigned_short/00489310.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489340",
+   "bytes": 218,
+   "population": "population-1575",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZReadWrite_unsigned_short/BlitTransZRemapXlatAlphaZReadWrite_ushort_BlitForward_00489340.cpp",
+   "cause": "frozen in another population's inventory pass (population-1575)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489420",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZReadWrite_unsigned_short/00489420.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489450",
+   "bytes": 268,
+   "population": "population-1577",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWrite_unsigned_short/BlitTransLucent75AlphaZReadWrite_ushort_BlitForward_00489450.cpp",
+   "cause": "frozen in another population's inventory pass (population-1577)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489560",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWrite_unsigned_short/00489560.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489590",
+   "bytes": 264,
+   "population": "population-1577",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWrite_unsigned_short/BlitTransLucent50AlphaZReadWrite_ushort_BlitForward_00489590.cpp",
+   "cause": "frozen in another population's inventory pass (population-1577)"
+  },
+  {
+   "kind": "split",
+   "entry": "004896a0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWrite_unsigned_short/004896a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "004896d0",
+   "bytes": 268,
+   "population": "population-1577",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWrite_unsigned_short/BlitTransLucent25AlphaZReadWrite_ushort_BlitForward_004896d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1577)"
+  },
+  {
+   "kind": "split",
+   "entry": "004897e0",
+   "bytes": 45,
+   "population": "population-18",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWrite_unsigned_short/004897e0.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489810",
+   "bytes": 133,
+   "population": "population-1440",
+   "source": "src/recovered/classes/RLEBlitTransXlat_unsigned_short/RLEBlitTransXlat_ushort_Blit_00489810.cpp",
+   "cause": "frozen in another population's inventory pass (population-1440)"
+  },
+  {
+   "kind": "split",
+   "entry": "004898a0",
+   "bytes": 145,
+   "population": "population-1586",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlat_unsigned_short/RLEBlitTransZRemapXlat_ushort_Blit_004898a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1586)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489940",
+   "bytes": 121,
+   "population": "population-1586",
+   "source": "src/recovered/classes/RLEBlitTransDarken_unsigned_short/RLEBlitTransDarken_ushort_Blit_00489940.cpp",
+   "cause": "frozen in another population's inventory pass (population-1586)"
+  },
+  {
+   "kind": "split",
+   "entry": "004899c0",
+   "bytes": 159,
+   "population": "population-1586",
+   "source": "src/recovered/classes/RLEBlitTransLucent75_unsigned_short/RLEBlitTransLucent75_ushort_Blit_004899c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1586)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489a60",
+   "bytes": 154,
+   "population": "population-1586",
+   "source": "src/recovered/classes/RLEBlitTransLucent50_unsigned_short/RLEBlitTransLucent50_ushort_Blit_00489a60.cpp",
+   "cause": "frozen in another population's inventory pass (population-1586)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489b00",
+   "bytes": 159,
+   "population": "population-1586",
+   "source": "src/recovered/classes/RLEBlitTransLucent25_unsigned_short/RLEBlitTransLucent25_ushort_Blit_00489b00.cpp",
+   "cause": "frozen in another population's inventory pass (population-1586)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489ba0",
+   "bytes": 213,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransXlatZRead_unsigned_short/RLEBlitTransXlatZRead_ushort_Blit_00489ba0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489c80",
+   "bytes": 257,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatZRead_unsigned_short/RLEBlitTransZRemapXlatZRead_ushort_Blit_00489c80.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489d90",
+   "bytes": 203,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransDarkenZRead_unsigned_short/RLEBlitTransDarkenZRead_ushort_Blit_00489d90.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489e60",
+   "bytes": 262,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent75ZRead_unsigned_short/RLEBlitTransLucent75ZRead_ushort_Blit_00489e60.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "00489f70",
+   "bytes": 255,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent50ZRead_unsigned_short/RLEBlitTransLucent50ZRead_ushort_Blit_00489f70.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a070",
+   "bytes": 262,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent25ZRead_unsigned_short/RLEBlitTransLucent25ZRead_ushort_Blit_0048a070.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a180",
+   "bytes": 267,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent75ZReadWarp_unsigned_short/RLEBlitTransLucent75ZReadWarp_ushort_Blit_0048a180.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a290",
+   "bytes": 260,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent50ZReadWarp_unsigned_short/RLEBlitTransLucent50ZReadWarp_ushort_Blit_0048a290.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a3a0",
+   "bytes": 267,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent25ZReadWarp_unsigned_short/RLEBlitTransLucent25ZReadWarp_ushort_Blit_0048a3a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a4b0",
+   "bytes": 232,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransXlatZReadWrite_unsigned_short/RLEBlitTransXlatZReadWrite_ushort_Blit_0048a4b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a5a0",
+   "bytes": 273,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatZReadWrite_unsigned_short/RLEBlitTransZRemapXlatZReadWrite_ushort_Blit_0048a5a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a6c0",
+   "bytes": 221,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransDarkenZReadWrite_unsigned_short/RLEBlitTransDarkenZReadWrite_ushort_Blit_0048a6c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a7a0",
+   "bytes": 278,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent75ZReadWrite_unsigned_short/RLEBlitTransLucent75ZReadWrite_ushort_Blit_0048a7a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a8c0",
+   "bytes": 271,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent50ZReadWrite_unsigned_short/RLEBlitTransLucent50ZReadWrite_ushort_Blit_0048a8c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048a9d0",
+   "bytes": 278,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent25ZReadWrite_unsigned_short/RLEBlitTransLucent25ZReadWrite_ushort_Blit_0048a9d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048aaf0",
+   "bytes": 265,
+   "population": "population-1442",
+   "source": "src/recovered/classes/RLEBlitTransXlatAlpha_unsigned_short/RLEBlitTransXlatAlpha_ushort_Blit_0048aaf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048ac00",
+   "bytes": 290,
+   "population": "population-1445",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlpha_unsigned_short/RLEBlitTransZRemapXlatAlpha_ushort_Blit_0048ac00.cpp",
+   "cause": "frozen in another population's inventory pass (population-1445)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048ad30",
+   "bytes": 301,
+   "population": "population-1443",
+   "source": "src/recovered/classes/RLEBlitTransLucent75Alpha_unsigned_short/RLEBlitTransLucent75Alpha_ushort_Blit_0048ad30.cpp",
+   "cause": "frozen in another population's inventory pass (population-1443)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048ae60",
+   "bytes": 299,
+   "population": "population-1444",
+   "source": "src/recovered/classes/RLEBlitTransLucent50Alpha_unsigned_short/RLEBlitTransLucent50Alpha_ushort_Blit_0048ae60.cpp",
+   "cause": "frozen in another population's inventory pass (population-1444)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048af90",
+   "bytes": 301,
+   "population": "population-1444",
+   "source": "src/recovered/classes/RLEBlitTransLucent25Alpha_unsigned_short/RLEBlitTransLucent25Alpha_ushort_Blit_0048af90.cpp",
+   "cause": "frozen in another population's inventory pass (population-1444)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048b0c0",
+   "bytes": 381,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransXlatAlphaZRead_unsigned_short/RLEBlitTransXlatAlphaZRead_ushort_Blit_0048b0c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048b240",
+   "bytes": 426,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlphaZRead_unsigned_short/RLEBlitTransZRemapXlatAlphaZRead_ushort_Blit_0048b240.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048b3f0",
+   "bytes": 443,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZRead_unsigned_short/RLEBlitTransLucent75AlphaZRead_ushort_Blit_0048b3f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048b5b0",
+   "bytes": 428,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZRead_unsigned_short/RLEBlitTransLucent50AlphaZRead_ushort_Blit_0048b5b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048b760",
+   "bytes": 443,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZRead_unsigned_short/RLEBlitTransLucent25AlphaZRead_ushort_Blit_0048b760.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048b920",
+   "bytes": 454,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZReadWarp_unsigned_short/RLEBlitTransLucent75AlphaZReadWarp_ushort_Blit_0048b920.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048baf0",
+   "bytes": 433,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZReadWarp_unsigned_short/RLEBlitTransLucent50AlphaZReadWarp_ushort_Blit_0048baf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048bcb0",
+   "bytes": 454,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZReadWarp_unsigned_short/RLEBlitTransLucent25AlphaZReadWarp_ushort_Blit_0048bcb0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048be80",
+   "bytes": 415,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransXlatAlphaZReadWrite_unsigned_short/RLEBlitTransXlatAlphaZReadWrite_ushort_Blit_0048be80.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c020",
+   "bytes": 468,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short/RLEBlitTransZRemapXlatAlphaZReadWrite_ushort_Blit_0048c020.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c200",
+   "bytes": 457,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZReadWrite_unsigned_short/RLEBlitTransLucent75AlphaZReadWrite_ushort_Blit_0048c200.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c3d0",
+   "bytes": 485,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZReadWrite_unsigned_short/RLEBlitTransLucent50AlphaZReadWrite_ushort_Blit_0048c3d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c5c0",
+   "bytes": 457,
+   "population": "population-1904",
+   "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZReadWrite_unsigned_short/RLEBlitTransLucent25AlphaZReadWrite_ushort_Blit_0048c5c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1904)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c790",
+   "bytes": 32,
+   "population": "population-61",
+   "source": "src/recovered/classes/BlitTransXlat_unsigned_short/0048c790.cpp",
+   "cause": "frozen in another population's inventory pass (population-61)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c7b0",
+   "bytes": 32,
+   "population": "population-61",
+   "source": "src/recovered/classes/Blitter/0048c7b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-61)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048c890",
+   "bytes": 32,
+   "population": "population-61",
+   "source": "src/recovered/classes/RLEBlitter/0048c890.cpp",
+   "cause": "frozen in another population's inventory pass (population-61)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048ccf0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitPlainXlatAlpha_unsigned_short/0048ccf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cd30",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransXlatAlpha_unsigned_short/0048cd30.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cd70",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlpha_unsigned_short/0048cd70.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cdb0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent75Alpha_unsigned_short/0048cdb0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cdf0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent50Alpha_unsigned_short/0048cdf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048ce30",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent25Alpha_unsigned_short/0048ce30.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048ce70",
+   "bytes": 32,
+   "population": "population-61",
+   "source": "src/recovered/classes/BlitTransXlatWriteAlpha_unsigned_short/0048ce70.cpp",
+   "cause": "frozen in another population's inventory pass (population-61)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cf10",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransXlatAlphaZRead_unsigned_short/0048cf10.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cf50",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZRead_unsigned_short/0048cf50.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cf90",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZRead_unsigned_short/0048cf90.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048cfd0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZRead_unsigned_short/0048cfd0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d010",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZRead_unsigned_short/0048d010.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d050",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWarp_unsigned_short/0048d050.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d090",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWarp_unsigned_short/0048d090.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d0d0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWarp_unsigned_short/0048d0d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d110",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransXlatAlphaZReadWrite_unsigned_short/0048d110.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d150",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZReadWrite_unsigned_short/0048d150.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d190",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWrite_unsigned_short/0048d190.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d1d0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWrite_unsigned_short/0048d1d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d210",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWrite_unsigned_short/0048d210.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d250",
+   "bytes": 32,
+   "population": "population-61",
+   "source": "src/recovered/classes/RLEBlitTransXlat_unsigned_short/0048d250.cpp",
+   "cause": "frozen in another population's inventory pass (population-61)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d4f0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransXlatAlpha_unsigned_short/0048d4f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d530",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlpha_unsigned_short/0048d530.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d570",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent75Alpha_unsigned_short/0048d570.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d5b0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent50Alpha_unsigned_short/0048d5b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d5f0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent25Alpha_unsigned_short/0048d5f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d630",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransXlatAlphaZRead_unsigned_short/0048d630.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d670",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlphaZRead_unsigned_short/0048d670.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d6b0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZRead_unsigned_short/0048d6b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d6f0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZRead_unsigned_short/0048d6f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d730",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZRead_unsigned_short/0048d730.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d770",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZReadWarp_unsigned_short/0048d770.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d7b0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZReadWarp_unsigned_short/0048d7b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d7f0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZReadWarp_unsigned_short/0048d7f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d830",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransXlatAlphaZReadWrite_unsigned_short/0048d830.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d870",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short/0048d870.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d8b0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZReadWrite_unsigned_short/0048d8b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d8f0",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZReadWrite_unsigned_short/0048d8f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d930",
+   "bytes": 59,
+   "population": "population-124",
+   "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZReadWrite_unsigned_short/0048d930.cpp",
+   "cause": "frozen in another population's inventory pass (population-124)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d970",
+   "bytes": 62,
+   "population": "population-4442",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/VectorClass_ConvertClass_ptr_operator_equal_0048d970.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048d9b0",
+   "bytes": 174,
+   "population": "population-4442",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/VectorClass_ConvertClass_ptr_Resize_0048d9b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048da60",
+   "bytes": 39,
+   "population": "population-4442",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/VectorClass_ConvertClass_ptr_Clear_0048da60.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048da90",
+   "bytes": 51,
+   "population": "population-4442",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/VectorClass_ConvertClass_ptr_ID_object_0048da90.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048dad0",
+   "bytes": 27,
+   "population": "population-4442",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/VectorClass_ConvertClass_ptr_ID_pointer_0048dad0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048daf0",
+   "bytes": 176,
+   "population": "population-4442",
+   "source": "src/recovered/classes/DynamicVectorClass_ConvertClass_ptr/DynamicVectorClass_ConvertClass_ptr_Resize_0048daf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048dba0",
+   "bytes": 38,
+   "population": "population-4442",
+   "source": "src/recovered/classes/DynamicVectorClass_ConvertClass_ptr/DynamicVectorClass_ConvertClass_ptr_ID_object_0048dba0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4442)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048dbd0",
+   "bytes": 73,
+   "population": "population-15",
+   "source": "src/recovered/classes/VectorClass_ConvertClass_ptr/0048dbd0.cpp",
+   "cause": "frozen in another population's inventory pass (population-15)"
+  },
+  {
+   "kind": "split",
+   "entry": "0048dc20",
+   "bytes": 73,
+   "population": "population-12",
+   "source": "src/recovered/classes/DynamicVectorClass_ConvertClass_ptr/0048dc20.cpp",
+   "cause": "frozen in another population's inventory pass (population-12)"
+  }
+ ],
+ "unit_functions": 301,
+ "data_unproven": [
+  {
+   "symbol": "_$S3",
+   "reason": "no original address bound"
+  },
+  {
+   "symbol": "??_7?$BlitTranslucent50ZeroAlpha@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTranslucent50ZeroAlpha@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTranslucent50NonzeroAlpha@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTranslucent50NonzeroAlpha@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTranslucentWriteAlpha@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTranslucentWriteAlpha@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatMultWriteAlpha@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransXlatMultWriteAlpha@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25ZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitForward@?$BlitTransLucent25ZReadWrite@G@@UBEXPAXPBXHH00HH@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50ZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent50ZReadWrite@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75ZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitForward@?$BlitTransLucent75ZReadWrite@G@@UBEXPAXPBXHH00HH@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransDarkenZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitForward@?$BlitTransDarkenZReadWrite@G@@UBEXPAXPBXHH00HH@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransZRemapXlatZReadWrite@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransXlatZReadWrite@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitPlainXlatZReadWrite@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitPlainXlatZReadWrite@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25ZReadWarp@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent25ZReadWarp@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50ZReadWarp@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent50ZReadWarp@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75ZReadWarp@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent75ZReadWarp@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25ZRead@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent25ZRead@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75ZRead@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent75ZRead@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransDarkenZRead@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransDarkenZRead@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlatZRead@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransZRemapXlatZRead@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlatZRead@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransXlatZRead@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitPlainXlatZRead@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitPlainXlatZRead@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent25@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent25@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent50@G@@6B@",
+   "reason": "relocation target unbound: ?BlitForward@?$BlitTransLucent50@G@@UBEXPAXPBXHH00HH@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransLucent75@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransLucent75@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransDarken@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransDarken@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlat@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransZRemapXlat@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlat@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransXlat@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitPlainXlat@G@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitPlainXlat@G@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransRemapXlat@E@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransRemapXlat@E@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransRemapDest@E@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransRemapDest@E@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransZRemapXlat@E@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransZRemapXlat@E@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitTransXlat@E@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitTransXlat@E@@UBEXPAXPBXHH00H@Z"
+  },
+  {
+   "symbol": "??_7?$BlitPlainXlat@E@@6B@",
+   "reason": "relocation target unbound: ?BlitBackward@?$BlitPlainXlat@E@@UBEXPAXPBXHH00H@Z"
+  }
+ ],
+ "stand_in_references": [
+  {
+   "site": "00538f30",
+   "target": "00485310",
+   "symbol": "?FUN_00485310@seed_00538f30@@YIXXZ",
+   "module_symbol": "??1ConvertClass@@UAE@XZ"
+  }
+ ],
+ "stand_in_reference_count": 1,
+ "residual_split": {
+  "rows": 208,
+  "bytes": 27559
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 1,
+  "bytes": 70
+ }
+}
