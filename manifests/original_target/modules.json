@@ -40136,5 +40136,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 11
+ },
+ "statbtn": {
+  "source": "src/recovered/statbtn.cpp",
+  "route": "A",
+  "unit": "statbtn.cpp",
+  "data": [],
+  "population": "population-1649",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00698760",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00698740",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/00698740.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   }
+  ],
+  "unit_functions": 10
  }
 }
