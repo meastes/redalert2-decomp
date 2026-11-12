@@ -29617,5 +29617,26 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 23
+ },
+ "savever": {
+  "source": "src/recovered/savever.cpp",
+  "route": "A",
+  "unit": "savever.cpp",
+  "data": [],
+  "population": "population-4432",
+  "form": "one include block",
+  "switches": [
+   "COM_PTR_IMPLEMENT_RELEASE",
+   "COM_PTR_RELEASE_IN_DESTRUCTOR"
+  ],
+  "include_blocks": [
+   {
+    "before": "00659240",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 50
  }
 }
