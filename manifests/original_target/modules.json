@@ -31453,5 +31453,27 @@
    }
   ],
   "unit_functions": 51
+ },
+ "rocket": {
+  "source": "src/recovered/rocket.cpp",
+  "route": "A",
+  "unit": "rocket.cpp",
+  "data": [],
+  "population": "population-4305",
+  "form": "one include block",
+  "switches": [
+   "RA2_SHIP_MOVE_TO_VALUE",
+   "RA2_COORD_TPOINT3D",
+   "RA2_COORD_LENGTH"
+  ],
+  "include_blocks": [
+   {
+    "before": "0063d8d0",
+    "lines": 20
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 31
  }
 }
