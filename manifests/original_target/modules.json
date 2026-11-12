@@ -25483,5 +25483,23 @@
    }
   ],
   "unit_functions": 39
+ },
+ "scroll": {
+  "source": "src/recovered/scroll.cpp",
+  "route": "A",
+  "unit": "scroll.cpp",
+  "data": [],
+  "population": "population-4218",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00669590",
+    "lines": 28
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 15
  }
 }
