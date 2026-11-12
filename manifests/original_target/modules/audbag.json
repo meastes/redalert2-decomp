@@ -1,0 +1,426 @@
+{
+ "module": "audbag",
+ "source": "src/recovered/audbag.cpp",
+ "header": null,
+ "population": "population-3650",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2089,
+ "code": [
+  {
+   "symbol": "?Audio_Bag_Create@@YIPAUAudioBag@@PBD0@Z",
+   "entry": "004011c0",
+   "body_bytes": 953,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?Audio_Bag_Destroy@@YIXPAUAudioBag@@@Z",
+   "entry": "00401580",
+   "body_bytes": 61,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "?Audio_Bag_Get_Format@@YIXPAUAudioBag@@HPAUAudioFormat@@@Z",
+   "entry": "00401640",
+   "body_bytes": 97,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Audio_Bag_Open@@YIHPAUAudioBag@@H@Z",
+   "entry": "004016f0",
+   "body_bytes": 457,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?Audio_Bag_Read@@YIHPAUAudioBag@@PAXH@Z",
+   "entry": "004018c0",
+   "body_bytes": 72,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "?Audio_Bag_Close@@YIXPAUAudioBag@@@Z",
+   "entry": "00401910",
+   "body_bytes": 41,
+   "padding_bytes": 7
+  }
+ ],
+ "code_bytes": 1728,
+ "data": [
+  {
+   "symbol": "??_7CDFileClass@@6B@",
+   "address": "0079a658",
+   "bytes": 68,
+   "kind": "vtable",
+   "section": 3
+  },
+  {
+   "symbol": "??_7CCFileClass@@6B@",
+   "address": "0079a6a0",
+   "bytes": 68,
+   "kind": "vtable",
+   "section": 4
+  },
+  {
+   "symbol": "??_C@_01PCFE@?2?$AA@",
+   "address": "007cc944",
+   "bytes": 2,
+   "kind": "string",
+   "section": 5
+  },
+  {
+   "symbol": "??_C@_04PHPE@?4bag?$AA@",
+   "address": "007cc948",
+   "bytes": 5,
+   "kind": "string",
+   "section": 6
+  },
+  {
+   "symbol": "??_C@_04HFFH@?4idx?$AA@",
+   "address": "007cc950",
+   "bytes": 5,
+   "kind": "string",
+   "section": 7
+  },
+  {
+   "symbol": "??_C@_04MPDF@?4wav?$AA@",
+   "address": "007cc960",
+   "bytes": 5,
+   "kind": "string",
+   "section": 20
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "??_7CDFileClass@@6B@",
+   "address": "0079a658",
+   "bytes": 68,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7CCFileClass@@6B@",
+   "address": "0079a6a0",
+   "bytes": 68,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_C@_01PCFE@?2?$AA@",
+   "address": "007cc944",
+   "bytes": 2,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_04PHPE@?4bag?$AA@",
+   "address": "007cc948",
+   "bytes": 5,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_04HFFH@?4idx?$AA@",
+   "address": "007cc950",
+   "bytes": 5,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_04MPDF@?4wav?$AA@",
+   "address": "007cc960",
+   "bytes": 5,
+   "kind": "string"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "00406ad0",
+   "symbol": "?Audio_Bag_Create@@YIPAUAudioBag@@PBD0@Z",
+   "target": "004011c0",
+   "function_entry": true
+  },
+  {
+   "site": "00406c80",
+   "symbol": "?Audio_Bag_Destroy@@YIXPAUAudioBag@@@Z",
+   "target": "00401580",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
+   "symbol": "?Audio_Bag_Open@@YIHPAUAudioBag@@H@Z",
+   "target": "004016f0",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
+   "symbol": "?Audio_Bag_Close@@YIXPAUAudioBag@@@Z",
+   "target": "00401910",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
+   "symbol": "?Audio_Bag_Read@@YIHPAUAudioBag@@PAXH@Z",
+   "target": "004018c0",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
+   "symbol": "?Audio_Bag_Get_Format@@YIXPAUAudioBag@@HPAUAudioFormat@@@Z",
+   "target": "00401640",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
+   "symbol": "?Audio_Bag_Close@@YIXPAUAudioBag@@@Z",
+   "target": "00401910",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "??0CCFileClass@@QAE@PBD@Z",
+   "address": "00468f50"
+  },
+  {
+   "symbol": "??0RawFileClass@@QAE@PBD@Z",
+   "address": "00638b40"
+  },
+  {
+   "symbol": "??1Buffer@@QAE@XZ",
+   "address": "00438410"
+  },
+  {
+   "symbol": "??1BufferIOFileClass@@UAE@XZ",
+   "address": "0042f350"
+  },
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "??_GCCFileClass@@UAEPAXI@Z",
+   "address": "004019a0"
+  },
+  {
+   "symbol": "??_GCDFileClass@@UAEPAXI@Z",
+   "address": "00401950"
+  },
+  {
+   "symbol": "?Audio_Format_Init@@YIXPAUAudioFormat@@@Z",
+   "address": "004084c0"
+  },
+  {
+   "symbol": "?Audio_Format_Read_Wave@@YIHPAVFileClass@@PAUAudioFormat@@PAH@Z",
+   "address": "00408530"
+  },
+  {
+   "symbol": "?Close@BufferIOFileClass@@UAEXXZ",
+   "address": "0042fda0"
+  },
+  {
+   "symbol": "?Close@CCFileClass@@UAEXXZ",
+   "address": "004691f0"
+  },
+  {
+   "symbol": "?Create@RawFileClass@@UAEHXZ",
+   "address": "00639200"
+  },
+  {
+   "symbol": "?Delete@RawFileClass@@UAEHXZ",
+   "address": "00639240"
+  },
+  {
+   "symbol": "?Error@CCFileClass@@UAEXHHPBD@Z",
+   "address": "00469000"
+  },
+  {
+   "symbol": "?Error@RawFileClass@@UAEXHHPBD@Z",
+   "address": "00638b30"
+  },
+  {
+   "symbol": "?Get_Date_Time@CCFileClass@@UAEKXZ",
+   "address": "00469350"
+  },
+  {
+   "symbol": "?Get_Date_Time@RawFileClass@@UAEKXZ",
+   "address": "006392a0"
+  },
+  {
+   "symbol": "?Is_Available@BufferIOFileClass@@UAE_NH@Z",
+   "address": "0042f6e0"
+  },
+  {
+   "symbol": "?Is_Available@CCFileClass@@UAE_NH@Z",
+   "address": "004691a0"
+  },
+  {
+   "symbol": "?Is_Open@BufferIOFileClass@@UBE_NXZ",
+   "address": "0042f700"
+  },
+  {
+   "symbol": "?Is_Open@CCFileClass@@UBE_NXZ",
+   "address": "004691e0"
+  },
+  {
+   "symbol": "?Open@CCFileClass@@UAEHH@Z",
+   "address": "00469220"
+  },
+  {
+   "symbol": "?Open@CCFileClass@@UAEHPBDH@Z",
+   "address": "00401980"
+  },
+  {
+   "symbol": "?Open@CDFileClass@@UAEHH@Z",
+   "address": "0046fe10"
+  },
+  {
+   "symbol": "?Open@CDFileClass@@UAEHPBDH@Z",
+   "address": "00470250"
+  },
+  {
+   "symbol": "?Read@BufferIOFileClass@@UAEJPAXJ@Z",
+   "address": "0042fa80"
+  },
+  {
+   "symbol": "?Read@CCFileClass@@UAEJPAXJ@Z",
+   "address": "00469060"
+  },
+  {
+   "symbol": "?Seek@BufferIOFileClass@@UAEJJH@Z",
+   "address": "0042fc90"
+  },
+  {
+   "symbol": "?Seek@CCFileClass@@UAEJJH@Z",
+   "address": "004690f0"
+  },
+  {
+   "symbol": "?Set_Date_Time@CCFileClass@@UAE_NK@Z",
+   "address": "00469400"
+  },
+  {
+   "symbol": "?Set_Date_Time@RawFileClass@@UAE_NK@Z",
+   "address": "006392f0"
+  },
+  {
+   "symbol": "?Set_Name@CDFileClass@@UAEPBDPBD@Z",
+   "address": "00470150"
+  },
+  {
+   "symbol": "?Size@BufferIOFileClass@@UAEJXZ",
+   "address": "0042fd80"
+  },
+  {
+   "symbol": "?Size@CCFileClass@@UAEJXZ",
+   "address": "00469150"
+  },
+  {
+   "symbol": "?Write@BufferIOFileClass@@UAEJPBXJ@Z",
+   "address": "0042f830"
+  },
+  {
+   "symbol": "?Write@CCFileClass@@UAEJPBXJ@Z",
+   "address": "00469030"
+  },
+  {
+   "symbol": "__imp__FindClose@4",
+   "address": "0079a2f8"
+  },
+  {
+   "symbol": "__imp__FindFirstFileA@8",
+   "address": "0079a1fc"
+  },
+  {
+   "symbol": "__imp__FindNextFileA@8",
+   "address": "0079a200"
+  },
+  {
+   "symbol": "__stricmp",
+   "address": "00781f20"
+  },
+  {
+   "symbol": "_qsort",
+   "address": "00781d46"
+  },
+  {
+   "symbol": "_strrchr",
+   "address": "00781ff0"
+  }
+ ],
+ "route": "A",
+ "unit": "audbag.cpp",
+ "form": "one include block",
+ "switches": [],
+ "include_blocks": [
+  {
+   "before": "004011c0",
+   "lines": 7
+  }
+ ],
+ "held_rows": [],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "split",
+   "entry": "004011b0",
+   "bytes": 9,
+   "population": "population-3817",
+   "source": "src/recovered/004011b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  },
+  {
+   "kind": "split",
+   "entry": "004015c0",
+   "bytes": 55,
+   "population": "population-2913",
+   "source": "src/recovered/004015c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-2913)"
+  },
+  {
+   "kind": "split",
+   "entry": "00401600",
+   "bytes": 24,
+   "population": "population-3817",
+   "source": "src/recovered/00401600.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  },
+  {
+   "kind": "split",
+   "entry": "00401620",
+   "bytes": 22,
+   "population": "population-3817",
+   "source": "src/recovered/00401620.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  },
+  {
+   "kind": "split",
+   "entry": "004016b0",
+   "bytes": 60,
+   "population": "population-3817",
+   "source": "src/recovered/004016b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  }
+ ],
+ "unit_functions": 11,
+ "data_unproven": [],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 5,
+  "bytes": 170
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
