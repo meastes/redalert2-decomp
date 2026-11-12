@@ -37265,5 +37265,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 6
+ },
+ "xstraw": {
+  "source": "src/recovered/xstraw.cpp",
+  "route": "A",
+  "unit": "xstraw.cpp",
+  "data": [],
+  "population": "population-70",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "007738a0",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00773840",
+    "bytes": 88,
+    "population": "population-1991",
+    "source": "src/recovered/classes/BufferStraw/BufferStraw_Get_00773840.cpp",
+    "cause": "frozen in another population's inventory pass (population-1991)"
+   }
+  ],
+  "unit_functions": 3
  }
 }
