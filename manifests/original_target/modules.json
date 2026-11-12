@@ -43509,5 +43509,28 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 3
+ },
+ "special": {
+  "source": "src/recovered/special.cpp",
+  "route": "A",
+  "unit": "special.cpp",
+  "data": [],
+  "population": "population-4377",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0068b130",
+    "lines": 5
+   }
+  ],
+  "joined": [
+   {
+    "entry": "0068b420",
+    "population": "population-4352"
+   }
+  ],
+  "residuals": [],
+  "unit_functions": 19
  }
 }
