@@ -29857,5 +29857,27 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 33
+ },
+ "options": {
+  "source": "src/recovered/options.cpp",
+  "route": "A",
+  "unit": "options.cpp",
+  "data": [],
+  "population": "population-3557",
+  "form": "one include block",
+  "switches": [
+   "INDEX_DECLARE_FETCH_ID_BY_POSITION",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "005d85e0",
+    "lines": 28
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 37
  }
 }
