@@ -4,8 +4,8 @@
     "id": "population-4246",
     "inventory_sha256": "441cd6db1f41e1f3e713004178a44fa5ec1fe18c6682406a01f78f96cf0a002a",
     "gaps_sha256": "e4ab690d86eac831d12a7bdad6eb7ec1892935e83f8916ed7b7efa3dae596c7f",
-    "historical_population_sha256": "c27e477ee56b1dd10dab1292a8cc39eb9e91d1b4d3ba093c0ebd2aca61b151e3",
-    "historical_acceptance_sha256": "6fa1ce9c7e36be7728b9622f8cf4fc18a6e56c06edf3c92dd0beb6a9d89cccf2"
+    "historical_population_sha256": "f4f5d87449b58eaab997f9bd0c8972814e86a211beb9dd209b6b28045a6b21f0",
+    "historical_acceptance_sha256": "6bc6070cc4eace8a5a8e36f7fbd0c256715809de029847a14f6112fcfab9851e"
   },
   "references": {
     "?get@Leaf_401170@@QAEXXZ": 4198768,
@@ -2284,7 +2284,31 @@
     "_?all@?1??Faction_Name@@YIABVWstring@@H@Z@4V2@A": 11709728,
     "_?dir@?4??Edge_Scroll_00669EC0@ScrollClass@@QAEXABUPoint2D@@@Z@4UUnknownFacingDir@@A": 11235488,
     "_?direction@?4??Edge_Scroll_00669EC0@ScrollClass@@QAEXABUPoint2D@@@Z@4HA": 11235436,
-    "?Contains@GraphicMenuItem@@UAE_NABUPoint2D@@@Z": 5112256
+    "?Contains@GraphicMenuItem@@UAE_NABUPoint2D@@@Z": 5112256,
+    "??1Tactical@@UAE@XZ": 6956816,
+    "?Normalize@Quaternion@@QAEXXZ": 6431136,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "_?address@?1??Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z@4V3@A": 11234568,
+    "__real@4@40018000000000000000": 7980236,
+    "__real@4@4002a000000000000000": 7980232,
+    "__real@4@40008000000000000000": 7980228,
+    "__real@8@400d8000000000000000": 7983264,
+    "__real@8@3fffccccccccccccd000": 8020032,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "?AI@BuildingLightClass@@UAEXXZ": 4405616,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "?AI@AnimClass@@UAEXXZ": 4331280,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -2304,13 +2328,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "1397b00520403687bcb1a5c71abcac16f6b57d8597c981bb3016b428a93a1a64",
       "relocations": [],
-      "source_sha256": "5b1f1b1f05cc0ef4e11c56855d217b08e405e0b1da1331d4ac2ea3277e6165c1",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Make_Identity_00590060.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Make_Identity_00590060",
       "source_order": 218639
     },
     {
@@ -2330,13 +2353,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "adeb9371b6d64ec18d6339755aa006ec3d73ccd5d12c7f6fff6708b3fb923e92",
       "relocations": [],
-      "source_sha256": "f287385a88b59ed8077b7404f73684071865ecbfa890917077fe09884feb5ed0",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Translate_00590090.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Translate_00590090",
       "source_order": 218640
     },
     {
@@ -2356,13 +2378,12 @@
       "full_extent_bytes": 144,
       "full_extent_sha256": "8e848728ed789fd705f9636ec127a8f5a775f10d793540f169bef71f76cf0cb7",
       "relocations": [],
-      "source_sha256": "ec29a5d961222df1409658942b5f93b3d8a83326acc686260de0041442b722c3",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Translate_005900f0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Translate_005900f0",
       "source_order": 218641
     },
     {
@@ -2382,13 +2403,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "7f488db7dc7f8f7d3157e62bb6042d708ac479a91cf76dfba363e48d88f8dd24",
       "relocations": [],
-      "source_sha256": "54b3f847efa8773dc0cd3786764978daf3375470650a0086fff3df777ce5b15d",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Translate_X_00590180.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Translate_X_00590180",
       "source_order": 218642
     },
     {
@@ -2408,13 +2428,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "67bb260ec23bb0fbfb24de4705329951b47eb1c97ea22b54da19befa455f1762",
       "relocations": [],
-      "source_sha256": "eaca5e49e2a2dbaa5da6f0471fad5af3b070735021346066b975f27ce09962f6",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Translate_Y_005901b0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Translate_Y_005901b0",
       "source_order": 218643
     },
     {
@@ -2434,13 +2453,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "ec8ee7b7ed6c7cd25931fcfebd98ffa4c048c2c4c167e913ac355b4df352a998",
       "relocations": [],
-      "source_sha256": "8b933bf6f00e16c13eb4e8635fcdec5099bb271aaeb5040cd1c15a098758c261",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Translate_Z_005901e0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Translate_Z_005901e0",
       "source_order": 218644
     },
     {
@@ -2460,13 +2478,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "887919e6a887c3f1c16400233d5480068d946cc8a3fc0a272b63b9699425520b",
       "relocations": [],
-      "source_sha256": "81962562529d7b5895453de0f42cc6805da3ddc401158399fe291649dede99f2",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Scale_X_005902d0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Scale_X_005902d0",
       "source_order": 218647
     },
     {
@@ -2486,13 +2503,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "6b7ecd77b315102920172b08f380dde608ae095bf1f85c4524b16a15133eb74f",
       "relocations": [],
-      "source_sha256": "07e9d5b5f1d52f036df9a5a5eb50d0286e978b2b62a871e3d323d83fa3147531",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Scale_Y_005902f0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Scale_Y_005902f0",
       "source_order": 218648
     },
     {
@@ -2512,13 +2528,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "b1278b5850e5b1865ac7336a05a37ae0042e6681616fa649a1f075cd26db9c97",
       "relocations": [],
-      "source_sha256": "64a51383f8321f6c8d1a1d88a5654dea8f483bff13a2860f5e033da2f7b9006d",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Scale_Z_00590320.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Scale_Z_00590320",
       "source_order": 218649
     },
     {
@@ -2538,13 +2553,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "c59b1f8204e457f37259cf902976a585aae47e3bfb06997056d5c1ea5f4a2925",
       "relocations": [],
-      "source_sha256": "5ad10d5af0ff37da79c5422bc97bc5c06d78632c5b62665206a1bee0d1aaaa0f",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Scale_00590210.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Scale_00590210",
       "source_order": 218645
     },
     {
@@ -2564,13 +2578,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "2151ef26c07e1d4eab30ab0f6c57af3414cb238ceb3cefdfb4d3cce60a3ae524",
       "relocations": [],
-      "source_sha256": "058f1b27feeaee1501565ab15b42ad8fe3ebf789b6e193e215a214150e642dcc",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Scale_00590270.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Scale_00590270",
       "source_order": 218646
     },
     {
@@ -2590,13 +2603,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "60cbf45b7ca1f140e5ed21c8ce20f1e6fac3e99e514e9fce6181919cba2b11e8",
       "relocations": [],
-      "source_sha256": "d2127e6f80e937b7fd5303512bb57c75302d666dc306658c2e73db01f83dc114",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Shear_X_00590350.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Shear_X_00590350",
       "source_order": 218650
     },
     {
@@ -2616,13 +2628,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "9398dba149c45ff6386548b61dee7a2ab3cde0b41eb651e9fff7e7749bb89090",
       "relocations": [],
-      "source_sha256": "566717437cca703bfc4cc3661fcd119f3b51f44d7710823759fe27172b3b6501",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Shear_Z_005903a0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Shear_Z_005903a0",
       "source_order": 218651
     },
     {
@@ -2642,13 +2653,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "986c7ce6bc46f28ac42c453cc8a609d58fbab96398c10532a83caa7dc54095e2",
       "relocations": [],
-      "source_sha256": "94744fc9b77c66bd0225a8df845e8e2ecb71f1d01e2a0becbb02b61b3de58634",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_constructor_0058fde0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_constructor_0058fde0",
       "source_order": 218633
     },
     {
@@ -2668,13 +2678,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "44fe476e0bf7b19aba907043d1e140fa44ad916a7b2b236ad7fa5dd46f13a3cd",
       "relocations": [],
-      "source_sha256": "61fdecc5e87d10d263602ca13307f8b5b5e46f998edd851bfa30e3e266cf4e95",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_copy_constructor_0058fe10.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_copy_constructor_0058fe10",
       "source_order": 218634
     },
     {
@@ -2694,13 +2703,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "5fa3f922130a71baad30a257bc576e0bf23082c17f9e883d9ce98ad7b64293c1",
       "relocations": [],
-      "source_sha256": "d9c746babb54d27204fec45160c8db5059f5d790415a2d089d499c54371834db",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_constructor_0058fe30.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_constructor_0058fe30",
       "source_order": 218635
     },
     {
@@ -2720,13 +2728,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "79155568c2ebcd2b2146ffb9d5e6164f786eba08ba6e82a05d2ff48c1d320f6a",
       "relocations": [],
-      "source_sha256": "a8ba44ceaaf8d91f9bc95d9666a734609135e311e9654479eff197c9e6549cc4",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_constructor_0058fe90.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_constructor_0058fe90",
       "source_order": 218636
     },
     {
@@ -2771,13 +2778,12 @@
           "resolved": 2650
         }
       ],
-      "source_sha256": "bbaa38e405a2b660abc9758255ddf8154f1541610da6b716e4226774b6eefc89",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_constructor_0058fef0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_constructor_0058fef0",
       "source_order": 218637
     },
     {
@@ -2797,13 +2803,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "52cfe41cdc71261b33df1e2233cd57e2d6d3c9d6acd1dba75ffc42bb986eed20",
       "relocations": [],
-      "source_sha256": "2391f0676e89f85b9cc5e0533123e4dc86782f0fe6b6cc6951537046f4332ca0",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Shear_Y_005903f0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Shear_Y_005903f0",
       "source_order": 218652
     },
     {
@@ -2840,13 +2845,12 @@
           "resolved": 4294090054
         }
       ],
-      "source_sha256": "2e9daab8720c0bbed45c64cac342150f9c777ebe01cd83916de2992547d5e61e",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_X_00590760.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_X_00590760",
       "source_order": 218656
     },
     {
@@ -2866,13 +2870,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "dc9f6a781d4992653359d62b3f7d487e964648c5c806611bdd79078bb0c00119",
       "relocations": [],
-      "source_sha256": "2017e0e1141202b71d1018fc4c004e98e7d842639ae168f7d3f7dc90c214609b",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_X_00590800.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_X_00590800",
       "source_order": 218657
     },
     {
@@ -2909,13 +2912,12 @@
           "resolved": 4294089766
         }
       ],
-      "source_sha256": "84751f1a469dd48722fd8090cbc1ba8b92a816ad30169818e103d97ca8b6546a",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_Y_00590880.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_Y_00590880",
       "source_order": 218658
     },
     {
@@ -2935,13 +2937,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "6a359dcb6441b5694da5f7d684c761109e1de6490ea19cd6236e44d08503fc6a",
       "relocations": [],
-      "source_sha256": "37fa435eb7457fcf0d1b3b2e784d1829ab5a49d2beb14ac62f5891b6f08d7ef1",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_Y_00590920.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_Y_00590920",
       "source_order": 218659
     },
     {
@@ -2978,13 +2979,12 @@
           "resolved": 4294089398
         }
       ],
-      "source_sha256": "3d51f097341b98b815340d6c0b9539d88fa2b192634ae1eb34bd35ba3d0d5d31",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_Z_005909a0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_Z_005909a0",
       "source_order": 218660
     },
     {
@@ -3004,13 +3004,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "658e1eb909c73cef584730d26ff80a9de448f4241ee78179ab0df4a111e4f366",
       "relocations": [],
-      "source_sha256": "a9df04d49fcba970eb5fe4a225b1bc639bbe33567fe0114c38879725734a6bba",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_Z_00590a40.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_Z_00590a40",
       "source_order": 218661
     },
     {
@@ -3039,13 +3038,12 @@
           "resolved": 2197
         }
       ],
-      "source_sha256": "967b33d700cf17172ce29cfd798a7686f7b579e0e6bb50be96d238d07e82e134",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Get_X_Translation_00590ac0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Get_X_Translation_00590ac0",
       "source_order": 218662
     },
     {
@@ -3074,13 +3072,12 @@
           "resolved": 2117
         }
       ],
-      "source_sha256": "799e2e606d98cd555c1f366cf1cb71397b8538328b4ada7b43d380dea5feeff1",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Get_Y_Translation_00590b10.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Get_Y_Translation_00590b10",
       "source_order": 218663
     },
     {
@@ -3109,13 +3106,12 @@
           "resolved": 2037
         }
       ],
-      "source_sha256": "f06134aa37f22a2ee4804224e1b78f08ef1724c05aa7f28156847296fdd14692",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Get_Z_Translation_00590b60.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Get_Z_Translation_00590b60",
       "source_order": 218664
     },
     {
@@ -3152,13 +3148,12 @@
           "resolved": 4294089207
         }
       ],
-      "source_sha256": "20323699353721594a65b6b5242df3f2a212a435af8d268b3f553973b5e9a3a7",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Get_X_Rotation_00590bb0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Get_X_Rotation_00590bb0",
       "source_order": 218665
     },
     {
@@ -3195,13 +3190,12 @@
           "resolved": 4294089111
         }
       ],
-      "source_sha256": "a580846298d786a4feffe9873840649096ef13f9ee3b833d6dc3683209110d4e",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Get_Y_Rotation_00590c10.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Get_Y_Rotation_00590c10",
       "source_order": 218666
     },
     {
@@ -3238,13 +3232,12 @@
           "resolved": 4294089015
         }
       ],
-      "source_sha256": "8cf72a132ed4f90ff88267ed035eb137f42a3f18d7a511f775560c0b7fd1d1f4",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Get_Z_Rotation_00590c70.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Get_Z_Rotation_00590c70",
       "source_order": 218667
     },
     {
@@ -3264,13 +3257,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "a2ee2fe739c74df61a2745d60bfb42538350db2defd4f6443a5d6965c86abc68",
       "relocations": [],
-      "source_sha256": "2de17c6e31a620afd0dfdf116320d0476188718f76397acbfb4648e0c5261e9a",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rotate_Vector_00590cd0.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rotate_Vector_00590cd0",
       "source_order": 218668
     },
     {
@@ -3355,13 +3347,12 @@
           "resolved": 4294965914
         }
       ],
-      "source_sha256": "2604c45328ca97029c741b0520ec7322fbc970c35ace30f5f31e9483b1d306ad",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Look_At_00590d50.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Look_At_00590d50",
       "source_order": 218669
     },
     {
@@ -3381,13 +3372,12 @@
       "full_extent_bytes": 192,
       "full_extent_sha256": "ac9da3d917c007553da50f60761f5eb192960574b72c26a7a22972bc5a0c62f1",
       "relocations": [],
-      "source_sha256": "e8e0b9302ccb9ecf2d11986c19d5afdb78293dbc6245b813fcc578e76bded149",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Rigid_Inverse_00591420.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Rigid_Inverse_00591420",
       "source_order": 218674
     },
     {
@@ -3424,13 +3414,12 @@
           "resolved": 4294090854
         }
       ],
-      "source_sha256": "43a47e976780d4d45de5aeccde49a295f8fd456f7d37457ea244748150cdeb09",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Pre_Rotate_X_00590440.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Pre_Rotate_X_00590440",
       "source_order": 218653
     },
     {
@@ -3467,13 +3456,12 @@
           "resolved": 4294090326
         }
       ],
-      "source_sha256": "8d37d3813ac475bebf4b9083f24f6efe0f643b5d1f1f94f35ecb7057d03a9fb4",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Pre_Rotate_Z_00590650.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Pre_Rotate_Z_00590650",
       "source_order": 218655
     },
     {
@@ -3598,13 +3586,12 @@
           "resolved": 7976464
         }
       ],
-      "source_sha256": "46da4a2b35b29e38a0c235ccbab22cd8c2b7de70fd8da6b1e32aba9fbac95a0a",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Obj_Look_At_00590f10.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Obj_Look_At_00590f10",
       "source_order": 218670
     },
     {
@@ -3624,13 +3611,12 @@
       "full_extent_bytes": 512,
       "full_extent_sha256": "86eef10b9fb298e7f1fc59819641c0314167f1086c3ccf8d213989ebe6357364",
       "relocations": [],
-      "source_sha256": "53c3d211705c6fec1fe524d98857f6179bd6dc1eb267b04b618a505e469d2355",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_operator_multiply_00591180.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_operator_multiply_00591180",
       "source_order": 218671
     },
     {
@@ -3650,13 +3636,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "a4a9d06f19585331879f4f0622efd630ca10c28a988828464f44a6e334d91b5d",
       "relocations": [],
-      "source_sha256": "24892c7280e90cf258b61e0e3fb5af8742a02a940dd70570e98f2785c07a1aec",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Copy_00591400.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Copy_00591400",
       "source_order": 218673
     },
     {
@@ -3676,13 +3661,12 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "c303d508f3bddae0c09c69d0f376944d5f98feaa5714789bbe5ff78258700bea",
       "relocations": [],
-      "source_sha256": "966be437bdbadf6edb43cf342b7a61185d17b9a725fb2bd14748e5b35c969dac",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_operator_multiply_00591380.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_operator_multiply_00591380",
       "source_order": 218672
     },
     {
@@ -3719,13 +3703,12 @@
           "resolved": 4294090582
         }
       ],
-      "source_sha256": "24af1fe48c621cefda2b3c71b920e4be151f56ecb0c8a5bcd8b1b47c94a53f6c",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_Pre_Rotate_Y_00590550.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_Pre_Rotate_Y_00590550",
       "source_order": 218654
     },
     {
@@ -3794,13 +3777,12 @@
           "resolved": 7976952
         }
       ],
-      "source_sha256": "1699254b69d4bd7f75a24883ea14e342d3525976eab145309cc8f60c0be47634",
-      "source": "src/recovered/classes/Matrix3D/Matrix3D_axis_angle_constructor_0058ff50.cpp",
+      "source_sha256": "a48cd82dc57ca5cb54d76f90541d1cb14968574957db13948f369915c3b1699b",
+      "source": "src/recovered/matrix3d.cpp",
       "population": "population-4246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Matrix3D_axis_angle_constructor_0058ff50",
       "source_order": 218638
     }
   ]
