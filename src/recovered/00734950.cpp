@@ -10,6 +10,8 @@
 // rename and retype as the purpose becomes known.
 //
 
+#include "shared/win32_types.hpp"
+
 namespace seed_00734950 {
 
 extern void  FUN_004068f0(int);
@@ -20,7 +22,7 @@ void __fastcall FUN_00734950(int param_1)
 {
     if (*(int *)(param_1 + 0x5c) != -1) {
         FUN_004068f0((int)(s_Closing_serial_port_007fca0c));
-        CloseHandle((int)(*(void * *)(param_1 + 0x5c)));
+        CloseHandle((int)(*(HANDLE *)(param_1 + 0x5c)));
         *(unsigned int *)(param_1 + 0x5c) = 0xffffffff;
     }
     return;

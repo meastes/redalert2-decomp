@@ -9,6 +9,8 @@
 // rename and retype as the purpose becomes known.
 //
 
+#include "shared/win32_types.hpp"
+
 namespace seed_007348b0 {
 
 extern "C" __declspec(dllimport) unsigned int __stdcall GetCommModemStatus(int, int);  // @ref __imp__GetCommModemStatus@8=0079a174
@@ -16,11 +18,11 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetCommModemStatus(int, 
 unsigned int __fastcall FUN_007348b0(int param_1)
 {
     unsigned int uVar1;
-    unsigned int local_4;
+    DWORD local_4;
 
     uVar1 = (unsigned int)(0);
-    local_4 = (unsigned int)(0);
-    GetCommModemStatus((int)(*(void * *)(param_1 + 0x5c)), (int)(&local_4));
+    local_4 = (DWORD)(0);
+    GetCommModemStatus((int)(*(HANDLE *)(param_1 + 0x5c)), (int)(&local_4));
     if ((local_4 & 0x10) != 0) {
         uVar1 = (unsigned int)(0x10);
     }
