@@ -39120,5 +39120,149 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 51
+ },
+ "alphashp": {
+  "source": "src/recovered/alphashp.cpp",
+  "route": "A",
+  "unit": "alphashp.cpp",
+  "data": [],
+  "population": "population-3423",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "0041eb60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0041eba0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0041ebe0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0041ed70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0041ef00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0041f110",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0041f9c0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "0041f9c0",
+  "joined": [
+   {
+    "entry": "0041fd50",
+    "population": "population-15"
+   },
+   {
+    "entry": "0041fda0",
+    "population": "population-15"
+   }
+  ],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0041fa90",
+    "bytes": 42,
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_Clear_0041fa90.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_CLEAR"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fac0",
+    "bytes": 27,
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_ID_pointer_0041fac0.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_ID_POINTER"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fae0",
+    "bytes": 13,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Fetch_0041fae0.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_FETCH"
+   },
+   {
+    "kind": "split",
+    "entry": "0041faf0",
+    "bytes": 62,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_operator_equal_0041faf0.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_EQUAL"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fb30",
+    "bytes": 174,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Resize_0041fb30.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_RESIZE"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fbe0",
+    "bytes": 39,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Clear_0041fbe0.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_CLEAR"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fc10",
+    "bytes": 51,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_ID_object_0041fc10.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_ID_OBJECT"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fc50",
+    "bytes": 27,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_ID_pointer_0041fc50.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_ID_POINTER"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fc70",
+    "bytes": 176,
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_Resize_0041fc70.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_RESIZE"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fd20",
+    "bytes": 38,
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_ID_object_0041fd20.cpp",
+    "cause": "held by population-4442; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_ID_OBJECT"
+   },
+   {
+    "kind": "split",
+    "entry": "0041fdf0",
+    "bytes": 289,
+    "population": "population-3420",
+    "source": "src/recovered/unowned/Intersect_0041fdf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3420)"
+   }
+  ],
+  "unit_functions": 44
  }
 }
