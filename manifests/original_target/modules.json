@@ -38152,5 +38152,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 17
+ },
+ "emember": {
+  "source": "src/recovered/emember.cpp",
+  "route": "A",
+  "unit": "emember.cpp",
+  "data": [],
+  "population": "population-2424",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "004b4690",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 15
  }
 }
