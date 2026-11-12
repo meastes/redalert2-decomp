@@ -247,6 +247,10 @@ void UnknownTracker839EA0::Unknown_004128A0(CellClass *cell, int radius)
 }
 
 
+class Leaf_4131d0 { public: void get(unsigned int a1); };
+void Leaf_4131d0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
 // Register an arriving foot in its current spatial bin.
 void UnknownTracker839EA0::Unknown_004131E0(FootClass *foot)
 {
