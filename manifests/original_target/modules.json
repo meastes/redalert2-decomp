@@ -38059,5 +38059,80 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "mpobserver": {
+  "source": "src/recovered/mpobserver.cpp",
+  "route": "A",
+  "unit": "mpobserver.cpp",
+  "data": [],
+  "population": "population-281",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005aa530",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005aa720",
+    "bytes": 52,
+    "population": "population-124",
+    "source": "src/recovered/classes/Megawealth/005aa720.cpp",
+    "cause": "frozen in another population's inventory pass (population-124)"
+   },
+   {
+    "kind": "split",
+    "entry": "005aa760",
+    "bytes": 11,
+    "population": "population-2913",
+    "source": "src/recovered/classes/Megawealth/005aa760.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "005aa770",
+    "bytes": 13,
+    "population": "population-124",
+    "source": "src/recovered/classes/Megawealth/005aa770.cpp",
+    "cause": "frozen in another population's inventory pass (population-124)"
+   },
+   {
+    "kind": "split",
+    "entry": "005aa780",
+    "bytes": 36,
+    "population": "population-66",
+    "source": "src/recovered/classes/Megawealth/005aa780.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   },
+   {
+    "kind": "split",
+    "entry": "005aa7b0",
+    "bytes": 67,
+    "population": "population-2395",
+    "source": "src/recovered/classes/MultiplayerObserverTeam/MultiplayerObserverTeam_constructor_005aa7b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2395)"
+   },
+   {
+    "kind": "split",
+    "entry": "005aa800",
+    "bytes": 13,
+    "population": "population-18",
+    "source": "src/recovered/classes/MultiplayerObserverTeam/005aa800.cpp",
+    "cause": "frozen in another population's inventory pass (population-18)"
+   },
+   {
+    "kind": "split",
+    "entry": "005aa810",
+    "bytes": 30,
+    "population": "population-66",
+    "source": "src/recovered/classes/MultiplayerObserverTeam/005aa810.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   }
+  ],
+  "unit_functions": 21
  }
 }
