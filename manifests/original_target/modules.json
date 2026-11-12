@@ -38941,5 +38941,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 22
+ },
+ "stbuffer": {
+  "source": "src/recovered/stbuffer.cpp",
+  "route": "A",
+  "unit": "stbuffer.cpp",
+  "data": [],
+  "population": "population-3761",
+  "form": "one include block",
+  "switches": [
+   "STATIC_BUFFER_DECLARE_LIFETIME"
+  ],
+  "include_blocks": [
+   {
+    "before": "0069a180",
+    "lines": 8
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 5
  }
 }
