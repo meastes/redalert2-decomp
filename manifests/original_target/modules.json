@@ -43955,5 +43955,40 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 25
+ },
+ "wdtgameoptions": {
+  "source": "src/recovered/wdtgameoptions.cpp",
+  "route": "A",
+  "unit": "wdtgameoptions.cpp",
+  "data": [],
+  "population": "population-4421",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00728480",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00728970",
+    "bytes": 5,
+    "population": "population-3817",
+    "source": "src/recovered/00728970.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00728b70",
+    "bytes": 30,
+    "population": "population-3353",
+    "source": "src/recovered/unowned/unknown_table_lookup_00728b70.cpp",
+    "cause": "frozen in another population's inventory pass (population-3353)"
+   }
+  ],
+  "unit_functions": 30
  }
 }
