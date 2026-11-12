@@ -284,7 +284,7 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
     table = next((r.get('references') or {} for r in free if r['population'] == pid), {})
     separate = pid in {p['id'] for p in catalog.get('populations', []) if p.get('separate_units')}
     for row in free:
-        if '__asm' in read(row['source']):
+        if re.search(r'\b_?_asm\b', read(row['source'])):     # (`__asm` or `_asm`)
             residual(row, 'kept', 'evidenced inline assembly: the row keeps its per-file attribution')
         elif row['population'] == pid and row['options'] == options and separate:
             residual(row, 'kept', '%s compiles each source alone (separate units): no unit file to join' % pid)
