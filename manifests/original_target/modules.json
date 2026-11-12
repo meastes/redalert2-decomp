@@ -33319,5 +33319,70 @@
    }
   ],
   "unit_functions": 37
+ },
+ "conquer": {
+  "source": "src/recovered/conquer.cpp",
+  "route": "A",
+  "unit": "conquer.cpp",
+  "data": [],
+  "population": "population-4456",
+  "form": "one include block",
+  "switches": [
+   "RA2_CONQUER_IPX_CALL_BACK",
+   "UNKNOWN_BEACONS_DECLARE_TEXT",
+   "UNKNOWN_BEACONS_DECLARE_MEMBERS",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "00481650",
+    "lines": 45
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00481840",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/00481840.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "kept",
+    "entry": "00481bf0",
+    "bytes": 780,
+    "population": "population-4456",
+    "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+    "cause": "evidenced inline assembly: the row keeps its per-file attribution"
+   },
+   {
+    "kind": "split",
+    "entry": "00482100",
+    "bytes": 8,
+    "population": "population-42",
+    "source": "src/recovered/00482100.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "00482af0",
+    "bytes": 19,
+    "population": "population-2913",
+    "source": "src/recovered/00482af0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "00482e00",
+    "bytes": 1,
+    "population": "population-4352",
+    "source": "src/recovered/00482e00.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   }
+  ],
+  "unit_functions": 41
  }
 }

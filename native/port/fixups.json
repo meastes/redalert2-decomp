@@ -1883,21 +1883,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/IPX_Call_Back_00482110.cpp",
+   "source": "src/recovered/conquer.cpp",
    "old": "    if (unknown_session_a3d298.Type == 4 && !unknown_session_a3d298.NetOpen) {\n",
    "new": "    if (unknown_session_a3d298.Type == 4 && !unknown_session_a3f616) {   // NATIVE: NetOpen through 0x00A3F616's name\n",
    "why": "IPX_Call_Back 0x00482110 reads Session.NetOpen (+0x237E) through its own variant of shared/session_state.hpp (RA2_CONQUER_IPX_CALL_BACK); natively that variant places the member 3 bytes away from the one the other units (and the member alias of unknown_session_a3f616, 0x00A3F616) use, so the LAN lobby's NetOpen = true (Net_Join_Dialog 0x005BD070) was never seen and IPX_Call_Back took every lobby packet off the global queue: two games never saw each other (Scout1209 r8). The reads go through the global name, the same storage the writers use. The exact build is untouched.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/IPX_Call_Back_00482110.cpp",
+   "source": "src/recovered/conquer.cpp",
    "old": "    if (!unknown_session_a3d298.NetOpen) {\n",
    "new": "    if (!unknown_session_a3f616) {   // NATIVE: NetOpen through 0x00A3F616's name\n",
    "why": "IPX_Call_Back 0x00482110 reads Session.NetOpen (+0x237E) through its own variant of shared/session_state.hpp (RA2_CONQUER_IPX_CALL_BACK); natively that variant places the member 3 bytes away from the one the other units (and the member alias of unknown_session_a3f616, 0x00A3F616) use, so the LAN lobby's NetOpen = true (Net_Join_Dialog 0x005BD070) was never seen and IPX_Call_Back took every lobby packet off the global queue: two games never saw each other (Scout1209 r8). The reads go through the global name, the same storage the writers use. The exact build is untouched.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/IPX_Call_Back_00482110.cpp",
+   "source": "src/recovered/conquer.cpp",
    "old": "extern int unknown_probe_delay_7d333c;\n",
    "new": "extern int unknown_probe_delay_7d333c;\nextern bool unknown_session_a3f616;   // NATIVE: Session.NetOpen (0x00A3F616)\n",
    "why": "IPX_Call_Back 0x00482110 reads Session.NetOpen (+0x237E) through its own variant of shared/session_state.hpp (RA2_CONQUER_IPX_CALL_BACK); natively that variant places the member 3 bytes away from the one the other units (and the member alias of unknown_session_a3f616, 0x00A3F616) use, so the LAN lobby's NetOpen = true (Net_Join_Dialog 0x005BD070) was never seen and IPX_Call_Back took every lobby packet off the global queue: two games never saw each other (Scout1209 r8). The reads go through the global name, the same storage the writers use. The exact build is untouched.",
