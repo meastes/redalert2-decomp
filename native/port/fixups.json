@@ -443,7 +443,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/MixFileClass_CCFileClass/MixFileClass_constructor_005952f0.cpp",
+   "source": "src/recovered/mixfile.cpp",
    "old": "    unsigned IsEncrypted : 1;\n};",
    "new": "    unsigned IsEncrypted : 1;\n    unsigned native_rest : 30;   // NATIVE: VC6's 32-bit bit-field unit\n};",
    "why": "MixFileAlternate under #pragma pack(1): VC6 starts a new 4-byte unsigned unit for the bit-fields after short First (sizeof 6, IsDigest/IsEncrypted bits 0/1 of byte 2); clang's arm64 layout packs them into one byte (sizeof 3), so straw->Get(&alternate, 4) wrote past the local (ASan stack-buffer-overflow, Scout1083). The unnamed rest of the unit restores sizeof 6; the two flags keep their bits.",
