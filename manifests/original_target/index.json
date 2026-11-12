@@ -2301,6 +2301,10 @@
       {
         "path": "src/shared/version.hpp",
         "sha256": "c77cae65372646b67eebfb8e2994653540fc4ff83d5542496a9fbc42a4fdcd5b"
+      },
+      {
+        "path": "src/shared/win32_types.hpp",
+        "sha256": "18725a745f0c6d0e7351436e6e34f4ee5162296820182f8cae6a1983d22ce4b9"
       }
     ],
     "source_quality_checkpoint": {
@@ -14417,7 +14421,7 @@
     "population-3814": "e47bee126d6ceafc1b104d5c16cc667f4339bd09546194cbb48167654a4fb831",
     "population-3815": "088f93b8f692e778aa8459f9d58d5673b03cc462d0057fff6866962b3b7fac83",
     "population-3816": "9de726f6bb601a0fa0b4414dd98d70fea181053c795eb49753f8b2c73cdadfd7",
-    "population-3817": "b87b2b9cda3f5e1e789900726995aa59c7e5fbf8cadaa1106a261151bc2b908b",
+    "population-3817": "a11c79c66e38c046185cbedd0a2d2444e4392c7ddd86d1b87b70eac20f8bf618",
     "population-3818": "8089cef2299374a75a5beda8ba425ba745b91579c91ee6e2ee0e843f179cf876",
     "population-3819": "15d313cbb2da3cf01c42c34fdfb4f3cd4c46bf04e659f3eb5452b884c82fb521",
     "population-382": "3a58c84da48399768a7c4f6e37afe4f673dc92e855fa8b86fa235930267cdc9e",
