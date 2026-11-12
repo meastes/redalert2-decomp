@@ -4,8 +4,8 @@
     "id": "population-3943",
     "inventory_sha256": "fa25448e4455e604b027056d8f46436c1b25fbcc1f3c1b7ee08d722896aece56",
     "gaps_sha256": "57480b68f1ddfbf7ad69c897684c743a762962f4de40560ebfbc5a7768a78971",
-    "historical_population_sha256": "9a839dc923ba48a95bfd5f7d27f523f006a13445e2198d9882eeb49a1aa14eb6",
-    "historical_acceptance_sha256": "16efdb80caa7640c17cccaf56f2462b245aa37f132a2e1f5320b4641b551cd80"
+    "historical_population_sha256": "c58a4c86069f4382ba059a75dd63acab730bc38a45e4c61baa22342824c1f709",
+    "historical_acceptance_sha256": "1d733b4c2a92b166fad2ffd23084ec69aff8e58178aaf23e7eb4cdadb8d52ee9"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11159,13 +11159,12 @@
           "resolved": 8635520
         }
       ],
-      "source_sha256": "44e870d2ceb7a71c76f9a288755883f22bf85e604cd40c474581ed780e9447b1",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_diagonal_init_00413800.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_00413800",
       "source_order": 183982
     },
     {
@@ -11210,13 +11209,12 @@
           "resolved": 8635592
         }
       ],
-      "source_sha256": "8237240c58e549a7badc070c5ec983771429f86ddd747d0d5c3f01a7aedb96e4",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_b_init_00413830.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_00413830",
       "source_order": 183983
     },
     {
@@ -11261,13 +11259,12 @@
           "resolved": 8635576
         }
       ],
-      "source_sha256": "1f84b3d25c9339fc8b8f6977cdc403321c1df705931afb5ceb2ee23a2ca70046",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_c_init_00413850.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_00413850",
       "source_order": 183984
     },
     {
@@ -11312,13 +11309,12 @@
           "resolved": 8635568
         }
       ],
-      "source_sha256": "2ee9a25259779fb1000330e5682ac4f8264b1aa1ff95837fc58540e8d3ea7029",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_angle45_init_00413870.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_00413870",
       "source_order": 183985
     },
     {
@@ -11363,13 +11359,12 @@
           "resolved": 8635528
         }
       ],
-      "source_sha256": "72ad25a498df1c141fd6f5581d1fdfa8f479f2226e4f81456092680da5e70790",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_angle60_init_00413890.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_00413890",
       "source_order": 183986
     },
     {
@@ -11414,13 +11409,12 @@
           "resolved": 8635488
         }
       ],
-      "source_sha256": "948e932a6ae372d6f2fddc10572bb08dcae9b5d0dc258bc351ba5dec84fe8f2f",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_angle90_init_004138b0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_004138b0",
       "source_order": 183987
     },
     {
@@ -11497,13 +11491,12 @@
           "resolved": 8635600
         }
       ],
-      "source_sha256": "df7f75b0e5c306f9393416bdc3b5c57d73ca34fff3b644d55e490c605110fd0a",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_g_init_004138d0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_004138d0",
       "source_order": 183988
     },
     {
@@ -11556,13 +11549,12 @@
           "resolved": 8635536
         }
       ],
-      "source_sha256": "1906a7be377aa3208dc9c6df3abc78ec7b903a1c2455e880f915cad897be60c9",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_h_init_00413910.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_00413910",
       "source_order": 183989
     },
     {
@@ -11615,13 +11607,12 @@
           "resolved": 8635560
         }
       ],
-      "source_sha256": "7683a2d2db36ee3371a76934e4e66b841949408321d7e8025cd710aa076f5d59",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_i_init_00413940.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_00413940",
       "source_order": 183990
     },
     {
@@ -11674,13 +11665,12 @@
           "resolved": 8635584
         }
       ],
-      "source_sha256": "4fcfff498675b9c1de908b1c6f20fe4557f19213b5a5a4dad353eccd6898b787",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_j_init_00413970.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_00413970",
       "source_order": 183991
     },
     {
@@ -11717,13 +11707,12 @@
           "resolved": 8635514
         }
       ],
-      "source_sha256": "238891b6418de0e990e9383d5e595babb3c17e6369839d3ec5ce6661b1b6b9c2",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_k_init_004139a0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_004139a0",
       "source_order": 183992
     },
     {
@@ -11768,13 +11757,12 @@
           "resolved": 8635552
         }
       ],
-      "source_sha256": "7895f3bb446bef130b95a51225eaaf74cfe12f48a85ef107f8c41e16cd1a4921",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_l_init_004139b0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_004139b0",
       "source_order": 183993
     },
     {
@@ -11827,13 +11815,12 @@
           "resolved": 8635508
         }
       ],
-      "source_sha256": "e537cb4b28057d5ace059956519a3f2a77fa0156a12b11bc45c9e6fd6e500651",
-      "source": "src/recovered/header_statics/00413800/HeaderStatics_static_rect_init_004139d0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_static_rect_init_004139d0",
       "source_order": 183994
     },
     {
@@ -11862,13 +11849,12 @@
           "resolved": 4294951062
         }
       ],
-      "source_sha256": "bb1a33b39b5fb8ae70b44e5c6d872305e6c8386dbf748317b8715b6fdcce1a1b",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_AddRef_00414000.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_AddRef_00414000",
       "source_order": 184000
     },
     {
@@ -11897,13 +11883,12 @@
           "resolved": 4294951062
         }
       ],
-      "source_sha256": "af7cc5c0d415d0a0b349ee0064970c4646773c855d474d6b0ae5b0cb12dceaa6",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Release_00414010.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Release_00414010",
       "source_order": 184001
     },
     {
@@ -11932,13 +11917,12 @@
           "resolved": 717943
         }
       ],
-      "source_sha256": "ac654f6d3e58c38a926ef81992cee6207a9455b0437e2624930cf5161fcbb620",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot77_00417560.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot77_00417560",
       "source_order": 184021
     },
     {
@@ -11967,13 +11951,12 @@
           "resolved": 2837767
         }
       ],
-      "source_sha256": "6dbc97b4e7dd36c99266150d400573eddfde282fe141f697681e0e355337e30f",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot200_00417580.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot200_00417580",
       "source_order": 184022
     },
     {
@@ -12002,13 +11985,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "9a2c261e6aa8343e99ee796d4facbe3a5589c3d6acdb1fb271a8de6c7dbea92b",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Pose_Dir_00417890.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Pose_Dir_00417890",
       "source_order": 184025
     },
     {
@@ -12037,13 +12019,12 @@
           "resolved": 717500
         }
       ],
-      "source_sha256": "5ebd74534ebed9dd06436089d2b0c04d6f3ab141288e907c498c25c2e903002c",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Save_0041ad10.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Save_0041ad10",
       "source_order": 184046
     },
     {
@@ -12063,13 +12044,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "8235d5949e38c0f74558c1a2c1d5c7498ca2adb5ff9612d589492fcaf3321fc1",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot207_0041b030.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot207_0041b030",
       "source_order": 184058
     },
     {
@@ -12089,13 +12069,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0c137b42b6078c7bd1130b58b2d7c646d9256cf2e05f05ea0ed9a8d08a179f32",
       "relocations": [],
-      "source_sha256": "ea7a274f6cb3a23551a9c895d78647814825682c8d582b93100752a99d84f24a",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot242_0041b110.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot242_0041b110",
       "source_order": 184062
     },
     {
@@ -12115,13 +12094,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "845f0fca0b527f8e3d67f935d4ba9d9ff1fbfdeecb23411c645d97cde2ebc39c",
       "relocations": [],
-      "source_sha256": "2b302e69dffd81cb4aad58f1d55159eb855fb47abd8404cf3b362d13f9d5e50e",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Size_Of_0041b570.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Size_Of_0041b570",
       "source_order": 184076
     },
     {
@@ -12141,13 +12119,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "19b223c8571b1c77168d2cce1d14e0e191da4c5d4f24609f4cc5781c903a40a6",
       "relocations": [],
-      "source_sha256": "ac017aacd381e1e1894c0207f08aaa9b3d5e035a8286cc2e16da4d40b2e3e377",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Kind_Of_0041b580.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Kind_Of_0041b580",
       "source_order": 184077
     },
     {
@@ -12200,13 +12177,12 @@
           "resolved": 8002524
         }
       ],
-      "source_sha256": "e2d0db0fc2874575da0c342d5bd3f9f3a59820fa38e8d611b8f854d6852596c0",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_GetClassID_0041b590.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_GetClassID_0041b590",
       "source_order": 184078
     },
     {
@@ -12226,13 +12202,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2799f01bfc6cd899ef1f6383dfb9685e28c35ee9f1f3c28d1cccc9150bbb63d6",
       "relocations": [],
-      "source_sha256": "7056c0e84d660e5df423b600c30d0daeaaa5dbf4701437505af16ed40ab27dcd",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot35_0041b5d0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot35_0041b5d0",
       "source_order": 184079
     },
     {
@@ -12269,13 +12244,12 @@
           "resolved": 3565334
         }
       ],
-      "source_sha256": "1708175f9a4b0b232281b23776aa155f0c827de840dc4ae5c3995602c0e821cf",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_scalar_deleting_destructor_0041b610.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_scalar_deleting_destructor_0041b610",
       "source_order": 184082
     },
     {
@@ -12304,13 +12278,12 @@
           "resolved": 1547396
         }
       ],
-      "source_sha256": "b30840d3ce07c10dcbd87da5b7350d4022d167cc54b76bfc8395d32b65ec5eb8",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Commence_0041afc0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Commence_0041afc0",
       "source_order": 184056
     },
     {
@@ -12330,13 +12303,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "d6bb048e016b43876243bfdd98eac5ffa24b58c76f6eb7336a50461c81cf4030",
       "relocations": [],
-      "source_sha256": "e8e20096fa15cd7a562ecabad9d9abdeb42120332059fd01b1496d99118cbefc",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot31_0041b040.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot31_0041b040",
       "source_order": 184059
     },
     {
@@ -12356,13 +12328,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "92e62488513874ddb117144bc6a56b03d11aad98d015bf02848d16f497e9eb92",
       "relocations": [],
-      "source_sha256": "f6c5079e11ad93779b4adaecab8847f19a8ba366acd8bd00398d41afb9071b7c",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Is_Fighter_0041af90.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Is_Fighter_0041af90",
       "source_order": 184054
     },
     {
@@ -12382,13 +12353,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "8c8bbd8fad1ba5d328de100ba0ca8e91049c5c2407d20aeadadc6e640c2400ad",
       "relocations": [],
-      "source_sha256": "dad61d16af3ab7aec85483d470b11d47fdca3968a088af449efbff327b3fe698",
-      "source": "src/recovered/classes/IndexClass_long_AbstractClass_ptr/IndexClass_long_AbstractClass_ptr_search_compfunc_0041ba10.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IndexClass_long_AbstractClass_ptr_search_compfunc_0041ba10",
       "source_order": 184093
     },
     {
@@ -12408,13 +12378,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "ea57a93ca6ac0c965847e28f0f86b37dc31736a041727844b8a96c0fe200e2ae",
       "relocations": [],
-      "source_sha256": "e012bcea57ce99881efb417325c725193feb5d475523a58ba8cb402d744f69dd",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Class_Of_0041b600.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Class_Of_0041b600",
       "source_order": 184081
     },
     {
@@ -12771,13 +12740,12 @@
           "resolved": 11272028
         }
       ],
-      "source_sha256": "7db954543fce75b76438a4701538d31e9a16084f276b0c590ee4766c864f6c9a",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_constructor_00413a40.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_constructor_00413a40",
       "source_order": 183996
     },
     {
@@ -12854,13 +12822,12 @@
           "resolved": 879587
         }
       ],
-      "source_sha256": "3343a6dfd705aee76f696fbe90db77a4e2f545f7094fbe677445fb88ee035535",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Init_00413ca0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Init_00413ca0",
       "source_order": 183997
     },
     {
@@ -13185,13 +13152,12 @@
           "resolved": 716059
         }
       ],
-      "source_sha256": "26e796406a938cf156f933768f95c00206365bb3a1854ff724a1230d6770155f",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_destructor_00413da0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_destructor_00413da0",
       "source_order": 183998
     },
     {
@@ -13228,13 +13194,12 @@
           "resolved": 8003712
         }
       ],
-      "source_sha256": "ca9d5254e12f7c1046ff0ccc89a10f7183e6a3b2ed765bce5412bb715a684f26",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_QueryInterface_00413fa0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_QueryInterface_00413fa0",
       "source_order": 183999
     },
     {
@@ -13311,13 +13276,12 @@
           "resolved": 10736280
         }
       ],
-      "source_sha256": "6f8bd5b195ed104beeeaeb26e5a8e2835ca2136df853cb4ea708ad8b0b691d0d",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_HUNT_004146c0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_HUNT_004146c0",
       "source_order": 184004
     },
     {
@@ -13354,13 +13318,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "bc188eb491b3a2abe6865c944c0d99019fa5429f1e83986fed4e47bcc6ff8aae",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_PARADROP_APPROACH_00415190.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_PARADROP_APPROACH_00415190",
       "source_order": 184007
     },
     {
@@ -13445,13 +13408,12 @@
           "resolved": 1256696
         }
       ],
-      "source_sha256": "737c9dee659bba35f4b20437cfb87e490af1b2ee7e831bcc78130c60aa981161",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_RETREAT_00415300.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_RETREAT_00415300",
       "source_order": 184009
     },
     {
@@ -13544,13 +13506,12 @@
           "resolved": 1256354
         }
       ],
-      "source_sha256": "01631520acf2af4956d4a73e147ca0472b9fe21099236eef4ede3050c34328b5",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Exit_Object_004153c0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Exit_Object_004153c0",
       "source_order": 184010
     },
     {
@@ -13635,14 +13596,13 @@
           "resolved": 4289833
         }
       ],
-      "source_sha256": "08ebd4634658268808e9cc0d6bf388ab7a9fe04fecfa53edb937f605424b98f3",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 36,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot78_004174b0.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot78_004174b0",
       "source_order": 184020
     },
     {
@@ -13679,13 +13639,12 @@
           "resolved": 740833
         }
       ],
-      "source_sha256": "1a817ff0a80f5f2c12b050517418ed08879c16256693e8c9bae74efa270551cd",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot27_00417840.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot27_00417840",
       "source_order": 184024
     },
     {
@@ -13786,13 +13745,12 @@
           "resolved": 8185064
         }
       ],
-      "source_sha256": "2e95c77cd62127a22819a139ee29338438c498fbcff1f6fdbf8931b870ccd806",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot182_00418cf0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot182_00418cf0",
       "source_order": 184029
     },
     {
@@ -13885,13 +13843,12 @@
           "resolved": 1372760
         }
       ],
-      "source_sha256": "7780a0b01d4c7a05376b686d3a7f5ebf4a794ff9f4df58d20c845299195aff23",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Can_Enter_Cell_00418e00.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Can_Enter_Cell_00418e00",
       "source_order": 184030
     },
     {
@@ -13920,13 +13877,12 @@
           "resolved": 651039
         }
       ],
-      "source_sha256": "3a98028f05bce0e1ee7bcaa33930c579bacd76a4245fb712a78d02fe14a7c3ec",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot183_00419cb0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot183_00419cb0",
       "source_order": 184035
     },
     {
@@ -13955,13 +13911,12 @@
           "resolved": 1553400
         }
       ],
-      "source_sha256": "6925d6935245ede8a6ff79c178aacc3861842a12716b6236d3dbc0a5ca8655e8",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Scatter_00419cd0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Scatter_00419cd0",
       "source_order": 184036
     },
     {
@@ -13998,13 +13953,12 @@
           "resolved": 702438
         }
       ],
-      "source_sha256": "005f7eec29f8fd51a611b4cd3bfd387cdfcfd07b2a2d80e4a652a9355ed0e53b",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_GUARD_AREA_0041a080.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_GUARD_AREA_0041a080",
       "source_order": 184038
     },
     {
@@ -14049,13 +14003,12 @@
           "resolved": 1803679
         }
       ],
-      "source_sha256": "5ddd01a32878721b09085db3a7da6d82a09b58105b9e995eb53dee83f1e2ce0c",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot218_0041a120.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot218_0041a120",
       "source_order": 184039
     },
     {
@@ -14084,13 +14037,12 @@
           "resolved": 3650601
         }
       ],
-      "source_sha256": "9212d741e8fe018e8c4e8c9dd1bef31e72334c9f7b2b8d06700d44c76dfbede2",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_In_Which_Layer_0041a500.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_In_Which_Layer_0041a500",
       "source_order": 184041
     },
     {
@@ -14207,13 +14159,12 @@
           "resolved": 1243739
         }
       ],
-      "source_sha256": "6662d9d57b7ef8925f3d06532db2bb760c822f8797319e6c499d70dd6eee9f09",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Look_0041a530.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Look_0041a530",
       "source_order": 184042
     },
     {
@@ -14233,13 +14184,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "cfb64ce491189a1338c7d9246e63533b833eed326954c786c8a05202acb3f3d0",
       "relocations": [],
-      "source_sha256": "882df271358d8263a3240524dcdfa0a7cae113664d2055438da3b1712c87a732",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot122_0041ad30.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot122_0041ad30",
       "source_order": 184047
     },
     {
@@ -14300,13 +14250,12 @@
           "resolved": 496009
         }
       ],
-      "source_sha256": "3a05bf946dc05b359db00a985f3a3307eb7d540780c447fde579807e547082b0",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Compute_CRC_0041ad60.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Compute_CRC_0041ad60",
       "source_order": 184048
     },
     {
@@ -14335,13 +14284,12 @@
           "resolved": 710301
         }
       ],
-      "source_sha256": "dab266edd143d2d2d38c7496b7db1c650e33f9338c407b0cd00be81b84feeb72",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Detach_0041adb0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Detach_0041adb0",
       "source_order": 184049
     },
     {
@@ -14386,13 +14334,12 @@
           "resolved": 2212002
         }
       ],
-      "source_sha256": "4551d7ce7aac6a92be723db890441a3ee2ebc95c36f70a24a956e853884f0a4f",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Landing_Altitude_0041adf0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Landing_Altitude_0041adf0",
       "source_order": 184050
     },
     {
@@ -14445,13 +14392,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "c03a56ba754b08b7333243ffa80872c29d584db6e91420bf9e0f0ec1cf8f78da",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Landing_Direction_0041aeb0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Landing_Direction_0041aeb0",
       "source_order": 184051
     },
     {
@@ -14471,13 +14417,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "17c07ba0e02b02457bedfefc558669ae75bb403111b976bf838d242f6218ab23",
       "relocations": [],
-      "source_sha256": "6075eece7a58d68ea0283039deb957d6ae79c27c122eee4dc84ccdb4ab416aa3",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Is_Loaded_0041af20.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Is_Loaded_0041af20",
       "source_order": 184052
     },
     {
@@ -14497,13 +14442,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "1681f132411a7989cc517b667ab2e3ca337b4e8f0bf20eef50f66de1f7210aac",
       "relocations": [],
-      "source_sha256": "b108fc4f30bb0c4177f2c07846e5e18b60e37c60e976f476031723903c68afc7",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Is_Strafe_0041af40.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Is_Strafe_0041af40",
       "source_order": 184053
     },
     {
@@ -14523,13 +14467,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "fcf98e350b3ba9a0f161daabd25d722b52b83167e4ff55a5095ec65c2f689c0e",
       "relocations": [],
-      "source_sha256": "3a3c72f20f9fb443a4d5b2898a3d58104bc6fdef3447954f06800f20df194c20",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Is_Locked_0041afb0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Is_Locked_0041afb0",
       "source_order": 184055
     },
     {
@@ -14558,13 +14501,12 @@
           "resolved": 2750832
         }
       ],
-      "source_sha256": "b49185cf4ded754af7526c6f1005645e247d093ab7db563ad48c9a5334945e7c",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot282_0041afd0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot282_0041afd0",
       "source_order": 184057
     },
     {
@@ -14609,13 +14551,12 @@
           "resolved": 3647668
         }
       ],
-      "source_sha256": "e2460cd86c7d16acea9236803e28c60742684238df89f781386d6ae4d026f8aa",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_In_Air_0041b050.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_In_Air_0041b050",
       "source_order": 184060
     },
     {
@@ -14660,13 +14601,12 @@
           "resolved": 3647572
         }
       ],
-      "source_sha256": "b2c7744de0eab3bf8b0a148d3110030c5710c7e3ad6df92f1037dce281de7190",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_On_Ground_0041b0b0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_On_Ground_0041b0b0",
       "source_order": 184061
     },
     {
@@ -14695,13 +14635,12 @@
           "resolved": 1545666
         }
       ],
-      "source_sha256": "da01230d324e5db9766c0538e78118d851a6d3699669885b3f76db2cf384b392",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Set_Mission_0041b120.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Set_Mission_0041b120",
       "source_order": 184063
     },
     {
@@ -14730,13 +14669,12 @@
           "resolved": 1547037
         }
       ],
-      "source_sha256": "bf04babbeec3e9d011000e6181504979032af489decd3174ad902198b2d8e5c4",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_QueueMission_0041b160.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_QueueMission_0041b160",
       "source_order": 184064
     },
     {
@@ -14765,13 +14703,12 @@
           "resolved": 706792
         }
       ],
-      "source_sha256": "7b0dfc7a067c0235d739b53832e3b416a70f6f924f9e62ef6e04ee5bea1e73fa",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Override_Mission_0041b1a0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Override_Mission_0041b1a0",
       "source_order": 184065
     },
     {
@@ -14800,13 +14737,12 @@
           "resolved": 730868
         }
       ],
-      "source_sha256": "7c33a8829f25b3d6af300de73f1f86fc3cca6ee81f6fc80c5cd6014e02d1eb78",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot299_0041b1e0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot299_0041b1e0",
       "source_order": 184066
     },
     {
@@ -14835,13 +14771,12 @@
           "resolved": 644591
         }
       ],
-      "source_sha256": "90cbfae74a5d9435c3aba362b8ba15a0af6103cbadb7e3e684546d321295b60b",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot162_0041b5e0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot162_0041b5e0",
       "source_order": 184080
     },
     {
@@ -14870,13 +14805,12 @@
           "resolved": 4294935894
         }
       ],
-      "source_sha256": "51d34399a4057aed04f47933612969a570fa9b79badb69a8d6193523cea5c8dc",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_QueryInterface_adjustor_thunk_0041ba40.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_QueryInterface_adjustor_thunk_0041ba40",
       "source_order": 184094
     },
     {
@@ -14905,13 +14839,12 @@
           "resolved": 4294935974
         }
       ],
-      "source_sha256": "8550f87e9282a997a6d59cbd50757cc19c0a7f6b0f1a8469a4bfab9f448ff3a7",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_AddRef_adjustor_thunk_0041ba50.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_AddRef_adjustor_thunk_0041ba50",
       "source_order": 184095
     },
     {
@@ -14940,13 +14873,12 @@
           "resolved": 4294935974
         }
       ],
-      "source_sha256": "7c6b5223265cb6b30d8865bb3e2c6dae6503d7a16b53e3ada59b1849876d3bd4",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Release_adjustor_thunk_0041ba60.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Release_adjustor_thunk_0041ba60",
       "source_order": 184096
     },
     {
@@ -15168,13 +15100,12 @@
           "resolved": 368660
         }
       ],
-      "source_sha256": "7da9210d4b4b9cfca7f67bee5f7ed96a0d6f6992bb3e419cfbdbbd3298f513dc",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot28_004175a0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot28_004175a0",
       "source_order": 184023
     },
     {
@@ -15363,13 +15294,12 @@
           "resolved": 697840
         }
       ],
-      "source_sha256": "c14f213e95733f9714dba94a4bab13c7f54e9196e43dd48bc91242295b812672",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_GUARD_00419d00.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_GUARD_00419d00",
       "source_order": 184037
     },
     {
@@ -15654,13 +15584,12 @@
           "resolved": 2641437
         }
       ],
-      "source_sha256": "b2aacbaa92cb365d3b40e5f0c68fa41e349be70ede3832663eb84e77d35ecf7a",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Load_0041ab80.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Load_0041ab80",
       "source_order": 184045
     },
     {
@@ -15680,13 +15609,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "c0dce4659502e6332db1893ff865491bf4036317f13a2fef7d70e73ef137bfc3",
       "relocations": [],
-      "source_sha256": "0bbac608a92ee3124cbbbbdc373ba8e1d8a4c6a052cf2e7079af0d29aaa614bf",
-      "source": "src/recovered/classes/ObjectClass/ObjectClass_unknown_slot40_0041b240.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ObjectClass_unknown_slot40_0041b240",
       "source_order": 184067
     },
     {
@@ -15706,13 +15634,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "c0dce4659502e6332db1893ff865491bf4036317f13a2fef7d70e73ef137bfc3",
       "relocations": [],
-      "source_sha256": "4eda9b53c0067a7b010c80fba8576048e2df13fb9350d0cfce8e21f945170454",
-      "source": "src/recovered/classes/ObjectClass/ObjectClass_unknown_slot42_0041b270.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ObjectClass_unknown_slot42_0041b270",
       "source_order": 184068
     },
     {
@@ -15732,13 +15659,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "130d9cd366935f9f5b26b03626848e262317cfc0894d925ba96ee2a5fbbbdaae",
       "relocations": [],
-      "source_sha256": "ad56b316ae1a30eccdfb15000a1a1f833f8f07ea3a80c3a3a19877d09256cad4",
-      "source": "src/recovered/classes/ObjectClass/ObjectClass_unknown_slot44_0041b2a0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ObjectClass_unknown_slot44_0041b2a0",
       "source_order": 184069
     },
     {
@@ -15758,13 +15684,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "104e230d6b734e8ec9c78b8d66a477c0010df9a7c154c2a04b72cec3ce904be4",
       "relocations": [],
-      "source_sha256": "9c186d25b467c81b067a3fe9748dcccc4e178168ee6ab096929762cd335185a7",
-      "source": "src/recovered/classes/ObjectClass/ObjectClass_unknown_slot104_0041b320.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ObjectClass_unknown_slot104_0041b320",
       "source_order": 184070
     },
     {
@@ -15784,13 +15709,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "d2a66a7fbd5be925abf410ac486efb7409991d9642cb4b854297e66dc3f56380",
       "relocations": [],
-      "source_sha256": "6a86bbf1304b006aff27c3da1370ec8f39f839a1fc90bc9d100a4705e24ba782",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Is_Civilian_Passenger_004139f0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Is_Civilian_Passenger_004139f0",
       "source_order": 183995
     },
     {
@@ -15883,13 +15807,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "62b290df240d4b366ca67b41b9fc57b295d713dac47d26dd3741d9cfa34b6d11",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Place_00414020.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Place_00414020",
       "source_order": 184002
     },
     {
@@ -16054,13 +15977,12 @@
           "resolved": 10748840
         }
       ],
-      "source_sha256": "605060f115050b0131b035e2d4a281a1a6a994ebb0bc94129c06e70e5ad0fce6",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Write_INI_0041a6c0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Write_INI_0041a6c0",
       "source_order": 184043
     },
     {
@@ -16529,13 +16451,12 @@
           "resolved": 894920
         }
       ],
-      "source_sha256": "5ded230f9d1a8d1de8f63e11260a30365990c097a2997df14261f018185eb3b3",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Read_INI_0041a840.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Read_INI_0041a840",
       "source_order": 184044
     },
     {
@@ -16828,13 +16749,12 @@
           "resolved": 343202
         }
       ],
-      "source_sha256": "3acf2f9350c9b13fac46e16fa0bc7d472687206b3eeac3c3bf7c2d74d840fdf3",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_AI_004147f0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_AI_004147f0",
       "source_order": 184005
     },
     {
@@ -16951,13 +16871,12 @@
           "resolved": 41302
         }
       ],
-      "source_sha256": "bef2a74199324af9b7d07717472265e145dfcaea0d6add24b7d8f363ab04234b",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Damage_Response_00415e70.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Damage_Response_00415e70",
       "source_order": 184013
     },
     {
@@ -17058,13 +16977,12 @@
           "resolved": 8806216
         }
       ],
-      "source_sha256": "95655028414534c18c4cae59b3d3f24ae28293c829308d35e877775b8c537130",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Is_Landing_Cell_Available_00419250.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Is_Landing_Cell_Available_00419250",
       "source_order": 184032
     },
     {
@@ -17084,13 +17002,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "86d602c279b3d518baa9c9a9c1b95b383526f63f7d48accb01dff0369658b3be",
       "relocations": [],
-      "source_sha256": "f88810fc7e247d1850a07be83903603511317222d9d6e97c90501dffc8a7b2d3",
-      "source": "src/recovered/classes/UnknownVector3/UnknownVector3_constructor_0041b630.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownVector3_constructor_0041b630",
       "source_order": 184083
     },
     {
@@ -17119,13 +17036,12 @@
           "resolved": 650402
         }
       ],
-      "source_sha256": "422c3bc4018e7be9eb7998d78c08c2ec0b47203882c553b12772a7f9cc1c1d23",
-      "source": "src/recovered/classes/AircraftVectorXY/AircraftVectorXY_Length_0041b750.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftVectorXY_Length_0041b750",
       "source_order": 184085
     },
     {
@@ -17162,13 +17078,12 @@
           "resolved": 3553631
         }
       ],
-      "source_sha256": "43013af072d012f5cc97b6e2fed05d2e8a03a7f2cd0773fc4e60826f79123aca",
-      "source": "src/recovered/classes/UnknownVector3/UnknownVector3_length_0041b780.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownVector3_length_0041b780",
       "source_order": 184086
     },
     {
@@ -17197,13 +17112,12 @@
           "resolved": 650279
         }
       ],
-      "source_sha256": "bda3216dfc6cb854a8381905f9053ee12dae489fa7d61c191ed65c1963975c9c",
-      "source": "src/recovered/classes/TVelocity3D/TVelocity3D_Length3_0041b7c0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TVelocity3D_Length3_0041b7c0",
       "source_order": 184087
     },
     {
@@ -17248,13 +17162,12 @@
           "resolved": 7976464
         }
       ],
-      "source_sha256": "023dd68f9fdc17df0a5e2343a2c55a2b7171b7dc83e1fed9a13ef969db650f7a",
-      "source": "src/recovered/classes/TVelocity3D/TVelocity3D_Ensure3_0041b7f0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TVelocity3D_Ensure3_0041b7f0",
       "source_order": 184088
     },
     {
@@ -17283,13 +17196,12 @@
           "resolved": 650178
         }
       ],
-      "source_sha256": "c46fe5ac6811a86a5856aea5b640fed5acc9d30d26198201f770b2674279b940",
-      "source": "src/recovered/classes/TVelocity3D/TVelocity3D_LengthXY_0041b830.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TVelocity3D_LengthXY_0041b830",
       "source_order": 184089
     },
     {
@@ -17326,13 +17238,12 @@
           "resolved": 7976464
         }
       ],
-      "source_sha256": "9fd578a67b268b2c367db56352e1bf28f524b882e134487840f9a561671f24ca",
-      "source": "src/recovered/classes/TVelocity3D/TVelocity3D_EnsureXY_0041b860.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TVelocity3D_EnsureXY_0041b860",
       "source_order": 184090
     },
     {
@@ -17369,13 +17280,12 @@
           "resolved": 3564507
         }
       ],
-      "source_sha256": "fbc681aeb075b4f79570f66497184f92474525e08366d10713764ee2d38b2989",
-      "source": "src/recovered/classes/IndexClass_long_AbstractClass_ptr/IndexClass_long_AbstractClass_ptr_Increase_Table_Size_0041b900.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IndexClass_long_AbstractClass_ptr_Increase_Table_Size_0041b900",
       "source_order": 184091
     },
     {
@@ -17412,13 +17322,12 @@
           "resolved": 3564433
         }
       ],
-      "source_sha256": "578868d661888bcb999840546e9b2ced1f1b42a75b9b03e6adff478cb0e21ba1",
-      "source": "src/recovered/classes/IndexClass_long_AbstractClass_ptr/IndexClass_long_AbstractClass_ptr_Search_For_Node_0041b990.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IndexClass_long_AbstractClass_ptr_Search_For_Node_0041b990",
       "source_order": 184092
     },
     {
@@ -17727,14 +17636,13 @@
           "resolved": 4280677
         }
       ],
-      "source_sha256": "1529d297e068c8b8537897486de2644556b0e6988091bcc1829d99bfe919ec7b",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 20,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_UNLOAD_00414d90.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_UNLOAD_00414d90",
       "source_order": 184006
     },
     {
@@ -17923,13 +17831,12 @@
           "resolved": 1251877
         }
       ],
-      "source_sha256": "59b1771fcad2e885d3de3a0fd6871e6379c693b46b6e750918508e24395772d6",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_416420_00416420.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_416420_00416420",
       "source_order": 184016
     },
     {
@@ -18110,13 +18017,12 @@
           "resolved": 711479
         }
       ],
-      "source_sha256": "cc251470dfbe6729808abf2286dc09ae0e1f8428c4264541cc707ed1d717ebaf",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_slot260_0041a1c0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_slot260_0041a1c0",
       "source_order": 184040
     },
     {
@@ -18185,13 +18091,12 @@
           "resolved": 7972336
         }
       ],
-      "source_sha256": "141732c51d28fb24dd5be17a78220ffa76b9f2a57b95b26fc9518499488666ac",
-      "source": "src/recovered/classes/UnknownComPtr_ILocomotion/UnknownComPtr_ILocomotion_CreateInstance_0041b650.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownComPtr_ILocomotion_CreateInstance_0041b650",
       "source_order": 184084
     },
     {
@@ -18396,13 +18301,12 @@
           "resolved": 340468
         }
       ],
-      "source_sha256": "8f6d0e72c57f28055fc2d8529688c34f15e2cd9527f177a5171adac5cbdf6fb2",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Drop_00415510.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Drop_00415510",
       "source_order": 184011
     },
     {
@@ -18439,13 +18343,12 @@
           "resolved": 6
         }
       ],
-      "source_sha256": "81a20538bf0836bfca7532271a6ef005fc21459d4f00945dd1cb362a28b3d78f",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Mission_Move_Dispatch_00415ff0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Mission_Move_Dispatch_00415ff0",
       "source_order": 184014
     },
     {
@@ -18914,14 +18817,13 @@
           "resolved": 4287102
         }
       ],
-      "source_sha256": "a96d15592ce3abb9fb55fe89a63e442ea6bcb1cfd814a883cc56942f07d25378",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 16,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Move_Carryall_00416670.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Move_Carryall_00416670",
       "source_order": 184017
     },
     {
@@ -19038,13 +18940,12 @@
           "resolved": 2226877
         }
       ],
-      "source_sha256": "8f86149f1c8d773c3e75d84bf83d13067c204bad9fc57c31bd1795f1ba5782dc",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Select_Mission_00417010.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Select_Mission_00417010",
       "source_order": 184019
     },
     {
@@ -19064,13 +18965,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1191f37eec740e495eda01ae2ac0969bf44c3c661ce4ae90583b5fdc05c0f707",
       "relocations": [],
-      "source_sha256": "56886156ad7c94ef09789872391e04120f8d191a80d14be225f8f02531b2217c",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_unknown_slot159_0041b370.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TechnoClass_unknown_slot159_0041b370",
       "source_order": 184071
     },
     {
@@ -19099,13 +18999,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "f640190762866a9cd96e4ecd7df43007a17ad7ff99feffcc24274acabeccc73f",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_unknown_slot203_0041b390.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TechnoClass_unknown_slot203_0041b390",
       "source_order": 184072
     },
     {
@@ -19125,13 +19024,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "67b92ddf0a955684e1b4be06b4c2b099d4ac6ad3d0f6fe8cd85d7e34570743d1",
       "relocations": [],
-      "source_sha256": "c5d4f5457cf36643c09a7f32faed159601292b327f2e681030d97b345ee6a030",
-      "source": "src/recovered/classes/TechnoClass/TechnoClass_unknown_slot49_0041b420.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TechnoClass_unknown_slot49_0041b420",
       "source_order": 184073
     },
     {
@@ -19160,13 +19058,12 @@
           "resolved": 2842672
         }
       ],
-      "source_sha256": "1a1e5a00521611e7b39780c0aebab49249a27d07544035ca77d2b1082f65f764",
-      "source": "src/recovered/classes/FootClass/FootClass_unknown_slot293_0041b490.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FootClass_unknown_slot293_0041b490",
       "source_order": 184074
     },
     {
@@ -19186,13 +19083,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "df41b6b85fcf3490f5ef4c3bdb87e7dcbe33ab74f123c9c3a9b795fb22fed398",
       "relocations": [],
-      "source_sha256": "d1648916bb529eda587d0abf5fb2fbb68518cfa6adb0eb4e1a1d67fdea041995",
-      "source": "src/recovered/classes/FootClass/FootClass_unknown_slot178_0041b550.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FootClass_unknown_slot178_0041b550",
       "source_order": 184075
     },
     {
@@ -19397,14 +19293,13 @@
           "resolved": 4298329
         }
       ],
-      "source_sha256": "7416803bc4e791dc3d6eee17ba8fb13bd34487a4bd3924a9e6e04df8cc56c521",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 32,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_ENTER_004193d0.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_ENTER_004193d0",
       "source_order": 184033
     },
     {
@@ -19465,13 +19360,12 @@
           "resolved": 608
         }
       ],
-      "source_sha256": "163cc1002cc1a692a3525e0140b961ccf5337261625147899fb2a40e8f697759",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_PARADROP_OVERFLY_00415210.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_PARADROP_OVERFLY_00415210",
       "source_order": 184008
     },
     {
@@ -19692,14 +19586,13 @@
           "resolved": 4285181
         }
       ],
-      "source_sha256": "0692a156b7f9fb41a60690b510a5cf04ea68c8ef7fc4e9c7b0d2f1c3f4a84810",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 20,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_416010_00416010.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_416010_00416010",
       "source_order": 184015
     },
     {
@@ -19976,13 +19869,12 @@
           "resolved": 1237853
         }
       ],
-      "source_sha256": "ce8cc24e13d9d509ce0f6dd99949f79fba5565ad603d947ae35dde53c5ac2413",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_4198b0_004198b0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_4198b0_004198b0",
       "source_order": 184034
     },
     {
@@ -20203,14 +20095,13 @@
           "resolved": 4288336
         }
       ],
-      "source_sha256": "1f3a3102318617e745e80741bdfe62f462ba330b35d1cd5bce2bc5d90622a48e",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 20,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_PATROL_00416c20.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_PATROL_00416c20",
       "source_order": 184018
     },
     {
@@ -20367,13 +20258,12 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "bf80da99cd2fe668da679e6d745296880bb02ca4b2fdbd13329f84445ab070fe",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Select_Landing_Destination_004185b0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Select_Landing_Destination_004185b0",
       "source_order": 184027
     },
     {
@@ -20610,14 +20500,13 @@
           "resolved": 4294998
         }
       ],
-      "source_sha256": "09f67b2dae4049d60a0e3d35f1b3ab97512ee797435ebaeac9c93675b3cd4f02",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 70,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Receive_Message_00418840.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Receive_Message_00418840",
       "source_order": 184028
     },
     {
@@ -20846,13 +20735,12 @@
           "resolved": 1240636
         }
       ],
-      "source_sha256": "37e01487c140bc27139236eb008638610737d762718fc2f29b6adb75d67a4088",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_unknown_418f10_00418f10.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_unknown_418f10_00418f10",
       "source_order": 184031
     },
     {
@@ -21609,14 +21497,13 @@
           "resolved": 4293576
         }
       ],
-      "source_sha256": "a250d10dd2b59b5c1990de70b2c50ef217a887d030f8431e19fa1f9f247c47e9",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
       "switch_data_bytes": 198,
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_ATTACK_004178a0.cpp",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Do_MISSION_ATTACK_004178a0",
       "source_order": 184026
     },
     {
@@ -22128,13 +22015,12 @@
           "resolved": 742691
         }
       ],
-      "source_sha256": "5b094e272358138894e3ada9bb7fb314d76beb2a219c160c9ae55a20381f3b17",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Draw_004141c0.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Draw_004141c0",
       "source_order": 184003
     },
     {
@@ -22755,13 +22641,12 @@
           "resolved": 1262278
         }
       ],
-      "source_sha256": "2ce3736871f011a93ab7fc9b1006c8d8e4379848f19e48ec000f3251ab8aa813",
-      "source": "src/recovered/classes/AircraftClass/AircraftClass_Fire_At_00415790.cpp",
+      "source_sha256": "65936bc1482edd14fae6f0ca2a7b79e37b92bc10b9c55ba3c372b17d3d3e77d5",
+      "source": "src/recovered/aircraft.cpp",
       "population": "population-3943",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "AircraftClass_Fire_At_00415790",
       "source_order": 184012
     }
   ]

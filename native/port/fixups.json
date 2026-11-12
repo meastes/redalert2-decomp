@@ -1506,7 +1506,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/AircraftClass/AircraftClass_Damage_Response_00415e70.cpp",
+   "source": "src/recovered/aircraft.cpp",
    "old": "unknown_slot224((int)source)",
    "new": "unknown_slot224((intptr_t)source)",
    "why": "Pointer width (Scout1191, M24): slot 224 (the unit is destroyed, FootClass 0x004CD4B0) takes the killer as an int and passes it on as `(TechnoClass *)source` to slot 55 (TechnoClass 0x006CED90: experience, the killer's house) and 0x006D3040; AircraftClass 0x00415E70 and EMPulseClass::Apply 0x004B4E30 call it with `(int)source`. On VC6 both are 32 bits; natively the cut pointer faulted in slot 55 (killer->House) when an aircraft died to a techno's shot (3-AI soak, frame ~24,000 on MP01T4). The parameter and those two casts are intptr_t natively. Same meaning.",
@@ -2541,7 +2541,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/AircraftClass/AircraftClass_Do_MISSION_ENTER_004193d0.cpp",
+   "source": "src/recovered/aircraft.cpp",
    "old": "unknown_slot41((int)",
    "new": "unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",
