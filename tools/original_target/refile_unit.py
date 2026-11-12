@@ -22,9 +22,12 @@ table already binds every name; the module map carries the addresses).
 Nothing blocks (rule 3). When a row no longer matches under the gathered block, the
 block is held where the row needs it: lines of later files stay behind that row (an
 include block mid-file, recorded in the map with the row that needs it); if that is
-not enough, the files up to that row keep their lines in place; the last form keeps
-every file's lines in place (the canonical unit text with repeats dropped) or, with
---form verbatim, the canonical text itself. No source line is ever re-written to
+not enough, the files up to that row keep their lines in place; when holding stalls
+(no new row to hold, no further file to leave in place) the next form keeps every file's
+lines in place (the canonical unit text with repeats dropped) and the last is the
+canonical text itself. A row that differs even there is not exact in any form: it stays
+in its own file as a residual of kind "flipped" with the comparator's reason, and the
+remaining rows start again from the first form. No source line is ever re-written to
 make a row match. Rows that cannot join the file stay in their existing files and are
 listed in the map as residuals with the cause:
 
@@ -528,6 +531,36 @@ def apply_attempt(unit, number, module, text, regions, joins, config_path):
     return result.returncode == 0, misses, (result.stdout + result.stderr)[-1500:], seconds
 
 
+def after_miss(form, held, in_place, missed, entries, start='hoist'):
+    """The next step when rows of the unit itself differ: (form, held, in_place, flipped).
+    Gathered form: a row that differs is held; a held row that still differs puts the files up
+    to it in place; when neither set grows (holding has stalled) the plainer forms follow:
+    every file's lines in place, then the canonical text. Rows that differ in the canonical
+    text are not exact in any form: they are returned as flipped (they stay in their own
+    files) and the remaining rows start again from `start`."""
+    if form == 'hoist':
+        fresh = missed - held
+        stuck = missed & held
+        grown = set(in_place)
+        if stuck:
+            # Holding the block behind the row was not enough: the files up to it keep their lines.
+            last = max(stuck)
+            grown |= {e for e in entries if e <= last}
+        if not fresh and grown == set(in_place):
+            return 'inplace', set(held), grown, set()
+        return 'hoist', set(held) | fresh, grown, set()
+    if form == 'inplace':
+        return 'verbatim', set(held), set(in_place), set()
+    return start, set(), set(), set(missed)
+
+
+def flipped_cause(miss):
+    """The recorded cause of a row that is not exact in any form of the unit's text."""
+    reason = ' '.join(str(miss.get('reason') or miss.get('status') or 'differs').split())
+    return ('not exact in the unit\'s text in any form (one include block, blocks held, lines in '
+            'place, canonical text): %s' % reason[:200])
+
+
 def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
@@ -554,6 +587,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     candidates = {r['entry']: r for r in plan['candidates'] if r['entry'] not in (keep or {})}
     by_entry = {r['entry']: r for r in members + plan['candidates']}
     held, in_place, log = set(), set(), []
+    start = form
     number = 0
     accepted = None
     while number < attempts:
@@ -608,21 +642,18 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
                     unit, plan['population'], sorted('%08x' % e for e in outside)))
             form = 'inplace' if form == 'hoist' else 'verbatim'
             continue
-        if form == 'hoist':
-            fresh = missed - held
-            stuck = missed & held
-            if stuck:
-                # Holding the block behind the row was not enough: the files up to it keep their lines.
-                last = max(stuck)
-                in_place |= {r['entry'] for r in rows if r['entry'] <= last}
-            held |= fresh
-            if not fresh and not stuck:
-                form = 'inplace'
-            continue
-        if form == 'inplace':
-            form = 'verbatim'
-            continue
-        raise SystemExit('%s: rows differ in verbatim form: %s' % (unit, sorted('%08x' % e for e in missed)))
+        form, held, in_place, flipped = after_miss(form, held, in_place, missed, [r['entry'] for r in rows], start)
+        if flipped:
+            # Not exact in any form: the rows stay in their own files (rule 3) and the rest start again.
+            causes = {int(m['entry'], 16): flipped_cause(m) for m in misses}
+            for entry in sorted(flipped):
+                row = by_entry.pop(entry)
+                members.remove(row)
+                residuals.append(residual_row(row, 'flipped', causes[entry]))
+            print('  %d rows flipped (not exact in any form); %d rows remain' % (len(flipped), len(members)), flush=True)
+            if len(members) < 2:
+                raise SystemExit('%s: %d row(s) left after %d flipped; nothing to re-file' % (
+                    unit, len(members), len(flipped)))
     if accepted is None:
         raise SystemExit('%s: no exact form in %d attempts (see build/refile/%s)' % (unit, attempts, unit))
     rows, text, info = accepted
@@ -699,7 +730,7 @@ def main():
     p = sub.add_parser('run'); p.add_argument('unit')
     p.add_argument('--form', choices=('hoist', 'inplace', 'verbatim'), default='hoist')
     p.add_argument('--no-joins', action='store_true')
-    p.add_argument('--attempts', type=int, default=8)
+    p.add_argument('--attempts', type=int, default=12)
     p.add_argument('--name', help='file stem when it differs from the unit name')
     p.add_argument('--keep', action='append', default=[], metavar='ENTRY=CAUSE',
                    help='leave this row in its own file, listed as a residual of kind "kept" with the cause')

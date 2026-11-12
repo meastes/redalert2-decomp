@@ -207,8 +207,10 @@ translation unit, each unit under its own header state, our headers and names, w
   `apply_rename.py` `modules`, so the population recompiles and every row passes the strict audit.
 - **Nothing blocks.** A row that differs under the gathered block gets the block held behind it (a second
   include block mid-file, recorded with the row); then the files up to it keep their lines in place; the
-  last forms are every line in place and the canonical text itself. No line is re-written to make a row
-  match. Rows that cannot join stay in their files and the map lists them with the cause: `__asm` rows,
+  last forms are every line in place and the canonical text itself (reached when holding stalls). A row
+  that differs even in the canonical text stays in its own file as a `flipped` residual with the
+  comparator's reason, and the remaining rows start again from the first form. No line is re-written to
+  make a row match. Rows that cannot join stay in their files and the map lists them with the cause: `__asm` rows,
   rows in another population (see below), rows whose native fixup cannot be re-keyed.
 - **Rows in other populations.** `apply_rename.py` `joins` moves a row into the unit's population only as it
   is: same option set, the same frozen bound in the unit's inventory pass, no name bound elsewhere by the
