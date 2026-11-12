@@ -20121,5 +20121,64 @@
    }
   ],
   "unit_functions": 62
+ },
+ "wstring": {
+  "source": "src/recovered/wstring.cpp",
+  "route": "A",
+  "unit": "wstring.cpp",
+  "data": [],
+  "population": "population-3538",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0076d910",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "007701b0",
+    "bytes": 21,
+    "population": "population-02",
+    "source": "src/recovered/007701b0.cpp",
+    "cause": "held by population-02 under another option set (/O1 /Ob2 /G5 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "00770330",
+    "bytes": 26,
+    "population": "population-66",
+    "source": "src/recovered/00770330.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   },
+   {
+    "kind": "split",
+    "entry": "00770400",
+    "bytes": 39,
+    "population": "population-42",
+    "source": "src/recovered/00770400.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "00770430",
+    "bytes": 12,
+    "population": "population-4352",
+    "source": "src/recovered/00770430.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00770440",
+    "bytes": 39,
+    "population": "population-3817",
+    "source": "src/recovered/00770440.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 117
  }
 }

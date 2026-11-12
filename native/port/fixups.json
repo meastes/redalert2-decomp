@@ -2485,14 +2485,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/WideString/WideString_Replace_007706e0.cpp",
+   "source": "src/recovered/wstring.cpp",
    "old": "int length = (int)found - (int)current;",
    "new": "int length = (int)((intptr_t)found - (intptr_t)current);   /* NATIVE: pointer-sized arithmetic */",
    "why": "WideString::Replace 0x007706E0 does its pointer arithmetic through int ((int)found - (int)current, a byte count, and (int)found + wcslen(find) * 2 cast back to a pointer). Natively the second cut the 64-bit address: the next search started at a dead pointer after the first replacement. The same byte arithmetic through intptr_t (the byte count kept, as the original). Scout1246 (64/32 audit, Scout1242 finding).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/WideString/WideString_Replace_007706e0.cpp",
+   "source": "src/recovered/wstring.cpp",
    "old": "current = (unsigned short const *)((int)found + wcslen(find) * 2);",
    "new": "current = (unsigned short const *)((intptr_t)found + wcslen(find) * 2);   /* NATIVE: pointer-sized arithmetic */",
    "why": "WideString::Replace 0x007706E0 does its pointer arithmetic through int ((int)found - (int)current, a byte count, and (int)found + wcslen(find) * 2 cast back to a pointer). Natively the second cut the 64-bit address: the next search started at a dead pointer after the first replacement. The same byte arithmetic through intptr_t (the byte count kept, as the original). Scout1246 (64/32 audit, Scout1242 finding).",
