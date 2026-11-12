@@ -22320,5 +22320,34 @@
    }
   ],
   "unit_functions": 84
+ },
+ "ship": {
+  "source": "src/recovered/ship.cpp",
+  "route": "A",
+  "unit": "ship.cpp",
+  "data": [],
+  "population": "population-4024",
+  "form": "one include block",
+  "switches": [
+   "RA2_ADJACENT_CELL"
+  ],
+  "include_blocks": [
+   {
+    "before": "006755e0",
+    "lines": 24
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0067a680",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/0067a680.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 67
  }
 }
