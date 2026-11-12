@@ -4,8 +4,8 @@
     "id": "population-4346",
     "inventory_sha256": "d5abe83cc977baf2bcfea63778dd86e12814a595c7a64093fb487559cd4a3bc0",
     "gaps_sha256": "f0375cf45016fbed8bf963a71a56dfbcaf36d03603db8d6c58c8e4637dc7cc54",
-    "historical_population_sha256": "cdd14710cee88a9de4960a22eb2fcd89f60a62fda3ec6734140bb9ed028c23ee",
-    "historical_acceptance_sha256": "33c8970e0f65672eb008c59adbf85249b84b812edd84120fd7f365452a20a161"
+    "historical_population_sha256": "b843413e58cb84d72bc55e6e5fca33447acff23d37b9a057b9e2c60f7484910d",
+    "historical_acceptance_sha256": "ee8ff460b14ae0186ea2a8ecdd54d96f762e88e2677b0a41513a2efa9576878f"
   },
   "references": {
     "??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z": 4379616,
@@ -27378,7 +27378,9 @@
     "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
     "??_G?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592,
     "??_7?$DynamicVectorClass@PAUDamageGroup@@@@6B@": 7986568,
-    "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592
+    "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592,
+    "?Can_Always_Undeploy@BuildingTypeClass@@QBE_NXZ": 4582464,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -28150,13 +28152,12 @@
           "resolved": 832148
         }
       ],
-      "source_sha256": "ea0406c094f3478e62ee69d86961367594bcf969b160b1828f7504822a17d808",
-      "source": "src/recovered/classes/Random/unknown_map_random_a705c0_init_0056d4f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_map_random_a705c0_init_0056d4f0",
       "source_order": 229803
     },
     {
@@ -28257,13 +28258,12 @@
           "resolved": 2184223
         }
       ],
-      "source_sha256": "f785843cd0744091d376e95aa2ad75dd619f86c18f0dafc939d8a460dbee1297",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Regions_init_0056d530.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Regions_init_0056d530",
       "source_order": 229805
     },
     {
@@ -28300,13 +28300,12 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "f996868587c6fa01cbd80ca0a0ac8de2ac8a86d2f74d61c9bebc698669995f10",
-      "source": "src/recovered/unowned/Set_Cell_Region_Index_0056e970.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Set_Cell_Region_Index_0056e970",
       "source_order": 229824
     },
     {
@@ -28343,13 +28342,12 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "bbaa316b13e6295aa67dadaa9d09ee3932ad9e9c6ee7e5b0b0c3a179454a14a2",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Set_Cell_Data_Region_00581870.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Set_Cell_Data_Region_00581870",
       "source_order": 229885
     },
     {
@@ -28386,13 +28384,12 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "48705baaf260e1139a8117a397555ebe125ef3dce50dc4a7c73a04b9a172d292",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Get_Cell_Data_Region_005818a0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Get_Cell_Data_Region_005818a0",
       "source_order": 229886
     },
     {
@@ -28429,13 +28426,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "b75b63c02cea3d8b8ce70250bc40f4605023f6c4c167a4ed90ed8c6dedf8f7b4",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Set_Cell_Data_Spread_005818e0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Set_Cell_Data_Spread_005818e0",
       "source_order": 229887
     },
     {
@@ -28472,13 +28468,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "28ab2334613d20c144b70a8bae1261faa2002fa04e6fe0137acbd66ef44b19cc",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Get_Cell_Data_Spread_00581910.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Get_Cell_Data_Spread_00581910",
       "source_order": 229888
     },
     {
@@ -28523,8 +28518,8 @@
           "resolved": 2061691
         }
       ],
-      "source_sha256": "3be1e5d17a542dc1c35d88d7f6ce3318d97d5e9b05cfa6703a2cf13b09a861c4",
-      "source": "src/recovered/0058b400.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -28565,13 +28560,12 @@
           "resolved": 2048510
         }
       ],
-      "source_sha256": "f6040bfcf4afe218931e11918eaa36a47178052d5a501b12ea1a5c899e27b27f",
-      "source": "src/recovered/unowned/UnknownOwner_Release_0058db20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownOwner_Release_0058db20",
       "source_order": 229953
     },
     {
@@ -28616,13 +28610,12 @@
           "resolved": 4294967026
         }
       ],
-      "source_sha256": "5223b1a0a844436083486735d30cb5c8d7860f271358db4191d38d7d19ed9068",
-      "source": "src/recovered/unowned/Map_Clamped_Gaussian_005798f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Map_Clamped_Gaussian_005798f0",
       "source_order": 229863
     },
     {
@@ -28731,13 +28724,12 @@
           "resolved": 4293684839
         }
       ],
-      "source_sha256": "70c0579e4c9eee2446b5bf24af6c1940b7b6c281ae4beb099c47d7b72be96409",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Place_Neutral_Building_00571db0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Place_Neutral_Building_00571db0",
       "source_order": 229835
     },
     {
@@ -29142,13 +29134,12 @@
           "resolved": 7971996
         }
       ],
-      "source_sha256": "58b467886d18ca550299115cb8cde15b5cb4e6952f9e0cdba908a58bbbffca2b",
-      "source": "src/recovered/classes/MapSeedClass/Populate_Dialog_Parameters_00578600.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Populate_Dialog_Parameters_00578600",
       "source_order": 229860
     },
     {
@@ -29385,14 +29376,13 @@
           "resolved": 5737680
         }
       ],
-      "source_sha256": "97d51575fe5b5891954afef8cdd651ece51ad14c10a422de8c266989fad5cb8a",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
       "switch_data_bytes": 48,
-      "source": "src/recovered/classes/MapSeedClass/Apply_WDT_Territory_00578bc0.cpp",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Apply_WDT_Territory_00578bc0",
       "source_order": 229861
     },
     {
@@ -29501,13 +29491,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "21354f18e8d7e2bd2c8473c05b58d54a299790a6f6624fc5868a0b530580f141",
-      "source": "src/recovered/unowned/Assign_Region_To_Rectangle_00575a90.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Assign_Region_To_Rectangle_00575a90",
       "source_order": 229848
     },
     {
@@ -29592,13 +29581,12 @@
           "resolved": 4294813192
         }
       ],
-      "source_sha256": "943e9ada5da38192b78e9805a2b3593a24820cf39b1d355217b23cb6c9dc01af",
-      "source": "src/recovered/unowned/Set_Region_Cell_Byte_0057fe20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Set_Region_Cell_Byte_0057fe20",
       "source_order": 229882
     },
     {
@@ -29683,13 +29671,12 @@
           "resolved": 4294813064
         }
       ],
-      "source_sha256": "b4149fdc34a7061cd3af21f9c2a9fc32721983e8a963cfd456df17ed356db6dd",
-      "source": "src/recovered/unowned/Increment_Region_Cell_Byte_0057fea0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Increment_Region_Cell_Byte_0057fea0",
       "source_order": 229883
     },
     {
@@ -29709,13 +29696,12 @@
       "full_extent_bytes": 160,
       "full_extent_sha256": "e6dd13078ea5e16651a5b291193469dc2f6369d58e56ac15b61b0a0b28a1c4b2",
       "relocations": [],
-      "source_sha256": "b4f144dbafa652cc74430d59db7b6caa65f9323f0e7413aaa9d751b528dea5d6",
-      "source": "src/recovered/unowned/Bounding_Rectangle_00588e20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Bounding_Rectangle_00588e20",
       "source_order": 229926
     },
     {
@@ -29816,13 +29802,12 @@
           "resolved": 4294825351
         }
       ],
-      "source_sha256": "4a36a8c20eaa7e0c5f212538e42a5ec418454ba570c2530ededfb76de0903c12",
-      "source": "src/recovered/unowned/Fill_Adjacent_Empty_Tiles_0057ceb0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Fill_Adjacent_Empty_Tiles_0057ceb0",
       "source_order": 229870
     },
     {
@@ -29842,13 +29827,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "5e3b590eaa3c7eb6fec76577f8788e9dd0b6daca80fc6fbabb3a9ced5cad9c8e",
       "relocations": [],
-      "source_sha256": "98cbff143b51ea538c991a4ca12aa39af7c8a9618c5a58c61814b47232f4d50a",
-      "source": "src/recovered/classes/UnknownMapGenerationLink/UnknownMapGenerationLink_ctor_0058b190.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationLink_ctor_0058b190",
       "source_order": 229941
     },
     {
@@ -29868,13 +29852,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "c70e176fa79fd7c611b88e0a30c2521df2ada8e47064def61fa5d41f747ee0ab",
       "relocations": [],
-      "source_sha256": "d1c38e312e204d772767b848b6ab4a36cf1ead0d56c8574c7c48494c66e2efd4",
-      "source": "src/recovered/classes/UnknownMapGenerationLink/UnknownMapGenerationLink_copy_ctor_0058b1d0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationLink_copy_ctor_0058b1d0",
       "source_order": 229942
     },
     {
@@ -29903,13 +29886,12 @@
           "resolved": 2059776
         }
       ],
-      "source_sha256": "b9849d6ba95ca84dbb633e5edbed8515c831ff5bb497773a80ef65e13e9f0c97",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/UnknownMapGenerationPath_ctor1_0058b200.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPath_ctor1_0058b200",
       "source_order": 229943
     },
     {
@@ -29938,13 +29920,12 @@
           "resolved": 2059697
         }
       ],
-      "source_sha256": "2219c8881a0362feb0ad2bea0ad891094e04c0c63a86407e2a5392c5761d6d65",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/UnknownMapGenerationPath_ctor2_0058b250.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPath_ctor2_0058b250",
       "source_order": 229944
     },
     {
@@ -29973,13 +29954,12 @@
           "resolved": 2059585
         }
       ],
-      "source_sha256": "8b3fa093c9aba95ce9fb50a9dbc718f1abdf4ee3824b1852098a976073a90095",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/UnknownMapGenerationPath_ctor3_0058b2c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPath_ctor3_0058b2c0",
       "source_order": 229945
     },
     {
@@ -30008,13 +29988,12 @@
           "resolved": 2059457
         }
       ],
-      "source_sha256": "94b0ee643366e9b18186a20a8730c9c601fb539f03ec619e4b123ba36028f4eb",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/UnknownMapGenerationPath_ctor4_0058b340.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPath_ctor4_0058b340",
       "source_order": 229946
     },
     {
@@ -30034,13 +30013,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9d20fb9737545d0eeb198c79dc5d325beabd6d570a4058d3f1e7f4a887df0403",
       "relocations": [],
-      "source_sha256": "bfa542efdb734bf12b6cb1a6cbd134f99d52d10cf011e5e8c47bee562c763f56",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/UnknownMapGenerationPath_ctor0_0058b3d0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPath_ctor0_0058b3d0",
       "source_order": 229947
     },
     {
@@ -30069,13 +30047,12 @@
           "resolved": 2058575
         }
       ],
-      "source_sha256": "9cfc2b9260b1f02dedb1eafdf0d625eb170246eca2a3fa47ea0690098b4743e4",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/UnknownMapGenerationPath_dtor_0058b3e0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPath_dtor_0058b3e0",
       "source_order": 229948
     },
     {
@@ -30112,13 +30089,12 @@
           "resolved": 800
         }
       ],
-      "source_sha256": "86afaeb0c353c740079133959551a46cac8a4b46933cad78005cd38a2f3ba7b5",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Seed_Water_0057dd60.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Seed_Water_0057dd60",
       "source_order": 229874
     },
     {
@@ -30211,13 +30187,12 @@
           "resolved": 4294820930
         }
       ],
-      "source_sha256": "9898d4ee8b29a8ee68c3514bbe2582ba24471499573efb1e5e93414c7e075b7e",
-      "source": "src/recovered/unowned/Fill_Empty_Region_Tiles_0057dfe0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Fill_Empty_Region_Tiles_0057dfe0",
       "source_order": 229876
     },
     {
@@ -30302,13 +30277,12 @@
           "resolved": 4294820768
         }
       ],
-      "source_sha256": "1ec4a16548d944aef4aab41ae397498abdb90a72a4b72725247f06254d7ec77f",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Clear_Region_Cells_0057e060.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Clear_Region_Cells_0057e060",
       "source_order": 229877
     },
     {
@@ -30353,13 +30327,12 @@
           "resolved": 2098369
         }
       ],
-      "source_sha256": "f7182827b5b16a3a915b27fca0e07b3564273537774bdb5f689e8804a5c65ba4",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Get_Target_Water_Amount_0057ec20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Get_Target_Water_Amount_0057ec20",
       "source_order": 229879
     },
     {
@@ -30436,13 +30409,12 @@
           "resolved": 8019108
         }
       ],
-      "source_sha256": "4f5cd4c11b7eacfefcbe3af3986d35025b53669c63c6d06f04a6255af7c74201",
-      "source": "src/recovered/unowned/Weighted_Cell_Distance_0057ec60.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Weighted_Cell_Distance_0057ec60",
       "source_order": 229880
     },
     {
@@ -30559,13 +30531,12 @@
           "resolved": 4294791643
         }
       ],
-      "source_sha256": "48b7e2456b9f20dc12f38c3bcbd8397a239f3afe9b87488e1f1b022046eefafd",
-      "source": "src/recovered/unowned/Initialize_Grid_Thresholds_00585240.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Initialize_Grid_Thresholds_00585240",
       "source_order": 229909
     },
     {
@@ -30818,13 +30789,12 @@
           "resolved": 4294821065
         }
       ],
-      "source_sha256": "a3adf9f04d8b999d65ccff8dc119c2552cac96074c517a9d6bbb8a48c65d5fea",
-      "source": "src/recovered/classes/MapGeneratorClass/Vary_Water_Tiles_0057de10.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Vary_Water_Tiles_0057de10",
       "source_order": 229875
     },
     {
@@ -30909,13 +30879,12 @@
           "resolved": 4294801906
         }
       ],
-      "source_sha256": "beb3ad0e2b43181cdb94a352bda0a7b484b3d560372dad1a26bcdf4498a5ed29",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Clear_Cell_Data_Spreads_00582a50.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Clear_Cell_Data_Spreads_00582a50",
       "source_order": 229893
     },
     {
@@ -31000,13 +30969,12 @@
           "resolved": 4294801784
         }
       ],
-      "source_sha256": "d1b9531b007f55855c605d82aacf9d8e56a340bde10ebe535e8b7996a697461a",
-      "source": "src/recovered/unowned/Increment_Other_Region_Cell_Byte_00582ab0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Increment_Other_Region_Cell_Byte_00582ab0",
       "source_order": 229894
     },
     {
@@ -31107,13 +31075,12 @@
           "resolved": 7972616
         }
       ],
-      "source_sha256": "444cef77aac6c1b06647cba22e4bad449dbdaeee2c1a413752b82f8ec22eb228",
-      "source": "src/recovered/unowned/Cell_In_Generation_Shape_0057d290.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Cell_In_Generation_Shape_0057d290",
       "source_order": 229873
     },
     {
@@ -31182,13 +31149,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "4dd6aee3f329bccafa4b2f61379fbe878ac7d98044df4a3c3fe15b62b3744958",
-      "source": "src/recovered/unowned/Erase_Tile_Footprint_00589670.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Erase_Tile_Footprint_00589670",
       "source_order": 229931
     },
     {
@@ -31257,13 +31223,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "a797a051e6dc9c66e3bcef7d6ca656a605aed3818faa98d3cb41a40b64316ad6",
-      "source": "src/recovered/unowned/Set_Tile_Footprint_Grid_Byte_00589780.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Set_Tile_Footprint_Grid_Byte_00589780",
       "source_order": 229932
     },
     {
@@ -31364,13 +31329,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "e386614ee392d049c6d9ed49984143e99f87611c4f96878add449212b78ab262",
-      "source": "src/recovered/unowned/Can_Use_Tile_Footprint_005894e0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Can_Use_Tile_Footprint_005894e0",
       "source_order": 229930
     },
     {
@@ -31551,13 +31515,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "1fa01fa9ac4af50fd66b69c0834afdf2645a56496e636f0d307cd8f0e9a37bc7",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Select_Separated_Cells_00576810.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Select_Separated_Cells_00576810",
       "source_order": 229853
     },
     {
@@ -31882,13 +31845,12 @@
           "resolved": 4294799453
         }
       ],
-      "source_sha256": "1936f034a891b8e98cba5b1943810821e92a2cd76e091b802678044693852ee5",
-      "source": "src/recovered/unowned/Adjust_Ramp_Junctions_005831c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Adjust_Ramp_Junctions_005831c0",
       "source_order": 229897
     },
     {
@@ -32125,13 +32087,12 @@
           "resolved": 4294880037
         }
       ],
-      "source_sha256": "7551dde8335f6d7830569468c275f113c389b000a99a630a3f4d75548a4046c9",
-      "source": "src/recovered/unowned/Rebuild_Region_Grid_00583450.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Rebuild_Region_Grid_00583450",
       "source_order": 229898
     },
     {
@@ -32400,13 +32361,12 @@
           "resolved": 4294792919
         }
       ],
-      "source_sha256": "892e42b70b1e9feacf927b3b8716b9a85a88114f0ef575e2a2f70e37a200ca72",
-      "source": "src/recovered/unowned/Mark_Adjacent_Grid_Weights_00584bd0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Mark_Adjacent_Grid_Weights_00584bd0",
       "source_order": 229906
     },
     {
@@ -32451,13 +32411,12 @@
           "resolved": 4293866008
         }
       ],
-      "source_sha256": "3dc4e86adf13477a54365e750323fdb94ac2b84159a9b1ed2c3943d2c1aa0b2d",
-      "source": "src/recovered/unowned/Neighborhood_Is_Clear_00588380.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Neighborhood_Is_Clear_00588380",
       "source_order": 229920
     },
     {
@@ -32526,14 +32485,13 @@
           "resolved": 5691029
         }
       ],
-      "source_sha256": "2b141f9587eb14f7d2690a427be122391f01d0bd989e61779547b1edc2ad7174",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
       "switch_data_bytes": 20,
-      "source": "src/recovered/unowned/Generation_Category_Matches_0056d680.cpp",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generation_Category_Matches_0056d680",
       "source_order": 229807
     },
     {
@@ -32553,13 +32511,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "3df23c542a9e9d0dba69c01556f22b66bff58fae3554120fb7eb1bcabcef57d3",
       "relocations": [],
-      "source_sha256": "c82d0f2b819564327679146f08588ab110714a95989a6565d3526cda2f68d8ce",
-      "source": "src/recovered/classes/UnknownMapGenerationCell/UnknownMapGenerationCell_Constructor_0056d6c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationCell_Constructor_0056d6c0",
       "source_order": 229808
     },
     {
@@ -32724,13 +32681,12 @@
           "resolved": 10943788
         }
       ],
-      "source_sha256": "c4a7686cd4ee434d60724d5a322a95f2d496327d91928e0b319af8b9f1bf4489",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Constructor_0056d870.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Constructor_0056d870",
       "source_order": 229809
     },
     {
@@ -32767,13 +32723,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "644189660eca630e69b47eb0ed7a48996af39587a657442e7336769e1cc9564e",
-      "source": "src/recovered/unowned/Grid_Cell_Mark_0056daf0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Grid_Cell_Mark_0056daf0",
       "source_order": 229810
     },
     {
@@ -32810,13 +32765,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "6e9ec1b1e55f9229e8c70ee73e8d864643730c7a9dcb0b8da203317b9f336082",
-      "source": "src/recovered/unowned/Set_Grid_Visit_Byte_0056db10.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Set_Grid_Visit_Byte_0056db10",
       "source_order": 229811
     },
     {
@@ -32853,13 +32807,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "cbaa3f26499fc342d1979f19a28fcd87c0f1b40b2246342ec20898e9a356ea3e",
-      "source": "src/recovered/unowned/Unknown_Grid_Reset_0056db70.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_Grid_Reset_0056db70",
       "source_order": 229812
     },
     {
@@ -32904,13 +32857,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "4ff64c70791f0560917e9178e2c8c08626da6623b7a8b02a502a6676fbbf3a56",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Count_Grid_Cells_0056dbd0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Count_Grid_Cells_0056dbd0",
       "source_order": 229813
     },
     {
@@ -32971,13 +32923,12 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "6b7bea47b9789919b254e2fbd06071054bb085526dc98b6f84ee2125ecc252d6",
-      "source": "src/recovered/unowned/Randomized_Cell_Distance_005846b0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Randomized_Cell_Distance_005846b0",
       "source_order": 229904
     },
     {
@@ -33038,13 +32989,12 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "dfda289eb1ff35b2d363f4d7e5ce5d7d51711ce844db8402b38130d55d4a1833",
-      "source": "src/recovered/unowned/Randomized_Cell_Distance_005862c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Randomized_Cell_Distance_005862c0",
       "source_order": 229912
     },
     {
@@ -33105,13 +33055,12 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "10a4351c1db8cef3c8f52efe891c45e7aa1be8692ebaadd0a362c532ea1dc3d4",
-      "source": "src/recovered/unowned/Randomized_Cell_Distance_00586780.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Randomized_Cell_Distance_00586780",
       "source_order": 229914
     },
     {
@@ -33131,13 +33080,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "4550f9ad97eb785798f2bfe9a85bbeafb4613ce26d6ab355857c6c9c16909db3",
       "relocations": [],
-      "source_sha256": "05f54361d2fb8f3a6965a05d578cb305ebf681b24616b0acb9ce8a039c8b7e1f",
-      "source": "src/recovered/classes/UnknownMapGenerationPoint/UnknownMapGenerationPoint_Constructor_0058b100.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPoint_Constructor_0058b100",
       "source_order": 229939
     },
     {
@@ -33157,13 +33105,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "b21d13590d8f984b5bfa2dcd8673f5dd37f039e37e05ffc234a4f6a61ac0363a",
       "relocations": [],
-      "source_sha256": "a45f063fcb5abd8c4cebf7226e9b055da0815ae4d3139a7c415ca77e0f68d70c",
-      "source": "src/recovered/classes/UnknownMapGenerationPoint/UnknownMapGenerationPoint_Default_0058b120.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownMapGenerationPoint_Default_0058b120",
       "source_order": 229940
     },
     {
@@ -33200,13 +33147,12 @@
           "resolved": 2048947
         }
       ],
-      "source_sha256": "fcc9baabc610520cc2e497efc7ec0e62b05658302088fc1ef66007f764fca1ff",
-      "source": "src/recovered/unowned/Destroy_Map_Paths_0058d970.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Destroy_Map_Paths_0058d970",
       "source_order": 229951
     },
     {
@@ -33226,13 +33172,12 @@
       "full_extent_bytes": 256,
       "full_extent_sha256": "d2634fed6bb0eb13e445362ac621d00ac5c378144bae0aff5d3e0ffe2d153da3",
       "relocations": [],
-      "source_sha256": "efbe50907b2ad11670a5b180e5f1490ce53ddee3acaac6b54d14ec313069cd6f",
-      "source": "src/recovered/classes/UnknownVeinHeap/UnknownVeinHeap_Remove_Min_0058e1d0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownVeinHeap_Remove_Min_0058e1d0",
       "source_order": 229954
     },
     {
@@ -33309,13 +33254,12 @@
           "resolved": 4294168983
         }
       ],
-      "source_sha256": "bdcce0b7bf0c1d4453f1de805d8ebadc9a48a017dfd72a92c8c414b939a21c5f",
-      "source": "src/recovered/unowned/Direction_Weighted_Cell_Distance_0057d120.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Direction_Weighted_Cell_Distance_0057d120",
       "source_order": 229872
     },
     {
@@ -33400,13 +33344,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "c0321af650c2d068b9bc359734afee0afc90f96e15e7c179de6fb338f71e6633",
-      "source": "src/recovered/unowned/Place_Tile_Footprint_005883f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Place_Tile_Footprint_005883f0",
       "source_order": 229921
     },
     {
@@ -33491,13 +33434,12 @@
           "resolved": 8260040
         }
       ],
-      "source_sha256": "3d57a9b02033dcc7f5c362114a7681c60e6da14bb4c6eb2c22bdd59da317229f",
-      "source": "src/recovered/classes/MapRegionClass/Build_Neighbor_Region_Mask_005728d0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_Neighbor_Region_Mask_005728d0",
       "source_order": 229838
     },
     {
@@ -33678,13 +33620,12 @@
           "resolved": 2116653
         }
       ],
-      "source_sha256": "f4e605ac1687f02b748077092cb205ea4e43a41907fff09c7a895b2924d1b7f4",
-      "source": "src/recovered/classes/MapGeneratorClass/Scatter_Green_Tiles_0057cf20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Scatter_Green_Tiles_0057cf20",
       "source_order": 229871
     },
     {
@@ -33801,13 +33742,12 @@
           "resolved": 4293864613
         }
       ],
-      "source_sha256": "f210ef2528d5f896afa36819ba7accf414e39cbb6ac161ef9205b1599f03e035",
-      "source": "src/recovered/unowned/Can_Place_Paved_Road_00588a30.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Can_Place_Paved_Road_00588a30",
       "source_order": 229924
     },
     {
@@ -33940,13 +33880,12 @@
           "resolved": 4293863390
         }
       ],
-      "source_sha256": "aefdc47b621af9b9ee3e8d6c138bd4bce1a1ce07ddeda264bd333673a524721b",
-      "source": "src/recovered/unowned/Can_Place_Paved_Road_Junction_00588ec0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Can_Place_Paved_Road_Junction_00588ec0",
       "source_order": 229927
     },
     {
@@ -34039,13 +33978,12 @@
           "resolved": 10825460
         }
       ],
-      "source_sha256": "9ecf57ad5b80c593613d1a4e4616f68b88e566c44fdceff615d9e723d9a8daad",
-      "source": "src/recovered/unowned/Can_Place_Misc_Pavement_00589320.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Can_Place_Misc_Pavement_00589320",
       "source_order": 229929
     },
     {
@@ -34170,13 +34108,12 @@
           "resolved": 2168973
         }
       ],
-      "source_sha256": "ded9f3e954c3cf3bf0b2243f7e7606e1428104d62a88e3b06f587cc6df96ade2",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Expand_Cells_005702b0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Expand_Cells_005702b0",
       "source_order": 229831
     },
     {
@@ -34445,13 +34382,12 @@
           "resolved": 4294804943
         }
       ],
-      "source_sha256": "88d1ded514d712d8984fed743c838c09217e00be428ba858f02879da75f92149",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Clear_Region_Border_00581bf0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Clear_Region_Border_00581bf0",
       "source_order": 229890
     },
     {
@@ -34504,13 +34440,12 @@
           "resolved": 8019408
         }
       ],
-      "source_sha256": "1cba3d6283ff73522ad52222873dbb859b9f16dbaa1529674cc4e28fff0e530c",
-      "source": "src/recovered/unowned/Randomized_Chebyshev_Distance_005872c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Randomized_Chebyshev_Distance_005872c0",
       "source_order": 229916
     },
     {
@@ -34643,13 +34578,12 @@
           "resolved": 4293864095
         }
       ],
-      "source_sha256": "9f4794d4e34911b5b3a6a5c949132dce9317a6cbe0c0c3dd6204ce19ea2ba035",
-      "source": "src/recovered/unowned/Can_Place_Paved_Road_End_00588c20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Can_Place_Paved_Road_End_00588c20",
       "source_order": 229925
     },
     {
@@ -34758,13 +34692,12 @@
           "resolved": 4294963492
         }
       ],
-      "source_sha256": "5394f5e1876843837acc9da64a3bb2b86f64fae6b5b9a0a80462da04b2ad5b5d",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Generate_Urban_Pavement_005890b0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Generate_Urban_Pavement_005890b0",
       "source_order": 229928
     },
     {
@@ -34921,8 +34854,8 @@
           "resolved": 2119769
         }
       ],
-      "source_sha256": "9cfdee5203c098b3bf13364cd92e32f74bd231c2559f6ec6ddb46e270db669b9",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Partition_Area_0057c0d0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -35187,8 +35120,8 @@
           "resolved": 2119121
         }
       ],
-      "source_sha256": "62c9239002e166c69c4f22c2c677414b82ca7dd898ddc8072bd3c0479499e2e5",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Land_Chunks_0057c4f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -36093,14 +36026,13 @@
           "resolved": 5779270
         }
       ],
-      "source_sha256": "f5b797be7fe03c5ddaf7bf7c32b6d136c1285016649bcdecaa3121611076361e",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
       "switch_data_bytes": 117,
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Pick_Alternate_Cliff_00582b30.cpp",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Pick_Alternate_Cliff_00582b30",
       "source_order": 229895
     },
     {
@@ -36177,13 +36109,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "20af928f0d8ebc2107636e7cadf2cc9093f1889c01b71646702278a590f61164",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Mark_Rectangle_00575bf0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Mark_Rectangle_00575bf0",
       "source_order": 229849
     },
     {
@@ -36396,13 +36327,12 @@
           "resolved": 4294791793
         }
       ],
-      "source_sha256": "4efa4f5c773cb62fcc6a57b8edd96bb60de31da1694a798467ff4d403e72147d",
-      "source": "src/recovered/unowned/Initialize_Vegetation_Weights_005850a0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Initialize_Vegetation_Weights_005850a0",
       "source_order": 229908
     },
     {
@@ -36671,13 +36601,12 @@
           "resolved": 10943800
         }
       ],
-      "source_sha256": "c1361dc1a6ee64367a150bc4833481c0f638b9b3e2fd692b7dfcf24e3cc4d844",
-      "source": "src/recovered/classes/MapRegionClass/Make_Region_Connections_00571ed0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Make_Region_Connections_00571ed0",
       "source_order": 229836
     },
     {
@@ -37066,13 +36995,12 @@
           "resolved": 5253
         }
       ],
-      "source_sha256": "bfa51388d2fbc2351c1949e25ef41f984ec606b952af5026db4eb183584ead47",
-      "source": "src/recovered/classes/MapRegionClass/Connect_Regions_With_Ramp_00572270.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Connect_Regions_With_Ramp_00572270",
       "source_order": 229837
     },
     {
@@ -37317,13 +37245,12 @@
           "resolved": 2144558
         }
       ],
-      "source_sha256": "4a6d168eb3ac58e670d2cd3707789fb27d030d59c40fbb2ade8d0d8e2261407e",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Generate_Starting_Points_00576170.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Generate_Starting_Points_00576170",
       "source_order": 229852
     },
     {
@@ -37424,13 +37351,12 @@
           "resolved": 4294798604
         }
       ],
-      "source_sha256": "734eb33166f79f37141eb4a48912405c543e692da30ff7a5d8fdbbd0f791d69b",
-      "source": "src/recovered/classes/MapGeneratorClass/Expand_All_High_Ground_00583740.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Expand_All_High_Ground_00583740",
       "source_order": 229900
     },
     {
@@ -37675,13 +37601,12 @@
           "resolved": 10944224
         }
       ],
-      "source_sha256": "15769a383830070a47d0921ff103a8caefc5d4f45f3da0e740404995f1df518d",
-      "source": "src/recovered/unowned/Do_Random_Map_Dialog_00577490.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Do_Random_Map_Dialog_00577490",
       "source_order": 229856
     },
     {
@@ -37830,13 +37755,12 @@
           "resolved": 2139338
         }
       ],
-      "source_sha256": "f45b92a66b2d1093f7c89687e621649de6a249a1962fdc2a78f8aaec3695e774",
-      "source": "src/recovered/unowned/Clean_Up_RMCache_005775b0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Clean_Up_RMCache_005775b0",
       "source_order": 229857
     },
     {
@@ -37865,13 +37789,12 @@
           "resolved": 4294712603
         }
       ],
-      "source_sha256": "c748e6aeb4467ee30a0d56b92c5b76f5e9ca335a6808d2ed600a935b7b8105f2",
-      "source": "src/recovered/classes/MapSeedClass/MapSeedClass_Delete_Dialog_005794c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapSeedClass_Delete_Dialog_005794c0",
       "source_order": 229862
     },
     {
@@ -37996,13 +37919,12 @@
           "resolved": 7976496
         }
       ],
-      "source_sha256": "86cf2891b420f99d6b81791ffcc0a81cff7f619d221f868ae815923eedd5d95d",
-      "source": "src/recovered/classes/MapGeneratorClass/Get_Angle_Score_00582970.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Get_Angle_Score_00582970",
       "source_order": 229892
     },
     {
@@ -38711,13 +38633,12 @@
           "resolved": 792907
         }
       ],
-      "source_sha256": "08ad20a60bf765bd5f1231a19f054aeaa9abbc3332efa7bf981f5817bfe8e9b2",
-      "source": "src/recovered/unowned/Do_Random_Map_00577880.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Do_Random_Map_00577880",
       "source_order": 229858
     },
     {
@@ -39074,13 +38995,12 @@
           "resolved": 10751251
         }
       ],
-      "source_sha256": "c6bb82913d28323d712e1c8953ca705e73719c02c5415674b6ba1bb3ed0b7cef",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Lights_0058a9c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Lights_0058a9c0",
       "source_order": 229937
     },
     {
@@ -39405,13 +39325,12 @@
           "resolved": 2052132
         }
       ],
-      "source_sha256": "7a8f59a59b206b5671189fe861b5fc3814f19b8be4b098a2fd6c8a7258c6f8a6",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Rural_Units_00589f00.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Rural_Units_00589f00",
       "source_order": 229934
     },
     {
@@ -39624,13 +39543,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "6e3cef5ea8d4c2e2ce37304aac2c846a55b6cb1b42cc14b5493707d405cffde0",
-      "source": "src/recovered/classes/MapRegionClass/Place_Neutral_Tech_Building_00576cd0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Place_Neutral_Tech_Building_00576cd0",
       "source_order": 229854
     },
     {
@@ -40883,14 +40801,13 @@
           "resolved": 5734877
         }
       ],
-      "source_sha256": "34804c0b9063acc8cbd700872bd684f7c5df7fed35769f96153aaf0f7c60677c",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
       "switch_data_bytes": 16,
-      "source": "src/recovered/unowned/Map_Seed_Dialog_Proc_00577bd0.cpp",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Map_Seed_Dialog_Proc_00577bd0",
       "source_order": 229859
     },
     {
@@ -41183,13 +41100,12 @@
           "resolved": 2059849
         }
       ],
-      "source_sha256": "1256937e82c40f21e16bbf8070c7430c7a71300c40307d06f735aafa707c8529",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Urban_Units_00588100.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Urban_Units_00588100",
       "source_order": 229919
     },
     {
@@ -41482,13 +41398,12 @@
           "resolved": 2168243
         }
       ],
-      "source_sha256": "ddb51647ef0699972866fd930c4ed46c2256539f980f5c30e57b66f5f212db81",
-      "source": "src/recovered/classes/MapRegionClass/Make_Ice_Regions_005704c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Make_Ice_Regions_005704c0",
       "source_order": 229832
     },
     {
@@ -41773,13 +41688,12 @@
           "resolved": 40892
         }
       ],
-      "source_sha256": "ef52bc088c4ec3b2ff286d389e11d680f463b5aa5cbedf6cca7f62bd6c2e8cf4",
-      "source": "src/recovered/classes/MapGeneratorClass/Init_Start_Points_00583790.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Init_Start_Points_00583790",
       "source_order": 229901
     },
     {
@@ -41799,13 +41713,12 @@
       "full_extent_bytes": 192,
       "full_extent_sha256": "4899515ed5e73bf2878fc1eaee25bd0bdcaef37d7c73fee60354b7c1d4fb7140",
       "relocations": [],
-      "source_sha256": "9043fe266ae130d4cc2a278e0969541628126b067d31c994aadb6be4339830ef",
-      "source": "src/recovered/classes/UnknownVeinHeap/Sift_Down_0058f090.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Sift_Down_0058f090",
       "source_order": 229955
     },
     {
@@ -44242,13 +44155,12 @@
           "resolved": 677629
         }
       ],
-      "source_sha256": "86834c84703bf5460c9b98561bcd8cf07d06e551ddd16b76ededbec4042a3249",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Random_Map_0057a0d0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Random_Map_0057a0d0",
       "source_order": 229864
     },
     {
@@ -44341,13 +44253,12 @@
           "resolved": 2048558
         }
       ],
-      "source_sha256": "e38dcacfaf8293001be932681f35ff34e1b8095d046e8d87d1932448a16548b9",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_scalar_deleting_destructor_0058da70.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_scalar_deleting_destructor_0058da70",
       "source_order": 229952
     },
     {
@@ -44616,13 +44527,12 @@
           "resolved": 4294720687
         }
       ],
-      "source_sha256": "f9930c52b183fc0d665fefbeb5db0758631f4422e6ff9f439d9fe082250513e2",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_destructor_005771b0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_destructor_005771b0",
       "source_order": 229855
     },
     {
@@ -44835,13 +44745,12 @@
           "resolved": 4294792211
         }
       ],
-      "source_sha256": "2d0dc99845cffb9ceb53241da7c26863f6b0cc29bf56fcf53415c01b388d6560",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Hills_00584dd0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Hills_00584dd0",
       "source_order": 229907
     },
     {
@@ -44950,13 +44859,12 @@
           "resolved": 4293958255
         }
       ],
-      "source_sha256": "d721e1258da5f024d878724768740f52909b2f06275d2897dcd53c8f0bc6617f",
-      "source": "src/recovered/classes/MapRegionClass/Is_Bridge_Allowed_00571bc0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Is_Bridge_Allowed_00571bc0",
       "source_order": 229834
     },
     {
@@ -45265,13 +45173,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "703d4505b3899a96c9a94de586c9bb16647fb0b4053ceb783a22e515793840e6",
-      "source": "src/recovered/classes/MapRegionClass/Build_Corner_Ramp_SW_005753f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_Corner_Ramp_SW_005753f0",
       "source_order": 229846
     },
     {
@@ -45332,13 +45239,12 @@
           "resolved": 8710148
         }
       ],
-      "source_sha256": "e7da95119d44e983d3659585f0571dcdc3d4ea0b12ecd0363fae9ff0e79c8486",
-      "source": "src/recovered/unowned/Rectangle_Has_Region_Cells_00583630.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Rectangle_Has_Region_Cells_00583630",
       "source_order": 229899
     },
     {
@@ -45463,13 +45369,12 @@
           "resolved": 4293942077
         }
       ],
-      "source_sha256": "073ff6d2d6912bcf90611a592c1b52902bb80db57b6bc54878263217d4fcc175",
-      "source": "src/recovered/classes/MapRegionClass/Is_Rectangle_Clear_00575910.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Is_Rectangle_Clear_00575910",
       "source_order": 229847
     },
     {
@@ -45922,13 +45827,12 @@
           "resolved": 2086556
         }
       ],
-      "source_sha256": "9773cabd427116903b6fc5f8e20e1e6dc4bfde9a79687179db6c7a14133fe2a5",
-      "source": "src/recovered/classes/MapGeneratorClass/Create_Tiberium_Patch_005840a0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Create_Tiberium_Patch_005840a0",
       "source_order": 229903
     },
     {
@@ -46109,13 +46013,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "864791cbca2c792943e1b44c992b74fdfa87f1537a36aa0141b963c73e29335a",
-      "source": "src/recovered/classes/MapRegionClass/Grow_Border_00570040.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Grow_Border_00570040",
       "source_order": 229830
     },
     {
@@ -46264,13 +46167,12 @@
           "resolved": 4294731049
         }
       ],
-      "source_sha256": "877c52017eba9f4dd0a9609c0124353765a260b525c1457288ddbdbe4ef0bcc3",
-      "source": "src/recovered/classes/MapGeneratorClass/Grow_Region_00581940.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Grow_Region_00581940",
       "source_order": 229889
     },
     {
@@ -46339,13 +46241,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "1a745aa668bc3a0ad3b9751e2e6752be7bd5df195e48d3582088225bcb70503f",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Pick_Random_Region_Cell_0056dc20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Pick_Random_Region_Cell_0056dc20",
       "source_order": 229814
     },
     {
@@ -46438,13 +46339,12 @@
           "resolved": 4293974068
         }
       ],
-      "source_sha256": "f0ce533da9082dbaf09a502571f522cccc95521fd36195400d21e4c5c3f5150a",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Pick_Random_Clear_Region_Cell_0056dcb0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Pick_Random_Clear_Region_Cell_0056dcb0",
       "source_order": 229815
     },
     {
@@ -46561,13 +46461,12 @@
           "resolved": 4293973542
         }
       ],
-      "source_sha256": "bf480d041cdc02f0776c03a6f05eb7192c88d0a6bd46ae145ae67d1e567b87a3",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Pick_Random_Zone_Cell_0056dea0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Pick_Random_Zone_Cell_0056dea0",
       "source_order": 229817
     },
     {
@@ -46604,13 +46503,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "edf6f3c13dc849e584d60c63d18ded400722132dca8199842f49071aa8f34721",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Clear_Cell_Marks_0056dfc0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Clear_Cell_Marks_0056dfc0",
       "source_order": 229818
     },
     {
@@ -46751,13 +46649,12 @@
           "resolved": 7976496
         }
       ],
-      "source_sha256": "744e702bdaad61ee99c20ed6d962b848bc8b1d442cee7c9816b688bcaff84d7d",
-      "source": "src/recovered/classes/MapRegionClass/Unknown_Cell_Score_0056dff0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_Cell_Score_0056dff0",
       "source_order": 229819
     },
     {
@@ -46906,13 +46803,12 @@
           "resolved": 10947112
         }
       ],
-      "source_sha256": "7c36902b343601b2478e0144765260e06e0e121278d2d2ac4bed4f392d5c5162",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Destroy_Cell_Regions_0056e790.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Destroy_Cell_Regions_0056e790",
       "source_order": 229821
     },
     {
@@ -47005,13 +46901,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "dde384e1acf25056126def059304c3eaa15ac062d7fa30ea6d136d6f6324093e",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Make_Remaining_Regions_0056e890.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Make_Remaining_Regions_0056e890",
       "source_order": 229822
     },
     {
@@ -47072,13 +46967,12 @@
           "resolved": 4294965167
         }
       ],
-      "source_sha256": "d82fa6909e67c62cd0faa74a5cd19bc20e267e84378b0ef2a2f7f52dd6577b05",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Set_Unassigned_Regions_0056e910.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Set_Unassigned_Regions_0056e910",
       "source_order": 229823
     },
     {
@@ -47147,13 +47041,12 @@
           "resolved": 4294809073
         }
       ],
-      "source_sha256": "67167060118020e34c87473d6afea03397ab3e09938143bcbb0f57edcdcd3764",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Reassign_Cells_0056ea20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Reassign_Cells_0056ea20",
       "source_order": 229825
     },
     {
@@ -47206,13 +47099,12 @@
           "resolved": 2184374
         }
       ],
-      "source_sha256": "86cfff0477f90fd573e03975bf35cbb783a0f5bc86f51b5ed3826e8ba33f6cd4",
-      "source": "src/recovered/classes/MapGeneratorClass/RandomMapGen_init_0056d4c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RandomMapGen_init_0056d4c0",
       "source_order": 229801
     },
     {
@@ -47249,13 +47141,12 @@
           "resolved": 40134
         }
       ],
-      "source_sha256": "0f2e58f1a9c21a00f1ee255d49cb8edd104f0f5a84ca5a224da58e87f240c68c",
-      "source": "src/recovered/classes/MapGeneratorClass/unknown_map_generator_a6fd68_atexit_destructor_0056d4e0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_map_generator_a6fd68_atexit_destructor_0056d4e0",
       "source_order": 229802
     },
     {
@@ -47316,13 +47207,12 @@
           "resolved": 5740400
         }
       ],
-      "source_sha256": "f9ae07ec3f6e34a6845fe599e5fc5c7761854fbc466a761f982882ffb8a46c5e",
-      "source": "src/recovered/classes/MapGeneratorClass/unknown_map_gaussian_a6fd50_init_0056d500.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_map_gaussian_a6fd50_init_0056d500",
       "source_order": 229804
     },
     {
@@ -47423,13 +47313,12 @@
           "resolved": 10943792
         }
       ],
-      "source_sha256": "bd137ee8cd3c46aad77392631c0db6763a43c394129236d1e8167c104ed33df9",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Regions_atexit_destructor_0056d570.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Regions_atexit_destructor_0056d570",
       "source_order": 229806
     },
     {
@@ -47530,13 +47419,12 @@
           "resolved": 4293973810
         }
       ],
-      "source_sha256": "8eb8c6d641d64a9a131eb4ec8568fcf3ef0cc5fb1ffd00d89bc594a626b97b97",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Pick_Random_Marked_Cell_0056dda0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Pick_Random_Marked_Cell_0056dda0",
       "source_order": 229816
     },
     {
@@ -47685,13 +47573,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "083153e38cfd609fdac1fdce84e367097660c612ddb1ba344c1afc75ef95ea94",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_unknown_0056eac0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_unknown_0056eac0",
       "source_order": 229826
     },
     {
@@ -47840,13 +47727,12 @@
           "resolved": 4294882835
         }
       ],
-      "source_sha256": "d927aed76d3891433080771f90dd7363d72d1d07ea59ccf923d769553d41a976",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Collect_Boundary_Cells_0056ed10.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Collect_Boundary_Cells_0056ed10",
       "source_order": 229827
     },
     {
@@ -50683,13 +50569,12 @@
           "resolved": 4294507146
         }
       ],
-      "source_sha256": "1153d949b11293ffffe3cbc7fa2c2115c79d76093b199c36f25fdcd1f368f530",
-      "source": "src/recovered/classes/MapGeneratorClass/Init_Map_0057ae00.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Init_Map_0057ae00",
       "source_order": 229865
     },
     {
@@ -51038,13 +50923,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "dd135c971a4ed2cee7746f1b3edc7239285dd94b59ab1c5c4a24f89a922ab0f8",
-      "source": "src/recovered/classes/MapRegionClass/MapRegionClass_Build_Corner_Ramp_NW_00574e50.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapRegionClass_Build_Corner_Ramp_NW_00574e50",
       "source_order": 229845
     },
     {
@@ -51361,13 +51245,12 @@
           "resolved": 2063950
         }
       ],
-      "source_sha256": "bb634288ace993a484bb4703ee0885876f2db37256988593d8a7712dfe005537",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Rural_Buildings_00589ac0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Rural_Buildings_00589ac0",
       "source_order": 229933
     },
     {
@@ -52228,13 +52111,12 @@
           "resolved": 4294817928
         }
       ],
-      "source_sha256": "64cb9c8ad75ac3af35774c2408a2cd6dbf6990c7ad3a2f81246a757fd99d7c0f",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Seed_Lake_0057e100.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Seed_Lake_0057e100",
       "source_order": 229878
     },
     {
@@ -52495,13 +52377,12 @@
           "resolved": 2078166
         }
       ],
-      "source_sha256": "698e8b5bd6af70490901c9056f2ccc38cc32279ff09be3fef4ee29370e2181eb",
-      "source": "src/recovered/classes/MapGeneratorClass/Place_Tile_Patch_00586340.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Place_Tile_Patch_00586340",
       "source_order": 229913
     },
     {
@@ -52834,13 +52715,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "fff7ce0540863a8c0845d802d8029be4f2abcb4767565cc82df2bb796e5ec731",
-      "source": "src/recovered/classes/MapRegionClass/Build_Corner_Ramp_SE_005743f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_Corner_Ramp_SE_005743f0",
       "source_order": 229843
     },
     {
@@ -53149,13 +53029,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "2b525984bfb45242d0bad29b18b015a785b7c8bd7afd83094dc60adefb83a0d0",
-      "source": "src/recovered/classes/MapRegionClass/Build_Corner_Ramp_NE_00574930.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_Corner_Ramp_NE_00574930",
       "source_order": 229844
     },
     {
@@ -53424,13 +53303,12 @@
           "resolved": 4294958420
         }
       ],
-      "source_sha256": "28d3fc4cf129dc0303b45a985a7deee1bd233e3885170bd02205b2b117e59a47",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Rural_Roads_0058a1b0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Rural_Roads_0058a1b0",
       "source_order": 229935
     },
     {
@@ -53755,13 +53633,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "6d2750e039464aa34191fb43c6418957d09f53304a11fdaf70d91e41f23c45fe",
-      "source": "src/recovered/classes/MapRegionClass/Build_East_Ramp_00573040.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_East_Ramp_00573040",
       "source_order": 229840
     },
     {
@@ -54102,13 +53979,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "d1ce711e8d40e280e8bd6c684ff733a3f04c8dd78f953258cd2bfa1b78f3027e",
-      "source": "src/recovered/classes/MapRegionClass/Build_West_Ramp_00573d40.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_West_Ramp_00573d40",
       "source_order": 229842
     },
     {
@@ -54249,13 +54125,12 @@
           "resolved": 541
         }
       ],
-      "source_sha256": "30beac0f366da7c5afba159581da50fc7ed9a8ab481af3b2df17b34cbf828cff",
-      "source": "src/recovered/classes/MapGeneratorClass/Plan_Paved_Road_Junction_00588560.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Plan_Paved_Road_Junction_00588560",
       "source_order": 229922
     },
     {
@@ -54356,13 +54231,12 @@
           "resolved": 2058021
         }
       ],
-      "source_sha256": "6ea4fb6c56c68a0adedade10b78121a0f43a2c5e9e7a1f99b2d3571074f8cbb6",
-      "source": "src/recovered/classes/MapGeneratorClass/Plan_Paved_Road_00588850.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Plan_Paved_Road_00588850",
       "source_order": 229923
     },
     {
@@ -54711,14 +54585,13 @@
           "resolved": 5782456
         }
       ],
-      "source_sha256": "36118fc6fee1ccf9095e88028019bd4db4e58c87293442239b94b4a1eff20f8d",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
       "switch_data_bytes": 20,
-      "source": "src/recovered/classes/MapGeneratorClass/Create_Tiberium_00583b80.cpp",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Create_Tiberium_00583b80",
       "source_order": 229902
     },
     {
@@ -55835,13 +55708,12 @@
           "resolved": 4293839618
         }
       ],
-      "source_sha256": "aa4a53e6b5bc58ec90ebd024f4f16dd0eb92808674641fd6ee09069223c22def",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Vegetation_005852c0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Vegetation_005852c0",
       "source_order": 229910
     },
     {
@@ -56206,13 +56078,12 @@
           "resolved": 2073944
         }
       ],
-      "source_sha256": "d0418c5ff2321948328ec9ad0151a45d365a2c552154fb012840ba994a7fd5ed",
-      "source": "src/recovered/classes/MapGeneratorClass/Seed_Hill_Heights_00584730.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Seed_Hill_Heights_00584730",
       "source_order": 229905
     },
     {
@@ -56537,13 +56408,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "d2b9be8605d25561335c8b91adc78e0484062718ca3dd3c0a5fda867f0105289",
-      "source": "src/recovered/classes/MapRegionClass/Build_South_Ramp_005729f0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_South_Ramp_005729f0",
       "source_order": 229839
     },
     {
@@ -56884,13 +56754,12 @@
           "resolved": 10936344
         }
       ],
-      "source_sha256": "59473ee1ac14fab51f46e8a844ee1db8abe20cb7d88561608faf351a964abf02",
-      "source": "src/recovered/classes/MapRegionClass/Build_North_Ramp_00573680.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_North_Ramp_00573680",
       "source_order": 229841
     },
     {
@@ -57903,13 +57772,12 @@
           "resolved": 539
         }
       ],
-      "source_sha256": "277581003b2584734af8babb7bfcfba1399dccdc47eb44c86da050ed886ad728",
-      "source": "src/recovered/classes/MapRegionClass/Connect_Regions_With_Bridge_00570bc0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Connect_Regions_With_Bridge_00570bc0",
       "source_order": 229833
     },
     {
@@ -58274,13 +58142,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "a48314d959d7a792629459b054f35991add3becd340e19475ae26de3192b2d84",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Neutral_Buildings_0058ad90.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Neutral_Buildings_0058ad90",
       "source_order": 229938
     },
     {
@@ -58917,13 +58784,12 @@
           "resolved": 1870
         }
       ],
-      "source_sha256": "f9b806fc4bdeb067ae195121ac6e8c41138ce263f760a35be9a1c83eae580f79",
-      "source": "src/recovered/classes/MapGeneratorClass/Generate_Urban_Roads_00587330.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Generate_Urban_Roads_00587330",
       "source_order": 229917
     },
     {
@@ -59096,13 +58962,12 @@
           "resolved": 4294800111
         }
       ],
-      "source_sha256": "080f2b23bb256d4d20e86bd328201f3e0385bc81f15c8e4372ce698dc9d04239",
-      "source": "src/recovered/classes/MapGeneratorClass/Randomize_Ramp_Runs_00582fd0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Randomize_Ramp_Runs_00582fd0",
       "source_order": 229896
     },
     {
@@ -60451,13 +60316,12 @@
           "resolved": 4294813325
         }
       ],
-      "source_sha256": "242c7d71d82971b4cb2761ed08162715f3782e9e7c09d84bba0cb09aeba03e00",
-      "source": "src/recovered/classes/MapGeneratorClass/Seed_River_0057ecf0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Seed_River_0057ecf0",
       "source_order": 229881
     },
     {
@@ -62686,14 +62550,13 @@
           "resolved": 5769892
         }
       ],
-      "source_sha256": "e5bbcfae013661b2f27d87d3b0b592c389c8eaba6449f58efb182981e20a297a",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
       "switch_data_bytes": 56,
-      "source": "src/recovered/classes/MapGeneratorClass/Place_Waterfall_0057ff20.cpp",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Place_Waterfall_0057ff20",
       "source_order": 229884
     },
     {
@@ -62778,13 +62641,12 @@
           "resolved": 4294882697
         }
       ],
-      "source_sha256": "ac64b26f93f699061ed8c125848bc4b05ca7c88fcff2165dd50dd256bf145e1d",
-      "source": "src/recovered/classes/MapRegionClass/Increase_Height_0056eea0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Increase_Height_0056eea0",
       "source_order": 229828
     },
     {
@@ -62885,13 +62747,12 @@
           "resolved": 10947100
         }
       ],
-      "source_sha256": "957ce7c4e62a48fea9f30113a0231b7bdfd3077f6eded5ffabdc11a4a72fb037",
-      "source": "src/recovered/classes/MapRegionClass/Collect_Region_Boundary_0056fed0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Collect_Region_Boundary_0056fed0",
       "source_order": 229829
     },
     {
@@ -63128,13 +62989,12 @@
           "resolved": 4294853427
         }
       ],
-      "source_sha256": "4a50499f8398f1e8e9f49b25ccff79d029eb4d4aaf8abd396cba7dcb0661a09f",
-      "source": "src/recovered/classes/MapRegionClass/Create_Zone_Regions_00576000.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Create_Zone_Regions_00576000",
       "source_order": 229851
     },
     {
@@ -63779,13 +63639,12 @@
           "resolved": 4293650476
         }
       ],
-      "source_sha256": "234ceafdc4411ff020f7864bf024b111180687a81d8e81f2c76d34109a377d44",
-      "source": "src/recovered/classes/MapRegionClass/Create_Region_From_Cell_0056e100.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Create_Region_From_Cell_0056e100",
       "source_order": 229820
     },
     {
@@ -68910,13 +68769,12 @@
           "resolved": 4294957303
         }
       ],
-      "source_sha256": "b83af54bdc7bd80004e0f755f5609a344b3489f2fb17246ad7ebe840298e922c",
-      "source": "src/recovered/classes/UnknownMapGenerationPath/Init_Map_Generation_Paths_0058b420.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Init_Map_Generation_Paths_0058b420",
       "source_order": 229950
     },
     {
@@ -69185,13 +69043,12 @@
           "resolved": 2071631
         }
       ],
-      "source_sha256": "d9467d817c042588b7f54a223e33475911d1bc7c21bff16b623af26c34192343",
-      "source": "src/recovered/classes/MapGeneratorClass/MapGeneratorClass_Generate_Urban_Buildings_00587cf0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MapGeneratorClass_Generate_Urban_Buildings_00587cf0",
       "source_order": 229918
     },
     {
@@ -69476,13 +69333,12 @@
           "resolved": 4294826726
         }
       ],
-      "source_sha256": "8abc2f4e51a06f71a521103159a8cb3c391de70f106533a83d0e4b0cc1e32927",
-      "source": "src/recovered/classes/MapGeneratorClass/Seed_Land_Type1_0057c780.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Seed_Land_Type1_0057c780",
       "source_order": 229868
     },
     {
@@ -69831,13 +69687,12 @@
           "resolved": 2106066
         }
       ],
-      "source_sha256": "a79a72dd5097bd7fd70ac7a262aff1ad1e92518e1846a83ca54b291e37e562bc",
-      "source": "src/recovered/classes/MapGeneratorClass/Seed_Land_Type2_0057c9e0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Seed_Land_Type2_0057c9e0",
       "source_order": 229869
     },
     {
@@ -70042,13 +69897,12 @@
           "resolved": 2145614
         }
       ],
-      "source_sha256": "8299a8e335cb10fdc99bfb8c2c6cd9b81e474fdcb3b26bb56c8c4f4a4baee0d0",
-      "source": "src/recovered/classes/MapRegionClass/Create_Zone_Region_00575d20.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Create_Zone_Region_00575d20",
       "source_order": 229850
     },
     {
@@ -70605,13 +70459,12 @@
           "resolved": 4294708693
         }
       ],
-      "source_sha256": "4d2373d8fea0221e1297e97fd6f29d45200280f155cf17715541a9a85912fc65",
-      "source": "src/recovered/classes/MapGeneratorClass/Create_Urban_Area_00586b40.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Create_Urban_Area_00586b40",
       "source_order": 229915
     },
     {
@@ -70752,13 +70605,12 @@
           "resolved": 10947108
         }
       ],
-      "source_sha256": "97884e0b1bcf35f77cc1ad88c6e5e518fd6c02fc54a4250bfdbe9e0ed8c79f68",
-      "source": "src/recovered/classes/MapGeneratorClass/Build_Region_Border_Cell_List_00581ee0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Build_Region_Border_Cell_List_00581ee0",
       "source_order": 229891
     },
     {
@@ -70987,13 +70839,12 @@
           "resolved": 4294962151
         }
       ],
-      "source_sha256": "6c20f884023fabf30ca3d0b4b72b2d4a0f13db188a2e3c929c0ef0f0c8286a2e",
-      "source": "src/recovered/unowned/Find_Dirt_Road_Tile_0058a6e0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Find_Dirt_Road_Tile_0058a6e0",
       "source_order": 229936
     },
     {
@@ -71318,13 +71169,12 @@
           "resolved": 30842
         }
       ],
-      "source_sha256": "c2e88afe99fc46180004000b002189470ca4772ad2559fe313af3b92dc9c0cf1",
-      "source": "src/recovered/classes/MapGeneratorClass/Place_Forest_00585dc0.cpp",
+      "source_sha256": "69795bfb66e88ec1051c85459da190f48b40b426b88294a1408e61badfa0ad1b",
+      "source": "src/recovered/mapgen.cpp",
       "population": "population-4346",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Place_Forest_00585dc0",
       "source_order": 229911
     }
   ]
