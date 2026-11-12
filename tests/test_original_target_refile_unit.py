@@ -143,6 +143,90 @@ class AfterMissTests(unittest.TestCase):
         self.assertIn('differs', refile_unit.flipped_cause(dict(entry='00003000')))
 
 
+class RefusalReasonTests(unittest.TestCase):
+    def test_compile_failure_gives_the_first_error_without_local_paths(self):
+        tail = ('Traceback (most recent call last):\n  File "/Users/someone/repo/tools/x.py", line 3\n'
+                'ValueError: Compile failed: /Users/someone/repo/.claude/worktrees/w/build/refile/u/attempt-01/compile.log\n')
+        log = ('Z:\\Users\\someone\\repo\\src\\shared/bullet.hpp(280) : warning C4554: check operator precedence\n'
+               'Z:\\Users\\someone\\repo\\src\\shared/ghidra_types.hpp(29) : error C2371: \'DWORD\' : redefinition\n'
+               'accepted.cpp(12) : error C2065: \'Max\' : undeclared identifier\n')
+        seen = []
+        reason = refile_unit.refusal_reason(tail, lambda path: seen.append(path) or log)
+        self.assertEqual(seen, ['/Users/someone/repo/.claude/worktrees/w/build/refile/u/attempt-01/compile.log'])
+        self.assertEqual(reason, "compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition")
+
+    def test_no_path_survives_in_any_reason(self):
+        for tail, log in (('ValueError: Compile failed: /Users/someone/repo/build/compile.log', ''),
+                          ('ValueError: Region 00401000 differs in /Users/someone/repo/build/out/a.obj', None),
+                          ('refused: C:\\Users\\someone\\repo\\build\\x.obj missing', None), ('', None)):
+            reason = refile_unit.refusal_reason(tail, lambda path: log)
+            self.assertNotIn('someone', reason)
+            self.assertNotIn('/Users/', reason)
+            self.assertNotIn('Users', reason)
+            self.assertNotIn('worktrees', reason)
+            self.assertTrue(reason)
+        self.assertEqual(refile_unit.refusal_reason('ValueError: Compile failed: /a/b/compile.log', lambda path: ''),
+                         'compile failed')
+        self.assertEqual(refile_unit.refusal_reason('ValueError: Region 00401000 differs in /a/b/out/a.obj'),
+                         'ValueError: Region 00401000 differs in a.obj')
+
+
+class ScrubCauseTests(unittest.TestCase):
+    WORKTREE = '/Users/someone/Code/repo/.claude/worktrees/agent-1/build/refile/u/attempt-01/out/a.obj'
+
+    def test_absolute_paths_lose_their_folders_and_relative_paths_stay(self):
+        self.assertEqual(refile_unit.scrub_cause('Unsupported section .CRT$XCU #2 in ' + self.WORKTREE),
+                         'Unsupported section .CRT$XCU #2 in a.obj')
+        self.assertEqual(refile_unit.scrub_cause('in Z:\\Users\\someone\\repo\\src\\shared/x.hpp(29) : error C2371'),
+                         'in x.hpp(29) : error C2371')
+        for kept in ('already in the module source src/recovered/unit.cpp',
+                     'held by population-42 under another option set (/O1 /Ob2 /G5 /Gy)',
+                     "frozen in another population's inventory pass (population-3817)",
+                     'its file sets VECTOR_IMPLEMENT_* before shared/vector_class.hpp; and/or nothing'):
+            self.assertEqual(refile_unit.scrub_cause(kept), kept)
+
+    def test_every_recorded_residual_cause_is_scrubbed(self):
+        row = dict(entry=0x1000, body_bytes=3, population='population-1', source='src/recovered/a.cpp')
+        for cause in ('the unit does not compile (attempt 1: ValueError: Compile failed: %s)' % self.WORKTREE,
+                      'not exact: ' + self.WORKTREE, 'C:\\Users\\someone\\x\\y.log refused'):
+            recorded = refile_unit.residual_row(row, 'flipped', cause)['cause']
+            self.assertNotIn('/Users/', recorded)
+            self.assertNotIn('Users', recorded)
+            self.assertNotIn('worktrees', recorded)
+            self.assertNotIn('someone', recorded)
+        miss = dict(entry='00001000', status='comparison-refused', reason='No symbol in ' + self.WORKTREE)
+        self.assertNotIn('/Users/', refile_unit.residual_row(row, 'flipped', refile_unit.flipped_cause(miss))['cause'])
+
+    def test_restate_rewrites_only_route_a_causes_that_hold_a_path(self):
+        modules = {
+            'u': dict(route='A', residuals=[dict(entry='00001000', cause='refused in ' + self.WORKTREE),
+                                            dict(entry='00002000', cause='frozen in another population (population-2)')],
+                      held_rows=[dict(entry='00003000', cause='differs when the lines of later files are gathered')]),
+            'old': dict(residuals=[dict(entry='00004000', cause='note ' + self.WORKTREE)])}
+        changed = refile_unit.restate_causes(modules)
+        self.assertEqual([(u, e, new) for u, e, _, new in changed], [('u', '00001000', 'refused in a.obj')])
+        self.assertEqual(modules['u']['residuals'][0]['cause'], 'refused in a.obj')
+        self.assertEqual(refile_unit.restate_causes(modules), [])
+
+
+class ManifestLocalPathTests(unittest.TestCase):
+    def test_a_local_path_in_a_manifest_is_found(self):
+        import status
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            (root / 'manifests/modules').mkdir(parents=True)
+            (root / 'manifests/clean.json').write_text(json.dumps(dict(cause='src/recovered/a.cpp; /O2 /Ob2; and/or')))
+            (root / 'manifests/modules/home.json').write_text(json.dumps(dict(cause='in /Users/someone/repo/build/a.obj')))
+            (root / 'manifests/modules/tree.json').write_text(json.dumps(dict(cause='x .claude/worktrees/agent-1/y')))
+            (root / 'manifests/modules/win.json').write_text(json.dumps(dict(cause='Z:\\Users\\someone\\a.hpp(2)')))
+            self.assertEqual([name for name, _ in status.manifest_local_paths(root)],
+                             ['manifests/modules/home.json', 'manifests/modules/tree.json', 'manifests/modules/win.json'])
+
+    def test_the_tracked_manifests_carry_no_absolute_local_path(self):
+        import status
+        self.assertEqual(status.manifest_local_paths(), [])
+
+
 class PlanTests(unittest.TestCase):
     def setUp(self):
         self.texts = {'src/recovered/a.cpp': 'int a;', 'src/recovered/b.cpp': 'int b;',

@@ -6,6 +6,7 @@
     refile_unit.py plan UNIT                           what `run` would do (no compiler)
     refile_unit.py run UNIT [--form hoist|inplace|verbatim] [--no-joins] [--attempts N]
     refile_unit.py native [--check]                    re-key native path-keyed data after a run
+    refile_unit.py causes                              re-state recorded causes without absolute local paths
     refile_unit.py maps BUILD_DIR                      module maps from a --keep-intermediates build
 
 The canonical build already compiles each population as one translation unit (its
@@ -310,13 +311,40 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
                 residuals=residuals, foreign=len(foreign), module='src/recovered/%s.cpp' % unit)
 
 
+# An absolute local path: an optional drive, a leading separator at a token start, folders.
+# A repo-relative path (src/recovered/x.cpp) has no leading separator and is left alone.
+LOCAL_PATH = re.compile(r'(?<![\w.\-])(?:[A-Za-z]:)?[\\/](?:[^\s\\/:]+[\\/])+')
+
+
+def scrub_cause(text):
+    """A recorded cause as it may stand in a tracked manifest: the folders of every absolute
+    local path are dropped (the file name stays), so no cause names a checkout, a worktree
+    or a home directory; white space is single."""
+    return ' '.join(LOCAL_PATH.sub('', text).split())
+
+
+def restate_causes(modules):
+    """Pass every recorded residual and held-row cause of the Route A entries through
+    scrub_cause, in place. Returns [(unit, entry, old, new)] for the causes that changed."""
+    changed = []
+    for unit, item in modules.items():
+        if item.get('route') != 'A':
+            continue
+        for row in item.get('residuals', []) + item.get('held_rows', []):
+            new = scrub_cause(row.get('cause', ''))
+            if new != row.get('cause', ''):
+                changed.append((unit, row['entry'], row['cause'], new))
+                row['cause'] = new
+    return changed
+
+
 def residual_row(row, kind, cause):
     """A row of the unit that stays in its own file. kind: 'split' = held by another frozen
     population (entry, bytes and the holding population are what a later script needs to
     pick it up); 'flipped' = not exact when moved into the unit's file; 'kept' = stays by
     rule (evidenced inline assembly, a row already in another module source)."""
     return dict(kind=kind, entry='%08x' % row['entry'], bytes=row['body_bytes'], population=row['population'],
-                source=row['source'], cause=cause)
+                source=row['source'], cause=scrub_cause(cause))
 
 
 def join_conflict(row, table, text):
@@ -518,6 +546,28 @@ def rekey_native(moved, repository=REPOSITORY, write=True):
 
 # ----------------------------------------------------------------------------- run
 
+COMPILE_FAILED = re.compile(r'Compile failed: (\S+)')
+
+
+def refusal_reason(tail, read_log=None):
+    """One line saying why apply_rename refused, fit for a tracked manifest: the compiler's
+    first error when the compile failed, otherwise the last log line; folders of local
+    paths are dropped either way (a cause never names a checkout or a home directory)."""
+    lines = tail.strip().splitlines()
+    last = lines[-1] if lines else 'no output'
+    failed = COMPILE_FAILED.search(last)
+    if failed:
+        if read_log is None:
+            def read_log(path):
+                try:
+                    return Path(path).read_text(errors='replace')
+                except OSError:
+                    return ''
+        error = next((line for line in read_log(failed.group(1)).splitlines() if ' error ' in line), None)
+        last = 'compile failed: ' + error.strip() if error else 'compile failed'
+    return scrub_cause(last)[:200]
+
+
 def apply_attempt(unit, number, module, text, regions, joins, config_path):
     """One apply_rename.py batch; (ok, misses or None, log tail, seconds)."""
     folder = REPOSITORY / PENDING / unit / ('attempt-%02d' % number)
@@ -628,7 +678,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
                 for row in candidates.values():
                     residuals.append(residual_row(
                         row, 'flipped', 'the unit does not compile or verify with the rows joining from other '
-                        'populations (attempt %d: %s)' % (number, tail.strip().splitlines()[-1][:160])))
+                        'populations (attempt %d: %s)' % (number, refusal_reason(tail))))
                 candidates = {}
             elif form == 'hoist':
                 form = 'inplace'
@@ -842,6 +892,7 @@ def main():
     p.add_argument('--keep', action='append', default=[], metavar='ENTRY=CAUSE',
                    help='leave this row in its own file, listed as a residual of kind "kept" with the cause')
     p = sub.add_parser('native'); p.add_argument('--check', action='store_true')
+    sub.add_parser('causes')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
     for name in ('plan', 'run', 'native', 'maps'):
         sub.choices[name].add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
@@ -881,6 +932,21 @@ def main():
                            cwd=REPOSITORY, check=True)
         print(json.dumps(dict(summary, problems=problems), indent=1))
         raise SystemExit(1 if problems else 0)
+    elif args.command == 'causes':
+        modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
+        changed = restate_causes(modules)
+        if changed:
+            MODULES.write_text(json.dumps(modules, indent=1) + '\n')
+        for unit, entry, old, new in changed:
+            print('%s %s: %s' % (unit, entry, new))
+        # The module maps repeat each unit's residuals: the same re-statement, file by file.
+        maps = 0
+        for path in sorted((MODULES.parent / 'modules').glob('*.json')):
+            entry = json.loads(path.read_text(), object_pairs_hook=collections.OrderedDict)
+            if restate_causes({path.stem: entry}):
+                path.write_text(json.dumps(entry, indent=1) + '\n')
+                maps += 1
+        print('%d causes re-stated in modules.json, %d module maps re-stated' % (len(changed), maps))
     elif args.command == 'maps':
         raise SystemExit(subprocess.call([sys.executable, '-B', str(Path(__file__).with_name('module_ledger.py')),
                                           str(args.build_dir), '--write', '--config', str(args.config)], cwd=REPOSITORY))

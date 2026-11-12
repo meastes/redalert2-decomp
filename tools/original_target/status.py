@@ -12,6 +12,7 @@ import argparse
 from collections import Counter
 from datetime import datetime
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -277,6 +278,31 @@ def module_form(repository=REPOSITORY):
                 names=[e['module'] for e in entries], **route_a_form(entries, source_reader(repository)))
 
 
+LOCAL_PATH_MARK = re.compile(r'(?<![\w.\-])(?:[A-Za-z]:)?[\\/]{1,2}(?:Users|home|private|var|tmp|Volumes)[\\/]'
+                             r'|\.claude[\\/]+worktrees')
+
+
+def manifest_local_paths(repository=REPOSITORY, folder='manifests'):
+    """Tracked manifest files that carry an absolute local path (a home directory, a worktree,
+    a temporary folder): there must be none; a recorded cause or note names files
+    repo-relative. Returns [(relative path, first offending text)]."""
+    found = []
+    for path in sorted((repository / folder).rglob('*.json')):
+        match = LOCAL_PATH_MARK.search(path.read_text(errors='replace'))
+        if match:
+            found.append((path.relative_to(repository).as_posix(), match.group(0)))
+    return found
+
+
+def local_path_lines(repository=REPOSITORY):
+    """A status row only when a tracked manifest carries an absolute local path (there must be none)."""
+    found = manifest_local_paths(repository)
+    if not found:
+        return []
+    return ['| **Tracked manifests with an absolute local path (must be 0)** | **{:,}**: {} |'.format(
+        len(found), ', '.join(name for name, _ in found[:8]))]
+
+
 def source_reader(repository):
     def read(path):
         try:
@@ -374,7 +400,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None):
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
-             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + local_path_lines() + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),
