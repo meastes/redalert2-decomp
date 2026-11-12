@@ -29555,5 +29555,49 @@
    }
   ],
   "unit_functions": 27
+ },
+ "combat": {
+  "source": "src/recovered/combat.cpp",
+  "route": "A",
+  "unit": "combat.cpp",
+  "data": [],
+  "population": "population-4455",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD",
+   "VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR",
+   "RA2_VECTOR3_NORMALIZE",
+   "RA2_VECTOR_RESET_INLINE",
+   "RA2_MAP_DAMAGE_LOW_BRIDGE",
+   "RA2_CELL_OCCUPIER_BRIDGE"
+  ],
+  "include_blocks": [
+   {
+    "before": "0047dfd0",
+    "lines": 39
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0047e2b0",
+    "bytes": 1,
+    "population": "population-4352",
+    "source": "src/recovered/0047e2b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "0047fcc0",
+    "bytes": 8,
+    "population": "population-1986",
+    "source": "src/recovered/0047fcc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1986)"
+   }
+  ],
+  "unit_functions": 39
  }
 }
