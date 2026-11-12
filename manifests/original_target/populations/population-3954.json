@@ -4,8 +4,8 @@
     "id": "population-3954",
     "inventory_sha256": "2453ae9d9fc846cb9decec4f09948e35a35128aa5036ab4731d2499b59503014",
     "gaps_sha256": "e3abcf5a8d4815be993570e83c2b3721307b00b8a8f98d2f6d8b258eba01c519",
-    "historical_population_sha256": "3c18b57cdc2086195e89520a54532c5f290a53122ea1ec2d98b7006c918ca406",
-    "historical_acceptance_sha256": "918a227feda1f54613f9ba5f490103322b2082503493d4c3c009b23301afddbd"
+    "historical_population_sha256": "ba336340803bb318c1d4138ec93b02610989bb81ec5908ad13dd44568a9d7d91",
+    "historical_acceptance_sha256": "c54fa67549ba94ca695f1c0ac63506fedbee9176591eb27437f89880767a9434"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11551,8 +11551,8 @@
           "resolved": 10752104
         }
       ],
-      "source_sha256": "5539bf7b8993cc6cb0aef3d279f09b075bb5bc181db38c723714962a2c8c888e",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_diagonal_init_004fb6e0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11601,8 +11601,8 @@
           "resolved": 10752176
         }
       ],
-      "source_sha256": "e224269d998c9c9ab9b1fe825e3257f2c064451dc62ef248db1c105f42d15f2b",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_b_init_004fb710.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11651,8 +11651,8 @@
           "resolved": 10752160
         }
       ],
-      "source_sha256": "5d5e207cae75dda27efc7f007655e964ae8c8d890200326a135fefd5ed4be722",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_c_init_004fb730.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11701,8 +11701,8 @@
           "resolved": 10752152
         }
       ],
-      "source_sha256": "c4683aec9a1a5b43a8570cc83e20beacd078bf8bc8fadb8936021ec870afcf78",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_angle45_init_004fb750.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11751,8 +11751,8 @@
           "resolved": 10752112
         }
       ],
-      "source_sha256": "8d308e31beb8c8bf88604571b9fbce478221c62b7c2b1814f3382bbff4777c68",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_angle60_init_004fb770.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11801,8 +11801,8 @@
           "resolved": 10752072
         }
       ],
-      "source_sha256": "b5ead5cbf6aeff11ccef0a88bcc09707ab7c19b485c449a9a78b674581bb1746",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_angle90_init_004fb790.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11883,8 +11883,8 @@
           "resolved": 10752184
         }
       ],
-      "source_sha256": "7b57fb2f03f445298caaeb0a2b03924d3efc945bc739934fa2957d08747aabfd",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_g_init_004fb7b0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11941,8 +11941,8 @@
           "resolved": 10752120
         }
       ],
-      "source_sha256": "4094518182035b20491424adaf17d640c94322bf1590ca1847a8e4e36cecbab0",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_h_init_004fb7f0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11999,8 +11999,8 @@
           "resolved": 10752144
         }
       ],
-      "source_sha256": "e4dc7188f962cbf0b36ebf30ca5e7d6c44a79103ffe320217f772d23fbc744ab",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_i_init_004fb820.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12057,8 +12057,8 @@
           "resolved": 10752168
         }
       ],
-      "source_sha256": "30ae30ab15109012502e2d45246ba92501243ac4d82fb78aaf8fa754ed3499a4",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_j_init_004fb850.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12099,8 +12099,8 @@
           "resolved": 10752098
         }
       ],
-      "source_sha256": "a988dcb9d6e04969f7cb4f1dedfcb6ab2dbdd8e88a700a712e348d0373297771",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_k_init_004fb880.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12149,8 +12149,8 @@
           "resolved": 10752136
         }
       ],
-      "source_sha256": "3cd8fd4c279719141e77026aedb48c5f8984d69cbf36db834b145671552db4a3",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_l_init_004fb890.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12207,8 +12207,8 @@
           "resolved": 10752092
         }
       ],
-      "source_sha256": "4c6ae8706ec302411edf7308a7fcd757a60fba3cba8fe8b7bd98f24a908bf7bb",
-      "source": "src/recovered/header_statics/004fb6e0/HeaderStatics_static_rect_init_004fb8b0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12257,8 +12257,8 @@
           "resolved": 10752136
         }
       ],
-      "source_sha256": "d18f9785373bb137c1c73b5fdcfab5ffed5bb752dbf7a6eee47062a9c9ef20d1",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Stop_Moving_004fdf40.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12315,8 +12315,8 @@
           "resolved": 8003468
         }
       ],
-      "source_sha256": "8321095e44229047e682002c5c4a9116dfedb5caac3089a7c95a906dc7b8f751",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_GetClassID_004fec80.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12340,8 +12340,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "ef8f1dd3c412fa60f1f7531ef50cbc236c20b30f64b7f82c6b87112e09c9e359",
       "relocations": [],
-      "source_sha256": "32a4597e4676a13783f273e13dd16b8727ee32fbb37abfff049d1f284a1c52cc",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Size_004feec0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12390,8 +12390,8 @@
           "resolved": 10752136
         }
       ],
-      "source_sha256": "f02e3f892bec5dd472dfab6295467870343b4bbaef39ce39387ad5dcfb329912",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Is_Moving_004fc880.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12448,8 +12448,8 @@
           "resolved": 2633289
         }
       ],
-      "source_sha256": "ff97c99028db9066ece21d2a9a1bb294af85f8e475ece78af0b7fe448b95f31e",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_scalar_deleting_destructor_004feed0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12473,8 +12473,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c826b0c38d0fc905554442fe25640d95c7e8b7e66c0d87901741ed9127171155",
       "relocations": [],
-      "source_sha256": "b3be8bc3ea884b536e303229630f7127e1b03d9d9b58bf7ae920c8783e092006",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Layer_004fed10.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12523,8 +12523,8 @@
           "resolved": 267822
         }
       ],
-      "source_sha256": "e0ff09a1d6a68ea682a6e1e34e8a67759ed19785432b6d65920f91edd8e2ea49",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_destructor_004fb9b0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12629,8 +12629,8 @@
           "resolved": 8008172
         }
       ],
-      "source_sha256": "0b61d762ddaff534ebd0db790ec886f2a6d22770e42c6a464cacfac001526f1a",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_constructor_004fb8d0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12671,8 +12671,8 @@
           "resolved": 4294692956
         }
       ],
-      "source_sha256": "dea54304973122eb73e75710e869561318a2195a284264ac70dac6b4b1fc9e1d",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Link_To_Object_004fb960.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12705,8 +12705,8 @@
           "resolved": 7976464
         }
       ],
-      "source_sha256": "6eb4af83c69d4578e51ee34cc11f343be81f41b306560498a702d9f01cdc60da",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Is_Moving_Now_004fc8d0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12755,8 +12755,8 @@
           "resolved": 10752136
         }
       ],
-      "source_sha256": "5fa5f0c188f2f5f9280012920f697a7a86a99a57cdb5ecd00280e9bb74daf97c",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Destination_004fc900.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12805,8 +12805,8 @@
           "resolved": 10752136
         }
       ],
-      "source_sha256": "40f12b219355c7b8c02160f8ab9b7b0dc0c17ced2c8a458fbe24b9e827474894",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Head_To_Coord_004fc960.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12839,8 +12839,8 @@
           "resolved": 4294683265
         }
       ],
-      "source_sha256": "984204262657398f369295f5ca529f1dec25cde5d54c544559afdb6a90eafd49",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Do_Turn_004fdf90.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12905,8 +12905,8 @@
           "resolved": 256412
         }
       ],
-      "source_sha256": "2d263116208c7f028933deff8c932bebf0d31c8f725acc758060800e3aca9fff",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Power_Off_004fe800.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12939,8 +12939,8 @@
           "resolved": 256421
         }
       ],
-      "source_sha256": "40fb84976f891b51fed24ea108cde4346515ee5dc3b71bf16a6605a6aad730f7",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Is_Powered_004fe880.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12997,8 +12997,8 @@
           "resolved": 1285260
         }
       ],
-      "source_sha256": "ab3154a1522e5bb29f262890513b7998091d854e9a88b52b4369166fb73840dc",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Shove_004febd0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13071,8 +13071,8 @@
           "resolved": 8008172
         }
       ],
-      "source_sha256": "923fea7aa4e81665ae0f7964759bc719f3305d2c50d9b5274c9e8179509c218f",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Load_004fecc0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13121,8 +13121,8 @@
           "resolved": 266544
         }
       ],
-      "source_sha256": "02f690452b0d1d55246450fbc282b8b974e8c3af8f83c1e3ceedccc8e3b5426c",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Shadow_Matrix_004fbf50.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13146,8 +13146,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "d4009b1e610d401d3ee866f51986c92833d062114dd5b45d4437200cbc41a80d",
       "relocations": [],
-      "source_sha256": "bfe79796293e39754fdc01cc98aa101b7a9974d2ace12dcf49ec47e6698c9fe1",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_unknown_4fdfc0_004fdfc0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13204,8 +13204,8 @@
           "resolved": 1285181
         }
       ],
-      "source_sha256": "2a0aad339c50621ed415e59fc6819162563ea41619b773645be3ca28899480e7",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Start_Drift_004fec30.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13238,8 +13238,8 @@
           "resolved": 10752184
         }
       ],
-      "source_sha256": "991ba8df0e86a23ba0582f397d244411bef3119c13b2644f1e7e3393f0b466fb",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Is_Moving_Here_004fee20.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13312,13 +13312,12 @@
           "resolved": 10752136
         }
       ],
-      "source_sha256": "40b79ad780e5e50872e86b6269024a5c3603e80ade8d0a14766625c11fb03e4c",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_unknown_4fda80_004fda80.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HoverLocomotionClass_unknown_4fda80_004fda80",
       "source_order": 185284
     },
     {
@@ -13379,13 +13378,12 @@
           "resolved": 4294958587
         }
       ],
-      "source_sha256": "807235efe76e49d8baf1fdab9c9818142b6ec9f1b77057c76d21e23d9ee10f43",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_unknown_4fed20_004fed20.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HoverLocomotionClass_unknown_4fed20_004fed20",
       "source_order": 185300
     },
     {
@@ -13590,8 +13588,8 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "02ab7e9143ec68e346f581dc7046755bc5fe9694fa4e57a25168b6f2998dcb69",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Gravity_AI_004fb9d0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13664,8 +13662,8 @@
           "resolved": 4294389376
         }
       ],
-      "source_sha256": "ea33730b04df47c548b9c4f338824fd2c9b18f317a83138694fac9ea0f15f740",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Is_Ion_Sensitive_004fe8b0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13689,8 +13687,8 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "6fbd4e7494e486044aa040a6bd69012b2b100e1fed5468c63f3d548644ef5477",
       "relocations": [],
-      "source_sha256": "a60618e73fdf252ff226f7384cbd5ba3ea44cb4e9c777e1855ce0e0b52dd9070",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Mark_All_Occupation_Bits_004fedd0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13843,8 +13841,8 @@
           "resolved": 16
         }
       ],
-      "source_sha256": "a9fb7703131274ba1563429d843b0d011ff7a5727ff32acedf332ca0be5b53ab",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Move_To_004fc9e0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13885,8 +13883,8 @@
           "resolved": 2625664
         }
       ],
-      "source_sha256": "5eea637bc1dd2f548135f3b390340c8972bc8a70eb5f2db03b47e6777dd16835",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Reduce_Path_Length_004fdfd0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13999,8 +13997,8 @@
           "resolved": 10752168
         }
       ],
-      "source_sha256": "56e1e2b4ea050213afcfd8a8c268a3d6aecb7c55428ba3617122d840c29e06b3",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Push_004fea20.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14281,8 +14279,8 @@
           "resolved": 610907
         }
       ],
-      "source_sha256": "0104cb9621d86e8369271a1b41307bbee0998d9dc2cc6a8fb7efb29464bec41a",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Draw_Matrix_004fbbf0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14667,8 +14665,8 @@
           "resolved": 4294962322
         }
       ],
-      "source_sha256": "95f8cabdd2d4df1a1cc7831e81ad93a5758b55a000e099e714fecd75a0620343",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Motion_AI_004fdaf0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -15149,8 +15147,8 @@
           "resolved": 4294410556
         }
       ],
-      "source_sha256": "5dbfa95ca9c4fb0452b5ff6952a6843b5aa0d1d69d714e087698a95e11e4648f",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Start_Of_Move_004fe0f0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16463,14 +16461,13 @@
           "resolved": 5231041
         }
       ],
-      "source_sha256": "5aee91c73d88c485a6f3ee4c14c258e5ca7a0de9c5a10396dd621ea2b274e8ed",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
       "switch_data_bytes": 32,
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_While_Moving_004fcbc0.cpp",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HoverLocomotionClass_While_Moving_004fcbc0",
       "source_order": 185282
     },
     {
@@ -16490,13 +16487,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "02aca83457ae7d00fbdd7168aa5b6c42b385ea1a54b4f1eeed9eb8459a1e0221",
       "relocations": [],
-      "source_sha256": "87fe22800e183503caabeec35aeab9c45b490960e86ad44812f96bd0b0fb02d2",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Stop_004fda50.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HoverLocomotionClass_Stop_004fda50",
       "source_order": 185283
     },
     {
@@ -17069,13 +17065,12 @@
           "resolved": 10752184
         }
       ],
-      "source_sha256": "12fc94ecd782c0984c74ca74b727a254501965694becc7704876404e569f315b",
-      "source": "src/recovered/classes/HoverLocomotionClass/HoverLocomotionClass_Process_004fbfc0.cpp",
+      "source_sha256": "57868b2ad7de55dcc309eb8a87363d87c4c1e3fa84b68380bf721c24caa21abf",
+      "source": "src/recovered/hover.cpp",
       "population": "population-3954",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HoverLocomotionClass_Process_004fbfc0",
       "source_order": 185276
     }
   ]

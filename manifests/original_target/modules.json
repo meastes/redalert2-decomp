@@ -25811,5 +25811,49 @@
    }
   ],
   "unit_functions": 27
+ },
+ "hover": {
+  "source": "src/recovered/hover.cpp",
+  "route": "A",
+  "unit": "hover.cpp",
+  "data": [],
+  "population": "population-3954",
+  "form": "lines in place",
+  "switches": [
+   "RA2_PROCESS_COM_BOOLEAN",
+   "RA2_COORD_AS_CELL",
+   "RA2_SHIP_CELL_ACCESSORS",
+   "RA2_CELL_AS_COORD",
+   "RA2_COORD_FROM_CELL_INLINE"
+  ],
+  "include_blocks": [],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004bfb60",
+    "bytes": 37,
+    "population": "population-2508",
+    "source": "src/recovered/004bfb60.cpp",
+    "cause": "frozen in another population's inventory pass (population-2508)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fef00",
+    "bytes": 30,
+    "population": "population-4352",
+    "source": "src/recovered/classes/LocomotionClass/004fef00.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "004fef50",
+    "bytes": 18,
+    "population": "population-3712",
+    "source": "src/recovered/classes/HSVClass/HSVClass_BlackColor_init_004fef50.cpp",
+    "cause": "frozen in another population's inventory pass (population-3712)"
+   }
+  ],
+  "unit_functions": 53
  }
 }
