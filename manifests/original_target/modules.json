@@ -39434,5 +39434,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 61
+ },
+ "vanim": {
+  "source": "src/recovered/vanim.cpp",
+  "route": "A",
+  "unit": "vanim.cpp",
+  "data": [],
+  "population": "population-3961",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0070d350",
+    "lines": 13
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 12
  }
 }
