@@ -41279,5 +41279,58 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 10
+ },
+ "grphmsct": {
+  "source": "src/recovered/grphmsct.cpp",
+  "route": "A",
+  "unit": "grphmsct.cpp",
+  "data": [],
+  "population": "population-2819",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [
+   {
+    "before": "004e0230",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004e0690",
+    "bytes": 14,
+    "population": "population-42",
+    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e0690.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "004e06a0",
+    "bytes": 32,
+    "population": "population-61",
+    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-61)"
+   },
+   {
+    "kind": "split",
+    "entry": "004e06c0",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "004e06d0",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   }
+  ],
+  "unit_functions": 11
  }
 }
