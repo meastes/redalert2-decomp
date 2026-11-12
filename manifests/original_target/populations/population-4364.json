@@ -4,8 +4,8 @@
     "id": "population-4364",
     "inventory_sha256": "a2ca12dbb0ad1622bd8f7be6d2257cb2dec60b994a9e40eca98da634173ace94",
     "gaps_sha256": "1b6da73f6516d3da739fa6a90b068354ff80f5c0bc97bb852e5b155d8f7a5f0b",
-    "historical_population_sha256": "243ac1f9bba5bc6e16fb5fb69c54e3667794eb30495d057c0f97134ea2a41230",
-    "historical_acceptance_sha256": "f7b491a0b3f2b0cb77652cab9ccdfa35a2426a08dac180e2e71f1133075a9105"
+    "historical_population_sha256": "0fbbb055a224eabf47e4b6e4ef17f2eea8fea62d7da57867fea9d9129ab7052c",
+    "historical_acceptance_sha256": "65013a1c256bde8cd566086f4ab10d6b55c0b0b437f4298df251216f254079f6"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -1918,7 +1918,45 @@
     "?FUN_004092d0@": 4231888,
     "?FUN_004070d0@": 4223184,
     "?FUN_0040caf0@": 4246256,
-    "?FUN_0040e180@": 4252032
+    "?FUN_0040e180@": 4252032,
+    "?Quit@ApplicationClass@@UAGJXZ": 4353440,
+    "?Timing@VQMovieHandle@@UAEHXZ": 5904688,
+    "?Pause@BinkClass@@QAEX_N@Z": 4391936,
+    "?Play@BinkClass@@QAEXXZ": 4391984,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?Detach@TeamClass@@UAEXPAVAbstractClass@@_N@Z": 7050640,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "?Detach@Tactical@@UAEXPAVAbstractClass@@_N@Z": 6990688,
+    "?Timing@BinkMovieHandle@@UAEHXZ": 5905232,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "?Read@WinsockInterfaceClass@@UAEHPAXPAH01PAG@Z": 7779744,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Init@VeinholeMonsterClass@@SIXH@Z": 7407680,
+    "?Reset@VeinholeMonsterClass@@SAXXZ": 7408464,
+    "?Fill@ZBuffer@@QAEXG@Z": 7823712,
+    "?Update@ZBuffer@@QAEXVRect@@@Z": 7823808,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Pan@ZBuffer@@QAEXHHG@Z": 7822688,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?Pan@ABuffer@@QAEXHHG@Z": 4262992,
+    "?Fill@ABuffer@@QAEXG@Z": 4264016,
+    "?Update@ABuffer@@QAEXVRect@@@Z": 4264112,
+    "?Reset@AStarClass@@QAEXXZ": 4364944,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "_WinMain@16": 6873728,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -2300,13 +2338,12 @@
           "resolved": 3641797
         }
       ],
-      "source_sha256": "2022019230883d0c3ed59976a01ea3167c9bceb06317b1729437cc60b0a45317",
-      "source": "src/recovered/unowned/Audio_Counter_Clock_004092e0.cpp",
+      "source_sha256": "edf1b7adee520fe2f99f84d4bede8f102ec5fb55c090f9a1149b32b9833828a6",
+      "source": "src/recovered/audtimer.cpp",
       "population": "population-4364",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Counter_Clock_004092e0",
       "source_order": 231664
     },
     {
@@ -2370,13 +2407,12 @@
           "resolved": 8590680
         }
       ],
-      "source_sha256": "febec0be1bc0855032adbd6f4c67cd54a5cfd4f37711ca16ead1932315ae4829",
-      "source": "src/recovered/unowned/Audio_Now_004092d0.cpp",
+      "source_sha256": "edf1b7adee520fe2f99f84d4bede8f102ec5fb55c090f9a1149b32b9833828a6",
+      "source": "src/recovered/audtimer.cpp",
       "population": "population-4364",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Now_004092d0",
       "source_order": 231663
     },
     {
@@ -2512,13 +2548,12 @@
           "resolved": 4231952
         }
       ],
-      "source_sha256": "7ab05aa4f6294cf4c09adbdf61708e06b176e74106252ca0839b748f39825fa2",
-      "source": "src/recovered/unowned/Audio_Timer_Init_00409280.cpp",
+      "source_sha256": "edf1b7adee520fe2f99f84d4bede8f102ec5fb55c090f9a1149b32b9833828a6",
+      "source": "src/recovered/audtimer.cpp",
       "population": "population-4364",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Timer_Init_00409280",
       "source_order": 231662
     }
   ]
