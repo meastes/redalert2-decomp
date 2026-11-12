@@ -459,6 +459,40 @@ def respell_views(path, text):
     return text
 
 
+def check_manifests(catalog, headers):
+    """Configure-time staleness checks (a module landing that moves or renames a
+    source must update the native manifests, never leave them silently stale):
+    every drafts.json host_source and tracked draft, every view_layouts.json
+    source and every initterm.json source must name a file this tree has."""
+    sources = {r['source'] for r in catalog['regions']}
+    accepted = {int(r['entry']) for r in catalog['regions']
+                if not re.search(r'@Leaf_[0-9a-f]+@@|@seed_[0-9a-f]+@@', r['symbol'])}
+    drafts = json.loads((ROOT / 'native/drafts.json').read_text())['drafts']
+    problems = []
+    for d in drafts:
+        if int(d['entry'], 16) in accepted:
+            continue   # superseded by an accepted source: never built
+        host = d.get('host_source')
+        if host is not None and host not in sources:
+            problems.append('native/drafts.json: draft %s host_source %s is not a catalog source '
+                            '(moved or renamed? update host_source)' % (d['entry'], host))
+        if d.get('native', 'compiles') == 'compiles' and d.get('draft') and not (ROOT / d['draft']).is_file():
+            problems.append('native/drafts.json: draft %s file %s is missing' % (d['entry'], d['draft']))
+    known = sources | {h.relative_to(ROOT).as_posix() for h in headers} | {d['draft'] for d in drafts if d.get('draft')}
+    path = ROOT / 'native/port/view_layouts.json'
+    if path.exists():
+        for v in json.loads(path.read_text())['views']:
+            if v['source'] not in known or not (ROOT / v['source']).is_file():
+                problems.append('native/port/view_layouts.json: view %s source %s is missing from this tree '
+                                '(moved or renamed? rerun native/tools/view_audit.py --write)' % (v['view'], v['source']))
+    for e in json.loads((ROOT / 'native/initterm.json').read_text())['entries']:
+        if e['source'] not in sources:
+            problems.append('native/initterm.json: entry %s %s source %s is not a catalog source '
+                            '(rerun native/tools/initterm_manifest.py)' % (e['index'], e['entry'], e['source']))
+    if problems:
+        raise SystemExit('stale native manifests (%d):\n  %s' % (len(problems), '\n  '.join(problems)))
+
+
 def apply_fixups(path, text, fixups, renames, used):
     for f in fixups.get(path, []):
         if f['old'] not in text:
@@ -726,6 +760,7 @@ def main():
     fixups, renames = load_fixups()
     used = []
     headers = {h: h.read_text(errors='replace') for h in sorted((ROOT / 'src/shared').glob('*.hpp'))}
+    check_manifests(catalog, headers)
     texts = {r['source']: source_path(ROOT, r['source']).read_text(errors='replace') for r in catalog['regions']}
     scan_opaque_enums(list(headers.values()) + list(texts.values()))
     for h, text in headers.items():
@@ -793,6 +828,14 @@ def main():
             for source in g['sources']:
                 unit_of[source] = 'units/' + g['unit']
         names, report['initterm'] = initterm_order(names, unit_of, texts, out, unit_texts)
+        # A skipped initialiser would run before every ordered unit (or never):
+        # fail the configure instead of reordering start-up silently.
+        skipped = report['initterm']['skipped']
+        if skipped:
+            raise SystemExit('native/initterm.json: %d initialiser(s) would be skipped (rerun '
+                             'native/tools/initterm_manifest.py, or add a native rewrite in '
+                             'native/link/initterm_rewrites.cpp):\n  %s' % (len(skipped), '\n  '.join(
+                                 '%s %s %s: %s' % (s['index'], s['entry'], s['source'], s['reason']) for s in skipped)))
     names += own_units
     report['member_aliases'] = place_member_aliases(unit_texts)
     for name, text in unit_texts.items():

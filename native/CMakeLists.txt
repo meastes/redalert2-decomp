@@ -51,12 +51,14 @@ execute_process(
           ${ra2_draft_args}
   RESULT_VARIABLE ra2_gen_result)
 if(NOT ra2_gen_result EQUAL 0)
-  message(FATAL_ERROR "native_units.py failed")
+  message(FATAL_ERROR "native_units.py failed (see its message above: a stale native/drafts.json, "
+                      "native/port/view_layouts.json or native/initterm.json fails the configure)")
 endif()
 include("${RA2_NATIVE_GEN}/units.cmake")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   "${CMAKE_CURRENT_SOURCE_DIR}/tools/native_units.py" "${CMAKE_CURRENT_SOURCE_DIR}/port/fixups.json"
   "${CMAKE_CURRENT_SOURCE_DIR}/drafts.json" "${CMAKE_CURRENT_SOURCE_DIR}/link/initterm_rewrites.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/initterm.json" "${CMAKE_CURRENT_SOURCE_DIR}/port/view_layouts.json"
   "${CMAKE_CURRENT_SOURCE_DIR}/data/member_aliases.tsv")
 file(GLOB ra2_tracked_drafts CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/drafts/*.cpp")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${ra2_tracked_drafts})
