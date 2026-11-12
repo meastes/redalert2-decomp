@@ -28349,5 +28349,169 @@
    }
   ],
   "unit_functions": 50
+ },
+ "smartdeform": {
+  "source": "src/recovered/smartdeform.cpp",
+  "route": "A",
+  "unit": "smartdeform.cpp",
+  "data": [],
+  "population": "population-4135",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_UNDO_INFO_POINT",
+   "RA2_RECT_POINT_INLINE",
+   "RA2_RECT_MINUS_INLINE",
+   "RA2_CELL_LAT_BOOL",
+   "RA2_MAP_VIEW_56A870",
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "00684f40",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00684f80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00684fc0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00685030",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006850b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00685150",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00685600",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00685ac0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006863e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00686610",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00686860",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006869f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00686c90",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00687030",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006871e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "006871e0",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00686f40",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_UndoInfoStruct/DynamicVectorClass_UndoInfoStruct_Clear_00686f40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00686f70",
+    "bytes": 36,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_UndoInfoStruct/DynamicVectorClass_UndoInfoStruct_ID_pointer_00686f70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00686fa0",
+    "bytes": 40,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/VectorClass_UndoInfoStruct_Fetch_00686fa0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00686fd0",
+    "bytes": 92,
+    "population": "population-2187",
+    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/VectorClass_UndoInfoStruct_operator_equal_00686fd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2187)"
+   },
+   {
+    "kind": "split",
+    "entry": "00687130",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/VectorClass_UndoInfoStruct_Clear_00687130.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "00687160",
+    "bytes": 80,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/VectorClass_UndoInfoStruct_ID_object_00687160.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "006871b0",
+    "bytes": 36,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/VectorClass_UndoInfoStruct_ID_pointer_006871b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006872f0",
+    "bytes": 64,
+    "population": "population-4442",
+    "source": "src/recovered/classes/DynamicVectorClass_UndoInfoStruct/DynamicVectorClass_UndoInfoStruct_ID_object_006872f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "00687330",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/00687330.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "00687380",
+    "bytes": 73,
+    "population": "population-12",
+    "source": "src/recovered/classes/DynamicVectorClass_UndoInfoStruct/00687380.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
+   }
+  ],
+  "unit_functions": 44
  }
 }
