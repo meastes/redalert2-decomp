@@ -53,6 +53,11 @@ relocation targets; apply_rename re-binds renumbered names by content and positi
 A joining row adds only names the unit's table does not bind; there is no name-map
 binding.
 
+A row whose native fixup cannot be re-keyed into the poured text (its text cannot be made
+unique in the module) is found before anything is applied: `run` keeps it in its own file
+(kind "kept") and pours the rest again, so the tree is never converted with native data
+that no longer applies.
+
 `native` re-keys native/port/fixups.json, native/drafts.json host paths,
 native/port/view_layouts.json, native/behaviour_rewrites.json and the path column of
 native/data/vtable_views.tsv to the module path and regenerates native/initterm.json,
@@ -505,6 +510,36 @@ def rekey_fixups(fixups, moved, module_text, chunks):
     return out, problems
 
 
+NATIVE_NOT_UNIQUE = 'native fixup cannot be made unique in the module'
+
+
+def unplaceable_fixups(fixups, moved, module_text, chunks):
+    """{source: cause} for the moved sources whose native fixups cannot be re-keyed into the
+    module text (checked before anything is applied; the same placement rekey_native makes:
+    the fixups in list order, each against the text the earlier ones leave)."""
+    out = collections.OrderedDict()
+    text, parts = module_text, dict(chunks)
+    for fixup in fixups:
+        path = fixup['source']
+        if path not in moved:
+            continue
+        fixed, errors = rekey_fixups([fixup], moved, text, parts)
+        if errors:
+            detail = errors[0].split(': ', 1)[-1]
+            out.setdefault(path, NATIVE_NOT_UNIQUE if 'cannot be made unique' in detail else
+                           'native fixup cannot be re-keyed into the module: %s' % detail)
+            continue
+        for item in fixed:
+            text = text.replace(item['old'], item['new'])
+            parts[path] = parts.get(path, '').replace(item['old'], item['new'])
+    return out
+
+
+def native_fixups(repository=REPOSITORY):
+    path = repository / 'native/port/fixups.json'
+    return json.loads(path.read_text())['fixups'] if path.exists() else []
+
+
 def rekey_native(moved, repository=REPOSITORY, write=True):
     """Re-key native path-keyed data for {old source: module source}; returns (summary, problems)."""
     summary, problems = {}, []
@@ -718,6 +753,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
     by_entry = {r['entry']: r for r in members + plan['candidates']}
     held, in_place, log = set(), set(), []
     start = form
+    fixups = native_fixups()
     number = 0
     accepted = None
     while number < attempts:
@@ -725,6 +761,24 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
         rows = sorted(members + list(candidates.values()), key=lambda r: r['entry'])
         files = [(r['entry'], r['source'], read(r['source'])) for r in rows]
         text, info = pour(files, form, held, in_place, banner_text(unit, plan['population'], form))
+        # Before anything is applied: a row whose native fixup cannot be re-keyed into this text
+        # stays in its own file (kind "kept"), and the rest are poured again. The tree is never
+        # converted with native data that no longer applies.
+        stuck = unplaceable_fixups(fixups, {r['source']: module for r in rows}, text, info['chunks'])
+        if stuck:
+            number -= 1
+            for row in [r for r in rows if r['source'] in stuck]:
+                by_entry.pop(row['entry'], None)
+                if candidates.pop(row['entry'], None) is None:
+                    members.remove(row)
+                held.discard(row['entry'])
+                in_place.discard(row['entry'])
+                residuals.append(residual_row(row, 'kept', stuck[row['source']]))
+                print('  %08x kept in its own file: %s' % (row['entry'], stuck[row['source']]), flush=True)
+            if len(members) < 2:
+                raise SystemExit('%s: %d row(s) left after native fixups kept rows back; nothing to re-file' % (
+                    unit, len(members)))
+            continue
         ok, misses, tail, seconds = apply_attempt(unit, number, module, text, [r['entry'] for r in rows if
                                                                              r['entry'] not in candidates],
                                                   sorted(candidates), config_path)

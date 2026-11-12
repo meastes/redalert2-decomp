@@ -466,6 +466,46 @@ class NativeRekeyTests(unittest.TestCase):
         self.assertEqual(refile_unit.rekey_fixups([fixup], {'a': 'm'}, 'q', {}), ([fixup], []))
 
 
+class UnplaceableFixupTests(unittest.TestCase):
+    """Two functions of one unit carry a native fixup on the same declaration line (temporal)."""
+    DECL = 'namespace seed_1 { void F(int building); }\n'
+    A = '// Let_Go: its own line ahead of the declaration\n' + DECL + 'void Let_Go() { seed_1::F(1); }\n'
+    B = DECL + 'void Release() { seed_1::F(2); }\n'
+    C = 'void Other() { }\n'
+
+    def fixups(self):
+        return [dict(source='a', old=self.DECL, new=self.DECL + 'void Native_F(void *);\n'),
+                dict(source='b', old=self.DECL, new=self.DECL + 'void Native_F(void *);\n'),
+                dict(source='b', old='seed_1::F(2);', new='Native_F(0);'),
+                dict(source='elsewhere', old='x', new='y')]
+
+    def test_the_row_whose_fixup_cannot_be_made_unique_is_named_before_anything_is_applied(self):
+        moved = {'a': 'm', 'b': 'm', 'c': 'm'}
+        text, chunks = self.A + self.B + self.C, {'a': self.A, 'b': self.B, 'c': self.C}
+        stuck = refile_unit.unplaceable_fixups(self.fixups(), moved, text, chunks)
+        self.assertEqual(dict(stuck), {'b': refile_unit.NATIVE_NOT_UNIQUE})
+        self.assertEqual(refile_unit.NATIVE_NOT_UNIQUE, 'native fixup cannot be made unique in the module')
+        # the inputs are untouched: nothing was applied
+        self.assertEqual(text, self.A + self.B + self.C)
+        self.assertEqual(chunks, {'a': self.A, 'b': self.B, 'c': self.C})
+
+    def test_poured_again_without_that_row_everything_places(self):
+        moved = {'a': 'm', 'c': 'm'}
+        self.assertEqual(dict(refile_unit.unplaceable_fixups(self.fixups(), moved, self.A + self.C,
+                                                             {'a': self.A, 'c': self.C})), {})
+        fixed, problems = refile_unit.rekey_fixups(self.fixups(), moved, self.A + self.C, {'a': self.A, 'c': self.C})
+        self.assertEqual(problems, [])
+        self.assertEqual([f['source'] for f in fixed], ['m', 'b', 'b', 'elsewhere'])
+
+    def test_a_fixup_text_missing_from_its_part_is_reported_with_its_own_cause(self):
+        stuck = refile_unit.unplaceable_fixups([dict(source='c', old='not there', new='x')], {'c': 'm'},
+                                               self.A + self.B + self.C, {'c': self.C})
+        self.assertIn('native fixup cannot be re-keyed into the module', stuck['c'])
+
+    def test_units_without_native_fixups_are_never_held_back(self):
+        self.assertEqual(dict(refile_unit.unplaceable_fixups([], {'a': 'm'}, self.A, {'a': self.A})), {})
+
+
 class NativeTableRekeyTests(unittest.TestCase):
     def test_vtable_views_path_column(self):
         with tempfile.TemporaryDirectory() as folder:
