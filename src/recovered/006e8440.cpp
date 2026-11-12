@@ -4,28 +4,27 @@
 // Referenced from 3 sites (unconditional call).
 // Ghidra prototype: undefined4 __thiscall FUN_006e8440(int param_1,uint param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
 // Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to
 // match the original; edit freely, this file is no longer regenerated.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_006e8440 {
 
-extern "C" undefined4 DAT_00a35db4;
-extern "C" undefined4 DAT_00a3d290;
-extern "C" undefined4 DAT_00a3d298;
+extern "C" unsigned int DAT_00a35db4;
+extern "C" unsigned int DAT_00a3d290;
+extern "C" unsigned int DAT_00a3d298;
 
-struct Owner_006e8440 { bool FUN_006e8440(uint param_2); };
+struct Owner_006e8440 { bool FUN_006e8440(unsigned int param_2); };
 
-bool Owner_006e8440::FUN_006e8440(uint param_2)
+bool Owner_006e8440::FUN_006e8440(unsigned int param_2)
 {
     int param_1 = (int)this;
     int iVar1;
 
     if ((param_2 != 0xfffffffd) && (param_2 != 0xfffffffe)) {
-        if (param_2 >= *(uint *)(param_1 + 0x24)) {
+        if (param_2 >= *(unsigned int *)(param_1 + 0x24)) {
             return 0;
         }
         iVar1 = (int)(*(int *)(*(int *)(param_1 + 0x18) + param_2 * 4));

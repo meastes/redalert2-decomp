@@ -6,16 +6,13 @@
 // Callees with accepted source:
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_006e9d00 {
 
-extern void  FUN_00781d3b(undefined4 param_1);
+extern void  FUN_00781d3b(unsigned int param_1);
 
 void __fastcall FUN_006e9d00(int param_1)
 {
@@ -28,26 +25,26 @@ void __fastcall FUN_006e9d00(int param_1)
         if (*piVar1 >= 0) {
             do {
                 iVar2 = (int)(iVar2 + 1);
-                *(undefined4 *)(piVar1[2] + -4 + iVar2 * 4) = 0;
+                *(unsigned int *)(piVar1[2] + -4 + iVar2 * 4) = 0;
             } while (iVar2 <= *piVar1);
         }
         *piVar1 = 0;
         iVar2 = (int)(*(int *)(param_1 + 0xf4));
         if (iVar2 != 0) {
-            FUN_00781d3b((undefined4)(*(undefined4 *)(iVar2 + 8)));
-            FUN_00781d3b((undefined4)(iVar2));
+            FUN_00781d3b((unsigned int)(*(unsigned int *)(iVar2 + 8)));
+            FUN_00781d3b((unsigned int)(iVar2));
         }
-        *(undefined4 *)(param_1 + 0xf4) = 0;
+        *(unsigned int *)(param_1 + 0xf4) = 0;
     }
     if (*(int *)(param_1 + 0xfc) != 0) {
-        FUN_00781d3b((undefined4)(*(int *)(param_1 + 0xfc)));
-        *(undefined4 *)(param_1 + 0xfc) = 0;
+        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0xfc)));
+        *(unsigned int *)(param_1 + 0xfc) = 0;
     }
     if (*(int *)(param_1 + 0xf8) != 0) {
-        FUN_00781d3b((undefined4)(*(int *)(param_1 + 0xf8)));
-        *(undefined4 *)(param_1 + 0xf8) = 0;
+        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0xf8)));
+        *(unsigned int *)(param_1 + 0xf8) = 0;
     }
-    *(undefined4 *)(param_1 + 0xf0) = 0;
+    *(unsigned int *)(param_1 + 0xf0) = 0;
     return;
 }
 

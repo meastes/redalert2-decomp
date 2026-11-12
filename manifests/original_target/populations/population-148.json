@@ -4,8 +4,8 @@
     "id": "population-148",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "d1451534e58396a7ef768bdf2c701e4131fbee1b313e9b26ae77673b89d6c2eb",
-    "historical_acceptance_sha256": "3d3ffe1a3e036294d46a9f91101073ef640b6b17c0419d52f7377fe9fada514f"
+    "historical_population_sha256": "ec58c0bceb9865a8ecd3b3272f3182afde55fce03ba0a42d3a7afea9dc6f7090",
+    "historical_acceptance_sha256": "416c2b7fd37feb5b07a62b3d93ff1a513eb9dd7558d342200a3b0cbbeb31c08c"
   },
   "references": {
     "_DAT_008504a8": 8717480,
@@ -324,7 +324,36 @@
     "__real@4@4005d800000000000000": 8030196,
     "__imp__EnterCriticalSection": 7971292,
     "__imp__LeaveCriticalSection": 7971296,
-    "__purecall": 4950368
+    "__purecall": 4950368,
+    "?FUN_00479ca0@seed_00479ca0@@YGXH@Z": 4693152,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "_?as@?1??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709748,
+    "__real@4@40018000000000000000": 7980236,
+    "__real@4@4002a000000000000000": 7980232,
+    "__real@4@40008000000000000000": 7980228,
+    "__real@8@400d8000000000000000": 7983264,
+    "__real@8@3fffccccccccccccd000": 8020032,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?FUN_0059e370@Owner_0059e370@seed_0059e370@@QAEXI@Z": 5890928,
+    "?FUN_007820f4@seed_00495770@@YAIHHH@Z": 7872756,
+    "?FUN_0059e8e0@Owner_0059e8e0@seed_0059e8e0@@QAEXIIII@Z": 5892320,
+    "?FUN_007820f4@seed_0059e8e0@@YAIHHH@Z": 7872756,
+    "?FUN_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z": 5891792,
+    "?FUN_005def80@seed_005def80@@YI_NPAXI@Z": 6156160,
+    "__imp__SetFocus": 7971724,
+    "__imp__GetNextDlgTabItem": 7972092,
+    "__imp__GetParent": 7972096,
+    "?FUN_006e8440@Owner_006e8440@seed_006e8440@@QAE_NI@Z": 7242816,
+    "?FUN_00763ab0@seed_00763ab0@@YGIIHI@Z": 7748272,
+    "?FUN_005c2c80@seed_00763ab0@@YAXHHH@Z": 6040704
   },
   "regions": [
     {
@@ -353,13 +382,13 @@
           "resolved": 10750296
         }
       ],
-      "source_sha256": "d5f755948cb1199b076f7bd5eea1523f6a7385a7d4ae6c9b2aa426979050ce5b",
+      "source_sha256": "0744a7af4368d441293470f381bc8f2b0c8e8349145b3372f0f027cac0ac6515",
       "source": "src/recovered/00479ca0.cpp",
       "source_order": 11609,
       "population": "population-148",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5385296,
@@ -501,13 +530,13 @@
           "resolved": 10948362
         }
       ],
-      "source_sha256": "44b41708ab41185850676bd6f1590beff27e20d244470b66244af5f8872a2e87",
+      "source_sha256": "1a406c67af7e269cde9e1132f60581e9c2770319eb8abca2fffc5c0296d10121",
       "source": "src/recovered/0059e370.cpp",
       "source_order": 11619,
       "population": "population-148",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5892320,
@@ -567,13 +596,13 @@
           "resolved": 4294966664
         }
       ],
-      "source_sha256": "397dc261f2dbf42f7e15577f5d813ae73f8c6a25ddd8e453f403b6956969efe9",
+      "source_sha256": "fed4d3da814d102932f277d02e76e5f36acb826cdb4b680b2e1f024cd9716ee1",
       "source": "src/recovered/0059e8e0.cpp",
       "source_order": 11620,
       "population": "population-148",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5948304,
@@ -659,7 +688,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "37ee83a31adde564f7ded6fce169b1b548486d05cdb33b39f2373cf540582333",
+      "source_sha256": "235b07653e374ed0173585db53d4dc3e09dcaf069ed4393ca2c7aeae5a6c8bb6",
       "source": "src/recovered/005def80.cpp",
       "source_order": 11624,
       "population": "population-148",
@@ -709,7 +738,7 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "e019f7966aa28ab5463105889bc9bdf484dea88eff38205adee0c8477273e823",
+      "source_sha256": "4e179553544dbc924dbeb61a0fe5eafdae239daa1857d7f3be9f90eaf5147a18",
       "source": "src/recovered/006e8440.cpp",
       "source_order": 11637,
       "population": "population-148",
@@ -867,13 +896,13 @@
           "resolved": 4293259689
         }
       ],
-      "source_sha256": "9525ad45422775f84239c238eb9b8e0aface23427e87c5d406f559b199e6b989",
+      "source_sha256": "21cf4aca4a031602927c540ba851ab09a3a60b82956b6559fcb3378b054dc0a0",
       "source": "src/recovered/00763ab0.cpp",
       "source_order": 11640,
       "population": "population-148",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     }
   ]
 }

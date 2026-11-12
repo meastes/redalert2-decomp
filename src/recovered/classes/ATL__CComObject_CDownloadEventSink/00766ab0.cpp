@@ -5,20 +5,17 @@
 // Referenced from 1 site (data).
 // Ghidra prototype: void FUN_00766ab0(int param_1)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00766ab0 {
 
-extern "C" __declspec(dllimport) undefined4 __stdcall InterlockedIncrement(int);  // @ref __imp__InterlockedIncrement@4=0079a1bc
+extern "C" __declspec(dllimport) unsigned int __stdcall InterlockedIncrement(int);  // @ref __imp__InterlockedIncrement@4=0079a1bc
 
 void __stdcall FUN_00766ab0(int param_1)
 {
-    InterlockedIncrement((int)((LONG *)(param_1 + 4)));
+    InterlockedIncrement((int)((long *)(param_1 + 4)));
     return;
 }
 

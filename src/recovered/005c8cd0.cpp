@@ -4,16 +4,15 @@
 // Referenced from 0 sites.
 // Ghidra prototype: void __fastcall FUN_005c8cd0(int param_1)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-#include "shared/ghidra_types.hpp"
 
 namespace seed_005c8cd0 {
 
-extern "C" undefined4 * DAT_00a3fa80;
-extern "C" undefined4 DAT_00a3fa94;
-extern "C" undefined4 DAT_00a3fa98;
+extern "C" unsigned int * DAT_00a3fa80;
+extern "C" unsigned int DAT_00a3fa94;
+extern "C" unsigned int DAT_00a3fa98;
 
 void __fastcall FUN_005c8cd0(int param_1)
 {

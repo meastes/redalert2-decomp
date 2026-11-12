@@ -4,16 +4,15 @@
 // Referenced from 0 sites.
 // Ghidra prototype: undefined * FUN_00769590(void)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00769590 {
 
-extern "C" undefined4 DAT_00b2ad80;
+extern "C" unsigned int DAT_00b2ad80;
 
-undefined *  FUN_00769590(void)
+unsigned char *  FUN_00769590(void)
 {
     return (unsigned char *)(&DAT_00b2ad80);
 }

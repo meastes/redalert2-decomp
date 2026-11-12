@@ -4,18 +4,17 @@
 // Referenced from 3 sites (unconditional call).
 // Ghidra prototype: undefined4 __thiscall FUN_0072a770(int param_1,int *param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
 // Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
 // match the original; edit freely, this file is no longer regenerated.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_0072a770 {
 
-struct Owner_0072a770 { undefined4 FUN_0072a770(int *param_2); };
+struct Owner_0072a770 { unsigned int FUN_0072a770(int *param_2); };
 
-undefined4 Owner_0072a770::FUN_0072a770(int *param_2)
+unsigned int Owner_0072a770::FUN_0072a770(int *param_2)
 {
     int param_1 = (int)this;
     if ((*param_2 >= *(int *)(param_1 + 0x54)) &&

@@ -4,12 +4,11 @@
 // Referenced from 2 sites (data).
 // Ghidra prototype: int FUN_004f8cf0(int *param_1,int *param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
 // Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
 // match the original; edit freely, this file is no longer regenerated.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_004f8cf0 {
 
