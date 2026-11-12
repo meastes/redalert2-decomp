@@ -20443,5 +20443,64 @@
    }
   ],
   "unit_functions": 52
+ },
+ "msanim": {
+  "source": "src/recovered/msanim.cpp",
+  "route": "A",
+  "unit": "msanim.cpp",
+  "data": [],
+  "population": "population-3811",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005ac540",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005ad410",
+    "bytes": 51,
+    "population": "population-89",
+    "source": "src/recovered/classes/MSShapeAnim/005ad410.cpp",
+    "cause": "frozen in another population's inventory pass (population-89)"
+   },
+   {
+    "kind": "split",
+    "entry": "005ad810",
+    "bytes": 8,
+    "population": "population-4352",
+    "source": "src/recovered/005ad810.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "005ad820",
+    "bytes": 17,
+    "population": "population-09",
+    "source": "src/recovered/005ad820.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "005ad8c0",
+    "bytes": 22,
+    "population": "population-42",
+    "source": "src/recovered/classes/MSOverlayAnim/005ad8c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "005af430",
+    "bytes": 17,
+    "population": "population-3817",
+    "source": "src/recovered/005af430.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 82
  }
 }
