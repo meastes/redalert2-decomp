@@ -20862,5 +20862,90 @@
    }
   ],
   "unit_functions": 116
+ },
+ "sidebar": {
+  "source": "src/recovered/sidebar.cpp",
+  "route": "A",
+  "unit": "sidebar.cpp",
+  "data": [],
+  "population": "population-4430",
+  "form": "one include block",
+  "switches": [
+   "RA2_SELECT_ACTION_UNIT"
+  ],
+  "include_blocks": [
+   {
+    "before": "0067b2c0",
+    "lines": 33
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "006816b0",
+    "bytes": 22,
+    "population": "population-124",
+    "source": "src/recovered/classes/SidebarClass__SBGadgetClass/006816b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-124)"
+   },
+   {
+    "kind": "split",
+    "entry": "006818b0",
+    "bytes": 20,
+    "population": "population-4352",
+    "source": "src/recovered/006818b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00681940",
+    "bytes": 53,
+    "population": "population-3817",
+    "source": "src/recovered/00681940.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00682290",
+    "bytes": 13,
+    "population": "population-18",
+    "source": "src/recovered/classes/SidebarClass/00682290.cpp",
+    "cause": "frozen in another population's inventory pass (population-18)"
+   },
+   {
+    "kind": "split",
+    "entry": "006822a0",
+    "bytes": 13,
+    "population": "population-18",
+    "source": "src/recovered/classes/SidebarClass/006822a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-18)"
+   },
+   {
+    "kind": "split",
+    "entry": "006824f0",
+    "bytes": 45,
+    "population": "population-03",
+    "source": "src/recovered/classes/DisplayClass/006824f0.cpp",
+    "cause": "held by population-03 under another option set (/O2 /Ob2 /G6 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "00682520",
+    "bytes": 29,
+    "population": "population-4352",
+    "source": "src/recovered/00682520.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00682580",
+    "bytes": 117,
+    "population": "population-36",
+    "source": "src/recovered/containers/ConstructArrayStorageExtension_00682580.cpp",
+    "cause": "frozen in another population's inventory pass (population-36)"
+   }
+  ],
+  "unit_functions": 117
  }
 }
