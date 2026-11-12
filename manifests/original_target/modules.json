@@ -37541,5 +37541,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 12
+ },
+ "audsrc": {
+  "source": "src/recovered/audsrc.cpp",
+  "route": "A",
+  "unit": "audsrc.cpp",
+  "data": [],
+  "population": "population-1329",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00408380",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00408450",
+    "bytes": 1,
+    "population": "population-4352",
+    "source": "src/recovered/00408450.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   }
+  ],
+  "unit_functions": 12
  }
 }
