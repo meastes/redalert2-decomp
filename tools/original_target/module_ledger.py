@@ -213,6 +213,19 @@ def ledger(build_dir, catalog, original, modules):
             failures=failures,
             references_in=references_into(catalog, rows, item['ranges']),
             references_out=[dict(symbol=n, address='%08x' % bindings[n] if n in bindings else None) for n in undefined])
+        if item.get('route') == 'A':
+            # A re-filed unit (refile_unit.py) claims no data range: sections that prove are
+            # listed where the original keeps them, the rest are counted, never a blocker.
+            entry = out[name]
+            entry.update(route='A', unit=item.get('unit'), form=item.get('form'), switches=item.get('switches', []),
+                         include_blocks=item.get('include_blocks', []), held_rows=item.get('held_rows', []),
+                         joined=item.get('joined', []), residuals=item.get('residuals', []),
+                         unit_functions=item.get('unit_functions'),
+                         data_unproven=[dict(symbol=f.get('symbol'), reason=f['reason']) for f in entry['failures']],
+                         failures=[])
+            entry['stand_in_references'] = sum(
+                1 for hit in entry['references_in'] if hit['function_entry'] and
+                hit['symbol'] != next(r['symbol'] for r in rows if r['entry'] == int(hit['target'], 16)))
     return out
 
 
@@ -226,7 +239,9 @@ def summary_line(entry):
                 'complete' if entry['data_complete'] else 'INCOMPLETE',
                 len(kept), sum(c['bytes'] for c in kept), ', '.join(sorted({c['kind'] for c in kept})) or '-',
                 len(entry['references_in']), len(entry['references_out']),
-                '' if not entry['failures'] else '; %d sections REFUSED' % len(entry['failures'])))
+                ('' if not entry['failures'] else '; %d sections REFUSED' % len(entry['failures'])) +
+                ('' if entry.get('route') != 'A' else '; Route A: %d residual rows, %d switches, %d sections unproven' % (
+                    len(entry['residuals']), len(entry['switches']), len(entry['data_unproven'])))))
 
 
 def main():
