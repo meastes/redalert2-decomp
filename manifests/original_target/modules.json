@@ -22166,5 +22166,111 @@
    }
   ],
   "unit_functions": 104
+ },
+ "display": {
+  "source": "src/recovered/display.cpp",
+  "route": "A",
+  "unit": "display.cpp",
+  "data": [],
+  "population": "population-4405",
+  "form": "one include block",
+  "switches": [
+   "RA2_POINT_LENGTH",
+   "RA2_CELL_AS_COORD",
+   "RA2_DISPLAY_START_POS",
+   "RA2_DISPLAY_READ_INI",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "00498760",
+    "lines": 59
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00499a20",
+    "bytes": 18,
+    "population": "population-18",
+    "source": "src/recovered/classes/DisplayClass/00499a20.cpp",
+    "cause": "frozen in another population's inventory pass (population-18)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049a5b0",
+    "bytes": 27,
+    "population": "population-02",
+    "source": "src/recovered/0049a5b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-02)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049af80",
+    "bytes": 3,
+    "population": "population-4352",
+    "source": "src/recovered/classes/DisplayClass/0049af80.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049e7f0",
+    "bytes": 29,
+    "population": "population-3817",
+    "source": "src/recovered/0049e7f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049ec40",
+    "bytes": 23,
+    "population": "population-42",
+    "source": "src/recovered/0049ec40.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049ec60",
+    "bytes": 24,
+    "population": "population-42",
+    "source": "src/recovered/0049ec60.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049ed00",
+    "bytes": 3,
+    "population": "population-09",
+    "source": "src/recovered/classes/GScreenClass/0049ed00.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049ed40",
+    "bytes": 30,
+    "population": "population-68",
+    "source": "src/recovered/classes/Straw/Straw_scalar_deleting_destructor_0049ed40.cpp",
+    "cause": "frozen in another population's inventory pass (population-68)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049ed60",
+    "bytes": 40,
+    "population": "population-3950",
+    "source": "src/recovered/classes/BufferStraw/BufferStraw_scalar_deleting_destructor_0049ed60.cpp",
+    "cause": "frozen in another population's inventory pass (population-3950)"
+   },
+   {
+    "kind": "split",
+    "entry": "0049ed90",
+    "bytes": 25,
+    "population": "population-4436",
+    "source": "src/recovered/classes/Surface/Surface_constructor_int_int_0049ed90.cpp",
+    "cause": "frozen in another population's inventory pass (population-4436)"
+   }
+  ],
+  "unit_functions": 102
  }
 }
