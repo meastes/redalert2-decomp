@@ -4,8 +4,8 @@
     "id": "population-4320",
     "inventory_sha256": "ba9354eec2f33f58ab3c439363b289d35831396ca84a16e3800f045c7e465783",
     "gaps_sha256": "2f1c2b202eaafc60474786a8db6dccf74a44326890a9fb44abe72cf6abd95e95",
-    "historical_population_sha256": "c58994b5bea01abfd8e9f2a1c54693ede8d60471e86460353a79b95e5d24e5a5",
-    "historical_acceptance_sha256": "cc2a76149d11c6c5198b3eea14f1c2a2e8e2f44a293d10ab5a25e0d1838f2cf0"
+    "historical_population_sha256": "06906bbde4062270dacf2f1ba4fa9535d9a663764166d5ad7ab23e1431438977",
+    "historical_acceptance_sha256": "6686541c70ea43d5c3db129fb878fb70e06e4cedb58e1f10651a7b02d6ed9003"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2047,7 +2047,7 @@
     "_$E32": 6931776,
     "_$E35": 6931824,
     "_$E38": 6931840,
-    "_$E48": 6931872,
+    "_$E50": 6931872,
     "??0SuperClass@@QAE@XZ": 6932064,
     "??0SuperClass@@QAE@PAVSuperWeaponTypeClass@@PAVHouseClass@@@Z": 6932272,
     "?unknown_69ca70@SuperClass@@QAEXXZ": 6933104,
@@ -12140,7 +12140,8 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Can_Always_Undeploy@BuildingTypeClass@@QBE_NXZ": 4582464
   },
   "regions": [
     {
@@ -12193,8 +12194,8 @@
           "resolved": 11261796
         }
       ],
-      "source_sha256": "eb91992afff6cf8915ac39f05ceed8406a0e56d1b4b2223ddfb2fdbf74ede608",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_empty_rect_init_0069c3b0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12259,8 +12260,8 @@
           "resolved": 11261808
         }
       ],
-      "source_sha256": "a7f6ca9ae3845b08002a1406f638bca608c18156a756c6fe9a272c88dd54ce95",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_diagonal_init_0069c3d0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12309,8 +12310,8 @@
           "resolved": 11261920
         }
       ],
-      "source_sha256": "11b665c73a30cebc4c3d08f34ffbf15d61c2ab3c80859d5e59938c8565624372",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_b_init_0069c400.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12359,8 +12360,8 @@
           "resolved": 11261904
         }
       ],
-      "source_sha256": "872b5bbe93139e2b544c636b26a1b506991e4e9716f4d5c10462cd068a066c2d",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_c_init_0069c420.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12409,8 +12410,8 @@
           "resolved": 11261896
         }
       ],
-      "source_sha256": "e441cf0c8c45ebc951761d22709378a171b14a23007e1a0ea92265b66de0be26",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_angle45_init_0069c440.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12459,8 +12460,8 @@
           "resolved": 11261816
         }
       ],
-      "source_sha256": "d9c434b7136b138c274c7fa312e73e47ac99dec0eb894887a93b1e6bdd82fd4b",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_angle60_init_0069c460.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12509,8 +12510,8 @@
           "resolved": 11261776
         }
       ],
-      "source_sha256": "52dbb1e4633fcde8abd76e95cfc19a8fc00f001eb3c735d7ddd76d1f6c646161",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_angle90_init_0069c480.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12591,8 +12592,8 @@
           "resolved": 11261928
         }
       ],
-      "source_sha256": "b976cf12c321bbc36f8e36c142bb113cc805bb28b9624d9715321fd1dfec013e",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_g_init_0069c4a0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12649,8 +12650,8 @@
           "resolved": 11261824
         }
       ],
-      "source_sha256": "96bf6b30c08822f1a77fb9932d8b887817eeb719d2728a50b75c7b73deb104a9",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_h_init_0069c4e0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12707,8 +12708,8 @@
           "resolved": 11261848
         }
       ],
-      "source_sha256": "bfb46de516e910abe00e0b8228bef35bc07f1ff7dd9d790c5d97d1313fd7605c",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_i_init_0069c510.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12765,8 +12766,8 @@
           "resolved": 11261912
         }
       ],
-      "source_sha256": "fbd335a6adf64a23ab1b0b10695a8f58010d5c676aacc25ddeb514238af00b75",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_j_init_0069c540.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12807,8 +12808,8 @@
           "resolved": 11261802
         }
       ],
-      "source_sha256": "a3b96c28a2e31c0df37b4145344b2d1663456c02bd2fe60e7f4cce2e2a26733c",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_k_init_0069c570.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12857,8 +12858,8 @@
           "resolved": 11261840
         }
       ],
-      "source_sha256": "f73200f40b10729076b341c1c4c09f8af9f6391007d7e85aea633d64b355dd27",
-      "source": "src/recovered/header_statics/0069c3b0/HeaderStatics_l_init_0069c580.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12915,8 +12916,8 @@
           "resolved": 8002300
         }
       ],
-      "source_sha256": "72c0d2d64c90fcec925c609e42c28bf24e3bac8ad56071f0c17ff0c955f76ffb",
-      "source": "src/recovered/classes/SuperClass/SuperClass_GetClassID_0069e9b0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12940,8 +12941,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "d7945b2aabca6b5ec27ec9678761b9e9df2e8d479e8380bf4c427ca7682ba6c8",
       "relocations": [],
-      "source_sha256": "ea2380bb0920f8eb26c7f893a112cfe9c28a484599799060cbbf13a71e60bb6a",
-      "source": "src/recovered/classes/SuperClass/SuperClass_What_Am_I_0069eca0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12965,8 +12966,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e4c5b313d5defef4bc15c9d78745a9ba57448c5fe5acdc999dd09a5aeebbbaab",
       "relocations": [],
-      "source_sha256": "b3b0dc6797f44e3c520c999ff9ac587b09c052c4b2904f47bdd87f9de58e7adb",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Kind_Of_0069ecb0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12990,8 +12991,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c8556042dca50e6886f7f6349d2eea42e0f03b96a4b6bfe98ca590af1279cbc6",
       "relocations": [],
-      "source_sha256": "e24ab3bba5008f4c840e3abb2ad23ad786ea216fe4c5033c4b6a5902dfe5d268",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Size_Of_0069ecc0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13032,8 +13033,8 @@
           "resolved": 929878
         }
       ],
-      "source_sha256": "9cba4909e7c5dab74fd0b4af6b69691fdc8a1d96b33072a6752dab6b5e56960c",
-      "source": "src/recovered/classes/SuperClass/SuperClass_scalar_deleting_destructor_0069ecd0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13057,8 +13058,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "9cde20efac45c3d99df82d8372872e27bdb21b396b1a24c6a466c1e4d36e8397",
       "relocations": [],
-      "source_sha256": "2845897a90d88aa373c9fd15a35b243c26703918906128cdf819c3cb81785986",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Detach_0069eaf0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13091,8 +13092,8 @@
           "resolved": 4292285916
         }
       ],
-      "source_sha256": "7cf585846dc87d7af978b8d1e4adbf886973aa3b6b25741b51afa948bf613a95",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Save_0069ead0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13102,8 +13103,8 @@
     {
       "entry": 6931872,
       "method": "0069c5a0",
-      "symbol": "_$E48",
-      "symbol_prefix": "_$E48",
+      "symbol": "_$E50",
+      "symbol_prefix": "_$E50",
       "options": [
         "/O2",
         "/Ob2",
@@ -13189,8 +13190,8 @@
           "resolved": 11261888
         }
       ],
-      "source_sha256": "0f6cb6f188f2e171608b63d8bb2681c8ab378f39f8577b50c8de9426f1417102",
-      "source": "src/recovered/classes/SuperClass/SuperClass_cell_table_init_0069c5a0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13351,8 +13352,8 @@
           "resolved": 10706220
         }
       ],
-      "source_sha256": "05fca40051ba1b64f62a29790ad4c30f9fd0924ede24b77d717b3da54d06fef1",
-      "source": "src/recovered/classes/SuperClass/SuperClass_default_constructor_0069c660.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13657,8 +13658,8 @@
           "resolved": 11275532
         }
       ],
-      "source_sha256": "81a68a172c0dc2589e82b7db649a4f6b12a4b673031c641f059f17d7f1b2a0ef",
-      "source": "src/recovered/classes/SuperClass/SuperClass_constructor_0069c730.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13979,8 +13980,8 @@
           "resolved": 4292293928
         }
       ],
-      "source_sha256": "cd0b21c93e16577551a3aa37017787f2fa08acb5b2288d3acf8da9893344fc35",
-      "source": "src/recovered/classes/SuperClass/SuperClass_destructor_0069c8b0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14101,8 +14102,8 @@
           "resolved": 11275272
         }
       ],
-      "source_sha256": "1709fce68375efc537121a491e53045d737343afafb0bf0c6f66c0ba4211ab19",
-      "source": "src/recovered/classes/SuperClass/SuperClass_unknown_69ca70_0069ca70.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14295,8 +14296,8 @@
           "resolved": 4202
         }
       ],
-      "source_sha256": "50539a736bf7a0f6a887a44ff52920196462c954fbc30c3ae12b9b268877e5f1",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Load_0069e9f0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14401,8 +14402,8 @@
           "resolved": 4292825993
         }
       ],
-      "source_sha256": "53b3f49e2bdb26929b22a180fde41ac923ca3fe78b04ee3138b6cecfa8d14134",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Compute_CRC_0069eb20.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14443,13 +14444,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "42dc2e2003f81f2286f8331cb57bacc740320b4852eebdce6e62ba07691dc5ef",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Suspend_0069cc60.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Suspend_0069cc60",
       "source_order": 226867
     },
     {
@@ -14518,13 +14518,12 @@
           "resolved": 10706376
         }
       ],
-      "source_sha256": "922f2de4bca0c432abc3eae30a71cd72b71ecb39f7966d9f13d2e1b7d38927a2",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Remove_0069cf40.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Remove_0069cf40",
       "source_order": 226869
     },
     {
@@ -14625,13 +14624,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "30ead3560101cdb025bc181932f846e55d4ce534825a31fcb4f334845c7c23f1",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Recharge_0069cfc0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Recharge_0069cfc0",
       "source_order": 226870
     },
     {
@@ -14844,14 +14842,13 @@
           "resolved": 6935806
         }
       ],
-      "source_sha256": "bf009dc526a45a52f95659e14909212b1007691a48b6ee34bcf8ebbd9baec0b5",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/SuperClass/SuperClass_unknown_69d390_0069d390.cpp",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_unknown_69d390_0069d390",
       "source_order": 226872
     },
     {
@@ -14944,13 +14941,12 @@
           "resolved": 924335
         }
       ],
-      "source_sha256": "24a2332f00a3b59c0cfae7e2914989dd4c96b428f62e48f2c9bab58e658c03ff",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Anim_Stage_0069d560.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Anim_Stage_0069d560",
       "source_order": 226873
     },
     {
@@ -15099,14 +15095,13 @@
           "resolved": 6936342
         }
       ],
-      "source_sha256": "bfdf82fa9ff20c564ddd72555c462a76cade8b50d9440a743bfc1fc496de0cd6",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/SuperClass/SuperClass_Forced_Charge_0069d690.cpp",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Forced_Charge_0069d690",
       "source_order": 226874
     },
     {
@@ -15126,13 +15121,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7b790bbcbfb4c098ae50cfa27100f506da209e3553fc07407f4a0408e38fc800",
       "relocations": [],
-      "source_sha256": "deb373d704e23097d89e8028e8022797ef3e4cceba466fcd96dcbeca0219fe46",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Is_Powered_0069d760.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Is_Powered_0069d760",
       "source_order": 226875
     },
     {
@@ -15273,13 +15267,12 @@
           "resolved": 378542
         }
       ],
-      "source_sha256": "0b6b3cb372134f7e6d24aa2ed71efb829ca286aa6288a65eb71ea62b5f1c772e",
-      "source": "src/recovered/classes/SuperClass/SuperClass_State_String_0069d770.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_State_String_0069d770",
       "source_order": 226876
     },
     {
@@ -15299,13 +15292,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "0c004db7a2d03c63288a857ac1c4f7d92839694be349c7af7466c58587462532",
       "relocations": [],
-      "source_sha256": "f7a0eeebe281c37dd65f28458863e2493ed93634a8baeb1cd37509db7e326296",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Unknown_0069D820_0069d820.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Unknown_0069D820_0069d820",
       "source_order": 226877
     },
     {
@@ -15325,13 +15317,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "99b6992c773aa05b8ca5ac0df84b8148bf1444501de443920b56c7a18fa39ea0",
       "relocations": [],
-      "source_sha256": "6373d04960d581e4c45a3e81d425dd2f9aa54fd6b95a405496a8661f19ef757c",
-      "source": "src/recovered/classes/SuperClass/SuperClass_unknown_69e990_0069e990.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_unknown_69e990_0069e990",
       "source_order": 226879
     },
     {
@@ -15432,13 +15423,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "06b83634c14b2a6ba91076b748467d39bc2bb8d842ec9a77ddec6b2bd8a91490",
-      "source": "src/recovered/classes/SuperClass/SuperClass_unknown_69ebb0_0069ebb0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_unknown_69ebb0_0069ebb0",
       "source_order": 226885
     },
     {
@@ -15619,13 +15609,12 @@
           "resolved": 11275260
         }
       ],
-      "source_sha256": "1fc89dec7259a5d0b8a20d55e3c5219dd317fca2124eb615834faa01562571b5",
-      "source": "src/recovered/classes/SuperClass/SuperClass_unknown_place_anim_69cb30_0069cb30.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_unknown_place_anim_69cb30_0069cb30",
       "source_order": 226866
     },
     {
@@ -15846,13 +15835,12 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "f9512e26416854a9009dd88fda89e7639ba76d571fd6a26243ce074057972c62",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Discharged_0069d090.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Discharged_0069d090",
       "source_order": 226871
     },
     {
@@ -16041,13 +16029,12 @@
           "resolved": 1896
         }
       ],
-      "source_sha256": "305412abd9c372552fb1b43f6a7bcee0a48b2d9aa19febd086246ed87263e43e",
-      "source": "src/recovered/classes/SuperClass/SuperClass_Grant_0069ccf0.cpp",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Grant_0069ccf0",
       "source_order": 226868
     },
     {
@@ -17644,14 +17631,13 @@
           "resolved": 6939709
         }
       ],
-      "source_sha256": "38cc2666647260142db5818463220f8873356f2c824d251c39c3db0537480adf",
+      "source_sha256": "dd4bd9f74ef4ff13010032eac956e530451460f63ca81969334534ea33a5ce10",
       "switch_data_bytes": 28,
-      "source": "src/recovered/classes/SuperClass/SuperClass_Place_0069d850.cpp",
+      "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SuperClass_Place_0069d850",
       "source_order": 226878
     }
   ]
