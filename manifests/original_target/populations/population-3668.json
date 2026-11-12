@@ -4,8 +4,8 @@
     "id": "population-3668",
     "inventory_sha256": "8c96d07c59d9594da71a7bef6da41ee4b676d420a90147a15697d52e6f35b0c5",
     "gaps_sha256": "df177c8103268fc13c4dde60f1263da5ba5f0be5f2463bd639f35035f0938f6e",
-    "historical_population_sha256": "4b6da876ee366cf3b4ef6945676e5a7ae3c26c9aea76750cade4d1ff4c104f8f",
-    "historical_acceptance_sha256": "123aca280bf0256e1336bbfc2220e9ef8aca9de90427f8f3418d5d25f98e36fa"
+    "historical_population_sha256": "f8b7f24b9f351ca2fa6c5e9f612dbb50c69c310094f106fbc83871702e1f436f",
+    "historical_acceptance_sha256": "32886ccac50941ccff5bf203518e03bd8fcf31588e270600eadd5769c3226b27"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8922,13 +8922,12 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "24a0b3451189b32a640163708cd97f4c97a1ac674df99e8c1e0b663b52f4b449",
       "relocations": [],
-      "source_sha256": "43039e608bd5c1dbdd8a08f4bc008fb2223d6de77c16de43d3ea3e1c3327d1fb",
-      "source": "src/recovered/classes/TriggerTypeClass/strtrim_006eef10.cpp",
+      "source_sha256": "d524059233b13f3f922a779a01ffc7dfb10e260f3d50d7079944eaf675af6016",
+      "source": "src/recovered/trim.cpp",
       "population": "population-3668",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "strtrim_006eef10",
       "source_order": 162115
     },
     {
@@ -8965,13 +8964,12 @@
           "resolved": 607821
         }
       ],
-      "source_sha256": "680f7a695a1369e7b3a17c272367bfe041a8fbd769cc23e174c9c4b9e33355c0",
-      "source": "src/recovered/classes/TriggerTypeClass/wcstrim_006eef80.cpp",
+      "source_sha256": "d524059233b13f3f922a779a01ffc7dfb10e260f3d50d7079944eaf675af6016",
+      "source": "src/recovered/trim.cpp",
       "population": "population-3668",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "wcstrim_006eef80",
       "source_order": 162116
     },
     {

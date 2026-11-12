@@ -37876,5 +37876,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 14
+ },
+ "trim": {
+  "source": "src/recovered/trim.cpp",
+  "route": "A",
+  "unit": "trim.cpp",
+  "data": [],
+  "population": "population-3668",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "006eef10",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
