@@ -32973,5 +32973,288 @@
    }
   ],
   "unit_functions": 35
+ },
+ "spawnmanager": {
+  "source": "src/recovered/spawnmanager.cpp",
+  "route": "A",
+  "unit": "spawnmanager.cpp",
+  "data": [],
+  "population": "population-2714",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "00689690",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006896d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00689710",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00689910",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00689a10",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00689a80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00689b70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "00689c90",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a4b0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a560",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a630",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a650",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a680",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a6a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a7d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "0068a970",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "0068a970",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0068aa20",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_Clear_0068aa20.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aa50",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_ID_pointer_0068aa50.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aa70",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Fetch_0068aa70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aa80",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnManagerClass_ptr/DynamicVectorClass_SpawnManagerClass_ptr_Clear_0068aa80.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aab0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnManagerClass_ptr/DynamicVectorClass_SpawnManagerClass_ptr_ID_pointer_0068aab0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aad0",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/VectorClass_SpawnManagerClass_ptr_Fetch_0068aad0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aae0",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_operator_equal_0068aae0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ab20",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Resize_0068ab20.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068abd0",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Clear_0068abd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ac00",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_ID_object_0068ac00.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ac40",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_ID_pointer_0068ac40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ac60",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_Resize_0068ac60.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ad10",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_ID_object_0068ad10.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ad40",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/VectorClass_SpawnManagerClass_ptr_operator_equal_0068ad40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ad80",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/VectorClass_SpawnManagerClass_ptr_Resize_0068ad80.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ae30",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/VectorClass_SpawnManagerClass_ptr_Clear_0068ae30.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068ae60",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/VectorClass_SpawnManagerClass_ptr_ID_object_0068ae60.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aea0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/VectorClass_SpawnManagerClass_ptr_ID_pointer_0068aea0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aec0",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnManagerClass_ptr/DynamicVectorClass_SpawnManagerClass_ptr_Resize_0068aec0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068af70",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnManagerClass_ptr/DynamicVectorClass_SpawnManagerClass_ptr_ID_object_0068af70.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068afa0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/0068afa0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068aff0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/0068aff0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068b040",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_SpawnManagerClass_ptr/0068b040.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068b090",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/DynamicVectorClass_SpawnManagerClass_ptr/0068b090.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068b0e0",
+    "bytes": 74,
+    "population": "population-16",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/0068b0e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-16)"
+   }
+  ],
+  "unit_functions": 62
  }
 }
