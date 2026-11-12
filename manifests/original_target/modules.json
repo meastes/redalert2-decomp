@@ -24382,5 +24382,23 @@
    }
   ],
   "unit_functions": 104
+ },
+ "serialed": {
+  "source": "src/recovered/serialed.cpp",
+  "route": "A",
+  "unit": "serialed.cpp",
+  "data": [],
+  "population": "population-3836",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0066c880",
+    "lines": 13
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 30
  }
 }
