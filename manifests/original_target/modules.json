@@ -35176,5 +35176,104 @@
    }
   ],
   "unit_functions": 31
+ },
+ "ahandle2": {
+  "source": "src/recovered/ahandle2.cpp",
+  "route": "A",
+  "unit": "ahandle2.cpp",
+  "data": [],
+  "population": "population-3839",
+  "form": "one include block",
+  "switches": [
+   "RA2_COORD_AS_CELL",
+   "VECTOR_IMPLEMENT_ALL",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX"
+  ],
+  "include_blocks": [
+   {
+    "before": "004123e0",
+    "lines": 17
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00412710",
+    "bytes": 8,
+    "population": "population-130",
+    "source": "src/recovered/00412710.cpp",
+    "cause": "frozen in another population's inventory pass (population-130)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "00412720",
+    "bytes": 119,
+    "population": "population-3943",
+    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004131d0",
+    "bytes": 3,
+    "population": "population-4352",
+    "source": "src/recovered/004131d0.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004132d0",
+    "bytes": 6,
+    "population": "population-3817",
+    "source": "src/recovered/004132d0.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "00413400",
+    "bytes": 218,
+    "population": "population-3943",
+    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Load_00413400.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "004134e0",
+    "bytes": 91,
+    "population": "population-3943",
+    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Fetch_Next_004134e0.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "00413540",
+    "bytes": 77,
+    "population": "population-3943",
+    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Clear_00413540.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "flipped",
+    "entry": "00413590",
+    "bytes": 99,
+    "population": "population-3943",
+    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Save_00413590.cpp",
+    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+   },
+   {
+    "kind": "split",
+    "entry": "004137b0",
+    "bytes": 80,
+    "population": "population-19",
+    "source": "src/recovered/004137b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-19)"
+   }
+  ],
+  "unit_functions": 31
  }
 }
