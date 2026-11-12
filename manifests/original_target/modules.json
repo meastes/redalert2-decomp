@@ -39748,5 +39748,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "skirmish": {
+  "source": "src/recovered/skirmish.cpp",
+  "route": "A",
+  "unit": "skirmish.cpp",
+  "data": [],
+  "population": "population-3880",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00682600",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 17
  }
 }
