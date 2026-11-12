@@ -41758,5 +41758,23 @@
    }
   ],
   "unit_functions": 12
+ },
+ "wwmous": {
+  "source": "src/recovered/wwmous.cpp",
+  "route": "A",
+  "unit": "wwmous.cpp",
+  "data": [],
+  "population": "population-3693",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "007717a0",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 8
  }
 }
