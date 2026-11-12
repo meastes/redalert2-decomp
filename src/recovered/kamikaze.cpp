@@ -1,0 +1,181 @@
+// kamikaze.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/kamikaze.json carries the addresses and the rows that
+// stay in their own files.
+
+
+// KamikazeTrackerClass KamikazeTracker (0x00A6E428): its dynamic initializer
+// (0x00531550; the constructor expanded, the VectorClass constructor called) and
+// atexit destructor (0x005315C0; the destructor expanded) come from this definition.
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/vector_class.hpp"
+#include "shared/kamikaze_tracker.hpp"
+
+KamikazeTrackerClass KamikazeTracker;
+
+
+// atexit destructor of KamikazeTracker (0x005315C0) emitted by KamikazeTracker_global_init_00531550.cpp; no source of its own.
+
+
+// KamikazeTrackerClass::KamikazeTrackerClass() (0x00531650)
+// An empty list; the timer runs 100 frames.
+
+KamikazeTrackerClass::KamikazeTrackerClass()
+{
+    Timer = 100;
+}
+
+
+// void KamikazeTrackerClass::Add(AircraftClass *missile, AbstractClass *target) (0x005316A0)
+// A spawned missile is tracked flying at the target's cell (or the cell ahead
+// of it without a target); any other aircraft gets slot 224 instead.
+#include "shared/cell.hpp"
+#include "shared/aircraft.hpp"
+#include "shared/facing.hpp"
+#include "shared/map_view.hpp"
+
+void KamikazeTrackerClass::Add(AircraftClass *missile, AbstractClass *target)
+{
+    if (!missile->Type->MissileSpawn) {
+        missile->unknown_slot224(0);
+        return;
+    }
+    KamikazeControl *node = new KamikazeControl;
+    node->Unit = missile;
+    if (target == 0) {
+        int facing = Dir_To_8(missile->unknown_2e0.Current());
+        CellClass *here = (CellClass *)missile->Get_Cell_Ptr();
+        node->Cell = &here->Adjacent_Cell(facing);
+    } else {
+        node->Cell = &Map[Coord_Cell(target->Center_Coord())];
+    }
+    missile->unknown_5b2 = true;
+    missile->unknown_254 = 1;
+    Nodes.Add(node);
+}
+
+
+// void KamikazeTrackerClass::AI() (0x005317C0)
+// Every 30 frames each tracked missile is sent (again) at its cell, or at the
+// cell ahead of it when it has none (each branch makes both calls; VC6
+// shares their tail).
+
+void KamikazeTrackerClass::AI()
+{
+    if (Timer == 0) {
+        Timer = 30;
+        for (int index = 0; index < Nodes.Count(); index++) {
+            KamikazeControl *node = Nodes[index];
+            CellClass *cell = node->Cell;
+            AircraftClass *missile = node->Unit;
+            missile->unknown_254 = 1;
+            if (cell == 0) {
+                int facing = Dir_To_8(missile->unknown_2e0.Current());
+                CellClass *here = (CellClass *)missile->Get_Cell_Ptr();
+                CellClass *adjacent = &here->Adjacent_Cell(facing);
+                missile->unknown_slot220(adjacent);
+                missile->QueueMission(1, false);
+            } else {
+                missile->unknown_slot220(cell);
+                missile->QueueMission(1, false);
+            }
+        }
+    }
+}
+
+
+// void KamikazeTrackerClass::Detach(AbstractClass *target) (0x00531880)
+// A missile that is gone is dropped from the list; missiles flying at a cell
+// that is detached are sent at the target's cell instead.
+
+void KamikazeTrackerClass::Detach(AbstractClass *target)
+{
+    for (int index = Nodes.Count() - 1; index >= 0; index--) {
+        KamikazeControl *node = Nodes[index];
+        if (target == node->Unit) {
+            delete Nodes[index];
+            Nodes.Delete(index);
+            return;
+        }
+        if (target == node->Cell) {
+            CellClass *cell = &Map[Coord_Cell(target->Center_Coord())];
+            Nodes[index]->Unit->unknown_slot220(cell);
+            Nodes[index]->Unit->QueueMission(1, false);
+            Nodes[index]->Cell = cell;
+            return;
+        }
+    }
+}
+
+
+// KamikazeTrackerClass::~KamikazeTrackerClass() (0x00531980)
+
+KamikazeTrackerClass::~KamikazeTrackerClass()
+{
+    for (int index = Nodes.Count() - 1; index >= 0; index--) {
+        delete Nodes[index];
+    }
+    DynamicVectorClass<KamikazeControl *> &nodes = Nodes;
+    int length = nodes.Length();
+    nodes.Clear();
+    nodes.Resize(length);
+}
+
+
+// void KamikazeTrackerClass::Clear() (0x005319E0)
+
+void KamikazeTrackerClass::Clear()
+{
+    for (int index = Nodes.Count() - 1; index >= 0; index--) {
+        delete Nodes[index];
+    }
+    DynamicVectorClass<KamikazeControl *> &nodes = Nodes;
+    int length = nodes.Length();
+    nodes.Clear();
+    nodes.Resize(length);
+    Timer = 1;
+}
+
+
+// HRESULT KamikazeTrackerClass::Save(IStream *stream) (0x00531A40)
+
+HRESULT KamikazeTrackerClass::Save(IStream *stream)
+{
+    int count = Nodes.Count();
+    HRESULT result = stream->Write(&count, sizeof(count), 0);
+    if (SUCCEEDED(result)) {
+        for (int index = 0; index < count; index++) {
+            result = stream->Write(Nodes[index], sizeof(KamikazeControl), 0);
+            if (FAILED(result)) {
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+
+// HRESULT KamikazeTrackerClass::Load(IStream *stream) (0x00531AA0)
+#include "shared/swizzle.hpp"
+
+HRESULT KamikazeTrackerClass::Load(IStream *stream)
+{
+    int count;
+    HRESULT result = stream->Read(&count, sizeof(count), 0);
+    if (SUCCEEDED(result)) {
+        for (int index = 0; index < count; index++) {
+            KamikazeControl *node = new KamikazeControl;
+            result = stream->Read(node, sizeof(KamikazeControl), 0);
+            if (FAILED(result)) {
+                return result;
+            }
+            Swizzler.Swizzle((void **)&node->Unit);
+            Swizzler.Swizzle((void **)&node->Cell);
+            Nodes.Add(node);
+        }
+    }
+    return result;
+}
