@@ -26233,5 +26233,173 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 112
+ },
+ "wdtsel": {
+  "source": "src/recovered/wdtsel.cpp",
+  "route": "A",
+  "unit": "wdtsel.cpp",
+  "data": [],
+  "population": "population-4276",
+  "form": "lines in place",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00730290",
+    "bytes": 30,
+    "population": "population-4352",
+    "source": "src/recovered/classes/WorldDominationTour__Selection/00730290.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "007302d0",
+    "bytes": 4,
+    "population": "population-4352",
+    "source": "src/recovered/007302d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "007302e0",
+    "bytes": 35,
+    "population": "population-02",
+    "source": "src/recovered/007302e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-02)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730310",
+    "bytes": 11,
+    "population": "population-2913",
+    "source": "src/recovered/00730310.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730320",
+    "bytes": 4,
+    "population": "population-4352",
+    "source": "src/recovered/00730320.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730330",
+    "bytes": 4,
+    "population": "population-4352",
+    "source": "src/recovered/00730330.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730360",
+    "bytes": 14,
+    "population": "population-42",
+    "source": "src/recovered/00730360.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730390",
+    "bytes": 14,
+    "population": "population-42",
+    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/00730390.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "007303a0",
+    "bytes": 14,
+    "population": "population-130",
+    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/007303a0.cpp",
+    "cause": "frozen in another population's inventory pass (population-130)"
+   },
+   {
+    "kind": "split",
+    "entry": "007303d0",
+    "bytes": 32,
+    "population": "population-66",
+    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/007303d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   },
+   {
+    "kind": "split",
+    "entry": "007303f0",
+    "bytes": 32,
+    "population": "population-66",
+    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/007303f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730410",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/00730410.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730420",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/00730420.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730430",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/00730430.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730440",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/00730440.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730450",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/00730450.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730460",
+    "bytes": 6,
+    "population": "population-09",
+    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/00730460.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   },
+   {
+    "kind": "split",
+    "entry": "00730470",
+    "bytes": 74,
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_MSAnim_ptr/00730470.cpp",
+    "cause": "frozen in another population's inventory pass (population-22)"
+   },
+   {
+    "kind": "split",
+    "entry": "007304c0",
+    "bytes": 74,
+    "population": "population-16",
+    "source": "src/recovered/classes/VectorClass_MSSfxEntry_ptr/007304c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-16)"
+   }
+  ],
+  "unit_functions": 70
  }
 }
