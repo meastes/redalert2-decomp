@@ -21792,5 +21792,315 @@
    }
   ],
   "unit_functions": 105
+ },
+ "taction": {
+  "source": "src/recovered/taction.cpp",
+  "route": "A",
+  "unit": "taction.cpp",
+  "data": [],
+  "population": "population-4193",
+  "form": "include blocks held",
+  "switches": [
+   "RA2_VECTOR_UNSIGNED_INDEX",
+   "RA2_TACTION_DECLARE_DAMAGE",
+   "RA2_TACTION_EXECUTE_CONTEXT",
+   "RA2_COORD_CELL_BASE_INIT",
+   "RA2_COORD_AS_CELL_NO_CASTS",
+   "RA2_BUILDING_TYPED_SPOTLIGHT",
+   "RA2_TPOINT3D_SUM_X_LOCAL",
+   "RA2_TACTION_TYPED_DATA",
+   "RA2_CELL_EQ_RETURNS_INT",
+   "RA2_COORD_AS_CELL",
+   "RA2_COORD_TPOINT3D",
+   "RA2_CDTIMER_NAMED_DURATION",
+   "RA2_COORD_FROM_CELL_INLINE",
+   "RA2_FIXEDSTRING_COPY_ASSIGN_SOURCE",
+   "RA2_FIXEDSTRING_ASSIGN_VALUE",
+   "RA2_CDTIMER_STOP_SOURCE",
+   "VECTOR_IMPLEMENT_ALL",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "006b3230",
+    "lines": 1
+   }
+  ],
+  "held_rows": [
+   {
+    "entry": "006ad2f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006ad330",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006ad370",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006ad4f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006ad860",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006adae0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006af980",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006afa00",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006afab0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006afba0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006afc20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006afca0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b01a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b0210",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b0280",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b02f0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b0360",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b03e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b0560",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b11a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1200",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b14d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1650",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1710",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1810",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b19a0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1d80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1e20",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1e70",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1ec0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1f10",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b1f90",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b2040",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b2400",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b27e0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b2860",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b2fa0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b3060",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "006b30d0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "006b30d0",
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00413770",
+    "bytes": 54,
+    "population": "population-37",
+    "source": "src/recovered/coordinates/CopyDiv256PairAsSignedWords_00413770.cpp",
+    "cause": "frozen in another population's inventory pass (population-37)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3200",
+    "bytes": 41,
+    "population": "population-42",
+    "source": "src/recovered/006b3200.cpp",
+    "cause": "frozen in another population's inventory pass (population-42)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3260",
+    "bytes": 42,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_TActionClass_ptr/DynamicVectorClass_TActionClass_ptr_Clear_006b3260.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3290",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_TActionClass_ptr/DynamicVectorClass_TActionClass_ptr_ID_pointer_006b3290.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b32b0",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/VectorClass_TActionClass_ptr_Fetch_006b32b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3300",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/VectorClass_TActionClass_ptr_operator_equal_006b3300.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3340",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/VectorClass_TActionClass_ptr_Resize_006b3340.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b33f0",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/VectorClass_TActionClass_ptr_Clear_006b33f0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3420",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/VectorClass_TActionClass_ptr_ID_object_006b3420.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3460",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/VectorClass_TActionClass_ptr_ID_pointer_006b3460.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3480",
+    "bytes": 176,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_TActionClass_ptr/DynamicVectorClass_TActionClass_ptr_Resize_006b3480.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3530",
+    "bytes": 38,
+    "population": "population-1622",
+    "source": "src/recovered/classes/DynamicVectorClass_TActionClass_ptr/DynamicVectorClass_TActionClass_ptr_ID_object_006b3530.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b3560",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_TActionClass_ptr/006b3560.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "006b35b0",
+    "bytes": 73,
+    "population": "population-12",
+    "source": "src/recovered/classes/DynamicVectorClass_TActionClass_ptr/006b35b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
+   }
+  ],
+  "unit_functions": 177
  }
 }

@@ -149,7 +149,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/FixedString_32/FixedString_32_operator_assign_006b3230.cpp",
+   "source": "src/recovered/taction.cpp",
    "old": "template<> FixedString<32> FixedString<32>::operator=(FixedString<32> const &other)\n{\n    if (&other != this) memcpy(Buffer, other.Buffer, 32);\n    return *this;\n}",
    "new": "template <int N> FixedString<N> FixedString<N>::operator=(FixedString<N> const &other)\n{\n    if (&other != this) memcpy(Buffer, other.Buffer, N);\n    return *this;\n}",
    "why": "RA2_FIXEDSTRING_COPY_ASSIGN_SOURCE declares the by-value copy assignment only; TActionClass 0x006B0BA0, earlier in the group, uses FixedString<32>::operator= before this explicit specialisation, which ISO C++ forbids. Native states the same body as the member template's generic definition (N = 32 is the instantiation used).",
