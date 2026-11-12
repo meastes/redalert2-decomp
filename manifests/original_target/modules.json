@@ -37409,5 +37409,25 @@
    }
   ],
   "unit_functions": 6
+ },
+ "_palette": {
+  "source": "src/recovered/_palette.cpp",
+  "route": "A",
+  "unit": "_palette.cpp",
+  "data": [],
+  "population": "population-3715",
+  "form": "one include block",
+  "switches": [
+   "RA2_PALETTE_CONSTRUCTORS"
+  ],
+  "include_blocks": [
+   {
+    "before": "0040d770",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
