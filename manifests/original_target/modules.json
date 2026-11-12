@@ -37382,5 +37382,32 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 9
+ },
+ "hicolor": {
+  "source": "src/recovered/hicolor.cpp",
+  "route": "A",
+  "unit": "hicolor.cpp",
+  "data": [],
+  "population": "population-4435",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004e12d0",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004e12b0",
+    "bytes": 19,
+    "population": "population-953",
+    "source": "src/recovered/unowned/unknown_clear_low_color_bits_004e12b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-953)"
+   }
+  ],
+  "unit_functions": 6
  }
 }
