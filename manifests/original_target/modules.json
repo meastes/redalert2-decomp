@@ -34375,5 +34375,112 @@
    }
   ],
   "unit_functions": 42
+ },
+ "wsproto": {
+  "source": "src/recovered/wsproto.cpp",
+  "route": "A",
+  "unit": "wsproto.cpp",
+  "data": [],
+  "population": "population-3655",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0076aa90",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0076bb00",
+    "bytes": 42,
+    "population": "population-10",
+    "source": "src/recovered/0076bb00.cpp",
+    "cause": "frozen in another population's inventory pass (population-10)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bb30",
+    "bytes": 27,
+    "population": "population-11",
+    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0076bb30.cpp",
+    "cause": "frozen in another population's inventory pass (population-11)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bb50",
+    "bytes": 13,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr_Fetch_0076bb50.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bb60",
+    "bytes": 62,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr_operator_equal_0076bb60.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bba0",
+    "bytes": 174,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr_Resize_0076bba0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bc50",
+    "bytes": 39,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr_Clear_0076bc50.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bc80",
+    "bytes": 51,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr_ID_object_0076bc80.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bcc0",
+    "bytes": 27,
+    "population": "population-1622",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr_ID_pointer_0076bcc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1622)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bd90",
+    "bytes": 38,
+    "population": "population-14",
+    "source": "src/recovered/word_sequences/FindFirstWordIndex_0076bd90.cpp",
+    "cause": "frozen in another population's inventory pass (population-14)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076bdc0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/0076bdc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "0076be10",
+    "bytes": 73,
+    "population": "population-12",
+    "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/0076be10.cpp",
+    "cause": "frozen in another population's inventory pass (population-12)"
+   }
+  ],
+  "unit_functions": 51
  }
 }
