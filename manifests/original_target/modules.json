@@ -36770,5 +36770,23 @@
    }
   ],
   "unit_functions": 42
+ },
+ "vqalib_buffer_": {
+  "source": "src/recovered/vqalib_buffer_.cpp",
+  "route": "A",
+  "unit": "vqalib_buffer_.cpp",
+  "data": [],
+  "population": "population-3119",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "007768a0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }

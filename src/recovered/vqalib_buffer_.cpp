@@ -1,3 +1,14 @@
+// vqalib_buffer_.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/vqalib_buffer_.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/vqa_player.hpp"
+#include "shared/crt_memory.hpp"
+
+
 // long __fastcall AllocBuffers(VQAHandleP *vqap) -- 0x007768A0
 // Purpose: sizes and allocates the player buffers: the codebook buffer and
 // node ring (count from the codebook group size, plus one or two nodes for
@@ -6,8 +17,6 @@
 // the frame offset table. Everything is locked and counted in MemUsed.
 // -8 out of memory (all freed), -3 codebook larger than the buffer, -18 no
 // audio buffer size.
-#include "shared/vqa_player.hpp"
-#include "shared/crt_memory.hpp"
 
 // Whether the loops' start and end frames begin a codebook group (inlined).
 static void VQA_BufferPerpareLoop(VQAHandleP *vqap, long *needs_start_cb, long *needs_end_cb)
@@ -294,4 +303,245 @@ long __fastcall AllocBuffers(VQAHandleP *vqap)
     config->MemoryHandler((VQAHandle *)vqap, VQAMEM_LOCK, (int)vqap->Foff, header->Frames * sizeof(*vqap->Foff));
     vqap->MemUsed += header->Frames * sizeof(long);
     return -1;
+}
+
+
+// void __fastcall FreeBuffers(VQAHandleP *vqap) -- 0x00777190
+// Purpose: unlocks and frees every buffer the player allocated: the loop
+// cache, the frame offset table, the audio buffers, the frame and codebook
+// node lists (and their alternative buffers), the palette and codebook
+// info tables and the MSCI/MFCI chunk caches and tables.
+
+void __fastcall FreeBuffers(VQAHandleP *vqap)
+{
+    VQAConfig *config = &vqap->Config;
+    VQAHeader *header = &vqap->Header;
+    VQAAudio *audio = &vqap->Audio;
+
+    if (vqap->LoopCache.Ptr != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->LoopCache.Ptr, vqap->LoopCache.Size);
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->LoopCache.Ptr, 0);
+    }
+    if (vqap->Foff != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->Foff, header->Frames * sizeof(*vqap->Foff));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->Foff, 0);
+    }
+    if (config->AudioBuf == 0 && audio->Buffer != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)audio->Buffer, config->AudioBufSize);
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)audio->Buffer, 0);
+    }
+    if (audio->IsLoaded != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)audio->IsLoaded, audio->NumAudBlocks * sizeof(*audio->IsLoaded));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)audio->IsLoaded, 0);
+    }
+    if (audio->BlockRepeats != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)audio->BlockRepeats, audio->NumAudBlocks * sizeof(*audio->BlockRepeats));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)audio->BlockRepeats, 0);
+    }
+    if (audio->TempBuf != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)audio->TempBuf, audio->TempBufSize);
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)audio->TempBuf, 0);
+    }
+    if (audio->HMIBuffer != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)audio->HMIBuffer, config->HMIBufSize);
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)audio->HMIBuffer, 0);
+    }
+
+    VQAFrameNode *frame_this = vqap->FrameData;
+    for (int i = 0; i < config->NumFrameBufs; i++) {
+        if (frame_this == 0) {
+            break;
+        }
+        VQAFrameNode *frame_next = frame_this->Next;
+        vqap->Max_Pal_Size += 4;
+        vqap->Max_Ptr_Size += 4;
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)frame_this,
+                              sizeof(VQAFrameNode) + vqap->Max_Ptr_Size + vqap->Max_Pal_Size);
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)frame_this, 0);
+        frame_this = frame_next;
+    }
+    if (vqap->AltBufferFlags & VQAABUFF_ALTPTR) {
+        if (vqap->AltPtrBuffer != 0) {
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->AltPtrBuffer, vqap->PtrBufferSize);
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->AltPtrBuffer, 0);
+            vqap->AltPtrBuffer = 0;
+        }
+    }
+
+    VQACBNode *cb_this = vqap->CBData;
+    for (int j = 0; j < config->NumCBBufs; j++) {
+        if (cb_this == 0) {
+            break;
+        }
+        VQACBNode *cb_next = cb_this->Next;
+        vqap->Max_CB_Size += 4;
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)cb_this, sizeof(VQACBNode) + vqap->Max_CB_Size);
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)cb_this, 0);
+        cb_this = cb_next;
+    }
+    if (vqap->AltBufferFlags & VQAABUFF_ALTCB) {
+        if (vqap->AltCBBuffer != 0) {
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->AltCBBuffer, vqap->CBBufferSize);
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->AltCBBuffer, 0);
+            vqap->AltCBBuffer = 0;
+        }
+    }
+
+    if (vqap->PaletteInfo.Data != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->PaletteInfo.Data,
+                              vqap->PaletteInfo.Header.Count * sizeof(*vqap->PaletteInfo.Data));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->PaletteInfo.Data, 0);
+    }
+    if (vqap->CodebookInfo.Data != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->CodebookInfo.Data,
+                              vqap->CodebookInfo.Header.Count * sizeof(*vqap->CodebookInfo.Data));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->CodebookInfo.Data, 0);
+    }
+
+    {
+    unsigned long tablecount = vqap->MSCInfo.Header.Count;
+    unsigned long k;
+    for (k = 0; k < tablecount; k++) {
+        unsigned long count = vqap->MSCInfo.Data2[k].Count;
+        VQAChunkCache::DATA *data = vqap->MSCInfo.Data2[k].Data;
+        char *buffer = data->Buffer;
+        if (buffer != 0) {
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)buffer, count * PADSIZE(vqap->MSCInfo.Table[k].EntrySize));
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)buffer, 0);
+        }
+        if (data != 0) {
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)data, count * sizeof(*data));
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)data, 0);
+        }
+    }
+    if (vqap->MSCInfo.Data2 != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->MSCInfo.Data2, tablecount * sizeof(*vqap->MSCInfo.Data2));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->MSCInfo.Data2, 0);
+    }
+    if (vqap->MSCInfo.Table != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->MSCInfo.Table, tablecount * sizeof(*vqap->MSCInfo.Table));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->MSCInfo.Table, 0);
+    }
+
+    }
+    {
+    unsigned long tablecount = vqap->MFCInfo.Header.Count;
+    unsigned long k;
+    for (k = 0; k < tablecount; k++) {
+        unsigned long count = vqap->MFCInfo.Data2[k].Count;
+        VQAChunkCache::DATA *data = vqap->MFCInfo.Data2[k].Data;
+        char *buffer = data->Buffer;
+        if (buffer != 0) {
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)buffer, count * PADSIZE(vqap->MFCInfo.Table[k].EntrySize));
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)buffer, 0);
+        }
+        if (data != 0) {
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)data, count * sizeof(*data));
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)data, 0);
+        }
+    }
+    if (vqap->MFCInfo.Data2 != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->MFCInfo.Data2, tablecount * sizeof(*vqap->MFCInfo.Data2));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->MFCInfo.Data2, 0);
+    }
+    if (vqap->MFCInfo.Table != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->MFCInfo.Table, tablecount * sizeof(*vqap->MFCInfo.Table));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->MFCInfo.Table, 0);
+    }
+    }
+    if (vqap->MFCInfo.StaticData != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->MFCInfo.StaticData,
+                              vqap->MFCInfo.Header.StaticCount * sizeof(*vqap->MFCInfo.StaticData));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->MFCInfo.StaticData, 0);
+    }
+    if (vqap->LoopInfo.Data != 0) {
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_UNLOCK, (int)vqap->LoopInfo.Data,
+                              vqap->LoopInfo.Header.Count * sizeof(*vqap->LoopInfo.Data));
+        config->MemoryHandler((VQAHandle *)vqap, VQAMEM_FREE, (int)vqap->LoopInfo.Data, 0);
+    }
+}
+
+
+// long __fastcall VQA_Configure_Buffer(VQAHandleP *vqap) -- 0x007776B0
+// Purpose: chooses the image size (the configured one, else the movie's
+// plus its offset with DrawFlags bit 3), allocates and clears a private
+// image buffer when buffering is on and none was given, then installs the
+// buffer with VQA_Set_DrawBuffer. -9 without a buffer, -8 when out of memory.
+
+long __fastcall VQA_Configure_Buffer(VQAHandleP *vqap)
+{
+    unsigned char *buffer;
+    int width;
+    int height;
+    VQAConfig *config = &vqap->Config;
+    VQAHeader *header = &vqap->Header;
+
+    if (config->ImageWidth == -1 || config->ImageHeight == -1) {
+        width = header->ImageWidth;
+        height = header->ImageHeight;
+        if (config->DrawFlags & 8) {
+            width += header->Xpos;
+            height += header->Ypos;
+        }
+    } else {
+        width = config->ImageWidth;
+        height = config->ImageHeight;
+    }
+    if (config->DrawFlags & 1) {
+        if (config->ImageBuf == 0) {
+            int size = width * height;
+            if (header->ColorMode == 1 || header->ColorMode == 4) {
+                size *= 2;
+            }
+            buffer = (unsigned char *)config->MemoryHandler((VQAHandle *)vqap, VQAMEM_ALLOC, 0, size);
+            if (buffer == 0) {
+                return -8;
+            }
+            vqap->MemUsed += size;
+            config->MemoryHandler((VQAHandle *)vqap, VQAMEM_LOCK, (int)buffer, size);
+            memset(buffer, 0, size);
+            vqap->AltImageBuf = buffer;
+            vqap->AltImageWidth = width;
+            vqap->AltImageHeight = height;
+            vqap->Flags |= 0x20;
+        } else {
+            buffer = (unsigned char *)config->ImageBuf;
+        }
+    } else {
+        if (config->ImageBuf != 0) {
+            buffer = (unsigned char *)config->ImageBuf;
+        } else {
+            return -9;
+        }
+    }
+    VQA_Unknown_0077C480((VQAHandle *)vqap, (int)buffer, width, height, config->X1, config->Y1);
+    vqap->Flags |= 0x10;
+    return -1;
+}
+
+
+// int __cdecl VQA_Memory_Handler(VQAHandle *vqa, int action, int buffer, int nbytes) -- 0x007777E0
+// Purpose: the default memory handler: VQAMEM_ALLOC mallocs, VQAMEM_FREE
+// frees, LOCK and UNLOCK return the buffer, action 6 (loop cache budget
+// query) stores -1 (no limit) through the buffer.
+
+int __cdecl VQA_Memory_Handler(VQAHandle *vqa, int action, int buffer, int nbytes)
+{
+    int result = 0;
+    switch (action) {
+    case VQAMEM_ALLOC:
+        result = (int)malloc(nbytes);
+        break;
+    case VQAMEM_FREE:
+        free((void *)buffer);
+        break;
+    case VQAMEM_LOCK:
+    case VQAMEM_UNLOCK:
+        result = buffer;
+        break;
+    case 6:
+        *(int *)buffer = -1;
+        break;
+    }
+    return result;
 }
