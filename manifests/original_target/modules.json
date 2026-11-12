@@ -30929,5 +30929,32 @@
    }
   ],
   "unit_functions": 23
+ },
+ "vqalib_unvqtran": {
+  "source": "src/recovered/vqalib_unvqtran.cpp",
+  "route": "A",
+  "unit": "vqalib_unvqtran.cpp",
+  "data": [],
+  "population": "population-4229",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0077dd90",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0077d940",
+    "bytes": 1101,
+    "population": "population-4047",
+    "source": "src/recovered/VQA32/unvq_UnVQ2_C0_4x4_TRANS_0077d940.cpp",
+    "cause": "frozen in another population's inventory pass (population-4047)"
+   }
+  ],
+  "unit_functions": 6
  }
 }
