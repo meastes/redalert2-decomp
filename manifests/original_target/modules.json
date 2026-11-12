@@ -38817,5 +38817,80 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 12
+ },
+ "mpsiegeteam": {
+  "source": "src/recovered/mpsiegeteam.cpp",
+  "route": "A",
+  "unit": "mpsiegeteam.cpp",
+  "data": [],
+  "population": "population-284",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005abbd0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "005abdc0",
+    "bytes": 67,
+    "population": "population-2396",
+    "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/MultiplayerSiegeDefenderTeam_constructor_005abdc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2396)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abe10",
+    "bytes": 11,
+    "population": "population-2913",
+    "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/005abe10.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abe20",
+    "bytes": 63,
+    "population": "population-2396",
+    "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/MultiplayerSiegeDefenderTeam_IsTeamIncluded_005abe20.cpp",
+    "cause": "frozen in another population's inventory pass (population-2396)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abe60",
+    "bytes": 67,
+    "population": "population-2396",
+    "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/MultiplayerSiegeAttackerTeam_constructor_005abe60.cpp",
+    "cause": "frozen in another population's inventory pass (population-2396)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abeb0",
+    "bytes": 11,
+    "population": "population-2913",
+    "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/005abeb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2913)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abec0",
+    "bytes": 36,
+    "population": "population-66",
+    "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/005abec0.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   },
+   {
+    "kind": "split",
+    "entry": "005abef0",
+    "bytes": 36,
+    "population": "population-66",
+    "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/005abef0.cpp",
+    "cause": "frozen in another population's inventory pass (population-66)"
+   }
+  ],
+  "unit_functions": 20
  }
 }
