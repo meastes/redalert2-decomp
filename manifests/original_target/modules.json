@@ -33384,5 +33384,23 @@
    }
   ],
   "unit_functions": 41
+ },
+ "wwmouse": {
+  "source": "src/recovered/wwmouse.cpp",
+  "route": "A",
+  "unit": "wwmouse.cpp",
+  "data": [],
+  "population": "population-3693",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00771c50",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 34
  }
 }
