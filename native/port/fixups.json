@@ -51,7 +51,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Theater_Choice_Menu_00768dd0.cpp",
+   "source": "src/recovered/worlddom.cpp",
    "old": "\"TheaterChoice%sMenu\", Faction_Name(faction));",
    "new": "\"TheaterChoice%sMenu\", Faction_Name(faction).Buffer);",
    "why": "Wstring through sprintf varargs: %s reads the copy's first dword, Wstring::Buffer (+0x00).",
