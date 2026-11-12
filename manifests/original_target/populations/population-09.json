@@ -4,8 +4,8 @@
     "id": "population-09",
     "inventory_sha256": "a6e83d732959f1475aeb0c48bcfb990e9e75a3c13374eabebd19ad7f943521f1",
     "gaps_sha256": "d61d0da403b90e2409ab0cfa93e9dac80f1c06f0588399193bd138173c322f82",
-    "historical_population_sha256": "9194e63d3cebc827a1f39d53f380b872743beaea18b671afe20c994d23f5c8cf",
-    "historical_acceptance_sha256": "14d07617f3c48b7b74be4a55361975204080fd592c72c2e910d78e64178de38d"
+    "historical_population_sha256": "00b22a842648968cdb88f70de038009aace362280cd825f5c075c219452b8e63",
+    "historical_acceptance_sha256": "a86d42ebf61e6d7a3918efe6d814d7194d4192acb285be6259413c542ff2b370"
   },
   "regions": [
     {
@@ -78,54 +78,6 @@
       "source_order": 157,
       "population": "population-09",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 4247808,
-      "method": "40d100",
-      "symbol": "?get@Leaf_40d100@@QAEII@Z",
-      "symbol_prefix": "?get@Leaf_40d100@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 8,
-      "body_sha256": "0313bfd0cef5226e9622da4eb89d7f2953dbe8898785549f15943417f539bac8",
-      "padding_bytes": 8,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "282214cd1008ceec40efaa436457cf667a7d04af7513edfe7889d3e0bac26043",
-      "relocations": [],
-      "source": "src/recovered/classes/GScreenClass/0040d100.cpp",
-      "source_sha256": "a37cdcbe88d031ad5a4880314e73bae598be0937c2c0965a3039b17df5f82ac3",
-      "source_order": 181,
-      "population": "population-09",
-      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 4247824,
-      "method": "40d110",
-      "symbol": "?get@Leaf_40d110@@QAEII@Z",
-      "symbol_prefix": "?get@Leaf_40d110@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 8,
-      "body_sha256": "0313bfd0cef5226e9622da4eb89d7f2953dbe8898785549f15943417f539bac8",
-      "padding_bytes": 8,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "282214cd1008ceec40efaa436457cf667a7d04af7513edfe7889d3e0bac26043",
-      "relocations": [],
-      "source": "src/recovered/classes/GScreenClass/0040d110.cpp",
-      "source_sha256": "b28b18042ec1bdd435b5de49b3624b8b49cc5cb805fda22062d8b7504560f0b2",
-      "source_order": 182,
-      "population": "population-09",
-      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
     },
     {
