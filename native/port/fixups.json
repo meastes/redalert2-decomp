@@ -1925,28 +1925,28 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Add_Compressed_Events_00627b60.cpp",
-   "old": "            memcpy((char *)buf + size, (void *)OutList.First().LongAt(0x07), OutList.First().LongAt(0x0B));\n",
-   "new": "            memcpy((char *)buf + size, Native_Event_Data(OutList.First().LongAt(0x07)), OutList.First().LongAt(0x0B));\n",
+   "source": "src/recovered/queue.cpp",
+   "old": "            size += datasize + 1;\n            memcpy((char *)buf + size, (void *)OutList.First().LongAt(0x07), OutList.First().LongAt(0x0B));\n",
+   "new": "            size += datasize + 1;\n            memcpy((char *)buf + size, Native_Event_Data(OutList.First().LongAt(0x07)), OutList.First().LongAt(0x0B));\n",
    "why": "Type 0x1F events carry variable data whose address the original keeps in the event's 32-bit field at +0x07 (Data.LongsCell.Long1). The event stays the original 0x6F bytes and is copied byte for byte into packets, so natively the field holds a 32-bit handle and native/link/native_event_data.cpp maps it to the data; the data itself still follows the event on the wire, unchanged (Scout1209 r10).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Send_Packets_006261a0.cpp",
-   "old": "            memcpy((char *)buf + size, (void *)OutList.First().LongAt(0x07), OutList.First().LongAt(0x0B));\n",
-   "new": "            memcpy((char *)buf + size, Native_Event_Data(OutList.First().LongAt(0x07)), OutList.First().LongAt(0x0B));\n",
+   "source": "src/recovered/queue.cpp",
+   "old": "            size += sizeof(EventClass);\n            memcpy((char *)buf + size, (void *)OutList.First().LongAt(0x07), OutList.First().LongAt(0x0B));\n",
+   "new": "            size += sizeof(EventClass);\n            memcpy((char *)buf + size, Native_Event_Data(OutList.First().LongAt(0x07)), OutList.First().LongAt(0x0B));\n",
    "why": "Type 0x1F events carry variable data whose address the original keeps in the event's 32-bit field at +0x07 (Data.LongsCell.Long1). The event stays the original 0x6F bytes and is copied byte for byte into packets, so natively the field holds a 32-bit handle and native/link/native_event_data.cpp maps it to the data; the data itself still follows the event on the wire, unchanged (Scout1209 r10).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Process_Receive_Packet_006265c0.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "                event->Data.LongsCell.Long1 = (long)new char[event->Data.LongsCell.Long2];\n                memcpy((void *)event->Data.LongsCell.Long1, ",
    "new": "                event->Data.LongsCell.Long1 = Native_Event_Data_Handle(new char[event->Data.LongsCell.Long2]);\n                memcpy(Native_Event_Data(event->Data.LongsCell.Long1), ",
    "why": "Type 0x1F events carry variable data whose address the original keeps in the event's 32-bit field at +0x07 (Data.LongsCell.Long1). The event stays the original 0x6F bytes and is copied byte for byte into packets, so natively the field holds a 32-bit handle and native/link/native_event_data.cpp maps it to the data; the data itself still follows the event on the wire, unchanged (Scout1209 r10).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Process_Receive_Packet_006265c0.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "                    delete [] (char *)event->Data.LongsCell.Long1;\n",
    "new": "                    delete [] (char *)Native_Event_Data_Release(event->Data.LongsCell.Long1);\n",
    "why": "Type 0x1F events carry variable data whose address the original keeps in the event's 32-bit field at +0x07 (Data.LongsCell.Long1). The event stays the original 0x6F bytes and is copied byte for byte into packets, so natively the field holds a 32-bit handle and native/link/native_event_data.cpp maps it to the data; the data itself still follows the event on the wire, unchanged (Scout1209 r10).",
@@ -1960,21 +1960,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Add_Compressed_Events_00627b60.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "#include \"shared/mission.hpp\"\n",
    "new": "#include \"shared/mission.hpp\"\nint Native_Event_Data_Handle(void *data);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Event_Data(int handle);\nvoid *Native_Event_Data_Release(int handle);\n",
    "why": "Declares the native event-data handle functions the rows above use (Scout1209 r10).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Send_Packets_006261a0.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "#include \"shared/crt_memory.hpp\"\n",
    "new": "#include \"shared/crt_memory.hpp\"\nint Native_Event_Data_Handle(void *data);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Event_Data(int handle);\nvoid *Native_Event_Data_Release(int handle);\n",
    "why": "Declares the native event-data handle functions the rows above use (Scout1209 r10).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Process_Receive_Packet_006265c0.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "#include \"shared/lobby.hpp\"\n",
    "new": "#include \"shared/lobby.hpp\"\nint Native_Event_Data_Handle(void *data);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Event_Data(int handle);\nvoid *Native_Event_Data_Release(int handle);\n",
    "why": "Declares the native event-data handle functions the rows above use (Scout1209 r10).",
@@ -1988,14 +1988,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Queue_AI_Multiplayer_00623b00.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "    CRC[Frame & 255] = GameCRC;\n",
    "new": "    CRC[Frame & 255] = GameCRC;\n    Native_Log_Frame_CRC(Frame, GameCRC);   // NATIVE: RA2_NATIVE_CRC_LOG (native/link/native_event_data.cpp)\n",
    "why": "Native diagnostic only: with RA2_NATIVE_CRC_LOG=1 each frame's game CRC goes to the log so two LAN games can be compared frame by frame; otherwise it does nothing and the game state is untouched (Scout1209 r10).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Queue_AI_Multiplayer_00623b00.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "#include \"shared/ww_message_box.hpp\"\n",
    "new": "#include \"shared/ww_message_box.hpp\"\nvoid Native_Log_Frame_CRC(int frame, unsigned int crc);   // NATIVE: native/link/native_event_data.cpp\n",
    "why": "Declares the row above's diagnostic (Scout1209 r10).",
@@ -2058,14 +2058,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Wait_For_Players_00624c10.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "        if (!first_time && !unknown_int_a40d48 && !reconnect_dlg) {\n            Map.Get_Input(input, x, y);\n",
    "new": "        if (!first_time && !unknown_int_a40d48 && !reconnect_dlg && Native_Wait_Pass_Due()) {   /* NATIVE: only once the frame has stalled, then at most every 33 ms */\n            Map.Get_Input(input, x, y);\n",
    "why": "Native only: while a network game waits for the other players' frame packets, Wait_For_Players runs input, the tactical AI (edge scrolling) and a render on every pass of its wait loop. On Windows a render took most of a frame; natively the loop spins many times per frame, so edge scrolling ran several times a frame (measured 2.4-3x the single-player rate with Sync_Delay's limit alone, Scout1231). Same rule as Sync_Delay: a pass only once the frame has stalled 100 ms, then at most every 33 ms (native/link/native_event_data.cpp).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Wait_For_Players_00624c10.cpp",
+   "source": "src/recovered/queue.cpp",
    "old": "#include \"shared/queue.hpp\"\n",
    "new": "#include \"shared/queue.hpp\"\nbool Native_Wait_Pass_Due();   // NATIVE: native/link/native_event_data.cpp\n",
    "why": "Declares the row above's helper (Scout1231).",
