@@ -4,8 +4,8 @@
     "id": "population-3795",
     "inventory_sha256": "4f80a63f926f33aeb9b7b467dd7d99b8d833d3b9e1b72f69e4c8d5e6cd55424f",
     "gaps_sha256": "2c84b4d4c235c27539f0dd924fe1c12f9821484c4b753a9441fde002bd373e51",
-    "historical_population_sha256": "d96e53a828d54b243ecfe90ef7c9c073e02126c9cdb0be50e7bb78f8e28ce233",
-    "historical_acceptance_sha256": "74d0d2e28579dbdd48620c37b4dbf7abb5a6613094b39f7658094de21213851d"
+    "historical_population_sha256": "5dba97551d3fe3f80b01bf891d2486869397a1eecffb8b9b4e6eb493012f889c",
+    "historical_acceptance_sha256": "292dbbcaaa115d7d14c2dcd67853c27be2124cff2f52803d8368a7ab7574f4de"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9124,13 +9124,12 @@
           "resolved": 8002828
         }
       ],
-      "source_sha256": "a3058bdf9019a4ceda1dd4d6c90bd866c4858672e117d7d4cc67d24de09e072e",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_GetClassID_0070ebf0.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_GetClassID_0070ebf0",
       "source_order": 168176
     },
     {
@@ -9239,13 +9238,12 @@
           "resolved": 10750692
         }
       ],
-      "source_sha256": "8ff4c58ca273ee88d43a231b84c6671bc9d2f16d66732c1967987b086314d091",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Find_Or_Make_0070ed80.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Find_Or_Make_0070ed80",
       "source_order": 168180
     },
     {
@@ -9265,13 +9263,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "fbaaf8790c041a35ee524957d71f6a295b42dd158b85a7023fe437a192943910",
       "relocations": [],
-      "source_sha256": "0cf4f99621715a1d6d8e07b94351a23a83eefbe440fe6c29d265b399a60bae97",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Kind_Of_0070ee10.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Kind_Of_0070ee10",
       "source_order": 168181
     },
     {
@@ -9291,13 +9288,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0750526ad3c1c4c53bfccf300f58a286024eb1eb871d559ce98e77c1d727941c",
       "relocations": [],
-      "source_sha256": "f6c9a18a841f20a5e9d927628644541add3f83ad8851d154b762f9552f4e1bd9",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Size_Of_0070ee20.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Size_Of_0070ee20",
       "source_order": 168182
     },
     {
@@ -9343,13 +9339,12 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "2390f54c61a03f9b72b9a5afcf7e416a17ea9089b65686327fc5abb7afae8799",
       "relocations": [],
-      "source_sha256": "0d6128b158a24b79f27a70b42aae82061bb2e85df241ec58dc0fb9fe5827c513",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Detach_0070ed10.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Detach_0070ed10",
       "source_order": 168179
     },
     {
@@ -9378,13 +9373,12 @@
           "resolved": 4293693788
         }
       ],
-      "source_sha256": "adbe3eee536a39570737f9db04b644ba4d1a0576108c45e5dcbc600a9ab4e47d",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Save_0070ecf0.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Save_0070ecf0",
       "source_order": 168178
     },
     {
@@ -9404,13 +9398,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "6f48bfedca167197485f2452c60da9c2d7baf8ea803e13aa163eaf2cfdfba19d",
       "relocations": [],
-      "source_sha256": "132ca125a747e9aaad739d69c69f8fea919effe937d7f7734fae083b0118c67b",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Create_And_Place_0070ee30.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Create_And_Place_0070ee30",
       "source_order": 168183
     },
     {
@@ -9623,13 +9616,12 @@
           "resolved": 10750692
         }
       ],
-      "source_sha256": "99649668d7123ba09b97c2fc8bd7caea4af08b38032956efd1ac0f16d12b4a24",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_constructor_0070e1a0.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_constructor_0070e1a0",
       "source_order": 168170
     },
     {
@@ -9794,13 +9786,12 @@
           "resolved": 4293687033
         }
       ],
-      "source_sha256": "04130fc6591e1be9af6abc18e1f3a00e10b00c003eb6a09d902bd30c4a39a4c7",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_destructor_0070e390.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_destructor_0070e390",
       "source_order": 168171
     },
     {
@@ -9853,13 +9844,12 @@
           "resolved": 10750704
         }
       ],
-      "source_sha256": "244dd098e951e92f09330cddd67960477d08c8fe6c883e3e9c84b4423259e002",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_From_Name_0070ea60.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_From_Name_0070ea60",
       "source_order": 168174
     },
     {
@@ -10032,13 +10022,12 @@
           "resolved": 4292367004
         }
       ],
-      "source_sha256": "4e649ad6df92cf2291a120a19f08d453d6e161b4cfe61007d4ba2333f26f936d",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Compute_CRC_0070eab0.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Compute_CRC_0070eab0",
       "source_order": 168175
     },
     {
@@ -10211,13 +10200,12 @@
           "resolved": 4293687888
         }
       ],
-      "source_sha256": "92ce7e7a3d7441d87535a8d9c706f61d8e59e1e5ada77e8842c39c15a46ff843",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Load_0070ec30.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Load_0070ec30",
       "source_order": 168177
     },
     {
@@ -11196,13 +11184,12 @@
           "resolved": 4291954994
         }
       ],
-      "source_sha256": "24eceead72c10191fe8126111230cafb43881c131290e9b03cf03c912c9f195d",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Read_INI_0070e470.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Read_INI_0070e470",
       "source_order": 168172
     },
     {
@@ -11247,13 +11234,12 @@
           "resolved": 10750692
         }
       ],
-      "source_sha256": "a9e2c3c954ee93771260d5e0b4522fe708364971ca6433a26a3a9c02758fcbef",
-      "source": "src/recovered/classes/VoxelAnimTypeClass/VoxelAnimTypeClass_Name_From_0070ea40.cpp",
+      "source_sha256": "8ff39782c543646c846c61745629a58bc570953d841eb3befa665dc6e4a4969c",
+      "source": "src/recovered/vanimtype.cpp",
       "population": "population-3795",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimTypeClass_Name_From_0070ea40",
       "source_order": 168173
     }
   ]
