@@ -37526,5 +37526,20 @@
    }
   ],
   "unit_functions": 8
+ },
+ "_isotile": {
+  "source": "src/recovered/_isotile.cpp",
+  "route": "A",
+  "unit": "_isotile.cpp",
+  "data": [],
+  "population": "population-3779",
+  "form": "lines in place",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 12
  }
 }
