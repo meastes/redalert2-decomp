@@ -42115,5 +42115,30 @@
    }
   ],
   "unit_functions": 37
+ },
+ "tube": {
+  "source": "src/recovered/tube.cpp",
+  "route": "A",
+  "unit": "tube.cpp",
+  "data": [],
+  "population": "population-3642",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX",
+   "RA2_ADJACENT_CELL"
+  ],
+  "include_blocks": [
+   {
+    "before": "006eefe0",
+    "lines": 14
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 28
  }
 }
