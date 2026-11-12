@@ -26422,5 +26422,27 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 69
+ },
+ "modemgst": {
+  "source": "src/recovered/modemgst.cpp",
+  "route": "A",
+  "unit": "modemgst.cpp",
+  "data": [],
+  "population": "population-3871",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD"
+  ],
+  "include_blocks": [
+   {
+    "before": "00595e20",
+    "lines": 32
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 36
  }
 }
