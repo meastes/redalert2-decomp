@@ -38769,5 +38769,35 @@
    }
   ],
   "unit_functions": 25
+ },
+ "multiplayerteam": {
+  "source": "src/recovered/multiplayerteam.cpp",
+  "route": "A",
+  "unit": "multiplayerteam.cpp",
+  "data": [],
+  "population": "population-2398",
+  "form": "include blocks held",
+  "switches": [
+   "VECTOR_IMPLEMENT_ALL"
+  ],
+  "include_blocks": [],
+  "held_rows": [
+   {
+    "entry": "005b9b60",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005b9b80",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   },
+   {
+    "entry": "005b9bb0",
+    "cause": "differs when the lines of later files are gathered ahead of it"
+   }
+  ],
+  "in_place_through": "005b9bb0",
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 21
  }
 }
