@@ -849,14 +849,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Init_00406ad0.cpp",
+   "source": "src/recovered/audio.cpp",
    "old": "#include \"shared/mix_file_class.hpp\"\n",
    "new": "#include \"shared/mix_file_class.hpp\"\nstruct AudioDriverInfo;\nAudioDriverInfo *Native_Audio_Default_Driver();   // native: link/behaviour_audio_driver.cpp\n",
    "why": "See the Audio_Create_Driver fixup below.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Init_00406ad0.cpp",
+   "source": "src/recovered/audio.cpp",
    "old": "        Audio_Create_Driver(Audio_Default_Driver);\n",
    "new": "        Audio_Create_Driver(Native_Audio_Default_Driver());   // NATIVE: Audio_Default_Driver's descriptor holds code addresses (native/link/behaviour_audio_driver.cpp)\n",
    "why": "Audio_Default_Driver (0x007CCFDC) points at the DirectSound descriptor 0x007CCE20, whose Init/Release/Open/Close and channel table (0x007CCDF0) are code addresses in .data; the run-time loader keeps them as 32-bit words, so Audio_Create_Driver 0x00402AF0 called through a garbage pointer (menu run without -noaudio, Scout1091). The native descriptor names the recovered functions at those addresses and reads the other fields from game.exe. Native only.",
