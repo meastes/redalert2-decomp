@@ -41243,5 +41243,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 5
+ },
+ "cheklist": {
+  "source": "src/recovered/cheklist.cpp",
+  "route": "A",
+  "unit": "cheklist.cpp",
+  "data": [],
+  "population": "population-1637",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0047d2c0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 19
  }
 }
