@@ -23769,5 +23769,25 @@
    }
   ],
   "unit_functions": 159
+ },
+ "tunnel": {
+  "source": "src/recovered/tunnel.cpp",
+  "route": "A",
+  "unit": "tunnel.cpp",
+  "data": [],
+  "population": "population-4268",
+  "form": "one include block",
+  "switches": [
+   "RA2_COORD_FROM_CELL_INLINE"
+  ],
+  "include_blocks": [
+   {
+    "before": "006ef9f0",
+    "lines": 14
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 44
  }
 }
