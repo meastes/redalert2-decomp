@@ -1,0 +1,234 @@
+{
+ "module": "lcwstraw",
+ "source": "src/recovered/lcwstraw.cpp",
+ "header": null,
+ "population": "population-92",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 48,
+ "code": [
+  {
+   "symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "entry": "005352d0",
+   "body_bytes": 103,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "??1LCWStraw@@UAE@XZ",
+   "entry": "00535340",
+   "body_bytes": 53,
+   "padding_bytes": 11
+  },
+  {
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "entry": "00535380",
+   "body_bytes": 346,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "??_GLCWStraw@@UAEPAXI@Z",
+   "entry": "005354e0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  }
+ ],
+ "code_bytes": 608,
+ "data": [
+  {
+   "symbol": "??_7LCWStraw@@6B@",
+   "address": "007a547c",
+   "bytes": 12,
+   "kind": "vtable",
+   "section": 3
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "??_7LCWStraw@@6B@",
+   "address": "007a547c",
+   "bytes": 12,
+   "kind": "vtable"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "005db670",
+   "symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "target": "005352d0",
+   "function_entry": true
+  },
+  {
+   "site": "005db670",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "005db670",
+   "symbol": "??1LCWStraw@@UAE@XZ",
+   "target": "00535340",
+   "function_entry": true
+  },
+  {
+   "site": "005db670",
+   "symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "target": "005352d0",
+   "function_entry": true
+  },
+  {
+   "site": "005db670",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "005db670",
+   "symbol": "??1LCWStraw@@UAE@XZ",
+   "target": "00535340",
+   "function_entry": true
+  },
+  {
+   "site": "0054dcc0",
+   "symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "target": "005352d0",
+   "function_entry": true
+  },
+  {
+   "site": "0054dcc0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dcc0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dcc0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dcc0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dcc0",
+   "symbol": "??1LCWStraw@@UAE@XZ",
+   "target": "00535340",
+   "function_entry": true
+  },
+  {
+   "site": "0054dea0",
+   "symbol": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "target": "005352d0",
+   "function_entry": true
+  },
+  {
+   "site": "0054dea0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dea0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dea0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dea0",
+   "symbol": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "target": "00535380",
+   "function_entry": true
+  },
+  {
+   "site": "0054dea0",
+   "symbol": "??1LCWStraw@@UAE@XZ",
+   "target": "00535340",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "??1Straw@@UAE@XZ",
+   "address": "0069b010"
+  },
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "?Get@Straw@@UAEHPAXH@Z",
+   "address": "0069b0a0"
+  },
+  {
+   "symbol": "?Get_From@Straw@@UAEXPAV1@@Z",
+   "address": "0069b050"
+  },
+  {
+   "symbol": "?LCW_Comp@@YIHPBXPAXH@Z",
+   "address": "00534d40"
+  },
+  {
+   "symbol": "?LCW_Uncomp@@YIHPBXPAXK@Z",
+   "address": "00534b50"
+  },
+  {
+   "symbol": "_memmove",
+   "address": "00783290"
+  }
+ ],
+ "route": "A",
+ "unit": "lcwstraw.cpp",
+ "form": "one include block",
+ "switches": [],
+ "include_blocks": [
+  {
+   "before": "005352d0",
+   "lines": 2
+  }
+ ],
+ "held_rows": [],
+ "joined": [],
+ "residuals": [],
+ "unit_functions": 4,
+ "data_unproven": [],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
