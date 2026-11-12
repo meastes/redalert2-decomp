@@ -353,7 +353,7 @@
   {"index": 346, "slot": "0x007C956C", "entry": "0x00427000", "symbol": "_$E32", "source": "src/recovered/astar.cpp", "kind": "implicit"},
   {"index": 347, "slot": "0x007C9570", "entry": "0x00427030", "symbol": "_$E35", "source": "src/recovered/astar.cpp", "kind": "implicit"},
   {"index": 348, "slot": "0x007C9574", "entry": "0x00427040", "symbol": "_$E38", "source": "src/recovered/astar.cpp", "kind": "implicit"},
-  {"index": 349, "slot": "0x007C9578", "entry": "0x0042B950", "symbol": "_$E2", "source": "src/recovered/classes/ProgressBarClass/ProgressBarClass_empty_rect_init_0042b950.cpp", "kind": "implicit"},
+  {"index": 349, "slot": "0x007C9578", "entry": "0x0042B950", "symbol": "_$E2", "source": "src/recovered/bar.cpp", "kind": "implicit"},
   {"index": 350, "slot": "0x007C957C", "entry": "0x0042BCF0", "symbol": "_$E2", "source": "src/recovered/base.cpp", "kind": "implicit"},
   {"index": 351, "slot": "0x007C9580", "entry": "0x0042BD20", "symbol": "_$E5", "source": "src/recovered/base.cpp", "kind": "implicit"},
   {"index": 352, "slot": "0x007C9584", "entry": "0x0042BD40", "symbol": "_$E8", "source": "src/recovered/base.cpp", "kind": "implicit"},
