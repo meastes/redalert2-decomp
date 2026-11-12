@@ -40994,5 +40994,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 23
+ },
+ "gauge": {
+  "source": "src/recovered/gauge.cpp",
+  "route": "A",
+  "unit": "gauge.cpp",
+  "data": [],
+  "population": "population-2702",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004d00d0",
+    "lines": 8
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 18
  }
 }
