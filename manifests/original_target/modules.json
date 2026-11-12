@@ -37912,5 +37912,71 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "_map": {
+  "source": "src/recovered/_map.cpp",
+  "route": "A",
+  "unit": "_map.cpp",
+  "data": [],
+  "population": "population-4270",
+  "form": "one include block",
+  "switches": [
+   "RA2_MAP_GLOBAL"
+  ],
+  "include_blocks": [
+   {
+    "before": "0040ce70",
+    "lines": 4
+   }
+  ],
+  "joined": [
+   {
+    "entry": "0040d100",
+    "population": "population-09"
+   },
+   {
+    "entry": "0040d110",
+    "population": "population-09"
+   },
+   {
+    "entry": "0040d140",
+    "population": "population-2666"
+   }
+  ],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0040d0d0",
+    "bytes": 22,
+    "population": "population-3748",
+    "source": "src/recovered/globals/unknown_com_pointer_8324b0_init_0040d0d0.cpp",
+    "cause": "held by population-3748; needs header state the unit does not have: #define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR; #include \"shared/vector_class.hpp\"; #include \"shared/cd.hpp\"; #include \"shared/milsectmr.hpp\"; #include \"shared/com_api.hpp\""
+   },
+   {
+    "kind": "flipped",
+    "entry": "0040d0f0",
+    "bytes": 16,
+    "population": "population-3748",
+    "source": "src/recovered/globals/unknown_com_pointer_8324b0_destroy_0040d0f0.cpp",
+    "cause": "differs under the unit's state"
+   },
+   {
+    "kind": "split",
+    "entry": "0040d120",
+    "bytes": 3,
+    "population": "population-09",
+    "source": "src/recovered/classes/DisplayClass/0040d120.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "0040d130",
+    "bytes": 1,
+    "population": "population-67",
+    "source": "src/recovered/0040d130.cpp",
+    "cause": "held by population-67; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+   }
+  ],
+  "unit_functions": 22
  }
 }
