@@ -4,8 +4,8 @@
     "id": "population-2693",
     "inventory_sha256": "d5d5d2ed8796fa9de511ee9eb099d38e579d9d7e284707e18a74c8181359f6ab",
     "gaps_sha256": "cc1e2fa2e42a3268e92ef551cf99e2a3ad25ccafe26d7d4555d3ac9e422f43b0",
-    "historical_population_sha256": "2ef48f62c08678e6bfb258371a0e548c8fd4f02b45ae8eeed05e85f62ba43c85",
-    "historical_acceptance_sha256": "1fe4a49139566133689ed5304fb1b598e12be4c3bdb54cc6ad1aedf7620b63ae"
+    "historical_population_sha256": "4963a34ad68dd265aaa3210dbe6e78e06fc80ec32dc11d501c76b9c0b07e74f5",
+    "historical_acceptance_sha256": "fc9cfbefb7a5d3e222d00dace9fc3ac2045cad64aa76deea9481c386b931d216"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5845,7 +5845,34 @@
     "??_EDropPodLocomotionClass@@UAEPAXI@Z": 4875888,
     "??_EWaveClass@@UAEPAXI@Z": 7489024,
     "??_ETActionClass@@UAEPAXI@Z": 7024848,
-    "??_EMSPrintAnim@@UAEPAXI@Z": 5963392
+    "??_EMSPrintAnim@@UAEPAXI@Z": 5963392,
+    "?LockServer@TiberianSunClassFactory@@UAGJH@Z": 5065072,
+    "??0HashString@@QAE@XZ": 5116208,
+    "??0InfantryTypeClass@@QAE@PBD@Z": 5282592,
+    "_qsort": 7871814,
+    "_sprintf": 7872756,
+    "?House@PlanningNodeClass@@QBEPAVHouseClass@@XZ": 6361456,
+    "??0InfantryTypeClass@@QAE@ABVNoInitClass@@@Z": 5283168,
+    "??_7InfantryTypeClass@@6BIPersistStream@@@": 8010360,
+    "??_7InfantryTypeClass@@6BIRTTITypeInfo@@@": 8010332,
+    "??_7InfantryTypeClass@@6BINoticeSink@@@": 8010324,
+    "??_7InfantryTypeClass@@6BINoticeSource@@@": 8010316,
+    "??1InfantryTypeClass@@UAE@XZ": 5283248,
+    "??_GInfantryTypeClass@@UAEPAXI@Z": 5287824,
+    "_strncmp": 7878672,
+    "??0HashString@@QAE@ABV0@@Z": 5116288,
+    "??4HashString@@QAEAAV0@ABV0@@Z": 5116352,
+    "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
+    "??0AlphaShapeClass@@QAE@XZ": 4320624,
+    "?Dial@PhoneEdit@@QAE_NXZ": 6347904,
+    "??0HashString@@QAE@PBD@Z": 5116224,
+    "??8HashString@@QBE_NABV0@@Z": 5116400,
+    "??9HashString@@QBE_NABV0@@Z": 5116480,
+    "??0SchemeNode@@QAE@PBDPAV?$DynamicVectorClass@PAVColorScheme@@@@@Z": 6304256,
+    "??1SchemeNode@@QAE@XZ": 6304320,
+    "_?dir@?4??Edge_Scroll_00669EC0@ScrollClass@@QAEXABUPoint2D@@@Z@4UUnknownFacingDir@@A": 11235488,
+    "??_7InfantryTypeClass@@6B@": 8010360,
+    "??_EInfantryTypeClass@@UAEPAXI@Z": 5287824
   },
   "regions": [
     {
@@ -5906,13 +5933,12 @@
           "resolved": 8711312
         }
       ],
-      "source_sha256": "61300581431827f015e32b167838e77399d036be3742cfd5350a0bc6da88cad2",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_diagonal_init_00437740.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_diagonal_init_00437740",
       "source_order": 104594
     },
     {
@@ -5957,13 +5983,12 @@
           "resolved": 8711384
         }
       ],
-      "source_sha256": "2c18d89b9a57969e5d98e331570ba3f95a6d442fc3ba6e231b723d30cb81fc8b",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_b_init_00437770.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_b_init_00437770",
       "source_order": 104595
     },
     {
@@ -6008,13 +6033,12 @@
           "resolved": 8711368
         }
       ],
-      "source_sha256": "a864e5f4cc54a29953c6316bf3824961a97722e15e4706b970ad58fc813ea918",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_c_init_00437790.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_c_init_00437790",
       "source_order": 104596
     },
     {
@@ -6059,13 +6083,12 @@
           "resolved": 8711360
         }
       ],
-      "source_sha256": "5c53788b49e73860cca2626ae1e39fda84b8a8550b7445c4136688dcda0aa9fc",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_angle45_init_004377b0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle45_init_004377b0",
       "source_order": 104597
     },
     {
@@ -6110,13 +6133,12 @@
           "resolved": 8711320
         }
       ],
-      "source_sha256": "e7b517cda82758b8c2497da118ceb3cc0470c9c0cb7cbcc8473e36485f5bd66a",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_angle60_init_004377d0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle60_init_004377d0",
       "source_order": 104598
     },
     {
@@ -6161,13 +6183,12 @@
           "resolved": 8711296
         }
       ],
-      "source_sha256": "884db5317a0a2fb7e5e08f6980c0867ba9ab3cb6ddf0d34dd2bc08f61e469ca2",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_angle90_init_004377f0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_angle90_init_004377f0",
       "source_order": 104599
     },
     {
@@ -6244,13 +6265,12 @@
           "resolved": 8711392
         }
       ],
-      "source_sha256": "e5a4f9f4dd70c29e878eba7bb133117f25801e16aec75c53c6b364166e55f70d",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_g_init_00437810.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_g_init_00437810",
       "source_order": 104600
     },
     {
@@ -6303,13 +6323,12 @@
           "resolved": 8711328
         }
       ],
-      "source_sha256": "47acf43493be2f290ab0b98ff039ed09f2f6814ce42e5728b660b2dfa0c508dc",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_h_init_00437850.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_h_init_00437850",
       "source_order": 104601
     },
     {
@@ -6362,13 +6381,12 @@
           "resolved": 8711352
         }
       ],
-      "source_sha256": "20bb9648e7bf057ce7384a87630990199f311c938452226e7f4d3f64bc550645",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_i_init_00437880.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_i_init_00437880",
       "source_order": 104602
     },
     {
@@ -6421,13 +6439,12 @@
           "resolved": 8711376
         }
       ],
-      "source_sha256": "3837b6cc55dc62bb7cf35ab6b7766d039af8dba467aac956063a55e5caca9efe",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_j_init_004378b0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_j_init_004378b0",
       "source_order": 104603
     },
     {
@@ -6464,13 +6481,12 @@
           "resolved": 8711306
         }
       ],
-      "source_sha256": "dc6a6cbca6458f83991b1232ea784372ccb37b6318ac40f39af042eb767e387e",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_k_init_004378e0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_k_init_004378e0",
       "source_order": 104604
     },
     {
@@ -6515,13 +6531,12 @@
           "resolved": 8711344
         }
       ],
-      "source_sha256": "e6e194c5215252b7a2e5a7af0d1599b257ccf9090641514e687d6fc23cb25289",
-      "source": "src/recovered/header_statics/00437740/HeaderStatics_l_init_004378f0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HeaderStatics_l_init_004378f0",
       "source_order": 104605
     },
     {
@@ -6574,13 +6589,12 @@
           "resolved": 8003276
         }
       ],
-      "source_sha256": "557df34336c29b0a17ae030c0aa7166e9d9f391a6a63bf162a14e5b66ebce242",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_GetClassID_00437ac0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_GetClassID_00437ac0",
       "source_order": 104608
     },
     {
@@ -6625,13 +6639,12 @@
           "resolved": 377728
         }
       ],
-      "source_sha256": "a0b5816a83e59fbcc7e80054829271f9df3b11f0d16b08cde1e94f038aabb07f",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_Compute_CRC_00437b90.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_Compute_CRC_00437b90",
       "source_order": 104611
     },
     {
@@ -6651,13 +6664,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "42601c1d26d3611c6675a28058a47fa61785aa2df2b02a40e15c89edf2aa34f0",
       "relocations": [],
-      "source_sha256": "82b0a3c336c265ac90bbef493bc4dfd47c2da0fea98e17e32ca6abfe1c6e7b1b",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_Kind_Of_00437f60.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_Kind_Of_00437f60",
       "source_order": 104618
     },
     {
@@ -6677,13 +6689,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0781ef9da7876896a61cc4f7db55ee00b6d2a460bcd4c78bf90fa81981f371ab",
       "relocations": [],
-      "source_sha256": "f845dc49dcc9376feb08e6933a266524f496b64184bf27e0b255e06959d17319",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_Size_Of_00437f70.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_Size_Of_00437f70",
       "source_order": 104619
     },
     {
@@ -6712,13 +6723,12 @@
           "resolved": 4294804796
         }
       ],
-      "source_sha256": "8b792382d7dc3b3837632d408cea9fce0eed3d4b06feaefdcbc0c8a2b1290407",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_Save_00437b70.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_Save_00437b70",
       "source_order": 104610
     },
     {
@@ -6931,13 +6941,12 @@
           "resolved": 11275444
         }
       ],
-      "source_sha256": "7615f3807d0b42492b919203e93a799e2703a14e3bfa2ae92dd2e7a2d7d32e7f",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_constructor_00437910.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_constructor_00437910",
       "source_order": 104606
     },
     {
@@ -7094,13 +7103,12 @@
           "resolved": 4294804696
         }
       ],
-      "source_sha256": "285e149704964c19711abd31951a291b0aac141d8e4fefeac3ca99690c7d9560",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_destructor_00437a00.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_destructor_00437a00",
       "source_order": 104607
     },
     {
@@ -7217,13 +7225,12 @@
           "resolved": 2523063
         }
       ],
-      "source_sha256": "8738a8604b9d79bdc03cdb2334d2c057f95199d343da1151f4c74bdaeb4e4cea",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_Load_00437b00.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_Load_00437b00",
       "source_order": 104609
     },
     {
@@ -7268,13 +7275,12 @@
           "resolved": 3449124
         }
       ],
-      "source_sha256": "04914cb570c1fd11d3ac525e952787418841008451af401f57931ff6848b7c6b",
-      "source": "src/recovered/classes/BrainClass/BrainClass_destructor_00437bc0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_destructor_00437bc0",
       "source_order": 104612
     },
     {
@@ -7294,13 +7300,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "e6df9787845042e7279b1b42e9de11b9522508e356ca5add5de48d4e32af8922",
       "relocations": [],
-      "source_sha256": "cd682dfc9c066decbae489042965e715c372144e989fc8290305171ea3f86065",
-      "source": "src/recovered/classes/BrainClass/BrainClass_Clear_00437c30.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_Clear_00437c30",
       "source_order": 104613
     },
     {
@@ -7320,13 +7325,12 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "8039d76c6ee4c633d7719ef934d86d3c8a8e88bb93e86dcee200bd30db990468",
       "relocations": [],
-      "source_sha256": "770c471761f495853ac21ef196aeea7a83284375d162596a14a37c6cb6921862",
-      "source": "src/recovered/classes/BrainClass/BrainClass_Init_00437c70.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_Init_00437c70",
       "source_order": 104614
     },
     {
@@ -7346,13 +7350,12 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "95f09e67f537c76959f81a50335fcc1b8ad1430273f6518c3528f8d6e0a6fa22",
       "relocations": [],
-      "source_sha256": "d5e99798a4b97dc3c93873ce0b1830b54f7320220418571de9a543c5fe5dfe71",
-      "source": "src/recovered/classes/BrainClass/BrainClass_Add_00437cc0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_Add_00437cc0",
       "source_order": 104615
     },
     {
@@ -7372,13 +7375,12 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "cf1d170e02e6c8ce41cdee0b2ea6470863d093d7b800c956efe52239a3bbaeb8",
       "relocations": [],
-      "source_sha256": "395c9e2397de5f758ab7e6e3561b205a5cebb1440beb045b31125b1b7c25e77e",
-      "source": "src/recovered/classes/BrainClass/BrainClass_Save_00437d30.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_Save_00437d30",
       "source_order": 104616
     },
     {
@@ -7599,13 +7601,12 @@
           "resolved": 11275444
         }
       ],
-      "source_sha256": "d6c2d7574d12ae91e83f8cc62138f0b7c68bd97fc2d3c7e4f0ce2ffe80405269",
-      "source": "src/recovered/classes/BrainClass/BrainClass_Load_00437da0.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_Load_00437da0",
       "source_order": 104617
     },
     {
@@ -7770,13 +7771,12 @@
           "resolved": 3448054
         }
       ],
-      "source_sha256": "82d9013e0abbcaaec0a25f2b56a6ee9789371e63dccac2c67bc5681bd245b27c",
-      "source": "src/recovered/classes/NeuronClass/NeuronClass_scalar_deleting_destructor_00437f80.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "NeuronClass_scalar_deleting_destructor_00437f80",
       "source_order": 104620
     },
     {
@@ -7829,13 +7829,12 @@
           "resolved": 3447918
         }
       ],
-      "source_sha256": "84dbfda4dad2346b29b418ec7032b029da03f052d1f6beb9f30343ecf5950081",
-      "source": "src/recovered/classes/BrainClass/BrainClass_scalar_deleting_destructor_00438050.cpp",
+      "source_sha256": "7d3ce40fe5a628b8d148813b24890bb512fffbae2116793ba2444a76a829533d",
+      "source": "src/recovered/brain.cpp",
       "population": "population-2693",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BrainClass_scalar_deleting_destructor_00438050",
       "source_order": 104621
     }
   ]
