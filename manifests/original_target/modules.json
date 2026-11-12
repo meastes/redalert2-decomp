@@ -43899,5 +43899,23 @@
    }
   ],
   "unit_functions": 30
+ },
+ "loco": {
+  "source": "src/recovered/loco.cpp",
+  "route": "A",
+  "unit": "loco.cpp",
+  "data": [],
+  "population": "population-2573",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0053cdd0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 52
  }
 }
