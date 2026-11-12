@@ -41857,5 +41857,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 15
+ },
+ "vqalib_audio": {
+  "source": "src/recovered/vqalib_audio.cpp",
+  "route": "A",
+  "unit": "vqalib_audio.cpp",
+  "data": [],
+  "population": "population-3118",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00776380",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 8
  }
 }
