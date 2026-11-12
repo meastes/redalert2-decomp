@@ -20180,5 +20180,268 @@
    }
   ],
   "unit_functions": 117
+ },
+ "dropship": {
+  "source": "src/recovered/dropship.cpp",
+  "route": "A",
+  "unit": "dropship.cpp",
+  "data": [],
+  "population": "population-4307",
+  "form": "one include block",
+  "switches": [
+   "RA2_VECTOR_UNSIGNED_INDEX",
+   "RA2_WDT_MAP_LOAD_LAYOUT",
+   "RA2_SHAPE_BUTTON_SHAPE_DATA",
+   "RA2_XMOUSE_WRAPPERS",
+   "SHAPE_FILE_EMPTY_RECT",
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ADD",
+   "VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX",
+   "VECTOR_IMPLEMENT_DYNAMIC_ID_OBJECT",
+   "VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR"
+  ],
+  "include_blocks": [
+   {
+    "before": "004a6720",
+    "lines": 42
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004a6930",
+    "bytes": 1,
+    "population": "population-4352",
+    "source": "src/recovered/004a6930.cpp",
+    "cause": "frozen in another population's inventory pass (population-4352)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9af0",
+    "bytes": 13,
+    "population": "population-1899",
+    "source": "src/recovered/classes/RGBClass/RGBClass_Constructor_004a9af0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1899)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9b00",
+    "bytes": 42,
+    "population": "population-10",
+    "source": "src/recovered/004a9b00.cpp",
+    "cause": "frozen in another population's inventory pass (population-10)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9b30",
+    "bytes": 27,
+    "population": "population-11",
+    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_004a9b30.cpp",
+    "cause": "frozen in another population's inventory pass (population-11)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9b50",
+    "bytes": 13,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_Fetch_004a9b50.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9b60",
+    "bytes": 42,
+    "population": "population-10",
+    "source": "src/recovered/004a9b60.cpp",
+    "cause": "frozen in another population's inventory pass (population-10)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9b90",
+    "bytes": 27,
+    "population": "population-11",
+    "source": "src/recovered/address_offsets/GetGuardedScaledOffset_004a9b90.cpp",
+    "cause": "frozen in another population's inventory pass (population-11)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9bb0",
+    "bytes": 13,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_Fetch_004a9bb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9bc0",
+    "bytes": 62,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_operator_equal_004a9bc0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9c00",
+    "bytes": 174,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_Resize_004a9c00.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9cb0",
+    "bytes": 39,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_Clear_004a9cb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9ce0",
+    "bytes": 51,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_ID_object_004a9ce0.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9d20",
+    "bytes": 27,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_ID_pointer_004a9d20.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9d40",
+    "bytes": 176,
+    "population": "population-1707",
+    "source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/DynamicVectorClass_CrossDissolveEffect_ptr_Resize_004a9d40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1707)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9df0",
+    "bytes": 38,
+    "population": "population-14",
+    "source": "src/recovered/word_sequences/FindFirstWordIndex_004a9df0.cpp",
+    "cause": "frozen in another population's inventory pass (population-14)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9e20",
+    "bytes": 62,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_operator_equal_004a9e20.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9e60",
+    "bytes": 174,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_Resize_004a9e60.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9f10",
+    "bytes": 39,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_Clear_004a9f10.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9f40",
+    "bytes": 51,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_ID_object_004a9f40.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9f80",
+    "bytes": 27,
+    "population": "population-4442",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_ID_pointer_004a9f80.cpp",
+    "cause": "frozen in another population's inventory pass (population-4442)"
+   },
+   {
+    "kind": "split",
+    "entry": "004a9fa0",
+    "bytes": 176,
+    "population": "population-1708",
+    "source": "src/recovered/classes/DynamicVectorClass_ButtonFadeEffect_ptr/DynamicVectorClass_ButtonFadeEffect_ptr_Resize_004a9fa0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1708)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa050",
+    "bytes": 38,
+    "population": "population-14",
+    "source": "src/recovered/word_sequences/FindFirstWordIndex_004aa050.cpp",
+    "cause": "frozen in another population's inventory pass (population-14)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa080",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/004aa080.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa0d0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/004aa0d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa120",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/004aa120.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa170",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/004aa170.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa1c0",
+    "bytes": 73,
+    "population": "population-15",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/004aa1c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-15)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa210",
+    "bytes": 74,
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/004aa210.cpp",
+    "cause": "frozen in another population's inventory pass (population-22)"
+   },
+   {
+    "kind": "split",
+    "entry": "004aa260",
+    "bytes": 74,
+    "population": "population-16",
+    "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/004aa260.cpp",
+    "cause": "frozen in another population's inventory pass (population-16)"
+   }
+  ],
+  "unit_functions": 52
  }
 }

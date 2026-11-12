@@ -1,104 +1,27 @@
-// The dropship loadout screen (0x004A6B90): TibSun's Dropship_Screen (dropship.cpp), with RA2's
-// four green lights, the depth buffer standing in for TibSun's alpha buffer and the loadouts
-// stored in the player house (+0x5560).
-// @ref ??0?$VectorClass@PAUButtonFadeEffect@@@@QAE@IPBQAUButtonFadeEffect@@@Z=004aa210
-// @ref ??0?$VectorClass@PAUCrossDissolveEffect@@@@QAE@IPBQAUCrossDissolveEffect@@@Z=004aa260
-// @ref ??_7?$DynamicVectorClass@PAUButtonFadeEffect@@@@6B@=007a0b7c
-// @ref ??_7?$DynamicVectorClass@PAUCrossDissolveEffect@@@@6B@=007a0b5c
-// @ref ??_7?$VectorClass@PAUButtonFadeEffect@@@@6B@=007a0b10
-// @ref ??_7?$VectorClass@PAUCrossDissolveEffect@@@@6B@=007a0b30
-// @ref ??_E?$VectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z=004aa0d0
-// @ref ??8?$VectorClass@PAUButtonFadeEffect@@@@UBE_NABV0@@Z=004a9bc0
-// @ref ?Resize@?$VectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z=004a9c00
-// @ref ?Clear@?$VectorClass@PAUButtonFadeEffect@@@@UAEXXZ=004a9cb0
-// @ref ?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z=004a9ce0
-// @ref ?ID@?$VectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z=004a9d20
-// @ref ?Fetch@?$VectorClass@PAUButtonFadeEffect@@@@UBEPAUButtonFadeEffect@@H@Z=004a9b50
-// @ref ??_E?$VectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z=004aa170
-// @ref ??8?$VectorClass@PAUCrossDissolveEffect@@@@UBE_NABV0@@Z=004a9e20
-// @ref ?Resize@?$VectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z=004a9e60
-// @ref ?Clear@?$VectorClass@PAUCrossDissolveEffect@@@@UAEXXZ=004a9f10
-// @ref ?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z=004a9f40
-// @ref ?ID@?$VectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z=004a9f80
-// @ref ?Fetch@?$VectorClass@PAUCrossDissolveEffect@@@@UBEPAUCrossDissolveEffect@@H@Z=004a9bb0
-// @ref ??_E?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEPAXI@Z=004aa1c0
-// @ref ?Resize@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAE_NHPBQAUCrossDissolveEffect@@@Z=004a9fa0
-// @ref ?Clear@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEXXZ=004a9b60
-// @ref ?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHABQAUCrossDissolveEffect@@@Z=004aa050
-// @ref ?ID@?$DynamicVectorClass@PAUCrossDissolveEffect@@@@UAEHPBQAUCrossDissolveEffect@@@Z=004a9b90
-// @ref ??_E?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEPAXI@Z=004aa120
-// @ref ?Resize@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAE_NHPBQAUButtonFadeEffect@@@Z=004a9d40
-// @ref ?Clear@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEXXZ=004a9b00
-// @ref ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHABQAUButtonFadeEffect@@@Z=004a9df0
-// @ref ?ID@?$DynamicVectorClass@PAUButtonFadeEffect@@@@UAEHPBQAUButtonFadeEffect@@@Z=004a9b30
-// @ref ??_C@_0L@OHAG@DROPUP?4SHP?$AA@=007d6194
-// @ref ??_C@_0N@LLCA@DROPDOWN?4SHP?$AA@=007d6184
-// @ref ??_C@_0M@HLDE@LOADOUT?4SHP?$AA@=007d61d8
-// @ref ??_C@_0N@MAOM@PILOTLIT?4SHP?$AA@=007d61c8
-// @ref ??_C@_0N@EDNK@DROPSHIP?4PAL?$AA@=007d61ac
-// @ref ??_C@_09NCG@CAMEO?4PAL?$AA@=007d61a0
-// @ref ??_C@_0L@PJAI@XXICON?4SHP?$AA@=007d61bc
-// @ref ??_C@_0BC@BKDM@TXT_CREDITS_COLON?$AA@=007d615c
-// @ref ??_C@_0BE@DBL@D?3?2Ra2?2Dropship?4cpp?$AA@=007d6170
-// @ref ??_C@_0N@GONB@DROP0001?4SHP?$AA@=007d605c
-// @ref ??_C@_0N@IOLO@DROP0002?4SHP?$AA@=007d604c
-// @ref ??_C@_0N@COJL@DROP0003?4SHP?$AA@=007d603c
-// @ref ??_C@_0M@DGAH@DGREEN1?4SHP?$AA@=007d6030
-// @ref ??_C@_0M@NGGI@DGREEN2?4SHP?$AA@=007d6024
-// @ref ??_C@_0M@HGEN@DGREEN3?4SHP?$AA@=007d6018
-// @ref ??_C@_0M@BGLH@DGREEN4?4SHP?$AA@=007d600c
-// @ref __real@8@3ffaa3d70a3d70a3d800=007a0b50
-// @ref _?_cameo_count@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0990
-// @ref _?_cameo_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0994
-// @ref _?_cameo_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0998
-// @ref _?_cameo_width@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a099c
-// @ref _?_cameo_height@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09a0
-// @ref _?_cameo_gap_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09a4
-// @ref _?_cameo_gap_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09a8
-// @ref _?_up_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09ac
-// @ref _?_up_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09b0
-// @ref _?_down_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09b4
-// @ref _?_down_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09b8
-// @ref _?_up_index@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09bc
-// @ref _?_down_index@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09c0
-// @ref _?_slot_index@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09c4
-// @ref _?_slot_width@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09c8
-// @ref _?_slot_gap_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09cc
-// @ref _?_slot_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09d0
-// @ref _?_slot_height@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09d4
-// @ref _?_minimum_cost@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09d8
-// @ref _?_light_rate@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09dc
-// @ref _?_light_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09e0
-// @ref _?_fade_rate@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09e4
-// @ref _?_fade_low@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09e8
-// @ref _?_fade_scale@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09ec
-// @ref _?_loadout_rate@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09f0
-// @ref _?_loadout_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09f4
-// @ref _?_loadout_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09f8
-// @ref _?_dissolve_scale@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a09fc
-// @ref _?_dissolve_rate@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a00
-// @ref _?_money_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a04
-// @ref _?_money_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a08
-// @ref _?_money_rate@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a0c
-// @ref _?_click_delay@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a10
-// @ref _?_button_width@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a14
-// @ref _?_pilot_rate@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a18
-// @ref _?_pilot_chance@?1??Dropship_Screen_004A6B90@@YIXXZ@4MB=007a0a1c
-// @ref _?_pilot_x@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a20
-// @ref _?_pilot_y@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a24
-// @ref _?_pilot_delay@?1??Dropship_Screen_004A6B90@@YIXXZ@4HB=007a0a28
-// @ref _?_drop_btn_names@?1??Dropship_Screen_004A6B90@@YIXXZ@4PAPBDA=007d5ff0
-// @ref _?_green_btn_names@?1??Dropship_Screen_004A6B90@@YIXXZ@4PAPBDA=007d5ffc
-// @ref _?_loadout_slot_ys@?1??Dropship_Screen_004A6B90@@YIXXZ@4QAY124$$CBHA=007a0a2c
-// @ref _?_green_light_ys@?1??Dropship_Screen_004A6B90@@YIXXZ@4QBHB=007a0ae0
+// dropship.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/dropship.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#define RA2_VECTOR_UNSIGNED_INDEX  // migration holdout: unit not yet re-rolled to VectorClass::operator[](int) (docs/HANDOFF.md)
+#define RA2_WDT_MAP_LOAD_LAYOUT
+#define RA2_SHAPE_BUTTON_SHAPE_DATA
+#define RA2_XMOUSE_WRAPPERS
+#define SHAPE_FILE_EMPTY_RECT unknown_static_rect
+#include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
+#include "shared/unknown_loadout.hpp"
+#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
+#include "shared/techno_type.hpp"
+#include "shared/type_list.hpp"
+#include "shared/id_source.hpp"
 #define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 #define VECTOR_IMPLEMENT_DYNAMIC_ID_OBJECT
 #define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#include "shared/unknown_loadout.hpp"
-#include "shared/techno_type.hpp"
-#include "shared/type_list.hpp"
-#include "shared/id_source.hpp"
 #include "shared/cc_file_class.hpp"
 #include "shared/mix_file_class.hpp"
 #include "shared/surface.hpp"
@@ -122,6 +45,137 @@
 #include "shared/gscreen.hpp"
 #include "shared/hicolor.hpp"
 #include "shared/crt_string.hpp"
+#include "shared/text_print.hpp"
+#include "shared/dsurface.hpp"
+
+
+// Header-static dynamic initializers of the unit at 0x004A6720:  the
+// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
+// (0x004A6720-0x004A6906); the other
+// drafts of this plan are emitted by these includes.
+
+
+// Dynamic initializer (0x004A6750, _$E) of b from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A6770, _$E) of c from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A6790, _$E) of angle45 from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A67B0, _$E) of angle60 from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A67D0, _$E) of angle90 from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A67F0, _$E) of g from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A6830, _$E) of h from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A6860, _$E) of i from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A6890, _$E) of j from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A68C0, _$E) of k from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A68D0, _$E) of l from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+// Dynamic initializer (0x004A68F0, _$E) of static_rect from the header(s) included
+// by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
+
+
+Unknown4A6AE0Owner::Unknown4A6AE0Owner()
+    : Timer(0x7fffffff), unknown_0c(false), Count(0), Cost(0)
+{
+}
+
+
+bool Unknown4A6AE0Owner::Add_Type_004A6940(TechnoTypeClass *type)
+{
+    if (Count < 5) {
+        int index = Find_Type_Index_004A6B50(type);
+        if (index == -1 || unknown_id_source_a3d290->AllowableUnitCounts[index]
+            < unknown_id_source_a3d290->AllowableUnitMaximums[index]) {
+            Types[Count++] = type;
+            Cost += type->Raw_Cost();
+            if (index != -1) ++unknown_id_source_a3d290->AllowableUnitCounts[index];
+            return true;
+        }
+    }
+    return false;
+}
+
+
+bool Unknown4A6AE0Owner::Remove_Index_004A6A10(int index)
+{
+    if (Count <= 0 || index < 0 || index >= Count) return false;
+    int scenarioIndex = Find_Type_Index_004A6B50(Types[index]);
+    if (scenarioIndex != -1) --unknown_id_source_a3d290->AllowableUnitCounts[scenarioIndex];
+    Cost -= Types[index]->Raw_Cost();
+    for (int slot = index; slot < Count - 1; ++slot) {
+        Types[slot] = Types[slot + 1];
+    }
+    Types[--Count] = 0;
+    return true;
+}
+
+
+void Unknown4A6AE0Owner::Clear_004A6AE0()
+{
+    unknown_0c = false;
+    for (int count = Count; count > 0; --count) Remove_Index_004A6A10(0);
+    Count = 0;
+    Cost = 0;
+}
+
+
+void Unknown4A6AE0Owner::Swizzle_Types_004A6B10()
+{
+    for (int index = 0; index < Count; ++index) {
+        Swizzler.Swizzle((void **)&Types[index]);
+    }
+}
+
+
+TechnoTypeClass *Unknown4A6AE0Owner::Get_Type_004A6B40(int index)
+{
+    return Types[index];
+}
+
+
+int __fastcall Unknown4A6AE0Owner::Find_Type_Index_004A6B50(TechnoTypeClass *type)
+{
+    TypeList<TechnoTypeClass *> &units = unknown_id_source_a3d290->AllowableUnits;
+    if (!units.Count()) return -1;
+    for (int index = 0; index < units.Count(); ++index) {
+        if (units[index] == type && unknown_id_source_a3d290->AllowableUnitMaximums[index] != -1) return index;
+    }
+    return -1;
+}
+
+
+// The dropship loadout screen (0x004A6B90): TibSun's Dropship_Screen (dropship.cpp), with RA2's
+// four green lights, the depth buffer standing in for TibSun's alpha buffer and the loadouts
+// stored in the player house (+0x5560).
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 void __fastcall Draw_Updated_Counter_004a95c0(int current, int previous, Surface *background,
@@ -901,4 +955,125 @@ void __fastcall Dropship_Screen_004A6B90()
     DepthBuffer = new ZBuffer(alpha_area);
 
     Show_Mouse();
+}
+
+
+extern wchar_t counter_current_text_00852a68[];
+extern wchar_t counter_previous_text_00852ab8[];
+extern wchar_t const counter_text_format_007d61ec[];
+extern char const counter_scheme_007d61e4[];
+ColorScheme *__fastcall Fetch_Scheme_By_Name(char const *name,int kind);
+void __fastcall unknown_blit_49f3a0(Surface &dest,void *convert,Surface &source,Rect const &sourcerect,
+    RectPoint2D const &destpoint,Rect const &destclip,unsigned char const *unknown1, class Blitter const *unknown2,int unknown3,int unknown4,int unknown5,int unknown6);
+// The original merge retains the inclusive right/bottom adjustment.
+inline Rect Merge_Counter_Areas(Rect const &first,Rect const &second)
+{
+    Rect area=first;
+    if(area.X>second.X) {
+        area.Width+=area.X-second.X;
+        area.X=second.X;
+    }
+    if(area.Y>second.Y) {
+        area.Height+=area.Y-second.Y;
+        area.Y=second.Y;
+    }
+    if(area.X+area.Width<second.X+second.Width)
+        area.Width=second.X+second.Width-area.X+1;
+    if(area.Y+area.Height<second.Y+second.Height)
+        area.Height=second.Y+second.Height-area.Y+1;
+    return area;
+}
+// Restore the union of old/new text bounds, then print the updated value.
+void __fastcall Draw_Updated_Counter_004a95c0(int current,int previous,Surface *background,
+    Point2D &position,wchar_t const *prefix,bool centered,void *convert, class Blitter const *blitter)
+{
+    unsigned style=0x46;
+    if(centered) style=0x146;
+    BitFontClass *font=Font_For_Style(style);
+    swprintf(counter_current_text_00852a68,counter_text_format_007d61ec,prefix,current);
+    swprintf(counter_previous_text_00852ab8,counter_text_format_007d61ec,prefix,previous);
+    int current_x;
+    int previous_x;
+    if(centered) {
+        current_x=position.X-font->String_Pixel_Width(counter_current_text_00852a68,0)/2;
+        previous_x=position.X-font->String_Pixel_Width(counter_previous_text_00852ab8,0)/2;
+    } else {
+        current_x=position.X;
+        previous_x=position.X;
+    }
+    Rect current_area(current_x,position.Y,110,15);
+    Rect previous_area(previous_x,position.Y,110,15);
+    Rect screen_area=Merge_Counter_Areas(current_area,previous_area);
+    Rect area=screen_area;
+    area.X-=(unknown_surface_839954->Get_Width()-background->Get_Width())/2;
+    area.Y-=(unknown_surface_839954->Get_Height()-background->Get_Height())/2;
+    unknown_blit_49f3a0(*unknown_surface_839954,convert,*background,area,RectPoint2D(0,0),screen_area,0,blitter,0,0,1000,0);
+    Fancy_Text_Printf(counter_current_text_00852a68,unknown_surface_839954,
+        &unknown_surface_839954->Get_Rect(),&position,
+        Fetch_Scheme_By_Name(counter_scheme_007d61e4,1),0,style);
+}
+
+
+extern wchar_t const type_name_format_007d627c[];
+extern wchar_t const type_cost_format_007d6268[];
+extern wchar_t const type_cost_unavailable_007d6254[];
+extern wchar_t const type_armament_format_007d6238[];
+extern wchar_t const type_armament_none_007d6218[];
+extern wchar_t const type_armor_format_007d6204[];
+extern char const type_green_scheme_007d61fc[];
+extern char const type_red_scheme_007d61f8[];
+ColorScheme *__fastcall Fetch_Scheme_By_Name(char const *name,int kind);
+void __fastcall unknown_blit_49f3a0(Surface &dest,void *convert,Surface &source,Rect const &sourcerect,
+    RectPoint2D const &destpoint,Rect const &destclip,unsigned char const *unknown1, class Blitter const *unknown2,int unknown3,int unknown4,int unknown5,int unknown6);
+void __fastcall Draw_Type_Details_004a97b0(Surface *background, ConvertClass *converter,
+    TechnoTypeClass *type, bool show_cost)
+{
+    RectPoint2D offset;
+    {
+    Rect source_area = Rect(450,300,190,80);
+    offset = RectPoint2D((unknown_surface_839954->Get_Width()-background->Get_Width())/2,
+                   (unknown_surface_839954->Get_Height()-background->Get_Height())/2);
+    RectPoint2D top_left = RectPoint2D(450,300);
+    Rect clip = Rect(top_left+offset,190,80);
+    RectPoint2D zero(0,0);
+    // Preserve the existing unresolved blit prototype's 32-bit payload spelling.
+    unknown_blit_49f3a0(*unknown_surface_839954,converter,*background,source_area,
+        zero,clip,0,converter->Select_Blitter_00485AA0(0),0,0,1000,0);
+    }
+    if (type) {
+        wchar_t name[40];
+        wchar_t cost[20];
+        wchar_t armament[40];
+        wchar_t armor[30];
+        swprintf(name,type_name_format_007d627c,(char const *)type->Name);
+        if (show_cost) swprintf(cost,type_cost_format_007d6268,type->Raw_Cost());
+        else swprintf(cost,type_cost_unavailable_007d6254);
+        if (type->Get_Weapon(0)->WeaponType)
+            swprintf(armament,type_armament_format_007d6238,(char const *)type->Get_Weapon(0)->WeaponType->Name);
+        else swprintf(armament,type_armament_none_007d6218);
+        swprintf(armor,type_armor_format_007d6204,ArmorNames[type->unknown_9c]);
+        ColorScheme *scheme;
+        if(show_cost) scheme=Fetch_Scheme_By_Name(type_green_scheme_007d61fc,1);
+        else scheme=Fetch_Scheme_By_Name(type_red_scheme_007d61f8,1);
+        {
+            Point2D position = Point2D(offset.X+450,offset.Y+300);
+            Fancy_Text_Printf(name,unknown_surface_839954,&unknown_surface_839954->Get_Rect(),
+                &position,scheme,0,0x46);
+        }
+        {
+            Point2D position = Point2D(offset.X+450,offset.Y+315);
+            Fancy_Text_Printf(armament,unknown_surface_839954,&unknown_surface_839954->Get_Rect(),
+                &position,scheme,0,0x46);
+        }
+        {
+            Point2D position = Point2D(offset.X+450,offset.Y+330);
+            Fancy_Text_Printf(armor,unknown_surface_839954,&unknown_surface_839954->Get_Rect(),
+                &position,scheme,0,0x46);
+        }
+        {
+            Point2D position = Point2D(offset.X+450,offset.Y+345);
+            Fancy_Text_Printf(cost,unknown_surface_839954,&unknown_surface_839954->Get_Rect(),
+                &position,scheme,0,0x46);
+        }
+    }
 }
