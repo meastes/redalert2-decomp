@@ -2590,7 +2590,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/FlyLocomotionClass/FlyLocomotionClass_Nearing_Target_004be720.cpp",
+   "source": "src/recovered/fly.cpp",
    "old": "unknown_slot41((int)",
    "new": "unknown_slot41((intptr_t)",
    "why": "ObjectClass/BuildingClass slot 41 (0x005D54F0 / Docking_Coord 0x004440E0) takes the docking techno as an int; BuildingClass's helipad/repair-depot branch casts it back (TechnoClass *) and looks it up among the radio contacts (RadioClass 0x00636E70). Natively the int cut the 64-bit address, the lookup never matched, so every aircraft on a multi-dock pad (and every unit at a multi-dock depot) was sent to the building's centre instead of its own dock. The slot's argument is pointer-sized natively; the callers pass (intptr_t). Scout1246 (64/32 audit, Scout1242 finding).",

@@ -20082,5 +20082,44 @@
    }
   ],
   "unit_functions": 74
+ },
+ "fly": {
+  "source": "src/recovered/fly.cpp",
+  "route": "A",
+  "unit": "fly.cpp",
+  "data": [],
+  "population": "population-4304",
+  "form": "one include block",
+  "switches": [
+   "RA2_SHIP_MOVE_TO_VALUE",
+   "RA2_COORD_AS_CELL",
+   "RA2_COORD_TPOINT3D"
+  ],
+  "include_blocks": [
+   {
+    "before": "004bbf20",
+    "lines": 28
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004bfb30",
+    "bytes": 36,
+    "population": "population-2508",
+    "source": "src/recovered/classes/UnknownFacingDir/Magnitude_At_Least_004bfb30.cpp",
+    "cause": "frozen in another population's inventory pass (population-2508)"
+   },
+   {
+    "kind": "split",
+    "entry": "004bfbd0",
+    "bytes": 74,
+    "population": "population-22",
+    "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/004bfbd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-22)"
+   }
+  ],
+  "unit_functions": 62
  }
 }
