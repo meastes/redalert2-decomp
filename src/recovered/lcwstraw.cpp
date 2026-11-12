@@ -1,13 +1,52 @@
+// lcwstraw.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/lcwstraw.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/lcw_straw.hpp"
+#include "shared/crt_string.hpp"
+
+
+// LCWStraw::LCWStraw(CompControl control, int blocksize) (0x005352D0)
+// Allocates the block buffer; the compressed-block buffer is needed only
+// when compressing.
+
+LCWStraw::LCWStraw(CompControl control, int blocksize) :
+    Control(control),
+    Counter(0),
+    Buffer(0),
+    Buffer2(0),
+    BlockSize(blocksize)
+{
+    SafetyMargin = BlockSize / 128 + 1;
+    Buffer = new char[BlockSize + SafetyMargin];
+    if (control == COMPRESS) {
+        Buffer2 = new char[BlockSize + SafetyMargin];
+    }
+}
+
+
+// LCWStraw::~LCWStraw() (0x00535340)
+// Releases both block buffers.
+
+LCWStraw::~LCWStraw()
+{
+    delete [] Buffer;
+    Buffer = 0;
+
+    delete [] Buffer2;
+    Buffer2 = 0;
+}
+
+
 // LCWStraw::Get(void *buffer, int length) (0x00535380, virtual slot 2)
 // Hands out processed bytes, refilling a block at a time from the chained
 // straw: decompressing reads a block header and its compressed block (placed
 // at the end of Buffer) and uncompresses it into Buffer; compressing reads
 // BlockSize bytes and compresses them behind a header in Buffer2. Returns
 // the bytes delivered.
-// @ref ?LCW_Comp@@YIHPBXPAXH@Z=00534d40
-// @ref ?LCW_Uncomp@@YIHPBXPAXK@Z=00534b50
-#include "shared/lcw_straw.hpp"
-#include "shared/crt_string.hpp"
 
 int LCWStraw::Get(void *buffer, int length)
 {
@@ -61,3 +100,7 @@ int LCWStraw::Get(void *buffer, int length)
 
     return total;
 }
+
+
+// LCWStraw scalar deleting destructor (0x005354E0, virtual slot 0)
+// Compiler generated with the LCWStraw vtable.
