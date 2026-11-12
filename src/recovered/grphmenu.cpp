@@ -1,0 +1,274 @@
+// grphmenu.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/grphmenu.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#define VECTOR_CURSOR_VIRTUAL_OPERATORS
+#include "shared/graphic_menu_class.hpp"
+#include "shared/cc_file_class.hpp"
+#include "shared/ini_class.hpp"
+#include "shared/ms_anim.hpp"
+#include "shared/unknown_globals.hpp"
+#include "shared/crt_string.hpp"
+#include "shared/vector_cursor.hpp"
+#include "shared/dsurface.hpp"
+#include "shared/keyboard.hpp"
+#include "shared/mouse.hpp"
+#include "shared/theme.hpp"
+#include "shared/surface.hpp"
+
+
+// Header-static dynamic initializer of the GraphicMenu unit (0x004DE240, _$E): shape_file.hpp's empty rect
+// (0x00A40E28), emitted through shared/graphic_menu.hpp by the drafts of this plan; no source of its own.
+
+
+// GraphicMenu *GraphicMenu::Load(Wstring const &file, Wstring const &section) (0x004DE260): the menu of the
+// INI file's section, or 0 when the file is missing or does not load.
+
+GraphicMenu *__fastcall GraphicMenu::Load(Wstring const &file, Wstring const &section)
+{
+    CCFileClass inifile(file);
+    if (!inifile.Is_Available()) {
+        return 0;
+    }
+    INIClass ini;
+    GraphicMenu *menu;
+    if (ini.Load(inifile, false) > 0) {
+        menu = Load(ini, section);
+    } else {
+        menu = 0;
+    }
+    return menu;
+}
+
+
+// GraphicMenu *GraphicMenu::Load(INIClass &ini, Wstring const &section) (0x004DE380): a new menu from the
+// section: Background= names the picture (<name>.VQA, else <name>.BIK, else <name>.PCX plays as the background
+// animation, whose origin offsets the items), Theme= the music, items in the keys 0..ItemMax (Create_Menu_Item).
+// 0 when the section is missing.
+GraphicMenuItem *__fastcall Create_Menu_Item(Wstring const &section, INIClass &ini, void *unknown_a, Point2D const *offset);
+
+GraphicMenu *__fastcall GraphicMenu::Load(INIClass &ini, Wstring const &section)
+{
+    if (ini.Find_Section(section) == 0) {
+        return 0;
+    }
+    GraphicMenu *menu = new GraphicMenu;
+    if (menu == 0) {
+        return 0;
+    }
+
+    Wstring value;
+    bool found = ini.Get_String(section, "Background", "", value) > 0;
+    Wstring background = value + ".PCX";
+    menu->Set_Background(background);
+    Point2D offset(0, 0);
+    if (found) {
+        Wstring vqa = value + ".VQA";
+        MSAnim *anim = 0;
+        if (CCFileClass(vqa).Is_Available()) {
+            anim = new MSVQAnim(vqa, unknown_surface_839958, &menu->Engine.Anims, true);
+        }
+        if (anim == 0) {
+            Wstring bik = value + ".BIK";
+            if (CCFileClass(bik).Is_Available()) {
+                Rect rect(0, 0, unknown_8523e0, unknown_8523e4);
+                anim = new MSBinkAnim(bik, unknown_surface_839958, &menu->Engine.Anims, rect, true);
+            }
+        }
+        if (anim == 0) {
+            anim = new MSPCXAnim(background.Get(), &menu->Engine.Anims, true);
+        }
+        menu->Set_Anim(anim);
+        // The items are placed relative to the animation's corner (read straight from the returned rectangle).
+        offset = Offset_Point(Point2D(0, 0), anim->Get_Rect());
+    }
+
+    if (ini.Get_String(section, "Theme", "", value) > 0) {
+        menu->Set_Theme(value);
+    }
+
+    char key[8];
+    int max = ini.Get_Int(section, "ItemMax", 100);
+    for (int index = 0; index <= max; index++) {
+        sprintf(key, "%d", index);
+        if (ini.Get_String(section, key, "", value) > 0) {
+            GraphicMenuItem *item = Create_Menu_Item(value, ini, &menu->Engine, &offset);
+            if (item) {
+                menu->Add_Item(item);
+            }
+        }
+    }
+    return menu;
+}
+
+
+// GraphicMenu::GraphicMenu() (0x004DE820): the default background "Title.PCX" and theme "Intro", no animation, no items.
+
+GraphicMenu::GraphicMenu() :
+    Background("Title.PCX"),
+    Theme("Intro"),
+    Anim(0)
+{
+}
+
+
+// GraphicMenu::~GraphicMenu() (0x004DE880): deletes the items, clears the background and back buffers and
+// copies the cleared buffer to the screen.
+typedef VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *> > GraphicMenuCursor;
+
+GraphicMenu::~GraphicMenu()
+{
+    GraphicMenuCursor cursor(Items);
+    while (cursor) {
+        delete *cursor;
+        cursor++;
+    }
+    unknown_surface_839958->Fill(0);
+    unknown_surface_839954->Fill(0);
+    unknown_surface_839950->Copy_From(*unknown_surface_839954, false, true);
+}
+
+
+// void GraphicMenu::Set_Item_Visible(int id, bool visible) (0x004DE960): shows or hides every item with the id.
+typedef VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *> > GraphicMenuCursor;
+
+void GraphicMenu::Set_Item_Visible(int id, bool visible)
+{
+    for (GraphicMenuCursor cursor(Items); cursor; cursor++) {
+        if ((*cursor)->ID == id) {
+            GraphicMenuItem *item = *cursor;
+            item->Set_Visible(visible);
+        }
+    }
+}
+
+
+// int GraphicMenu::Run() (0x004DE9E0): plays the menu's theme over the cleared screen, waits for the background
+// animation, then runs the engine until a key picks an item (1 and 13 choose the item under the mouse, other
+// keys the item whose shortcut matches); the mouse highlights the item under it. Returns the chosen item's ID.
+int unknown_5ff5d0();
+
+int GraphicMenu::Run()
+{
+    ::Theme.Play_Song(::Theme.From_Name(Theme.Get()));
+    unknown_surface_839958->Fill(0);
+    unknown_surface_839954->Fill(0);
+    unknown_surface_839950->Copy_From(*unknown_surface_839954, false, true);
+    bool done = false;
+    GraphicMenuItem *selected = 0;
+    WWKeyboard->Clear();
+    if (Anim) {
+        Engine.Wait_For(Anim, 300000);
+    }
+    Engine.Broadcast((int)&unknown_surface_839958->Get_Rect());
+    Engine.Redraw();
+    do {
+        WWMouse->Hide_Mouse();
+        Engine.Check_Focus();
+        WWMouse->Show_Mouse();
+        Point2D point(WWMouse->Get_Mouse_X(), WWMouse->Get_Mouse_Y());
+        if (WWKeyboard->Check()) {
+            int key = WWKeyboard->Get();
+            GraphicMenuItem *item;
+            if (key == 1 || key == 13) {
+                item = Item_At(point);
+            } else {
+                item = Item_For(key);
+            }
+            if (item) {
+                if (selected != item) {
+                    if (selected) {
+                        selected->Set_Enabled(false);
+                    }
+                    selected = item;
+                    item->Set_Enabled(true);
+                }
+                done = true;
+            }
+        } else {
+            GraphicMenuItem *item = Item_At(point);
+            if (item != selected) {
+                if (selected) {
+                    selected->Set_Enabled(false);
+                }
+                selected = item;
+                if (item) {
+                    item->Set_Enabled(true);
+                }
+            }
+        }
+        Engine.Run(1);
+    } while (!done);
+    if (selected) {
+        selected->Play_Sound((int)&Engine);
+    }
+    unknown_5ff5d0();
+    ::Theme.Queue_Song(-3);
+    return selected ? selected->ID : -1;
+}
+
+
+// void GraphicMenu::Set_Anim(MSAnim *anim) (0x004DED20): replaces the background animation in the engine.
+
+void GraphicMenu::Set_Anim(MSAnim *anim)
+{
+    if (Anim) {
+        Engine.Replace_Anim(Anim, anim);   // argument order as the original pushes it
+    } else {
+        Engine.Add_Anim(anim);
+    }
+    Anim = anim;
+}
+
+
+// void GraphicMenu::Set_Theme(Wstring const &theme) (0x004DED60).
+
+void GraphicMenu::Set_Theme(Wstring const &theme)
+{
+    Theme = theme;
+}
+
+
+// void GraphicMenu::Add_Item(GraphicMenuItem *item) (0x004DED70).
+
+void GraphicMenu::Add_Item(GraphicMenuItem *item)
+{
+    Items.Add(item);
+}
+
+
+// GraphicMenuItem *GraphicMenu::Item_At(Point2D const &point) (0x004DEDC0): the first item containing the point, or 0.
+typedef VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *> > GraphicMenuCursor;
+
+GraphicMenuItem *GraphicMenu::Item_At(Point2D const &point)
+{
+    GraphicMenuCursor cursor(Items);
+    while (cursor && !(*cursor)->Contains(point)) {
+        cursor++;
+    }
+    return cursor ? *cursor : 0;
+}
+
+
+// GraphicMenuItem *GraphicMenu::Item_For(int key) (0x004DEE50): the first item whose slot 1 accepts key, or 0.
+typedef VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *> > GraphicMenuCursor;
+
+GraphicMenuItem *GraphicMenu::Item_For(int key)
+{
+    GraphicMenuCursor cursor(Items);
+    while (cursor && !(*cursor)->Is_Input_Key(key)) {
+        cursor++;
+    }
+    return cursor ? *cursor : 0;
+}
+
+
+// void GraphicMenu::Set_Background(Wstring const &background) (0x004DEEE0).
+
+void GraphicMenu::Set_Background(Wstring const &background)
+{
+    Background = background;
+}
