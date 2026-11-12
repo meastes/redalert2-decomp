@@ -898,8 +898,15 @@ SPLIT_CLASSES = (
     ('template', 'template members'),
     ('header_state', 'needs another unit\'s header state'),
     ('stand_in', 'stand-ins'),
+    ('emitted', 'emitted by another source'),
+    ('separate_units', 'held by a population that compiles each source alone'),
+    ('option_set', 'other option set'),
+    ('own_population', 'the unit\'s own second population'),
+    ('frozen_bound', 'no bound in the unit\'s frozen pass'),
     ('unclassified', 'not yet classified'),
 )
+FROZEN_BOUND = 'frozen in another population\'s inventory pass'
+COMMENT = re.compile(r'//[^\n]*|/\*.*?\*/', re.S)
 CONTAINER_SWITCH = re.compile(r'^\w+_IMPLEMENT(?:_\w+)?$')
 EXPLICIT_INSTANTIATION = re.compile(r'^[ \t]*template[ \t]+(?:class|struct)[ \t]+\w+[ \t]*<', re.M)
 LOCAL_TYPE = re.compile(r'^[ \t]*(?:class|struct)[ \t]+\w+[ \t]*(?::[^;{]*)?\{', re.M)
@@ -1018,7 +1025,7 @@ def own_lines(text, state):
             if kind in ('include', 'define', 'undef') and directive_key(kind, line) not in state]
 
 
-def split_class(text, state):
+def split_class(text, state, holder=None):
     """The cause class of one split row, read from its own file (first that applies):
       template      the file sets a container implementation switch (VECTOR_IMPLEMENT_* and the
                     like) or explicitly instantiates a template: one member per file;
@@ -1026,7 +1033,11 @@ def split_class(text, state):
                     hold (another switch, another header, shared/ghidra_types.hpp);
       stand_in      placeholder form: the function is written on a type the file defines for
                     itself, or inside a seed namespace;
-      unclassified  none of these shows in the text."""
+      emitted       the file holds comments only: the row has no source of its own (an inline
+                    constructor, a dynamic initialiser or a compiler-generated destructor that
+                    another source of its population emits), so it moves only with its emitter;
+      `holder`      else the class read from the holding population (holder_class), if any;
+      unclassified  none of these shows."""
     for kind, line in split_lines(text):
         match = DEFINE.match(line) if kind == 'define' else None
         if match and CONTAINER_SWITCH.match(match.group(1)):
@@ -1037,25 +1048,70 @@ def split_class(text, state):
         return 'header_state'
     if LOCAL_TYPE.search(text) or SEED_NAMESPACE.search(text):
         return 'stand_in'
-    return 'unclassified'
+    if not COMMENT.sub('', text).strip():
+        return 'emitted'
+    return holder or 'unclassified'
 
 
-def split_classes(entries, read):
-    """{class: [rows, bytes]} over the split residuals of the Route A module entries
-    (each with `source` and `residuals`). read(path) -> text or None (a missing file leaves
-    the row unclassified)."""
-    out = {key: [0, 0] for key, _ in SPLIT_CLASSES}
+def holder_facts(catalog):
+    """What holder_class reads from the catalog: (separate-unit populations, rows per
+    population, options per entry)."""
+    return ({p['id'] for p in catalog.get('populations', []) if p.get('separate_units')},
+            collections.Counter(r['population'] for r in catalog['regions']),
+            {r['entry']: list(r['options']) for r in catalog['regions'] if r.get('options') is not None})
+
+
+def holder_class(row, entry, facts, leaving):
+    """The cause class of a split row read from its holding population (first that applies):
+      separate_units  the population compiles each source alone (no compile group to join from);
+      option_set      the row compiles under another option set than the unit's group;
+      own_population  every row of the population is a split row of this unit: the unit's own
+                      second compile group, which a join would empty;
+      frozen_bound    the recorded cause: the unit's population's frozen inventory pass gives no
+                      equal bound for the row (a mixed population of several units);
+    else None. `leaving` counts the unit's split rows per population."""
+    separate, sizes, options = facts
+    population = row.get('population')
+    if population in separate:
+        return 'separate_units'
+    mine = options.get(int(row['entry'], 16)) if isinstance(row.get('entry'), str) else None
+    if mine is not None and entry.get('options') is not None and mine != list(entry['options']):
+        return 'option_set'
+    if population and leaving[population] == sizes[population]:
+        return 'own_population'
+    if row.get('cause', '').startswith(FROZEN_BOUND):
+        return 'frozen_bound'
+    return None
+
+
+def classify_split_rows(entries, read, catalog=None):
+    """[(entry, row, class)] for the split residuals of the Route A module entries (each with
+    `source` and `residuals`). read(path) -> text or None (a missing file leaves the row
+    unclassified). With `catalog` the rows the text does not decide are classed by their
+    holding population (holder_class)."""
+    facts = holder_facts(catalog) if catalog is not None else None
+    out = []
     for entry in entries:
         split = [r for r in entry.get('residuals', []) if r.get('kind') == 'split']
         if not split:
             continue
         module = read(entry['source']) if entry.get('source') else None
         state = module_state(module, include_names(module, read)) if module is not None else None
+        leaving = collections.Counter(r.get('population') for r in split)
         for row in split:
             text = read(row['source']) if row.get('source') and state is not None else None
-            key = split_class(text, state) if text is not None else 'unclassified'
-            out[key][0] += 1
-            out[key][1] += row['bytes']
+            holder = holder_class(row, entry, facts, leaving) if facts is not None else None
+            out.append((entry, row, split_class(text, state, holder) if text is not None else 'unclassified'))
+    return out
+
+
+def split_classes(entries, read, catalog=None):
+    """{class: [rows, bytes]} over the split residuals of the Route A module entries
+    (classify_split_rows)."""
+    out = {key: [0, 0] for key, _ in SPLIT_CLASSES}
+    for _, row, key in classify_split_rows(entries, read, catalog):
+        out[key][0] += 1
+        out[key][1] += row['bytes']
     return out
 
 

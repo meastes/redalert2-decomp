@@ -631,6 +631,43 @@ class SplitClassTests(unittest.TestCase):
                                'd.cpp': 'header_state', 'e.cpp': 'header_state', 'f.cpp': 'stand_in',
                                'g.cpp': 'stand_in', 'h.cpp': 'unclassified'})
 
+    def test_a_comment_only_file_is_emitted_by_another_source(self):
+        text = '// Dynamic initializer (0x00001000) emitted by x.cpp; no source of its own.\n/* and a block */\n'
+        self.assertEqual(refile_unit.split_class(text, self.state()), 'emitted')
+        self.assertEqual(refile_unit.split_class(text, self.state(), 'own_population'), 'emitted')
+        # an include-only file (header-static initialisers) has text of its own
+        self.assertEqual(refile_unit.split_class('// statics\n#include "shared/beside.hpp"\n', self.state()),
+                         'unclassified')
+
+    def test_rows_the_text_does_not_decide_are_classed_by_their_holder(self):
+        catalog = dict(populations=[dict(id='p-sep', separate_units=True), dict(id='p-own'), dict(id='p-mix'),
+                                    dict(id='p-opt')],
+                       regions=[dict(entry=0x1000, population='p-sep', options=['/O2']),
+                                dict(entry=0x2000, population='p-opt', options=['/O1']),
+                                dict(entry=0x2100, population='p-opt', options=['/O1']),
+                                dict(entry=0x3000, population='p-own', options=['/O2']),
+                                dict(entry=0x3100, population='p-own', options=['/O2']),
+                                dict(entry=0x4000, population='p-mix', options=['/O2']),
+                                dict(entry=0x4100, population='p-mix', options=['/O2']),
+                                dict(entry=0x5000, population='p-mix', options=['/O2']),
+                                dict(entry=0x6000, population='p-mix', options=['/O2'])])
+        frozen = "frozen in another population's inventory pass (p-mix)"
+        rows = [dict(kind='split', entry='00001000', population='p-sep', source='h.cpp', bytes=1),
+                dict(kind='split', entry='00002000', population='p-opt', source='h.cpp', bytes=2),
+                dict(kind='split', entry='00003000', population='p-own', source='h.cpp', bytes=3),
+                dict(kind='split', entry='00003100', population='p-own', source='h.cpp', bytes=4),
+                dict(kind='split', entry='00004000', population='p-mix', source='h.cpp', bytes=5, cause=frozen),
+                dict(kind='split', entry='00004100', population='p-mix', source='h.cpp', bytes=6,
+                     cause='held by p-mix (joins not tried in this run)'),
+                dict(kind='split', entry='00005000', population='p-mix', source='a.cpp', bytes=7, cause=frozen)]
+        entry = dict(source='src/recovered/u.cpp', options=['/O2'], residuals=rows)
+        got = [(row['entry'], key) for _, row, key in refile_unit.classify_split_rows([entry], self.read, catalog)]
+        self.assertEqual(got, [('00001000', 'separate_units'), ('00002000', 'option_set'),
+                               ('00003000', 'own_population'), ('00003100', 'own_population'),
+                               ('00004000', 'frozen_bound'), ('00004100', 'unclassified'), ('00005000', 'template')])
+        # without the catalog only the text decides
+        self.assertEqual(refile_unit.split_classes([entry], self.read)['unclassified'], [6, 21])
+
     def test_a_forward_declaration_is_not_a_stand_in(self):
         self.assertEqual(refile_unit.split_class('class Unit;\nstruct Other;\nint F();\n', self.state()), 'unclassified')
 
@@ -641,7 +678,8 @@ class SplitClassTests(unittest.TestCase):
             dict(kind='split', source='h.cpp', bytes=5), dict(kind='split', source='gone.cpp', bytes=7),
             dict(kind='flipped', source='a.cpp', bytes=100), dict(kind='kept', source='c.cpp', bytes=100)])
         self.assertEqual(refile_unit.split_classes([entry, dict(source='src/recovered/none.cpp', residuals=[])], self.read),
-                         dict(template=[2, 15], header_state=[1, 40], stand_in=[1, 3], unclassified=[2, 12]))
+                         dict(template=[2, 15], header_state=[1, 40], stand_in=[1, 3], emitted=[0, 0], separate_units=[0, 0],
+                              option_set=[0, 0], own_population=[0, 0], frozen_bound=[0, 0], unclassified=[2, 12]))
 
     def test_status_line_carries_the_breakdown(self):
         import status
