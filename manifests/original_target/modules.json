@@ -40880,5 +40880,27 @@
    }
   ],
   "unit_functions": 28
+ },
+ "mpscore": {
+  "source": "src/recovered/mpscore.cpp",
+  "route": "A",
+  "unit": "mpscore.cpp",
+  "data": [],
+  "population": "population-3469",
+  "form": "one include block",
+  "switches": [
+   "VECTOR_IMPLEMENT_VECTOR_ACCESSORS",
+   "VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS",
+   "VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR"
+  ],
+  "include_blocks": [
+   {
+    "before": "005aaa20",
+    "lines": 17
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 7
  }
 }
