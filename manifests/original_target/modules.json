@@ -42994,5 +42994,23 @@
    }
   ],
   "unit_functions": 18
+ },
+ "event": {
+  "source": "src/recovered/event.cpp",
+  "route": "A",
+  "unit": "event.cpp",
+  "data": [],
+  "population": "population-3951",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004b5c90",
+    "lines": 26
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 30
  }
 }
