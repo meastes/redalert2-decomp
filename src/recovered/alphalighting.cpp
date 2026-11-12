@@ -1,0 +1,87 @@
+// alphalighting.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/alphalighting.json carries the addresses and the rows that
+// stay in their own files.
+
+
+// Dynamic initializer (0x0041E320) and atexit destructor (0x0041E360) of the
+// shared remap list AlphaLightingRemapClass::Array (0x0083C5D8); the exit
+// thunk tests and sets a guard bit (VC6 guards the destruction of a static
+// data member). The functions of the unit follow in their own drafts.
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/alpha_lighting_remap.hpp"
+
+DynamicVectorClass<AlphaLightingRemapClass *> AlphaLightingRemapClass::Array;
+
+
+// atexit destructor (0x0041E360, _$E3) emitted by the draft of 0x0041E320; no source of its own.
+
+
+// UnknownAlphaTableCache_008315B8::UnknownAlphaTableCache_008315B8() (0x0041E3C0)
+#include "shared/alpha_table_cache.hpp"
+
+UnknownAlphaTableCache_008315B8::UnknownAlphaTableCache_008315B8()
+{
+}
+
+
+// UnknownAlphaTableCache_008315B8::~UnknownAlphaTableCache_008315B8() (0x0041E3D0)
+
+UnknownAlphaTableCache_008315B8::~UnknownAlphaTableCache_008315B8()
+{
+}
+
+
+// AlphaTableRows UnknownAlphaTableCache_008315B8::Get(int count) (0x0041E3E0)
+// Returns the shared remap table for a light level, building and registering
+// it on first use; each call takes a reference.
+
+AlphaTableRows UnknownAlphaTableCache_008315B8::Get(int count)
+{
+    for (int index = 0; index < AlphaLightingRemapClass::Array.Count(); index++) {
+        if (AlphaLightingRemapClass::Array[index]->Level == count) {
+            AlphaLightingRemapClass::Array[index]->RefCount++;
+            return (AlphaTableRows)AlphaLightingRemapClass::Array[index]->Table;
+        }
+    }
+
+    AlphaLightingRemapClass *remap = new AlphaLightingRemapClass(count);
+    AlphaLightingRemapClass::Array.Add(remap);
+    remap->RefCount++;
+    return (AlphaTableRows)remap->Table;
+}
+
+
+// void UnknownAlphaTableCache_008315B8::Release(AlphaTableRows table) (0x0041E510)
+// Drops a reference to a shared remap table; the last one unregisters and
+// frees it.
+
+void UnknownAlphaTableCache_008315B8::Release(AlphaTableRows table)
+{
+    if (table != 0) {
+        AlphaLightingRemapClass *remap = (AlphaLightingRemapClass *)table;
+        remap->RefCount--;
+        if (remap->RefCount == 0) {
+            AlphaLightingRemapClass::Array.Delete(remap);
+            delete remap;
+        }
+    }
+}
+
+
+// AlphaLightingRemapClass::AlphaLightingRemapClass(int level) (0x0041E590)
+
+AlphaLightingRemapClass::AlphaLightingRemapClass(int level)
+    : Level(level), RefCount(0)
+{
+    for (int index = 0; index <= 0xFFFF; index++) {
+        int value = (index & 0xFF) * (index >> 8) * (level - 1) / 0x7E02;
+        if (value > level - 1) {
+            value = level - 1;
+        }
+        Table[index] = (unsigned short)((unsigned char)value << 8);
+    }
+}
