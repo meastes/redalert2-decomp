@@ -2394,14 +2394,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/AlphaShapeClass/AlphaShapeClass_constructor_0041ebe0.cpp",
+   "source": "src/recovered/alphashp.cpp",
    "old": "#include \"shared/object_type.hpp\"\n",
    "new": "#include \"shared/object_type.hpp\"\nint Native_Pointer_Handle(void const *pointer);   // NATIVE: native/link/native_pointer_handles.cpp\nvoid *Native_Pointer_From_Handle(int handle);\n",
    "why": "Declarations for the pointer-handle helpers (native/link/native_pointer_handles.cpp). Scout1246.",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/AlphaShapeClass/AlphaShapeClass_constructor_0041ebe0.cpp",
+   "source": "src/recovered/alphashp.cpp",
    "old": "(ShapeFileStruct *)object->Class_Of()->unknown_ac;",
    "new": "(ShapeFileStruct *)Native_Pointer_From_Handle(object->Class_Of()->unknown_ac);   /* NATIVE: 32-bit handle */",
    "why": "ObjectTypeClass +0xAC holds the AlphaImage shape (MixFileClass::Retrieve in Read_INI 0x005D7810 and Load 0x005D7C30; read back as ShapeFileStruct * by AlphaShapeClass 0x0041EBE0 and 0x0041F5E0). Stored as an int it cut the 64-bit address, so an object type with AlphaImage= handed its alpha shape a dead pointer. The class's native layout is pinned (link/check_real_offsets_object_type.cpp), so the field keeps its int and carries a 32-bit handle (native/link/native_pointer_handles.cpp); 0 stays 0. Scout1246 (64/32 audit, Scout1242 finding).",
