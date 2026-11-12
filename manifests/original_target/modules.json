@@ -41431,5 +41431,56 @@
    }
   ],
   "unit_functions": 6
+ },
+ "mapsel": {
+  "source": "src/recovered/mapsel.cpp",
+  "route": "A",
+  "unit": "mapsel.cpp",
+  "data": [],
+  "population": "population-3246",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0058f320",
+    "lines": 11
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0058fcf0",
+    "bytes": 5,
+    "population": "population-3817",
+    "source": "src/recovered/0058fcf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0058fd70",
+    "bytes": 3,
+    "population": "population-3817",
+    "source": "src/recovered/0058fd70.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0058fd80",
+    "bytes": 3,
+    "population": "population-3817",
+    "source": "src/recovered/0058fd80.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "0058fd90",
+    "bytes": 3,
+    "population": "population-09",
+    "source": "src/recovered/classes/MSEngine/0058fd90.cpp",
+    "cause": "frozen in another population's inventory pass (population-09)"
+   }
+  ],
+  "unit_functions": 28
  }
 }
