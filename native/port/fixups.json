@@ -947,7 +947,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/HouseClass/HouseClass_unknown_func_4e7580_004e7580.cpp",
+   "source": "src/recovered/house.cpp",
    "old": "struct UnknownCellView {\n    char unknown_00[0x44];\n    int unknown_44;                         // +0x44\n",
    "new": "struct UnknownCellView {\n#if defined(__LP64__)   // NATIVE (Scout1108): CellClass's arm64 OverlayIndex\n    char unknown_00[0x70];\n#else\n    char unknown_00[0x44];\n#endif\n    int unknown_44;                         // +0x44\n",
    "why": "The flag cell's overlay (-1 on release) is CellClass +0x44 in VC6, +0x70 on arm64; natively the view wrote -1 into the real class's unknown_3c/unknown_40 pointers. CellClass's arm64 offsets (shared/cell_class.hpp's real class, measured by native/tools/view_audit.py, which compares every cell view's i686 and arm64 record layouts with the real class's). ",
@@ -2477,7 +2477,7 @@
    "why": "Native only (Scout1288): the game mode object at 0x00A3D29C (the session's Mode, a MultiplayerGameMode) has a virtual destructor in slot 0 (VC6: one scalar deleting destructor entry). This view lists slot 0 as a plain virtual; under the arm64 (Itanium) C++ ABI a virtual destructor takes two vtable entries, so through the view slot N reached the real class's slot N-1 (the lobby's Change_Scenario_Slots 0x005CB8D0 hung in slot 12, the scenario start crashed) once unknown_session_a3d29c is bound to the session's Mode (member_aliases.tsv). Declaring slot 0 as the virtual destructor keeps every later slot on the original's index. Nothing calls slot 0 through the view. The i686 branch keeps the VC6 text (member_aliases.py, vtable_views.py read it)."
   },
   {
-   "source": "src/recovered/classes/HouseClass/HouseClass_unknown_func_4ec5e0_004ec5e0.cpp",
+   "source": "src/recovered/house.cpp",
    "old": "class UnknownA3D29CView {\npublic:\n    virtual void unknown_slot0();",
    "new": "#if defined(__LP64__)\nclass UnknownA3D29CView {\npublic:\n    virtual ~UnknownA3D29CView();   /* NATIVE: slot 0 is the mode's virtual destructor (two arm64 vtable entries) */\n#else\nclass UnknownA3D29CView {\npublic:\n    virtual void unknown_slot0();\n#endif",
    "why": "Native only (Scout1288): the game mode object at 0x00A3D29C (the session's Mode, a MultiplayerGameMode) has a virtual destructor in slot 0 (VC6: one scalar deleting destructor entry). This view lists slot 0 as a plain virtual; under the arm64 (Itanium) C++ ABI a virtual destructor takes two vtable entries, so through the view slot N reached the real class's slot N-1 (HouseClass 0x004EC5E0's slot 1 query reached the destructor's first entry) once unknown_session_a3d29c is bound to the session's Mode (member_aliases.tsv). Declaring slot 0 as the virtual destructor keeps every later slot on the original's index. Nothing calls slot 0 through the view. The i686 branch keeps the VC6 text (member_aliases.py, vtable_views.py read it)."

@@ -78,8 +78,8 @@ src/recovered/classes/BlitTransZRemapXlatAlphaZReadWrite_unsigned_short/00489420
 src/recovered/classes/BlitTransZRemapXlatAlphaZRead_unsigned_short/00488a80.cpp	Target_488a80	dead			seed call view: no other object references the functions its file defines
 src/recovered/classes/BlitTransZRemapXlatAlpha_unsigned_short/00488060.cpp	Target_488060	dead			seed call view: no other object references the functions its file defines
 src/recovered/classes/FootClass/004c7ac0.cpp	Call_4c7ac0_1	dead			seed call view: no other object references the functions its file defines
-src/recovered/classes/HouseClass/HouseClass_EnumConnectionPoints_004ed340.cpp	UnknownEnumConnectionPoints	interface			COM interface: the port implements it with the same entries (no destructor, no secondary bases)
-src/recovered/classes/HouseClass/HouseClass_unknown_func_4ec5e0_004ec5e0.cpp	UnknownA3D29CView	of	MultiplayerGameMode	shared/multiplayer_game_mode.hpp	0x00A3D29C is the session Mode, a MultiplayerGameMode (r36)
+src/recovered/house.cpp	UnknownEnumConnectionPoints	interface			COM interface: the port implements it with the same entries (no destructor, no secondary bases)
+src/recovered/house.cpp	UnknownA3D29CView	of	MultiplayerGameMode	shared/multiplayer_game_mode.hpp	0x00A3D29C is the session Mode, a MultiplayerGameMode (r36)
 src/recovered/classes/SpotLightClass/Unknown_005DDB40_005ddb40.cpp	UnknownSpotLightObject_a731e0	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Process_Deferred_Deletion_006ecf10.cpp	type_info	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/UnknownLayoutList_Layout_005b5d80.cpp	UnknownLayoutItem_005b5d80	dead			a LinkClass view; Layout_005b5d80 is referenced by no object
