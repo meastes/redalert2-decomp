@@ -43686,5 +43686,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 32
+ },
+ "power": {
+  "source": "src/recovered/power.cpp",
+  "route": "A",
+  "unit": "power.cpp",
+  "data": [],
+  "population": "population-4271",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0061c260",
+    "lines": 11
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 32
  }
 }
