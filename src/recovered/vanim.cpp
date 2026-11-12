@@ -1,10 +1,10 @@
-// void VoxelAnimClass::AI() (0x0070D380, slot 23)
-// One step of a voxel animation: keeps its start sound at the animation,
-// counts its time down and, while it lasts, leaves trailer animations and
-// moves the bounce state (a bounce damages what is in the cell); when the
-// time runs out it splashes in water or leaves its expire animation and
-// explosion, spawns its follow-up voxel animations (meteors) and ore, and
-// removes itself.
+// vanim.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/vanim.json carries the addresses and the rows that
+// stay in their own files.
+
+
 #include "shared/voxel_anim.hpp"
 #include "shared/anim.hpp"
 #include "shared/rules.hpp"
@@ -19,9 +19,26 @@
 #include "shared/cd_timer.hpp"
 #include "shared/unknown_geometry.hpp"
 
-// @ref ?Unknown_0047F600@@YIXUCoordStruct@@HPAVWarheadTypeClass@@HH@Z=0047f600
-// @ref ?Can_Tiberium_Germinate@CellClass@@QAE_NPAVTiberiumClass@@@Z=00478ba0
-// @ref __real@8@3ff99da7b584ce88b000=007ae5f8
+
+// void VoxelAnimClass::Clear_All() (0x0070D350)
+// Deletes every voxel animation; each destructor takes itself off the list.
+
+void __cdecl VoxelAnimClass::Clear_All()
+{
+    while (unknown_VoxelAnimClass_list_008399d0.Count() != 0) {
+        delete unknown_VoxelAnimClass_list_008399d0[0];
+    }
+}
+
+
+// void VoxelAnimClass::AI() (0x0070D380, slot 23)
+// One step of a voxel animation: keeps its start sound at the animation,
+// counts its time down and, while it lasts, leaves trailer animations and
+// moves the bounce state (a bounce damages what is in the cell); when the
+// time runs out it splashes in water or leaves its expire animation and
+// explosion, spawns its follow-up voxel animations (meteors) and ore, and
+// removes itself.
+
 
 void VoxelAnimClass::AI()
 {
@@ -134,3 +151,80 @@ void VoxelAnimClass::AI()
     }
     Set_Coord(BounceClass::Coord());
 }
+
+
+// int VoxelAnimClass::In_Which_Layer() const (0x0070DDA0)
+// The layer (3).
+
+int VoxelAnimClass::In_Which_Layer() const
+{
+    return 3;
+}
+
+
+// HRESULT __stdcall VoxelAnimClass::Load(IStream *stream) (0x0070DDB0)
+// Restores the object in place, re-initializes the sound controllers and
+// swizzles the pointers; returns ObjectClass::Load's result.
+
+HRESULT __stdcall VoxelAnimClass::Load(IStream *stream)
+{
+    HRESULT result = ObjectClass::Load(stream);
+    if (SUCCEEDED(result)) {
+        new (this) VoxelAnimClass(NoInitClass());
+        unknown_fc.Init();
+        unknown_110.Init();
+        Swizzler.Swizzle((void **)&Class);
+        Swizzler.Swizzle((void **)&unknown_f0);
+        Swizzler.Swizzle((void **)&unknown_f4);
+    }
+    return result;
+}
+
+
+// HRESULT __stdcall VoxelAnimClass::Save(IStream *stream, BOOL clear_dirty) (0x0070DE50)
+
+HRESULT __stdcall VoxelAnimClass::Save(IStream *stream, BOOL clear_dirty)
+{
+    return AbstractClass::Save(stream, clear_dirty);
+}
+
+
+// void VoxelAnimClass::Compute_CRC(WWCRCEngine &crc) const (0x0070DE70)
+
+void VoxelAnimClass::Compute_CRC(WWCRCEngine &crc) const
+{
+    ObjectClass::Compute_CRC(crc);
+    crc((long)unknown_e8);
+    crc(Class->Fetch_ID());
+    if (unknown_f0 != 0) {
+        crc(unknown_f0->Fetch_ID());
+    }
+    crc(unknown_f4->Fetch_ID());
+    crc(unknown_f8);
+    crc(unknown_124);
+    crc((long)unknown_128);
+}
+
+
+// HRESULT __stdcall VoxelAnimClass::GetClassID(GUID *clsid) (0x0070DF10)
+// Compiler-emitted from shared/voxel_anim.hpp in this unit; no source of its own.
+
+
+// int VoxelAnimClass::Size_Of() const (0x0070DF50)
+// Compiler-emitted from shared/voxel_anim.hpp in this unit; no source of its own.
+
+
+// int VoxelAnimClass::Kind_Of() const (0x0070DF60)
+// Compiler-emitted from shared/voxel_anim.hpp in this unit; no source of its own.
+
+
+// ObjectTypeClass *VoxelAnimClass::Class_Of() const (0x0070DF70)
+// Compiler-emitted from shared/voxel_anim.hpp in this unit; no source of its own.
+
+
+// Cell const *VoxelAnimClass::Occupy_List(int arg1) (0x0070DF80)
+// Compiler-emitted from shared/voxel_anim.hpp in this unit; no source of its own.
+
+
+// void *VoxelAnimClass::`scalar deleting destructor'(unsigned int) (0x0070DF90)
+// Compiler-emitted from shared/voxel_anim.hpp in this unit; no source of its own.
