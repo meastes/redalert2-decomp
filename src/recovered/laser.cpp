@@ -409,3 +409,16 @@ void LaserDrawClass::Draw_House_Color()
             RGB_To_Pixel(adjusted_color.Red, adjusted_color.Green, adjusted_color.Blue), start_z, end_z);
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<LaserDrawClass *>::Clear (0x00534350; DynamicVectorClass<LaserDrawClass *> vtable 0x007a5414 slot 3).
+// DynamicVectorClass<LaserDrawClass *>::ID_pointer (0x00534380; DynamicVectorClass<LaserDrawClass *> vtable 0x007a5414 slot 5).
+// VectorClass<LaserDrawClass *>::Fetch (0x005343A0; VectorClass<LaserDrawClass *> vtable 0x007a5434 slot 6).
+// VectorClass<LaserDrawClass *>::operator equal (0x005343B0; VectorClass<LaserDrawClass *> vtable 0x007a5434 slot 1).
+// VectorClass<LaserDrawClass *>::Resize (0x005343F0; VectorClass<LaserDrawClass *> vtable 0x007a5434 slot 2).
+// VectorClass<LaserDrawClass *>::Clear (0x005344A0; VectorClass<LaserDrawClass *> vtable 0x007a5434 slot 3).
+// VectorClass<LaserDrawClass *>::ID_object (0x005344D0; VectorClass<LaserDrawClass *> vtable 0x007a5434 slot 4).
+// VectorClass<LaserDrawClass *>::ID_pointer (0x00534510; VectorClass<LaserDrawClass *> vtable 0x007a5434 slot 5).
+// DynamicVectorClass<LaserDrawClass *>::Resize (0x00534530; DynamicVectorClass<LaserDrawClass *> vtable 0x007a5414 slot 2).
+// DynamicVectorClass<LaserDrawClass *>::ID_object (0x005345E0; DynamicVectorClass<LaserDrawClass *> vtable 0x007a5414 slot 4).

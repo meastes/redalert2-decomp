@@ -7,20 +7,12 @@
 
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #include "shared/factory_class.hpp"
 #include "shared/object_lists.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
 #include "shared/house.hpp"
 #include "shared/techno_type.hpp"
 #include "shared/rules.hpp"
 #include "shared/sound_play.hpp"
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
 #include "shared/debug_printf.hpp"
 #include "shared/factory_class_decl.hpp"
 
@@ -448,3 +440,14 @@ int FactoryClass::Size_Of() const
 
 
 // Compiler-generated scalar deleting destructor emitted with FactoryClass destructor.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<TechnoTypeClass *>::Fetch (0x004BA0B0; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 6).
+// VectorClass<TechnoTypeClass *>::operator equal (0x004BA0C0; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 1).
+// VectorClass<TechnoTypeClass *>::Resize (0x004BA100; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 2).
+// VectorClass<TechnoTypeClass *>::Clear (0x004BA1B0; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 3).
+// VectorClass<TechnoTypeClass *>::ID_object (0x004BA1E0; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 4).
+// VectorClass<TechnoTypeClass *>::ID_pointer (0x004BA220; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 5).
+// DynamicVectorClass<TechnoTypeClass *>::Resize (0x004BA240; DynamicVectorClass<TechnoTypeClass *> vtable 0x007a0f44 slot 2).
+// DynamicVectorClass<TechnoTypeClass *>::ID_object (0x004BA2F0; DynamicVectorClass<TechnoTypeClass *> vtable 0x007a0f44 slot 4).

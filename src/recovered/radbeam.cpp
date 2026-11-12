@@ -206,3 +206,16 @@ void RadBeam::unknown_636020()
     }
     StepDelta = CoordStruct(x, y, z);
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<RadBeam *>::Clear (0x006362E0; DynamicVectorClass<RadBeam *> vtable 0x007a885c slot 3).
+// DynamicVectorClass<RadBeam *>::ID_pointer (0x00636310; DynamicVectorClass<RadBeam *> vtable 0x007a885c slot 5).
+// VectorClass<RadBeam *>::Fetch (0x00636330; VectorClass<RadBeam *> vtable 0x007a887c slot 6).
+// VectorClass<RadBeam *>::operator equal (0x00636340; VectorClass<RadBeam *> vtable 0x007a887c slot 1).
+// VectorClass<RadBeam *>::Resize (0x00636380; VectorClass<RadBeam *> vtable 0x007a887c slot 2).
+// VectorClass<RadBeam *>::Clear (0x00636430; VectorClass<RadBeam *> vtable 0x007a887c slot 3).
+// VectorClass<RadBeam *>::ID_object (0x00636460; VectorClass<RadBeam *> vtable 0x007a887c slot 4).
+// VectorClass<RadBeam *>::ID_pointer (0x006364A0; VectorClass<RadBeam *> vtable 0x007a887c slot 5).
+// DynamicVectorClass<RadBeam *>::Resize (0x006364C0).
+// DynamicVectorClass<RadBeam *>::ID_object (0x00636570; DynamicVectorClass<RadBeam *> vtable 0x007a885c slot 4).

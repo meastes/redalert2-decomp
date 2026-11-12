@@ -218,6 +218,11 @@ int __fastcall WDTTerritory_Get_Tech_Level(WDTTerritory const *territory)
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<rc_ptr<WorldDominationTour::GameOption>>::Clear (0x00727B90).
+// VectorClass<rc_ptr<WorldDominationTour::GameOption>>::Fetch (0x00727BE0).
+
+
 // WorldDominationTour::ValueGameOption<unsigned char>::Create (0x00727C10, wdtgameoptions.h):
 // emitted by Conflict::Init_Options' use of ValueGameOption<unsigned char>::Create; no source of its own.
 
@@ -269,6 +274,12 @@ int __fastcall WDTTerritory_Get_Tech_Level(WDTTerritory const *territory)
 // emitted by Conflict::Init_Options' use of ValueGameOption<unsigned char>::Create; no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<rc_ptr<WorldDominationTour::GameOption>>::operator== (0x00727F50).
+// VectorClass<rc_ptr<WorldDominationTour::GameOption>>::Resize (0x00727FA0).
+// VectorClass<rc_ptr<WorldDominationTour::GameOption>>::Clear (0x007280C0).
+
+
 // VectorClass<rc_ptr<GameOption>>::ID(T const &) (0x007280F0): emitted with the vtable of unknown_game_options_b256c0
 // (defined in WorldDominationTour_Conflict_Create_007272f0.cpp); no source of its own.
 
@@ -277,8 +288,16 @@ int __fastcall WDTTerritory_Get_Tech_Level(WDTTerritory const *territory)
 // (defined in WorldDominationTour_Conflict_Create_007272f0.cpp); no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<rc_ptr<WorldDominationTour::GameOption>>::Resize (0x00728150).
+
+
 // DynamicVectorClass<rc_ptr<GameOption>>::Add (0x00728270): the out-of-line copy Conflict::Init_Options
 // calls for its last two options; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<rc_ptr<WorldDominationTour::GameOption>>::ID_object (0x007282D0).
 
 
 // rc_ptr<WorldDominationTour::GameOption> constructor from another rc_ptr (0x00728300): emitted by Conflict.cpp's use of the class; no source of its own.

@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2065,
+ "compile_group": 1527,
  "code": [
   {
    "symbol": "_$E2",
@@ -262,9 +262,21 @@
    "entry": "0069ecd0",
    "body_bytes": 30,
    "padding_bytes": 2
+  },
+  {
+   "symbol": "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NABQAVAbstractClass@@@Z",
+   "entry": "0069ed40",
+   "body_bytes": 65,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Delete@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NH@Z",
+   "entry": "0069ed90",
+   "body_bytes": 49,
+   "padding_bytes": 15
   }
  ],
- "code_bytes": 10512,
+ "code_bytes": 10656,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1203,7 +1215,20 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0069ed40",
+   "bytes": 65,
+   "population": "population-2685",
+   "bound": "own frozen bound (population-2685)"
+  },
+  {
+   "entry": "0069ed90",
+   "bytes": 49,
+   "population": "population-2685",
+   "bound": "own frozen bound (population-2685)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1255,22 +1280,6 @@
   },
   {
    "kind": "split",
-   "entry": "0069ed40",
-   "bytes": 65,
-   "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/DynamicVectorClass_AbstractClass_ptr_Delete_object_0069ed40.cpp",
-   "cause": "frozen in another population's inventory pass (population-2685)"
-  },
-  {
-   "kind": "split",
-   "entry": "0069ed90",
-   "bytes": 49,
-   "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_SuperClass_ptr/DynamicVectorClass_SuperClass_ptr_Delete_index_0069ed90.cpp",
-   "cause": "frozen in another population's inventory pass (population-2685)"
-  },
-  {
-   "kind": "split",
    "entry": "006b32c0",
    "bytes": 54,
    "population": "population-4193",
@@ -1307,8 +1316,8 @@
  ],
  "stand_in_reference_count": 3,
  "residual_split": {
-  "rows": 9,
-  "bytes": 255
+  "rows": 7,
+  "bytes": 141
  },
  "residual_flipped": {
   "rows": 0,

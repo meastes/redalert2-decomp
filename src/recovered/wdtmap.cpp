@@ -468,6 +468,16 @@ void __fastcall unknown_write_wdtmap_ini_72a880(Wstring const &prefix, Wstring c
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<rc_ptr<WorldDominationTour::Territory>>::Resize (0x0072B160).
+// VectorClass<rc_ptr<WorldDominationTour::Territory>>::Clear (0x0072B280).
+// VectorClass<WorldDominationTour::Map::AnimationPalette *>::Resize (0x0072B4A0; VectorClass<WorldDominationTour::Map::AnimationPalette *> vtable 0x007af25c slot 2).
+// VectorClass<WorldDominationTour::Map::AnimationPalette *>::Clear (0x0072B550; VectorClass<WorldDominationTour::Map::AnimationPalette *> vtable 0x007af25c slot 3).
+// VectorClass<WorldDominationTour::Centroid>::Resize (0x0072B720).
+// VectorClass<WorldDominationTour::Centroid>::Clear (0x0072B820; VectorClass<WorldDominationTour::Centroid> vtable 0x007af298 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+
+
 // VectorClass<rc_ptr<WorldDominationTour::Territory> >::`scalar deleting destructor' (0x0072b8f0, vtable slot 0):
 // compiler-generated, emitted by the Map constructor's unit (WorldDominationTour_Map_constructor_00729330.cpp);
 // no source of its own.

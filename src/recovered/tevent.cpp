@@ -669,3 +669,16 @@ int TEventClass::Fetch_Heap_ID() const
 // TEventClass scalar deleting destructor (??_G) (0x006E6DA0)
 // Compiler generated with the TEventClass vtable; the destructor is inlined into it.
 // No source of its own: emitted by this unit (population-2526).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TEventClass *>::Clear (0x006E6EC0; DynamicVectorClass<TEventClass *> vtable 0x007ad694 slot 3).
+// DynamicVectorClass<TEventClass *>::ID_pointer (0x006E6EF0; DynamicVectorClass<TEventClass *> vtable 0x007ad694 slot 5).
+// VectorClass<TEventClass *>::Fetch (0x006E6F10; VectorClass<TEventClass *> vtable 0x007ad6b4 slot 6).
+// VectorClass<TEventClass *>::operator== (0x006E6F20).
+// VectorClass<TEventClass *>::Resize (0x006E6F60).
+// VectorClass<TEventClass *>::Clear (0x006E7010; VectorClass<TEventClass *> vtable 0x007ad6b4 slot 3).
+// VectorClass<TEventClass *>::ID_object (0x006E7040; VectorClass<TEventClass *> vtable 0x007ad6b4 slot 4).
+// VectorClass<TEventClass *>::ID_pointer (0x006E7080; VectorClass<TEventClass *> vtable 0x007ad6b4 slot 5).
+// DynamicVectorClass<TEventClass *>::Resize (0x006E70A0; DynamicVectorClass<TEventClass *> vtable 0x007ad694 slot 2).
+// DynamicVectorClass<TEventClass *>::ID_object (0x006E7150; DynamicVectorClass<TEventClass *> vtable 0x007ad694 slot 4).

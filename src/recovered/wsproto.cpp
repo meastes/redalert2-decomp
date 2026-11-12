@@ -578,6 +578,15 @@ int WinsockInterfaceClass::unknown_76b9f0()
 // Compiler-generated with the vtable (the destructor inlined). No source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<WinsockInterfaceClass::WinsockBufferType *>::Fetch (0x0076BB50; VectorClass<WinsockInterfaceClass::WinsockBufferType *> vtable 0x007afafc slot 6).
+// VectorClass<WinsockInterfaceClass::WinsockBufferType *>::operator equal (0x0076BB60; VectorClass<WinsockInterfaceClass::WinsockBufferType *> vtable 0x007afafc slot 1).
+// VectorClass<WinsockInterfaceClass::WinsockBufferType *>::Resize (0x0076BBA0; VectorClass<WinsockInterfaceClass::WinsockBufferType *> vtable 0x007afafc slot 2).
+// VectorClass<WinsockInterfaceClass::WinsockBufferType *>::Clear (0x0076BC50; VectorClass<WinsockInterfaceClass::WinsockBufferType *> vtable 0x007afafc slot 3).
+// VectorClass<WinsockInterfaceClass::WinsockBufferType *>::ID_object (0x0076BC80; VectorClass<WinsockInterfaceClass::WinsockBufferType *> vtable 0x007afafc slot 4).
+// VectorClass<WinsockInterfaceClass::WinsockBufferType *>::ID_pointer (0x0076BCC0; VectorClass<WinsockInterfaceClass::WinsockBufferType *> vtable 0x007afafc slot 5).
+
+
 // DynamicVectorClass<WinsockInterfaceClass::WinsockBufferType *>::Resize (0x0076BCE0)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-1744).

@@ -498,3 +498,16 @@ void ListClass::Set_Selected_Index(wchar_t *text)
 
 // GaugeClass::copy_constructor (0x0053AB60)
 // Compiler-emitted from shared/gadget.hpp in this unit (kept copy); no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<unsigned short *>::Clear (0x0053ABA0; DynamicVectorClass<unsigned short *> vtable 0x007a5714 slot 3).
+// DynamicVectorClass<unsigned short *>::ID_pointer (0x0053ABD0; DynamicVectorClass<unsigned short *> vtable 0x007a5714 slot 5).
+// VectorClass<unsigned short *>::Fetch (0x0053ABF0; VectorClass<unsigned short *> vtable 0x007a5734 slot 6).
+// VectorClass<unsigned short *>::operator equal (0x0053AC00; VectorClass<unsigned short *> vtable 0x007a5734 slot 1).
+// VectorClass<unsigned short *>::Resize (0x0053AC40; VectorClass<unsigned short *> vtable 0x007a5734 slot 2).
+// VectorClass<unsigned short *>::Clear (0x0053ACF0; VectorClass<unsigned short *> vtable 0x007a5734 slot 3).
+// VectorClass<unsigned short *>::ID_object (0x0053AD20; VectorClass<unsigned short *> vtable 0x007a5734 slot 4).
+// VectorClass<unsigned short *>::ID_pointer (0x0053AD60; VectorClass<unsigned short *> vtable 0x007a5734 slot 5).
+// DynamicVectorClass<unsigned short *>::Resize (0x0053AD80; DynamicVectorClass<unsigned short *> vtable 0x007a5714 slot 2).
+// DynamicVectorClass<unsigned short *>::ID_object (0x0053AE30; DynamicVectorClass<unsigned short *> vtable 0x007a5714 slot 4).

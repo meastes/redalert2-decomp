@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2075,
+ "compile_group": 1537,
  "code": [
   {
    "symbol": "_$E93",
@@ -930,9 +930,27 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?Clear@?$VectorClass@PAVMapRegionClass@@@@UAEXXZ",
+   "entry": "0058e000",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?Remove_Min@UnknownVeinHeap@@QAEPAUUnknownVeinNode@@XZ",
    "entry": "0058e1d0",
    "body_bytes": 241,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@N@@UAEXXZ",
+   "entry": "0058ea60",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?Delete@?$DynamicVectorClass@PAVMapRegionClass@@@@QAE_NH@Z",
+   "entry": "0058efb0",
+   "body_bytes": 49,
    "padding_bytes": 15
   },
   {
@@ -942,7 +960,7 @@
    "padding_bytes": 8
   }
  ],
- "code_bytes": 111296,
+ "code_bytes": 111456,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -4687,7 +4705,26 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0058e000",
+   "bytes": 39,
+   "population": "population-1597",
+   "bound": "own frozen bound (population-1597)"
+  },
+  {
+   "entry": "0058ea60",
+   "bytes": 39,
+   "population": "population-1597",
+   "bound": "own frozen bound (population-1597)"
+  },
+  {
+   "entry": "0058efb0",
+   "bytes": 49,
+   "population": "population-2686",
+   "bound": "own frozen bound (population-2686)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -5143,7 +5180,7 @@
    "bytes": 132,
    "population": "population-2553",
    "source": "src/recovered/classes/DynamicVectorClass_int/DynamicVectorClass_int_operator_assign_0058db80.cpp",
-   "cause": "frozen in another population's inventory pass (population-2553)"
+   "cause": "held by population-2553; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5151,7 +5188,7 @@
    "bytes": 42,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/DynamicVectorClass_MapRegionClass_ptr_Clear_0058dc10.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5159,7 +5196,7 @@
    "bytes": 27,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/DynamicVectorClass_MapRegionClass_ptr_ID_pointer_0058dc40.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5167,7 +5204,7 @@
    "bytes": 13,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Fetch_0058dc60.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5183,7 +5220,7 @@
    "bytes": 132,
    "population": "population-2553",
    "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeClass_ptr/DynamicVectorClass_BuildingTypeClass_ptr_operator_assign_0058dca0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2553)"
+   "cause": "held by population-2553; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5207,7 +5244,7 @@
    "bytes": 13,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Fetch_0058dd80.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5231,7 +5268,7 @@
    "bytes": 47,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Fetch_0058dde0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5239,7 +5276,7 @@
    "bytes": 42,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_CellClass_ptr/DynamicVectorClass_CellClass_ptr_Clear_0058de10.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5271,7 +5308,7 @@
    "bytes": 13,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Fetch_0058deb0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5287,7 +5324,7 @@
    "bytes": 62,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_operator_equal_0058df10.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5295,15 +5332,7 @@
    "bytes": 174,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Resize_0058df50.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
-  },
-  {
-   "kind": "split",
-   "entry": "0058e000",
-   "bytes": 39,
-   "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Clear_0058e000.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5311,7 +5340,7 @@
    "bytes": 51,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_ID_object_0058e030.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5319,7 +5348,7 @@
    "bytes": 27,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_ID_pointer_0058e070.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5327,7 +5356,7 @@
    "bytes": 176,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/DynamicVectorClass_MapRegionClass_ptr_Resize_0058e090.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5335,7 +5364,7 @@
    "bytes": 38,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/DynamicVectorClass_MapRegionClass_ptr_ID_object_0058e140.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5351,7 +5380,7 @@
    "bytes": 62,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_operator_equal_0058e2d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5359,7 +5388,7 @@
    "bytes": 174,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Resize_0058e310.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5367,7 +5396,7 @@
    "bytes": 39,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Clear_0058e3c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5375,7 +5404,7 @@
    "bytes": 51,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_ID_object_0058e3f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5383,7 +5412,7 @@
    "bytes": 27,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_ID_pointer_0058e430.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5391,7 +5420,7 @@
    "bytes": 176,
    "population": "population-2690",
    "source": "src/recovered/classes/DynamicVectorClass__WIN32_FIND_DATAA_ptr/DynamicVectorClass__WIN32_FIND_DATAA_ptr_Resize_0058e450.cpp",
-   "cause": "frozen in another population's inventory pass (population-2690)"
+   "cause": "held by population-2690; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5407,7 +5436,7 @@
    "bytes": 102,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_Rect/VectorClass_Rect_operator_equal_0058e530.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5415,7 +5444,7 @@
    "bytes": 226,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_Rect/VectorClass_Rect_Resize_0058e5a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5423,7 +5452,7 @@
    "bytes": 39,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Clear_0058e690.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5431,7 +5460,7 @@
    "bytes": 90,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_ID_object_0058e6c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
+   "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5439,7 +5468,7 @@
    "bytes": 27,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_ID_pointer_0058e720.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5463,7 +5492,7 @@
    "bytes": 176,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_CellClass_ptr/DynamicVectorClass_CellClass_ptr_Resize_0058e880.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5471,7 +5500,7 @@
    "bytes": 38,
    "population": "population-1597",
    "source": "src/recovered/classes/DynamicVectorClass_CellClass_ptr/DynamicVectorClass_CellClass_ptr_ID_object_0058e930.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5479,7 +5508,7 @@
    "bytes": 62,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_operator_equal_0058e960.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5487,15 +5516,7 @@
    "bytes": 182,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Resize_0058e9a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
-  },
-  {
-   "kind": "split",
-   "entry": "0058ea60",
-   "bytes": 39,
-   "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Clear_0058ea60.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5503,7 +5524,7 @@
    "bytes": 66,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_ID_object_0058ea90.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5511,7 +5532,7 @@
    "bytes": 27,
    "population": "population-1597",
    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_ID_pointer_0058eae0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1597)"
+   "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5519,7 +5540,7 @@
    "bytes": 189,
    "population": "population-2687",
    "source": "src/recovered/classes/DynamicVectorClass_double/DynamicVectorClass_double_Resize_0058eb00.cpp",
-   "cause": "frozen in another population's inventory pass (population-2687)"
+   "cause": "held by population-2687; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -5616,14 +5637,6 @@
    "population": "population-22",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/0058ef60.cpp",
    "cause": "frozen in another population's inventory pass (population-22)"
-  },
-  {
-   "kind": "split",
-   "entry": "0058efb0",
-   "bytes": 49,
-   "population": "population-2686",
-   "source": "src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/DynamicVectorClass_MapRegionClass_ptr_Delete_index_0058efb0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2686)"
   },
   {
    "kind": "split",
@@ -5753,8 +5766,8 @@
  ],
  "stand_in_reference_count": 2,
  "residual_split": {
-  "rows": 125,
-  "bytes": 14707
+  "rows": 122,
+  "bytes": 14580
  },
  "residual_flipped": {
   "rows": 0,

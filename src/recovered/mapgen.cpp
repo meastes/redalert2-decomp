@@ -18,12 +18,6 @@
 #include "shared/coord.hpp"
 #include "shared/unknown_geometry.hpp"
 #include "shared/crt_math.hpp"
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_SET_GROWTH_STEP
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
 #include "shared/tileset_index.hpp"
 #include "shared/building.hpp"
 #include "shared/id_source.hpp"
@@ -7116,3 +7110,9 @@ UnknownVeinNode *UnknownVeinHeap::Remove_Min()
 
 // The complete inline definition is shared with the heap consumers.
 // Init_Start_Points and Remove_Min naturally emit the original out-of-line copy.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<MapRegionClass *>::Clear (0x0058E000; VectorClass<MapRegionClass *> vtable 0x007a5db0 slot 3).
+// VectorClass<double>::Clear (0x0058EA60; VectorClass<double> vtable 0x007a5f8c slot 3).
+// 0058efb0: emitted by this unit's use of its list

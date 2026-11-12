@@ -66,11 +66,6 @@ DynamicVectorClass<EMPulseClass *> EMPulseClass::Array;
 // atexit destructor (0x004B4BA0, _$E42) emitted by HeaderStatics_diagonal_init_004b4970.cpp; no source of its own.
 
 
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 
 EMPulseClass::~EMPulseClass()
 {
@@ -257,3 +252,7 @@ HRESULT __stdcall EMPulseClass::GetClassID(GUID *clsid)
 
 
 // Emitted by EMPulseClass_Construct_004b4c00.cpp, which defines the lifetime family in one translation unit.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// 004b5510: emitted by this unit's use of its list

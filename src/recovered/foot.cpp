@@ -4336,6 +4336,15 @@ UnknownFacingDir TechnoClass::unknown_slot162()
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AbstractClass *>::Clear (0x004CDE30; DynamicVectorClass<AbstractClass *> vtable 0x007a177c slot 3).
+// DynamicVectorClass<AbstractClass *>::ID_pointer (0x004CDE60; DynamicVectorClass<AbstractClass *> vtable 0x007a177c slot 5).
+// VectorClass<AbstractClass *>::Fetch (0x004CDE80; VectorClass<AbstractClass *> vtable 0x007a179c slot 6).
+// DynamicVectorClass<FootClass *>::Clear (0x004CDEB0; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 3).
+// DynamicVectorClass<FootClass *>::ID_pointer (0x004CDEE0; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 5).
+// VectorClass<FootClass *>::Fetch (0x004CDF00; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 6).
+
+
 // void UnknownComPtr<ILocomotion>::Release_Held() (0x004CDF80)
 // Releases the held locomotor interface (the _com_ptr_t release step the
 // units' Load and Save call out of line).
@@ -4347,6 +4356,24 @@ void UnknownComPtr<ILocomotion, &unknown_uuid_ILocomotion_7ce600>::Release_Held(
         Pointer->Release();
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<AbstractClass *>::operator equal (0x004CDFE0; VectorClass<AbstractClass *> vtable 0x007a179c slot 1).
+// VectorClass<AbstractClass *>::Resize (0x004CE020; VectorClass<AbstractClass *> vtable 0x007a179c slot 2).
+// VectorClass<AbstractClass *>::Clear (0x004CE0D0; VectorClass<AbstractClass *> vtable 0x007a179c slot 3).
+// VectorClass<AbstractClass *>::ID_object (0x004CE100; VectorClass<AbstractClass *> vtable 0x007a179c slot 4).
+// VectorClass<AbstractClass *>::ID_pointer (0x004CE140; VectorClass<AbstractClass *> vtable 0x007a179c slot 5).
+// DynamicVectorClass<AbstractClass *>::Resize (0x004CE160; DynamicVectorClass<AbstractClass *> vtable 0x007a177c slot 2).
+// DynamicVectorClass<AbstractClass *>::ID_object (0x004CE260; DynamicVectorClass<AbstractClass *> vtable 0x007a177c slot 4).
+// VectorClass<FootClass *>::operator equal (0x004CE290; VectorClass<FootClass *> vtable 0x007a1254 slot 1).
+// VectorClass<FootClass *>::Resize (0x004CE2D0; VectorClass<FootClass *> vtable 0x007a1254 slot 2).
+// VectorClass<FootClass *>::Clear (0x004CE380; VectorClass<FootClass *> vtable 0x007a1254 slot 3).
+// VectorClass<FootClass *>::ID_object (0x004CE3B0; VectorClass<FootClass *> vtable 0x007a1254 slot 4).
+// VectorClass<FootClass *>::ID_pointer (0x004CE3F0; VectorClass<FootClass *> vtable 0x007a1254 slot 5).
+// DynamicVectorClass<FootClass *>::Resize (0x004CE410; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 2).
+// DynamicVectorClass<FootClass *>::ID_object (0x004CE4C0; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 4).
+// DynamicVectorClass<DiscreteDistributionClass<CellClass>::DistributionObject<CellClass *>>::Resize (0x004CE820).
 
 
 // bool DynamicVectorClass<FootClass *>::Delete(int index) (0x004CEBE0)

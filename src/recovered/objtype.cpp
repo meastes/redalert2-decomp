@@ -8,7 +8,6 @@
 #define OBJECT_TYPE_DECLARE_OBJECT_TYPES
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
 #include "shared/object_type.hpp"
 #include "shared/raw_file_class.hpp"
 #include "shared/cc_file_class.hpp"
@@ -1004,7 +1003,23 @@ void ObjectTypeClass::Clear_Voxel_Indexes()
 // then operator delete when bit 0 of the flags is set.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ObjectTypeClass *>::Clear (0x005D8010; DynamicVectorClass<ObjectTypeClass *> vtable 0x007a768c slot 3).
+// DynamicVectorClass<ObjectTypeClass *>::ID_pointer (0x005D8040; DynamicVectorClass<ObjectTypeClass *> vtable 0x007a768c slot 5).
+// VectorClass<ObjectTypeClass *>::Fetch (0x005D8060; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 6).
+
+
 // UnknownBuffer::~UnknownBuffer() (0x005D8070)
 // The header's inline destructor, kept out of line by ObjectTypeClass::Load
 // (0x005D7C30), which destroys the cached buffers explicitly.
 // @symbol ??1UnknownBuffer@@QAE@XZ
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<ObjectTypeClass *>::operator equal (0x005D8090; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 1).
+// VectorClass<ObjectTypeClass *>::Resize (0x005D80D0; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 2).
+// VectorClass<ObjectTypeClass *>::Clear (0x005D8180; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 3).
+// VectorClass<ObjectTypeClass *>::ID_object (0x005D81B0; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 4).
+// VectorClass<ObjectTypeClass *>::ID_pointer (0x005D81F0; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 5).
+// DynamicVectorClass<ObjectTypeClass *>::Resize (0x005D8210; DynamicVectorClass<ObjectTypeClass *> vtable 0x007a768c slot 2).
+// DynamicVectorClass<ObjectTypeClass *>::ID_object (0x005D82C0; DynamicVectorClass<ObjectTypeClass *> vtable 0x007a768c slot 4).

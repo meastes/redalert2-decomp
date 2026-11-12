@@ -780,3 +780,16 @@ void __fastcall Movie_Handle_Blit()
 
 // BinkMovieHandle::`scalar deleting destructor'(unsigned int) (0x005A1F80)
 // Compiler-generated from the virtual destructor; emitted with the vtable.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<char const *>::Clear (0x005A1FC0; DynamicVectorClass<char const *> vtable 0x007a65e4 slot 3).
+// DynamicVectorClass<char const *>::ID_pointer (0x005A1FF0; DynamicVectorClass<char const *> vtable 0x007a65e4 slot 5).
+// VectorClass<char const *>::Fetch (0x005A2010; VectorClass<char const *> vtable 0x007a6604 slot 6).
+// VectorClass<char const *>::operator equal (0x005A2020; VectorClass<char const *> vtable 0x007a6604 slot 1).
+// VectorClass<char const *>::Resize (0x005A2060; VectorClass<char const *> vtable 0x007a6604 slot 2).
+// VectorClass<char const *>::Clear (0x005A2110; VectorClass<char const *> vtable 0x007a6604 slot 3).
+// VectorClass<char const *>::ID_object (0x005A2140; VectorClass<char const *> vtable 0x007a6604 slot 4).
+// VectorClass<char const *>::ID_pointer (0x005A2180; VectorClass<char const *> vtable 0x007a6604 slot 5).
+// DynamicVectorClass<char const *>::Resize (0x005A21A0; DynamicVectorClass<char const *> vtable 0x007a65e4 slot 2).
+// DynamicVectorClass<char const *>::ID_object (0x005A2250; DynamicVectorClass<char const *> vtable 0x007a65e4 slot 4).

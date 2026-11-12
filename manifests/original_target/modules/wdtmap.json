@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2008,
+ "compile_group": 1470,
  "code": [
   {
    "symbol": "??0MSFrameAnim@@QAE@XZ",
@@ -108,6 +108,42 @@
    "padding_bytes": 12
   },
   {
+   "symbol": "?Resize@?$VectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@UAE_NHPBV?$rc_ptr@VTerritory@WorldDominationTour@@@@@Z",
+   "entry": "0072b160",
+   "body_bytes": 282,
+   "padding_bytes": 6
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@UAEXXZ",
+   "entry": "0072b280",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "?Resize@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAE_NHPBQAVAnimationPalette@Map@WorldDominationTour@@@Z",
+   "entry": "0072b4a0",
+   "body_bytes": 174,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@UAEXXZ",
+   "entry": "0072b550",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?Resize@?$VectorClass@UCentroid@WorldDominationTour@@@@UAE_NHPBUCentroid@WorldDominationTour@@@Z",
+   "entry": "0072b720",
+   "body_bytes": 249,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?Clear@?$VectorClass@UCentroid@WorldDominationTour@@@@UAEXXZ",
+   "entry": "0072b820",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "??_G?$VectorClass@V?$rc_ptr@VTerritory@WorldDominationTour@@@@@@UAEPAXI@Z",
    "entry": "0072b8f0",
    "body_bytes": 74,
@@ -132,7 +168,7 @@
    "padding_bytes": 3
   }
  ],
- "code_bytes": 7584,
+ "code_bytes": 8448,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1506,7 +1542,44 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0072b160",
+   "bytes": 282,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "0072b280",
+   "bytes": 40,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "0072b4a0",
+   "bytes": 174,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "0072b550",
+   "bytes": 39,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "0072b720",
+   "bytes": 249,
+   "population": "population-2187",
+   "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "0072b820",
+   "bytes": 39,
+   "population": "population-1622",
+   "bound": "own frozen bound (population-1622)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1594,7 +1667,7 @@
    "bytes": 21,
    "population": "population-3774",
    "source": "src/recovered/classes/VectorCursor_TRect_int_VectorClass_TRect_int/VectorCursor_TRect_assign_0072af50.cpp",
-   "cause": "frozen in another population's inventory pass (population-3774)"
+   "cause": "held by population-3774; not joined: needs header state the unit does not have: #define VECTOR_CURSOR_REFERENCE_FORM"
   },
   {
    "kind": "split",
@@ -1610,7 +1683,7 @@
    "bytes": 43,
    "population": "population-2187",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory_Clear_0072af80.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1618,7 +1691,7 @@
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory_ID_pointer_0072afb0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1626,7 +1699,7 @@
    "bytes": 47,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_Fetch_0072afd0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1634,7 +1707,7 @@
    "bytes": 42,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/DynamicVectorClass_WDTAnimationPalette_ptr_Clear_0072b000.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1642,7 +1715,7 @@
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/DynamicVectorClass_WDTAnimationPalette_ptr_ID_pointer_0072b030.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1650,7 +1723,7 @@
    "bytes": 13,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_Fetch_0072b050.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1658,7 +1731,7 @@
    "bytes": 40,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_Fetch_0072b060.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1666,7 +1739,7 @@
    "bytes": 25,
    "population": "population-3774",
    "source": "src/recovered/classes/VectorCursor_TRect_int_VectorClass_TRect_int/VectorCursor_TRect_constructor_0072b090.cpp",
-   "cause": "frozen in another population's inventory pass (population-3774)"
+   "cause": "held by population-3774; not joined: needs header state the unit does not have: #define VECTOR_CURSOR_REFERENCE_FORM"
   },
   {
    "kind": "split",
@@ -1698,23 +1771,7 @@
    "bytes": 70,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_operator_equal_0072b110.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "0072b160",
-   "bytes": 282,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_Resize_0072b160.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "0072b280",
-   "bytes": 40,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_Clear_0072b280.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1722,7 +1779,7 @@
    "bytes": 55,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_ID_object_0072b2b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1730,7 +1787,7 @@
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_ID_pointer_0072b2f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1738,7 +1795,7 @@
    "bytes": 285,
    "population": "population-2187",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory_Resize_0072b310.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1746,7 +1803,7 @@
    "bytes": 42,
    "population": "population-2187",
    "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/DynamicVectorClass_rc_ptr_WorldDominationTour__Territory_ID_object_0072b430.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1754,23 +1811,7 @@
    "bytes": 62,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_operator_equal_0072b460.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "0072b4a0",
-   "bytes": 174,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_Resize_0072b4a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "0072b550",
-   "bytes": 39,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_Clear_0072b550.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1778,7 +1819,7 @@
    "bytes": 51,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_ID_object_0072b580.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1786,7 +1827,7 @@
    "bytes": 27,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_ID_pointer_0072b5c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1794,7 +1835,7 @@
    "bytes": 176,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/DynamicVectorClass_WDTAnimationPalette_ptr_Resize_0072b5e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1802,7 +1843,7 @@
    "bytes": 38,
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_WDTAnimationPalette_ptr/DynamicVectorClass_WDTAnimationPalette_ptr_ID_object_0072b690.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1810,23 +1851,7 @@
    "bytes": 92,
    "population": "population-2187",
    "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_operator_equal_0072b6c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "0072b720",
-   "bytes": 249,
-   "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_Resize_0072b720.cpp",
-   "cause": "frozen in another population's inventory pass (population-2187)"
-  },
-  {
-   "kind": "split",
-   "entry": "0072b820",
-   "bytes": 39,
-   "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_Clear_0072b820.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1834,7 +1859,7 @@
    "bytes": 80,
    "population": "population-4442",
    "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_ID_object_0072b850.cpp",
-   "cause": "frozen in another population's inventory pass (population-4442)"
+   "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1842,7 +1867,7 @@
    "bytes": 36,
    "population": "population-1622",
    "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_ID_pointer_0072b8a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-1622)"
+   "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
    "kind": "split",
@@ -1932,8 +1957,8 @@
  ],
  "stand_in_reference_count": 2,
  "residual_split": {
-  "rows": 48,
-  "bytes": 2871
+  "rows": 42,
+  "bytes": 2048
  },
  "residual_flipped": {
   "rows": 0,

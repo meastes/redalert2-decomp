@@ -446,3 +446,18 @@ void __fastcall Calculate_Index_To_Surface_LUT(int stride)
         SpiralIndexToSurfaceLUT[index] = point.X + point.Y * stride;
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<IonBlastClass *>::Clear (0x005221A0; DynamicVectorClass<IonBlastClass *> vtable 0x007a45d4 slot 3).
+// DynamicVectorClass<IonBlastClass *>::ID_pointer (0x005221D0; DynamicVectorClass<IonBlastClass *> vtable 0x007a45d4 slot 5).
+// VectorClass<IonBlastClass *>::Fetch (0x005221F0; VectorClass<IonBlastClass *> vtable 0x007a45f4 slot 6).
+// VectorClass<IonBlastClass *>::operator equal (0x00522200; VectorClass<IonBlastClass *> vtable 0x007a45f4 slot 1).
+// VectorClass<IonBlastClass *>::Resize (0x00522240; VectorClass<IonBlastClass *> vtable 0x007a45f4 slot 2).
+// VectorClass<IonBlastClass *>::Clear (0x005222F0; VectorClass<IonBlastClass *> vtable 0x007a45f4 slot 3).
+// VectorClass<IonBlastClass *>::ID_object (0x00522320; VectorClass<IonBlastClass *> vtable 0x007a45f4 slot 4).
+// VectorClass<IonBlastClass *>::ID_pointer (0x00522360; VectorClass<IonBlastClass *> vtable 0x007a45f4 slot 5).
+// DynamicVectorClass<IonBlastClass *>::Resize (0x00522380; DynamicVectorClass<IonBlastClass *> vtable 0x007a45d4 slot 2).
+// DynamicVectorClass<IonBlastClass *>::ID_object (0x00522430; DynamicVectorClass<IonBlastClass *> vtable 0x007a45d4 slot 4).
+// bool DynamicVectorClass<IonBlastClass *>::Delete(int index) (0x00522500).
+// Instantiated from shared/vector_class.hpp; called by the IonBlastClass destructor for the IonBlastClass list (0x00A51F88, vtable 0x007A45D4).

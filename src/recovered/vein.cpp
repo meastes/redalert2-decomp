@@ -975,3 +975,18 @@ int VeinholeMonsterClass::In_Which_Layer() const
 
 // void *VeinholeMonsterClass::`scalar deleting destructor'(unsigned int) (0x00712730)
 // Compiler-emitted with the unit's vtable; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<VeinholeMonsterClass *>::Clear (0x00712750; DynamicVectorClass<VeinholeMonsterClass *> vtable 0x007ae734 slot 3).
+// DynamicVectorClass<VeinholeMonsterClass *>::ID_pointer (0x00712780; DynamicVectorClass<VeinholeMonsterClass *> vtable 0x007ae734 slot 5).
+// VectorClass<VeinholeMonsterClass *>::Fetch (0x007127A0; VectorClass<VeinholeMonsterClass *> vtable 0x007ae754 slot 6).
+// VectorClass<VeinholeMonsterClass *>::operator equal (0x007127B0; VectorClass<VeinholeMonsterClass *> vtable 0x007ae754 slot 1).
+// VectorClass<VeinholeMonsterClass *>::Resize (0x007127F0; VectorClass<VeinholeMonsterClass *> vtable 0x007ae754 slot 2).
+// VectorClass<VeinholeMonsterClass *>::Clear (0x007128A0; VectorClass<VeinholeMonsterClass *> vtable 0x007ae754 slot 3).
+// VectorClass<VeinholeMonsterClass *>::ID_object (0x007128D0; VectorClass<VeinholeMonsterClass *> vtable 0x007ae754 slot 4).
+// VectorClass<VeinholeMonsterClass *>::ID_pointer (0x00712910; VectorClass<VeinholeMonsterClass *> vtable 0x007ae754 slot 5).
+// DynamicVectorClass<VeinholeMonsterClass *>::Resize (0x00712930; DynamicVectorClass<VeinholeMonsterClass *> vtable 0x007ae734 slot 2).
+// DynamicVectorClass<VeinholeMonsterClass *>::ID_object (0x007129E0; DynamicVectorClass<VeinholeMonsterClass *> vtable 0x007ae734 slot 4).
+// bool DynamicVectorClass<VeinholeMonsterClass *>::Delete(int index) (0x00712AE0).
+// Instantiated from shared/vector_class.hpp; called at 0x007100BF for VeinholeMonsterClass::VeinholeMonsters (0x00AD0748).

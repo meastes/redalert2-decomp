@@ -11,8 +11,6 @@
 #define RGB_DECLARE_BRIGHTEN
 // The unit implements the vector accessors (its Load 0x0052E1C0 and slot 39 use them): the
 // first source of the unit that includes vector_class.hpp defines them.
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
 #include "shared/isometric_tile_type.hpp"
 // The isometric tile palette (0x00A6DD10) and its dynamic initializer (0x00528570).
 #include "shared/convert.hpp"
@@ -135,9 +133,6 @@ IsometricTileTypeClass::IsometricTileTypeClass(NoInitClass const &noinit) : Obje
 
 // IsometricTileTypeClass::~IsometricTileTypeClass() (0x00529190)
 // Detaches from everything, deletes the owned object, leaves IsoTileTypes and the object list, and frees the colour tables.
-#define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 #include "shared/vector_class.hpp"
 #include "shared/isometric_tile.hpp"
 #include "shared/crt_memory.hpp"
@@ -1527,6 +1522,18 @@ int IsometricTileTypeClass::Fetch_Heap_ID() const
 {
     return ArrayIndex;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<unsigned short *>::Clear (0x0052E6D0; DynamicVectorClass<unsigned short *> vtable 0x007a524c slot 3).
+// VectorClass<unsigned short *>::Fetch(int) const (slot 6 of the DynamicVectorClass<unsigned short *> vtable 0x007A524C) (0x0052E720).
+// VectorClass<unsigned short *>::operator equal (0x0052E790; VectorClass<unsigned short *> vtable 0x007a526c slot 1).
+// VectorClass<unsigned short *>::Resize (0x0052E7D0; VectorClass<unsigned short *> vtable 0x007a526c slot 2).
+// VectorClass<unsigned short *>::Clear (0x0052E880; VectorClass<unsigned short *> vtable 0x007a526c slot 3).
+// VectorClass<unsigned short *>::ID_object (0x0052E8B0; VectorClass<unsigned short *> vtable 0x007a526c slot 4).
+// VectorClass<unsigned short *>::ID_pointer (0x0052E8F0; VectorClass<unsigned short *> vtable 0x007a526c slot 5).
+// DynamicVectorClass<unsigned short *>::Resize (0x0052E910; DynamicVectorClass<unsigned short *> vtable 0x007a524c slot 2).
+// DynamicVectorClass<unsigned short *>::ID_object (0x0052E9C0; DynamicVectorClass<unsigned short *> vtable 0x007a524c slot 4).
 
 
 // VectorClass<unsigned short *>::VectorClass(unsigned, unsigned short * const *) (0x0052ED90): the

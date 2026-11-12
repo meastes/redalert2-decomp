@@ -8001,6 +8001,16 @@ CoordStruct BuildingClass::unknown_slot42() const
 // line. No source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<InfantryClass *>::Clear (0x00453D20; DynamicVectorClass<InfantryClass *> vtable 0x0079d054 slot 3).
+// DynamicVectorClass<InfantryClass *>::ID_pointer (0x00453D50; DynamicVectorClass<InfantryClass *> vtable 0x0079d054 slot 5).
+// VectorClass<InfantryClass *>::Fetch (0x00453D70; VectorClass<InfantryClass *> vtable 0x0079d074 slot 6).
+// DynamicVectorClass<FoggedObjectClass *>::Clear (0x00453D80; DynamicVectorClass<FoggedObjectClass *> vtable 0x0079d17c slot 3).
+// DynamicVectorClass<FoggedObjectClass *>::ID_pointer (0x00453DB0; DynamicVectorClass<FoggedObjectClass *> vtable 0x0079d17c slot 5).
+// VectorClass<FoggedObjectClass *>::Fetch (0x00453DD0; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 6).
+// VectorClass<Reestablish *>::Fetch (0x00453E30; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 6).
+
+
 // IPiggyback pointer assignment, original 0x00453E70.
 // The complete implementation is UnknownComPtr::operator=(Interface *) in
 // shared/com_ptr.hpp. Building.cpp's existing callers instantiate this member.
@@ -8016,6 +8026,32 @@ template <> void UnknownComPtr<ILocomotion,&unknown_uuid_ILocomotion_7ce600>::_A
     if(Pointer!=0) Pointer->AddRef();
 }
 #pragma auto_inline(on)
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<InfantryClass *>::operator equal (0x00454130; VectorClass<InfantryClass *> vtable 0x0079d074 slot 1).
+// VectorClass<InfantryClass *>::Resize (0x00454170; VectorClass<InfantryClass *> vtable 0x0079d074 slot 2).
+// VectorClass<InfantryClass *>::Clear (0x00454220; VectorClass<InfantryClass *> vtable 0x0079d074 slot 3).
+// VectorClass<InfantryClass *>::ID_object (0x00454250; VectorClass<InfantryClass *> vtable 0x0079d074 slot 4).
+// VectorClass<InfantryClass *>::ID_pointer (0x00454290; VectorClass<InfantryClass *> vtable 0x0079d074 slot 5).
+// DynamicVectorClass<InfantryClass *>::Resize (0x004542B0; DynamicVectorClass<InfantryClass *> vtable 0x0079d054 slot 2).
+// DynamicVectorClass<InfantryClass *>::ID_object (0x00454360; DynamicVectorClass<InfantryClass *> vtable 0x0079d054 slot 4).
+// VectorClass<FoggedObjectClass *>::operator equal (0x00454390; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 1).
+// DynamicVectorClass<FoggedObjectClass *>::Resize (0x004543D0; DynamicVectorClass<FoggedObjectClass *> vtable 0x0079d17c slot 2).
+// DynamicVectorClass<FoggedObjectClass *>::ID_object (0x00454480; DynamicVectorClass<FoggedObjectClass *> vtable 0x0079d17c slot 4).
+// VectorClass<Reestablish *>::operator equal (0x004544B0; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 1).
+// VectorClass<Reestablish *>::Resize (0x004544F0; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 2).
+// VectorClass<Reestablish *>::Clear (0x004545A0; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 3).
+// VectorClass<Reestablish *>::ID_object (0x004545D0; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 4).
+// VectorClass<Reestablish *>::ID_pointer (0x00454610; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 5).
+// DynamicVectorClass<Reestablish *>::Resize (0x00454630).
+// RTTI base VectorClass<Reestablish *> at0079D0F0; originalBuilding222 constructs
+// the base then installs0079D110 and initializes ActiveCount/GrowthStep.
+// Complete original176-byte body, no new shared implementation or header.
+// VectorClass<FoggedObjectClass *>::Resize (0x004548A0; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 2).
+// VectorClass<FoggedObjectClass *>::Clear (0x00454950; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 3).
+// VectorClass<FoggedObjectClass *>::ID_object (0x00454980; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 4).
+// VectorClass<FoggedObjectClass *>::ID_pointer (0x004549C0; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 5).
 
 
 // bool DynamicVectorClass<AbstractClass *>::Delete(int index) (0x00454B20)

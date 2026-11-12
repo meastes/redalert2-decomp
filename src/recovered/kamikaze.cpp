@@ -179,3 +179,16 @@ HRESULT KamikazeTrackerClass::Load(IStream *stream)
     }
     return result;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<KamikazeControl *>::Clear (0x00531B80; DynamicVectorClass<KamikazeControl *> vtable 0x007a53b4 slot 3).
+// DynamicVectorClass<KamikazeControl *>::ID_pointer (0x00531BB0; DynamicVectorClass<KamikazeControl *> vtable 0x007a53b4 slot 5).
+// VectorClass<KamikazeControl *>::Fetch (0x00531BD0; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 6).
+// VectorClass<KamikazeControl *>::operator equal (0x00531BE0; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 1).
+// VectorClass<KamikazeControl *>::Resize (0x00531C20; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 2).
+// VectorClass<KamikazeControl *>::Clear (0x00531CD0; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 3).
+// VectorClass<KamikazeControl *>::ID_object (0x00531D00; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 4).
+// VectorClass<KamikazeControl *>::ID_pointer (0x00531D40; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 5).
+// DynamicVectorClass<KamikazeControl *>::Resize (0x00531D60; DynamicVectorClass<KamikazeControl *> vtable 0x007a53b4 slot 2).
+// DynamicVectorClass<KamikazeControl *>::ID_object (0x00531E10; DynamicVectorClass<KamikazeControl *> vtable 0x007a53b4 slot 4).

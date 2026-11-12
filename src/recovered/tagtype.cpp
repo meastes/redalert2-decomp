@@ -410,3 +410,16 @@ int TagTypeClass::Fetch_Heap_ID() const
 
 
 // TagTypeClass scalar deleting destructor (0x006B4ED0): compiler generated; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TagTypeClass *>::Clear (0x006B4EF0; DynamicVectorClass<TagTypeClass *> vtable 0x007ac778 slot 3).
+// DynamicVectorClass<TagTypeClass *>::ID_pointer (0x006B4F20; DynamicVectorClass<TagTypeClass *> vtable 0x007ac778 slot 5).
+// VectorClass<TagTypeClass *>::Fetch (0x006B4F40; VectorClass<TagTypeClass *> vtable 0x007ac798 slot 6).
+// VectorClass<TagTypeClass *>::operator equal (0x006B4F50; VectorClass<TagTypeClass *> vtable 0x007ac798 slot 1).
+// VectorClass<TagTypeClass *>::Resize (0x006B4F90; VectorClass<TagTypeClass *> vtable 0x007ac798 slot 2).
+// VectorClass<TagTypeClass *>::Clear (0x006B5040; VectorClass<TagTypeClass *> vtable 0x007ac798 slot 3).
+// VectorClass<TagTypeClass *>::ID_object (0x006B5070; VectorClass<TagTypeClass *> vtable 0x007ac798 slot 4).
+// VectorClass<TagTypeClass *>::ID_pointer (0x006B50B0; VectorClass<TagTypeClass *> vtable 0x007ac798 slot 5).
+// DynamicVectorClass<TagTypeClass *>::Resize (0x006B50D0; DynamicVectorClass<TagTypeClass *> vtable 0x007ac778 slot 2).
+// DynamicVectorClass<TagTypeClass *>::ID_object (0x006B5180; DynamicVectorClass<TagTypeClass *> vtable 0x007ac778 slot 4).

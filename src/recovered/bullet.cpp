@@ -1016,6 +1016,12 @@ void BulletClass::unknown_func_463c50()
 // BulletClass scalar deleting destructor (0x00463F00): compiler generated; no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<BulletClass *>::Clear (0x00463F20; DynamicVectorClass<BulletClass *> vtable 0x0079d308 slot 3).
+// DynamicVectorClass<BulletClass *>::ID_pointer (0x00463F50; DynamicVectorClass<BulletClass *> vtable 0x0079d308 slot 5).
+// VectorClass<BulletClass *>::Fetch (0x00463F70; VectorClass<BulletClass *> vtable 0x0079d328 slot 6).
+
+
 // CDTimerClass<FrameTimerClass>::CDTimerClass(long set) (0x00463F80)
 // Instantiated from shared/cd_timer.hpp; BulletClass::Load's in-place
 // rebuild (UnknownBulletData's NoInitClass constructor) calls it out of line.
@@ -1033,6 +1039,16 @@ TVelocity3D<double> &TVelocity3D<double>::operator+=(TVelocity3D<double> const &
     Z+=other.Z;
     return *this;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<BulletClass *>::operator equal (0x00463FA0; VectorClass<BulletClass *> vtable 0x0079d328 slot 1).
+// VectorClass<BulletClass *>::Resize (0x00463FE0; VectorClass<BulletClass *> vtable 0x0079d328 slot 2).
+// VectorClass<BulletClass *>::Clear (0x00464090; VectorClass<BulletClass *> vtable 0x0079d328 slot 3).
+// VectorClass<BulletClass *>::ID_object (0x004640C0; VectorClass<BulletClass *> vtable 0x0079d328 slot 4).
+// VectorClass<BulletClass *>::ID_pointer (0x00464100; VectorClass<BulletClass *> vtable 0x0079d328 slot 5).
+// DynamicVectorClass<BulletClass *>::Resize (0x00464120; DynamicVectorClass<BulletClass *> vtable 0x0079d308 slot 2).
+// DynamicVectorClass<BulletClass *>::ID_object (0x004641D0; DynamicVectorClass<BulletClass *> vtable 0x0079d308 slot 4).
 
 
 // BulletClass::AddRef adjustor thunk for IRTTITypeInfo (0x004642D0): compiler generated (this - 4, then AddRef); no source of its own.

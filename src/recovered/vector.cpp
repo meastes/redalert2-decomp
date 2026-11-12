@@ -5,9 +5,6 @@
 // stay in their own files.
 
 
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_VECTOR_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_VECTOR_ASSIGN
 #include "shared/boolean_vector.hpp"
 #include "shared/crt_memory.hpp"
 
@@ -129,3 +126,12 @@ void BooleanVectorClass::Fixup(int index) const
         ((int &)LastIndex) = index;
     }
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<unsigned char>::Fetch (0x0070F3B0; VectorClass<unsigned char> vtable 0x007ae6ec slot 6).
+// VectorClass<unsigned char>::operator equal (0x0070F410; VectorClass<unsigned char> vtable 0x007ae6ec slot 1).
+// VectorClass<unsigned char>::Resize (0x0070F450; VectorClass<unsigned char> vtable 0x007ae6ec slot 2).
+// VectorClass<unsigned char>::Clear (0x0070F500; VectorClass<unsigned char> vtable 0x007ae6ec slot 3).
+// VectorClass<unsigned char>::ID_object (0x0070F530; VectorClass<unsigned char> vtable 0x007ae6ec slot 4).
+// VectorClass<unsigned char>::ID_pointer (0x0070F570; VectorClass<unsigned char> vtable 0x007ae6ec slot 5).

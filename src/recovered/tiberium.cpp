@@ -637,3 +637,16 @@ int TiberiumClass::Size_Of() const
 {
     return sizeof(TiberiumClass);
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TiberiumClass *>::Clear (0x006EAA10; DynamicVectorClass<TiberiumClass *> vtable 0x007ad844 slot 3).
+// DynamicVectorClass<TiberiumClass *>::ID_pointer (0x006EAA40; DynamicVectorClass<TiberiumClass *> vtable 0x007ad844 slot 5).
+// VectorClass<TiberiumClass *>::Fetch (0x006EAA60; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 6).
+// VectorClass<TiberiumClass *>::operator equal (0x006EAA70; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 1).
+// VectorClass<TiberiumClass *>::Resize (0x006EAAB0; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 2).
+// VectorClass<TiberiumClass *>::Clear (0x006EAB60; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 3).
+// VectorClass<TiberiumClass *>::ID_object (0x006EAB90; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 4).
+// VectorClass<TiberiumClass *>::ID_pointer (0x006EABD0; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 5).
+// DynamicVectorClass<TiberiumClass *>::Resize (0x006EABF0; DynamicVectorClass<TiberiumClass *> vtable 0x007ad844 slot 2).
+// DynamicVectorClass<TiberiumClass *>::ID_object (0x006EACA0; DynamicVectorClass<TiberiumClass *> vtable 0x007ad844 slot 4).

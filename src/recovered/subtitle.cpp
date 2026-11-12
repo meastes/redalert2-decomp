@@ -227,6 +227,15 @@ void __fastcall unknown_subtitle_parse_position(unsigned short *value, SubTitle 
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SubTitle *>::Clear (0x0069BF80; DynamicVectorClass<SubTitle *> vtable 0x007ac194 slot 3).
+// DynamicVectorClass<SubTitle *>::ID_pointer (0x0069BFB0; DynamicVectorClass<SubTitle *> vtable 0x007ac194 slot 5).
+// VectorClass<SubTitle *>::Fetch (0x0069BFD0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 6).
+// VectorClass<SubTitle *>::operator equal (0x0069BFE0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 1).
+// DynamicVectorClass<SubTitle *>::Resize (0x0069C020; DynamicVectorClass<SubTitle *> vtable 0x007ac194 slot 2).
+// DynamicVectorClass<SubTitle *>::ID_object (0x0069C0D0; DynamicVectorClass<SubTitle *> vtable 0x007ac194 slot 4).
+
+
 // bool __fastcall Read_Line(Straw &input, unsigned short *buffer, int count) (0x0069C100): one line of the
 // script: up to count characters, carriage returns dropped; true at the end of the input.
 bool __fastcall Read_Line(Straw &input, unsigned short *buffer, int count)
@@ -251,6 +260,13 @@ bool __fastcall Read_Line(Straw &input, unsigned short *buffer, int count)
     buffer[length] = 0;
     return eof;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<SubTitle *>::Resize (0x0069C1D0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 2).
+// VectorClass<SubTitle *>::Clear (0x0069C280; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 3).
+// VectorClass<SubTitle *>::ID_object (0x0069C2B0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 4).
+// VectorClass<SubTitle *>::ID_pointer (0x0069C2F0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 5).
 
 
 // VectorClass<SubTitle *>::VectorClass(unsigned size, SubTitle * const *array) (0x0069C360): this unit's copy,

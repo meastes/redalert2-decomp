@@ -4,8 +4,8 @@
     "id": "population-2685",
     "inventory_sha256": "08121d1095bbf818f1857101706dda303d214d8ed2f3956ba0caeb7ea5077ba3",
     "gaps_sha256": "a01045e5252c2a8c68dafd3133f41c6ef602bcd4a73ee78654e8efd4059acda0",
-    "historical_population_sha256": "7eed5fbd18c974daf225c9eebda8450befa454d6ba75acefb6cf98bcf67a7124",
-    "historical_acceptance_sha256": "43a4ecee8e541b7a250634fac0f19583a5205e0517e13783ce689d72ac2dc935",
+    "historical_population_sha256": "42572fbd1e195de2a58520d8988ca26879c411aaacf4cb22b5eb70f8ca84de24",
+    "historical_acceptance_sha256": "9a51e4b29e9498a13cbaae08d82bafa81bdbdf933768a188d5768510868f3a10",
     "separate_units": true
   },
   "references": {
@@ -2156,101 +2156,6 @@
   },
   "regions": [
     {
-      "entry": 4371184,
-      "method": "0042b2f0",
-      "symbol": "?Resize@?$DynamicVectorClass@G@@UAE_NHPBG@Z",
-      "symbol_prefix": "?Resize@?$DynamicVectorClass@G@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 175,
-      "body_sha256": "44a374fbd49058ecd80fe6fa1a1d432b09dc138d8705dfb2b0097e1569822e0f",
-      "padding_bytes": 1,
-      "full_extent_bytes": 176,
-      "full_extent_sha256": "628add5e885175f668bfa66cd84435d6ddeba37fe7999a6c03e71018beb9753d",
-      "relocations": [
-        {
-          "offset": 32,
-          "kind": 20,
-          "symbol": "??2@YAPAXI@Z",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 3501315
-        },
-        {
-          "offset": 105,
-          "kind": 20,
-          "symbol": "??3@YAXPAX@Z",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 3500510
-        }
-      ],
-      "source_sha256": "65f35e0d0b1fec24646656e5388bd844e49086e14a1a7c1500af6efd6e3b8104",
-      "source": "src/recovered/classes/DynamicVectorClass_unsigned_short/DynamicVectorClass_unsigned_short_Resize_0042b2f0.cpp",
-      "population": "population-2685",
-      "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_unsigned_short_Resize_0042b2f0",
-      "source_order": 104496
-    },
-    {
-      "entry": 4371360,
-      "method": "0042b3a0",
-      "symbol": "?ID@?$DynamicVectorClass@G@@UAEHABG@Z",
-      "symbol_prefix": "?ID@?$DynamicVectorClass@G@@UAEHABG@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 40,
-      "body_sha256": "fec2dcce70d08326de489935cd6e2d6732be502f3dcd113c824ee4ecca754b43",
-      "padding_bytes": 8,
-      "full_extent_bytes": 48,
-      "full_extent_sha256": "e509a80b6486a58cbb720342b640874978458fff96c1f499047c01bcedcee3c0",
-      "relocations": [],
-      "source_sha256": "de22bd66e6c48be7658c1baf77eb721587b028540c5e856baccfac3981892001",
-      "source": "src/recovered/classes/DynamicVectorClass_unsigned_short/DynamicVectorClass_unsigned_short_ID_object_0042b3a0.cpp",
-      "population": "population-2685",
-      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_unsigned_short_ID_object_0042b3a0",
-      "source_order": 104497
-    },
-    {
-      "entry": 5108000,
-      "method": "004df120",
-      "symbol": "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHPBQAVGraphicMenuItem@@@Z",
-      "symbol_prefix": "?ID@?$VectorClass@PAVGraphicMenuItem@@@@UAEHPBQAV",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 27,
-      "body_sha256": "eeb29d112613b0653ee85b4ff58bddb59157c8b4fc65a386db3052b948d71bbb",
-      "padding_bytes": 5,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
-      "relocations": [],
-      "source_sha256": "f464b8ca303a8e3b14832185bd26018c29ef0d99fd46879f7bf901580b31a2cc",
-      "source": "src/recovered/classes/VectorClass_GraphicMenuItem_ptr/VectorClass_GraphicMenuItem_ptr_ID_pointer_004df120.cpp",
-      "population": "population-2685",
-      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_GraphicMenuItem_ptr_ID_pointer_004df120",
-      "source_order": 104499
-    },
-    {
       "entry": 5210816,
       "method": "004f82c0",
       "symbol": "?Resize@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAE_NHPBV?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@Z",
@@ -2308,101 +2213,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "DynamicVectorClass_BuildingTypeDistribution_Resize_004f82c0",
       "source_order": 104500
-    },
-    {
-      "entry": 5366400,
-      "method": "0051e280",
-      "symbol": "?Resize@?$DynamicVectorClass@PAVCCINIClass@@@@UAE_NHPBQAVCCINIClass@@@Z",
-      "symbol_prefix": "?Resize@?$DynamicVectorClass@PAVCCINIClass@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 176,
-      "body_sha256": "d8b08ad237598f2fb5762831e09e5defb776093c0490bba970889af747309cb4",
-      "padding_bytes": 0,
-      "full_extent_bytes": 176,
-      "full_extent_sha256": "d8b08ad237598f2fb5762831e09e5defb776093c0490bba970889af747309cb4",
-      "relocations": [
-        {
-          "offset": 35,
-          "kind": 20,
-          "symbol": "??2@YAPAXI@Z",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2506096
-        },
-        {
-          "offset": 106,
-          "kind": 20,
-          "symbol": "??3@YAXPAX@Z",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 2505293
-        }
-      ],
-      "source_sha256": "feba945d8051780a8b745224a0ba28bc7e5255c1514680f35e9112fbd6fddac3",
-      "source": "src/recovered/classes/DynamicVectorClass_CCINIClass_ptr/DynamicVectorClass_CCINIClass_ptr_Resize_0051e280.cpp",
-      "population": "population-2685",
-      "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_CCINIClass_ptr_Resize_0051e280",
-      "source_order": 104501
-    },
-    {
-      "entry": 5383424,
-      "method": "00522500",
-      "symbol": "?Delete@?$DynamicVectorClass@PAVIonBlastClass@@@@QAE_NH@Z",
-      "symbol_prefix": "?Delete@?$DynamicVectorClass@PAVIonBlastClass@@@@QAE_NH@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 49,
-      "body_sha256": "e5dcf659a32b8282fe49c79a5bb461bedcd94ef7e4528d5ebcb9ba3d225d3005",
-      "padding_bytes": 15,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "f22477776f7356c2bfdd03ed5a5aebc8dc8d6e74d002e296ff415d39fcc13d2f",
-      "relocations": [],
-      "source_sha256": "4e9b1355714cecb861c19946cb7c794937cfb05da0280f264f4958d05e818a02",
-      "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/DynamicVectorClass_IonBlastClass_ptr_Delete_index_00522500.cpp",
-      "population": "population-2685",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_IonBlastClass_ptr_Delete_index_00522500",
-      "source_order": 104502
-    },
-    {
-      "entry": 5433120,
-      "method": "0052e720",
-      "symbol": "?Fetch@?$VectorClass@PAG@@UBEPAGH@Z",
-      "symbol_prefix": "?Fetch@?$VectorClass@PAG@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 13,
-      "body_sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93",
-      "padding_bytes": 3,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
-      "relocations": [],
-      "source_sha256": "33c984e4fae4a647d8bd7e6fe79302abf96c4cf2eb881248625da53bf606a460",
-      "source": "src/recovered/classes/VectorClass_unsigned_short_ptr/VectorClass_unsigned_short_ptr_Fetch_0052e720.cpp",
-      "population": "population-2685",
-      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_unsigned_short_ptr_Fetch_0052e720",
-      "source_order": 104503
     },
     {
       "entry": 5684752,
@@ -2603,58 +2413,6 @@
       "source_order": 104512
     },
     {
-      "entry": 6942016,
-      "method": "0069ed40",
-      "symbol": "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NABQAVAbstractClass@@@Z",
-      "symbol_prefix": "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NABQAVAbstractClass@@@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 65,
-      "body_sha256": "bc1694b49a91e82a4fcea88961debeb0ab10e9c68913e59364f5794845814f78",
-      "padding_bytes": 15,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "56098e886a851fb7a88750e15215dd06c24416ff6599485e7e3593304ab3956d",
-      "relocations": [],
-      "source_sha256": "10abfe1e8b78f546abfefa33beb75304617bd626be54a76005af4811dfc924cc",
-      "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/DynamicVectorClass_AbstractClass_ptr_Delete_object_0069ed40.cpp",
-      "population": "population-2685",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_AbstractClass_ptr_Delete_object_0069ed40",
-      "source_order": 104513
-    },
-    {
-      "entry": 6942096,
-      "method": "0069ed90",
-      "symbol": "?Delete@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NH@Z",
-      "symbol_prefix": "?Delete@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NH@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 49,
-      "body_sha256": "e5dcf659a32b8282fe49c79a5bb461bedcd94ef7e4528d5ebcb9ba3d225d3005",
-      "padding_bytes": 15,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "f22477776f7356c2bfdd03ed5a5aebc8dc8d6e74d002e296ff415d39fcc13d2f",
-      "relocations": [],
-      "source_sha256": "a67b932c36bf40102f660eb5e994ea5c8f7c1ae6a43f8d66de0e723f821a963a",
-      "source": "src/recovered/classes/DynamicVectorClass_SuperClass_ptr/DynamicVectorClass_SuperClass_ptr_Delete_index_0069ed90.cpp",
-      "population": "population-2685",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_SuperClass_ptr_Delete_index_0069ed90",
-      "source_order": 104514
-    },
-    {
       "entry": 7078752,
       "method": "006c0360",
       "symbol": "?Clear@?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEXXZ",
@@ -2773,32 +2531,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "DynamicVectorClass_AITriggerTypeDistribution_Add_006c0790",
       "source_order": 104517
-    },
-    {
-      "entry": 7416544,
-      "method": "00712ae0",
-      "symbol": "?Delete@?$DynamicVectorClass@PAVVeinholeMonsterClass@@@@QAE_NH@Z",
-      "symbol_prefix": "?Delete@?$DynamicVectorClass@PAVVeinholeMonsterClass@@@@QAE_NH@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 49,
-      "body_sha256": "e5dcf659a32b8282fe49c79a5bb461bedcd94ef7e4528d5ebcb9ba3d225d3005",
-      "padding_bytes": 15,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "f22477776f7356c2bfdd03ed5a5aebc8dc8d6e74d002e296ff415d39fcc13d2f",
-      "relocations": [],
-      "source_sha256": "7db565abb29b90d239a037e6f9515a592b900267ea3722f7edf552ff1de8138b",
-      "source": "src/recovered/classes/DynamicVectorClass_VeinholeMonsterClass_ptr/DynamicVectorClass_VeinholeMonsterClass_ptr_Delete_index_00712ae0.cpp",
-      "population": "population-2685",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_VeinholeMonsterClass_ptr_Delete_index_00712ae0",
-      "source_order": 104518
     },
     {
       "entry": 7759520,

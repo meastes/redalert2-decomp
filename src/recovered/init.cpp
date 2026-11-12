@@ -616,11 +616,6 @@ void __fastcall Read_Battle_Files()
 // bool __fastcall Init_Rules() -- 0x005129C0
 // Body 0x005129C0-0x00513070 (1713 bytes, ret at 0x00513070, nop padding to 0x00513080). Drafted by
 // Init181 (then 45.98: the INIClass constructor 0x0051AD50 was not yet a row of this unit).
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD_HEAD
 #include "shared/vector_class.hpp"
 #include "shared/win32_api.hpp"
 #include "shared/win32_window.hpp"
@@ -3083,7 +3078,6 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
 // after each, the bolts, line trails and laser draws, the abstract types, the tactical view and
 // the map's cells (MapClass slot 23), with the live-object counter raised meanwhile.
 // __fastcall: as cdecl the epilogue's pop ebx is scheduled before the counter's dec.
-#define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
 // With Add visible the unit also emits the radar tracking vector vtable (bound to the Radar copy):
 #include "shared/object_lists.hpp"
 #include "shared/object.hpp"
@@ -6864,6 +6858,16 @@ void DeleteCommandClass::Execute(int key) const
 
 // DeleteCommandClass scalar deleting destructor (0x0051E080, ??_G): emitted with
 // the vtable by the constructor in this unit; the destructor (implicit) expands inline.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<CCINIClass *>::Fetch (0x0051E0F0; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 6).
+// VectorClass<CCINIClass *>::operator equal (0x0051E100; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 1).
+// VectorClass<CCINIClass *>::Resize (0x0051E140; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 2).
+// VectorClass<CCINIClass *>::Clear (0x0051E1F0; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 3).
+// VectorClass<CCINIClass *>::ID_object (0x0051E220; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 4).
+// VectorClass<CCINIClass *>::ID_pointer (0x0051E260; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 5).
+// DynamicVectorClass<CCINIClass *>::Resize (0x0051E280; DynamicVectorClass<CCINIClass *> vtable 0x007A3C24 slot 2, named by its RTTI).
 
 
 // IndexClass<int, CommandClass *>::Add_Index (0x0051E3B0): the hotkey table's template member,

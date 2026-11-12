@@ -10167,14 +10167,62 @@ template <> TPoint2D<short> const &TPoint2D<short>::operator+=(TPoint2D<short> c
 // No source of its own: emitted by this unit (the Map unit).
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SubzoneConnectionStruct>::Clear (0x0056AA70; DynamicVectorClass<SubzoneConnectionStruct> vtable 0x007a5ad8 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<SubzoneConnectionStruct>::ID_pointer (0x0056AAA0; DynamicVectorClass<SubzoneConnectionStruct> vtable 0x007a5ad8 slot 5).
+// SubzoneConnectionStruct is a size-only stand-in (8 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// DynamicVectorClass<ZoneConnectionClass>::Clear (0x0056AAC0; DynamicVectorClass<ZoneConnectionClass> vtable 0x007a59f8 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<ZoneConnectionClass>::ID_pointer (0x0056AAF0; DynamicVectorClass<ZoneConnectionClass> vtable 0x007a59f8 slot 5).
+// ZoneConnectionClass is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<ZoneConnectionClass>::Fetch (0x0056AB10).
+
+
 // DynamicVectorClass<SubzoneTrackingStruct>::Clear (0x0056AB40)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SubzoneTrackingStruct>::ID_pointer (0x0056ABC0; DynamicVectorClass<SubzoneTrackingStruct> vtable 0x007a59d8 slot 5).
+// SubzoneTrackingStruct is a size-only stand-in (36 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+
+
 // VectorClass<SubzoneTrackingStruct>::Fetch(int) const (0x0056ABF0)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<CellClass *>::Fetch (0x0056ACD0; VectorClass<CellClass *> vtable 0x007a59b8 slot 6).
+// DynamicVectorClass<HashObject<unsigned int, unsigned int>>::Clear (0x0056AD40; DynamicVectorClass<HashObject<unsigned int, unsigned int>> vtable 0x007a5a78 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// DynamicVectorClass<HashObject<unsigned int, unsigned int>>::ID_pointer (0x0056AD70; DynamicVectorClass<HashObject<unsigned int, unsigned int>> vtable 0x007a5a78 slot 5).
+// HashObject<unsigned int, unsigned int> is a size-only stand-in (8 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<HashObject<unsigned int, unsigned int>>::Fetch (0x0056AD90).
+// VectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::Fetch (0x0056AE10).
+// DynamicVectorClass<SubzoneConnectionStruct>::Resize (0x0056AF70).
+// DynamicVectorClass<SubzoneConnectionStruct>::Delete(int) (0x0056B070).
+// Layout and behaviour: shared/vector_class.hpp, element shared/map_elements.hpp. The Map unit's
+// out-of-line copy (a subzone's connection list; 0x00566DA7 and two more call it after ID).
+// DynamicVectorClass<SubzoneConnectionStruct>::ID_object (0x0056B0B0).
+// VectorClass<ZoneConnectionClass>::operator== (0x0056B0E0).
+// VectorClass<ZoneConnectionClass>::Resize (0x0056B150).
+// VectorClass<ZoneConnectionClass>::Clear (0x0056B280; VectorClass<ZoneConnectionClass> vtable 0x007a5a18 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<ZoneConnectionClass>::ID_object (0x0056B2B0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/map_elements.hpp.
+// VectorClass<ZoneConnectionClass>::ID_pointer (0x0056B310; VectorClass<ZoneConnectionClass> vtable 0x007a5a18 slot 5).
+// ZoneConnectionClass is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// DynamicVectorClass<ZoneConnectionClass>::ID_object (0x0056B480; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/map_elements.hpp.
+// VectorClass<SubzoneTrackingStruct>::operator== (0x0056B4D0).
 
 
 // VectorClass<SubzoneTrackingStruct>::Resize (0x0056B520)
@@ -10185,6 +10233,14 @@ template <> TPoint2D<short> const &TPoint2D<short>::operator+=(TPoint2D<short> c
 // VectorClass<SubzoneTrackingStruct>::Clear (0x0056B740)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<SubzoneTrackingStruct>::ID_object (0x0056B7C0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/subzone_tracking.hpp.
+// VectorClass<SubzoneTrackingStruct>::ID_pointer (0x0056B810; VectorClass<SubzoneTrackingStruct> vtable 0x007a5a38 slot 5).
+// SubzoneTrackingStruct is a size-only stand-in (36 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
 
 
 // DynamicVectorClass<SubzoneTrackingStruct>::Resize (0x0056B840)
@@ -10206,6 +10262,22 @@ template <> bool HashTableClass<unsigned int, SubzoneConnectionStruct>::Add_Obje
 }
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<SubzoneTrackingStruct>::ID_object (0x0056B9F0; virtual slot 4).
+// Layout and behaviour: shared/vector_class.hpp; element comparison: shared/subzone_tracking.hpp.
+// VectorClass<CellClass *>::operator equal (0x0056BA80; VectorClass<CellClass *> vtable 0x007a59b8 slot 1).
+// VectorClass<CellClass *>::Resize (0x0056BAC0; VectorClass<CellClass *> vtable 0x007a59b8 slot 2).
+// VectorClass<CellClass *>::Clear (0x0056BB70; VectorClass<CellClass *> vtable 0x007a59b8 slot 3).
+// VectorClass<CellClass *>::ID_object (0x0056BBA0; VectorClass<CellClass *> vtable 0x007a59b8 slot 4).
+// VectorClass<CellClass *>::ID_pointer (0x0056BBE0; VectorClass<CellClass *> vtable 0x007a59b8 slot 5).
+// VectorClass<HashObject<unsigned int, unsigned int>>::operator== (0x0056BEF0).
+// DynamicVectorClass<HashObject<unsigned int, unsigned int>>::Resize (0x0056BF30).
+// DynamicVectorClass<HashObject<unsigned int, unsigned int>>::ID_object (0x0056C010).
+// VectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::operator== (0x0056C040).
+// DynamicVectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::Resize (0x0056C080).
+// DynamicVectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::ID_object (0x0056C180).
+
+
 // VectorClass<SubzoneTrackingStruct> scalar deleting destructor (??_G) (0x0056C250)
 // Compiler generated with the template vtable.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
@@ -10225,6 +10297,18 @@ SubzoneTrackingStruct &SubzoneTrackingStruct::operator=(SubzoneTrackingStruct co
 // DynamicVectorClass<SubzoneTrackingStruct> scalar deleting destructor (??_G) (0x0056C390)
 // Compiler generated with the template vtable.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<HashObject<unsigned int, unsigned int>>::Resize (0x0056C4C0).
+// VectorClass<HashObject<unsigned int, unsigned int>>::Clear (0x0056C590; VectorClass<HashObject<unsigned int, unsigned int>> vtable 0x007a5af8 slot 3).
+// The element type is left incomplete: Clear does not depend on it.
+// VectorClass<HashObject<unsigned int, unsigned int>>::ID_object (0x0056C5C0).
+// VectorClass<HashObject<unsigned int, unsigned int>>::ID_pointer (0x0056C600; VectorClass<HashObject<unsigned int, unsigned int>> vtable 0x007a5af8 slot 5).
+// HashObject<unsigned int, unsigned int> is a size-only stand-in (8 bytes, from the ID(T const *) divisor);
+// its real fields are not recovered.
+// VectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::Resize (0x0056C6D0).
+// VectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::ID_object (0x0056C800).
 
 
 // DynamicVectorClass<SubzoneConnectionStruct>::operator= (0x0056C9B0)
@@ -10250,3 +10334,9 @@ SubzoneTrackingStruct &SubzoneTrackingStruct::operator=(SubzoneTrackingStruct co
 // VectorClass<SubzoneTrackingStruct>::VectorClass(unsigned int, SubzoneTrackingStruct const *) (0x0056CC40)
 // Template constructor instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::Add (0x0056CD60).
+// Layout and behaviour: shared/vector_class.hpp, element shared/map_elements.hpp. The Map
+// unit's copy (0x00564E38 and 0x00564ED2 add a subzone connection to a hash bucket).

@@ -359,6 +359,30 @@ HRESULT __stdcall LightSourceClass::Load(IStream *stream)
 // LightSourceClass scalar deleting destructor (0x00537C30): compiler generated (the destructor expanded inline); no source of its own.
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<LightSourceClass *>::Clear (0x00537CE0; DynamicVectorClass<LightSourceClass *> vtable 0x007a54b4 slot 3).
+// DynamicVectorClass<LightSourceClass *>::ID_pointer (0x00537D10; DynamicVectorClass<LightSourceClass *> vtable 0x007a54b4 slot 5).
+// VectorClass<LightSourceClass *>::Fetch (0x00537D30; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 6).
+
+
 // DynamicVectorClass<LightSourceClass::PendingCellClass *>::ID(PendingCellClass * const *) (0x00537D70)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2563).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<LightSourceClass::PendingCellClass *>::Fetch (0x00537D90; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 6).
+// VectorClass<LightSourceClass *>::operator equal (0x00537DA0; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 1).
+// VectorClass<LightSourceClass *>::Resize (0x00537DE0; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 2).
+// VectorClass<LightSourceClass *>::Clear (0x00537E90; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 3).
+// VectorClass<LightSourceClass *>::ID_object (0x00537EC0; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 4).
+// VectorClass<LightSourceClass *>::ID_pointer (0x00537F00; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 5).
+// DynamicVectorClass<LightSourceClass *>::Resize (0x00537F20; DynamicVectorClass<LightSourceClass *> vtable 0x007a54b4 slot 2).
+// DynamicVectorClass<LightSourceClass *>::ID_object (0x00537FD0; DynamicVectorClass<LightSourceClass *> vtable 0x007a54b4 slot 4).
+// VectorClass<LightSourceClass::PendingCellClass *>::operator equal (0x00538000; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 1).
+// VectorClass<LightSourceClass::PendingCellClass *>::Resize (0x00538040; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 2).
+// VectorClass<LightSourceClass::PendingCellClass *>::Clear (0x005380F0; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 3).
+// VectorClass<LightSourceClass::PendingCellClass *>::ID_object (0x00538120; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 4).
+// VectorClass<LightSourceClass::PendingCellClass *>::ID_pointer (0x00538160; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 5).
+// DynamicVectorClass<LightSourceClass::PendingCellClass *>::Resize (0x00538180; DynamicVectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a54f4 slot 2).
+// DynamicVectorClass<LightSourceClass::PendingCellClass *>::ID_object (0x00538230; DynamicVectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a54f4 slot 4).

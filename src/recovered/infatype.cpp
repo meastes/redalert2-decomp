@@ -276,6 +276,17 @@ void InfantryTypeClass::Read_Sequence()
 
 extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<AnimTypeClass *>::Fetch (0x0050B1F0; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 6).
+// VectorClass<AnimTypeClass *>::operator equal (0x0050B300; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 1).
+// VectorClass<AnimTypeClass *>::Resize (0x0050B340; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 2).
+// VectorClass<AnimTypeClass *>::Clear (0x0050B3F0; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 3).
+// VectorClass<AnimTypeClass *>::ID_object (0x0050B420; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 4).
+// VectorClass<AnimTypeClass *>::ID_pointer (0x0050B460; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 5).
+// DynamicVectorClass<AnimTypeClass *>::Resize (0x0050B4E0; TypeList<AnimTypeClass *> vtable 0x007a3b3c slot 2).
+// DynamicVectorClass<AnimTypeClass *>::ID_object (0x0050B5E0; TypeList<AnimTypeClass *> vtable 0x007a3b3c slot 4).
+
+
 // The voice and sound name lists (0x0050B610; unknown names skipped).
 TypeList<int> __fastcall Get_Voc_List(CCINIClass &ini, char const *section, char const *entry, TypeList<int> defvalue);
 
@@ -552,6 +563,11 @@ int InfantryTypeClass::Fetch_Heap_ID() const
 
 // InfantryTypeClass scalar deleting destructor (0x0050AF90)
 // Compiler generated after the unit's last member (destructor inlined).
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AnimTypeClass *>::Clear (0x0050B110; TypeList<AnimTypeClass *> vtable 0x007a3b3c slot 3).
+// DynamicVectorClass<AnimTypeClass *>::ID_pointer (0x0050B140; TypeList<AnimTypeClass *> vtable 0x007a3b3c slot 5).
 
 
 // DynamicVectorClass<AnimTypeClass *>::operator= (0x0050B160)

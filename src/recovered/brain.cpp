@@ -248,3 +248,12 @@ HRESULT BrainClass::Load(IStream *stream)
 
 // void *BrainClass::`scalar deleting destructor'(unsigned int flags) (0x00438050)
 // Compiler-generated with the vtable (the destructor inlined). No source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// VectorClass<NeuronClass *>::Fetch (0x004380E0; VectorClass<NeuronClass *> vtable 0x0079cb54 slot 6).
+// VectorClass<NeuronClass *>::operator equal (0x004380F0; VectorClass<NeuronClass *> vtable 0x0079cb54 slot 1).
+// VectorClass<NeuronClass *>::Resize (0x00438130; VectorClass<NeuronClass *> vtable 0x0079cb54 slot 2).
+// VectorClass<NeuronClass *>::Clear (0x004381E0; VectorClass<NeuronClass *> vtable 0x0079cb54 slot 3).
+// VectorClass<NeuronClass *>::ID_object (0x00438210; VectorClass<NeuronClass *> vtable 0x0079cb54 slot 4).
+// VectorClass<NeuronClass *>::ID_pointer (0x00438250; VectorClass<NeuronClass *> vtable 0x0079cb54 slot 5).
