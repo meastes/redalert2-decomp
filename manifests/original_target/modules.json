@@ -42588,5 +42588,34 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 2
+ },
+ "cd": {
+  "source": "src/recovered/cd.cpp",
+  "route": "A",
+  "unit": "cd.cpp",
+  "data": [],
+  "population": "population-3763",
+  "form": "one include block",
+  "switches": [
+   "THEME_SOUND_CONTROLS"
+  ],
+  "include_blocks": [
+   {
+    "before": "0046e4a0",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0046ea40",
+    "bytes": 30,
+    "population": "population-4068",
+    "source": "src/recovered/classes/CDControlClass/CDControlClass_globals_init_0046ea40.cpp",
+    "cause": "frozen in another population's inventory pass (population-4068)"
+   }
+  ],
+  "unit_functions": 7
  }
 }
