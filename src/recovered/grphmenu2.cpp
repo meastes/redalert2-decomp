@@ -1,21 +1,24 @@
+// grphmenu2.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/grphmenu2.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/ini_class.hpp"
+#include "shared/graphic_menu.hpp"
+
+
+// Header-static dynamic initializer of the GraphicMenuAnimItem unit
+// (0x004DF330, _$E): shape_file.hpp's empty rect (0x00A40E38), emitted
+// through shared/graphic_menu.hpp by the drafts of this plan; no source of its own.
+
+
 // GraphicMenuItem *__fastcall Create_Anim_Item(Wstring const &section, INIClass &ini, void *unknown_a,
 // Point2D const *offset) (0x004DF350): a GraphicMenuAnimItem from a menu INI section (ID, Image,
 // Palette, Origin, ActiveRect, Loop, Rate); none without an ID, image or palette. Origin and the
 // active rectangle are moved by offset. Names are hypotheses. The literals convert implicitly to
 // the Wstring overloads; Loop goes through the char const * Get_Bool (Wstring 0x0076E730).
-// @ref ??_C@_02GMH@ID?$AA@=007d52a8
-// @ref ??_C@_05LADG@Image?$AA@=007cfddc
-// @ref ??_C@_07NBFD@Palette?$AA@=007d9e2c
-// @ref ??_C@_06GKHB@Origin?$AA@=007d9e24
-// @ref ??_C@_0L@JDPA@ActiveRect?$AA@=007d9e18
-// @ref ??_C@_04PHFA@Loop?$AA@=007d9e10
-// @ref ??_C@_04GGHG@Rate?$AA@=007cef5c
-// @ref ?unknown_string_83c55c@@3PADA=0083c55c
-// @ref ?Get_Point@INIClass@@QBE?AUINIPoint2D@@ABVWstring@@0ABUPoint2D@@@Z=0050f800
-// @ref ?Get_Rect@INIClass@@QBE?AUINIRect@@ABVWstring@@0ABU2@@Z=0050df70
-// @ref ??0GraphicMenuAnimItem@@QAE@HPAXABUPoint2D@@ABUINIRect@@ABVWstring@@3H_N@Z=004df5f0
-#include "shared/ini_class.hpp"
-#include "shared/graphic_menu.hpp"
 
 extern char unknown_string_83c55c[];
 
@@ -51,3 +54,16 @@ GraphicMenuItem *__fastcall Create_Anim_Item(Wstring const &section, INIClass &i
     int rate = ini.Get_Int(section, "Rate", 5);
     return new GraphicMenuAnimItem(id, unknown_a, origin, area, image, palette, rate, loop);
 }
+
+
+// GraphicMenuAnimItem::~GraphicMenuAnimItem() -- 0x004DF740
+// Deletes the item's animation (virtual destructor), then the base part.
+
+GraphicMenuAnimItem::~GraphicMenuAnimItem()
+{
+    delete Anim;
+}
+
+
+// GraphicMenuAnimItem scalar deleting destructor (0x004DF7B0, ??_G): emitted
+// with the vtable by the destructor's definition; the destructor is expanded inline.
