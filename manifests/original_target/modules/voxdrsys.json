@@ -474,7 +474,7 @@
    "bytes": 3,
    "population": "population-3516",
    "source": "src/recovered/classes/Vector3/Vector3_default_constructor_00717cd0.cpp",
-   "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #3 in accepted.obj (['.CRT$XCU', '_$S27', '_$S24', '_$S21']) [row 00717CD0 00717cd0, source src/recovered/voxdrsys.cpp, object accepted.obj])"
+   "cause": "not exact in the unit's text in any form (one include block, blocks held, lines in place, canonical text): Function symbol ambiguous/missing: ??0Vector3@@QAE@XZ"
   }
  ],
  "unit_functions": 31,
