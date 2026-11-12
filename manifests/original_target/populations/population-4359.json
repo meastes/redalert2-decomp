@@ -4,8 +4,8 @@
     "id": "population-4359",
     "inventory_sha256": "4356c23576f5e4315f7fb3ff7b4c46822e08be8511ca5b1eea5fd37063919827",
     "gaps_sha256": "3f5cac400ea4b813dd16b2bafefb3066a51586ff705934a2b33625bb8d597c70",
-    "historical_population_sha256": "0b601b283621fe0481856e45e315661adb19ae7716ba570ae41643e77e474d3b",
-    "historical_acceptance_sha256": "17d18d3199169cb5d90aa4ec977f6cce415adabec62ec2617c7cd272fa87ac6a"
+    "historical_population_sha256": "19f506f71f7fdb949d97ad5412d290766e8c90859f63415ab20b7636742afdbe",
+    "historical_acceptance_sha256": "0bc9b1c2c4ae8bf2edafd9225add660849cc2e30545e0b18bc2af0511a15a1ca"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -13053,7 +13053,23 @@
     "?Can_Enter_Cell@TunnelLocomotionClass@@UAGHVCell@@@Z": 7279152,
     "?Is_Techno@AbstractClass@@QBE_NXZ": 7309936,
     "?Unlimbo@DriveLocomotionClass@@UAGXXZ": 4851136,
-    "?Unlimbo@ShipLocomotionClass@@UAGXXZ": 6776192
+    "?Unlimbo@ShipLocomotionClass@@UAGXXZ": 6776192,
+    "?Waiting@VQMovieHandle@@UAEXXZ": 5904544,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?Waiting@BinkMovieHandle@@UAEXXZ": 5905152,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "?Shrink@VeinholeMonsterClass@@QAEXXZ": 7409648,
+    "?Grow@VeinholeMonsterClass@@QAEXXZ": 7408560,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?unknown_5e12a0@OwnerDraw@@YIHPAUHWND__@@0@Z": 6165152,
+    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -14111,13 +14127,12 @@
           "resolved": 1948362
         }
       ],
-      "source_sha256": "d4fb8930afe6968dc4e9ef85113745648c0396e90efcb07dab7f27e69bed0f13",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot39_005a6230.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot39_005a6230",
       "source_order": 231526
     },
     {
@@ -16257,13 +16272,12 @@
           "resolved": 4293272343
         }
       ],
-      "source_sha256": "90b73993a481eb280bf5acc0bc73d63f4b55cfca3035aa1909c65681b6cf9882",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_RandomHumanCountryIndex_005a4540.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_RandomHumanCountryIndex_005a4540",
       "source_order": 231509
     },
     {
@@ -16364,13 +16378,12 @@
           "resolved": 4293272167
         }
       ],
-      "source_sha256": "210f1c912754de63142b53b0fa4bcca856bd37cdf8efc755be944d6e14955fe8",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_RandomAICountryIndex_005a45f0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_RandomAICountryIndex_005a45f0",
       "source_order": 231510
     },
     {
@@ -16407,13 +16420,12 @@
           "resolved": 4293842784
         }
       ],
-      "source_sha256": "58b70666c23154be36c54d2e3d4b5814ec79f0b63b083991652d7d0d745e2b55",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot7_005a2cd0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot7_005a2cd0",
       "source_order": 231511
     },
     {
@@ -16546,13 +16558,12 @@
           "resolved": 10736380
         }
       ],
-      "source_sha256": "06d3907cf528b2abbcdd3483b26b7d5d009ba18c9f03d7d3015b6c45e495e339",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot22_005a4250.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot22_005a4250",
       "source_order": 231512
     },
     {
@@ -16733,13 +16744,12 @@
           "resolved": 10691240
         }
       ],
-      "source_sha256": "16a23de77571b0359a23b2cf6e6c764e0597ea0bf5b345aaa243cd5ca8f08b7b",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot28_005a43c0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot28_005a43c0",
       "source_order": 231513
     },
     {
@@ -16808,13 +16818,12 @@
           "resolved": 4293838742
         }
       ],
-      "source_sha256": "208b4a3d81dd0cd4be6db3adcb5cb20047e5a11fd015dc06062885899b0dfbea",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_AssignTeams_005a2d70.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_AssignTeams_005a2d70",
       "source_order": 231514
     },
     {
@@ -16899,13 +16908,12 @@
           "resolved": 4293825036
         }
       ],
-      "source_sha256": "24053d4e564d30e03aa5b986a035db164c96d3baa2825ea0706a0e6c3759a13b",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_Unknown_005A4F20_005a4f20.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_Unknown_005A4F20_005a4f20",
       "source_order": 231515
     },
     {
@@ -16998,13 +17006,12 @@
           "resolved": 7971992
         }
       ],
-      "source_sha256": "b795734bb16a8d854b7c978278cdea73c473eb127169752a089fa5a85acd0d7c",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_UnfixAlliances_005a3ee0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_UnfixAlliances_005a3ee0",
       "source_order": 231516
     },
     {
@@ -17097,13 +17104,12 @@
           "resolved": 10746508
         }
       ],
-      "source_sha256": "e8a3a319e912cdffbd2e47397e061c68e898d88c47f7f91d02d1a4b8e7b46143",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot33_005a4f90.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot33_005a4f90",
       "source_order": 231517
     },
     {
@@ -17324,13 +17330,12 @@
           "resolved": 10746508
         }
       ],
-      "source_sha256": "313fa13c82ae94dcf424ea4507506d7eef4e988916491be5718c3c4b5633735e",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_AssignTeamsAtStart_005a3320.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_AssignTeamsAtStart_005a3320",
       "source_order": 231518
     },
     {
@@ -17439,13 +17444,12 @@
           "resolved": 7971992
         }
       ],
-      "source_sha256": "dcd0a2295e01aa433ec7ceb763f511820a2b2a4417ddad4bda4db99fcff6b39e",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_Unknown_005A3650_005a3650.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_Unknown_005A3650_005a3650",
       "source_order": 231519
     },
     {
@@ -17634,13 +17638,12 @@
           "resolved": 7971988
         }
       ],
-      "source_sha256": "d2d5ce6ce6027cc7c738dc0cf1361a9e90f679ea1a5d98c6c6b0fc9bf7031966",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_Unknown_005A3760_005a3760.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_Unknown_005A3760_005a3760",
       "source_order": 231520
     },
     {
@@ -17693,13 +17696,12 @@
           "resolved": 4293838904
         }
       ],
-      "source_sha256": "2f16a031f3edb3debd6b8b9737477ff3a20607e65656a7252c2620ae57220003",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot20_005a38d0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot20_005a38d0",
       "source_order": 231521
     },
     {
@@ -17784,13 +17786,12 @@
           "resolved": 1959813
         }
       ],
-      "source_sha256": "a59b08eb147810bef298994c4825f8925235b8cc6d648173b1152bc711af22da",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot18_005a3500.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot18_005a3500",
       "source_order": 231522
     },
     {
@@ -17835,13 +17836,12 @@
           "resolved": 4293837041
         }
       ],
-      "source_sha256": "e3943402e0d618254125696639a5005ab3f927be2f4d1a5666d95c172854b0cf",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot19_005a35d0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot19_005a35d0",
       "source_order": 231523
     },
     {
@@ -17934,13 +17934,12 @@
           "resolved": 1961860
         }
       ],
-      "source_sha256": "1785d2441f37e6c0db68d5ad732445d44b87303d50236fdded2dd6484dae6e61",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot25_005a3ca0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot25_005a3ca0",
       "source_order": 231524
     },
     {
@@ -18025,13 +18024,12 @@
           "resolved": 1956605
         }
       ],
-      "source_sha256": "669cc67a3bdb886fe45e6a3271ea3eb7cc8723678e9653e8f3ba4308b001fecf",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_StartingPositionsToHouseBaseCells_005a4170.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_StartingPositionsToHouseBaseCells_005a4170",
       "source_order": 231525
     },
     {
@@ -18212,13 +18210,12 @@
           "resolved": 1951717
         }
       ],
-      "source_sha256": "9045a304ad549b170993843d6fa6970efe4bd15565221fdb06fbb4a8c3c2949f",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot36_005a5350.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot36_005a5350",
       "source_order": 231527
     },
     {
@@ -18343,13 +18340,12 @@
           "resolved": 1951277
         }
       ],
-      "source_sha256": "b199a8620bd226dd8006a667884a6c91bf2a597b2653fa1229cf2b08b877c82b",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot35_005a5570.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot35_005a5570",
       "source_order": 231528
     },
     {
@@ -18402,13 +18398,12 @@
           "resolved": 1976854
         }
       ],
-      "source_sha256": "d0618082c80ded38894ed3158b85b058a1b51575ab6125b302959bb28b3b8e0c",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_Unknown_005A2E50_005a2e50.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_Unknown_005A2E50_005a2e50",
       "source_order": 231529
     },
     {
@@ -18885,13 +18880,12 @@
           "resolved": 7971992
         }
       ],
-      "source_sha256": "1caabedfab7ab264e659be1da7826e23d4cdbe11411838fa7df6f6f81da0fde4",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot8_005a2ef0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot8_005a2ef0",
       "source_order": 231530
     },
     {
@@ -19088,13 +19082,12 @@
           "resolved": 10736988
         }
       ],
-      "source_sha256": "115486771ae602f39322846e16c4033c5e57464c2872ea56661376d66c6eecb6",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot38_005a6040.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot38_005a6040",
       "source_order": 231531
     },
     {
@@ -19827,13 +19820,12 @@
           "resolved": 10744396
         }
       ],
-      "source_sha256": "2fdda3b2a6ef8bb5cbaa2c406911799874003c94b875f595210c139555983d53",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot34_005a46c0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot34_005a46c0",
       "source_order": 231532
     },
     {
@@ -21286,14 +21278,13 @@
           "resolved": 5922553
         }
       ],
-      "source_sha256": "a26ca63f1d4b09ce0ad13dda780bd7a5c46a521de3e4720038fbaca0bfcefaf5",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
       "switch_data_bytes": 40,
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot37_005a5720.cpp",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot37_005a5720",
       "source_order": 231533
     },
     {
@@ -21362,13 +21353,12 @@
           "resolved": 1945580
         }
       ],
-      "source_sha256": "3b9dcbc62fc2304373aeab449331bd5276c3cddf68d740b725a705fd18e6b61a",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_AssignStartingPositionsToHouse_005a3f90.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_AssignStartingPositionsToHouse_005a3f90",
       "source_order": 231534
     },
     {
@@ -21477,13 +21467,12 @@
           "resolved": 10737896
         }
       ],
-      "source_sha256": "f452737b653cc44a38d2eac3337cbfa03347502c70292403fc65b4eb8d7087be",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_FirstValidMapIndex_005a3200.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_FirstValidMapIndex_005a3200",
       "source_order": 231535
     },
     {
@@ -21520,13 +21509,12 @@
           "resolved": 4293840808
         }
       ],
-      "source_sha256": "8e3a1f2ee1e7c18b85124acaadd107484e3053c3d789c3284dc4bae28652b1fb",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot10_005a34b0.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot10_005a34b0",
       "source_order": 231536
     },
     {
@@ -21546,13 +21534,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1191f37eec740e495eda01ae2ac0969bf44c3c661ce4ae90583b5fdc05c0f707",
       "relocations": [],
-      "source_sha256": "c379f5e7c70de8f5321c4ec3f01ecf809bf702a27be1320dae9a88ad4747cf66",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot2_005a6290.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot2_005a6290",
       "source_order": 231537
     },
     {
@@ -21765,13 +21752,12 @@
           "resolved": 4293824527
         }
       ],
-      "source_sha256": "cced03d21cac532701d2866b7b87ddd7e5008e095b3ae9df897ed3eed1de3c59",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot30_005a5000.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot30_005a5000",
       "source_order": 231538
     },
     {
@@ -21984,13 +21970,12 @@
           "resolved": 121172
         }
       ],
-      "source_sha256": "fe1062d890d1c1da9a5d878124a9f0f25d35d85c843fadd53f93afba95934d41",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot31_005a5190.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot31_005a5190",
       "source_order": 231539
     },
     {
@@ -22323,13 +22308,12 @@
           "resolved": 1953323
         }
       ],
-      "source_sha256": "3c9e0e4de0aa0bf0beed5985324fe1cb1b308b9638929c1e9de4760636bd5172",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_DrawTeamDropdown_005a4b70.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_DrawTeamDropdown_005a4b70",
       "source_order": 231540
     },
     {
@@ -22526,13 +22510,12 @@
           "resolved": 4293274721
         }
       ],
-      "source_sha256": "037aeb3bfc4b4b3e3efdf87b11c6bca1e00dea707d2cd804072d7a73769b4f03",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot21_005a3960.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_slot21_005a3960",
       "source_order": 231542
     },
     {
@@ -22705,13 +22688,12 @@
           "resolved": 4293839514
         }
       ],
-      "source_sha256": "49543e00b9d6603d685046229e1254e130c595c77a6fe9beeb1053a3ddf06c1b",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_constructor_005a2960.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_constructor_005a2960",
       "source_order": 231543
     },
     {
@@ -23811,13 +23793,12 @@
           "resolved": 1946045
         }
       ],
-      "source_sha256": "6e2952de99d1711a190b6e334479a16ad2576e259029d929297e5ff7fbc8e7d1",
-      "source": "src/recovered/classes/VectorClass_CoopCampaignClass_ptr/VectorClass_CoopCampaignClass_ptr_constructor_005a6e20.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_CoopCampaignClass_ptr_constructor_005a6e20",
       "source_order": 231549
     },
     {
@@ -24394,13 +24375,12 @@
           "resolved": 10948888
         }
       ],
-      "source_sha256": "ed8202cdfbc92ff95f8714d650f3bd8588efa54625e6e6d31ba0be35247dac67",
-      "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_player_colors_005a3920.cpp",
+      "source_sha256": "579b22235763d2782f4c94e0328e7f4e0b1d703d21a3c93293bd1168498dfe00",
+      "source": "src/recovered/mpcoop.cpp",
       "population": "population-4359",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MPCooperative_unknown_player_colors_005a3920",
       "source_order": 231541
     },
     {
