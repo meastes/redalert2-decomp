@@ -397,8 +397,20 @@ class JoinScreenTests(unittest.TestCase):
         self.assertIn('#include "shared/other.hpp"', held['00000060']['cause'])
         self.assertIn('#define OTHER_SWITCH', held['00000070']['cause'])
 
+    def test_a_join_may_not_empty_a_population(self):
+        # population-2 keeps s1 (screened out), so j1 and j2 may leave it; give j1 a population
+        # of its own and it must stay: the join would leave that population without rows.
+        self.catalog['regions'][2]['population'] = 'population-9'
+        plan = refile_unit.plan_unit(self.catalog, 'u', self.entries, self.texts.__getitem__, {})
+        self.assertEqual([r['entry'] for r in plan['candidates']], [0x40])
+        held = {r['entry']: r for r in plan['residuals']}
+        self.assertEqual(held['00000030']['kind'], 'split')
+        self.assertEqual(held['00000030']['cause'], 'held by population-9; the join would leave that population without rows')
+
     def test_a_unit_that_holds_the_seed_header_lets_seed_rows_try(self):
         self.texts['src/recovered/b.cpp'] = '#include "shared/ghidra_types.hpp"\nint b;'
+        # a row of another unit keeps population-2 alive when its three rows of this unit leave
+        self.catalog['regions'].append(row(0x90, 'population-2', 'src/recovered/elsewhere.cpp'))
         plan = refile_unit.plan_unit(self.catalog, 'u', self.entries, self.texts.__getitem__, {})
         self.assertIn(0x50, [r['entry'] for r in plan['candidates']])
 
