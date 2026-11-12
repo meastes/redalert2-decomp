@@ -230,3 +230,27 @@ translation unit, each unit under its own header state, our headers and names, w
 
 Per unit: `refile_unit.py run UNIT`, `refile_unit.py native`, `./build.command --keep-intermediates --output
 build/gate-UNIT`, `refile_unit.py maps build/gate-UNIT`, the native configure, build and ctest.
+
+### Container member joins on their own frozen bound (lane C1, 2026-11-12; reviewed, docs/DECISIONS.md)
+
+- **Header.** `shared/vector_class.hpp`: a file that selects no member gets every member, as TibSun
+  `code/vector.h` defines every member in the header with no guard (VectorClass :144, :181, :203, :268, :301,
+  :325, :355, :386; DynamicVectorClass :599, :656, :702, :839, :867). Single-member files of residual rows keep
+  their `VECTOR_IMPLEMENT_*` switch. The fully unconditional form is not exact-preserving (96 groups stop compiling,
+  the strict audit refuses 2,243 rows: a whole-class explicit instantiation then emits members no row accounts for).
+  `VECTOR_DECLARATIONS_ONLY` keeps every member undefined in four sources whose text does not reproduce the
+  original unit's list uses (ownrdraw, gamedlg, the `VectorClass<DiskID>` constructor, `VectorClass<EMPulseClass *>`
+  Resize); their rows carry `declarations_only` with a note (canonical.validate_declarations_only; a judgment call
+  in STATUS). `apply_rename --header-users` re-verified 14,178 rows exact.
+- **Joins.** `refile_unit.py join-template UNIT [--into SOURCE] [--dry-run]` and `join-template-batch UNIT...`: a
+  split or flipped residual whose file is a `vector_class.hpp` member joins only when the unit's own use of its
+  lists emits it (the unit's member switches dropped, no explicit instantiation added); the row keeps its one-line
+  description in one run per place, in address order before the next unit row whose address the text names. It
+  keeps its population as `bound_population`: the strict audit reads its bound, gap padding and provenance from
+  that population's pass. A missing gap row is a listed refusal ("Padding with no gap row in the frozen pass"). An
+  own-bound join brings only its relocation names, never the donor population's whole table; a joined row below
+  the module's source order takes a fresh order behind every row; an emptied donor population keeps its record.
+  STATUS shows the rows bound this way (count, bytes, donor populations).
+- **First landing.** globals (`--into header_statics/004d2ba0`, the file that defines its lists: 338 rows,
+  24,669 B, 298 of the 302 flips), house (40 rows, 3,049 B), planmgr (55 rows, 3,624 B). The other 64 units follow
+  as their own landing.

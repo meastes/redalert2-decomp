@@ -4,8 +4,8 @@
     "id": "population-22",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "2aa38bd589e260cebbcb64b720b6f9de60abb72a74f94a5d782d3e303a65e7ca",
-    "historical_acceptance_sha256": "7c3ff2d344773691d42a8b829ecf8b8c542f2c3ba9ea2797f8ab2febcd7cb499"
+    "historical_population_sha256": "c12bbaf15d08f2a402d83f177dd8725db85b97e99782492231f02031322d8eaf",
+    "historical_acceptance_sha256": "fec298ff911c53839ca5407b311239cb6ad84a794bbe0ffea3d34b0516e5742c"
   },
   "references": {
     "_table_42b510": 7980284,
@@ -2710,47 +2710,6 @@
       "source": "src/recovered/classes/VectorClass_SuperClass_ptr/004f8950.cpp",
       "source_sha256": "1ca4d29d755223fe014aff26455697ed088373a7f1c499b218dd207fee964b64",
       "source_order": 2399,
-      "population": "population-22",
-      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 5212576,
-      "method": "4f89a0",
-      "symbol": "??0?$VectorClass@PBVBuildingTypeClass@@@@QAE@IPBQBVBuildingTypeClass@@@Z",
-      "symbol_prefix": "??0?$VectorClass@PBVBuildingTypeClass@@@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 74,
-      "body_sha256": "bec76b3f40aeb78770dfcc3e63eb65b1a40e6fab37039a2a49f7ba1067815f04",
-      "padding_bytes": 6,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "96c3dae06669ccc59af1e3efe0344be0cc5dfd65dca9e4f56c416ad7ea9acf50",
-      "relocations": [
-        {
-          "offset": 26,
-          "kind": 6,
-          "symbol": "??_7?$VectorClass@PBVBuildingTypeClass@@@@6B@",
-          "target": 8007432,
-          "addend": 0,
-          "resolved": 8007432
-        },
-        {
-          "offset": 54,
-          "kind": 20,
-          "symbol": "??2@YAPAXI@Z",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2659901
-        }
-      ],
-      "source": "src/recovered/classes/VectorClass_BuildingTypeClass_ptr/004f89a0.cpp",
-      "source_sha256": "72b6676b0c842fe0d9aebd8c7e7b29840af04d8cd43672af06bb7b006e0a571f",
-      "source_order": 2400,
       "population": "population-22",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"

@@ -5,6 +5,9 @@
 // stay in their own files.
 
 
+// Container members stay undefined here: this text does not yet reproduce the original
+// unit's list uses (shared/vector_class.hpp).
+#define VECTOR_DECLARATIONS_ONLY
 #include "shared/shape_file.hpp"
 #include "shared/unknown_geometry.hpp"
 #include "shared/game_controls_dialog.hpp"

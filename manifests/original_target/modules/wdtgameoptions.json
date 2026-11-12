@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 2707,
+ "compile_group": 2320,
  "code": [
   {
    "symbol": "_$E2",
@@ -227,11 +227,25 @@
    "section": 29
   },
   {
+   "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007a452c",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 83
+  },
+  {
    "symbol": "??_7?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
    "address": "007af0cc",
    "bytes": 4,
    "kind": "vtable",
    "section": 55
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
+   "address": "007af0dc",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 88
   },
   {
    "symbol": "??_7?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@6B@",
@@ -343,8 +357,20 @@
    "kind": "table"
   },
   {
+   "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007a452c",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
    "symbol": "??_7?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
    "address": "007af0cc",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
+   "address": "007af0dc",
    "bytes": 4,
    "kind": "vtable"
   },

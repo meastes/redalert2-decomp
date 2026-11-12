@@ -39,13 +39,30 @@ def count_calibrated(region):
 # plausible but unprovable source forms. Twin-evidenced categories (evidenced inline asm) are not here.
 # split_declaration (review 2026-11-11, docs/DECISIONS.md): a row whose bytes depend on a header keeping a
 # second declaration of a module's class (canonical.validate_split_declaration).
-JUDGMENT_FLAGS = ('count_calibrated', 'split_declaration')
+# declarations_only (review 2026-11-12, docs/DECISIONS.md "Container member joins on their own frozen bound"):
+# a row of a source that keeps every shared/vector_class.hpp member undefined (canonical.validate_declarations_only).
+JUDGMENT_FLAGS = ('count_calibrated', 'split_declaration', 'declarations_only')
 
 
 def judgment_coverage(catalog):
     """(regions, body bytes) of accepted rows carrying any JUDGMENT_FLAGS flag."""
     rows = [r for r in catalog['regions'] if any(r.get(flag) is True for flag in JUDGMENT_FLAGS)]
     return len(rows), sum(r['body_bytes'] for r in rows)
+
+
+def own_bound_coverage(catalog):
+    """(rows, body bytes, donor populations) of rows that compile in a unit's population and
+    take their bound, gap padding and provenance from the frozen pass of `bound_population`
+    (container member joins, docs/DECISIONS.md)."""
+    rows = [r for r in catalog['regions'] if 'bound_population' in r]
+    return len(rows), sum(r['body_bytes'] for r in rows), len({r['bound_population'] for r in rows})
+
+
+def own_bound_line(catalog):
+    rows, body, donors = own_bound_coverage(catalog)
+    return ('| Rows bound by their own frozen population (joined into a unit\'s translation unit; bound, gap '
+            'padding and provenance from `bound_population`\'s pass) | {:,} rows, {:,} bytes, {:,} donor populations |'
+            .format(rows, body, donors))
 
 
 def calibrated_coverage(catalog):
@@ -409,7 +426,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None):
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
-             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + local_path_lines() + [
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog)] + local_path_lines() + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),

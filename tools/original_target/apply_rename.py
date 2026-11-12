@@ -19,7 +19,8 @@ re-verifies exactly the affected translation units:
    "moves": {"src/recovered/.../Old_0076e730.cpp": "src/recovered/.../New_0076e730.cpp"},
    "modules": {"src/recovered/version.cpp": {"draft": "build/class-work/W/version.cpp",
                                               "regions": ["00712b20", "00712b50", ...]}},
-   "options": {"population-3705": ["/O2", "/Ob2", "/G5", "/Gy", "/GR"]}}
+   "options": {"population-3705": ["/O2", "/Ob2", "/G5", "/Gy", "/GR"]},
+   "flags": {"src/recovered/ownrdraw.cpp": {"declarations_only": true, "declarations_only_note": "..."}}}
 
 `modules` gathers accepted regions of one population into one source file
 (the original translation unit's form): the draft becomes the module source,
@@ -36,6 +37,15 @@ no name its accepted relocations bind at another address than the module populat
 table does (the unit's own table has precedence; a joining row adds only names the table
 lacks, never a compiler-numbered one). Both populations recompile and every region of
 both must still reproduce its complete extent (refile_unit.py drives this).
+With `"joins_bound": "own"` (docs/DECISIONS.md "Route A split rows", option (ii)) a
+joining row whose bound the module population's pass does not hold, or holds differently,
+still joins the module's translation unit: it keeps the population that froze it as
+`bound_population`, and the audit reads its bound, gap padding and provenance from that
+population's pass (canonical.bound_population). Nothing else is relaxed: same option
+set, the unit's table has precedence, neither population has a closed compiler-output
+policy, and the row must reproduce its complete extent in the module's unit.
+`flags` sets row fields on every row of a source (a judgment-call flag such as
+`declarations_only` that the changed text requires; canonical.validate_catalog checks it).
 A module item may also give `inline_asm_citation`: {entry: [citation, ...]} for its
 evidenced inline-assembly rows, restated for the per-function attribution (an asm-only
 archive macro counts once per invocation: docs/DECISIONS.md).
@@ -206,9 +216,10 @@ def frozen_bounds(config):
     return bound
 
 
-def join_rows(catalog, module, rows, joins, config):
+def join_rows(catalog, module, rows, joins, config, own_bound=False):
     """Move the `joins` rows into the module's population (see the module docstring);
-    return the populations they leave."""
+    return the populations they leave. `own_bound`: a row the module population's pass
+    does not freeze equally keeps its own frozen population as `bound_population`."""
     home = {r['population'] for r in rows if r['entry'] not in joins}
     if len(home) != 1:
         raise SystemExit('%s: regions of several populations' % module)
@@ -217,6 +228,7 @@ def join_rows(catalog, module, rows, joins, config):
     table = dict(members[0].get('references') or {})
     options = members[0]['options']
     bound = frozen_bounds(config)
+    policies = {p['id'] for p in catalog.get('populations', []) if p.get('compiler_output_policy')}
     left = set()
     for row in rows:
         if row['entry'] not in joins or row['population'] == pid:
@@ -224,20 +236,41 @@ def join_rows(catalog, module, rows, joins, config):
         name = '%s: join %08x' % (module, row['entry'])
         if row['options'] != options:
             raise SystemExit('%s: recorded under another option set' % name)
+        frozen = row.get('bound_population', row['population'])
+        own = bound(frozen, row)
         here = bound(pid, row)
-        if here is None or here != bound(row['population'], row):
-            raise SystemExit('%s: %s holds no equal frozen bound for it' % (name, pid))
+        if frozen == pid:
+            row.pop('bound_population', None)       # back in the population that froze it
+        elif here is None or here != own:
+            if not own_bound:
+                raise SystemExit('%s: %s holds no equal frozen bound for it' % (name, pid))
+            if own is None:
+                raise SystemExit('%s: %s holds no frozen bound for it' % (name, frozen))
+            if {pid, frozen} & policies:
+                raise SystemExit('%s: a closed compiler-output population' % name)
+            row['bound_population'] = frozen
+        else:
+            row.pop('bound_population', None)       # the unit's pass freezes it equally
         own = {}
         for relocation in row.get('relocations') or []:
             own.setdefault(relocation['symbol'], relocation['target'])
         for symbol, target in sorted(own.items()):
             if not COMPILER_NUMBERED.match(symbol) and table.get(symbol, target) != target:
                 raise SystemExit('%s: %s is %08x in %s and %08x in the row' % (name, symbol, table[symbol], pid, target))
-        for symbol, target in sorted({**(row.get('references') or {}), **own}.items()):
+        # An own-bound join brings only the names its accepted relocations bind, never its
+        # donor population's whole table (another unit's COMDAT copies of the unit's own
+        # names would re-bind the unit's vtables and stand-ins).
+        brought = own if 'bound_population' in row else {**(row.get('references') or {}), **own}
+        for symbol, target in sorted(brought.items()):
             if not COMPILER_NUMBERED.match(symbol):
                 table.setdefault(symbol, target)
         left.add(row['population'])
         row['population'] = pid
+        # The build joins a group's sources in the order of their first rows: a joining row
+        # must not move the module ahead of the sources (switch files) its population
+        # already compiles before it. It takes a fresh order behind every row.
+        if row['source_order'] < min(r['source_order'] for r in rows if r['entry'] not in joins):
+            row['source_order'] = max(r['source_order'] for r in catalog['regions']) + 1
     for row in catalog['regions']:
         if row['population'] == pid:
             row['references'] = table
@@ -257,7 +290,9 @@ def apply_modules(catalog, spec, files, removed, config=None):
         if len(rows) != len(entries):
             raise SystemExit('%s: %d of %d regions are accepted' % (module, len(rows), len(entries)))
         if joins:
-            affected |= join_rows(catalog, module, rows, joins, config)
+            if item.get('joins_bound', 'equal') not in ('equal', 'own'):
+                raise SystemExit('%s: joins_bound is "equal" or "own"' % module)
+            affected |= join_rows(catalog, module, rows, joins, config, item.get('joins_bound') == 'own')
         if len({r['population'] for r in rows}) != 1:
             raise SystemExit('%s: regions of several populations' % module)
         files[module] = (REPOSITORY / item['draft']).read_bytes()
@@ -352,6 +387,8 @@ def bind_changed(catalog, populations, files, config):
     audit = None
     for pid in sorted(populations):
         rows = [r for r in catalog['regions'] if r['population'] == pid]
+        if not rows:
+            continue        # every row of the population left through `joins`
         table = rows[0]['references']
         for row in rows:
             if row['source'] not in files:
@@ -566,6 +603,12 @@ def main():
                 if region.get('source_quality_family') == 'ghidra-seed-sweep':
                     region['source_quality_family'] = 'hand-written'    # as accept_sources records it
         sync_headers(catalog)
+        for source, fields in spec.get('flags', {}).items():
+            rows = [r for r in catalog['regions'] if r['source'] == source]
+            if not rows:
+                raise SystemExit('flags: %s is not an accepted source' % source)
+            for row in rows:
+                row.update(fields)
         bind_changed(catalog, populations, sources, config)
         left = leftover(catalog_io.dumps(catalog), spec['renames'])
         if left:    # checked again on the final text; this refuses before compiling
