@@ -42330,5 +42330,168 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 15
+ },
+ "fastmath": {
+  "source": "src/recovered/fastmath.cpp",
+  "route": "A",
+  "unit": "fastmath.cpp",
+  "data": [],
+  "population": "population-3680",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004ba410",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "004ba480",
+    "bytes": 66,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Sin_004ba480.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba4d0",
+    "bytes": 73,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Cos_004ba4d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba520",
+    "bytes": 44,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Sin_4096_004ba520.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba6c0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/004ba6c0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba6d0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/004ba6d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba6e0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/004ba6e0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba8b0",
+    "bytes": 112,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Remap_Sine_Table_004ba8b0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba920",
+    "bytes": 77,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Sin_Float_004ba920.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba970",
+    "bytes": 84,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Cos_Float_004ba970.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004ba9d0",
+    "bytes": 86,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Remap_Asin_Table_004ba9d0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004baa30",
+    "bytes": 36,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Asin_Float_004baa30.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004baa60",
+    "bytes": 42,
+    "population": "population-1994",
+    "source": "src/recovered/unowned/Fast_Acos_Float_004baa60.cpp",
+    "cause": "frozen in another population's inventory pass (population-1994)"
+   },
+   {
+    "kind": "split",
+    "entry": "004baa90",
+    "bytes": 90,
+    "population": "population-1565",
+    "source": "src/recovered/unowned/Remap_Sin4096_Table_004baa90.cpp",
+    "cause": "frozen in another population's inventory pass (population-1565)"
+   },
+   {
+    "kind": "split",
+    "entry": "004baaf0",
+    "bytes": 51,
+    "population": "population-1565",
+    "source": "src/recovered/unowned/Fast_Sin4096_Float_004baaf0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1565)"
+   },
+   {
+    "kind": "split",
+    "entry": "004bab30",
+    "bytes": 112,
+    "population": "population-2217",
+    "source": "src/recovered/unowned/Remap_Atan_Table_004bab30.cpp",
+    "cause": "frozen in another population's inventory pass (population-2217)"
+   },
+   {
+    "kind": "split",
+    "entry": "004baba0",
+    "bytes": 165,
+    "population": "population-2217",
+    "source": "src/recovered/unowned/Fast_Atan2_Float_004baba0.cpp",
+    "cause": "frozen in another population's inventory pass (population-2217)"
+   },
+   {
+    "kind": "split",
+    "entry": "004bac50",
+    "bytes": 64,
+    "population": "population-2217",
+    "source": "src/recovered/unowned/Fast_Atan_Float_004bac50.cpp",
+    "cause": "frozen in another population's inventory pass (population-2217)"
+   },
+   {
+    "kind": "split",
+    "entry": "004bac90",
+    "bytes": 189,
+    "population": "population-2217",
+    "source": "src/recovered/unowned/Clear_Fast_Sin_Entry_004bac90.cpp",
+    "cause": "frozen in another population's inventory pass (population-2217)"
+   }
+  ],
+  "unit_functions": 27
  }
 }
