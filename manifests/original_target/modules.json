@@ -37858,5 +37858,23 @@
    }
   ],
   "unit_functions": 15
+ },
+ "veteran": {
+  "source": "src/recovered/veteran.cpp",
+  "route": "A",
+  "unit": "veteran.cpp",
+  "data": [],
+  "population": "population-3833",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00713360",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 14
  }
 }
