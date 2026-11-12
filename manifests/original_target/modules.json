@@ -42568,5 +42568,25 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 20
+ },
+ "draw": {
+  "source": "src/recovered/draw.cpp",
+  "route": "A",
+  "unit": "draw.cpp",
+  "data": [],
+  "population": "population-3633",
+  "form": "one include block",
+  "switches": [
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "0049eea0",
+    "lines": 6
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 2
  }
 }
