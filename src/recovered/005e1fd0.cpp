@@ -4,17 +4,16 @@
 // Referenced from 0 sites.
 // Ghidra prototype: void __fastcall FUN_005e1fd0(HWND param_1,unsigned char param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
 // delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_005e1fd0 {
 
-extern "C" __declspec(dllimport) undefined4 __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
+extern "C" __declspec(dllimport) unsigned int __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
 
-void __fastcall FUN_005e1fd0(HWND param_1, unsigned char param_2)
+void __fastcall FUN_005e1fd0(void * param_1, unsigned char param_2)
 {
                                         /* WARNING: Subroutine does not return */
     SendMessageA((int)(param_1), (int)(0x4e6), (int)(0), (int)(param_2 & 0xff));

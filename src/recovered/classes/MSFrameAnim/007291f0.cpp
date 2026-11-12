@@ -7,21 +7,18 @@
 // Callees with accepted source:
 //   FUN_005ac690 -> src/recovered/classes/MSAnim/005ac690.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_007291f0 {
 
 extern void __fastcall FUN_005ac690(void);
 extern "C" void* PTR_FUN_007af1bc;
 
-void __fastcall FUN_007291f0(undefined4 *param_1)
+void __fastcall FUN_007291f0(unsigned int *param_1)
 {
-    *param_1 = (undefined4)(&PTR_FUN_007af1bc);
+    *param_1 = (unsigned int)(&PTR_FUN_007af1bc);
     FUN_005ac690();
     return;
 }

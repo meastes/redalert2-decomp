@@ -5,7 +5,6 @@
 // stay in their own files.
 
 
-#include "shared/ghidra_types.hpp"
 #include "shared/cpu_info.hpp"
 #include "shared/crt_string.hpp"
 

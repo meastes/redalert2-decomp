@@ -4,24 +4,21 @@
 // Referenced from 1 site (data).
 // Ghidra prototype: uint __thiscall FUN_0061ac60(int param_1,int param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_0061ac60 {
 
-struct Owner_0061ac60 { uint FUN_0061ac60(int param_2); };
+struct Owner_0061ac60 { unsigned int FUN_0061ac60(int param_2); };
 
-uint Owner_0061ac60::FUN_0061ac60(int param_2)
+unsigned int Owner_0061ac60::FUN_0061ac60(int param_2)
 {
     int param_1 = (int)this;
     if (*(char *)(param_1 + 0xc) == '\0') {
         return 0;
     }
-    return (uint)(param_2 - *(int *)(param_1 + 4)) >> 2;
+    return (unsigned int)(param_2 - *(int *)(param_1 + 4)) >> 2;
 }
 
 }  // namespace seed_0061ac60

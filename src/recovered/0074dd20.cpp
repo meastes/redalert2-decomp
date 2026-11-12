@@ -4,18 +4,17 @@
 // Referenced from 0 sites.
 // Ghidra prototype: void __fastcall FUN_0074dd20(int param_1,int param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
 // Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
 // match the original; edit freely, this file is no longer regenerated.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_0074dd20 {
 
-extern "C" undefined4 DAT_007fd324;
+extern "C" unsigned int DAT_007fd324;
 extern "C" int DAT_00a3fa8c;
-extern "C" undefined4 DAT_00b26a2c;
+extern "C" unsigned int DAT_00b26a2c;
 
 void __fastcall FUN_0074dd20(int param_1, int param_2)
 {

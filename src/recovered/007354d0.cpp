@@ -6,12 +6,9 @@
 // Callees with accepted source:
 //   FUN_004068f0 -> src/recovered/004068f0.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_007354d0 {
 
@@ -31,9 +28,9 @@ extern "C" char s_Communications__Receive_Overrun__007fcf9c[];
 extern "C" char s_Communications__Receive_Queue_Ov_007fcf60[];
 extern "C" char s_Communications__Transmit_Queue_F_007fcefc[];
 
-struct Owner_007354d0 { void FUN_007354d0(uint param_2, byte param_3, int unused_2, int unused_3); };
+struct Owner_007354d0 { void FUN_007354d0(unsigned int param_2, unsigned char param_3, int unused_2, int unused_3); };
 
-void Owner_007354d0::FUN_007354d0(uint param_2, byte param_3, int unused_2, int unused_3)
+void Owner_007354d0::FUN_007354d0(unsigned int param_2, unsigned char param_3, int unused_2, int unused_3)
 {
     int param_1 = (int)this;
     if (param_2 != 0) {

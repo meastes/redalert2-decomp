@@ -4,12 +4,9 @@
 // Referenced from 2 sites (unconditional call).
 // Ghidra prototype: void __thiscall FUN_004eec70(int param_1,int param_2)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_004eec70 {
 
@@ -24,7 +21,7 @@ void Owner_004eec70::FUN_004eec70(int param_2)
     if (0 < *(int *)(param_1 + 0x551c)) {
         do {
             if (*(int *)(*(int *)(param_1 + 0x5510) + iVar1 * 8) == param_2) {
-                *(undefined1 *)(*(int *)(param_1 + 0x5510) + iVar1 * 8 + 4) = 1;
+                *(unsigned char *)(*(int *)(param_1 + 0x5510) + iVar1 * 8 + 4) = 1;
             }
             iVar1 = (int)(iVar1 + 1);
         } while (iVar1 < *(int *)(param_1 + 0x551c));
