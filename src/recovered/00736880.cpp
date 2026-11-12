@@ -4,17 +4,15 @@
 // Referenced from 1 site (unconditional call).
 // Ghidra prototype: void __fastcall FUN_00736880(int param_1)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
+#include "shared/win32_types.hpp"
 
 namespace seed_00736880 {
 
-extern "C" __declspec(dllimport) undefined4 __stdcall GetWindowContextHelpId(int);  // @ref __imp__GetWindowContextHelpId@4=0079a428
-extern "C" __declspec(dllimport) undefined4 __stdcall WinHelpA(int, int, int, int);  // @ref __imp__WinHelpA@16=0079a42c
+extern "C" __declspec(dllimport) unsigned int __stdcall GetWindowContextHelpId(int);  // @ref __imp__GetWindowContextHelpId@4=0079a428
+extern "C" __declspec(dllimport) unsigned int __stdcall WinHelpA(int, int, int, int);  // @ref __imp__WinHelpA@16=0079a42c
 extern "C" char s_SUN_HLP_007fd094[];
 
 void __fastcall FUN_00736880(int param_1)
