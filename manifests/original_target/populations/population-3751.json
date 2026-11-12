@@ -4,8 +4,8 @@
     "id": "population-3751",
     "inventory_sha256": "4cf028dc0cfa5984694c1a708edc47f5598e0c9b2fe4f446af475467e17f15ff",
     "gaps_sha256": "a6baab4335b570045d6f9e8c4fa8338bdb41f2cbf4f1dae35d9c9e4b1e17fb46",
-    "historical_population_sha256": "38c6e6148f9ceabddd31f34d2989606d01c3f231ff0055b0cf84a44af77556a1",
-    "historical_acceptance_sha256": "ad4412d3047a3cf9020f59b78ee7d4499b2aef0909fcedaee21dc8aa8964921c"
+    "historical_population_sha256": "54b83518e06bcf1bbee99f59527584e44f4f0ec97cb0817f5eca32c4f7a414c6",
+    "historical_acceptance_sha256": "f93d2abe204370658105ef51bf38b9a6d1a117cc6943fa84b047fc33025a97e2"
   },
   "references": {
     "??_7rc_ptr_base@@6B@": 8031500,
@@ -8883,7 +8883,19 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
     "??_EReferenceCounted@@UAEPAXI@Z": 6526800,
-    "??_Erc_ptr_base@@UAEPAXI@Z": 6526336
+    "??_Erc_ptr_base@@UAEPAXI@Z": 6526336,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??_GMixFileClass@@UAEPAXI@Z": 5856352,
+    "??_7MixFileClass@@6B@": 8021104,
+    "??1MixFileClass@@UAE@XZ": 5854752,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "??0MixFileClass@@QAE@PBDPBVPKey@@@Z": 5853936,
+    "?Print_CRCs@@YIXPAVEventClass@@@Z": 6464352,
+    "?Delete@?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@QAE_NH@Z": 6482432,
+    "_?dir@?4??Edge_Scroll_00669EC0@ScrollClass@@QAEXABUPoint2D@@@Z@4UUnknownFacingDir@@A": 11235488,
+    "_?sizes@?1??Draw_NonMagnetic_007238b0@WaveClass@@QAEXABUCoordStruct@@0@Z@4PAY03UVector3@@A": 11505992,
+    "??_EMixFileClass@@UAEPAXI@Z": 5856352,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -8946,8 +8958,8 @@
           "resolved": 8031508
         }
       ],
-      "source_sha256": "27c272558fa41ae9883672a551fd36c221b7ddb1f3c082a675b7f5c9f24f777b",
-      "source": "src/recovered/classes/ReferenceCounted/00639710.cpp",
+      "source_sha256": "5a9b9cd1ee8c638fd767ab3d2b972795d8ea8fe2ff0329c91709e002b318930c",
+      "source": "src/recovered/readline.cpp",
       "population": "population-3751",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -8988,8 +9000,8 @@
           "resolved": 1344980
         }
       ],
-      "source_sha256": "3deefc29878f8f770bb2b3c3e32bb2c75ac15ad8f792c3f5968e59448ffdd43d",
-      "source": "src/recovered/classes/ReferenceCounted/00639750.cpp",
+      "source_sha256": "5a9b9cd1ee8c638fd767ab3d2b972795d8ea8fe2ff0329c91709e002b318930c",
+      "source": "src/recovered/readline.cpp",
       "population": "population-3751",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -9013,8 +9025,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9fa697955e6e50ca514c5e17cfc025b33f6dcb749299caabf3bb95c6a10fda65",
       "relocations": [],
-      "source_sha256": "aec99e24b4430cf38dc534292e99fcf1e0a72aaf84d3e1ba97e0e370a2dc8674",
-      "source": "src/recovered/classes/ReferenceCounted/00639740.cpp",
+      "source_sha256": "5a9b9cd1ee8c638fd767ab3d2b972795d8ea8fe2ff0329c91709e002b318930c",
+      "source": "src/recovered/readline.cpp",
       "population": "population-3751",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -9063,13 +9075,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "d8db9c6fc9ece771809e8342c8c5548c1e4c49f87e05f0ed84e2271678e76933",
       "relocations": [],
-      "source_sha256": "70662b26f42d13004074943f0ceab2b58c9b3fc3446b01c266ee58d89f07feab",
-      "source": "src/recovered/classes/ReferenceCounted/ReferenceCounted_Release_00639720.cpp",
+      "source_sha256": "5a9b9cd1ee8c638fd767ab3d2b972795d8ea8fe2ff0329c91709e002b318930c",
+      "source": "src/recovered/readline.cpp",
       "population": "population-3751",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ReferenceCounted_Release_00639720",
       "source_order": 166135
     },
     {
@@ -9258,13 +9269,12 @@
           "resolved": 1286810
         }
       ],
-      "source_sha256": "d76874bdf95a9e603c2b17ccfa68baff7f794dcd2af817fb415dbe0c8dbb5956",
-      "source": "src/recovered/unowned/Read_Line_006395c0.cpp",
+      "source_sha256": "5a9b9cd1ee8c638fd767ab3d2b972795d8ea8fe2ff0329c91709e002b318930c",
+      "source": "src/recovered/readline.cpp",
       "population": "population-3751",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Read_Line_006395c0",
       "source_order": 166132
     },
     {
@@ -9284,13 +9294,12 @@
       "full_extent_bytes": 160,
       "full_extent_sha256": "825680efba1d91419126948a95d058528ed119937820c0b6e2ed3ac7f5466abd",
       "relocations": [],
-      "source_sha256": "1e60993b9050810129f71ef81b89c5832d83c6d4a2dc588e0a602ee95ccf85bd",
-      "source": "src/recovered/unowned/Read_Line_00639670.cpp",
+      "source_sha256": "5a9b9cd1ee8c638fd767ab3d2b972795d8ea8fe2ff0329c91709e002b318930c",
+      "source": "src/recovered/readline.cpp",
       "population": "population-3751",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Read_Line_00639670",
       "source_order": 166133
     }
   ]
