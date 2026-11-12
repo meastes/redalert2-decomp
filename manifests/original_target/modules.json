@@ -43704,5 +43704,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 32
+ },
+ "bullettype": {
+  "source": "src/recovered/bullettype.cpp",
+  "route": "A",
+  "unit": "bullettype.cpp",
+  "data": [],
+  "population": "population-2468",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004642f0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 33
  }
 }
