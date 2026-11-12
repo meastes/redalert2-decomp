@@ -26401,5 +26401,26 @@
    }
   ],
   "unit_functions": 70
+ },
+ "mpmath": {
+  "source": "src/recovered/mpmath.cpp",
+  "route": "A",
+  "unit": "mpmath.cpp",
+  "data": [],
+  "population": "population-4211",
+  "form": "one include block",
+  "switches": [
+   "SEMI_UPPER_MOST_BIT",
+   "SEMI_MASK"
+  ],
+  "include_blocks": [
+   {
+    "before": "005a7530",
+    "lines": 4
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 69
  }
 }
