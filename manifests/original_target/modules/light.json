@@ -1,0 +1,1109 @@
+{
+ "module": "light",
+ "source": "src/recovered/light.cpp",
+ "header": null,
+ "population": "population-4427",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2750,
+ "code": [
+  {
+   "symbol": "_$E2",
+   "entry": "00536f30",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "_$E5",
+   "entry": "00536f60",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E8",
+   "entry": "00536f80",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E11",
+   "entry": "00536fa0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E14",
+   "entry": "00536fc0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E17",
+   "entry": "00536fe0",
+   "body_bytes": 19,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "_$E20",
+   "entry": "00537000",
+   "body_bytes": 49,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "_$E23",
+   "entry": "00537040",
+   "body_bytes": 33,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "_$E26",
+   "entry": "00537070",
+   "body_bytes": 44,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "_$E29",
+   "entry": "005370a0",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E32",
+   "entry": "005370d0",
+   "body_bytes": 15,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "_$E35",
+   "entry": "005370e0",
+   "body_bytes": 18,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "_$E38",
+   "entry": "00537100",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E51",
+   "entry": "00537120",
+   "body_bytes": 61,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "_$E49",
+   "entry": "00537160",
+   "body_bytes": 59,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "_$E57",
+   "entry": "005371a0",
+   "body_bytes": 61,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "_$E54",
+   "entry": "005371e0",
+   "body_bytes": 88,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "??0LightSourceClass@@QAE@UCoordStruct@@HHHHH@Z",
+   "entry": "00537240",
+   "body_bytes": 194,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "??0LightSourceClass@@QAE@XZ",
+   "entry": "00537310",
+   "body_bytes": 169,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "??0LightSourceClass@@QAE@ABVNoInitClass@@@Z",
+   "entry": "005373c0",
+   "body_bytes": 46,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "??1LightSourceClass@@UAE@XZ",
+   "entry": "005373f0",
+   "body_bytes": 141,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "?Clear_All@LightSourceClass@@SAXXZ",
+   "entry": "00537480",
+   "body_bytes": 180,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "entry": "00537540",
+   "body_bytes": 24,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "?Deactivate@LightSourceClass@@QAEX_N@Z",
+   "entry": "00537560",
+   "body_bytes": 24,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "?Change@LightSourceClass@@QAEXHHHH_N@Z",
+   "entry": "00537580",
+   "body_bytes": 70,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?Unknown_005375D0@LightSourceClass@@QAEX_N@Z",
+   "entry": "005375d0",
+   "body_bytes": 605,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "?Unknown_00537830@LightSourceClass@@SIXH_N@Z",
+   "entry": "00537830",
+   "body_bytes": 793,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?GetClassID@LightSourceClass@@UAGJPAUGUID@@@Z",
+   "entry": "00537b60",
+   "body_bytes": 56,
+   "padding_bytes": 8
+  },
+  {
+   "symbol": "?Load@LightSourceClass@@UAGJPAUIStream@@@Z",
+   "entry": "00537ba0",
+   "body_bytes": 69,
+   "padding_bytes": 11
+  },
+  {
+   "symbol": "??_GLightSourceClass@@UAEPAXI@Z",
+   "entry": "00537c30",
+   "body_bytes": 161,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?ID@?$DynamicVectorClass@PAVPendingCellClass@LightSourceClass@@@@UAEHPBQAVPendingCellClass@LightSourceClass@@@Z",
+   "entry": "00537d70",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  }
+ ],
+ "code_bytes": 3456,
+ "data": [
+  {
+   "symbol": "__real@8@40008000000000000000",
+   "address": "0079a6f8",
+   "bytes": 8,
+   "kind": "table",
+   "section": 7
+  },
+  {
+   "symbol": "__real@8@40078000000000000000",
+   "address": "0079a700",
+   "bytes": 8,
+   "kind": "table",
+   "section": 8
+  },
+  {
+   "symbol": "__real@8@3fff8000000000000000",
+   "address": "0079a708",
+   "bytes": 8,
+   "kind": "table",
+   "section": 13
+  },
+  {
+   "symbol": "__real@8@4004b400000000000000",
+   "address": "0079a710",
+   "bytes": 8,
+   "kind": "table",
+   "section": 16
+  },
+  {
+   "symbol": "__real@8@4004f000000000000000",
+   "address": "0079a718",
+   "bytes": 8,
+   "kind": "table",
+   "section": 19
+  },
+  {
+   "symbol": "__real@8@4005b400000000000000",
+   "address": "0079a720",
+   "bytes": 8,
+   "kind": "table",
+   "section": 22
+  },
+  {
+   "symbol": "__real@8@3ffe8000000000000000",
+   "address": "0079a728",
+   "bytes": 8,
+   "kind": "table",
+   "section": 25
+  },
+  {
+   "symbol": "__real@8@3ff78000000000000000",
+   "address": "0079a730",
+   "bytes": 8,
+   "kind": "table",
+   "section": 28
+  },
+  {
+   "symbol": "__real@8@00000000000000000000",
+   "address": "0079b610",
+   "bytes": 8,
+   "kind": "table",
+   "section": 80
+  },
+  {
+   "symbol": "_unknown_geometry_sixty",
+   "address": "007a54a0",
+   "bytes": 16,
+   "kind": "table",
+   "section": 5
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVLightSourceClass@@@@6B@",
+   "address": "007a54b4",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 41
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVLightSourceClass@@@@6B@",
+   "address": "007a54d4",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 44
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVPendingCellClass@LightSourceClass@@@@6B@",
+   "address": "007a54f4",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 47
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVPendingCellClass@LightSourceClass@@@@6B@",
+   "address": "007a5514",
+   "bytes": 28,
+   "kind": "vtable",
+   "section": 50
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BINoticeSource@@@",
+   "address": "007a5534",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 53
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BINoticeSink@@@",
+   "address": "007a553c",
+   "bytes": 4,
+   "kind": "vtable",
+   "section": 54
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BIRTTITypeInfo@@@",
+   "address": "007a5544",
+   "bytes": 24,
+   "kind": "vtable",
+   "section": 55
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BIPersistStream@@@",
+   "address": "007a5560",
+   "bytes": 96,
+   "kind": "vtable",
+   "section": 56
+  },
+  {
+   "symbol": "_?_update_interval@?1??Unknown_00537830@LightSourceClass@@SIXH_N@Z@4IA",
+   "address": "007df634",
+   "bytes": 4,
+   "kind": "static",
+   "section": 3
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "__real@8@40008000000000000000",
+   "address": "0079a6f8",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@40078000000000000000",
+   "address": "0079a700",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3fff8000000000000000",
+   "address": "0079a708",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4004b400000000000000",
+   "address": "0079a710",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4004f000000000000000",
+   "address": "0079a718",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@4005b400000000000000",
+   "address": "0079a720",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3ffe8000000000000000",
+   "address": "0079a728",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@3ff78000000000000000",
+   "address": "0079a730",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "__real@8@00000000000000000000",
+   "address": "0079b610",
+   "bytes": 8,
+   "kind": "table"
+  },
+  {
+   "symbol": "_unknown_geometry_sixty",
+   "address": "007a54a0",
+   "bytes": 16,
+   "kind": "table"
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVLightSourceClass@@@@6B@",
+   "address": "007a54b4",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVLightSourceClass@@@@6B@",
+   "address": "007a54d4",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PAVPendingCellClass@LightSourceClass@@@@6B@",
+   "address": "007a54f4",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorClass@PAVPendingCellClass@LightSourceClass@@@@6B@",
+   "address": "007a5514",
+   "bytes": 28,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BINoticeSource@@@",
+   "address": "007a5534",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BINoticeSink@@@",
+   "address": "007a553c",
+   "bytes": 4,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BIRTTITypeInfo@@@",
+   "address": "007a5544",
+   "bytes": 24,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7LightSourceClass@@6BIPersistStream@@@",
+   "address": "007a5560",
+   "bytes": 96,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "_?_update_interval@?1??Unknown_00537830@LightSourceClass@@SIXH_N@Z@4IA",
+   "address": "007df634",
+   "bytes": 4,
+   "kind": "static"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "00692330",
+   "symbol": "??0LightSourceClass@@QAE@XZ",
+   "target": "00537310",
+   "function_entry": true
+  },
+  {
+   "site": "006378c0",
+   "symbol": "?Change@LightSourceClass@@QAEXHHHH_N@Z",
+   "target": "00537580",
+   "function_entry": true
+  },
+  {
+   "site": "00637f50",
+   "symbol": "?Change@LightSourceClass@@QAEXHHHH_N@Z",
+   "target": "00537580",
+   "function_entry": true
+  },
+  {
+   "site": "00439240",
+   "symbol": "?Deactivate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537560",
+   "function_entry": true
+  },
+  {
+   "site": "0044d6c0",
+   "symbol": "?Deactivate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537560",
+   "function_entry": true
+  },
+  {
+   "site": "0044d3e0",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  },
+  {
+   "site": "0044d600",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  },
+  {
+   "site": "00637640",
+   "symbol": "??0LightSourceClass@@QAE@UCoordStruct@@HHHHH@Z",
+   "target": "00537240",
+   "function_entry": true
+  },
+  {
+   "site": "00637640",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  },
+  {
+   "site": "00637640",
+   "symbol": "?Change@LightSourceClass@@QAEXHHHH_N@Z",
+   "target": "00537580",
+   "function_entry": true
+  },
+  {
+   "site": "004426d0",
+   "symbol": "??0LightSourceClass@@QAE@UCoordStruct@@HHHHH@Z",
+   "target": "00537240",
+   "function_entry": true
+  },
+  {
+   "site": "004426d0",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  },
+  {
+   "site": "0053d890",
+   "symbol": "?Unknown_00537830@LightSourceClass@@SIXH_N@Z",
+   "target": "00537830",
+   "function_entry": true
+  },
+  {
+   "site": "0044ab80",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  },
+  {
+   "site": "00445b30",
+   "symbol": "?Deactivate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537560",
+   "function_entry": true
+  },
+  {
+   "site": "00445b30",
+   "symbol": "?Deactivate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537560",
+   "function_entry": true
+  },
+  {
+   "site": "0065d370",
+   "symbol": "?Clear_All@LightSourceClass@@SAXXZ",
+   "target": "00537480",
+   "function_entry": true
+  },
+  {
+   "site": "0043d3a0",
+   "symbol": "??0LightSourceClass@@QAE@UCoordStruct@@HHHHH@Z",
+   "target": "00537240",
+   "function_entry": true
+  },
+  {
+   "site": "0043d3a0",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  },
+  {
+   "site": "0043ee70",
+   "symbol": "?Deactivate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537560",
+   "function_entry": true
+  },
+  {
+   "site": "00444660",
+   "symbol": "?Activate@LightSourceClass@@QAEX_N@Z",
+   "target": "00537540",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "??0AbstractClass@@QAE@ABVNoInitClass@@@Z",
+   "address": "0040ff60"
+  },
+  {
+   "symbol": "??0AbstractClass@@QAE@XZ",
+   "address": "0040ff10"
+  },
+  {
+   "symbol": "??1AbstractClass@@UAE@XZ",
+   "address": "0040ff90"
+  },
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z",
+   "address": "00548070"
+  },
+  {
+   "symbol": "??BMillisecondTimerClass@@QBENXZ",
+   "address": "005935e0"
+  },
+  {
+   "symbol": "??_G?$DynamicVectorClass@PAVLightSourceClass@@@@UAEPAXI@Z",
+   "address": "005382b0"
+  },
+  {
+   "symbol": "??_G?$DynamicVectorClass@PAVPendingCellClass@LightSourceClass@@@@UAEPAXI@Z",
+   "address": "00538350"
+  },
+  {
+   "symbol": "??_G?$VectorClass@PAVLightSourceClass@@@@UAEPAXI@Z",
+   "address": "00538260"
+  },
+  {
+   "symbol": "??_G?$VectorClass@PAVPendingCellClass@LightSourceClass@@@@UAEPAXI@Z",
+   "address": "00538300"
+  },
+  {
+   "symbol": "??_G?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z",
+   "address": null
+  },
+  {
+   "symbol": "?AI@AbstractClass@@UAEXXZ",
+   "address": "00410310"
+  },
+  {
+   "symbol": "?AddRef@AbstractClass@@UAGKXZ",
+   "address": "004100a0"
+  },
+  {
+   "symbol": "?Center_Coord@AbstractClass@@UBE?AUCoordStruct@@XZ",
+   "address": "00410260"
+  },
+  {
+   "symbol": "?Compute_CRC@LightSourceClass@@UBEXAAVWWCRCEngine@@@Z",
+   "address": "00537b50"
+  },
+  {
+   "symbol": "?Create_ID@AbstractClass@@UAGXXZ",
+   "address": "0040ffd0"
+  },
+  {
+   "symbol": "?Detach@AbstractClass@@UAEXPAV1@_N@Z",
+   "address": "00410220"
+  },
+  {
+   "symbol": "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z",
+   "address": "006ecb90"
+  },
+  {
+   "symbol": "?Fetch_Heap_ID@AbstractClass@@UBEHXZ",
+   "address": "00410250"
+  },
+  {
+   "symbol": "?Fetch_ID@AbstractClass@@UAGJXZ",
+   "address": "0040ffc0"
+  },
+  {
+   "symbol": "?Flag_To_Redraw@GScreenClass@@UAEXH@Z",
+   "address": "004e09a0"
+  },
+  {
+   "symbol": "?GetSizeMax@AbstractClass@@UAGJPATULARGE_INTEGER@@@Z",
+   "address": "00410180"
+  },
+  {
+   "symbol": "?Has_Cell@MapClass@@QAE_NABVCell@@@Z",
+   "address": "005480b0"
+  },
+  {
+   "symbol": "?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z",
+   "address": "00410320"
+  },
+  {
+   "symbol": "?INoticeSource_Unknown@AbstractClass@@UAGXXZ",
+   "address": "00410330"
+  },
+  {
+   "symbol": "?In_Air@AbstractClass@@UBE_NXZ",
+   "address": "004102d0"
+  },
+  {
+   "symbol": "?Init@AbstractClass@@UAEXXZ",
+   "address": "00410210"
+  },
+  {
+   "symbol": "?Init_Drawer@CellClass@@QAEXPAVLightConvertClass@@HHHHH@Z",
+   "address": "004790f0"
+  },
+  {
+   "symbol": "?IsDirty@AbstractClass@@UAGJXZ",
+   "address": "004101f0"
+  },
+  {
+   "symbol": "?Is_Inactive@AbstractClass@@UBE_NXZ",
+   "address": "004101e0"
+  },
+  {
+   "symbol": "?Load@AbstractClass@@UAGJPAUIStream@@@Z",
+   "address": "00410120"
+  },
+  {
+   "symbol": "?Map@@3VMouseClass@@A",
+   "address": "008324e0"
+  },
+  {
+   "symbol": "?MillisecondTimer@@3VMillisecondTimerClass@@A",
+   "address": "00837448"
+  },
+  {
+   "symbol": "?On_Ground@AbstractClass@@UBE_NXZ",
+   "address": "004102c0"
+  },
+  {
+   "symbol": "?Options@@3VOptionsClass@@A",
+   "address": "00a40b18"
+  },
+  {
+   "symbol": "?Owner@AbstractClass@@UBEHXZ",
+   "address": "00410230"
+  },
+  {
+   "symbol": "?Owning_House@AbstractClass@@UBEPAVHouseClass@@XZ",
+   "address": "00410240"
+  },
+  {
+   "symbol": "?Pick_Drawer@CellClass@@QBEXAAPAVLightConvertClass@@AAH1111@Z",
+   "address": "00479310"
+  },
+  {
+   "symbol": "?QueryInterface@AbstractClass@@UAGJABUGUID@@PAPAX@Z",
+   "address": "00410000"
+  },
+  {
+   "symbol": "?Release@AbstractClass@@UAGKXZ",
+   "address": "004100b0"
+  },
+  {
+   "symbol": "?Save@LightSourceClass@@UAGJPAUIStream@@H@Z",
+   "address": "00537bf0"
+  },
+  {
+   "symbol": "?Unknown_00529710@@YI_NH_N@Z",
+   "address": "00529710"
+  },
+  {
+   "symbol": "?What_Am_I@AbstractClass@@UAGHXZ",
+   "address": "0040ffb0"
+  },
+  {
+   "symbol": "?unknown_flag_7df630@@3_NA",
+   "address": "007df630"
+  },
+  {
+   "symbol": "?unknown_math_4ba520@@YANN@Z",
+   "address": "004ba520"
+  },
+  {
+   "symbol": "?unknown_math_4ba5b0@@YANN@Z",
+   "address": "004ba5b0"
+  },
+  {
+   "symbol": "?unknown_slot19@AbstractClass@@UBE?AUCoordStruct@@PAVTechnoClass@@@Z",
+   "address": "00410290"
+  },
+  {
+   "symbol": "?unknown_slot22@AbstractClass@@UBE?AUCoordStruct@@XZ",
+   "address": "004102e0"
+  },
+  {
+   "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
+   "address": "004ba410"
+  },
+  {
+   "symbol": "_CLSID_LightSource",
+   "address": "007a1e30"
+  },
+  {
+   "symbol": "__CIpow",
+   "address": "007821b0"
+  },
+  {
+   "symbol": "__fltused",
+   "address": null
+  },
+  {
+   "symbol": "__ftol",
+   "address": "0077f110"
+  },
+  {
+   "symbol": "_atexit",
+   "address": "0078298a"
+  }
+ ],
+ "route": "A",
+ "unit": "light.cpp",
+ "form": "include blocks held",
+ "switches": [
+  "RA2_LIGHT_SOURCE_FLAT_TINT",
+  "VECTOR_IMPLEMENT_ALL"
+ ],
+ "include_blocks": [],
+ "held_rows": [
+  {
+   "entry": "00537120",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537160",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005371a0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005371e0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537240",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537310",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005373f0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537480",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "005375d0",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537830",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537c30",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  },
+  {
+   "entry": "00537d70",
+   "cause": "differs when the lines of later files are gathered ahead of it"
+  }
+ ],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "split",
+   "entry": "00537b50",
+   "bytes": 13,
+   "population": "population-18",
+   "source": "src/recovered/classes/LightSourceClass/00537b50.cpp",
+   "cause": "frozen in another population's inventory pass (population-18)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537bf0",
+   "bytes": 29,
+   "population": "population-67",
+   "source": "src/recovered/classes/LightSourceClass/00537bf0.cpp",
+   "cause": "frozen in another population's inventory pass (population-67)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537c10",
+   "bytes": 6,
+   "population": "population-09",
+   "source": "src/recovered/classes/LightSourceClass/00537c10.cpp",
+   "cause": "frozen in another population's inventory pass (population-09)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537c20",
+   "bytes": 6,
+   "population": "population-09",
+   "source": "src/recovered/classes/LightSourceClass/00537c20.cpp",
+   "cause": "frozen in another population's inventory pass (population-09)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537ce0",
+   "bytes": 42,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/DynamicVectorClass_LightSourceClass_ptr_Clear_00537ce0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537d10",
+   "bytes": 27,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/DynamicVectorClass_LightSourceClass_ptr_ID_pointer_00537d10.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537d30",
+   "bytes": 13,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/VectorClass_LightSourceClass_ptr_Fetch_00537d30.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537d40",
+   "bytes": 42,
+   "population": "population-130",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr/00537d40.cpp",
+   "cause": "frozen in another population's inventory pass (population-130)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537d90",
+   "bytes": 13,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/VectorClass_LightSourceClass__PendingCellClass_ptr_Fetch_00537d90.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537da0",
+   "bytes": 62,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/VectorClass_LightSourceClass_ptr_operator_equal_00537da0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537de0",
+   "bytes": 174,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/VectorClass_LightSourceClass_ptr_Resize_00537de0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537e90",
+   "bytes": 39,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/VectorClass_LightSourceClass_ptr_Clear_00537e90.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537ec0",
+   "bytes": 51,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/VectorClass_LightSourceClass_ptr_ID_object_00537ec0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537f00",
+   "bytes": 27,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/VectorClass_LightSourceClass_ptr_ID_pointer_00537f00.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537f20",
+   "bytes": 176,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/DynamicVectorClass_LightSourceClass_ptr_Resize_00537f20.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00537fd0",
+   "bytes": 38,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/DynamicVectorClass_LightSourceClass_ptr_ID_object_00537fd0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538000",
+   "bytes": 62,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/VectorClass_LightSourceClass__PendingCellClass_ptr_operator_equal_00538000.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538040",
+   "bytes": 174,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/VectorClass_LightSourceClass__PendingCellClass_ptr_Resize_00538040.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "005380f0",
+   "bytes": 39,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/VectorClass_LightSourceClass__PendingCellClass_ptr_Clear_005380f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538120",
+   "bytes": 51,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/VectorClass_LightSourceClass__PendingCellClass_ptr_ID_object_00538120.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538160",
+   "bytes": 27,
+   "population": "population-1597",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/VectorClass_LightSourceClass__PendingCellClass_ptr_ID_pointer_00538160.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538180",
+   "bytes": 176,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr_Resize_00538180.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538230",
+   "bytes": 38,
+   "population": "population-1597",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr_ID_object_00538230.cpp",
+   "cause": "frozen in another population's inventory pass (population-1597)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538260",
+   "bytes": 73,
+   "population": "population-15",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/00538260.cpp",
+   "cause": "frozen in another population's inventory pass (population-15)"
+  },
+  {
+   "kind": "split",
+   "entry": "005382b0",
+   "bytes": 73,
+   "population": "population-15",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/005382b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-15)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538300",
+   "bytes": 73,
+   "population": "population-15",
+   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/00538300.cpp",
+   "cause": "frozen in another population's inventory pass (population-15)"
+  },
+  {
+   "kind": "split",
+   "entry": "00538350",
+   "bytes": 73,
+   "population": "population-12",
+   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr/00538350.cpp",
+   "cause": "frozen in another population's inventory pass (population-12)"
+  }
+ ],
+ "unit_functions": 60,
+ "data_unproven": [
+  {
+   "symbol": "_$S3",
+   "reason": "no original address bound"
+  },
+  {
+   "symbol": "??_7?$VectorClass@USubzoneConnectionStruct@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$VectorClass@USubzoneConnectionStruct@@@@UAEPAXI@Z"
+  }
+ ],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 27,
+  "bytes": 1617
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}

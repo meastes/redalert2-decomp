@@ -1,0 +1,755 @@
+{
+ "module": "auddev",
+ "source": "src/recovered/auddev.cpp",
+ "header": null,
+ "population": "population-4369",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 2709,
+ "code": [
+  {
+   "symbol": "?Audio_Device_Update@@YIHPAUAudioDevice@@@Z",
+   "entry": "00402f60",
+   "body_bytes": 585,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?Reset@AudioTimeSpan@@QAEXXZ",
+   "entry": "00403820",
+   "body_bytes": 66,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "?Set@AudioTimeSpan@@QAEX_J@Z",
+   "entry": "00403870",
+   "body_bytes": 48,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Set_08@AudioTimeSpan@@QAEX_J@Z",
+   "entry": "004038a0",
+   "body_bytes": 17,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Set_20@AudioTimeSpan@@QAEX_J@Z",
+   "entry": "004038c0",
+   "body_bytes": 17,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Is_Due@AudioTimeSpan@@QAEH_J@Z",
+   "entry": "004038e0",
+   "body_bytes": 52,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?Tick@AudioTimeSpan@@QAEX_J@Z",
+   "entry": "00403920",
+   "body_bytes": 149,
+   "padding_bytes": 11
+  },
+  {
+   "symbol": "?Format@AudioTimeSpan@@QAIXPAD@Z",
+   "entry": "004039c0",
+   "body_bytes": 177,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?Audio_Device_Dump@@YIXPAUAudioDevice@@P6IXPBD@ZH@Z",
+   "entry": "00403a80",
+   "body_bytes": 606,
+   "padding_bytes": 2
+  }
+ ],
+ "code_bytes": 1808,
+ "data": [
+  {
+   "symbol": "??_C@_0CC@IMPB@?$CF05dms?5?$CI?$CF04d?0?$CF04d?0?$CF04d?0?$HO?$CF2d?$CJ?5?$CFc?5@",
+   "address": "007cc978",
+   "bytes": 34,
+   "kind": "string",
+   "section": 17
+  },
+  {
+   "symbol": "??_C@_0CI@ONHE@?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@",
+   "address": "007cc99c",
+   "bytes": 40,
+   "kind": "string",
+   "section": 20
+  },
+  {
+   "symbol": "??_C@_0BO@FFP@?$CD?$CF2d?5?3?$CFs?3?$CFs?3?$CFs?3?$CF4d?3?$CF3d?3?$CF?410s?6?$AA@",
+   "address": "007cc9c4",
+   "bytes": 30,
+   "kind": "string",
+   "section": 21
+  },
+  {
+   "symbol": "??_C@_0BA@KCCG@?$CF02d?9?$CF2d?9?$CFc?$CFc?$CFc?$AA@",
+   "address": "007cc9e4",
+   "bytes": 16,
+   "kind": "string",
+   "section": 22
+  },
+  {
+   "symbol": "??_C@_04FLDM@?$DP?$DP?$DP?5?$AA@",
+   "address": "007cc9f4",
+   "bytes": 5,
+   "kind": "string",
+   "section": 23
+  },
+  {
+   "symbol": "??_C@_04CACH@STD?5?$AA@",
+   "address": "007cc9fc",
+   "bytes": 5,
+   "kind": "string",
+   "section": 24
+  },
+  {
+   "symbol": "??_C@_04FMHO@USER?$AA@",
+   "address": "007cca04",
+   "bytes": 5,
+   "kind": "string",
+   "section": 25
+  },
+  {
+   "symbol": "??_C@_07FDEC@FREE?5?5?5?$AA@",
+   "address": "007cca0c",
+   "bytes": 8,
+   "kind": "string",
+   "section": 26
+  },
+  {
+   "symbol": "??_C@_07MJHB@PAUSED?5?$AA@",
+   "address": "007cca14",
+   "bytes": 8,
+   "kind": "string",
+   "section": 27
+  },
+  {
+   "symbol": "??_C@_07KHIP@PLAYING?$AA@",
+   "address": "007cca1c",
+   "bytes": 8,
+   "kind": "string",
+   "section": 28
+  },
+  {
+   "symbol": "??_C@_0CH@CEHA@Chan?3TYPE?3?5STATE?5?3?5FORMAT?5?5?3PRI?5@",
+   "address": "007cca24",
+   "bytes": 39,
+   "kind": "string",
+   "section": 29
+  },
+  {
+   "symbol": "??_C@_0CM@EFID@Chan?3TYPE?3?5STATE?5?3?5FORMAT?5?5?3PRI?5@",
+   "address": "007cca4c",
+   "bytes": 44,
+   "kind": "string",
+   "section": 30
+  },
+  {
+   "symbol": "??_C@_0CA@IHB@Frames?3?5?$CFd?5Oversamp?3?5?$CFd?5Lag?3?5?$CFd?$AA@",
+   "address": "007cca78",
+   "bytes": 32,
+   "kind": "string",
+   "section": 31
+  },
+  {
+   "symbol": "??_C@_08HEKE@level?3?$CFs?$AA@",
+   "address": "007cca98",
+   "bytes": 9,
+   "kind": "string",
+   "section": 32
+  },
+  {
+   "symbol": "??_C@_08ICON@mixer?3?$CFs?$AA@",
+   "address": "007ccaa4",
+   "bytes": 9,
+   "kind": "string",
+   "section": 33
+  },
+  {
+   "symbol": "??_C@_08NDLN@?$CFs?5?$CI?$CFd?$CJ?6?$AA@",
+   "address": "007ccab0",
+   "bytes": 9,
+   "kind": "string",
+   "section": 34
+  },
+  {
+   "symbol": "??_C@_0CJ@LPLO@Audio?5Device?5Dump?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9@",
+   "address": "007ccabc",
+   "bytes": 41,
+   "kind": "string",
+   "section": 35
+  }
+ ],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [
+  {
+   "symbol": "??_C@_0CC@IMPB@?$CF05dms?5?$CI?$CF04d?0?$CF04d?0?$CF04d?0?$HO?$CF2d?$CJ?5?$CFc?5@",
+   "address": "007cc978",
+   "bytes": 34,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CI@ONHE@?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@",
+   "address": "007cc99c",
+   "bytes": 40,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BO@FFP@?$CD?$CF2d?5?3?$CFs?3?$CFs?3?$CFs?3?$CF4d?3?$CF3d?3?$CF?410s?6?$AA@",
+   "address": "007cc9c4",
+   "bytes": 30,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BA@KCCG@?$CF02d?9?$CF2d?9?$CFc?$CFc?$CFc?$AA@",
+   "address": "007cc9e4",
+   "bytes": 16,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_04FLDM@?$DP?$DP?$DP?5?$AA@",
+   "address": "007cc9f4",
+   "bytes": 5,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_04CACH@STD?5?$AA@",
+   "address": "007cc9fc",
+   "bytes": 5,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_04FMHO@USER?$AA@",
+   "address": "007cca04",
+   "bytes": 5,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_07FDEC@FREE?5?5?5?$AA@",
+   "address": "007cca0c",
+   "bytes": 8,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_07MJHB@PAUSED?5?$AA@",
+   "address": "007cca14",
+   "bytes": 8,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_07KHIP@PLAYING?$AA@",
+   "address": "007cca1c",
+   "bytes": 8,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CH@CEHA@Chan?3TYPE?3?5STATE?5?3?5FORMAT?5?5?3PRI?5@",
+   "address": "007cca24",
+   "bytes": 39,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CM@EFID@Chan?3TYPE?3?5STATE?5?3?5FORMAT?5?5?3PRI?5@",
+   "address": "007cca4c",
+   "bytes": 44,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CA@IHB@Frames?3?5?$CFd?5Oversamp?3?5?$CFd?5Lag?3?5?$CFd?$AA@",
+   "address": "007cca78",
+   "bytes": 32,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_08HEKE@level?3?$CFs?$AA@",
+   "address": "007cca98",
+   "bytes": 9,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_08ICON@mixer?3?$CFs?$AA@",
+   "address": "007ccaa4",
+   "bytes": 9,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_08NDLN@?$CFs?5?$CI?$CFd?$CJ?6?$AA@",
+   "address": "007ccab0",
+   "bytes": 9,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CJ@LPLO@Audio?5Device?5Dump?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9@",
+   "address": "007ccabc",
+   "bytes": 41,
+   "kind": "string"
+  }
+ ],
+ "failures": [],
+ "references_in": [
+  {
+   "site": "004075b0",
+   "symbol": "?Tick@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403920",
+   "function_entry": true
+  },
+  {
+   "site": "00407480",
+   "symbol": "?Reset@AudioTimeSpan@@QAEXXZ",
+   "target": "00403820",
+   "function_entry": true
+  },
+  {
+   "site": "00407480",
+   "symbol": "?Set@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403870",
+   "function_entry": true
+  },
+  {
+   "site": "00407480",
+   "symbol": "?Set_08@AudioTimeSpan@@QAEX_J@Z",
+   "target": "004038a0",
+   "function_entry": true
+  },
+  {
+   "site": "00407480",
+   "symbol": "?Set_20@AudioTimeSpan@@QAEX_J@Z",
+   "target": "004038c0",
+   "function_entry": true
+  },
+  {
+   "site": "004094d0",
+   "symbol": "?Tick@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403920",
+   "function_entry": true
+  },
+  {
+   "site": "00409fb0",
+   "symbol": "?Set@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403870",
+   "function_entry": true
+  },
+  {
+   "site": "00409fb0",
+   "symbol": "?Set_08@AudioTimeSpan@@QAEX_J@Z",
+   "target": "004038a0",
+   "function_entry": true
+  },
+  {
+   "site": "00409fb0",
+   "symbol": "?Set_20@AudioTimeSpan@@QAEX_J@Z",
+   "target": "004038c0",
+   "function_entry": true
+  },
+  {
+   "site": "00402c70",
+   "symbol": "?Audio_Device_Update@@YIHPAUAudioDevice@@@Z",
+   "target": "00402f60",
+   "function_entry": true
+  },
+  {
+   "site": "00402c70",
+   "symbol": "?Reset@AudioTimeSpan@@QAEXXZ",
+   "target": "00403820",
+   "function_entry": true
+  },
+  {
+   "site": "00402c70",
+   "symbol": "?Set@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403870",
+   "function_entry": true
+  },
+  {
+   "site": "00522560",
+   "symbol": "?Reset@AudioTimeSpan@@QAEXXZ",
+   "target": "00403820",
+   "function_entry": true
+  },
+  {
+   "site": "00522560",
+   "symbol": "?Set@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403870",
+   "function_entry": true
+  },
+  {
+   "site": "00522560",
+   "symbol": "?Set_08@AudioTimeSpan@@QAEX_J@Z",
+   "target": "004038a0",
+   "function_entry": true
+  },
+  {
+   "site": "00522560",
+   "symbol": "?Set_20@AudioTimeSpan@@QAEX_J@Z",
+   "target": "004038c0",
+   "function_entry": true
+  },
+  {
+   "site": "005227d0",
+   "symbol": "?Tick@AudioTimeSpan@@QAEX_J@Z",
+   "target": "00403920",
+   "function_entry": true
+  }
+ ],
+ "references_out": [
+  {
+   "symbol": "?Audio_Channel_Update_Settings@@YIXPAUAudioChannel@@@Z",
+   "address": "00402220"
+  },
+  {
+   "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+   "address": "004072f0"
+  },
+  {
+   "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+   "address": "00407310"
+  },
+  {
+   "symbol": "?Audio_Now@@YI_JXZ",
+   "address": "004092d0"
+  },
+  {
+   "symbol": "?Audio_Time_Span_Spinner@@3PADA",
+   "address": "007cc96c"
+  },
+  {
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "address": "004010a0"
+  },
+  {
+   "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
+   "address": "00401170"
+  },
+  {
+   "symbol": "?Update@AudioLevelSet@@QAEXXZ",
+   "address": "00401080"
+  },
+  {
+   "symbol": "__allmul",
+   "address": "007820c0"
+  },
+  {
+   "symbol": "_sprintf",
+   "address": "007820f4"
+  }
+ ],
+ "route": "A",
+ "unit": "auddev.cpp",
+ "form": "one include block",
+ "switches": [],
+ "include_blocks": [
+  {
+   "before": "00402f60",
+   "lines": 2
+  }
+ ],
+ "held_rows": [],
+ "joined": [],
+ "residuals": [
+  {
+   "kind": "split",
+   "entry": "00402860",
+   "bytes": 75,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Add_Channel_00402860.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "004028b0",
+   "bytes": 78,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Channel_Detach_004028b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402900",
+   "bytes": 56,
+   "population": "population-995",
+   "source": "src/recovered/unowned/Audio_Update_Devices_00402900.cpp",
+   "cause": "frozen in another population's inventory pass (population-995)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402940",
+   "bytes": 70,
+   "population": "population-03",
+   "source": "src/recovered/00402940.cpp",
+   "cause": "frozen in another population's inventory pass (population-03)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402990",
+   "bytes": 347,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_System_Shutdown_00402990.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402af0",
+   "bytes": 142,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Create_Driver_00402af0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402b80",
+   "bytes": 44,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_Destroy_Driver_00402b80.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402bb0",
+   "bytes": 80,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_Destroy_Drivers_00402bb0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402c00",
+   "bytes": 18,
+   "population": "population-02",
+   "source": "src/recovered/00402c00.cpp",
+   "cause": "frozen in another population's inventory pass (population-02)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402c20",
+   "bytes": 20,
+   "population": "population-4364",
+   "source": "src/recovered/unowned/Audio_List_Cursor_Next_00402c20.cpp",
+   "cause": "frozen in another population's inventory pass (population-4364)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402c40",
+   "bytes": 40,
+   "population": "population-4364",
+   "source": "src/recovered/unowned/Audio_Ready_Driver_Count_00402c40.cpp",
+   "cause": "frozen in another population's inventory pass (population-4364)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402c70",
+   "bytes": 632,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_Create_Device_00402c70.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "00402ef0",
+   "bytes": 108,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Device_Destroy_00402ef0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "004031b0",
+   "bytes": 17,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Device_Set_Format_004031b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "004031d0",
+   "bytes": 20,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_First_Device_004031d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "004031f0",
+   "bytes": 20,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_Cursor_Advance_004031f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403210",
+   "bytes": 251,
+   "population": "population-4133",
+   "source": "src/recovered/unowned/Audio_Destroy_Devices_00403210.cpp",
+   "cause": "frozen in another population's inventory pass (population-4133)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403310",
+   "bytes": 174,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Device_Release_00403310.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "004033c0",
+   "bytes": 157,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Device_Remove_004033c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403460",
+   "bytes": 6,
+   "population": "population-3817",
+   "source": "src/recovered/00403460.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403470",
+   "bytes": 8,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Device_Set_Volume_00403470.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403480",
+   "bytes": 8,
+   "population": "population-3592",
+   "source": "src/recovered/unowned/Audio_Device_Fade_Volume_00403480.cpp",
+   "cause": "frozen in another population's inventory pass (population-3592)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403490",
+   "bytes": 7,
+   "population": "population-3817",
+   "source": "src/recovered/00403490.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  },
+  {
+   "kind": "split",
+   "entry": "004034a0",
+   "bytes": 7,
+   "population": "population-3817",
+   "source": "src/recovered/004034a0.cpp",
+   "cause": "frozen in another population's inventory pass (population-3817)"
+  },
+  {
+   "kind": "split",
+   "entry": "004034b0",
+   "bytes": 115,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_New_Channel_004034b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403530",
+   "bytes": 118,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_New_Channels_00403530.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "004035b0",
+   "bytes": 18,
+   "population": "population-953",
+   "source": "src/recovered/unowned/Audio_Device_First_Channel_004035b0.cpp",
+   "cause": "frozen in another population's inventory pass (population-953)"
+  },
+  {
+   "kind": "split",
+   "entry": "004035d0",
+   "bytes": 20,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/AudioListIterator_Next_004035d0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "004035f0",
+   "bytes": 202,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Find_Channel_004035f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "004036c0",
+   "bytes": 34,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Create_Channel_004036c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "004036f0",
+   "bytes": 62,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Destroy_Channels_004036f0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403730",
+   "bytes": 60,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Stop_Channels_00403730.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403770",
+   "bytes": 67,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Pause_Channels_00403770.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "004037c0",
+   "bytes": 67,
+   "population": "population-1331",
+   "source": "src/recovered/unowned/Audio_Device_Resume_Channels_004037c0.cpp",
+   "cause": "frozen in another population's inventory pass (population-1331)"
+  },
+  {
+   "kind": "split",
+   "entry": "00403810",
+   "bytes": 6,
+   "population": "population-40",
+   "source": "src/recovered/00403810.cpp",
+   "cause": "held by population-40 under another option set (/O1 /Ob2 /G5 /Gy)"
+  }
+ ],
+ "unit_functions": 47,
+ "data_unproven": [],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 35,
+  "bytes": 3154
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
