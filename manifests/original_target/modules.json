@@ -43491,5 +43491,23 @@
    }
   ],
   "unit_functions": 12
+ },
+ "writepcx": {
+  "source": "src/recovered/writepcx.cpp",
+  "route": "A",
+  "unit": "writepcx.cpp",
+  "data": [],
+  "population": "population-3555",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "007698a0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 3
  }
 }

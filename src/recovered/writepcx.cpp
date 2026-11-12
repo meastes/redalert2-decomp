@@ -1,13 +1,25 @@
-// bool __fastcall Write_PCX_File(FileClass &file, Surface &pic, PaletteClass *palette) (0x007698C0):
-// writes the surface as a PCX file (Westwood WRITEPCX.CPP, TibSun shape): a 128-byte header, the
-// RLE scan lines (three colour planes per line for a hi-colour surface) and, for an 8-bit surface,
-// the palette. Opens the file for writing when it is not open yet. Returns true on an error.
+// writepcx.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/writepcx.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/shape_file.hpp"
 #include "shared/raw_file_class.hpp"
 #include "shared/surface.hpp"
 #include "shared/hicolor.hpp"
 #include "shared/crt_string.hpp"
-// @ref _memmove=00783290
-// @ref _rle_full_run=007af9f0
+
+
+// Header-static dynamic initializer of the unit at 0x007698A0 (WritePCX.cpp, Westwood WRITEPCX.CPP):
+// the empty rectangle of shared/shape_file.hpp (0x00B2ADB0), the unit's first function.
+
+
+// bool __fastcall Write_PCX_File(FileClass &file, Surface &pic, PaletteClass *palette) (0x007698C0):
+// writes the surface as a PCX file (Westwood WRITEPCX.CPP, TibSun shape): a 128-byte header, the
+// RLE scan lines (three colour planes per line for a hi-colour surface) and, for an 8-bit surface,
+// the palette. Opens the file for writing when it is not open yet. Returns true on an error.
 
 class PaletteClass;
 
@@ -170,4 +182,52 @@ static void __fastcall Write_Pcx_ScanLine(FileClass &file, int scansize, char *p
             file.Write(&last, sizeof(last));
         }
     }
+}
+
+
+// int __fastcall Write_Pcx_ScanLine_Buf_00769e00(int scansize, char *ptr, char *buffer) (0x00769E00): run-length
+// encodes one scan line into buffer and returns the byte count (the hi-colour planes of Write_PCX_File).
+// The full-run code is read through a cast pointer (a load from 0x007AF9F0, not a folded constant).
+
+int __fastcall Write_Pcx_ScanLine_Buf_00769e00(int scansize, char *ptr, char *buffer)
+{
+    unsigned char last = *ptr;
+    unsigned char rle = 1;
+    unsigned char c;
+    int size = 0;
+
+    for (int i = 1; i < scansize; i++) {
+        unsigned char color = (unsigned char)(0xff & *++ptr);
+        if (color == last) {
+            rle++;
+            if (rle == rle_max_run) {
+                buffer[size++] = *(unsigned char *)&rle_full_run;
+                buffer[size++] = color;
+                rle = 0;
+            }
+        } else {
+            if (rle) {
+                if (rle == 1 && (rle_code != (rle_code & last))) {
+                    buffer[size++] = last;
+                } else {
+                    c = (unsigned char)(rle | rle_code);
+                    buffer[size++] = c;
+                    buffer[size++] = last;
+                }
+            }
+            last = color;
+            rle = 1;
+        }
+    }
+
+    if (rle) {
+        if (rle == 1 && (rle_code != (rle_code & last))) {
+            buffer[size++] = last;
+        } else {
+            c = (unsigned char)(rle | rle_code);
+            buffer[size++] = c;
+            buffer[size++] = last;
+        }
+    }
+    return size;
 }

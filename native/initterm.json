@@ -3572,7 +3572,7 @@
   {"index": 3565, "slot": "0x007CC7B8", "entry": "0x00769450", "symbol": "_$E9", "source": "src/recovered/unowned/WDT_Previous_State_b2ad80_init_00769450.cpp", "kind": "implicit"},
   {"index": 3566, "slot": "0x007CC7BC", "entry": "0x00769490", "symbol": "_$E14", "source": "src/recovered/unowned/WDT_Current_Campaign_b2ad78_init_00769490.cpp", "kind": "implicit"},
   {"index": 3567, "slot": "0x007CC7C0", "entry": "0x007694D0", "symbol": "_$E19", "source": "src/recovered/unowned/WDT_Previous_Campaign_b2ad88_init_007694d0.cpp", "kind": "implicit"},
-  {"index": 3568, "slot": "0x007CC7C4", "entry": "0x007698A0", "symbol": "_$E2", "source": "src/recovered/header_statics/007698a0/HeaderStatics_empty_rect_init_007698a0.cpp", "kind": "implicit"},
+  {"index": 3568, "slot": "0x007CC7C4", "entry": "0x007698A0", "symbol": "_$E2", "source": "src/recovered/writepcx.cpp", "kind": "implicit"},
   {"index": 3569, "slot": "0x007CC7C8", "entry": "0x00769EA0", "symbol": "_$E2", "source": "src/recovered/wspipx.cpp", "kind": "implicit"},
   {"index": 3570, "slot": "0x007CC7CC", "entry": "0x00769ED0", "symbol": "_$E5", "source": "src/recovered/wspipx.cpp", "kind": "implicit"},
   {"index": 3571, "slot": "0x007CC7D0", "entry": "0x00769EF0", "symbol": "_$E8", "source": "src/recovered/wspipx.cpp", "kind": "implicit"},
