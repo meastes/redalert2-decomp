@@ -36788,5 +36788,46 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 4
+ },
+ "srfcache": {
+  "source": "src/recovered/srfcache.cpp",
+  "route": "A",
+  "unit": "srfcache.cpp",
+  "data": [],
+  "population": "population-4390",
+  "form": "one include block",
+  "switches": [
+   "PCX_CACHE_DECLARE_LOADS",
+   "PCX_CACHE_DECLARE_IMAGES",
+   "PCX_CACHE_DECLARE_UNLOAD",
+   "WOL_DICTIONARY_DECLARE_GET_VALUE",
+   "SHAPE_FILE_EMPTY_RECT"
+  ],
+  "include_blocks": [
+   {
+    "before": "0068bc50",
+    "lines": 13
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "0068bc70",
+    "bytes": 112,
+    "population": "population-2822",
+    "source": "src/recovered/unowned/Unknown_Pack_Color_0068bc70.cpp",
+    "cause": "frozen in another population's inventory pass (population-2822)"
+   },
+   {
+    "kind": "split",
+    "entry": "0068cf80",
+    "bytes": 5,
+    "population": "population-3817",
+    "source": "src/recovered/0068cf80.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   }
+  ],
+  "unit_functions": 21
  }
 }
