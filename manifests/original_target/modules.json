@@ -38134,5 +38134,23 @@
    }
   ],
   "unit_functions": 21
+ },
+ "_rtti": {
+  "source": "src/recovered/_rtti.cpp",
+  "route": "A",
+  "unit": "_rtti.cpp",
+  "data": [],
+  "population": "population-3664",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "0040d970",
+    "lines": 3
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 17
  }
 }
