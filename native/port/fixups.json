@@ -744,21 +744,21 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Load_Tile_Data_0052b560.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "            if ((unsigned char *)image->Tiles[i] < ptr) {\n                image->Tiles[i] = (int)(ptr + image->Tiles[i]);\n            }\n",
    "new": "            image->Tiles[i].Resolve(ptr);   // NATIVE: offset -> record reference (ra2port::IsoTileRef; the original's 'not yet a pointer' test is Resolve's)\n",
    "why": "See the isometric_tile_type.hpp fixup: the in-place offset-to-pointer conversion becomes IsoTileRef::Resolve against the image start.",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Read_Control_File_00529870.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "                        void **record = (void **)&mixfile_set->Tiles[j];\n                        if (*record != 0 && (unsigned int)*record < (unsigned int)mixfile_set) {\n                            *record = (void *)((unsigned int)mixfile_set + (unsigned int)*record);\n                        }\n",
    "new": "                        mixfile_set->Tiles[j].Resolve(mixfile_set);   // NATIVE: ra2port::IsoTileRef (the original converts each 4-byte offset once, through a void ** view)\n",
    "why": "See the isometric_tile_type.hpp fixup. The original reads and writes each slot through a void ** (4 bytes on x86; 8 natively, which would overwrite the next slot).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Occupy_List_00529450.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "    int const *tile = image->Tiles;\n",
    "new": "    ra2port::IsoTileRef const *tile = image->Tiles;   // NATIVE: the slots' type (each still tested against 0)\n",
    "why": "See the isometric_tile_type.hpp IsoTileImageStruct fixup: the walk over the 4-byte slots keeps its element type.",

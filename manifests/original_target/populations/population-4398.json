@@ -4,8 +4,8 @@
     "id": "population-4398",
     "inventory_sha256": "8b535662116274dc5d511e9ba2471fe83d27b887344b8352e7f84c9316eb9a34",
     "gaps_sha256": "f824756eaf9954442945b1b72e7f1d05ac32893c2bdb011c3649c16f40c92d77",
-    "historical_population_sha256": "583f2c5d4c83b5efc513c977ea2127a77d193eb498e08599de2e32b229901535",
-    "historical_acceptance_sha256": "7078d89c1cf7987c04d89314b90553c3dc337b359efc66cd693d599462ab693a"
+    "historical_population_sha256": "bfc7728240a88244d30ca29294df847d5fb84774dbe42bef992ddeb5c48b699c",
+    "historical_acceptance_sha256": "f8bef6f35c935f522e53a9b054169c08f03c529961e6b646e67f514505f25efa"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -13351,7 +13351,13 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624
   },
   "regions": [
     {
@@ -14116,8 +14122,8 @@
           "resolved": 2466751
         }
       ],
-      "source_sha256": "8f57bf897eb5ab90359ea80f763d8dd8ff22fc3dda3425c7f5ebf8b5930ee33c",
-      "source": "src/recovered/classes/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr/00528590.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14141,13 +14147,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1c93847ee0f29c8102c08f41566abe2ae27a71ab314eec709e90e3a28353e543",
       "relocations": [],
-      "source_sha256": "fd626b2dee841afd52460f0ca3f42f1a9b88bc602cc63ddc4ac80d3584a8bce6",
-      "source": "src/recovered/unowned/Unknown_00529710_00529710.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_00529710_00529710",
       "source_order": 233675
     },
     {
@@ -14200,8 +14205,8 @@
           "resolved": 8002412
         }
       ],
-      "source_sha256": "987c2f41bd042da31a5689a7be55cccad4be8e651293743e458170d3b47f08be",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_GetClassID_0052e2d0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14225,8 +14230,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "58d44b3d49b4cf572dc1729be433b2563b1e47d23c7644bc7273c21580773fa9",
       "relocations": [],
-      "source_sha256": "82c9ff04f7e540603a4d405a7790b5f7d093e95fd61cfdf28b308def8234e197",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Kind_Of_0052e680.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14250,8 +14255,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "60e1ad8f54963be5014fb0672040c5416c2fe6735039fd06c19b1279983517b6",
       "relocations": [],
-      "source_sha256": "dfe12f871a0a32951a97d0e895f7af1916a8ce96e3a59c5ded8e25b53c625aa5",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Size_Of_0052e690.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14275,8 +14280,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7d043569ce0bdb08296d7ac6849e3e3281b3d90d09d70cf19458c7b457863ecc",
       "relocations": [],
-      "source_sha256": "b538ffd662a2001f9766a76d80959c02717cdb810e110f939b6c9694ae7653d7",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Fetch_Heap_ID_0052e6a0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14317,8 +14322,8 @@
           "resolved": 2437709
         }
       ],
-      "source_sha256": "8986050c12037762a20ecd9bbddc57600aea232dc14c8c4d1f1dea98cc08ab61",
-      "source": "src/recovered/0052ed90.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14351,8 +14356,8 @@
           "resolved": 8612
         }
       ],
-      "source_sha256": "f56970d2c4fb68107a7b9dcd98ad6c936cee0b8a28b7a05142368a966f860d06",
-      "source": "src/recovered/005293a0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14376,13 +14381,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "742ea839bce1ac12916f9b028f41baf6a4234c0791cffc4e2edcf81c4604bdab",
       "relocations": [],
-      "source_sha256": "8a0130c3398017d5684ca3284dd736f2643201ab6171209a15cbfa28f6ab8785",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Ramp_Type_0052b6f0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Ramp_Type_0052b6f0",
       "source_order": 233682
     },
     {
@@ -14411,8 +14415,8 @@
           "resolved": 8806884
         }
       ],
-      "source_sha256": "c113ed211201de8fa10d811b8505920ca5a0fce555f2f125c42f900cc2781f93",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Detach_0052e310.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14436,13 +14440,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "4a29319841a01efda6cc284fa5e57a2b2ffc46a914cda2b380a4f60d650cb0ee",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_unknown_slot36_static_exit_thunk_00529510.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_unknown_slot36_static_exit_thunk_00529510",
       "source_order": 233671
     },
     {
@@ -14462,8 +14465,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "dafb0e348b19d3463dfce9e22be44d20003fb04285739e34d2cb8d2b1ab65f8b",
-      "source": "src/recovered/0052c220.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14496,8 +14499,8 @@
           "resolved": 695196
         }
       ],
-      "source_sha256": "d4b052f55ce036bb72ebd210c1a5ebddb6de262ea3c8079d70c7c7497bf49db6",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Save_0052e2b0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14546,13 +14549,12 @@
           "resolved": 10751200
         }
       ],
-      "source_sha256": "5c70bb9b36055c17fc0e8c7c36de55a575fe12ebf63ff7726e8b0d81cb3b9d34",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Clear_Use_Counts_0052b650.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Clear_Use_Counts_0052b650",
       "source_order": 233680
     },
     {
@@ -14572,13 +14574,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "68a1302b1ebcf720225e7cad1efc2aab68acb1ff8c3c34f9e96812a6c0fe419f",
       "relocations": [],
-      "source_sha256": "5e6d34af00e82b2081923b5ac33b656dcd1c72b2bd7e6720a2cad81daec3d6d3",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Get_Tile_Pixel_Dimensions_0052b690.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Get_Tile_Pixel_Dimensions_0052b690",
       "source_order": 233681
     },
     {
@@ -14673,8 +14674,8 @@
           "resolved": 4294942409
         }
       ],
-      "source_sha256": "3c6403654910d08e677743a8b20795d9d6d952d012eb2cf0af18407cf801cea8",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Create_And_Place_0052dfe0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14731,8 +14732,8 @@
           "resolved": 4294942320
         }
       ],
-      "source_sha256": "88aa38fe15ed8569efdec92d4fb5cc71e036f9b633018bb86d56827ff96cd092",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Create_One_Of_0052e020.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14756,8 +14757,8 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "ca3c1205798bf634a8e881dc9db24ff3fb7f20dd9dc683989c92525bd043a67c",
       "relocations": [],
-      "source_sha256": "9980b3e418154fa353dab2a23efc468f3a76514d163eb76137a46d0712ff541b",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Coord_Fixup_0052e090.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14926,8 +14927,8 @@
           "resolved": 309
         }
       ],
-      "source_sha256": "b652f8e9d99a073cf1e29b94ee9b49500aa92059c7b46665ecd69b637a882bb5",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Load_0052e1c0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14951,8 +14952,8 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "8aa28c477cf076d3c6e0898cd904f3bf0f178f896f0a3ab4cb7229cbc32d33b4",
       "relocations": [],
-      "source_sha256": "8a6b0485eb0097cde9a7f8bf8080c3a003270444315c50ace2bb8e1cd33523f6",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Preview_Tile_Color_0052e360.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -14985,13 +14986,12 @@
           "resolved": 8562
         }
       ],
-      "source_sha256": "072ce28e781063180f7dc0840fab6fb0d3e5caf65b6a55a4ccf7cf477d7ba7c5",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Get_Image_Data_005293d0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Get_Image_Data_005293d0",
       "source_order": 233668
     },
     {
@@ -15060,13 +15060,12 @@
           "resolved": 10824836
         }
       ],
-      "source_sha256": "80cb578af9728f0f38b4ed8628cb4a52c8370dc08cdc7a6f131fcfde62828561",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Occupy_List_00529450.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Occupy_List_00529450",
       "source_order": 233670
     },
     {
@@ -15255,13 +15254,12 @@
           "resolved": 706667
         }
       ],
-      "source_sha256": "45b9c32bc635e4712b443020751e93531546b1255262f870784422ef10cb979f",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_destructor_00529190.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_destructor_00529190",
       "source_order": 233665
     },
     {
@@ -15290,13 +15288,12 @@
           "resolved": 10935570
         }
       ],
-      "source_sha256": "98b4b3aa7b0ad0f17953912af1ad012434f52dbdd12bfc7a4767f3e95c66706b",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsoTilePalette_init_00528570.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsoTilePalette_init_00528570",
       "source_order": 233658
     },
     {
@@ -15397,13 +15394,12 @@
           "resolved": 10825424
         }
       ],
-      "source_sha256": "dbb2821f70f570cc7c2940f933845a934b1dcd63658da8bc9c3b2556d2363550",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_TileInsertTypes_atexit_destructor_005285d0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_TileInsertTypes_atexit_destructor_005285d0",
       "source_order": 233660
     },
     {
@@ -17000,13 +16996,12 @@
           "resolved": 10937220
         }
       ],
-      "source_sha256": "77b3dbd01ebdfb568d03d88422f9700888a0b0e882503629ff7632f2e3e4ca25",
-      "source": "src/recovered/classes/IsometricTileTypeClass/ShadowCasterCliffInfo_init_00528630.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShadowCasterCliffInfo_init_00528630",
       "source_order": 233661
     },
     {
@@ -17347,13 +17342,12 @@
           "resolved": 10936536
         }
       ],
-      "source_sha256": "dd7f7351311a42086192a9aba75b976b1b2a97a4b785345168a508263b1bc19b",
-      "source": "src/recovered/classes/IsometricTileTypeClass/ShadowCasterSlopeInfo_init_00528db0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShadowCasterSlopeInfo_init_00528db0",
       "source_order": 233662
     },
     {
@@ -17574,13 +17568,12 @@
           "resolved": 2462474
         }
       ],
-      "source_sha256": "0282a31bd3079b4d30f75263c162b11f984813e88b9cf98c029c8473d32cead1",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_constructor_00528ee0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_constructor_00528ee0",
       "source_order": 233663
     },
     {
@@ -17649,13 +17642,12 @@
           "resolved": 8016252
         }
       ],
-      "source_sha256": "00e8385b568b00bc6750923767f5a65447ada42b07b35d812e43e64cde39320f",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_NoInit_constructor_00529120.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_NoInit_constructor_00529120",
       "source_order": 233664
     },
     {
@@ -17684,13 +17676,12 @@
           "resolved": 8700
         }
       ],
-      "source_sha256": "c5e3cd85626912238f5211c5cacf7b07c0cfcce9c785af647b9d912b7f2fa89f",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Is_Tile_Index_Valid_00529340.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Is_Tile_Index_Valid_00529340",
       "source_order": 233666
     },
     {
@@ -17743,13 +17734,12 @@
           "resolved": 10751200
         }
       ],
-      "source_sha256": "657674c8ad8b5265efa20b0bf7d5c7a4355c93ba64192a626ae1637a87d18ed7",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_From_Name_00529400.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_From_Name_00529400",
       "source_order": 233669
     },
     {
@@ -17769,13 +17759,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "7cdcf69e5c5686fa3ff742402e50d1be86b59b3eb2881d570e46fd95bfb79bc4",
       "relocations": [],
-      "source_sha256": "bb011f459aa1bd2154bbb813689d20b608a91a984e353ebbdfaa88d64dce1a87",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Next_Tile_From_Set_00529520.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Next_Tile_From_Set_00529520",
       "source_order": 233672
     },
     {
@@ -17812,13 +17801,12 @@
           "resolved": 10825420
         }
       ],
-      "source_sha256": "a8b86f49b9d032ea8acff74d76d0793855df5b11413779f5279e2a71d21c280c",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Fixup_Tile_Type_00529550.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Fixup_Tile_Type_00529550",
       "source_order": 233673
     },
     {
@@ -18007,13 +17995,12 @@
           "resolved": 8594332
         }
       ],
-      "source_sha256": "1827f9c33859abe56c675772f16a3f3a05be54630d0f4cd05b7055ca3c829db8",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Find_Or_Make_Drawer_00529590.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Find_Or_Make_Drawer_00529590",
       "source_order": 233674
     },
     {
@@ -18274,13 +18261,12 @@
           "resolved": 199723
         }
       ],
-      "source_sha256": "196b9db9f121d0c458504824e008fd7f252cc69f4143f5ae3c23e5526ba89725",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Init_Drawers_00529720.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Init_Drawers_00529720",
       "source_order": 233676
     },
     {
@@ -18485,13 +18471,12 @@
           "resolved": 4293768094
         }
       ],
-      "source_sha256": "04a196cf77413c926738d69d10bb8594694301f2b1a1180d6ed2a2d011c219f5",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Load_Tiles_0052b2e0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Load_Tiles_0052b2e0",
       "source_order": 233678
     },
     {
@@ -18592,13 +18577,12 @@
           "resolved": 4293934354
         }
       ],
-      "source_sha256": "f5b45365023a229669fe1d1b8ed59fbf7f215b1e4f04992ad3d551a773c69427",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Load_Tile_Data_0052b560.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Load_Tile_Data_0052b560",
       "source_order": 233679
     },
     {
@@ -18618,13 +18602,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "920e21c9071196fd218abf6402a15ac3b75116103d778eba4367cb0cdcf75bdb",
       "relocations": [],
-      "source_sha256": "ac95087b82957a51794e6189f584bde8c79cae01bf50e3cb66fe573f67ffe0af",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Is_Randomized_0052b730.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Is_Randomized_0052b730",
       "source_order": 233683
     },
     {
@@ -18789,13 +18772,12 @@
           "resolved": 4294391290
         }
       ],
-      "source_sha256": "7b9afe11db08b82fecb536bef10f7a84854d35b6aff2e6b99545e5b54b9384d2",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Draw_Shadow_Caster_0052b770.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Draw_Shadow_Caster_0052b770",
       "source_order": 233684
     },
     {
@@ -18960,13 +18942,12 @@
           "resolved": 4294335862
         }
       ],
-      "source_sha256": "ff476f403159d98d35d22a4c49b6da382256baed06beded53e57f3c7542e3cc5",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Compute_CRC_0052e0b0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Compute_CRC_0052e0b0",
       "source_order": 233691
     },
     {
@@ -18986,13 +18967,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "57f9adde7e32b480059e3fde6242f3705bd9070fa8c41d7ba5f9e6c9838e011d",
       "relocations": [],
-      "source_sha256": "9e5adaade40b5927bec8038a296f86f0c57fd73ccf244b59b1363f822f1ffeef",
-      "source": "src/recovered/classes/IsometricTileTypeClass/ShadowCasterInfo_constructor_0052e660.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ShadowCasterInfo_constructor_0052e660",
       "source_order": 233698
     },
     {
@@ -19181,13 +19161,12 @@
           "resolved": 8728504
         }
       ],
-      "source_sha256": "f74ade4f3f9a09e575736f84efd182bc7d3318283b6683af137dc8aac3ab1890",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Build_Preview_Tiles_0052e3d0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Build_Preview_Tiles_0052e3d0",
       "source_order": 233697
     },
     {
@@ -21192,13 +21171,12 @@
           "resolved": 10931072
         }
       ],
-      "source_sha256": "4ccb691437858226df59812934735a0164a09c9ff23be2a99abbb874c419c9b5",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Shadow_Caster_List_0052b8b0.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Shadow_Caster_List_0052b8b0",
       "source_order": 233685
     },
     {
@@ -21227,13 +21205,12 @@
           "resolved": 8250668
         }
       ],
-      "source_sha256": "317cfacf6576344817a495fd224d4988747709305773627f8715d98b8afca38c",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Get_Tile_Image_0052dd70.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Get_Tile_Image_0052dd70",
       "source_order": 233687
     },
     {
@@ -25054,13 +25031,12 @@
           "resolved": 4294837761
         }
       ],
-      "source_sha256": "59ab726a445d721fb25f12449a3b33e8aab766d57c53c4089ea613bfb9ebb7ad",
-      "source": "src/recovered/classes/IsometricTileTypeClass/IsometricTileTypeClass_Read_Control_File_00529870.cpp",
+      "source_sha256": "c815db57ba322f16682f4596bab48b4ec2e563db2683f76f7f6099d711397910",
+      "source": "src/recovered/isotype.cpp",
       "population": "population-4398",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IsometricTileTypeClass_Read_Control_File_00529870",
       "source_order": 233677
     }
   ]
