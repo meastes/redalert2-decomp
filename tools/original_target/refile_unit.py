@@ -591,6 +591,9 @@ def run(unit, form, joins, attempts, config_path, name=None):
     modules[unit] = entry
     MODULES.write_text(json.dumps(modules, indent=1) + '\n')
     summary, problems = rekey_native(moved)
+    initterm = subprocess.run([sys.executable, '-B', str(REPOSITORY / 'native/tools/initterm_manifest.py')],
+                              cwd=REPOSITORY, capture_output=True, text=True)
+    summary['initterm'] = 'regenerated' if initterm.returncode == 0 else 'NOT regenerated: run refile_unit.py native'
     seconds = round(time.monotonic() - started, 1)
     report = dict(unit=unit, module=module, population=plan['population'], functions=len(rows),
                   bytes=sum(r['body_bytes'] for r in rows), joined=len(joined), residual_rows=len(residuals),
