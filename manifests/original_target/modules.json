@@ -38526,5 +38526,23 @@
    }
   ],
   "unit_functions": 52
+ },
+ "ipxgconn": {
+  "source": "src/recovered/ipxgconn.cpp",
+  "route": "A",
+  "unit": "ipxgconn.cpp",
+  "data": [],
+  "population": "population-4061",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00523fc0",
+    "lines": 5
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 32
  }
 }
