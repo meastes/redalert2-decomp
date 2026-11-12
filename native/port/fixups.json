@@ -142,7 +142,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/WolDictionary_UnknownPairKey_bool/WolDictionary_UnknownPairKey_bool_Key_Hash_00602340.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "template<> unsigned int WolDictionary<OwnerDraw::UnknownPairKey, bool>::Key_Hash(OwnerDraw::UnknownPairKey const &key) const\n{\n    unsigned int hash = Hash(key);\n    return ((1u << Bits) - 1) & hash;\n}",
    "new": "template unsigned int WolDictionary<OwnerDraw::UnknownPairKey, bool>::Key_Hash(OwnerDraw::UnknownPairKey const &key) const;",
    "why": "ISO C++ forbids an explicit specialisation after the member's first use, which VC6 accepted: in this compile group an earlier file includes the header first, so the inline generic body is the one in effect and was already instantiated. The specialisation's body is the generic body token for token, so native emits an explicit instantiation of it (same code and symbol).",
@@ -471,30 +471,149 @@
    "verified": true
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_unknown_5e9f40_005e9f40.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_5e9f40(HWND control)",
    "new": "intptr_t __fastcall unknown_5e9f40(HWND control)",
    "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_unknown_5ea900_005ea900.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_5ea900(HWND control)",
    "new": "intptr_t __fastcall unknown_5ea900(HWND control)",
    "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_unknown_5ea8a0_005ea8a0.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_5ea8a0(HWND control)",
    "new": "intptr_t __fastcall unknown_5ea8a0(HWND control)",
    "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_unknown_set_control_art_5ea960_005ea960.cpp",
-   "old": " = (int)",
-   "new": " = (intptr_t)",
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_e0 = (int)unknown_shape_ac1128;\n            record->unknown_e4 = (int)",
+   "new": "            record->unknown_e0 = (int)unknown_shape_ac1128;\n            record->unknown_e4 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_74 = (int)Unknown_Get_Art_006f3480();\n            record->unknown_e0 = (int)",
+   "new": "            record->unknown_74 = (int)Unknown_Get_Art_006f3480();\n            record->unknown_e0 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else {\n            record->unknown_74 = (int)",
+   "new": "        } else {\n            record->unknown_74 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (int)",
+   "new": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)",
+   "new": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)",
+   "new": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (int)",
+   "new": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)",
+   "new": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)",
+   "new": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_e0 = (int)unknown_shape_ac1104;\n            record->unknown_e4 = (int)",
+   "new": "            record->unknown_e0 = (int)unknown_shape_ac1104;\n            record->unknown_e4 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_74 = (int)Unknown_Get_Art_6f2b40();\n            record->unknown_e0 = (int)",
+   "new": "            record->unknown_74 = (int)Unknown_Get_Art_6f2b40();\n            record->unknown_e0 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0x108) {\n            record->unknown_74 = (int)",
+   "new": "        } else if (kind == 0x108) {\n            record->unknown_74 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (int)",
+   "new": "            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)",
+   "new": "            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "        } else if (kind == 0x103) {\n            record->unknown_74 = (int)",
+   "new": "        } else if (kind == 0x103) {\n            record->unknown_74 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_e4 = (int)",
+   "new": "            record->unknown_e4 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_e0 = (int)",
+   "new": "            record->unknown_e0 = (intptr_t)",
+   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/ownrdraw.cpp",
+   "old": "            record->unknown_74 = (int)",
+   "new": "            record->unknown_74 = (intptr_t)",
    "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
@@ -520,7 +639,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_combo_drop_proc_5ead20_005ead20.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "    int item = CallWindowProcA(proc, owner, 0x199, index, 0);",
    "new": "    LRESULT item = CallWindowProcA(proc, owner, 0x199, index, 0);   // NATIVE: the item record is a pointer",
    "why": "Get_Item_Text (inline in the combo drop list 0x005EAD20) keeps the combo item's data, a pointer to its item record {int, int, wchar_t *text}, in an int: natively the pointer is cut to 32 bits and the drop list's paint faulted on the first item (Scout1121, M14b). Same value on VC6.",
@@ -989,13 +1108,13 @@
    "verified": true
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_unknown_replace_edit_5ecb00_005ecb00.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "            LONG *data = (LONG *)operator new(8);\n            data[0] = (LONG)\"NewEdit\";",
    "new": "            intptr_t *data = (intptr_t *)operator new(2 * sizeof(intptr_t));   // native: pointer-sized words\n            data[0] = (intptr_t)\"NewEdit\";",
    "why": "The GWL_USERDATA block of a replacement list box holds the class name pointer and the edit's style as two 32-bit words on VC6 (8 bytes); a LONG truncates the pointer on LP64. Natively two pointer-sized words, read back the same way by 0x005ED180 (its fixup). Same meaning (Scout1119, M14: the skirmish dialog's edit controls faulted in strcpy)."
   },
   {
-   "source": "src/recovered/ownrdraw/OwnerDraw_unknown_5ed180_005ed180.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "    LONG *user_data = (LONG *)GetWindowLongA(window, -21);",
    "new": "    intptr_t *user_data = (intptr_t *)GetWindowLongA(window, -21);   // native: pointer-sized words (0x005ECB00's block)",
    "why": "Reads the block 0x005ECB00 stores in GWL_USERDATA (class name pointer, style): pointer-sized words natively (see that fixup). Same meaning (Scout1119, M14)."
@@ -1288,13 +1407,13 @@
    "why": "Pointer width (Scout1187, M23): the movie list proc 0x005134C0 stores LB_GETITEMDATA (the MovieEntryStruct * Fill_Movie_List 0x005DA470 set) through the dialog's DWL_USER result pointer, and Select_Game 0x005135F0 casts unknown_dialog_box_5eab60's int result back to the entry (UnknownMovieEntry *). On VC6 int and pointer are both 32 bits; natively the result slot, the proc's store and the box's return are intptr_t, so the entry pointer survives and Play Movie works. Other procs store ints into the low half of the zeroed slot and read back unchanged (their callers keep int). Same meaning."
   },
   {
-   "source": "src/recovered/ownrdraw/unknown_dialog_box_5eab60_005eab60.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_dialog_box_5eab60(int resource,",
    "new": "intptr_t __fastcall unknown_dialog_box_5eab60(int resource,",
    "why": "Pointer width (Scout1187, M23): the movie list proc 0x005134C0 stores LB_GETITEMDATA (the MovieEntryStruct * Fill_Movie_List 0x005DA470 set) through the dialog's DWL_USER result pointer, and Select_Game 0x005135F0 casts unknown_dialog_box_5eab60's int result back to the entry (UnknownMovieEntry *). On VC6 int and pointer are both 32 bits; natively the result slot, the proc's store and the box's return are intptr_t, so the entry pointer survives and Play Movie works. Other procs store ints into the low half of the zeroed slot and read back unchanged (their callers keep int). Same meaning."
   },
   {
-   "source": "src/recovered/ownrdraw/unknown_dialog_box_5eab60_005eab60.cpp",
+   "source": "src/recovered/ownrdraw.cpp",
    "old": "    int result = 0;",
    "new": "    intptr_t result = 0;",
    "why": "Pointer width (Scout1187, M23): the movie list proc 0x005134C0 stores LB_GETITEMDATA (the MovieEntryStruct * Fill_Movie_List 0x005DA470 set) through the dialog's DWL_USER result pointer, and Select_Game 0x005135F0 casts unknown_dialog_box_5eab60's int result back to the entry (UnknownMovieEntry *). On VC6 int and pointer are both 32 bits; natively the result slot, the proc's store and the box's return are intptr_t, so the entry pointer survives and Play Movie works. Other procs store ints into the low half of the zeroed slot and read back unchanged (their callers keep int). Same meaning."
