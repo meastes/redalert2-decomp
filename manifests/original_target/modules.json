@@ -40608,5 +40608,23 @@
   "joined": [],
   "residuals": [],
   "unit_functions": 27
+ },
+ "field": {
+  "source": "src/recovered/field.cpp",
+  "route": "A",
+  "unit": "field.cpp",
+  "data": [],
+  "population": "population-1567",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "004bad50",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 11
  }
 }
