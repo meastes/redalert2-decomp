@@ -39730,5 +39730,23 @@
    }
   ],
   "unit_functions": 20
+ },
+ "msgbox": {
+  "source": "src/recovered/msgbox.cpp",
+  "route": "A",
+  "unit": "msgbox.cpp",
+  "data": [],
+  "population": "population-3591",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005b4690",
+    "lines": 1
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }
