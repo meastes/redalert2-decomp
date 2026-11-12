@@ -6,7 +6,8 @@
     refile_unit.py plan UNIT                           what `run` would do (no compiler)
     refile_unit.py run UNIT [--form hoist|inplace|verbatim] [--no-joins] [--attempts N]
     refile_unit.py native [--check]                    re-key native path-keyed data after a run
-    refile_unit.py causes                              re-state recorded causes without absolute local paths
+    refile_unit.py causes                              re-state recorded causes: no absolute local paths; refused
+                                                       joins that the plan's header-state screen now holds back
     refile_unit.py maps BUILD_DIR                      module maps from a --keep-intermediates build
 
 The canonical build already compiles each population as one translation unit (its
@@ -37,7 +38,9 @@ listed in the map as residuals with the cause:
   - a row of the unit living in another population: it joins only if it is exact
     under the unit's state (same option set, the same frozen bound in the unit's
     inventory pass, no name bound to another address by the unit's own table, and
-    the strict comparison after the move, in both populations). The map lists a row
+    the strict comparison after the move, in both populations). A candidate whose file
+    brings header state the unit lacks (shared/ghidra_types.hpp, another include, another
+    switch) is screened out before any compile and stays "split" with that cause. The map lists a row
     held back before any compile as kind "split" (entry, bytes, holding population:
     the work list for a later script) and one that was moved and differed as kind
     "flipped" with its cause; rows that stay by rule are kind "kept";
@@ -305,6 +308,18 @@ def plan_unit(catalog, unit, entries, read, modules=None, joins=True, bounds=Non
                 residual(row, 'split', 'held by %s; binding: %s' % (row['population'], conflict))
             else:
                 candidates.append(row)
+    if candidates:
+        # Screen before any compile: a row whose file brings header state the unit lacks
+        # (shared/ghidra_types.hpp, another include, another switch) is not attempted.
+        state = unit_state([read(r['source']) for r in members], read)
+        screened = []
+        for row in candidates:
+            cause = header_state_cause(read(row['source']), state)
+            if cause:
+                residual(row, 'split', 'held by %s; %s' % (row['population'], cause))
+            else:
+                screened.append(row)
+        candidates = screened
     foreign = [r for r in catalog['regions'] if r['population'] == pid and r['options'] == options and
                r['entry'] not in set(entries)]
     return dict(unit=unit, population=pid, options=options, members=members, candidates=candidates,
@@ -335,6 +350,59 @@ def restate_causes(modules):
             if new != row.get('cause', ''):
                 changed.append((unit, row['entry'], row['cause'], new))
                 row['cause'] = new
+    return changed
+
+
+def unit_state(texts, read):
+    """The header state of a unit: the top-level include/define/undef lines of its texts
+    (its members' files, or its module source) and the headers they include, transitively.
+    read(path) -> text; a path that is not there is skipped."""
+    def safe(path):
+        try:
+            return read(path)
+        except (KeyError, OSError):
+            return None
+    text = '\n'.join(texts)
+    return module_state(text, include_names(text, safe))
+
+
+def header_state_cause(text, state):
+    """Why a row's file cannot join a unit as it is, or None: the top-level include/define/
+    undef lines it has and the unit's state lacks."""
+    own = own_lines(text, state)
+    if not own:
+        return None
+    return 'needs header state the unit does not have: %s' % '; '.join(' '.join(line.split()) for line in own)[:200]
+
+
+REFUSED_JOIN = 'the unit does not compile or verify with the rows joining from other populations'
+
+
+def reclassify_refused_joins(modules, read):
+    """Re-state rows recorded as "flipped" because a join attempt was refused: under the
+    plan's screen a row whose file brings header state its unit lacks is never attempted,
+    so it is "split" with that cause. In place, Route A entries only; rows that pass the
+    screen stay as they are. Returns [(unit, entry, cause)]."""
+    changed = []
+    for unit, item in modules.items():
+        if item.get('route') != 'A':
+            continue
+        rows = [r for r in item.get('residuals', []) if r.get('kind') == 'flipped' and r.get('cause', '').startswith(REFUSED_JOIN)]
+        if not rows:
+            continue
+        try:
+            state = unit_state([read(item['source'])], read)
+        except (KeyError, OSError):
+            continue
+        for row in rows:
+            try:
+                cause = header_state_cause(read(row['source']), state)
+            except (KeyError, OSError):
+                cause = None
+            if cause:
+                row['kind'] = 'split'
+                row['cause'] = scrub_cause('held by %s; %s' % (row['population'], cause))
+                changed.append((unit, row['entry'], row['cause']))
     return changed
 
 
@@ -677,8 +745,7 @@ def run(unit, form, joins, attempts, config_path, name=None, keep=None):
             if candidates:
                 for row in candidates.values():
                     residuals.append(residual_row(
-                        row, 'flipped', 'the unit does not compile or verify with the rows joining from other '
-                        'populations (attempt %d: %s)' % (number, refusal_reason(tail))))
+                        row, 'flipped', REFUSED_JOIN + ' (attempt %d: %s)' % (number, refusal_reason(tail))))
                 candidates = {}
             elif form == 'hoist':
                 form = 'inplace'
@@ -935,7 +1002,13 @@ def main():
     elif args.command == 'causes':
         modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
         changed = restate_causes(modules)
-        if changed:
+        screened = reclassify_refused_joins(modules, lambda path: (REPOSITORY / path).read_text(errors='replace'))
+        for unit, entry, cause in screened:
+            print('%s %s: flipped -> split: %s' % (unit, entry, cause))
+        if screened:
+            print('%d refused joins re-stated as split (run `maps` on a kept-intermediates build to refresh the '
+                  'module maps)' % len(screened))
+        if changed or screened:
             MODULES.write_text(json.dumps(modules, indent=1) + '\n')
         for unit, entry, old, new in changed:
             print('%s %s: %s' % (unit, entry, new))

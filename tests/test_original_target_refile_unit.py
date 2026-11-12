@@ -304,6 +304,65 @@ class PlanTests(unittest.TestCase):
         self.assertIn('?G@@3HA', refile_unit.join_conflict(joining, {'?G@@3HA': 1}, '// @ref ?G@@3HA=00000002\n'))
 
 
+class JoinScreenTests(unittest.TestCase):
+    """A join candidate that brings header state the unit lacks is split, not attempted."""
+
+    def setUp(self):
+        self.texts = {
+            'src/recovered/a.cpp': '#define UNIT_SWITCH\n#include "shared/unit.hpp"\nint a;',
+            'src/recovered/b.cpp': '#include "shared/unit.hpp"\nint b;',
+            'src/shared/unit.hpp': '#include "shared/inner.hpp"\ntypedef unsigned long DWORD;\n',
+            'src/shared/inner.hpp': 'class Inner;\n',
+            'src/shared/ghidra_types.hpp': 'typedef unsigned int DWORD;\n',
+            # joins: the unit's own lines, or a header the unit's headers already include
+            'src/recovered/j1.cpp': '#include "shared/unit.hpp"\nint j1;',
+            'src/recovered/j2.cpp': '#define UNIT_SWITCH\n#include "shared/inner.hpp"\nint j2;',
+            # held back: the seed header, another header, another switch
+            'src/recovered/s1.cpp': '#include "shared/ghidra_types.hpp"\nnamespace seed_00000050 { int s1; }',
+            'src/recovered/s2.cpp': '#include "shared/other.hpp"\nint s2;',
+            'src/recovered/s3.cpp': '#define OTHER_SWITCH\n#include "shared/unit.hpp"\nint s3;'}
+        self.catalog = dict(regions=[
+            row(0x10, 'population-1', 'src/recovered/a.cpp', body_bytes=400), row(0x20, 'population-1', 'src/recovered/b.cpp'),
+            row(0x30, 'population-2', 'src/recovered/j1.cpp'), row(0x40, 'population-2', 'src/recovered/j2.cpp'),
+            row(0x50, 'population-2', 'src/recovered/s1.cpp'), row(0x60, 'population-3', 'src/recovered/s2.cpp'),
+            row(0x70, 'population-3', 'src/recovered/s3.cpp')])
+        self.entries = [0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70]
+
+    def test_candidates_with_foreign_header_state_are_split_before_any_compile(self):
+        plan = refile_unit.plan_unit(self.catalog, 'u', self.entries, self.texts.__getitem__, {})
+        self.assertEqual([r['entry'] for r in plan['members']], [0x10, 0x20])
+        self.assertEqual([r['entry'] for r in plan['candidates']], [0x30, 0x40])
+        held = {r['entry']: r for r in plan['residuals']}
+        self.assertEqual(sorted(held), ['00000050', '00000060', '00000070'])
+        self.assertTrue(all(r['kind'] == 'split' for r in held.values()))
+        self.assertIn('needs header state the unit does not have: #include "shared/ghidra_types.hpp"', held['00000050']['cause'])
+        self.assertIn('held by population-2', held['00000050']['cause'])
+        self.assertIn('#include "shared/other.hpp"', held['00000060']['cause'])
+        self.assertIn('#define OTHER_SWITCH', held['00000070']['cause'])
+
+    def test_a_unit_that_holds_the_seed_header_lets_seed_rows_try(self):
+        self.texts['src/recovered/b.cpp'] = '#include "shared/ghidra_types.hpp"\nint b;'
+        plan = refile_unit.plan_unit(self.catalog, 'u', self.entries, self.texts.__getitem__, {})
+        self.assertIn(0x50, [r['entry'] for r in plan['candidates']])
+
+    def test_refused_joins_are_restated_as_split_only_where_the_screen_holds_them(self):
+        self.texts['src/recovered/u.cpp'] = self.texts['src/recovered/a.cpp'] + '\n' + self.texts['src/recovered/b.cpp']
+        refused = refile_unit.REFUSED_JOIN + ' (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371)'
+        modules = {'u': dict(route='A', source='src/recovered/u.cpp', residuals=[
+            dict(kind='flipped', entry='00000050', population='population-2', source='src/recovered/s1.cpp', cause=refused),
+            dict(kind='flipped', entry='00000030', population='population-2', source='src/recovered/j1.cpp', cause=refused),
+            dict(kind='flipped', entry='00000060', population='population-3', source='src/recovered/s2.cpp',
+                 cause='not exact in the unit\'s text in any form'),
+            dict(kind='split', entry='00000070', population='population-3', source='src/recovered/s3.cpp', cause='frozen')])}
+        changed = refile_unit.reclassify_refused_joins(modules, self.texts.__getitem__)
+        self.assertEqual([(u, e) for u, e, _ in changed], [('u', '00000050')])
+        rows = modules['u']['residuals']
+        self.assertEqual([r['kind'] for r in rows], ['split', 'flipped', 'flipped', 'split'])
+        self.assertEqual(rows[0]['cause'], 'held by population-2; needs header state the unit does not have: '
+                                           '#include "shared/ghidra_types.hpp"')
+        self.assertEqual(refile_unit.reclassify_refused_joins(modules, self.texts.__getitem__), [])
+
+
 class JoinRowsTests(unittest.TestCase):
     """apply_rename `joins`: the unit's table has precedence, bounds must be equal."""
     def setUp(self):

@@ -28872,12 +28872,12 @@
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "004faa90",
     "bytes": 93,
     "population": "population-28",
     "source": "src/recovered/word_storage/InitializeWordStorage_004faa90.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+    "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
    },
    {
     "kind": "split",
@@ -28944,12 +28944,12 @@
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "004fae60",
     "bytes": 93,
     "population": "population-28",
     "source": "src/recovered/word_storage/InitializeWordStorage_004fae60.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+    "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
    },
    {
     "kind": "split",
@@ -29016,12 +29016,12 @@
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "004fb230",
     "bytes": 93,
     "population": "population-28",
     "source": "src/recovered/word_storage/InitializeWordStorage_004fb230.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+    "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
    },
    {
     "kind": "split",
@@ -29056,20 +29056,20 @@
     "cause": "frozen in another population's inventory pass (population-1621)"
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "004fb4a0",
     "bytes": 136,
     "population": "population-29",
     "source": "src/recovered/word_storage/CopyWordStorage_004fb4a0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+    "cause": "held by population-29; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "004fb530",
     "bytes": 136,
     "population": "population-29",
     "source": "src/recovered/word_storage/CopyWordStorage_004fb530.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: Unsupported allocatable data section .CRT$XCU #2 in attempt)"
+    "cause": "held by population-29; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
    },
    {
     "kind": "split",
@@ -31497,44 +31497,44 @@
   "joined": [],
   "residuals": [
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "0042dd50",
     "bytes": 3,
     "population": "population-3817",
     "source": "src/recovered/0042dd50.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "0042ddb0",
     "bytes": 22,
     "population": "population-3817",
     "source": "src/recovered/0042ddb0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "0042ddd0",
     "bytes": 1,
     "population": "population-3817",
     "source": "src/recovered/0042ddd0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "0042dde0",
     "bytes": 5,
     "population": "population-3817",
     "source": "src/recovered/0042dde0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "0042ebe0",
     "bytes": 56,
     "population": "population-124",
     "source": "src/recovered/0042ebe0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-124; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    }
   ],
   "unit_functions": 39
@@ -33890,12 +33890,12 @@
   "joined": [],
   "residuals": [
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "0040caf0",
     "bytes": 5,
     "population": "population-40",
     "source": "src/recovered/classes/LayerClass/0040caf0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: com_api.hpp(14) : error C2011: 'GUID' : 'struct' type redefinition)"
+    "cause": "held by population-40; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    }
   ],
   "unit_functions": 3
@@ -35210,12 +35210,12 @@
     "cause": "frozen in another population's inventory pass (population-130)"
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "00412720",
     "bytes": 119,
     "population": "population-3943",
     "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3943; needs header state the unit does not have: #define RA2_AIRCRAFT_OWNER_FIRE; #define RA2_LOCOMOTION_COM_VALUE_TYPES"
    },
    {
     "kind": "flipped",
@@ -35226,20 +35226,20 @@
     "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "004132d0",
     "bytes": 6,
     "population": "population-3817",
     "source": "src/recovered/004132d0.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    },
    {
-    "kind": "flipped",
+    "kind": "split",
     "entry": "00413400",
     "bytes": 218,
     "population": "population-3943",
     "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Load_00413400.cpp",
-    "cause": "the unit does not compile or verify with the rows joining from other populations (attempt 1: compile failed: ghidra_types.hpp(29) : error C2371: 'DWORD' : redefinition; different basic types)"
+    "cause": "held by population-3943; needs header state the unit does not have: #include \"shared/swizzle.hpp\""
    },
    {
     "kind": "flipped",
