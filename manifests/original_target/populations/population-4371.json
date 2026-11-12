@@ -4,8 +4,8 @@
     "id": "population-4371",
     "inventory_sha256": "91c8e1eb4c6870dd1d5c051261789e6b16786ef7809219c69ac31b5850279c39",
     "gaps_sha256": "99b9d4f57ea25d8cbaa73dc8f4b81cf2171de552512f7bc40ea4ab3193dcb557",
-    "historical_population_sha256": "203029ba76ff143bed8815dc7b583693c230923709dc1485d4bfe8290ef6812a",
-    "historical_acceptance_sha256": "1a056fedfc95e20045b14c36ca0c4ad1c7d445fe3c70e4a970aa15dbb5cdada8"
+    "historical_population_sha256": "75ed4c4e7ead8e011d3ba1238792a48bdc73d0ebfe61941d6714828e68319808",
+    "historical_acceptance_sha256": "235d019523c85df3d1033746e209806bf47d3cf40da3f1e58d1329dff7530dac"
   },
   "references": {
     "?target@Call_402190_0@@QAEIXZ": 4198400,
@@ -10607,7 +10607,23 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "??_GWinModemClass@@UAEPAXI@Z": 7558672,
     "??1WinModemClass@@UAE@XZ": 7553392,
-    "??_EWinModemClass@@UAEPAXI@Z": 7558672
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "?Clear@VoxelLibrary@@QAEXXZ": 7442704,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Search@@3UAStarClass@@A": 8590792,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
+    "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -10627,13 +10643,12 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "61a4989b2e1e30b4d41b745d91c2af0cc9d837a9ab9c2dc1207bea90687f3a52",
       "relocations": [],
-      "source_sha256": "d419370bae5cc74b49ce6377b0705c03e6002fae6762bdf4fa03022ed7de6d98",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Tab_Origin_004318d0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Set_Tab_Origin_004318d0",
       "source_order": 232195
     },
     {
@@ -10653,13 +10668,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "14989a5e1ed0a9ca13fe87a7a4fed49ad4595fa5be04c348780e856e1aab4f2e",
       "relocations": [],
-      "source_sha256": "63d9c3c41659cef1b5625bd67a5d5ea5c42cd2ea2e26ef015610ca6057e4440b",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Release_Surface_00432150.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Release_Surface_00432150",
       "source_order": 232205
     },
     {
@@ -10679,13 +10693,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "2bfb8cd50c1bb6f2dbe182655cde27adfda2b30913a79ed07b6a2699528ed5f7",
       "relocations": [],
-      "source_sha256": "8b3292f857ba818cd826dcd3762d717a6090b998a53a2df7528bcd62a2038d5d",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Clip_Box_00431460.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Set_Clip_Box_00431460",
       "source_order": 232191
     },
     {
@@ -10754,13 +10767,12 @@
           "resolved": 3472098
         }
       ],
-      "source_sha256": "918f58f0fa7bc8097a5a347160ab08893e9c895011e9cd386715ef2b6dfba5ea",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_scalar_deleting_destructor_00432200.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_scalar_deleting_destructor_00432200",
       "source_order": 232207
     },
     {
@@ -10780,13 +10792,12 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "debb38ea37dd13bca1451f5ce4b06722c7f169e8bc21460a9676ba4c28fc6c48",
       "relocations": [],
-      "source_sha256": "90c8d432e076768706cea1d78213adab59531ffe56104706562a2504c6de41b9",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Missing_Glyph_00431f50.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Missing_Glyph_00431f50",
       "source_order": 232200
     },
     {
@@ -10847,13 +10858,12 @@
           "resolved": 3476469
         }
       ],
-      "source_sha256": "5f236fb57fca0fd135240dd87cd2b2e51677e4d67f5cae1137bf652057d49a73",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_destructor_00431100.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_destructor_00431100",
       "source_order": 232187
     },
     {
@@ -10898,13 +10908,12 @@
           "resolved": 3475794
         }
       ],
-      "source_sha256": "a546a8ea678f34aab7ad07a9479abbe94e4ba474f5686d62ca53d8011e6be573",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Free_Font_Data_004313c0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Free_Font_Data_004313c0",
       "source_order": 232189
     },
     {
@@ -10965,13 +10974,12 @@
           "resolved": 7972008
         }
       ],
-      "source_sha256": "ed94784edcb34f205cbb9a4e600083949d856926921f56f828b4ae83de2e7f93",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_constructor_00431040.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_constructor_00431040",
       "source_order": 232186
     },
     {
@@ -11008,13 +11016,12 @@
           "resolved": 2730
         }
       ],
-      "source_sha256": "5161448bf863ebcc6199a838c42eb8ef68ba71e431c96ccbf5954b9f871923a5",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Load_Font_004313f0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Load_Font_004313f0",
       "source_order": 232190
     },
     {
@@ -11043,13 +11050,12 @@
           "resolved": 4294966794
         }
       ],
-      "source_sha256": "827a868d8797c9651c7d0a8b05ce5d385c1e07b3fb1418392fe6ec0c5652431e",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_String_Pixel_Width_00431690.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_String_Pixel_Width_00431690",
       "source_order": 232193
     },
     {
@@ -11069,13 +11075,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "dadf63c0c57165cad58ffbe1784c53934ba734adbec47ca4b0f8e8d12e33e9a5",
       "relocations": [],
-      "source_sha256": "09419b988b850fab1e8706deb9d5fad82cf31f090dd2384d9e6128f04c3ba71d",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Glyph_Data_00431e80.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Glyph_Data_00431e80",
       "source_order": 232198
     },
     {
@@ -11104,13 +11109,12 @@
           "resolved": 3475288
         }
       ],
-      "source_sha256": "6b148f5cb667b8f0fd660cb431b75174c9d917bbe0304fb989044b2cc677efd6",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Make_Missing_Char_00431ec0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Make_Missing_Char_00431ec0",
       "source_order": 232199
     },
     {
@@ -11130,13 +11134,12 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "29f942ba517613606a107577c6c20063ea569a2fa410ca9350ecf6fc1175d5ac",
       "relocations": [],
-      "source_sha256": "1d668a1b2868487b0b1000500654410115fcc7a5d3a29049d3ad8df2caba175b",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Widen_Space_00431f70.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Widen_Space_00431f70",
       "source_order": 232201
     },
     {
@@ -11156,13 +11159,12 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "62feed30c09d6313817a2e9b897cfb0434487376e4f4d54c93a346f7b4c67e71",
       "relocations": [],
-      "source_sha256": "12c93bb46b28a9a9f83f68b028592a4bdc1266fbf2af888e1188a271d9c3f352",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Wide_Space_00431fa0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Set_Wide_Space_00431fa0",
       "source_order": 232202
     },
     {
@@ -11182,13 +11184,12 @@
       "full_extent_bytes": 176,
       "full_extent_sha256": "6313d8d1f8febd8a02f8e221f1d1dc1123896e03492a89b6b1953e14ee86b429",
       "relocations": [],
-      "source_sha256": "7feba860c52657a34c7f6e9a127d34ed2e20d5f7191089255ebdce1975246211",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Intersect_Rect_00432000.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Intersect_Rect_00432000",
       "source_order": 232203
     },
     {
@@ -11217,13 +11218,12 @@
           "resolved": 4294966971
         }
       ],
-      "source_sha256": "9c1d37de7880a49a82e56f9da421e1259831aafc4f6f6ef8c2ef1d2fb72e7355",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Surface_004320b0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Set_Surface_004320b0",
       "source_order": 232204
     },
     {
@@ -11243,13 +11243,12 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "fc20edca2e4a3a4938322b3f8a09a78180e0a265de8619b9ccbed25a2680e9ab",
       "relocations": [],
-      "source_sha256": "033f8409ab24cf0765b97a2607b4f40b0cd039d7426fd95d210e2cc633577e73",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Char_Pixel_Width_00432170.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Char_Pixel_Width_00432170",
       "source_order": 232206
     },
     {
@@ -11318,14 +11317,13 @@
           "resolved": 4396389
         }
       ],
-      "source_sha256": "de94cbb6cc1d506ec0d18a6db3179e7d88afa8b14ea73afad6206c9aea6bb24a",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
       "switch_data_bytes": 40,
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Get_Text_Area_004314b0.cpp",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Get_Text_Area_004314b0",
       "source_order": 232192
     },
     {
@@ -11345,13 +11343,12 @@
       "full_extent_bytes": 336,
       "full_extent_sha256": "1eeaae08d3a5b117ec1fe6efdda9df74a39e9314b33c5c45d7c8645d1ef52877",
       "relocations": [],
-      "source_sha256": "251725bdb9a0a3a1b891ce2ac0fe6ceab86582fe4816963de5830cd0010facc3",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Chars_In_Width_00431710.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Chars_In_Width_00431710",
       "source_order": 232194
     },
     {
@@ -11452,13 +11449,12 @@
           "resolved": 3475858
         }
       ],
-      "source_sha256": "183584c3df65e3cd68688b6ea06e7b4b6c5f349a1adf8002c569862522937491",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Load_Font_Data_00431150.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Load_Font_Data_00431150",
       "source_order": 232188
     },
     {
@@ -11607,13 +11603,12 @@
           "resolved": 4294964814
         }
       ],
-      "source_sha256": "6aad0d92164a87253dfc2606cafbc71860117501348db928b3376dfa7ad35ec0",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Draw_String_00431cc0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Draw_String_00431cc0",
       "source_order": 232197
     },
     {
@@ -11650,13 +11645,12 @@
           "resolved": 1559
         }
       ],
-      "source_sha256": "e0b8aa3380d920a01415c081c21326da4f02a66e83aedae333eb4bce64b5eaf3",
-      "source": "src/recovered/classes/BitFontClass/BitFontClass_Draw_Char_004318e0.cpp",
+      "source_sha256": "f32597d7769e7d34560de0edb5d1a3a80b2ed6052c5e94addd4837489cf7b4b0",
+      "source": "src/recovered/bitfont.cpp",
       "population": "population-4371",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BitFontClass_Draw_Char_004318e0",
       "source_order": 232196
     }
   ]
