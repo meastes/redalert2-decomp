@@ -1,0 +1,96 @@
+{
+ "module": "_command",
+ "source": "src/recovered/_command.cpp",
+ "header": null,
+ "population": "population-2704",
+ "options": [
+  "/O2",
+  "/Ob2",
+  "/G5",
+  "/Gy"
+ ],
+ "compile_group": 1840,
+ "code": [
+  {
+   "symbol": "_$E4",
+   "entry": "0040bc80",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "_$E2",
+   "entry": "0040bcb0",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  }
+ ],
+ "code_bytes": 96,
+ "data": [],
+ "data_ranges": [],
+ "data_bytes_proven": 0,
+ "data_complete": true,
+ "kept_elsewhere": [],
+ "failures": [],
+ "references_in": [],
+ "references_out": [
+  {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
+   "symbol": "??3@YAXPAX@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "??_G?$DynamicVectorClass@PBVCommandClass@@@@UAEPAXI@Z",
+   "address": "0040c070"
+  },
+  {
+   "symbol": "??_G?$VectorClass@PBVCommandClass@@@@UAEPAXI@Z",
+   "address": "0040c020"
+  },
+  {
+   "symbol": "_atexit",
+   "address": "0078298a"
+  }
+ ],
+ "route": "A",
+ "unit": "_command.cpp",
+ "form": "lines in place",
+ "switches": [
+  "VECTOR_IMPLEMENT_ALL"
+ ],
+ "include_blocks": [],
+ "held_rows": [],
+ "joined": [],
+ "residuals": [],
+ "unit_functions": 2,
+ "data_unproven": [
+  {
+   "symbol": "_$S5",
+   "reason": "no original address bound"
+  },
+  {
+   "symbol": "??_7?$DynamicVectorClass@PBVCommandClass@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$DynamicVectorClass@PBVCommandClass@@@@UAEPAXI@Z"
+  },
+  {
+   "symbol": "??_7?$VectorClass@PBVCommandClass@@@@6B@",
+   "reason": "relocation target unbound: ??_E?$VectorClass@PBVCommandClass@@@@UAEPAXI@Z"
+  }
+ ],
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
+ "residual_split": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_flipped": {
+  "rows": 0,
+  "bytes": 0
+ },
+ "residual_kept": {
+  "rows": 0,
+  "bytes": 0
+ }
+}
