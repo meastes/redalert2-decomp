@@ -38041,5 +38041,23 @@
    }
   ],
   "unit_functions": 5
+ },
+ "lcwstraw": {
+  "source": "src/recovered/lcwstraw.cpp",
+  "route": "A",
+  "unit": "lcwstraw.cpp",
+  "data": [],
+  "population": "population-92",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "005352d0",
+    "lines": 2
+   }
+  ],
+  "joined": [],
+  "residuals": [],
+  "unit_functions": 4
  }
 }
