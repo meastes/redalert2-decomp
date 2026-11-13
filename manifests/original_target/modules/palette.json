@@ -1334,7 +1334,7 @@
    "entry": "00603050",
    "bytes": 36,
    "population": "population-3716",
-   "source": "src/recovered/classes/PaletteClass/PaletteClass_operator_equal_00603050.cpp",
+   "source": "src/recovered/classes/PaletteClass/operator_equal.cpp",
    "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(30) : error C2039: '==' : is not a member of 'PaletteClass'"
   },
   {
@@ -1342,7 +1342,7 @@
    "entry": "00603080",
    "bytes": 26,
    "population": "population-3716",
-   "source": "src/recovered/classes/PaletteClass/PaletteClass_operator_assign_00603080.cpp",
+   "source": "src/recovered/classes/PaletteClass/operator_assign.cpp",
    "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(40) : error C2838: illegal qualified name in member declaration"
   },
   {

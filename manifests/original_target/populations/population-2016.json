@@ -4,8 +4,8 @@
     "id": "population-2016",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "99b725b32816006e8a82668058314a67685c4e9abadbefc0e03ecf10e0cfe7b7",
-    "historical_acceptance_sha256": "6ac9c565f40d133a3b1cd5c2b70f2ad9229e48f59d27c27f3fbb73b9fbd6890b",
+    "historical_population_sha256": "36ed828d01a9f9816bd4ed52090862e172965c9063e1ea8bb588f6bbb8d8c537",
+    "historical_acceptance_sha256": "ae1998953bb6e47b7c74fc2ea5736f608799857bad728445be197eba358a756c",
     "separate_units": true
   },
   "references": {
@@ -2084,7 +2084,8 @@
     "??1?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@QAE@XZ": 5211104,
     "??1?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAE@XZ": 7079808,
     "??_E?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@QAEPAXI@Z": 5040880,
-    "??_E?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAEPAXI@Z": 7080080
+    "??_E?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAEPAXI@Z": 7080080,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536
   },
   "regions": [
     {
@@ -2166,12 +2167,12 @@
       "full_extent_sha256": "e35c468d50ba44bd3aa4f857eb8e4f703feb46f5454fa2b175f06727e6b642a6",
       "relocations": [],
       "source_sha256": "a84f07f47f27dfc67cb909dc33c9a722a9490427997d9dc6dc79bd66a4b7a463",
-      "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/VectorClass_BuildingTypeDistribution_operator_equal_004f80a0.cpp",
+      "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/operator_equal.cpp",
       "population": "population-2016",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_BuildingTypeDistribution_operator_equal_004f80a0",
+      "semantic_name": "operator_equal",
       "source_order": 70638
     },
     {

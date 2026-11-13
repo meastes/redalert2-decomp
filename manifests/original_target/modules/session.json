@@ -6130,7 +6130,7 @@
    "entry": "00673ca0",
    "bytes": 76,
    "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_operator_equal_00673ca0.cpp",
+   "source": "src/recovered/classes/VectorClass_Wstring/operator_equal.cpp",
    "cause": "frozen in another population's inventory pass (population-2187)"
   },
   {
@@ -6242,7 +6242,7 @@
    "entry": "006742d0",
    "bytes": 62,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_GlobalPacketType_ptr/VectorClass_GlobalPacketType_ptr_operator_equal_006742d0.cpp",
+   "source": "src/recovered/classes/VectorClass_GlobalPacketType_ptr/operator_equal.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {
@@ -6298,7 +6298,7 @@
    "entry": "00674530",
    "bytes": 62,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_operator_equal_00674530.cpp",
+   "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/operator_equal.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {

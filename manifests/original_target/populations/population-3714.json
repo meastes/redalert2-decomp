@@ -4,8 +4,8 @@
     "id": "population-3714",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "33db33349a7237916105e549f3376b74055cd1109617910fc9fca988092b26b9",
-    "historical_acceptance_sha256": "787bfd6311e3e85894fa476e13b14756f237b336a60fa601bffb5f807ddd49d0"
+    "historical_population_sha256": "b2bc428b484dcd6430e87ab912edd283b39493d9107dcd620aa357d2dbf15e92",
+    "historical_acceptance_sha256": "eacbeae267d30e325dfb3c2b1bc973ce72f4a19afeadd3bfc23dfe7ec64c724f"
   },
   "references": {
     "__strupr": 7954916,
@@ -7413,12 +7413,12 @@
       "full_extent_sha256": "5634ebc319696bc752ab1a3d051168be8e8f606568bccec9f7e8cc2b98a66d49",
       "relocations": [],
       "source_sha256": "f184151bb37f4fc9ae99dd06dd4662192b8d2b9e020c5b13248b870d109fa720",
-      "source": "src/recovered/classes/HashString/HashString_operator_assign_004e11c0.cpp",
+      "source": "src/recovered/classes/HashString/operator_assign.cpp",
       "population": "population-3714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HashString_operator_assign_004e11c0",
+      "semantic_name": "operator_assign",
       "source_order": 164329
     },
     {
@@ -7439,12 +7439,12 @@
       "full_extent_sha256": "f6dd97473e2eaac3cce8fb780851f2adf80f8057299c898e832bfd14d34f2a60",
       "relocations": [],
       "source_sha256": "51b0e537aff916b6d54d21796095d61b3a3521a8109b594c6ad10832e22df110",
-      "source": "src/recovered/classes/HashString/HashString_operator_equal_004e11f0.cpp",
+      "source": "src/recovered/classes/HashString/operator_equal.cpp",
       "population": "population-3714",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HashString_operator_equal_004e11f0",
+      "semantic_name": "operator_equal",
       "source_order": 164330
     },
     {
@@ -7465,12 +7465,12 @@
       "full_extent_sha256": "1c7ccc700fb503fafdd190e4e3f7b7ef6c7145723ba1327e24182701f74f591d",
       "relocations": [],
       "source_sha256": "1fdb24943323c2d55b2ba56e305ab09c783ef567a0623b0de2338af1ac5e7311",
-      "source": "src/recovered/classes/HashString/HashString_operator_not_equal_004e1240.cpp",
+      "source": "src/recovered/classes/HashString/operator_not_equal.cpp",
       "population": "population-3714",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HashString_operator_not_equal_004e1240",
+      "semantic_name": "operator_not_equal",
       "source_order": 164331
     }
   ]

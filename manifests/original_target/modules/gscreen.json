@@ -1811,7 +1811,7 @@
    "entry": "004e11c0",
    "bytes": 44,
    "population": "population-3714",
-   "source": "src/recovered/classes/HashString/HashString_operator_assign_004e11c0.cpp",
+   "source": "src/recovered/classes/HashString/operator_assign.cpp",
    "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(433) : error C2143: syntax error : missing ';' before '&'"
   },
   {
@@ -1819,7 +1819,7 @@
    "entry": "004e11f0",
    "bytes": 79,
    "population": "population-3714",
-   "source": "src/recovered/classes/HashString/HashString_operator_equal_004e11f0.cpp",
+   "source": "src/recovered/classes/HashString/operator_equal.cpp",
    "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(440) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
@@ -1827,7 +1827,7 @@
    "entry": "004e1240",
    "bytes": 79,
    "population": "population-3714",
-   "source": "src/recovered/classes/HashString/HashString_operator_not_equal_004e1240.cpp",
+   "source": "src/recovered/classes/HashString/operator_not_equal.cpp",
    "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(414) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
