@@ -1592,6 +1592,12 @@ HWND build_dialog(const void *templ, unsigned id, HWND parent, DLGPROC proc, LPA
     progress_count("dialogs created", detail);
     if (proc) proc(hdlg, 0x0110, (WPARAM)(dlg->children.empty() ? nullptr : dlg->children[0]), init);   // WM_INITDIALOG
     if (style & 0x10000000u) ShowWindow(hdlg, 5);    // WS_VISIBLE
+    // Resume at start (lane I, NATIVE): the menu button the host's request presses,
+    // posted so the dialog's own loop reads it as a click's WM_COMMAND.
+    if (int command = ra2port::resume_dialog_command(id)) {
+        fprintf(stderr, "port: resume: dialog #%u, command 0x%x\n", id, command);
+        PostMessageA(hdlg, 0x0111, (WPARAM)command, 0);   // WM_COMMAND
+    }
     return hdlg;
 }
 
@@ -1628,7 +1634,15 @@ HWND CreateDialogIndirectParamA(HINSTANCE instance, const void *templ, HWND pare
 {
     (void)instance;
     note_dialog("CreateDialogIndirectParamA", nullptr);
-    return build_dialog(templ, 0, parent, proc, init, "CreateDialogIndirectParamA");
+    // The game loads its templates itself (0x005FF610: Load_Resource, then this call):
+    // while a resume is pending, the id of a menu template it presses is found by
+    // the template's address (lane I).
+    unsigned id = 0;
+    if (ra2port::resume_pending()) {
+        for (unsigned menu : {0xE2u, 0x100u})
+            if (templ == dialog_template((const char *)(uintptr_t)menu)) id = menu;
+    }
+    return build_dialog(templ, id, parent, proc, init, "CreateDialogIndirectParamA");
 }
 static intptr_t run_modal(HWND hdlg)
 {

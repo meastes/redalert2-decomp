@@ -747,6 +747,17 @@ void pump_events()
     play_timed();
     if (SDL_IsMainThread()) present_deferred();
     HWND w = ra2port::main_window();
+    // A touch screen has no pointer until the first touch, and the game's cursor starts
+    // at the screen's top left corner, where a game edge-scrolls the map away (lane I:
+    // a checkpoint resumed without a touch showed a black map). The touch app starts
+    // with the pointer in the middle of the picture.
+    static bool pointer_placed = false;
+    if (touch_ui && w && !pointer_placed) {
+        pointer_placed = true;
+        pointer_x = pic_w / 2.0f;
+        pointer_y = pic_h / 2.0f;
+        ra2port::post_message(w, 0x0200, 0, mouse_lparam(pointer_x, pointer_y));   // WM_MOUSEMOVE
+    }
     SDL_Event e;
     while (SDL_PollEvent(&e)) {
         // Window coordinates to the game's: the presented surface letterboxed
@@ -1431,6 +1442,12 @@ void keep_alive()
 
 // Host::held: the port's pause hold began or ended (Scout1247). The audio device stops
 // with it (the mixer's play cursors stand still, as the game's clocks do) and starts again.
+// Resume at start (lane I): the system may end the app while it is in the background.
+// When going to the background saved a checkpoint (a game was running), a marker file
+// says so; coming back removes it. The next start finds it only when the app was ended
+// in the background (main.cpp offers the checkpoint then).
+uint64_t checkpoint_before_background = 0;
+std::string resume_marker() { return hostos::settings_dir() + "/resume.pending"; }
 void game_held(bool on)
 {
     if (audio_stream) {
@@ -1438,6 +1455,13 @@ void game_held(bool on)
         else SDL_ResumeAudioStreamDevice(audio_stream);
     }
     fprintf(stderr, "host: game %s\n", on ? "held (paused)" : "running again");
+    if (on && in_background && checkpoints && ra2port::last_checkpoint_saved_ns() != checkpoint_before_background) {
+        if (FILE *f = fopen(resume_marker().c_str(), "w")) {
+            fputs("CHECKPT.SAV\n", f);
+            fclose(f);
+            fprintf(stderr, "host: resume marker written (checkpoint saved on the way to the background)\n");
+        }
+    }
 }
 
 const ra2port::Host sdl_host = {create_window, pump_events, present, set_relative_cursor, open_audio, frame, wait_begins, keep_alive, game_held};
@@ -1452,6 +1476,7 @@ bool SDLCALL lifecycle_watch(void *, SDL_Event *e)
         if (!in_background) {
             fprintf(stderr, "host: background\n");
             in_background = true;
+            checkpoint_before_background = ra2port::last_checkpoint_saved_ns();
             if (checkpoints) ra2port::request_checkpoint();
             update_pause();
         }
@@ -1460,6 +1485,7 @@ bool SDLCALL lifecycle_watch(void *, SDL_Event *e)
         if (in_background) {
             fprintf(stderr, "host: foreground\n");
             in_background = false;
+            if (checkpoints && remove(resume_marker().c_str()) == 0) fprintf(stderr, "host: resume marker removed (back in the foreground)\n");
             layout_dirty = true;
             update_pause();
         }
