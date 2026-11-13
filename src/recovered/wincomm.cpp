@@ -15,16 +15,28 @@
 #include "shared/crt_tokens.hpp"
 
 
-class Leaf_7354a0 { public: void get(unsigned int a1); };
-void Leaf_7354a0::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int func; unsigned int spare; func = a1; *(unsigned int*)(self + 0x64) = func; }
+// void WinModemClass::Set_Echo_Function(void (__fastcall *func)(char c)) (0x007354A0, slot 8).
+
+void WinModemClass::Set_Echo_Function(void (__fastcall *func)(char c))
+{
+    EchoFunction = func;
+}
 
 
-class Leaf_7354b0 { public: void get(unsigned int a1); };
-void Leaf_7354b0::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int func; unsigned int spare; func = a1; *(unsigned int*)(self + 0x68) = func; }
+// void WinModemClass::Set_Abort_Function(int (*func)()) (0x007354B0, slot 9).
+
+void WinModemClass::Set_Abort_Function(int (*func)())
+{
+    AbortFunction = func;
+}
 
 
-class Leaf_7354c0 { public: unsigned int get(); };
-unsigned int Leaf_7354c0::get() { return *(unsigned int*)((char*)this + 0x5c); }
+// HANDLE WinModemClass::Get_Port_Handle() (0x007354C0).
+
+HANDLE WinModemClass::Get_Port_Handle()
+{
+    return PortHandle;
+}
 
 
 // 0x007354d0: function not yet identified
@@ -410,8 +422,12 @@ void WinModemClass::Leave_Failsafe_Mode()
 }
 
 
-class Leaf_7348a0 { public: void get(unsigned int a1); };
-void Leaf_7348a0::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int func; unsigned int spare; func = a1; *(unsigned int*)(self + 0x60) = func; }
+// void WinModemClass::Set_Modem_Dial_Type(int method) (0x007348A0, slot 2).
+
+void WinModemClass::Set_Modem_Dial_Type(int method)
+{
+    DialingMethod = method;
+}
 
 
 // void WinModemClass::Set_Serial_DTR(bool state) (0x00734900; slot 4)

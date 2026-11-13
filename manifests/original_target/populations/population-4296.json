@@ -4,8 +4,8 @@
     "id": "population-4296",
     "inventory_sha256": "c8ade57a7ef121cfc197baea3a1c21f881ffdf4a120f25eb855a6a58faed8963",
     "gaps_sha256": "bce33ede8698077d6b1b0f7a5b8dc058830b5f67f95202c7848c1361291e61b3",
-    "historical_population_sha256": "b45458d48d5077d1df6262e32327a6b85d2e1bd6810f2c1bd2cc90a3b6ba90e8",
-    "historical_acceptance_sha256": "a68d24c61003fc26778d78e7e27fba7f732a70ae6ae58f36da2614d98d4fb247"
+    "historical_population_sha256": "42cd97102ff45deabdfdf104619fdf69e16fb1a1b7101e321394e01b3f65c20e",
+    "historical_acceptance_sha256": "2d110202b2cbc63735fd3cd5757f169aac8ed36a36a8c33f4aed613aa4caf496"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4204,10 +4204,10 @@
     "?Size_Of@WeaponTypeClass@@UBEHXZ": 7552976,
     "?Kind_Of@WeaponTypeClass@@UBEHXZ": 7552992,
     "?get@Leaf_734100@@QAEXXZ": 7553280,
-    "?get@Leaf_7348a0@@QAEXI@Z": 7555232,
-    "?get@Leaf_7354a0@@QAEXI@Z": 7558304,
-    "?get@Leaf_7354b0@@QAEXI@Z": 7558320,
-    "?get@Leaf_7354c0@@QAEIXZ": 7558336,
+    "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z": 7555232,
+    "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z": 7558304,
+    "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z": 7558320,
+    "?Get_Port_Handle@WinModemClass@@QAEPAXXZ": 7558336,
     "?get@Leaf_735670@@QAEXXZ": 7558768,
     "?get@Leaf_735b10@@QAEIXZ": 7559952,
     "?get@Leaf_735b20@@QAEIXZ": 7559968,

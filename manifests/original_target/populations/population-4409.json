@@ -4,8 +4,8 @@
     "id": "population-4409",
     "inventory_sha256": "6e282b34c20fdfdd1f6d2edb893de883a69b2614551d491b899f2631b2061448",
     "gaps_sha256": "c1f802f628d275816187701b22db4420ee0ed0b092b2bb65bc3ab1ac20c4b3aa",
-    "historical_population_sha256": "2f8194a2c42f42bfa8b9d410f95f3f18e189eb45797e3e8f05c604d2edaa383a",
-    "historical_acceptance_sha256": "1f04171c019bd14346c9285b50fcfd02d5effba3e16df2fb5689a7e9ab0568c2"
+    "historical_population_sha256": "46af9420959a638580165b1c509eed288f629868b0568db49d023bcacc57e9b5",
+    "historical_acceptance_sha256": "f77f738203ca7c587d50e8b6929e65a84d1dc24d78b289f2069dcbcf3b8aa907"
   },
   "references": {
     "??_C@_0BF@GLCD@Closing?5serial?5port?6?$AA@": 8374796,
@@ -1858,10 +1858,10 @@
     "?get@Leaf_732bd0@@QAEIII@Z": 7547856,
     "?get@Leaf_732c20@@QAEII@Z": 7547936,
     "?get@Leaf_734100@@QAEXXZ": 7553280,
-    "?get@Leaf_7348a0@@QAEXI@Z": 7555232,
-    "?get@Leaf_7354a0@@QAEXI@Z": 7558304,
-    "?get@Leaf_7354b0@@QAEXI@Z": 7558320,
-    "?get@Leaf_7354c0@@QAEIXZ": 7558336,
+    "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z": 7555232,
+    "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z": 7558304,
+    "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z": 7558320,
+    "?Get_Port_Handle@WinModemClass@@QAEPAXXZ": 7558336,
     "?get@Leaf_735670@@QAEXXZ": 7558768,
     "?get@Leaf_735b10@@QAEIXZ": 7559952,
     "?get@Leaf_735b20@@QAEIXZ": 7559968,
@@ -4558,7 +4558,6 @@
     "__imp__GetStockObject@4": 7970948,
     "?Get_Modem_Status@NullModemClass@@QAEHXZ": 6102608,
     "?Dial_Modem@@YI_NPAUSerialSettingsType@@_N@Z": 6090928,
-    "?Get_Port_Handle@WinModemClass@@QAEPAXXZ": 7558336,
     "?Dial_Modem@NullModemClass@@QAE?AW4DialStatusType@@PADH_N@Z": 6099792,
     "__imp__GetSystemTime@4": 7971024,
     "__imp__GetTickCount@0": 7971020,
@@ -6364,14 +6363,15 @@
     "?Process_Errors_007354d0@Owner_007354d0@seed_007354d0@@QAEXIEHH@Z": 7558352,
     "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
     "?Debug_Log_004068f0@seed_00734950@@YAXH@Z": 4221168,
-    "__ramp_corners": 8339828
+    "__ramp_corners": 8339828,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536
   },
   "regions": [
     {
       "entry": 7555232,
       "method": "7348a0",
-      "symbol": "?get@Leaf_7348a0@@QAEXI@Z",
-      "symbol_prefix": "?get@Leaf_7348a0@@",
+      "symbol": "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z",
+      "symbol_prefix": "?Set_Modem_Dial_Type@WinModemClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -6386,7 +6386,7 @@
       "full_extent_sha256": "c53f5b0601d68c6f48839854ee490c9dc6d3876e2ee050a5199caaea45eb481b",
       "relocations": [],
       "source": "src/recovered/wincomm.cpp",
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source_order": 243052,
       "population": "population-4409",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -6396,8 +6396,8 @@
     {
       "entry": 7558304,
       "method": "7354a0",
-      "symbol": "?get@Leaf_7354a0@@QAEXI@Z",
-      "symbol_prefix": "?get@Leaf_7354a0@@",
+      "symbol": "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z",
+      "symbol_prefix": "?Set_Echo_Function@WinModemClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -6412,7 +6412,7 @@
       "full_extent_sha256": "aedc84fd648e3b57e50617f452415032ef6f9a2baf22517944b5ddfa76316fd1",
       "relocations": [],
       "source": "src/recovered/wincomm.cpp",
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source_order": 243053,
       "population": "population-4409",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -6422,8 +6422,8 @@
     {
       "entry": 7558320,
       "method": "7354b0",
-      "symbol": "?get@Leaf_7354b0@@QAEXI@Z",
-      "symbol_prefix": "?get@Leaf_7354b0@@",
+      "symbol": "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z",
+      "symbol_prefix": "?Set_Abort_Function@WinModemClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -6438,7 +6438,7 @@
       "full_extent_sha256": "17ca7ad7f86cb671e074bb77c1fff020efcd74c5c81f36d0cb855493bec81693",
       "relocations": [],
       "source": "src/recovered/wincomm.cpp",
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source_order": 243054,
       "population": "population-4409",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -6448,8 +6448,8 @@
     {
       "entry": 7558336,
       "method": "007354c0",
-      "symbol": "?get@Leaf_7354c0@@QAEIXZ",
-      "symbol_prefix": "?get@Leaf_7354c0@@",
+      "symbol": "?Get_Port_Handle@WinModemClass@@QAEPAXXZ",
+      "symbol_prefix": "?Get_Port_Handle@WinModemClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -6463,7 +6463,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "77d815f9f391778bf63bdd44bbd71f07919b2e6ace7cb1b934839963722b6627",
       "relocations": [],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -6715,7 +6715,7 @@
           "resolved": 4291629799
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "source_order": 243056,
       "population": "population-4409",
@@ -6791,7 +6791,7 @@
           "resolved": 313055
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -6858,7 +6858,7 @@
           "resolved": 318351
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -6901,7 +6901,7 @@
           "resolved": 319204
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -7024,7 +7024,7 @@
           "resolved": 318023
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -7147,7 +7147,7 @@
           "resolved": 7970820
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -7374,7 +7374,7 @@
           "resolved": 3700
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -7537,7 +7537,7 @@
           "resolved": 3366
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -7668,7 +7668,7 @@
           "resolved": 3142
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -7783,7 +7783,7 @@
           "resolved": 4291632599
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -7850,7 +7850,7 @@
           "resolved": 4291632180
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -8061,7 +8061,7 @@
           "resolved": 4294965960
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -8256,7 +8256,7 @@
           "resolved": 4294333707
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -8499,7 +8499,7 @@
           "resolved": 315232
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -8534,7 +8534,7 @@
           "resolved": 4294966852
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -8609,7 +8609,7 @@
           "resolved": 7971184
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -8676,7 +8676,7 @@
           "resolved": 4291633075
         }
       ],
-      "source_sha256": "2df736e3861f81414eaa2e8a9e755aa242e400fba5113dc4e413499e173165b2",
+      "source_sha256": "76eb4a93fd78460148a1e2c5de3e87cc266c85e7d4dcbe1d16fe358a3a640011",
       "source": "src/recovered/wincomm.cpp",
       "population": "population-4409",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
