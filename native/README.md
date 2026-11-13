@@ -1036,3 +1036,52 @@ dialog) and /usr/bin/open (Show Log) are macOS-only in host_apple.mm.
 
 `historical/native-reconstruction/` stays preserved as reference (SDL3 choice,
 MIX/SHP readers usable as test oracles); its own simulation is not reused.
+
+## Windows build (W1, first build)
+
+The same tree cross-compiled on the Mac for x86_64 Windows with llvm-mingw (clang,
+lld, libc++, the UCRT), on the same SDL3 host; no original code, no emulation:
+
+```
+cmake -S native -B build/native-win -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE=$PWD/native/cmake/llvm-mingw-x86_64.cmake \
+  -DRA2_NATIVE_SDL_SOURCE=<SDL 3.4.2 source> -DRA2_NATIVE_SUBSYSTEM=all -DRA2_NATIVE_LINK_CLOSURE=ON
+cmake --build build/native-win          # build/native-win/ra2-native.exe, self-contained (no toolchain DLLs)
+```
+
+The toolchain is the extracted llvm-mingw release (20261020, macOS universal), found by
+`RA2_LLVM_MINGW` or under the main checkout's `private/toolchains/llvm-mingw-20261020/`;
+nothing is installed. SDL3 is built statically from source, as for iOS. `RA2_WINDOWS_GUI=ON`
+links for the GUI subsystem (no console; the test runs' logs need the console, the default).
+The checks (ctest) are not registered for this cross build.
+
+What the Windows build adds (`cmake/windows.cmake`, `platform/win/`):
+- **Dialect** (`dialect_win.hpp`, forced before the prelude): `__GNUC__` for the mingw-w64
+  headers (-fms-compatibility hides it), wchar_t before any system header, `__LP64__` for
+  the layout fixups' 64-bit-pointer branch (Win64 is LLP64; VC6 `long` stays RA2_LONG),
+  dllimport empty (the port defines the original's imports under their own names, as on
+  macOS), and other names for clang's `_exception_code`/`_exception_info` built-ins.
+- **Port layer** (`port_compat.h`, `posix/`, `posix_win.cpp`, `os_win.cpp`): the POSIX
+  pieces mingw-w64 lacks, on Win32: BSD sockets on Winsock 2 (wsock32.cpp unchanged, IPX
+  over UDP included), fnmatch, backtrace, dladdr, sigaction through the unhandled-exception
+  filter, futimes, mkdtemp, setenv, realpath, rename over an existing file. The UCRT's POSIX
+  names (open, close, read, unlink, strcasecmp, strdup) are weak aliases of the underscore
+  names the port defines for the recovered code (crt.cpp): strong definitions send the port's
+  own calls to the UCRT, and files open in binary mode. `host_win.cpp`: the host's services
+  (settings in %APPDATA%\RA2Native, logs in %LOCALAPPDATA%\RA2Native\Logs, crash report
+  process, TMPDIR from the temp folder, 1 ms timer resolution). `host_compat.h` reads SDL's
+  Windows `MSG` under another name (the port defines the game's own).
+- **Symbols**: the native sources and generated units name symbols in the Mach-O spelling
+  (`__asm__("_name")`, `.set _a, _b`); `tools/coff_asm_labels.py` compiles COFF copies
+  (`gen/coff`). `link_closure.py --target windows` reads COFF names in the Mach-O spelling,
+  never takes an original Win32 import from the Windows import libraries (unported ones are
+  traps, as on macOS), binds names written in the LP64 mangling (long/unsigned long for
+  intptr_t/uintptr_t) to their Win64 spelling, and applies aliases as `-alternatename`
+  directives. Repeated definitions keep the first in link order (`--allow-multiple-definition`,
+  weaken_duplicates.py's rule). The main thread's stack is 8 MiB, as on macOS.
+
+Known differences: SDL's IME and keyboard-layout version checks call ImmGetContext,
+ImmNotifyIME and GetFileVersionInfo*/VerQueryValueA by their plain names and get the port's
+stand-ins (IME composition off); the run-to stall backtrace (SIGUSR2) does not exist.
+Smoke test (Wine 11.18, local only, never shipped): `--run-to=menu` reaches the main menu and
+`--skirmish='#5' --run-to=frames --skirmish-frames=60` runs 60 frames, as on the Mac.

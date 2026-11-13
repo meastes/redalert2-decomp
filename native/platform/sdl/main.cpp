@@ -11,7 +11,12 @@
 // RA2_DATA_DIR); nothing from it is built in.
 #include <SDL3/SDL.h>
 // On iOS SDL's own main starts UIKit and calls this file's main (as SDL_main) on
-// the main thread; elsewhere main stays the program's entry (Scout1247).
+// the main thread; elsewhere main stays the program's entry (Scout1247). On
+// Windows SDL would supply WinMain, the recovered game's own entry point: main
+// stays the entry there too.
+#ifdef _WIN32
+#define SDL_MAIN_HANDLED 1
+#endif
 #include <SDL3/SDL_main.h>
 #include <stdio.h>
 #include <stdlib.h>

@@ -92,6 +92,11 @@ target_compile_options(ra2_dialect INTERFACE
   "$<$<COMPILE_LANGUAGE:CXX>:-Wno-error=address-of-temporary;-Wno-register;-Wno-c++11-narrowing;-w>"
   "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/port/include/ra2port/prelude.hpp>")
 target_include_directories(ra2_dialect INTERFACE "${RA2_NATIVE_GEN}/overlay")
+# The x86_64 Windows build (cmake/llvm-mingw-x86_64.cmake, README "Windows build"):
+# the dialect's, the native sources' and the port's Windows layer (platform/win).
+if(WIN32)
+  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/windows.cmake")
+endif()
 
 # 3. Recovered code (accepted sources and, later, parked drafts) and the
 #    native data it needs (adopted source text or behaviour-written generators,
@@ -109,11 +114,18 @@ target_link_libraries(ra2_recovered PUBLIC ra2_dialect)
 # adopted tables. Initialised data without a permitted source is listed, not defined.
 file(GLOB RA2_NATIVE_DATA CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/data/*.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/link/*.cpp")
+if(WIN32)
+  ra2_windows_coff_sources(RA2_NATIVE_DATA ${RA2_NATIVE_DATA})
+endif()
 # Generated data: computed by behaviour-written generators (tools/*_tables.py),
 # each checked against the original privately (README "Generated data").
+set(ra2_tables_args "")
+if(WIN32)
+  set(ra2_tables_args --coff)
+endif()
 execute_process(
   COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/fast_math_tables.py"
-          --out "${RA2_NATIVE_GEN}/fast_math_tables.s"
+          --out "${RA2_NATIVE_GEN}/fast_math_tables.s" ${ra2_tables_args}
   RESULT_VARIABLE ra2_tables_result)
 if(NOT ra2_tables_result EQUAL 0)
   message(FATAL_ERROR "fast_math_tables.py failed")
@@ -132,9 +144,14 @@ add_library(ra2_port STATIC ${RA2_PORT_SOURCES})
 target_include_directories(ra2_port PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/port/include")
 target_compile_options(ra2_port PRIVATE -Wall -Wno-unused-parameter -Wno-unused-function)
 
+if(WIN32)
+  ra2_windows_port()
+endif()
+
 # The iOS build (build-ios.command, Scout1247) makes the game app only: the checks
-# below run on the Mac build.
-if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
+# below run on the Mac build. The Windows build is cross-compiled: its checks would
+# run on Windows (not yet registered).
+if(CMAKE_SYSTEM_NAME STREQUAL "iOS" OR WIN32)
   set(RA2_NATIVE_CHECKS OFF)
 else()
   set(RA2_NATIVE_CHECKS ON)
@@ -202,6 +219,14 @@ if(RA2_NATIVE_SDL)
       foreach(f IN LISTS ra2_closure_frameworks)
         list(APPEND ra2_host_frameworks "-framework ${f}")
       endforeach()
+    elseif(WIN32)
+      list(APPEND ra2_host_sources platform/win/host_win.cpp)
+    endif()
+    # How link_closure.py reads the objects and which libraries are the system's.
+    if(WIN32)
+      set(ra2_closure_target_args --target windows "--nm=${CMAKE_NM}" "--sysroot=${RA2_LLVM_MINGW}/x86_64-w64-mingw32")
+    else()
+      set(ra2_closure_target_args "--sdk=${CMAKE_OSX_SYSROOT}" --frameworks ${ra2_closure_frameworks})
     endif()
     if(RA2_NATIVE_SUBSYSTEM STREQUAL "all")
       # The game: SDL3 host + every recovered object (initialiser order) +
@@ -224,7 +249,7 @@ if(RA2_NATIVE_SDL)
                   --out "${RA2_NATIVE_GEN}/link_closure.c"
                   --aliases "${CMAKE_CURRENT_SOURCE_DIR}/data/address_aliases.tsv" "${CMAKE_CURRENT_SOURCE_DIR}/data/bss_aliases.tsv"
                   --alias-list "${RA2_NATIVE_GEN}/alias_list.txt"
-                  "--sdk=${CMAKE_OSX_SYSROOT}" --frameworks ${ra2_closure_frameworks}
+                  ${ra2_closure_target_args}
                   --system-libs ${RA2_NATIVE_CLOSURE_SYSTEM_LIBS}
           DEPENDS ra2_recovered_objs ra2_data ra2_port ra2_host_objs "${CMAKE_CURRENT_SOURCE_DIR}/tools/link_closure.py" ${RA2_NATIVE_CLOSURE_SYSTEM_LIBS}
                   "${CMAKE_CURRENT_SOURCE_DIR}/data/address_aliases.tsv"
@@ -236,17 +261,23 @@ if(RA2_NATIVE_SDL)
       endif()
       add_executable(ra2-native ${ra2_game_inputs})
       target_link_libraries(ra2-native PRIVATE SDL3::SDL3 ra2_port ${ra2_host_frameworks})
-      if(RA2_NATIVE_LINK_CLOSURE)
+      if(RA2_NATIVE_LINK_CLOSURE AND NOT WIN32)
         # One original address, several names: ld64 aliases (data/address_aliases.tsv).
+        # (Windows: -alternatename directives in link_closure.c.)
         target_link_options(ra2-native PRIVATE "LINKER:-alias_list,${RA2_NATIVE_GEN}/alias_list.txt")
         set_property(TARGET ra2-native APPEND PROPERTY LINK_DEPENDS "${RA2_NATIVE_GEN}/alias_list.txt")
       endif()
       target_compile_definitions(ra2-native PRIVATE RA2_NATIVE_GAME=1)
-      # Repeated definitions across units get VC6's select-any semantics.
-      add_custom_command(TARGET ra2-native PRE_LINK
-        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/weaken_duplicates.py"
-                --inputs "${RA2_NATIVE_GEN}/link_inputs.txt" --report "${RA2_NATIVE_GEN}/duplicates.json"
-        VERBATIM)
+      if(WIN32)
+        # Select-any for repeated definitions there: cmake/windows.cmake.
+        ra2_windows_game_link(ra2-native)
+      else()
+        # Repeated definitions across units get VC6's select-any semantics.
+        add_custom_command(TARGET ra2-native PRE_LINK
+          COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/weaken_duplicates.py"
+                  --inputs "${RA2_NATIVE_GEN}/link_inputs.txt" --report "${RA2_NATIVE_GEN}/duplicates.json"
+          VERBATIM)
+      endif()
       if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
         # The iOS app (build-ios.command, Scout1247): RA2.app with the executable, its
         # Info.plist and the SDL3 licence; never game data (packaging/audit_ios_bundle.py).
