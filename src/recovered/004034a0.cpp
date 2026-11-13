@@ -10,9 +10,9 @@
 
 namespace seed_004034a0 {
 
-unsigned int __fastcall FUN_004034a0(int param_1)
+unsigned int __fastcall FUN_004034a0(int object_address)
 {
-    return *(unsigned int *)(param_1 + 0xf0);
+    return *(unsigned int *)(object_address + 0xf0);
 }
 
 }  // namespace seed_004034a0

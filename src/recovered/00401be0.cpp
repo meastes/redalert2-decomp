@@ -10,13 +10,13 @@
 
 namespace seed_00401be0 {
 
-void __fastcall FUN_00401be0(int param_1)
+void __fastcall FUN_00401be0(int bank_address)
 {
-    unsigned int *puVar1;
+    unsigned int *entry_words;
 
-    for (puVar1 = *(unsigned int **)(param_1 + 0xc); puVar1 != (unsigned int *)(param_1 + 0xc);
-            puVar1 = (unsigned int *)*puVar1) {
-        puVar1[6] = 0;
+    for (entry_words = *(unsigned int **)(bank_address + 0xc); entry_words != (unsigned int *)(bank_address + 0xc);
+            entry_words = (unsigned int *)*entry_words) {
+        entry_words[6] = 0;
     }
     return;
 }

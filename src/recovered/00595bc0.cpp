@@ -10,13 +10,13 @@
 
 namespace seed_00595bc0 {
 
-void __fastcall FUN_00595bc0(int param_1)
+void __fastcall FUN_00595bc0(int node_address)
 {
-    if (((param_1 != 0) && (*(int *)(param_1 + 4) != 0)) && (*(int *)(param_1 + 8) != 0)) {
-        *(int *)(*(int *)(param_1 + 8) + 4) = *(int *)(param_1 + 4);
-        *(unsigned int *)(*(int *)(param_1 + 4) + 8) = *(unsigned int *)(param_1 + 8);
-        *(unsigned int *)(param_1 + 8) = 0;
-        *(unsigned int *)(param_1 + 4) = 0;
+    if (((node_address != 0) && (*(int *)(node_address + 4) != 0)) && (*(int *)(node_address + 8) != 0)) {
+        *(int *)(*(int *)(node_address + 8) + 4) = *(int *)(node_address + 4);
+        *(unsigned int *)(*(int *)(node_address + 4) + 8) = *(unsigned int *)(node_address + 8);
+        *(unsigned int *)(node_address + 8) = 0;
+        *(unsigned int *)(node_address + 4) = 0;
     }
     return;
 }
