@@ -413,6 +413,13 @@ if(RA2_NATIVE_SDL)
                  --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/enhancements-frames"
                  ${ra2_wine_args_frames})
         set_tests_properties(native-enhancements-frames PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
+        # A Game interface size accepted on the page applies to the next new game in the
+        # same process (C7, codex4 R700): the app through the real menus.
+        add_test(NAME native-enhancements-newgame COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/enhancements_newgame.py"
+                 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/enhancements-newgame"
+                 ${ra2_wine_args_newgame})
+        set_tests_properties(native-enhancements-newgame PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
       endif()
     else()
       add_executable(ra2-native platform/sdl/main.cpp)

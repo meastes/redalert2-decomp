@@ -8,6 +8,8 @@
 // game's dialog code gives it the Options look. The settings and what they change are the host's
 // (platform/sdl/enhancements.cpp, ra2_enh_*); every one is off by default.
 #include "shared/unknown_globals.hpp"
+#include "shared/rect.hpp"
+#include "shared/surface.hpp"
 #include "shared/win32_api.hpp"
 #include "shared/win32_window.hpp"
 #include "shared/dialog_create.hpp"
@@ -160,4 +162,29 @@ extern "C" int Native_Sidebar_Height_C(int screen_height) __asm__("_Native_Sideb
 int Native_Sidebar_Height_C(int screen_height)
 {
     return ra2_enh_sidebar_height(screen_height);
+}
+
+// A new game in the same process (Start_Scenario 0x0065BC70, its top: Native_Map_Zoom_Leave,
+// link/native_map_zoom.cpp; C7, codex4 R700). The sidebar surface is made at start-up, at a
+// resolution change and when a game is loaded (Get_All 0x00656B80); a new game reuses the
+// one it finds. When the interface size changed since that surface was made, the surfaces
+// are made again here as Get_All makes them (the sidebar Native_Sidebar_Height rows tall,
+// tile and composite the tactical width and the screen's height), before the scenario is
+// read: its Read_Scenario_INI makes a new Tactical for the new surfaces, as Get_All's load
+// does, and the sidebar's layout asks the height again when it is drawn. With an unchanged
+// size (always at 1x, the ORIGINAL preset) nothing is done.
+Rect __fastcall Get_Title_Screen_Area_006f1f30();     // the tactical rectangle for the screen (0x006F1F30)
+bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rect *sidebar, bool hidden_first);   // 0x00519500
+void Native_Sidebar_New_Game()
+{
+    if (unknown_surface_839948 == 0) return;
+    int height = Native_Sidebar_Height(unknown_window_839640.Height);
+    if (unknown_surface_839948->Get_Height() == height) return;
+    fprintf(stderr, "enhancements: new game: sidebar surface %d rows, was %d\n", height, unknown_surface_839948->Get_Height());
+    Rect temp = Get_Title_Screen_Area_006f1f30();
+    Rect sidebar(0, 0, unknown_int_7add80, height);
+    Rect tile(0, 0, temp.Width, unknown_window_839640.Height);
+    Rect composite(0, 0, temp.Width, unknown_window_839640.Height);
+    Allocate_Surfaces(&unknown_window_839640, &composite, &tile, &sidebar, false);
+    unknown_surface_83995c = unknown_surface_839954;    // the drawing surface, as Set_Display_Mode 0x005434E0 sets it
 }
