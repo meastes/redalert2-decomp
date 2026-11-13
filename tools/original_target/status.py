@@ -18,6 +18,7 @@ import subprocess
 import sys
 
 import catalog_io
+from build import FIXED_LAYOUT
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 BEGIN, END = '<!-- generated:status -->', '<!-- /generated:status -->'
@@ -302,6 +303,29 @@ def text_bytes(executable):
     return next(s.Misc_VirtualSize for s in pe.sections if s.Characteristics & 0x20)
 
 
+FILE_BACKED_NON_CODE = 711662   # headers + .rdata + raw .data + .rsrc of the target (docs/DATA_AS_SOURCE.md)
+
+
+def proven_data(entries):
+    """Bytes the module maps prove at their original addresses, deduplicated by address
+    (several units prove one COMDAT copy), by kind."""
+    copies = {}
+    for e in entries:
+        for c in e['data'] + e['kept_elsewhere']:
+            a = int(c['address'], 16)
+            if copies.get(a, (0, ''))[0] < c['bytes']:
+                copies[a] = (c['bytes'], c['kind'])
+    covered, by_kind, end = 0, Counter(), 0
+    for a in sorted(copies):
+        n, kind = copies[a]
+        start = max(a, end)
+        if a + n > start:
+            covered += a + n - start
+            by_kind[kind] += a + n - start
+            end = a + n
+    return covered, by_kind
+
+
 def module_form(repository=REPOSITORY, catalog=None):
     """Modules in original-translation-unit form (manifests/original_target/modules/*.json, written by
     module_ledger.py from a kept-intermediates build): functions, code bytes and compiler-emitted data
@@ -318,7 +342,8 @@ def module_form(repository=REPOSITORY, catalog=None):
                 data_bytes=sum(e['data_bytes_proven'] for e in entries),
                 data_sections=sum(len(e['data']) - len(e['kept_elsewhere']) for e in entries),
                 kept_elsewhere_bytes=sum(c['bytes'] for e in entries for c in e['kept_elsewhere']),
-                names=[e['module'] for e in entries], **route_a_form(entries, source_reader(repository), catalog))
+                names=[e['module'] for e in entries], proven=proven_data(entries),
+                **route_a_form(entries, source_reader(repository), catalog))
 
 
 LOCAL_PATH_MARK = re.compile(r'(?<![\w.\-])(?:[A-Za-z]:)?[\\/]{1,2}(?:Users|home|private|var|tmp|Volumes)[\\/]'
@@ -492,7 +517,15 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None, drafts=(0, 0, 0.
              ] if funcs else []) + [non_exact_line(drafts)] + [
              '| Original .text scaffold bytes | {:,} |'.format(scaffold),
              '| Logical .text bytes | {:,} |'.format(text),
-             '| Compiler populations | {} |'.format(len(populations)), '']
+             '| Compiler populations | {} |'.format(len(populations)),
+             '| Compile path (build environment, with the pinned VC6 SP3 8447 compiler; docs/ORIGINAL_TARGET_BUILD.md '
+             '"Fixed compile folder") | `{}` |'.format(FIXED_LAYOUT),
+             '| Populations under /GR (docs/DECISIONS.md "/GR per population") | {} of {} |'.format(
+                 len({r['population'] for r in catalog['regions'] if '/GR' in r.get('options', ())}), len(populations)),
+             '| Non-code bytes proven at their original addresses (module maps, deduplicated by address; not .text '
+             'credit) | {:,} of {:,} file-backed ({:.1f}%); RTTI {:,}, vtables {:,}, strings {:,} |'.format(
+                 modules['proven'][0], FILE_BACKED_NON_CODE, 100.0 * modules['proven'][0] / FILE_BACKED_NON_CODE,
+                 modules['proven'][1]['rtti'], modules['proven'][1]['vtable'], modules['proven'][1]['string']), '']
     if rows:
         lines += ['Manifest history (body bytes added per commit, and per hour since the previous commit):', '',
                   '| Commit | Time | Regions | Body bytes | +Body | +Body/hour |',

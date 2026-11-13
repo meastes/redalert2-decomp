@@ -38,14 +38,14 @@ here is .text credit.
 | RTTI (COL, CHD, BCA, BCD, TD) | 95,236 | 593 | 0 | 0 | 94,643 |
 | Initialised globals (non-zero) | 228,102 | 11,118 | 95 | 47,145 | 169,744 |
 | Initialised globals (zero-valued runs in .data) | 25,705 | 1,652 | 8 | 9,741 | 14,304 |
-| Zero-initialised globals (bss) | 3,122,262 | 0 | 0 | 108,920 | 3,013,342 |
-| Library data (CRT only) | 10,976 | 0 | 0 | 4 | 10,972 |
+| Zero-initialised globals (bss) | 3,127,748 | 0 | 0 | 108,920 | 3,018,828 |
+| Library data (CRT only) | 5,490 | 0 | 0 | 4 | 5,486 |
 | Import (descriptors, IAT, ILT, names) | 9,532 | 0 | 0 | 1,104 | 8,428 |
 | Resources (.rsrc) | 90,040 | 0 | 0 | 0 | 90,040 |
 | Headers, debug directory | 4,124 | 0 | 0 | 0 | 4,124 |
 | **Total** | **3,839,410** | **140,287** | **11,231** | **200,303** | **3,487,589** |
 
-File-backed part (everything but bss): 717,148 bytes, of which 151,518 (21.1%) are proven at
+File-backed part (everything but bss): 711,662 bytes, of which 151,518 (21.3%) are proven at
 their original addresses today. The file also carries a 272-byte overlay.
 
 ## The three questions, per kind
@@ -59,7 +59,7 @@ their original addresses today. The file also carries a 272-byte overlay.
 | RTTI | 593 B | ~94.6 KB is emitted by `/GR` for every class whose vtable an object emits; it proves only if our class names, template arguments and base lists equal the original's (see pilot) | none in principle |
 | Initialised globals | 12,873 B | 56,886 B referenced (definitions with the original values) | 184,048 B unreferenced by matched code |
 | Bss | no byte proof possible (zero bytes); address/size layout only | 108,920 B referenced | rest: extents unknown without types |
-| Library data | - | 10,976 B belongs with the linked library members (library ledger), not authored source | - |
+| Library data | - | 5,490 B belongs with the linked library members (library ledger), not authored source | - |
 | Import, resources, headers | - | linker/resource compiler outputs (import libraries, an .rc script) | the .rc script (90,040 B of resources) |
 
 ## Pilot (house, campaign, terrtype)
@@ -109,3 +109,6 @@ and is blocked on types. About 0.3 h per KB when the class types are right.
    from the original's neighbours, never from what our object emits.
 5. Resources, imports and headers are linker and resource-compiler products: an .rc script and
    the import libraries, not C++ definitions.
+
+Correction (2026-11-13): the first table counted 5,486 bss bytes as library data (the CRT-only rule ran over
+the uninitialised tail too); the file-backed total is 711,662, not 717,148.
