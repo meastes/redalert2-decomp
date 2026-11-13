@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'original_target'))
 import build
+import struct
+from verify_manifest import hierarchy_bit_only
 
 
 class FixedCompileFolderTests(unittest.TestCase):
@@ -61,6 +63,19 @@ class FixedCompileFolderTests(unittest.TestCase):
         key = build.group_cache_key(b'int x;', ['/c'], [], {}, {'CL.EXE': 'x'})
         with patch.object(build, 'FIXED_LAYOUT', 'another layout'):
             self.assertNotEqual(key, build.group_cache_key(b'int x;', ['/c'], [], {}, {'CL.EXE': 'x'}))
+
+
+class HierarchyBitTests(unittest.TestCase):
+    def chd(self, attributes, count=3, array=0x7c3800):
+        return struct.pack('<IIII', 0, attributes, count, array)
+
+    def test_only_the_ambiguous_bit_of_a_hierarchy_descriptor(self):
+        self.assertTrue(hierarchy_bit_only('??_R3X@@8', self.chd(5), self.chd(1)))
+        self.assertTrue(hierarchy_bit_only('??_R3X@@8', self.chd(1), self.chd(5)))
+        self.assertFalse(hierarchy_bit_only('??_R3X@@8', self.chd(3), self.chd(1)))
+        self.assertFalse(hierarchy_bit_only('??_R3X@@8', self.chd(5, 4), self.chd(1)))
+        self.assertFalse(hierarchy_bit_only('??_R4X@@6B@', self.chd(5), self.chd(1)))
+        self.assertFalse(hierarchy_bit_only('??_R3X@@8', self.chd(1), self.chd(1)[:12]))
 
 
 if __name__ == '__main__':

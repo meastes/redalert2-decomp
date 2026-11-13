@@ -308,11 +308,19 @@ FILE_BACKED_NON_CODE = 711662   # headers + .rdata + raw .data + .rsrc of the ta
 
 def proven_data(entries):
     """Bytes the module maps prove at their original addresses, deduplicated by address
-    (several units prove one COMDAT copy), by kind."""
-    copies = {}
+    (several units prove one COMDAT copy), by kind. A class hierarchy descriptor that differs
+    only in the ambiguous bit (DECISIONS, user-confirmed exception) counts without its
+    attributes word: no credit for the bit."""
+    copies, known = {}, set()
     for e in entries:
         for c in e['data'] + e['kept_elsewhere']:
             a = int(c['address'], 16)
+            if c.get('known_difference'):
+                known.add(a)
+                if c['bytes'] > 8:
+                    copies.setdefault(a + 8, (c['bytes'] - 8, c['kind']))
+                copies.setdefault(a, (4, c['kind']))
+                continue
             if copies.get(a, (0, ''))[0] < c['bytes']:
                 copies[a] = (c['bytes'], c['kind'])
     covered, by_kind, end = 0, Counter(), 0
@@ -323,7 +331,7 @@ def proven_data(entries):
             covered += a + n - start
             by_kind[kind] += a + n - start
             end = a + n
-    return covered, by_kind
+    return covered, by_kind, len(known)
 
 
 def module_form(repository=REPOSITORY, catalog=None):
@@ -523,9 +531,12 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None, drafts=(0, 0, 0.
              '| Populations under /GR (docs/DECISIONS.md "/GR per population") | {} of {} |'.format(
                  len({r['population'] for r in catalog['regions'] if '/GR' in r.get('options', ())}), len(populations)),
              '| Non-code bytes proven at their original addresses (module maps, deduplicated by address; not .text '
-             'credit) | {:,} of {:,} file-backed ({:.1f}%); RTTI {:,}, vtables {:,}, strings {:,} |'.format(
+             'credit) | {:,} of {:,} file-backed ({:.1f}%); RTTI {:,}, vtables {:,}, strings {:,}; {} class hierarchy '
+             'descriptor(s) differ from the original only in the ambiguous bit (known difference; '
+             'the attributes word is not counted) |'.format(
                  modules['proven'][0], FILE_BACKED_NON_CODE, 100.0 * modules['proven'][0] / FILE_BACKED_NON_CODE,
-                 modules['proven'][1]['rtti'], modules['proven'][1]['vtable'], modules['proven'][1]['string']), '']
+                 modules['proven'][1]['rtti'], modules['proven'][1]['vtable'], modules['proven'][1]['string'],
+                 modules['proven'][2]), '']
     if rows:
         lines += ['Manifest history (body bytes added per commit, and per hour since the previous commit):', '',
                   '| Commit | Time | Regions | Body bytes | +Body | +Body/hour |',
