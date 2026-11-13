@@ -330,9 +330,12 @@ void __fastcall LightSourceClass::Unknown_00537830(int time, bool force)
 }
 
 
-class Target_537b50 { public: unsigned int target(unsigned int p0); };
-class Leaf_537b50 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_537b50::get(unsigned int a1) { return ((Target_537b50*)(this))->target((unsigned int)(a1)); }
+// void LightSourceClass::Compute_CRC(WWCRCEngine &crc) const (0x00537B50, slot 13): only the AbstractClass part.
+
+void LightSourceClass::Compute_CRC(WWCRCEngine &crc) const
+{
+    AbstractClass::Compute_CRC(crc);
+}
 
 
 // HRESULT LightSourceClass::GetClassID(GUID *clsid) (0x00537B60, slot 3)
