@@ -691,3 +691,18 @@ bool CoopCampaignClass::Send_Campaign_Options_00490150(UnknownDescriptionList_00
     Debug_Printf(campaign_sent_log_007d5024);
     return true;
 }
+
+
+extern "C" unsigned char vtable_491340[]; extern "C" void __cdecl release_buffer_491340(void*); extern "C" void __cdecl release_object_491340(void*);
+class Leaf_491340 { public: void* get(unsigned int flags); };
+void* Leaf_491340::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_491340; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_491340((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_491340(this); return this; }
+
+
+extern "C" unsigned char vtable_491390[]; extern "C" void __cdecl release_buffer_491390(void*); extern "C" void __cdecl release_object_491390(void*);
+class Leaf_491390 { public: void* get(unsigned int flags); };
+void* Leaf_491390::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_491390; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_491390((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_491390(this); return this; }
+
+
+extern "C" unsigned char table_4913e0[]; extern "C" void* __cdecl storage_4913e0(unsigned int);
+class Storage_4913e0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4913e0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4913e0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4913e0(requested << 2); owns=1; } return this; }

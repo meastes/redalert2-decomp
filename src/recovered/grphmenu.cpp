@@ -274,6 +274,70 @@ void GraphicMenu::Set_Background(Wstring const &background)
 }
 
 
+extern "C" void __cdecl release_4deef0(void*);
+class Leaf_4deef0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_4deef0::get(unsigned int flags) { cleanup(); if (flags & 1) release_4deef0(this); return this; }
+
+
+extern "C" void __cdecl release_4def10(void*);
+class Leaf_4def10 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_4def10::get(unsigned int flags) { cleanup(); if (flags & 1) release_4def10(this); return this; }
+
+
+// 0x004def90: function not yet identified
+//
+// Owner: VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *>>, virtual slot 1 (vtable +0x4) (from RTTI/vtables).
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 8 sites (computed call, data).
+// Ghidra prototype: bool __fastcall FUN_004def90(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004def90 {
+
+bool __fastcall FUN_004def90(int param_1)
+{
+    return *(unsigned int *)(param_1 + 8) < *(unsigned int *)(*(int *)(param_1 + 4) + 0x10);
+}
+
+}  // namespace seed_004def90
+
+
+// 0x004defa0: function not yet identified
+//
+// Owner: VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *>>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_004defa0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004defa0 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007a2b84;
+
+struct Owner_004defa0 { unsigned int * FUN_004defa0(unsigned char param_2); };
+
+unsigned int * Owner_004defa0::FUN_004defa0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007a2b84);
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_004defa0
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<GraphicMenuItem *>::Clear (0x004DEF30; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 3).
 // DynamicVectorClass<GraphicMenuItem *>::ID_pointer (0x004DEF60; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 5).
@@ -285,3 +349,26 @@ void GraphicMenu::Set_Background(Wstring const &background)
 // VectorClass<GraphicMenuItem *>::ID(GraphicMenuItem * const *) (vtable 0x007A2B64 slot 5) (0x004DF120).
 // DynamicVectorClass<GraphicMenuItem *>::Resize (0x004DF140; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 2).
 // DynamicVectorClass<GraphicMenuItem *>::ID_object (0x004DF1F0; DynamicVectorClass<GraphicMenuItem *> vtable 0x007a2b44 slot 4).
+
+
+class Leaf_4df220 { public: unsigned int get(); };
+unsigned int Leaf_4df220::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; *(unsigned int*)(eax + 8) = (*(unsigned int*)(eax + 8)) + 1; return eax; }
+
+
+class Leaf_4df230 { public: unsigned int get(); };
+unsigned int Leaf_4df230::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; *(unsigned int*)(eax + 8) = (*(unsigned int*)(eax + 8)) - 1; return eax; }
+
+
+extern "C" unsigned char vtable_4df240[]; extern "C" void __cdecl release_buffer_4df240(void*); extern "C" void __cdecl release_object_4df240(void*);
+class Leaf_4df240 { public: void* get(unsigned int flags); };
+void* Leaf_4df240::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4df240; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4df240((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4df240(this); return this; }
+
+
+extern "C" unsigned char vtable_4df290[]; extern "C" void __cdecl release_buffer_4df290(void*); extern "C" void __cdecl release_object_4df290(void*);
+class Leaf_4df290 { public: void* get(unsigned int flags); };
+void* Leaf_4df290::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4df290; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4df290((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4df290(this); return this; }
+
+
+extern "C" unsigned char table_4df2e0[]; extern "C" void* __cdecl storage_4df2e0(unsigned int);
+class Storage_4df2e0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4df2e0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4df2e0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4df2e0(requested << 2); owns=1; } return this; }

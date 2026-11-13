@@ -2686,6 +2686,10 @@ int FootClass::unknown_slot303()
 }
 
 
+class Leaf_4c9bc0 { public: void get(unsigned int a1, unsigned int a2); };
+void Leaf_4c9bc0::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
 // bool FootClass::Limbo() (0x004C9BD0)
 // Taking the unit off the map: the eight cells around its cell lose one
 // from +0x122, the unit stops (slot 291) unless 0x00A40774 is set, the
@@ -3939,6 +3943,14 @@ FootClass *FootClass::unknown_4ccfc0()
 }
 
 
+class Leaf_4cd060 { public: void get(unsigned int a1); };
+void Leaf_4cd060::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_4cd070 { public: void get(unsigned int a1); };
+void Leaf_4cd070::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
 // bool FootClass::unknown_slot202() (0x004CD080)
 // Whether the timer at +0x58C is still running.
 
@@ -4184,6 +4196,10 @@ TechnoClass *FootClass::unknown_slot299(DynamicVectorClass<TechnoTypeClass *> co
 }
 
 
+class Leaf_4cd9b0 { public: void get(); };
+void Leaf_4cd9b0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; *(unsigned int*)(ecx + 0x490) = eax; *(unsigned int*)(ecx + 0x494) = eax; }
+
+
 // int FootClass::unknown_slot268(UnknownSlot268Arg const *arg) (0x004CD9C0)
 // For a kind 0x1D record: unless slot 275 holds, 1 or 2 by whether the first
 // reference is set; otherwise records it as the pending order (+0x4B4 = 0x1D)
@@ -4217,6 +4233,58 @@ int FootClass::unknown_slot268(UnknownSlot268Arg const *arg)
 }
 
 
+// 0x004cda80: function not yet identified
+//
+// Body: 31 bytes (frozen inventory bound).
+// Referenced from 4 sites (data).
+// Ghidra prototype: void __fastcall FUN_004cda80(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004cda80 {
+
+void __fastcall FUN_004cda80(int param_1)
+{
+    *(unsigned int *)(param_1 + 0x4b4) = 0xffffffff;
+    *(unsigned int *)(param_1 + 0x4b8) = 0;
+    *(unsigned int *)(param_1 + 0x4bc) = 0;
+    *(unsigned char *)(param_1 + 0x4c1) = 0;
+    return;
+}
+
+}  // namespace seed_004cda80
+
+
+// 0x004cdaa0: function not yet identified
+//
+// Body: 15 bytes (frozen inventory bound).
+// Referenced from 4 sites (data).
+// Ghidra prototype: bool __fastcall FUN_004cdaa0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004cdaa0 {
+
+bool __fastcall FUN_004cdaa0(int param_1)
+{
+    return *(int *)(param_1 + 0x4b4) != -1;
+}
+
+}  // namespace seed_004cdaa0
+
+
+class Leaf_4cdab0 { public: unsigned char get(); };
+unsigned char Leaf_4cdab0::get() { return *(unsigned char*)((char*)this + 0x4c1); }
+
+
+class Leaf_4cdac0 { public: unsigned int get(); };
+unsigned int Leaf_4cdac0::get() { return *(unsigned int*)((char*)this + 0x4b4); }
+
+
 // CoordStruct FootClass::unknown_slot273() (0x004CDAD0)
 // The coordinate of the pending order's object (+0x4B8, else +0x4BC), or
 // (-1, -1, -1).
@@ -4243,6 +4311,26 @@ void FootClass::unknown_4cdb60()
     unknown_4b8 = (AbstractClass *)&Map[cell];
     unknown_4bc = 0;
 }
+
+
+// 0x004cdbd0: function not yet identified
+//
+// Body: 15 bytes (frozen inventory bound).
+// Referenced from 4 sites (data).
+// Ghidra prototype: bool __fastcall FUN_004cdbd0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004cdbd0 {
+
+bool __fastcall FUN_004cdbd0(int param_1)
+{
+    return *(int *)(param_1 + 0x4b4) == 0x1d;
+}
+
+}  // namespace seed_004cdbd0
 
 
 // bool FootClass::unknown_slot277() (0x004CDBE0)
@@ -4328,12 +4416,52 @@ bool FootClass::unknown_slot279()
 }
 
 
+class Leaf_4cddd0 { public: int get(); };
+int Leaf_4cddd0::get() { return 0; }
+
+
+class Leaf_4cdde0 { public: unsigned char get(); };
+unsigned char Leaf_4cdde0::get() { return 1; }
+
+
 // UnknownFacingDir TechnoClass::unknown_slot162() (0x004CDDF0, slot 162)
 
 UnknownFacingDir TechnoClass::unknown_slot162()
 {
     return unknown_2e0.Current();
 }
+
+
+extern "C" void __cdecl release_4cde10(void*);
+class Leaf_4cde10 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_4cde10::get(unsigned int flags) { cleanup(); if (flags & 1) release_4cde10(this); return this; }
+
+
+// 0x004cde90: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 8 sites (unconditional call).
+// Ghidra prototype: int __fastcall FUN_004cde90(int *param_1)
+// Callees with accepted source:
+//   FUN_00795940 -> src/recovered/00795940.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004cde90 {
+
+extern void __stdcall FUN_00795940(unsigned int param_1);
+
+int __fastcall FUN_004cde90(int *param_1)
+{
+    if (*param_1 == 0) {
+        FUN_00795940((unsigned int)(0x80004003));
+    }
+    return *param_1;
+}
+
+}  // namespace seed_004cde90
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -4343,6 +4471,11 @@ UnknownFacingDir TechnoClass::unknown_slot162()
 // DynamicVectorClass<FootClass *>::Clear (0x004CDEB0; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 3).
 // DynamicVectorClass<FootClass *>::ID_pointer (0x004CDEE0; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 5).
 // VectorClass<FootClass *>::Fetch (0x004CDF00; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 6).
+
+
+extern "C" unsigned char vtable_4cdf30[]; extern "C" void __cdecl release_buffer_4cdf30(void*); extern "C" void __cdecl release_object_4cdf30(void*);
+class Leaf_4cdf30 { public: void* get(unsigned int flags); };
+void* Leaf_4cdf30::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4cdf30; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4cdf30((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4cdf30(this); return this; }
 
 
 // void UnknownComPtr<ILocomotion>::Release_Held() (0x004CDF80)
@@ -4356,6 +4489,11 @@ void UnknownComPtr<ILocomotion, &unknown_uuid_ILocomotion_7ce600>::Release_Held(
         Pointer->Release();
     }
 }
+
+
+extern "C" unsigned char vtable_4cdf90[]; extern "C" void __cdecl release_buffer_4cdf90(void*); extern "C" void __cdecl release_object_4cdf90(void*);
+class Leaf_4cdf90 { public: void* get(unsigned int flags); };
+void* Leaf_4cdf90::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4cdf90; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4cdf90((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4cdf90(this); return this; }
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -4374,6 +4512,41 @@ void UnknownComPtr<ILocomotion, &unknown_uuid_ILocomotion_7ce600>::Release_Held(
 // DynamicVectorClass<FootClass *>::Resize (0x004CE410; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 2).
 // DynamicVectorClass<FootClass *>::ID_object (0x004CE4C0; DynamicVectorClass<FootClass *> vtable 0x007a1234 slot 4).
 // DynamicVectorClass<DiscreteDistributionClass<CellClass>::DistributionObject<CellClass *>>::Resize (0x004CE820).
+
+
+// 0x004ce940: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void FUN_004ce940(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004ce940 {
+
+void  FUN_004ce940(void)
+{
+    return;
+}
+
+}  // namespace seed_004ce940
+
+
+extern "C" unsigned char vtable_4ce9f0[]; extern "C" void __cdecl release_buffer_4ce9f0(void*); extern "C" void __cdecl release_object_4ce9f0(void*);
+class Leaf_4ce9f0 { public: void* get(unsigned int flags); };
+void* Leaf_4ce9f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4ce9f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4ce9f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4ce9f0(this); return this; }
+
+
+extern "C" unsigned char vtable_4cea40[]; extern "C" void __cdecl release_buffer_4cea40(void*); extern "C" void __cdecl release_object_4cea40(void*);
+class Leaf_4cea40 { public: void* get(unsigned int flags); };
+void* Leaf_4cea40::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4cea40; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4cea40((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4cea40(this); return this; }
+
+
+extern "C" unsigned char table_4ceb90[]; extern "C" void* __cdecl storage_4ceb90(unsigned int);
+class Storage_4ceb90 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4ceb90::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4ceb90; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4ceb90(requested << 2); owns=1; } return this; }
 
 
 // bool DynamicVectorClass<FootClass *>::Delete(int index) (0x004CEBE0)

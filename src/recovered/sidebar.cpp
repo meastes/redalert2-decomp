@@ -2292,6 +2292,31 @@ bool SidebarClass::StripClass::Unknown_006816D0(FactoryClass *factory, int type,
 }
 
 
+// 0x006816b0: function not yet identified
+//
+// Owner: SidebarClass::SBGadgetClass, virtual slot 31 (vtable +0x7c) (from RTTI/vtables).
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 FUN_006816b0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006816b0 {
+
+struct Callee_0059f250 { unsigned int Override_Mouse_Shape_0059f250(int mouse_shape, char wsmall); };
+extern "C" unsigned int DAT_008324e0;
+
+unsigned int __stdcall FUN_006816b0(int unused_0, int unused_1)
+{
+    ((Callee_0059f250*)(&DAT_008324e0))->Override_Mouse_Shape_0059f250((int)(0), (char)(0));
+    return 1;
+}
+
+}  // namespace seed_006816b0
+
+
 // bool SidebarClass::StripClass::Unknown_00681730() (0x00681730)
 
 bool SidebarClass::StripClass::Unknown_00681730()
@@ -2344,6 +2369,10 @@ bool SidebarClass::StripClass::Unknown_006817D0(UnknownFactory *factory)
 }
 
 
+class Leaf_6818b0 { public: unsigned int get(); };
+unsigned int Leaf_6818b0::get() { unsigned int unused_this_address=(unsigned int)this, global_value=0, unused_value=0; unsigned char unused_byte=0; global_value = *(unsigned int*)(0xa3d298); if ((global_value & global_value) == 0) goto L6818c3; *(unsigned int*)(0xa40d48) = 8; L6818c3:; return global_value; }
+
+
 // int __fastcall Unknown_006818D0(int type, int id, int arg3) (0x006818D0)
 // A buildable type's sidebar column (2 for 0xF/0x10, 3 for 1/2/3/0x28, 1 for 0x1F/0x20/0x39; types 6 and 7 answer
 // whether their kind is 5), or -1.
@@ -2374,6 +2403,35 @@ int SidebarClass::Unknown_00681980()
     }
     return -1;
 }
+
+
+// 0x00681940: function not yet identified
+//
+// Body: 53 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: uint __fastcall FUN_00681940(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00681940 {
+
+unsigned int __fastcall FUN_00681940(int kind, int subtype, int unused_0)
+{
+    if (kind == 0x10) {
+        return 2;
+    }
+    if ((kind != 0x28) && (kind != 3)) {
+        if (kind == 7) {
+            return (unsigned int)(subtype == 5);
+        }
+        return 0xffffffff;
+    }
+    return 3;
+}
+
+}  // namespace seed_00681940
 
 
 // void SidebarClass::Reposition_Sidebar() (0x006819A0, slot 34)
@@ -2637,6 +2695,16 @@ void __fastcall Unknown_00682140(wchar_t const *text, Point2D const &point, Rect
 }
 
 
+class Target_682290 { public: unsigned int target(unsigned int p0); };
+class Leaf_682290 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_682290::get(unsigned int a1) { return ((Target_682290*)(this))->target((unsigned int)(a1)); }
+
+
+class Target_6822a0 { public: unsigned int target(unsigned int p0); };
+class Leaf_6822a0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6822a0::get(unsigned int a1) { return ((Target_6822a0*)(this))->target((unsigned int)(a1)); }
+
+
 // void SidebarClass::Unknown_006822B0(TechnoTypeClass *type, int delay) (0x006822B0)
 // Finds a techno type's index in its type list and delays the matching
 // icon of its strip (and the sidebar's next update) by `delay` frames.
@@ -2716,3 +2784,7 @@ void SidebarClass::StripClass::Unknown_00682400(int id, int delay)
 
 
 // SidebarClass scalar deleting destructor (0x006824A0), emitted by the implicit virtual destructor.
+
+
+class Leaf_682520 { public: unsigned int get(); };
+unsigned int Leaf_682520::get() { unsigned int initialization_value = (unsigned int)this; unsigned int object_address; unsigned int current_frame; object_address = initialization_value; initialization_value = 0; *(unsigned int*)(object_address) = initialization_value; current_frame = *(unsigned int*)(0xa40d2c); *(unsigned int*)(object_address + 4) = current_frame; *(unsigned int*)(object_address + 0xc) = initialization_value; *(unsigned int*)(object_address + 0x10) = initialization_value; *(unsigned int*)(object_address + 0x14) = 1; return object_address; }

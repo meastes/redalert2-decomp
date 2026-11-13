@@ -276,6 +276,54 @@ void ObjectTypeClass::One_Time()
 }
 
 
+// 0x005d5f40: function not yet identified
+//
+// Body: 120 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: void FUN_005d5f40(void)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005d5f40 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" unsigned int DAT_00a72fe0;
+extern "C" unsigned int DAT_00a72fe4;
+extern "C" unsigned int DAT_00a72fe8;
+extern "C" unsigned int DAT_00a72fec;
+extern "C" char DAT_00a72ff0;
+extern "C" char DAT_00a72ff1;
+extern "C" char DAT_00a72ff2;
+extern "C" char DAT_00a72ff3;
+
+void  FUN_005d5f40(void)
+{
+    if (DAT_00a72ff0 != '\0') {
+        FUN_00781d3b((unsigned int)(DAT_00a72fe0));
+        DAT_00a72ff0 = '\0';
+    }
+    if (DAT_00a72ff1 != '\0') {
+        FUN_00781d3b((unsigned int)(DAT_00a72fe4));
+        DAT_00a72ff1 = '\0';
+    }
+    if (DAT_00a72ff2 != '\0') {
+        FUN_00781d3b((unsigned int)(DAT_00a72fe8));
+        DAT_00a72ff2 = '\0';
+    }
+    if (DAT_00a72ff3 != '\0') {
+        FUN_00781d3b((unsigned int)(DAT_00a72fec));
+        DAT_00a72ff3 = '\0';
+    }
+    return;
+}
+
+}  // namespace seed_005d5f40
+
+
 // BuildingClass *ObjectTypeClass::Who_Can_Build_Me(bool in_theory, bool legal, bool check_limit, HouseClass *house) const (0x005D5FC0, slot 37)
 // Scans the house's buildings for a factory of this type's kind that is
 // out of limbo, not being sold (mission 0x13), owned by an allowed house
@@ -1023,3 +1071,13 @@ void ObjectTypeClass::Clear_Voxel_Indexes()
 // VectorClass<ObjectTypeClass *>::ID_pointer (0x005D81F0; VectorClass<ObjectTypeClass *> vtable 0x007a76ac slot 5).
 // DynamicVectorClass<ObjectTypeClass *>::Resize (0x005D8210; DynamicVectorClass<ObjectTypeClass *> vtable 0x007a768c slot 2).
 // DynamicVectorClass<ObjectTypeClass *>::ID_object (0x005D82C0; DynamicVectorClass<ObjectTypeClass *> vtable 0x007a768c slot 4).
+
+
+extern "C" unsigned char vtable_5d82f0[]; extern "C" void __cdecl release_buffer_5d82f0(void*); extern "C" void __cdecl release_object_5d82f0(void*);
+class Leaf_5d82f0 { public: void* get(unsigned int flags); };
+void* Leaf_5d82f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5d82f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5d82f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5d82f0(this); return this; }
+
+
+extern "C" unsigned char vtable_5d8340[]; extern "C" void __cdecl release_buffer_5d8340(void*); extern "C" void __cdecl release_object_5d8340(void*);
+class Leaf_5d8340 { public: void* get(unsigned int flags); };
+void* Leaf_5d8340::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5d8340; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5d8340((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5d8340(this); return this; }

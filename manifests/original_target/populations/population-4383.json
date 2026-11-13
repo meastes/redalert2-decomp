@@ -4,8 +4,8 @@
     "id": "population-4383",
     "inventory_sha256": "66c0f183965995a65b47b97c59055e6eca957e1cff781a5498b4362a8551cd58",
     "gaps_sha256": "b8cf9bc8d07633025048201f3b2f4d7a7e45a6ff8d1f46e6e1064514fab06f38",
-    "historical_population_sha256": "781d303629f8de392dcd8b206d81ecdc4ffe3f71178aa38007295268d9a1eb7f",
-    "historical_acceptance_sha256": "ccf648272fc965de9da2ca61472b080248b4992e39042eacdc6af70f9b0193a2"
+    "historical_population_sha256": "e654910394ea67b81d17cb226d91bb37fec1dc3c19510c6b0ef2d49bfbf879a9",
+    "historical_acceptance_sha256": "7569c433796df418cfea07992b1685b5a54be3b91028aae6789c54c9bf7ffdf2"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -16000,7 +16000,110 @@
     "??_R0?AVCCToolTip@@@8": 8376664,
     "??_R0?AVPlayerProfile@@@8": 8376904,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "_release_buffer_6acfc0": 7871803,
+    "_release_object_6acfc0": 7871803,
+    "_vtable_6acfc0": 8045796,
+    "_release_buffer_6ad010": 7871803,
+    "_release_object_6ad010": 7871803,
+    "_vtable_6ad010": 8045796,
+    "_release_buffer_6ad060": 7871803,
+    "_release_object_6ad060": 7871803,
+    "_vtable_6ad060": 8045860,
+    "_release_buffer_6ad0b0": 7871803,
+    "_release_object_6ad0b0": 7871803,
+    "_vtable_6ad0b0": 8045860,
+    "?operator_delete_00781d3b@seed_006ac800@@YAXI@Z": 7871803,
+    "?AbstractClass_Save_004100c0@seed_006ac400@@YGIHHH@Z": 4260032,
+    "?unknown_int_8325d0@@3HA": 8594896,
+    "?unknown_int_8325d8@@3HA": 8594904,
+    "?unknown_int_8325dc@@3HA": 8594908,
+    "?unknown_int_8325e0@@3HA": 8594912,
+    "?unknown_int_8325e4@@3HA": 8594916,
+    "?unknown_origin_x_7f6928@@3HA": 8349992,
+    "?unknown_origin_y_7f692c@@3HA": 8349996,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?unknown_get_006ac7c0@seed_006ac7c0@@YGIH@Z": 6997952,
+    "?operator_delete_00781d3b@seed_0048c790@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048c7b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048c890@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048ce70@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d250@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_004f6fc0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0053ae60@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0059eba0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_005aa780@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_005aa810@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00600510@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00601430@@YAXI@Z": 7871803,
+    "?scalar_deleting_destructor_006ac800@Owner_006ac800@seed_006ac800@@QAEPAIE@Z": 6998016,
+    "?operator_delete_00781d3b@seed_00726ac0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726af0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726b20@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726b40@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726b70@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072af00@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072af30@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072b0c0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072b0f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007303d0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007303f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007693b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007693f0@@YAXI@Z": 7871803,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?operator_delete_00781d3b@seed_0059edc0@@YAXI@Z": 7871803,
+    "?unknown_empty_006a33e0@seed_006a33e0@@YGXHH@Z": 6960096,
+    "?Clear_Caption_Text_006a5440@seed_006a5440@@YIXH@Z": 6968384,
+    "?Isometric_To_Rectangular_006a6860@seed_006a6860@@YIXHHPAH0@Z": 6973536,
+    "?unknown_empty_006aa980@seed_006aa980@@YGXH@Z": 6990208,
+    "?Save_006ac400@seed_006ac400@@YGHIII@Z": 6996992,
+    "?unknown_empty_006ac7a0@seed_006ac7a0@@YAXXZ": 6997920,
+    "?operator_delete_00781d3b@seed_006e9d00@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006ea7f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00769620@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00769650@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006e9670@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006ea130@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048ccf0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cd30@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cd70@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cdb0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cdf0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048ce30@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cf10@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cf50@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cf90@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048cfd0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d010@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d050@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d090@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d0d0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d110@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d150@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d190@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d1d0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d210@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d4f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d530@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d570@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d5b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d5f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d630@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d670@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d6b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d6f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d730@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d770@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d7b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d7f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d830@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d870@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d8b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d8f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d930@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0061abf0@@YAXI@Z": 7871803,
+    "?Unknown_006A69B0@@YGXHHPAH0@Z": 6973872,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -16062,7 +16165,7 @@
           "resolved": 11265216
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -16113,7 +16216,7 @@
           "resolved": 11265512
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -16164,7 +16267,7 @@
           "resolved": 11265496
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -16215,7 +16318,7 @@
           "resolved": 11265480
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -16266,7 +16369,7 @@
           "resolved": 11265232
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -16317,7 +16420,7 @@
           "resolved": 11265184
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -16400,7 +16503,7 @@
           "resolved": 11265520
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -16459,7 +16562,7 @@
           "resolved": 11265240
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -16518,7 +16621,7 @@
           "resolved": 11265368
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -16577,7 +16680,7 @@
           "resolved": 11265504
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -16620,7 +16723,7 @@
           "resolved": 11265210
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -16671,7 +16774,7 @@
           "resolved": 11265352
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -16730,7 +16833,7 @@
           "resolved": 11265204
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -16789,7 +16892,7 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -16896,7 +16999,7 @@
           "resolved": 919135
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -16922,7 +17025,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -17029,13 +17132,94 @@
           "resolved": 918959
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 232819
+    },
+    {
+      "entry": 6973360,
+      "method": "006a67b0",
+      "symbol": "?get@Leaf_6a67b0@@QAEXI@Z",
+      "symbol_prefix": "?get@Leaf_6a67b0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 24,
+      "body_sha256": "0687eba72f5db2fa58ce63e851462338813f7729c6c1c54131b4e6c62e73fb1c",
+      "padding_bytes": 8,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "d668aa95e1cc929332ac72fa955284fd9ae4dd47400cea6a8d57d9e02428800b",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242638,
+      "bound_population": "population-4352"
+    },
+    {
+      "entry": 6989216,
+      "method": "006aa5a0",
+      "symbol": "?get@Leaf_6aa5a0@@QAEII@Z",
+      "symbol_prefix": "?get@Leaf_6aa5a0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 61,
+      "body_sha256": "44e08d9d257fb62c0c75b5259d73ea7c4121407f06a0bd76de2ad61e40b57b6a",
+      "padding_bytes": 3,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "92a26f0dc4cbd160ce7354ea9ca544561446dfe072538a28a8be0b895bce7f9c",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242639,
+      "bound_population": "population-4352"
+    },
+    {
+      "entry": 6989280,
+      "method": "006aa5e0",
+      "symbol": "?get@Leaf_6aa5e0@@QAEII@Z",
+      "symbol_prefix": "?get@Leaf_6aa5e0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 44,
+      "body_sha256": "f7f38c1b0115dd14962d445598ebb7110a724cbb67f6ab4927a2b6d7bdf0df51",
+      "padding_bytes": 4,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "9e88e9e09f4a448fc43608f5909683229bf4f69d4355180baa3eed8c61ffd796",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242640,
+      "bound_population": "population-4352"
     },
     {
       "entry": 6996704,
@@ -17088,13 +17272,40 @@
           "resolved": 8003228
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 232891
+    },
+    {
+      "entry": 6997936,
+      "method": "006ac7b0",
+      "symbol": "?get@Leaf_6ac7b0@@QAEIXZ",
+      "symbol_prefix": "?get@Leaf_6ac7b0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 7,
+      "body_sha256": "2573536de6f66be62b44501979212a951468e477d90e5516f976404c7995ebc5",
+      "padding_bytes": 9,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "495d335596bc196617d4d53880c324b9dafa1b1dbb1d802050b1a7dd77bfe1b0",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242641,
+      "bound_population": "population-4352"
     },
     {
       "entry": 6997984,
@@ -17114,7 +17325,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0781ef9da7876896a61cc4f7db55ee00b6d2a460bcd4c78bf90fa81981f371ab",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -17140,7 +17351,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "5225355d24be3700f6e79c08b9764bf0476705e63f81517f1a20826dac2d11a2",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -17175,7 +17386,7 @@
           "resolved": 873648
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -17211,7 +17422,7 @@
           "resolved": 873488
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -17238,7 +17449,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -17265,7 +17476,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -17301,7 +17512,7 @@
           "resolved": 872979
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -17328,7 +17539,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "0eef8d7862a022f5ef32d9410122878a63096e608afd76a915433c41963b522d",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -17364,7 +17575,7 @@
           "resolved": 872147
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -17391,7 +17602,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c6868881439f371398a306736b476d92acc4acea388f0261fff975e3b7d52e82",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -17418,7 +17629,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -17445,7 +17656,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "7f245f62d175c76d575c8b9ee7ac4dab5e79472b63942de246ae5c90719b8ef4",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -17453,6 +17664,210 @@
       "source_quality_family": "hand-written",
       "source_order": 241496,
       "bound_population": "population-1622"
+    },
+    {
+      "entry": 7000000,
+      "method": "6acfc0",
+      "symbol": "?get@Leaf_6acfc0@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_6acfc0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "a2c12a6d565f0d467271fd71c4f81dae32814c13fa420f3b4ca667957d51bade",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "7db81509fa08fcaf5b54da6bfcb703ab030f789b42e40e8fb6d749a0a425c4d2",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_6acfc0",
+          "target": 8045796,
+          "addend": 0,
+          "resolved": 8045796
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_6acfc0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871774
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_6acfc0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871739
+        }
+      ],
+      "source": "src/recovered/tactical.cpp",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source_order": 242642,
+      "population": "population-4383",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 7000080,
+      "method": "6ad010",
+      "symbol": "?get@Leaf_6ad010@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_6ad010@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "078f093b539b67bd902248d5823cc535d32647bb25fde78cb24e3c08514d00ef",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "58681ba386c26a92ff3d51eda7df9ee253250efdb00ea4b6ebd0e2b0afd61214",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_6ad010",
+          "target": 8045796,
+          "addend": 0,
+          "resolved": 8045796
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_6ad010",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871694
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_6ad010",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871659
+        }
+      ],
+      "source": "src/recovered/tactical.cpp",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source_order": 242643,
+      "population": "population-4383",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 7000160,
+      "method": "6ad060",
+      "symbol": "?get@Leaf_6ad060@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_6ad060@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "eea0cbb64385f504341927bcb6033665cde361e2249bc2cf48dfbfb486d8cd97",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "3969df746174c4384293f3b373c16390592be6c5ff65cc3f5425bbdbaf41f652",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_6ad060",
+          "target": 8045860,
+          "addend": 0,
+          "resolved": 8045860
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_6ad060",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871614
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_6ad060",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871579
+        }
+      ],
+      "source": "src/recovered/tactical.cpp",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source_order": 242644,
+      "population": "population-4383",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 7000240,
+      "method": "6ad0b0",
+      "symbol": "?get@Leaf_6ad0b0@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_6ad0b0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "079224c7bf322773a4a87e2f86a4fa3378252cac55bfdced2c534618e789d7a6",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "f1bcb663a18a750ac508cfd7a1a1fa6cc9337982f87e474d9aaebcd4bba8c215",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_6ad0b0",
+          "target": 8045860,
+          "addend": 0,
+          "resolved": 8045860
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_6ad0b0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871534
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_6ad0b0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 871499
+        }
+      ],
+      "source": "src/recovered/tactical.cpp",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source_order": 242645,
+      "population": "population-4383",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-12"
     },
     {
       "entry": 6998176,
@@ -17472,7 +17887,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "58b28345cd566f8782b1acd81b97dcaea0c28fb37c8ba7f0b1e17add171a4c7c",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -17499,7 +17914,7 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "040a2ebde06a1e120fc13bfb4e8b9b1db672b8e0937d966c0e854392befd1b05",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -17526,7 +17941,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "58b28345cd566f8782b1acd81b97dcaea0c28fb37c8ba7f0b1e17add171a4c7c",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -17553,7 +17968,7 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "eece15bf52a2c44ccd7417a61cfcc8ff3759b02e069e572dbfe6845d9af35112",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -17561,6 +17976,126 @@
       "source_quality_family": "hand-written",
       "source_order": 239456,
       "bound_population": "population-4442"
+    },
+    {
+      "entry": 6997952,
+      "method": "006ac7c0",
+      "symbol": "?unknown_get_006ac7c0@seed_006ac7c0@@YGIH@Z",
+      "symbol_prefix": "?unknown_get_006ac7c0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 17,
+      "body_sha256": "394676c12ee81b94d1a58be5c7ff6031a165cf77d6c147972404fedab2695ff8",
+      "padding_bytes": 15,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "422dadf9bb915d3281e00f08860ecc869d61ee9276b9f14312d26ee424da57d5",
+      "relocations": [
+        {
+          "offset": 10,
+          "kind": 6,
+          "symbol": "_SelectableObjects_00abe5f8",
+          "target": 11265528,
+          "addend": 0,
+          "resolved": 11265528
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "source_order": 242646,
+      "population": "population-4383",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "bound_population": "population-45"
+    },
+    {
+      "entry": 6998016,
+      "method": "006ac800",
+      "symbol": "?scalar_deleting_destructor_006ac800@Owner_006ac800@seed_006ac800@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_006ac800@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 67,
+      "body_sha256": "4e03a49fa1e22a16674cc8611a5637d815e0b9224947574541e3798d734c2d13",
+      "padding_bytes": 13,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "694c38b789cf253612323bc0fd725c966f8e48d9c393c898588ad083d15784a0",
+      "relocations": [
+        {
+          "offset": 5,
+          "kind": 6,
+          "symbol": "_Tactical_vtable_007ac570",
+          "target": 8045936,
+          "addend": 0,
+          "resolved": 8045936
+        },
+        {
+          "offset": 12,
+          "kind": 6,
+          "symbol": "_Tactical_IRTTITypeInfo_vtable_007ac554",
+          "target": 8045908,
+          "addend": 0,
+          "resolved": 8045908
+        },
+        {
+          "offset": 19,
+          "kind": 6,
+          "symbol": "_Tactical_INoticeSink_vtable_007ac54c",
+          "target": 8045900,
+          "addend": 0,
+          "resolved": 8045900
+        },
+        {
+          "offset": 26,
+          "kind": 6,
+          "symbol": "_Tactical_INoticeSource_vtable_007ac544",
+          "target": 8045892,
+          "addend": 0,
+          "resolved": 8045892
+        },
+        {
+          "offset": 32,
+          "kind": 6,
+          "symbol": "_TacticalMap_0083996c",
+          "target": 8624492,
+          "addend": 0,
+          "resolved": 8624492
+        },
+        {
+          "offset": 41,
+          "kind": 20,
+          "symbol": "?AbstractClass_dtor_0040ff90@seed_006ac800@@YIXXZ",
+          "target": 4259728,
+          "addend": 0,
+          "resolved": 4292228963
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "?operator_delete_00781d3b@seed_006ac800@@YAXI@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 873729
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "source_order": 242647,
+      "population": "population-4383",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "bound_population": "population-66"
     },
     {
       "entry": 6999456,
@@ -17597,7 +18132,7 @@
           "resolved": 872224
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -17641,7 +18176,7 @@
           "resolved": 871917
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -17649,6 +18184,60 @@
       "source_quality_family": "hand-written",
       "source_order": 241500,
       "bound_population": "population-1622"
+    },
+    {
+      "entry": 6960096,
+      "method": "006a33e0",
+      "symbol": "?unknown_empty_006a33e0@seed_006a33e0@@YGXHH@Z",
+      "symbol_prefix": "?unknown_empty_006a33e0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 3,
+      "body_sha256": "1d10894625976bca9d8906f3ecf1e766b94e9219ec3bf1c30e02feea5e18e45a",
+      "padding_bytes": 13,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "2a2f950faf0d7851fcb17366fb6bc179054ac4270b9c00d37aa03373db6cc20a",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242648,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 6968384,
+      "method": "006a5440",
+      "symbol": "?Clear_Caption_Text_006a5440@seed_006a5440@@YIXH@Z",
+      "symbol_prefix": "?Clear_Caption_Text_006a5440@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 17,
+      "body_sha256": "9b7beb7aef857cbc8671f3f1aba1cc64d3c2426958bec5d61b464edbca01ef7d",
+      "padding_bytes": 15,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "89057dfc60442fb1e74f95a1ddaac5052c0b1faab7382e72ce41d6ef4ef629b9",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242649,
+      "bound_population": "population-3817"
     },
     {
       "entry": 6973440,
@@ -17668,13 +18257,130 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "41ac92a47950d3949cbda24d087c96cb7ab38f2a794f3f36a36607cd2fafa2b2",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 232852
+    },
+    {
+      "entry": 6973536,
+      "method": "006a6860",
+      "symbol": "?Isometric_To_Rectangular_006a6860@seed_006a6860@@YIXHHPAH0@Z",
+      "symbol_prefix": "?Isometric_To_Rectangular_006a6860@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 81,
+      "body_sha256": "5c85f351cbb83f126241b1ba14bab4df0922995306128b8b8f1beb86a725e1e7",
+      "padding_bytes": 15,
+      "full_extent_bytes": 96,
+      "full_extent_sha256": "019bf85f6ba1d90e9454040d974dc8fd8b5a29a1beed20e4013f9849aad98f4f",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242650,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 6990208,
+      "method": "006aa980",
+      "symbol": "?unknown_empty_006aa980@seed_006aa980@@YGXH@Z",
+      "symbol_prefix": "?unknown_empty_006aa980@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 3,
+      "body_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "padding_bytes": 13,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242651,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 6996992,
+      "method": "006ac400",
+      "symbol": "?Save_006ac400@seed_006ac400@@YGHIII@Z",
+      "symbol_prefix": "?Save_006ac400@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 29,
+      "body_sha256": "721cb8c8a0548013936fc51c6c2c00c6beb4d6e961c6da123ddcd658693f9405",
+      "padding_bytes": 3,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "e328cec3ea547e37b49ef5ce0caf63ae29ca62bc92d23d11ba102094553357e1",
+      "relocations": [
+        {
+          "offset": 16,
+          "kind": 20,
+          "symbol": "?AbstractClass_Save_004100c0@seed_006ac400@@YGIHHH@Z",
+          "target": 4260032,
+          "addend": 0,
+          "resolved": 4292230316
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242652,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 6997920,
+      "method": "006ac7a0",
+      "symbol": "?unknown_empty_006ac7a0@seed_006ac7a0@@YAXXZ",
+      "symbol_prefix": "?unknown_empty_006ac7a0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 1,
+      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "padding_bytes": 15,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
+      "relocations": [],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242653,
+      "bound_population": "population-3817"
     },
     {
       "entry": 6956816,
@@ -17743,7 +18449,7 @@
           "resolved": 4292270166
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -17834,7 +18540,7 @@
           "resolved": 8599156
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -17869,7 +18575,7 @@
           "resolved": 4292964535
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -17895,7 +18601,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "2fc9ccf458a59c79d4d2de4d8027056df88b0c56d44e74756944988a8f244508",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -17922,7 +18628,7 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "2c54edfb5330e4075a773f4cd2116d6c536a647a96e548110d6beca9eb1f248e",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -17966,7 +18672,7 @@
           "resolved": 873071
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -18026,7 +18732,7 @@
           "resolved": 872582
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -18034,6 +18740,90 @@
       "source_quality_family": "hand-written",
       "source_order": 241504,
       "bound_population": "population-2187"
+    },
+    {
+      "entry": 6982784,
+      "method": "006a8c80",
+      "symbol": "?Unknown_006A8C80@Tactical@@QAE_NPAUPoint2D@@@Z",
+      "symbol_prefix": "?Unknown_006A8C80@Tactical@@QAE_NPAUPoint2D@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 190,
+      "body_sha256": "371ae17263ac71bf117eee1863c8fc91da56548b7a66d563eb61ee21a19597f5",
+      "padding_bytes": 2,
+      "full_extent_bytes": 192,
+      "full_extent_sha256": "19fed710ef0accf2fbbbb159baaa9f026305be36e32af3e09ef83ad7c31c0363",
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 6,
+          "symbol": "?unknown_int_8325d8@@3HA",
+          "target": 8594904,
+          "addend": 0,
+          "resolved": 8594904
+        },
+        {
+          "offset": 7,
+          "kind": 6,
+          "symbol": "?unknown_int_8325d0@@3HA",
+          "target": 8594896,
+          "addend": 0,
+          "resolved": 8594896
+        },
+        {
+          "offset": 16,
+          "kind": 6,
+          "symbol": "?unknown_int_839638@@3HA",
+          "target": 8623672,
+          "addend": 0,
+          "resolved": 8623672
+        },
+        {
+          "offset": 42,
+          "kind": 6,
+          "symbol": "?unknown_int_8325dc@@3HA",
+          "target": 8594908,
+          "addend": 0,
+          "resolved": 8594908
+        },
+        {
+          "offset": 52,
+          "kind": 6,
+          "symbol": "?unknown_int_8325e0@@3HA",
+          "target": 8594912,
+          "addend": 0,
+          "resolved": 8594912
+        },
+        {
+          "offset": 76,
+          "kind": 6,
+          "symbol": "?unknown_int_83963c@@3HA",
+          "target": 8623676,
+          "addend": 0,
+          "resolved": 8623676
+        },
+        {
+          "offset": 95,
+          "kind": 6,
+          "symbol": "?unknown_int_8325e4@@3HA",
+          "target": 8594916,
+          "addend": 0,
+          "resolved": 8594916
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242654,
+      "bound_population": "population-2829"
     },
     {
       "entry": 6957312,
@@ -18078,7 +18868,7 @@
           "resolved": 903095
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -18129,7 +18919,7 @@
           "resolved": 903016
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -18180,7 +18970,7 @@
           "resolved": 902982
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -18263,7 +19053,7 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -18346,13 +19136,177 @@
           "resolved": 4294954378
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 232892
+    },
+    {
+      "entry": 6956736,
+      "method": "006a26c0",
+      "symbol": "??0Tactical@@QAE@ABVNoInitClass@@@Z",
+      "symbol_prefix": "??0Tactical@@QAE@ABVNoInitClass@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "6862ee4773e91f197d88de9eafa54ff99b869249f67e9ca4cdb85151cd81460e",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "d17717282fcd7946ad88e9826de32d7f7b3268bbfd00c4a319c2a8e2dc0a3a4b",
+      "relocations": [
+        {
+          "offset": 9,
+          "kind": 20,
+          "symbol": "??0AbstractClass@@QAE@ABVNoInitClass@@@Z",
+          "target": 4259680,
+          "addend": 0,
+          "resolved": 4292270227
+        },
+        {
+          "offset": 20,
+          "kind": 20,
+          "symbol": "??BSystemTimerClass@@QBEJXZ",
+          "target": 6923312,
+          "addend": 0,
+          "resolved": 4294933848
+        },
+        {
+          "offset": 42,
+          "kind": 6,
+          "symbol": "??_7Tactical@@6BIPersistStream@@@",
+          "target": 8045936,
+          "addend": 0,
+          "resolved": 8045936
+        },
+        {
+          "offset": 49,
+          "kind": 6,
+          "symbol": "??_7Tactical@@6BIRTTITypeInfo@@@",
+          "target": 8045908,
+          "addend": 0,
+          "resolved": 8045908
+        },
+        {
+          "offset": 56,
+          "kind": 6,
+          "symbol": "??_7Tactical@@6BINoticeSink@@@",
+          "target": 8045900,
+          "addend": 0,
+          "resolved": 8045900
+        },
+        {
+          "offset": 63,
+          "kind": 6,
+          "symbol": "??_7Tactical@@6BINoticeSource@@@",
+          "target": 8045892,
+          "addend": 0,
+          "resolved": 8045892
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242655,
+      "bound_population": "population-3552"
+    },
+    {
+      "entry": 6989328,
+      "method": "006aa610",
+      "symbol": "?Unknown_006AA610@Tactical@@QAEXP6IXPAVObjectClass@@@Z@Z",
+      "symbol_prefix": "?Unknown_006AA610@Tactical@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 136,
+      "body_sha256": "46f9c360d37268240804130f38de01941d83de9ae683d372062a9deb5751e5b1",
+      "padding_bytes": 8,
+      "full_extent_bytes": 144,
+      "full_extent_sha256": "6ddcda89300661a6fa18bbccda0f3f461fb6070a9afe5d7df2e92ed6e711cdd1",
+      "relocations": [
+        {
+          "offset": 107,
+          "kind": 20,
+          "symbol": "?Unknown_006AABC0@Tactical@@QAEXPBVRect@@P6IXPAVObjectClass@@@Z@Z",
+          "target": 6990784,
+          "addend": 0,
+          "resolved": 1345
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242656,
+      "bound_population": "population-3552"
+    },
+    {
+      "entry": 6989712,
+      "method": "006aa790",
+      "symbol": "?Unknown_006AA790@Tactical@@QAEXXZ",
+      "symbol_prefix": "?Unknown_006AA790@Tactical@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 168,
+      "body_sha256": "4e9d3d982592767fcb6fc24b9f4df22d1ab5b59632630167fed9c1332ed9c8e6",
+      "padding_bytes": 8,
+      "full_extent_bytes": 176,
+      "full_extent_sha256": "6739f10952565011a5e445dc11081c78bd65a42813b6335642824ce22991ec18",
+      "relocations": [
+        {
+          "offset": 84,
+          "kind": 6,
+          "symbol": "?unknown_drawer_8323c4@@3PAVConvertClass@@A",
+          "target": 8594372,
+          "addend": 0,
+          "resolved": 8594372
+        },
+        {
+          "offset": 125,
+          "kind": 6,
+          "symbol": "?unknown_surface_83995c@@3PAVSurface@@A",
+          "target": 8624476,
+          "addend": 0,
+          "resolved": 8624476
+        },
+        {
+          "offset": 154,
+          "kind": 6,
+          "symbol": "?unknown_rect_839630@@3VRect@@A",
+          "target": 8623664,
+          "addend": 0,
+          "resolved": 8623664
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242657,
+      "bound_population": "population-3552"
     },
     {
       "entry": 6958064,
@@ -18437,13 +19391,81 @@
           "resolved": 11265352
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 232833
+    },
+    {
+      "entry": 6973872,
+      "method": "006a69b0",
+      "symbol": "?Unknown_006A69B0@@YGXHHPAH0@Z",
+      "symbol_prefix": "?Unknown_006A69B0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 147,
+      "body_sha256": "15e8dad38575a9577c93c57655f1b8532e78c28e475caa78bfbb9df904a28c4b",
+      "padding_bytes": 13,
+      "full_extent_bytes": 160,
+      "full_extent_sha256": "9bf6d1a9d64182701a2fb69ad3113ca45a3127a3544a05a4f6522392079519ee",
+      "relocations": [
+        {
+          "offset": 82,
+          "kind": 6,
+          "symbol": "?unknown_origin_x_7f6928@@3HA",
+          "target": 8349992,
+          "addend": 0,
+          "resolved": 8349992
+        },
+        {
+          "offset": 93,
+          "kind": 6,
+          "symbol": "?unknown_origin_y_7f692c@@3HA",
+          "target": 8349996,
+          "addend": 0,
+          "resolved": 8349996
+        },
+        {
+          "offset": 106,
+          "kind": 6,
+          "symbol": "?unknown_origin_y_7f692c@@3HA",
+          "target": 8349996,
+          "addend": 0,
+          "resolved": 8349996
+        },
+        {
+          "offset": 116,
+          "kind": 6,
+          "symbol": "?unknown_origin_x_7f6928@@3HA",
+          "target": 8349992,
+          "addend": 0,
+          "resolved": 8349992
+        },
+        {
+          "offset": 126,
+          "kind": 6,
+          "symbol": "?unknown_origin_y_7f692c@@3HA",
+          "target": 8349996,
+          "addend": 0,
+          "resolved": 8349996
+        }
+      ],
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
+      "source": "src/recovered/tactical.cpp",
+      "population": "population-4383",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242658,
+      "bound_population": "population-2844"
     },
     {
       "entry": 6987280,
@@ -18504,7 +19526,7 @@
           "resolved": 8623668
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -18587,7 +19609,7 @@
           "resolved": 8725944
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -18613,7 +19635,7 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "0b444dbcbdc8f3c470d5592bca60bc9fec8e7234ca489f79876e81649347d56d",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -18680,7 +19702,7 @@
           "resolved": 11265536
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -18715,7 +19737,7 @@
           "resolved": 11265528
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -18806,7 +19828,7 @@
           "resolved": 8227030
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -18905,7 +19927,7 @@
           "resolved": 11265352
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -19012,7 +20034,7 @@
           "resolved": 11265464
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -19119,7 +20141,7 @@
           "resolved": 11265328
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -19210,7 +20232,7 @@
           "resolved": 11265168
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -19285,7 +20307,7 @@
           "resolved": 11265312
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -19344,7 +20366,7 @@
           "resolved": 8623664
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -19370,7 +20392,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "8f0d64c999acb8839a3c79528977373d0c26ab1b4c18c546ca9fccc098f94a17",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -19445,7 +20467,7 @@
           "resolved": 4293530936
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -19496,7 +20518,7 @@
           "resolved": 4292646340
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -19603,7 +20625,7 @@
           "resolved": 11265324
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -19694,7 +20716,7 @@
           "resolved": 4293528920
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -19737,7 +20759,7 @@
           "resolved": 10751251
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -19763,7 +20785,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "7ddef70b88b2a957f265addcba1a1f540c405de0a1c546c07f6c183d14c51952",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -19789,7 +20811,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "bbac479b72a4831b455b5dc3def6aa4e13d82b9de22147b65953367ca044f8e6",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -19815,7 +20837,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "8bac68c1c25fd5223ffc3c2c90633ca964a74ffcd947bd153105c4e7ee266688",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -19874,7 +20896,7 @@
           "resolved": 309784
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -19933,7 +20955,7 @@
           "resolved": 11265472
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -20056,7 +21078,7 @@
           "resolved": 13927
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -20131,7 +21153,7 @@
           "resolved": 8725944
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -20286,7 +21308,7 @@
           "resolved": 17126
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -20441,7 +21463,7 @@
           "resolved": 18231
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -20572,7 +21594,7 @@
           "resolved": 4292989245
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -20719,7 +21741,7 @@
           "resolved": 23588
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -20866,7 +21888,7 @@
           "resolved": 22660
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -21069,7 +22091,7 @@
           "resolved": 4292681322
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -21200,7 +22222,7 @@
           "resolved": 4292814698
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -21259,7 +22281,7 @@
           "resolved": 4293174527
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -21518,7 +22540,7 @@
           "resolved": 4292398329
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -21825,7 +22847,7 @@
           "resolved": 8045500
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -22028,7 +23050,7 @@
           "resolved": 11265460
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -22079,7 +23101,7 @@
           "resolved": 903356
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -22105,7 +23127,7 @@
       "full_extent_bytes": 144,
       "full_extent_sha256": "fa00b7d730bb2528299af6a577635a91959550e8020aad90cf339dd8b668da50",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -22172,7 +23194,7 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -22231,7 +23253,7 @@
           "resolved": 902029
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -22434,7 +23456,7 @@
           "resolved": 11265472
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -22645,7 +23667,7 @@
           "resolved": 8624492
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -22776,7 +23798,7 @@
           "resolved": 4293514603
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -23147,7 +24169,7 @@
           "resolved": 8350036
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -23173,7 +24195,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "19490680be9ab1c3daaaa8604d8a6f41c3230e5d324a64d189333cca75923099",
       "relocations": [],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -23648,7 +24670,7 @@
           "resolved": 8624476
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -23867,7 +24889,7 @@
           "resolved": 4292839812
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -24478,7 +25500,7 @@
           "resolved": 4292665832
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -24665,7 +25687,7 @@
           "resolved": 4292840552
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -24740,7 +25762,7 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -24855,7 +25877,7 @@
           "resolved": 10750728
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -24930,7 +25952,7 @@
           "resolved": 11265388
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -25157,7 +26179,7 @@
           "resolved": 4292311631
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -25376,7 +26398,7 @@
           "resolved": 4292661422
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -25499,7 +26521,7 @@
           "resolved": 8623664
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -25734,7 +26756,7 @@
           "resolved": 4292661324
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -25913,7 +26935,7 @@
           "resolved": 4292841201
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26260,7 +27282,7 @@
           "resolved": 8623664
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -26807,7 +27829,7 @@
           "resolved": 8726004
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -26954,7 +27976,7 @@
           "resolved": 4292663356
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -27045,7 +28067,7 @@
           "resolved": 8623676
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -27184,7 +28206,7 @@
           "resolved": 4292659962
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -27507,7 +28529,7 @@
           "resolved": 4293583697
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -27678,7 +28700,7 @@
           "resolved": 4294949005
         }
       ],
-      "source_sha256": "61dd8888b346f733eb20d4998a64f5d77721fabc665d69f10571f1d79031807b",
+      "source_sha256": "df151dfb18ee5247ba345ce66d8cf75473f2c6637edaca9b8954eb5d0fbce3ab",
       "source": "src/recovered/tactical.cpp",
       "population": "population-4383",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",

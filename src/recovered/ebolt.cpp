@@ -85,6 +85,30 @@ void EBolt::Draw_Line_004B1850(CoordStruct start,CoordStruct end,int color,int f
 }
 
 
+// 0x004b1830: function not yet identified
+//
+// Body: 19 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_004b1830(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b1830 {
+
+void __fastcall FUN_004b1830(int object_address)
+{
+    if (*(int *)(object_address + 0x20) != 0) {
+        *(unsigned int *)(*(int *)(object_address + 0x20) + 0x5c4) = 0;
+        *(unsigned int *)(object_address + 0x20) = 0;
+    }
+    return;
+}
+
+}  // namespace seed_004b1830
+
+
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
@@ -288,6 +312,30 @@ void EBolt::Attach_004B2580(TechnoClass *owner,int index)
 }
 
 
+// 0x004b25c0: function not yet identified
+//
+// Body: 19 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_004b25c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b25c0 {
+
+void __fastcall FUN_004b25c0(int object_address)
+{
+    if (*(int *)(object_address + 0x20) != 0) {
+        *(unsigned int *)(*(int *)(object_address + 0x20) + 0x5c4) = 0;
+        *(unsigned int *)(object_address + 0x20) = 0;
+    }
+    return;
+}
+
+}  // namespace seed_004b25c0
+
+
 // CoordStruct::CoordStruct() (0x004B25E0)
 // Inline empty constructor in shared/coord.hpp, emitted out of line by this unit: the vector
 // constructor iterator of Draw_Bolt_004B1900's BoltSegment stack calls it.
@@ -305,3 +353,13 @@ void EBolt::Attach_004B2580(TechnoClass *owner,int index)
 // VectorClass<EBolt *>::ID_pointer (0x004B27B0; VectorClass<EBolt *> vtable 0x007a0cbc slot 5).
 // DynamicVectorClass<EBolt *>::Resize (0x004B27D0; DynamicVectorClass<EBolt *> vtable 0x007a0c9c slot 2).
 // DynamicVectorClass<EBolt *>::ID_object (0x004B2880; DynamicVectorClass<EBolt *> vtable 0x007a0c9c slot 4).
+
+
+extern "C" unsigned char vtable_4b28b0[]; extern "C" void __cdecl release_buffer_4b28b0(void*); extern "C" void __cdecl release_object_4b28b0(void*);
+class Leaf_4b28b0 { public: void* get(unsigned int flags); };
+void* Leaf_4b28b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4b28b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4b28b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4b28b0(this); return this; }
+
+
+extern "C" unsigned char vtable_4b2900[]; extern "C" void __cdecl release_buffer_4b2900(void*); extern "C" void __cdecl release_object_4b2900(void*);
+class Leaf_4b2900 { public: void* get(unsigned int flags); };
+void* Leaf_4b2900::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4b2900; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4b2900((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4b2900(this); return this; }

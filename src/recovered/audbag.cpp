@@ -14,6 +14,26 @@
 #include "shared/raw_file_class.hpp"
 
 
+// 0x004011b0: function not yet identified
+//
+// Body: 9 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: int __fastcall FUN_004011b0(int *param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004011b0 {
+
+int __fastcall FUN_004011b0(int *param_1, int param_2)
+{
+    return *param_1 + param_2 * 0x24;
+}
+
+}  // namespace seed_004011b0
+
+
 // AudioBag *__fastcall Audio_Bag_Create(char const *path, char const *directory) -- 0x004011C0
 // Purpose: opens the sound bag named path (its extension replaced: ".idx"
 // for the index, ".bag" for the sounds): reads the index header (an id, a
@@ -136,6 +156,54 @@ void __fastcall Audio_Bag_Destroy(AudioBag *bag)
 }
 
 
+// 0x00401600: function not yet identified
+//
+// Body: 24 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: char * __fastcall FUN_00401600(int *param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00401600 {
+
+extern "C" char s_Invalid_007cc958[];
+
+char * __fastcall FUN_00401600(int *param_1, int param_2)
+{
+    if ((param_2 >= 0) && (param_2 < param_1[1])) {
+        return (char *)(*param_1 + param_2 * 0x24);
+    }
+    return s_Invalid_007cc958;
+}
+
+}  // namespace seed_00401600
+
+
+// 0x00401620: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall FUN_00401620(int *param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00401620 {
+
+unsigned int __fastcall FUN_00401620(int *param_1, int param_2)
+{
+    if ((param_2 >= 0) && (param_2 < param_1[1])) {
+        return *(unsigned int *)(*param_1 + 0x14 + param_2 * 0x24);
+    }
+    return 0;
+}
+
+}  // namespace seed_00401620
+
+
 // void __fastcall Audio_Bag_Get_Format(AudioBag *bag, int index, AudioFormat *format) -- 0x00401640
 // Purpose: describes entry index's sound: IMA ADPCM when flagged (2 bytes
 // a sample), else PCM of one or, flagged, two bytes a sample; mono or, when
@@ -156,6 +224,39 @@ void __fastcall Audio_Bag_Get_Format(AudioBag *bag, int index, AudioFormat *form
         format->BytesPerSample = (entry->Flags & AUDIO_BAG_16_BIT) ? 2 : 1;
     }
 }
+
+
+// 0x004016b0: function not yet identified
+//
+// Body: 60 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_004016b0(int *param_1,int param_2,int param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004016b0 {
+
+void __fastcall FUN_004016b0(int *param_1, int param_2, int param_3)
+{
+    int iVar1;
+    unsigned int uVar2;
+
+    iVar1 = (int)(*param_1 + param_2 * 0x24);
+    uVar2 = (unsigned int)(*(unsigned int *)(param_3 + 8));
+    *(unsigned int *)(iVar1 + 0x1c) = 0;
+    *(unsigned int *)(iVar1 + 0x18) = uVar2;
+    if (*(int *)(param_3 + 0xc) == 2) {
+        *(unsigned int *)(iVar1 + 0x1c) = 1;
+    }
+    if (*(int *)(param_3 + 0x10) == 2) {
+        *(unsigned int *)(iVar1 + 0x1c) = *(unsigned int *)(iVar1 + 0x1c) | 4;
+    }
+    return;
+}
+
+}  // namespace seed_004016b0
 
 
 // int Audio_Bag_Open(AudioBag *bag, int index) (0x004016F0)

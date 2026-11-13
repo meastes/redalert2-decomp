@@ -182,6 +182,19 @@ Tactical::Tactical()
 }
 
 
+// Tactical::Tactical(NoInitClass const &) (0x006A26C0): Load's placement
+// constructor. Only the AbstractClass base, the flag pair at +0xAC (its NoInitClass
+// constructor does nothing) and the timer at +0xDA4 (it has no
+// NoInitClass constructor of its own) are constructed; then the vptrs. The
+// unit emits the vtables; their slots are bound below.
+
+Tactical::Tactical(NoInitClass const &noinit)
+    : AbstractClass(noinit),
+      unknown_ac(noinit)
+{
+}
+
+
 // Tactical::~Tactical() (0x006A2710)
 // Forgets the global tactical view, then the AbstractClass part.
 
@@ -413,6 +426,26 @@ void Tactical::Register_Dirty_Area(Rect area, bool refresh_shroud)
         TacticalLists::DirtyAreas[best_index] = DirtyAreaStruct(Union(area, TacticalLists::DirtyAreas[best_index].Area), refresh_shroud || TacticalLists::DirtyAreas[best_index].unknown_10);
     }
 }
+
+
+// 0x006a33e0: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void unknown_empty_006a33e0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006a33e0 {
+
+void __stdcall unknown_empty_006a33e0(int unused_0, int unused_1)
+{
+    return;
+}
+
+}  // namespace seed_006a33e0
 
 
 // void Tactical::Wipe_Depth(bool fullredraw, int xoff, int yoff, Rect const &cliprect) (0x006A33F0): unless the
@@ -860,6 +893,28 @@ void __fastcall Draw_Timer(int line, ColorScheme *scheme, int value, wchar_t con
 }
 
 
+// 0x006a5440: function not yet identified
+//
+// Body: 17 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall Clear_Caption_Text_006a5440(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006a5440 {
+
+void __fastcall Clear_Caption_Text_006a5440(int self)
+{
+    *(unsigned int *)(self + 0xa4) = 0xffffffff;
+    *(unsigned short *)(self + 0x24) = 0;
+    return;
+}
+
+}  // namespace seed_006a5440
+
+
 // void Tactical::Draw_Screen_Text(wchar_t const *text) (0x006A5460): unless images are being reloaded, draws the
 // caption over the middle of the tactical view on a DirectDraw surface: frame unknown_a4 of GRFXTXT.SHP when one is
 // set, else the text in white, centred in the bitmap font (TibSun Tactical::Draw_Screen_Text).
@@ -1171,6 +1226,10 @@ bool Tactical::Blit_Tiles()
 }
 
 
+class Leaf_6a67b0 { public: void get(unsigned int a1); };
+void Leaf_6a67b0::get(unsigned int a1) { unsigned int scratch = (unsigned int)this; unsigned int out; unsigned int value; out = a1; value = *(unsigned int*)(scratch + 0xd64); *(unsigned int*)(out) = value; scratch = *(unsigned int*)(scratch + 0xd68); *(unsigned int*)(out + 4) = scratch; }
+
+
 // Point2D Tactical::Unknown_006A67D0() (0x006A67D0): the view position less the
 // tactical pixel origin (TibSun Tactical::Get_Relative_Tactical_Position).
 
@@ -1192,6 +1251,51 @@ void __fastcall Unknown_006A6800(int x, int y, int *pixel_x, int *pixel_y)
     *pixel_y = x * 30 / 2;
     *pixel_x += y * -60 / 2;
     *pixel_y += y * 30 / 2;
+}
+
+
+// 0x006a6860: function not yet identified
+//
+// Body: 81 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall Isometric_To_Rectangular_006a6860(int param_1,int param_2,int *param_3,int *param_4)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006a6860 {
+
+void __fastcall Isometric_To_Rectangular_006a6860(int x, int y, int *out_x, int *out_y)
+{
+    *out_x = ((y * 2 + x) * 0xf) / 0x240 + -0x10000;
+    *out_y = ((y * 2 - x) * 0xf) / 0x240 + 0x10000;
+    return;
+}
+
+}  // namespace seed_006a6860
+
+
+// void __stdcall Unknown_006A69B0(int x, int y, int *cell_x, int *cell_y) (0x006A69B0): a screen
+// point back to lepton coordinates relative to an origin pair (0x007F6928/0x007F692C, -1 in the
+// data until first use, then (-0x10000, 0x10000)). Never called (inlined everywhere); hypothesis.
+extern int unknown_origin_x_7f6928;
+extern int unknown_origin_y_7f692c;
+
+void __stdcall Unknown_006A69B0(int x, int y, int *cell_x, int *cell_y)
+{
+    x *= 256;
+    y *= 256;
+    int lepton_x = (y * 2 + x) * 15 / 576 - 0x10000;
+    int lepton_y = (y * 2 - x) * 15 / 576 + 0x10000;
+    if (unknown_origin_x_7f6928 == -1 && unknown_origin_y_7f692c == -1) {
+        unknown_origin_y_7f692c = 0x10000;
+        unknown_origin_x_7f6928 = -0x10000;
+    }
+    lepton_x -= unknown_origin_x_7f6928;
+    lepton_y -= unknown_origin_y_7f692c;
+    *cell_x = lepton_x;
+    *cell_y = lepton_y;
 }
 
 
@@ -1967,6 +2071,43 @@ Point2D Tactical::Clamp_Pixel_To_Tactical(Point2D const &pixel)
 }
 
 
+// bool Tactical::Unknown_006A8C80(Point2D *point) (0x006A8C80)
+// Clamps a view position to the scrollable area derived from the map size and the tactical window; true when
+// the point was changed.
+
+extern int unknown_int_8325d0;
+extern int unknown_int_8325d8;
+extern int unknown_int_8325dc;
+extern int unknown_int_8325e0;
+extern int unknown_int_8325e4;
+extern int unknown_int_83963c;
+
+bool Tactical::Unknown_006A8C80(Point2D *point)
+{
+    int min_x = unknown_int_839638 / 2 + (unknown_int_8325d8 * 2 - unknown_int_8325d0) * 30;
+    int max_x = (unknown_int_8325e0 * 60 - unknown_int_839638) + min_x;
+    int min_y = (unknown_int_8325d0 - 5 + unknown_int_8325dc * 2) * 15 + unknown_int_83963c / 2;
+    int max_y = ((unknown_int_8325e4 * 60 + 270) / 2 - unknown_int_83963c) + min_y;
+    bool changed = false;
+    if (point->Y < min_y) {
+        changed = true;
+        point->Y = min_y;
+    } else if (point->Y > max_y) {
+        point->Y = max_y;
+        changed = true;
+    }
+    if (point->X < min_x) {
+        point->X = min_x;
+        return true;
+    }
+    if (point->X > max_x) {
+        point->X = max_x;
+        return true;
+    }
+    return changed;
+}
+
+
 // int Tactical::Cell_Shadow(Cell const &cell, bool fog) (0x006A8D40): the shroud (or, with fog, the fog)
 // edge frame of a cell from which of its eight neighbours are unrevealed: -2 for solid black, -1 for none
 // (TibSun Tactical::Cell_Shadow).
@@ -2396,6 +2537,41 @@ bool Tactical::Add_To_Selectables(ObjectClass *object, Point2D point)
 }
 
 
+class Leaf_6aa5a0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6aa5a0::get(unsigned int a1) { unsigned int self=(unsigned int)this, value=0, word=0; unsigned char spare=0; value = *(unsigned int*)(self + 0xd90); if ((value & value) != 0) goto L6aa5da; value = *(unsigned int*)(self + 0xd94); if ((value & value) != 0) goto L6aa5da; value = a1; word = *(unsigned int*)(value); *(unsigned int*)(self + 0xd90) = word; word = *(unsigned int*)(value + 4); *(unsigned int*)(self + 0xd94) = word; word = *(unsigned int*)(value); *(unsigned int*)(self + 0xd98) = word; value = *(unsigned int*)(value + 4); *(unsigned int*)(self + 0xd9c) = value; L6aa5da:; return value; }
+
+
+class Leaf_6aa5e0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6aa5e0::get(unsigned int a1) { unsigned int self=(unsigned int)this, value=0, word=0; unsigned char spare=0; value = *(unsigned int*)(self + 0xd90); if ((value & value) != 0) goto L6aa5f4; value = *(unsigned int*)(self + 0xd94); if ((value & value) == 0) goto L6aa609; L6aa5f4:; value = a1; word = *(unsigned int*)(value); *(unsigned int*)(self + 0xd98) = word; value = *(unsigned int*)(value + 4); *(unsigned int*)(self + 0xd9c) = value; L6aa609:; return value; }
+
+
+// void Tactical::Unknown_006AA610(void (__fastcall *callback)(ObjectClass *object)) (0x006AA610): ends the selection band: the
+// rectangle spanned by its two corners (+0xD90, +0xD98) goes to 0x006AABC0 with the callback, then the band is cleared.
+
+void Tactical::Unknown_006AA610(void (__fastcall *callback)(ObjectClass *object))
+{
+    if (RubberBandStart != Point2D(0, 0)) {
+        int left = RubberBandStart.X;
+        int right = RubberBandEnd.X;
+        int bottom = RubberBandEnd.Y;
+        int top = RubberBandStart.Y;
+        if (left > right) {
+            int swap = left;
+            left = right;
+            right = swap;
+        }
+        if (top > bottom) {
+            int swap = top;
+            top = bottom;
+            bottom = swap;
+        }
+        Rect rect(left, top, right - left + 1, bottom - top + 1);
+        Unknown_006AABC0(&rect, callback);
+        RubberBandStart = Point2D(0, 0);
+    }
+}
+
+
 // int Tactical::Unknown_006AA6A0() (0x006AA6A0): 1 when the pixel of a listed
 // object (the table at 0x00ABE5F8, +0x7D set) lies inside the selection band
 // spanned by +0xD90 and +0xD98, relative to the view position (hypothesis).
@@ -2443,6 +2619,38 @@ void Tactical::Unknown_006AA770()
 }
 
 
+// void Tactical::Unknown_006AA790() (0x006AA790): draws the selection band rectangle onto the current
+// surface (clipped to the tactical area 0x00839630) in GUI color 15. The width, height and color are
+// locals computed before the rectangle (they stay in callee-saved registers).
+
+extern Rect unknown_rect_839630;
+
+void Tactical::Unknown_006AA790()
+{
+    if (RubberBandStart != Point2D(0, 0)) {
+        int left = RubberBandStart.X;
+        int right = RubberBandEnd.X;
+        int top = RubberBandStart.Y;
+        int bottom = RubberBandEnd.Y;
+        if (right < left) {
+            int swap = left;
+            left = right;
+            right = swap;
+        }
+        if (bottom < top) {
+            int swap = top;
+            top = bottom;
+            bottom = swap;
+        }
+        int width = right - left + 1;
+        int height = bottom - top + 1;
+        int color = unknown_drawer_8323c4->Convert(15);
+        Rect rect(left, top, width, height);
+        unknown_surface_83995c->Draw_Rect(unknown_rect_839630, rect, color);
+    }
+}
+
+
 // Cell Tactical::Clamp_Cursor_To_Tactical(Cell const &cell, Cell const *list)
 // (0x006AA970): the cell unchanged (TibSun Tactical::Clamp_Cursor_To_Tactical).
 
@@ -2450,6 +2658,26 @@ Cell Tactical::Clamp_Cursor_To_Tactical(Cell const &cell, Cell const *list)
 {
     return cell;
 }
+
+
+// 0x006aa980: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void unknown_empty_006aa980(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006aa980 {
+
+void __stdcall unknown_empty_006aa980(int unused_0)
+{
+    return;
+}
+
+}  // namespace seed_006aa980
 
 
 // ObjectClass *Tactical::Get_Selectable_Object_006aa990(Point2D const &point) (0x006AA990): of the objects drawn this frame
@@ -3049,6 +3277,81 @@ void Tactical::Draw_Radial_Indicators()
 }
 #endif
 
+// 0x006ac400: function not yet identified
+//
+// Owner: Tactical, virtual slot 6 (vtable +0x18) (from RTTI/vtables).
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: int Save_006ac400(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006ac400 {
+
+extern unsigned int __stdcall AbstractClass_Save_004100c0(int, int, int);
+
+int __stdcall Save_006ac400(unsigned int self, unsigned int stream, unsigned int clear_dirty)
+{
+    int result;
+
+    result = (int)(AbstractClass_Save_004100c0((int)(self), (int)(stream), (int)(clear_dirty)));
+    if (result >= 0) {
+        result = (int)(0);
+    }
+    return result;
+}
+
+}  // namespace seed_006ac400
+
+
+// 0x006ac7a0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_empty_006ac7a0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006ac7a0 {
+
+void  unknown_empty_006ac7a0(void)
+{
+    return;
+}
+
+}  // namespace seed_006ac7a0
+
+
+class Leaf_6ac7b0 { public: unsigned int get(); };
+unsigned int Leaf_6ac7b0::get() { return *(unsigned int*)((char*)this + 0xdb0); }
+
+
+// 0x006ac7c0: function not yet identified
+//
+// Body: 17 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined4 unknown_get_006ac7c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006ac7c0 {
+
+extern "C" unsigned int SelectableObjects_00abe5f8;
+
+unsigned int __stdcall unknown_get_006ac7c0(int index)
+{
+    return (&SelectableObjects_00abe5f8)[index * 3];
+}
+
+}  // namespace seed_006ac7c0
+
+
 // int Tactical::Kind_Of() const (0x006AC7E0)
 
 int Tactical::Kind_Of() const
@@ -3063,6 +3366,50 @@ int Tactical::Size_Of() const
 {
     return sizeof(Tactical);
 }
+
+
+// 0x006ac800: function not yet identified
+//
+// Owner: Tactical, virtual slot 8 (vtable +0x20) (from RTTI/vtables).
+// Body: 67 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_006ac800(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   AbstractClass_dtor_0040ff90 -> src/recovered/classes/AbstractClass/0040ff90.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006ac800 {
+
+extern void __fastcall AbstractClass_dtor_0040ff90(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int TacticalMap_0083996c;
+extern "C" void* Tactical_INoticeSource_vtable_007ac544;
+extern "C" void* Tactical_INoticeSink_vtable_007ac54c;
+extern "C" void* Tactical_IRTTITypeInfo_vtable_007ac554;
+extern "C" void* Tactical_vtable_007ac570;
+
+struct Owner_006ac800 { unsigned int * scalar_deleting_destructor_006ac800(unsigned char flags); };
+
+unsigned int * Owner_006ac800::scalar_deleting_destructor_006ac800(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&Tactical_vtable_007ac570);
+    self[1] = (unsigned int)(&Tactical_IRTTITypeInfo_vtable_007ac554);
+    self[2] = (unsigned int)(&Tactical_INoticeSink_vtable_007ac54c);
+    self[3] = (unsigned int)(&Tactical_INoticeSource_vtable_007ac544);
+    TacticalMap_0083996c = 0;
+    AbstractClass_dtor_0040ff90();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_006ac800
 
 
 // Point2D &Point2D::operator-=(Point2D const &point) (0x006AC850): the out-of-line copy of the inline in
@@ -3098,3 +3445,23 @@ int Tactical::Size_Of() const
 // VectorClass<ShadowControlClass *>::ID_pointer (0x006ACEC0; VectorClass<ShadowControlClass *> vtable 0x007ac524 slot 5).
 // DynamicVectorClass<ShadowControlClass *>::Resize (0x006ACEE0; DynamicVectorClass<ShadowControlClass *> vtable 0x007ac504 slot 2).
 // DynamicVectorClass<ShadowControlClass *>::ID_object (0x006ACF90; DynamicVectorClass<ShadowControlClass *> vtable 0x007ac504 slot 4).
+
+
+extern "C" unsigned char vtable_6acfc0[]; extern "C" void __cdecl release_buffer_6acfc0(void*); extern "C" void __cdecl release_object_6acfc0(void*);
+class Leaf_6acfc0 { public: void* get(unsigned int flags); };
+void* Leaf_6acfc0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6acfc0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6acfc0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6acfc0(this); return this; }
+
+
+extern "C" unsigned char vtable_6ad010[]; extern "C" void __cdecl release_buffer_6ad010(void*); extern "C" void __cdecl release_object_6ad010(void*);
+class Leaf_6ad010 { public: void* get(unsigned int flags); };
+void* Leaf_6ad010::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6ad010; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6ad010((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6ad010(this); return this; }
+
+
+extern "C" unsigned char vtable_6ad060[]; extern "C" void __cdecl release_buffer_6ad060(void*); extern "C" void __cdecl release_object_6ad060(void*);
+class Leaf_6ad060 { public: void* get(unsigned int flags); };
+void* Leaf_6ad060::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6ad060; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6ad060((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6ad060(this); return this; }
+
+
+extern "C" unsigned char vtable_6ad0b0[]; extern "C" void __cdecl release_buffer_6ad0b0(void*); extern "C" void __cdecl release_object_6ad0b0(void*);
+class Leaf_6ad0b0 { public: void* get(unsigned int flags); };
+void* Leaf_6ad0b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6ad0b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6ad0b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6ad0b0(this); return this; }

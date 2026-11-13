@@ -94,8 +94,8 @@ src/recovered/unowned/Unknown_Load_Interface_Art_006f1b60.cpp	UnknownOwnedObject
 src/recovered/unowned/Unknown_Release_Art_Pairs_006f42d0.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Release_Reload_Art_Pairs_006f5540.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/recovered/unowned/Unknown_Release_Shapes_006f2d00.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
-src/recovered/unowned/unknown_frame_extent_0052dfa0.cpp	UnknownImageOwner_0052dfa0	of	ObjectTypeClass	shared/object_type.hpp	the tile owner is an ObjectTypeClass; behaviour_m18.cpp calls its slot 39 through the real class (README)
-src/recovered/unowned/unknown_frame_table_value_00529300.cpp	UnknownImageOwner_00529300	of	ObjectTypeClass	shared/object_type.hpp	the tile owner is an ObjectTypeClass; behaviour_m18.cpp calls its slot 39 through the real class (README)
+src/recovered/isotype.cpp	UnknownImageOwner_0052dfa0	of	ObjectTypeClass	shared/object_type.hpp	the tile owner is an ObjectTypeClass; behaviour_m18.cpp calls its slot 39 through the real class (README)
+src/recovered/isotype.cpp	UnknownImageOwner_00529300	of	ObjectTypeClass	shared/object_type.hpp	the tile owner is an ObjectTypeClass; behaviour_m18.cpp calls its slot 39 through the real class (README)
 src/recovered/unowned/unknown_free_art_006f2390.cpp	UnknownArtData_006f2390	dtor-only			its only virtual is the destructor: native entries 0 and 1 on both sides, as the real class's slot 0
 src/shared/anim.hpp	UnknownPaletteSource	of	DynamicVectorClass<ColorScheme *>	shared/anim.hpp	AnimClass::Load 0x00422C30 calls slot 6 (Fetch) on PaletteName::Load 0x00603380's DynamicVectorClass<ColorScheme *> (r37)
 src/shared/blowfish_engine.hpp	IBlowfish	interface			COM interface: the port implements it with the same entries (no destructor, no secondary bases)
@@ -117,6 +117,6 @@ src/shared/radsite.hpp	RadSiteCell	of	CellClass	shared/cell_class.hpp	RadSiteCla
 src/shared/unknown_base_539000.hpp	UnknownBase539000	unused-header			a LinkClass view (0x00539000 is LinkClass::operator=) that no source includes
 src/shared/unknown_globals.hpp	UnknownSessionA3D29C	of	MultiplayerGameMode	shared/multiplayer_game_mode.hpp	0x00A3D29C is the session Mode, a MultiplayerGameMode (r36)
 src/shared/wdt_game_options.hpp	PlayerCountGameOption	of	GameOption	shared/wdt_game_options.hpp	a World Domination Tour game option: checked against its base GameOption for the slots called through it
-src/recovered/classes/TClassFactory_FlyLocomotionClass/TClassFactory_FlyLocomotionClass_CreateInstance_00696cb0.cpp	FlyLocomotionClass	iunknown-calls			factory view (CreateInstance 0x00696CB0) that calls only QueryInterface; fly_locomotion.hpp does not compile outside its units for a real-class dump
+src/recovered/startup.cpp	FlyLocomotionClass	iunknown-calls			factory view (CreateInstance 0x00696CB0) that calls only QueryInterface; fly_locomotion.hpp does not compile outside its units for a real-class dump
 src/shared/notice.hpp	INoticeSink	interface			AbstractClass's notice interface (pure, no destructor): its entries are the same on both ABIs; a view only in builds that emit no vtable of it
 src/shared/notice.hpp	INoticeSource	interface			AbstractClass's notice interface (pure, no destructor): its entries are the same on both ABIs; a view only in builds that emit no vtable of it

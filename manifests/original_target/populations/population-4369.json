@@ -4,8 +4,8 @@
     "id": "population-4369",
     "inventory_sha256": "02e2e7d6a9667dfb0d2cd8bcd84eaf305cf499e34f5896da9c6c956b26ac5f16",
     "gaps_sha256": "671d73875583eb5b7cbd22694f5aaa4955581fbcc6dfafae7b739061c73bd2c8",
-    "historical_population_sha256": "1f7262fb6c0c477fc84630817f033d0e9f59be41af133b9ec9821b9270d2f594",
-    "historical_acceptance_sha256": "ef64e6232724e711bca7b39f5997e93bae6bcc36d76671caa48d3e63c17c8a29"
+    "historical_population_sha256": "787d6dee27131bea9df24762f07d1baa9fd7098be7862487f24a2c321dd5596e",
+    "historical_acceptance_sha256": "a07a306536d36b5eb300dc963d7ac4f9b400a2c94f77219b6865c115dc3c58fc"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -9564,9 +9564,162 @@
     "??_R0?AVRadarClass@@@8": 8181440,
     "??_R0?AVTabClass@@@8": 8181536,
     "??_R0?AVVoxelAnimClass@@@8": 8360976,
-    "??_R0?AVWinModemClass@@@8": 8374768
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "_global_402940_7cc968": 8178024,
+    "_global_402940_830b4c": 8588108,
+    "_global_402940_830b50": 8588112,
+    "_global_402c00_7cc968": 8178024,
+    "?FUN_00403460@seed_00403460@@YAIXZ": 4207712,
+    "?FUN_00403490@seed_00403490@@YIIH@Z": 4207760,
+    "?FUN_004034a0@seed_004034a0@@YIIH@Z": 4207776,
+    "?Audio_Device_Set_Format@@YIXPAUAudioDevice@@PBUAudioFormat@@@Z": 4207024,
+    "?Audio_Device_Set_Volume@@YIXPAUAudioDevice@@H@Z": 4207728,
+    "?Audio_Device_Fade_Volume@@YIXPAUAudioDevice@@H@Z": 4207744,
+    "__ramp_corners": 8339828
   },
   "regions": [
+    {
+      "entry": 4204864,
+      "method": "402940",
+      "symbol": "?get@Leaf_402940@@QAEIXZ",
+      "symbol_prefix": "?get@Leaf_402940@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 70,
+      "body_sha256": "25ccb15320a6fa7b5f8a07540e5c4466c05915fed6b00f6670ab0061b1cdd91f",
+      "padding_bytes": 10,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "587a9881087a8efae58b8ca1e75961f696bc918e88a3b789c5f7566e976038f2",
+      "relocations": [
+        {
+          "offset": 2,
+          "kind": 6,
+          "symbol": "_global_402940_7cc968",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 7,
+          "kind": 20,
+          "symbol": "?target@Call_402940_0@@QAEIXZ",
+          "target": 4223472,
+          "addend": 0,
+          "resolved": 18597
+        },
+        {
+          "offset": 12,
+          "kind": 6,
+          "symbol": "_global_402940_7cc968",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 20,
+          "kind": 20,
+          "symbol": "?target@Call_402940_1@@QAEIXZ",
+          "target": 4223472,
+          "addend": 0,
+          "resolved": 18584
+        },
+        {
+          "offset": 26,
+          "kind": 6,
+          "symbol": "_global_402940_7cc968",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 39,
+          "kind": 6,
+          "symbol": "_global_402940_7cc968",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 48,
+          "kind": 6,
+          "symbol": "_global_402940_830b50",
+          "target": 8588112,
+          "addend": 0,
+          "resolved": 8588112
+        },
+        {
+          "offset": 53,
+          "kind": 20,
+          "symbol": "?target@Call_402940_2@@QAEIXZ",
+          "target": 4198400,
+          "addend": 0,
+          "resolved": 4294960775
+        },
+        {
+          "offset": 59,
+          "kind": 6,
+          "symbol": "_global_402940_830b4c",
+          "target": 8588108,
+          "addend": 0,
+          "resolved": 8588108
+        }
+      ],
+      "source": "src/recovered/auddev.cpp",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source_order": 242659,
+      "population": "population-4369",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-03"
+    },
+    {
+      "entry": 4205568,
+      "method": "402c00",
+      "symbol": "?get@Leaf_402c00@@QAEIXZ",
+      "symbol_prefix": "?get@Leaf_402c00@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 18,
+      "body_sha256": "6ec4c31f1988b5734042861f1fd2821dc137e171869bf7dbcf09a643cb0c0792",
+      "padding_bytes": 14,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "e5d91365f2fb59d57462b8a902c0bf8af587683695fdf71ded5913b95df9dbdf",
+      "relocations": [
+        {
+          "offset": 5,
+          "kind": 6,
+          "symbol": "_global_402c00_7cc968",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 10,
+          "kind": 20,
+          "symbol": "?target@Call_402c00_0@@QAEIXZ",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 18146
+        }
+      ],
+      "source": "src/recovered/auddev.cpp",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source_order": 242660,
+      "population": "population-4369",
+      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-02"
+    },
     {
       "entry": 4208672,
       "method": "00403820",
@@ -9585,13 +9738,174 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "fcbc512431cdc8f824c47b09b671771ea9787d65ab2915ba02dede43341cc4bd",
       "relocations": [],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 231800
+    },
+    {
+      "entry": 4207712,
+      "method": "00403460",
+      "symbol": "?FUN_00403460@seed_00403460@@YAIXZ",
+      "symbol_prefix": "?FUN_00403460@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 6,
+      "body_sha256": "b2b7978d5d548f0933fc054ba2e7657de5e245a5b800da344066a18f5387ad08",
+      "padding_bytes": 10,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "b104013911922f6e1c31264a6f2e4cfe70e0cae8e45c4aa6ea3aee274cfdcf13",
+      "relocations": [],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242661,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 4207760,
+      "method": "00403490",
+      "symbol": "?FUN_00403490@seed_00403490@@YIIH@Z",
+      "symbol_prefix": "?FUN_00403490@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 7,
+      "body_sha256": "77f985978f92a713f60f849133828747b08eb10d3b8ef6c6a5d17d1d3deaf962",
+      "padding_bytes": 9,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "1c963f41e3d4d3d17ef97c646b724d33415d2bc2a6f34d073f695dccde3bc073",
+      "relocations": [],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242662,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 4207776,
+      "method": "004034a0",
+      "symbol": "?FUN_004034a0@seed_004034a0@@YIIH@Z",
+      "symbol_prefix": "?FUN_004034a0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 7,
+      "body_sha256": "0cfed9bd5dacd9397d968e3ec10546faeaa236d5b3c54ebc18ade09625c75817",
+      "padding_bytes": 9,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "1a3d0a29b61bb6d49e7cb332c89649bca5939b4dad5878ab0ca83f400415bef1",
+      "relocations": [],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242663,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 4204720,
+      "method": "004028b0",
+      "symbol": "?Audio_Channel_Detach@@YIXPAUAudioChannel@@@Z",
+      "symbol_prefix": "?Audio_Channel_Detach@@YIXPAUAudioChannel@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 78,
+      "body_sha256": "503bda738cfeb2e81070990dd2f74cdce1a648cb7ea53590cb04dc572e104e10",
+      "padding_bytes": 2,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "b7a3ea5426a2af0f6c3059bedf706707c2d05f061c2cfbc19cbab0c7b972c49f",
+      "relocations": [
+        {
+          "offset": 11,
+          "kind": 20,
+          "symbol": "?Audio_List_Remove@@YIXPAUAudioListNode@@@Z",
+          "target": 4223872,
+          "addend": 0,
+          "resolved": 19137
+        },
+        {
+          "offset": 44,
+          "kind": 20,
+          "symbol": "?Audio_List_Remove@@YIXPAUAudioListNode@@@Z",
+          "target": 4223872,
+          "addend": 0,
+          "resolved": 19104
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242664,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4204640,
+      "method": "00402860",
+      "symbol": "?Audio_Device_Add_Channel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z",
+      "symbol_prefix": "?Audio_Device_Add_Channel@@YIXPAUAudioDevice@@PAUAudioChannel@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 75,
+      "body_sha256": "20d4b6cb708ca5a91563b709709fc11677b2f6e3d29466013bc3c771c28c1bd8",
+      "padding_bytes": 5,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "e0beeeff19add773ef2b5205380dc53b83f3f0776a484cb6488e2b6e110b677d",
+      "relocations": [
+        {
+          "offset": 42,
+          "kind": 20,
+          "symbol": "?Audio_List_Add_Tail@@YIXPAUAudioListNode@@0@Z",
+          "target": 4223824,
+          "addend": 0,
+          "resolved": 19138
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242665,
+      "bound_population": "population-1331"
     },
     {
       "entry": 4208752,
@@ -9620,7 +9934,7 @@
           "resolved": 3663914
         }
       ],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -9646,7 +9960,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "057910d2c0c45e58465522d17d74ee4a8ac4a3188fbf9468f2c1431823b630a7",
       "relocations": [],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -9672,7 +9986,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "adee4d78b8a193428366ef21c4b3378ec239380bfd6a6c11e1789ea15d9fae5f",
       "relocations": [],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -9698,13 +10012,585 @@
       "full_extent_bytes": 160,
       "full_extent_sha256": "d616213db12e56993812664b16ad324d8507457bbb784e856747077f065f699a",
       "relocations": [],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 231805
+    },
+    {
+      "entry": 4207792,
+      "method": "004034b0",
+      "symbol": "?Audio_Device_New_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+      "symbol_prefix": "?Audio_Device_New_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 115,
+      "body_sha256": "0ae2c20b1557c8eef8d8d5da2433e9a8facfecb74bbd77f3f9898af3ccec80f4",
+      "padding_bytes": 13,
+      "full_extent_bytes": 128,
+      "full_extent_sha256": "e20e64e9ae5b0801c6dc0a14afb03d07b19c5cf09c147c3b3b9daee7dfe435e7",
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Create@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+          "target": 4202560,
+          "addend": 0,
+          "resolved": 4294962037
+        },
+        {
+          "offset": 79,
+          "kind": 20,
+          "symbol": "?Audio_List_Add_Tail@@YIXPAUAudioListNode@@0@Z",
+          "target": 4223824,
+          "addend": 0,
+          "resolved": 15949
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242666,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4207920,
+      "method": "00403530",
+      "symbol": "?Audio_Device_New_Channels@@YIHPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_New_Channels@@YIHPAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 118,
+      "body_sha256": "50ec2bb22467e452dadd12601652e8136b65e219f0bb04fecc82c236a86197bb",
+      "padding_bytes": 10,
+      "full_extent_bytes": 128,
+      "full_extent_sha256": "6c0e7cf846075873ecd3d67e0d10f192868ad6ce20cc93c4fb3d8c280ac1f764",
+      "relocations": [
+        {
+          "offset": 28,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Create@@YIPAUAudioChannel@@PAUAudioDevice@@@Z",
+          "target": 4202560,
+          "addend": 0,
+          "resolved": 4294961904
+        },
+        {
+          "offset": 77,
+          "kind": 20,
+          "symbol": "?Audio_List_Add_Tail@@YIXPAUAudioListNode@@0@Z",
+          "target": 4223824,
+          "addend": 0,
+          "resolved": 15823
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242667,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208080,
+      "method": "004035d0",
+      "symbol": "?Next@AudioListIterator@@QAEPAUAudioListNode@@XZ",
+      "symbol_prefix": "?Next@AudioListIterator@@QAEPAUAudioListNode@@XZ",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 20,
+      "body_sha256": "f37e14891ed84246d7ca57bbc866532b0f6eb226d2667df3bf61d23ddf529987",
+      "padding_bytes": 12,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "6e394d53e5798e80e2b9cb3d233aa7cf91ee3279763c0fd0e41fef3e2e3cdf08",
+      "relocations": [
+        {
+          "offset": 10,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 15666
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242668,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208112,
+      "method": "004035f0",
+      "symbol": "?Audio_Device_Find_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Find_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 202,
+      "body_sha256": "0d21eb915ce0d05e1f47ab3065d3a46e481a1345367e4467fb3e37e3d1f89e54",
+      "padding_bytes": 6,
+      "full_extent_bytes": 208,
+      "full_extent_sha256": "b372d48b16ed6dca8863926d0970b5c47b6ba8cd5f78c37dac0a5a7b43e4e6f7",
+      "relocations": [
+        {
+          "offset": 52,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 15560
+        },
+        {
+          "offset": 164,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 15480
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242669,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208320,
+      "method": "004036c0",
+      "symbol": "?Audio_Device_Create_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Create_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 34,
+      "body_sha256": "f09ec219dfe5f1194d3b2ca21be197a06749e91453dda677338d2913cb115f99",
+      "padding_bytes": 14,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "276333cfd711b59a6b8b47f21d3f5df507dbce67ff648340ed918bdbdd0c4b05",
+      "relocations": [
+        {
+          "offset": 10,
+          "kind": 20,
+          "symbol": "?Audio_Device_Find_Channel@@YIPAUAudioChannel@@PAUAudioDevice@@H@Z",
+          "target": 4208112,
+          "addend": 0,
+          "resolved": 4294967074
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Release@@YIXPAUAudioChannel@@H@Z",
+          "target": 4203584,
+          "addend": 0,
+          "resolved": 4294962531
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242670,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208368,
+      "method": "004036f0",
+      "symbol": "?Audio_Device_Destroy_Channels@@YIHPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Destroy_Channels@@YIHPAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 62,
+      "body_sha256": "a30c28dbc40f6c78ac45026c51f36c2935717400bc1583b5e5d53783811b7e82",
+      "padding_bytes": 2,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "a1aceddbd4acad91941561c0d61f868265380f658702050bebd571ac1eaf2034",
+      "relocations": [
+        {
+          "offset": 12,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 15344
+        },
+        {
+          "offset": 27,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 15361
+        },
+        {
+          "offset": 46,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Destroy@@YIXPAUAudioChannel@@@Z",
+          "target": 4203856,
+          "addend": 0,
+          "resolved": 4294962734
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242671,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208432,
+      "method": "00403730",
+      "symbol": "?Audio_Device_Stop_Channels@@YIXPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Stop_Channels@@YIXPAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 60,
+      "body_sha256": "6f76993d6082251cfb4238e58446a1474554568456909160a70279dd26a4a969",
+      "padding_bytes": 4,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "90eb6cb2ed1153e7cbe6854773f917862fdd4f971daaf745761cb63273d56e36",
+      "relocations": [
+        {
+          "offset": 12,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 15280
+        },
+        {
+          "offset": 27,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 15297
+        },
+        {
+          "offset": 46,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Stop@@YIXPAUAudioChannel@@@Z",
+          "target": 4203952,
+          "addend": 0,
+          "resolved": 4294962766
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242672,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208496,
+      "method": "00403770",
+      "symbol": "?Audio_Device_Pause_Channels@@YIXPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Pause_Channels@@YIXPAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 67,
+      "body_sha256": "ed5c4d2f64549322bd448d56c3c2b24c5ee1c53bcc180d93b2ba638ba16fb5d3",
+      "padding_bytes": 13,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "90b5ce8d9c1272dcb51559384a8008db9d561e79865551f99b02fcc6a3d25f4c",
+      "relocations": [
+        {
+          "offset": 11,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 15217
+        },
+        {
+          "offset": 43,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Pause@@YIXPAUAudioChannel@@@Z",
+          "target": 4204032,
+          "addend": 0,
+          "resolved": 4294962785
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 15206
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242673,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4208576,
+      "method": "004037c0",
+      "symbol": "?Audio_Device_Resume_Channels@@YIXPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Resume_Channels@@YIXPAUAudioDevice@@H@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 67,
+      "body_sha256": "484c231a12810df9c7d71a8867bf81f4ed488a025446b80b8f29ddd27e835f57",
+      "padding_bytes": 13,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "53db183e63cfe9604db96e1fb831def18140de696d0857af216b40f09b832a11",
+      "relocations": [
+        {
+          "offset": 11,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 15137
+        },
+        {
+          "offset": 43,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Resume@@YIXPAUAudioChannel@@@Z",
+          "target": 4204112,
+          "addend": 0,
+          "resolved": 4294962785
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 15126
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242674,
+      "bound_population": "population-1331"
+    },
+    {
+      "entry": 4206320,
+      "method": "00402ef0",
+      "symbol": "?Audio_Device_Destroy@@YIXPAUAudioDevice@@@Z",
+      "symbol_prefix": "?Audio_Device_Destroy@@YIXPAUAudioDevice@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 108,
+      "body_sha256": "3f447aed637aad1b38b7ef86a9584c65c5b2dc17692d6f6ece691fc8f0543338",
+      "padding_bytes": 4,
+      "full_extent_bytes": 112,
+      "full_extent_sha256": "55f8aee2be9989b12eafb7d0be58d5c3f7324266a1d77d998326b17231b59b8c",
+      "relocations": [
+        {
+          "offset": 12,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 17392
+        },
+        {
+          "offset": 27,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 17409
+        },
+        {
+          "offset": 36,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Destroy@@YIXPAUAudioChannel@@@Z",
+          "target": 4203856,
+          "addend": 0,
+          "resolved": 4294964792
+        },
+        {
+          "offset": 97,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3665382
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242675,
+      "bound_population": "population-3592"
+    },
+    {
+      "entry": 4207552,
+      "method": "004033c0",
+      "symbol": "?Audio_Device_Remove@@YIXPAUAudioDevice@@@Z",
+      "symbol_prefix": "?Audio_Device_Remove@@YIXPAUAudioDevice@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 157,
+      "body_sha256": "c7935089b902f9ec75cd6545225b1c1c0a23d66711cf81c9901c8547e051fc36",
+      "padding_bytes": 3,
+      "full_extent_bytes": 160,
+      "full_extent_sha256": "b45ee747d9f9dfddeba38b259ae7d9ae7cb25361acac7817146bbe4e51ec2032",
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 6,
+          "symbol": "?Audio_System_Instance@@3PAUAudioSystem@@A",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 18,
+          "kind": 20,
+          "symbol": "?Audio_List_Remove@@YIXPAUAudioListNode@@@Z",
+          "target": 4223872,
+          "addend": 0,
+          "resolved": 16298
+        },
+        {
+          "offset": 24,
+          "kind": 6,
+          "symbol": "?Audio_System_Instance@@3PAUAudioSystem@@A",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 41,
+          "kind": 6,
+          "symbol": "?Audio_System_Instance@@3PAUAudioSystem@@A",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 61,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 16111
+        },
+        {
+          "offset": 76,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 16128
+        },
+        {
+          "offset": 85,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Destroy@@YIXPAUAudioChannel@@@Z",
+          "target": 4203856,
+          "addend": 0,
+          "resolved": 4294963511
+        },
+        {
+          "offset": 148,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3664099
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242676,
+      "bound_population": "population-3592"
     },
     {
       "entry": 4208864,
@@ -9724,7 +10610,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "7b20fb4568173920de68aa8ae810d73041921b76fcb23346efbc24533928354d",
       "relocations": [],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -9863,13 +10749,204 @@
           "resolved": 4294959057
         }
       ],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 231799
+    },
+    {
+      "entry": 4207376,
+      "method": "00403310",
+      "symbol": "?Audio_Device_Release@@YIXPAUAudioDevice@@@Z",
+      "symbol_prefix": "?Audio_Device_Release@@YIXPAUAudioDevice@@@Z",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 174,
+      "body_sha256": "27f3de26acc9ce268327eab1ed8a5899bfb350ac28d58ab3dcdb4919dd0588a0",
+      "padding_bytes": 2,
+      "full_extent_bytes": 176,
+      "full_extent_sha256": "b0bb87a1208d353982b113810a107b4d5bb2c010a38e587e70ce62862a1a2e80",
+      "relocations": [
+        {
+          "offset": 32,
+          "kind": 6,
+          "symbol": "?Audio_System_Instance@@3PAUAudioSystem@@A",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 46,
+          "kind": 20,
+          "symbol": "?Audio_List_Remove@@YIXPAUAudioListNode@@@Z",
+          "target": 4223872,
+          "addend": 0,
+          "resolved": 16446
+        },
+        {
+          "offset": 52,
+          "kind": 6,
+          "symbol": "?Audio_System_Instance@@3PAUAudioSystem@@A",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 69,
+          "kind": 6,
+          "symbol": "?Audio_System_Instance@@3PAUAudioSystem@@A",
+          "target": 8178024,
+          "addend": 0,
+          "resolved": 8178024
+        },
+        {
+          "offset": 85,
+          "kind": 20,
+          "symbol": "?Audio_List_First@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223728,
+          "addend": 0,
+          "resolved": 16263
+        },
+        {
+          "offset": 100,
+          "kind": 20,
+          "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
+          "target": 4223760,
+          "addend": 0,
+          "resolved": 16280
+        },
+        {
+          "offset": 109,
+          "kind": 20,
+          "symbol": "?Audio_Channel_Destroy@@YIXPAUAudioChannel@@@Z",
+          "target": 4203856,
+          "addend": 0,
+          "resolved": 4294963663
+        },
+        {
+          "offset": 164,
+          "kind": 20,
+          "symbol": "??3@YAXPAX@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3664259
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242677,
+      "bound_population": "population-3592"
+    },
+    {
+      "entry": 4207024,
+      "method": "004031b0",
+      "symbol": "?Audio_Device_Set_Format@@YIXPAUAudioDevice@@PBUAudioFormat@@@Z",
+      "symbol_prefix": "?Audio_Device_Set_Format@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 17,
+      "body_sha256": "d32a7109887cf81f2061b4ad538e1878ebc2590ec41a46386fc3658a0fdb5e4f",
+      "padding_bytes": 15,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "5f06bd993e64ec207f602fd127b7c6e301db57fbf4ed64a8abcd62fad6ac99ec",
+      "relocations": [],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242678,
+      "bound_population": "population-3592"
+    },
+    {
+      "entry": 4207728,
+      "method": "00403470",
+      "symbol": "?Audio_Device_Set_Volume@@YIXPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Set_Volume@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 8,
+      "body_sha256": "587ee8948b8af991d5acdfeda981c2ed78f56565ffda720957585cfa0ab7c05d",
+      "padding_bytes": 8,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "4fff59e81920486eedc6adf0aee4ed9cb8eff4896c0f9b78ab9d11e688528add",
+      "relocations": [
+        {
+          "offset": 4,
+          "kind": 20,
+          "symbol": "?Set@AudioLevel@@QAIXH@Z",
+          "target": 4223104,
+          "addend": 0,
+          "resolved": 15368
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242679,
+      "bound_population": "population-3592"
+    },
+    {
+      "entry": 4207744,
+      "method": "00403480",
+      "symbol": "?Audio_Device_Fade_Volume@@YIXPAUAudioDevice@@H@Z",
+      "symbol_prefix": "?Audio_Device_Fade_Volume@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 8,
+      "body_sha256": "356a9abfcafafb549792ed76257eee9a5edacf7b8ac863ed9c394b094774cb16",
+      "padding_bytes": 8,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "3f58b342a9ccde0dada963d93715738cdd7f77f4182ef31636b0908c4cb71681",
+      "relocations": [
+        {
+          "offset": 4,
+          "kind": 20,
+          "symbol": "?Set_Target@AudioLevel@@QAIXH@Z",
+          "target": 4223136,
+          "addend": 0,
+          "resolved": 15384
+        }
+      ],
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
+      "source": "src/recovered/auddev.cpp",
+      "population": "population-4369",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 242680,
+      "bound_population": "population-3592"
     },
     {
       "entry": 4209280,
@@ -10106,7 +11183,7 @@
           "resolved": 8178076
         }
       ],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -10173,7 +11250,7 @@
           "resolved": 3663500
         }
       ],
-      "source_sha256": "b4389ffc886908ecd669bc795de5f411242090c4a72f23ad81d5720ed4fce76e",
+      "source_sha256": "53a58868e757fd164c615029b421dce35e4ead9f559d3c9201948f5ba85c3a1f",
       "source": "src/recovered/auddev.cpp",
       "population": "population-4369",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",

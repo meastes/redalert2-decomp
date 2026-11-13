@@ -1226,6 +1226,27 @@ void CCINIClass::Calculate_Message_Digest()
 }
 
 
+// 0x0046c2e0: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_0046c2e0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0046c2e0 {
+
+void __fastcall FUN_0046c2e0(int object_address)
+{
+    *(unsigned char *)(object_address + 0x38) = 0;
+    return;
+}
+
+}  // namespace seed_0046c2e0
+
+
 // CCINIClass::Get_Object_Type (0x0046C2F0).
 // Layout and behaviour: shared/ccini_class.hpp, shared/ccini_extra.hpp.
 
@@ -1283,6 +1304,12 @@ SpeedType CCINIClass::Get_SpeedType(char const *section, char const *entry, Spee
 }
 
 
+class Call_46c460_0 {public: unsigned int target();};
+class Call_46c460_1 {public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2);};
+class Leaf_46c460 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_46c460::get(unsigned int a1, unsigned int a2, unsigned int a3) { unsigned int r0 = ((Call_46c460_0*)(a3))->target(); unsigned int r1 = ((Call_46c460_1*)((unsigned int)this))->target((unsigned int)(a1), (unsigned int)(a2), (unsigned int)(r0)); return r1; }
+
+
 // CCINIClass::Get_LayerType (0x0046C490).
 // Layout and behaviour: shared/ccini_class.hpp, shared/ccini_extra.hpp.
 
@@ -1294,6 +1321,12 @@ LayerType CCINIClass::Get_LayerType(char const *section, char const *entry, Laye
     }
     return defvalue;
 }
+
+
+class Call_46c4f0_0 {public: unsigned int target();};
+class Call_46c4f0_1 {public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2);};
+class Leaf_46c4f0 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_46c4f0::get(unsigned int a1, unsigned int a2, unsigned int a3) { unsigned int r0 = ((Call_46c4f0_0*)(a3))->target(); unsigned int r1 = ((Call_46c4f0_1*)((unsigned int)this))->target((unsigned int)(a1), (unsigned int)(a2), (unsigned int)(r0)); return r1; }
 
 
 // Get_Prerequisite_List (0x0046C520).
@@ -1445,6 +1478,21 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
 // destructor; it is the copy at 0x0050B0F0.
 
 
+extern "C" unsigned char vtable_46ceb0[]; extern "C" void __cdecl release_buffer_46ceb0(void*); extern "C" void __cdecl release_object_46ceb0(void*);
+class Leaf_46ceb0 { public: void* get(unsigned int flags); };
+void* Leaf_46ceb0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_46ceb0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_46ceb0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_46ceb0(this); return this; }
+
+
+extern "C" unsigned char vtable_46cf00[]; extern "C" void __cdecl release_buffer_46cf00(void*); extern "C" void __cdecl release_object_46cf00(void*);
+class Leaf_46cf00 { public: void* get(unsigned int flags); };
+void* Leaf_46cf00::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_46cf00; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_46cf00((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_46cf00(this); return this; }
+
+
+extern "C" unsigned char vtable_46cf50[]; extern "C" void __cdecl release_buffer_46cf50(void*); extern "C" void __cdecl release_object_46cf50(void*);
+class Leaf_46cf50 { public: void* get(unsigned int flags); };
+void* Leaf_46cf50::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_46cf50; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_46cf50((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_46cf50(this); return this; }
+
+
 // VectorClass<int> copy constructor (0x0046CFA0): instantiated in the CCINI unit by the CCINIClass list readers
 // from shared/vector_class.hpp; no source of its own.
 
@@ -1500,8 +1548,28 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
 // Layout and behaviour: shared/vector_class.hpp; RGBClass::operator== compares the three bytes (shared/rgb_class.hpp).
 
 
+extern "C" unsigned char vtable_46da70[]; extern "C" void __cdecl release_buffer_46da70(void*); extern "C" void __cdecl release_object_46da70(void*);
+class Leaf_46da70 { public: void* get(unsigned int flags); };
+void* Leaf_46da70::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_46da70; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_46da70((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_46da70(this); return this; }
+
+
+extern "C" unsigned char vtable_46dac0[]; extern "C" void __cdecl release_buffer_46dac0(void*); extern "C" void __cdecl release_object_46dac0(void*);
+class Leaf_46dac0 { public: void* get(unsigned int flags); };
+void* Leaf_46dac0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_46dac0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_46dac0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_46dac0(this); return this; }
+
+
+extern "C" unsigned char vtable_46db10[]; extern "C" void __cdecl release_buffer_46db10(void*); extern "C" void __cdecl release_object_46db10(void*);
+class Leaf_46db10 { public: void* get(unsigned int flags); };
+void* Leaf_46db10::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_46db10; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_46db10((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_46db10(this); return this; }
+
+
 // VectorClass<int> operator assign (0x0046DB60): instantiated in the CCINI unit by the CCINIClass list readers
 // from shared/vector_class.hpp; no source of its own.
+
+
+extern "C" unsigned char table_46dbd0[]; extern "C" void* __cdecl storage_46dbd0(unsigned int);
+class Storage_46dbd0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_46dbd0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_46dbd0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_46dbd0(requested << 2); owns=1; } return this; }
 
 
 // VectorClass<TechnoTypeClass *> operator assign (0x0046DC20): instantiated in the CCINI unit by the CCINIClass list readers

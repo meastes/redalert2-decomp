@@ -408,6 +408,16 @@ HashString *HashTableClass<HashString, SchemeNode *>::Next(UnknownSchemeListIter
 // (vector_class.hpp, hash_table.hpp, hash_object.hpp).
 
 
+extern "C" unsigned char vtable_6055a0[]; extern "C" void __cdecl release_buffer_6055a0(void*); extern "C" void __cdecl release_object_6055a0(void*);
+class Leaf_6055a0 { public: void* get(unsigned int flags); };
+void* Leaf_6055a0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6055a0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6055a0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6055a0(this); return this; }
+
+
+extern "C" unsigned char vtable_6055f0[]; extern "C" void __cdecl release_buffer_6055f0(void*); extern "C" void __cdecl release_object_6055f0(void*);
+class Leaf_6055f0 { public: void* get(unsigned int flags); };
+void* Leaf_6055f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6055f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6055f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6055f0(this); return this; }
+
+
 // ??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z (0x605640): template instance emitted by the colour-scheme table unit from its shared headers
 // (vector_class.hpp, hash_table.hpp, hash_object.hpp).
 
@@ -472,6 +482,11 @@ HashString *HashTableClass<HashString, SchemeNode *>::Next(UnknownSchemeListIter
 
 // ?ID@?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEHABU?$HashObject@VHashString@@PAVSchemeNode@@@@@Z (0x605D30): template instance emitted by the colour-scheme table unit from its shared headers
 // (vector_class.hpp, hash_table.hpp, hash_object.hpp).
+
+
+class Call_605d80_0 {public: unsigned int target(unsigned int p0);};
+class Leaf_605d80 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_605d80::get(unsigned int a1, unsigned int a2) { unsigned int r0 = ((Call_605d80_0*)((unsigned int)this))->target((unsigned int)(a1)); *(unsigned int*)(((unsigned int)this) + 0x100) = *(unsigned int*)((a2)); return (unsigned int)this; }
 
 
 // ??_G?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z (0x605E30): template instance emitted by the colour-scheme table unit from its shared headers

@@ -16,6 +16,47 @@
 #include "shared/voxel_render_record.hpp"
 
 
+// int __fastcall unknown_run_716f40(void *source) -- 0x00716F40
+// Purpose: builds a local worker (0x0071BD00) over the buffers at
+// 0x00AE3008 and 0x00AF4608, runs it on source (0x0071BDE0), copies its
+// first four words to the globals 0x00AE3004, 0x00AF660C, 0x00AE2FE8 and
+// 0x00AF6608, destroys it (0x0071BD70) and returns the run's result.
+// Assumptions: the worker class (0x20 bytes; its constructor allocates
+// 0x300 bytes when given no first buffer) and every name are unidentified
+// placeholders.
+
+class UnknownWorker_716f40 {
+public:
+    UnknownWorker_716f40(void *buffer1, void *buffer2);
+    ~UnknownWorker_716f40();
+    int Run(void *source);
+
+    int unknown_00;
+    int unknown_04;
+    int unknown_08;
+    int unknown_0c;
+    char unknown_10[0x10];
+};
+
+extern char unknown_buffer_ae3008[];
+extern char unknown_buffer_af4608[];
+extern int unknown_ae3004;
+extern int unknown_af660c;
+extern int unknown_ae2fe8;
+extern int unknown_af6608;
+
+int __fastcall unknown_run_716f40(void *source)
+{
+    UnknownWorker_716f40 worker(unknown_buffer_ae3008, unknown_buffer_af4608);
+    int result = worker.Run(source);
+    unknown_ae3004 = worker.unknown_00;
+    unknown_af660c = worker.unknown_04;
+    unknown_ae2fe8 = worker.unknown_08;
+    unknown_af6608 = worker.unknown_0c;
+    return result;
+}
+
+
 // void VoxelDrawSystem::Convert_Voxel_Colors(int red_left, int red_right, int green_left, int green_right, int blue_left,
 // int blue_right) (0x00716FC0; TibSun voxdrsys.cpp): converts the 256-entry voxel palette into screen pixels, each
 // channel shifted right by its left count and left by its right count. The original walks a pointer to each entry's
@@ -383,6 +424,30 @@ SurfaceRegion __fastcall VoxelDrawSystem::Render()
 void VoxelDrawSystem::Clear_Buffer()
 {
     memset(unknown_buffer_ae3408, 0, sizeof(unknown_buffer_ae3408));
+}
+
+
+// void __fastcall Unknown_Clear_Table_Region_00717B10(int x, int y, unsigned int width, int height) (0x00717B10)
+// Clears a width x height rectangle of the 256 x 256 byte table at 0x00AE3408 (row stride 256), or the whole
+// table when the rectangle leaves it (x or y negative, or the right/bottom edge above 255).
+extern "C" void *__cdecl memset(void *destination, int value, unsigned int length);
+#pragma intrinsic(memset)
+
+extern unsigned char unknown_table_ae3408[0x10000];
+
+void __fastcall Unknown_Clear_Table_Region_00717B10(int x, int y, unsigned int width, int height)
+{
+    if (x < 0 || y < 0 || x + (int)width > 255 || (height += y) > 255) {
+        memset(unknown_table_ae3408, 0, sizeof(unknown_table_ae3408));
+    } else if (y <= height) {
+        unsigned char *row = &unknown_table_ae3408[x + y * 256];
+        int rows = height - y + 1;
+        do {
+            memset(row, 0, width);
+            row += 256;
+            rows--;
+        } while (rows != 0);
+    }
 }
 
 

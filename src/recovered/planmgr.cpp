@@ -102,6 +102,10 @@ DynamicVectorClass<PlanningTokenClass *> PlanningTokenClass::unknown_list_00a767
 // atexit destructor (0x00610700, _$E76) emitted by HeaderStatics_diagonal_init_006101b0.cpp; no source of its own.
 
 
+class Leaf_610760 { public: void get(); };
+void Leaf_610760::get() {  }
+
+
 // int __fastcall Planning_House(TechnoClass *techno) (0x00610770)
 // The house a techno plans for: its own, or the player's when its side is
 // human-controlled.
@@ -361,6 +365,46 @@ PlanningNodeClass::~PlanningNodeClass()
     unknown_611ee0();
     Planning_Unlist_Node(this);
 }
+
+
+// 0x00610c10: function not yet identified
+//
+// Body: 4 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_18_00610c10(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00610c10 {
+
+unsigned int __fastcall unknown_get_18_00610c10(int self)
+{
+    return *(unsigned int *)(self + 0x18);
+}
+
+}  // namespace seed_00610c10
+
+
+// 0x00610c20: function not yet identified
+//
+// Body: 4 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_10_00610c20(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00610c20 {
+
+unsigned int __fastcall unknown_get_10_00610c20(int self)
+{
+    return *(unsigned int *)(self + 0x10);
+}
+
+}  // namespace seed_00610c20
 
 
 // int PlanningNodeClass::Index_For(TechnoClass *techno) (0x00610C30)
@@ -1300,6 +1344,26 @@ PlanningTokenClass::~PlanningTokenClass()
 }
 
 
+// 0x00612eb0: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_00_00612eb0(undefined4 *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00612eb0 {
+
+unsigned int __fastcall unknown_get_00_00612eb0(unsigned int *self)
+{
+    return *self;
+}
+
+}  // namespace seed_00612eb0
+
+
 // void PlanningTokenClass::Cancel_Owner() (0x00612EC0)
 // Drops the whole path: takes the owner out of every node (nodes left empty
 // delete themselves), unlists the owner and forgets the loop.
@@ -1340,6 +1404,91 @@ void PlanningTokenClass::Destroy()
     Owner = 0;
     delete this;
 }
+
+
+// 0x006132c0: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_1c_006132c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006132c0 {
+
+void __fastcall unknown_set_1c_006132c0(int self)
+{
+    *(unsigned char *)(self + 0x1c) = 1;
+    return;
+}
+
+}  // namespace seed_006132c0
+
+
+// 0x006132d0: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_clear_1c_006132d0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006132d0 {
+
+void __fastcall unknown_clear_1c_006132d0(int self)
+{
+    *(unsigned char *)(self + 0x1c) = 0;
+    return;
+}
+
+}  // namespace seed_006132d0
+
+
+// 0x006132e0: function not yet identified
+//
+// Body: 4 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 __fastcall unknown_get_1c_006132e0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006132e0 {
+
+unsigned char __fastcall unknown_get_1c_006132e0(int self)
+{
+    return *(unsigned char *)(self + 0x1c);
+}
+
+}  // namespace seed_006132e0
+
+
+// 0x006132f0: function not yet identified
+//
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_is_kind_1c_006132f0(int *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006132f0 {
+
+unsigned int __fastcall unknown_is_kind_1c_006132f0(int *self)
+{
+    if ((*(int *)(*self + 0x98) != 0x1c) && (*(int *)(*self + 0xa0) != 0x1c)) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_006132f0
 
 
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -1495,6 +1644,26 @@ void PlanningTokenClass::unknown_613a80()
 }
 
 
+// 0x00613b30: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_8c_00613b30(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613b30 {
+
+unsigned int __fastcall unknown_get_8c_00613b30(int self)
+{
+    return *(unsigned int *)(self + 0x8c);
+}
+
+}  // namespace seed_00613b30
+
+
 // bool PlanningTokenClass::Reached(int slot) const (0x00613B40)
 // Whether the node at slot is at or past the first node of the path.
 
@@ -1505,6 +1674,59 @@ bool PlanningTokenClass::Reached(int slot) const
     }
     return slot >= unknown_8c;
 }
+
+
+class Leaf_613b60 { public: unsigned int get(); };
+unsigned int Leaf_613b60::get() { return *(unsigned int*)((char*)this + 0x14); }
+
+
+// 0x00613b70: function not yet identified
+//
+// Body: 15 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: int __fastcall unknown_get_8c_or_14_00613b70(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613b70 {
+
+int __fastcall unknown_get_8c_or_14_00613b70(int self)
+{
+    int value;
+
+    value = (int)(*(int *)(self + 0x8c));
+    if (value == -1) {
+        value = (int)(*(int *)(self + 0x14));
+    }
+    return value;
+}
+
+}  // namespace seed_00613b70
+
+
+// 0x00613b80: function not yet identified
+//
+// Body: 20 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: int __fastcall unknown_span_8c_14_00613b80(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613b80 {
+
+int __fastcall unknown_span_8c_14_00613b80(int self)
+{
+    if (*(int *)(self + 0x8c) == -1) {
+        return 0;
+    }
+    return *(int *)(self + 0x14) - *(int *)(self + 0x8c);
+}
+
+}  // namespace seed_00613b80
 
 
 // void PlanningTokenClass::Add_Node(PlanningNodeClass *node) (0x00613BA0)
@@ -1597,6 +1819,72 @@ PlanningNodeClass *PlanningTokenClass::Loop_Node()
 }
 
 
+// 0x00613d40: function not yet identified
+//
+// Body: 30 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall unknown_set_90_94_00613d40(int param_1,undefined4 param_2,undefined4 param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613d40 {
+
+struct Owner_00613d40 { void unknown_set_90_94_00613d40(unsigned int first, unsigned int second); };
+
+void Owner_00613d40::unknown_set_90_94_00613d40(unsigned int first, unsigned int second)
+{
+    int self = (int)this;
+    *(unsigned int *)(self + 0x90) = first;
+    *(unsigned int *)(self + 0x94) = second;
+    *(unsigned char *)(self + 0x98) = 1;
+    return;
+}
+
+}  // namespace seed_00613d40
+
+
+// 0x00613d60: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_90_00613d60(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613d60 {
+
+unsigned int __fastcall unknown_get_90_00613d60(int self)
+{
+    return *(unsigned int *)(self + 0x90);
+}
+
+}  // namespace seed_00613d60
+
+
+// 0x00613d70: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_94_00613d70(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613d70 {
+
+unsigned int __fastcall unknown_get_94_00613d70(int self)
+{
+    return *(unsigned int *)(self + 0x94);
+}
+
+}  // namespace seed_00613d70
+
+
 // int PlanningTokenClass::unknown_613d80() const (0x00613D80)
 // False while the loop start is negative (no loop).
 
@@ -1609,6 +1897,86 @@ int PlanningTokenClass::unknown_613d80() const
 }
 
 
+// 0x00613da0: function not yet identified
+//
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool __fastcall unknown_has_94_00613da0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613da0 {
+
+bool __fastcall unknown_has_94_00613da0(int self)
+{
+    return 0 < *(int *)(self + 0x94);
+}
+
+}  // namespace seed_00613da0
+
+
+// 0x00613db0: function not yet identified
+//
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool __fastcall unknown_no_94_00613db0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613db0 {
+
+bool __fastcall unknown_no_94_00613db0(int self)
+{
+    return *(int *)(self + 0x94) == 0;
+}
+
+}  // namespace seed_00613db0
+
+
+// 0x00613dc0: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 __fastcall unknown_get_98_00613dc0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613dc0 {
+
+unsigned char __fastcall unknown_get_98_00613dc0(int self)
+{
+    return *(unsigned char *)(self + 0x98);
+}
+
+}  // namespace seed_00613dc0
+
+
+// 0x00613dd0: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 __fastcall unknown_get_99_00613dd0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00613dd0 {
+
+unsigned char __fastcall unknown_get_99_00613dd0(int self)
+{
+    return *(unsigned char *)(self + 0x99);
+}
+
+}  // namespace seed_00613dd0
+
+
 // void PlanningTokenClass::unknown_613de0() (0x00613DE0)
 // Steps the loop start back one, never below 0.
 
@@ -1617,6 +1985,10 @@ void PlanningTokenClass::unknown_613de0()
     LoopStart = LoopStart - 1;
     LoopStart = LoopStart > 0 ? LoopStart : 0;
 }
+
+
+class Leaf_613e00 { public: void get(); };
+void Leaf_613e00::get() { unsigned int self = (unsigned int)this; unsigned int value; unsigned int spare; *(unsigned int*)(0xa76680) = self; }
 
 
 // void Planning_Reset() (0x00613E10)
@@ -2225,6 +2597,29 @@ PlanningTokenClass *__fastcall Planning_New_Token(TechnoClass *techno)
 }
 
 
+// 0x006158f0: function not yet identified
+//
+// Body: 24 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_is_kind_6_7_9_006158f0(char param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006158f0 {
+
+unsigned int __fastcall unknown_is_kind_6_7_9_006158f0(char kind)
+{
+    if (((kind != '\t') && (kind != '\x06')) && (kind != '\a')) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_006158f0
+
+
 // bool __fastcall Planning_Order_Stays_Put(TechnoClass *techno, int mission, TargetClass target) (0x00615910)
 // Whether a mission 11 order leaves the techno where it is: no target, or a
 // target cell (a cell, or the cell of a techno) that is the techno's own
@@ -2256,6 +2651,29 @@ bool __fastcall Planning_Order_Stays_Put(TechnoClass *techno, int mission, Targe
     }
     return false;
 }
+
+
+// 0x006159c0: function not yet identified
+//
+// Body: 24 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_is_kind_7_8_9_006159c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006159c0 {
+
+unsigned int __fastcall unknown_is_kind_7_8_9_006159c0(int kind)
+{
+    if (((kind != 7) && (kind != 8)) && (kind != 9)) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_006159c0
 
 
 // bool __fastcall Planning_Cell_Mission(int mission, TargetClass target) (0x006159E0)
@@ -2859,6 +3277,31 @@ bool __fastcall Planning_Same_Last_Node(PlanningTokenClass *token1, PlanningToke
 }
 
 
+// 0x00616d00: function not yet identified
+//
+// Body: 17 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_count_increment_00616d00(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00616d00 {
+
+extern "C" unsigned int unknown_planning_counts_00a76684;
+
+void __fastcall unknown_count_increment_00616d00(int index)
+{
+    if ((index >= 0) && (index < 8)) {
+        (&unknown_planning_counts_00a76684)[index] = (&unknown_planning_counts_00a76684)[index] + 1;
+    }
+    return;
+}
+
+}  // namespace seed_00616d00
+
+
 // void __fastcall Planning_Uncount(int house) (0x00616D20)
 // Lowers a house's counter (never below 0).
 
@@ -3047,6 +3490,29 @@ int __fastcall Planning_Event_Result(PlanningTokenClass *token, PlanningEventTar
 }
 
 
+// 0x00617240: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_a76750_00617240(undefined4 param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00617240 {
+
+extern "C" unsigned int unknown_planning_00a76750;
+
+void __fastcall unknown_set_a76750_00617240(unsigned int value)
+{
+    unknown_planning_00a76750 = value;
+    return;
+}
+
+}  // namespace seed_00617240
+
+
 // void __fastcall Planning_Refuse_Command(int kind) (0x00617250)
 // Drops the pending command and shows the refusal: terminating command
 // (kind 0), continual command (1) or node maximum (2).
@@ -3157,6 +3623,10 @@ bool __stdcall Planning_Mouse_Move_00617900(int x, int y)
 }
 
 
+class Leaf_617a00 { public: unsigned int get(); };
+unsigned int Leaf_617a00::get() { unsigned int self = (unsigned int)this; unsigned int value; unsigned int spare; value = *(unsigned int*)(0xa766b0); return value; }
+
+
 // int __fastcall Planning_Selection_Node_State(PlanningNodeClass *node) (0x00617A10)
 // Where a node stands in the paths of the selected technos: 1 when a path
 // is closed into a loop, 5 when a path lacks the node, 2 / 3 when it is the
@@ -3193,6 +3663,51 @@ int __fastcall Planning_Selection_Node_State(PlanningNodeClass *node)
     }
     return -1;
 }
+
+
+// 0x00617ad0: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_a766f8_00617ad0(undefined4 param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00617ad0 {
+
+extern "C" unsigned int unknown_planning_00a766f8;
+
+void __fastcall unknown_set_a766f8_00617ad0(unsigned int value)
+{
+    unknown_planning_00a766f8 = value;
+    return;
+}
+
+}  // namespace seed_00617ad0
+
+
+// 0x00617ae0: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 unknown_get_a766f8_00617ae0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00617ae0 {
+
+extern "C" unsigned int unknown_planning_00a766f8;
+
+unsigned int  unknown_get_a766f8_00617ae0(void)
+{
+    return unknown_planning_00a766f8;
+}
+
+}  // namespace seed_00617ae0
 
 
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -3273,6 +3788,52 @@ AbstractClass *PlanningEventTargets::First_Target_Object() const
     }
     return object;
 }
+
+
+// 0x00617e20: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_a766b0_00617e20(undefined4 param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00617e20 {
+
+extern "C" unsigned int unknown_planning_00a766b0;
+
+void __fastcall unknown_set_a766b0_00617e20(unsigned int value)
+{
+    unknown_planning_00a766b0 = value;
+    return;
+}
+
+}  // namespace seed_00617e20
+
+
+// 0x00617e30: function not yet identified
+//
+// Body: 11 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void unknown_clear_a766b0_00617e30(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00617e30 {
+
+extern "C" unsigned int unknown_planning_00a766b0;
+
+void  unknown_clear_a766b0_00617e30(void)
+{
+    unknown_planning_00a766b0 = 0;
+    return;
+}
+
+}  // namespace seed_00617e30
 
 
 // void Planning_Redraw() (0x00617E40)
@@ -3972,6 +4533,36 @@ bool CoordStruct::operator==(CoordStruct const &coord) const
 }
 
 
+// 0x0061a8e0: function not yet identified
+//
+// Body: 58 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: undefined4 __thiscall unknown_rect_contains_0061a8e0(int *param_1,int *param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_0061a8e0 {
+
+struct Owner_0061a8e0 { unsigned int unknown_rect_contains_0061a8e0(int *point); };
+
+unsigned int Owner_0061a8e0::unknown_rect_contains_0061a8e0(int *point)
+{
+    int * rect = (int *)this;
+    if ((*point >= *rect) && (*point < rect[2] + *rect)) {
+        if ((point[1] >= rect[1]) && (point[1] < rect[3] + rect[1])) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+}  // namespace seed_0061a8e0
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<PlanningMemberClass *>::Clear (0x0061A920; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 3).
 // DynamicVectorClass<PlanningMemberClass *>::ID_pointer (0x0061A950; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 5).
@@ -3992,9 +4583,224 @@ bool CoordStruct::operator==(CoordStruct const &coord) const
 // VectorClass<PlanningMemberClass *>::Resize (0x0061AB40; VectorClass<PlanningMemberClass *> vtable 0x007a82dc slot 2).
 
 
+// 0x0061abf0: function not yet identified
+//
+// Owner: VectorClass<PlanningMemberClass *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
+// Body: 39 bytes (frozen inventory bound).
+// Referenced from 3 sites (data, unconditional call).
+// Ghidra prototype: void __fastcall Clear_0061abf0(int param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0061abf0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+
+void __fastcall Clear_0061abf0(int self)
+{
+    if ((*(int *)(self + 4) != 0) && (*(char *)(self + 0xd) != '\0')) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 4)));
+        *(unsigned int *)(self + 4) = 0;
+    }
+    *(unsigned char *)(self + 0xd) = 0;
+    *(unsigned int *)(self + 8) = 0;
+    return;
+}
+
+}  // namespace seed_0061abf0
+
+
 // VectorClass<PlanningMemberClass *>::ID(PlanningMemberClass * const &) (0x0061AC20)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2430).
+
+
+// 0x0061ac60: function not yet identified
+//
+// Body: 27 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: uint __thiscall unknown_index_of_0061ac60(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0061ac60 {
+
+struct Owner_0061ac60 { unsigned int unknown_index_of_0061ac60(int item); };
+
+unsigned int Owner_0061ac60::unknown_index_of_0061ac60(int item)
+{
+    int self = (int)this;
+    if (*(char *)(self + 0xc) == '\0') {
+        return 0;
+    }
+    return (unsigned int)(item - *(int *)(self + 4)) >> 2;
+}
+
+}  // namespace seed_0061ac60
+
+
+// Original region: 0x0061ac80 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_0061ac80(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_0061ac80[];
+extern "C" unsigned char derived_dispatch_0061ac80[];
+
+class WordStorage_0061ac80 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_0061ac80* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_0061ac80_size_check[(sizeof(WordStorage_0061ac80) == 24) ? 1 : -1];
+
+WordStorage_0061ac80* WordStorage_0061ac80::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_0061ac80;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_0061ac80(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_0061ac80;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
+
+
+// Original region: 0x0061af90 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_0061af90(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_0061af90[];
+extern "C" unsigned char derived_dispatch_0061af90[];
+
+class WordStorage_0061af90 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_0061af90* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_0061af90_size_check[(sizeof(WordStorage_0061af90) == 24) ? 1 : -1];
+
+WordStorage_0061af90* WordStorage_0061af90::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_0061af90;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_0061af90(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_0061af90;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
+
+
+extern "C" unsigned char vtable_61ba10[]; extern "C" void __cdecl release_buffer_61ba10(void*); extern "C" void __cdecl release_object_61ba10(void*);
+class Leaf_61ba10 { public: void* get(unsigned int flags); };
+void* Leaf_61ba10::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61ba10; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61ba10((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61ba10(this); return this; }
+
+
+extern "C" unsigned char vtable_61ba60[]; extern "C" void __cdecl release_buffer_61ba60(void*); extern "C" void __cdecl release_object_61ba60(void*);
+class Leaf_61ba60 { public: void* get(unsigned int flags); };
+void* Leaf_61ba60::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61ba60; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61ba60((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61ba60(this); return this; }
+
+
+extern "C" unsigned char vtable_61bab0[]; extern "C" void __cdecl release_buffer_61bab0(void*); extern "C" void __cdecl release_object_61bab0(void*);
+class Leaf_61bab0 { public: void* get(unsigned int flags); };
+void* Leaf_61bab0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bab0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bab0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bab0(this); return this; }
+
+
+extern "C" unsigned char vtable_61bb00[]; extern "C" void __cdecl release_buffer_61bb00(void*); extern "C" void __cdecl release_object_61bb00(void*);
+class Leaf_61bb00 { public: void* get(unsigned int flags); };
+void* Leaf_61bb00::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bb00; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bb00((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bb00(this); return this; }
+
+
+extern "C" unsigned char vtable_61bb50[]; extern "C" void __cdecl release_buffer_61bb50(void*); extern "C" void __cdecl release_object_61bb50(void*);
+class Leaf_61bb50 { public: void* get(unsigned int flags); };
+void* Leaf_61bb50::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bb50; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bb50((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bb50(this); return this; }
+
+
+extern "C" unsigned char vtable_61bba0[]; extern "C" void __cdecl release_buffer_61bba0(void*); extern "C" void __cdecl release_object_61bba0(void*);
+class Leaf_61bba0 { public: void* get(unsigned int flags); };
+void* Leaf_61bba0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bba0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bba0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bba0(this); return this; }
+
+
+extern "C" unsigned char vtable_61bbf0[]; extern "C" void __cdecl release_buffer_61bbf0(void*); extern "C" void __cdecl release_object_61bbf0(void*);
+class Leaf_61bbf0 { public: void* get(unsigned int flags); };
+void* Leaf_61bbf0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bbf0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bbf0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bbf0(this); return this; }
+
+
+extern "C" unsigned char vtable_61bc40[]; extern "C" void __cdecl release_buffer_61bc40(void*); extern "C" void __cdecl release_object_61bc40(void*);
+class Leaf_61bc40 { public: void* get(unsigned int flags); };
+void* Leaf_61bc40::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bc40; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bc40((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bc40(this); return this; }
+
+
+extern "C" unsigned char vtable_61bc90[]; extern "C" void __cdecl release_buffer_61bc90(void*); extern "C" void __cdecl release_object_61bc90(void*);
+class Leaf_61bc90 { public: void* get(unsigned int flags); };
+void* Leaf_61bc90::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bc90; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bc90((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bc90(this); return this; }
+
+
+extern "C" unsigned char vtable_61bce0[]; extern "C" void __cdecl release_buffer_61bce0(void*); extern "C" void __cdecl release_object_61bce0(void*);
+class Leaf_61bce0 { public: void* get(unsigned int flags); };
+void* Leaf_61bce0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_61bce0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_61bce0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_61bce0(this); return this; }
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):

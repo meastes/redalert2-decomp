@@ -93,6 +93,11 @@
 #include "shared/ini_class.hpp"
 
 
+extern "C" void __cdecl release_6d9750(void*);
+class Leaf_6d9750 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_6d9750::get(unsigned int flags) { cleanup(); if (flags & 1) release_6d9750(this); return this; }
+
+
 // (Declares TechnoClass::ActionLineTimer / TalkBubbleTimer only in this unit: see shared/techno.hpp.)
 // (Declares CoordStruct::operator/ only in this unit: its out-of-line copy 0x006D9770 has its own source.)
 // Header-static dynamic initializers of the unit at 0x006C0A50: the shape_file.hpp empty rect and the
@@ -1295,6 +1300,28 @@ bool TechnoClass::Unlimbo(CoordStruct const *coord, int dir)
     }
     return false;
 }
+
+
+// 0x006c48d0: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: int Get_Sight_Bonus_006c48d0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006c48d0 {
+
+extern "C" unsigned int DAT_00839848;
+
+int __stdcall Get_Sight_Bonus_006c48d0(int type)
+{
+    return (*(int *)(type + 8) / *(int *)(DAT_00839848 + 0x1324)) * 10;
+}
+
+}  // namespace seed_006c48d0
 
 
 // int TechnoClass::unknown_6c48f0(ObjectClass *other) (0x006C48F0)
@@ -6150,6 +6177,29 @@ bool TechnoClass::unknown_6d4180()
 }
 
 
+// 0x006d42f0: function not yet identified
+//
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 unknown_is_kind_not_5_6_8_006d42f0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006d42f0 {
+
+unsigned int __stdcall unknown_is_kind_not_5_6_8_006d42f0(int kind)
+{
+    if (((kind != 5) && (kind != 6)) && (kind != 8)) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_006d42f0
+
+
 // bool TechnoClass::unknown_6d4310() (0x006D4310)
 // When 0x006D4180 allows it: stamps +0x3F4 with the frame and asks slot 209
 // about the current coordinate; a changed +0x228 then sets +0x404.
@@ -6168,6 +6218,61 @@ bool TechnoClass::unknown_6d4310()
     }
     return result;
 }
+
+
+// 0x006d4390: function not yet identified
+//
+// Body: 30 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_mission_2_5_10_006d4390(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006d4390 {
+
+unsigned int __fastcall unknown_mission_2_5_10_006d4390(int self)
+{
+    int mission;
+
+    mission = (int)(*(int *)(self + 0x98));
+    if (((mission != 2) && (mission != 10)) && (mission != 5)) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_006d4390
+
+
+// 0x006d43b0: function not yet identified
+//
+// Body: 74 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_mission_set_006d43b0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006d43b0 {
+
+unsigned int __fastcall unknown_mission_set_006d43b0(int self)
+{
+    int mission;
+
+    mission = (int)(*(int *)(self + 0x98));
+    if (((((mission != 0) && (mission != 7)) && (mission != 0xd)) &&
+            ((((mission != 0xe && (mission != 0x10)) &&
+                ((mission != 0x12 && ((mission != 0x13 && (mission != 0x14)))))) && (mission != 0x16)))) &&
+          (((mission != 0x17 && (mission != 0x1c)) && (mission != 0x18)))) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_006d43b0
 
 
 // TechnoClass 0x006D4400 (RA2-only DistributedFire target spreading; called from slot 209
@@ -6308,6 +6413,10 @@ bool TechnoClass::unknown_slot209(CoordStruct const *coord, int arg2)
     }
     return unknown_228 != 0;
 }
+
+
+class Leaf_6d4880 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6d4880::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int zero; unsigned int spare; zero = 0; return zero; }
 
 
 // bool TechnoClass::unknown_slot257() (0x006D4890, slot 257)
@@ -7958,6 +8067,29 @@ int TechnoClass::unknown_6d85e0(int index)
 }
 
 
+// 0x006d8640: function not yet identified
+//
+// Body: 26 bytes (frozen inventory bound).
+// Referenced from 4 sites (unconditional call).
+// Ghidra prototype: undefined4 unknown_is_set_006d8640(int *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006d8640 {
+
+unsigned int __stdcall unknown_is_set_006d8640(int *value)
+{
+    if ((value != (int *)0x0) && (*value != 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_006d8640
+
+
 // void TechnoClass::unknown_slot255(int arg1) (0x006D8680, slot 255)
 // Sets unknown_170 and its frame when arg1, then slot 266.
 
@@ -8263,6 +8395,62 @@ bool TechnoClass::unknown_slot208(ObjectClass *target)
 }
 
 
+// 0x006d8e80: function not yet identified
+//
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 6 sites (data, unconditional call).
+// Ghidra prototype: bool __fastcall FUN_006d8e80(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006d8e80 {
+
+bool __fastcall FUN_006d8e80(int self)
+{
+    return 0 < *(int *)(self + 0x3fc);
+}
+
+}  // namespace seed_006d8e80
+
+
+class Leaf_6d8eb0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6d8eb0::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int value; unsigned int spare; value = a1; value = *(signed char*)(value + 0xc); return value; }
+
+
+class Leaf_6d8ec0 { public: void get(); };
+void Leaf_6d8ec0::get() {  }
+
+
+class Leaf_6d8ed0 { public: bool get(); };
+bool Leaf_6d8ed0::get() { return false; }
+
+
+class Leaf_6d8ee0 { public: bool get(); };
+bool Leaf_6d8ee0::get() { return false; }
+
+
+// 0x006d8ef0: function not yet identified
+//
+// Body: 4 bytes (frozen inventory bound).
+// Referenced from 2 sites (data).
+// Ghidra prototype: undefined4 unknown_return_minus_one_006d8ef0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006d8ef0 {
+
+unsigned int  unknown_return_minus_one_006d8ef0(void)
+{
+    return 0xffffffff;
+}
+
+}  // namespace seed_006d8ef0
+
+
 // TechnoClass::unknown_slot273 (0x006D8F00): an inline virtual of shared/techno.hpp,
 // emitted (and kept) in this unit; no source of its own.
 
@@ -8302,6 +8490,22 @@ int __fastcall Unknown_006D8F60(int kind, int unused_edx, int unused_stack)
     }
     return kind;
 }
+
+
+class Leaf_6d8f90 { public: bool get(); };
+bool Leaf_6d8f90::get() { return false; }
+
+
+class Leaf_6d8fa0 { public: bool get(); };
+bool Leaf_6d8fa0::get() { return false; }
+
+
+class Leaf_6d8fb0 { public: void get(); };
+void Leaf_6d8fb0::get() {  }
+
+
+class Leaf_6d8fc0 { public: bool get(); };
+bool Leaf_6d8fc0::get() { return false; }
 
 
 // void __fastcall TechnoClass::unknown_6d8fd0(TechnoClass *techno, int value) (0x006D8FD0)

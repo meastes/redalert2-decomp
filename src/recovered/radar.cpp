@@ -438,6 +438,26 @@ void RadarClass::Draw_It(bool complete)
 }
 
 
+// 0x0062fbc0: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0062fbc0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0062fbc0 {
+
+void __stdcall FUN_0062fbc0(int unused_0, int unused_1)
+{
+    return;
+}
+
+}  // namespace seed_0062fbc0
+
+
 // Cell RadarClass::Click_Cell_Calc(Point2D const &xy) (0x0062FBD0, slot 51)
 // The cell under a screen point: the cached cell (0x00AB6330) when the point
 // maps to the cached coordinate (0x00AB6370), else the tactical view's cell.
@@ -1538,6 +1558,10 @@ void RadarClass::Compute_Foundations()
 }
 
 
+class Leaf_6328d0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6328d0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; eax = *(unsigned int*)(eax + 0xc78); edx = eax + eax*2; eax = ecx + edx*8 + 0x1274; return eax; }
+
+
 // void RadarClass::Radar_Cell(Cell const &cell) (0x006328F0)
 // TibSun's Radar_Cell: the cell's diamond rectangle (0x00631400, expanded),
 // clipped to the radar cell size (+0x1238), scaled by the zoom (+0x1484) with
@@ -1735,6 +1759,26 @@ void RadarClass::Set_Radar_State(bool on, bool sound)
 #pragma auto_inline(on)
 
 
+// 0x00632ff0: function not yet identified
+//
+// Body: 15 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool __fastcall FUN_00632ff0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00632ff0 {
+
+bool __fastcall FUN_00632ff0(int param_1)
+{
+    return *(int *)(param_1 + 0x14a8) == 1;
+}
+
+}  // namespace seed_00632ff0
+
+
 // void RadarClass::Radar_Activate(int mode, bool sound) (0x00633000)
 // TibSun's Radar_Activate: switches the radar mode (+0x14AC); an observer in a
 // multiplayer game always gets mode 1; a running movie keeps the request
@@ -1777,6 +1821,32 @@ void RadarClass::Radar_Activate(int mode, bool sound)
 }
 
 
+// 0x00633110: function not yet identified
+//
+// Body: 26 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall FUN_00633110(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00633110 {
+
+unsigned int __fastcall FUN_00633110(int param_1)
+{
+    unsigned int uVar1;
+
+    uVar1 = (unsigned int)(1);
+    if ((*(int *)(param_1 + 0x14ac) != 1) || (*(int *)(param_1 + 0x14a8) != 1)) {
+        uVar1 = (unsigned int)(0);
+    }
+    return uVar1;
+}
+
+}  // namespace seed_00633110
+
+
 // RadarClass::Is_Radar_Existing (0x00633130): the player has radar (TibSun RadarClass::Is_Radar_Existing).
 
 bool RadarClass::Is_Radar_Existing()
@@ -1808,6 +1878,31 @@ bool RadarClass::Is_Player_Names()
 {
     return unknown_14ac == 2 && unknown_14a8 == 1;
 }
+
+
+// 0x006331c0: function not yet identified
+//
+// Body: 27 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall FUN_006331c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006331c0 {
+
+unsigned int __fastcall FUN_006331c0(int param_1)
+{
+    unsigned int uVar1;
+
+    if ((*(int *)(param_1 + 0x14ac) != 3) || (uVar1 = 1, *(int *)(param_1 + 0x14a8) != 1)) {
+        uVar1 = (unsigned int)(0);
+    }
+    return uVar1;
+}
+
+}  // namespace seed_006331c0
 
 
 // void RadarClass::Redraw_Radar(bool flag) (0x006331E0)
@@ -2379,6 +2474,11 @@ wchar_t const *RadarClass::Help_Text(int id)
 // DynamicVectorClass<HashObject<RadarTrackingStruct, TechnoClass *> > vector_deleting_destructor (0x00634F90)
 // Template instance of the radar tracking table's bucket vectors (shared/vector_class.hpp),
 // emitted with the vtable RadarClass's constructor references.
+
+
+extern "C" unsigned char vtable_635040[]; extern "C" void __cdecl release_buffer_635040(void*); extern "C" void __cdecl release_object_635040(void*);
+class Leaf_635040 { public: void* get(unsigned int flags); };
+void* Leaf_635040::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_635040; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_635040((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_635040(this); return this; }
 
 
 // DynamicVectorClass<HashObject<RadarTrackingStruct, TechnoClass *> >::DynamicVectorClass(unsigned size, HashObject const *array) (0x00635110)

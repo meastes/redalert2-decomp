@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1133,
+ "compile_group": 949,
  "code": [
   {
    "symbol": "_$E2",
@@ -235,13 +235,25 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?get@Leaf_522460@@QAEPAXI@Z",
+   "entry": "00522460",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_5224b0@@QAEPAXI@Z",
+   "entry": "005224b0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "?Delete@?$DynamicVectorClass@PAVIonBlastClass@@@@QAE_NH@Z",
    "entry": "00522500",
    "body_bytes": 49,
    "padding_bytes": 15
   }
  ],
- "code_bytes": 4832,
+ "code_bytes": 4992,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -768,6 +780,30 @@
   {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_release_buffer_522460",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_5224b0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_522460",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_5224b0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_522460",
+   "address": "007a45f4"
+  },
+  {
+   "symbol": "_vtable_5224b0",
+   "address": "007a45f4"
   }
  ],
  "route": "A",
@@ -875,26 +911,23 @@
    "bytes": 49,
    "population": "population-2685",
    "bound": "own frozen bound (population-2685)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "00522460",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_IonBlastClass_ptr/00522460.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "005224b0",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/DynamicVectorClass_IonBlastClass_ptr/005224b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 42,
  "data_unproven": [
   {
@@ -918,8 +951,8 @@
  ],
  "stand_in_reference_count": 2,
  "residual_split": {
-  "rows": 2,
-  "bytes": 146
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

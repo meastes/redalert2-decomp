@@ -166,6 +166,59 @@
 // by HeaderStatics_diagonal_init_0065b2c0.cpp; no source of its own.
 
 
+// 0x0065b4b0: function not yet identified
+//
+// Body: 37 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_timer_init_0065b4b0(void)
+// Callees with accepted source:
+//   unknown_timer_atexit_0065b4e0 -> src/recovered/0065b4e0.cpp
+//   atexit_0078298a -> src/recovered/0078298a.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0065b4b0 {
+
+extern void __cdecl unknown_timer_atexit_0065b4e0(void);
+struct Callee_0069a430 { unsigned int SystemTimer_Value_0069a430(); };
+extern unsigned int  atexit_0078298a(unsigned int);
+extern "C" unsigned int unknown_system_timer_00ab6eac;
+extern "C" unsigned int _unknown_timer_start_00ab6ea8;
+extern "C" unsigned int _unknown_timer_accum_00ab6eb0;
+
+void  unknown_timer_init_0065b4b0(void)
+{
+    _unknown_timer_start_00ab6ea8 = ((Callee_0069a430*)(&unknown_system_timer_00ab6eac))->SystemTimer_Value_0069a430();
+    _unknown_timer_accum_00ab6eb0 = 0;
+    atexit_0078298a((unsigned int)(unknown_timer_atexit_0065b4e0));
+    return;
+}
+
+}  // namespace seed_0065b4b0
+
+
+// 0x0065b4e0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_timer_atexit_0065b4e0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0065b4e0 {
+
+void  unknown_timer_atexit_0065b4e0(void)
+{
+    return;
+}
+
+}  // namespace seed_0065b4e0
+
+
 // UnknownIDSource::UnknownIDSource() (0x0065B4F0)
 // Builds the scenario: generator seeded with 0, timers stopped at zero,
 // empty loadout lists growing by 10, the defaults (Set_Defaults), the special
@@ -2486,6 +2539,65 @@ bool UnknownIDSource::Write_Variables(CCINIClass &ini)
 }
 
 
+// 0x00661940: function not yet identified
+//
+// Body: 26 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: int __fastcall Used_Local_Count_00661940(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00661940 {
+
+int __fastcall Used_Local_Count_00661940(int scenario)
+{
+    int count;
+    char *name;
+    int remaining;
+
+    count = (int)(0);
+    name = (char *)(scenario + 0x1a12);
+    remaining = (int)(0x32);
+    do {
+        if (*name != '\0') {
+            count = (int)(count + 1);
+        }
+        name = (char *)(name + 0x29);
+        remaining = (int)(remaining + -1);
+    } while (remaining != 0);
+    return count;
+}
+
+}  // namespace seed_00661940
+
+
+// int __fastcall unknown_find_free_slot(UnknownSlotOwner_00661960 *) -- 0x00661960
+// Purpose: returns the index of the first of 50 records (0x29 bytes each,
+// starting at +0x1A12) whose first byte is zero, or -1 when all are in use.
+// No direct callers (alignment-bounded entry). Owner type not identified.
+struct UnknownSlot_00661960 {
+    char unknown_00;
+    char unknown_01[0x28];
+};
+
+struct UnknownSlotOwner_00661960 {
+    char unknown_0000[0x1a12];
+    UnknownSlot_00661960 unknown_slots_1a12[50];
+};
+
+int __fastcall unknown_find_free_slot_00661960(UnknownSlotOwner_00661960 *owner)
+{
+    for (int index = 0; index < 50; index++) {
+        if (owner->unknown_slots_1a12[index].unknown_00 == '\0') {
+            return index;
+        }
+    }
+    return -1;
+}
+
+
 // bool UnknownIDSource::Read_Basic(CCINIClass &ini) (0x00661980)
 // Reads the scenario's [Basic] settings (the special options, the next
 // scenarios, the movies, the flags, the carried money capped at 1.0, the
@@ -2750,6 +2862,11 @@ Cell UnknownIDSource::Get_Waypoint_Location(int waypoint) const
 }
 
 
+class Target_6631a0 { public: unsigned int target(unsigned int p0); };
+class Leaf_6631a0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_6631a0::get(unsigned int a1) { return ((Target_6631a0*)(0x8324e0))->target((unsigned int)((unsigned int)(this) + (unsigned int)(a1)*4 + 0x632)); }
+
+
 // The centre of a waypoint's cell, raised by the bridge height on a bridge
 // cell (0x006631C0).
 
@@ -2810,6 +2927,63 @@ void UnknownIDSource::Write_Waypoints(CCINIClass &ini)
 }
 
 
+// 0x006633e0: function not yet identified
+//
+// Body: 20 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall Clear_Waypoint_006633e0(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006633e0 {
+
+extern "C" unsigned int waypoint_none_00ab6e88;
+
+struct Owner_006633e0 { void Clear_Waypoint_006633e0(int index); };
+
+void Owner_006633e0::Clear_Waypoint_006633e0(int index)
+{
+    int self = (int)this;
+    *(unsigned int *)(self + 0x632 + index * 4) = waypoint_none_00ab6e88;
+    return;
+}
+
+}  // namespace seed_006633e0
+
+
+class Leaf_663400 { public: void get(unsigned int a1, unsigned int a2); };
+void Leaf_663400::get(unsigned int a1, unsigned int a2) { unsigned int self = (unsigned int)this; unsigned int cell; unsigned int index; index = a1; cell = a2; *(unsigned int*)(self + index*4 + 0x632) = cell; }
+
+
+// 0x00663420: function not yet identified
+//
+// Body: 25 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall Get_Waypoint_CellClass_00663420(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00663420 {
+
+struct Callee_00548070 { unsigned int Cell_At_00548070(short *); };
+extern "C" unsigned int DAT_008324e0;
+
+struct Owner_00663420 { void Get_Waypoint_CellClass_00663420(int index); };
+
+void Owner_00663420::Get_Waypoint_CellClass_00663420(int index)
+{
+    int self = (int)this;
+    ((Callee_00548070*)(&DAT_008324e0))->Cell_At_00548070((short *)(self + 0x632 + index * 4));
+    return;
+}
+
+}  // namespace seed_00663420
+
+
 // The name of the first waypoint that is not set ("" when all are;
 // 0x00663440).
 
@@ -2821,6 +2995,102 @@ char const *UnknownIDSource::Free_Waypoint_Name() const
         }
     }
     return unknown_string_83c55c;
+}
+
+
+// 0x00663490: function not yet identified
+//
+// Body: 79 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 unknown_player_value_00663490(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00663490 {
+
+extern "C" unsigned int unknown_list_00a35d0c;
+extern "C" unsigned int unknown_list_00a35d64;
+extern "C" unsigned int DAT_00a3d290;
+extern "C" unsigned int DAT_00a3d298;
+extern "C" unsigned int * unknown_lobby_players_00a3fa80;
+
+unsigned int  unknown_player_value_00663490(void)
+{
+    unsigned int result;
+    int index;
+
+    result = (unsigned int)(0);
+    if (DAT_00a3d298 == 0) {
+        if (*(int *)(DAT_00a3d290 + 0x224c) != -1) {
+            return *(unsigned int *)(*(int *)(unknown_list_00a35d64 + *(int *)(DAT_00a3d290 + 0x224c) * 4) + 0x98);
+        }
+    }
+    else {
+        index = (int)(*(int *)(*unknown_lobby_players_00a3fa80 + 0x4b));
+        if (index == -3) {
+            index = (int)(0);
+        }
+        result = (unsigned int)(*(unsigned int *)(*(int *)(unknown_list_00a35d0c + index * 4) + 0xbc));
+    }
+    return result;
+}
+
+}  // namespace seed_00663490
+
+
+// Original region: 0x006634e0 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_006634e0(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_006634e0[];
+extern "C" unsigned char derived_dispatch_006634e0[];
+
+class WordStorage_006634e0 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_006634e0* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_006634e0_size_check[(sizeof(WordStorage_006634e0) == 24) ? 1 : -1];
+
+WordStorage_006634e0* WordStorage_006634e0::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_006634e0;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_006634e0(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_006634e0;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
 }
 
 

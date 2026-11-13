@@ -3189,6 +3189,39 @@ void __fastcall Read_Art_INI()
 }
 
 
+// 0x00652810: function not yet identified
+//
+// Owner: VectorClass<int>, stores the VectorClass<int> vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 45 bytes (frozen inventory bound).
+// Referenced from 17 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_00652810(undefined4 *param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00652810 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_0079d9d4;
+
+void __fastcall FUN_00652810(unsigned int *param_1)
+{
+    *param_1 = (unsigned int)(&PTR_FUN_0079d9d4);
+    if ((param_1[1] != 0) && (*(char *)((int)param_1 + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(param_1[1]));
+        param_1[1] = 0;
+    }
+    *(unsigned char *)((int)param_1 + 0xd) = 0;
+    param_1[2] = 0;
+    return;
+}
+
+}  // namespace seed_00652810
+
+
 // TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
 // TypeList<int>::operator=(TypeList<int> const &) -- 0x00652790
 // The implicit assignment (DynamicVectorClass's assignment expanded, then
@@ -3331,6 +3364,36 @@ void __fastcall Read_Art_INI()
 // destructor; it is the copy at 0x00652F10.
 
 
+extern "C" unsigned char vtable_654390[]; extern "C" void __cdecl release_buffer_654390(void*); extern "C" void __cdecl release_object_654390(void*);
+class Leaf_654390 { public: void* get(unsigned int flags); };
+void* Leaf_654390::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_654390; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_654390((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_654390(this); return this; }
+
+
+extern "C" unsigned char vtable_6543e0[]; extern "C" void __cdecl release_buffer_6543e0(void*); extern "C" void __cdecl release_object_6543e0(void*);
+class Leaf_6543e0 { public: void* get(unsigned int flags); };
+void* Leaf_6543e0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6543e0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6543e0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6543e0(this); return this; }
+
+
+extern "C" unsigned char vtable_654430[]; extern "C" void __cdecl release_buffer_654430(void*); extern "C" void __cdecl release_object_654430(void*);
+class Leaf_654430 { public: void* get(unsigned int flags); };
+void* Leaf_654430::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_654430; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_654430((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_654430(this); return this; }
+
+
+extern "C" unsigned char vtable_654480[]; extern "C" void __cdecl release_buffer_654480(void*); extern "C" void __cdecl release_object_654480(void*);
+class Leaf_654480 { public: void* get(unsigned int flags); };
+void* Leaf_654480::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_654480; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_654480((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_654480(this); return this; }
+
+
+extern "C" unsigned char vtable_6544d0[]; extern "C" void __cdecl release_buffer_6544d0(void*); extern "C" void __cdecl release_object_6544d0(void*);
+class Leaf_6544d0 { public: void* get(unsigned int flags); };
+void* Leaf_6544d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6544d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6544d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6544d0(this); return this; }
+
+
+extern "C" unsigned char vtable_654520[]; extern "C" void __cdecl release_buffer_654520(void*); extern "C" void __cdecl release_object_654520(void*);
+class Leaf_654520 { public: void* get(unsigned int flags); };
+void* Leaf_654520::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_654520; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_654520((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_654520(this); return this; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<TerrainTypeClass *>::Clear (0x00652F90; TypeList<TerrainTypeClass *> vtable 0x007a90b8 slot 3).
 // DynamicVectorClass<TerrainTypeClass *>::ID_pointer (0x00652FC0; TypeList<TerrainTypeClass *> vtable 0x007a90b8 slot 5).
@@ -3347,9 +3410,148 @@ void __fastcall Read_Art_INI()
 // VectorClass<VoxelAnimTypeClass *>::Resize (0x00653200; VectorClass<VoxelAnimTypeClass *> vtable 0x007a9118 slot 2).
 
 
+// 0x006532b0: function not yet identified
+//
+// Owner: VectorClass<VoxelAnimTypeClass *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
+// Body: 39 bytes (frozen inventory bound).
+// Referenced from 8 sites (computed call, data, unconditional call).
+// Ghidra prototype: void __fastcall FUN_006532b0(int param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006532b0 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+
+void __fastcall FUN_006532b0(int param_1)
+{
+    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
+        *(unsigned int *)(param_1 + 4) = 0;
+    }
+    *(unsigned char *)(param_1 + 0xd) = 0;
+    *(unsigned int *)(param_1 + 8) = 0;
+    return;
+}
+
+}  // namespace seed_006532b0
+
+
 // VectorClass<VoxelAnimTypeClass *>::ID(VoxelAnimTypeClass * const &) (0x006532E0)
 // Template member instantiated from shared/vector_class.hpp.
 // No source of its own: emitted by this unit (population-2554).
+
+
+// Original region: 0x00653730 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_00653730(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_00653730[];
+extern "C" unsigned char derived_dispatch_00653730[];
+
+class WordStorage_00653730 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_00653730* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_00653730_size_check[(sizeof(WordStorage_00653730) == 24) ? 1 : -1];
+
+WordStorage_00653730* WordStorage_00653730::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_00653730;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_00653730(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_00653730;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
+
+
+// Original region: 0x00653a40 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_00653a40(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_00653a40[];
+extern "C" unsigned char derived_dispatch_00653a40[];
+
+class WordStorage_00653a40 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_00653a40* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_00653a40_size_check[(sizeof(WordStorage_00653a40) == 24) ? 1 : -1];
+
+WordStorage_00653a40* WordStorage_00653a40::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_00653a40;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_00653a40(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_00653a40;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -3447,3 +3649,18 @@ template class TypeListReader<TerrainTypeClass>;
 // TypeList<SmudgeTypeClass *>::TypeList, copy constructor (0x00654600; vtable 0x007A90D8).
 // TypeList<UnitTypeClass *>::TypeList, copy constructor (0x00654690; vtable 0x007A30D8).
 // TypeList<InfantryTypeClass *>::TypeList, copy constructor (0x00654720; vtable 0x007A30F8).
+
+
+extern "C" unsigned char table_654960[]; extern "C" void* __cdecl storage_654960(unsigned int);
+class Storage_654960 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_654960::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_654960; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_654960(requested << 2); owns=1; } return this; }
+
+
+extern "C" unsigned char table_6549b0[]; extern "C" void* __cdecl storage_6549b0(unsigned int);
+class Storage_6549b0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_6549b0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_6549b0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_6549b0(requested << 2); owns=1; } return this; }
+
+
+extern "C" unsigned char table_654a00[]; extern "C" void* __cdecl storage_654a00(unsigned int);
+class Storage_654a00 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_654a00::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_654a00; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_654a00(requested << 2); owns=1; } return this; }

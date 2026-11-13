@@ -230,3 +230,13 @@ void LineTrail::Delete_All()
 // VectorClass<LineTrail *>::ID_pointer (0x00539A30; VectorClass<LineTrail *> vtable 0x007a5624 slot 5).
 // DynamicVectorClass<LineTrail *>::Resize (0x00539A50; DynamicVectorClass<LineTrail *> vtable 0x007a5604 slot 2).
 // DynamicVectorClass<LineTrail *>::ID_object (0x00539B00; DynamicVectorClass<LineTrail *> vtable 0x007a5604 slot 4).
+
+
+extern "C" unsigned char vtable_539b30[]; extern "C" void __cdecl release_buffer_539b30(void*); extern "C" void __cdecl release_object_539b30(void*);
+class Leaf_539b30 { public: void* get(unsigned int flags); };
+void* Leaf_539b30::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_539b30; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_539b30((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_539b30(this); return this; }
+
+
+extern "C" unsigned char vtable_539b80[]; extern "C" void __cdecl release_buffer_539b80(void*); extern "C" void __cdecl release_object_539b80(void*);
+class Leaf_539b80 { public: void* get(unsigned int flags); };
+void* Leaf_539b80::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_539b80; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_539b80((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_539b80(this); return this; }

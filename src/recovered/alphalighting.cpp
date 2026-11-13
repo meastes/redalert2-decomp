@@ -87,6 +87,26 @@ AlphaLightingRemapClass::AlphaLightingRemapClass(int level)
 }
 
 
+// 0x0041e600: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0041e600(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0041e600 {
+
+void  FUN_0041e600(void)
+{
+    return;
+}
+
+}  // namespace seed_0041e600
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<AlphaLightingRemapClass *>::Clear (0x0041E610; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 3).
 // DynamicVectorClass<AlphaLightingRemapClass *>::ID_pointer (0x0041E640; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 5).
@@ -98,3 +118,13 @@ AlphaLightingRemapClass::AlphaLightingRemapClass(int level)
 // VectorClass<AlphaLightingRemapClass *>::ID_pointer (0x0041E7D0; VectorClass<AlphaLightingRemapClass *> vtable 0x0079b820 slot 5).
 // DynamicVectorClass<AlphaLightingRemapClass *>::Resize (0x0041E7F0; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 2).
 // DynamicVectorClass<AlphaLightingRemapClass *>::ID_object (0x0041E8A0; DynamicVectorClass<AlphaLightingRemapClass *> vtable 0x0079b800 slot 4).
+
+
+extern "C" unsigned char vtable_41e8d0[]; extern "C" void __cdecl release_buffer_41e8d0(void*); extern "C" void __cdecl release_object_41e8d0(void*);
+class Leaf_41e8d0 { public: void* get(unsigned int flags); };
+void* Leaf_41e8d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_41e8d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_41e8d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_41e8d0(this); return this; }
+
+
+extern "C" unsigned char vtable_41e920[]; extern "C" void __cdecl release_buffer_41e920(void*); extern "C" void __cdecl release_object_41e920(void*);
+class Leaf_41e920 { public: void* get(unsigned int flags); };
+void* Leaf_41e920::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_41e920; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_41e920((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_41e920(this); return this; }

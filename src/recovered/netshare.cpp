@@ -2486,6 +2486,59 @@ int __fastcall Make_Random_Map_005c84e0()
 }
 
 
+// 0x005c8660: function not yet identified
+//
+// Body: 20 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool __fastcall Is_Host_Name_005c8660(undefined4 param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c8660 {
+
+extern unsigned int  Compare_Wide_007837d3(unsigned short *, unsigned short *);
+extern "C" unsigned int host_name_00a3f618;
+
+bool __fastcall Is_Host_Name_005c8660(unsigned int name)
+{
+    int result;
+
+    result = (int)(Compare_Wide_007837d3((unsigned short *)(name), (unsigned short *)(&host_name_00a3f618)));
+    return result == 0;
+}
+
+}  // namespace seed_005c8660
+
+
+// 0x005c8680: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: bool __fastcall FUN_005c8680(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c8680 {
+
+extern unsigned int  Compare_Wide_007837d3(unsigned short *, unsigned short *);
+extern "C" unsigned int host_name_00a3f618;
+extern "C" unsigned int unknown_lobby_players_00a3fa80;
+
+bool __fastcall FUN_005c8680(int index)
+{
+    int result;
+
+    result = (int)(Compare_Wide_007837d3((unsigned short *)(*(unsigned int *)(unknown_lobby_players_00a3fa80 + index * 4)), (unsigned short *)(&host_name_00a3f618)));
+    return result == 0;
+}
+
+}  // namespace seed_005c8680
+
+
 // bool Is_Host_005c86a0() (0x005C86A0)
 
 bool Is_Host_005c86a0()
@@ -2704,6 +2757,36 @@ int Find_First_Player_Slot_005c8c70()
 }
 
 
+class Leaf_5c8cc0 { public: void __fastcall get(unsigned int value); };
+void __fastcall Leaf_5c8cc0::get(unsigned int value) { unsigned int slot = (unsigned int)this; unsigned int spare; *(unsigned int*)(slot*4 + 0xa3fa98) = value; }
+
+
+// void __fastcall Unknown_Slot_Names_005c8cf0(wchar_t *list) (0x005C8CF0)
+// Writes the name of each of the eight slots' entries into list, each followed by a comma.
+
+extern "C" unsigned short *__cdecl wcscat(unsigned short *dest, unsigned short const *source);
+
+void __fastcall Unknown_Slot_Names_005c8cf0(wchar_t *list)
+{
+    *list = 0;
+    for (int i = 0; i < 8; i++) {
+        NodeNameType *entry = unknown_player_slots_a3fa98[i];
+        WideString name;
+        if (entry == 0 || entry == unknown_open_entry_a72d2c || entry == unknown_closed_entry_a72d30 ||
+            entry == unknown_waiting_entry_a72d40 || entry == unknown_player_a72d44 ||
+            entry == unknown_easy_ai_entry_a72d34 || entry == unknown_medium_ai_entry_a72d38 ||
+            entry == unknown_hard_ai_entry_a72d3c) {
+            Wstring text = Unknown_Lobby_Entry_Name_005cd0e0(entry);
+            name = Wstring_To_Wide(text);
+        } else {
+            name = entry->Name;
+        }
+        wcscat(list, name.Get());
+        wcscat(list, L",");
+    }
+}
+
+
 // void Set_Slot_Names_005c8dd0(wchar_t const *names) (0x005C8DD0)
 // Seats a comma-separated list of lobby names in the player slots (the host's slot list): the
 // slots are refilled (Fill_Slots), then each name takes the next slot (an unknown name waits).
@@ -2861,6 +2944,171 @@ void __fastcall Unknown_Release_Slot_by_Name_005c9270(char const *name)
 }
 
 
+// 0x005c9320: function not yet identified
+//
+// Body: 69 bytes (frozen inventory bound).
+// Referenced from 7 sites (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Is_Real_Player_Entry_005c9320(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c9320 {
+
+extern "C" unsigned int open_entry_00a72d2c;
+extern "C" unsigned int closed_entry_00a72d30;
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
+extern "C" unsigned int waiting_entry_00a72d40;
+extern "C" unsigned int player_entry_00a72d44;
+
+unsigned int __fastcall Is_Real_Player_Entry_005c9320(int entry)
+{
+    if (((((entry != 0) && (entry != open_entry_00a72d2c)) && (entry != closed_entry_00a72d30)) &&
+            ((entry != waiting_entry_00a72d40 && (entry != player_entry_00a72d44)))) &&
+          ((entry != easy_ai_entry_00a72d34 && ((entry != medium_ai_entry_00a72d38 && (entry != hard_ai_entry_00a72d3c)))))) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_005c9320
+
+
+// 0x005c9370: function not yet identified
+//
+// Body: 37 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Is_AI_Entry_005c9370(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c9370 {
+
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
+
+unsigned int __fastcall Is_AI_Entry_005c9370(int entry)
+{
+    if ((entry != 0) &&
+          (((entry == easy_ai_entry_00a72d34 || (entry == medium_ai_entry_00a72d38)) || (entry == hard_ai_entry_00a72d3c)))) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_005c9370
+
+
+// 0x005c93a0: function not yet identified
+//
+// Body: 45 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Is_Occupant_Entry_005c93a0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c93a0 {
+
+extern "C" unsigned int open_entry_00a72d2c;
+extern "C" unsigned int closed_entry_00a72d30;
+extern "C" unsigned int waiting_entry_00a72d40;
+extern "C" unsigned int player_entry_00a72d44;
+
+unsigned int __fastcall Is_Occupant_Entry_005c93a0(int entry)
+{
+    if ((((entry != 0) && (entry != open_entry_00a72d2c)) && (entry != closed_entry_00a72d30)) &&
+          ((entry != player_entry_00a72d44 && (entry != waiting_entry_00a72d40)))) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_005c93a0
+
+
+// 0x005c93d0: function not yet identified
+//
+// Body: 44 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall AI_Difficulty_005c93d0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c93d0 {
+
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
+
+unsigned int __fastcall AI_Difficulty_005c93d0(int entry)
+{
+    unsigned int difficulty;
+
+    difficulty = (unsigned int)(0xffffffff);
+    if (entry == easy_ai_entry_00a72d34) {
+        return 2;
+    }
+    if (entry == medium_ai_entry_00a72d38) {
+        return 1;
+    }
+    if (entry == hard_ai_entry_00a72d3c) {
+        difficulty = (unsigned int)(0);
+    }
+    return difficulty;
+}
+
+}  // namespace seed_005c93d0
+
+
+// 0x005c9400: function not yet identified
+//
+// Body: 62 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: int Count_AI_Slots_005c9400(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c9400 {
+
+extern "C" unsigned int player_slots_00a3fa98;
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
+
+int  Count_AI_Slots_005c9400(void)
+{
+    int entry;
+    int count;
+    int *slot;
+
+    count = (int)(0);
+    slot = (int *)(&player_slots_00a3fa98);
+    do {
+        entry = (int)(*slot);
+        if ((entry != 0) &&
+              (((entry == easy_ai_entry_00a72d34 || (entry == medium_ai_entry_00a72d38)) || (entry == hard_ai_entry_00a72d3c)))) {
+            count = (int)(count + 1);
+        }
+        slot = (int *)(slot + 1);
+    } while ((int)slot < 0xa3fab8);
+    return count;
+}
+
+}  // namespace seed_005c9400
+
+
 // bool Slots_Filled_005c9440() (0x005C9440)
 
 bool Slots_Filled_005c9440()
@@ -2979,6 +3227,48 @@ int __fastcall Entry_Kind_005c9650(NodeNameType *entry)
     }
     return entry == unknown_player_a72d44 ? 7 : 2;
 }
+
+
+// 0x005c96b0: function not yet identified
+//
+// Body: 73 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: uint __fastcall Entry_For_Kind_005c96b0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005c96b0 {
+
+extern "C" unsigned int open_entry_00a72d2c;
+extern "C" unsigned int closed_entry_00a72d30;
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
+extern "C" unsigned int player_entry_00a72d44;
+
+unsigned int __fastcall Entry_For_Kind_005c96b0(int kind)
+{
+    if (kind == 2) {
+        return open_entry_00a72d2c;
+    }
+    if (kind == 3) {
+        return closed_entry_00a72d30;
+    }
+    if (kind == 4) {
+        return easy_ai_entry_00a72d34;
+    }
+    if (kind == 5) {
+        return medium_ai_entry_00a72d38;
+    }
+    if (kind == 6) {
+        return hard_ai_entry_00a72d3c;
+    }
+    return (kind != 7) - 1 & player_entry_00a72d44;
+}
+
+}  // namespace seed_005c96b0
 
 
 // void Unknown_Enable_Start_005c9700() (0x005C9700)
@@ -4387,6 +4677,70 @@ void __fastcall Unknown_005cd030(HWND dialog, bool value)
 }
 
 
+// Wstring __fastcall Unknown_Lobby_Entry_Name_005cd0e0(NodeNameType *entry) (0x005CD0E0)
+// The name of a fixed lobby entry (Open, Closed, EasyAI, MediumAI, HardAI, OpenObserver);
+// "Waiting" for the waiting entry and for every other entry.
+
+Wstring __fastcall Unknown_Lobby_Entry_Name_005cd0e0(NodeNameType *entry)
+{
+    if (entry == unknown_open_entry_a72d2c) {
+        return Wstring(unknown_lobby_names_7e6de8[0]);
+    }
+    if (entry == unknown_closed_entry_a72d30) {
+        return Wstring(unknown_lobby_names_7e6de8[1]);
+    }
+    if (entry == unknown_waiting_entry_a72d40) {
+        return Wstring(unknown_lobby_names_7e6de8[2]);
+    }
+    if (entry == unknown_easy_ai_entry_a72d34) {
+        return Wstring(unknown_lobby_names_7e6de8[3]);
+    }
+    if (entry == unknown_medium_ai_entry_a72d38) {
+        return Wstring(unknown_lobby_names_7e6de8[4]);
+    }
+    if (entry == unknown_hard_ai_entry_a72d3c) {
+        return Wstring(unknown_lobby_names_7e6de8[5]);
+    }
+    if (entry == unknown_player_a72d44) {
+        return Wstring(unknown_lobby_names_7e6de8[6]);
+    }
+    return Wstring(unknown_lobby_names_7e6de8[2]);
+}
+
+
+// NodeNameType *__fastcall Unknown_Find_Lobby_Entry_005cd1b0(WideString const &name) (0x005CD1B0)
+// The fixed lobby entry whose name equals the narrowed name; null when name is not narrow or matches none.
+
+NodeNameType *__fastcall Unknown_Find_Lobby_Entry_005cd1b0(WideString const &name)
+{
+    if (name.Is_Narrow()) {
+        Wstring narrow = Narrow_Copy_00771280(name);
+        if (narrow == unknown_lobby_names_7e6de8[0]) {
+            return unknown_open_entry_a72d2c;
+        }
+        if (narrow == unknown_lobby_names_7e6de8[1]) {
+            return unknown_closed_entry_a72d30;
+        }
+        if (narrow == unknown_lobby_names_7e6de8[2]) {
+            return unknown_waiting_entry_a72d40;
+        }
+        if (narrow == unknown_lobby_names_7e6de8[3]) {
+            return unknown_easy_ai_entry_a72d34;
+        }
+        if (narrow == unknown_lobby_names_7e6de8[4]) {
+            return unknown_medium_ai_entry_a72d38;
+        }
+        if (narrow == unknown_lobby_names_7e6de8[5]) {
+            return unknown_hard_ai_entry_a72d3c;
+        }
+        if (narrow == unknown_lobby_names_7e6de8[6]) {
+            return unknown_player_a72d44;
+        }
+    }
+    return 0;
+}
+
+
 // bool __fastcall Unknown_Is_Lobby_Name_005cd2f0(Wstring const &name) (0x005CD2F0)
 // True when name equals one of the seven fixed lobby entry names (Open, Closed,
 // Waiting, EasyAI, MediumAI, HardAI, OpenObserver).
@@ -4398,6 +4752,15 @@ bool __fastcall Unknown_Is_Lobby_Name_005cd2f0(Wstring const &name)
            name == unknown_lobby_names_7e6de8[4] || name == unknown_lobby_names_7e6de8[5] ||
            name == unknown_lobby_names_7e6de8[6];
 }
+
+
+extern "C" unsigned char data_5cd380_7e740c[];
+extern "C" unsigned char data_5cd380_7dbce4[];
+extern "C" unsigned char data_5cd380_839740[];
+class Call_5cd380_0 {public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2);};
+extern "C" unsigned int global_5cd380_a72c68;
+class Leaf_5cd380 { public: unsigned int get(); };
+unsigned int Leaf_5cd380::get() { unsigned int r0 = ((Call_5cd380_0*)((unsigned int)data_5cd380_839740))->target((unsigned int)((unsigned int)data_5cd380_7dbce4), (unsigned int)((unsigned int)data_5cd380_7e740c), (unsigned int)(0)); global_5cd380_a72c68 = r0; return r0; }
 
 
 // void __fastcall Unknown_005CD3A0() (0x005CD3A0)
@@ -4478,6 +4841,70 @@ void __fastcall Unknown_005cd540(HWND dialog)
 }
 
 
+// Original region: 0x005cd770 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_005cd770(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_005cd770[];
+extern "C" unsigned char derived_dispatch_005cd770[];
+
+class WordStorage_005cd770 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_005cd770* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_005cd770_size_check[(sizeof(WordStorage_005cd770) == 24) ? 1 : -1];
+
+WordStorage_005cd770* WordStorage_005cd770::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_005cd770;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_005cd770(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_005cd770;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
+
+
+extern "C" unsigned char vtable_5cd900[]; extern "C" void __cdecl release_buffer_5cd900(void*); extern "C" void __cdecl release_object_5cd900(void*);
+class Leaf_5cd900 { public: void* get(unsigned int flags); };
+void* Leaf_5cd900::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5cd900; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5cd900((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5cd900(this); return this; }
+
+
+extern "C" unsigned char vtable_5cd950[]; extern "C" void __cdecl release_buffer_5cd950(void*); extern "C" void __cdecl release_object_5cd950(void*);
+class Leaf_5cd950 { public: void* get(unsigned int flags); };
+void* Leaf_5cd950::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5cd950; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5cd950((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5cd950(this); return this; }
+
+
 // WolDictionary<WideString, bool>::Shrink_Table (0x005CD9A0): the lobby name set's template member,
 // emitted at the end of this unit for the name-set removal in Restore_List_Selection (0x005C6310).
 // Layout and behaviour: shared/wol_dictionary.hpp.
@@ -4512,3 +4939,8 @@ template <> inline void WolDictionary<WideString, bool>::Grow_Table()
         delete [] old_buckets;
     }
 }
+
+
+extern "C" unsigned char table_5cdaf0[]; extern "C" void* __cdecl storage_5cdaf0(unsigned int);
+class Storage_5cdaf0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_5cdaf0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_5cdaf0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_5cdaf0(requested << 2); owns=1; } return this; }

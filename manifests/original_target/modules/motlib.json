@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1171,
+ "compile_group": 987,
  "code": [
   {
    "symbol": "?Mono_Window_Init@@YIXPAXPAUHWND__@@_N@Z",
@@ -41,6 +41,12 @@
    "entry": "0059da00",
    "body_bytes": 32,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?Mono_Window_Is_Active_0059da20@seed_0059da20@@YAIXZ",
+   "entry": "0059da20",
+   "body_bytes": 27,
+   "padding_bytes": 5
   },
   {
    "symbol": "?Mono_View_Page@@YIXH@Z",
@@ -79,10 +85,28 @@
    "padding_bytes": 12
   },
   {
+   "symbol": "?unknown_empty_0059e220@seed_0059e220@@YAXXZ",
+   "entry": "0059e220",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?unknown_get_2718_0059e230@seed_0059e230@@YIIH@Z",
+   "entry": "0059e230",
+   "body_bytes": 7,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?Set_Cursor@MonoClass@@QAEXHH@Z",
    "entry": "0059e240",
    "body_bytes": 23,
    "padding_bytes": 9
+  },
+  {
+   "symbol": "?unknown_set_2724_0059e260@Owner_0059e260@seed_0059e260@@QAEXIIII@Z",
+   "entry": "0059e260",
+   "body_bytes": 43,
+   "padding_bytes": 5
   },
   {
    "symbol": "?Clear@MonoClass@@QAEXXZ",
@@ -91,10 +115,22 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?unknown_get_2734_0059e2e0@seed_0059e2e0@@YIEH@Z",
+   "entry": "0059e2e0",
+   "body_bytes": 7,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?View@MonoClass@@QAEXXZ",
    "entry": "0059e2f0",
    "body_bytes": 114,
    "padding_bytes": 14
+  },
+  {
+   "symbol": "?Set_Default_Attribute_0059e370@Owner_0059e370@seed_0059e370@@QAEXI@Z",
+   "entry": "0059e370",
+   "body_bytes": 22,
+   "padding_bytes": 10
   },
   {
    "symbol": "?Fill_Attrib@MonoClass@@QAEXHHHHH@Z",
@@ -139,6 +175,18 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?Text_Print_0059e8e0@Owner_0059e8e0@seed_0059e8e0@@QAEXIIII@Z",
+   "entry": "0059e8e0",
+   "body_bytes": 114,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "?Map_Character_0059e960@seed_0059e960@@YGDD@Z",
+   "entry": "0059e960",
+   "body_bytes": 101,
+   "padding_bytes": 11
+  },
+  {
    "symbol": "?Draw_Character@MonoClass@@QAEXPAUHDC__@@HH@Z",
    "entry": "0059e9d0",
    "body_bytes": 187,
@@ -149,44 +197,56 @@
    "entry": "0059ea90",
    "body_bytes": 208,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z",
+   "entry": "0059eba0",
+   "body_bytes": 28,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "?Clear_0059edc0@seed_0059edc0@@YIXH@Z",
+   "entry": "0059edc0",
+   "body_bytes": 28,
+   "padding_bytes": 4
   }
  ],
- "code_bytes": 4656,
+ "code_bytes": 5120,
  "data": [
   {
    "symbol": "??_C@_07LMLG@Courier?$AA@",
    "address": "007a64bc",
    "bytes": 8,
    "kind": "string",
-   "section": 17
+   "section": 19
   },
   {
    "symbol": "??_C@_09NOGH@intro?4wav?$AA@",
    "address": "007e2ac4",
    "bytes": 10,
    "kind": "string",
-   "section": 24
+   "section": 26
   },
   {
    "symbol": "??_C@_0L@HJPA@TestEffect?$AA@",
    "address": "007e2ad0",
    "bytes": 11,
    "kind": "string",
-   "section": 25
+   "section": 27
   },
   {
    "symbol": "??_C@_0BD@KMLH@TestEnvelopeFShift?$AA@",
    "address": "007e2adc",
    "bytes": 19,
    "kind": "string",
-   "section": 26
+   "section": 28
   },
   {
    "symbol": "??_C@_02GKFL@?$CFS?$AA@",
    "address": "007e2af0",
    "bytes": 3,
    "kind": "string",
-   "section": 49
+   "section": 61
   }
  ],
  "data_ranges": [],
@@ -227,9 +287,117 @@
  "failures": [],
  "references_in": [
   {
-   "site": "0059e8e0",
-   "symbol": "?Print_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z",
-   "target": "0059e6d0",
+   "site": "005d4a60",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6150",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d63f0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d66a0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d66a0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d6730",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d72b0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d72b0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d7c30",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d7c30",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "005d7c30",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "00459640",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
+   "function_entry": true
+  },
+  {
+   "site": "00459640",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "target": "0059eba0",
    "function_entry": true
   },
   {
@@ -455,6 +623,10 @@
    "address": "0059e960"
   },
   {
+   "symbol": "?Print_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z",
+   "address": "0059e6d0"
+  },
+  {
    "symbol": "?Speech_Play@@YIXHHH@Z",
    "address": "007158c0"
   },
@@ -469,6 +641,18 @@
   {
    "symbol": "?Voc_Play@@YIPAUAudioEvent@@HMHPAUAudioEventHandle@@@Z",
    "address": "00713db0"
+  },
+  {
+   "symbol": "?operator_delete_00781d3b@seed_0059eba0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "?operator_delete_00781d3b@seed_0059edc0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "?sprintf_007820f4@seed_0059e8e0@@YAIHHH@Z",
+   "address": "007820f4"
   },
   {
    "symbol": "?unknown_VoxClass_list_00ad0930@@3V?$DynamicVectorClass@PAVVoxClass@@@@A",
@@ -635,6 +819,22 @@
    "address": "00a70eec"
   },
   {
+   "symbol": "_mono_enabled_00a70f0a",
+   "address": "00a70f0a"
+  },
+  {
+   "symbol": "_mono_enabled_00a70f0a",
+   "address": "00a70f0a"
+  },
+  {
+   "symbol": "_mono_enabled_00a70f0a",
+   "address": "00a70f0a"
+  },
+  {
+   "symbol": "_mono_requested_00a70f09",
+   "address": "00a70f09"
+  },
+  {
    "symbol": "_mono_stream_count_a70ef8",
    "address": "00a70ef8"
   },
@@ -663,6 +863,10 @@
    "address": "007820f4"
   },
   {
+   "symbol": "_text_print_format_007e2af0",
+   "address": "007e2af0"
+  },
+  {
    "symbol": "_vsprintf",
    "address": "007849ba"
   },
@@ -685,7 +889,78 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0059da20",
+   "bytes": 27,
+   "population": "population-150",
+   "bound": "own frozen bound (population-150)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e220",
+   "bytes": 1,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e230",
+   "bytes": 7,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e260",
+   "bytes": 43,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e2e0",
+   "bytes": 7,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e370",
+   "bytes": 22,
+   "population": "population-148",
+   "bound": "own frozen bound (population-148)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e8e0",
+   "bytes": 114,
+   "population": "population-148",
+   "bound": "own frozen bound (population-148)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059e960",
+   "bytes": 101,
+   "population": "population-67",
+   "bound": "own frozen bound (population-67)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059eba0",
+   "bytes": 28,
+   "population": "population-66",
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0059edc0",
+   "bytes": 28,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -793,19 +1068,11 @@
   },
   {
    "kind": "split",
-   "entry": "0059da20",
-   "bytes": 27,
-   "population": "population-150",
-   "source": "src/recovered/0059da20.cpp",
-   "cause": "frozen in another population's inventory pass (population-150)"
-  },
-  {
-   "kind": "split",
    "entry": "0059da40",
    "bytes": 6,
    "population": "population-3817",
    "source": "src/recovered/0059da40.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(213) : error C2084: function 'unsigned int __cdecl seed_0059da40::Mono_Viewed_Page_0059da40(void)' already has a body)"
   },
   {
    "kind": "split",
@@ -814,62 +1081,6 @@
    "population": "population-4352",
    "source": "src/recovered/classes/MonoClass/Mono_Page_0059da50.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e220",
-   "bytes": 1,
-   "population": "population-3817",
-   "source": "src/recovered/0059e220.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e230",
-   "bytes": 7,
-   "population": "population-3817",
-   "source": "src/recovered/0059e230.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e260",
-   "bytes": 43,
-   "population": "population-3817",
-   "source": "src/recovered/0059e260.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e2e0",
-   "bytes": 7,
-   "population": "population-3817",
-   "source": "src/recovered/0059e2e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e370",
-   "bytes": 22,
-   "population": "population-148",
-   "source": "src/recovered/0059e370.cpp",
-   "cause": "frozen in another population's inventory pass (population-148)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e8e0",
-   "bytes": 114,
-   "population": "population-148",
-   "source": "src/recovered/0059e8e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-148)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059e960",
-   "bytes": 101,
-   "population": "population-67",
-   "source": "src/recovered/0059e960.cpp",
-   "cause": "frozen in another population's inventory pass (population-67)"
   },
   {
    "kind": "split",
@@ -889,14 +1100,6 @@
   },
   {
    "kind": "split",
-   "entry": "0059eba0",
-   "bytes": 28,
-   "population": "population-66",
-   "source": "src/recovered/0059eba0.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
-  },
-  {
-   "kind": "split",
    "entry": "0059ebc0",
    "bytes": 362,
    "population": "population-3733",
@@ -910,24 +1113,124 @@
    "population": "population-3733",
    "source": "src/recovered/classes/UnknownPairSecond/UnknownPairSecond_unknown_59ed30_0059ed30.cpp",
    "cause": "frozen in another population's inventory pass (population-3733)"
-  },
-  {
-   "kind": "split",
-   "entry": "0059edc0",
-   "bytes": 28,
-   "population": "population-3817",
-   "source": "src/recovered/0059edc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
   }
  ],
  "unit_functions": 58,
  "data_unproven": [],
  "stand_in_references": [
   {
-   "site": "0059e8e0",
-   "target": "0059e6d0",
-   "symbol": "?Print_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z",
-   "module_symbol": "?Print@MonoClass@@QAEXPBD@Z"
+   "site": "005d4a60",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6150",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d63f0",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d66a0",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d66a0",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d6730",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d72b0",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d72b0",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d7c30",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d7c30",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "005d7c30",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "00459640",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
+  },
+  {
+   "site": "00459640",
+   "target": "0059eba0",
+   "symbol": "??1UnknownPairSecond@@QAE@XZ",
+   "module_symbol": "?MotionLibrary_dtor_0059eba0@seed_0059eba0@@YIXH@Z"
   },
   {
    "site": "0062e6e0",
@@ -996,10 +1299,10 @@
    "module_symbol": "?Mono_Window_Hide@@YAXXZ"
   }
  ],
- "stand_in_reference_count": 12,
+ "stand_in_reference_count": 30,
  "residual_split": {
-  "rows": 29,
-  "bytes": 1296
+  "rows": 19,
+  "bytes": 918
  },
  "residual_flipped": {
   "rows": 0,

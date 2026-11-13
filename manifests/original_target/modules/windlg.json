@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1355,
+ "compile_group": 1106,
  "code": [
   {
    "symbol": "?unknown_create_dialog_735700@@YIPAXPAXHPAUHWND__@@P6GJ1IIJ@ZJ@Z",
@@ -86,147 +86,147 @@
    "address": "0079a728",
    "bytes": 8,
    "kind": "table",
-   "section": 48
+   "section": 44
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
    "address": "007a4528",
    "bytes": 8,
    "kind": "vtable",
-   "section": 113
+   "section": 109
   },
   {
    "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
    "address": "007bc618",
    "bytes": 24,
    "kind": "rtti",
-   "section": 107
+   "section": 103
   },
   {
    "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc630",
    "bytes": 24,
    "kind": "rtti",
-   "section": 108
+   "section": 104
   },
   {
    "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc648",
    "bytes": 9,
    "kind": "rtti",
-   "section": 109
+   "section": 105
   },
   {
    "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc658",
    "bytes": 16,
    "kind": "rtti",
-   "section": 110
+   "section": 106
   },
   {
    "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
    "address": "007bc668",
    "bytes": 20,
    "kind": "rtti",
-   "section": 112
+   "section": 108
   },
   {
    "symbol": "??_R0?AVrc_ptr_base@@@8",
    "address": "007ddac8",
    "bytes": 26,
    "kind": "rtti",
-   "section": 106
+   "section": 102
   },
   {
    "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
    "address": "007ddae8",
    "bytes": 39,
    "kind": "rtti",
-   "section": 111
+   "section": 107
   },
   {
    "symbol": "??_C@_08EIKH@ComboBox?$AA@",
    "address": "007e8dd4",
    "bytes": 9,
    "kind": "string",
-   "section": 41
+   "section": 37
   },
   {
    "symbol": "??_C@_0M@OMON@Windows?595?5?$AA@",
    "address": "007fd050",
    "bytes": 12,
    "kind": "string",
-   "section": 89
+   "section": 85
   },
   {
    "symbol": "??_C@_0M@BFLJ@Windows?598?5?$AA@",
    "address": "007fd05c",
    "bytes": 12,
    "kind": "string",
-   "section": 88
+   "section": 84
   },
   {
    "symbol": "??_C@_0O@NCJI@Windows?5NT?54?5?$AA@",
    "address": "007fd068",
    "bytes": 14,
    "kind": "string",
-   "section": 86
+   "section": 82
   },
   {
    "symbol": "??_C@_0O@MEDC@Windows?5NT?55?5?$AA@",
    "address": "007fd078",
    "bytes": 14,
    "kind": "string",
-   "section": 87
+   "section": 83
   },
   {
    "symbol": "??_C@_07FMM@SUN?4HLP?$AA@",
    "address": "007fd094",
    "bytes": 8,
    "kind": "string",
-   "section": 67
+   "section": 63
   },
   {
    "symbol": "??_C@_04GHME@LV?$CFd?$AA@",
    "address": "007fd09c",
    "bytes": 5,
    "kind": "string",
-   "section": 70
+   "section": 66
   },
   {
    "symbol": "??_C@_0O@NFAI@SysListView32?$AA@",
    "address": "007fd0a4",
    "bytes": 14,
    "kind": "string",
-   "section": 71
+   "section": 67
   },
   {
    "symbol": "??_C@_04BIHF@TV?$CFd?$AA@",
    "address": "007fd0b4",
    "bytes": 5,
    "kind": "string",
-   "section": 72
+   "section": 68
   },
   {
    "symbol": "??_C@_0O@NCOE@SysTreeView32?$AA@",
    "address": "007fd0bc",
    "bytes": 14,
    "kind": "string",
-   "section": 73
+   "section": 69
   },
   {
    "symbol": "??_C@_01PCJP@Y?$AA@",
    "address": "007fd0cc",
    "bytes": 2,
    "kind": "string",
-   "section": 76
+   "section": 72
   },
   {
    "symbol": "??_C@_01FIAI@X?$AA@",
    "address": "007fd0d0",
    "bytes": 2,
    "kind": "string",
-   "section": 77
+   "section": 73
   }
  ],
  "data_ranges": [],
@@ -1275,10 +1275,6 @@
    "address": "00b2abd9"
   },
   {
-   "symbol": "?unknown_call_407f20@UnknownSound_007169f0@@QAEXXZ",
-   "address": "00407f20"
-  },
-  {
    "symbol": "?unknown_color_ac0fe8@@3UUnknownColor_006f45a0@@A",
    "address": "00ac0fe8"
   },
@@ -1293,10 +1289,6 @@
   {
    "symbol": "?unknown_count_ad0910@@3HC",
    "address": "00ad0910"
-  },
-  {
-   "symbol": "?unknown_countdown_ad08c8@@3HC",
-   "address": "00ad08c8"
   },
   {
    "symbol": "?unknown_dialog_proc_74db40@@YGJPAUHWND__@@IIJ@Z",
@@ -1323,10 +1315,6 @@
    "address": "00b25dc8"
   },
   {
-   "symbol": "?unknown_func_5d27d0@UnknownObject_006f7610@@QBE_NPBD@Z",
-   "address": "005d27d0"
-  },
-  {
    "symbol": "?unknown_instance_b26180@@3PAXA",
    "address": "00b26180"
   },
@@ -1349,10 +1337,6 @@
   {
    "symbol": "?unknown_message_count_a52298@@3HA",
    "address": "00a52298"
-  },
-  {
-   "symbol": "?unknown_object_ad095c@@3PAUUnknownSound_007169f0@@A",
-   "address": "00ad095c"
   },
   {
    "symbol": "?unknown_peek_message_522ed0@@YIHPAUtagMSG@@PAUHWND__@@III@Z",

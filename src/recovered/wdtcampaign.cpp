@@ -339,6 +339,196 @@ void Campaign::Load_History(INIClass &ini)
 // (0x00726A80): compiler generated with the unit's DynamicVectorClass<rc_ptr<Conflict>> (shared/vector_class.hpp); no source of its own.
 
 
+// 0x00726ab0: function not yet identified
+//
+// Owner: VectorCursor<rc_ptr<WorldDominationTour::Conflict>, DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>>, virtual slot 1 (vtable +0x4) (from RTTI/vtables).
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 6 sites (computed call, data).
+// Ghidra prototype: bool __fastcall unknown_in_range_00726ab0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00726ab0 {
+
+bool __fastcall unknown_in_range_00726ab0(int self)
+{
+    return *(unsigned int *)(self + 8) < *(unsigned int *)(*(int *)(self + 4) + 0x10);
+}
+
+}  // namespace seed_00726ab0
+
+
+// 0x00726ac0: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_00726ac0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00726ac0 {
+
+extern void __fastcall rc_ptr_base_dtor_00639510(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* rc_ptr_vtable_007af024;
+
+struct Owner_00726ac0 { unsigned int * scalar_deleting_destructor_00726ac0(unsigned char flags); };
+
+unsigned int * Owner_00726ac0::scalar_deleting_destructor_00726ac0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&rc_ptr_vtable_007af024);
+    rc_ptr_base_dtor_00639510();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_00726ac0
+
+
+// 0x00726af0: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_00726af0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00726af0 {
+
+extern void __fastcall rc_ptr_base_dtor_00639510(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* rc_ptr_vtable_007af02c;
+
+struct Owner_00726af0 { unsigned int * scalar_deleting_destructor_00726af0(unsigned char flags); };
+
+unsigned int * Owner_00726af0::scalar_deleting_destructor_00726af0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&rc_ptr_vtable_007af02c);
+    rc_ptr_base_dtor_00639510();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_00726af0
+
+
+// 0x00726b20: function not yet identified
+//
+// Owner: VectorCursor<rc_ptr<WorldDominationTour::Conflict>, DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_00726b20(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00726b20 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* VectorCursor_vtable_007af054;
+
+struct Owner_00726b20 { unsigned int * scalar_deleting_destructor_00726b20(unsigned char flags); };
+
+unsigned int * Owner_00726b20::scalar_deleting_destructor_00726b20(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&VectorCursor_vtable_007af054);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_00726b20
+
+
+// 0x00726b40: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_00726b40(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00726b40 {
+
+extern void __fastcall rc_ptr_base_dtor_00639510(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* rc_ptr_vtable_007aefdc;
+
+struct Owner_00726b40 { unsigned int * scalar_deleting_destructor_00726b40(unsigned char flags); };
+
+unsigned int * Owner_00726b40::scalar_deleting_destructor_00726b40(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&rc_ptr_vtable_007aefdc);
+    rc_ptr_base_dtor_00639510();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_00726b40
+
+
+// 0x00726b70: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_00726b70(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00726b70 {
+
+extern void __fastcall rc_ptr_base_dtor_00639510(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* rc_ptr_vtable_007aefe4;
+
+struct Owner_00726b70 { unsigned int * scalar_deleting_destructor_00726b70(unsigned char flags); };
+
+unsigned int * Owner_00726b70::scalar_deleting_destructor_00726b70(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&rc_ptr_vtable_007aefe4);
+    rc_ptr_base_dtor_00639510();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_00726b70
+
+
 // VectorClass<rc_ptr<WorldDominationTour::Conflict>>::operator==
 // (0x00726BA0): compiler generated with the unit's DynamicVectorClass<rc_ptr<Conflict>> (shared/vector_class.hpp); no source of its own.
 
@@ -364,6 +554,14 @@ void Campaign::Load_History(INIClass &ini)
 // DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>::ID_object (0x00726EC0).
 
 
+class Leaf_726ef0 { public: unsigned int get(); };
+unsigned int Leaf_726ef0::get() { unsigned int self = (unsigned int)this; unsigned int cursor; unsigned int spare; cursor = self; *(unsigned int*)(cursor + 8) = (*(unsigned int*)(cursor + 8)) + 1; return cursor; }
+
+
+class Leaf_726f00 { public: unsigned int get(); };
+unsigned int Leaf_726f00::get() { unsigned int self = (unsigned int)this; unsigned int cursor; unsigned int spare; cursor = self; *(unsigned int*)(cursor + 8) = (*(unsigned int*)(cursor + 8)) - 1; return cursor; }
+
+
 // VectorClass<rc_ptr<WorldDominationTour::Conflict>> scalar deleting destructor
 // (0x00726F10): compiler generated with the unit's DynamicVectorClass<rc_ptr<Conflict>> (shared/vector_class.hpp); no source of its own.
 
@@ -374,6 +572,12 @@ void Campaign::Load_History(INIClass &ini)
 
 // Compiler-generated scalar deleting destructor of VectorClass<rc_ptr<WorldDominationTour::Conflict>>.
 // Emitted by the complete actual campaign translation unit; no helper call is hand-written.
+
+
+class Call_727020_0 {public: unsigned int target();};
+extern "C" unsigned char data_727020_7aefec[];
+class Leaf_727020 { public: unsigned int get(); };
+unsigned int Leaf_727020::get() { unsigned int r0 = ((Call_727020_0*)((unsigned int)this))->target(); *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_727020_7aefec; return (unsigned int)this; }
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):

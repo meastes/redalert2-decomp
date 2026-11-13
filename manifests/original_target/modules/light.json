@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1384,
+ "compile_group": 1134,
  "code": [
   {
    "symbol": "_$E2",
@@ -175,6 +175,12 @@
    "padding_bytes": 7
   },
   {
+   "symbol": "?get@Leaf_537b50@@QAEII@Z",
+   "entry": "00537b50",
+   "body_bytes": 13,
+   "padding_bytes": 3
+  },
+  {
    "symbol": "?GetClassID@LightSourceClass@@UAGJPAUGUID@@@Z",
    "entry": "00537b60",
    "body_bytes": 56,
@@ -185,6 +191,24 @@
    "entry": "00537ba0",
    "body_bytes": 69,
    "padding_bytes": 11
+  },
+  {
+   "symbol": "?FUN_00537bf0@seed_00537bf0@@YGHIII@Z",
+   "entry": "00537bf0",
+   "body_bytes": 29,
+   "padding_bytes": 3
+  },
+  {
+   "symbol": "?get@Leaf_537c10@@QAEIXZ",
+   "entry": "00537c10",
+   "body_bytes": 6,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_537c20@@QAEIXZ",
+   "entry": "00537c20",
+   "body_bytes": 6,
+   "padding_bytes": 10
   },
   {
    "symbol": "??_GLightSourceClass@@UAEPAXI@Z",
@@ -209,6 +233,12 @@
    "entry": "00537d30",
    "body_bytes": 13,
    "padding_bytes": 3
+  },
+  {
+   "symbol": "?FUN_00537d40@seed_00537d40@@YIXH@Z",
+   "entry": "00537d40",
+   "body_bytes": 42,
+   "padding_bytes": 6
   },
   {
    "symbol": "?ID@?$DynamicVectorClass@PAVPendingCellClass@LightSourceClass@@@@UAEHPBQAVPendingCellClass@LightSourceClass@@@Z",
@@ -305,9 +335,33 @@
    "entry": "00538230",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_538260@@QAEPAXI@Z",
+   "entry": "00538260",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_5382b0@@QAEPAXI@Z",
+   "entry": "005382b0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_538300@@QAEPAXI@Z",
+   "entry": "00538300",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_538350@@QAEPAXI@Z",
+   "entry": "00538350",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 4784,
+ "code_bytes": 5232,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -440,28 +494,28 @@
    "address": "007b25f8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 176
+   "section": 194
   },
   {
    "symbol": "??_R2?$VectorClass@USubzoneConnectionStruct@@@@8",
    "address": "007b2610",
    "bytes": 5,
    "kind": "rtti",
-   "section": 177
+   "section": 195
   },
   {
    "symbol": "??_R3?$VectorClass@USubzoneConnectionStruct@@@@8",
    "address": "007b2618",
    "bytes": 16,
    "kind": "rtti",
-   "section": 178
+   "section": 196
   },
   {
    "symbol": "??_R4?$VectorClass@USubzoneConnectionStruct@@@@6B@",
    "address": "007b2628",
    "bytes": 20,
    "kind": "rtti",
-   "section": 180
+   "section": 198
   },
   {
    "symbol": "??_R1M@?0A@A@INoticeSource@@8",
@@ -685,7 +739,7 @@
    "address": "007cd310",
    "bytes": 55,
    "kind": "rtti",
-   "section": 179
+   "section": 197
   },
   {
    "symbol": "??_R0?AVINoticeSink@@@8",
@@ -1397,6 +1451,14 @@
    "address": "006ecb90"
   },
   {
+   "symbol": "?FUN_004100c0@seed_00537bf0@@YGIHHH@Z",
+   "address": "004100c0"
+  },
+  {
+   "symbol": "?FUN_00781d3b@seed_00537d40@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?Fetch_Heap_ID@AbstractClass@@UBEHXZ",
    "address": "00410250"
   },
@@ -1497,6 +1559,10 @@
    "address": "0040ffb0"
   },
   {
+   "symbol": "?target@Target_537b50@@QAEII@Z",
+   "address": "004101b0"
+  },
+  {
    "symbol": "?unknown_flag_7df630@@3_NA",
    "address": "007df630"
   },
@@ -1539,6 +1605,54 @@
   {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_release_buffer_538260",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_5382b0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_538300",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_538350",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_538260",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_5382b0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_538300",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_538350",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_538260",
+   "address": "007a54d4"
+  },
+  {
+   "symbol": "_vtable_5382b0",
+   "address": "007a54d4"
+  },
+  {
+   "symbol": "_vtable_538300",
+   "address": "007a5514"
+  },
+  {
+   "symbol": "_vtable_538350",
+   "address": "007a5514"
   }
  ],
  "route": "A",
@@ -1707,82 +1821,72 @@
    "bytes": 38,
    "population": "population-1597",
    "bound": "own frozen bound (population-1597)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "00537b50",
    "bytes": 13,
    "population": "population-18",
-   "source": "src/recovered/classes/LightSourceClass/00537b50.cpp",
-   "cause": "frozen in another population's inventory pass (population-18)"
+   "bound": "own frozen bound (population-18)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00537bf0",
    "bytes": 29,
    "population": "population-67",
-   "source": "src/recovered/classes/LightSourceClass/00537bf0.cpp",
-   "cause": "frozen in another population's inventory pass (population-67)"
+   "bound": "own frozen bound (population-67)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00537c10",
    "bytes": 6,
    "population": "population-09",
-   "source": "src/recovered/classes/LightSourceClass/00537c10.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00537c20",
    "bytes": 6,
    "population": "population-09",
-   "source": "src/recovered/classes/LightSourceClass/00537c20.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00537d40",
    "bytes": 42,
    "population": "population-130",
-   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr/00537d40.cpp",
-   "cause": "frozen in another population's inventory pass (population-130)"
+   "bound": "own frozen bound (population-130)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00538260",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_LightSourceClass_ptr/00538260.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "005382b0",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/005382b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00538300",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_LightSourceClass__PendingCellClass_ptr/00538300.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00538350",
    "bytes": 73,
    "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_LightSourceClass__PendingCellClass_ptr/00538350.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 60,
  "data_unproven": [
   {
@@ -1797,8 +1901,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 9,
-  "bytes": 388
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

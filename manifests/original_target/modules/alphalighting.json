@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 817,
+ "compile_group": 753,
  "code": [
   {
    "symbol": "_$E6",
@@ -53,6 +53,12 @@
    "entry": "0041e590",
    "body_bytes": 100,
    "padding_bytes": 12
+  },
+  {
+   "symbol": "?FUN_0041e600@seed_0041e600@@YAXXZ",
+   "entry": "0041e600",
+   "body_bytes": 1,
+   "padding_bytes": 15
   },
   {
    "symbol": "?Clear@?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@UAEXXZ",
@@ -113,9 +119,21 @@
    "entry": "0041e8a0",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_41e8d0@@QAEPAXI@Z",
+   "entry": "0041e8d0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_41e920@@QAEPAXI@Z",
+   "entry": "0041e920",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 1440,
+ "code_bytes": 1616,
  "data": [
   {
    "symbol": "??_R1A@?0A@A@?$VectorClass@PAVAlphaLightingRemapClass@@@@8",
@@ -748,6 +766,30 @@
   {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_release_buffer_41e8d0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_41e920",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_41e8d0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_41e920",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_41e8d0",
+   "address": "0079b820"
+  },
+  {
+   "symbol": "_vtable_41e920",
+   "address": "0079b820"
   }
  ],
  "route": "A",
@@ -835,34 +877,30 @@
    "bytes": 38,
    "population": "population-4442",
    "bound": "own frozen bound (population-4442)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "0041e600",
    "bytes": 1,
    "population": "population-3817",
-   "source": "src/recovered/0041e600.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "0041e8d0",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_AlphaLightingRemapClass_ptr/0041e8d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "0041e920",
    "bytes": 73,
    "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_AlphaLightingRemapClass_ptr/0041e920.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 21,
  "data_unproven": [
   {
@@ -1104,8 +1142,8 @@
  ],
  "stand_in_reference_count": 37,
  "residual_split": {
-  "rows": 3,
-  "bytes": 147
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

@@ -1935,6 +1935,12 @@ void TeamClass::TMission_unknown_6bc1e0(ScriptMissionClass const &mission, bool 
 }
 
 
+extern "C" unsigned int global_6bc210_a35db4;
+class Call_6bc210_0 {public: unsigned int target(unsigned int p0);};
+class Leaf_6bc210 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_6bc210::get(unsigned int a1, unsigned int a2) { unsigned int r0 = ((Call_6bc210_0*)(global_6bc210_a35db4))->target((unsigned int)(0)); *(unsigned char*)(((unsigned int)this) + 0x80) = 1; return r0; }
+
+
 // void TeamClass::TMission_unknown_6bc250(ScriptMissionClass const &mission, bool unknown) (0x006BC250)
 // Completes the step without doing anything.
 
@@ -1962,6 +1968,34 @@ void TeamClass::TMission_unknown_6bc290(ScriptMissionClass const &mission, bool 
     Unknown_005A07F0(mission.Data, -1, 1, 1, 1);
     StepCompleted = true;
 }
+
+
+// 0x006bc2c0: function not yet identified
+//
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall FUN_006bc2c0(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006bc2c0 {
+
+struct Callee_006e7e20 { void FUN_006e7e20(int param_2); };
+extern "C" unsigned int DAT_00a35d78;
+
+struct Owner_006bc2c0 { void FUN_006bc2c0(int param_2, int unused_1); };
+
+void Owner_006bc2c0::FUN_006bc2c0(int param_2, int unused_1)
+{
+    int param_1 = (int)this;
+    ((Callee_006e7e20*)(&DAT_00a35d78))->FUN_006e7e20((int)(*(unsigned int *)(param_2 + 4)));
+    *(unsigned char *)(param_1 + 0x80) = 1;
+    return;
+}
+
+}  // namespace seed_006bc2c0
 
 
 // void TeamClass::TMission_unknown_6bc2e0(ScriptMissionClass const &mission, bool unknown) (0x006BC2E0)
@@ -2069,6 +2103,18 @@ void TeamClass::TMission_unknown_6bc4c0(ScriptMissionClass const &mission, bool 
     unknown_tactical_83996c->Setup_Trigger_Scroll(coord, mission.Data);
     StepCompleted = true;
 }
+
+
+extern "C" unsigned char data_6bc570_8324e0[];
+class Call_6bc570_0 {public: unsigned int target();};
+class Leaf_6bc570 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_6bc570::get(unsigned int a1, unsigned int a2) { unsigned int r0 = ((Call_6bc570_0*)((unsigned int)data_6bc570_8324e0))->target(); *(unsigned char*)(((unsigned int)this) + 0x80) = 1; return r0; }
+
+
+extern "C" unsigned char data_6bc590_8324e0[];
+class Call_6bc590_0 {public: unsigned int target();};
+class Leaf_6bc590 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_6bc590::get(unsigned int a1, unsigned int a2) { unsigned int r0 = ((Call_6bc590_0*)((unsigned int)data_6bc590_8324e0))->target(); *(unsigned char*)(((unsigned int)this) + 0x80) = 1; return r0; }
 
 
 // void TeamClass::TMission_unknown_6bc5b0(ScriptMissionClass const &mission, bool unknown) (0x006BC5B0)
@@ -2503,6 +2549,39 @@ void TeamClass::unknown_func_6bd870(DynamicVectorClass<TechnoTypeClass *> &types
         types.Delete(type);
     }
 }
+
+
+// 0x006bd960: function not yet identified
+//
+// Body: 48 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall FUN_006bd960(int param_1,int param_2,char param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006bd960 {
+
+struct Owner_006bd960 { void FUN_006bd960(int param_2, char param_3); };
+
+void Owner_006bd960::FUN_006bd960(int param_2, char param_3)
+{
+    int param_1 = (int)this;
+    unsigned int uVar1;
+    int iVar2;
+
+    if (param_3 != '\0') {
+        uVar1 = (unsigned int)(*(unsigned int *)(param_2 + 4));
+        for (iVar2 = *(int *)(param_1 + 0x54); iVar2 != 0; iVar2 = *(int *)(iVar2 + 0x4c8)) {
+            *(unsigned int *)(iVar2 + 0xd8) = uVar1;
+        }
+        *(unsigned char *)(param_1 + 0x80) = 1;
+    }
+    return;
+}
+
+}  // namespace seed_006bd960
 
 
 // void TeamClass::unknown_func_6bd990(int value) (0x006BD990): stores value in every member (+0xD8).

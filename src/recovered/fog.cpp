@@ -578,6 +578,53 @@ HRESULT __stdcall FoggedObjectClass::GetClassID(GUID *classid)
 // of this cumulative Fogged unit; no explicit helper call or replacement.
 
 
+class Call_4c1f80_0 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_1 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_2 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_3 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_4 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_5 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_6 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_7 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_8 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_9 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_10 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_11 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_12 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_13 {public: unsigned int target(unsigned int p0);};
+class Call_4c1f80_14 {public: unsigned int target(unsigned int p0);};
+class Leaf_4c1f80 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_4c1f80::get(unsigned int a1) { unsigned int r0 = ((Call_4c1f80_0*)((unsigned int)this))->target((unsigned int)(a1)); unsigned int r1 = ((Call_4c1f80_1*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x24))); unsigned int r2 = ((Call_4c1f80_2*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x2c))); unsigned int r3 = ((Call_4c1f80_3*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x30))); unsigned int r4 = ((Call_4c1f80_4*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x34))); unsigned int r5 = ((Call_4c1f80_5*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x38))); unsigned int r6 = ((Call_4c1f80_6*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x3c))); unsigned int r7 = ((Call_4c1f80_7*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x40))); unsigned int r8 = ((Call_4c1f80_8*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x44))); unsigned int r9 = ((Call_4c1f80_9*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x48))); unsigned int r10 = ((Call_4c1f80_10*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x4c))); unsigned int r11 = ((Call_4c1f80_11*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x50))); unsigned int r12 = ((Call_4c1f80_12*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x54))); unsigned int r13 = ((Call_4c1f80_13*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x58))); unsigned int r14 = ((Call_4c1f80_14*)(a1))->target((unsigned int)(*(unsigned int*)(((unsigned int)this) + 0x6c))); return r14; }
+
+
+// 0x004c2030: function not yet identified
+//
+// Body: 16 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: undefined4 __fastcall FUN_004c2030(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004c2030 {
+
+unsigned int __fastcall FUN_004c2030(int object_address)
+{
+    if (0 < *(int *)(object_address + 0x6c)) {
+        return **(unsigned int **)(object_address + 0x60);
+    }
+    return 0;
+}
+
+}  // namespace seed_004c2030
+
+
+extern "C" void __cdecl release_4c2080(void*);
+class Leaf_4c2080 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_4c2080::get(unsigned int flags) { cleanup(); if (flags & 1) release_4c2080(this); return this; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<FoggedObjectClass::DrawRecord>::Clear (0x004C20A0; DynamicVectorClass<FoggedObjectClass::DrawRecord> vtable 0x007a11b0 slot 3).
 // The element type is left incomplete: Clear does not depend on it.
@@ -595,6 +642,16 @@ HRESULT __stdcall FoggedObjectClass::GetClassID(GUID *classid)
 // DynamicVectorClass<FoggedObjectClass::DrawRecord>::ID_object (0x004C2440; virtual slot 4).
 // Layout and behaviour: shared/vector_class.hpp. DrawRecord as shared/fogged_object.hpp declares it (that header's
 // statics would add an initializer to this instance unit); the comparison is TibSun fog.h's (type, then frame).
+
+
+extern "C" unsigned char vtable_4c2480[]; extern "C" void __cdecl release_buffer_4c2480(void*); extern "C" void __cdecl release_object_4c2480(void*);
+class Leaf_4c2480 { public: void* get(unsigned int flags); };
+void* Leaf_4c2480::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4c2480; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4c2480((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4c2480(this); return this; }
+
+
+extern "C" unsigned char vtable_4c24d0[]; extern "C" void __cdecl release_buffer_4c24d0(void*); extern "C" void __cdecl release_object_4c24d0(void*);
+class Leaf_4c24d0 { public: void* get(unsigned int flags); };
+void* Leaf_4c24d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4c24d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4c24d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4c24d0(this); return this; }
 
 
 // IndexClass<int, FoggedObjectClass *>::Increase_Table_Size (0x004C25B0)

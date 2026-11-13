@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1185,
+ "compile_group": 1001,
  "code": [
   {
    "symbol": "_$E2",
@@ -185,9 +185,15 @@
    "entry": "004e1110",
    "body_bytes": 32,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?FUN_004e1290@seed_004e1290@@YAXXZ",
+   "entry": "004e1290",
+   "body_bytes": 2,
+   "padding_bytes": 14
   }
  ],
- "code_bytes": 2640,
+ "code_bytes": 2656,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -451,6 +457,12 @@
    "function_entry": true
   },
   {
+   "site": "004e12a0",
+   "symbol": "?FUN_004e1290@seed_004e12a0@@YAIXZ",
+   "target": "004e1290",
+   "function_entry": true
+  },
+  {
    "site": "0067c2d0",
    "symbol": "?Flag_To_Redraw@GScreenClass@@UAEXH@Z",
    "target": "004e09a0",
@@ -628,6 +640,18 @@
    "site": "006b09b0",
    "symbol": "?Flag_To_Redraw@GScreenClass@@UAEXH@Z",
    "target": "004e09a0",
+   "function_entry": true
+  },
+  {
+   "site": "00605a20",
+   "symbol": "??8@YI_NABVHashString@@0@Z",
+   "target": "004e1290",
+   "function_entry": true
+  },
+  {
+   "site": "00605d30",
+   "symbol": "??8@YI_NABVHashString@@0@Z",
+   "target": "004e1290",
    "function_entry": true
   },
   {
@@ -1740,7 +1764,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "004e1290",
+   "bytes": 2,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1756,7 +1788,7 @@
    "bytes": 55,
    "population": "population-3714",
    "source": "src/recovered/classes/HashString/HashString_ctor_text_004e1140.cpp",
-   "cause": "frozen in another population's inventory pass (population-3714)"
+   "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(414) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -1764,7 +1796,7 @@
    "bytes": 44,
    "population": "population-3714",
    "source": "src/recovered/classes/HashString/HashString_copy_ctor_004e1180.cpp",
-   "cause": "frozen in another population's inventory pass (population-3714)"
+   "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(421) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -1772,7 +1804,7 @@
    "bytes": 10,
    "population": "population-3714",
    "source": "src/recovered/classes/HashString/HashString_Is_Empty_004e11b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3714)"
+   "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(427) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -1780,7 +1812,7 @@
    "bytes": 44,
    "population": "population-3714",
    "source": "src/recovered/classes/HashString/HashString_operator_assign_004e11c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3714)"
+   "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(433) : error C2143: syntax error : missing ';' before '&'"
   },
   {
    "kind": "split",
@@ -1788,7 +1820,7 @@
    "bytes": 79,
    "population": "population-3714",
    "source": "src/recovered/classes/HashString/HashString_operator_equal_004e11f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3714)"
+   "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(440) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -1796,15 +1828,7 @@
    "bytes": 79,
    "population": "population-3714",
    "source": "src/recovered/classes/HashString/HashString_operator_not_equal_004e1240.cpp",
-   "cause": "frozen in another population's inventory pass (population-3714)"
-  },
-  {
-   "kind": "split",
-   "entry": "004e1290",
-   "bytes": 2,
-   "population": "population-42",
-   "source": "src/recovered/004e1290.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
+   "cause": "held by population-3714; not joined: does not compile in the unit: accepted.cpp(414) : error C2653: 'HashString' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -1812,7 +1836,7 @@
    "bytes": 11,
    "population": "population-42",
    "source": "src/recovered/004e12a0.cpp",
-   "cause": "held by population-42 under another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-42; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 38,
@@ -1830,6 +1854,12 @@
    "module_symbol": "?AI@GScreenClass@@UAEXAAHABUPoint2D@@@Z"
   },
   {
+   "site": "004e12a0",
+   "target": "004e1290",
+   "symbol": "?FUN_004e1290@seed_004e12a0@@YAIXZ",
+   "module_symbol": "?FUN_004e1290@seed_004e1290@@YAXXZ"
+  },
+  {
    "site": "005a1650",
    "target": "004e0c90",
    "symbol": "?Unknown_004E0C90@@YIX_NPAVSurface@@PBVRect@@@Z",
@@ -1840,6 +1870,18 @@
    "target": "004e0c90",
    "symbol": "?Unknown_004E0C90@@YIX_NPAVSurface@@PBVRect@@@Z",
    "module_symbol": "?Blit@GScreenClass@@SIX_NPAVSurface@@PBVRect@@@Z"
+  },
+  {
+   "site": "00605a20",
+   "target": "004e1290",
+   "symbol": "??8@YI_NABVHashString@@0@Z",
+   "module_symbol": "?FUN_004e1290@seed_004e1290@@YAXXZ"
+  },
+  {
+   "site": "00605d30",
+   "target": "004e1290",
+   "symbol": "??8@YI_NABVHashString@@0@Z",
+   "module_symbol": "?FUN_004e1290@seed_004e1290@@YAXXZ"
   },
   {
    "site": "0065bc70",
@@ -1920,10 +1962,10 @@
    "module_symbol": "?Blit@GScreenClass@@SIX_NPAVSurface@@PBVRect@@@Z"
   }
  ],
- "stand_in_reference_count": 16,
+ "stand_in_reference_count": 19,
  "residual_split": {
-  "rows": 9,
-  "bytes": 330
+  "rows": 8,
+  "bytes": 328
  },
  "residual_flipped": {
   "rows": 0,

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 77,
+ "compile_group": 73,
  "code": [
   {
    "symbol": "_$E2",
@@ -89,9 +89,33 @@
    "entry": "005abda0",
    "body_bytes": 18,
    "padding_bytes": 14
+  },
+  {
+   "symbol": "?FUN_005abe10@seed_005abe10@@YIXPAI@Z",
+   "entry": "005abe10",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?FUN_005abeb0@seed_005abeb0@@YIXPAI@Z",
+   "entry": "005abeb0",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?FUN_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z",
+   "entry": "005abec0",
+   "body_bytes": 36,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?FUN_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z",
+   "entry": "005abef0",
+   "body_bytes": 36,
+   "padding_bytes": 12
   }
  ],
- "code_bytes": 496,
+ "code_bytes": 624,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -220,6 +244,30 @@
  "references_in": [],
  "references_out": [
   {
+   "symbol": "?FUN_005b9b50@seed_005abe10@@YIXXZ",
+   "address": "005b9b50"
+  },
+  {
+   "symbol": "?FUN_005b9b50@seed_005abeb0@@YIXXZ",
+   "address": "005b9b50"
+  },
+  {
+   "symbol": "?FUN_005b9b50@seed_005abec0@@YIXXZ",
+   "address": "005b9b50"
+  },
+  {
+   "symbol": "?FUN_005b9b50@seed_005abef0@@YIXXZ",
+   "address": "005b9b50"
+  },
+  {
+   "symbol": "?FUN_00781d3b@seed_005abec0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "?FUN_00781d3b@seed_005abef0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?unknown_math_4ba520@@YANN@Z",
    "address": "004ba520"
   },
@@ -230,6 +278,22 @@
   {
    "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
    "address": "004ba410"
+  },
+  {
+   "symbol": "_PTR_FUN_007a6c54",
+   "address": "007a6c54"
+  },
+  {
+   "symbol": "_PTR_FUN_007a6c54",
+   "address": "007a6c54"
+  },
+  {
+   "symbol": "_PTR_FUN_007a6c64",
+   "address": "007a6c64"
+  },
+  {
+   "symbol": "_PTR_FUN_007a6c64",
+   "address": "007a6c64"
   },
   {
    "symbol": "__CIpow",
@@ -255,7 +319,36 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "005abe10",
+   "bytes": 11,
+   "population": "population-2913",
+   "bound": "own frozen bound (population-2913)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "005abeb0",
+   "bytes": 11,
+   "population": "population-2913",
+   "bound": "own frozen bound (population-2913)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "005abec0",
+   "bytes": 36,
+   "population": "population-66",
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "005abef0",
+   "bytes": 36,
+   "population": "population-66",
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -267,19 +360,11 @@
   },
   {
    "kind": "split",
-   "entry": "005abe10",
-   "bytes": 11,
-   "population": "population-2913",
-   "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/005abe10.cpp",
-   "cause": "frozen in another population's inventory pass (population-2913)"
-  },
-  {
-   "kind": "split",
    "entry": "005abe20",
    "bytes": 63,
    "population": "population-2396",
    "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/MultiplayerSiegeDefenderTeam_IsTeamIncluded_005abe20.cpp",
-   "cause": "frozen in another population's inventory pass (population-2396)"
+   "cause": "held by population-2396; not joined: does not compile in the unit: accepted.cpp(95) : error C2653: 'MultiplayerSiegeDefenderTeam' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -287,31 +372,7 @@
    "bytes": 67,
    "population": "population-2396",
    "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/MultiplayerSiegeAttackerTeam_constructor_005abe60.cpp",
-   "cause": "frozen in another population's inventory pass (population-2396)"
-  },
-  {
-   "kind": "split",
-   "entry": "005abeb0",
-   "bytes": 11,
-   "population": "population-2913",
-   "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/005abeb0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2913)"
-  },
-  {
-   "kind": "split",
-   "entry": "005abec0",
-   "bytes": 36,
-   "population": "population-66",
-   "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/005abec0.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
-  },
-  {
-   "kind": "split",
-   "entry": "005abef0",
-   "bytes": 36,
-   "population": "population-66",
-   "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/005abef0.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
+   "cause": "held by population-2396; not joined: does not compile in the unit: accepted.cpp(110) : error C2653: 'MultiplayerSiegeAttackerTeam' : is not a class or namespace name"
   }
  ],
  "unit_functions": 20,
@@ -324,8 +385,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 7,
-  "bytes": 291
+  "rows": 3,
+  "bytes": 197
  },
  "residual_flipped": {
   "rows": 0,

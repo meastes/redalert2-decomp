@@ -284,6 +284,74 @@ extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 // destructor; it is the copy at 0x0050B100.
 
 
+class Leaf_50b250 { public: unsigned int get(unsigned int unused_argument); };
+unsigned int Leaf_50b250::get(unsigned int unused_argument) { unsigned int this_address = (unsigned int)this; unsigned int object_address; unsigned int unused_value; object_address = this_address; *(unsigned int*)(object_address) = 0x7a3b7c; return object_address; }
+
+
+extern "C" unsigned char vtable_50b260[]; extern "C" void __cdecl release_buffer_50b260(void*); extern "C" void __cdecl release_object_50b260(void*);
+class Leaf_50b260 { public: void* get(unsigned int flags); };
+void* Leaf_50b260::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_50b260; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_50b260((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_50b260(this); return this; }
+
+
+extern "C" unsigned char vtable_50b2b0[]; extern "C" void __cdecl release_buffer_50b2b0(void*); extern "C" void __cdecl release_object_50b2b0(void*);
+class Leaf_50b2b0 { public: void* get(unsigned int flags); };
+void* Leaf_50b2b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_50b2b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_50b2b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_50b2b0(this); return this; }
+
+
+// Original region: 0x0050b480 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_0050b480(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_0050b480[];
+extern "C" unsigned char derived_dispatch_0050b480[];
+
+class WordStorage_0050b480 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_0050b480* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_0050b480_size_check[(sizeof(WordStorage_0050b480) == 24) ? 1 : -1];
+
+WordStorage_0050b480* WordStorage_0050b480::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_0050b480;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_0050b480(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_0050b480;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<AnimTypeClass *>::Fetch (0x0050B1F0; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 6).
 // VectorClass<AnimTypeClass *>::operator equal (0x0050B300; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 1).
@@ -573,6 +641,10 @@ int InfantryTypeClass::Fetch_Heap_ID() const
 // Compiler generated after the unit's last member (destructor inlined).
 
 
+class Leaf_50b0e0 { public: void* get(); };
+void* Leaf_50b0e0::get() { return this; }
+
+
 // TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
 // TypeList<int>::TypeList, noinit constructor (0x0050B0F0; vtable 0x0079D9F4).
 // TypeList<AnimTypeClass *>::TypeList, noinit constructor (0x0050B100; vtable 0x007A3B3C).
@@ -613,3 +685,8 @@ TypeList<int> __fastcall Get_Voc_List(CCINIClass &ini, char const *section, char
 
 // TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
 // TypeList<AnimTypeClass *>::TypeList, copy constructor (0x0050B7D0; vtable 0x007A3B3C).
+
+
+extern "C" unsigned char table_50b860[]; extern "C" void* __cdecl storage_50b860(unsigned int);
+class Storage_50b860 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_50b860::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_50b860; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_50b860(requested << 2); owns=1; } return this; }

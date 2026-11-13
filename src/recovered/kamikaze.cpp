@@ -192,3 +192,18 @@ HRESULT KamikazeTrackerClass::Load(IStream *stream)
 // VectorClass<KamikazeControl *>::ID_pointer (0x00531D40; VectorClass<KamikazeControl *> vtable 0x007a53d4 slot 5).
 // DynamicVectorClass<KamikazeControl *>::Resize (0x00531D60; DynamicVectorClass<KamikazeControl *> vtable 0x007a53b4 slot 2).
 // DynamicVectorClass<KamikazeControl *>::ID_object (0x00531E10; DynamicVectorClass<KamikazeControl *> vtable 0x007a53b4 slot 4).
+
+
+extern "C" unsigned char vtable_531e40[]; extern "C" void __cdecl release_buffer_531e40(void*); extern "C" void __cdecl release_object_531e40(void*);
+class Leaf_531e40 { public: void* get(unsigned int flags); };
+void* Leaf_531e40::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_531e40; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_531e40((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_531e40(this); return this; }
+
+
+extern "C" unsigned char vtable_531e90[]; extern "C" void __cdecl release_buffer_531e90(void*); extern "C" void __cdecl release_object_531e90(void*);
+class Leaf_531e90 { public: void* get(unsigned int flags); };
+void* Leaf_531e90::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_531e90; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_531e90((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_531e90(this); return this; }
+
+
+extern "C" unsigned char table_531ee0[]; extern "C" void* __cdecl storage_531ee0(unsigned int);
+class Storage_531ee0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_531ee0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_531ee0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_531ee0(requested << 2); owns=1; } return this; }

@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1211,
+ "compile_group": 1027,
  "code": [
   {
    "symbol": "_$E93",
@@ -4732,7 +4732,7 @@
    "bytes": 24,
    "population": "population-3817",
    "source": "src/recovered/0056d5d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4748,7 +4748,7 @@
    "bytes": 19,
    "population": "population-3817",
    "source": "src/recovered/0056d620.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: rows of the unit differ when it joins together with 0056d5d0.."
   },
   {
    "kind": "split",
@@ -4756,7 +4756,7 @@
    "bytes": 19,
    "population": "population-3817",
    "source": "src/recovered/0056d640.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: rows of the unit differ when it joins together with 0056d5d0.."
   },
   {
    "kind": "split",
@@ -4764,7 +4764,7 @@
    "bytes": 19,
    "population": "population-3817",
    "source": "src/recovered/0056d660.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4772,7 +4772,7 @@
    "bytes": 126,
    "population": "population-3247",
    "source": "src/recovered/classes/MapRegionClass/Pick_Random_Map_Cell_0056d720.cpp",
-   "cause": "frozen in another population's inventory pass (population-3247)"
+   "cause": "held by population-3247; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4804,7 +4804,7 @@
    "bytes": 42,
    "population": "population-3817",
    "source": "src/recovered/0056dac0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(2330) : error C2084: function 'bool __fastcall __fastcall seed_0056dac0::FUN_0056dac0(short *)' already has a body)"
   },
   {
    "kind": "split",
@@ -4812,7 +4812,7 @@
    "bytes": 33,
    "population": "population-3817",
    "source": "src/recovered/0056db40.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-3817; not joined: rows of the unit differ when it joins (00589ac0)"
   },
   {
    "kind": "split",
@@ -4820,7 +4820,7 @@
    "bytes": 31,
    "population": "population-42",
    "source": "src/recovered/0056dba0.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
+   "cause": "held by population-42; not joined: the unit does not compile with it (accepted.cpp(5511) : error C2084: function 'int __fastcall __fastcall seed_0056dba0::Get_Generation_Cell_0056dba0(short *)' already has a body)"
   },
   {
    "kind": "split",
@@ -4828,7 +4828,7 @@
    "bytes": 15,
    "population": "population-43",
    "source": "src/recovered/0056dbc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-43)"
+   "cause": "held by population-43; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4836,7 +4836,7 @@
    "bytes": 41,
    "population": "population-41",
    "source": "src/recovered/0056e9a0.cpp",
-   "cause": "held by population-41 under another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-41; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -4844,7 +4844,7 @@
    "bytes": 33,
    "population": "population-130",
    "source": "src/recovered/0056e9d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-130)"
+   "cause": "held by population-130; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4852,7 +4852,7 @@
    "bytes": 32,
    "population": "population-3829",
    "source": "src/recovered/unowned/Get_Cell_Unknown_3c_0056ea00.cpp",
-   "cause": "frozen in another population's inventory pass (population-3829)"
+   "cause": "held by population-3829; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4868,7 +4868,7 @@
    "bytes": 421,
    "population": "population-3245",
    "source": "src/recovered/classes/MapRegionClass/Make_Regions_00570810.cpp",
-   "cause": "frozen in another population's inventory pass (population-3245)"
+   "cause": "held by population-3245; not joined: rows of the unit differ when it joins (00589ac0)"
   },
   {
    "kind": "split",
@@ -4892,7 +4892,7 @@
    "bytes": 140,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: rows of the unit differ when it joins (00587cf0)"
   },
   {
    "kind": "split",
@@ -4900,7 +4900,7 @@
    "bytes": 40,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/Set_Default_Description_00576fe0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4908,7 +4908,7 @@
    "bytes": 471,
    "population": "population-2688",
    "source": "src/recovered/classes/MapSeedClass/Read_Dialog_Parameters_00578420.cpp",
-   "cause": "frozen in another population's inventory pass (population-2688)"
+   "cause": "held by population-2688; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4916,7 +4916,7 @@
    "bytes": 282,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/Randomize_Parameters_005789f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4924,7 +4924,7 @@
    "bytes": 172,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/Randomize_00578b10.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: differs under the unit's state (68 bytes differ)"
   },
   {
    "kind": "split",
@@ -4932,7 +4932,7 @@
    "bytes": 334,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/Clamp_Parameters_00578d80.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: rows of the unit differ when it joins (00587cf0)"
   },
   {
    "kind": "split",
@@ -4940,7 +4940,7 @@
    "bytes": 40,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/Save_Or_Prompt_00578ed0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -4956,7 +4956,7 @@
    "bytes": 30,
    "population": "population-2542",
    "source": "src/recovered/classes/MapSeedClass/Load_Or_Prompt_005791a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2542)"
+   "cause": "held by population-2542; not joined: the unit does not compile with it (accepted.cpp(2558) : error C2084: function 'bool __thiscall MapSeedClass::Load_Or_Prompt_005791a0(const char *)' already has a body)"
   },
   {
    "kind": "split",
@@ -4972,7 +4972,7 @@
    "bytes": 13,
    "population": "population-18",
    "source": "src/recovered/classes/MapSeedClass/005794d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-18)"
+   "cause": "held by population-18; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5020,7 +5020,7 @@
    "bytes": 39,
    "population": "population-2543",
    "source": "src/recovered/unowned/Map_Random_Fraction_00579770.cpp",
-   "cause": "held by population-2543 under another option set (/O2 /Ob1 /G5 /Gy)"
+   "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -5028,7 +5028,7 @@
    "bytes": 97,
    "population": "population-2543",
    "source": "src/recovered/unowned/Map_Random_Range_005797a0.cpp",
-   "cause": "held by population-2543 under another option set (/O2 /Ob1 /G5 /Gy)"
+   "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -5036,7 +5036,7 @@
    "bytes": 22,
    "population": "population-2543",
    "source": "src/recovered/unowned/Map_Gaussian_constructor_00579810.cpp",
-   "cause": "held by population-2543 under another option set (/O2 /Ob1 /G5 /Gy)"
+   "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -5044,7 +5044,7 @@
    "bytes": 155,
    "population": "population-2543",
    "source": "src/recovered/unowned/Map_Gaussian_Next_00579830.cpp",
-   "cause": "held by population-2543 under another option set (/O2 /Ob1 /G5 /Gy)"
+   "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -5052,7 +5052,7 @@
    "bytes": 21,
    "population": "population-953",
    "source": "src/recovered/unowned/unknown_gaussian_value_005798d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-953)"
+   "cause": "held by population-953; not joined: rows of the unit differ when it joins together with 005794d0.."
   },
   {
    "kind": "split",
@@ -5068,7 +5068,7 @@
    "bytes": 69,
    "population": "population-2930",
    "source": "src/recovered/unowned/Report_Generation_Progress_0057be50.cpp",
-   "cause": "frozen in another population's inventory pass (population-2930)"
+   "cause": "held by population-2930; not joined: does not compile in the unit: accepted.cpp(4531) : error C2084: function 'void __stdcall Report_Generation_Progress_0057be50(int)' already has a body"
   },
   {
    "kind": "split",
@@ -5124,7 +5124,7 @@
    "bytes": 19,
    "population": "population-2900",
    "source": "src/recovered/classes/UnknownMapGenerationPoint/Point_Copy_0058b140.cpp",
-   "cause": "frozen in another population's inventory pass (population-2900)"
+   "cause": "held by population-2900; not joined: does not compile in the unit: accepted.cpp(8304) : error C2084: function '__thiscall UnknownMapGenerationPoint::UnknownMapGenerationPoint(const struct UnknownMapGenerationPoint &)' already has a body"
   },
   {
    "kind": "split",
@@ -5132,7 +5132,7 @@
    "bytes": 43,
    "population": "population-2900",
    "source": "src/recovered/classes/UnknownMapGenerationLink/Link_Construct_0058b160.cpp",
-   "cause": "frozen in another population's inventory pass (population-2900)"
+   "cause": "held by population-2900; not joined: does not compile in the unit: accepted.cpp(8310) : error C2084: function '__thiscall UnknownMapGenerationLink::UnknownMapGenerationLink(unsigned int,const class Cell &,unsigned int,const class Cell &,int)' already has a body"
   },
   {
    "kind": "split",
@@ -5140,7 +5140,7 @@
    "bytes": 48,
    "population": "population-2898",
    "source": "src/recovered/unowned/Generation_Path_Index_0058d9a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2898)"
+   "cause": "held by population-2898; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5148,7 +5148,7 @@
    "bytes": 61,
    "population": "population-2898",
    "source": "src/recovered/unowned/Set_Generation_Path_Tile_Indices_0058d9d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2898)"
+   "cause": "held by population-2898; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5156,7 +5156,7 @@
    "bytes": 53,
    "population": "population-2553",
    "source": "src/recovered/unowned/Generation_Cell_In_Bounds_0058da10.cpp",
-   "cause": "frozen in another population's inventory pass (population-2553)"
+   "cause": "held by population-2553; not joined: does not compile in the unit: accepted.cpp(8343) : error C2084: function 'bool __fastcall __fastcall Generation_Cell_In_Bounds_0058da10(const class Cell &)' already has a body"
   },
   {
    "kind": "split",
@@ -5164,7 +5164,7 @@
    "bytes": 30,
    "population": "population-4352",
    "source": "src/recovered/classes/MapSeedClass/0058da50.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "cause": "held by population-4352; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5228,7 +5228,7 @@
    "bytes": 42,
    "population": "population-10",
    "source": "src/recovered/0058dd30.cpp",
-   "cause": "frozen in another population's inventory pass (population-10)"
+   "cause": "held by population-10; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5252,7 +5252,7 @@
    "bytes": 42,
    "population": "population-10",
    "source": "src/recovered/0058dd90.cpp",
-   "cause": "frozen in another population's inventory pass (population-10)"
+   "cause": "held by population-10; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5284,7 +5284,7 @@
    "bytes": 27,
    "population": "population-130",
    "source": "src/recovered/classes/DynamicVectorClass_CellClass_ptr/0058de40.cpp",
-   "cause": "frozen in another population's inventory pass (population-130)"
+   "cause": "held by population-130; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5292,7 +5292,7 @@
    "bytes": 42,
    "population": "population-10",
    "source": "src/recovered/0058de60.cpp",
-   "cause": "frozen in another population's inventory pass (population-10)"
+   "cause": "held by population-10; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5484,7 +5484,7 @@
    "bytes": 74,
    "population": "population-42",
    "source": "src/recovered/0058e830.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
+   "cause": "held by population-42; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5556,7 +5556,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/0058ec00.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5564,7 +5564,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/0058ec50.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5572,7 +5572,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/0058eca0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5580,7 +5580,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/0058ecf0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5588,7 +5588,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass_TRect_int/0058ed40.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5596,7 +5596,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass_TRect_int/0058ed90.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5604,7 +5604,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/DynamicVectorClass_CellClass_ptr/0058ede0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5612,7 +5612,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass_double/0058ee30.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5620,7 +5620,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass_double/0058ee80.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5636,7 +5636,7 @@
    "bytes": 74,
    "population": "population-22",
    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/0058ef60.cpp",
-   "cause": "frozen in another population's inventory pass (population-22)"
+   "cause": "held by population-22; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5644,7 +5644,7 @@
    "bytes": 80,
    "population": "population-19",
    "source": "src/recovered/0058eff0.cpp",
-   "cause": "frozen in another population's inventory pass (population-19)"
+   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -5652,7 +5652,7 @@
    "bytes": 74,
    "population": "population-22",
    "source": "src/recovered/classes/VectorClass_CellClass_ptr/0058f040.cpp",
-   "cause": "frozen in another population's inventory pass (population-22)"
+   "cause": "held by population-22; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5668,7 +5668,7 @@
    "bytes": 34,
    "population": "population-123",
    "source": "src/recovered/0058f1e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-123)"
+   "cause": "held by population-123; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5676,7 +5676,7 @@
    "bytes": 74,
    "population": "population-22",
    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/0058f210.cpp",
-   "cause": "frozen in another population's inventory pass (population-22)"
+   "cause": "held by population-22; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",
@@ -5692,7 +5692,7 @@
    "bytes": 74,
    "population": "population-16",
    "source": "src/recovered/classes/VectorClass_double/0058f2d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-16)"
+   "cause": "held by population-16; not joined: differs in the batch apply (1)"
   },
   {
    "kind": "split",

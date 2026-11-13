@@ -2356,6 +2356,26 @@ bool MapClass::Remove_Crate(Cell const &cell)
 }
 
 
+// 0x0054e8c0: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_0054e8c0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0054e8c0 {
+
+unsigned int  FUN_0054e8c0(void)
+{
+    return 1;
+}
+
+}  // namespace seed_0054e8c0
+
+
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
@@ -2748,6 +2768,26 @@ int MapClass::Zone_Reset()
     return bestzone;
 }
 #endif
+
+// 0x0054f240: function not yet identified
+//
+// Body: 16 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: uint __fastcall FUN_0054f240(uint *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0054f240 {
+
+unsigned int __fastcall FUN_0054f240(unsigned int *param_1)
+{
+    return *param_1 >> 0xc & 0xf | *param_1 & 0xf;
+}
+
+}  // namespace seed_0054f240
+
 
 // bool MapClass::Unknown_0054F7C0(Cell const &from, Cell const &to, int zone, bool arg4,
 //     bool bridge, bool arg6) (0x0054F7C0)
@@ -6712,6 +6752,10 @@ CellClass *MapClass::Get_Local_Grid_Cell(Cell const &cell, int spacing, bool unb
         return &Map[Cell(x, y) - Cell(spacing - 1, spacing - 1)];
     }
 }
+
+
+class Leaf_55acc0 { public: void get(); };
+void Leaf_55acc0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; *(unsigned char*)(ecx + 0x1154) = (*(unsigned char*)(ecx + 0x1154)) + 1; }
 
 
 // bool MapClass::Unknown_0055ACD0(ObjectClass *object, Cell const &cell) (0x0055ACD0)
@@ -11779,6 +11823,25 @@ template <> TPoint2D<short> const &TPoint2D<short>::operator+=(TPoint2D<short> c
 // No source of its own: emitted by this unit (the Map unit, population-2652).
 
 
+extern "C" void __cdecl release_56ace0(void*);
+class Cleanup_56ace0 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_56ace0::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_56ace0(pointer); items=0; } owns=0; count=0; }
+
+
+class Leaf_56ad30 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_56ad30::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(ecx + 4); ecx = a1; eax = *(unsigned int*)(eax + ecx*4); return eax; }
+
+
+extern "C" unsigned char vtable_56ae40[]; extern "C" void __cdecl release_buffer_56ae40(void*); extern "C" void __cdecl release_object_56ae40(void*);
+class Leaf_56ae40 { public: void* get(unsigned int flags); };
+void* Leaf_56ae40::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56ae40; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56ae40((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56ae40(this); return this; }
+
+
+extern "C" unsigned char vtable_56ae90[]; extern "C" void __cdecl release_buffer_56ae90(void*); extern "C" void __cdecl release_object_56ae90(void*);
+class Leaf_56ae90 { public: void* get(unsigned int flags); };
+void* Leaf_56ae90::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56ae90; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56ae90((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56ae90(this); return this; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<CellClass *>::Fetch (0x0056ACD0; VectorClass<CellClass *> vtable 0x007a59b8 slot 6).
 // DynamicVectorClass<HashObject<unsigned int, unsigned int>>::Clear (0x0056AD40; DynamicVectorClass<HashObject<unsigned int, unsigned int>> vtable 0x007a5a78 slot 3).
@@ -11860,6 +11923,16 @@ template <> bool HashTableClass<unsigned int, SubzoneConnectionStruct>::Add_Obje
 // DynamicVectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::ID_object (0x0056C180).
 
 
+extern "C" unsigned char vtable_56c1b0[]; extern "C" void __cdecl release_buffer_56c1b0(void*); extern "C" void __cdecl release_object_56c1b0(void*);
+class Leaf_56c1b0 { public: void* get(unsigned int flags); };
+void* Leaf_56c1b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56c1b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56c1b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56c1b0(this); return this; }
+
+
+extern "C" unsigned char vtable_56c200[]; extern "C" void __cdecl release_buffer_56c200(void*); extern "C" void __cdecl release_object_56c200(void*);
+class Leaf_56c200 { public: void* get(unsigned int flags); };
+void* Leaf_56c200::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56c200; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56c200((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56c200(this); return this; }
+
+
 // VectorClass<SubzoneTrackingStruct> scalar deleting destructor (??_G) (0x0056C250)
 // Compiler generated with the template vtable.
 // No source of its own: emitted by this unit (the Map unit, population-2652).
@@ -11891,6 +11964,26 @@ SubzoneTrackingStruct &SubzoneTrackingStruct::operator=(SubzoneTrackingStruct co
 // its real fields are not recovered.
 // VectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::Resize (0x0056C6D0).
 // VectorClass<HashObject<unsigned int, SubzoneConnectionStruct>>::ID_object (0x0056C800).
+
+
+extern "C" unsigned char vtable_56c870[]; extern "C" void __cdecl release_buffer_56c870(void*); extern "C" void __cdecl release_object_56c870(void*);
+class Leaf_56c870 { public: void* get(unsigned int flags); };
+void* Leaf_56c870::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56c870; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56c870((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56c870(this); return this; }
+
+
+extern "C" unsigned char vtable_56c8c0[]; extern "C" void __cdecl release_buffer_56c8c0(void*); extern "C" void __cdecl release_object_56c8c0(void*);
+class Leaf_56c8c0 { public: void* get(unsigned int flags); };
+void* Leaf_56c8c0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56c8c0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56c8c0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56c8c0(this); return this; }
+
+
+extern "C" unsigned char vtable_56c910[]; extern "C" void __cdecl release_buffer_56c910(void*); extern "C" void __cdecl release_object_56c910(void*);
+class Leaf_56c910 { public: void* get(unsigned int flags); };
+void* Leaf_56c910::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56c910; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56c910((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56c910(this); return this; }
+
+
+extern "C" unsigned char vtable_56c960[]; extern "C" void __cdecl release_buffer_56c960(void*); extern "C" void __cdecl release_object_56c960(void*);
+class Leaf_56c960 { public: void* get(unsigned int flags); };
+void* Leaf_56c960::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_56c960; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_56c960((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_56c960(this); return this; }
 
 
 // DynamicVectorClass<SubzoneConnectionStruct>::operator= (0x0056C9B0)

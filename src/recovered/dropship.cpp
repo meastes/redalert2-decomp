@@ -173,6 +173,10 @@ int __fastcall Unknown4A6AE0Owner::Find_Type_Index_004A6B50(TechnoTypeClass *typ
 }
 
 
+class Leaf_4a6930 { public: void get(); };
+void Leaf_4a6930::get() {  }
+
+
 // The dropship loadout screen (0x004A6B90): TibSun's Dropship_Screen (dropship.cpp), with RA2's
 // four green lights, the depth buffer standing in for TibSun's alpha buffer and the loadouts
 // stored in the player house (+0x5560).
@@ -1077,3 +1081,48 @@ void __fastcall Draw_Type_Details_004a97b0(Surface *background, ConvertClass *co
         }
     }
 }
+
+
+extern "C" void __cdecl release_4a9b00(void*);
+class Cleanup_4a9b00 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_4a9b00::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_4a9b00(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" void __cdecl release_4a9b60(void*);
+class Cleanup_4a9b60 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_4a9b60::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_4a9b60(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" unsigned char vtable_4aa080[]; extern "C" void __cdecl release_buffer_4aa080(void*); extern "C" void __cdecl release_object_4aa080(void*);
+class Leaf_4aa080 { public: void* get(unsigned int flags); };
+void* Leaf_4aa080::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4aa080; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4aa080((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4aa080(this); return this; }
+
+
+extern "C" unsigned char vtable_4aa0d0[]; extern "C" void __cdecl release_buffer_4aa0d0(void*); extern "C" void __cdecl release_object_4aa0d0(void*);
+class Leaf_4aa0d0 { public: void* get(unsigned int flags); };
+void* Leaf_4aa0d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4aa0d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4aa0d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4aa0d0(this); return this; }
+
+
+extern "C" unsigned char vtable_4aa120[]; extern "C" void __cdecl release_buffer_4aa120(void*); extern "C" void __cdecl release_object_4aa120(void*);
+class Leaf_4aa120 { public: void* get(unsigned int flags); };
+void* Leaf_4aa120::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4aa120; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4aa120((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4aa120(this); return this; }
+
+
+extern "C" unsigned char vtable_4aa170[]; extern "C" void __cdecl release_buffer_4aa170(void*); extern "C" void __cdecl release_object_4aa170(void*);
+class Leaf_4aa170 { public: void* get(unsigned int flags); };
+void* Leaf_4aa170::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4aa170; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4aa170((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4aa170(this); return this; }
+
+
+extern "C" unsigned char vtable_4aa1c0[]; extern "C" void __cdecl release_buffer_4aa1c0(void*); extern "C" void __cdecl release_object_4aa1c0(void*);
+class Leaf_4aa1c0 { public: void* get(unsigned int flags); };
+void* Leaf_4aa1c0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4aa1c0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4aa1c0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4aa1c0(this); return this; }
+
+
+extern "C" unsigned char table_4aa210[]; extern "C" void* __cdecl storage_4aa210(unsigned int);
+class Storage_4aa210 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4aa210::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4aa210; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4aa210(requested << 2); owns=1; } return this; }
+
+
+extern "C" unsigned char table_4aa260[]; extern "C" void* __cdecl storage_4aa260(unsigned int);
+class Storage_4aa260 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4aa260::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4aa260; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4aa260(requested << 2); owns=1; } return this; }

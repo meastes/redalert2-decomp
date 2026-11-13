@@ -5374,6 +5374,26 @@ void BuildingClass::Factory_AI_0044b480()
 }
 
 
+// 0x0044b760: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void unknown_empty_0044b760(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0044b760 {
+
+void  unknown_empty_0044b760(void)
+{
+    return;
+}
+
+}  // namespace seed_0044b760
+
+
 // BuildingClass 0x0044B770: the delayed-fire countdown. At zero, action 1 fires the weapon recorded in the
 // coordinate's X at the target (a prism tower's support count raises the bullet's damage), action 2 creates
 // the support laser toward the recorded coordinate.
@@ -5894,6 +5914,48 @@ void BuildingClass::unknown_44d070(bool damaged)
 }
 
 
+// 0x0044d030: function not yet identified
+//
+// Body: 63 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall unknown_mark_anims_0044d030(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0044d030 {
+
+struct Owner_0044d030 { void unknown_mark_anims_0044d030(int slot); };
+
+void Owner_0044d030::unknown_mark_anims_0044d030(int slot)
+{
+    int self = (int)this;
+    int *anim;
+    int item;
+
+    if (slot == -2) {
+        anim = (int *)(self + 0x454);
+        item = (int)(0x12);
+        do {
+            if (*anim != 0) {
+                *(unsigned char *)(*anim + 0x17d) = 1;
+            }
+            anim = (int *)(anim + 1);
+            item = (int)(item + -1);
+        } while (item != 0);
+        return;
+    }
+    item = (int)(*(int *)(self + 0x454 + slot * 4));
+    if (item != 0) {
+        *(unsigned char *)(item + 0x17d) = 1;
+    }
+    return;
+}
+
+}  // namespace seed_0044d030
+
+
 // void BuildingClass::unknown_44d0f0(ConvertClass *value, int frame) (0x0044D0F0)
 // Gives each animation in unknown_454 the value and frame (when its type has
 // +0x318 set) and then the building's layer (slot 79 expands it).
@@ -5950,6 +6012,81 @@ void BuildingClass::unknown_44d2d0(int layer)
         }
     }
 }
+
+
+// 0x0044d320: function not yet identified
+//
+// Body: 89 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall FUN_0044d320(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0044d320 {
+
+void __fastcall FUN_0044d320(int self)
+{
+    int anim;
+    int offset;
+    int *slot;
+
+    *(unsigned char *)(self + 0x530) = 0;
+    offset = (int)(0);
+    slot = (int *)(self + 0x454);
+    do {
+        if ((*(char *)(*(int *)(self + 0x418) + 0xd14 + offset) != '\0') &&
+              (anim = *slot, anim != 0)) {
+            *(unsigned char *)(anim + 0x102) = 1;
+            *(unsigned char *)(anim + 0x103) = 0;
+            *(unsigned int *)(anim + 0x104) = *(unsigned int *)(anim + 0x98);
+            *(unsigned char *)(anim + 0x101) = 1;
+        }
+        offset = (int)(offset + 0x44);
+        slot = (int *)(slot + 1);
+    } while (offset < 0x4c8);
+    return;
+}
+
+}  // namespace seed_0044d320
+
+
+// 0x0044d380: function not yet identified
+//
+// Body: 76 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_0044d380(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0044d380 {
+
+void __fastcall FUN_0044d380(int self)
+{
+    int anim;
+    int offset;
+    int *slot;
+
+    *(unsigned char *)(self + 0x530) = 1;
+    offset = (int)(0);
+    slot = (int *)(self + 0x454);
+    do {
+        if ((*(char *)(*(int *)(self + 0x418) + 0xd14 + offset) != '\0') &&
+              (anim = *slot, anim != 0)) {
+            *(unsigned char *)(anim + 0x102) = 0;
+            *(unsigned char *)(anim + 0x103) = 1;
+            *(unsigned char *)(anim + 0x101) = 0;
+        }
+        offset = (int)(offset + 0x44);
+        slot = (int *)(slot + 1);
+    } while (offset < 0x4c8);
+    return;
+}
+
+}  // namespace seed_0044d380
 
 
 // int BuildingClass::unknown_slot292() (0x0044D3D0, slot 292)
@@ -8429,6 +8566,97 @@ bool BuildingClass::Cell_Is_Impassable_Row_00453af0(CellClass const *cell)
 }
 
 
+class Leaf_453b50 { public: bool get(); };
+bool Leaf_453b50::get() { return false; }
+
+
+// 0x00453b60: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 2 sites (data).
+// Ghidra prototype: undefined1 unknown_return_true_00453b60(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00453b60 {
+
+unsigned char __stdcall unknown_return_true_00453b60(int unused_0)
+{
+    return 1;
+}
+
+}  // namespace seed_00453b60
+
+
+class Leaf_453b70 { public: unsigned int get(); };
+unsigned int Leaf_453b70::get() { return 2; }
+
+
+// 0x00453b80: function not yet identified
+//
+// Body: 15 bytes (frozen inventory bound).
+// Referenced from 2 sites (data).
+// Ghidra prototype: void unknown_none_cell_00453b80(undefined4 *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00453b80 {
+
+extern "C" unsigned int _cell_none_0084ed10;
+
+void __stdcall unknown_none_cell_00453b80(unsigned int *result)
+{
+    *result = _cell_none_0084ed10;
+    return;
+}
+
+}  // namespace seed_00453b80
+
+
+class Leaf_453b90 { public: void get(unsigned int a1); };
+void Leaf_453b90::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int spare_a; unsigned int spare_b; }
+
+
+class Leaf_453ba0 { public: bool get(); };
+bool Leaf_453ba0::get() { return false; }
+
+
+class Leaf_453bb0 { public: void get(); };
+void Leaf_453bb0::get() {  }
+
+
+class Leaf_453bc0 { public: bool get(); };
+bool Leaf_453bc0::get() { return false; }
+
+
+// 0x00453bd0: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 2 sites (data).
+// Ghidra prototype: undefined1 unknown_return_false_00453bd0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00453bd0 {
+
+unsigned char __stdcall unknown_return_false_00453bd0(int unused_0)
+{
+    return 0;
+}
+
+}  // namespace seed_00453bd0
+
+
+class Leaf_453be0 { public: void get(unsigned int a1, unsigned int a2); };
+void Leaf_453be0::get(unsigned int a1, unsigned int a2) { unsigned int self = (unsigned int)this; unsigned int spare_a; unsigned int spare_b; }
+
+
 // int BuildingClass::Size_Of() const (0x00453BF0, slot 12): inline in shared/building.hpp, emitted with the unit's vtable; no source of its own.
 
 
@@ -8458,6 +8686,11 @@ CoordStruct BuildingClass::unknown_slot42() const
 // line. No source of its own.
 
 
+extern "C" void __cdecl release_453de0(void*);
+class Cleanup_453de0 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_453de0::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_453de0(pointer); items=0; } owns=0; count=0; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<InfantryClass *>::Clear (0x00453D20; DynamicVectorClass<InfantryClass *> vtable 0x0079d054 slot 3).
 // DynamicVectorClass<InfantryClass *>::ID_pointer (0x00453D50; DynamicVectorClass<InfantryClass *> vtable 0x0079d054 slot 5).
@@ -8466,6 +8699,10 @@ CoordStruct BuildingClass::unknown_slot42() const
 // DynamicVectorClass<FoggedObjectClass *>::ID_pointer (0x00453DB0; DynamicVectorClass<FoggedObjectClass *> vtable 0x0079d17c slot 5).
 // VectorClass<FoggedObjectClass *>::Fetch (0x00453DD0; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 6).
 // VectorClass<Reestablish *>::Fetch (0x00453E30; VectorClass<Reestablish *> vtable 0x0079d0f0 slot 6).
+
+
+class Leaf_453e40 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_453e40::get(unsigned int a1, unsigned int a2, unsigned int a3) { unsigned int scratch = (unsigned int)this; unsigned int result; unsigned int value; result = scratch; scratch = a1; value = *(unsigned int*)(scratch); *(unsigned int*)(result) = value; scratch = *(unsigned int*)(scratch + 4); value = a2; *(unsigned int*)(result + 4) = scratch; scratch = a3; *(unsigned int*)(result + 8) = value; *(unsigned int*)(result + 0xc) = scratch; return result; }
 
 
 // IPiggyback pointer assignment, original 0x00453E70.
@@ -8483,6 +8720,64 @@ template <> void UnknownComPtr<ILocomotion,&unknown_uuid_ILocomotion_7ce600>::_A
     if(Pointer!=0) Pointer->AddRef();
 }
 #pragma auto_inline(on)
+
+
+// 0x00453eb0: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 17 sites (unconditional call).
+// Ghidra prototype: int __fastcall CDTimer_Value_00453eb0(int *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00453eb0 {
+
+extern "C" unsigned int DAT_00a40d2c;
+
+int __fastcall CDTimer_Value_00453eb0(int *timer)
+{
+    int remaining;
+    int elapsed;
+
+    remaining = (int)(timer[2]);
+    if (*timer != -1) {
+        elapsed = (int)(DAT_00a40d2c - *timer);
+        if (elapsed < remaining) {
+            return remaining - elapsed;
+        }
+        remaining = (int)(0);
+    }
+    return remaining;
+}
+
+}  // namespace seed_00453eb0
+
+
+extern "C" unsigned char vtable_454710[]; extern "C" void __cdecl release_buffer_454710(void*); extern "C" void __cdecl release_object_454710(void*);
+class Leaf_454710 { public: void* get(unsigned int flags); };
+void* Leaf_454710::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_454710; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_454710((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_454710(this); return this; }
+
+
+extern "C" unsigned char vtable_454760[]; extern "C" void __cdecl release_buffer_454760(void*); extern "C" void __cdecl release_object_454760(void*);
+class Leaf_454760 { public: void* get(unsigned int flags); };
+void* Leaf_454760::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_454760; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_454760((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_454760(this); return this; }
+
+
+extern "C" unsigned char vtable_4547b0[]; extern "C" void __cdecl release_buffer_4547b0(void*); extern "C" void __cdecl release_object_4547b0(void*);
+class Leaf_4547b0 { public: void* get(unsigned int flags); };
+void* Leaf_4547b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4547b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4547b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4547b0(this); return this; }
+
+
+extern "C" unsigned char vtable_454800[]; extern "C" void __cdecl release_buffer_454800(void*); extern "C" void __cdecl release_object_454800(void*);
+class Leaf_454800 { public: void* get(unsigned int flags); };
+void* Leaf_454800::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_454800; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_454800((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_454800(this); return this; }
+
+
+extern "C" unsigned char vtable_454850[]; extern "C" void __cdecl release_buffer_454850(void*); extern "C" void __cdecl release_object_454850(void*);
+class Leaf_454850 { public: void* get(unsigned int flags); };
+void* Leaf_454850::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_454850; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_454850((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_454850(this); return this; }
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -8511,6 +8806,26 @@ template <> void UnknownComPtr<ILocomotion,&unknown_uuid_ILocomotion_7ce600>::_A
 // VectorClass<FoggedObjectClass *>::ID_pointer (0x004549C0; VectorClass<FoggedObjectClass *> vtable 0x0079d19c slot 5).
 
 
+extern "C" unsigned char vtable_4549e0[]; extern "C" void __cdecl release_buffer_4549e0(void*); extern "C" void __cdecl release_object_4549e0(void*);
+class Leaf_4549e0 { public: void* get(unsigned int flags); };
+void* Leaf_4549e0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4549e0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4549e0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4549e0(this); return this; }
+
+
+extern "C" unsigned char vtable_454a30[]; extern "C" void __cdecl release_buffer_454a30(void*); extern "C" void __cdecl release_object_454a30(void*);
+class Leaf_454a30 { public: void* get(unsigned int flags); };
+void* Leaf_454a30::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_454a30; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_454a30((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_454a30(this); return this; }
+
+
+extern "C" unsigned char vtable_454a80[]; extern "C" void __cdecl release_buffer_454a80(void*); extern "C" void __cdecl release_object_454a80(void*);
+class Leaf_454a80 { public: void* get(unsigned int flags); };
+void* Leaf_454a80::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_454a80; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_454a80((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_454a80(this); return this; }
+
+
+extern "C" unsigned char table_454ad0[]; extern "C" void* __cdecl storage_454ad0(unsigned int);
+class Storage_454ad0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_454ad0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_454ad0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_454ad0(requested << 2); owns=1; } return this; }
+
+
 // bool DynamicVectorClass<AbstractClass *>::Delete(int index) (0x00454B20)
 // Instantiated from shared/vector_class.hpp; called by ~BuildingClass for
 // the lists at 0x00AC0BF8 and 0x00AC0C80.
@@ -8521,6 +8836,11 @@ template <> void UnknownComPtr<ILocomotion,&unknown_uuid_ILocomotion_7ce600>::_A
 // Instantiated from shared/vector_class.hpp; called by ~BuildingClass for
 // the building list (0x00A40AF8).
 // @symbol ?Delete@?$DynamicVectorClass@PAVBuildingClass@@@@QAE_NH@Z
+
+
+extern "C" unsigned char table_454ba0[]; extern "C" void* __cdecl storage_454ba0(unsigned int);
+class Storage_454ba0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_454ba0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_454ba0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_454ba0(requested << 2); owns=1; } return this; }
 
 
 // HRESULT UnknownComPtr<IPersist>::Query(UnknownComPtr<ILocomotion> const &other) (0x00454BF0)

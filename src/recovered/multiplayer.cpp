@@ -881,6 +881,30 @@ void __fastcall MultiplayerGameMode::Read_Game_Modes_5b8490(Wstring const &secti
 }
 
 
+// 0x005b8bc0: function not yet identified
+//
+// Owner: MultiplayerGameMode::InitializerBase, stores the MultiplayerGameMode::InitializerBase vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_005b8bc0(undefined4 *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005b8bc0 {
+
+extern "C" void* PTR_FUN_007a72b0;
+
+void __fastcall FUN_005b8bc0(unsigned int *param_1)
+{
+    *param_1 = (unsigned int)(&PTR_FUN_007a72b0);
+    return;
+}
+
+}  // namespace seed_005b8bc0
+
+
 // void __fastcall MultiplayerGameMode::unknown_init_modes_5b8bd0() -- 0x005B8BD0
 // Recreates the mode list: deletes the registered modes (0x005B8D40, expanded here) and registers
 // the six modes by name with their Initializer<T> (whose Create and scalar deleting destructor
@@ -921,6 +945,39 @@ void MultiplayerGameMode::unknown_delete_modes_5b8d40()
 // vtable by the constructor 0x005B6CD0.
 
 
+// 0x005b8ec0: function not yet identified
+//
+// Owner: MultiplayerGameMode::InitializerBase, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_005b8ec0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005b8ec0 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007a72b0;
+
+struct Owner_005b8ec0 { unsigned int * FUN_005b8ec0(unsigned char param_2); };
+
+unsigned int * Owner_005b8ec0::FUN_005b8ec0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007a72b0);
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_005b8ec0
+
+
 // MultiplayerGameMode::Initializer<MultiplayerBattle> scalar deleting destructor (0x005B8EE0)
 // Compiler-generated for the template class of shared/multiplayer_game_mode.hpp (Initializer<T>).
 // No source of its own: emitted by the MultiplayerGameMode unit (unknown_init_modes_5b8bd0).
@@ -949,6 +1006,38 @@ void MultiplayerGameMode::unknown_delete_modes_5b8d40()
 // MultiplayerGameMode::Initializer<MPCooperative> scalar deleting destructor (0x005B8F80)
 // Compiler-generated for the template class of shared/multiplayer_game_mode.hpp (Initializer<T>).
 // No source of its own: emitted by the MultiplayerGameMode unit (unknown_init_modes_5b8bd0).
+
+
+// 0x005b9000: function not yet identified
+//
+// Owner: DynamicVectorClass<MultiplayerGameMode *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
+// Body: 42 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void __fastcall FUN_005b9000(int param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005b9000 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+
+void __fastcall FUN_005b9000(int param_1)
+{
+    *(unsigned int *)(param_1 + 0x10) = 0;
+    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
+        *(unsigned int *)(param_1 + 4) = 0;
+    }
+    *(unsigned char *)(param_1 + 0xd) = 0;
+    *(unsigned int *)(param_1 + 8) = 0;
+    return;
+}
+
+}  // namespace seed_005b9000
 
 
 // DynamicVectorClass<MultiplayerGameMode *>::ID(MultiplayerGameMode * const *) (0x005B9030)
@@ -984,3 +1073,92 @@ void MultiplayerGameMode::unknown_delete_modes_5b8d40()
 // MultiplayerGameMode::Initializer<MPCooperative>::Create(...) (0x005B91A0)
 // Template member instantiated from shared/multiplayer_game_mode.hpp (Initializer<T>).
 // No source of its own: emitted by the MultiplayerGameMode unit (unknown_init_modes_5b8bd0).
+
+
+// Original region: 0x005b95c0 (93 body bytes, 3 independently frozen NOP bytes).
+// Exact target SHA256: e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Purpose: initialize an inferred four-byte-element storage wrapper.
+// Class/API identity and the three unknown field purposes remain unresolved.
+
+extern "C" void* __cdecl allocate_storage_005b95c0(unsigned int byte_count);
+extern "C" unsigned char base_dispatch_005b95c0[];
+extern "C" unsigned char derived_dispatch_005b95c0[];
+
+class WordStorage_005b95c0 {
+    unsigned char* dispatch_table;
+    unsigned int* storage;
+    unsigned int capacity;
+    unsigned char unknown_0x0c;
+    unsigned char owns_storage;
+    // Bytes 0x0e..0x0f are alignment padding and are not written.
+    unsigned int unknown_0x10;
+    unsigned int unknown_0x14;
+
+public:
+    WordStorage_005b95c0* initialize(unsigned int requested_capacity,
+                                unsigned int* supplied_storage);
+};
+
+typedef char WordStorage_005b95c0_size_check[(sizeof(WordStorage_005b95c0) == 24) ? 1 : -1];
+
+WordStorage_005b95c0* WordStorage_005b95c0::initialize(
+    unsigned int requested_capacity,
+    unsigned int* supplied_storage)
+{
+    storage = 0;
+    capacity = requested_capacity;
+    unknown_0x0c = 1;
+    owns_storage = 0;
+    dispatch_table = base_dispatch_005b95c0;
+
+    // A zero capacity ignores even a nonnull supplied pointer.
+    if (requested_capacity != 0) {
+        if (supplied_storage != 0) {
+            storage = supplied_storage;
+        } else {
+            // Preserve 32-bit wrapping and ownership even on a null result.
+            storage = (unsigned int*)allocate_storage_005b95c0(requested_capacity << 2);
+            owns_storage = 1;
+        }
+    }
+
+    dispatch_table = derived_dispatch_005b95c0;
+    unknown_0x14 = 10;
+    unknown_0x10 = 0;
+    return this;
+}
+
+
+extern "C" unsigned char vtable_5b9700[]; extern "C" void __cdecl release_buffer_5b9700(void*); extern "C" void __cdecl release_object_5b9700(void*);
+class Leaf_5b9700 { public: void* get(unsigned int flags); };
+void* Leaf_5b9700::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5b9700; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5b9700((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5b9700(this); return this; }
+
+
+extern "C" unsigned char vtable_5b9750[]; extern "C" void __cdecl release_buffer_5b9750(void*); extern "C" void __cdecl release_object_5b9750(void*);
+class Leaf_5b9750 { public: void* get(unsigned int flags); };
+void* Leaf_5b9750::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5b9750; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5b9750((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5b9750(this); return this; }
+
+
+extern "C" unsigned char vtable_5b97a0[]; extern "C" void __cdecl release_buffer_5b97a0(void*); extern "C" void __cdecl release_object_5b97a0(void*);
+class Leaf_5b97a0 { public: void* get(unsigned int flags); };
+void* Leaf_5b97a0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5b97a0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5b97a0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5b97a0(this); return this; }
+
+
+extern "C" unsigned char vtable_5b97f0[]; extern "C" void __cdecl release_buffer_5b97f0(void*); extern "C" void __cdecl release_object_5b97f0(void*);
+class Leaf_5b97f0 { public: void* get(unsigned int flags); };
+void* Leaf_5b97f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5b97f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5b97f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5b97f0(this); return this; }
+
+
+extern "C" unsigned char table_5b9840[]; extern "C" void* __cdecl storage_5b9840(unsigned int);
+class Storage_5b9840 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_5b9840::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_5b9840; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_5b9840(requested << 2); owns=1; } return this; }
+
+
+extern "C" unsigned char table_5b9890[]; extern "C" void* __cdecl storage_5b9890(unsigned int);
+class Storage_5b9890 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_5b9890::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_5b9890; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_5b9890(requested << 2); owns=1; } return this; }
+
+
+extern "C" unsigned char table_5b98e0[]; extern "C" void* __cdecl storage_5b98e0(unsigned int);
+class Storage_5b98e0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_5b98e0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_5b98e0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_5b98e0(requested << 2); owns=1; } return this; }

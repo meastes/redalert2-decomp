@@ -380,14 +380,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_run_716f40_00716f40.cpp",
+   "source": "src/recovered/voxdrsys.cpp",
    "old": "    UnknownWorker_716f40 worker(unknown_buffer_ae3008, unknown_buffer_af4608);\n    int result = worker.Run(source);\n    unknown_ae3004 = worker.unknown_00;\n    unknown_af660c = worker.unknown_04;\n    unknown_ae2fe8 = worker.unknown_08;\n    unknown_af6608 = worker.unknown_0c;",
    "new": "    // native: the worker is VoxelPaletteLibrary (shared/unknown_voxel_palette.hpp; same ctor 0x0071BD00, Read_File 0x0071BDE0, dtor 0x0071BD70).\n    VoxelPaletteLibrary worker((unsigned char *)unknown_buffer_ae3008, (unsigned char *)unknown_buffer_af4608);\n    int result = worker.Read_File((FileClass *)source);\n    unknown_ae3004 = worker.Header.unknown_00;\n    unknown_af660c = worker.Header.unknown_04;\n    unknown_ae2fe8 = worker.Header.unknown_08;\n    unknown_af6608 = worker.Header.unknown_0c;",
    "why": "The row's local view UnknownWorker_716f40 (ctor 0x0071BD00, Run 0x0071BDE0, dtor 0x0071BD70) is the accepted VoxelPaletteLibrary at the same addresses; its 0x20-byte layout matches (Header's four words first). The local constructor's declaration disagrees with the definition (listed in Scout1061's signature mismatches), so natively the unit uses the shared class. VC6 meaning unchanged.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_run_716f40_00716f40.cpp",
+   "source": "src/recovered/voxdrsys.cpp",
    "old": "class UnknownWorker_716f40 {",
    "new": "#include \"shared/unknown_voxel_palette.hpp\"\nclass FileClass;\nclass UnknownWorker_716f40 {",
    "why": "Include for the fixup above.",
@@ -1148,56 +1148,56 @@
    "why": "Diagnostic (Scout1133, M16): with RA2_NATIVE_SWIZZLE_TRACE=1 each recorded field remembers its caller (the Load that asked), which Process_Tables' unmatched report prints. No behaviour change."
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_table_value_00529300.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "    UnknownFrame_00529300 *frames[1];    // +0x10\n",
    "new": "    ra2port::IsoTileRef frames[1];    // +0x10 (NATIVE: ra2port::IsoTileRef, the image's per-cell record slots)\n",
    "why": "Scout1142: an unowned view of IsoTileImageStruct (the tile type's image, slot 39) reads the per-cell record slots +0x10 as 32-bit record pointers; natively the slots are ra2port::IsoTileRef (see the isometric_tile_type.hpp fixup), so the 8-byte pointer array read the wrong slots and Land_Type 0x00529300 answered clear (0) for water: ships and amphibious paths had no water cells (Allied 1). The slot type is IsoTileRef and the read casts it to the record.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_table_value_00529300.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "        UnknownFrame_00529300 *record = image->frames[frame % (image->unknown_count_b * image->unknown_count_a)];\n",
    "new": "        UnknownFrame_00529300 *record = (UnknownFrame_00529300 *)image->frames[frame % (image->unknown_count_b * image->unknown_count_a)];   // NATIVE: ra2port::IsoTileRef\n",
    "why": "See the frames[] fixup above (Scout1142).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_extent_0052dfa0.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "    UnknownFrame_0052dfa0 *frames[1];    // +0x10\n",
    "new": "    ra2port::IsoTileRef frames[1];    // +0x10 (NATIVE: ra2port::IsoTileRef, the image's per-cell record slots)\n",
    "why": "Scout1142: an unowned view of IsoTileImageStruct (the tile type's image, slot 39) reads the per-cell record slots +0x10 as 32-bit record pointers; natively the slots are ra2port::IsoTileRef (see the isometric_tile_type.hpp fixup), so the 8-byte pointer array read the wrong slots and Land_Type 0x00529300 answered clear (0) for water: ships and amphibious paths had no water cells (Allied 1). The slot type is IsoTileRef and the read casts it to the record.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_extent_0052dfa0.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "        UnknownFrame_0052dfa0 *record = image->frames[frame];\n",
    "new": "        UnknownFrame_0052dfa0 *record = (UnknownFrame_0052dfa0 *)image->frames[frame];   // NATIVE: ra2port::IsoTileRef\n",
    "why": "See the frames[] fixup above (Scout1142).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_table_value_00529300.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "int UnknownImageOwner_00529300::unknown_frame_table_value_00529300(int frame)\n{",
    "new": "void *Native_Object_Type_Image(void *object);   // NATIVE (link/behaviour_m18.cpp)\nint UnknownImageOwner_00529300::unknown_frame_table_value_00529300(int frame)\n{",
    "why": "See the image call fixup below (Scout1142).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_table_value_00529300.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "    UnknownImage_00529300 *image = unknown_image_slot39();\n",
    "new": "    UnknownImage_00529300 *image = (UnknownImage_00529300 *)Native_Object_Type_Image(this);   // NATIVE: the real ObjectTypeClass slot 39 (link/behaviour_m18.cpp)\n",
    "why": "Scout1142: this view of ObjectTypeClass (IsometricTileTypeClass) lists the VC6 vtable as 40 plain virtual slots to call slot 39 (ObjectTypeClass::Get_Image_Data, the image). The native vtable of the real class has another order and size (Itanium: two destructor entries, the COM interface layout), so natively slot 39 is entry 45 and the view called another function: the image was null and Land_Type 0x00529300 answered 0 (clear) for every tile, water included (Allied 1: no ship or amphibious path entered water). The call goes to the real virtual through Native_Object_Type_Image (link/behaviour_m18.cpp).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_extent_0052dfa0.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "int UnknownImageOwner_0052dfa0::unknown_frame_extent_0052dfa0(int frame)\n{",
    "new": "void *Native_Object_Type_Image(void *object);   // NATIVE (link/behaviour_m18.cpp)\nint UnknownImageOwner_0052dfa0::unknown_frame_extent_0052dfa0(int frame)\n{",
    "why": "See the image call fixup below (Scout1142).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_frame_extent_0052dfa0.cpp",
+   "source": "src/recovered/isotype.cpp",
    "old": "    UnknownImage_0052dfa0 *image = unknown_image_slot39();\n",
    "new": "    UnknownImage_0052dfa0 *image = (UnknownImage_0052dfa0 *)Native_Object_Type_Image(this);   // NATIVE: the real ObjectTypeClass slot 39 (link/behaviour_m18.cpp)\n",
    "why": "Scout1142: this view of ObjectTypeClass (IsometricTileTypeClass) lists the VC6 vtable as 40 plain virtual slots to call slot 39 (ObjectTypeClass::Get_Image_Data, the image). The native vtable of the real class has another order and size (Itanium: two destructor entries, the COM interface layout), so natively slot 39 is entry 45 and the view called another function: the image was null and Land_Type 0x00529300 answered 0 (clear) for every tile, water included (Allied 1: no ship or amphibious path entered water). The call goes to the real virtual through Native_Object_Type_Image (link/behaviour_m18.cpp).",
@@ -1883,14 +1883,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/005c8680.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "(unsigned short *)(*(unsigned int *)(unknown_lobby_players_00a3fa80 + index * 4))",
    "new": "Native_Session_Player_Name(index)",
    "why": "0x005C8680 (is session player param_1 the host: its name against the host name at 0x00A3F618) reads Session.Players' vector pointer (0x00A3FA80) and its element as 32-bit integers; natively they are 64-bit pointers in unknown_players_a3fa7c, so the read is cut (the LAN lobby's player list, Net2_Display_Users 0x005BBDD0, calls it for every player). The element's name comes from the session list itself (native helper in native/link/behaviour_r9_lan.cpp). Scout1209 r9.",
    "verified": true
   },
   {
-   "source": "src/recovered/005c8680.cpp",
+   "source": "src/recovered/netshare.cpp",
    "old": "namespace seed_005c8680 {\n",
    "new": "unsigned short *Native_Session_Player_Name(int index);   // NATIVE: native/link/behaviour_r9_lan.cpp\nnamespace seed_005c8680 {\n",
    "why": "Declares the helper the row above calls (Scout1209 r9).",
@@ -2625,14 +2625,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Fast_Sin_004ba480.cpp",
+   "source": "src/recovered/fastmath.cpp",
    "old": "    float value = (float)angle;\n    int doubled = (int)(value * unknown_sin_scale_7d8048);\n",
    "new": "    int doubled = (int)(angle * unknown_sin_scale_7d8048);   /* NATIVE: the double angle times the float scale, unnarrowed, as the original's x87 (Scout1281) */\n",
    "why": "The original (0x004BA480: fld qword angle, fmul dword scale, call _ftol) multiplies the double angle by the float scale in the x87 register at the game's 53-bit precision; VC6 without /Op never stores the float local, so 'value' is never narrowed. Clang narrows it (fcvt s0, d0) and multiplies in float, which picks a neighbouring table entry for 5 of the 65,536 facings (Move_Coord, Random_Cell_In_Zone 0x004ECA50; codex4 r556). Natively the product is taken in double, as the original's: with the game thread rounding toward zero (crt.cpp _controlfp), Move_Coord then equals the original's x87 model for every facing and distance 768-1536 (Scout1281, 50,397,184 cases, 0 differ; 3,294 differed before). Byte-neutral in VC6 not yet proven (the same expression with the local removed). VC6 check (Scout1281 r32, diff_candidate.py with the real compiler): the edited text is NOT byte-identical in VC6: fld dword scale; fmul qword angle (operands swapped; 90.91 at the accepted /O2 /Ob2 /G5 /Gy, as are `unknown_sin_scale_7d8048 * angle` and a double local); the accepted text (the float local VC6 never stores) is the one that reproduces the original, so this is a native-only fixup and is never migrated into src/. It cannot affect the exact build: fixups.json is read only by native/tools (native_units.py, view_audit.py) and applied to the native overlay copy; build.command and tools/original_target compile src/ unchanged. Verified: the native behaviour against the original's x87 model (r31) and the exact build unaffected by construction.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Fast_Cos_004ba4d0.cpp",
+   "source": "src/recovered/fastmath.cpp",
    "old": "    float value = (float)angle;\n    int doubled = (int)(value * unknown_cos_scale_7d804c);\n",
    "new": "    int doubled = (int)(angle * unknown_cos_scale_7d804c);   /* NATIVE: the double angle times the float scale, unnarrowed, as the original's x87 (Scout1281) */\n",
    "why": "The original (0x004BA4D0: fld qword angle, fmul dword scale, call _ftol) multiplies the double angle by the float scale in the x87 register at the game's 53-bit precision; VC6 without /Op never stores the float local, so 'value' is never narrowed. Clang narrows it (fcvt s0, d0) and multiplies in float, which picks a neighbouring table entry for 5 of the 65,536 facings (Move_Coord, Random_Cell_In_Zone 0x004ECA50; codex4 r556). Natively the product is taken in double, as the original's: with the game thread rounding toward zero (crt.cpp _controlfp), Move_Coord then equals the original's x87 model for every facing and distance 768-1536 (Scout1281, 50,397,184 cases, 0 differ; 3,294 differed before). Byte-neutral in VC6 not yet proven (the same expression with the local removed). VC6 check (Scout1281 r32, diff_candidate.py with the real compiler): the edited text is NOT byte-identical in VC6: fld dword scale; fmul qword angle (operands swapped); the accepted text (the float local VC6 never stores) is the one that reproduces the original, so this is a native-only fixup and is never migrated into src/. It cannot affect the exact build: fixups.json is read only by native/tools (native_units.py, view_audit.py) and applied to the native overlay copy; build.command and tools/original_target compile src/ unchanged. Verified: the native behaviour against the original's x87 model (r31) and the exact build unaffected by construction.",

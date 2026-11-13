@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 787,
+ "compile_group": 724,
  "code": [
   {
    "symbol": "_$E2",
@@ -431,9 +431,21 @@
    "entry": "005a2250",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_5a2280@@QAEPAXI@Z",
+   "entry": "005a2280",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?FUN_005a22d0@Owner_005a22d0@seed_005a22d0@@QAEPAIE@Z",
+   "entry": "005a22d0",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 5936,
+ "code_bytes": 6096,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1418,6 +1430,10 @@
    "address": "00638b30"
   },
   {
+   "symbol": "?FUN_00781d3b@seed_005a22d0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?Frame_Time@BinkClass@@QAEHXZ",
    "address": "004303c0"
   },
@@ -1670,6 +1686,10 @@
    "address": "00839958"
   },
   {
+   "symbol": "_PTR_FUN_007a6604",
+   "address": "007a6604"
+  },
+  {
    "symbol": "__CIpow",
    "address": "007821b0"
   },
@@ -1702,8 +1722,20 @@
    "address": "0078298a"
   },
   {
+   "symbol": "_release_buffer_5a2280",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_5a2280",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "_strrchr",
    "address": "00781ff0"
+  },
+  {
+   "symbol": "_vtable_5a2280",
+   "address": "007a6604"
   }
  ],
  "route": "A",
@@ -1788,25 +1820,23 @@
    "bytes": 38,
    "population": "population-2644",
    "bound": "own frozen bound (population-2644)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "005a2280",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_char_ptr/005a2280.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "005a22d0",
    "bytes": 73,
    "population": "population-66",
-   "source": "src/recovered/classes/DynamicVectorClass_char_ptr/005a22d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
-  },
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "005a2320",
@@ -1821,7 +1851,7 @@
    "bytes": 11,
    "population": "population-2393",
    "source": "src/recovered/classes/MultiplayerBattle/MultiplayerBattle_destructor_005a2360.cpp",
-   "cause": "frozen in another population's inventory pass (population-2393)"
+   "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(844) : error C2653: 'MultiplayerBattle' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -1829,7 +1859,7 @@
    "bytes": 3,
    "population": "population-2393",
    "source": "src/recovered/classes/MultiplayerBattle/MultiplayerBattle_unknown_slot12_005a2370.cpp",
-   "cause": "frozen in another population's inventory pass (population-2393)"
+   "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(852) : error C2653: 'MultiplayerBattle' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -2013,7 +2043,7 @@
    "bytes": 32,
    "population": "population-2393",
    "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_constructor_005a2530.cpp",
-   "cause": "frozen in another population's inventory pass (population-2393)"
+   "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(860) : error C2653: 'MultiplayerBattleTeam' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -2021,7 +2051,7 @@
    "bytes": 88,
    "population": "population-2393",
    "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_unknown_create_005a2550.cpp",
-   "cause": "frozen in another population's inventory pass (population-2393)"
+   "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(870) : error C2143: syntax error : missing ';' before '*'"
   },
   {
    "kind": "split",
@@ -2029,7 +2059,7 @@
    "bytes": 18,
    "population": "population-2393",
    "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_IsTeamIncluded_005a25b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2393)"
+   "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(845) : error C2653: 'MultiplayerBattleTeam' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -2037,7 +2067,7 @@
    "bytes": 18,
    "population": "population-2393",
    "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_SetPlayerTeam_005a25d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2393)"
+   "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(854) : error C2653: 'MultiplayerBattleTeam' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -2070,8 +2100,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 32,
-  "bytes": 569
+  "rows": 30,
+  "bytes": 423
  },
  "residual_flipped": {
   "rows": 0,

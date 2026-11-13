@@ -9,6 +9,140 @@
 #include "shared/crt_memory.hpp"
 
 
+// AudioChannel *__fastcall Audio_Channel_Create(AudioDevice *device) -- 0x00402040
+// Purpose: makes a channel for the device: a zero-filled block with its own
+// level sets (Levels, Settings) at neutral, the library's next-piece,
+// source-ended and finished handlers, the master levels (0x00830B50) and
+// the device's default format, then lets the device's channel driver open
+// it. Returns 0 (closing and deleting the channel) when the driver refuses.
+
+void *__cdecl operator new(unsigned int size);
+void __cdecl operator delete(void *block);
+
+AudioChannel *__fastcall Audio_Channel_Create(AudioDevice *device)
+{
+    AudioChannel *channel = (AudioChannel *)operator new(sizeof(AudioChannel));
+    memset(channel, 0, sizeof(AudioChannel));
+    Audio_List_Init_Node(channel);
+    channel->LoopCount = 0;
+    channel->Flags = 0;
+    channel->Settings.Init();
+    channel->unknown_next_block_15c = Audio_Channel_Next_Piece;
+    channel->unknown_end_of_source_160 = Audio_Channel_Source_Ended;
+    channel->unknown_stop_callback_164 = Audio_Channel_Finished;
+    channel->unknown_next_b0 = 0;
+    channel->unknown_loop_b4 = 0;
+    channel->unknown_done_b8 = 0;
+    channel->unknown_end_callback_bc = 0;
+    channel->Owner = 0;
+    channel->unknown_0c = 1;
+    channel->LoopCount = 0;
+    channel->Flags = 0;
+    channel->unknown_a0 = 0;
+    channel->unknown_levels_94 = Audio_Master_Levels;
+    channel->unknown_levels_90 = 0;
+    channel->unknown_levels_98 = 0;
+    channel->unknown_levels_9c = 0;
+    channel->Levels.Init();
+    channel->Source = 0;
+    channel->Device = device;
+    channel->Driver = device->ChannelDriver;
+    channel->Format = device->DefaultFormat;
+    channel->FormatChanged = 0;
+    channel->unknown_1a0 = 0;
+    if (device->ChannelDriver->Open(channel) != 0) {
+        if (channel != 0) {
+            channel->Driver->Close(channel);
+            operator delete(channel);
+        }
+        return 0;
+    }
+    return channel;
+}
+
+
+// void __fastcall unknown_release_and_delete(UnknownComHolder_00402170 *) -- 0x00402170
+// Purpose: calls the third entry of the function table that +0xD4 points
+// to, then frees the holder with operator delete. No direct callers.
+
+struct UnknownFunctionTable_00402170 {
+    void (*unknown_00)();
+    void (*unknown_04)();
+    void (*unknown_08)();
+};
+
+struct UnknownComHolder_00402170 {
+    char unknown_00[0xd4];
+    UnknownFunctionTable_00402170 *unknown_d4;
+};
+
+void __fastcall unknown_release_and_delete_00402170(UnknownComHolder_00402170 *holder)
+{
+    holder->unknown_d4->unknown_08();
+    operator delete(holder);
+}
+
+
+extern "C" unsigned char data_402190_4022c0[];
+extern "C" unsigned char data_402190_402330[];
+extern "C" unsigned char data_402190_4023f0[];
+extern "C" unsigned int global_402190_830b50;
+class Call_402190_0 {public: unsigned int target();};
+class Leaf_402190 { public: unsigned int get(); };
+unsigned int Leaf_402190::get() { *(unsigned int*)(((unsigned int)this) + 0x15c) = (unsigned int)data_402190_4022c0; *(unsigned int*)(((unsigned int)this) + 0x160) = (unsigned int)data_402190_402330; *(unsigned int*)(((unsigned int)this) + 0x164) = (unsigned int)data_402190_4023f0; *(unsigned int*)(((unsigned int)this) + 0xb0) = 0; *(unsigned int*)(((unsigned int)this) + 0xb4) = 0; *(unsigned int*)(((unsigned int)this) + 0xb8) = 0; *(unsigned int*)(((unsigned int)this) + 0xbc) = 0; *(unsigned int*)(((unsigned int)this) + 0xc0) = 0; *(unsigned int*)(((unsigned int)this) + 0xc) = 1; *(unsigned int*)(((unsigned int)this) + 0xa8) = 0; *(unsigned int*)(((unsigned int)this) + 0xa4) = 0; *(unsigned int*)(((unsigned int)this) + 0xa0) = 0; *(unsigned int*)(((unsigned int)this) + 0x94) = global_402190_830b50; *(unsigned int*)(((unsigned int)this) + 0x90) = 0; *(unsigned int*)(((unsigned int)this) + 0x98) = 0; *(unsigned int*)(((unsigned int)this) + 0x9c) = 0; unsigned int r0 = ((Call_402190_0*)(((unsigned int)this) + 0x10))->target(); *(unsigned int*)(((unsigned int)this) + 0x168) = 0; return r0; }
+
+
+// 0x00402430: function not yet identified
+//
+// Body: 10 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: uint __fastcall FUN_00402430(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00402430 {
+
+unsigned int __fastcall FUN_00402430(int channel_address)
+{
+    return *(unsigned int *)(channel_address + 0xa4) & 8;
+}
+
+}  // namespace seed_00402430
+
+
+// void __fastcall Audio_Channel_Reuse(AudioChannel *channel) -- 0x004024A0
+// Purpose: gives a free channel (flag 8) a fresh start: clears the flag and
+// puts the handlers, counters, levels and source back as 0x00402040 left a
+// new channel. Does nothing for a channel that is not free.
+
+void __fastcall Audio_Channel_Reuse(AudioChannel *channel)
+{
+    if (channel->Flags & AUDIO_CHANNEL_FREE) {
+        channel->Flags &= ~AUDIO_CHANNEL_FREE;
+        channel->unknown_next_block_15c = Audio_Channel_Next_Piece;
+        channel->unknown_end_of_source_160 = Audio_Channel_Source_Ended;
+        channel->unknown_stop_callback_164 = Audio_Channel_Finished;
+        channel->unknown_next_b0 = 0;
+        channel->unknown_loop_b4 = 0;
+        channel->unknown_done_b8 = 0;
+        channel->unknown_end_callback_bc = 0;
+        channel->Owner = 0;
+        channel->unknown_0c = 1;
+        channel->LoopCount = 0;
+        channel->Flags = 0;
+        channel->unknown_a0 = 0;
+        channel->unknown_levels_94 = Audio_Master_Levels;
+        channel->unknown_levels_90 = 0;
+        channel->unknown_levels_98 = 0;
+        channel->unknown_levels_9c = 0;
+        channel->Levels.Init();
+        channel->Source = 0;
+    }
+}
+
+
 // void __fastcall Audio_Channel_Destroy(AudioChannel *channel) -- 0x00402550
 // Purpose: stops the channel as Audio_Channel_Stop does, detaches it
 // from its device (0x004028B0), closes it in the driver and deletes it.
@@ -186,3 +320,25 @@ int __fastcall Audio_Channel_Set_Format(AudioChannel *channel, AudioFormat const
     }
     return channel->FormatChanged;
 }
+
+
+// 0x00402850: function not yet identified
+//
+// Body: 9 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_00402850(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00402850 {
+
+void __fastcall FUN_00402850(int object_address)
+{
+    *(unsigned int *)(object_address + 8) = 0;
+    *(unsigned int *)(object_address + 4) = 0;
+    return;
+}
+
+}  // namespace seed_00402850

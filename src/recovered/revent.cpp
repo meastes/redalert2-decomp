@@ -26,6 +26,10 @@
 #include "shared/com_persist.hpp"
 
 
+class Leaf_63b5a0 { public: void get(); };
+void Leaf_63b5a0::get() {  }
+
+
 // bool __fastcall Submit_Radar_Event(RadarEventType event, Cell cell) -- 0x0063B5B0 (TS revent.cpp)
 // Starts a radar event at a cell unless the type is suppressible and an event of the same type is
 // already closer than its suppression distance.
@@ -433,3 +437,13 @@ Cell __fastcall RadarEventClass_unknown_previous_cell()
     unknown_event_current_ab6818 = index;
     return unknown_event_cells_ab6788[index];
 }
+
+
+extern "C" unsigned char vtable_63cac0[]; extern "C" void __cdecl release_buffer_63cac0(void*); extern "C" void __cdecl release_object_63cac0(void*);
+class Leaf_63cac0 { public: void* get(unsigned int flags); };
+void* Leaf_63cac0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_63cac0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_63cac0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_63cac0(this); return this; }
+
+
+extern "C" unsigned char vtable_63cb10[]; extern "C" void __cdecl release_buffer_63cb10(void*); extern "C" void __cdecl release_object_63cb10(void*);
+class Leaf_63cb10 { public: void* get(unsigned int flags); };
+void* Leaf_63cb10::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_63cb10; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_63cb10((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_63cb10(this); return this; }

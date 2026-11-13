@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1597,
+ "compile_group": 1347,
  "code": [
   {
    "symbol": "_$E2",
@@ -196,6 +196,12 @@
    "entry": "0062f580",
    "body_bytes": 1592,
    "padding_bytes": 8
+  },
+  {
+   "symbol": "?FUN_0062fbc0@seed_0062fbc0@@YGXHH@Z",
+   "entry": "0062fbc0",
+   "body_bytes": 3,
+   "padding_bytes": 13
   },
   {
    "symbol": "?Click_Cell_Calc@RadarClass@@UAE?AVCell@@ABUPoint2D@@@Z",
@@ -390,6 +396,12 @@
    "padding_bytes": 5
   },
   {
+   "symbol": "?get@Leaf_6328d0@@QAEII@Z",
+   "entry": "006328d0",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?Radar_Cell@RadarClass@@QAEXABVCell@@@Z",
    "entry": "006328f0",
    "body_bytes": 430,
@@ -420,10 +432,22 @@
    "padding_bytes": 13
   },
   {
+   "symbol": "?FUN_00632ff0@seed_00632ff0@@YI_NH@Z",
+   "entry": "00632ff0",
+   "body_bytes": 15,
+   "padding_bytes": 1
+  },
+  {
    "symbol": "?Radar_Activate@RadarClass@@QAEXH_N@Z",
    "entry": "00633000",
    "body_bytes": 269,
    "padding_bytes": 3
+  },
+  {
+   "symbol": "?FUN_00633110@seed_00633110@@YIIH@Z",
+   "entry": "00633110",
+   "body_bytes": 26,
+   "padding_bytes": 6
   },
   {
    "symbol": "?Is_Radar_Existing@RadarClass@@QAE_NXZ",
@@ -440,6 +464,12 @@
   {
    "symbol": "?Is_Player_Names@RadarClass@@QAE_NXZ",
    "entry": "006331a0",
+   "body_bytes": 27,
+   "padding_bytes": 5
+  },
+  {
+   "symbol": "?FUN_006331c0@seed_006331c0@@YIIH@Z",
+   "entry": "006331c0",
    "body_bytes": 27,
    "padding_bytes": 5
   },
@@ -576,13 +606,19 @@
    "padding_bytes": 13
   },
   {
+   "symbol": "?get@Leaf_635040@@QAEPAXI@Z",
+   "entry": "00635040",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "??0?$DynamicVectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@QAE@IPBU?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@Z",
    "entry": "00635110",
    "body_bytes": 150,
    "padding_bytes": 10
   }
  ],
- "code_bytes": 25184,
+ "code_bytes": 25392,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -645,28 +681,28 @@
    "address": "0079a738",
    "bytes": 4,
    "kind": "table",
-   "section": 144
+   "section": 146
   },
   {
    "symbol": "??_7?$VectorClass@USubzoneConnectionStruct@@@@6B@",
    "address": "0079a76c",
    "bytes": 28,
    "kind": "vtable",
-   "section": 338
+   "section": 350
   },
   {
    "symbol": "??_7Surface@@6B@",
    "address": "0079b020",
    "bytes": 136,
    "kind": "vtable",
-   "section": 169
+   "section": 171
   },
   {
    "symbol": "__real@4@3fff8000000000000000",
    "address": "0079b7f8",
    "bytes": 4,
    "kind": "table",
-   "section": 143
+   "section": 145
   },
   {
    "symbol": "??_7?$DynamicVectorClass@VCell@@@@6B@",
@@ -687,7 +723,7 @@
    "address": "0079dd80",
    "bytes": 4,
    "kind": "table",
-   "section": 190
+   "section": 192
   },
   {
    "symbol": "??_7?$DynamicVectorClass@UPoint2D@@@@6B@",
@@ -729,70 +765,70 @@
    "address": "007a87f4",
    "bytes": 4,
    "kind": "table",
-   "section": 147
+   "section": 149
   },
   {
    "symbol": "__real@4@40068c00000000000000",
    "address": "007a87f8",
    "bytes": 4,
    "kind": "table",
-   "section": 148
+   "section": 150
   },
   {
    "symbol": "__real@4@3ff78000000000000000",
    "address": "007a87fc",
    "bytes": 4,
    "kind": "table",
-   "section": 201
+   "section": 203
   },
   {
    "symbol": "??_7?$DynamicVectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@6B@",
    "address": "007a8804",
    "bytes": 28,
    "kind": "vtable",
-   "section": 208
+   "section": 210
   },
   {
    "symbol": "??_7?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@6B@",
    "address": "007a8824",
    "bytes": 28,
    "kind": "vtable",
-   "section": 209
+   "section": 211
   },
   {
    "symbol": "__real@4@4003f000000000000000",
    "address": "007a8840",
    "bytes": 4,
    "kind": "table",
-   "section": 252
+   "section": 262
   },
   {
    "symbol": "__real@4@4004f000000000000000",
    "address": "007a8844",
    "bytes": 4,
    "kind": "table",
-   "section": 253
+   "section": 263
   },
   {
    "symbol": "??_C@_04HPIL@Grey?$AA@",
    "address": "007d83b8",
    "bytes": 5,
    "kind": "string",
-   "section": 131
+   "section": 133
   },
   {
    "symbol": "??_C@_15DEDE@?$AA?$CF?$AAs?$AA?$AA@",
    "address": "007d9c94",
    "bytes": 6,
    "kind": "string",
-   "section": 127
+   "section": 129
   },
   {
    "symbol": "??_C@_09LBMK@LightGrey?$AA@",
    "address": "007ebfc4",
    "bytes": 10,
    "kind": "string",
-   "section": 218
+   "section": 220
   },
   {
    "symbol": "??_C@_0BJ@IAHO@EVA_IncomingTransmission?$AA@",
@@ -834,112 +870,112 @@
    "address": "007ee1bc",
    "bytes": 8,
    "kind": "string",
-   "section": 125
+   "section": 127
   },
   {
    "symbol": "??_C@_1BC@LNGA@?$AA_?$AA_?$AA_?$AA_?$AA_?$AA_?$AA_?$AA_?$AA?$AA@",
    "address": "007ee1c4",
    "bytes": 18,
    "kind": "string",
-   "section": 126
+   "section": 128
   },
   {
    "symbol": "??_C@_0BA@HLEP@TXT_KILLS_COLON?$AA@",
    "address": "007ee1d8",
    "bytes": 16,
    "kind": "string",
-   "section": 128
+   "section": 130
   },
   {
    "symbol": "??_C@_0P@FFAO@TXT_NAME_COLON?$AA@",
    "address": "007ee1e8",
    "bytes": 15,
    "kind": "string",
-   "section": 129
+   "section": 131
   },
   {
    "symbol": "??_C@_0BB@PACI@D?3?2Ra2?2Radar?4CPP?$AA@",
    "address": "007ee1f8",
    "bytes": 17,
    "kind": "string",
-   "section": 130
+   "section": 132
   },
   {
    "symbol": "??_C@_0BC@IPID@Tip?3OptionsButton?$AA@",
    "address": "007ee20c",
    "bytes": 18,
    "kind": "string",
-   "section": 134
+   "section": 136
   },
   {
    "symbol": "??_C@_0BE@NGLC@Tip?3DiplomacyButton?$AA@",
    "address": "007ee220",
    "bytes": 20,
    "kind": "string",
-   "section": 135
+   "section": 137
   },
   {
    "symbol": "??_C@_0BD@JOIH@Tip?3BriefingButton?$AA@",
    "address": "007ee234",
    "bytes": 19,
    "kind": "string",
-   "section": 136
+   "section": 138
   },
   {
    "symbol": "??_C@_0BD@LLJP@Radar?3?5DEACTIVING?6?$AA@",
    "address": "007ee2fc",
    "bytes": 19,
    "kind": "string",
-   "section": 235
+   "section": 239
   },
   {
    "symbol": "??_C@_0BD@FFAB@Radar?3?5ACTIVATING?6?$AA@",
    "address": "007ee310",
    "bytes": 19,
    "kind": "string",
-   "section": 236
+   "section": 240
   },
   {
    "symbol": "??_C@_0CH@IIEN@Radar?3?5TacticalMap?5availability?5@",
    "address": "007ee324",
    "bytes": 39,
    "kind": "string",
-   "section": 243
+   "section": 251
   },
   {
    "symbol": "??_C@_03OJPB@off?$AA@",
    "address": "007ee34c",
    "bytes": 4,
    "kind": "string",
-   "section": 244
+   "section": 252
   },
   {
    "symbol": "??_C@_02PHBM@on?$AA@",
    "address": "007ee350",
    "bytes": 3,
    "kind": "string",
-   "section": 245
+   "section": 253
   },
   {
    "symbol": "??_C@_0BE@PJHM@Radar?3?5Movie?5done?4?6?$AA@",
    "address": "007ee354",
    "bytes": 20,
    "kind": "string",
-   "section": 258
+   "section": 268
   },
   {
    "symbol": "??_C@_0BE@BCE@Radar?3?5Next?5movie?4?6?$AA@",
    "address": "007ee368",
    "bytes": 20,
    "kind": "string",
-   "section": 259
+   "section": 269
   },
   {
    "symbol": "??_C@_0BL@KIPA@Radar?3?5Movie?5full?5redrawn?6?$AA@",
    "address": "007ee37c",
    "bytes": 27,
    "kind": "string",
-   "section": 260
+   "section": 270
   }
  ],
  "data_ranges": [],
@@ -1347,14 +1383,32 @@
   },
   {
    "site": "00451800",
+   "symbol": "?Unknown_006328D0@RadarClass@@QAEPAV?$DynamicVectorClass@UPoint2D@@@@PAVBuildingTypeClass@@@Z",
+   "target": "006328d0",
+   "function_entry": true
+  },
+  {
+   "site": "00451800",
    "symbol": "?Radar_Track@RadarClass@@QAEXPAVTechnoClass@@UPoint2D@@@Z",
    "target": "00631910",
    "function_entry": true
   },
   {
    "site": "00451860",
+   "symbol": "?Unknown_006328D0@RadarClass@@QAEPAV?$DynamicVectorClass@UPoint2D@@@@PAVBuildingTypeClass@@@Z",
+   "target": "006328d0",
+   "function_entry": true
+  },
+  {
+   "site": "00451860",
    "symbol": "?Radar_Untrack@RadarClass@@QAEXPAVTechnoClass@@UPoint2D@@@Z",
    "target": "00631af0",
+   "function_entry": true
+  },
+  {
+   "site": "004518c0",
+   "symbol": "?Unknown_006328D0@RadarClass@@QAEPAV?$DynamicVectorClass@UPoint2D@@@@PAVBuildingTypeClass@@@Z",
+   "target": "006328d0",
    "function_entry": true
   },
   {
@@ -3158,8 +3212,20 @@
    "address": "00783290"
   },
   {
+   "symbol": "_release_buffer_635040",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_635040",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "_swprintf",
    "address": "00783764"
+  },
+  {
+   "symbol": "_vtable_635040",
+   "address": "007a8824"
   },
   {
    "symbol": "_wcscpy",
@@ -3188,56 +3254,45 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "0062fbc0",
    "bytes": 3,
    "population": "population-3817",
-   "source": "src/recovered/0062fbc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)"
   },
   {
-   "kind": "split",
    "entry": "006328d0",
    "bytes": 23,
    "population": "population-4352",
-   "source": "src/recovered/006328d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "bound": "own frozen bound (population-4352)"
   },
   {
-   "kind": "split",
    "entry": "00632ff0",
    "bytes": 15,
    "population": "population-3817",
-   "source": "src/recovered/00632ff0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)"
   },
   {
-   "kind": "split",
    "entry": "00633110",
    "bytes": 26,
    "population": "population-3817",
-   "source": "src/recovered/00633110.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)"
   },
   {
-   "kind": "split",
    "entry": "006331c0",
    "bytes": 27,
    "population": "population-3817",
-   "source": "src/recovered/006331c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)"
   },
   {
-   "kind": "split",
    "entry": "00635040",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_HashObject_RadarTrackingStruct_TechnoClass_ptr/00635040.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
+   "bound": "own frozen bound (population-15)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "00635090",
@@ -3276,6 +3331,24 @@
    "module_symbol": "?Save@RadarClass@@UAEJPAUIStream@@@Z"
   },
   {
+   "site": "00451800",
+   "target": "006328d0",
+   "symbol": "?Unknown_006328D0@RadarClass@@QAEPAV?$DynamicVectorClass@UPoint2D@@@@PAVBuildingTypeClass@@@Z",
+   "module_symbol": "?get@Leaf_6328d0@@QAEII@Z"
+  },
+  {
+   "site": "00451860",
+   "target": "006328d0",
+   "symbol": "?Unknown_006328D0@RadarClass@@QAEPAV?$DynamicVectorClass@UPoint2D@@@@PAVBuildingTypeClass@@@Z",
+   "module_symbol": "?get@Leaf_6328d0@@QAEII@Z"
+  },
+  {
+   "site": "004518c0",
+   "target": "006328d0",
+   "symbol": "?Unknown_006328D0@RadarClass@@QAEPAV?$DynamicVectorClass@UPoint2D@@@@PAVBuildingTypeClass@@@Z",
+   "module_symbol": "?get@Leaf_6328d0@@QAEII@Z"
+  },
+  {
    "site": "006d8120",
    "target": "00631ba0",
    "symbol": "?Coord_To_Radar_Pixel@RadarClass@@QAE?AUPoint2D@@ABUCoordStruct@@_N@Z",
@@ -3312,10 +3385,10 @@
    "module_symbol": "?Set_Local_Dimensions@RadarClass@@UAEXABVRect@@@Z"
   }
  ],
- "stand_in_reference_count": 8,
+ "stand_in_reference_count": 11,
  "residual_split": {
-  "rows": 7,
-  "bytes": 281
+  "rows": 1,
+  "bytes": 114
  },
  "residual_flipped": {
   "rows": 0,

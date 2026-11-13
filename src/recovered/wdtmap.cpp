@@ -30,6 +30,34 @@ MSFrameAnim::MSFrameAnim()
 }
 
 
+// 0x007291f0: function not yet identified
+//
+// Owner: MSFrameAnim, stores the MSFrameAnim vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 11 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall MSFrameAnim_dtor_007291f0(undefined4 *param_1)
+// Callees with accepted source:
+//   MSAnim_dtor_005ac690 -> src/recovered/classes/MSAnim/005ac690.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_007291f0 {
+
+extern void __fastcall MSAnim_dtor_005ac690(void);
+extern "C" void* MSFrameAnim_vtable_007af1bc;
+
+void __fastcall MSFrameAnim_dtor_007291f0(unsigned int *self)
+{
+    *self = (unsigned int)(&MSFrameAnim_vtable_007af1bc);
+    MSAnim_dtor_005ac690();
+    return;
+}
+
+}  // namespace seed_007291f0
+
+
 // void MSFrameAnim::Draw(Surface *surface, Rect const *clip) (0x00729220, slot 5): while the
 // flag 0x007FBD05 is set, draws the interface frame clipped to clip (the whole surface when 0).
 
@@ -67,6 +95,27 @@ rc_ptr<Map> __fastcall Map::Create(int unknown_08, int unknown_0c, int unknown_1
 }
 
 }
+
+
+extern "C" unsigned char vtable_72ba00[]; extern "C" void __cdecl release_buffer_72ba00(void*); extern "C" void __cdecl release_object_72ba00(void*);
+class Leaf_72ba00 { public: void* get(unsigned int flags); };
+void* Leaf_72ba00::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_72ba00; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_72ba00((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_72ba00(this); return this; }
+
+
+extern "C" unsigned char vtable_72ba50[]; extern "C" void __cdecl release_buffer_72ba50(void*); extern "C" void __cdecl release_object_72ba50(void*);
+class Leaf_72ba50 { public: void* get(unsigned int flags); };
+void* Leaf_72ba50::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_72ba50; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_72ba50((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_72ba50(this); return this; }
+
+
+extern "C" unsigned char vtable_72baa0[]; extern "C" void __cdecl release_buffer_72baa0(void*); extern "C" void __cdecl release_object_72baa0(void*);
+class Leaf_72baa0 { public: void* get(unsigned int flags); };
+void* Leaf_72baa0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_72baa0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_72baa0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_72baa0(this); return this; }
+
+
+class Call_72baf0_0 {public: unsigned int target();};
+extern "C" unsigned char data_72baf0_7af27c[];
+class Leaf_72baf0 { public: unsigned int get(); };
+unsigned int Leaf_72baf0::get() { unsigned int r0 = ((Call_72baf0_0*)((unsigned int)this))->target(); *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_72baf0_7af27c; return (unsigned int)this; }
 
 
 // WorldDominationTour::Map::Map(int, int, int) (0x00729330): every member cleared, the name
@@ -297,6 +346,23 @@ ConvertClass *Map::Get_Drawer(Wstring const &name)
 }
 
 
+// UnknownNamedValue_0072a5e0::UnknownNamedValue_0072a5e0(Wstring const &name, int value) -- 0x0072A5E0
+// Purpose: copy-constructs the Wstring name (+0x00) and stores the value
+// (+0x04). In the world-domination map area after MSFrameAnim; the owning
+// type is not identified.
+
+struct UnknownNamedValue_0072a5e0 {
+    UnknownNamedValue_0072a5e0(Wstring const &name, int value);
+
+    Wstring Name;    // +0x00
+    int Value;       // +0x04
+};
+
+UnknownNamedValue_0072a5e0::UnknownNamedValue_0072a5e0(Wstring const &name, int value) : Name(name), Value(value)
+{
+}
+
+
 // WorldDominationTour::Map::AnimationPalette::~AnimationPalette() (0x0072A600): deletes the drawer.
 // Expanded in Map::~Map; this is the unit's out-of-line copy.
 
@@ -356,6 +422,38 @@ Centroid::Centroid() : unknown_00(0), unknown_04(0), unknown_08(0) {}
 }
 
 
+// 0x0072a770: function not yet identified
+//
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: undefined4 __thiscall Is_Inside_0072a770(int param_1,int *param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_0072a770 {
+
+struct Owner_0072a770 { unsigned int Is_Inside_0072a770(int *point); };
+
+unsigned int Owner_0072a770::Is_Inside_0072a770(int *point)
+{
+    int self = (int)this;
+    if ((*point >= *(int *)(self + 0x54)) &&
+          (*point < *(int *)(self + 0x5c) + *(int *)(self + 0x54))) {
+        if ((point[1] >= *(int *)(self + 0x58)) &&
+              (point[1] < *(int *)(self + 0x60) + *(int *)(self + 0x58))) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+}  // namespace seed_0072a770
+
+
 // WorldDominationTour::Centroid &WorldDominationTour::Centroid::operator+=(Point2D const &point) (0x0072A7C0):
 // adds the point to the coordinate sums and counts it.
 
@@ -383,6 +481,55 @@ Point2D Centroid::Average() const
 }
 
 }
+
+
+// 0x0072a840: function not yet identified
+//
+// Body: 46 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __thiscall unknown_equals_0072a840(int *param_1,int *param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072a840 {
+
+struct Owner_0072a840 { unsigned int unknown_equals_0072a840(int *other); };
+
+unsigned int Owner_0072a840::unknown_equals_0072a840(int *other)
+{
+    int * self = (int *)this;
+    if (((*self == *other) && (self[1] == other[1])) && (self[2] == other[2])) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_0072a840
+
+
+// 0x0072a870: function not yet identified
+//
+// Body: 13 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: uint __fastcall unknown_clamp_0072a870(uint param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072a870 {
+
+unsigned int __fastcall unknown_clamp_0072a870(unsigned int value)
+{
+    if (0x1d < value) {
+        value = (unsigned int)(0xff);
+    }
+    return value;
+}
+
+}  // namespace seed_0072a870
 
 
 // void unknown_write_wdtmap_ini_72a880(Wstring const &prefix, Wstring const &filename) (0x0072A880, __fastcall):
@@ -468,6 +615,183 @@ void __fastcall unknown_write_wdtmap_ini_72a880(Wstring const &prefix, Wstring c
 }
 
 
+// 0x0072af00: function not yet identified
+//
+// Owner: MSFrameAnim, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0072af00(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   MSAnim_dtor_005ac690 -> src/recovered/classes/MSAnim/005ac690.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072af00 {
+
+extern void __fastcall MSAnim_dtor_005ac690(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* MSFrameAnim_vtable_007af1bc;
+
+struct Owner_0072af00 { unsigned int * scalar_deleting_destructor_0072af00(unsigned char flags); };
+
+unsigned int * Owner_0072af00::scalar_deleting_destructor_0072af00(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&MSFrameAnim_vtable_007af1bc);
+    MSAnim_dtor_005ac690();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0072af00
+
+
+// 0x0072af30: function not yet identified
+//
+// Owner: WorldDominationTour::Map, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 30 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 __thiscall scalar_deleting_destructor_0072af30(undefined4 param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072af30 {
+
+extern void __fastcall Map_dtor_007293f0(void);
+extern void  operator_delete_00781d3b(unsigned int);
+
+struct Owner_0072af30 { unsigned int scalar_deleting_destructor_0072af30(unsigned char flags); };
+
+unsigned int Owner_0072af30::scalar_deleting_destructor_0072af30(unsigned char flags)
+{
+    unsigned int self = (unsigned int)this;
+    Map_dtor_007293f0();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0072af30
+
+
+// 0x0072af70: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_identity_0072af70(undefined4 param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072af70 {
+
+unsigned int __fastcall unknown_identity_0072af70(unsigned int value)
+{
+    return value;
+}
+
+}  // namespace seed_0072af70
+
+
+// 0x0072b0b0: function not yet identified
+//
+// Owner: VectorCursor<TRect<int>, VectorClass<TRect<int>>>, virtual slot 1 (vtable +0x4) (from RTTI/vtables).
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool __fastcall unknown_in_range_0072b0b0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072b0b0 {
+
+bool __fastcall unknown_in_range_0072b0b0(int self)
+{
+    return *(unsigned int *)(self + 8) < *(unsigned int *)(*(int *)(self + 4) + 8);
+}
+
+}  // namespace seed_0072b0b0
+
+
+// 0x0072b0c0: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0072b0c0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072b0c0 {
+
+extern void __fastcall rc_ptr_base_dtor_00639510(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* rc_ptr_vtable_007af1e4;
+
+struct Owner_0072b0c0 { unsigned int * scalar_deleting_destructor_0072b0c0(unsigned char flags); };
+
+unsigned int * Owner_0072b0c0::scalar_deleting_destructor_0072b0c0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&rc_ptr_vtable_007af1e4);
+    rc_ptr_base_dtor_00639510();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0072b0c0
+
+
+// 0x0072b0f0: function not yet identified
+//
+// Owner: VectorCursor<TRect<int>, VectorClass<TRect<int>>>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0072b0f0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072b0f0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* VectorCursor_vtable_007af284;
+
+struct Owner_0072b0f0 { unsigned int * scalar_deleting_destructor_0072b0f0(unsigned char flags); };
+
+unsigned int * Owner_0072b0f0::scalar_deleting_destructor_0072b0f0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&VectorCursor_vtable_007af284);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0072b0f0
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<rc_ptr<WorldDominationTour::Territory>>::Resize (0x0072B160).
 // VectorClass<rc_ptr<WorldDominationTour::Territory>>::Clear (0x0072B280).
@@ -476,6 +800,14 @@ void __fastcall unknown_write_wdtmap_ini_72a880(Wstring const &prefix, Wstring c
 // VectorClass<WorldDominationTour::Centroid>::Resize (0x0072B720).
 // VectorClass<WorldDominationTour::Centroid>::Clear (0x0072B820; VectorClass<WorldDominationTour::Centroid> vtable 0x007af298 slot 3).
 // The element type is left incomplete: Clear does not depend on it.
+
+
+class Leaf_72b8d0 { public: unsigned int get(); };
+unsigned int Leaf_72b8d0::get() { unsigned int self = (unsigned int)this; unsigned int cursor; unsigned int spare; cursor = self; *(unsigned int*)(cursor + 8) = (*(unsigned int*)(cursor + 8)) + 1; return cursor; }
+
+
+class Leaf_72b8e0 { public: unsigned int get(); };
+unsigned int Leaf_72b8e0::get() { unsigned int self = (unsigned int)this; unsigned int cursor; unsigned int spare; cursor = self; *(unsigned int*)(cursor + 8) = (*(unsigned int*)(cursor + 8)) - 1; return cursor; }
 
 
 // VectorClass<rc_ptr<WorldDominationTour::Territory> >::`scalar deleting destructor' (0x0072b8f0, vtable slot 0):

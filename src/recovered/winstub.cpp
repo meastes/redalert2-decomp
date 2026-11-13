@@ -301,6 +301,57 @@ char *__fastcall Unknown_00737ad0(char *buffer, int size)
 }
 
 
+// 0x00737b20: function not yet identified
+//
+// Body: 47 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: char * __fastcall FUN_00737b20(char *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00737b20 {
+
+extern unsigned int  FUN_00784130(unsigned int *param_1, char param_2);
+extern "C" char s_gsmallwoo_007d8904[];
+
+char * __fastcall FUN_00737b20(char *param_1)
+{
+    int iVar1;
+
+    *param_1 = s_gsmallwoo_007d8904[0];
+    param_1[1] = '\0';
+    param_1[2] = '\0';
+    iVar1 = (int)(FUN_00784130((unsigned int *)(s_gsmallwoo_007d8904), (char)(0x5f)));
+    if (iVar1 != 0) {
+        param_1[1] = *(char *)(iVar1 + 1);
+    }
+    return param_1;
+}
+
+}  // namespace seed_00737b20
+
+
+extern "C" char *__cdecl strchr(char const *, int);
+extern int unknown_build_number_7d8900;
+extern "C" char s_gsmallwoo_007d8904[];
+char *__fastcall Build_Version_String_00737b50(char *buffer, int length)
+{
+    char number[128];
+    char initials[128];
+    sprintf(number, "%d", unknown_build_number_7d8900);
+    initials[0] = s_gsmallwoo_007d8904[0];
+    initials[1] = 0;
+    initials[2] = 0;
+    char const *separator = strchr(s_gsmallwoo_007d8904, '_');
+    if (separator)
+        initials[1] = separator[1];
+    sprintf(buffer, "%s-%s", initials, number);
+    return buffer;
+}
+
+
 // void __fastcall Create_Main_Window(HINSTANCE instance, int command_show, int width, int height) (0x00737BD0)
 // Registers the "Red Alert 2" window class and creates the game window: a captionless popup the size
 // of the client area in windowed mode, a topmost screen-sized one otherwise; then the IME context.
@@ -527,6 +578,50 @@ void IME_Close_007380e0()
 }
 
 
+class Leaf_738100 { public: void get(); };
+void Leaf_738100::get() {  }
+
+
+// 0x00738110: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00738110(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00738110 {
+
+void  FUN_00738110(void)
+{
+    return;
+}
+
+}  // namespace seed_00738110
+
+
+// 0x00738120: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00738120(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00738120 {
+
+void  FUN_00738120(void)
+{
+    return;
+}
+
+}  // namespace seed_00738120
+
+
 // wchar_t Char_To_Wide_00738130(unsigned character, long unused_key_data) (0x00738130)
 // The native 005F2977 caller also passes key data in EDX; this body does not read it.
 // The wide character of a single or double byte character code (lead byte in bits 8-15);
@@ -588,3 +683,38 @@ void __fastcall Load_Title_Screen_00738190(char const *name, Surface *surface, P
         delete image;
     }
 }
+
+
+// 0x00738420: function not yet identified
+//
+// Owner: CCToolTip, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_00738420(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00738420 {
+
+extern void __fastcall FUN_006eb390(void);
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007af51c;
+
+struct Owner_00738420 { unsigned int * FUN_00738420(unsigned char param_2); };
+
+unsigned int * Owner_00738420::FUN_00738420(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007af51c);
+    FUN_006eb390();
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_00738420

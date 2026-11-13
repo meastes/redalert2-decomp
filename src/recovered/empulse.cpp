@@ -256,3 +256,133 @@ HRESULT __stdcall EMPulseClass::GetClassID(GUID *clsid)
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // 004b5510: emitted by this unit's use of its list
+
+
+// 0x004b53d0: function not yet identified
+//
+// Owner: EMPulseClass, virtual slot 6 (vtable +0x18) (from RTTI/vtables).
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: int FUN_004b53d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b53d0 {
+
+extern unsigned int __stdcall FUN_004100c0(int, int, int);
+
+int __stdcall FUN_004b53d0(unsigned int param_1, unsigned int param_2, unsigned int param_3)
+{
+    int iVar1;
+
+    iVar1 = (int)(FUN_004100c0((int)(param_1), (int)(param_2), (int)(param_3)));
+    if (iVar1 >= 0) {
+        iVar1 = (int)(0);
+    }
+    return iVar1;
+}
+
+}  // namespace seed_004b53d0
+
+
+class Leaf_4b53f0 { public: unsigned int get(); };
+unsigned int Leaf_4b53f0::get() { return 0x34; }
+
+
+class Leaf_4b5400 { public: unsigned int get(); };
+unsigned int Leaf_4b5400::get() { return 0x37; }
+
+
+extern "C" void __cdecl release_4b54b0(void*);
+class Cleanup_4b54b0 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_4b54b0::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_4b54b0(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" void __cdecl release_4b5600(void*);
+class Cleanup_4b5600 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; public: void get(); };
+void Cleanup_4b5600::get() { unsigned int* pointer=items; if(pointer && owns) { release_4b5600(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" unsigned char vtable_4b5770[]; extern "C" void __cdecl release_buffer_4b5770(void*); extern "C" void __cdecl release_object_4b5770(void*);
+class Leaf_4b5770 { public: void* get(unsigned int flags); };
+void* Leaf_4b5770::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4b5770; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4b5770((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4b5770(this); return this; }
+
+
+// 0x004b57c0: function not yet identified
+//
+// Body: 73 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_004b57c0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b57c0 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007a0d6c;
+
+struct Owner_004b57c0 { unsigned int * FUN_004b57c0(unsigned char param_2); };
+
+unsigned int * Owner_004b57c0::FUN_004b57c0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007a0d6c);
+    if ((param_1[1] != 0) && (*(char *)((int)param_1 + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(param_1[1]));
+        param_1[1] = 0;
+    }
+    *(unsigned char *)((int)param_1 + 0xd) = 0;
+    param_1[2] = 0;
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_004b57c0
+
+
+// 0x004b5810: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_004b5810(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b5810 {
+
+void  FUN_004b5810(void)
+{
+    return;
+}
+
+}  // namespace seed_004b5810
+
+
+// 0x004b5820: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_004b5820(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b5820 {
+
+void  FUN_004b5820(void)
+{
+    return;
+}
+
+}  // namespace seed_004b5820

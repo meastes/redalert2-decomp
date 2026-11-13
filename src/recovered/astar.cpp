@@ -1840,6 +1840,11 @@ Cell __fastcall AStarClass::Next_Cell(Cell const &cell, int facing)
 }
 
 
+extern "C" void __cdecl release_42ae60(void*);
+class Cleanup_42ae60 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_42ae60::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_42ae60(pointer); items=0; } owns=0; count=0; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<unsigned int>::Clear (0x0042AE00; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 3).
 // DynamicVectorClass<unsigned int>::ID_pointer (0x0042AE30; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 5).
@@ -1859,6 +1864,31 @@ Cell __fastcall AStarClass::Next_Cell(Cell const &cell, int facing)
 // VectorClass<unsigned short>::ID_pointer (0x0042B2D0; VectorClass<unsigned short> vtable 0x0079c534 slot 5).
 // DynamicVectorClass<unsigned short>::Resize (vtable 0x0079C554 slot 2, named by its RTTI) (0x0042B2F0).
 // DynamicVectorClass<unsigned short>::ID(unsigned short const &) (vtable 0x0079C554 slot 4) (0x0042B3A0).
+
+
+extern "C" unsigned char vtable_42b3d0[]; extern "C" void __cdecl release_buffer_42b3d0(void*); extern "C" void __cdecl release_object_42b3d0(void*);
+class Leaf_42b3d0 { public: void* get(unsigned int flags); };
+void* Leaf_42b3d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42b3d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42b3d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42b3d0(this); return this; }
+
+
+extern "C" unsigned char vtable_42b420[]; extern "C" void __cdecl release_buffer_42b420(void*); extern "C" void __cdecl release_object_42b420(void*);
+class Leaf_42b420 { public: void* get(unsigned int flags); };
+void* Leaf_42b420::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42b420; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42b420((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42b420(this); return this; }
+
+
+extern "C" unsigned char vtable_42b470[]; extern "C" void __cdecl release_buffer_42b470(void*); extern "C" void __cdecl release_object_42b470(void*);
+class Leaf_42b470 { public: void* get(unsigned int flags); };
+void* Leaf_42b470::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42b470; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42b470((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42b470(this); return this; }
+
+
+extern "C" unsigned char vtable_42b4c0[]; extern "C" void __cdecl release_buffer_42b4c0(void*); extern "C" void __cdecl release_object_42b4c0(void*);
+class Leaf_42b4c0 { public: void* get(unsigned int flags); };
+void* Leaf_42b4c0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42b4c0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42b4c0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42b4c0(this); return this; }
+
+
+extern "C" unsigned char table_42b510[]; extern "C" void* __cdecl storage_42b510(unsigned int);
+class Storage_42b510 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_42b510::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_42b510; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_42b510(requested << 2); owns=1; } return this; }
 
 
 // UnknownPathEstimatorBlock::Heapify (0x0042B560)

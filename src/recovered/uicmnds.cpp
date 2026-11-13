@@ -142,6 +142,80 @@ int __fastcall Unknown_006F5870(int group)
 }
 
 
+// 0x006f58e0: function not yet identified
+//
+// Body: 58 bytes (frozen inventory bound).
+// Referenced from 25 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_006f58e0(undefined4 param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006f58e0 {
+
+struct Callee_005b4da0 { unsigned int FUN_005b4da0(int, int, int, int, int, int, int); };
+extern "C" unsigned int DAT_00a35db4;
+extern "C" unsigned int DAT_00a3dc70;
+
+void __fastcall FUN_006f58e0(unsigned int param_1, int param_2)
+{
+    unsigned int uVar1;
+
+    if (param_2 == -1) {
+        param_2 = (int)(0xf0);
+    }
+    uVar1 = (unsigned int)(3);
+    if (DAT_00a35db4 != 0) {
+        uVar1 = (unsigned int)(*(unsigned int *)(DAT_00a35db4 + 0x15f40));
+    }
+    ((Callee_005b4da0*)(&DAT_00a3dc70))->FUN_005b4da0((int)(0), (int)(0), (int)(param_1), (int)(uVar1), (int)(0x4046), (int)(param_2), (int)(1));
+    return;
+}
+
+}  // namespace seed_006f58e0
+
+
+// 0x006f5920: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_006f5920(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006f5920 {
+
+unsigned int  FUN_006f5920(void)
+{
+    return 0x4046;
+}
+
+}  // namespace seed_006f5920
+
+
+// 0x006f5930: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_006f5930(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006f5930 {
+
+unsigned int  FUN_006f5930(void)
+{
+    return 0xf0;
+}
+
+}  // namespace seed_006f5930
+
+
 // void Unknown_006F5940() (0x006F5940; TabClass::AI and the deploy command 0x0051BF20): the deploy key. A selected
 // player building with a positive 0x004532F0 is deployed alone (slot 199 with 9); otherwise every selected
 // deployable techno (slot 39 or 38, slots 185 and 186) gets slot 199 with 9, except that when the selection mixes
@@ -492,6 +566,33 @@ void Unknown_006F6380()
 }
 
 
+// 0x006f64b0: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: void FUN_006f64b0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006f64b0 {
+
+struct Callee_0049cac0 { void FUN_0049cac0(int param_2); };
+extern "C" unsigned int DAT_008324e0;
+extern "C" unsigned int DAT_00a3d548;
+
+void  FUN_006f64b0(void)
+{
+    if (DAT_00a3d548 == 0) {
+        ((Callee_0049cac0*)(&DAT_008324e0))->FUN_0049cac0((int)(0xffffffff));
+    }
+    return;
+}
+
+}  // namespace seed_006f64b0
+
+
 // bool Planning_Mode_Active_6f6510() (0x006F6510)
 // Whether the waypoint planning mode is on: forwards to 0x00614840 (compiled as a tail jump). No callers
 // in the image.
@@ -590,6 +691,24 @@ bool Unknown_Can_Force_Order_006F6670()
     }
     return true;
 }
+
+
+class Leaf_6f6730 { public: unsigned int get(); };
+unsigned int Leaf_6f6730::get() { return 0x47; }
+
+
+class Leaf_6f6740 { public: unsigned int get(); };
+unsigned int Leaf_6f6740::get() { return 0x16; }
+
+
+class Target_6f6750 { public: unsigned int target(unsigned int p0, unsigned int p1); };
+class Leaf_6f6750 { public: unsigned int get(); };
+unsigned int Leaf_6f6750::get() { return ((Target_6f6750*)(0x8324e0))->target((unsigned int)(0x4d), (unsigned int)(0)); }
+
+
+class Target_6f6760 { public: unsigned int target(unsigned int p0, unsigned int p1); };
+class Leaf_6f6760 { public: unsigned int get(); };
+unsigned int Leaf_6f6760::get() { return ((Target_6f6760*)(0x8324e0))->target((unsigned int)(0x4c), (unsigned int)(0)); }
 
 
 // void Unknown_Click_End_006F6770() (0x006F6770): clears the flag at 0x00AC1330
@@ -1054,6 +1173,36 @@ void __fastcall Unknown_006F7360()
 }
 #endif
 
+// bool __fastcall unknown_matches_any_name(UnknownObject_006f7610 *object, UnknownNameList_006f7610 const &names) -- 0x006F7610
+// Purpose: whether the object's type ID matches any of the names (the
+// ObjectClass test 0x005D27D0 for each).
+// Assumptions: the list is a DynamicVectorClass of names (elements at
+// +0x04, count at +0x10); views only.
+
+struct UnknownObject_006f7610 {
+    bool unknown_func_5d27d0(char const *name) const;   // 0x005D27D0
+};
+struct UnknownNameList_006f7610 {
+    void *vtable_00;
+    char const **Vector;                    // +0x04
+    int VectorMax;
+    int unknown_0c;
+    int ActiveCount;                        // +0x10
+};
+
+bool __fastcall unknown_matches_any_name(UnknownObject_006f7610 *object, UnknownNameList_006f7610 const &names)
+{
+    int count = names.ActiveCount;
+    for (int index = 0; index < count; index++) {
+        char const *name = names.Vector[index];
+        if (object->unknown_func_5d27d0(name)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
 // void __fastcall Unknown_006F7670() (0x006F7670)
 // When the stopwatch of 0x006F7650 is running it is stopped; if it ran at most 500 ms
 // (timeGetTime difference, absolute) 0x006F7360 runs and the screen is redrawn completely.
@@ -1499,6 +1648,34 @@ void Unknown_006F89E0()
 }
 
 
+// 0x006f8a00: function not yet identified
+//
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall FUN_006f8a00(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006f8a00 {
+
+extern "C" unsigned int DAT_00ac1334;
+extern "C" unsigned int DAT_00ac1338;
+
+void __fastcall FUN_006f8a00(int param_1)
+{
+    if (*(int *)(*(int *)(param_1 + 0x418) + 0xba0) == 5) {
+        DAT_00ac1338 = param_1;
+        return;
+    }
+    DAT_00ac1334 = param_1;
+    return;
+}
+
+}  // namespace seed_006f8a00
+
+
 // void __fastcall Unknown_006F8A20(BuildingClass *building) (0x006F8A20)
 // Forgets a building pending placement: null forgets both pending slots,
 // otherwise the slot that holds the building (0x006F8A00 files them).
@@ -1522,8 +1699,21 @@ void __fastcall Unknown_006F8A20(BuildingClass *building)
 }
 
 
+class Leaf_6f8a50 { public: unsigned int get(); };
+unsigned int Leaf_6f8a50::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xac1334); return eax; }
+
+
+class Leaf_6f8a60 { public: unsigned int get(); };
+unsigned int Leaf_6f8a60::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xac1338); return eax; }
+
+
 // bool AbstractClass::Is_Techno() const (0x006F8A70): the COMDAT body of the header inline
 // (shared/abstract_class.hpp, from ra2-decomp include/abstract.h:92), emitted by this unit
 // because Unknown_006F6D00 refuses the inline inside its expanded Unknown_006F69F0.
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors
+
+
+extern "C" unsigned char table_6f8b90[]; extern "C" void* __cdecl storage_6f8b90(unsigned int);
+class Storage_6f8b90 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_6f8b90::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_6f8b90; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_6f8b90(requested << 2); owns=1; } return this; }

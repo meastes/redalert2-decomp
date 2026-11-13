@@ -365,6 +365,50 @@ bool ToolTipManager::Is_Active() const
 // DynamicVectorClass<ToolTip *>::ID_object (0x006EC1A0; DynamicVectorClass<ToolTip *> vtable 0x007ad950 slot 4).
 
 
+extern "C" unsigned char vtable_6ec1d0[]; extern "C" void __cdecl release_buffer_6ec1d0(void*); extern "C" void __cdecl release_object_6ec1d0(void*);
+class Leaf_6ec1d0 { public: void* get(unsigned int flags); };
+void* Leaf_6ec1d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6ec1d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6ec1d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6ec1d0(this); return this; }
+
+
+// 0x006ec220: function not yet identified
+//
+// Owner: DynamicVectorClass<ToolTip *>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 73 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_006ec220(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006ec220 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007ad970;
+
+struct Owner_006ec220 { unsigned int * FUN_006ec220(unsigned char param_2); };
+
+unsigned int * Owner_006ec220::FUN_006ec220(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007ad970);
+    if ((param_1[1] != 0) && (*(char *)((int)param_1 + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(param_1[1]));
+        param_1[1] = 0;
+    }
+    *(unsigned char *)((int)param_1 + 0xd) = 0;
+    param_1[2] = 0;
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_006ec220
+
+
 // ToolTipIndexNode::ToolTipIndexNode() (0x006EC270)
 // The index record's empty constructor (it returns this).
 

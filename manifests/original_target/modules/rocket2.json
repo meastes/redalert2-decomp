@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1173,
+ "compile_group": 989,
  "code": [
   {
    "symbol": "_$E2",
@@ -175,6 +175,12 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?FUN_0063fb40@Owner_0063fb40@seed_0063fb40@@QAEHH@Z",
+   "entry": "0063fb40",
+   "body_bytes": 26,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Unknown_0063FB60@OwnerTalkClass@@QAEXHG@Z",
    "entry": "0063fb60",
    "body_bytes": 62,
@@ -203,9 +209,21 @@
    "entry": "0063feb0",
    "body_bytes": 96,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?get@Leaf_6401d0@@QAEPAXI@Z",
+   "entry": "006401d0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_640220@@QAEPAXI@Z",
+   "entry": "00640220",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 4224,
+ "code_bytes": 4416,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -443,14 +461,14 @@
    "address": "007eeb18",
    "bytes": 38,
    "kind": "string",
-   "section": 98
+   "section": 100
   },
   {
    "symbol": "??_C@_0CD@FAPD@Sending?5TALK_PORT_BLITZ?5to?5route@",
    "address": "007eeb40",
    "bytes": 35,
    "kind": "string",
-   "section": 101
+   "section": 103
   }
  ],
  "data_ranges": [],
@@ -686,6 +704,12 @@
    "site": "00524b50",
    "symbol": "?Unknown_0063F4C0@OwnerTalkClass@@QAEEH@Z",
    "target": "0063f4c0",
+   "function_entry": true
+  },
+  {
+   "site": "0062e840",
+   "symbol": "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z",
+   "target": "0063fb40",
    "function_entry": true
   },
   {
@@ -1005,12 +1029,36 @@
    "address": "0078298a"
   },
   {
+   "symbol": "_release_buffer_6401d0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_640220",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6401d0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_640220",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "_sprintf",
    "address": "007820f4"
   },
   {
    "symbol": "_strncpy",
    "address": "007823d0"
+  },
+  {
+   "symbol": "_vtable_6401d0",
+   "address": "007a900c"
+  },
+  {
+   "symbol": "_vtable_640220",
+   "address": "007a900c"
   }
  ],
  "route": "A",
@@ -1083,7 +1131,29 @@
    "cause": "differs when the lines of later files are gathered ahead of it"
   }
  ],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0063fb40",
+   "bytes": 26,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "006401d0",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00640220",
+   "bytes": 73,
+   "population": "population-12",
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1092,14 +1162,6 @@
    "population": "population-3353",
    "source": "src/recovered/unowned/unknown_clear_owned_0063f070.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
-  },
-  {
-   "kind": "split",
-   "entry": "0063fb40",
-   "bytes": 26,
-   "population": "population-42",
-   "source": "src/recovered/0063fb40.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
   },
   {
    "kind": "split",
@@ -1188,22 +1250,6 @@
    "population": "population-1622",
    "source": "src/recovered/classes/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr_ID_object_006401a0.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
-  },
-  {
-   "kind": "split",
-   "entry": "006401d0",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/006401d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "00640220",
-   "bytes": 73,
-   "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_OwnerTalkClass__ConnectionListStruct_ptr/00640220.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
   }
  ],
  "unit_functions": 48,
@@ -1213,11 +1259,18 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "0062e840",
+   "target": "0063fb40",
+   "symbol": "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z",
+   "module_symbol": "?FUN_0063fb40@Owner_0063fb40@seed_0063fb40@@QAEHH@Z"
+  }
+ ],
+ "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 15,
-  "bytes": 1068
+  "rows": 12,
+  "bytes": 896
  },
  "residual_flipped": {
   "rows": 0,

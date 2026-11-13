@@ -1361,6 +1361,2111 @@ HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned
 }
 
 
+// HRESULT __stdcall TClassFactory<CStreamClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x006915B0
+// Purpose: the COM class factory for CStreamClass: validates the output pointer,
+// refuses aggregation, constructs a CStreamClass (0x2C bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00494800 stores the CStreamClass vtables (RTTI). Only the members the factory touches are declared;
+// the virtual destructor follows the eleven IStream methods
+// (slot 14 of the primary vtable).
+
+class CStreamClass {
+public:
+    CStreamClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void Read();    // IStream slot 3 (signature not needed here)
+    virtual void Write();    // IStream slot 4 (signature not needed here)
+    virtual void Seek();    // IStream slot 5 (signature not needed here)
+    virtual void SetSize();    // IStream slot 6 (signature not needed here)
+    virtual void CopyTo();    // IStream slot 7 (signature not needed here)
+    virtual void Commit();    // IStream slot 8 (signature not needed here)
+    virtual void Revert();    // IStream slot 9 (signature not needed here)
+    virtual void LockRegion();    // IStream slot 10 (signature not needed here)
+    virtual void UnlockRegion();    // IStream slot 11 (signature not needed here)
+    virtual void Stat();    // IStream slot 12 (signature not needed here)
+    virtual void Clone();    // IStream slot 13 (signature not needed here)
+    virtual ~CStreamClass();
+
+    unsigned char unknown_04[0x2C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<CStreamClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    CStreamClass *instance = new CStreamClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<WaveClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00691730
+// Purpose: the COM class factory for WaveClass: validates the output pointer,
+// refuses aggregation, constructs a WaveClass (0x208 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x007216D0 builds on ObjectClass and owns a VectorClass<CellClass *>; WaveClass (size 0x208) is inferred, not RTTI-certified for this writer. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class WaveClass {
+public:
+    WaveClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~WaveClass();
+
+    unsigned char unknown_04[0x208 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<WaveClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    WaveClass *instance = new WaveClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<TerrainTypeClass> COM creation, original 006918b0.
+// Light TerrainTypeClass interface: allocation size 652 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class TerrainTypeClass {
+public:
+    TerrainTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TerrainTypeClass();
+    unsigned char unknown_04[0x28C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TerrainTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TerrainTypeClass *instance = new TerrainTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<TerrainClass> COM creation, original 00691a30.
+// Light TerrainClass interface: allocation size 200 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class TerrainClass {
+public:
+    TerrainClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TerrainClass();
+    unsigned char unknown_04[0xC8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TerrainClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TerrainClass *instance = new TerrainClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<SuperWeaponTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00691BB0
+// Purpose: the COM class factory for SuperWeaponTypeClass: validates the output pointer,
+// refuses aggregation, constructs a SuperWeaponTypeClass (0xEC bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x0069F000 is the recovered SuperWeaponTypeClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class SuperWeaponTypeClass {
+public:
+    SuperWeaponTypeClass(char const *ini_name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~SuperWeaponTypeClass();
+
+    unsigned char unknown_04[0xEC - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<SuperWeaponTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    SuperWeaponTypeClass *instance = new SuperWeaponTypeClass(0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<SuperClass> COM creation, original 00691d30.
+// Light SuperClass interface: allocation size 104 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class SuperClass {
+public:
+    SuperClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~SuperClass();
+    unsigned char unknown_04[0x68 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<SuperClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    SuperClass *instance = new SuperClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<CellClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00692030
+// Purpose: the COM class factory for CellClass: validates the output pointer,
+// refuses aggregation, constructs a CellClass (0x148 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00470F10 is the recovered CellClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class CellClass {
+public:
+    CellClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~CellClass();
+
+    unsigned char unknown_04[0x148 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<CellClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    CellClass *instance = new CellClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<EMPulseClass> COM creation, original 006921b0.
+// Light EMPulseClass interface: allocation size 52 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class EMPulseClass {
+public:
+    EMPulseClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~EMPulseClass();
+    unsigned char unknown_04[0x34 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<EMPulseClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    EMPulseClass *instance = new EMPulseClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<LightSourceClass> COM creation, original 00692330.
+// Light LightSourceClass interface: allocation size 76 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class LightSourceClass {
+public:
+    LightSourceClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~LightSourceClass();
+    unsigned char unknown_04[0x4C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<LightSourceClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    LightSourceClass *instance = new LightSourceClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<SideClass> COM creation, original 006924b0.
+// Light SideClass interface: allocation size 180 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class SideClass {
+public:
+    SideClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~SideClass();
+    unsigned char unknown_04[0xB4 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<SideClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    SideClass *instance = new SideClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<TiberiumClass> COM creation, original 00692630.
+// Light TiberiumClass interface: allocation size 296 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class TiberiumClass {
+public:
+    TiberiumClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TiberiumClass();
+    unsigned char unknown_04[0x128 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TiberiumClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TiberiumClass *instance = new TiberiumClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<TubeClass> COM creation, original 006927b0.
+// Light TubeClass interface: allocation size 452 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+class Cell;
+extern "C" Cell const data_6927b0_0;
+
+class TubeClass {
+public:
+    TubeClass(Cell const &cell, int value);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TubeClass();
+    unsigned char unknown_04[0x1C4 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TubeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TubeClass *instance = new TubeClass(data_6927b0_0, 0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<CampaignClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00692930
+// Purpose: the COM class factory for CampaignClass: validates the output pointer,
+// refuses aggregation, constructs a CampaignClass (0x3A0 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00465450 is the recovered CampaignClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class CampaignClass {
+public:
+    CampaignClass(char const *ini_name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~CampaignClass();
+
+    unsigned char unknown_04[0x3A0 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<CampaignClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    CampaignClass *instance = new CampaignClass(0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<BuildingLightClass> COM creation, original 00692ab0.
+// Light BuildingLightClass interface: allocation size 208 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+class TechnoClass;
+
+class BuildingLightClass {
+public:
+    BuildingLightClass(TechnoClass *owner);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~BuildingLightClass();
+    unsigned char unknown_04[0xD0 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<BuildingLightClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    BuildingLightClass *instance = new BuildingLightClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<WaypointPathClass> COM creation, original 00692c30.
+// Light WaypointPathClass interface: allocation size 64 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class WaypointPathClass {
+public:
+    WaypointPathClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~WaypointPathClass();
+    unsigned char unknown_04[0x40 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<WaypointPathClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    WaypointPathClass *instance = new WaypointPathClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<TemporalClass> COM creation, original 00692db0.
+// Light TemporalClass interface: allocation size 80 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class TemporalClass {
+public:
+    TemporalClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TemporalClass();
+    unsigned char unknown_04[0x50 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TemporalClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TemporalClass *instance = new TemporalClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<SpawnManagerClass> COM creation, original 00692f30.
+// Light SpawnManagerClass interface: allocation size 116 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class SpawnManagerClass {
+public:
+    SpawnManagerClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~SpawnManagerClass();
+    unsigned char unknown_04[0x74 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<SpawnManagerClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    SpawnManagerClass *instance = new SpawnManagerClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<CaptureManagerClass> COM creation, original 006930b0.
+// Light CaptureManagerClass interface: allocation size 48 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class CaptureManagerClass {
+public:
+    CaptureManagerClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~CaptureManagerClass();
+    unsigned char unknown_04[0x30 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<CaptureManagerClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    CaptureManagerClass *instance = new CaptureManagerClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<ParasiteClass> COM creation, original 00693230.
+// Light ParasiteClass interface: allocation size 88 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class ParasiteClass {
+public:
+    ParasiteClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ParasiteClass();
+    unsigned char unknown_04[0x58 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ParasiteClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    ParasiteClass *instance = new ParasiteClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<RadSiteClass> COM creation, original 00693530.
+// Light RadSiteClass interface: allocation size 116 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class RadSiteClass {
+public:
+    RadSiteClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~RadSiteClass();
+    unsigned char unknown_04[0x74 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<RadSiteClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    RadSiteClass *instance = new RadSiteClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<VoxelAnimTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00693830
+// Purpose: the COM class factory for VoxelAnimTypeClass: validates the output pointer,
+// refuses aggregation, constructs a VoxelAnimTypeClass (0x2D8 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x0070E1A0 is the recovered VoxelAnimTypeClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class VoxelAnimTypeClass {
+public:
+    VoxelAnimTypeClass(char const *ini_name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~VoxelAnimTypeClass();
+
+    unsigned char unknown_04[0x2D8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<VoxelAnimTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    VoxelAnimTypeClass *instance = new VoxelAnimTypeClass(0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<VoxelAnimClass> COM creation, original 006939b0.
+// Light VoxelAnimClass interface: allocation size 304 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class VoxelAnimClass {
+public:
+    VoxelAnimClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~VoxelAnimClass();
+    unsigned char unknown_04[0x130 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<VoxelAnimClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    VoxelAnimClass *instance = new VoxelAnimClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<ScriptClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00693FB0
+// Purpose: the COM class factory for ScriptClass: validates the output pointer,
+// refuses aggregation, constructs a ScriptClass (0x30 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00668730 is the recovered ScriptClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class ScriptTypeClass;
+
+class ScriptClass {
+public:
+    ScriptClass(ScriptTypeClass *type);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ScriptClass();
+
+    unsigned char unknown_04[0x30 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ScriptClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    ScriptClass *instance = new ScriptClass(0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<ScriptTypeClass> COM creation, original 00694130.
+// Light ScriptTypeClass interface: allocation size 564 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class ScriptTypeClass {
+public:
+    ScriptTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ScriptTypeClass();
+    unsigned char unknown_04[0x234 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ScriptTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    ScriptTypeClass *instance = new ScriptTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<TeamClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x006945B0
+// Purpose: the COM class factory for TeamClass: validates the output pointer,
+// refuses aggregation, constructs a TeamClass (0x9C bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x006B7430 stores the TeamClass vtables (RTTI); its
+// parameters (type, house, a flag) are assumed from the three zero arguments. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class TeamTypeClass;
+class HouseClass;
+
+class TeamClass {
+public:
+    TeamClass(TeamTypeClass *type, HouseClass *house, int unknown_flag);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TeamClass();
+
+    unsigned char unknown_04[0x9C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TeamClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    TeamClass *instance = new TeamClass(0, 0, 0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<TeamTypeClass> COM creation, original 00694730.
+// Light TeamTypeClass interface: allocation size 240 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class TeamTypeClass {
+public:
+    TeamTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TeamTypeClass();
+    unsigned char unknown_04[0xF0 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TeamTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TeamTypeClass *instance = new TeamTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<TaskForceClass> COM creation, original 006948b0.
+// Light TaskForceClass interface: allocation size 212 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class TaskForceClass {
+public:
+    TaskForceClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TaskForceClass();
+    unsigned char unknown_04[0xD4 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TaskForceClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    TaskForceClass *instance = new TaskForceClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<AircraftTypeClass> COM creation, original 00694d30.
+// Light AircraftTypeClass interface: allocation size 2984 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class AircraftTypeClass {
+public:
+    AircraftTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~AircraftTypeClass();
+    unsigned char unknown_04[0xBA8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<AircraftTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    AircraftTypeClass *instance = new AircraftTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<InfantryTypeClass> COM creation, original 00694eb0.
+// Light InfantryTypeClass interface: allocation size 3096 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class InfantryTypeClass {
+public:
+    InfantryTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~InfantryTypeClass();
+    unsigned char unknown_04[0xC18 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<InfantryTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    InfantryTypeClass *instance = new InfantryTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<IsometricTileTypeClass> COM creation, original 006951b0.
+// Light IsometricTileTypeClass interface: allocation size 732 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class IsometricTileTypeClass {
+public:
+    IsometricTileTypeClass(int type, int value, unsigned char mode, char const *name, bool skip);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~IsometricTileTypeClass();
+    unsigned char unknown_04[0x2DC - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<IsometricTileTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    IsometricTileTypeClass *instance = new IsometricTileTypeClass(0, 0, 0, 0, false);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<OverlayTypeClass> COM creation, original 00695330.
+// Light OverlayTypeClass interface: allocation size 648 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class OverlayTypeClass {
+public:
+    OverlayTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~OverlayTypeClass();
+    unsigned char unknown_04[0x288 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<OverlayTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    OverlayTypeClass *instance = new OverlayTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<SmudgeTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x006954B0
+// Purpose: the COM class factory for SmudgeTypeClass: validates the output pointer,
+// refuses aggregation, constructs a SmudgeTypeClass (0x274 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00687DA0 stores the SmudgeTypeClass vtables (RTTI); its parameter type is assumed (INI name, as for the other type classes). Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class SmudgeTypeClass {
+public:
+    SmudgeTypeClass(char const *ini_name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~SmudgeTypeClass();
+
+    unsigned char unknown_04[0x274 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<SmudgeTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    SmudgeTypeClass *instance = new SmudgeTypeClass(0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<BuildingClass> COM creation, original 006957b0.
+// Light BuildingClass interface: allocation size 1504 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+class BuildingTypeClass;
+class HouseClass;
+
+class BuildingClass {
+public:
+    BuildingClass(BuildingTypeClass *type, HouseClass *house);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~BuildingClass();
+    unsigned char unknown_04[0x5E0 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<BuildingClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    BuildingClass *instance = new BuildingClass(0, 0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<AircraftClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00695930
+// Purpose: the COM class factory for AircraftClass: validates the output pointer,
+// refuses aggregation, constructs a AircraftClass (0x5C0 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00413A40 is the recovered AircraftClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class AircraftTypeClass;
+class HouseClass;
+
+class AircraftClass {
+public:
+    AircraftClass(AircraftTypeClass *type, HouseClass *house);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~AircraftClass();
+
+    unsigned char unknown_04[0x5C0 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<AircraftClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    AircraftClass *instance = new AircraftClass(0, 0);
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<InfantryClass> COM creation, original 00695ab0.
+// Light InfantryClass interface: allocation size 1496 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+class InfantryTypeClass;
+class HouseClass;
+
+class InfantryClass {
+public:
+    InfantryClass(InfantryTypeClass *type, HouseClass *house);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~InfantryClass();
+    unsigned char unknown_04[0x5D8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<InfantryClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    InfantryClass *instance = new InfantryClass(0, 0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<AnimClass> COM creation, original 00695c30.
+// Light AnimClass interface: allocation size 424 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class AnimClass {
+public:
+    AnimClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~AnimClass();
+    unsigned char unknown_04[0x1A8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<AnimClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    AnimClass *instance = new AnimClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<AnimTypeClass> COM creation, original 00695db0.
+// Light AnimTypeClass interface: allocation size 816 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class AnimTypeClass {
+public:
+    AnimTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~AnimTypeClass();
+    unsigned char unknown_04[0x330 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<AnimTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    AnimTypeClass *instance = new AnimTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<DriveLocomotionClass> COM creation, original 00696230.
+// Light DriveLocomotionClass interface: allocation size 112 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class DriveLocomotionClass {
+public:
+    DriveLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~DriveLocomotionClass();
+    unsigned char unknown_04[0x70 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<DriveLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    DriveLocomotionClass *instance = new DriveLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<JumpjetLocomotionClass> COM creation, original 006963b0.
+// Light JumpjetLocomotionClass interface: allocation size 144 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class JumpjetLocomotionClass {
+public:
+    JumpjetLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~JumpjetLocomotionClass();
+    unsigned char unknown_04[0x90 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<JumpjetLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    JumpjetLocomotionClass *instance = new JumpjetLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<HoverLocomotionClass> COM creation, original 00696530.
+// Light HoverLocomotionClass interface: allocation size 120 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class HoverLocomotionClass {
+public:
+    HoverLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~HoverLocomotionClass();
+    unsigned char unknown_04[0x78 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<HoverLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    HoverLocomotionClass *instance = new HoverLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<RocketLocomotionClass> COM creation, original 006966b0.
+// Light RocketLocomotionClass interface: allocation size 88 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class RocketLocomotionClass {
+public:
+    RocketLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~RocketLocomotionClass();
+    unsigned char unknown_04[0x58 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<RocketLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    RocketLocomotionClass *instance = new RocketLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<TunnelLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00696830
+// Purpose: the COM class factory for TunnelLocomotionClass: validates the output pointer,
+// refuses aggregation, constructs a TunnelLocomotionClass (0x3C bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x006EFBE0 is the recovered TunnelLocomotionClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class TunnelLocomotionClass {
+public:
+    TunnelLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TunnelLocomotionClass();
+
+    unsigned char unknown_04[0x3C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TunnelLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    TunnelLocomotionClass *instance = new TunnelLocomotionClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<WalkLocomotionClass> COM creation, original 006969b0.
+// Light WalkLocomotionClass interface: allocation size 60 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class WalkLocomotionClass {
+public:
+    WalkLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~WalkLocomotionClass();
+    unsigned char unknown_04[0x3C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<WalkLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    WalkLocomotionClass *instance = new WalkLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<DropPodLocomotionClass> COM creation, original 00696b30.
+// Light DropPodLocomotionClass interface: allocation size 48 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class DropPodLocomotionClass {
+public:
+    DropPodLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~DropPodLocomotionClass();
+    unsigned char unknown_04[0x30 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<DropPodLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    DropPodLocomotionClass *instance = new DropPodLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<FlyLocomotionClass> COM creation, original 00696cb0.
+// Light FlyLocomotionClass interface: allocation size 96 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class FlyLocomotionClass {
+public:
+    FlyLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~FlyLocomotionClass();
+    unsigned char unknown_04[0x60 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<FlyLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    FlyLocomotionClass *instance = new FlyLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<TeleportLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00696E30
+// Purpose: the COM class factory for TeleportLocomotionClass: validates the output pointer,
+// refuses aggregation, constructs a TeleportLocomotionClass (0x4C bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x006DFCA0 is the recovered TeleportLocomotionClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class TeleportLocomotionClass {
+public:
+    TeleportLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~TeleportLocomotionClass();
+
+    unsigned char unknown_04[0x4C - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<TeleportLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    TeleportLocomotionClass *instance = new TeleportLocomotionClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<MechLocomotionClass> COM creation, original 00696fb0.
+// Light MechLocomotionClass interface: allocation size 52 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class MechLocomotionClass {
+public:
+    MechLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~MechLocomotionClass();
+    unsigned char unknown_04[0x34 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<MechLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    MechLocomotionClass *instance = new MechLocomotionClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<ShipLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00697130
+// Purpose: the COM class factory for ShipLocomotionClass: validates the output pointer,
+// refuses aggregation, constructs a ShipLocomotionClass (0x70 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x00675600 stores the ShipLocomotionClass vtables (RTTI). Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class ShipLocomotionClass {
+public:
+    ShipLocomotionClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ShipLocomotionClass();
+
+    unsigned char unknown_04[0x70 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ShipLocomotionClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    ShipLocomotionClass *instance = new ShipLocomotionClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
+// TClassFactory<BulletClass> COM creation, original 006972b0.
+// Light BulletClass interface: allocation size 328 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class BulletClass {
+public:
+    BulletClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~BulletClass();
+    unsigned char unknown_04[0x148 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<BulletClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    BulletClass *instance = new BulletClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<FactoryClass> COM creation, original 00697430.
+// Light FactoryClass interface: allocation size 112 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class FactoryClass {
+public:
+    FactoryClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~FactoryClass();
+    unsigned char unknown_04[0x70 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<FactoryClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    FactoryClass *instance = new FactoryClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<ParticleClass> COM creation, original 006978b0.
+// Light ParticleClass interface: allocation size 296 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class ParticleClass {
+public:
+    ParticleClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ParticleClass();
+    unsigned char unknown_04[0x128 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ParticleClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    ParticleClass *instance = new ParticleClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<ParticleTypeClass> COM creation, original 00697a30.
+// Light ParticleTypeClass interface: allocation size 744 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class ParticleTypeClass {
+public:
+    ParticleTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ParticleTypeClass();
+    unsigned char unknown_04[0x2E8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ParticleTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    ParticleTypeClass *instance = new ParticleTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<ParticleSystemClass> COM creation, original 00697bb0.
+// Light ParticleSystemClass interface: allocation size 232 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class ParticleSystemClass {
+public:
+    ParticleSystemClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ParticleSystemClass();
+    unsigned char unknown_04[0xE8 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ParticleSystemClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    ParticleSystemClass *instance = new ParticleSystemClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<ParticleSystemTypeClass> COM creation, original 00697d30.
+// Light ParticleSystemTypeClass interface: allocation size 736 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class ParticleSystemTypeClass {
+public:
+    ParticleSystemTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~ParticleSystemTypeClass();
+    unsigned char unknown_04[0x2E0 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<ParticleSystemTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    ParticleSystemTypeClass *instance = new ParticleSystemTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<AITriggerTypeClass> COM creation, original 00697eb0.
+// Light AITriggerTypeClass interface: allocation size 272 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class AITriggerTypeClass {
+public:
+    AITriggerTypeClass(char const *name);
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~AITriggerTypeClass();
+    unsigned char unknown_04[0x110 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<AITriggerTypeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    AITriggerTypeClass *instance = new AITriggerTypeClass(0);
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<NeuronClass> COM creation, original 00698030.
+// Light NeuronClass interface: allocation size 56 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class NeuronClass {
+public:
+    NeuronClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~NeuronClass();
+    unsigned char unknown_04[0x38 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<NeuronClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    NeuronClass *instance = new NeuronClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// TClassFactory<FoggedObjectClass> COM creation, original 006981b0.
+// Light FoggedObjectClass interface: allocation size 120 and QI/deleting destructor slots
+// are independently present in the accepted original factory body.
+
+class FoggedObjectClass {
+public:
+    FoggedObjectClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~FoggedObjectClass();
+    unsigned char unknown_04[0x78 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<FoggedObjectClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) return E_INVALIDARG;
+    *object = 0;
+    if (outer != 0) return CLASS_E_NOAGGREGATION;
+    FoggedObjectClass *instance = new FoggedObjectClass();
+    if (instance == 0) return E_OUTOFMEMORY;
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) delete instance;
+    return result;
+}
+
+
+// HRESULT __stdcall TClassFactory<AlphaShapeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object) -- 0x00698330
+// Purpose: the COM class factory for AlphaShapeClass: validates the output pointer,
+// refuses aggregation, constructs a AlphaShapeClass (0x40 bytes) and queries it
+// for iid, destroying it again when the query fails.
+// Assumptions: the constructor at 0x0041ED70 is the recovered AlphaShapeClass constructor. Only the members the factory touches are declared;
+// the virtual destructor occupies slot 8 of the primary vtable.
+
+class AlphaShapeClass {
+public:
+    AlphaShapeClass();
+    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~AlphaShapeClass();
+
+    unsigned char unknown_04[0x40 - 4];
+};
+
+template <>
+HRESULT __stdcall TClassFactory<AlphaShapeClass>::CreateInstance(IUnknown *outer, GUID const &iid, void **object)
+{
+    if (object == 0) {
+        return E_INVALIDARG;
+    }
+    *object = 0;
+    if (outer != 0) {
+        return CLASS_E_NOAGGREGATION;
+    }
+    AlphaShapeClass *instance = new AlphaShapeClass();
+    if (instance == 0) {
+        return E_OUTOFMEMORY;
+    }
+    HRESULT result = instance->QueryInterface(iid, object);
+    if (FAILED(result)) {
+        delete instance;
+    }
+    return result;
+}
+
+
 // Class factory members this unit emits by its own use of TClassFactory<T> (bodies: shared/class_factory.hpp):
 // 006914e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
 // HRESULT __stdcall TClassFactory<CStreamClass>::QueryInterface(GUID const &iid, void **object) (0x006914F0)
@@ -1817,3 +3922,13 @@ HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned
 // DynamicVectorClass<unsigned long>::Resize (0x00698570; DynamicVectorClass<unsigned long> vtable 0x007ab9a0 slot 2).
 // Original00698620: appends CoRegisterClassObject registration cookies.
 // DynamicVectorClass<unsigned long>::ID_object (0x00698670; DynamicVectorClass<unsigned long> vtable 0x007ab9a0 slot 4).
+
+
+extern "C" unsigned char vtable_6986a0[]; extern "C" void __cdecl release_buffer_6986a0(void*); extern "C" void __cdecl release_object_6986a0(void*);
+class Leaf_6986a0 { public: void* get(unsigned int flags); };
+void* Leaf_6986a0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6986a0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6986a0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6986a0(this); return this; }
+
+
+extern "C" unsigned char vtable_6986f0[]; extern "C" void __cdecl release_buffer_6986f0(void*); extern "C" void __cdecl release_object_6986f0(void*);
+class Leaf_6986f0 { public: void* get(unsigned int flags); };
+void* Leaf_6986f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6986f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6986f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6986f0(this); return this; }

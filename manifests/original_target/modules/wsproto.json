@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 840,
+ "compile_group": 776,
  "code": [
   {
    "symbol": "_$E2",
@@ -246,6 +246,12 @@
    "padding_bytes": 11
   },
   {
+   "symbol": "?get@Cleanup_76bb00@@QAEXXZ",
+   "entry": "0076bb00",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Fetch@?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@UBEPAVWinsockBufferType@WinsockInterfaceClass@@H@Z",
    "entry": "0076bb50",
    "body_bytes": 13,
@@ -286,9 +292,21 @@
    "entry": "0076bce0",
    "body_bytes": 176,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?get@Leaf_76bdc0@@QAEPAXI@Z",
+   "entry": "0076bdc0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_76be10@@QAEPAXI@Z",
+   "entry": "0076be10",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 4784,
+ "code_bytes": 4992,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1022,8 +1040,36 @@
    "address": "00781b90"
   },
   {
+   "symbol": "_release_76bb00",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_76bdc0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_76be10",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_76bdc0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_76be10",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "_setsockopt@20",
    "address": "00781ba8"
+  },
+  {
+   "symbol": "_vtable_76bdc0",
+   "address": "007afafc"
+  },
+  {
+   "symbol": "_vtable_76be10",
+   "address": "007afafc"
   }
  ],
  "route": "A",
@@ -1073,17 +1119,27 @@
    "bytes": 27,
    "population": "population-1622",
    "bound": "own frozen bound (population-1622)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "0076bb00",
    "bytes": 42,
    "population": "population-10",
-   "source": "src/recovered/0076bb00.cpp",
-   "cause": "frozen in another population's inventory pass (population-10)"
+   "bound": "own frozen bound (population-10)"
   },
+  {
+   "entry": "0076bdc0",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)"
+  },
+  {
+   "entry": "0076be10",
+   "bytes": 73,
+   "population": "population-12",
+   "bound": "own frozen bound (population-12)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "0076bb30",
@@ -1099,22 +1155,6 @@
    "population": "population-14",
    "source": "src/recovered/word_sequences/FindFirstWordIndex_0076bd90.cpp",
    "cause": "frozen in another population's inventory pass (population-14)"
-  },
-  {
-   "kind": "split",
-   "entry": "0076bdc0",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/0076bdc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "0076be10",
-   "bytes": 73,
-   "population": "population-12",
-   "source": "src/recovered/classes/VectorClass_WinsockInterfaceClass__WinsockBufferType_ptr/0076be10.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
   }
  ],
  "unit_functions": 51,
@@ -1127,8 +1167,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 5,
-  "bytes": 253
+  "rows": 2,
+  "bytes": 65
  },
  "residual_flipped": {
   "rows": 0,

@@ -285,6 +285,51 @@ void TemporalClass::Let_Go_Of_Target()
 // External references checked against complete original body operands.
 
 
+// 0x006e25f0: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_006e25f0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006e25f0 {
+
+void __fastcall FUN_006e25f0(int param_1)
+{
+    if (*(int *)(param_1 + 0x28) != 0) {
+        *(unsigned int *)(*(int *)(param_1 + 0x28) + 0x20c) = 0;
+        *(unsigned char *)(*(int *)(param_1 + 0x28) + 0x204) = 0;
+        *(unsigned int *)(param_1 + 0x28) = 0;
+    }
+    return;
+}
+
+}  // namespace seed_006e25f0
+
+
+// 0x006e2670: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_006e2670(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006e2670 {
+
+void  FUN_006e2670(void)
+{
+    return;
+}
+
+}  // namespace seed_006e2670
+
+
 // void TemporalClass::Let_Go() (0x006E2680)
 // Releases the target and unchains the links before and after this one (each lets go too).
 
@@ -314,6 +359,31 @@ void TemporalClass::Let_Go()
     unknown_3c = 0;
     unknown_38 = 0;
 }
+
+
+// 0x006e26f0: function not yet identified
+//
+// Body: 18 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_006e26f0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006e26f0 {
+
+void __fastcall FUN_006e26f0(int param_1)
+{
+    *(unsigned int *)(param_1 + 0x28) = 0;
+    *(unsigned int *)(param_1 + 0x44) = 0;
+    *(unsigned int *)(param_1 + 0x40) = 0;
+    *(unsigned int *)(param_1 + 0x3c) = 0;
+    *(unsigned int *)(param_1 + 0x38) = 0;
+    return;
+}
+
+}  // namespace seed_006e26f0
 
 
 // void TemporalClass::Just_Let_Go() (0x006E2710)
@@ -451,3 +521,13 @@ int TemporalClass::Kind_Of() const
 // VectorClass<TemporalClass *>::ID_pointer (0x006E2C70; VectorClass<TemporalClass *> vtable 0x007ad2d4 slot 5).
 // DynamicVectorClass<TemporalClass *>::Resize (0x006E2C90; DynamicVectorClass<TemporalClass *> vtable 0x007ad2b4 slot 2).
 // DynamicVectorClass<TemporalClass *>::ID_object (0x006E2D40; DynamicVectorClass<TemporalClass *> vtable 0x007ad2b4 slot 4).
+
+
+extern "C" unsigned char vtable_6e2d70[]; extern "C" void __cdecl release_buffer_6e2d70(void*); extern "C" void __cdecl release_object_6e2d70(void*);
+class Leaf_6e2d70 { public: void* get(unsigned int flags); };
+void* Leaf_6e2d70::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6e2d70; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6e2d70((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6e2d70(this); return this; }
+
+
+extern "C" unsigned char vtable_6e2dc0[]; extern "C" void __cdecl release_buffer_6e2dc0(void*); extern "C" void __cdecl release_object_6e2dc0(void*);
+class Leaf_6e2dc0 { public: void* get(unsigned int flags); };
+void* Leaf_6e2dc0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6e2dc0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6e2dc0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6e2dc0(this); return this; }

@@ -4,8 +4,8 @@
     "id": "population-2829",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "e3bc74ef07048db09bd8e7f36a9317c103381cb09a2260d167f4be5d22105c89",
-    "historical_acceptance_sha256": "b150b62ba6ceb02ba0ce0ab5508772e9f20d64536412d5767f16c928f5844d0c"
+    "historical_population_sha256": "63d183edc022fc1b26abfba9f2aa867add5bb0e629bdcf8c57ed9096b4c8ec5a",
+    "historical_acceptance_sha256": "12000b94a99f9f7f727a6fd438d6ac43998ca92424a4176030757ae267e250e5"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4600,89 +4600,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "Tactical_Move_View_006a8b70",
       "source_order": 108540
-    },
-    {
-      "entry": 6982784,
-      "method": "006a8c80",
-      "symbol": "?Unknown_006A8C80@Tactical@@QAE_NPAUPoint2D@@@Z",
-      "symbol_prefix": "?Unknown_006A8C80@Tactical@@QAE_NPAUPoint2D@@@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 190,
-      "body_sha256": "371ae17263ac71bf117eee1863c8fc91da56548b7a66d563eb61ee21a19597f5",
-      "padding_bytes": 2,
-      "full_extent_bytes": 192,
-      "full_extent_sha256": "19fed710ef0accf2fbbbb159baaa9f026305be36e32af3e09ef83ad7c31c0363",
-      "relocations": [
-        {
-          "offset": 1,
-          "kind": 6,
-          "symbol": "?unknown_int_8325d8@@3HA",
-          "target": 8594904,
-          "addend": 0,
-          "resolved": 8594904
-        },
-        {
-          "offset": 7,
-          "kind": 6,
-          "symbol": "?unknown_int_8325d0@@3HA",
-          "target": 8594896,
-          "addend": 0,
-          "resolved": 8594896
-        },
-        {
-          "offset": 16,
-          "kind": 6,
-          "symbol": "?unknown_int_839638@@3HA",
-          "target": 8623672,
-          "addend": 0,
-          "resolved": 8623672
-        },
-        {
-          "offset": 42,
-          "kind": 6,
-          "symbol": "?unknown_int_8325dc@@3HA",
-          "target": 8594908,
-          "addend": 0,
-          "resolved": 8594908
-        },
-        {
-          "offset": 52,
-          "kind": 6,
-          "symbol": "?unknown_int_8325e0@@3HA",
-          "target": 8594912,
-          "addend": 0,
-          "resolved": 8594912
-        },
-        {
-          "offset": 76,
-          "kind": 6,
-          "symbol": "?unknown_int_83963c@@3HA",
-          "target": 8623676,
-          "addend": 0,
-          "resolved": 8623676
-        },
-        {
-          "offset": 95,
-          "kind": 6,
-          "symbol": "?unknown_int_8325e4@@3HA",
-          "target": 8594916,
-          "addend": 0,
-          "resolved": 8594916
-        }
-      ],
-      "source_sha256": "2c053431eff3c51252afe227dd4e8ff1c4654d4815fcd47c3470df57c53f54cf",
-      "source": "src/recovered/classes/Tactical/Tactical_Clamp_View_006a8c80.cpp",
-      "population": "population-2829",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "Tactical_Clamp_View_006a8c80",
-      "source_order": 108542
     }
   ]
 }

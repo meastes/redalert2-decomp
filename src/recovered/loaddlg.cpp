@@ -102,6 +102,88 @@ LoadOptionsClass::~LoadOptionsClass()
 }
 
 
+// 0x0053b190: function not yet identified
+//
+// Body: 19 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_0053b190(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0053b190 {
+
+extern unsigned int __fastcall FUN_0053b770(void);
+
+void __fastcall FUN_0053b190(int param_1)
+{
+    *(unsigned int *)(param_1 + 4) = 1;
+    *(unsigned int *)(param_1 + 0xc) = 0;
+    FUN_0053b770();
+    return;
+}
+
+}  // namespace seed_0053b190
+
+
+// 0x0053b1b0: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: void __thiscall FUN_0053b1b0(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0053b1b0 {
+
+extern unsigned int __fastcall FUN_0053b770(void);
+extern "C" unsigned int DAT_00a3d290;
+
+struct Owner_0053b1b0 { void FUN_0053b1b0(int param_2); };
+
+void Owner_0053b1b0::FUN_0053b1b0(int param_2)
+{
+    int param_1 = (int)this;
+    *(unsigned int *)(param_1 + 4) = 2;
+    if (param_2 == 0) {
+        param_2 = (int)(DAT_00a3d290 + 0x940);
+    }
+    *(int *)(param_1 + 0xc) = param_2;
+    FUN_0053b770();
+    return;
+}
+
+}  // namespace seed_0053b1b0
+
+
+// 0x0053b1e0: function not yet identified
+//
+// Body: 19 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall FUN_0053b1e0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0053b1e0 {
+
+extern unsigned int __fastcall FUN_0053b770(void);
+
+void __fastcall FUN_0053b1e0(int param_1)
+{
+    *(unsigned int *)(param_1 + 4) = 3;
+    *(unsigned int *)(param_1 + 0xc) = 0;
+    FUN_0053b770();
+    return;
+}
+
+}  // namespace seed_0053b1e0
+
+
 // Records how the player left the load dialog (0x0053B200).
 
 void __fastcall LoadOptionsClass::Load_Dialog_On_WM_COMMAND(HWND window, int id, HWND control, int code)
@@ -817,3 +899,13 @@ extern "C" void __cdecl recover_53c9d0() { request_53c9d0((unsigned int)receiver
 // VectorClass<FileEntryClass *>::ID_pointer (0x0053CC30; VectorClass<FileEntryClass *> vtable 0x007a5864 slot 5).
 // DynamicVectorClass<FileEntryClass *>::Resize (0x0053CC50; DynamicVectorClass<FileEntryClass *> vtable 0x007a5844 slot 2).
 // DynamicVectorClass<FileEntryClass *>::ID_object (0x0053CD00; DynamicVectorClass<FileEntryClass *> vtable 0x007a5844 slot 4).
+
+
+extern "C" unsigned char vtable_53cd30[]; extern "C" void __cdecl release_buffer_53cd30(void*); extern "C" void __cdecl release_object_53cd30(void*);
+class Leaf_53cd30 { public: void* get(unsigned int flags); };
+void* Leaf_53cd30::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_53cd30; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_53cd30((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_53cd30(this); return this; }
+
+
+extern "C" unsigned char vtable_53cd80[]; extern "C" void __cdecl release_buffer_53cd80(void*); extern "C" void __cdecl release_object_53cd80(void*);
+class Leaf_53cd80 { public: void* get(unsigned int flags); };
+void* Leaf_53cd80::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_53cd80; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_53cd80((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_53cd80(this); return this; }
