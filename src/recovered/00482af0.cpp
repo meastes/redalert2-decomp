@@ -13,10 +13,10 @@ namespace seed_00482af0 {
 extern "C" unsigned int DAT_007ce9b4;
 extern "C" void* PTR_s_North_0079ab50;
 
-unsigned char * __fastcall FUN_00482af0(unsigned int param_1)
+unsigned char * __fastcall FUN_00482af0(unsigned int index)
 {
-    if (param_1 < 5) {
-        return (unsigned char *)((&PTR_s_North_0079ab50)[param_1]);
+    if (index < 5) {
+        return (unsigned char *)((&PTR_s_North_0079ab50)[index]);
     }
     return (unsigned char *)(&DAT_007ce9b4);
 }

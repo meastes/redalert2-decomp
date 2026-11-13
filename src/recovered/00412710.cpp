@@ -14,9 +14,9 @@ namespace seed_00412710 {
 
 extern void  FUN_004068f0(int);
 
-void __fastcall FUN_00412710(unsigned int param_1)
+void __fastcall FUN_00412710(unsigned int argument_value)
 {
-    FUN_004068f0((int)(param_1));
+    FUN_004068f0((int)(argument_value));
     return;
 }
 

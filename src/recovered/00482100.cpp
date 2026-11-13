@@ -10,11 +10,11 @@
 
 namespace seed_00482100 {
 
-extern void  FUN_00481fb0(void);
+extern void  Service_Game_IO_00481fb0(void);
 
 unsigned char  FUN_00482100(void)
 {
-    FUN_00481fb0();
+    Service_Game_IO_00481fb0();
     return 0;
 }
 

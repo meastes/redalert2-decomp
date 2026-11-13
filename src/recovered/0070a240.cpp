@@ -14,13 +14,13 @@ namespace seed_0070a240 {
 
 extern unsigned int __fastcall FUN_006d8e80(void);
 
-unsigned int __fastcall FUN_0070a240(int param_1)
+unsigned int __fastcall FUN_0070a240(int object_address)
 {
-    char cVar1;
+    char result_byte;
 
-    if (*(int *)(param_1 + 0x5c0) == -1) {
-        cVar1 = (char)(FUN_006d8e80());
-        if (cVar1 == '\0') {
+    if (*(int *)(object_address + 0x5c0) == -1) {
+        result_byte = (char)(FUN_006d8e80());
+        if (result_byte == '\0') {
             return 0;
         }
     }
