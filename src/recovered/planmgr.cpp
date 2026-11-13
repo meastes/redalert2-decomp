@@ -4842,6 +4842,10 @@ void* Leaf_61bce0::get(unsigned int flags) { unsigned int pointer = *(unsigned i
 // DynamicVectorClass<PlanningTokenClass *>::Add (0x0061B940): emitted by this unit's use of its list.
 
 
+// DynamicVectorClass<PlanningMemberClass *>::Delete(int) (0x0061BD30): emitted with the planning
+// unit's Delete(PlanningMemberClass * const &) 0x0061AD90 (shared/vector_class.hpp); no source of its own.
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<PlanningMemberClass *>::Resize (0x0061ACE0; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 2).
 // DynamicVectorClass<PlanningMemberClass *>::ID_object (0x0061ADE0; DynamicVectorClass<PlanningMemberClass *> vtable 0x007a82bc slot 4).
