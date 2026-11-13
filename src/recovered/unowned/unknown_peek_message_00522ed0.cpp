@@ -23,30 +23,30 @@ BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT firs
 {
     BOOL result;
 
-    if (DAT_00a522ac == 1 && WWMouse != 0) {
+    if (audio_file_mode_00a522ac == 1 && WWMouse != 0) {
         POINT point;
         GetCursorPos(&point);
-        DAT_00a5229c = point.x;
-        DAT_00a522a0 = point.y;
-        WWMouse->Convert_Coordinate(DAT_00a5229c, DAT_00a522a0);
-        if (DAT_00a5229c != DAT_00a522a4 || DAT_00a522a0 != DAT_00a522a8) {
+        audio_file_cursor_x_00a5229c = point.x;
+        audio_file_cursor_y_00a522a0 = point.y;
+        WWMouse->Convert_Coordinate(audio_file_cursor_x_00a5229c, audio_file_cursor_y_00a522a0);
+        if (audio_file_cursor_x_00a5229c != audio_file_last_cursor_x_00a522a4 || audio_file_cursor_y_00a522a0 != audio_file_last_cursor_y_00a522a8) {
             AudioFileCursorRecord record;
             record.Header.Type = 1;
             record.Header.Count = unknown_message_count_a52298;
             record.Header.Frame = Frame;
             EnterCriticalSection(&unknown_audio_file_lock_a52268);
-            WWMouse->Set_Mouse_XY(DAT_00a5229c, DAT_00a522a0);
-            record.X = DAT_00a5229c;
-            record.Y = DAT_00a522a0;
-            DAT_00a522a4 = DAT_00a5229c;
-            DAT_00a522a8 = DAT_00a522a0;
+            WWMouse->Set_Mouse_XY(audio_file_cursor_x_00a5229c, audio_file_cursor_y_00a522a0);
+            record.X = audio_file_cursor_x_00a5229c;
+            record.Y = audio_file_cursor_y_00a522a0;
+            audio_file_last_cursor_x_00a522a4 = audio_file_cursor_x_00a5229c;
+            audio_file_last_cursor_y_00a522a8 = audio_file_cursor_y_00a522a0;
             LeaveCriticalSection(&unknown_audio_file_lock_a52268);
-            Audio_Queue_Copy(DAT_00a522c8, &record, sizeof(record));
+            Audio_Queue_Copy(audio_file_read_queue_00a522c8, &record, sizeof(record));
         }
     }
 
     for (;;) {
-        if (DAT_00a522ac == 2) {
+        if (audio_file_mode_00a522ac == 2) {
             while (PeekMessageA(message, 0, 0, 0, 1)) {
                 if (message->message == 0x100 && message->wParam == 0x1B) {
                     Audio_File_Close_Stream();
@@ -57,10 +57,10 @@ BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT firs
                 }
             }
             for (;;) {
-                if (DAT_00a522e0 == 0) {
-                    int available = Audio_Queue_Available(DAT_00a522cc);
+                if (audio_file_header_read_00a522e0 == 0) {
+                    int available = Audio_Queue_Available(audio_file_flush_queue_00a522cc);
                     if (available == 0) {
-                        if (DAT_00a522d4 != 0) {
+                        if (audio_file_fill_failed_00a522d4 != 0) {
                             Audio_File_Close_Stream();
                             goto again;
                         }
@@ -69,30 +69,30 @@ BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT firs
                     if ((unsigned int)available < sizeof(AudioFileRecordHeader)) {
                         continue;
                     }
-                    Audio_Queue_Copy(DAT_00a522cc, &DAT_00a521d0, sizeof(AudioFileRecordHeader));
-                    DAT_00a522e0 = 1;
+                    Audio_Queue_Copy(audio_file_flush_queue_00a522cc, &audio_file_next_header_00a521d0, sizeof(AudioFileRecordHeader));
+                    audio_file_header_read_00a522e0 = 1;
                 }
-                if (DAT_00a521d0.Count > (unsigned int)unknown_message_count_a52298) {
+                if (audio_file_next_header_00a521d0.Count > (unsigned int)unknown_message_count_a52298) {
                     return 0;
                 }
-                DAT_00a522e0 = 0;
-                if (DAT_00a521d0.Type == 1) {
+                audio_file_header_read_00a522e0 = 0;
+                if (audio_file_next_header_00a521d0.Type == 1) {
                     POINT point;
-                    Audio_Queue_Copy(DAT_00a522cc, &point, sizeof(point));
+                    Audio_Queue_Copy(audio_file_flush_queue_00a522cc, &point, sizeof(point));
                     EnterCriticalSection(&unknown_audio_file_lock_a52268);
-                    DAT_00a5229c = point.x;
-                    DAT_00a522a0 = point.y;
+                    audio_file_cursor_x_00a5229c = point.x;
+                    audio_file_cursor_y_00a522a0 = point.y;
                     if (WWMouse != 0) {
                         WWMouse->Set_Mouse_XY(point.x, point.y);
                     }
                     LeaveCriticalSection(&unknown_audio_file_lock_a52268);
                     continue;
                 }
-                Audio_Queue_Copy(DAT_00a522cc, message, sizeof(MSG));
+                Audio_Queue_Copy(audio_file_flush_queue_00a522cc, message, sizeof(MSG));
                 int index = (int)message->hwnd;
                 HWND hwnd;
-                if (DAT_00a522b0 != 0 && index >= 0 && index < DAT_00a521dc) {
-                    hwnd = DAT_00a522b4[index];
+                if (audio_file_ready_00a522b0 != 0 && index >= 0 && index < audio_file_window_slots_00a521dc) {
+                    hwnd = audio_file_windows_00a522b4[index];
                 } else {
                     hwnd = 0;
                 }
@@ -105,7 +105,7 @@ BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT firs
         }
         result = PeekMessageA(message, window, first, last, remove);
 recorded:
-        if (DAT_00a522ac != 1 || !result) {
+        if (audio_file_mode_00a522ac != 1 || !result) {
             return result;
         }
         {
@@ -117,7 +117,7 @@ recorded:
                 record.Header.Frame = Frame;
                 record.Message = *message;
                 record.Message.hwnd = (HWND)index;
-                Audio_Queue_Copy(DAT_00a522c8, &record, sizeof(record));
+                Audio_Queue_Copy(audio_file_read_queue_00a522c8, &record, sizeof(record));
                 return result;
             }
         }

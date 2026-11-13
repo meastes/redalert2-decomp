@@ -2,10 +2,10 @@
 //
 // Body: 75 bytes (frozen inventory bound).
 // Referenced from 3 sites (unconditional call).
-// Ghidra prototype: void __thiscall FUN_00600510(int param_1,short *param_2)
+// Ghidra prototype: void __thiscall Set_Wide_Text_00600510(int param_1,short *param_2)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
-//   FUN_00783605 -> src/recovered/00783605.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//   Wide_Length_00783605 -> src/recovered/00783605.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,28 +13,28 @@
 
 namespace seed_00600510 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
-extern unsigned int  FUN_00783605(short *param_1);
-extern void  FUN_00783689(short *param_1, short *param_2);
+extern void  operator_delete_00781d3b(unsigned int);
+extern unsigned int  Wide_Length_00783605(short *);
+extern void  Wide_Copy_00783689(short *, short *);
 extern "C" unsigned int __cdecl operator_new(...);  // @ref _operator_new=00782017
 
-struct Owner_00600510 { void FUN_00600510(short *param_2); };
+struct Owner_00600510 { void Set_Wide_Text_00600510(short *text); };
 
-void Owner_00600510::FUN_00600510(short *param_2)
+void Owner_00600510::Set_Wide_Text_00600510(short *text)
 {
-    int param_1 = (int)this;
-    int iVar1;
-    void *pvVar2;
+    int self = (int)this;
+    int length;
+    void *copy;
 
-    if (*(int *)(param_1 + 0x28) != 0) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0x28)));
-        *(unsigned int *)(param_1 + 0x28) = 0;
+    if (*(int *)(self + 0x28) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0x28)));
+        *(unsigned int *)(self + 0x28) = 0;
     }
-    if ((param_2 != (short *)0x0) && (*param_2 != 0)) {
-        iVar1 = (int)(FUN_00783605((short *)(param_2)));
-        pvVar2 = (void *)(operator_new(iVar1 * 2 + 2));
-        *(void **)(param_1 + 0x28) = pvVar2;
-        FUN_00783689((short *)(pvVar2), (short *)(param_2));
+    if ((text != (short *)0x0) && (*text != 0)) {
+        length = (int)(Wide_Length_00783605((short *)(text)));
+        copy = (void *)(operator_new(length * 2 + 2));
+        *(void **)(self + 0x28) = copy;
+        Wide_Copy_00783689((short *)(copy), (short *)(text));
     }
     return;
 }

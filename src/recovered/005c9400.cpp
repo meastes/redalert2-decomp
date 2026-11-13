@@ -2,7 +2,7 @@
 //
 // Body: 62 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: int FUN_005c9400(void)
+// Ghidra prototype: int Count_AI_Slots_005c9400(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,28 +10,28 @@
 
 namespace seed_005c9400 {
 
-extern "C" unsigned int DAT_00a3fa98;
-extern "C" unsigned int DAT_00a72d34;
-extern "C" unsigned int DAT_00a72d38;
-extern "C" unsigned int DAT_00a72d3c;
+extern "C" unsigned int player_slots_00a3fa98;
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
 
-int  FUN_005c9400(void)
+int  Count_AI_Slots_005c9400(void)
 {
-    int iVar1;
-    int iVar2;
-    int *piVar3;
+    int entry;
+    int count;
+    int *slot;
 
-    iVar2 = (int)(0);
-    piVar3 = (int *)(&DAT_00a3fa98);
+    count = (int)(0);
+    slot = (int *)(&player_slots_00a3fa98);
     do {
-        iVar1 = (int)(*piVar3);
-        if ((iVar1 != 0) &&
-              (((iVar1 == DAT_00a72d34 || (iVar1 == DAT_00a72d38)) || (iVar1 == DAT_00a72d3c)))) {
-            iVar2 = (int)(iVar2 + 1);
+        entry = (int)(*slot);
+        if ((entry != 0) &&
+              (((entry == easy_ai_entry_00a72d34 || (entry == medium_ai_entry_00a72d38)) || (entry == hard_ai_entry_00a72d3c)))) {
+            count = (int)(count + 1);
         }
-        piVar3 = (int *)(piVar3 + 1);
-    } while ((int)piVar3 < 0xa3fab8);
-    return iVar2;
+        slot = (int *)(slot + 1);
+    } while ((int)slot < 0xa3fab8);
+    return count;
 }
 
 }  // namespace seed_005c9400

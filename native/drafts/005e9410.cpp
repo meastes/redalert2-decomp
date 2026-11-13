@@ -17,7 +17,7 @@
 // @ref ?unknown_registry_a73640@OwnerDraw@@3VUnknownControlIndex@1@A=00a73640
 #include "shared/owner_draw_sidebar.hpp"
 namespace seed_005e0da0 {
-unsigned int __fastcall FUN_005e0da0(int param_1);
+unsigned int __fastcall Is_Listed_Kind_005e0da0(int param_1);
 }
 namespace OwnerDraw {
 

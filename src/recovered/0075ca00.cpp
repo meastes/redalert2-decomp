@@ -2,9 +2,9 @@
 //
 // Body: 34 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void FUN_0075ca00(void)
+// Ghidra prototype: void unknown_send_4dc_0075ca00(void)
 // Callees with accepted source:
-//   FUN_00735b10 -> src/recovered/00735b10.cpp
+//   WS_Top_Window_00735b10 -> src/recovered/00735b10.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,18 +13,18 @@
 
 namespace seed_0075ca00 {
 
-extern unsigned int  FUN_00735b10(void);
+extern unsigned int  WS_Top_Window_00735b10(void);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetDlgItem(int, int);  // @ref __imp__GetDlgItem@8=0079a49c
 extern "C" __declspec(dllimport) unsigned int __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
 
-void  FUN_0075ca00(void)
+void  unknown_send_4dc_0075ca00(void)
 {
-    HWND pHVar1;
+    HWND window;
 
-    pHVar1 = (HWND)FUN_00735b10();
-    pHVar1 = (HWND)(GetDlgItem((int)(pHVar1), (int)(0x59f)));
+    window = (HWND)WS_Top_Window_00735b10();
+    window = (HWND)(GetDlgItem((int)(window), (int)(0x59f)));
                                         /* WARNING: Subroutine does not return */
-    SendMessageA((int)(pHVar1), (int)(0x4dc), (int)(0), (int)(0));
+    SendMessageA((int)(window), (int)(0x4dc), (int)(0), (int)(0));
 }
 
 }  // namespace seed_0075ca00

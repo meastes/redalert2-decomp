@@ -2,7 +2,7 @@
 //
 // Body: 114 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void __thiscall FUN_0059e8e0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5 )
+// Ghidra prototype: void __thiscall Text_Print_0059e8e0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5 )
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,26 +10,26 @@
 
 namespace seed_0059e8e0 {
 
-struct Callee_0059e6d0 { void FUN_0059e6d0(char *param_2); };
-extern unsigned int  FUN_007820f4(int, int, int);
-extern "C" unsigned int DAT_007e2af0;
-extern "C" char DAT_00a70f0a;
+struct Callee_0059e6d0 { void Print_0059e6d0(char *); };
+extern unsigned int  sprintf_007820f4(int, int, int);
+extern "C" unsigned int text_print_format_007e2af0;
+extern "C" char mono_enabled_00a70f0a;
 
-struct Owner_0059e8e0 { void FUN_0059e8e0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5); };
+struct Owner_0059e8e0 { void Text_Print_0059e8e0(unsigned int text, unsigned int x, unsigned int y, unsigned int attrib); };
 
-void Owner_0059e8e0::FUN_0059e8e0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5)
+void Owner_0059e8e0::Text_Print_0059e8e0(unsigned int text, unsigned int x, unsigned int y, unsigned int attrib)
 {
-    int param_1 = (int)this;
-    unsigned char local_400 [1024];
+    int self = (int)this;
+    unsigned char buffer [1024];
 
-    if (DAT_00a70f0a != '\0') {
-        *(unsigned int *)(param_1 + 0x271c) = param_3;
-        *(unsigned int *)(param_1 + 0x2720) = param_4;
-        if (DAT_00a70f0a != '\0') {
-            *(unsigned int *)(param_1 + 10000) = param_5;
+    if (mono_enabled_00a70f0a != '\0') {
+        *(unsigned int *)(self + 0x271c) = x;
+        *(unsigned int *)(self + 0x2720) = y;
+        if (mono_enabled_00a70f0a != '\0') {
+            *(unsigned int *)(self + 10000) = attrib;
         }
-        FUN_007820f4((int)(local_400), (int)(&DAT_007e2af0), (int)(param_2));
-        ((Callee_0059e6d0*)(param_1))->FUN_0059e6d0((char *)(local_400));
+        sprintf_007820f4((int)(buffer), (int)(&text_print_format_007e2af0), (int)(text));
+        ((Callee_0059e6d0*)(self))->Print_0059e6d0((char *)(buffer));
     }
     return;
 }

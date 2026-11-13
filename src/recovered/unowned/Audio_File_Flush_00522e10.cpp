@@ -8,16 +8,16 @@
 // @ref ?unknown_audio_file_lock_a52280@@3UCRITICAL_SECTION@@A=00a52280
 // @ref ?Audio_Queue_Stdio@@YIHPAUAudioQueue@@PAXHPAH@Z=00408f50
 // @ref ?Audio_Queue_Available@@YIHPAUAudioQueue@@@Z=00409240
-// @ref ?FUN_0078439c@@YAHPAX@Z=0078439c
-extern int FUN_0078439c(void *file);
+// @ref ?fflush_0078439c@@YAHPAX@Z=0078439c
+extern int fflush_0078439c(void *file);
 
 void Audio_File_Flush()
 {
-    if (DAT_00a522b0 != 0) {
+    if (audio_file_ready_00a522b0 != 0) {
         EnterCriticalSection(&unknown_audio_file_lock_a52280);
-        if (DAT_00a522d0 != 0 && DAT_00a522c4 != 0 && DAT_00a522ac == 1 && DAT_00a522cc != 0) {
-            Audio_Queue_Stdio(DAT_00a522cc, DAT_00a522d0, Audio_Queue_Available(DAT_00a522cc), 0);
-            FUN_0078439c(DAT_00a522d0);
+        if (audio_file_stream_00a522d0 != 0 && audio_file_ring_00a522c4 != 0 && audio_file_mode_00a522ac == 1 && audio_file_flush_queue_00a522cc != 0) {
+            Audio_Queue_Stdio(audio_file_flush_queue_00a522cc, audio_file_stream_00a522d0, Audio_Queue_Available(audio_file_flush_queue_00a522cc), 0);
+            fflush_0078439c(audio_file_stream_00a522d0);
         }
         LeaveCriticalSection(&unknown_audio_file_lock_a52280);
     }

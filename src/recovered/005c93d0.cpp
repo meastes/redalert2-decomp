@@ -2,7 +2,7 @@
 //
 // Body: 44 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 __fastcall FUN_005c93d0(int param_1)
+// Ghidra prototype: undefined4 __fastcall AI_Difficulty_005c93d0(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,25 +10,25 @@
 
 namespace seed_005c93d0 {
 
-extern "C" unsigned int DAT_00a72d34;
-extern "C" unsigned int DAT_00a72d38;
-extern "C" unsigned int DAT_00a72d3c;
+extern "C" unsigned int easy_ai_entry_00a72d34;
+extern "C" unsigned int medium_ai_entry_00a72d38;
+extern "C" unsigned int hard_ai_entry_00a72d3c;
 
-unsigned int __fastcall FUN_005c93d0(int param_1)
+unsigned int __fastcall AI_Difficulty_005c93d0(int entry)
 {
-    unsigned int uVar1;
+    unsigned int difficulty;
 
-    uVar1 = (unsigned int)(0xffffffff);
-    if (param_1 == DAT_00a72d34) {
+    difficulty = (unsigned int)(0xffffffff);
+    if (entry == easy_ai_entry_00a72d34) {
         return 2;
     }
-    if (param_1 == DAT_00a72d38) {
+    if (entry == medium_ai_entry_00a72d38) {
         return 1;
     }
-    if (param_1 == DAT_00a72d3c) {
-        uVar1 = (unsigned int)(0);
+    if (entry == hard_ai_entry_00a72d3c) {
+        difficulty = (unsigned int)(0);
     }
-    return uVar1;
+    return difficulty;
 }
 
 }  // namespace seed_005c93d0

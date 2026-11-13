@@ -3,9 +3,9 @@
 // Owner: VectorCursor<rc_ptr<WorldDominationTour::Territory>, DynamicVectorClass<rc_ptr<WorldDominationTour::Territory>>>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
 // Body: 32 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall FUN_007303d0(undefined4 *param_1,byte param_2)
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_007303d0(undefined4 *param_1,byte param_2)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
 // rename and retype as the purpose becomes known.
@@ -16,19 +16,19 @@
 
 namespace seed_007303d0 {
 
-extern void  FUN_00781d3b(undefined4 param_1);
-extern "C" void* PTR_FUN_007af390;
+extern void  operator_delete_00781d3b(undefined4);
+extern "C" void* VectorCursor_vtable_007af390;
 
-struct Owner_007303d0 { undefined4 * FUN_007303d0(byte param_2); };
+struct Owner_007303d0 { undefined4 * scalar_deleting_destructor_007303d0(byte flags); };
 
-undefined4 * Owner_007303d0::FUN_007303d0(byte param_2)
+undefined4 * Owner_007303d0::scalar_deleting_destructor_007303d0(byte flags)
 {
-    undefined4 * param_1 = (undefined4 *)this;
-    *param_1 = (undefined4)(&PTR_FUN_007af390);
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((undefined4)(param_1));
+    undefined4 * self = (undefined4 *)this;
+    *self = (undefined4)(&VectorCursor_vtable_007af390);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((undefined4)(self));
     }
-    return param_1;
+    return self;
 }
 
 }  // namespace seed_007303d0

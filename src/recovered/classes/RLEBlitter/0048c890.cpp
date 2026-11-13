@@ -3,9 +3,9 @@
 // Owner: RLEBlitter, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
 // Body: 32 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall FUN_0048c890(undefined4 *param_1,byte param_2)
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048c890(undefined4 *param_1,byte param_2)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,19 +13,19 @@
 
 namespace seed_0048c890 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
-extern "C" void* PTR_FUN_0079e53c;
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* RLEBlitter_vtable_0079e53c;
 
-struct Owner_0048c890 { unsigned int * FUN_0048c890(unsigned char param_2); };
+struct Owner_0048c890 { unsigned int * scalar_deleting_destructor_0048c890(unsigned char flags); };
 
-unsigned int * Owner_0048c890::FUN_0048c890(unsigned char param_2)
+unsigned int * Owner_0048c890::scalar_deleting_destructor_0048c890(unsigned char flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_0079e53c);
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
     }
-    return param_1;
+    return self;
 }
 
 }  // namespace seed_0048c890

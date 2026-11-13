@@ -2,7 +2,7 @@
 //
 // Body: 33 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 __fastcall FUN_00522c20(int param_1)
+// Ghidra prototype: undefined4 __fastcall Audio_File_Window_00522c20(int param_1)
 //
 // Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
 // rename and retype as the purpose becomes known.
@@ -13,14 +13,14 @@
 
 namespace seed_00522c20 {
 
-extern "C" int DAT_00a521dc;
-extern "C" undefined4 DAT_00a522b0;
-extern "C" undefined4 DAT_00a522b4;
+extern "C" int audio_file_window_slots_00a521dc;
+extern "C" undefined4 audio_file_ready_00a522b0;
+extern "C" undefined4 audio_file_windows_00a522b4;
 
-undefined4 __fastcall FUN_00522c20(int param_1)
+undefined4 __fastcall Audio_File_Window_00522c20(int index)
 {
-    if (((DAT_00a522b0 != 0) && (param_1 >= 0)) && (param_1 < DAT_00a521dc)) {
-        return *(undefined4 *)(DAT_00a522b4 + param_1 * 4);
+    if (((audio_file_ready_00a522b0 != 0) && (index >= 0)) && (index < audio_file_window_slots_00a521dc)) {
+        return *(undefined4 *)(audio_file_windows_00a522b4 + index * 4);
     }
     return 0;
 }

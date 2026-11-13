@@ -3,7 +3,7 @@
 // Owner: DynamicVectorClass<DiscreteDistributionClass<BuildingTypeClass>::DistributionObject<BuildingTypeClass *>>, virtual slot 4 (vtable +0x10) (from RTTI/vtables).
 // Body: 54 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: int __thiscall FUN_004f8450(int param_1,int *param_2)
+// Ghidra prototype: int __thiscall ID_004f8450(int param_1,int *param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -11,24 +11,24 @@
 
 namespace seed_004f8450 {
 
-struct Owner_004f8450 { int FUN_004f8450(int *param_2); };
+struct Owner_004f8450 { int ID_004f8450(int *item); };
 
-int Owner_004f8450::FUN_004f8450(int *param_2)
+int Owner_004f8450::ID_004f8450(int *item)
 {
-    int param_1 = (int)this;
-    int iVar1;
-    int *piVar2;
+    int self = (int)this;
+    int index;
+    int *entry;
 
-    iVar1 = (int)(0);
-    if (0 < *(int *)(param_1 + 0x10)) {
-        piVar2 = (int *)(*(int **)(param_1 + 4));
+    index = (int)(0);
+    if (0 < *(int *)(self + 0x10)) {
+        entry = (int *)(*(int **)(self + 4));
         do {
-            if ((*piVar2 == *param_2) && (piVar2[1] == param_2[1])) {
-                return iVar1;
+            if ((*entry == *item) && (entry[1] == item[1])) {
+                return index;
             }
-            iVar1 = (int)(iVar1 + 1);
-            piVar2 = (int *)(piVar2 + 2);
-        } while (iVar1 < *(int *)(param_1 + 0x10));
+            index = (int)(index + 1);
+            entry = (int *)(entry + 2);
+        } while (index < *(int *)(self + 0x10));
     }
     return -1;
 }

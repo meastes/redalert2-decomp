@@ -25,7 +25,7 @@ void __fastcall Get_Join_Responses_005c08a0();
 WIN32_IMPORT HWND WINAPI GetNextDlgTabItem(HWND dialog, HWND control, BOOL previous);
 namespace ra2port { void *original_data_pointer(unsigned int va); }
 
-// 0x005C8CD0 (accepted as the seed seed_005c8cd0::FUN_005c8cd0, whose int-typed globals
+// 0x005C8CD0 (accepted as the seed seed_005c8cd0::Seat_First_Player_005c8cd0, whose int-typed globals
 // cannot carry native pointers): the slot index becomes the session's own slot and that slot
 // holds the first session player (the host seats itself; Get_Join_Responses seats a joiner).
 void __fastcall Seat_First_Player_005c8cd0(int slot)
@@ -49,7 +49,7 @@ bool Unknown_005bbd10()
     return false;
 }
 
-// 0x005DEF80 (accepted seed seed_005def80::FUN_005def80): moves the focus to the next (or,
+// 0x005DEF80 (accepted seed seed_005def80::unknown_focus_next_tab_item_005def80): moves the focus to the next (or,
 // with flag, the previous) tab stop of the control's dialog; false when there is none.
 bool __fastcall Unknown_005def80(int lparam, bool flag)   // long in src/: 32-bit, as the native units read it
 {
@@ -62,7 +62,7 @@ bool __fastcall Unknown_005def80(int lparam, bool flag)   // long in src/: 32-bi
     return false;
 }
 
-// 0x005C9320 (accepted seed seed_005c9320::FUN_005c9320): a real player (not empty, not one
+// 0x005C9320 (accepted seed seed_005c9320::Is_Real_Player_Entry_005c9320): a real player (not empty, not one
 // of the seven fixed slot entries).
 bool __fastcall Unknown_005c9320(NodeNameType *entry)
 {
@@ -72,14 +72,14 @@ bool __fastcall Unknown_005c9320(NodeNameType *entry)
         && entry != unknown_hard_ai_entry_a72d3c;
 }
 
-// 0x005C9370 (accepted seed seed_005c9370::FUN_005c9370): a computer player's entry.
+// 0x005C9370 (accepted seed seed_005c9370::Is_AI_Entry_005c9370): a computer player's entry.
 bool __fastcall Unknown_005c9370(NodeNameType const *entry)
 {
     return entry && (entry == unknown_easy_ai_entry_a72d34 || entry == unknown_medium_ai_entry_a72d38
         || entry == unknown_hard_ai_entry_a72d3c);
 }
 
-// 0x005C93A0 (accepted seed seed_005c93a0::FUN_005c93a0): a player, human or computer (not
+// 0x005C93A0 (accepted seed seed_005c93a0::Is_Occupant_Entry_005c93a0): a player, human or computer (not
 // empty, open, closed, waiting or the open observer slot).
 bool __fastcall Unknown_005c93a0(NodeNameType *entry)
 {
@@ -98,11 +98,11 @@ static int Compare_Wide(unsigned short const *a, unsigned short const *b)
     }
     return diff < 0 ? -1 : diff > 0 ? 1 : 0;
 }
-namespace seed_005c8660 { unsigned int FUN_007837d3(unsigned short *a, unsigned short *b) { return (unsigned int)Compare_Wide(a, b); } }
-namespace seed_005c8680 { unsigned int FUN_007837d3(unsigned short *a, unsigned short *b) { return (unsigned int)Compare_Wide(a, b); } }
+namespace seed_005c8660 { unsigned int Compare_Wide_007837d3(unsigned short *a, unsigned short *b) { return (unsigned int)Compare_Wide(a, b); } }
+namespace seed_005c8680 { unsigned int Compare_Wide_007837d3(unsigned short *a, unsigned short *b) { return (unsigned int)Compare_Wide(a, b); } }
 
 // The name of session player index (native-only helper for the seed 0x005C8680, whose
-// int-typed DAT_00a3fa80 cannot carry the native vector pointer; port/fixups.json).
+// int-typed unknown_lobby_players_00a3fa80 cannot carry the native vector pointer; port/fixups.json).
 unsigned short *Native_Session_Player_Name(int index)
 {
     return (unsigned short *)unknown_players_a3fa7c[index]->Name;

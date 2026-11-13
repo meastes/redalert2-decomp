@@ -4,8 +4,8 @@
     "id": "population-148",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "ec58c0bceb9865a8ecd3b3272f3182afde55fce03ba0a42d3a7afea9dc6f7090",
-    "historical_acceptance_sha256": "416c2b7fd37feb5b07a62b3d93ff1a513eb9dd7558d342200a3b0cbbeb31c08c"
+    "historical_population_sha256": "5a71434c5d094160657d57e1caabbea984152076ee55f2b315617d012150d06d",
+    "historical_acceptance_sha256": "23e489034338bbd90c26684094850e0429930ad45c08b62908092597cedb4e59"
   },
   "references": {
     "_DAT_008504a8": 8717480,
@@ -26,32 +26,32 @@
     "?FUN_0049e3b0@": 4842416,
     "?FUN_004e09a0@": 5114272,
     "?FUN_0051c0a0@": 5357728,
-    "_DAT_007ddc68": 8248424,
-    "_DAT_00a52280": 10822272,
-    "_DAT_00a522ac": 10822316,
-    "_DAT_00a522b0": 10822320,
-    "_DAT_00a522d0": 10822352,
+    "_audio_file_open_mode_007ddc68": 8248424,
+    "_audio_file_lock_00a52280": 10822272,
+    "_audio_file_mode_00a522ac": 10822316,
+    "_audio_file_ready_00a522b0": 10822320,
+    "_audio_file_stream_00a522d0": 10822352,
     "?Unknown_Audio_File_00522c50@@": 5385296,
-    "?FUN_00783a45@": 7879237,
+    "?fopen_00783a45@": 7879237,
     "__imp__EnterCriticalSection@4": 7971292,
     "__imp__LeaveCriticalSection@4": 7971296,
     "?FUN_0052b690@": 5420688,
-    "_DAT_00a70f0a": 10948362,
-    "?FUN_0059e370@": 5890928,
-    "_DAT_007e2af0": 8268528,
-    "?FUN_0059e6d0@": 5891792,
-    "?FUN_0059e8e0@": 5892320,
+    "_mono_enabled_00a70f0a": 10948362,
+    "?Set_Default_Attribute_0059e370@": 5890928,
+    "_text_print_format_007e2af0": 8268528,
+    "?Print_0059e6d0@": 5891792,
+    "?Text_Print_0059e8e0@": 5892320,
     "?FUN_007820f4@": 7872756,
     "?FUN_005a6230@": 5923376,
     "?FUN_00781d3b@": 7871803,
     "_DAT_00a3d2b8": 10736312,
     "?FUN_005ac390@": 5948304,
     "?FUN_005b73a0@": 5993376,
-    "?FUN_005def80@": 6156160,
+    "?unknown_focus_next_tab_item_005def80@": 6156160,
     "__imp__GetNextDlgTabItem@12": 7972092,
     "__imp__GetParent@4": 7972096,
     "__imp__SetFocus@4": 7971724,
-    "_DAT_00a767a4": 10971044,
+    "_planning_active_00a767a4": 10971044,
     "?FUN_00614b50@": 6376272,
     "?FUN_006613b0@": 6689712,
     "?FUN_00661650@": 6690384,
@@ -69,10 +69,10 @@
     "_DAT_00ad0940": 11340096,
     "?FUN_00716720@": 7431968,
     "_s__none__007cdecc": 8183500,
-    "_DAT_007a7360": 8024928,
-    "_DAT_00b2abd9": 11709401,
-    "?FUN_005c2c80@": 6040704,
-    "?FUN_00763ab0@": 7748272,
+    "_unknown_color_007a7360": 8024928,
+    "_g_PlayingNetGame_00b2abd9": 11709401,
+    "?Print_Chat_Line_005c2c80@": 6040704,
+    "?unknown_print_message_00763ab0@": 7748272,
     "_u______hs_007fe1c8": 8380872,
     "__real@8@40078000000000000000": 7972608,
     "__real@8@40008000000000000000": 7972600,
@@ -88,13 +88,13 @@
     "_atexit": 7874954,
     "__stricmp": 7872288,
     "??2@YAPAXI@Z": 7872535,
-    "__DAT_00ab6e88": 11234952,
+    "__waypoint_none_00ab6e88": 11234952,
     "__strncpy": 7873488,
     "__strcmp": 7888160,
     "__strlen": 7903280,
     "__malloc": 7874096,
     "___amsg_exit": 7887784,
-    "__DAT_0084ed10": 8711440,
+    "__cell_none_0084ed10": 8711440,
     "__strdup": 7919638,
     "__real@8@3ff8a3d70a3d70a3d800": 7980312,
     "__splitpath": 7882867,
@@ -102,8 +102,8 @@
     "__strupr": 7954916,
     "__chkstk": 7878736,
     "__strnicmp": 7878672,
-    "__DAT_00ab6ea8": 11234984,
-    "__DAT_00ab6eb0": 11234992,
+    "__unknown_timer_start_00ab6ea8": 11234984,
+    "__unknown_timer_accum_00ab6eb0": 11234992,
     "?Unknown_Audio_File_00522c50@@YIHPBD@Z": 5385296,
     "__real@8@4006ff00000000000000": 8007504,
     "__real@8@00000000000000000000": 7976464,
@@ -342,18 +342,24 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
-    "?FUN_0059e370@Owner_0059e370@seed_0059e370@@QAEXI@Z": 5890928,
+    "?Set_Default_Attribute_0059e370@Owner_0059e370@seed_0059e370@@QAEXI@Z": 5890928,
     "?FUN_007820f4@seed_00495770@@YAIHHH@Z": 7872756,
-    "?FUN_0059e8e0@Owner_0059e8e0@seed_0059e8e0@@QAEXIIII@Z": 5892320,
-    "?FUN_007820f4@seed_0059e8e0@@YAIHHH@Z": 7872756,
-    "?FUN_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z": 5891792,
-    "?FUN_005def80@seed_005def80@@YI_NPAXI@Z": 6156160,
+    "?Text_Print_0059e8e0@Owner_0059e8e0@seed_0059e8e0@@QAEXIIII@Z": 5892320,
+    "?sprintf_007820f4@seed_0059e8e0@@YAIHHH@Z": 7872756,
+    "?Print_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z": 5891792,
+    "?unknown_focus_next_tab_item_005def80@seed_005def80@@YI_NPAXI@Z": 6156160,
     "__imp__SetFocus": 7971724,
     "__imp__GetNextDlgTabItem": 7972092,
     "__imp__GetParent": 7972096,
     "?FUN_006e8440@Owner_006e8440@seed_006e8440@@QAE_NI@Z": 7242816,
-    "?FUN_00763ab0@seed_00763ab0@@YGIIHI@Z": 7748272,
-    "?FUN_005c2c80@seed_00763ab0@@YAXHHH@Z": 6040704
+    "?unknown_print_message_00763ab0@seed_00763ab0@@YGIIHI@Z": 7748272,
+    "?Print_Chat_Line_005c2c80@seed_00763ab0@@YAXHHH@Z": 6040704,
+    "?x@?1???A?$IndexClass@HPAUINISection@INIClass@@@@QBEABQAUINISection@INIClass@@ABH@Z@4PAU23@A": 11712044,
+    "?x@?1???A?$IndexClass@HPAUINIEntry@INIClass@@@@QBEABQAUINIEntry@INIClass@@ABH@Z@4PAU23@A": 11712048,
+    "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
+    "?x@?1???A?$IndexClass@JPAVAbstractClass@@@@QBEABQAVAbstractClass@@ABJ@Z@4PAV2@A": 11712040,
+    "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,
+    "_?buffer@?1??Version_Name@@YIPBDXZ@4PADA": 8361752
   },
   "regions": [
     {
@@ -410,7 +416,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00a522b0",
+          "symbol": "_audio_file_ready_00a522b0",
           "target": 10822320,
           "addend": 0,
           "resolved": 10822320
@@ -418,7 +424,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_DAT_00a522d0",
+          "symbol": "_audio_file_stream_00a522d0",
           "target": 10822352,
           "addend": 0,
           "resolved": 10822352
@@ -426,7 +432,7 @@
         {
           "offset": 22,
           "kind": 6,
-          "symbol": "_DAT_00a52280",
+          "symbol": "_audio_file_lock_00a52280",
           "target": 10822272,
           "addend": 0,
           "resolved": 10822272
@@ -442,7 +448,7 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "_DAT_007ddc68",
+          "symbol": "_audio_file_open_mode_007ddc68",
           "target": 8248424,
           "addend": 0,
           "resolved": 8248424
@@ -458,7 +464,7 @@
         {
           "offset": 47,
           "kind": 6,
-          "symbol": "_DAT_00a522d0",
+          "symbol": "_audio_file_stream_00a522d0",
           "target": 10822352,
           "addend": 0,
           "resolved": 10822352
@@ -466,7 +472,7 @@
         {
           "offset": 57,
           "kind": 6,
-          "symbol": "_DAT_00a522ac",
+          "symbol": "_audio_file_mode_00a522ac",
           "target": 10822316,
           "addend": 0,
           "resolved": 10822316
@@ -474,7 +480,7 @@
         {
           "offset": 66,
           "kind": 6,
-          "symbol": "_DAT_00a52280",
+          "symbol": "_audio_file_lock_00a52280",
           "target": 10822272,
           "addend": 0,
           "resolved": 10822272
@@ -490,13 +496,13 @@
         {
           "offset": 78,
           "kind": 6,
-          "symbol": "_DAT_00a522d0",
+          "symbol": "_audio_file_stream_00a522d0",
           "target": 10822352,
           "addend": 0,
           "resolved": 10822352
         }
       ],
-      "source_sha256": "0158a603b2550e3d388f68f5a04c306d5b5749b82339319fc6fb24808e7a7ba0",
+      "source_sha256": "78c8e88ed7974dafffc5ff5e6baedbe1a237d7c073e3172a92fd23b396731f91",
       "source": "src/recovered/unowned/Unknown_Audio_File_00522c50.cpp",
       "source_order": 11617,
       "population": "population-148",
@@ -507,8 +513,8 @@
     {
       "entry": 5890928,
       "method": "0059e370",
-      "symbol": "?FUN_0059e370@Owner_0059e370@seed_0059e370@@QAEXI@Z",
-      "symbol_prefix": "?FUN_0059e370@",
+      "symbol": "?Set_Default_Attribute_0059e370@Owner_0059e370@seed_0059e370@@QAEXI@Z",
+      "symbol_prefix": "?Set_Default_Attribute_0059e370@",
       "options": [
         "/O2",
         "/Ob2",
@@ -524,13 +530,13 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00a70f0a",
+          "symbol": "_mono_enabled_00a70f0a",
           "target": 10948362,
           "addend": 0,
           "resolved": 10948362
         }
       ],
-      "source_sha256": "1a406c67af7e269cde9e1132f60581e9c2770319eb8abca2fffc5c0296d10121",
+      "source_sha256": "4eeb4a04aa5d2992549ac4ea063b1f2f07ef0b3756ff3c3d9a001575383afcf0",
       "source": "src/recovered/0059e370.cpp",
       "source_order": 11619,
       "population": "population-148",
@@ -541,8 +547,8 @@
     {
       "entry": 5892320,
       "method": "0059e8e0",
-      "symbol": "?FUN_0059e8e0@Owner_0059e8e0@seed_0059e8e0@@QAEXIIII@Z",
-      "symbol_prefix": "?FUN_0059e8e0@",
+      "symbol": "?Text_Print_0059e8e0@Owner_0059e8e0@seed_0059e8e0@@QAEXIIII@Z",
+      "symbol_prefix": "?Text_Print_0059e8e0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -558,7 +564,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00a70f0a",
+          "symbol": "_mono_enabled_00a70f0a",
           "target": 10948362,
           "addend": 0,
           "resolved": 10948362
@@ -566,7 +572,7 @@
         {
           "offset": 45,
           "kind": 6,
-          "symbol": "_DAT_00a70f0a",
+          "symbol": "_mono_enabled_00a70f0a",
           "target": 10948362,
           "addend": 0,
           "resolved": 10948362
@@ -574,7 +580,7 @@
         {
           "offset": 79,
           "kind": 6,
-          "symbol": "_DAT_007e2af0",
+          "symbol": "_text_print_format_007e2af0",
           "target": 8268528,
           "addend": 0,
           "resolved": 8268528
@@ -582,7 +588,7 @@
         {
           "offset": 85,
           "kind": 20,
-          "symbol": "?FUN_007820f4@seed_0059e8e0@@YAIHHH@Z",
+          "symbol": "?sprintf_007820f4@seed_0059e8e0@@YAIHHH@Z",
           "target": 7872756,
           "addend": 0,
           "resolved": 1980347
@@ -590,13 +596,13 @@
         {
           "offset": 100,
           "kind": 20,
-          "symbol": "?FUN_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z",
+          "symbol": "?Print_0059e6d0@Callee_0059e6d0@seed_0059e8e0@@QAEXPAD@Z",
           "target": 5891792,
           "addend": 0,
           "resolved": 4294966664
         }
       ],
-      "source_sha256": "fed4d3da814d102932f277d02e76e5f36acb826cdb4b680b2e1f024cd9716ee1",
+      "source_sha256": "396d4577de235a78e4b159e3f578f277d20aa390e38ed592a7ccd589158b88c8",
       "source": "src/recovered/0059e8e0.cpp",
       "source_order": 11620,
       "population": "population-148",
@@ -649,8 +655,8 @@
     {
       "entry": 6156160,
       "method": "005def80",
-      "symbol": "?FUN_005def80@seed_005def80@@YI_NPAXI@Z",
-      "symbol_prefix": "?FUN_005def80@",
+      "symbol": "?unknown_focus_next_tab_item_005def80@seed_005def80@@YI_NPAXI@Z",
+      "symbol_prefix": "?unknown_focus_next_tab_item_005def80@",
       "options": [
         "/O2",
         "/Ob2",
@@ -688,7 +694,7 @@
           "resolved": 7971724
         }
       ],
-      "source_sha256": "235b07653e374ed0173585db53d4dc3e09dcaf069ed4393ca2c7aeae5a6c8bb6",
+      "source_sha256": "dbba504892a2eaec84881cbf5eaf259df939dd5738ce93462bf56526c907a38d",
       "source": "src/recovered/005def80.cpp",
       "source_order": 11624,
       "population": "population-148",
@@ -849,8 +855,8 @@
     {
       "entry": 7748272,
       "method": "00763ab0",
-      "symbol": "?FUN_00763ab0@seed_00763ab0@@YGIIHI@Z",
-      "symbol_prefix": "?FUN_00763ab0@",
+      "symbol": "?unknown_print_message_00763ab0@seed_00763ab0@@YGIIHI@Z",
+      "symbol_prefix": "?unknown_print_message_00763ab0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -866,7 +872,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00b2abd9",
+          "symbol": "_g_PlayingNetGame_00b2abd9",
           "target": 11709401,
           "addend": 0,
           "resolved": 11709401
@@ -874,7 +880,7 @@
         {
           "offset": 23,
           "kind": 6,
-          "symbol": "_DAT_007a7360",
+          "symbol": "_unknown_color_007a7360",
           "target": 8024928,
           "addend": 0,
           "resolved": 8024928
@@ -890,13 +896,13 @@
         {
           "offset": 35,
           "kind": 20,
-          "symbol": "?FUN_005c2c80@seed_00763ab0@@YAXHHH@Z",
+          "symbol": "?Print_Chat_Line_005c2c80@seed_00763ab0@@YAXHHH@Z",
           "target": 6040704,
           "addend": 0,
           "resolved": 4293259689
         }
       ],
-      "source_sha256": "21cf4aca4a031602927c540ba851ab09a3a60b82956b6559fcb3378b054dc0a0",
+      "source_sha256": "faee9166bd3bb21fd6dcf3cf65e617ce86896ff3b4c3ca6fae9606a620d1a33c",
       "source": "src/recovered/00763ab0.cpp",
       "source_order": 11640,
       "population": "population-148",

@@ -4,24 +4,24 @@
     "id": "population-40",
     "inventory_sha256": "a6e83d732959f1475aeb0c48bcfb990e9e75a3c13374eabebd19ad7f943521f1",
     "gaps_sha256": "d61d0da403b90e2409ab0cfa93e9dac80f1c06f0588399193bd138173c322f82",
-    "historical_population_sha256": "1a5ccd74b9076e2ee25a10fdcf0c81c8ed0755056f35b9304aaa249019354c02",
-    "historical_acceptance_sha256": "fbc73575fce718c4703383a0e124811614fe67923774db4db37e756d8ac1d21a"
+    "historical_population_sha256": "cf1ede2f6ae5646da3cf73570ef9cd718255c0f3739224dd219d0ee7266f7965",
+    "historical_acceptance_sha256": "d691b9eed37afa6c6e2ccb406d0da43b653d144ca1c8cfa0f72cb5876f43f3cb"
   },
   "references": {
     "?FUN_004010a0@": 4198560,
     "?FUN_004026a0@": 4204192,
     "?FUN_004026b0@": 4204208,
     "?FUN_00403810@": 4208656,
-    "_DAT_00830fb8": 8589240,
-    "?FUN_00405110@": 4215056,
-    "?FUN_00405140@": 4215104,
-    "?FUN_004052f0@": 4215536,
-    "_DAT_00830fac": 8589228,
-    "?FUN_00406100@": 4219136,
-    "?FUN_00406140@": 4219200,
+    "_Audio_Events_Ready_00830fb8": 8589240,
+    "?Audio_Event_Type_Range_00405110@": 4215056,
+    "?Audio_Event_Type_Flags_00405140@": 4215104,
+    "?Audio_Event_Set_Flag_8_004052f0@": 4215536,
+    "_Audio_Event_Bag_00830fac": 8589228,
+    "?Audio_Event_Handle_Set_00406100@": 4219136,
+    "?Audio_Event_Handle_Event_00406140@": 4219200,
     "?FUN_00406610@": 4220432,
     "?FUN_00406620@": 4220448,
-    "?FUN_00406660@": 4220512,
+    "?Audio_Event_Type_Loops_Forever_00406660@": 4220512,
     "_DAT_00831438": 8590392,
     "?FUN_00406f30@": 4222768,
     "?FUN_004070a0@": 4223136,
@@ -43,11 +43,11 @@
     "_atexit": 7874954,
     "__stricmp": 7872288,
     "??2@YAPAXI@Z": 7872535,
-    "?FUN_00405110@seed_00405110@@YIIH@Z": 4215056,
-    "__DAT_00ab6e88": 11234952,
+    "?Audio_Event_Type_Range_00405110@seed_00405110@@YIIH@Z": 4215056,
+    "__waypoint_none_00ab6e88": 11234952,
     "__strncpy": 7873488,
     "___amsg_exit": 7887784,
-    "__DAT_0084ed10": 8711440,
+    "__cell_none_0084ed10": 8711440,
     "__strdup": 7919638,
     "__real@8@3ff8a3d70a3d70a3d800": 7980312,
     "__splitpath": 7882867,
@@ -55,8 +55,8 @@
     "__strupr": 7954916,
     "__chkstk": 7878736,
     "__strnicmp": 7878672,
-    "__DAT_00ab6ea8": 11234984,
-    "__DAT_00ab6eb0": 11234992,
+    "__unknown_timer_start_00ab6ea8": 11234984,
+    "__unknown_timer_accum_00ab6eb0": 11234992,
     "__real@8@4006ff00000000000000": 8007504,
     "__real@8@00000000000000000000": 7976464,
     "__real@8@3ffee666666666666800": 8048680,
@@ -285,11 +285,11 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
     "__purecall": 4950368,
-    "?FUN_00405140@seed_00405140@@YIIH@Z": 4215104,
-    "?FUN_004052f0@seed_004052f0@@YIXH@Z": 4215536,
-    "?FUN_00406100@seed_00406100@@YIXPAHHH@Z": 4219136,
-    "?FUN_00406140@seed_00406140@@YIHPAH@Z": 4219200,
-    "?FUN_00406660@seed_00406660@@YIIH@Z": 4220512,
+    "?Audio_Event_Type_Flags_00405140@seed_00405140@@YIIH@Z": 4215104,
+    "?Audio_Event_Set_Flag_8_004052f0@seed_004052f0@@YIXH@Z": 4215536,
+    "?Audio_Event_Handle_Set_00406100@seed_00406100@@YIXPAHHH@Z": 4219136,
+    "?Audio_Event_Handle_Event_00406140@seed_00406140@@YIHPAH@Z": 4219200,
+    "?Audio_Event_Type_Loops_Forever_00406660@seed_00406660@@YIIH@Z": 4220512,
     "?FUN_0040e180@Owner_0040e180@seed_0040e180@@QAEXH@Z": 4252032
   },
   "regions": [
@@ -346,8 +346,8 @@
     {
       "entry": 4215056,
       "method": "00405110",
-      "symbol": "?FUN_00405110@seed_00405110@@YIIH@Z",
-      "symbol_prefix": "?FUN_00405110@",
+      "symbol": "?Audio_Event_Type_Range_00405110@seed_00405110@@YIIH@Z",
+      "symbol_prefix": "?Audio_Event_Type_Range_00405110@",
       "options": [
         "/O2",
         "/Ob2",
@@ -363,13 +363,13 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00830fb8",
+          "symbol": "_Audio_Events_Ready_00830fb8",
           "target": 8589240,
           "addend": 0,
           "resolved": 8589240
         }
       ],
-      "source_sha256": "8b5b590a0d242cb0549636c7d576c1c284a2b2cb24885f652c292ea4d719a523",
+      "source_sha256": "a4a9af83778ececf798bb1696e7384a663969c1d44111adcedf36deb0c3a2e9b",
       "source": "src/recovered/00405110.cpp",
       "source_order": 6839,
       "population": "population-40",
@@ -380,8 +380,8 @@
     {
       "entry": 4215104,
       "method": "00405140",
-      "symbol": "?FUN_00405140@seed_00405140@@YIIH@Z",
-      "symbol_prefix": "?FUN_00405140@",
+      "symbol": "?Audio_Event_Type_Flags_00405140@seed_00405140@@YIIH@Z",
+      "symbol_prefix": "?Audio_Event_Type_Flags_00405140@",
       "options": [
         "/O2",
         "/Ob2",
@@ -397,13 +397,13 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00830fb8",
+          "symbol": "_Audio_Events_Ready_00830fb8",
           "target": 8589240,
           "addend": 0,
           "resolved": 8589240
         }
       ],
-      "source_sha256": "13bd5c58328e129c497782d43060af794f5d8d8469d7d961ad8f239998f20555",
+      "source_sha256": "1744b635f3c4744c5f5be0942c424a7ca8b394f64abaeb9c9839cfb113ab431a",
       "source": "src/recovered/00405140.cpp",
       "source_order": 6840,
       "population": "population-40",
@@ -414,8 +414,8 @@
     {
       "entry": 4215536,
       "method": "004052f0",
-      "symbol": "?FUN_004052f0@seed_004052f0@@YIXH@Z",
-      "symbol_prefix": "?FUN_004052f0@",
+      "symbol": "?Audio_Event_Set_Flag_8_004052f0@seed_004052f0@@YIXH@Z",
+      "symbol_prefix": "?Audio_Event_Set_Flag_8_004052f0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -428,7 +428,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "6ac2a817ebb5c38d5dcb5f0bef045f1dc4b809e579896ca6390fd66acfe0114c",
       "relocations": [],
-      "source_sha256": "f4ff568c0bcf2afab8d4ccf323d9dcc76a8d6a45e75985cf0ab781ebd739c948",
+      "source_sha256": "833da3d0be1ea439a677b0da24acb326f941c8f55a70c976e98907340e7c92d4",
       "source": "src/recovered/004052f0.cpp",
       "source_order": 6841,
       "population": "population-40",
@@ -439,8 +439,8 @@
     {
       "entry": 4219136,
       "method": "00406100",
-      "symbol": "?FUN_00406100@seed_00406100@@YIXPAHHH@Z",
-      "symbol_prefix": "?FUN_00406100@",
+      "symbol": "?Audio_Event_Handle_Set_00406100@seed_00406100@@YIXPAHHH@Z",
+      "symbol_prefix": "?Audio_Event_Handle_Set_00406100@",
       "options": [
         "/O2",
         "/Ob2",
@@ -456,13 +456,13 @@
         {
           "offset": 3,
           "kind": 6,
-          "symbol": "_DAT_00830fac",
+          "symbol": "_Audio_Event_Bag_00830fac",
           "target": 8589228,
           "addend": 0,
           "resolved": 8589228
         }
       ],
-      "source_sha256": "931165e209eec9200236a1b3f6fe8f9980a302e690f5e2c96d5ee7aaa084b872",
+      "source_sha256": "86bb8f8e17c72a91e11a920c0bcc031d82b5213e539edf683420693028a3b979",
       "source": "src/recovered/00406100.cpp",
       "source_order": 6842,
       "population": "population-40",
@@ -473,8 +473,8 @@
     {
       "entry": 4219200,
       "method": "00406140",
-      "symbol": "?FUN_00406140@seed_00406140@@YIHPAH@Z",
-      "symbol_prefix": "?FUN_00406140@",
+      "symbol": "?Audio_Event_Handle_Event_00406140@seed_00406140@@YIHPAH@Z",
+      "symbol_prefix": "?Audio_Event_Handle_Event_00406140@",
       "options": [
         "/O2",
         "/Ob2",
@@ -490,7 +490,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00830fb8",
+          "symbol": "_Audio_Events_Ready_00830fb8",
           "target": 8589240,
           "addend": 0,
           "resolved": 8589240
@@ -498,13 +498,13 @@
         {
           "offset": 12,
           "kind": 6,
-          "symbol": "_DAT_00830fac",
+          "symbol": "_Audio_Event_Bag_00830fac",
           "target": 8589228,
           "addend": 0,
           "resolved": 8589228
         }
       ],
-      "source_sha256": "ae1bd2dd3d7bea4172b7e2cc6d7449f740360d46fbd6aa90075c1b99821c5dc0",
+      "source_sha256": "4cd53bab5c341ae8f347197bcf360863455ed12c4a265c7cf6e15ca4a005f53e",
       "source": "src/recovered/00406140.cpp",
       "source_order": 6843,
       "population": "population-40",
@@ -515,8 +515,8 @@
     {
       "entry": 4220512,
       "method": "00406660",
-      "symbol": "?FUN_00406660@seed_00406660@@YIIH@Z",
-      "symbol_prefix": "?FUN_00406660@",
+      "symbol": "?Audio_Event_Type_Loops_Forever_00406660@seed_00406660@@YIIH@Z",
+      "symbol_prefix": "?Audio_Event_Type_Loops_Forever_00406660@",
       "options": [
         "/O2",
         "/Ob2",
@@ -529,7 +529,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "aa8e4476f51142523d5594834f770fa4b389492628880e0c0c9295a2cd9ca5b4",
       "relocations": [],
-      "source_sha256": "ff25adb201c2a3828cd6c47a99dd723b77c076874e9418ea1613b53bc987e2d3",
+      "source_sha256": "6d5b6a677480c25868a83f095fa340eb4492a7aace9996c9bf93a4f532fd83a6",
       "source": "src/recovered/00406660.cpp",
       "source_order": 6846,
       "population": "population-40",

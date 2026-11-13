@@ -8,7 +8,7 @@
 #include "shared/owner_draw_dialog_control.hpp"
 
 namespace seed_005df660 {
-unsigned char __fastcall FUN_005df660(int param_1);   // 0x005DF660
+unsigned char __fastcall unknown_kind_test_005df660(int);   // 0x005DF660
 }
 
 int __fastcall OwnerDraw_Control_Flags_005e0010(unsigned int key, HWND window)
@@ -83,7 +83,7 @@ int __fastcall OwnerDraw_Control_Flags_005e0010(unsigned int key, HWND window)
                 return (0x40);
             }
         }
-        char special = seed_005df660::FUN_005df660(kind);
+        char special = seed_005df660::unknown_kind_test_005df660(kind);
         if ((special != 0) && (id == 0x695)) {
             return (0x10);
         }

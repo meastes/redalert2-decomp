@@ -187,8 +187,8 @@ extern int mono_voice_count_ad0940;
 void __fastcall Mono_View_Page(int page);
 MonoClass *__fastcall Mono_Page_0059da50(int page) { return unknown_mono_pages_a70e40[page]; }
 namespace seed_0059da40 {
-extern "C" unsigned int DAT_00a70f0c;
-unsigned int FUN_0059da40() { return (unsigned int)unknown_mono_viewed_a70f0c; }
+extern "C" unsigned int mono_viewed_00a70f0c;
+unsigned int Mono_Viewed_Page_0059da40() { return (unsigned int)unknown_mono_viewed_a70f0c; }
 }
 BOOL __stdcall Mono_Dialog_Proc_0059dce0(HWND dialog, unsigned int message, unsigned int key, long lparam)
 {
@@ -196,7 +196,7 @@ BOOL __stdcall Mono_Dialog_Proc_0059dce0(HWND dialog, unsigned int message, unsi
         PAINTSTRUCT paint;
         InvalidateRect(dialog,0,1);
         BeginPaint(dialog,&paint);
-        MonoClass *page=(MonoClass *)seed_0059da40::FUN_0059da40();
+        MonoClass *page=(MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40();
         if (page) page->View();
         EndPaint(dialog,&paint);
         return 1;
@@ -258,18 +258,18 @@ BOOL __stdcall Mono_Dialog_Proc_0059dce0(HWND dialog, unsigned int message, unsi
         case 'M':case 'm':
             Mono_View_Page(6);return 0;
         case ',':case '<': {
-            int page=((MonoClass *)seed_0059da40::FUN_0059da40())->Get_Handle()+1;
+            int page=((MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40())->Get_Handle()+1;
             if (page==8)page=0;
             unknown_mono_viewed_a70f0c=Mono_Page_0059da50(page);
-            ((MonoClass *)seed_0059da40::FUN_0059da40())->Clear();
-            ((MonoClass *)seed_0059da40::FUN_0059da40())->Refresh(0,0,80,25);return 0;
+            ((MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40())->Clear();
+            ((MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40())->Refresh(0,0,80,25);return 0;
         }
         case '.':case '>': {
-            int page=((MonoClass *)seed_0059da40::FUN_0059da40())->Get_Handle()-1;
+            int page=((MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40())->Get_Handle()-1;
             if (page<0)page=7;
             unknown_mono_viewed_a70f0c=Mono_Page_0059da50(page);
-            ((MonoClass *)seed_0059da40::FUN_0059da40())->Clear();
-            ((MonoClass *)seed_0059da40::FUN_0059da40())->Refresh(0,0,80,25);return 0;
+            ((MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40())->Clear();
+            ((MonoClass *)seed_0059da40::Mono_Viewed_Page_0059da40())->Refresh(0,0,80,25);return 0;
         }
         }
     }

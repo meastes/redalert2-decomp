@@ -2,7 +2,7 @@
 //
 // Body: 11 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_00406740(void)
+// Ghidra prototype: void Audio_Disable_00406740(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,11 +10,11 @@
 
 namespace seed_00406740 {
 
-extern "C" unsigned int DAT_007ccbd8;
+extern "C" unsigned int Audio_Enabled_007ccbd8;
 
-void  FUN_00406740(void)
+void  Audio_Disable_00406740(void)
 {
-    DAT_007ccbd8 = 0;
+    Audio_Enabled_007ccbd8 = 0;
     return;
 }
 

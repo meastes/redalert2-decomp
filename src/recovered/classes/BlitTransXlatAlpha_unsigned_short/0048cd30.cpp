@@ -3,9 +3,9 @@
 // Owner: BlitTransXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
 // Body: 59 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall FUN_0048cd30(undefined4 *param_1,byte param_2)
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cd30(undefined4 *param_1,byte param_2)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,25 +13,25 @@
 
 namespace seed_0048cd30 {
 
-struct Callee_0041e510 { void FUN_0041e510(int param_1); };
-extern void  FUN_00781d3b(unsigned int param_1);
-extern "C" unsigned int DAT_008315b8;
-extern "C" void* PTR_FUN_0079e2ac;
-extern "C" void* PTR_FUN_0079e52c;
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac;
+extern "C" void* Blitter_vtable_0079e52c;
 
-struct Owner_0048cd30 { unsigned int * FUN_0048cd30(unsigned char param_2); };
+struct Owner_0048cd30 { unsigned int * scalar_deleting_destructor_0048cd30(unsigned char flags); };
 
-unsigned int * Owner_0048cd30::FUN_0048cd30(unsigned char param_2)
+unsigned int * Owner_0048cd30::scalar_deleting_destructor_0048cd30(unsigned char flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_0079e2ac);
-    ((Callee_0041e510*)(&DAT_008315b8))->FUN_0041e510((int)(param_1[2]));
-    param_1[2] = 0;
-    *param_1 = (unsigned int)(&PTR_FUN_0079e52c);
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
     }
-    return param_1;
+    return self;
 }
 
 }  // namespace seed_0048cd30

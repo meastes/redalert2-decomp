@@ -3,7 +3,7 @@
 // Owner: Tactical, virtual slot 6 (vtable +0x18) (from RTTI/vtables).
 // Body: 29 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: int FUN_006ac400(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+// Ghidra prototype: int Save_006ac400(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -11,17 +11,17 @@
 
 namespace seed_006ac400 {
 
-extern unsigned int __stdcall FUN_004100c0(int, int, int);
+extern unsigned int __stdcall AbstractClass_Save_004100c0(int, int, int);
 
-int __stdcall FUN_006ac400(unsigned int param_1, unsigned int param_2, unsigned int param_3)
+int __stdcall Save_006ac400(unsigned int self, unsigned int stream, unsigned int clear_dirty)
 {
-    int iVar1;
+    int result;
 
-    iVar1 = (int)(FUN_004100c0((int)(param_1), (int)(param_2), (int)(param_3)));
-    if (iVar1 >= 0) {
-        iVar1 = (int)(0);
+    result = (int)(AbstractClass_Save_004100c0((int)(self), (int)(stream), (int)(clear_dirty)));
+    if (result >= 0) {
+        result = (int)(0);
     }
-    return iVar1;
+    return result;
 }
 
 }  // namespace seed_006ac400

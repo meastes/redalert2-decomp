@@ -2,7 +2,7 @@
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_0059e220(void)
+// Ghidra prototype: void unknown_empty_0059e220(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,7 +10,7 @@
 
 namespace seed_0059e220 {
 
-void  FUN_0059e220(void)
+void  unknown_empty_0059e220(void)
 {
     return;
 }

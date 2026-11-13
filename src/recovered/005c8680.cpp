@@ -10,16 +10,16 @@
 
 namespace seed_005c8680 {
 
-extern unsigned int  FUN_007837d3(unsigned short *param_1, unsigned short *param_2);
-extern "C" unsigned int DAT_00a3f618;
-extern "C" unsigned int DAT_00a3fa80;
+extern unsigned int  Compare_Wide_007837d3(unsigned short *, unsigned short *);
+extern "C" unsigned int host_name_00a3f618;
+extern "C" unsigned int unknown_lobby_players_00a3fa80;
 
-bool __fastcall FUN_005c8680(int param_1)
+bool __fastcall FUN_005c8680(int index)
 {
-    int iVar1;
+    int result;
 
-    iVar1 = (int)(FUN_007837d3((unsigned short *)(*(unsigned int *)(DAT_00a3fa80 + param_1 * 4)), (unsigned short *)(&DAT_00a3f618)));
-    return iVar1 == 0;
+    result = (int)(Compare_Wide_007837d3((unsigned short *)(*(unsigned int *)(unknown_lobby_players_00a3fa80 + index * 4)), (unsigned short *)(&host_name_00a3f618)));
+    return result == 0;
 }
 
 }  // namespace seed_005c8680

@@ -4,20 +4,20 @@
     "id": "population-41",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "6c2a574e0dc658dbe2164574245995a57d824e2596792069788ddeff3c4eafc5",
-    "historical_acceptance_sha256": "b2e637adef1b31478bfa23874eeeab2c530e58f47d355f26b8c49c46cd51f57c"
+    "historical_population_sha256": "9c8ab04481f8744bf565883c0539e43ca8d5574ad1c1438d2162ad956ded8c55",
+    "historical_acceptance_sha256": "5a7cc17566d1be6e2264dee8d1d711e0288cfdf1cd693fe3f1f4ad65f1f8ca6f"
   },
   "references": {
     "_DAT_00a40b2c": 10750764,
     "?FUN_00539510@": 5477648,
-    "_DAT_0084e804": 8710148,
-    "_DAT_00a70a24": 10947108,
-    "?FUN_0056e9a0@": 5695904,
+    "_MapCellStride_0084e804": 8710148,
+    "_map_generation_cells_00a70a24": 10947108,
+    "?unknown_generation_cell_38_0056e9a0@": 5695904,
     "?FUN_00595bc0@": 5856192,
-    "_DAT_00a3f618": 10745368,
-    "_DAT_00a3fa80": 10746496,
+    "_host_name_00a3f618": 10745368,
+    "_unknown_lobby_players_00a3fa80": 10746496,
     "?FUN_005c8680@": 6063744,
-    "?FUN_007837d3@": 7878611,
+    "?Compare_Wide_007837d3@": 7878611,
     "?FUN_006751d0@": 6771152,
     "?FUN_0069bd60@": 6929760,
     "?FUN_0069be30@": 6929968,
@@ -44,11 +44,11 @@
     "_atexit": 7874954,
     "__stricmp": 7872288,
     "??2@YAPAXI@Z": 7872535,
-    "?FUN_0056e9a0@seed_0056e9a0@@YIIPAF@Z": 5695904,
-    "__DAT_00ab6e88": 11234952,
+    "?unknown_generation_cell_38_0056e9a0@seed_0056e9a0@@YIIPAF@Z": 5695904,
+    "__waypoint_none_00ab6e88": 11234952,
     "__strncpy": 7873488,
     "___amsg_exit": 7887784,
-    "__DAT_0084ed10": 8711440,
+    "__cell_none_0084ed10": 8711440,
     "__strdup": 7919638,
     "__real@8@3ff8a3d70a3d70a3d800": 7980312,
     "__splitpath": 7882867,
@@ -56,8 +56,8 @@
     "__strupr": 7954916,
     "__chkstk": 7878736,
     "__strnicmp": 7878672,
-    "__DAT_00ab6ea8": 11234984,
-    "__DAT_00ab6eb0": 11234992,
+    "__unknown_timer_start_00ab6ea8": 11234984,
+    "__unknown_timer_accum_00ab6eb0": 11234992,
     "__real@8@4006ff00000000000000": 8007504,
     "__real@8@00000000000000000000": 7976464,
     "__real@8@3ffee666666666666800": 8048680,
@@ -287,15 +287,16 @@
     "__real@8@bff6b6db6db6db6db800": 8026880,
     "__purecall": 4950368,
     "?FUN_005c8680@seed_005c8680@@YI_NH@Z": 6063744,
-    "?FUN_007837d3@seed_005c8680@@YAIPAG0@Z": 7878611,
-    "?FUN_007837d3@seed_005c8660@@YAIPAG0@Z": 7878611
+    "?Compare_Wide_007837d3@seed_005c8680@@YAIPAG0@Z": 7878611,
+    "?Compare_Wide_007837d3@seed_005c8660@@YAIPAG0@Z": 7878611,
+    "?Compare_Wide_007837d3@@YAHPBG0@Z": 7878611
   },
   "regions": [
     {
       "entry": 5695904,
       "method": "0056e9a0",
-      "symbol": "?FUN_0056e9a0@seed_0056e9a0@@YIIPAF@Z",
-      "symbol_prefix": "?FUN_0056e9a0@",
+      "symbol": "?unknown_generation_cell_38_0056e9a0@seed_0056e9a0@@YIIPAF@Z",
+      "symbol_prefix": "?unknown_generation_cell_38_0056e9a0@",
       "options": [
         "/O1",
         "/Ob2",
@@ -311,7 +312,7 @@
         {
           "offset": 2,
           "kind": 6,
-          "symbol": "_DAT_00a70a24",
+          "symbol": "_map_generation_cells_00a70a24",
           "target": 10947108,
           "addend": 0,
           "resolved": 10947108
@@ -319,13 +320,13 @@
         {
           "offset": 21,
           "kind": 6,
-          "symbol": "_DAT_0084e804",
+          "symbol": "_MapCellStride_0084e804",
           "target": 8710148,
           "addend": 0,
           "resolved": 8710148
         }
       ],
-      "source_sha256": "14160aeb47ee1614662c5608c9abb66b93ac3b1cc832cae9d6598d3e0e9acb27",
+      "source_sha256": "b7b0a51058af18bce1050bee6e4fcbdc4df346d2d64f9e5e034378557fe75063",
       "source": "src/recovered/0056e9a0.cpp",
       "source_order": 6864,
       "population": "population-41",
@@ -378,7 +379,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00a3fa80",
+          "symbol": "_unknown_lobby_players_00a3fa80",
           "target": 10746496,
           "addend": 0,
           "resolved": 10746496
@@ -386,7 +387,7 @@
         {
           "offset": 6,
           "kind": 6,
-          "symbol": "_DAT_00a3f618",
+          "symbol": "_host_name_00a3f618",
           "target": 10745368,
           "addend": 0,
           "resolved": 10745368
@@ -394,13 +395,13 @@
         {
           "offset": 15,
           "kind": 20,
-          "symbol": "?FUN_007837d3@seed_005c8680@@YAIPAG0@Z",
+          "symbol": "?Compare_Wide_007837d3@seed_005c8680@@YAIPAG0@Z",
           "target": 7878611,
           "addend": 0,
           "resolved": 1814848
         }
       ],
-      "source_sha256": "353e5a8e9ef142cf528ffac5341ec7c96a7523d3b4dcb88e2d5f9cb32fde4386",
+      "source_sha256": "487b39a6328e21587133d9f1d1fdcd07118c5740587d84fa365d32bfd3dac4d5",
       "source": "src/recovered/005c8680.cpp",
       "source_order": 6868,
       "population": "population-41",

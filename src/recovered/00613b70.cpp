@@ -2,7 +2,7 @@
 //
 // Body: 15 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: int __fastcall FUN_00613b70(int param_1)
+// Ghidra prototype: int __fastcall unknown_get_8c_or_14_00613b70(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,15 +10,15 @@
 
 namespace seed_00613b70 {
 
-int __fastcall FUN_00613b70(int param_1)
+int __fastcall unknown_get_8c_or_14_00613b70(int self)
 {
-    int iVar1;
+    int value;
 
-    iVar1 = (int)(*(int *)(param_1 + 0x8c));
-    if (iVar1 == -1) {
-        iVar1 = (int)(*(int *)(param_1 + 0x14));
+    value = (int)(*(int *)(self + 0x8c));
+    if (value == -1) {
+        value = (int)(*(int *)(self + 0x14));
     }
-    return iVar1;
+    return value;
 }
 
 }  // namespace seed_00613b70

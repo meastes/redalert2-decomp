@@ -2,7 +2,7 @@
 //
 // Body: 24 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: undefined4 FUN_0073bdb0(void)
+// Ghidra prototype: undefined4 unknown_mode_1_or_2_0073bdb0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,11 +10,11 @@
 
 namespace seed_0073bdb0 {
 
-extern "C" unsigned int DAT_00a3d2a4;
+extern "C" unsigned int unknown_mode_00a3d2a4;
 
-unsigned int  FUN_0073bdb0(void)
+unsigned int  unknown_mode_1_or_2_0073bdb0(void)
 {
-    if ((DAT_00a3d2a4 != 2) && (DAT_00a3d2a4 != 1)) {
+    if ((unknown_mode_00a3d2a4 != 2) && (unknown_mode_00a3d2a4 != 1)) {
         return 0;
     }
     return 1;

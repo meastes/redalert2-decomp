@@ -4,8 +4,8 @@
     "id": "population-124",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "bf5649478c8eccf422c49fe7cd065343498d986a0e91b7c9189ac4de34ea4633",
-    "historical_acceptance_sha256": "5c04c872d0ee84afe95a52e3edce4602e8d01fb33ab519bcf04c25977b912a2a"
+    "historical_population_sha256": "0feba32f2dd68cbc74e79cda591f8f7993a7872354f19e82834eda3396aa28b7",
+    "historical_acceptance_sha256": "7108672802be8cf23a05a9e55a056a6b7e2db7343004c765ee8f6e7afecef0e8"
   },
   "references": {
     "_DAT_00839990": 8624528,
@@ -21,88 +21,88 @@
     "?FUN_0069a1a0@": 6922656,
     "?FUN_0042e990@": 4385168,
     "?FUN_0042ebe0@": 4385760,
-    "?FUN_004314b0@": 4396208,
-    "?FUN_004316b0@": 4396720,
-    "?FUN_00431860@": 4397152,
-    "_DAT_008315b8": 8590776,
-    "?FUN_0041e510@": 4318480,
-    "?FUN_0048ccf0@": 4771056,
+    "?Get_Text_Area_004314b0@": 4396208,
+    "?Bold_String_Pixel_Width_004316b0@": 4396720,
+    "?Bold_Text_Dimensions_00431860@": 4397152,
+    "_AlphaLightingRemapInit_008315b8": 8590776,
+    "?Deinit_0041e510@": 4318480,
+    "?scalar_deleting_destructor_0048ccf0@": 4771056,
     "?FUN_00781d3b@": 7871803,
-    "_PTR_FUN_0079e2bc": 7987900,
-    "_PTR_FUN_0079e52c": 7988524,
-    "?FUN_0048cd30@": 4771120,
-    "_PTR_FUN_0079e2ac": 7987884,
-    "?FUN_0048cd70@": 4771184,
-    "_PTR_FUN_0079e29c": 7987868,
-    "?FUN_0048cdb0@": 4771248,
-    "_PTR_FUN_0079e28c": 7987852,
-    "?FUN_0048cdf0@": 4771312,
-    "_PTR_FUN_0079e27c": 7987836,
-    "?FUN_0048ce30@": 4771376,
-    "_PTR_FUN_0079e26c": 7987820,
-    "?FUN_0048cf10@": 4771600,
-    "_PTR_FUN_0079e20c": 7987724,
-    "?FUN_0048cf50@": 4771664,
-    "_PTR_FUN_0079e1fc": 7987708,
-    "?FUN_0048cf90@": 4771728,
-    "_PTR_FUN_0079e1ec": 7987692,
-    "?FUN_0048cfd0@": 4771792,
-    "_PTR_FUN_0079e1dc": 7987676,
-    "?FUN_0048d010@": 4771856,
-    "_PTR_FUN_0079e1cc": 7987660,
-    "?FUN_0048d050@": 4771920,
-    "_PTR_FUN_0079e1bc": 7987644,
-    "?FUN_0048d090@": 4771984,
-    "_PTR_FUN_0079e1ac": 7987628,
-    "?FUN_0048d0d0@": 4772048,
-    "_PTR_FUN_0079e19c": 7987612,
-    "?FUN_0048d110@": 4772112,
-    "_PTR_FUN_0079e18c": 7987596,
-    "?FUN_0048d150@": 4772176,
-    "_PTR_FUN_0079e17c": 7987580,
-    "?FUN_0048d190@": 4772240,
-    "_PTR_FUN_0079e16c": 7987564,
-    "?FUN_0048d1d0@": 4772304,
-    "_PTR_FUN_0079e15c": 7987548,
-    "?FUN_0048d210@": 4772368,
-    "_PTR_FUN_0079e14c": 7987532,
-    "?FUN_0048d4f0@": 4773104,
-    "_PTR_FUN_0079e044": 7987268,
-    "_PTR_FUN_0079e53c": 7988540,
-    "?FUN_0048d530@": 4773168,
-    "_PTR_FUN_0079e038": 7987256,
-    "?FUN_0048d570@": 4773232,
-    "_PTR_FUN_0079e02c": 7987244,
-    "?FUN_0048d5b0@": 4773296,
-    "_PTR_FUN_0079e020": 7987232,
-    "?FUN_0048d5f0@": 4773360,
-    "_PTR_FUN_0079e014": 7987220,
-    "?FUN_0048d630@": 4773424,
-    "_PTR_FUN_0079e008": 7987208,
-    "?FUN_0048d670@": 4773488,
-    "_PTR_FUN_0079dffc": 7987196,
-    "?FUN_0048d6b0@": 4773552,
-    "_PTR_FUN_0079dff0": 7987184,
-    "?FUN_0048d6f0@": 4773616,
-    "_PTR_FUN_0079dfe4": 7987172,
-    "?FUN_0048d730@": 4773680,
-    "_PTR_FUN_0079dfd8": 7987160,
-    "?FUN_0048d770@": 4773744,
-    "_PTR_FUN_0079dfcc": 7987148,
-    "?FUN_0048d7b0@": 4773808,
-    "_PTR_FUN_0079dfc0": 7987136,
-    "?FUN_0048d7f0@": 4773872,
-    "_PTR_FUN_0079dfb4": 7987124,
-    "?FUN_0048d830@": 4773936,
-    "_PTR_FUN_0079dfa8": 7987112,
-    "?FUN_0048d870@": 4774000,
-    "_PTR_FUN_0079df9c": 7987100,
-    "?FUN_0048d8b0@": 4774064,
-    "_PTR_FUN_0079df90": 7987088,
-    "?FUN_0048d8f0@": 4774128,
-    "_PTR_FUN_0079df84": 7987076,
-    "?FUN_0048d930@": 4774192,
-    "_PTR_FUN_0079df78": 7987064,
+    "_BlitPlainXlatAlpha_unsigned_short_vtable_0079e2bc": 7987900,
+    "_Blitter_vtable_0079e52c": 7988524,
+    "?scalar_deleting_destructor_0048cd30@": 4771120,
+    "_BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac": 7987884,
+    "?scalar_deleting_destructor_0048cd70@": 4771184,
+    "_BlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e29c": 7987868,
+    "?scalar_deleting_destructor_0048cdb0@": 4771248,
+    "_BlitTransLucent75Alpha_unsigned_short_vtable_0079e28c": 7987852,
+    "?scalar_deleting_destructor_0048cdf0@": 4771312,
+    "_BlitTransLucent50Alpha_unsigned_short_vtable_0079e27c": 7987836,
+    "?scalar_deleting_destructor_0048ce30@": 4771376,
+    "_BlitTransLucent25Alpha_unsigned_short_vtable_0079e26c": 7987820,
+    "?scalar_deleting_destructor_0048cf10@": 4771600,
+    "_BlitTransXlatAlphaZRead_unsigned_short_vtable_0079e20c": 7987724,
+    "?scalar_deleting_destructor_0048cf50@": 4771664,
+    "_BlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079e1fc": 7987708,
+    "?scalar_deleting_destructor_0048cf90@": 4771728,
+    "_BlitTransLucent75AlphaZRead_unsigned_short_vtable_0079e1ec": 7987692,
+    "?scalar_deleting_destructor_0048cfd0@": 4771792,
+    "_BlitTransLucent50AlphaZRead_unsigned_short_vtable_0079e1dc": 7987676,
+    "?scalar_deleting_destructor_0048d010@": 4771856,
+    "_BlitTransLucent25AlphaZRead_unsigned_short_vtable_0079e1cc": 7987660,
+    "?scalar_deleting_destructor_0048d050@": 4771920,
+    "_BlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079e1bc": 7987644,
+    "?scalar_deleting_destructor_0048d090@": 4771984,
+    "_BlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079e1ac": 7987628,
+    "?scalar_deleting_destructor_0048d0d0@": 4772048,
+    "_BlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079e19c": 7987612,
+    "?scalar_deleting_destructor_0048d110@": 4772112,
+    "_BlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079e18c": 7987596,
+    "?scalar_deleting_destructor_0048d150@": 4772176,
+    "_BlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079e17c": 7987580,
+    "?scalar_deleting_destructor_0048d190@": 4772240,
+    "_BlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079e16c": 7987564,
+    "?scalar_deleting_destructor_0048d1d0@": 4772304,
+    "_BlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079e15c": 7987548,
+    "?scalar_deleting_destructor_0048d210@": 4772368,
+    "_BlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079e14c": 7987532,
+    "?scalar_deleting_destructor_0048d4f0@": 4773104,
+    "_RLEBlitTransXlatAlpha_unsigned_short_vtable_0079e044": 7987268,
+    "_RLEBlitter_vtable_0079e53c": 7988540,
+    "?scalar_deleting_destructor_0048d530@": 4773168,
+    "_RLEBlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e038": 7987256,
+    "?scalar_deleting_destructor_0048d570@": 4773232,
+    "_RLEBlitTransLucent75Alpha_unsigned_short_vtable_0079e02c": 7987244,
+    "?scalar_deleting_destructor_0048d5b0@": 4773296,
+    "_RLEBlitTransLucent50Alpha_unsigned_short_vtable_0079e020": 7987232,
+    "?scalar_deleting_destructor_0048d5f0@": 4773360,
+    "_RLEBlitTransLucent25Alpha_unsigned_short_vtable_0079e014": 7987220,
+    "?scalar_deleting_destructor_0048d630@": 4773424,
+    "_RLEBlitTransXlatAlphaZRead_unsigned_short_vtable_0079e008": 7987208,
+    "?scalar_deleting_destructor_0048d670@": 4773488,
+    "_RLEBlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079dffc": 7987196,
+    "?scalar_deleting_destructor_0048d6b0@": 4773552,
+    "_RLEBlitTransLucent75AlphaZRead_unsigned_short_vtable_0079dff0": 7987184,
+    "?scalar_deleting_destructor_0048d6f0@": 4773616,
+    "_RLEBlitTransLucent50AlphaZRead_unsigned_short_vtable_0079dfe4": 7987172,
+    "?scalar_deleting_destructor_0048d730@": 4773680,
+    "_RLEBlitTransLucent25AlphaZRead_unsigned_short_vtable_0079dfd8": 7987160,
+    "?scalar_deleting_destructor_0048d770@": 4773744,
+    "_RLEBlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079dfcc": 7987148,
+    "?scalar_deleting_destructor_0048d7b0@": 4773808,
+    "_RLEBlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079dfc0": 7987136,
+    "?scalar_deleting_destructor_0048d7f0@": 4773872,
+    "_RLEBlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079dfb4": 7987124,
+    "?scalar_deleting_destructor_0048d830@": 4773936,
+    "_RLEBlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079dfa8": 7987112,
+    "?scalar_deleting_destructor_0048d870@": 4774000,
+    "_RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079df9c": 7987100,
+    "?scalar_deleting_destructor_0048d8b0@": 4774064,
+    "_RLEBlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079df90": 7987088,
+    "?scalar_deleting_destructor_0048d8f0@": 4774128,
+    "_RLEBlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079df84": 7987076,
+    "?scalar_deleting_destructor_0048d930@": 4774192,
+    "_RLEBlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079df78": 7987064,
     "_DAT_00a40a28": 10750504,
     "?FUN_004d4890@": 5064848,
     "?FUN_004d48c0@": 5064896,
@@ -117,11 +117,11 @@
     "?FUN_005a74b0@": 5928112,
     "?FUN_005b6cd0@": 5991632,
     "_PTR_FUN_007a69dc": 8022492,
-    "?FUN_005aa720@": 5941024,
-    "_PTR_FUN_007a6aa4": 8022692,
+    "?Megawealth_ctor_005aa720@": 5941024,
+    "_Megawealth_vtable_007a6aa4": 8022692,
     "_DAT_008324e0": 8594656,
-    "?FUN_0055a1f0@": 5612016,
-    "?FUN_005aa770@": 5941104,
+    "?Map_Unknown_0055a1f0@": 5612016,
+    "?unknown_slot_005aa770@": 5941104,
     "?FUN_005ab5a0@": 5944736,
     "_PTR_FUN_007a6b8c": 8022924,
     "_DAT_00a780c0": 10977472,
@@ -137,13 +137,13 @@
     "_s_Radar__TacticalMap_availability_i_007ee324": 8315684,
     "?FUN_00632620@": 6497824,
     "?FUN_0063b6a0@": 6534816,
-    "_DAT_00ab6eac": 11234988,
-    "?FUN_0065b4b0@": 6665392,
-    "?FUN_0065b4e0@": 6665440,
-    "__DAT_00ab6ea8": 11234984,
-    "__DAT_00ab6eb0": 11234992,
-    "?FUN_00548070@": 5537904,
-    "?FUN_00663420@": 6698016,
+    "_unknown_system_timer_00ab6eac": 11234988,
+    "?unknown_timer_init_0065b4b0@": 6665392,
+    "?unknown_timer_atexit_0065b4e0@": 6665440,
+    "__unknown_timer_start_00ab6ea8": 11234984,
+    "__unknown_timer_accum_00ab6eb0": 11234992,
+    "?Cell_At_00548070@": 5537904,
+    "?Get_Waypoint_CellClass_00663420@": 6698016,
     "?FUN_0059f250@": 5894736,
     "?FUN_006816b0@": 6821552,
     "_DAT_00abd4c0": 11261120,
@@ -153,7 +153,7 @@
     "_DAT_0083366c": 8599148,
     "_DAT_00833670": 8599152,
     "_DAT_00833674": 8599156,
-    "_DAT_00abe5f8": 11265528,
+    "_SelectableObjects_00abe5f8": 11265528,
     "?FUN_00499070@": 4821104,
     "?FUN_006aab60@": 6990688,
     "?FUN_006bc2c0@": 7062208,
@@ -165,11 +165,11 @@
     "__DAT_00ac0170": 11272560,
     "_DAT_00a35db4": 10706356,
     "?FUN_006f58e0@": 7297248,
-    "_DAT_00b292e8": 11703016,
-    "_DAT_00b292ec": 11703020,
-    "_DAT_00b292f0": 11703024,
-    "?FUN_0073bfc0@": 7585728,
-    "?FUN_0073bff0@": 7585776,
+    "_unknown_timer_start_00b292e8": 11703016,
+    "_unknown_system_timer_00b292ec": 11703020,
+    "_unknown_timer_accum_00b292f0": 11703024,
+    "?unknown_timer_init_0073bfc0@": 7585728,
+    "?unknown_timer_atexit_0073bff0@": 7585776,
     "__real@8@40078000000000000000": 7972608,
     "__real@8@40008000000000000000": 7972600,
     "__CIpow": 7872944,
@@ -184,10 +184,10 @@
     "_atexit": 7874954,
     "__stricmp": 7872288,
     "??2@YAPAXI@Z": 7872535,
-    "__DAT_00ab6e88": 11234952,
+    "__waypoint_none_00ab6e88": 11234952,
     "__strncpy": 7873488,
     "___amsg_exit": 7887784,
-    "__DAT_0084ed10": 8711440,
+    "__cell_none_0084ed10": 8711440,
     "__strdup": 7919638,
     "__real@8@3ff8a3d70a3d70a3d800": 7980312,
     "__splitpath": 7882867,
@@ -195,9 +195,9 @@
     "__strupr": 7954916,
     "__chkstk": 7878736,
     "__strnicmp": 7878672,
-    "?FUN_004316b0@Owner_004316b0@seed_004316b0@@QAEIII@Z": 4396720,
-    "?FUN_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z": 4396208,
-    "?FUN_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z": 4396208,
+    "?Bold_String_Pixel_Width_004316b0@Owner_004316b0@seed_004316b0@@QAEIII@Z": 4396720,
+    "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z": 4396208,
+    "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z": 4396208,
     "__real@8@4006ff00000000000000": 8007504,
     "__real@8@00000000000000000000": 7976464,
     "__real@8@3ffee666666666666800": 8048680,
@@ -426,211 +426,211 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
     "__purecall": 4950368,
-    "?FUN_00431860@Owner_00431860@seed_00431860@@QAEXIIII@Z": 4397152,
+    "?Bold_Text_Dimensions_00431860@Owner_00431860@seed_00431860@@QAEXIIII@Z": 4397152,
     "?Owner@TechnoClass@@UBEHXZ": 7107616,
     "?Owner@AbstractClass@@UBEHXZ": 4260400,
     "?FUN_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0040e1d0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0048c790@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0048c7b0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0048c890@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0048ce70@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0048d250@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048c790@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048c7b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048c890@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048ce70@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0048d250@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_004b57c0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_004defa0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_004e06a0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_004f6fc0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_004f6fc0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00538f30@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0053ae60@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0059eba0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0053ae60@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0059eba0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005a22d0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005a7500@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_005aa780@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_005aa810@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_005aa780@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_005aa810@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005abba0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005abec0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005abef0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005b8ec0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00600510@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00601430@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00600510@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00601430@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00652810@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00668390@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0069b0f0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0069b120@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_006ac800@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006ac800@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_006ec220@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00726ac0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00726af0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00726b20@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00726b40@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00726b70@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726ac0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726af0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726b20@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726b40@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00726b70@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00728c30@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0072af00@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0072af30@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0072b0c0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0072b0f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072af00@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072af30@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072b0c0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0072b0f0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0072c9d0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_007303d0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_007303f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007303d0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007303f0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00732c80@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00738420@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0073a0c0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_007693b0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_007693f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007693b0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_007693f0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00770330@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0059edc0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0059edc0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005ad410@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_006231f0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_006e9d00@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_006ea7f0@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00769620@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00769650@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_006e9670@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_006ea130@@YAXI@Z": 7871803,
-    "?FUN_0048ccf0@Owner_0048ccf0@seed_0048ccf0@@QAEPAIE@Z": 4771056,
-    "?FUN_0041e510@Callee_0041e510@seed_0048ccf0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048ccf0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cd30@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cd30@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cd70@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cd70@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cdb0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cdb0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cdf0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cdf0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048ce30@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048ce30@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cf10@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cf10@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cf50@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cf50@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cf90@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cf90@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048cfd0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048cfd0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d010@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d010@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d050@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d050@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d090@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d090@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d0d0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d0d0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d110@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d110@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d150@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d150@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d190@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d190@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d1d0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d1d0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d210@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d210@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d4f0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d4f0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d530@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d530@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d570@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d570@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d5b0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d5b0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d5f0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d5f0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d630@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d630@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d670@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d670@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d6b0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d6b0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d6f0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d6f0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d730@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d730@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d770@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d770@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d7b0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d7b0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d7f0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d7f0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d830@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d830@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d870@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d870@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d8b0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d8b0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d8f0@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d8f0@@YAXI@Z": 7871803,
-    "?FUN_0041e510@Callee_0041e510@seed_0048d930@@QAEXH@Z": 4318480,
-    "?FUN_00781d3b@seed_0048d930@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006e9d00@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006ea7f0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00769620@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00769650@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006e9670@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_006ea130@@YAXI@Z": 7871803,
+    "?scalar_deleting_destructor_0048ccf0@Owner_0048ccf0@seed_0048ccf0@@QAEPAIE@Z": 4771056,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048ccf0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048ccf0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cd30@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cd30@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cd70@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cd70@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cdb0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cdb0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cdf0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cdf0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048ce30@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048ce30@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cf10@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cf10@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cf50@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cf50@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cf90@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cf90@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048cfd0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048cfd0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d010@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d010@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d050@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d050@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d090@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d090@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d0d0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d0d0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d110@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d110@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d150@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d150@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d190@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d190@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d1d0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d1d0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d210@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d210@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d4f0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d4f0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d530@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d530@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d570@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d570@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d5b0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d5b0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d5f0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d5f0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d630@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d630@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d670@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d670@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d6b0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d6b0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d6f0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d6f0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d730@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d730@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d770@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d770@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d7b0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d7b0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d7f0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d7f0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d830@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d830@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d870@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d870@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d8b0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d8b0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d8f0@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d8f0@@YAXI@Z": 7871803,
+    "?Deinit_0041e510@Callee_0041e510@seed_0048d930@@QAEXH@Z": 4318480,
+    "?operator_delete_00781d3b@seed_0048d930@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_004ba060@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00537d40@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005b9000@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_0061abf0@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_0061abf0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00637fb0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_006532b0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005d5f40@@YAXI@Z": 7871803,
-    "?FUN_0048cd30@Owner_0048cd30@seed_0048cd30@@QAEPAIE@Z": 4771120,
-    "?FUN_0048cd70@Owner_0048cd70@seed_0048cd70@@QAEPAIE@Z": 4771184,
-    "?FUN_0048cdb0@Owner_0048cdb0@seed_0048cdb0@@QAEPAIE@Z": 4771248,
-    "?FUN_0048cdf0@Owner_0048cdf0@seed_0048cdf0@@QAEPAIE@Z": 4771312,
-    "?FUN_0048ce30@Owner_0048ce30@seed_0048ce30@@QAEPAIE@Z": 4771376,
-    "?FUN_0048cf10@Owner_0048cf10@seed_0048cf10@@QAEPAIE@Z": 4771600,
-    "?FUN_0048cf50@Owner_0048cf50@seed_0048cf50@@QAEPAIE@Z": 4771664,
-    "?FUN_0048cf90@Owner_0048cf90@seed_0048cf90@@QAEPAIE@Z": 4771728,
-    "?FUN_0048cfd0@Owner_0048cfd0@seed_0048cfd0@@QAEPAIE@Z": 4771792,
-    "?FUN_0048d010@Owner_0048d010@seed_0048d010@@QAEPAIE@Z": 4771856,
-    "?FUN_0048d050@Owner_0048d050@seed_0048d050@@QAEPAIE@Z": 4771920,
-    "?FUN_0048d090@Owner_0048d090@seed_0048d090@@QAEPAIE@Z": 4771984,
-    "?FUN_0048d0d0@Owner_0048d0d0@seed_0048d0d0@@QAEPAIE@Z": 4772048,
-    "?FUN_0048d110@Owner_0048d110@seed_0048d110@@QAEPAIE@Z": 4772112,
-    "?FUN_0048d150@Owner_0048d150@seed_0048d150@@QAEPAIE@Z": 4772176,
-    "?FUN_0048d190@Owner_0048d190@seed_0048d190@@QAEPAIE@Z": 4772240,
-    "?FUN_0048d1d0@Owner_0048d1d0@seed_0048d1d0@@QAEPAIE@Z": 4772304,
-    "?FUN_0048d210@Owner_0048d210@seed_0048d210@@QAEPAIE@Z": 4772368,
-    "?FUN_0048d4f0@Owner_0048d4f0@seed_0048d4f0@@QAEPAIE@Z": 4773104,
-    "?FUN_0048d530@Owner_0048d530@seed_0048d530@@QAEPAIE@Z": 4773168,
-    "?FUN_0048d570@Owner_0048d570@seed_0048d570@@QAEPAIE@Z": 4773232,
-    "?FUN_0048d5b0@Owner_0048d5b0@seed_0048d5b0@@QAEPAIE@Z": 4773296,
-    "?FUN_0048d5f0@Owner_0048d5f0@seed_0048d5f0@@QAEPAIE@Z": 4773360,
-    "?FUN_0048d630@Owner_0048d630@seed_0048d630@@QAEPAIE@Z": 4773424,
-    "?FUN_0048d670@Owner_0048d670@seed_0048d670@@QAEPAIE@Z": 4773488,
-    "?FUN_0048d6b0@Owner_0048d6b0@seed_0048d6b0@@QAEPAIE@Z": 4773552,
-    "?FUN_0048d6f0@Owner_0048d6f0@seed_0048d6f0@@QAEPAIE@Z": 4773616,
-    "?FUN_0048d730@Owner_0048d730@seed_0048d730@@QAEPAIE@Z": 4773680,
-    "?FUN_0048d770@Owner_0048d770@seed_0048d770@@QAEPAIE@Z": 4773744,
-    "?FUN_0048d7b0@Owner_0048d7b0@seed_0048d7b0@@QAEPAIE@Z": 4773808,
-    "?FUN_0048d7f0@Owner_0048d7f0@seed_0048d7f0@@QAEPAIE@Z": 4773872,
-    "?FUN_0048d830@Owner_0048d830@seed_0048d830@@QAEPAIE@Z": 4773936,
-    "?FUN_0048d870@Owner_0048d870@seed_0048d870@@QAEPAIE@Z": 4774000,
-    "?FUN_0048d8b0@Owner_0048d8b0@seed_0048d8b0@@QAEPAIE@Z": 4774064,
-    "?FUN_0048d8f0@Owner_0048d8f0@seed_0048d8f0@@QAEPAIE@Z": 4774128,
-    "?FUN_0048d930@Owner_0048d930@seed_0048d930@@QAEPAIE@Z": 4774192,
-    "?FUN_005aa720@Owner_005aa720@seed_005aa720@@QAEPAIIIIIII@Z": 5941024,
-    "?FUN_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z": 5991632,
+    "?scalar_deleting_destructor_0048cd30@Owner_0048cd30@seed_0048cd30@@QAEPAIE@Z": 4771120,
+    "?scalar_deleting_destructor_0048cd70@Owner_0048cd70@seed_0048cd70@@QAEPAIE@Z": 4771184,
+    "?scalar_deleting_destructor_0048cdb0@Owner_0048cdb0@seed_0048cdb0@@QAEPAIE@Z": 4771248,
+    "?scalar_deleting_destructor_0048cdf0@Owner_0048cdf0@seed_0048cdf0@@QAEPAIE@Z": 4771312,
+    "?scalar_deleting_destructor_0048ce30@Owner_0048ce30@seed_0048ce30@@QAEPAIE@Z": 4771376,
+    "?scalar_deleting_destructor_0048cf10@Owner_0048cf10@seed_0048cf10@@QAEPAIE@Z": 4771600,
+    "?scalar_deleting_destructor_0048cf50@Owner_0048cf50@seed_0048cf50@@QAEPAIE@Z": 4771664,
+    "?scalar_deleting_destructor_0048cf90@Owner_0048cf90@seed_0048cf90@@QAEPAIE@Z": 4771728,
+    "?scalar_deleting_destructor_0048cfd0@Owner_0048cfd0@seed_0048cfd0@@QAEPAIE@Z": 4771792,
+    "?scalar_deleting_destructor_0048d010@Owner_0048d010@seed_0048d010@@QAEPAIE@Z": 4771856,
+    "?scalar_deleting_destructor_0048d050@Owner_0048d050@seed_0048d050@@QAEPAIE@Z": 4771920,
+    "?scalar_deleting_destructor_0048d090@Owner_0048d090@seed_0048d090@@QAEPAIE@Z": 4771984,
+    "?scalar_deleting_destructor_0048d0d0@Owner_0048d0d0@seed_0048d0d0@@QAEPAIE@Z": 4772048,
+    "?scalar_deleting_destructor_0048d110@Owner_0048d110@seed_0048d110@@QAEPAIE@Z": 4772112,
+    "?scalar_deleting_destructor_0048d150@Owner_0048d150@seed_0048d150@@QAEPAIE@Z": 4772176,
+    "?scalar_deleting_destructor_0048d190@Owner_0048d190@seed_0048d190@@QAEPAIE@Z": 4772240,
+    "?scalar_deleting_destructor_0048d1d0@Owner_0048d1d0@seed_0048d1d0@@QAEPAIE@Z": 4772304,
+    "?scalar_deleting_destructor_0048d210@Owner_0048d210@seed_0048d210@@QAEPAIE@Z": 4772368,
+    "?scalar_deleting_destructor_0048d4f0@Owner_0048d4f0@seed_0048d4f0@@QAEPAIE@Z": 4773104,
+    "?scalar_deleting_destructor_0048d530@Owner_0048d530@seed_0048d530@@QAEPAIE@Z": 4773168,
+    "?scalar_deleting_destructor_0048d570@Owner_0048d570@seed_0048d570@@QAEPAIE@Z": 4773232,
+    "?scalar_deleting_destructor_0048d5b0@Owner_0048d5b0@seed_0048d5b0@@QAEPAIE@Z": 4773296,
+    "?scalar_deleting_destructor_0048d5f0@Owner_0048d5f0@seed_0048d5f0@@QAEPAIE@Z": 4773360,
+    "?scalar_deleting_destructor_0048d630@Owner_0048d630@seed_0048d630@@QAEPAIE@Z": 4773424,
+    "?scalar_deleting_destructor_0048d670@Owner_0048d670@seed_0048d670@@QAEPAIE@Z": 4773488,
+    "?scalar_deleting_destructor_0048d6b0@Owner_0048d6b0@seed_0048d6b0@@QAEPAIE@Z": 4773552,
+    "?scalar_deleting_destructor_0048d6f0@Owner_0048d6f0@seed_0048d6f0@@QAEPAIE@Z": 4773616,
+    "?scalar_deleting_destructor_0048d730@Owner_0048d730@seed_0048d730@@QAEPAIE@Z": 4773680,
+    "?scalar_deleting_destructor_0048d770@Owner_0048d770@seed_0048d770@@QAEPAIE@Z": 4773744,
+    "?scalar_deleting_destructor_0048d7b0@Owner_0048d7b0@seed_0048d7b0@@QAEPAIE@Z": 4773808,
+    "?scalar_deleting_destructor_0048d7f0@Owner_0048d7f0@seed_0048d7f0@@QAEPAIE@Z": 4773872,
+    "?scalar_deleting_destructor_0048d830@Owner_0048d830@seed_0048d830@@QAEPAIE@Z": 4773936,
+    "?scalar_deleting_destructor_0048d870@Owner_0048d870@seed_0048d870@@QAEPAIE@Z": 4774000,
+    "?scalar_deleting_destructor_0048d8b0@Owner_0048d8b0@seed_0048d8b0@@QAEPAIE@Z": 4774064,
+    "?scalar_deleting_destructor_0048d8f0@Owner_0048d8f0@seed_0048d8f0@@QAEPAIE@Z": 4774128,
+    "?scalar_deleting_destructor_0048d930@Owner_0048d930@seed_0048d930@@QAEPAIE@Z": 4774192,
+    "?Megawealth_ctor_005aa720@Owner_005aa720@seed_005aa720@@QAEPAIIIIIII@Z": 5941024,
+    "?MultiplayerGameMode_ctor_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z": 5991632,
     "?FUN_005b6cd0@Callee_005b6cd0@seed_005ab5a0@@QAEXIIIIEI@Z": 5991632,
     "??_7Megawealth@@6B@": 8022692,
     "??_EMegawealth@@": 5941120,
     "??_GMegawealth@@": 5941120,
-    "?FUN_005aa770@seed_005aa770@@YAEXZ": 5941104,
-    "?FUN_0055a1f0@Callee_0055a1f0@seed_005aa770@@QAEXXZ": 5612016,
-    "?FUN_0065b4e0@seed_0065b4e0@@YAXXZ": 6665440,
-    "?FUN_0078298a@seed_00769390@@YAII@Z": 7874954,
-    "?FUN_0078298a@seed_007693d0@@YAII@Z": 7874954,
-    "?FUN_0065b4b0@seed_0065b4b0@@YAXXZ": 6665392,
-    "?FUN_0069a430@Callee_0069a430@seed_0065b4b0@@QAEIXZ": 6923312,
-    "?FUN_0065b4e0@seed_0065b4b0@@YAXXZ": 6665440,
-    "?FUN_0078298a@seed_0065b4b0@@YAII@Z": 7874954,
+    "?unknown_slot_005aa770@seed_005aa770@@YAEXZ": 5941104,
+    "?Map_Unknown_0055a1f0@Callee_0055a1f0@seed_005aa770@@QAEXXZ": 5612016,
+    "?unknown_timer_atexit_0065b4e0@seed_0065b4e0@@YAXXZ": 6665440,
+    "?atexit_0078298a@seed_00769390@@YAII@Z": 7874954,
+    "?atexit_0078298a@seed_007693d0@@YAII@Z": 7874954,
+    "?unknown_timer_init_0065b4b0@seed_0065b4b0@@YAXXZ": 6665392,
+    "?SystemTimer_Value_0069a430@Callee_0069a430@seed_0065b4b0@@QAEIXZ": 6923312,
+    "?unknown_timer_atexit_0065b4e0@seed_0065b4b0@@YAXXZ": 6665440,
+    "?atexit_0078298a@seed_0065b4b0@@YAII@Z": 7874954,
     "?FUN_0069a430@Callee_0069a430@seed_00698cd0@@QAEIXZ": 6923312,
     "?FUN_0078298a@seed_00698cd0@@YAII@Z": 7874954,
-    "?FUN_0069a430@Callee_0069a430@seed_0073bfc0@@QAEIXZ": 6923312,
-    "?FUN_0078298a@seed_0073bfc0@@YAII@Z": 7874954,
-    "?FUN_00663420@Owner_00663420@seed_00663420@@QAEXH@Z": 6698016,
-    "?FUN_00548070@Callee_00548070@seed_00663420@@QAEIPAF@Z": 5537904,
+    "?SystemTimer_Value_0069a430@Callee_0069a430@seed_0073bfc0@@QAEIXZ": 6923312,
+    "?atexit_0078298a@seed_0073bfc0@@YAII@Z": 7874954,
+    "?Get_Waypoint_CellClass_00663420@Owner_00663420@seed_00663420@@QAEXH@Z": 6698016,
+    "?Cell_At_00548070@Callee_00548070@seed_00663420@@QAEIPAF@Z": 5537904,
     "?FUN_006f58e0@seed_006f58e0@@YIXIH@Z": 7297248,
     "?FUN_005b4da0@Callee_005b4da0@seed_006f58e0@@QAEIHHHHHHH@Z": 5983648,
-    "?FUN_0073bff0@seed_0073bff0@@YAXXZ": 7585776,
-    "?FUN_0073bfc0@seed_0073bfc0@@YAXXZ": 7585728,
-    "?FUN_0073bff0@seed_0073bfc0@@YAXXZ": 7585776
+    "?unknown_timer_atexit_0073bff0@seed_0073bff0@@YAXXZ": 7585776,
+    "?unknown_timer_init_0073bfc0@seed_0073bfc0@@YAXXZ": 7585728,
+    "?unknown_timer_atexit_0073bff0@seed_0073bfc0@@YAXXZ": 7585776
   },
   "regions": [
     {
@@ -670,8 +670,8 @@
     {
       "entry": 4396720,
       "method": "004316b0",
-      "symbol": "?FUN_004316b0@Owner_004316b0@seed_004316b0@@QAEIII@Z",
-      "symbol_prefix": "?FUN_004316b0@",
+      "symbol": "?Bold_String_Pixel_Width_004316b0@Owner_004316b0@seed_004316b0@@QAEIII@Z",
+      "symbol_prefix": "?Bold_String_Pixel_Width_004316b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -687,7 +687,7 @@
         {
           "offset": 37,
           "kind": 20,
-          "symbol": "?FUN_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
+          "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
           "target": 4396208,
           "addend": 0,
           "resolved": 4294966743
@@ -695,13 +695,13 @@
         {
           "offset": 76,
           "kind": 20,
-          "symbol": "?FUN_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
+          "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
           "target": 4396208,
           "addend": 0,
           "resolved": 4294966704
         }
       ],
-      "source_sha256": "f3ead486904e4167ced5c7005d340ad2db20a7811968fde56bc9e1701deb4909",
+      "source_sha256": "0387be0c3d686ea7cbed4f7dc65ae7998fdf24f04a4ada59486449050241b61c",
       "source": "src/recovered/004316b0.cpp",
       "source_order": 11068,
       "population": "population-124",
@@ -712,8 +712,8 @@
     {
       "entry": 4397152,
       "method": "00431860",
-      "symbol": "?FUN_00431860@Owner_00431860@seed_00431860@@QAEXIIII@Z",
-      "symbol_prefix": "?FUN_00431860@",
+      "symbol": "?Bold_Text_Dimensions_00431860@Owner_00431860@seed_00431860@@QAEXIIII@Z",
+      "symbol_prefix": "?Bold_Text_Dimensions_00431860@",
       "options": [
         "/O2",
         "/Ob2",
@@ -729,7 +729,7 @@
         {
           "offset": 40,
           "kind": 20,
-          "symbol": "?FUN_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
+          "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
           "target": 4396208,
           "addend": 0,
           "resolved": 4294966308
@@ -737,13 +737,13 @@
         {
           "offset": 78,
           "kind": 20,
-          "symbol": "?FUN_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
+          "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
           "target": 4396208,
           "addend": 0,
           "resolved": 4294966270
         }
       ],
-      "source_sha256": "d6aab397ed2b30e2522573b7c6839297e9c9aa8bb1f4bf8cab22e8ef4337918a",
+      "source_sha256": "805bed53727b8000695cdf097a176e5f82a72a4fd2c068a0f358eb0c5706d351",
       "source": "src/recovered/00431860.cpp",
       "source_order": 11069,
       "population": "population-124",
@@ -754,8 +754,8 @@
     {
       "entry": 4771056,
       "method": "0048ccf0",
-      "symbol": "?FUN_0048ccf0@Owner_0048ccf0@seed_0048ccf0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048ccf0@",
+      "symbol": "?scalar_deleting_destructor_0048ccf0@Owner_0048ccf0@seed_0048ccf0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048ccf0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -771,7 +771,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -779,7 +779,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e2bc",
+          "symbol": "_BlitPlainXlatAlpha_unsigned_short_vtable_0079e2bc",
           "target": 7987900,
           "addend": 0,
           "resolved": 7987900
@@ -787,7 +787,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048ccf0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048ccf0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514697
@@ -795,7 +795,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -803,13 +803,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048ccf0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048ccf0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100697
         }
       ],
-      "source_sha256": "927210cbcbc96535da44152c2f882dfc0fa33c5a1243c668cc36c3b07bba178b",
+      "source_sha256": "a6cc070dca4508ba073ca4d69f6864013f5c227e0ec3f0127a13f3d873f49428",
       "source": "src/recovered/classes/BlitPlainXlatAlpha_unsigned_short/0048ccf0.cpp",
       "source_order": 11073,
       "population": "population-124",
@@ -820,8 +820,8 @@
     {
       "entry": 4771120,
       "method": "0048cd30",
-      "symbol": "?FUN_0048cd30@Owner_0048cd30@seed_0048cd30@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cd30@",
+      "symbol": "?scalar_deleting_destructor_0048cd30@Owner_0048cd30@seed_0048cd30@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cd30@",
       "options": [
         "/O2",
         "/Ob2",
@@ -837,7 +837,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -845,7 +845,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e2ac",
+          "symbol": "_BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac",
           "target": 7987884,
           "addend": 0,
           "resolved": 7987884
@@ -853,7 +853,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cd30@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cd30@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514633
@@ -861,7 +861,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -869,13 +869,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cd30@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cd30@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100633
         }
       ],
-      "source_sha256": "a466556a7bab380182f0a49665531bb4ee84ab89aef2912fb80e86e748b25978",
+      "source_sha256": "9b4e4a9d870d3b079b088c7f2e613999234df555c3ac912b23fd50fe898ed9e0",
       "source": "src/recovered/classes/BlitTransXlatAlpha_unsigned_short/0048cd30.cpp",
       "source_order": 11074,
       "population": "population-124",
@@ -886,8 +886,8 @@
     {
       "entry": 4771184,
       "method": "0048cd70",
-      "symbol": "?FUN_0048cd70@Owner_0048cd70@seed_0048cd70@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cd70@",
+      "symbol": "?scalar_deleting_destructor_0048cd70@Owner_0048cd70@seed_0048cd70@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cd70@",
       "options": [
         "/O2",
         "/Ob2",
@@ -903,7 +903,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -911,7 +911,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e29c",
+          "symbol": "_BlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e29c",
           "target": 7987868,
           "addend": 0,
           "resolved": 7987868
@@ -919,7 +919,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cd70@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cd70@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514569
@@ -927,7 +927,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -935,13 +935,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cd70@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cd70@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100569
         }
       ],
-      "source_sha256": "8b874f90bb50d28c55548b09e01a754b216ded937878e74f2b564627d0db3f6a",
+      "source_sha256": "c2b20c057dff846c7cdfe06b06f7d25d21d537f348b87862ad88bb5c255ea5de",
       "source": "src/recovered/classes/BlitTransZRemapXlatAlpha_unsigned_short/0048cd70.cpp",
       "source_order": 11075,
       "population": "population-124",
@@ -952,8 +952,8 @@
     {
       "entry": 4771248,
       "method": "0048cdb0",
-      "symbol": "?FUN_0048cdb0@Owner_0048cdb0@seed_0048cdb0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cdb0@",
+      "symbol": "?scalar_deleting_destructor_0048cdb0@Owner_0048cdb0@seed_0048cdb0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cdb0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -969,7 +969,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -977,7 +977,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e28c",
+          "symbol": "_BlitTransLucent75Alpha_unsigned_short_vtable_0079e28c",
           "target": 7987852,
           "addend": 0,
           "resolved": 7987852
@@ -985,7 +985,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cdb0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cdb0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514505
@@ -993,7 +993,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1001,13 +1001,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cdb0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cdb0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100505
         }
       ],
-      "source_sha256": "903dccb12d3debdbaa18eb2ca1d8318b0a68101945f9bd1f16b7300e1aff4be5",
+      "source_sha256": "90b4530e7cb46a76ddde661334957ba9bf225ff5cda91a1e62805c990115b928",
       "source": "src/recovered/classes/BlitTransLucent75Alpha_unsigned_short/0048cdb0.cpp",
       "source_order": 11076,
       "population": "population-124",
@@ -1018,8 +1018,8 @@
     {
       "entry": 4771312,
       "method": "0048cdf0",
-      "symbol": "?FUN_0048cdf0@Owner_0048cdf0@seed_0048cdf0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cdf0@",
+      "symbol": "?scalar_deleting_destructor_0048cdf0@Owner_0048cdf0@seed_0048cdf0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cdf0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1035,7 +1035,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1043,7 +1043,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e27c",
+          "symbol": "_BlitTransLucent50Alpha_unsigned_short_vtable_0079e27c",
           "target": 7987836,
           "addend": 0,
           "resolved": 7987836
@@ -1051,7 +1051,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cdf0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cdf0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514441
@@ -1059,7 +1059,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1067,13 +1067,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cdf0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cdf0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100441
         }
       ],
-      "source_sha256": "853e33def7d4546e5713ad1d50193a6834a2a50c8ae605cdd808419a280ff7c0",
+      "source_sha256": "75ad62f6a2cbc82c841120b64bffaddc347e1575940ca54009f0fb5f799f0b75",
       "source": "src/recovered/classes/BlitTransLucent50Alpha_unsigned_short/0048cdf0.cpp",
       "source_order": 11077,
       "population": "population-124",
@@ -1084,8 +1084,8 @@
     {
       "entry": 4771376,
       "method": "0048ce30",
-      "symbol": "?FUN_0048ce30@Owner_0048ce30@seed_0048ce30@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048ce30@",
+      "symbol": "?scalar_deleting_destructor_0048ce30@Owner_0048ce30@seed_0048ce30@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048ce30@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1101,7 +1101,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1109,7 +1109,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e26c",
+          "symbol": "_BlitTransLucent25Alpha_unsigned_short_vtable_0079e26c",
           "target": 7987820,
           "addend": 0,
           "resolved": 7987820
@@ -1117,7 +1117,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048ce30@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048ce30@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514377
@@ -1125,7 +1125,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1133,13 +1133,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048ce30@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048ce30@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100377
         }
       ],
-      "source_sha256": "4f912234c51cea5a5a3845b5534f9795a85830ae4383941e88d6043d9fb68d12",
+      "source_sha256": "9699c7ad72fb149cb7ae716137296e0099648c9e6bedff585e92fb9832b80440",
       "source": "src/recovered/classes/BlitTransLucent25Alpha_unsigned_short/0048ce30.cpp",
       "source_order": 11078,
       "population": "population-124",
@@ -1150,8 +1150,8 @@
     {
       "entry": 4771600,
       "method": "0048cf10",
-      "symbol": "?FUN_0048cf10@Owner_0048cf10@seed_0048cf10@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cf10@",
+      "symbol": "?scalar_deleting_destructor_0048cf10@Owner_0048cf10@seed_0048cf10@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cf10@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1167,7 +1167,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1175,7 +1175,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e20c",
+          "symbol": "_BlitTransXlatAlphaZRead_unsigned_short_vtable_0079e20c",
           "target": 7987724,
           "addend": 0,
           "resolved": 7987724
@@ -1183,7 +1183,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cf10@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cf10@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514153
@@ -1191,7 +1191,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1199,13 +1199,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cf10@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cf10@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100153
         }
       ],
-      "source_sha256": "5b856343c57c4c86b5eceb2c5fec6909ade79572289ce9d2b06a930ef3e36eac",
+      "source_sha256": "8fe7a755f581aadb17411db499076fe42844b74c3d75a203649d652547be427d",
       "source": "src/recovered/classes/BlitTransXlatAlphaZRead_unsigned_short/0048cf10.cpp",
       "source_order": 11079,
       "population": "population-124",
@@ -1216,8 +1216,8 @@
     {
       "entry": 4771664,
       "method": "0048cf50",
-      "symbol": "?FUN_0048cf50@Owner_0048cf50@seed_0048cf50@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cf50@",
+      "symbol": "?scalar_deleting_destructor_0048cf50@Owner_0048cf50@seed_0048cf50@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cf50@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1233,7 +1233,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1241,7 +1241,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e1fc",
+          "symbol": "_BlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079e1fc",
           "target": 7987708,
           "addend": 0,
           "resolved": 7987708
@@ -1249,7 +1249,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cf50@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cf50@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514089
@@ -1257,7 +1257,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1265,13 +1265,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cf50@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cf50@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100089
         }
       ],
-      "source_sha256": "7c2198d3eb05b46f9139aaf9f5cc86e79ce524a27b69f18bc3a34ca93cafd426",
+      "source_sha256": "076a99801b96be5f57a42ce9d190a3e5aa85095989f8a4c50eac2ffd95dfe8c4",
       "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZRead_unsigned_short/0048cf50.cpp",
       "source_order": 11080,
       "population": "population-124",
@@ -1282,8 +1282,8 @@
     {
       "entry": 4771728,
       "method": "0048cf90",
-      "symbol": "?FUN_0048cf90@Owner_0048cf90@seed_0048cf90@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cf90@",
+      "symbol": "?scalar_deleting_destructor_0048cf90@Owner_0048cf90@seed_0048cf90@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cf90@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1299,7 +1299,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1307,7 +1307,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e1ec",
+          "symbol": "_BlitTransLucent75AlphaZRead_unsigned_short_vtable_0079e1ec",
           "target": 7987692,
           "addend": 0,
           "resolved": 7987692
@@ -1315,7 +1315,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cf90@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cf90@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294514025
@@ -1323,7 +1323,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1331,13 +1331,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cf90@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cf90@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3100025
         }
       ],
-      "source_sha256": "40f5b643e1588a50b1762e683dc4e7f6df8197c79ad24e94914b9f5242a9928e",
+      "source_sha256": "250522ea11c0ef2d9ed97b9502c4eef7ea57f2f7407bfff1006500bc6bba8737",
       "source": "src/recovered/classes/BlitTransLucent75AlphaZRead_unsigned_short/0048cf90.cpp",
       "source_order": 11081,
       "population": "population-124",
@@ -1348,8 +1348,8 @@
     {
       "entry": 4771792,
       "method": "0048cfd0",
-      "symbol": "?FUN_0048cfd0@Owner_0048cfd0@seed_0048cfd0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048cfd0@",
+      "symbol": "?scalar_deleting_destructor_0048cfd0@Owner_0048cfd0@seed_0048cfd0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048cfd0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1365,7 +1365,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1373,7 +1373,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e1dc",
+          "symbol": "_BlitTransLucent50AlphaZRead_unsigned_short_vtable_0079e1dc",
           "target": 7987676,
           "addend": 0,
           "resolved": 7987676
@@ -1381,7 +1381,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048cfd0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048cfd0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513961
@@ -1389,7 +1389,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1397,13 +1397,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048cfd0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048cfd0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099961
         }
       ],
-      "source_sha256": "0866027f1561e03f35f74bb296e3c4966ce809174b2543c1be379526fec5799d",
+      "source_sha256": "2fd7ca5bd962f63d2a8a4b1c486bef35812b811397de5bc61b8e2dc21470dff8",
       "source": "src/recovered/classes/BlitTransLucent50AlphaZRead_unsigned_short/0048cfd0.cpp",
       "source_order": 11082,
       "population": "population-124",
@@ -1414,8 +1414,8 @@
     {
       "entry": 4771856,
       "method": "0048d010",
-      "symbol": "?FUN_0048d010@Owner_0048d010@seed_0048d010@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d010@",
+      "symbol": "?scalar_deleting_destructor_0048d010@Owner_0048d010@seed_0048d010@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d010@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1431,7 +1431,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1439,7 +1439,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e1cc",
+          "symbol": "_BlitTransLucent25AlphaZRead_unsigned_short_vtable_0079e1cc",
           "target": 7987660,
           "addend": 0,
           "resolved": 7987660
@@ -1447,7 +1447,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d010@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d010@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513897
@@ -1455,7 +1455,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1463,13 +1463,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d010@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d010@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099897
         }
       ],
-      "source_sha256": "4498df218c06466a9cb593da9533e85c40d49aa7c76dfb6e32e0ee5b5ed1fff6",
+      "source_sha256": "837c86c210054ece664e32dc2b5b34f93bc5361e3c3146dc5fae5a556e85ed35",
       "source": "src/recovered/classes/BlitTransLucent25AlphaZRead_unsigned_short/0048d010.cpp",
       "source_order": 11083,
       "population": "population-124",
@@ -1480,8 +1480,8 @@
     {
       "entry": 4771920,
       "method": "0048d050",
-      "symbol": "?FUN_0048d050@Owner_0048d050@seed_0048d050@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d050@",
+      "symbol": "?scalar_deleting_destructor_0048d050@Owner_0048d050@seed_0048d050@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d050@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1497,7 +1497,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1505,7 +1505,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e1bc",
+          "symbol": "_BlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079e1bc",
           "target": 7987644,
           "addend": 0,
           "resolved": 7987644
@@ -1513,7 +1513,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d050@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d050@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513833
@@ -1521,7 +1521,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1529,13 +1529,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d050@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d050@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099833
         }
       ],
-      "source_sha256": "d3ba17e69a6f8edb92c9ecb625521e677e2a49a0ca60f24f37297dc18f838430",
+      "source_sha256": "ba00dcd6299da333dbf8e7d01778273f79fd746215b7dfa3f5cceb83520a585e",
       "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWarp_unsigned_short/0048d050.cpp",
       "source_order": 11084,
       "population": "population-124",
@@ -1546,8 +1546,8 @@
     {
       "entry": 4771984,
       "method": "0048d090",
-      "symbol": "?FUN_0048d090@Owner_0048d090@seed_0048d090@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d090@",
+      "symbol": "?scalar_deleting_destructor_0048d090@Owner_0048d090@seed_0048d090@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d090@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1563,7 +1563,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1571,7 +1571,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e1ac",
+          "symbol": "_BlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079e1ac",
           "target": 7987628,
           "addend": 0,
           "resolved": 7987628
@@ -1579,7 +1579,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d090@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d090@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513769
@@ -1587,7 +1587,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1595,13 +1595,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d090@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d090@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099769
         }
       ],
-      "source_sha256": "732510747fbb237df5aec8b3604c5a202377ff32760ed4e9de5e9ac25e698408",
+      "source_sha256": "fc98abccd5b81e8ed6c48f704b785fc53854c1d02081dc0316a601948735fac4",
       "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWarp_unsigned_short/0048d090.cpp",
       "source_order": 11085,
       "population": "population-124",
@@ -1612,8 +1612,8 @@
     {
       "entry": 4772048,
       "method": "0048d0d0",
-      "symbol": "?FUN_0048d0d0@Owner_0048d0d0@seed_0048d0d0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d0d0@",
+      "symbol": "?scalar_deleting_destructor_0048d0d0@Owner_0048d0d0@seed_0048d0d0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d0d0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1629,7 +1629,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1637,7 +1637,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e19c",
+          "symbol": "_BlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079e19c",
           "target": 7987612,
           "addend": 0,
           "resolved": 7987612
@@ -1645,7 +1645,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d0d0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d0d0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513705
@@ -1653,7 +1653,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1661,13 +1661,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d0d0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d0d0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099705
         }
       ],
-      "source_sha256": "f1a5de57efc79a2b65d271160fabfb522f24cc3c872dee10f54fda119f7c0cff",
+      "source_sha256": "4ef8285cbacf7b0ba6462c1d4e9e50f920454ca2dfdd4235527834bfdec8a3b5",
       "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWarp_unsigned_short/0048d0d0.cpp",
       "source_order": 11086,
       "population": "population-124",
@@ -1678,8 +1678,8 @@
     {
       "entry": 4772112,
       "method": "0048d110",
-      "symbol": "?FUN_0048d110@Owner_0048d110@seed_0048d110@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d110@",
+      "symbol": "?scalar_deleting_destructor_0048d110@Owner_0048d110@seed_0048d110@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d110@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1695,7 +1695,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1703,7 +1703,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e18c",
+          "symbol": "_BlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079e18c",
           "target": 7987596,
           "addend": 0,
           "resolved": 7987596
@@ -1711,7 +1711,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d110@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d110@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513641
@@ -1719,7 +1719,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1727,13 +1727,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d110@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d110@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099641
         }
       ],
-      "source_sha256": "db23692eafa10d4ae4976f53008b58ee902e9769df95ad208306a6a1e3ee75a1",
+      "source_sha256": "c6a0bd5a6e5e5b209bba38ff7c6e345fd3da2fc5b7ada5c5b53ac9fa7ee68956",
       "source": "src/recovered/classes/BlitTransXlatAlphaZReadWrite_unsigned_short/0048d110.cpp",
       "source_order": 11087,
       "population": "population-124",
@@ -1744,8 +1744,8 @@
     {
       "entry": 4772176,
       "method": "0048d150",
-      "symbol": "?FUN_0048d150@Owner_0048d150@seed_0048d150@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d150@",
+      "symbol": "?scalar_deleting_destructor_0048d150@Owner_0048d150@seed_0048d150@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d150@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1761,7 +1761,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1769,7 +1769,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e17c",
+          "symbol": "_BlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079e17c",
           "target": 7987580,
           "addend": 0,
           "resolved": 7987580
@@ -1777,7 +1777,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d150@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d150@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513577
@@ -1785,7 +1785,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1793,13 +1793,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d150@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d150@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099577
         }
       ],
-      "source_sha256": "a807870271af00763ae5443edfb6f3ea1db51d4704b54f203c588632080b5f66",
+      "source_sha256": "d1c31296ddc53a19e2c08f4fd99b37923d7d2a4eed6aecc594785a0c1773051c",
       "source": "src/recovered/classes/BlitTransZRemapXlatAlphaZReadWrite_unsigned_short/0048d150.cpp",
       "source_order": 11088,
       "population": "population-124",
@@ -1810,8 +1810,8 @@
     {
       "entry": 4772240,
       "method": "0048d190",
-      "symbol": "?FUN_0048d190@Owner_0048d190@seed_0048d190@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d190@",
+      "symbol": "?scalar_deleting_destructor_0048d190@Owner_0048d190@seed_0048d190@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d190@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1827,7 +1827,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1835,7 +1835,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e16c",
+          "symbol": "_BlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079e16c",
           "target": 7987564,
           "addend": 0,
           "resolved": 7987564
@@ -1843,7 +1843,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d190@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d190@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513513
@@ -1851,7 +1851,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1859,13 +1859,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d190@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d190@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099513
         }
       ],
-      "source_sha256": "8279df77d0400944602782641270da41d614fd9fa5928a31d2a312206dad43d3",
+      "source_sha256": "bde66ba1809d88fce957a101a8ea09e2161de2813f28d9b00c0f23de122b6799",
       "source": "src/recovered/classes/BlitTransLucent75AlphaZReadWrite_unsigned_short/0048d190.cpp",
       "source_order": 11089,
       "population": "population-124",
@@ -1876,8 +1876,8 @@
     {
       "entry": 4772304,
       "method": "0048d1d0",
-      "symbol": "?FUN_0048d1d0@Owner_0048d1d0@seed_0048d1d0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d1d0@",
+      "symbol": "?scalar_deleting_destructor_0048d1d0@Owner_0048d1d0@seed_0048d1d0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d1d0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1893,7 +1893,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1901,7 +1901,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e15c",
+          "symbol": "_BlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079e15c",
           "target": 7987548,
           "addend": 0,
           "resolved": 7987548
@@ -1909,7 +1909,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d1d0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d1d0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513449
@@ -1917,7 +1917,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1925,13 +1925,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d1d0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d1d0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099449
         }
       ],
-      "source_sha256": "d35be1041938a606acab0440950bac155ba4719e4812a2c4296898b1f30e5fc4",
+      "source_sha256": "9e1bcf9c4470d7b413211d4aff645ce62cdaa6c19b0b5f52907170a2afe24465",
       "source": "src/recovered/classes/BlitTransLucent50AlphaZReadWrite_unsigned_short/0048d1d0.cpp",
       "source_order": 11090,
       "population": "population-124",
@@ -1942,8 +1942,8 @@
     {
       "entry": 4772368,
       "method": "0048d210",
-      "symbol": "?FUN_0048d210@Owner_0048d210@seed_0048d210@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d210@",
+      "symbol": "?scalar_deleting_destructor_0048d210@Owner_0048d210@seed_0048d210@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d210@",
       "options": [
         "/O2",
         "/Ob2",
@@ -1959,7 +1959,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -1967,7 +1967,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e14c",
+          "symbol": "_BlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079e14c",
           "target": 7987532,
           "addend": 0,
           "resolved": 7987532
@@ -1975,7 +1975,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d210@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d210@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294513385
@@ -1983,7 +1983,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e52c",
+          "symbol": "_Blitter_vtable_0079e52c",
           "target": 7988524,
           "addend": 0,
           "resolved": 7988524
@@ -1991,13 +1991,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d210@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d210@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3099385
         }
       ],
-      "source_sha256": "ee85858c7f7ba7b2c9c235290593a157a052d5190b752ba02a2aaaf7b82225a1",
+      "source_sha256": "4c7a4cd0142bc0bc8bc95602c706baaa472e87c5867db5f6c8808526cbad93bb",
       "source": "src/recovered/classes/BlitTransLucent25AlphaZReadWrite_unsigned_short/0048d210.cpp",
       "source_order": 11091,
       "population": "population-124",
@@ -2008,8 +2008,8 @@
     {
       "entry": 4773104,
       "method": "0048d4f0",
-      "symbol": "?FUN_0048d4f0@Owner_0048d4f0@seed_0048d4f0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d4f0@",
+      "symbol": "?scalar_deleting_destructor_0048d4f0@Owner_0048d4f0@seed_0048d4f0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d4f0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2025,7 +2025,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2033,7 +2033,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e044",
+          "symbol": "_RLEBlitTransXlatAlpha_unsigned_short_vtable_0079e044",
           "target": 7987268,
           "addend": 0,
           "resolved": 7987268
@@ -2041,7 +2041,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d4f0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d4f0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512649
@@ -2049,7 +2049,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2057,13 +2057,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d4f0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d4f0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098649
         }
       ],
-      "source_sha256": "03e66a755b0f28a57e55b4f05a79b5eb1e7bd4a01f36093e7c4e8027a362818c",
+      "source_sha256": "ce39754663068542fee2895243f790a4fad7a87ab5b22da4c1bf84bcc73927d9",
       "source": "src/recovered/classes/RLEBlitTransXlatAlpha_unsigned_short/0048d4f0.cpp",
       "source_order": 11092,
       "population": "population-124",
@@ -2074,8 +2074,8 @@
     {
       "entry": 4773168,
       "method": "0048d530",
-      "symbol": "?FUN_0048d530@Owner_0048d530@seed_0048d530@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d530@",
+      "symbol": "?scalar_deleting_destructor_0048d530@Owner_0048d530@seed_0048d530@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d530@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2091,7 +2091,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2099,7 +2099,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e038",
+          "symbol": "_RLEBlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e038",
           "target": 7987256,
           "addend": 0,
           "resolved": 7987256
@@ -2107,7 +2107,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d530@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d530@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512585
@@ -2115,7 +2115,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2123,13 +2123,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d530@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d530@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098585
         }
       ],
-      "source_sha256": "bdade812f59fad78bebaf61fa43685fc0e68df905767ddf1105e666adbfbbdb3",
+      "source_sha256": "dc60df4685f600fdddd9090efee74772b4282e1300522f6bb2438702e75f8516",
       "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlpha_unsigned_short/0048d530.cpp",
       "source_order": 11093,
       "population": "population-124",
@@ -2140,8 +2140,8 @@
     {
       "entry": 4773232,
       "method": "0048d570",
-      "symbol": "?FUN_0048d570@Owner_0048d570@seed_0048d570@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d570@",
+      "symbol": "?scalar_deleting_destructor_0048d570@Owner_0048d570@seed_0048d570@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d570@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2157,7 +2157,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2165,7 +2165,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e02c",
+          "symbol": "_RLEBlitTransLucent75Alpha_unsigned_short_vtable_0079e02c",
           "target": 7987244,
           "addend": 0,
           "resolved": 7987244
@@ -2173,7 +2173,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d570@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d570@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512521
@@ -2181,7 +2181,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2189,13 +2189,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d570@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d570@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098521
         }
       ],
-      "source_sha256": "89f416204973440f9047b8f7d8a1388c4b0de8c994a3292085dde7a4b215e44f",
+      "source_sha256": "a2a79476d893514d43a0f4b7ec0acde922140a2aaff9b6c4ab3d3a1f8ca99c5e",
       "source": "src/recovered/classes/RLEBlitTransLucent75Alpha_unsigned_short/0048d570.cpp",
       "source_order": 11094,
       "population": "population-124",
@@ -2206,8 +2206,8 @@
     {
       "entry": 4773296,
       "method": "0048d5b0",
-      "symbol": "?FUN_0048d5b0@Owner_0048d5b0@seed_0048d5b0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d5b0@",
+      "symbol": "?scalar_deleting_destructor_0048d5b0@Owner_0048d5b0@seed_0048d5b0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d5b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2223,7 +2223,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2231,7 +2231,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e020",
+          "symbol": "_RLEBlitTransLucent50Alpha_unsigned_short_vtable_0079e020",
           "target": 7987232,
           "addend": 0,
           "resolved": 7987232
@@ -2239,7 +2239,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d5b0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d5b0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512457
@@ -2247,7 +2247,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2255,13 +2255,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d5b0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d5b0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098457
         }
       ],
-      "source_sha256": "5f8c903560b03da7dc627c43885b6577f19e58f668333e8c141c0bdd61ff623c",
+      "source_sha256": "b0726d07f50c559690cfee06a42d59229b0334c6a8a0edbec3021b58afbd09df",
       "source": "src/recovered/classes/RLEBlitTransLucent50Alpha_unsigned_short/0048d5b0.cpp",
       "source_order": 11095,
       "population": "population-124",
@@ -2272,8 +2272,8 @@
     {
       "entry": 4773360,
       "method": "0048d5f0",
-      "symbol": "?FUN_0048d5f0@Owner_0048d5f0@seed_0048d5f0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d5f0@",
+      "symbol": "?scalar_deleting_destructor_0048d5f0@Owner_0048d5f0@seed_0048d5f0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d5f0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2289,7 +2289,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2297,7 +2297,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e014",
+          "symbol": "_RLEBlitTransLucent25Alpha_unsigned_short_vtable_0079e014",
           "target": 7987220,
           "addend": 0,
           "resolved": 7987220
@@ -2305,7 +2305,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d5f0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d5f0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512393
@@ -2313,7 +2313,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2321,13 +2321,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d5f0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d5f0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098393
         }
       ],
-      "source_sha256": "5e70db6ea0953d8ddbea346dbe358d5cde69b4148f47aa461aea28b430b00ec7",
+      "source_sha256": "ac16f1784362aa87fb3d2e6aef63395ad32086d24075b14641ad59c5f6fc7daf",
       "source": "src/recovered/classes/RLEBlitTransLucent25Alpha_unsigned_short/0048d5f0.cpp",
       "source_order": 11096,
       "population": "population-124",
@@ -2338,8 +2338,8 @@
     {
       "entry": 4773424,
       "method": "0048d630",
-      "symbol": "?FUN_0048d630@Owner_0048d630@seed_0048d630@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d630@",
+      "symbol": "?scalar_deleting_destructor_0048d630@Owner_0048d630@seed_0048d630@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d630@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2355,7 +2355,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2363,7 +2363,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e008",
+          "symbol": "_RLEBlitTransXlatAlphaZRead_unsigned_short_vtable_0079e008",
           "target": 7987208,
           "addend": 0,
           "resolved": 7987208
@@ -2371,7 +2371,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d630@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d630@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512329
@@ -2379,7 +2379,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2387,13 +2387,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d630@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d630@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098329
         }
       ],
-      "source_sha256": "5962afd1baa86f6157f68c481436447cd15595a14cb72945786cc1cb862871b8",
+      "source_sha256": "2d726e886c3d7c70629b14e71fa1d24ac8138cbfc87ac0717faf842cfe4278b4",
       "source": "src/recovered/classes/RLEBlitTransXlatAlphaZRead_unsigned_short/0048d630.cpp",
       "source_order": 11097,
       "population": "population-124",
@@ -2404,8 +2404,8 @@
     {
       "entry": 4773488,
       "method": "0048d670",
-      "symbol": "?FUN_0048d670@Owner_0048d670@seed_0048d670@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d670@",
+      "symbol": "?scalar_deleting_destructor_0048d670@Owner_0048d670@seed_0048d670@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d670@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2421,7 +2421,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2429,7 +2429,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dffc",
+          "symbol": "_RLEBlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079dffc",
           "target": 7987196,
           "addend": 0,
           "resolved": 7987196
@@ -2437,7 +2437,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d670@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d670@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512265
@@ -2445,7 +2445,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2453,13 +2453,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d670@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d670@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098265
         }
       ],
-      "source_sha256": "29ff509270d6a438393e02fec4af58630471f1b73a7fd1db41867a06984efa1f",
+      "source_sha256": "c1665e1a7cc849362402fd30e7ff41f1dc6b00b1c3a8d738298aea32eb244662",
       "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlphaZRead_unsigned_short/0048d670.cpp",
       "source_order": 11098,
       "population": "population-124",
@@ -2470,8 +2470,8 @@
     {
       "entry": 4773552,
       "method": "0048d6b0",
-      "symbol": "?FUN_0048d6b0@Owner_0048d6b0@seed_0048d6b0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d6b0@",
+      "symbol": "?scalar_deleting_destructor_0048d6b0@Owner_0048d6b0@seed_0048d6b0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d6b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2487,7 +2487,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2495,7 +2495,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dff0",
+          "symbol": "_RLEBlitTransLucent75AlphaZRead_unsigned_short_vtable_0079dff0",
           "target": 7987184,
           "addend": 0,
           "resolved": 7987184
@@ -2503,7 +2503,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d6b0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d6b0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512201
@@ -2511,7 +2511,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2519,13 +2519,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d6b0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d6b0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098201
         }
       ],
-      "source_sha256": "0e29b4c597dcb647e8f10b95d1d28412939626c5aacf67646e06963ab7012e93",
+      "source_sha256": "7b0771c2a42ea25d1fe6189af27c2484ba1a7ddc6e45b103f7bb40b76832e70c",
       "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZRead_unsigned_short/0048d6b0.cpp",
       "source_order": 11099,
       "population": "population-124",
@@ -2536,8 +2536,8 @@
     {
       "entry": 4773616,
       "method": "0048d6f0",
-      "symbol": "?FUN_0048d6f0@Owner_0048d6f0@seed_0048d6f0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d6f0@",
+      "symbol": "?scalar_deleting_destructor_0048d6f0@Owner_0048d6f0@seed_0048d6f0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d6f0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2553,7 +2553,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2561,7 +2561,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dfe4",
+          "symbol": "_RLEBlitTransLucent50AlphaZRead_unsigned_short_vtable_0079dfe4",
           "target": 7987172,
           "addend": 0,
           "resolved": 7987172
@@ -2569,7 +2569,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d6f0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d6f0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512137
@@ -2577,7 +2577,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2585,13 +2585,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d6f0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d6f0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098137
         }
       ],
-      "source_sha256": "a9a1a3a93929e2e630b7761de7b9d038e75dba0655d3baf46c5931fe6f9e6f0c",
+      "source_sha256": "9b5e6eae9a09f7df7f2d8790fb6c15d498d8d2d6c62fa36be0a020ca12e69b86",
       "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZRead_unsigned_short/0048d6f0.cpp",
       "source_order": 11100,
       "population": "population-124",
@@ -2602,8 +2602,8 @@
     {
       "entry": 4773680,
       "method": "0048d730",
-      "symbol": "?FUN_0048d730@Owner_0048d730@seed_0048d730@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d730@",
+      "symbol": "?scalar_deleting_destructor_0048d730@Owner_0048d730@seed_0048d730@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d730@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2619,7 +2619,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2627,7 +2627,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dfd8",
+          "symbol": "_RLEBlitTransLucent25AlphaZRead_unsigned_short_vtable_0079dfd8",
           "target": 7987160,
           "addend": 0,
           "resolved": 7987160
@@ -2635,7 +2635,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d730@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d730@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512073
@@ -2643,7 +2643,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2651,13 +2651,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d730@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d730@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098073
         }
       ],
-      "source_sha256": "656cfebbbd286aaa98d5b844d22bcc9aa77754aabbae25854b60613a542e2c54",
+      "source_sha256": "2a17a247f850812d5d7ae6a844d9878b09a669762809c786a72584c4c686bd98",
       "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZRead_unsigned_short/0048d730.cpp",
       "source_order": 11101,
       "population": "population-124",
@@ -2668,8 +2668,8 @@
     {
       "entry": 4773744,
       "method": "0048d770",
-      "symbol": "?FUN_0048d770@Owner_0048d770@seed_0048d770@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d770@",
+      "symbol": "?scalar_deleting_destructor_0048d770@Owner_0048d770@seed_0048d770@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d770@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2685,7 +2685,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2693,7 +2693,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dfcc",
+          "symbol": "_RLEBlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079dfcc",
           "target": 7987148,
           "addend": 0,
           "resolved": 7987148
@@ -2701,7 +2701,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d770@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d770@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294512009
@@ -2709,7 +2709,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2717,13 +2717,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d770@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d770@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3098009
         }
       ],
-      "source_sha256": "2cb8ed62ddc26e5347b09dc375034c83ff4490c82dc760c14dfe0c86bde2c736",
+      "source_sha256": "3c100d9b871565f7f75b057e634d8319fde812a6e34b28697ac116b43255bb18",
       "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZReadWarp_unsigned_short/0048d770.cpp",
       "source_order": 11102,
       "population": "population-124",
@@ -2734,8 +2734,8 @@
     {
       "entry": 4773808,
       "method": "0048d7b0",
-      "symbol": "?FUN_0048d7b0@Owner_0048d7b0@seed_0048d7b0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d7b0@",
+      "symbol": "?scalar_deleting_destructor_0048d7b0@Owner_0048d7b0@seed_0048d7b0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d7b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2751,7 +2751,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2759,7 +2759,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dfc0",
+          "symbol": "_RLEBlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079dfc0",
           "target": 7987136,
           "addend": 0,
           "resolved": 7987136
@@ -2767,7 +2767,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d7b0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d7b0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511945
@@ -2775,7 +2775,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2783,13 +2783,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d7b0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d7b0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097945
         }
       ],
-      "source_sha256": "b0a113b2c8cb897f4ef28eb52d0d5a2118584a480b29124c97e8920da88c23a1",
+      "source_sha256": "624606564ce5ac08ef975b479457c32df047b65e6ee7e95ced782b3cbd0128c5",
       "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZReadWarp_unsigned_short/0048d7b0.cpp",
       "source_order": 11103,
       "population": "population-124",
@@ -2800,8 +2800,8 @@
     {
       "entry": 4773872,
       "method": "0048d7f0",
-      "symbol": "?FUN_0048d7f0@Owner_0048d7f0@seed_0048d7f0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d7f0@",
+      "symbol": "?scalar_deleting_destructor_0048d7f0@Owner_0048d7f0@seed_0048d7f0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d7f0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2817,7 +2817,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2825,7 +2825,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dfb4",
+          "symbol": "_RLEBlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079dfb4",
           "target": 7987124,
           "addend": 0,
           "resolved": 7987124
@@ -2833,7 +2833,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d7f0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d7f0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511881
@@ -2841,7 +2841,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2849,13 +2849,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d7f0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d7f0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097881
         }
       ],
-      "source_sha256": "3a7d501c76f35ed6c29741dfeb729f2246ae633276bf7cf9d28468c426bfe24d",
+      "source_sha256": "8c3d78415e6d1d63712303b931971bb72b524eb0ac20c6e4377c3a0cd9b35b4f",
       "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZReadWarp_unsigned_short/0048d7f0.cpp",
       "source_order": 11104,
       "population": "population-124",
@@ -2866,8 +2866,8 @@
     {
       "entry": 4773936,
       "method": "0048d830",
-      "symbol": "?FUN_0048d830@Owner_0048d830@seed_0048d830@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d830@",
+      "symbol": "?scalar_deleting_destructor_0048d830@Owner_0048d830@seed_0048d830@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d830@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2883,7 +2883,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2891,7 +2891,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079dfa8",
+          "symbol": "_RLEBlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079dfa8",
           "target": 7987112,
           "addend": 0,
           "resolved": 7987112
@@ -2899,7 +2899,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d830@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d830@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511817
@@ -2907,7 +2907,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2915,13 +2915,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d830@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d830@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097817
         }
       ],
-      "source_sha256": "1f1c6c7adad589759cf9e39ad4499fff5deb536b7a2ae86e560e7066e91025da",
+      "source_sha256": "10249e57bb272124a03c5e83653eb65099f1ee50e5be91b29cb5f70e953a5070",
       "source": "src/recovered/classes/RLEBlitTransXlatAlphaZReadWrite_unsigned_short/0048d830.cpp",
       "source_order": 11105,
       "population": "population-124",
@@ -2932,8 +2932,8 @@
     {
       "entry": 4774000,
       "method": "0048d870",
-      "symbol": "?FUN_0048d870@Owner_0048d870@seed_0048d870@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d870@",
+      "symbol": "?scalar_deleting_destructor_0048d870@Owner_0048d870@seed_0048d870@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d870@",
       "options": [
         "/O2",
         "/Ob2",
@@ -2949,7 +2949,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -2957,7 +2957,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079df9c",
+          "symbol": "_RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079df9c",
           "target": 7987100,
           "addend": 0,
           "resolved": 7987100
@@ -2965,7 +2965,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d870@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d870@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511753
@@ -2973,7 +2973,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -2981,13 +2981,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d870@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d870@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097753
         }
       ],
-      "source_sha256": "4cdd577fd7708f3ebc8b67aab714a25c349eb02bb5870e9a230a7deb4c6fbd34",
+      "source_sha256": "2167ccd32839cd3c3cd911ce222226bd07f101a0ad53ed9c9b7d4e840957f3ae",
       "source": "src/recovered/classes/RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short/0048d870.cpp",
       "source_order": 11106,
       "population": "population-124",
@@ -2998,8 +2998,8 @@
     {
       "entry": 4774064,
       "method": "0048d8b0",
-      "symbol": "?FUN_0048d8b0@Owner_0048d8b0@seed_0048d8b0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d8b0@",
+      "symbol": "?scalar_deleting_destructor_0048d8b0@Owner_0048d8b0@seed_0048d8b0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d8b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3015,7 +3015,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -3023,7 +3023,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079df90",
+          "symbol": "_RLEBlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079df90",
           "target": 7987088,
           "addend": 0,
           "resolved": 7987088
@@ -3031,7 +3031,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d8b0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d8b0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511689
@@ -3039,7 +3039,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -3047,13 +3047,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d8b0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d8b0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097689
         }
       ],
-      "source_sha256": "46bf370389ea86125822930708a61eb5ff17603ca35543241c1e869251b6c2bb",
+      "source_sha256": "8d8d95ccbb01afa65a4204bbd033de907cb3ce2edda36c9ef7e662f0208b4eb0",
       "source": "src/recovered/classes/RLEBlitTransLucent75AlphaZReadWrite_unsigned_short/0048d8b0.cpp",
       "source_order": 11107,
       "population": "population-124",
@@ -3064,8 +3064,8 @@
     {
       "entry": 4774128,
       "method": "0048d8f0",
-      "symbol": "?FUN_0048d8f0@Owner_0048d8f0@seed_0048d8f0@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d8f0@",
+      "symbol": "?scalar_deleting_destructor_0048d8f0@Owner_0048d8f0@seed_0048d8f0@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d8f0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3081,7 +3081,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -3089,7 +3089,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079df84",
+          "symbol": "_RLEBlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079df84",
           "target": 7987076,
           "addend": 0,
           "resolved": 7987076
@@ -3097,7 +3097,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d8f0@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d8f0@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511625
@@ -3105,7 +3105,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -3113,13 +3113,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d8f0@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d8f0@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097625
         }
       ],
-      "source_sha256": "7e1ef72910253388347bb519b647d88b06a645490521c072200dee90d4f755dc",
+      "source_sha256": "d9fa356d7c3c29063abfdc5df7f46c42ef1f793660f5e81f17e2e8b3432a18db",
       "source": "src/recovered/classes/RLEBlitTransLucent50AlphaZReadWrite_unsigned_short/0048d8f0.cpp",
       "source_order": 11108,
       "population": "population-124",
@@ -3130,8 +3130,8 @@
     {
       "entry": 4774192,
       "method": "0048d930",
-      "symbol": "?FUN_0048d930@Owner_0048d930@seed_0048d930@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_0048d930@",
+      "symbol": "?scalar_deleting_destructor_0048d930@Owner_0048d930@seed_0048d930@@QAEPAIE@Z",
+      "symbol_prefix": "?scalar_deleting_destructor_0048d930@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3147,7 +3147,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "_DAT_008315b8",
+          "symbol": "_AlphaLightingRemapInit_008315b8",
           "target": 8590776,
           "addend": 0,
           "resolved": 8590776
@@ -3155,7 +3155,7 @@
         {
           "offset": 13,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079df78",
+          "symbol": "_RLEBlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079df78",
           "target": 7987064,
           "addend": 0,
           "resolved": 7987064
@@ -3163,7 +3163,7 @@
         {
           "offset": 19,
           "kind": 20,
-          "symbol": "?FUN_0041e510@Callee_0041e510@seed_0048d930@@QAEXH@Z",
+          "symbol": "?Deinit_0041e510@Callee_0041e510@seed_0048d930@@QAEXH@Z",
           "target": 4318480,
           "addend": 0,
           "resolved": 4294511561
@@ -3171,7 +3171,7 @@
         {
           "offset": 38,
           "kind": 6,
-          "symbol": "_PTR_FUN_0079e53c",
+          "symbol": "_RLEBlitter_vtable_0079e53c",
           "target": 7988540,
           "addend": 0,
           "resolved": 7988540
@@ -3179,13 +3179,13 @@
         {
           "offset": 46,
           "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_0048d930@@YAXI@Z",
+          "symbol": "?operator_delete_00781d3b@seed_0048d930@@YAXI@Z",
           "target": 7871803,
           "addend": 0,
           "resolved": 3097561
         }
       ],
-      "source_sha256": "69c720beeb1d0b947669b80d410820e36c67da11d092770d867ba31b5cd72a52",
+      "source_sha256": "2198dc9c2582e072c15774835c2ccf9b57984becaa03212bc36e225f3550a644",
       "source": "src/recovered/classes/RLEBlitTransLucent25AlphaZReadWrite_unsigned_short/0048d930.cpp",
       "source_order": 11109,
       "population": "population-124",
@@ -3246,8 +3246,8 @@
     {
       "entry": 5941024,
       "method": "005aa720",
-      "symbol": "?FUN_005aa720@Owner_005aa720@seed_005aa720@@QAEPAIIIIIII@Z",
-      "symbol_prefix": "?FUN_005aa720@",
+      "symbol": "?Megawealth_ctor_005aa720@Owner_005aa720@seed_005aa720@@QAEPAIIIIIII@Z",
+      "symbol_prefix": "?Megawealth_ctor_005aa720@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3263,7 +3263,7 @@
         {
           "offset": 36,
           "kind": 20,
-          "symbol": "?FUN_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z",
+          "symbol": "?MultiplayerGameMode_ctor_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z",
           "target": 5991632,
           "addend": 0,
           "resolved": 50568
@@ -3271,13 +3271,13 @@
         {
           "offset": 42,
           "kind": 6,
-          "symbol": "_PTR_FUN_007a6aa4",
+          "symbol": "_Megawealth_vtable_007a6aa4",
           "target": 8022692,
           "addend": 0,
           "resolved": 8022692
         }
       ],
-      "source_sha256": "499d4213ccd13ecf297eed2f55580975f4905f68bfd2a5345e6a8a13acd4af7d",
+      "source_sha256": "9f060703199039a8c09697f6b92cebad134a94aa0f14e05ca17c715d4580eb56",
       "source": "src/recovered/classes/Megawealth/005aa720.cpp",
       "source_order": 11117,
       "population": "population-124",
@@ -3288,8 +3288,8 @@
     {
       "entry": 5941104,
       "method": "005aa770",
-      "symbol": "?FUN_005aa770@seed_005aa770@@YAEXZ",
-      "symbol_prefix": "?FUN_005aa770@",
+      "symbol": "?unknown_slot_005aa770@seed_005aa770@@YAEXZ",
+      "symbol_prefix": "?unknown_slot_005aa770@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3313,13 +3313,13 @@
         {
           "offset": 6,
           "kind": 20,
-          "symbol": "?FUN_0055a1f0@Callee_0055a1f0@seed_005aa770@@QAEXXZ",
+          "symbol": "?Map_Unknown_0055a1f0@Callee_0055a1f0@seed_005aa770@@QAEXXZ",
           "target": 5612016,
           "addend": 0,
           "resolved": 4294638198
         }
       ],
-      "source_sha256": "9c9c8824b73a72bf74eca95b8ed46a97a207694f7556e265e0a1b377aed2e57a",
+      "source_sha256": "b0edda56c367ff49d4a6bd189351c690cd038b9805d0829f31db539df8167be2",
       "source": "src/recovered/classes/Megawealth/005aa770.cpp",
       "source_order": 11118,
       "population": "population-124",
@@ -3372,8 +3372,8 @@
     {
       "entry": 6665392,
       "method": "0065b4b0",
-      "symbol": "?FUN_0065b4b0@seed_0065b4b0@@YAXXZ",
-      "symbol_prefix": "?FUN_0065b4b0@",
+      "symbol": "?unknown_timer_init_0065b4b0@seed_0065b4b0@@YAXXZ",
+      "symbol_prefix": "?unknown_timer_init_0065b4b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3389,7 +3389,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00ab6eac",
+          "symbol": "_unknown_system_timer_00ab6eac",
           "target": 11234988,
           "addend": 0,
           "resolved": 11234988
@@ -3397,7 +3397,7 @@
         {
           "offset": 6,
           "kind": 20,
-          "symbol": "?FUN_0069a430@Callee_0069a430@seed_0065b4b0@@QAEIXZ",
+          "symbol": "?SystemTimer_Value_0069a430@Callee_0069a430@seed_0065b4b0@@QAEIXZ",
           "target": 6923312,
           "addend": 0,
           "resolved": 257910
@@ -3405,7 +3405,7 @@
         {
           "offset": 11,
           "kind": 6,
-          "symbol": "?FUN_0065b4e0@seed_0065b4b0@@YAXXZ",
+          "symbol": "?unknown_timer_atexit_0065b4e0@seed_0065b4b0@@YAXXZ",
           "target": 6665440,
           "addend": 0,
           "resolved": 6665440
@@ -3413,7 +3413,7 @@
         {
           "offset": 16,
           "kind": 6,
-          "symbol": "__DAT_00ab6ea8",
+          "symbol": "__unknown_timer_start_00ab6ea8",
           "target": 11234984,
           "addend": 0,
           "resolved": 11234984
@@ -3421,7 +3421,7 @@
         {
           "offset": 22,
           "kind": 6,
-          "symbol": "__DAT_00ab6eb0",
+          "symbol": "__unknown_timer_accum_00ab6eb0",
           "target": 11234992,
           "addend": 0,
           "resolved": 11234992
@@ -3429,13 +3429,13 @@
         {
           "offset": 31,
           "kind": 20,
-          "symbol": "?FUN_0078298a@seed_0065b4b0@@YAII@Z",
+          "symbol": "?atexit_0078298a@seed_0065b4b0@@YAII@Z",
           "target": 7874954,
           "addend": 0,
           "resolved": 1209527
         }
       ],
-      "source_sha256": "ca3e65092b85f6530d83692dace0b7ce23aa9fc48dd321a399595af8d1997225",
+      "source_sha256": "468d1d603e509df70a70fc1e78e55cf21659f4bab08a4106e110e16e4342e75d",
       "source": "src/recovered/0065b4b0.cpp",
       "source_order": 11124,
       "population": "population-124",
@@ -3446,8 +3446,8 @@
     {
       "entry": 6698016,
       "method": "00663420",
-      "symbol": "?FUN_00663420@Owner_00663420@seed_00663420@@QAEXH@Z",
-      "symbol_prefix": "?FUN_00663420@",
+      "symbol": "?Get_Waypoint_CellClass_00663420@Owner_00663420@seed_00663420@@QAEXH@Z",
+      "symbol_prefix": "?Get_Waypoint_CellClass_00663420@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3471,13 +3471,13 @@
         {
           "offset": 18,
           "kind": 20,
-          "symbol": "?FUN_00548070@Callee_00548070@seed_00663420@@QAEIPAF@Z",
+          "symbol": "?Cell_At_00548070@Callee_00548070@seed_00663420@@QAEIPAF@Z",
           "target": 5537904,
           "addend": 0,
           "resolved": 4293807162
         }
       ],
-      "source_sha256": "f23df1db52799c0ccd03919aba8a3d2fbbc350d5b6c11cae9e1a68527c92df2f",
+      "source_sha256": "77fd7130b27815f34abdedd23b1870e6995e41871687cb453d4d15b959043f1a",
       "source": "src/recovered/00663420.cpp",
       "source_order": 11125,
       "population": "population-124",
@@ -3688,8 +3688,8 @@
     {
       "entry": 7585728,
       "method": "0073bfc0",
-      "symbol": "?FUN_0073bfc0@seed_0073bfc0@@YAXXZ",
-      "symbol_prefix": "?FUN_0073bfc0@",
+      "symbol": "?unknown_timer_init_0073bfc0@seed_0073bfc0@@YAXXZ",
+      "symbol_prefix": "?unknown_timer_init_0073bfc0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -3705,7 +3705,7 @@
         {
           "offset": 1,
           "kind": 6,
-          "symbol": "_DAT_00b292ec",
+          "symbol": "_unknown_system_timer_00b292ec",
           "target": 11703020,
           "addend": 0,
           "resolved": 11703020
@@ -3713,7 +3713,7 @@
         {
           "offset": 6,
           "kind": 20,
-          "symbol": "?FUN_0069a430@Callee_0069a430@seed_0073bfc0@@QAEIXZ",
+          "symbol": "?SystemTimer_Value_0069a430@Callee_0069a430@seed_0073bfc0@@QAEIXZ",
           "target": 6923312,
           "addend": 0,
           "resolved": 4294304870
@@ -3721,7 +3721,7 @@
         {
           "offset": 11,
           "kind": 6,
-          "symbol": "?FUN_0073bff0@seed_0073bfc0@@YAXXZ",
+          "symbol": "?unknown_timer_atexit_0073bff0@seed_0073bfc0@@YAXXZ",
           "target": 7585776,
           "addend": 0,
           "resolved": 7585776
@@ -3729,7 +3729,7 @@
         {
           "offset": 16,
           "kind": 6,
-          "symbol": "_DAT_00b292e8",
+          "symbol": "_unknown_timer_start_00b292e8",
           "target": 11703016,
           "addend": 0,
           "resolved": 11703016
@@ -3737,7 +3737,7 @@
         {
           "offset": 22,
           "kind": 6,
-          "symbol": "_DAT_00b292f0",
+          "symbol": "_unknown_timer_accum_00b292f0",
           "target": 11703024,
           "addend": 0,
           "resolved": 11703024
@@ -3745,13 +3745,13 @@
         {
           "offset": 31,
           "kind": 20,
-          "symbol": "?FUN_0078298a@seed_0073bfc0@@YAII@Z",
+          "symbol": "?atexit_0078298a@seed_0073bfc0@@YAII@Z",
           "target": 7874954,
           "addend": 0,
           "resolved": 289191
         }
       ],
-      "source_sha256": "b01bdbacd3fc225c851173bf352eb6238a3c4580db809c33fd0f80f2452f9b01",
+      "source_sha256": "86960538e75936c895644a06a4bc8ae121b867c0f6d281d49649d51cf3736ce3",
       "source": "src/recovered/0073bfc0.cpp",
       "source_order": 11138,
       "population": "population-124",

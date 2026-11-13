@@ -1876,7 +1876,7 @@ bool __fastcall unknown_5e4720(HWND control)
 
 
 namespace seed_005df660 {
-unsigned char __fastcall FUN_005df660(int param_1);
+unsigned char __fastcall unknown_kind_test_005df660(int);
 }
 namespace OwnerDraw {
 
@@ -1926,7 +1926,7 @@ BOOL __stdcall unknown_5e4780(HWND window, LPARAM lparam)
     int id = GetDlgCtrlID(window);
     bool value = lparam != 0;
     if (!(((kind == 0x10c || kind == 0x94 || kind == 0xa3 || kind == 0x73 || kind == 0xd8 || kind == 0xbbb || kind == 0xf5 || kind == 0x105 || kind == 0xe2 || kind == 0xd5 || kind == 0x2b5 || kind == 0xb7 || kind == 0x2b4 || kind == 0xbc7 || kind == 0x101 || kind == 0x129 || kind == 0xbc6 || kind == 0xd7 || kind == 0x108 || kind == 0xbc || kind == 0xbd || kind == 0xbb || kind == 0xb5 || kind == 0xbba || kind == 0xff || kind == 0x6b || kind == 0x100 || kind == 0x102 || kind == 0xb8 || kind == 0xd6 || kind == 0x103 || Is_Listed_Kind_5e0da0(kind)) && id == 0x694)
-        || (seed_005df660::FUN_005df660(kind) && id == 0x695)
+        || (seed_005df660::unknown_kind_test_005df660(kind) && id == 0x695)
         || (Is_Listed_Kind_5e8590(kind) && id == 0x71c)
         || ((Is_Option_Kind(kind) || kind == 0x105 || kind == 0x6b || kind == 0x113) && id == 0x468)
         || ((Is_Option_Kind(kind)) && Is_Rail_ID(id))
@@ -2536,7 +2536,7 @@ bool __fastcall unknown_5e7620(unsigned int key, HWND window)
 
 
 namespace seed_005df660 {
-unsigned char __fastcall FUN_005df660(int param_1);   // 0x005DF660
+unsigned char __fastcall unknown_kind_test_005df660(int);   // 0x005DF660
 }
 
 namespace OwnerDraw {
@@ -2547,7 +2547,7 @@ bool __fastcall unknown_5e76b0(unsigned int key, HWND window)
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
-    if (seed_005df660::FUN_005df660(kind) && id == 0x695) {
+    if (seed_005df660::unknown_kind_test_005df660(kind) && id == 0x695) {
         return true;
     }
     return false;
@@ -3705,7 +3705,7 @@ inline int Get_Item_Text(HWND owner, int const &index, wchar_t *text, int size)
 // Not exact (RA2_NON_MATCHING): OwnerDraw::unknown_5e9410 at 0x005E9410, best score 99.79, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
 #ifdef RA2_NON_MATCHING
 namespace seed_005e0da0 {
-unsigned int __fastcall FUN_005e0da0(int param_1);
+unsigned int __fastcall Is_Listed_Kind_005e0da0(int);
 }
 
 

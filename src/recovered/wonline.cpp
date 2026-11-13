@@ -763,7 +763,7 @@ unsigned int Unknown_0073cfd0()
 extern char unknown_scenario_a3d8f0[];
 extern char user_options_format_7fd6c4[];
 int __fastcall Channel_Version_00737af0();
-namespace seed_005c9400 { int FUN_005c9400(); }
+namespace seed_005c9400 { int Count_AI_Slots_005c9400(); }
 void __fastcall Format_User_Options_0073cff0(char *text)
 {
     int country_zero_count=0;
@@ -777,7 +777,7 @@ void __fastcall Format_User_Options_0073cff0(char *text)
     if(country_one_count<(int)unknown_game_channel_b299c0.maxUsers/2) free_sides=2;
     if(country_zero_count<(int)unknown_game_channel_b299c0.maxUsers/2) ++free_sides;
     unsigned int check=Unknown_0073cfd0();
-    sprintf(text,user_options_format_7fd6c4,Channel_Version_00737af0(),check,seed_005c9400::FUN_005c9400(),Unknown_005c94b0(),!No_Observer_Slot_005c9490(),unknown_scenario_a3d8f0);
+    sprintf(text,user_options_format_7fd6c4,Channel_Version_00737af0(),check,seed_005c9400::Count_AI_Slots_005c9400(),Unknown_005c94b0(),!No_Observer_Slot_005c9490(),unknown_scenario_a3d8f0);
 }
 
 
@@ -3078,7 +3078,7 @@ void __fastcall Format_User_Options_0073cff0(char *);
 int __fastcall Run_Control_Dialog_006011a0(int,DLGPROC,OwnerDraw::DialogControl *);
 long __stdcall Wonline_Create_Game_Dialog_00748e10(HWND,UINT,WPARAM,LPARAM);
 int __stdcall WOL_Game_Options_Proc_0074a710(HWND,UINT,WPARAM,LPARAM);
-namespace seed_005c8cd0 { void __fastcall FUN_005c8cd0(int); }
+namespace seed_005c8cd0 { void __fastcall Seat_First_Player_005c8cd0(int); }
 void __fastcall unknown_5159b0(int,bool);
 extern char wol_password_find_7e613c[],wol_password_replace_7cf730[],wol_game_name_format_7fe938[];
 extern char wol_leave_debug_7fe6f8[],wol_leaving_label_7fe6e4[];
@@ -3204,7 +3204,7 @@ bool __fastcall Host_Game_007459a0()
         who->unknown_66e2d0(-3);
     }
     unknown_players_a3fa7c.Add(who);
-    seed_005c8cd0::FUN_005c8cd0(0);
+    seed_005c8cd0::Seat_First_Player_005c8cd0(0);
     wcscpy(unknown_host_name_a3f618,name.Get());
     HRESULT result=unknown_chat_a72cfc->unknown_slot07(&channel);
     if(result==0x800401f8) {
@@ -5805,7 +5805,7 @@ unsigned short __fastcall Compute_Blitz_Port_0074dfd0(int sender,int base,int un
 // pinned 4453ab030c86d8586992bfa7425ef7f39e3fb8d4; shared names/ABI preserved.
 
 // Prioritizes active player slots by firewall weight and writes every unordered pair (0074E070).
-namespace seed_005c9320 { unsigned int __fastcall FUN_005c9320(int entry); }
+namespace seed_005c9320 { unsigned int __fastcall Is_Real_Player_Entry_005c9320(int entry); }
 
 int __fastcall Unknown_0074e070(void *output)
 {
@@ -5815,7 +5815,7 @@ int __fastcall Unknown_0074e070(void *output)
 	int i = 0;
 	int * out = order;
 	for (; i < 8; i++) {
-		if ((unsigned char)seed_005c9320::FUN_005c9320((int)unknown_player_slots_a3fa98[i])) {
+		if ((unsigned char)seed_005c9320::Is_Real_Player_Entry_005c9320((int)unknown_player_slots_a3fa98[i])) {
 			*out++ = i;
 		}
 	}

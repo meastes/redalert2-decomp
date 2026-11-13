@@ -3,7 +3,7 @@
 // Owner: ListClass, virtual slot 25 (vtable +0x64) (from RTTI/vtables).
 // Body: 136 bytes (frozen inventory bound).
 // Referenced from 3 sites (data).
-// Ghidra prototype: void __thiscall FUN_00539f30(int param_1,int param_2,int param_3)
+// Ghidra prototype: void __thiscall Set_Position_00539f30(int param_1,int param_2,int param_3)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,37 +13,37 @@
 
 namespace seed_00539f30 {
 
-struct Owner_00539f30 { void FUN_00539f30(int param_2, int param_3); };
+struct Owner_00539f30 { void Set_Position_00539f30(int x, int y); };
 
-void Owner_00539f30::FUN_00539f30(int param_2, int param_3)
+void Owner_00539f30::Set_Position_00539f30(int x, int y)
 {
-    int param_1 = (int)this;
-    int iVar1;
-    int iVar2;
-    int iVar3;
-    int iVar4;
-    int iVar5;
+    int self = (int)this;
+    int width;
+    int up_width;
+    int down_width;
+    int down_offset;
+    int scroll_width;
 
-    iVar1 = (int)(*(int *)(param_1 + 0x14));
-    iVar2 = (int)(*(int *)(param_1 + 0x6c));
-    iVar3 = (int)(*(int *)(param_1 + 0xcc));
-    *(int *)(param_1 + 100) = (iVar1 - iVar2) + param_2;
-    *(int *)(param_1 + 0x68) = param_3;
-    *(int *)(param_1 + 0xc4) = (iVar1 - iVar3) + param_2;
-    iVar4 = (int)(*(int *)(param_1 + 0x18) - *(int *)(param_1 + 0xd0));
-    *(int *)(param_1 + 200) = param_3 + iVar4;
-    iVar5 = (int)(iVar2);
-    if (iVar2 <= iVar3) {
-        iVar5 = (int)(iVar3);
+    width = (int)(*(int *)(self + 0x14));
+    up_width = (int)(*(int *)(self + 0x6c));
+    down_width = (int)(*(int *)(self + 0xcc));
+    *(int *)(self + 100) = (width - up_width) + x;
+    *(int *)(self + 0x68) = y;
+    *(int *)(self + 0xc4) = (width - down_width) + x;
+    down_offset = (int)(*(int *)(self + 0x18) - *(int *)(self + 0xd0));
+    *(int *)(self + 200) = y + down_offset;
+    scroll_width = (int)(up_width);
+    if (up_width <= down_width) {
+        scroll_width = (int)(down_width);
     }
-    *(int *)(param_1 + 0x124) = (iVar1 - iVar5) + param_2;
-    *(int *)(param_1 + 0x128) = param_3 + *(int *)(param_1 + 0x70);
-    *(int *)(param_1 + 0x130) = iVar4 - *(int *)(param_1 + 0x70);
-    if (iVar2 > iVar3) {
-        *(int *)(param_1 + 300) = iVar2;
+    *(int *)(self + 0x124) = (width - scroll_width) + x;
+    *(int *)(self + 0x128) = y + *(int *)(self + 0x70);
+    *(int *)(self + 0x130) = down_offset - *(int *)(self + 0x70);
+    if (up_width > down_width) {
+        *(int *)(self + 300) = up_width;
         return;
     }
-    *(int *)(param_1 + 300) = iVar3;
+    *(int *)(self + 300) = down_width;
     return;
 }
 

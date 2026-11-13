@@ -2,7 +2,7 @@
 //
 // Body: 25 bytes (frozen inventory bound).
 // Referenced from 2 sites (unconditional call).
-// Ghidra prototype: undefined4 __fastcall FUN_00406180(int param_1)
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Handle_Type_00406180(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,13 +10,13 @@
 
 namespace seed_00406180 {
 
-extern "C" unsigned int DAT_00830fac;
-extern "C" unsigned int DAT_00830fb8;
+extern "C" unsigned int Audio_Event_Bag_00830fac;
+extern "C" unsigned int Audio_Events_Ready_00830fb8;
 
-unsigned int __fastcall FUN_00406180(int param_1)
+unsigned int __fastcall Audio_Event_Handle_Type_00406180(int handle)
 {
-    if ((DAT_00830fb8 != 0) && (*(unsigned int **)(param_1 + 0xc) == &DAT_00830fac)) {
-        return *(unsigned int *)(param_1 + 8);
+    if ((Audio_Events_Ready_00830fb8 != 0) && (*(unsigned int **)(handle + 0xc) == &Audio_Event_Bag_00830fac)) {
+        return *(unsigned int *)(handle + 8);
     }
     return 0;
 }

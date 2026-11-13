@@ -2,7 +2,7 @@
 //
 // Body: 26 bytes (frozen inventory bound).
 // Referenced from 4 sites (unconditional call).
-// Ghidra prototype: undefined4 FUN_006d8640(int *param_1)
+// Ghidra prototype: undefined4 unknown_is_set_006d8640(int *param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,9 +10,9 @@
 
 namespace seed_006d8640 {
 
-unsigned int __stdcall FUN_006d8640(int *param_1)
+unsigned int __stdcall unknown_is_set_006d8640(int *value)
 {
-    if ((param_1 != (int *)0x0) && (*param_1 != 0)) {
+    if ((value != (int *)0x0) && (*value != 0)) {
         return 1;
     }
     return 0;

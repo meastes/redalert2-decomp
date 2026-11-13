@@ -1,3 +1,3 @@
 
 class Leaf_6a67b0 { public: void get(unsigned int a1); };
-void Leaf_6a67b0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; edx = *(unsigned int*)(ecx + 0xd64); *(unsigned int*)(eax) = edx; ecx = *(unsigned int*)(ecx + 0xd68); *(unsigned int*)(eax + 4) = ecx; }
+void Leaf_6a67b0::get(unsigned int a1) { unsigned int scratch = (unsigned int)this; unsigned int out; unsigned int value; out = a1; value = *(unsigned int*)(scratch + 0xd64); *(unsigned int*)(out) = value; scratch = *(unsigned int*)(scratch + 0xd68); *(unsigned int*)(out + 4) = scratch; }
