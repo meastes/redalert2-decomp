@@ -10,9 +10,9 @@
 
 namespace seed_0045ecf0 {
 
-unsigned int __fastcall FUN_0045ecf0(unsigned int param_1)
+unsigned int __fastcall FUN_0045ecf0(unsigned int value)
 {
-    return param_1;
+    return value;
 }
 
 }  // namespace seed_0045ecf0

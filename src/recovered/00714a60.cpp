@@ -10,9 +10,9 @@
 
 namespace seed_00714a60 {
 
-bool __fastcall FUN_00714a60(int *param_1)
+bool __fastcall FUN_00714a60(int *value_pointer)
 {
-    return *param_1 != 0;
+    return *value_pointer != 0;
 }
 
 }  // namespace seed_00714a60
