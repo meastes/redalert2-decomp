@@ -385,25 +385,25 @@ void* Leaf_6ec1d0::get(unsigned int flags) { unsigned int pointer = *(unsigned i
 
 namespace seed_006ec220 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007ad970;
 
-struct Owner_006ec220 { unsigned int * FUN_006ec220(unsigned char param_2); };
+struct Owner_006ec220 { unsigned int * FUN_006ec220(unsigned char deletion_flags); };
 
-unsigned int * Owner_006ec220::FUN_006ec220(unsigned char param_2)
+unsigned int * Owner_006ec220::FUN_006ec220(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007ad970);
-    if ((param_1[1] != 0) && (*(char *)((int)param_1 + 0xd) != '\0')) {
-        FUN_00781d3b((unsigned int)(param_1[1]));
-        param_1[1] = 0;
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007ad970);
+    if ((object_words[1] != 0) && (*(char *)((int)object_words + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(object_words[1]));
+        object_words[1] = 0;
     }
-    *(unsigned char *)((int)param_1 + 0xd) = 0;
-    param_1[2] = 0;
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    *(unsigned char *)((int)object_words + 0xd) = 0;
+    object_words[2] = 0;
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_006ec220

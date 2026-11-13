@@ -325,19 +325,19 @@ MSOverlayAnim::MSOverlayAnim(Wstring const &filename, int x, int y, ConvertClass
 
 namespace seed_005ad410 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a6d3c;
 extern "C" void* PTR_FUN_007a6d64;
 
-void __fastcall FUN_005ad410(unsigned int *param_1)
+void __fastcall FUN_005ad410(unsigned int *object_words)
 {
-    *param_1 = (unsigned int)(&PTR_FUN_007a6d64);
-    if ((param_1[7] != 0) && (*(char *)(param_1 + 0xf) != '\0')) {
-        FUN_00781d3b((unsigned int)(param_1[7]));
-        param_1[7] = 0;
-        *(unsigned char *)(param_1 + 0xf) = 0;
+    *object_words = (unsigned int)(&PTR_FUN_007a6d64);
+    if ((object_words[7] != 0) && (*(char *)(object_words + 0xf) != '\0')) {
+        FUN_00781d3b((unsigned int)(object_words[7]));
+        object_words[7] = 0;
+        *(unsigned char *)(object_words + 0xf) = 0;
     }
-    *param_1 = (unsigned int)(&PTR_FUN_007a6d3c);
+    *object_words = (unsigned int)(&PTR_FUN_007a6d3c);
     return;
 }
 
@@ -419,8 +419,8 @@ class Leaf_5ad810 { public: void get(); };
 void Leaf_5ad810::get() { *(unsigned int*)((char*)this + 0x40) = 0; }
 
 
-class Leaf_5ad820 { public: void get(unsigned int a1); };
-void Leaf_5ad820::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0x40) = 0; *(unsigned int*)(ecx + 0x28) = eax; }
+class Leaf_5ad820 { public: void get(unsigned int frame); };
+void Leaf_5ad820::get(unsigned int frame) { unsigned int animation_address = (unsigned int)this; unsigned int new_frame; unsigned int unused_value; new_frame = frame; *(unsigned int*)(animation_address + 0x40) = 0; *(unsigned int*)(animation_address + 0x28) = new_frame; }
 
 
 // void MSOverlayAnim::Restore(int unknown1) (0x005AD840, slot 8)
@@ -450,9 +450,9 @@ void MSOverlayAnim::Restore(int unknown1)
 
 namespace seed_005ad8c0 {
 
-unsigned int __fastcall FUN_005ad8c0(int param_1)
+unsigned int __fastcall FUN_005ad8c0(int animation_address)
 {
-    if ((*(char *)(param_1 + 0xc) != '\0') && (*(unsigned int *)(param_1 + 0x40) < 4)) {
+    if ((*(char *)(animation_address + 0xc) != '\0') && (*(unsigned int *)(animation_address + 0x40) < 4)) {
         return 0;
     }
     return 1;
@@ -1147,13 +1147,13 @@ Rect MSPrintAnim::Get_Rect()
 
 namespace seed_005af430 {
 
-struct Owner_005af430 { void FUN_005af430(char param_2); };
+struct Owner_005af430 { void FUN_005af430(char unknown_0x48); };
 
-void Owner_005af430::FUN_005af430(char param_2)
+void Owner_005af430::FUN_005af430(char unknown_0x48)
 {
-    int param_1 = (int)this;
-    if (param_2 != *(char *)(param_1 + 0x48)) {
-        *(char *)(param_1 + 0x48) = param_2;
+    int animation_address = (int)this;
+    if (unknown_0x48 != *(char *)(animation_address + 0x48)) {
+        *(char *)(animation_address + 0x48) = unknown_0x48;
     }
     return;
 }

@@ -660,10 +660,10 @@ namespace seed_00716690 {
 extern "C" unsigned int DAT_00ad0934;
 extern "C" int DAT_00ad0940;
 
-bool __fastcall FUN_00716690(int param_1)
+bool __fastcall FUN_00716690(int voice_index)
 {
-    if ((param_1 >= 0) && (param_1 < DAT_00ad0940)) {
-        return *(int *)(*(int *)(DAT_00ad0934 + param_1 * 4) + 0x48) == 2;
+    if ((voice_index >= 0) && (voice_index < DAT_00ad0940)) {
+        return *(int *)(*(int *)(DAT_00ad0934 + voice_index * 4) + 0x48) == 2;
     }
     return true;
 }
@@ -705,10 +705,10 @@ extern "C" unsigned int DAT_00ad0934;
 extern "C" int DAT_00ad0940;
 extern "C" char s__none__007cdecc[];
 
-char * __fastcall FUN_00716720(int param_1)
+char * __fastcall FUN_00716720(int voice_index)
 {
-    if ((param_1 != -1) && (param_1 < DAT_00ad0940)) {
-        return *(char **)(DAT_00ad0934 + param_1 * 4);
+    if ((voice_index != -1) && (voice_index < DAT_00ad0940)) {
+        return *(char **)(DAT_00ad0934 + voice_index * 4);
     }
     return s__none__007cdecc;
 }
@@ -834,7 +834,7 @@ void Taunt_Unblock()
 
 
 class Leaf_716940 { public: void get(); };
-void Leaf_716940::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xad0878); eax = (eax) + 1; *(unsigned int*)(0xad0878) = eax; }
+void Leaf_716940::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int counter_value; unsigned int unused_value; counter_value = *(unsigned int*)(0xad0878); counter_value = (counter_value) + 1; *(unsigned int*)(0xad0878) = counter_value; }
 
 
 // void Unknown_00716950() (0x00716950): counts the speech block down, not

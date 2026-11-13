@@ -109,7 +109,7 @@ CCINIClass unknown_ini_839740;  // 0x00839740
 
 
 class Leaf_40e160 { public: unsigned int get(); };
-unsigned int Leaf_40e160::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; ecx = 0; *(unsigned int*)(eax + 4) = ecx; *(unsigned int*)(eax + 8) = ecx; *(unsigned int*)(eax) = 0x79aafc; return eax; }
+unsigned int Leaf_40e160::get() { unsigned int initialization_value = (unsigned int)this; unsigned int object_address; unsigned int unused_value; object_address = initialization_value; initialization_value = 0; *(unsigned int*)(object_address + 4) = initialization_value; *(unsigned int*)(object_address + 8) = initialization_value; *(unsigned int*)(object_address) = 0x79aafc; return object_address; }
 
 
 // 0x0040e180: function not yet identified
@@ -124,26 +124,26 @@ unsigned int Leaf_40e160::get() { unsigned int ecx = (unsigned int)this; unsigne
 
 namespace seed_0040e180 {
 
-struct Owner_0040e180 { void FUN_0040e180(int param_2); };
+struct Owner_0040e180 { void FUN_0040e180(int node_address); };
 
-void Owner_0040e180::FUN_0040e180(int param_2)
+void Owner_0040e180::FUN_0040e180(int node_address)
 {
-    int param_1 = (int)this;
-    unsigned int uVar1;
+    int anchor_address = (int)this;
+    unsigned int neighbor_address;
 
-    if (((param_2 != 0) && (*(int *)(param_2 + 4) != 0)) && (*(int *)(param_2 + 8) != 0)) {
-        *(int *)(*(int *)(param_2 + 8) + 4) = *(int *)(param_2 + 4);
-        *(unsigned int *)(*(int *)(param_2 + 4) + 8) = *(unsigned int *)(param_2 + 8);
-        *(unsigned int *)(param_2 + 8) = 0;
-        *(unsigned int *)(param_2 + 4) = 0;
+    if (((node_address != 0) && (*(int *)(node_address + 4) != 0)) && (*(int *)(node_address + 8) != 0)) {
+        *(int *)(*(int *)(node_address + 8) + 4) = *(int *)(node_address + 4);
+        *(unsigned int *)(*(int *)(node_address + 4) + 8) = *(unsigned int *)(node_address + 8);
+        *(unsigned int *)(node_address + 8) = 0;
+        *(unsigned int *)(node_address + 4) = 0;
     }
-    uVar1 = (unsigned int)(*(unsigned int *)(param_1 + 4));
-    *(int *)(param_2 + 8) = param_1;
-    *(unsigned int *)(param_2 + 4) = uVar1;
-    if (*(int *)(param_1 + 4) != 0) {
-        *(int *)(*(int *)(param_1 + 4) + 8) = param_2;
+    neighbor_address = (unsigned int)(*(unsigned int *)(anchor_address + 4));
+    *(int *)(node_address + 8) = anchor_address;
+    *(unsigned int *)(node_address + 4) = neighbor_address;
+    if (*(int *)(anchor_address + 4) != 0) {
+        *(int *)(*(int *)(anchor_address + 4) + 8) = node_address;
     }
-    *(int *)(param_1 + 4) = param_2;
+    *(int *)(anchor_address + 4) = node_address;
     return;
 }
 
@@ -164,25 +164,25 @@ void Owner_0040e180::FUN_0040e180(int param_2)
 
 namespace seed_0040e1d0 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_0079aafc;
 
-struct Owner_0040e1d0 { unsigned int * FUN_0040e1d0(unsigned char param_2); };
+struct Owner_0040e1d0 { unsigned int * FUN_0040e1d0(unsigned char deletion_flags); };
 
-unsigned int * Owner_0040e1d0::FUN_0040e1d0(unsigned char param_2)
+unsigned int * Owner_0040e1d0::FUN_0040e1d0(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_0079aafc);
-    if (((param_1 != (unsigned int *)0x0) && (param_1[1] != 0)) && (param_1[2] != 0)) {
-        *(unsigned int *)(param_1[2] + 4) = param_1[1];
-        *(unsigned int *)(param_1[1] + 8) = param_1[2];
-        param_1[2] = 0;
-        param_1[1] = 0;
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_0079aafc);
+    if (((object_words != (unsigned int *)0x0) && (object_words[1] != 0)) && (object_words[2] != 0)) {
+        *(unsigned int *)(object_words[2] + 4) = object_words[1];
+        *(unsigned int *)(object_words[1] + 8) = object_words[2];
+        object_words[2] = 0;
+        object_words[1] = 0;
     }
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_0040e1d0

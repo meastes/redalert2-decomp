@@ -1558,8 +1558,8 @@ void RadarClass::Compute_Foundations()
 }
 
 
-class Leaf_6328d0 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_6328d0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; eax = *(unsigned int*)(eax + 0xc78); edx = eax + eax*2; eax = ecx + edx*8 + 0x1274; return eax; }
+class Leaf_6328d0 { public: unsigned int get(unsigned int type_address); };
+unsigned int Leaf_6328d0::get(unsigned int type_address) { unsigned int radar_address = (unsigned int)this; unsigned int shape_or_address; unsigned int scaled_index; shape_or_address = type_address; shape_or_address = *(unsigned int*)(shape_or_address + 0xc78); scaled_index = shape_or_address + shape_or_address*2; shape_or_address = radar_address + scaled_index*8 + 0x1274; return shape_or_address; }
 
 
 // void RadarClass::Radar_Cell(Cell const &cell) (0x006328F0)
@@ -1771,9 +1771,9 @@ void RadarClass::Set_Radar_State(bool on, bool sound)
 
 namespace seed_00632ff0 {
 
-bool __fastcall FUN_00632ff0(int param_1)
+bool __fastcall FUN_00632ff0(int radar_address)
 {
-    return *(int *)(param_1 + 0x14a8) == 1;
+    return *(int *)(radar_address + 0x14a8) == 1;
 }
 
 }  // namespace seed_00632ff0
@@ -1833,15 +1833,15 @@ void RadarClass::Radar_Activate(int mode, bool sound)
 
 namespace seed_00633110 {
 
-unsigned int __fastcall FUN_00633110(int param_1)
+unsigned int __fastcall FUN_00633110(int radar_address)
 {
-    unsigned int uVar1;
+    unsigned int result;
 
-    uVar1 = (unsigned int)(1);
-    if ((*(int *)(param_1 + 0x14ac) != 1) || (*(int *)(param_1 + 0x14a8) != 1)) {
-        uVar1 = (unsigned int)(0);
+    result = (unsigned int)(1);
+    if ((*(int *)(radar_address + 0x14ac) != 1) || (*(int *)(radar_address + 0x14a8) != 1)) {
+        result = (unsigned int)(0);
     }
-    return uVar1;
+    return result;
 }
 
 }  // namespace seed_00633110
@@ -1892,14 +1892,14 @@ bool RadarClass::Is_Player_Names()
 
 namespace seed_006331c0 {
 
-unsigned int __fastcall FUN_006331c0(int param_1)
+unsigned int __fastcall FUN_006331c0(int radar_address)
 {
-    unsigned int uVar1;
+    unsigned int result;
 
-    if ((*(int *)(param_1 + 0x14ac) != 3) || (uVar1 = 1, *(int *)(param_1 + 0x14a8) != 1)) {
-        uVar1 = (unsigned int)(0);
+    if ((*(int *)(radar_address + 0x14ac) != 3) || (result = 1, *(int *)(radar_address + 0x14a8) != 1)) {
+        result = (unsigned int)(0);
     }
-    return uVar1;
+    return result;
 }
 
 }  // namespace seed_006331c0

@@ -2781,9 +2781,9 @@ int MapClass::Zone_Reset()
 
 namespace seed_0054f240 {
 
-unsigned int __fastcall FUN_0054f240(unsigned int *param_1)
+unsigned int __fastcall FUN_0054f240(unsigned int *packed_value)
 {
-    return *param_1 >> 0xc & 0xf | *param_1 & 0xf;
+    return *packed_value >> 0xc & 0xf | *packed_value & 0xf;
 }
 
 }  // namespace seed_0054f240
@@ -6755,7 +6755,7 @@ CellClass *MapClass::Get_Local_Grid_Cell(Cell const &cell, int spacing, bool unb
 
 
 class Leaf_55acc0 { public: void get(); };
-void Leaf_55acc0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; *(unsigned char*)(ecx + 0x1154) = (*(unsigned char*)(ecx + 0x1154)) + 1; }
+void Leaf_55acc0::get() { unsigned int map_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; *(unsigned char*)(map_address + 0x1154) = (*(unsigned char*)(map_address + 0x1154)) + 1; }
 
 
 // bool MapClass::Unknown_0055ACD0(ObjectClass *object, Cell const &cell) (0x0055ACD0)
@@ -11828,8 +11828,8 @@ class Cleanup_56ace0 { unsigned char pad0[4]; unsigned int* items; int count; un
 void Cleanup_56ace0::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_56ace0(pointer); items=0; } owns=0; count=0; }
 
 
-class Leaf_56ad30 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_56ad30::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(ecx + 4); ecx = a1; eax = *(unsigned int*)(eax + ecx*4); return eax; }
+class Leaf_56ad30 { public: unsigned int get(unsigned int index); };
+unsigned int Leaf_56ad30::get(unsigned int index) { unsigned int vector_or_index = (unsigned int)this; unsigned int buffer_or_element; unsigned int unused_value; buffer_or_element = *(unsigned int*)(vector_or_index + 4); vector_or_index = index; buffer_or_element = *(unsigned int*)(buffer_or_element + vector_or_index*4); return buffer_or_element; }
 
 
 extern "C" unsigned char vtable_56ae40[]; extern "C" void __cdecl release_buffer_56ae40(void*); extern "C" void __cdecl release_object_56ae40(void*);

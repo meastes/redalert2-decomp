@@ -12,12 +12,12 @@
 
 namespace seed_006231f0 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 
-void __fastcall FUN_006231f0(int param_1)
+void __fastcall FUN_006231f0(int object_address)
 {
-    if (*(int *)(param_1 + 0x334) != 0) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0x334)));
+    if (*(int *)(object_address + 0x334) != 0) {
+        FUN_00781d3b((unsigned int)(*(int *)(object_address + 0x334)));
     }
     return;
 }

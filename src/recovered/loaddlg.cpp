@@ -114,13 +114,13 @@ LoadOptionsClass::~LoadOptionsClass()
 
 namespace seed_0053b190 {
 
-extern unsigned int __fastcall FUN_0053b770(void);
+extern unsigned int __fastcall Dialog_0053b770(void);
 
-void __fastcall FUN_0053b190(int param_1)
+void __fastcall FUN_0053b190(int object_address)
 {
-    *(unsigned int *)(param_1 + 4) = 1;
-    *(unsigned int *)(param_1 + 0xc) = 0;
-    FUN_0053b770();
+    *(unsigned int *)(object_address + 4) = 1;
+    *(unsigned int *)(object_address + 0xc) = 0;
+    Dialog_0053b770();
     return;
 }
 
@@ -139,20 +139,20 @@ void __fastcall FUN_0053b190(int param_1)
 
 namespace seed_0053b1b0 {
 
-extern unsigned int __fastcall FUN_0053b770(void);
+extern unsigned int __fastcall Dialog_0053b770(void);
 extern "C" unsigned int Scen_00a3d290;
 
-struct Owner_0053b1b0 { void FUN_0053b1b0(int param_2); };
+struct Owner_0053b1b0 { void FUN_0053b1b0(int unknown_0x0c); };
 
-void Owner_0053b1b0::FUN_0053b1b0(int param_2)
+void Owner_0053b1b0::FUN_0053b1b0(int unknown_0x0c)
 {
-    int param_1 = (int)this;
-    *(unsigned int *)(param_1 + 4) = 2;
-    if (param_2 == 0) {
-        param_2 = (int)(Scen_00a3d290 + 0x940);
+    int object_address = (int)this;
+    *(unsigned int *)(object_address + 4) = 2;
+    if (unknown_0x0c == 0) {
+        unknown_0x0c = (int)(Scen_00a3d290 + 0x940);
     }
-    *(int *)(param_1 + 0xc) = param_2;
-    FUN_0053b770();
+    *(int *)(object_address + 0xc) = unknown_0x0c;
+    Dialog_0053b770();
     return;
 }
 
@@ -171,13 +171,13 @@ void Owner_0053b1b0::FUN_0053b1b0(int param_2)
 
 namespace seed_0053b1e0 {
 
-extern unsigned int __fastcall FUN_0053b770(void);
+extern unsigned int __fastcall Dialog_0053b770(void);
 
-void __fastcall FUN_0053b1e0(int param_1)
+void __fastcall FUN_0053b1e0(int object_address)
 {
-    *(unsigned int *)(param_1 + 4) = 3;
-    *(unsigned int *)(param_1 + 0xc) = 0;
-    FUN_0053b770();
+    *(unsigned int *)(object_address + 4) = 3;
+    *(unsigned int *)(object_address + 0xc) = 0;
+    Dialog_0053b770();
     return;
 }
 

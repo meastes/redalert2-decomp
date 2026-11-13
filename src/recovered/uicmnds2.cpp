@@ -610,20 +610,20 @@ void Unknown_006F9D90()
 
 namespace seed_006f9f80 {
 
-extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern unsigned int  FUN_00781f20(unsigned char *first_buffer, unsigned char *second_buffer);
 extern "C" unsigned int DAT_007f8da0;
 extern "C" unsigned int DAT_007f8e34;
 
 int  FUN_006f9f80(void)
 {
-    int iVar1;
+    int entry_or_comparison_result;
 
-    iVar1 = (int)(*(int *)(DAT_007f8da0 * 0x10 + 0x7f8cfc));
-    if (iVar1 == 0) {
+    entry_or_comparison_result = (int)(*(int *)(DAT_007f8da0 * 0x10 + 0x7f8cfc));
+    if (entry_or_comparison_result == 0) {
         return true;
     }
-    iVar1 = (int)(FUN_00781f20((unsigned char *)(iVar1), (unsigned char *)(&DAT_007f8e34)));
-    return iVar1 == 0;
+    entry_or_comparison_result = (int)(FUN_00781f20((unsigned char *)(entry_or_comparison_result), (unsigned char *)(&DAT_007f8e34)));
+    return entry_or_comparison_result == 0;
 }
 
 }  // namespace seed_006f9f80
@@ -698,4 +698,4 @@ unsigned int  FUN_006fa020(void)
 
 
 class Leaf_6fa030 { public: unsigned int get(); };
-unsigned int Leaf_6fa030::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xad044c); return eax; }
+unsigned int Leaf_6fa030::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int global_value; unsigned int unused_value; global_value = *(unsigned int*)(0xad044c); return global_value; }

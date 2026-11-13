@@ -297,12 +297,12 @@ void TemporalClass::Let_Go_Of_Target()
 
 namespace seed_006e25f0 {
 
-void __fastcall FUN_006e25f0(int param_1)
+void __fastcall FUN_006e25f0(int temporal_address)
 {
-    if (*(int *)(param_1 + 0x28) != 0) {
-        *(unsigned int *)(*(int *)(param_1 + 0x28) + 0x20c) = 0;
-        *(unsigned char *)(*(int *)(param_1 + 0x28) + 0x204) = 0;
-        *(unsigned int *)(param_1 + 0x28) = 0;
+    if (*(int *)(temporal_address + 0x28) != 0) {
+        *(unsigned int *)(*(int *)(temporal_address + 0x28) + 0x20c) = 0;
+        *(unsigned char *)(*(int *)(temporal_address + 0x28) + 0x204) = 0;
+        *(unsigned int *)(temporal_address + 0x28) = 0;
     }
     return;
 }
@@ -373,13 +373,13 @@ void TemporalClass::Let_Go()
 
 namespace seed_006e26f0 {
 
-void __fastcall FUN_006e26f0(int param_1)
+void __fastcall FUN_006e26f0(int temporal_address)
 {
-    *(unsigned int *)(param_1 + 0x28) = 0;
-    *(unsigned int *)(param_1 + 0x44) = 0;
-    *(unsigned int *)(param_1 + 0x40) = 0;
-    *(unsigned int *)(param_1 + 0x3c) = 0;
-    *(unsigned int *)(param_1 + 0x38) = 0;
+    *(unsigned int *)(temporal_address + 0x28) = 0;
+    *(unsigned int *)(temporal_address + 0x44) = 0;
+    *(unsigned int *)(temporal_address + 0x40) = 0;
+    *(unsigned int *)(temporal_address + 0x3c) = 0;
+    *(unsigned int *)(temporal_address + 0x38) = 0;
     return;
 }
 

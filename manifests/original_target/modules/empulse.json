@@ -163,7 +163,7 @@
    "padding_bytes": 11
   },
   {
-   "symbol": "?FUN_004b53d0@seed_004b53d0@@YGHIII@Z",
+   "symbol": "?Save_004b53d0@seed_004b53d0@@YGHIII@Z",
    "entry": "004b53d0",
    "body_bytes": 29,
    "padding_bytes": 3
@@ -1043,10 +1043,6 @@
    "address": "00410220"
   },
   {
-   "symbol": "?FUN_004100c0@seed_004b53d0@@YGIHHH@Z",
-   "address": "004100c0"
-  },
-  {
    "symbol": "?FUN_00781d3b@seed_004b57c0@@YAXI@Z",
    "address": "00781d3b"
   },
@@ -1137,6 +1133,10 @@
   {
    "symbol": "?Save@EMPulseClass@@UAGJPAUIStream@@H@Z",
    "address": null
+  },
+  {
+   "symbol": "?Save_004100c0@seed_004b53d0@@YGIHHH@Z",
+   "address": "004100c0"
   },
   {
    "symbol": "?Size_Of@EMPulseClass@@UBEHXZ",

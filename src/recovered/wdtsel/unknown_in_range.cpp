@@ -4,18 +4,15 @@
 // Referenced from 15 sites (computed call, data).
 // Ghidra prototype: bool __fastcall unknown_in_range_00730360(int param_1)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00730360 {
 
 bool __fastcall unknown_in_range_00730360(int self)
 {
-    return *(uint *)(self + 8) < *(uint *)(*(int *)(self + 4) + 0x10);
+    return *(unsigned int *)(self + 8) < *(unsigned int *)(*(int *)(self + 4) + 0x10);
 }
 
 }  // namespace seed_00730360

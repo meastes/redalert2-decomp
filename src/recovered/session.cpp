@@ -1676,11 +1676,11 @@ bool UnknownSessionState::Unknown_006728D0(int color)
 
 
 class Leaf_6729f0 { public: unsigned int get(); };
-unsigned int Leaf_6729f0::get() { unsigned int ecx=(unsigned int)this, eax=0, edx=0; unsigned char al=0; edx = *(unsigned int*)(ecx + 0x128); eax = 0xfffffffe; if (edx == eax) goto L672a05; eax = *(unsigned int*)(ecx + 0x124); L672a05:; return eax; }
+unsigned int Leaf_6729f0::get() { unsigned int session_address=(unsigned int)this, result=0, sentinel_value=0; unsigned char unused_byte=0; sentinel_value = *(unsigned int*)(session_address + 0x128); result = 0xfffffffe; if (sentinel_value == result) goto L672a05; result = *(unsigned int*)(session_address + 0x124); L672a05:; return result; }
 
 
 class Leaf_672a10 { public: unsigned int get(); };
-unsigned int Leaf_672a10::get() { unsigned int ecx=(unsigned int)this, eax=0, edx=0; unsigned char al=0; edx = *(unsigned int*)(ecx + 0x120); eax = 0xfffffffe; if (edx == eax) goto L672a25; eax = *(unsigned int*)(ecx + 0x11c); L672a25:; return eax; }
+unsigned int Leaf_672a10::get() { unsigned int session_address=(unsigned int)this, result=0, sentinel_value=0; unsigned char unused_byte=0; sentinel_value = *(unsigned int*)(session_address + 0x120); result = 0xfffffffe; if (sentinel_value == result) goto L672a25; result = *(unsigned int*)(session_address + 0x11c); L672a25:; return result; }
 
 
 // A random HouseTypes index of a country that is Multiplay and not MultiplayPassive (expanded into 0x00672A30).
@@ -1788,15 +1788,15 @@ void UnknownDescribed_00671fa0::unknown_set_description(wchar_t const *text)
 
 namespace seed_006720c0 {
 
-extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern unsigned int  FUN_00781f20(unsigned char *first_buffer, unsigned char *second_buffer);
 extern "C" char s_RandMap_Sed_007e16e8[];
 
-bool __fastcall FUN_006720c0(int param_1)
+bool __fastcall FUN_006720c0(int session_address)
 {
-    int iVar1;
+    int comparison_result;
 
-    iVar1 = (int)(FUN_00781f20((unsigned char *)(param_1 + 0x58), (unsigned char *)(s_RandMap_Sed_007e16e8)));
-    return iVar1 == 0;
+    comparison_result = (int)(FUN_00781f20((unsigned char *)(session_address + 0x58), (unsigned char *)(s_RandMap_Sed_007e16e8)));
+    return comparison_result == 0;
 }
 
 }  // namespace seed_006720c0
@@ -1814,15 +1814,15 @@ bool __fastcall FUN_006720c0(int param_1)
 
 namespace seed_00672140 {
 
-extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern unsigned int  FUN_00781f20(unsigned char *first_buffer, unsigned char *second_buffer);
 extern "C" char s_RandMap_Sed_007e16e8[];
 
-bool __fastcall FUN_00672140(int param_1)
+bool __fastcall FUN_00672140(int session_address)
 {
-    int iVar1;
+    int comparison_result;
 
-    iVar1 = (int)(FUN_00781f20((unsigned char *)(param_1 + 0x658), (unsigned char *)(s_RandMap_Sed_007e16e8)));
-    return iVar1 == 0;
+    comparison_result = (int)(FUN_00781f20((unsigned char *)(session_address + 0x658), (unsigned char *)(s_RandMap_Sed_007e16e8)));
+    return comparison_result == 0;
 }
 
 }  // namespace seed_00672140
@@ -1840,20 +1840,20 @@ bool __fastcall FUN_00672140(int param_1)
 
 namespace seed_00672810 {
 
-void __fastcall FUN_00672810(int param_1)
+void __fastcall FUN_00672810(int object_address)
 {
-    unsigned int *puVar1;
-    int iVar2;
+    unsigned int *entry_words;
+    int remaining;
 
-    *(unsigned int *)(param_1 + 0x24) = 0;
-    puVar1 = (unsigned int *)(param_1 + 0x6c);
-    iVar2 = (int)(8);
+    *(unsigned int *)(object_address + 0x24) = 0;
+    entry_words = (unsigned int *)(object_address + 0x6c);
+    remaining = (int)(8);
     do {
-        puVar1[-8] = 0xffffffff;
-        *puVar1 = 0xffffffff;
-        puVar1 = (unsigned int *)(puVar1 + 1);
-        iVar2 = (int)(iVar2 + -1);
-    } while (iVar2 != 0);
+        entry_words[-8] = 0xffffffff;
+        *entry_words = 0xffffffff;
+        entry_words = (unsigned int *)(entry_words + 1);
+        remaining = (int)(remaining + -1);
+    } while (remaining != 0);
     return;
 }
 
@@ -2150,21 +2150,21 @@ void UnknownSessionState::Allocate_Ports_00673090()
 
 namespace seed_00672f20 {
 
-struct Owner_00672f20 { void FUN_00672f20(int param_2); };
+struct Owner_00672f20 { void FUN_00672f20(int index_or_remaining); };
 
-void Owner_00672f20::FUN_00672f20(int param_2)
+void Owner_00672f20::FUN_00672f20(int index_or_remaining)
 {
-    int param_1 = (int)this;
-    unsigned short *puVar1;
+    int session_address = (int)this;
+    unsigned short *entry_words;
 
-    if (param_2 < 7) {
-        puVar1 = (unsigned short *)(param_1 + 0x3022 + param_2 * 2);
-        param_2 = (int)(7 - param_2);
+    if (index_or_remaining < 7) {
+        entry_words = (unsigned short *)(session_address + 0x3022 + index_or_remaining * 2);
+        index_or_remaining = (int)(7 - index_or_remaining);
         do {
-            *puVar1 = puVar1[1];
-            puVar1 = (unsigned short *)(puVar1 + 1);
-            param_2 = (int)(param_2 + -1);
-        } while (param_2 != 0);
+            *entry_words = entry_words[1];
+            entry_words = (unsigned short *)(entry_words + 1);
+            index_or_remaining = (int)(index_or_remaining + -1);
+        } while (index_or_remaining != 0);
     }
     return;
 }
@@ -2172,8 +2172,8 @@ void Owner_00672f20::FUN_00672f20(int param_2)
 }  // namespace seed_00672f20
 
 
-class Leaf_673820 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_673820::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(ecx + 4); ecx = a1; eax = *(unsigned int*)(eax + ecx*4); return eax; }
+class Leaf_673820 { public: unsigned int get(unsigned int index); };
+unsigned int Leaf_673820::get(unsigned int index) { unsigned int vector_or_index = (unsigned int)this; unsigned int buffer_or_element; unsigned int unused_value; buffer_or_element = *(unsigned int*)(vector_or_index + 4); vector_or_index = index; buffer_or_element = *(unsigned int*)(buffer_or_element + vector_or_index*4); return buffer_or_element; }
 
 
 extern "C" void __cdecl release_6738d0(void*);

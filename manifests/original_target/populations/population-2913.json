@@ -4,8 +4,8 @@
     "id": "population-2913",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "7b0a87d11cb19d03bec2ef068c4b29504bdf36b2282c547b2a2efae5c6fe0915",
-    "historical_acceptance_sha256": "2d6c90b2035195414fa3b221ec6484c0a66fb981ef0e1b44ff5678ad9b3af19c",
+    "historical_population_sha256": "27f962b77da1924c1e1a974ea37c61272ae305dfa1748a3ed79c50943d67ac16",
+    "historical_acceptance_sha256": "9ef8d52200ab07aba481c3c76bd92b23d984ab8efbb7296ee337c9c9228c6736",
     "separate_units": true
   },
   "references": {
@@ -4730,7 +4730,7 @@
           "resolved": 3672654
         }
       ],
-      "source_sha256": "e00e1e19ebc5ee81e79a2c3ab1fa8f247f226e22a8733d3b79f293ecb8d2cd20",
+      "source_sha256": "2db112973b79b697084d2d21db8075f7e2ea3388303b66f5e922e2136dadd106",
       "source": "src/recovered/audbag/FindSampleIndex.cpp",
       "population": "population-2913",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -5126,7 +5126,7 @@
           "resolved": 8018660
         }
       ],
-      "source_sha256": "20b60bbfa800d8ea4b0ebdddd77c7348c71832d17480ae2b25a9db252e8656c5",
+      "source_sha256": "06cd4e32ea86d060fbef5b56d8f896ab0d070ecbe67098ed593a2b85f862e472",
       "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/SubzoneTrackingStruct_Constructor.cpp",
       "population": "population-2913",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -5168,7 +5168,7 @@
           "resolved": 63781
         }
       ],
-      "source_sha256": "be836bb752af0a5e3b61b94209205d26a0eed3c22d45cde417b78e7161f10de4",
+      "source_sha256": "52891ff81870d1e38d8be957a733d4b01fd4f4a362dd3a797664fc9f11f3ed43",
       "source": "src/recovered/classes/MultiplayerManBattle/005a74f0.cpp",
       "population": "population-2913",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -5604,7 +5604,7 @@
           "resolved": 4293956085
         }
       ],
-      "source_sha256": "734e73444e57b2c791f2c6cf7e5f5f56cfafff0f64b16bca22ca9746d7ddb96d",
+      "source_sha256": "c5b164896387b5ee0c135b2ea81919b494fbdb579132c8a65bc9644ba2d7003b",
       "source": "src/recovered/wdtsel/rc_ptr_dtor.cpp",
       "population": "population-2913",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",

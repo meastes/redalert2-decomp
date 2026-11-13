@@ -11,12 +11,12 @@
 
 namespace seed_005b69e0 {
 
-extern void  FUN_007825e8(LPVOID param_1);
+extern void  FUN_007825e8(LPVOID allocation_address);
 
-void __fastcall MSSfx_Destructor_005b69e0(int *param_1)
+void __fastcall MSSfx_Destructor_005b69e0(int *object_words)
 {
-    if (*param_1 != 0) {
-        FUN_007825e8((LPVOID)(*param_1));
+    if (*object_words != 0) {
+        FUN_007825e8((LPVOID)(*object_words));
     }
     return;
 }

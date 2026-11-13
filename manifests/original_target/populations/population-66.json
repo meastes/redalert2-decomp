@@ -4,8 +4,8 @@
     "id": "population-66",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "bf09919c37f3b08f5d75fcff47802c8314a595aec5c7088d2bdf3f2a4989e332",
-    "historical_acceptance_sha256": "1aa84618ec0fd63ca4cc816c489182e0f14b5012c98d66d756481f0765a95da1"
+    "historical_population_sha256": "763dfb816874c2533dc0e46e465f36990144dd8bdbbbf91ccac64df43138f00b",
+    "historical_acceptance_sha256": "093b2b2bb006db053619e679eb3f281dfb1fd7b441049e8fa1a5b26ddd9105a5"
   },
   "references": {
     "?FUN_0051afa0@": 5353376,
@@ -815,7 +815,7 @@
           "resolved": 1943584
         }
       ],
-      "source_sha256": "e7f4a9258e74b4eb014e05752d23823b819480d0adb59c5acaeeed36ab3d56c2",
+      "source_sha256": "5e40746640588595fc51f91916bfa92bce2ad1bbd92c33ee6c93d135a1fc29bc",
       "source": "src/recovered/classes/MultiplayerManBattle/005a7500.cpp",
       "source_order": 7800,
       "population": "population-66",
@@ -849,7 +849,7 @@
           "resolved": 945214
         }
       ],
-      "source_sha256": "67435b5298ccc25570f97659cc5087d157cfd32dc23fd6837cff55ef8942290e",
+      "source_sha256": "6c6b66e886d2e0ec5569eb58cfaddced79ad09a467531ad0e8f4610d3f63e471",
       "source": "src/recovered/straw/SubTitle_Destructor.cpp",
       "source_order": 7907,
       "population": "population-66",
@@ -907,7 +907,7 @@
           "resolved": 951589
         }
       ],
-      "source_sha256": "51f17d555171d52039a7a89906ddd2e105ddfc8f5abdd351eeff3b07f307469f",
+      "source_sha256": "326606d9a2eefb05e33e4b7ce0abd7a725fcebb71c917ed50224e9aa53035ab6",
       "source": "src/recovered/0069b120.cpp",
       "source_order": 7908,
       "population": "population-66",
@@ -999,7 +999,7 @@
           "resolved": 334164
         }
       ],
-      "source_sha256": "1fab9347be1fcb20639485c3f2202b17aa4ef352bcc903a7bd299fe712ea5936",
+      "source_sha256": "a5110ffe8e5f58a76d1cb370159cb6f5076ffee384cbe939e51ed4e552996c09",
       "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/scalar_deleting_destructor.cpp",
       "source_order": 7940,
       "population": "population-66",
@@ -1041,7 +1041,7 @@
           "resolved": 334132
         }
       ],
-      "source_sha256": "1906913a2055e2ff91fcd48e46c306aa5196bdd7fac0800bb2224227501969f2",
+      "source_sha256": "20f3a54ad7bcf6f88345a506ba32fbc3ccf4e0d2d94bb6476b4d56c31323510d",
       "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/scalar_deleting_destructor.cpp",
       "source_order": 7941,
       "population": "population-66",

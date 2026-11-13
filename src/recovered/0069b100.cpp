@@ -7,18 +7,16 @@
 // Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
 #include "shared/ghidra_types.hpp"
 
 namespace seed_0069b100 {
 
-struct Owner_0069b100 { void SubTitle_Set_RGB_Color_0069b100(undefined1 param_2, undefined1 param_3, uint param_4); };
+struct Owner_0069b100 { void SubTitle_Set_RGB_Color_0069b100(undefined1 high_byte, undefined1 middle_byte, uint low_value); };
 
-void Owner_0069b100::SubTitle_Set_RGB_Color_0069b100(undefined1 param_2, undefined1 param_3, uint param_4)
+void Owner_0069b100::SubTitle_Set_RGB_Color_0069b100(undefined1 high_byte, undefined1 middle_byte, uint low_value)
 {
-    int param_1 = (int)this;
-    *(uint *)(param_1 + 8) = (uint)CONCAT11(param_2,param_3) << 8 | param_4 & 0xff;
+    int object_address = (int)this;
+    *(uint *)(object_address + 8) = (uint)CONCAT11(high_byte,middle_byte) << 8 | low_value & 0xff;
     return;
 }
 

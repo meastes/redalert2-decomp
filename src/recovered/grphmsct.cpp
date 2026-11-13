@@ -171,9 +171,9 @@ bool GraphicMenuShortcutItem::Is_Input_Key(int key)
 
 namespace seed_004e0690 {
 
-bool __fastcall FUN_004e0690(int param_1)
+bool __fastcall FUN_004e0690(int cursor_address)
 {
-    return *(unsigned int *)(param_1 + 8) < *(unsigned int *)(*(int *)(param_1 + 4) + 0x10);
+    return *(unsigned int *)(cursor_address + 8) < *(unsigned int *)(*(int *)(cursor_address + 4) + 0x10);
 }
 
 }  // namespace seed_004e0690
@@ -194,27 +194,27 @@ bool __fastcall FUN_004e0690(int param_1)
 
 namespace seed_004e06a0 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a2c08;
 
-struct Owner_004e06a0 { unsigned int * FUN_004e06a0(unsigned char param_2); };
+struct Owner_004e06a0 { unsigned int * FUN_004e06a0(unsigned char deletion_flags); };
 
-unsigned int * Owner_004e06a0::FUN_004e06a0(unsigned char param_2)
+unsigned int * Owner_004e06a0::FUN_004e06a0(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007a2c08);
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a2c08);
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_004e06a0
 
 
 class Leaf_4e06c0 { public: unsigned int get(); };
-unsigned int Leaf_4e06c0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; *(unsigned int*)(eax + 8) = (*(unsigned int*)(eax + 8)) + 1; return eax; }
+unsigned int Leaf_4e06c0::get() { unsigned int cursor_address = (unsigned int)this; unsigned int result_address; unsigned int unused_value; result_address = cursor_address; *(unsigned int*)(result_address + 8) = (*(unsigned int*)(result_address + 8)) + 1; return result_address; }
 
 
 class Leaf_4e06d0 { public: unsigned int get(); };
-unsigned int Leaf_4e06d0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; *(unsigned int*)(eax + 8) = (*(unsigned int*)(eax + 8)) - 1; return eax; }
+unsigned int Leaf_4e06d0::get() { unsigned int cursor_address = (unsigned int)this; unsigned int result_address; unsigned int unused_value; result_address = cursor_address; *(unsigned int*)(result_address + 8) = (*(unsigned int*)(result_address + 8)) - 1; return result_address; }

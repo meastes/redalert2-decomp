@@ -3086,24 +3086,24 @@ Cell ObjectClass::unknown_slot104() const
 }
 
 
-class Leaf_41b2d0 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_41b2d0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+class Leaf_41b2d0 { public: unsigned int get(unsigned int unused_argument_1); };
+unsigned int Leaf_41b2d0::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; return zero_value; }
 
 
-class Leaf_41b2e0 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_41b2e0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+class Leaf_41b2e0 { public: unsigned int get(unsigned int unused_argument_1); };
+unsigned int Leaf_41b2e0::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; return zero_value; }
 
 
-class Leaf_41b2f0 { public: void get(unsigned int a1); };
-void Leaf_41b2f0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_41b2f0 { public: void get(unsigned int unused_argument_1); };
+void Leaf_41b2f0::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 class Leaf_41b300 { public: bool get(); };
 bool Leaf_41b300::get() { return false; }
 
 
-class Leaf_41b310 { public: void get(unsigned int a1); };
-void Leaf_41b310::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_41b310 { public: void get(unsigned int unused_argument_1); };
+void Leaf_41b310::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 // 0x0041b360: function not yet identified
@@ -3181,9 +3181,9 @@ bool Leaf_41b440::get() { return false; }
 
 namespace seed_0041b450 {
 
-bool __fastcall FUN_0041b450(int param_1)
+bool __fastcall FUN_0041b450(int aircraft_address)
 {
-    return *(int *)(param_1 + 0x4c4) != 0;
+    return *(int *)(aircraft_address + 0x4c4) != 0;
 }
 
 }  // namespace seed_0041b450
@@ -3218,16 +3218,16 @@ class Leaf_41b510 { public: void get(); };
 void Leaf_41b510::get() {  }
 
 
-class Leaf_41b520 { public: void get(unsigned int a1); };
-void Leaf_41b520::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_41b520 { public: void get(unsigned int unused_argument_1); };
+void Leaf_41b520::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_41b530 { public: void get(unsigned int a1, unsigned int a2); };
-void Leaf_41b530::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_41b530 { public: void get(unsigned int unused_argument_1, unsigned int unused_argument_2); };
+void Leaf_41b530::get(unsigned int unused_argument_1, unsigned int unused_argument_2) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_41b540 { public: void get(unsigned int a1); };
-void Leaf_41b540::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_41b540 { public: void get(unsigned int unused_argument_1); };
+void Leaf_41b540::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 // FootClass::unknown_slot178 (0x0041B550, FootClass slot 178): the inline
@@ -3235,8 +3235,8 @@ void Leaf_41b540::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; 
 // that reference it; no source of its own.
 
 
-class Leaf_41b560 { public: void get(unsigned int a1); };
-void Leaf_41b560::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0x458) = eax; }
+class Leaf_41b560 { public: void get(unsigned int unknown_0x458_value); };
+void Leaf_41b560::get(unsigned int unknown_0x458_value) { unsigned int object_address = (unsigned int)this; unsigned int unknown_0x458; unsigned int unused_value; unknown_0x458 = unknown_0x458_value; *(unsigned int*)(object_address + 0x458) = unknown_0x458; }
 
 
 // int AircraftClass::Size_Of() const (0x0041B570, slot 12): inline in shared/aircraft.hpp, emitted with the aircraft's vtable; no source of its own.

@@ -366,7 +366,7 @@ HRESULT __stdcall LightSourceClass::Load(IStream *stream)
 // Owner: LightSourceClass, virtual slot 6 (vtable +0x18) (from RTTI/vtables).
 // Body: 29 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: int FUN_00537bf0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+// Ghidra prototype: int Save_00537bf0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -374,17 +374,17 @@ HRESULT __stdcall LightSourceClass::Load(IStream *stream)
 
 namespace seed_00537bf0 {
 
-extern unsigned int __stdcall FUN_004100c0(int, int, int);
+extern unsigned int __stdcall Save_004100c0(int, int, int);
 
-int __stdcall FUN_00537bf0(unsigned int param_1, unsigned int param_2, unsigned int param_3)
+int __stdcall Save_00537bf0(unsigned int object_address, unsigned int stream_address, unsigned int clear_dirty)
 {
-    int iVar1;
+    int result;
 
-    iVar1 = (int)(FUN_004100c0((int)(param_1), (int)(param_2), (int)(param_3)));
-    if (iVar1 >= 0) {
-        iVar1 = (int)(0);
+    result = (int)(Save_004100c0((int)(object_address), (int)(stream_address), (int)(clear_dirty)));
+    if (result >= 0) {
+        result = (int)(0);
     }
-    return iVar1;
+    return result;
 }
 
 }  // namespace seed_00537bf0
@@ -412,7 +412,7 @@ unsigned int Leaf_537c20::get() { return 0x36; }
 // Owner: DynamicVectorClass<LightSourceClass::PendingCellClass *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
 // Body: 42 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: void __fastcall FUN_00537d40(int param_1)
+// Ghidra prototype: void __fastcall Clear_00537d40(int param_1)
 // Callees with accepted source:
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //
@@ -422,17 +422,17 @@ unsigned int Leaf_537c20::get() { return 0x36; }
 
 namespace seed_00537d40 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 
-void __fastcall FUN_00537d40(int param_1)
+void __fastcall Clear_00537d40(int vector_address)
 {
-    *(unsigned int *)(param_1 + 0x10) = 0;
-    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
-        *(unsigned int *)(param_1 + 4) = 0;
+    *(unsigned int *)(vector_address + 0x10) = 0;
+    if ((*(int *)(vector_address + 4) != 0) && (*(char *)(vector_address + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(vector_address + 4)));
+        *(unsigned int *)(vector_address + 4) = 0;
     }
-    *(unsigned char *)(param_1 + 0xd) = 0;
-    *(unsigned int *)(param_1 + 8) = 0;
+    *(unsigned char *)(vector_address + 0xd) = 0;
+    *(unsigned int *)(vector_address + 8) = 0;
     return;
 }
 

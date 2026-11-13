@@ -95,9 +95,9 @@ namespace seed_0072bea0 {
 extern void __fastcall FUN_00639710(void);
 extern "C" void* PTR_FUN_007af2d8;
 
-void __fastcall FUN_0072bea0(unsigned int *param_1)
+void __fastcall FUN_0072bea0(unsigned int *object_words)
 {
-    *param_1 = (unsigned int)(&PTR_FUN_007af2d8);
+    *object_words = (unsigned int)(&PTR_FUN_007af2d8);
     FUN_00639710();
     return;
 }
@@ -413,20 +413,20 @@ bool WDTState::unknown_72c490(void *data, int length)
 namespace seed_0072c9d0 {
 
 extern void __fastcall FUN_00639710(void);
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007af2d8;
 
-struct Owner_0072c9d0 { unsigned int * FUN_0072c9d0(unsigned char param_2); };
+struct Owner_0072c9d0 { unsigned int * FUN_0072c9d0(unsigned char deletion_flags); };
 
-unsigned int * Owner_0072c9d0::FUN_0072c9d0(unsigned char param_2)
+unsigned int * Owner_0072c9d0::FUN_0072c9d0(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007af2d8);
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007af2d8);
     FUN_00639710();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_0072c9d0

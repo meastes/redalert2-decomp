@@ -18,17 +18,17 @@
 
 namespace seed_005ab5a0 {
 
-struct Callee_005b6cd0 { void FUN_005b6cd0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned char param_6, unsigned int param_7); };
+struct Callee_005b6cd0 { void FUN_005b6cd0(unsigned int name_address, unsigned int description_address, unsigned int ini_name_address, unsigned int unknown_string_address, unsigned char unknown_flag, unsigned int mode_id); };
 extern "C" void* PTR_FUN_007a6b8c;
 
-struct Owner_005ab5a0 { unsigned int * FUN_005ab5a0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7); };
+struct Owner_005ab5a0 { unsigned int * FUN_005ab5a0(unsigned int name_address, unsigned int description_address, unsigned int ini_name_address, unsigned int unknown_string_address, unsigned int unknown_flag, unsigned int mode_id); };
 
-unsigned int * Owner_005ab5a0::FUN_005ab5a0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7)
+unsigned int * Owner_005ab5a0::FUN_005ab5a0(unsigned int name_address, unsigned int description_address, unsigned int ini_name_address, unsigned int unknown_string_address, unsigned int unknown_flag, unsigned int mode_id)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    ((Callee_005b6cd0*)(param_1))->FUN_005b6cd0((unsigned int)(param_2), (unsigned int)(param_3), (unsigned int)(param_4), (unsigned int)(param_5), (unsigned char)(param_6), (unsigned int)(param_7));
-    *param_1 = (unsigned int)(&PTR_FUN_007a6b8c);
-    return param_1;
+    unsigned int * object_words = (unsigned int *)this;
+    ((Callee_005b6cd0*)(object_words))->FUN_005b6cd0((unsigned int)(name_address), (unsigned int)(description_address), (unsigned int)(ini_name_address), (unsigned int)(unknown_string_address), (unsigned char)(unknown_flag), (unsigned int)(mode_id));
+    *object_words = (unsigned int)(&PTR_FUN_007a6b8c);
+    return object_words;
 }
 
 }  // namespace seed_005ab5a0
@@ -50,9 +50,9 @@ namespace seed_005ab5e0 {
 extern void __fastcall FUN_005b6e20(void);
 extern "C" void* PTR_FUN_007a6b8c;
 
-void __fastcall FUN_005ab5e0(unsigned int *param_1)
+void __fastcall FUN_005ab5e0(unsigned int *object_words)
 {
-    *param_1 = (unsigned int)(&PTR_FUN_007a6b8c);
+    *object_words = (unsigned int)(&PTR_FUN_007a6b8c);
     FUN_005b6e20();
     return;
 }
@@ -266,20 +266,20 @@ bool MultiplayerSiege::SpawnBaseUnits(HouseClass *house, int *money)
 namespace seed_005abba0 {
 
 extern void __fastcall FUN_005b6e20(void);
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a6b8c;
 
-struct Owner_005abba0 { unsigned int * FUN_005abba0(unsigned char param_2); };
+struct Owner_005abba0 { unsigned int * FUN_005abba0(unsigned char deletion_flags); };
 
-unsigned int * Owner_005abba0::FUN_005abba0(unsigned char param_2)
+unsigned int * Owner_005abba0::FUN_005abba0(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007a6b8c);
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a6b8c);
     FUN_005b6e20();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_005abba0

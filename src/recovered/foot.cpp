@@ -2686,8 +2686,8 @@ int FootClass::unknown_slot303()
 }
 
 
-class Leaf_4c9bc0 { public: void get(unsigned int a1, unsigned int a2); };
-void Leaf_4c9bc0::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_4c9bc0 { public: void get(unsigned int unused_argument_1, unsigned int unused_argument_2); };
+void Leaf_4c9bc0::get(unsigned int unused_argument_1, unsigned int unused_argument_2) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 // bool FootClass::Limbo() (0x004C9BD0)
@@ -3943,12 +3943,12 @@ FootClass *FootClass::unknown_4ccfc0()
 }
 
 
-class Leaf_4cd060 { public: void get(unsigned int a1); };
-void Leaf_4cd060::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_4cd060 { public: void get(unsigned int unused_argument_1); };
+void Leaf_4cd060::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_4cd070 { public: void get(unsigned int a1); };
-void Leaf_4cd070::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_4cd070 { public: void get(unsigned int unused_argument_1); };
+void Leaf_4cd070::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 // bool FootClass::unknown_slot202() (0x004CD080)
@@ -4197,7 +4197,7 @@ TechnoClass *FootClass::unknown_slot299(DynamicVectorClass<TechnoTypeClass *> co
 
 
 class Leaf_4cd9b0 { public: void get(); };
-void Leaf_4cd9b0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; *(unsigned int*)(ecx + 0x490) = eax; *(unsigned int*)(ecx + 0x494) = eax; }
+void Leaf_4cd9b0::get() { unsigned int foot_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; *(unsigned int*)(foot_address + 0x490) = zero_value; *(unsigned int*)(foot_address + 0x494) = zero_value; }
 
 
 // int FootClass::unknown_slot268(UnknownSlot268Arg const *arg) (0x004CD9C0)
@@ -4245,12 +4245,12 @@ int FootClass::unknown_slot268(UnknownSlot268Arg const *arg)
 
 namespace seed_004cda80 {
 
-void __fastcall FUN_004cda80(int param_1)
+void __fastcall FUN_004cda80(int foot_address)
 {
-    *(unsigned int *)(param_1 + 0x4b4) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x4b8) = 0;
-    *(unsigned int *)(param_1 + 0x4bc) = 0;
-    *(unsigned char *)(param_1 + 0x4c1) = 0;
+    *(unsigned int *)(foot_address + 0x4b4) = 0xffffffff;
+    *(unsigned int *)(foot_address + 0x4b8) = 0;
+    *(unsigned int *)(foot_address + 0x4bc) = 0;
+    *(unsigned char *)(foot_address + 0x4c1) = 0;
     return;
 }
 
@@ -4269,9 +4269,9 @@ void __fastcall FUN_004cda80(int param_1)
 
 namespace seed_004cdaa0 {
 
-bool __fastcall FUN_004cdaa0(int param_1)
+bool __fastcall FUN_004cdaa0(int foot_address)
 {
-    return *(int *)(param_1 + 0x4b4) != -1;
+    return *(int *)(foot_address + 0x4b4) != -1;
 }
 
 }  // namespace seed_004cdaa0
@@ -4325,9 +4325,9 @@ void FootClass::unknown_4cdb60()
 
 namespace seed_004cdbd0 {
 
-bool __fastcall FUN_004cdbd0(int param_1)
+bool __fastcall FUN_004cdbd0(int foot_address)
 {
-    return *(int *)(param_1 + 0x4b4) == 0x1d;
+    return *(int *)(foot_address + 0x4b4) == 0x1d;
 }
 
 }  // namespace seed_004cdbd0
@@ -4451,14 +4451,14 @@ void* Leaf_4cde10::get(unsigned int flags) { cleanup(); if (flags & 1) release_4
 
 namespace seed_004cde90 {
 
-extern void __stdcall FUN_00795940(unsigned int param_1);
+extern void __stdcall FUN_00795940(unsigned int error_code);
 
-int __fastcall FUN_004cde90(int *param_1)
+int __fastcall FUN_004cde90(int *pointer_words)
 {
-    if (*param_1 == 0) {
+    if (*pointer_words == 0) {
         FUN_00795940((unsigned int)(0x80004003));
     }
-    return *param_1;
+    return *pointer_words;
 }
 
 }  // namespace seed_004cde90
