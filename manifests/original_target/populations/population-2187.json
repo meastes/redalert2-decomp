@@ -4,8 +4,8 @@
     "id": "population-2187",
     "inventory_sha256": "5216fb99804e375d0070b29208687a2378263fdbf466a4c95f37044fc1114f03",
     "gaps_sha256": "f7bf53817f02e69b45ae9a258416028f0ba47d2a5e2a2a9b1f048f9f37106f71",
-    "historical_population_sha256": "af0f7f7e544c93820deb88f94033d4d425d61710f5e82a276b643622eae89c26",
-    "historical_acceptance_sha256": "f1252afda2c46630f3fb0500e0dec10efd66c901719a01e2e20a0b8c4f825bba",
+    "historical_population_sha256": "6fa7a958413b7c890d6ffeda0356c7adc69516f56dab46b554d345da0bdc1b73",
+    "historical_acceptance_sha256": "bc50f5c06d240f8d5b11d13a002841dc2011baa1258803a82eac8ab36d91b1a2",
     "separate_units": true
   },
   "references": {
@@ -2920,12 +2920,12 @@
         }
       ],
       "source_sha256": "cf8ccd6d6020c3d775eace81efaec85043df6eb06bcd182af0e70029f937b379",
-      "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_Fetch_006738b0.cpp",
+      "source": "src/recovered/classes/VectorClass_Wstring/Fetch.cpp",
       "population": "population-2187",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_Wstring_Fetch_006738b0",
+      "semantic_name": "Fetch",
       "source_order": 79202
     },
     {
@@ -3030,12 +3030,12 @@
         }
       ],
       "source_sha256": "512b9c0ce171c3e4266f047f4932ff414e47eb83189607437b6959938cddbe28",
-      "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_Resize_00673cf0.cpp",
+      "source": "src/recovered/classes/VectorClass_Wstring/Resize.cpp",
       "population": "population-2187",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_Wstring_Resize_00673cf0",
+      "semantic_name": "Resize",
       "source_order": 79204
     },
     {
@@ -3073,12 +3073,12 @@
         }
       ],
       "source_sha256": "1b0db623e1ccc514b141acf0bf7bb927bc8ba08161b2956eabb51253d901d1af",
-      "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_Clear_00673e30.cpp",
+      "source": "src/recovered/classes/VectorClass_Wstring/Clear.cpp",
       "population": "population-2187",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_Wstring_Clear_00673e30",
+      "semantic_name": "Clear",
       "source_order": 79205
     },
     {
@@ -3407,12 +3407,12 @@
         }
       ],
       "source_sha256": "f396501e33ba8cd3027e0a1579bb2af3e06148d46b979abfea6f851bbfe9ef11",
-      "source": "src/recovered/classes/VectorClass_SwizzlePointerClass/VectorClass_SwizzlePointerClass_Resize_0069fe80.cpp",
+      "source": "src/recovered/classes/VectorClass_SwizzlePointerClass/Resize.cpp",
       "population": "population-2187",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SwizzlePointerClass_Resize_0069fe80",
+      "semantic_name": "Resize",
       "source_order": 79225
     },
     {
@@ -3605,12 +3605,12 @@
         }
       ],
       "source_sha256": "9353c8361123ac848406946e549a72382848ea570038068bf459848d8f7067e7",
-      "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_Fetch_0072afd0.cpp",
+      "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/Fetch.cpp",
       "population": "population-2187",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_rc_ptr_WorldDominationTour__Territory_Fetch_0072afd0",
+      "semantic_name": "Fetch",
       "source_order": 79251
     },
     {
@@ -3827,12 +3827,12 @@
         }
       ],
       "source_sha256": "dbd7c21bab737626febfc7d90ec497547c8ae94ebff2f6d7677e4408e0f39233",
-      "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Fetch_0072ca70.cpp",
+      "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/Fetch.cpp",
       "population": "population-2187",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_rc_ptr_WDTTerritory_Fetch_0072ca70",
+      "semantic_name": "Fetch",
       "source_order": 79259
     },
     {
@@ -3928,12 +3928,12 @@
         }
       ],
       "source_sha256": "43eae2eafc0f148630dbddbbb87c487a6827cd9144069246199ce461fbf54bbe",
-      "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Resize_0072cbd0.cpp",
+      "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/Resize.cpp",
       "population": "population-2187",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_rc_ptr_WDTTerritory_Resize_0072cbd0",
+      "semantic_name": "Resize",
       "source_order": 79261
     },
     {
@@ -3954,12 +3954,12 @@
       "full_extent_sha256": "8230d93ecd046519a1228beb5e8cbed35b12310bf5ad000617916c07b45e6f36",
       "relocations": [],
       "source_sha256": "d06903d0dacfc908cda073ce90deb151ac107c1198400a726094b0e8f57931cc",
-      "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Clear_0072ccf0.cpp",
+      "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/Clear.cpp",
       "population": "population-2187",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_rc_ptr_WDTTerritory_Clear_0072ccf0",
+      "semantic_name": "Clear",
       "source_order": 79262
     },
     {
@@ -4142,12 +4142,12 @@
         }
       ],
       "source_sha256": "6d12bfa638bab8f4c3389e90b096613bb5166a407fd39a84f55a66cbda6e64af",
-      "source": "src/recovered/classes/VectorClass_Rect/VectorClass_Rect_Resize_0058e5a0.cpp",
+      "source": "src/recovered/classes/VectorClass_Rect/Resize.cpp",
       "population": "population-2187",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_Rect_Resize_0058e5a0",
+      "semantic_name": "Resize",
       "source_order": 79267
     }
   ]

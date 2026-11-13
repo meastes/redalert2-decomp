@@ -4,8 +4,8 @@
     "id": "population-4378",
     "inventory_sha256": "b3bd2ecf3efc152c46932e33b18c72b7bcc7a53bf12c2be63e594e123f7a15f4",
     "gaps_sha256": "4a5690b66c405687735ff5bece50400359e5f27481176c79472b35d6d2a919b4",
-    "historical_population_sha256": "7cab55cd1e92709d7f80aa1de488adae957bcd58243b53a6c6b89fe601824a0b",
-    "historical_acceptance_sha256": "65b30c93f6462780c5e751ec24244a1be62f87a44413069d47dbc144973c6f17"
+    "historical_population_sha256": "f213a3eee8e7ad7cf47a2d7721daf01d59e3bc23a1c4a04aafe08c991adca602",
+    "historical_acceptance_sha256": "c79d27fcfbf0d843c4828008f5c8245103ae65ac7c32fa12701ec7b21b3b9110"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -18963,12 +18963,12 @@
         }
       ],
       "source_sha256": "65b106ad46f10228f18b36a084448e8fbfba55670ada232a5eb2dec29910509d",
-      "source": "src/recovered/unowned/Obfuscate_005d8390.cpp",
+      "source": "src/recovered/obscure/Obfuscate.cpp",
       "population": "population-4378",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Obfuscate_005d8390",
+      "semantic_name": "Obfuscate",
       "source_order": 232443
     },
     {

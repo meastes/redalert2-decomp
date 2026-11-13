@@ -4,8 +4,8 @@
     "id": "population-4364",
     "inventory_sha256": "a2ca12dbb0ad1622bd8f7be6d2257cb2dec60b994a9e40eca98da634173ace94",
     "gaps_sha256": "1b6da73f6516d3da739fa6a90b068354ff80f5c0bc97bb852e5b155d8f7a5f0b",
-    "historical_population_sha256": "85209623b91ab410c6b48d0102b2819b97b2b6bb792bc807143e97d44776860f",
-    "historical_acceptance_sha256": "39692d6d4b265b7171c3f854713f51dc4cdb6a6dc7832ea27bf3960ca03cd064"
+    "historical_population_sha256": "8f48afa5371adaec61ebfd478bbe75d318813eed8712ca28accb962fb4187fef",
+    "historical_acceptance_sha256": "74165aa7986ce3ee6dc45b86700f5ebdbf8ca86fca2710fdc376b7b4c60898ff"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -3285,12 +3285,12 @@
         }
       ],
       "source_sha256": "08fa6cf3d942b247932d7e28777c3788a6202c54eb8b560463b06d2c21cb035b",
-      "source": "src/recovered/unowned/Audio_List_Cursor_Next_00402c20.cpp",
+      "source": "src/recovered/auddev/Audio_List_Cursor_Next.cpp",
       "population": "population-4364",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_List_Cursor_Next_00402c20",
+      "semantic_name": "Audio_List_Cursor_Next",
       "source_order": 231660
     },
     {
@@ -3372,12 +3372,12 @@
         }
       ],
       "source_sha256": "1fd48552b0bc4d40c4d459c41f744e4ec8f0e9dd920f34e85a54d881e47a2fcf",
-      "source": "src/recovered/unowned/Audio_Ready_Driver_Count_00402c40.cpp",
+      "source": "src/recovered/auddev/Audio_Ready_Driver_Count.cpp",
       "population": "population-4364",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Ready_Driver_Count_00402c40",
+      "semantic_name": "Audio_Ready_Driver_Count",
       "source_order": 231661
     },
     {

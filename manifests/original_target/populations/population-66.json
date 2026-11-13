@@ -4,8 +4,8 @@
     "id": "population-66",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "81e35666f3ba6bfa3d0e8e1a09250a0c11892b4c669f1043782fe88f62883e09",
-    "historical_acceptance_sha256": "9d19ef73119af696700c65ddca37e0597379c882b0fe232ba4a7fd4c21011006"
+    "historical_population_sha256": "21a2dbeaa9b711b0f830de7290b7f34fab1bcc78a5c2a57b1108748b3d39cf60",
+    "historical_acceptance_sha256": "7b6f8967c527ef0ba5783ab5cd1799af1839096d9151e1d1a7a37c83fe6c6aa6"
   },
   "references": {
     "?FUN_0051afa0@": 5353376,
@@ -1000,7 +1000,7 @@
         }
       ],
       "source_sha256": "1fab9347be1fcb20639485c3f2202b17aa4ef352bcc903a7bd299fe712ea5936",
-      "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/007303d0.cpp",
+      "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/scalar_deleting_destructor.cpp",
       "source_order": 7940,
       "population": "population-66",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1042,7 +1042,7 @@
         }
       ],
       "source_sha256": "1906913a2055e2ff91fcd48e46c306aa5196bdd7fac0800bb2224227501969f2",
-      "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/007303f0.cpp",
+      "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/scalar_deleting_destructor.cpp",
       "source_order": 7941,
       "population": "population-66",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

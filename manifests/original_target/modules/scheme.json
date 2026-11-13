@@ -446,7 +446,7 @@
    "entry": "00663ca0",
    "bytes": 136,
    "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_find_or_make_palette_00663ca0.cpp",
+   "source": "src/recovered/scheme/unknown_find_or_make_palette.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
   },
   {
@@ -454,7 +454,7 @@
    "entry": "00663d30",
    "bytes": 90,
    "population": "population-3357",
-   "source": "src/recovered/unowned/unknown_color_scheme_00663d30.cpp",
+   "source": "src/recovered/scheme/Fetch_Scheme_By_Name.cpp",
    "cause": "frozen in another population's inventory pass (population-3357)"
   },
   {
@@ -462,7 +462,7 @@
    "entry": "00663d90",
    "bytes": 86,
    "population": "population-3357",
-   "source": "src/recovered/unowned/unknown_color_scheme_index_00663d90.cpp",
+   "source": "src/recovered/scheme/unknown_color_scheme_index.cpp",
    "cause": "frozen in another population's inventory pass (population-3357)"
   }
  ],

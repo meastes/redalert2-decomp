@@ -10993,7 +10993,7 @@
    "entry": "0073c0b0",
    "bytes": 97,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_can_send_chat_0073c0b0.cpp",
+   "source": "src/recovered/wonline/unknown_can_send_chat.cpp",
    "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(556) : error C2011: 'WideString' : 'class' type redefinition"
   },
   {
@@ -11001,7 +11001,7 @@
    "entry": "0073c2a0",
    "bytes": 12,
    "population": "population-2332",
-   "source": "src/recovered/unowned/unknown_open_tournament_page_0073c2a0.cpp",
+   "source": "src/recovered/wonline/unknown_open_tournament_page.cpp",
    "cause": "frozen in another population's inventory pass (population-2332)"
   },
   {
@@ -11041,7 +11041,7 @@
    "entry": "0073c7c0",
    "bytes": 194,
    "population": "population-3891",
-   "source": "src/recovered/unowned/Unknown_WOL_Load_Settings_0073c7c0.cpp",
+   "source": "src/recovered/wonline/Unknown_WOL_Load_Settings.cpp",
    "cause": "frozen in another population's inventory pass (population-3891)"
   },
   {
@@ -11049,7 +11049,7 @@
    "entry": "0073c890",
    "bytes": 252,
    "population": "population-3891",
-   "source": "src/recovered/unowned/Unknown_WOL_Save_Settings_0073c890.cpp",
+   "source": "src/recovered/wonline/Unknown_WOL_Save_Settings.cpp",
    "cause": "frozen in another population's inventory pass (population-3891)"
   },
   {
@@ -11057,7 +11057,7 @@
    "entry": "007412f0",
    "bytes": 9,
    "population": "population-2332",
-   "source": "src/recovered/unowned/unknown_call_73fee0_default_007412f0.cpp",
+   "source": "src/recovered/wonline/unknown_call_default.cpp",
    "cause": "frozen in another population's inventory pass (population-2332)"
   },
   {
@@ -11065,7 +11065,7 @@
    "entry": "00741750",
    "bytes": 1858,
    "population": "population-3878",
-   "source": "src/recovered/unowned/Handle_User_Leave_00741750.cpp",
+   "source": "src/recovered/wonline/Handle_User_Leave.cpp",
    "cause": "frozen in another population's inventory pass (population-3878)"
   },
   {
@@ -11073,7 +11073,7 @@
    "entry": "0074d750",
    "bytes": 39,
    "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_set_dialog_item_text_0074d750.cpp",
+   "source": "src/recovered/wonline/unknown_set_dialog_item_text.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
   },
   {
@@ -11081,7 +11081,7 @@
    "entry": "0074db10",
    "bytes": 46,
    "population": "population-4391",
-   "source": "src/recovered/unowned/unknown_open_dialog_300_0074db10.cpp",
+   "source": "src/recovered/wonline/unknown_open_dialog_300.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   },
   {
@@ -11089,7 +11089,7 @@
    "entry": "00753f50",
    "bytes": 28,
    "population": "population-3046",
-   "source": "src/recovered/unowned/unknown_close_all_dialogs_00753f50.cpp",
+   "source": "src/recovered/wonline/unknown_close_all_dialogs.cpp",
    "cause": "frozen in another population's inventory pass (population-3046)"
   },
   {
@@ -11113,7 +11113,7 @@
    "entry": "0075ca30",
    "bytes": 36,
    "population": "population-4391",
-   "source": "src/recovered/unowned/unknown_dialog_c2_call_0075ca30.cpp",
+   "source": "src/recovered/wonline/unknown_dialog_c2_call.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   },
   {
@@ -11201,7 +11201,7 @@
    "entry": "00765e60",
    "bytes": 41,
    "population": "population-4391",
-   "source": "src/recovered/unowned/unknown_get_entry_00765e60.cpp",
+   "source": "src/recovered/wonline/WolServerArray_Get.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   },
   {
@@ -11209,7 +11209,7 @@
    "entry": "00765e90",
    "bytes": 390,
    "population": "population-2411",
-   "source": "src/recovered/unowned/WolUserArray_Insert_00765e90.cpp",
+   "source": "src/recovered/wonline/WolUserArray_Insert.cpp",
    "cause": "held by population-2411; not joined: differs under the unit's state (397 bytes differ)"
   },
   {
@@ -11217,7 +11217,7 @@
    "entry": "00766020",
    "bytes": 50,
    "population": "population-2411",
-   "source": "src/recovered/unowned/WolUserArray_Get_00766020.cpp",
+   "source": "src/recovered/wonline/WolUserArray_Get.cpp",
    "cause": "held by population-2411; not joined: rows of the unit differ when it joins (0074f300, 00750f60)"
   },
   {
@@ -11273,7 +11273,7 @@
    "entry": "00766c20",
    "bytes": 407,
    "population": "population-2413",
-   "source": "src/recovered/classes/WolChannelArray/WolChannelArray_Insert_00766c20.cpp",
+   "source": "src/recovered/classes/WolChannelArray/Insert.cpp",
    "cause": "frozen in another population's inventory pass (population-2413)"
   },
   {
@@ -11281,7 +11281,7 @@
    "entry": "00766e60",
    "bytes": 148,
    "population": "population-2411",
-   "source": "src/recovered/unowned/WolUserArray_Grow_00766e60.cpp",
+   "source": "src/recovered/wonline/WolUserArray_Grow.cpp",
    "cause": "held by population-2411; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -11289,7 +11289,7 @@
    "entry": "00766f00",
    "bytes": 142,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolUserArray/WolUserArray_Shrink_00766f00.cpp",
+   "source": "src/recovered/classes/WolUserArray/Shrink.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (007647b0)"
   },
   {
@@ -11297,7 +11297,7 @@
    "entry": "007670f0",
    "bytes": 107,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Get_Pointer_007670f0.cpp",
+   "source": "src/recovered/classes/WolLadderCache/Get_Pointer.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (007562b0)"
   },
   {
@@ -11305,7 +11305,7 @@
    "entry": "00767160",
    "bytes": 657,
    "population": "population-2412",
-   "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Remove_00767160.cpp",
+   "source": "src/recovered/classes/WolLadderCache/Remove.cpp",
    "cause": "frozen in another population's inventory pass (population-2412)"
   },
   {
@@ -11313,7 +11313,7 @@
    "entry": "00767400",
    "bytes": 168,
    "population": "population-2412",
-   "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Shrink_00767400.cpp",
+   "source": "src/recovered/classes/WolLadderCache/Shrink.cpp",
    "cause": "frozen in another population's inventory pass (population-2412)"
   },
   {
@@ -11321,7 +11321,7 @@
    "entry": "00767550",
    "bytes": 29,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Key_Hash_00767550.cpp",
+   "source": "src/recovered/classes/WolLadderCache/Key_Hash.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (0074a120)"
   },
   {
@@ -11329,7 +11329,7 @@
    "entry": "00767570",
    "bytes": 107,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolChannelNameSet/WolChannelNameSet_Get_Pointer_00767570.cpp",
+   "source": "src/recovered/classes/WolChannelNameSet/Get_Pointer.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (007424c0)"
   },
   {
@@ -11337,7 +11337,7 @@
    "entry": "00767850",
    "bytes": 168,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolChannelNameSet/WolChannelNameSet_Shrink_00767850.cpp",
+   "source": "src/recovered/classes/WolChannelNameSet/Shrink.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00741ea0)"
   },
   {
@@ -11345,7 +11345,7 @@
    "entry": "007679a0",
    "bytes": 29,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolChannelNameSet/WolChannelNameSet_Key_Hash_007679a0.cpp",
+   "source": "src/recovered/classes/WolChannelNameSet/Key_Hash.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00764d70)"
   },
   {
@@ -11353,7 +11353,7 @@
    "entry": "007679c0",
    "bytes": 348,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolStringArray/WolStringArray_Insert_007679c0.cpp",
+   "source": "src/recovered/classes/WolStringArray/Insert.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (0075b2d0, 00760c00, 007656b0)"
   },
   {
@@ -11361,7 +11361,7 @@
    "entry": "00767b20",
    "bytes": 134,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolStringArray/WolStringArray_Shrink_00767b20.cpp",
+   "source": "src/recovered/classes/WolStringArray/Shrink.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (0075b2d0, 00762f70)"
   },
   {
@@ -11369,7 +11369,7 @@
    "entry": "00767bb0",
    "bytes": 107,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolNameTable/WolNameTable_Get_Pointer_00767bb0.cpp",
+   "source": "src/recovered/classes/WolNameTable/Get_Pointer.cpp",
    "cause": "held by population-3027; not joined: differs under the unit's state (84 bytes differ)"
   },
   {
@@ -11377,7 +11377,7 @@
    "entry": "00767cd0",
    "bytes": 29,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolNameTable/WolNameTable_Key_Hash_00767cd0.cpp",
+   "source": "src/recovered/classes/WolNameTable/Key_Hash.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00762f70)"
   },
   {
@@ -11385,7 +11385,7 @@
    "entry": "00767cf0",
    "bytes": 110,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolChannelDictionary/WolChannelDictionary_Get_Pointer_00767cf0.cpp",
+   "source": "src/recovered/classes/WolChannelDictionary/Get_Pointer.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00759370)"
   },
   {
@@ -11401,7 +11401,7 @@
    "entry": "00768320",
    "bytes": 143,
    "population": "population-3027",
-   "source": "src/recovered/classes/WolStringArray/WolStringArray_Grow_00768320.cpp",
+   "source": "src/recovered/classes/WolStringArray/Grow.cpp",
    "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00758210, 0075cc10, 007656b0)"
   }
  ],

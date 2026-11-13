@@ -5362,7 +5362,7 @@
    "entry": "006a68c0",
    "bytes": 95,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_cell_to_screen_006a68c0.cpp",
+   "source": "src/recovered/tactical/unknown_cell_to_screen.cpp",
    "cause": "frozen in another population's inventory pass (population-1642)"
   },
   {
@@ -5370,7 +5370,7 @@
    "entry": "006a6920",
    "bytes": 137,
    "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_lepton_to_pixel_006a6920.cpp",
+   "source": "src/recovered/tactical/Tactical_Lepton_To_Map_Pixel.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
   },
   {

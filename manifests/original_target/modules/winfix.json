@@ -997,7 +997,7 @@
    "entry": "00736cd0",
    "bytes": 98,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_save_window_position_00736cd0.cpp",
+   "source": "src/recovered/winfix/unknown_save_window_position.cpp",
    "cause": "frozen in another population's inventory pass (population-1642)"
   },
   {
@@ -1005,7 +1005,7 @@
    "entry": "00736d40",
    "bytes": 56,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_format_name_number_00736d40.cpp",
+   "source": "src/recovered/winfix/unknown_format_name_number.cpp",
    "cause": "frozen in another population's inventory pass (population-1642)"
   },
   {
@@ -1013,7 +1013,7 @@
    "entry": "00736d80",
    "bytes": 143,
    "population": "population-2837",
-   "source": "src/recovered/unowned/unknown_clamp_rect_to_screen_00736d80.cpp",
+   "source": "src/recovered/winfix/Unknown_Clamp_Rect_To_Screen.cpp",
    "cause": "frozen in another population's inventory pass (population-2837)"
   },
   {
@@ -1021,7 +1021,7 @@
    "entry": "00736eb0",
    "bytes": 139,
    "population": "population-3042",
-   "source": "src/recovered/classes/WindowsVersionInfo/WindowsVersionInfo_constructor_00736eb0.cpp",
+   "source": "src/recovered/classes/WindowsVersionInfo/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3042)"
   }
  ],

@@ -1678,7 +1678,7 @@
    "entry": "0068aa70",
    "bytes": 13,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Fetch_0068aa70.cpp",
+   "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Fetch.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -1694,7 +1694,7 @@
    "entry": "0068ab20",
    "bytes": 174,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Resize_0068ab20.cpp",
+   "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Resize.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -1702,7 +1702,7 @@
    "entry": "0068abd0",
    "bytes": 39,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Clear_0068abd0.cpp",
+   "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Clear.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {

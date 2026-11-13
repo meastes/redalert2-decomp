@@ -4,8 +4,8 @@
     "id": "population-1677",
     "inventory_sha256": "23629ff48dc4c87a379a364138c8cde16c0e89a4fc5ab770dd2407cde76e62ad",
     "gaps_sha256": "960eb9dc80b288880abe71bb02d6ae2671026e7f3d4f254df3c5cfb77948d07e",
-    "historical_population_sha256": "fc19766a581649347cdd7ca31211bfeae57a5d154c2d7dfc912dcc9a5de7be82",
-    "historical_acceptance_sha256": "cf1971ef9066ec504945e423e404ab333cc7cd5cca95ca2d381460349a515a65"
+    "historical_population_sha256": "c9b7a98fd58b7ef69a8a86b6643f9aa75daca7e051ec730c38d847475dc0345b",
+    "historical_acceptance_sha256": "59f697fc819875016f6b04b01f13dd73731d723975a3709cd0a85d633765cbe9"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5389,7 +5389,8 @@
     "??_R0?AVWDTState@@@8": 8372688,
     "??_R0?AVWinModemClass@@@8": 8374768,
     "??_R0?AVPlayerProfile@@@8": 8376904,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -6243,12 +6244,12 @@
         }
       ],
       "source_sha256": "58c63c136d8d69b566675538202d0bf709b6389286cfb9bd0759a420315ad32c",
-      "source": "src/recovered/classes/rc_ptr_WorldDominationTour__Campaign/rc_ptr_WDTState_scalar_deleting_destructor_00728fa0.cpp",
+      "source": "src/recovered/classes/rc_ptr_WorldDominationTour__Campaign/Scalar_Deleting_Destructor.cpp",
       "population": "population-1677",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "rc_ptr_WDTState_scalar_deleting_destructor_00728fa0",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 56221
     },
     {

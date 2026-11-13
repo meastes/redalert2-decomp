@@ -4,8 +4,8 @@
     "id": "population-4456",
     "inventory_sha256": "b74438acc86622b2c05c5a89957495d9f7834c409027a33fcfc9c065b59fad96",
     "gaps_sha256": "53fdc6151831fa25236eebff75bbda80a907aee6e1ee02848bdd7b6b0f6cce5f",
-    "historical_population_sha256": "f3a8fb9c528429f6e959eddfd89d804626ce647638c7e603ac578ba7e8ca2266",
-    "historical_acceptance_sha256": "dd542475162551ef2afbf82954854486c970299ce76e5bb3001b6ce1656fa06a"
+    "historical_population_sha256": "805ed5baac3f86068ad0d5e97d7828ebb5755ce256772523dc40da020f8a4a03",
+    "historical_acceptance_sha256": "26856edd42c07049fb90d149de1c559409bc0a807ca1bb735dd024bfd2155c08"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -15171,7 +15171,7 @@
         }
       ],
       "source_sha256": "66bc85d4ef4cf64d91fadc90e7e63ad4266644b1a6e267caa29b140f854bde4e",
-      "source": "src/recovered/unowned/Initialize_Cell_Offsets_00483390.cpp",
+      "source": "src/recovered/const/Initialize_Cell_Offsets.cpp",
       "population": "population-4456",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -18790,12 +18790,12 @@
         }
       ],
       "source_sha256": "54880f422e46c07db0745f11ac6facb1b82788570851860d985455589afda804",
-      "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+      "source": "src/recovered/conquer/Main_Game.cpp",
       "population": "population-4456",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Main_Game_00481bf0",
+      "semantic_name": "Main_Game",
       "inline_asm": "evidenced",
       "inline_asm_citation": "TibSun conquer.cpp:346",
       "source_order": 240450

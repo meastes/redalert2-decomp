@@ -4,8 +4,8 @@
     "id": "population-953",
     "inventory_sha256": "0aab4e61c00007d02c245ce254d63b2d8b1085bb790b94b4ec01436f407d5d41",
     "gaps_sha256": "55a0c57319162951e67c8d700212ca792960c072ec9c9cd9247a30993afe0d90",
-    "historical_population_sha256": "ad1936c0c4166799e294eca4b40e231112fdbe3797057606feac031c21ca82dc",
-    "historical_acceptance_sha256": "272ba388c6736794c6956d0518af3fc0001b0be195bd141fca3f36c9f8812c0e",
+    "historical_population_sha256": "e6c01a8806c1c1ee5caf5f28c2deebed813b965dde1b21bbee196e4344c81d71",
+    "historical_acceptance_sha256": "30b8f96e2e64361919c46b0c2601f9ebdc1475daeda35c2795243f20cd6e4092",
     "separate_units": true
   },
   "references": {
@@ -1858,7 +1858,48 @@
     "??_ERadarClass@@UAEPAXI@Z": 6507216,
     "??_EState@WorldDominationTour@@UAEPAXI@Z": 7539024,
     "??_ETabClass@@UAEPAXI@Z": 5898128,
-    "??_ENode@?$WolDictionary@VWstring@@H@@QAEPAXI@Z": 7759776
+    "??_ENode@?$WolDictionary@VWstring@@H@@QAEPAXI@Z": 7759776,
+    "?Quit@ApplicationClass@@UAGJXZ": 4353440,
+    "?Timing@VQMovieHandle@@UAEHXZ": 5904688,
+    "?Pause@BinkClass@@QAEX_N@Z": 4391936,
+    "?Play@BinkClass@@QAEXXZ": 4391984,
+    "?Restore@MSBinkAnim@@UAEXH@Z": 5954448,
+    "?Restore@MSAnim@@UAEXH@Z": 5962896,
+    "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
+    "?Detach@TeamClass@@UAEXPAVAbstractClass@@_N@Z": 7050640,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "?Detach@Tactical@@UAEXPAVAbstractClass@@_N@Z": 6990688,
+    "?Timing@BinkMovieHandle@@UAEHXZ": 5905232,
+    "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
+    "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "?Read@WinsockInterfaceClass@@UAEHPAXPAH01PAG@Z": 7779744,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Detach@CargoClass@@QAEXPAVFootClass@@@Z": 4622960,
+    "?Init@VeinholeMonsterClass@@SIXH@Z": 7407680,
+    "?Reset@VeinholeMonsterClass@@SAXXZ": 7408464,
+    "?Fill@ZBuffer@@QAEXG@Z": 7823712,
+    "?Update@ZBuffer@@QAEXVRect@@@Z": 7823808,
+    "?Set@ZBuffer@@QAEXPAGHG@Z": 7822592,
+    "?Pan@ZBuffer@@QAEXHHG@Z": 7822688,
+    "?Set@ABuffer@@QAEXPAGHG@Z": 4262896,
+    "?Pan@ABuffer@@QAEXHHG@Z": 4262992,
+    "?Fill@ABuffer@@QAEXG@Z": 4264016,
+    "?Update@ABuffer@@QAEXVRect@@@Z": 4264112,
+    "?Reset@AStarClass@@QAEXXZ": 4364944,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__ramp_corners": 8339828,
+    "_WinMain@16": 6873728,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672,
+    "??0MapSeedClass@@QAE@XZ": 5730128,
+    "_?timer@?1??Draw_Cursor@ScoreClass@@QAEXHH@Z@4V?$CDTimerClass@VSystemTimerClass@@@@A": 11235152
   },
   "regions": [
     {
@@ -1888,12 +1929,12 @@
         }
       ],
       "source_sha256": "b40f31149d333273d5c3a48b3b3ba35834588f72211b3bf461e20ea43a868bd0",
-      "source": "src/recovered/unowned/Audio_Device_First_Channel_004035b0.cpp",
+      "source": "src/recovered/auddev/Audio_Device_First_Channel.cpp",
       "population": "population-953",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Device_First_Channel_004035b0",
+      "semantic_name": "Audio_Device_First_Channel",
       "source_order": 31881
     },
     {
@@ -1931,12 +1972,12 @@
         }
       ],
       "source_sha256": "bcb46b8d47656a8a10add1fb383beda03a29921e1997d21586394f295e51b60d",
-      "source": "src/recovered/unowned/unknown_gaussian_value_005798d0.cpp",
+      "source": "src/recovered/mapgen/unknown_gaussian_value.cpp",
       "population": "population-953",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_gaussian_value_005798d0",
+      "semantic_name": "unknown_gaussian_value",
       "source_order": 31886
     },
     {
@@ -1957,12 +1998,12 @@
       "full_extent_sha256": "7a2a3be64e36ced73af455a881654a25131111497e40035766a37a6b1266afdc",
       "relocations": [],
       "source_sha256": "a9878a3729475dc56f2ba1c2423f5baab9379e6cc1aee103a0c0b6694648a032",
-      "source": "src/recovered/unowned/unknown_clear_low_color_bits_004e12b0.cpp",
+      "source": "src/recovered/hicolor/unknown_clear_low_color_bits.cpp",
       "population": "population-953",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_clear_low_color_bits_004e12b0",
+      "semantic_name": "unknown_clear_low_color_bits",
       "source_order": 31887
     },
     {
@@ -2000,12 +2041,12 @@
         }
       ],
       "source_sha256": "42755f877ba2a6dd533432c7e9e61f8f5c76f5dd9e8757b92e34de4b4c610f68",
-      "source": "src/recovered/unowned/UnknownFixedTimer_Start_00407030.cpp",
+      "source": "src/recovered/audlevel/unknown_start.cpp",
       "population": "population-953",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "UnknownFixedTimer_Start_00407030",
+      "semantic_name": "unknown_start",
       "source_order": 31891
     }
   ]

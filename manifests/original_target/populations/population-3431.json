@@ -4,8 +4,8 @@
     "id": "population-3431",
     "inventory_sha256": "7d02d0b527e6c0e97444df8c8d92e399737bfb12f871c53a03717dbe2fc08d25",
     "gaps_sha256": "d0e5cbd9ade4007230d3f9c696ed0982cb12bfdc498a7d83e5e6635c7b0acf66",
-    "historical_population_sha256": "740c2cf254905209fe190573665c8246365ec3d4fb150dbf48f35e5b9a6c96dc",
-    "historical_acceptance_sha256": "97ced384de4a8a194246194718d5ccdfcc6e6bfac9f75c638eccc46c6e389d65"
+    "historical_population_sha256": "c87685ab680432b2f2936f18dd8733de1a3ade14697ddf401354caf7d21aa195",
+    "historical_acceptance_sha256": "93060896ef01653dfaeb20df3f0622e33f4fb145c8ddb744b5c5d4d1603b2882"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -2065,7 +2065,8 @@
     "??_R0?AVCDFileClass@@@8": 8177960,
     "??_R0?AVCD@@@8": 8198488,
     "??_R0?AVMixFileClass@@@8": 8265192,
-    "??_R0?AVMSPCXAnim@@@8": 8280312
+    "??_R0?AVMSPCXAnim@@@8": 8280312,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -2087,12 +2088,12 @@
       "full_extent_sha256": "cdee284d013ce79b78bd88aed3216f6293ca46cce9f75b92e2fdb1dd08ae318a",
       "relocations": [],
       "source_sha256": "4b0b6b7716fdf21eff11d1d5563282c0bab3cf2e4110c89324d7a7e0e4c68c52",
-      "source": "src/recovered/unowned/Audio_Pool_Free_00407460.cpp",
+      "source": "src/recovered/audmpool/Audio_Pool_Free.cpp",
       "population": "population-3431",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Pool_Free_00407460",
+      "semantic_name": "Audio_Pool_Free",
       "source_order": 151089
     },
     {
@@ -2192,12 +2193,12 @@
       "full_extent_sha256": "790e2175d050923834cd417aff72e9157cd43d9c0888856f3dbc6aa06757591d",
       "relocations": [],
       "source_sha256": "b8df9b4742421c4849a9222c04a09473f7e275ebbb642c939a7bba648b0ca37c",
-      "source": "src/recovered/unowned/Audio_Pool_Alloc_00407450.cpp",
+      "source": "src/recovered/audmpool/Audio_Pool_Alloc.cpp",
       "population": "population-3431",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Pool_Alloc_00407450",
+      "semantic_name": "Audio_Pool_Alloc",
       "source_order": 151088
     },
     {
@@ -2306,12 +2307,12 @@
       "full_extent_sha256": "72e35d3826044b8ba9e37cd38bd4f2a644931062170b9ccb8991b82f827d63e3",
       "relocations": [],
       "source_sha256": "a21bca03ede6ae84170997a4913b577d76e56adaa967678837f6c7a1210bd9f8",
-      "source": "src/recovered/unowned/Audio_Pool_Free_Count_00407470.cpp",
+      "source": "src/recovered/audmpool/Audio_Pool_Free_Count.cpp",
       "population": "population-3431",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Pool_Free_Count_00407470",
+      "semantic_name": "Audio_Pool_Free_Count",
       "source_order": 151090
     },
     {
@@ -2368,12 +2369,12 @@
         }
       ],
       "source_sha256": "c07e3cd3b049e9d587533a08589c26717c44ad4c41052465f788a59ff1c58e13",
-      "source": "src/recovered/unowned/Audio_Pool_Destroy_00407440.cpp",
+      "source": "src/recovered/audmpool/Audio_Pool_Destroy.cpp",
       "population": "population-3431",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Audio_Pool_Destroy_00407440",
+      "semantic_name": "Audio_Pool_Destroy",
       "source_order": 151087
     },
     {

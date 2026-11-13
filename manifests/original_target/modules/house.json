@@ -10819,7 +10819,7 @@
    "entry": "004f6df0",
    "bytes": 13,
    "population": "population-1596",
-   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_Fetch_004f6df0.cpp",
+   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Fetch.cpp",
    "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10931,7 +10931,7 @@
    "entry": "004f7c20",
    "bytes": 174,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_Resize_004f7c20.cpp",
+   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10939,7 +10939,7 @@
    "entry": "004f7cd0",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_Clear_004f7cd0.cpp",
+   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {

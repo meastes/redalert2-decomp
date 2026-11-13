@@ -4,8 +4,8 @@
     "id": "population-1397",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "70dd1b8805d470ffe99b2d549693372ba09e9e93739833df7120b93c7452c3e9",
-    "historical_acceptance_sha256": "8370e0b0a8569ee4716f1209af29ae0ccc04f5d3548e8a11806c9e4023b39166"
+    "historical_population_sha256": "11746a42c824255d7b35578b53aa2a6a5722688c07c35f8c1304b33fc32b8c37",
+    "historical_acceptance_sha256": "795907ed140b628320a9382b488fbefa99e235e57767d23052e148a358f84fd6"
   },
   "references": {
     "?DepthBuffer@@": 8625260,
@@ -1254,7 +1254,43 @@
     "??_EWWMouseClass@@UAEPAXI@Z": 7812880,
     "??_ETacticalClass@DisplayClass@@UAEPAXI@Z": 4844768,
     "??_ERadarClass@@UAEPAXI@Z": 6507216,
-    "??_EMSPrintAnim@@UAEPAXI@Z": 5963392
+    "??_EMSPrintAnim@@UAEPAXI@Z": 5963392,
+    "?Get_Height@ObjectClass@@UBEHXZ": 6113280,
+    "?Update@Voices@WorldDominationTour@@QAEXXZ": 7546992,
+    "?Update@PixelFXClass@@QAEXH@Z": 6351920,
+    "?Advance@MSBinkAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5954080,
+    "?Advance@MSVQAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5955552,
+    "?Advance@MSPCXAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5962000,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Advance@Anim@Voices@WorldDominationTour@@UAE_NPAVSurface@@PAVRect@@@Z": 7547840,
+    "?Update@ToolTipManager@@QAE_NXZ": 7257520,
+    "?Update@AudioLevelSet@@QAEXXZ": 4198528,
+    "?Draw_It@VeinholeMonsterClass@@QAEXXZ": 7407744,
+    "?Reset@VeinholeMonsterClass@@SAXXZ": 7408464,
+    "?Update@AudioLevel@@QAIHXZ": 4223216,
+    "?Get_Height@AnimClass@@UBEHXZ": 4337888,
+    "?Pan@MonoClass@@QAEXH@Z": 5891472,
+    "?Reset@AStarClass@@QAEXXZ": 4364944,
+    "?Draw_It@OverlayTypeClass@@UAEXPBUPoint2D@@PBVRect@@H@Z": 6146272,
+    "?Draw_It@SmudgeTypeClass@@UAEXPBUPoint2D@@PBVRect@@HHPBVCell@@@Z": 6848720,
+    "?Update@ScoreTimeClass@@UAE_NPAVSurface@@@Z": 6717328,
+    "?Update@LaserDrawClass@@QAEXXZ": 5452592,
+    "?Overlay_Shadow_Render_Rect@CellClass@@QBE?AVRect@@XZ": 4673792,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Advance@MSPrintAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5959072,
+    "?Update@ScorePrintClass@@UAE_NPAVSurface@@@Z": 6717680,
+    "?Advance@MSBitPrintAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5956960,
+    "?Advance@MSFadeAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5951024,
+    "?Advance@MSOverlayAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5952592,
+    "?Update@ProgressBarClass@@QAE_NN@Z": 4372944,
+    "?Draw_Overlay_Shadow@CellClass@@QAEXABUPoint2D@@ABVRect@@@Z": 4671536,
+    "?Advance@MSShapeAnim@@UAE_NPAVSurface@@PAVRect@@@Z": 5949520,
+    "__ramp_corners": 8339828,
+    "_?sizes@?1??Draw_NonMagnetic_007238b0@WaveClass@@QAEXABUCoordStruct@@0@Z@4PAY03UVector3@@A": 11505992,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -1292,12 +1328,12 @@
         }
       ],
       "source_sha256": "d98192394b6140bee215c128c31e2a99d8da5e64f81e72c2f3fe3322698e1bc7",
-      "source": "src/recovered/unowned/Remap_Alpha_Blend_Destination_75_00487b80.cpp",
+      "source": "src/recovered/convert/UnknownRemapAlphaBlitter_Blend_Destination_75.cpp",
       "population": "population-1397",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Remap_Alpha_Blend_Destination_75_00487b80",
+      "semantic_name": "UnknownRemapAlphaBlitter_Blend_Destination_75",
       "source_order": 46306
     },
     {
@@ -1335,12 +1371,12 @@
         }
       ],
       "source_sha256": "e4456aa0452be2b15184e1ff05939d5a198329ecf6abac5b16cde1d11792a11d",
-      "source": "src/recovered/unowned/Remap_Alpha_Blend_Source_75_00487d20.cpp",
+      "source": "src/recovered/convert/UnknownRemapAlphaBlitter_Blend_Source_75.cpp",
       "population": "population-1397",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Remap_Alpha_Blend_Source_75_00487d20",
+      "semantic_name": "UnknownRemapAlphaBlitter_Blend_Source_75",
       "source_order": 46307
     }
   ]

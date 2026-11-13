@@ -4,8 +4,8 @@
     "id": "population-3357",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "03b9c61a94330bd6d9654f964fa30b8b01af8f082bb31ce4a108609fc59c1dc7",
-    "historical_acceptance_sha256": "dc79a2f6cc6b25ffc998286e8b405c33bbc993a3221a1f2cd85a9bf5654d17bc",
+    "historical_population_sha256": "cd522043c7078b682c37a33711cde3e0aceae0375dd61b15bded680308be6f4b",
+    "historical_acceptance_sha256": "31b838c01862ef62f5372428cfd26deef8d12ea3422af7ec6d218c514713ffc3",
     "separate_units": true
   },
   "references": {
@@ -3189,12 +3189,12 @@
         }
       ],
       "source_sha256": "5dbfc72c7148a9742cebb07bfbbcf7620e912bebaa99fa76f68a21adf871d665",
-      "source": "src/recovered/unowned/unknown_color_scheme_00663d30.cpp",
+      "source": "src/recovered/scheme/Fetch_Scheme_By_Name.cpp",
       "population": "population-3357",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_color_scheme_00663d30",
+      "semantic_name": "Fetch_Scheme_By_Name",
       "source_order": 145859
     },
     {
@@ -3256,12 +3256,12 @@
         }
       ],
       "source_sha256": "8b4551c12882ce5c21e2c3518a7dfde8ec6b2e9ffe648fed88fbf24e7319526d",
-      "source": "src/recovered/unowned/unknown_color_scheme_index_00663d90.cpp",
+      "source": "src/recovered/scheme/unknown_color_scheme_index.cpp",
       "population": "population-3357",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_color_scheme_index_00663d90",
+      "semantic_name": "unknown_color_scheme_index",
       "source_order": 145860
     },
     {

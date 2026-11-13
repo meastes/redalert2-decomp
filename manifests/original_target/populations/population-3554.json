@@ -4,8 +4,8 @@
     "id": "population-3554",
     "inventory_sha256": "fe150b7acbc222ccf7f78c72ef0ba962b967743f3c8e1725e9e3e79c8d25c69a",
     "gaps_sha256": "98fb0641f265cd6b47df6736832a29c8f5634caa0523b2430f803a87fd703a1b",
-    "historical_population_sha256": "ebc3e4c8061c69da3240df43233cf612c54af350d4f1baf250af5db4f1fe3a54",
-    "historical_acceptance_sha256": "86d8d50b34291d84b3267dd85b1fd91cb83fb1af661e60cbe2cd8da9564d4d0c"
+    "historical_population_sha256": "68ed1e97e02cba1c4fd0f3e63857d65a13a2125ef347723a341b51fb5c471dca",
+    "historical_acceptance_sha256": "69f380584f88b29a6b0e5721734a1ef0bfc817601f53c9100d25ccd8ff7a355f"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -14086,12 +14086,12 @@
         }
       ],
       "source_sha256": "e6d2fa7e0fe761eae355646f36b95ef4ddd60bece5aa6cfb618968969dbee660",
-      "source": "src/recovered/classes/WorldDominationTour__FactionSelectDialogControl/FactionSelectDialogControl_constructor_00769790.cpp",
+      "source": "src/recovered/classes/WorldDominationTour__FactionSelectDialogControl/Constructor.cpp",
       "population": "population-3554",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FactionSelectDialogControl_constructor_00769790",
+      "semantic_name": "Constructor",
       "source_order": 156469
     },
     {

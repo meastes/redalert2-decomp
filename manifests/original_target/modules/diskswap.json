@@ -175,7 +175,7 @@
    "entry": "00498710",
    "bytes": 64,
    "population": "population-3772",
-   "source": "src/recovered/unowned/unknown_ask_insert_disk_00498710.cpp",
+   "source": "src/recovered/diskswap/unknown_ask_insert_disk.cpp",
    "cause": "frozen in another population's inventory pass (population-3772)"
   },
   {
@@ -183,7 +183,7 @@
    "entry": "00498750",
    "bytes": 5,
    "population": "population-3772",
-   "source": "src/recovered/unowned/unknown_disk_available_00498750.cpp",
+   "source": "src/recovered/diskswap/unknown_disk_available.cpp",
    "cause": "frozen in another population's inventory pass (population-3772)"
   }
  ],

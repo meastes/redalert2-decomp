@@ -622,7 +622,7 @@
    "entry": "004112e0",
    "bytes": 12,
    "population": "population-3516",
-   "source": "src/recovered/classes/XSurface/XSurface_Lock_004112e0.cpp",
+   "source": "src/recovered/classes/XSurface/Lock.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -630,7 +630,7 @@
    "entry": "004112f0",
    "bytes": 10,
    "population": "population-3516",
-   "source": "src/recovered/classes/XSurface/XSurface_Unlock_004112f0.cpp",
+   "source": "src/recovered/classes/XSurface/Unlock.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -638,7 +638,7 @@
    "entry": "00411300",
    "bytes": 11,
    "population": "population-3516",
-   "source": "src/recovered/classes/XSurface/XSurface_Is_Locked_00411300.cpp",
+   "source": "src/recovered/classes/XSurface/Is_Locked.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -646,7 +646,7 @@
    "entry": "00411310",
    "bytes": 3,
    "population": "population-3516",
-   "source": "src/recovered/classes/XSurface/XSurface_Is_Direct_Draw_00411310.cpp",
+   "source": "src/recovered/classes/XSurface/Is_Direct_Draw.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -654,7 +654,7 @@
    "entry": "00411320",
    "bytes": 32,
    "population": "population-3516",
-   "source": "src/recovered/classes/XSurface/XSurface_scalar_deleting_destructor_00411320.cpp",
+   "source": "src/recovered/classes/XSurface/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {

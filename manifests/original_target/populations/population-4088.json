@@ -4,8 +4,8 @@
     "id": "population-4088",
     "inventory_sha256": "c201c910554a2715481b6abcc3b41a256ec9b5b80af063dfc7fed2d6326f5230",
     "gaps_sha256": "5432d32b85583ea571ef067b1ef2d1dfe0af9c08bcdc02aed1ef2b3c4b25f51f",
-    "historical_population_sha256": "022291b1ffffc2357c34646588941c071a836f82f6c5e165c329e6897564b190",
-    "historical_acceptance_sha256": "5121fd8b78afa4f42f2288127b9c24a42bfa2b78d961f10c70bd73ba62313411"
+    "historical_population_sha256": "45298493ed45ed9e0e24c8a569f1b8060a87ad2b097fae19a8f7296b23130ab9",
+    "historical_acceptance_sha256": "e16535750380a99c68955298c7adcbf716ef90141597741a3c608a23a5a6b234"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10585,12 +10585,12 @@
         }
       ],
       "source_sha256": "05d07ea6704c0b9801f9fa35b272c1b5c486cb553521a5eaa5e69044381346c8",
-      "source": "src/recovered/classes/rc_ptr_WDTTerritory/rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600.cpp",
+      "source": "src/recovered/classes/rc_ptr_WDTTerritory/Vector_Deleting_Destructor.cpp",
       "population": "population-4088",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600",
+      "semantic_name": "Vector_Deleting_Destructor",
       "source_order": 202063
     },
     {

@@ -4,8 +4,8 @@
     "id": "population-3779",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "95fa38497114998274d0750098f1bc96f32f836a107a95aec8d7c0e316fe3479",
-    "historical_acceptance_sha256": "81fc70e28aba2bc080685ff65691724979f37fdfe0e3e55b8d96861d9f48a92a"
+    "historical_population_sha256": "4558e78ed640eb383664cfff4aa920f0f85b14ad0fae49cfb8323ec075014b2a",
+    "historical_acceptance_sha256": "ba4212677e996d6190219ce11e9832201848d971b3e2046f98eac310a1a9c0fc"
   },
   "references": {
     "??_7LogicClass@@6B@": 7973100,
@@ -5979,7 +5979,8 @@
     "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
     "??_R0?AVWaveClass@@@8": 8369160,
     "??_R0?AVWDTState@@@8": 8372688,
-    "??_R0?AVWinModemClass@@@8": 8374768
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -6977,12 +6978,12 @@
         }
       ],
       "source_sha256": "c04642cb2552aec66b417c80b158feeaec26de6a3990e3b150f15e07272e2a8f",
-      "source": "src/recovered/header_statics/0040c4a0/LogicClass_scalar_deleting_destructor_0040cb10.cpp",
+      "source": "src/recovered/header_statics/0040c4a0/LogicClass_Scalar_Deleting_Destructor.cpp",
       "population": "population-3779",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "LogicClass_scalar_deleting_destructor_0040cb10",
+      "semantic_name": "LogicClass_Scalar_Deleting_Destructor",
       "source_order": 167380
     },
     {

@@ -809,7 +809,7 @@
     "entry": "00453d10",
     "bytes": 13,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/VectorClass_ParticleSystemTypeClass_ptr_Fetch_00453d10.cpp",
+    "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Fetch.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -833,7 +833,7 @@
     "entry": "00453f10",
     "bytes": 174,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/VectorClass_ParticleSystemTypeClass_ptr_Resize_00453f10.cpp",
+    "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Resize.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -841,7 +841,7 @@
     "entry": "00453fc0",
     "bytes": 39,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/VectorClass_ParticleSystemTypeClass_ptr_Clear_00453fc0.cpp",
+    "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Clear.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -1395,7 +1395,7 @@
     "entry": "004f6df0",
     "bytes": 13,
     "population": "population-1596",
-    "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_Fetch_004f6df0.cpp",
+    "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Fetch.cpp",
     "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -1507,7 +1507,7 @@
     "entry": "004f7c20",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_Resize_004f7c20.cpp",
+    "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Resize.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -1515,7 +1515,7 @@
     "entry": "004f7cd0",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_Clear_004f7cd0.cpp",
+    "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/Clear.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -2056,7 +2056,7 @@
     "entry": "0056b460",
     "bytes": 30,
     "population": "population-2629",
-    "source": "src/recovered/classes/ZoneConnectionClass/ZoneConnectionClass_constructor_0056b460.cpp",
+    "source": "src/recovered/classes/ZoneConnectionClass/Constructor.cpp",
     "cause": "frozen in another population's inventory pass (population-2629)"
    },
    {
@@ -2088,7 +2088,7 @@
     "entry": "0056bcd0",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_PassabilityType/VectorClass_PassabilityType_Resize_0056bcd0.cpp",
+    "source": "src/recovered/classes/VectorClass_PassabilityType/Resize.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -2096,7 +2096,7 @@
     "entry": "0056bd80",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_PassabilityType/VectorClass_PassabilityType_Clear_0056bd80.cpp",
+    "source": "src/recovered/classes/VectorClass_PassabilityType/Clear.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -2112,7 +2112,7 @@
     "entry": "0056bdf0",
     "bytes": 27,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_PassabilityType/VectorClass_PassabilityType_ID_pointer_0056bdf0.cpp",
+    "source": "src/recovered/classes/VectorClass_PassabilityType/ID.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -2152,7 +2152,7 @@
     "entry": "0056c7d0",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/VectorClass_SubzoneConnectionHash_Clear_0056c7d0.cpp",
+    "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/Clear.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -2160,7 +2160,7 @@
     "entry": "0056c840",
     "bytes": 36,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/VectorClass_SubzoneConnectionHash_ID_pointer_0056c840.cpp",
+    "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/ID.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -2393,7 +2393,7 @@
     "entry": "0051e600",
     "bytes": 106,
     "population": "population-4088",
-    "source": "src/recovered/classes/rc_ptr_WDTTerritory/rc_ptr_WDTTerritory_vector_deleting_destructor_0051e600.cpp",
+    "source": "src/recovered/classes/rc_ptr_WDTTerritory/Vector_Deleting_Destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-4088)"
    },
    {
@@ -3915,7 +3915,7 @@
     "entry": "0073c0b0",
     "bytes": 97,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_can_send_chat_0073c0b0.cpp",
+    "source": "src/recovered/wonline/unknown_can_send_chat.cpp",
     "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(556) : error C2011: 'WideString' : 'class' type redefinition"
    },
    {
@@ -3923,7 +3923,7 @@
     "entry": "0073c2a0",
     "bytes": 12,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_open_tournament_page_0073c2a0.cpp",
+    "source": "src/recovered/wonline/unknown_open_tournament_page.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
    },
    {
@@ -3963,7 +3963,7 @@
     "entry": "0073c7c0",
     "bytes": 194,
     "population": "population-3891",
-    "source": "src/recovered/unowned/Unknown_WOL_Load_Settings_0073c7c0.cpp",
+    "source": "src/recovered/wonline/Unknown_WOL_Load_Settings.cpp",
     "cause": "frozen in another population's inventory pass (population-3891)"
    },
    {
@@ -3971,7 +3971,7 @@
     "entry": "0073c890",
     "bytes": 252,
     "population": "population-3891",
-    "source": "src/recovered/unowned/Unknown_WOL_Save_Settings_0073c890.cpp",
+    "source": "src/recovered/wonline/Unknown_WOL_Save_Settings.cpp",
     "cause": "frozen in another population's inventory pass (population-3891)"
    },
    {
@@ -3979,7 +3979,7 @@
     "entry": "007412f0",
     "bytes": 9,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_call_73fee0_default_007412f0.cpp",
+    "source": "src/recovered/wonline/unknown_call_default.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
    },
    {
@@ -3987,7 +3987,7 @@
     "entry": "00741750",
     "bytes": 1858,
     "population": "population-3878",
-    "source": "src/recovered/unowned/Handle_User_Leave_00741750.cpp",
+    "source": "src/recovered/wonline/Handle_User_Leave.cpp",
     "cause": "frozen in another population's inventory pass (population-3878)"
    },
    {
@@ -3995,7 +3995,7 @@
     "entry": "0074d750",
     "bytes": 39,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_set_dialog_item_text_0074d750.cpp",
+    "source": "src/recovered/wonline/unknown_set_dialog_item_text.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -4003,7 +4003,7 @@
     "entry": "0074db10",
     "bytes": 46,
     "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_open_dialog_300_0074db10.cpp",
+    "source": "src/recovered/wonline/unknown_open_dialog_300.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    },
    {
@@ -4011,7 +4011,7 @@
     "entry": "00753f50",
     "bytes": 28,
     "population": "population-3046",
-    "source": "src/recovered/unowned/unknown_close_all_dialogs_00753f50.cpp",
+    "source": "src/recovered/wonline/unknown_close_all_dialogs.cpp",
     "cause": "frozen in another population's inventory pass (population-3046)"
    },
    {
@@ -4035,7 +4035,7 @@
     "entry": "0075ca30",
     "bytes": 36,
     "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_dialog_c2_call_0075ca30.cpp",
+    "source": "src/recovered/wonline/unknown_dialog_c2_call.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    },
    {
@@ -4123,7 +4123,7 @@
     "entry": "00765e60",
     "bytes": 41,
     "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_get_entry_00765e60.cpp",
+    "source": "src/recovered/wonline/WolServerArray_Get.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    },
    {
@@ -4131,7 +4131,7 @@
     "entry": "00765e90",
     "bytes": 390,
     "population": "population-2411",
-    "source": "src/recovered/unowned/WolUserArray_Insert_00765e90.cpp",
+    "source": "src/recovered/wonline/WolUserArray_Insert.cpp",
     "cause": "held by population-2411; not joined: differs under the unit's state (397 bytes differ)"
    },
    {
@@ -4139,7 +4139,7 @@
     "entry": "00766020",
     "bytes": 50,
     "population": "population-2411",
-    "source": "src/recovered/unowned/WolUserArray_Get_00766020.cpp",
+    "source": "src/recovered/wonline/WolUserArray_Get.cpp",
     "cause": "held by population-2411; not joined: rows of the unit differ when it joins (0074f300, 00750f60)"
    },
    {
@@ -4195,7 +4195,7 @@
     "entry": "00766c20",
     "bytes": 407,
     "population": "population-2413",
-    "source": "src/recovered/classes/WolChannelArray/WolChannelArray_Insert_00766c20.cpp",
+    "source": "src/recovered/classes/WolChannelArray/Insert.cpp",
     "cause": "frozen in another population's inventory pass (population-2413)"
    },
    {
@@ -4203,7 +4203,7 @@
     "entry": "00766e60",
     "bytes": 148,
     "population": "population-2411",
-    "source": "src/recovered/unowned/WolUserArray_Grow_00766e60.cpp",
+    "source": "src/recovered/wonline/WolUserArray_Grow.cpp",
     "cause": "held by population-2411; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -4211,7 +4211,7 @@
     "entry": "00766f00",
     "bytes": 142,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolUserArray/WolUserArray_Shrink_00766f00.cpp",
+    "source": "src/recovered/classes/WolUserArray/Shrink.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (007647b0)"
    },
    {
@@ -4219,7 +4219,7 @@
     "entry": "007670f0",
     "bytes": 107,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Get_Pointer_007670f0.cpp",
+    "source": "src/recovered/classes/WolLadderCache/Get_Pointer.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (007562b0)"
    },
    {
@@ -4227,7 +4227,7 @@
     "entry": "00767160",
     "bytes": 657,
     "population": "population-2412",
-    "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Remove_00767160.cpp",
+    "source": "src/recovered/classes/WolLadderCache/Remove.cpp",
     "cause": "frozen in another population's inventory pass (population-2412)"
    },
    {
@@ -4235,7 +4235,7 @@
     "entry": "00767400",
     "bytes": 168,
     "population": "population-2412",
-    "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Shrink_00767400.cpp",
+    "source": "src/recovered/classes/WolLadderCache/Shrink.cpp",
     "cause": "frozen in another population's inventory pass (population-2412)"
    },
    {
@@ -4243,7 +4243,7 @@
     "entry": "00767550",
     "bytes": 29,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolLadderCache/WolLadderCache_Key_Hash_00767550.cpp",
+    "source": "src/recovered/classes/WolLadderCache/Key_Hash.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (0074a120)"
    },
    {
@@ -4251,7 +4251,7 @@
     "entry": "00767570",
     "bytes": 107,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolChannelNameSet/WolChannelNameSet_Get_Pointer_00767570.cpp",
+    "source": "src/recovered/classes/WolChannelNameSet/Get_Pointer.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (007424c0)"
    },
    {
@@ -4259,7 +4259,7 @@
     "entry": "00767850",
     "bytes": 168,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolChannelNameSet/WolChannelNameSet_Shrink_00767850.cpp",
+    "source": "src/recovered/classes/WolChannelNameSet/Shrink.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00741ea0)"
    },
    {
@@ -4267,7 +4267,7 @@
     "entry": "007679a0",
     "bytes": 29,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolChannelNameSet/WolChannelNameSet_Key_Hash_007679a0.cpp",
+    "source": "src/recovered/classes/WolChannelNameSet/Key_Hash.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00764d70)"
    },
    {
@@ -4275,7 +4275,7 @@
     "entry": "007679c0",
     "bytes": 348,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolStringArray/WolStringArray_Insert_007679c0.cpp",
+    "source": "src/recovered/classes/WolStringArray/Insert.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (0075b2d0, 00760c00, 007656b0)"
    },
    {
@@ -4283,7 +4283,7 @@
     "entry": "00767b20",
     "bytes": 134,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolStringArray/WolStringArray_Shrink_00767b20.cpp",
+    "source": "src/recovered/classes/WolStringArray/Shrink.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (0075b2d0, 00762f70)"
    },
    {
@@ -4291,7 +4291,7 @@
     "entry": "00767bb0",
     "bytes": 107,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolNameTable/WolNameTable_Get_Pointer_00767bb0.cpp",
+    "source": "src/recovered/classes/WolNameTable/Get_Pointer.cpp",
     "cause": "held by population-3027; not joined: differs under the unit's state (84 bytes differ)"
    },
    {
@@ -4299,7 +4299,7 @@
     "entry": "00767cd0",
     "bytes": 29,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolNameTable/WolNameTable_Key_Hash_00767cd0.cpp",
+    "source": "src/recovered/classes/WolNameTable/Key_Hash.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00762f70)"
    },
    {
@@ -4307,7 +4307,7 @@
     "entry": "00767cf0",
     "bytes": 110,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolChannelDictionary/WolChannelDictionary_Get_Pointer_00767cf0.cpp",
+    "source": "src/recovered/classes/WolChannelDictionary/Get_Pointer.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00759370)"
    },
    {
@@ -4323,7 +4323,7 @@
     "entry": "00768320",
     "bytes": 143,
     "population": "population-3027",
-    "source": "src/recovered/classes/WolStringArray/WolStringArray_Grow_00768320.cpp",
+    "source": "src/recovered/classes/WolStringArray/Grow.cpp",
     "cause": "held by population-3027; not joined: rows of the unit differ when it joins (00758210, 0075cc10, 007656b0)"
    }
   ],
@@ -4401,7 +4401,7 @@
     "entry": "005de940",
     "bytes": 45,
     "population": "population-1910",
-    "source": "src/recovered/classes/WolLadderListCell/WolLadderListCell_Constructor_005de940.cpp",
+    "source": "src/recovered/classes/WolLadderListCell/Constructor.cpp",
     "cause": "frozen in another population's inventory pass (population-1910)"
    },
    {
@@ -4433,7 +4433,7 @@
     "entry": "005defb0",
     "bytes": 1698,
     "population": "population-2754",
-    "source": "src/recovered/unowned/OwnerDraw_Control_Height_005defb0.cpp",
+    "source": "src/recovered/ownrdraw/OwnerDraw_Control_Height.cpp",
     "cause": "held by population-2754; not joined: does not compile in the unit: accepted.cpp(412) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
    },
    {
@@ -4449,7 +4449,7 @@
     "entry": "005df8e0",
     "bytes": 1828,
     "population": "population-2718",
-    "source": "src/recovered/unowned/OwnerDraw_Control_Kind_005df8e0.cpp",
+    "source": "src/recovered/ownrdraw/OwnerDraw_Control_Kind.cpp",
     "cause": "held by population-2718; not joined: does not compile in the unit: accepted.cpp(546) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
    },
    {
@@ -4457,7 +4457,7 @@
     "entry": "005e0010",
     "bytes": 1710,
     "population": "population-2727",
-    "source": "src/recovered/unowned/OwnerDraw_Control_Flags_005e0010.cpp",
+    "source": "src/recovered/ownrdraw/OwnerDraw_Control_Flags.cpp",
     "cause": "held by population-2727; not joined: does not compile in the unit: accepted.cpp(716) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
    },
    {
@@ -4481,7 +4481,7 @@
     "entry": "005e1fb0",
     "bytes": 22,
     "population": "population-4244",
-    "source": "src/recovered/unowned/unknown_send_byte_message_005e1fb0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_send_byte_message.cpp",
     "cause": "frozen in another population's inventory pass (population-4244)"
    },
    {
@@ -4497,7 +4497,7 @@
     "entry": "005e2010",
     "bytes": 38,
     "population": "population-4244",
-    "source": "src/recovered/unowned/unknown_send_word_pair_message_005e2010.cpp",
+    "source": "src/recovered/ownrdraw/unknown_send_word_pair_message.cpp",
     "cause": "frozen in another population's inventory pass (population-4244)"
    },
    {
@@ -4601,7 +4601,7 @@
     "entry": "005fc8a0",
     "bytes": 2544,
     "population": "population-3353",
-    "source": "src/recovered/ownrdraw/OwnerDraw_Load_Dialog_Images_5fc8a0_005fc8a0.cpp",
+    "source": "src/recovered/ownrdraw/OwnerDraw_Load_Dialog_Images.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -4617,7 +4617,7 @@
     "entry": "006002c0",
     "bytes": 43,
     "population": "population-974",
-    "source": "src/recovered/unowned/unknown_set_dialog_item_5b0_006002c0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_set_dialog_item_5b0.cpp",
     "cause": "frozen in another population's inventory pass (population-974)"
    },
    {
@@ -4649,7 +4649,7 @@
     "entry": "006007f0",
     "bytes": 54,
     "population": "population-974",
-    "source": "src/recovered/unowned/unknown_clear_combo_006007f0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_clear_combo.cpp",
     "cause": "frozen in another population's inventory pass (population-974)"
    },
    {
@@ -4657,7 +4657,7 @@
     "entry": "00600db0",
     "bytes": 54,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_clear_listbox_00600db0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_clear_listbox.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -4665,7 +4665,7 @@
     "entry": "00600df0",
     "bytes": 95,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_get_window_text_00600df0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_get_window_text.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -4673,7 +4673,7 @@
     "entry": "00600e50",
     "bytes": 96,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_get_window_wide_text_00600e50.cpp",
+    "source": "src/recovered/ownrdraw/unknown_get_window_wide_text.cpp",
     "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(8104) : error C2011: 'WideString' : 'class' type redefinition"
    },
    {
@@ -4681,7 +4681,7 @@
     "entry": "00600eb0",
     "bytes": 94,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_get_window_item_text_00600eb0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_get_window_item_text.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -4689,7 +4689,7 @@
     "entry": "00600f10",
     "bytes": 95,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_get_list_item_wide_text_00600f10.cpp",
+    "source": "src/recovered/ownrdraw/unknown_get_list_item_wide_text.cpp",
     "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(8135) : error C2011: 'WideString' : 'class' type redefinition"
    },
    {
@@ -4697,7 +4697,7 @@
     "entry": "00600f70",
     "bytes": 94,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_get_combo_item_text_00600f70.cpp",
+    "source": "src/recovered/ownrdraw/unknown_get_combo_item_text.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -4705,7 +4705,7 @@
     "entry": "00600fd0",
     "bytes": 95,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_get_combo_item_wide_text_00600fd0.cpp",
+    "source": "src/recovered/ownrdraw/unknown_get_combo_item_wide_text.cpp",
     "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(8165) : error C2011: 'WideString' : 'class' type redefinition"
    },
    {
@@ -4904,7 +4904,7 @@
     "entry": "0056da00",
     "bytes": 190,
     "population": "population-3246",
-    "source": "src/recovered/unowned/Clear_Map_Regions_0056da00.cpp",
+    "source": "src/recovered/mapgen/Clear_Map_Regions.cpp",
     "cause": "frozen in another population's inventory pass (population-3246)"
    },
    {
@@ -4960,7 +4960,7 @@
     "entry": "0056ea00",
     "bytes": 32,
     "population": "population-3829",
-    "source": "src/recovered/unowned/Get_Cell_Unknown_3c_0056ea00.cpp",
+    "source": "src/recovered/mapgen/Get_Cell_Unknown_3c.cpp",
     "cause": "held by population-3829; not joined: differs in the batch apply (1)"
    },
    {
@@ -4992,7 +4992,7 @@
     "entry": "00575ce0",
     "bytes": 51,
     "population": "population-2679",
-    "source": "src/recovered/unowned/Find_Map_Region_By_Index_00575ce0.cpp",
+    "source": "src/recovered/mapgen/Find_Map_Region_By_Index.cpp",
     "cause": "frozen in another population's inventory pass (population-2679)"
    },
    {
@@ -5128,7 +5128,7 @@
     "entry": "00579770",
     "bytes": 39,
     "population": "population-2543",
-    "source": "src/recovered/unowned/Map_Random_Fraction_00579770.cpp",
+    "source": "src/recovered/mapgen/Map_Random_Fraction.cpp",
     "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
    },
    {
@@ -5136,7 +5136,7 @@
     "entry": "005797a0",
     "bytes": 97,
     "population": "population-2543",
-    "source": "src/recovered/unowned/Map_Random_Range_005797a0.cpp",
+    "source": "src/recovered/mapgen/Map_Random_Range.cpp",
     "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
    },
    {
@@ -5144,7 +5144,7 @@
     "entry": "00579810",
     "bytes": 22,
     "population": "population-2543",
-    "source": "src/recovered/unowned/Map_Gaussian_constructor_00579810.cpp",
+    "source": "src/recovered/mapgen/MapGaussianClass_Constructor.cpp",
     "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
    },
    {
@@ -5152,7 +5152,7 @@
     "entry": "00579830",
     "bytes": 155,
     "population": "population-2543",
-    "source": "src/recovered/unowned/Map_Gaussian_Next_00579830.cpp",
+    "source": "src/recovered/mapgen/MapGaussianClass_Next.cpp",
     "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
    },
    {
@@ -5160,7 +5160,7 @@
     "entry": "005798d0",
     "bytes": 21,
     "population": "population-953",
-    "source": "src/recovered/unowned/unknown_gaussian_value_005798d0.cpp",
+    "source": "src/recovered/mapgen/unknown_gaussian_value.cpp",
     "cause": "held by population-953; not joined: rows of the unit differ when it joins together with 005794d0.."
    },
    {
@@ -5176,7 +5176,7 @@
     "entry": "0057be50",
     "bytes": 69,
     "population": "population-2930",
-    "source": "src/recovered/unowned/Report_Generation_Progress_0057be50.cpp",
+    "source": "src/recovered/mapgen/Report_Generation_Progress.cpp",
     "cause": "held by population-2930; not joined: does not compile in the unit: accepted.cpp(4531) : error C2084: function 'void __stdcall Report_Generation_Progress_0057be50(int)' already has a body"
    },
    {
@@ -5192,7 +5192,7 @@
     "entry": "0057dd10",
     "bytes": 72,
     "population": "population-2680",
-    "source": "src/recovered/unowned/Clear_Tile_Set_0057dd10.cpp",
+    "source": "src/recovered/mapgen/Clear_Tile_Set.cpp",
     "cause": "frozen in another population's inventory pass (population-2680)"
    },
    {
@@ -5248,7 +5248,7 @@
     "entry": "0058d9a0",
     "bytes": 48,
     "population": "population-2898",
-    "source": "src/recovered/unowned/Generation_Path_Index_0058d9a0.cpp",
+    "source": "src/recovered/mapgen/Generation_Path_Index.cpp",
     "cause": "held by population-2898; not joined: differs in the batch apply (1)"
    },
    {
@@ -5256,7 +5256,7 @@
     "entry": "0058d9d0",
     "bytes": 61,
     "population": "population-2898",
-    "source": "src/recovered/unowned/Set_Generation_Path_Tile_Indices_0058d9d0.cpp",
+    "source": "src/recovered/mapgen/Set_Generation_Path_Tile_Indices.cpp",
     "cause": "held by population-2898; not joined: differs in the batch apply (1)"
    },
    {
@@ -5264,7 +5264,7 @@
     "entry": "0058da10",
     "bytes": 53,
     "population": "population-2553",
-    "source": "src/recovered/unowned/Generation_Cell_In_Bounds_0058da10.cpp",
+    "source": "src/recovered/mapgen/Generation_Cell_In_Bounds.cpp",
     "cause": "held by population-2553; not joined: does not compile in the unit: accepted.cpp(8343) : error C2084: function 'bool __fastcall __fastcall Generation_Cell_In_Bounds_0058da10(const class Cell &)' already has a body"
    },
    {
@@ -5312,7 +5312,7 @@
     "entry": "0058dc60",
     "bytes": 13,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Fetch_0058dc60.cpp",
+    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/Fetch.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5352,7 +5352,7 @@
     "entry": "0058dd80",
     "bytes": 13,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Fetch_0058dd80.cpp",
+    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/Fetch.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5376,7 +5376,7 @@
     "entry": "0058dde0",
     "bytes": 47,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Fetch_0058dde0.cpp",
+    "source": "src/recovered/classes/VectorClass_TRect_int/Fetch.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5416,7 +5416,7 @@
     "entry": "0058deb0",
     "bytes": 13,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Fetch_0058deb0.cpp",
+    "source": "src/recovered/classes/VectorClass_double/Fetch.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5440,7 +5440,7 @@
     "entry": "0058df50",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Resize_0058df50.cpp",
+    "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/Resize.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5496,7 +5496,7 @@
     "entry": "0058e310",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Resize_0058e310.cpp",
+    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/Resize.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5504,7 +5504,7 @@
     "entry": "0058e3c0",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Clear_0058e3c0.cpp",
+    "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/Clear.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5552,7 +5552,7 @@
     "entry": "0058e5a0",
     "bytes": 226,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_Rect/VectorClass_Rect_Resize_0058e5a0.cpp",
+    "source": "src/recovered/classes/VectorClass_Rect/Resize.cpp",
     "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5560,7 +5560,7 @@
     "entry": "0058e690",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Clear_0058e690.cpp",
+    "source": "src/recovered/classes/VectorClass_TRect_int/Clear.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5624,7 +5624,7 @@
     "entry": "0058e9a0",
     "bytes": 182,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Resize_0058e9a0.cpp",
+    "source": "src/recovered/classes/VectorClass_double/Resize.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -5808,7 +5808,7 @@
     "entry": "00713340",
     "bytes": 16,
     "population": "population-3833",
-    "source": "src/recovered/classes/VeterancyClass/VeterancyClass_constructor_00713340.cpp",
+    "source": "src/recovered/classes/VeterancyClass/Constructor.cpp",
     "cause": "frozen in another population's inventory pass (population-3833)"
    }
   ],
@@ -6213,7 +6213,7 @@
     "entry": "00652710",
     "bytes": 10,
     "population": "population-2202",
-    "source": "src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp",
+    "source": "src/recovered/rules/unknown_art_ini_unique_id.cpp",
     "cause": "frozen in another population's inventory pass (population-2202)"
    },
    {
@@ -6221,7 +6221,7 @@
     "entry": "00652720",
     "bytes": 10,
     "population": "population-2202",
-    "source": "src/recovered/unowned/unknown_ini_8397a0_unique_id_00652720.cpp",
+    "source": "src/recovered/rules/unknown_ini_unique_id.cpp",
     "cause": "frozen in another population's inventory pass (population-2202)"
    },
    {
@@ -6237,7 +6237,7 @@
     "entry": "00652870",
     "bytes": 45,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/VectorClass_TerrainTypeClass_ptr_destructor_00652870.cpp",
+    "source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/Destructor.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -6376,7 +6376,7 @@
     "entry": "00623300",
     "bytes": 21,
     "population": "population-3700",
-    "source": "src/recovered/unowned/unknown_stamp_timed_slot_00623300.cpp",
+    "source": "src/recovered/queue/unknown_stamp_timed_slot.cpp",
     "cause": "frozen in another population's inventory pass (population-3700)"
    },
    {
@@ -6384,7 +6384,7 @@
     "entry": "00627330",
     "bytes": 28,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_reset_globals_ab62e0_00627330.cpp",
+    "source": "src/recovered/queue/unknown_reset_globals.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
    }
   ],
@@ -7553,7 +7553,7 @@
     "entry": "006142f0",
     "bytes": 92,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_delete_all_a76648_006142f0.cpp",
+    "source": "src/recovered/planmgr/unknown_delete_all.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -8964,7 +8964,7 @@
     "entry": "00487b80",
     "bytes": 157,
     "population": "population-1397",
-    "source": "src/recovered/unowned/Remap_Alpha_Blend_Destination_75_00487b80.cpp",
+    "source": "src/recovered/convert/UnknownRemapAlphaBlitter_Blend_Destination_75.cpp",
     "cause": "frozen in another population's inventory pass (population-1397)"
    },
    {
@@ -8988,7 +8988,7 @@
     "entry": "00487d20",
     "bytes": 157,
     "population": "population-1397",
-    "source": "src/recovered/unowned/Remap_Alpha_Blend_Source_75_00487d20.cpp",
+    "source": "src/recovered/convert/UnknownRemapAlphaBlitter_Blend_Source_75.cpp",
     "cause": "held by population-1397; not joined: does not compile in the unit: accepted.cpp(2148) : error C2653: 'UnknownRemapAlphaBlitter' : is not a class or namespace name"
    },
    {
@@ -12919,7 +12919,7 @@
     "entry": "004d4980",
     "bytes": 32,
     "population": "population-3698",
-    "source": "src/recovered/classes/VersionClass/VersionClass_scalar_deleting_destructor_004d4980.cpp",
+    "source": "src/recovered/classes/VersionClass/Scalar_Deleting_Destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -12927,7 +12927,7 @@
     "entry": "004d4c40",
     "bytes": 13,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/VectorClass_ThemeControl_ptr_Fetch_004d4c40.cpp",
+    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/Fetch.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -12935,7 +12935,7 @@
     "entry": "004d4f40",
     "bytes": 13,
     "population": "population-3698",
-    "source": "src/recovered/classes/VectorClass_TerrainClass_ptr/VectorClass_TerrainClass_ptr_Fetch_004d4f40.cpp",
+    "source": "src/recovered/classes/VectorClass_TerrainClass_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -12959,7 +12959,7 @@
     "entry": "004d69f0",
     "bytes": 174,
     "population": "population-1596",
-    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/VectorClass_ThemeControl_ptr_Resize_004d69f0.cpp",
+    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/Resize.cpp",
     "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -12967,7 +12967,7 @@
     "entry": "004d6aa0",
     "bytes": 39,
     "population": "population-1596",
-    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/VectorClass_ThemeControl_ptr_Clear_004d6aa0.cpp",
+    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/Clear.cpp",
     "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -12975,7 +12975,7 @@
     "entry": "004d6ad0",
     "bytes": 51,
     "population": "population-1596",
-    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/VectorClass_ThemeControl_ptr_ID_object_004d6ad0.cpp",
+    "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/ID.cpp",
     "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -12983,7 +12983,7 @@
     "entry": "004d8d90",
     "bytes": 51,
     "population": "population-3698",
-    "source": "src/recovered/classes/VectorClass_SideClass_ptr/VectorClass_SideClass_ptr_ID_object_004d8d90.cpp",
+    "source": "src/recovered/classes/VectorClass_SideClass_ptr/ID.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -12999,7 +12999,7 @@
     "entry": "004d9290",
     "bytes": 27,
     "population": "population-3698",
-    "source": "src/recovered/classes/VectorClass_TaskForceClass_ptr/VectorClass_TaskForceClass_ptr_ID_pointer_004d9290.cpp",
+    "source": "src/recovered/classes/VectorClass_TaskForceClass_ptr/ID.cpp",
     "cause": "frozen in another population's inventory pass (population-3698)"
    },
    {
@@ -15773,7 +15773,7 @@
     "entry": "0068e1c0",
     "bytes": 175,
     "population": "population-2809",
-    "source": "src/recovered/unowned/Unknown_Free_Screen_Surfaces_0068e1c0.cpp",
+    "source": "src/recovered/startup/Unknown_Free_Screen_Surfaces.cpp",
     "cause": "frozen in another population's inventory pass (population-2809)"
    },
    {
@@ -15781,7 +15781,7 @@
     "entry": "0068e270",
     "bytes": 11,
     "population": "population-4391",
-    "source": "src/recovered/unowned/Top_Level_Exception_Filter_0068e270.cpp",
+    "source": "src/recovered/startup/Top_Level_Exception_Filter.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    },
    {
@@ -16381,7 +16381,7 @@
     "entry": "006a68c0",
     "bytes": 95,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_cell_to_screen_006a68c0.cpp",
+    "source": "src/recovered/tactical/unknown_cell_to_screen.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -16389,7 +16389,7 @@
     "entry": "006a6920",
     "bytes": 137,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_lepton_to_pixel_006a6920.cpp",
+    "source": "src/recovered/tactical/Tactical_Lepton_To_Map_Pixel.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -16672,7 +16672,7 @@
     "entry": "0041b890",
     "bytes": 97,
     "population": "population-4382",
-    "source": "src/recovered/classes/WaypointClass/WaypointClass_vector_deleting_destructor_0041b890.cpp",
+    "source": "src/recovered/classes/WaypointClass/Vector_Deleting_Destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-4382)"
    }
   ],
@@ -17767,7 +17767,7 @@
     "entry": "005c34b0",
     "bytes": 32,
     "population": "population-4244",
-    "source": "src/recovered/unowned/unknown_set_dialog_item_text_005c34b0.cpp",
+    "source": "src/recovered/netshare/unknown_set_dialog_item_text.cpp",
     "cause": "frozen in another population's inventory pass (population-4244)"
    },
    {
@@ -17775,7 +17775,7 @@
     "entry": "005c3550",
     "bytes": 692,
     "population": "population-2782",
-    "source": "src/recovered/unowned/Unknown_Fill_Options_Dialog_005c3550.cpp",
+    "source": "src/recovered/netshare/Unknown_Fill_Options_Dialog.cpp",
     "cause": "frozen in another population's inventory pass (population-2782)"
    },
    {
@@ -17783,7 +17783,7 @@
     "entry": "005c7160",
     "bytes": 133,
     "population": "population-4244",
-    "source": "src/recovered/unowned/unknown_select_list_item_by_data_005c7160.cpp",
+    "source": "src/recovered/netshare/unknown_select_list_item_by_data.cpp",
     "cause": "frozen in another population's inventory pass (population-4244)"
    },
    {
@@ -17799,7 +17799,7 @@
     "entry": "005c99d0",
     "bytes": 62,
     "population": "population-3772",
-    "source": "src/recovered/unowned/unknown_combo_selected_data_005c99d0.cpp",
+    "source": "src/recovered/netshare/unknown_combo_selected_data.cpp",
     "cause": "frozen in another population's inventory pass (population-3772)"
    },
    {
@@ -18408,7 +18408,7 @@
     "entry": "006738b0",
     "bytes": 29,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_Fetch_006738b0.cpp",
+    "source": "src/recovered/classes/VectorClass_Wstring/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-2187)"
    },
    {
@@ -18456,7 +18456,7 @@
     "entry": "006739e0",
     "bytes": 13,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_Fetch_006739e0.cpp",
+    "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18528,7 +18528,7 @@
     "entry": "00673cf0",
     "bytes": 320,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_Resize_00673cf0.cpp",
+    "source": "src/recovered/classes/VectorClass_Wstring/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-2187)"
    },
    {
@@ -18536,7 +18536,7 @@
     "entry": "00673e30",
     "bytes": 80,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_Wstring/VectorClass_Wstring_Clear_00673e30.cpp",
+    "source": "src/recovered/classes/VectorClass_Wstring/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-2187)"
    },
    {
@@ -18696,7 +18696,7 @@
     "entry": "00674570",
     "bytes": 174,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_Resize_00674570.cpp",
+    "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -18704,7 +18704,7 @@
     "entry": "00674620",
     "bytes": 39,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_Clear_00674620.cpp",
+    "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -19566,7 +19566,7 @@
     "entry": "0052ea30",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_IsometricTileTypeClass__TileInsertType_ptr/VectorClass_IsometricTileTypeClass__TileInsertType_ptr_Resize_0052ea30.cpp",
+    "source": "src/recovered/classes/VectorClass_IsometricTileTypeClass__TileInsertType_ptr/Resize.cpp",
     "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -20535,7 +20535,7 @@
     "entry": "0046cda0",
     "bytes": 37,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_Fetch_0046cda0.cpp",
+    "source": "src/recovered/classes/VectorClass_RGBClass/Fetch.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -20567,7 +20567,7 @@
     "entry": "0046d880",
     "bytes": 39,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_Clear_0046d880.cpp",
+    "source": "src/recovered/classes/VectorClass_RGBClass/Clear.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -20575,7 +20575,7 @@
     "entry": "0046d900",
     "bytes": 35,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_ID_pointer_0046d900.cpp",
+    "source": "src/recovered/classes/VectorClass_RGBClass/ID.cpp",
     "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -20674,7 +20674,7 @@
     "entry": "00732c50",
     "bytes": 45,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_unsigned_int/VectorClass_unsigned_int_destructor_00732c50.cpp",
+    "source": "src/recovered/classes/VectorClass_unsigned_int/Destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    }
   ],
@@ -20732,7 +20732,7 @@
     "entry": "00409d00",
     "bytes": 524,
     "population": "population-997",
-    "source": "src/recovered/unowned/Audio_DS_Decode_Blocks_00409d00.cpp",
+    "source": "src/recovered/drv_dsnd/Audio_DS_Decode_Blocks.cpp",
     "cause": "frozen in another population's inventory pass (population-997)"
    },
    {
@@ -20756,7 +20756,7 @@
     "entry": "0040a990",
     "bytes": 606,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_DS_Decode_Adpcm_Block_0040a990.cpp",
+    "source": "src/recovered/drv_dsnd/Audio_DS_Decode_Adpcm_Block.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    }
   ],
@@ -21521,7 +21521,7 @@
     "entry": "00716790",
     "bytes": 57,
     "population": "population-4391",
-    "source": "src/recovered/unowned/Speech_Save_00716790.cpp",
+    "source": "src/recovered/vox/Speech_Save.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    },
    {
@@ -21529,7 +21529,7 @@
     "entry": "007168f0",
     "bytes": 21,
     "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_count_if_active_007168f0.cpp",
+    "source": "src/recovered/vox/unknown_count_if_active.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    }
   ],
@@ -22017,7 +22017,7 @@
     "entry": "0063c810",
     "bytes": 13,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Fetch_0063c810.cpp",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/Fetch.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -22033,7 +22033,7 @@
     "entry": "0063c860",
     "bytes": 174,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Resize_0063c860.cpp",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/Resize.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -22041,7 +22041,7 @@
     "entry": "0063c910",
     "bytes": 39,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Clear_0063c910.cpp",
+    "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/Clear.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -22406,7 +22406,7 @@
     "entry": "0042c350",
     "bytes": 72,
     "population": "population-1691",
-    "source": "src/recovered/unowned/Unknown42C350Table_Find_0042c350.cpp",
+    "source": "src/recovered/base/Unknown42C350Table_Find.cpp",
     "cause": "frozen in another population's inventory pass (population-1691)"
    },
    {
@@ -23001,7 +23001,7 @@
     "entry": "00730390",
     "bytes": 14,
     "population": "population-42",
-    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/00730390.cpp",
+    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/unknown_in_range.cpp",
     "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
@@ -23009,7 +23009,7 @@
     "entry": "007303a0",
     "bytes": 14,
     "population": "population-130",
-    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/007303a0.cpp",
+    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/unknown_in_range.cpp",
     "cause": "frozen in another population's inventory pass (population-130)"
    },
    {
@@ -23017,7 +23017,7 @@
     "entry": "007303d0",
     "bytes": 32,
     "population": "population-66",
-    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/007303d0.cpp",
+    "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/scalar_deleting_destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-66)"
    },
    {
@@ -23025,7 +23025,7 @@
     "entry": "007303f0",
     "bytes": 32,
     "population": "population-66",
-    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/007303f0.cpp",
+    "source": "src/recovered/classes/VectorCursor_MSAnim_ptr_DynamicVectorClass_MSAnim_ptr/scalar_deleting_destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-66)"
    }
   ],
@@ -23380,7 +23380,7 @@
     "entry": "004904a0",
     "bytes": 112,
     "population": "population-3596",
-    "source": "src/recovered/unowned/Find_Country_Index_004904a0.cpp",
+    "source": "src/recovered/coopcamp/Find_Country_Index.cpp",
     "cause": "frozen in another population's inventory pass (population-3596)"
    },
    {
@@ -23412,7 +23412,7 @@
     "entry": "004910b0",
     "bytes": 13,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_Fetch_004910b0.cpp",
+    "source": "src/recovered/classes/VectorClass_char_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -23436,7 +23436,7 @@
     "entry": "00491120",
     "bytes": 174,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_Resize_00491120.cpp",
+    "source": "src/recovered/classes/VectorClass_char_ptr/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -23444,7 +23444,7 @@
     "entry": "004911d0",
     "bytes": 39,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_Clear_004911d0.cpp",
+    "source": "src/recovered/classes/VectorClass_char_ptr/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -23607,7 +23607,7 @@
     "entry": "006f6490",
     "bytes": 31,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_dispatch_006f6490.cpp",
+    "source": "src/recovered/uicmnds/unknown_dispatch.cpp",
     "cause": "held by population-3353; not joined: does not compile in the unit: accepted.cpp(581) : error C2371: 'unknown_object_84e8d0' : redefinition; different basic types"
    },
    {
@@ -23631,7 +23631,7 @@
     "entry": "006f6660",
     "bytes": 8,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_clear_flag_ac1330_006f6660.cpp",
+    "source": "src/recovered/uicmnds/unknown_clear_flag.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
    },
    {
@@ -23647,7 +23647,7 @@
     "entry": "006f7e40",
     "bytes": 89,
     "population": "population-1692",
-    "source": "src/recovered/unowned/Unknown_Health_Message_006f7e40.cpp",
+    "source": "src/recovered/uicmnds/Unknown_Health_Message.cpp",
     "cause": "frozen in another population's inventory pass (population-1692)"
    },
    {
@@ -23663,7 +23663,7 @@
     "entry": "006f8130",
     "bytes": 89,
     "population": "population-1692",
-    "source": "src/recovered/unowned/Unknown_Veterancy_Message_006f8130.cpp",
+    "source": "src/recovered/uicmnds/Unknown_Veterancy_Message.cpp",
     "cause": "frozen in another population's inventory pass (population-1692)"
    },
    {
@@ -23703,7 +23703,7 @@
     "entry": "00712710",
     "bytes": 6,
     "population": "population-4443",
-    "source": "src/recovered/classes/VeinholeMonsterClass/VeinholeMonsterClass_Size_Of_00712710.cpp",
+    "source": "src/recovered/classes/VeinholeMonsterClass/Size_Of.cpp",
     "cause": "frozen in another population's inventory pass (population-4443)"
    }
   ],
@@ -24598,7 +24598,7 @@
     "entry": "00729200",
     "bytes": 29,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_callback_6f3650_00729200.cpp",
+    "source": "src/recovered/wdtmap/unknown_callback.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
    },
    {
@@ -24646,7 +24646,7 @@
     "entry": "0072afd0",
     "bytes": 47,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_Fetch_0072afd0.cpp",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/Fetch.cpp",
     "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -24670,7 +24670,7 @@
     "entry": "0072b050",
     "bytes": 13,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_Fetch_0072b050.cpp",
+    "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/Fetch.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -24678,7 +24678,7 @@
     "entry": "0072b060",
     "bytes": 40,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_Fetch_0072b060.cpp",
+    "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/Fetch.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -24686,7 +24686,7 @@
     "entry": "0072b090",
     "bytes": 25,
     "population": "population-3774",
-    "source": "src/recovered/classes/VectorCursor_TRect_int_VectorClass_TRect_int/VectorCursor_TRect_constructor_0072b090.cpp",
+    "source": "src/recovered/classes/VectorCursor_TRect_int_VectorClass_TRect_int/Constructor.cpp",
     "cause": "held by population-3774; not joined: needs header state the unit does not have: #define VECTOR_CURSOR_REFERENCE_FORM"
    },
    {
@@ -25861,7 +25861,7 @@
     "entry": "005cea30",
     "bytes": 37,
     "population": "population-3772",
-    "source": "src/recovered/unowned/UnknownPacketRequest_Send_005cea30.cpp",
+    "source": "src/recovered/nulldlg/Init_Null_Modem.cpp",
     "cause": "frozen in another population's inventory pass (population-3772)"
    },
    {
@@ -25869,7 +25869,7 @@
     "entry": "005cfd70",
     "bytes": 54,
     "population": "population-4244",
-    "source": "src/recovered/unowned/unknown_text_buffer_append_005cfd70.cpp",
+    "source": "src/recovered/nulldlg/unknown_text_buffer_append.cpp",
     "cause": "frozen in another population's inventory pass (population-4244)"
    },
    {
@@ -26518,7 +26518,7 @@
     "entry": "006a17c0",
     "bytes": 85,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_load_buttons_006a17c0.cpp",
+    "source": "src/recovered/tab/unknown_load_buttons.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -26526,7 +26526,7 @@
     "entry": "006a1820",
     "bytes": 58,
     "population": "population-3046",
-    "source": "src/recovered/unowned/unknown_free_buttons_006a1820.cpp",
+    "source": "src/recovered/tab/unknown_free_buttons.cpp",
     "cause": "frozen in another population's inventory pass (population-3046)"
    }
   ],
@@ -26639,7 +26639,7 @@
     "entry": "005b8ff0",
     "bytes": 13,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/VectorClass_MultiplayerTeam_ptr_Fetch_005b8ff0.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -26647,7 +26647,7 @@
     "entry": "005b9050",
     "bytes": 13,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/VectorClass_MultiplayerGameMode_ptr_Fetch_005b9050.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -26663,7 +26663,7 @@
     "entry": "005b9220",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/VectorClass_MultiplayerTeam_ptr_Resize_005b9220.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -26671,7 +26671,7 @@
     "entry": "005b92d0",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/VectorClass_MultiplayerTeam_ptr_Clear_005b92d0.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerTeam_ptr/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -26719,7 +26719,7 @@
     "entry": "005b9480",
     "bytes": 174,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/VectorClass_MultiplayerGameMode_ptr_Resize_005b9480.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -26727,7 +26727,7 @@
     "entry": "005b9530",
     "bytes": 39,
     "population": "population-1597",
-    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/VectorClass_MultiplayerGameMode_ptr_Clear_005b9530.cpp",
+    "source": "src/recovered/classes/VectorClass_MultiplayerGameMode_ptr/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-1597)"
    },
    {
@@ -27093,7 +27093,7 @@
     "entry": "007348b0",
     "bytes": 65,
     "population": "population-3817",
-    "source": "src/recovered/classes/WinModemClass/007348b0.cpp",
+    "source": "src/recovered/classes/WinModemClass/Get_Modem_Status.cpp",
     "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
@@ -27379,7 +27379,7 @@
     "entry": "0063fd70",
     "bytes": 171,
     "population": "population-2215",
-    "source": "src/recovered/unowned/unknown_wait_for_router_shutdown_0063fd70.cpp",
+    "source": "src/recovered/rocket2/OwnerTalkClass_Wait_For_Router_Shutdown.cpp",
     "cause": "frozen in another population's inventory pass (population-2215)"
    },
    {
@@ -27403,7 +27403,7 @@
     "entry": "0063ff60",
     "bytes": 13,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Fetch_0063ff60.cpp",
+    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -27419,7 +27419,7 @@
     "entry": "0063ffb0",
     "bytes": 174,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Resize_0063ffb0.cpp",
+    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -27427,7 +27427,7 @@
     "entry": "00640060",
     "bytes": 39,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Clear_00640060.cpp",
+    "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-1622)"
    },
    {
@@ -27835,7 +27835,7 @@
     "entry": "00402900",
     "bytes": 56,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_Update_Devices_00402900.cpp",
+    "source": "src/recovered/auddev/Audio_Update_Devices.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    },
    {
@@ -27843,7 +27843,7 @@
     "entry": "00402990",
     "bytes": 347,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_System_Shutdown_00402990.cpp",
+    "source": "src/recovered/auddev/Audio_System_Shutdown.cpp",
     "cause": "held by population-4133; not joined: differs under the unit's state (168 bytes differ)"
    },
    {
@@ -27851,7 +27851,7 @@
     "entry": "00402af0",
     "bytes": 142,
     "population": "population-3592",
-    "source": "src/recovered/unowned/Audio_Create_Driver_00402af0.cpp",
+    "source": "src/recovered/auddev/Audio_Create_Driver.cpp",
     "cause": "frozen in another population's inventory pass (population-3592)"
    },
    {
@@ -27859,7 +27859,7 @@
     "entry": "00402b80",
     "bytes": 44,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_Destroy_Driver_00402b80.cpp",
+    "source": "src/recovered/auddev/Audio_Destroy_Driver.cpp",
     "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -27867,7 +27867,7 @@
     "entry": "00402bb0",
     "bytes": 80,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_Destroy_Drivers_00402bb0.cpp",
+    "source": "src/recovered/auddev/Audio_Destroy_Drivers.cpp",
     "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -27875,7 +27875,7 @@
     "entry": "00402c20",
     "bytes": 20,
     "population": "population-4364",
-    "source": "src/recovered/unowned/Audio_List_Cursor_Next_00402c20.cpp",
+    "source": "src/recovered/auddev/Audio_List_Cursor_Next.cpp",
     "cause": "frozen in another population's inventory pass (population-4364)"
    },
    {
@@ -27883,7 +27883,7 @@
     "entry": "00402c40",
     "bytes": 40,
     "population": "population-4364",
-    "source": "src/recovered/unowned/Audio_Ready_Driver_Count_00402c40.cpp",
+    "source": "src/recovered/auddev/Audio_Ready_Driver_Count.cpp",
     "cause": "frozen in another population's inventory pass (population-4364)"
    },
    {
@@ -27891,7 +27891,7 @@
     "entry": "00402c70",
     "bytes": 632,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_Create_Device_00402c70.cpp",
+    "source": "src/recovered/auddev/Audio_Create_Device.cpp",
     "cause": "frozen in another population's inventory pass (population-4133)"
    },
    {
@@ -27899,7 +27899,7 @@
     "entry": "004031d0",
     "bytes": 20,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_First_Device_004031d0.cpp",
+    "source": "src/recovered/auddev/Audio_First_Device.cpp",
     "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -27907,7 +27907,7 @@
     "entry": "004031f0",
     "bytes": 20,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_Cursor_Advance_004031f0.cpp",
+    "source": "src/recovered/auddev/Audio_Cursor_Advance.cpp",
     "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -27915,7 +27915,7 @@
     "entry": "00403210",
     "bytes": 251,
     "population": "population-4133",
-    "source": "src/recovered/unowned/Audio_Destroy_Devices_00403210.cpp",
+    "source": "src/recovered/auddev/Audio_Destroy_Devices.cpp",
     "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -27923,7 +27923,7 @@
     "entry": "004035b0",
     "bytes": 18,
     "population": "population-953",
-    "source": "src/recovered/unowned/Audio_Device_First_Channel_004035b0.cpp",
+    "source": "src/recovered/auddev/Audio_Device_First_Channel.cpp",
     "cause": "frozen in another population's inventory pass (population-953)"
    },
    {
@@ -28678,7 +28678,7 @@
     "entry": "0072ca70",
     "bytes": 47,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Fetch_0072ca70.cpp",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/Fetch.cpp",
     "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
    },
    {
@@ -28702,7 +28702,7 @@
     "entry": "0072cbd0",
     "bytes": 282,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Resize_0072cbd0.cpp",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/Resize.cpp",
     "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
    },
    {
@@ -28710,7 +28710,7 @@
     "entry": "0072ccf0",
     "bytes": 40,
     "population": "population-2187",
-    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Clear_0072ccf0.cpp",
+    "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/Clear.cpp",
     "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
    },
    {
@@ -29192,7 +29192,7 @@
     "entry": "0068aa70",
     "bytes": 13,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Fetch_0068aa70.cpp",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Fetch.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -29208,7 +29208,7 @@
     "entry": "0068ab20",
     "bytes": 174,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Resize_0068ab20.cpp",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Resize.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -29216,7 +29216,7 @@
     "entry": "0068abd0",
     "bytes": 39,
     "population": "population-1622",
-    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Clear_0068abd0.cpp",
+    "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Clear.cpp",
     "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
    },
    {
@@ -29373,7 +29373,7 @@
     "entry": "00481bf0",
     "bytes": 780,
     "population": "population-4456",
-    "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+    "source": "src/recovered/conquer/Main_Game.cpp",
     "cause": "evidenced inline assembly: the row keeps its per-file attribution"
    }
   ],
@@ -29563,7 +29563,7 @@
     "entry": "00714a00",
     "bytes": 43,
     "population": "population-3046",
-    "source": "src/recovered/classes/VocClass/VocClass_Voc_Name_00714a00.cpp",
+    "source": "src/recovered/classes/VocClass/Voc_Name.cpp",
     "cause": "frozen in another population's inventory pass (population-3046)"
    }
   ],
@@ -29592,7 +29592,7 @@
     "entry": "007743c0",
     "bytes": 748,
     "population": "population-4431",
-    "source": "src/recovered/classes/XSurface/XSurface_Fill_Rect_007743c0.cpp",
+    "source": "src/recovered/classes/XSurface/Fill_Rect.cpp",
     "cause": "evidenced inline assembly: the row keeps its per-file attribution"
    },
    {
@@ -30858,7 +30858,7 @@
     "entry": "004964c0",
     "bytes": 13,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Fetch_004964c0.cpp",
+    "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -30874,7 +30874,7 @@
     "entry": "00496510",
     "bytes": 174,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Resize_00496510.cpp",
+    "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Resize.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -30882,7 +30882,7 @@
     "entry": "004965c0",
     "bytes": 39,
     "population": "population-4442",
-    "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Clear_004965c0.cpp",
+    "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Clear.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
    },
    {
@@ -31261,7 +31261,7 @@
     "entry": "0069bd60",
     "bytes": 196,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_parse_timecode_0069bd60.cpp",
+    "source": "src/recovered/subtitle/unknown_parse_timecode.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -31277,7 +31277,7 @@
     "entry": "0069bef0",
     "bytes": 120,
     "population": "population-2717",
-    "source": "src/recovered/unowned/unknown_subtitle_parse_color_0069bef0.cpp",
+    "source": "src/recovered/subtitle/unknown_subtitle_parse_color.cpp",
     "cause": "held by population-2717; not joined: does not compile in the unit: accepted.cpp(306) : error C2011: 'SubTitle' : 'class' type redefinition"
    },
    {
@@ -31285,7 +31285,7 @@
     "entry": "0069bf70",
     "bytes": 9,
     "population": "population-2717",
-    "source": "src/recovered/unowned/unknown_subtitle_parse_text_0069bf70.cpp",
+    "source": "src/recovered/subtitle/unknown_subtitle_parse_text.cpp",
     "cause": "held by population-2717; not joined: does not compile in the unit: accepted.cpp(338) : error C2011: 'SubTitle' : 'class' type redefinition"
    }
   ],
@@ -31358,7 +31358,7 @@
     "entry": "00737af0",
     "bytes": 6,
     "population": "population-4352",
-    "source": "src/recovered/unowned/Channel_Version_00737af0.cpp",
+    "source": "src/recovered/winstub/Channel_Version.cpp",
     "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
@@ -31427,7 +31427,7 @@
     "entry": "00430d20",
     "bytes": 11,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Read_Start_00430d20.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Read_Start.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    },
    {
@@ -31435,7 +31435,7 @@
     "entry": "00430d30",
     "bytes": 48,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Read_Next_00430d30.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Read_Next.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    },
    {
@@ -31443,7 +31443,7 @@
     "entry": "00430d60",
     "bytes": 15,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Write_Start_00430d60.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Write_Start.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    },
    {
@@ -31451,7 +31451,7 @@
     "entry": "00430d70",
     "bytes": 44,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Write_Next_00430d70.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Write_Next.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    },
    {
@@ -31459,7 +31459,7 @@
     "entry": "00430da0",
     "bytes": 217,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Expand_7_00430da0.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Expand_7.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    },
    {
@@ -31467,7 +31467,7 @@
     "entry": "00430e80",
     "bytes": 169,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Compress_7_00430e80.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Compress_7.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    },
    {
@@ -31475,7 +31475,7 @@
     "entry": "00430f30",
     "bytes": 232,
     "population": "population-3401",
-    "source": "src/recovered/unowned/Bit_Compress_7_String_00430f30.cpp",
+    "source": "src/recovered/bfiofile2/Bit_Compress_7_String.cpp",
     "cause": "frozen in another population's inventory pass (population-3401)"
    }
   ],
@@ -32500,7 +32500,7 @@
     "entry": "0068bc70",
     "bytes": 112,
     "population": "population-2822",
-    "source": "src/recovered/unowned/Unknown_Pack_Color_0068bc70.cpp",
+    "source": "src/recovered/srfcache/Unknown_Pack_Color.cpp",
     "cause": "frozen in another population's inventory pass (population-2822)"
    }
   ],
@@ -32605,7 +32605,7 @@
     "entry": "006f9e90",
     "bytes": 34,
     "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_is_narrow_text_006f9e90.cpp",
+    "source": "src/recovered/uicmnds2/unknown_is_narrow_text.cpp",
     "cause": "frozen in another population's inventory pass (population-4391)"
    },
    {
@@ -32621,7 +32621,7 @@
     "entry": "006f9fe0",
     "bytes": 36,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_make_current_006f9fe0.cpp",
+    "source": "src/recovered/uicmnds2/Set_Text_Option.cpp",
     "cause": "held by population-2332; not joined: does not compile in the unit: accepted.cpp(665) : error C2371: 'unknown_observer_ad0434' : redefinition; different basic types"
    },
    {
@@ -32712,7 +32712,7 @@
     "entry": "00736cd0",
     "bytes": 98,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_save_window_position_00736cd0.cpp",
+    "source": "src/recovered/winfix/unknown_save_window_position.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -32720,7 +32720,7 @@
     "entry": "00736d40",
     "bytes": 56,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_format_name_number_00736d40.cpp",
+    "source": "src/recovered/winfix/unknown_format_name_number.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -32728,7 +32728,7 @@
     "entry": "00736d80",
     "bytes": 143,
     "population": "population-2837",
-    "source": "src/recovered/unowned/unknown_clamp_rect_to_screen_00736d80.cpp",
+    "source": "src/recovered/winfix/Unknown_Clamp_Rect_To_Screen.cpp",
     "cause": "frozen in another population's inventory pass (population-2837)"
    },
    {
@@ -32736,7 +32736,7 @@
     "entry": "00736eb0",
     "bytes": 139,
     "population": "population-3042",
-    "source": "src/recovered/classes/WindowsVersionInfo/WindowsVersionInfo_constructor_00736eb0.cpp",
+    "source": "src/recovered/classes/WindowsVersionInfo/Constructor.cpp",
     "cause": "frozen in another population's inventory pass (population-3042)"
    }
   ],
@@ -32868,7 +32868,7 @@
     "entry": "00716fa0",
     "bytes": 17,
     "population": "population-2332",
-    "source": "src/recovered/unowned/unknown_init_identity_ad0970_00716fa0.cpp",
+    "source": "src/recovered/voxdrsys/unknown_init_identity.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
    },
    {
@@ -32884,7 +32884,7 @@
     "entry": "00717c80",
     "bytes": 76,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_clear_rect_00717c80.cpp",
+    "source": "src/recovered/voxdrsys/unknown_clear_rect.cpp",
     "cause": "frozen in another population's inventory pass (population-1642)"
    },
    {
@@ -33029,7 +33029,7 @@
     "entry": "00409310",
     "bytes": 123,
     "population": "population-998",
-    "source": "src/recovered/unowned/Audio_System_Clock_00409310.cpp",
+    "source": "src/recovered/audtimer/Audio_System_Clock.cpp",
     "cause": "frozen in another population's inventory pass (population-998)"
    }
   ],
@@ -33074,7 +33074,7 @@
     "entry": "004e12b0",
     "bytes": 19,
     "population": "population-953",
-    "source": "src/recovered/unowned/unknown_clear_low_color_bits_004e12b0.cpp",
+    "source": "src/recovered/hicolor/unknown_clear_low_color_bits.cpp",
     "cause": "frozen in another population's inventory pass (population-953)"
    }
   ],
@@ -33295,7 +33295,7 @@
     "entry": "004d2b80",
     "bytes": 29,
     "population": "population-3733",
-    "source": "src/recovered/unowned/Get_CPU_Type_Name_004d2b80.cpp",
+    "source": "src/recovered/getcpu/Get_CPU_Type_Name.cpp",
     "cause": "frozen in another population's inventory pass (population-3733)"
    }
   ],
@@ -33515,7 +33515,7 @@
     "entry": "00483390",
     "bytes": 116,
     "population": "population-4456",
-    "source": "src/recovered/unowned/Initialize_Cell_Offsets_00483390.cpp",
+    "source": "src/recovered/const/Initialize_Cell_Offsets.cpp",
     "cause": "frozen in another population's inventory pass (population-4456)"
    }
   ],
@@ -34638,7 +34638,7 @@
     "entry": "0069a6f0",
     "bytes": 133,
     "population": "population-2822",
-    "source": "src/recovered/unowned/Unknown_Set_Time_Text_0069a6f0.cpp",
+    "source": "src/recovered/stlscore/Unknown_Set_Time_Text.cpp",
     "cause": "frozen in another population's inventory pass (population-2822)"
    },
    {
@@ -34877,7 +34877,7 @@
     "entry": "0041fdf0",
     "bytes": 289,
     "population": "population-3420",
-    "source": "src/recovered/unowned/Intersect_0041fdf0.cpp",
+    "source": "src/recovered/alphashp/Intersect.cpp",
     "cause": "frozen in another population's inventory pass (population-3420)"
    }
   ],
@@ -35295,7 +35295,7 @@
     "entry": "00495550",
     "bytes": 55,
     "population": "population-3772",
-    "source": "src/recovered/unowned/unknown_load_alloc_data_00495550.cpp",
+    "source": "src/recovered/data/unknown_load_alloc_data.cpp",
     "cause": "frozen in another population's inventory pass (population-3772)"
    },
    {
@@ -35303,7 +35303,7 @@
     "entry": "00495590",
     "bytes": 3,
     "population": "population-4352",
-    "source": "src/recovered/unowned/Init_Language_Resources_00495590.cpp",
+    "source": "src/recovered/data/Init_Language_Resources.cpp",
     "cause": "frozen in another population's inventory pass (population-4352)"
    }
   ],
@@ -35440,7 +35440,7 @@
     "entry": "004ddf20",
     "bytes": 103,
     "population": "population-2792",
-    "source": "src/recovered/unowned/GameOptions_Run_Dialog_004ddf20.cpp",
+    "source": "src/recovered/goptions/Run_Game_Options_Dialog.cpp",
     "cause": "frozen in another population's inventory pass (population-2792)"
    },
    {
@@ -35522,7 +35522,7 @@
     "entry": "00735690",
     "bytes": 108,
     "population": "population-3700",
-    "source": "src/recovered/unowned/Window_Rect_In_Main_Client_00735690.cpp",
+    "source": "src/recovered/windlg/Window_Rect_In_Main_Client.cpp",
     "cause": "frozen in another population's inventory pass (population-3700)"
    },
    {
@@ -35538,7 +35538,7 @@
     "entry": "00735970",
     "bytes": 53,
     "population": "population-3996",
-    "source": "src/recovered/unowned/unknown_next_key_00735970.cpp",
+    "source": "src/recovered/windlg/unknown_next_key.cpp",
     "cause": "frozen in another population's inventory pass (population-3996)"
    },
    {
@@ -35546,7 +35546,7 @@
     "entry": "007359b0",
     "bytes": 44,
     "population": "population-3048",
-    "source": "src/recovered/unowned/unknown_previous_key_007359b0.cpp",
+    "source": "src/recovered/windlg/unknown_previous_key.cpp",
     "cause": "frozen in another population's inventory pass (population-3048)"
    },
    {
@@ -35789,7 +35789,7 @@
     "entry": "00498710",
     "bytes": 64,
     "population": "population-3772",
-    "source": "src/recovered/unowned/unknown_ask_insert_disk_00498710.cpp",
+    "source": "src/recovered/diskswap/unknown_ask_insert_disk.cpp",
     "cause": "frozen in another population's inventory pass (population-3772)"
    },
    {
@@ -35797,7 +35797,7 @@
     "entry": "00498750",
     "bytes": 5,
     "population": "population-3772",
-    "source": "src/recovered/unowned/unknown_disk_available_00498750.cpp",
+    "source": "src/recovered/diskswap/unknown_disk_available.cpp",
     "cause": "frozen in another population's inventory pass (population-3772)"
    }
   ],
@@ -37702,7 +37702,7 @@
     "entry": "004112e0",
     "bytes": 12,
     "population": "population-3516",
-    "source": "src/recovered/classes/XSurface/XSurface_Lock_004112e0.cpp",
+    "source": "src/recovered/classes/XSurface/Lock.cpp",
     "cause": "frozen in another population's inventory pass (population-3516)"
    },
    {
@@ -37710,7 +37710,7 @@
     "entry": "004112f0",
     "bytes": 10,
     "population": "population-3516",
-    "source": "src/recovered/classes/XSurface/XSurface_Unlock_004112f0.cpp",
+    "source": "src/recovered/classes/XSurface/Unlock.cpp",
     "cause": "frozen in another population's inventory pass (population-3516)"
    },
    {
@@ -37718,7 +37718,7 @@
     "entry": "00411300",
     "bytes": 11,
     "population": "population-3516",
-    "source": "src/recovered/classes/XSurface/XSurface_Is_Locked_00411300.cpp",
+    "source": "src/recovered/classes/XSurface/Is_Locked.cpp",
     "cause": "frozen in another population's inventory pass (population-3516)"
    },
    {
@@ -37726,7 +37726,7 @@
     "entry": "00411310",
     "bytes": 3,
     "population": "population-3516",
-    "source": "src/recovered/classes/XSurface/XSurface_Is_Direct_Draw_00411310.cpp",
+    "source": "src/recovered/classes/XSurface/Is_Direct_Draw.cpp",
     "cause": "frozen in another population's inventory pass (population-3516)"
    },
    {
@@ -37734,7 +37734,7 @@
     "entry": "00411320",
     "bytes": 32,
     "population": "population-3516",
-    "source": "src/recovered/classes/XSurface/XSurface_scalar_deleting_destructor_00411320.cpp",
+    "source": "src/recovered/classes/XSurface/Scalar_Deleting_Destructor.cpp",
     "cause": "frozen in another population's inventory pass (population-3516)"
    },
    {
@@ -37954,7 +37954,7 @@
     "entry": "004bac90",
     "bytes": 189,
     "population": "population-2217",
-    "source": "src/recovered/unowned/Clear_Fast_Sin_Entry_004bac90.cpp",
+    "source": "src/recovered/fastmath/Clear_Fast_Sin_Entry.cpp",
     "cause": "frozen in another population's inventory pass (population-2217)"
    }
   ],
@@ -38575,7 +38575,7 @@
     "entry": "00402220",
     "bytes": 155,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_Channel_Update_Settings_00402220.cpp",
+    "source": "src/recovered/audchanl/Audio_Channel_Update_Settings.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    },
    {
@@ -38583,7 +38583,7 @@
     "entry": "004022c0",
     "bytes": 108,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_Channel_Next_Piece_004022c0.cpp",
+    "source": "src/recovered/audchanl/Audio_Channel_Next_Piece.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    },
    {
@@ -38591,7 +38591,7 @@
     "entry": "00402330",
     "bytes": 178,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_Channel_Source_Ended_00402330.cpp",
+    "source": "src/recovered/audchanl/Audio_Channel_Source_Ended.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    },
    {
@@ -38599,7 +38599,7 @@
     "entry": "004023f0",
     "bytes": 64,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_Channel_Finished_004023f0.cpp",
+    "source": "src/recovered/audchanl/Audio_Channel_Finished.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    },
    {
@@ -38607,7 +38607,7 @@
     "entry": "00402440",
     "bytes": 87,
     "population": "population-995",
-    "source": "src/recovered/unowned/Audio_Channel_Release_00402440.cpp",
+    "source": "src/recovered/audchanl/Audio_Channel_Release.cpp",
     "cause": "frozen in another population's inventory pass (population-995)"
    }
   ],
@@ -38694,7 +38694,7 @@
     "entry": "00663ca0",
     "bytes": 136,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_find_or_make_palette_00663ca0.cpp",
+    "source": "src/recovered/scheme/unknown_find_or_make_palette.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
    },
    {
@@ -38702,7 +38702,7 @@
     "entry": "00663d30",
     "bytes": 90,
     "population": "population-3357",
-    "source": "src/recovered/unowned/unknown_color_scheme_00663d30.cpp",
+    "source": "src/recovered/scheme/Fetch_Scheme_By_Name.cpp",
     "cause": "frozen in another population's inventory pass (population-3357)"
    },
    {
@@ -38710,7 +38710,7 @@
     "entry": "00663d90",
     "bytes": 86,
     "population": "population-3357",
-    "source": "src/recovered/unowned/unknown_color_scheme_index_00663d90.cpp",
+    "source": "src/recovered/scheme/unknown_color_scheme_index.cpp",
     "cause": "frozen in another population's inventory pass (population-3357)"
    }
   ],
@@ -39590,7 +39590,7 @@
     "entry": "006f1a20",
     "bytes": 20,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_reset_flags_ac109c_006f1a20.cpp",
+    "source": "src/recovered/txtlabel2/unknown_reset_flags.cpp",
     "cause": "held by population-3353 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39630,7 +39630,7 @@
     "entry": "006f1ae0",
     "bytes": 13,
     "population": "population-1692",
-    "source": "src/recovered/unowned/Unknown_Point_Copy_006f1ae0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Point_Copy.cpp",
     "cause": "held by population-1692 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39638,7 +39638,7 @@
     "entry": "006f1af0",
     "bytes": 11,
     "population": "population-1692",
-    "source": "src/recovered/unowned/Unknown_Point_Assign_006f1af0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Point_Assign.cpp",
     "cause": "held by population-1692 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39678,7 +39678,7 @@
     "entry": "006f1fa0",
     "bytes": 269,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Load_Palette_006f1fa0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_Palette.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39686,7 +39686,7 @@
     "entry": "006f20b0",
     "bytes": 127,
     "population": "population-4360",
-    "source": "src/recovered/unowned/Unknown_Load_Art_Sets_006f20b0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Sets.cpp",
     "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
    },
    {
@@ -39734,7 +39734,7 @@
     "entry": "006f2390",
     "bytes": 97,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_free_art_006f2390.cpp",
+    "source": "src/recovered/txtlabel2/unknown_free_art.cpp",
     "cause": "held by population-1642; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39806,7 +39806,7 @@
     "entry": "006f24a0",
     "bytes": 105,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Load_Loading_Palettes_006f24a0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_Loading_Palettes.cpp",
     "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39830,7 +39830,7 @@
     "entry": "006f25c0",
     "bytes": 264,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Load_MP_Loading_Palette_006f25c0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_MP_Loading_Palette.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39846,7 +39846,7 @@
     "entry": "006f2710",
     "bytes": 57,
     "population": "population-1241",
-    "source": "src/recovered/unowned/Unknown_Load_Art_Once_006f2710.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Once.cpp",
     "cause": "held by population-1241; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39854,7 +39854,7 @@
     "entry": "006f2750",
     "bytes": 177,
     "population": "population-1241",
-    "source": "src/recovered/unowned/Unknown_Free_Art_Flagged_006f2750.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Free_Art_Flagged.cpp",
     "cause": "held by population-1241; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39886,7 +39886,7 @@
     "entry": "006f2840",
     "bytes": 273,
     "population": "population-1241",
-    "source": "src/recovered/unowned/Unknown_Load_Art_Flagged_006f2840.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Flagged.cpp",
     "cause": "held by population-1241; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39902,7 +39902,7 @@
     "entry": "006f2980",
     "bytes": 112,
     "population": "population-3726",
-    "source": "src/recovered/unowned/Unknown_Free_Art_Buffers_006f2980.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Free_Art_Buffers.cpp",
     "cause": "held by population-3726; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39918,7 +39918,7 @@
     "entry": "006f2a30",
     "bytes": 127,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Load_MP_Score_Art_006f2a30.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_MP_Score_Art.cpp",
     "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -39966,7 +39966,7 @@
     "entry": "006f2bd0",
     "bytes": 41,
     "population": "population-3726",
-    "source": "src/recovered/unowned/Unknown_Free_Backdrop_006f2bd0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Free_Backdrop.cpp",
     "cause": "held by population-3726; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40014,7 +40014,7 @@
     "entry": "006f34d0",
     "bytes": 384,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Draw_Interface_Borders_006f34d0.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Draw_Interface_Borders.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40102,7 +40102,7 @@
     "entry": "006f3e70",
     "bytes": 740,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Layout_Interface_006f3e70.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Layout_Interface.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40118,7 +40118,7 @@
     "entry": "006f4400",
     "bytes": 72,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Init_Sidebar_Art_006f4400.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Init_Sidebar_Art.cpp",
     "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40126,7 +40126,7 @@
     "entry": "006f45a0",
     "bytes": 54,
     "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_select_color_006f45a0.cpp",
+    "source": "src/recovered/txtlabel2/unknown_select_color.cpp",
     "cause": "held by population-4391; not joined: another option set (/O2 /Ob2 /G5 /Gy /GR)"
    },
    {
@@ -40150,7 +40150,7 @@
     "entry": "006f4620",
     "bytes": 1244,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Draw_Sidebar_006f4620.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Draw_Sidebar.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40158,7 +40158,7 @@
     "entry": "006f4c60",
     "bytes": 43,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Load_Art_Pairs_006f4c60.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Pairs.cpp",
     "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40166,7 +40166,7 @@
     "entry": "006f4c90",
     "bytes": 1211,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Layout_Sidebar_006f4c90.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Layout_Sidebar.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40174,7 +40174,7 @@
     "entry": "006f5540",
     "bytes": 139,
     "population": "population-2809",
-    "source": "src/recovered/unowned/Unknown_Release_Reload_Art_Pairs_006f5540.cpp",
+    "source": "src/recovered/txtlabel2/Unknown_Release_Reload_Art_Pairs.cpp",
     "cause": "held by population-2809; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
    }
   ],

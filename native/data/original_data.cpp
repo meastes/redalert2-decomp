@@ -1734,7 +1734,7 @@ alignas(16) unsigned char ra2_orig_0553[16] __asm__("_unknown_spot_alternate_7d2
 alignas(16) unsigned char ra2_orig_0554[64] __asm__("_Clear_Icon_Small");
 // row	_Clear_Icon_Adjacent	0x007D2BD0	64	bytes	Clear_Icon_Adjacent	src/recovered/header_statics/00470490/HeaderStatics_diagonal_init_00470490.cpp
 alignas(16) unsigned char ra2_orig_0555[64] __asm__("_Clear_Icon_Adjacent");
-// row	_unknown_tiberium_stage_7d2c10	0x007D2C10	52	bytes	unknown_tiberium_stage_7d2c10	src/recovered/unowned/unknown_reset_globals_ab62e0_00627330.cpp
+// row	_unknown_tiberium_stage_7d2c10	0x007D2C10	52	bytes	unknown_tiberium_stage_7d2c10	src/recovered/queue/unknown_reset_globals.cpp
 alignas(16) unsigned char ra2_orig_0556[64] __asm__("_unknown_tiberium_stage_7d2c10");
 // row	_unknown_facing_lookup_7d2c44	0x007D2C44	20	bytes	unknown_facing_lookup_7d2c44	src/recovered/header_statics/00470490/HeaderStatics_diagonal_init_00470490.cpp
 alignas(16) unsigned char ra2_orig_0557[32] __asm__("_unknown_facing_lookup_7d2c44");
@@ -1992,7 +1992,7 @@ alignas(16) unsigned char ra2_orig_0673[32] __asm__("_type_cost_format_007d6268"
 alignas(16) unsigned char ra2_orig_0674[32] __asm__("_type_name_format_007d627c");
 // row	_unknown_7d6290	0x007D6290	4	bytes	unknown_7d6290	src/recovered/header_statics/00497340/HeaderStatics_empty_rect_init_00497340.cpp
 alignas(16) unsigned char ra2_orig_0675[16] __asm__("_unknown_7d6290");
-// row	_unknown_flag_7d6294	0x007D6294	1	bytes	unknown_flag_7d6294	src/recovered/unowned/Unknown_Free_Screen_Surfaces_0068e1c0.cpp
+// row	_unknown_flag_7d6294	0x007D6294	1	bytes	unknown_flag_7d6294	src/recovered/startup/Unknown_Free_Screen_Surfaces.cpp
 alignas(16) unsigned char ra2_orig_0676[16] __asm__("_unknown_flag_7d6294");
 // row	_direct_draw_overlap_enabled_007d6295	0x007D6295	27	bytes	direct_draw_overlap_enabled_007d6295	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0677[32] __asm__("_direct_draw_overlap_enabled_007d6295");
@@ -2144,7 +2144,7 @@ __asm__(".globl _unknown_build_number_7d8900\n.set _unknown_build_number_7d8900,
 alignas(16) unsigned char ra2_orig_0737[64] __asm__("_s_gsmallwoo_007d8904");
 // row	_Latency_Labels	0x007D9BB4	100	ptrs	Latency_Labels	src/recovered/header_statics/004dd5e0/HeaderStatics_empty_rect_init_004dd5e0.cpp
 alignas(16) unsigned char ra2_orig_0738[208] __asm__("_Latency_Labels");
-// row	_lobby_name_format_7d9c94	0x007D9C94	8	bytes	lobby_name_format_7d9c94	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_lobby_name_format_7d9c94	0x007D9C94	8	bytes	lobby_name_format_7d9c94	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_0739[16] __asm__("_lobby_name_format_7d9c94");
 // row	_KeyNames_7d9ef8	0x007D9EF8	16	rec:p4	KeyNames_7d9ef8	src/recovered/header_statics/004e0230/HeaderStatics_empty_rect_init_004e0230.cpp
 alignas(16) unsigned char ra2_orig_0740[32] __asm__("_KeyNames_7d9ef8");
@@ -3254,7 +3254,7 @@ alignas(16) unsigned char ra2_orig_1070[16] __asm__("_unknown_placing_house_7e8a
 alignas(16) unsigned char ra2_orig_1071[16] __asm__("_SpotLight_Color_Mode");
 // row	_SpotLight_Index_Table	0x007E8C50	204	bytes	SpotLight_Index_Table	src/recovered/header_statics/005dd320/HeaderStatics_diagonal_init_005dd320.cpp
 alignas(16) unsigned char ra2_orig_1072[208] __asm__("_SpotLight_Index_Table");
-// row	_unknown_dialog_background_7e8d1c	0x007E8D1C	32	ptr	unknown_dialog_background_7e8d1c	src/recovered/unowned/unknown_get_window_item_text_00600eb0.cpp
+// row	_unknown_dialog_background_7e8d1c	0x007E8D1C	32	ptr	unknown_dialog_background_7e8d1c	src/recovered/ownrdraw/unknown_get_window_item_text.cpp
 alignas(16) unsigned char ra2_orig_1073[64] __asm__("_unknown_dialog_background_7e8d1c");
 // row	_unknown_name_7e8d3c	0x007E8D3C	152	ptr	unknown_name_7e8d3c	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_1074[304] __asm__("_unknown_name_7e8d3c");
@@ -3710,7 +3710,7 @@ alignas(16) unsigned char ra2_orig_1285[16] __asm__("_unknown_state_7f8bd8");
 alignas(16) unsigned char ra2_orig_1286[16] __asm__("_unknown_state_7f8bdc");
 // row	_DAT_007f8ce8	0x007F8CE8	8	bytes	DAT_007f8ce8	src/recovered/classes/TClassFactory_CStreamClass/TClassFactory_CStreamClass_AddRef_00691560.cpp
 // row	_unknown_allow_text_7f8ce8	0x007F8CE8	8	bytes	unknown_allow_text_7f8ce8	src/recovered/header_statics/006f8be0/HeaderStatics_diagonal_init_006f8be0.cpp
-// row	_unknown_text_option_7f8ce8	0x007F8CE8	8	bytes	unknown_text_option_7f8ce8	src/recovered/unowned/unknown_reset_globals_ab62e0_00627330.cpp
+// row	_unknown_text_option_7f8ce8	0x007F8CE8	8	bytes	unknown_text_option_7f8ce8	src/recovered/queue/unknown_reset_globals.cpp
 alignas(16) unsigned char ra2_orig_1287[16] __asm__("_DAT_007f8ce8");
 __asm__(".globl _unknown_allow_text_7f8ce8\n.set _unknown_allow_text_7f8ce8, _DAT_007f8ce8\n");
 __asm__(".globl _unknown_text_option_7f8ce8\n.set _unknown_text_option_7f8ce8, _DAT_007f8ce8\n");
@@ -3742,17 +3742,17 @@ alignas(16) unsigned char ra2_orig_1298[160] __asm__("_vein_stage_7f9614");
 alignas(16) unsigned char ra2_orig_1299[16] __asm__("_vein_gas_7f96cc");
 // row	_unknown_ability_names_7f9978	0x007F9978	244	ptrs	unknown_ability_names_7f9978	src/recovered/vqalib/drawer/UnVQ_Nop.cpp
 alignas(16) unsigned char ra2_orig_1300[496] __asm__("_unknown_ability_names_7f9978");
-// row	_unknown_voc_priority_7f9a6c	0x007F9A6C	4	bytes	unknown_voc_priority_7f9a6c	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
+// row	_unknown_voc_priority_7f9a6c	0x007F9A6C	4	bytes	unknown_voc_priority_7f9a6c	src/recovered/rules/unknown_art_ini_unique_id.cpp
 alignas(16) unsigned char ra2_orig_1301[16] __asm__("_unknown_voc_priority_7f9a6c");
-// row	_unknown_voc_volume_7f9a70	0x007F9A70	4	bytes	unknown_voc_volume_7f9a70	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
+// row	_unknown_voc_volume_7f9a70	0x007F9A70	4	bytes	unknown_voc_volume_7f9a70	src/recovered/rules/unknown_art_ini_unique_id.cpp
 alignas(16) unsigned char ra2_orig_1302[16] __asm__("_unknown_voc_volume_7f9a70");
-// row	_unknown_voc_min_volume_7f9a74	0x007F9A74	4	bytes	unknown_voc_min_volume_7f9a74	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
+// row	_unknown_voc_min_volume_7f9a74	0x007F9A74	4	bytes	unknown_voc_min_volume_7f9a74	src/recovered/rules/unknown_art_ini_unique_id.cpp
 alignas(16) unsigned char ra2_orig_1303[16] __asm__("_unknown_voc_min_volume_7f9a74");
-// row	_unknown_voc_type_7f9a78	0x007F9A78	4	bytes	unknown_voc_type_7f9a78	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
+// row	_unknown_voc_type_7f9a78	0x007F9A78	4	bytes	unknown_voc_type_7f9a78	src/recovered/rules/unknown_art_ini_unique_id.cpp
 alignas(16) unsigned char ra2_orig_1304[16] __asm__("_unknown_voc_type_7f9a78");
-// row	_unknown_voc_range_7f9a7c	0x007F9A7C	4	bytes	unknown_voc_range_7f9a7c	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
+// row	_unknown_voc_range_7f9a7c	0x007F9A7C	4	bytes	unknown_voc_range_7f9a7c	src/recovered/rules/unknown_art_ini_unique_id.cpp
 alignas(16) unsigned char ra2_orig_1305[16] __asm__("_unknown_voc_range_7f9a7c");
-// row	_unknown_voc_limit_7f9a80	0x007F9A80	108	bytes	unknown_voc_limit_7f9a80	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
+// row	_unknown_voc_limit_7f9a80	0x007F9A80	108	bytes	unknown_voc_limit_7f9a80	src/recovered/rules/unknown_art_ini_unique_id.cpp
 alignas(16) unsigned char ra2_orig_1306[112] __asm__("_unknown_voc_limit_7f9a80");
 // row	_unknown_vox_volume_7f9bd4	0x007F9BD4	104	bytes	unknown_vox_volume_7f9bd4	src/recovered/header_statics/00715480/HeaderStatics_diagonal_init_00715480.cpp
 alignas(16) unsigned char ra2_orig_1307[112] __asm__("_unknown_vox_volume_7f9bd4");
@@ -3768,7 +3768,7 @@ alignas(16) unsigned char ra2_orig_1311[48] __asm__("_unknown_normal_tables_7f9f
 alignas(16) unsigned char ra2_orig_1312[4464] __asm__("_unknown_normal_counts_7f9f94");
 // row	_unknown_table_7fbb78	0x007FBB78	132	bytes	unknown_table_7fbb78	src/recovered/classes/ThemeClass/Suspend.cpp
 alignas(16) unsigned char ra2_orig_1313[144] __asm__("_unknown_table_7fbb78");
-// row	_unknown_flag_7fbd04	0x007FBD04	1	bytes	unknown_flag_7fbd04	src/recovered/unowned/unknown_reset_globals_ab62e0_00627330.cpp
+// row	_unknown_flag_7fbd04	0x007FBD04	1	bytes	unknown_flag_7fbd04	src/recovered/queue/unknown_reset_globals.cpp
 alignas(16) unsigned char ra2_orig_1314[16] __asm__("_unknown_flag_7fbd04");
 // row	_unknown_flag_7fbd05	0x007FBD05	515	bytes	unknown_flag_7fbd05	src/recovered/header_statics/007683b0/HeaderStatics_empty_rect_init_007683b0.cpp
 alignas(16) unsigned char ra2_orig_1315[528] __asm__("_unknown_flag_7fbd05");
@@ -3852,7 +3852,7 @@ alignas(16) unsigned char ra2_orig_1351[32] __asm__("_unknown_player_controls_7f
 alignas(16) unsigned char ra2_orig_1352[16] __asm__("_unknown_7fd354");
 // row	_buddy_007fd358	0x007FD358	8	bytes	buddy_007fd358	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 // row	_lobby_prefix_007fd358	0x007FD358	8	bytes	lobby_prefix_007fd358	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
-// row	_lobby_prefix_7fd358	0x007FD358	8	bytes	lobby_prefix_7fd358	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_lobby_prefix_7fd358	0x007FD358	8	bytes	lobby_prefix_7fd358	src/recovered/wonline/Handle_User_Leave.cpp
 // row	_wol_label_7fd358	0x007FD358	8	bytes	wol_label_7fd358	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 // row	_wol_lobby_prefix_7fd358	0x007FD358	8	bytes	wol_lobby_prefix_7fd358	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_1353[16] __asm__("_buddy_007fd358");
@@ -3899,7 +3899,7 @@ alignas(16) unsigned char ra2_orig_1366[32] __asm__("_html_launch_label_007fd618
 // row	_server_source_7fd62c	0x007FD62C	20	bytes	server_source_7fd62c	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 // row	_start_text_007fd62c	0x007FD62C	20	bytes	start_text_007fd62c	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 // row	_wol_source_file_007fd62c	0x007FD62C	20	bytes	wol_source_file_007fd62c	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
-// row	_wol_source_path_7fd62c	0x007FD62C	20	bytes	wol_source_path_7fd62c	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_wol_source_path_7fd62c	0x007FD62C	20	bytes	wol_source_path_7fd62c	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1367[32] __asm__("_buddy_007fd62c");
 __asm__(".globl _ladder_source_file_007fd62c\n.set _ladder_source_file_007fd62c, _buddy_007fd62c\n");
 __asm__(".globl _server_source_7fd62c\n.set _server_source_7fd62c, _buddy_007fd62c\n");
@@ -3972,7 +3972,7 @@ alignas(16) unsigned char ra2_orig_1396[32] __asm__("_buddy_007fd890");
 alignas(16) unsigned char ra2_orig_1397[32] __asm__("_buddy_007fd8a4");
 // row	_buddy_007fd8b8	0x007FD8B8	20	bytes	buddy_007fd8b8	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_1398[32] __asm__("_buddy_007fd8b8");
-// row	_lobby_number_format_7fd91c	0x007FD91C	12	bytes	lobby_number_format_7fd91c	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_lobby_number_format_7fd91c	0x007FD91C	12	bytes	lobby_number_format_7fd91c	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1399[16] __asm__("_lobby_number_format_7fd91c");
 // row	_wol_sku_name_007fdad8	0x007FDAD8	4	bytes	wol_sku_name_007fdad8	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_1400[16] __asm__("_wol_sku_name_007fdad8");
@@ -4018,19 +4018,19 @@ alignas(16) unsigned char ra2_orig_1419[16] __asm__("_wol_find_numbered_format_7
 alignas(16) unsigned char ra2_orig_1420[32] __asm__("_wol_youre_discon_label_7fe1fc");
 // row	_guest_label_7fe2c4	0x007FE2C4	16	bytes	guest_label_7fe2c4	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_1421[16] __asm__("_guest_label_7fe2c4");
-// row	_leave_debug_running_7fe39c	0x007FE39C	52	bytes	leave_debug_running_7fe39c	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_debug_running_7fe39c	0x007FE39C	52	bytes	leave_debug_running_7fe39c	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1422[64] __asm__("_leave_debug_running_7fe39c");
-// row	_leave_debug_lan_game_7fe3d0	0x007FE3D0	32	bytes	leave_debug_lan_game_7fe3d0	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_debug_lan_game_7fe3d0	0x007FE3D0	32	bytes	leave_debug_lan_game_7fe3d0	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1423[32] __asm__("_leave_debug_lan_game_7fe3d0");
-// row	_leave_debug_lan_guest_7fe3f0	0x007FE3F0	32	bytes	leave_debug_lan_guest_7fe3f0	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_debug_lan_guest_7fe3f0	0x007FE3F0	32	bytes	leave_debug_lan_guest_7fe3f0	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1424[32] __asm__("_leave_debug_lan_guest_7fe3f0");
-// row	_leave_debug_clear_7fe410	0x007FE410	16	bytes	leave_debug_clear_7fe410	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_debug_clear_7fe410	0x007FE410	16	bytes	leave_debug_clear_7fe410	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1425[16] __asm__("_leave_debug_clear_7fe410");
-// row	_leave_text_label_7fe420	0x007FE420	12	bytes	leave_text_label_7fe420	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_text_label_7fe420	0x007FE420	12	bytes	leave_text_label_7fe420	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1426[16] __asm__("_leave_text_label_7fe420");
-// row	_leave_debug_started_7fe42c	0x007FE42C	48	bytes	leave_debug_started_7fe42c	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_debug_started_7fe42c	0x007FE42C	48	bytes	leave_debug_started_7fe42c	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1427[48] __asm__("_leave_debug_started_7fe42c");
-// row	_leave_debug_local_7fe45c	0x007FE45C	28	bytes	leave_debug_local_7fe45c	src/recovered/unowned/Handle_User_Leave_00741750.cpp
+// row	_leave_debug_local_7fe45c	0x007FE45C	28	bytes	leave_debug_local_7fe45c	src/recovered/wonline/Handle_User_Leave.cpp
 alignas(16) unsigned char ra2_orig_1428[32] __asm__("_leave_debug_local_7fe45c");
 // row	_wol_logout_label_007fe478	0x007FE478	20	bytes	wol_logout_label_007fe478	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_1429[32] __asm__("_wol_logout_label_007fe478");

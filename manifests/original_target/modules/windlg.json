@@ -2436,7 +2436,7 @@
    "entry": "00735690",
    "bytes": 108,
    "population": "population-3700",
-   "source": "src/recovered/unowned/Window_Rect_In_Main_Client_00735690.cpp",
+   "source": "src/recovered/windlg/Window_Rect_In_Main_Client.cpp",
    "cause": "frozen in another population's inventory pass (population-3700)"
   },
   {
@@ -2452,7 +2452,7 @@
    "entry": "00735970",
    "bytes": 53,
    "population": "population-3996",
-   "source": "src/recovered/unowned/unknown_next_key_00735970.cpp",
+   "source": "src/recovered/windlg/unknown_next_key.cpp",
    "cause": "frozen in another population's inventory pass (population-3996)"
   },
   {
@@ -2460,7 +2460,7 @@
    "entry": "007359b0",
    "bytes": 44,
    "population": "population-3048",
-   "source": "src/recovered/unowned/unknown_previous_key_007359b0.cpp",
+   "source": "src/recovered/windlg/unknown_previous_key.cpp",
    "cause": "frozen in another population's inventory pass (population-3048)"
   },
   {

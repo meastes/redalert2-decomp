@@ -4,8 +4,8 @@
     "id": "population-3596",
     "inventory_sha256": "fa6360d3c063d0db5bf1a979ca7caa1ab799c13b61ed6bcfbf9eb2e6e5bf54cd",
     "gaps_sha256": "73865ab148abd4a8018cea96df2870b599c0fd4329ec8c614e1579acf3248994",
-    "historical_population_sha256": "bf36c7e605f30f1a68533117f47dcee547ccd93cc6398f0cd3fd0967313ad151",
-    "historical_acceptance_sha256": "416ff02ca1cc862d2e46f0faa4e2d83a8058a551eca4d539bc45384ea4c2a304"
+    "historical_population_sha256": "e1f56e0ed8b6f8ef54aae0b965b825cdd3d2c011c24cb7951269fa4767fd2271",
+    "historical_acceptance_sha256": "de886a318f8ab7223dbd9b25e32a3c25fdda9b2852ce8764b45c076fc55a8c28"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -7752,12 +7752,12 @@
         }
       ],
       "source_sha256": "d20cdeb673f19d196241fe2aa0ebfe6b6587c33ebe406bb29576d208ff38eb3a",
-      "source": "src/recovered/unowned/Find_Country_Index_004904a0.cpp",
+      "source": "src/recovered/coopcamp/Find_Country_Index.cpp",
       "population": "population-3596",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Find_Country_Index_004904a0",
+      "semantic_name": "Find_Country_Index",
       "source_order": 158294
     },
     {

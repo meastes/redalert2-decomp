@@ -4,8 +4,8 @@
     "id": "population-42",
     "inventory_sha256": "a6e83d732959f1475aeb0c48bcfb990e9e75a3c13374eabebd19ad7f943521f1",
     "gaps_sha256": "d61d0da403b90e2409ab0cfa93e9dac80f1c06f0588399193bd138173c322f82",
-    "historical_population_sha256": "65c29a29f362ce205209c7a45c945a69b1b7c01f0cfc22a1312ce6a8ce9a3444",
-    "historical_acceptance_sha256": "80211cee4915eb11b1bdcb275a2911b7c8409cc65d6a53f6789398aed723d8b4"
+    "historical_population_sha256": "5d5f4a8818b7e3d310cf83d08e679916d22564b8e570afd51dd98b37730b637e",
+    "historical_acceptance_sha256": "08321dfe23cbaad4ab29a650cb979d163fb19bc007bc3b8cc7387e4e09abafc9"
   },
   "references": {
     "?FUN_0041b3f0@": 4305904,
@@ -4526,7 +4526,7 @@
       "full_extent_sha256": "6e6072f8a70fc03a5bddce2ece34e019610941c429a8f6803f18ae4bd652db15",
       "relocations": [],
       "source_sha256": "a536a3bccdfe77e7691fc1fe60fb8e34d990b772d74946d3afd380b86948ff92",
-      "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/00730390.cpp",
+      "source": "src/recovered/classes/VectorCursor_rc_ptr_WorldDominationTour__Territory_DynamicVectorClass_rc_ptr_WorldDominationTour__Territory/unknown_in_range.cpp",
       "source_order": 7117,
       "population": "population-42",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",

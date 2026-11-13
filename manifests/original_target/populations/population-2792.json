@@ -4,8 +4,8 @@
     "id": "population-2792",
     "inventory_sha256": "d8264f12c10910f023f07e4111d1a563322f63354c8dda321e5f88fd6e685da2",
     "gaps_sha256": "e7224a98023fdaa02cd5c91264577c9ef1aaaa036f6d9492fd5242d1e99c7d4f",
-    "historical_population_sha256": "2dfc449434bb13a057f64e0aa9d2dbe420c49086b2b0c990b6f545ba6c2d0ce8",
-    "historical_acceptance_sha256": "61810932612d5ba2968e5d42a5ab52a1a117b2ca6e00dc2974ec63881ffe2262"
+    "historical_population_sha256": "c25842c0ccf828adb15eac2102eb92f78673f12e434fb3aa5699e91d428b0cd4",
+    "historical_acceptance_sha256": "b110a32ca5574e215bf2a6d475adca262e7b6c4cbd4183e4b1999c12e08ef207"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10726,7 +10726,10 @@
     "?Run_Game_Options_Dialog@@YAHXZ": 5103392,
     "?Unknown_004DD7D0@@YAXXZ": 5101520,
     "?Options_Menu_Proc@@YGHPAUHWND__@@IIJ@Z": 5101728,
-    "?Options_Menu_Init@@YIXPAUHWND__@@@Z": 5103104
+    "?Options_Menu_Init@@YIXPAUHWND__@@@Z": 5103104,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -12376,12 +12379,12 @@
         }
       ],
       "source_sha256": "d98b5e70312906d2258939892d90d4b9d289352b261d947eb48f097704bebfca",
-      "source": "src/recovered/unowned/GameOptions_Run_Dialog_004ddf20.cpp",
+      "source": "src/recovered/goptions/Run_Game_Options_Dialog.cpp",
       "population": "population-2792",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "GameOptions_Run_Dialog_004ddf20",
+      "semantic_name": "Run_Game_Options_Dialog",
       "source_order": 107849
     }
   ]
