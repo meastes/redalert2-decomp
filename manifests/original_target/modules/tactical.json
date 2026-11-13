@@ -325,7 +325,7 @@
    "padding_bytes": 15
   },
   {
-   "symbol": "?get@Leaf_6a67b0@@QAEXI@Z",
+   "symbol": "?Get_Tactical_Position@Tactical@@QAE?AUPoint2D@@XZ",
    "entry": "006a67b0",
    "body_bytes": 24,
    "padding_bytes": 8
@@ -499,13 +499,13 @@
    "padding_bytes": 5
   },
   {
-   "symbol": "?get@Leaf_6aa5a0@@QAEII@Z",
+   "symbol": "?Start_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z",
    "entry": "006aa5a0",
    "body_bytes": 61,
    "padding_bytes": 3
   },
   {
-   "symbol": "?get@Leaf_6aa5e0@@QAEII@Z",
+   "symbol": "?Modify_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z",
    "entry": "006aa5e0",
    "body_bytes": 44,
    "padding_bytes": 4
@@ -1938,13 +1938,13 @@
   },
   {
    "site": "0049c500",
-   "symbol": "?Unknown_006AA5E0@Tactical@@QAEXABUPoint2D@@@Z",
+   "symbol": "?Modify_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z",
    "target": "006aa5e0",
    "function_entry": true
   },
   {
    "site": "0049c500",
-   "symbol": "?Unknown_006AA5A0@Tactical@@QAEXABUPoint2D@@@Z",
+   "symbol": "?Start_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z",
    "target": "006aa5a0",
    "function_entry": true
   },
@@ -2934,7 +2934,7 @@
   },
   {
    "site": "0053fbd0",
-   "symbol": "?Unknown_006A67B0@Tactical@@QAE?AUPoint2D@@XZ",
+   "symbol": "?Get_Tactical_Position@Tactical@@QAE?AUPoint2D@@XZ",
    "target": "006a67b0",
    "function_entry": true
   },
@@ -5429,18 +5429,6 @@
    "module_symbol": "?Coord_To_Cell@Tactical@@QAE?AVCell@@ABUCoordStruct@@@Z"
   },
   {
-   "site": "0049c500",
-   "target": "006aa5e0",
-   "symbol": "?Unknown_006AA5E0@Tactical@@QAEXABUPoint2D@@@Z",
-   "module_symbol": "?get@Leaf_6aa5e0@@QAEII@Z"
-  },
-  {
-   "site": "0049c500",
-   "target": "006aa5a0",
-   "symbol": "?Unknown_006AA5A0@Tactical@@QAEXABUPoint2D@@@Z",
-   "module_symbol": "?get@Leaf_6aa5a0@@QAEII@Z"
-  },
-  {
    "site": "007072d0",
    "target": "006a6a50",
    "symbol": "?Unknown_006A6A50@UnknownTacticalView@@QAE?AVCell@@ABUCoordStruct@@@Z",
@@ -5531,12 +5519,6 @@
    "module_symbol": "?unknown_get_006ac7c0@seed_006ac7c0@@YGIH@Z"
   },
   {
-   "site": "0053fbd0",
-   "target": "006a67b0",
-   "symbol": "?Unknown_006A67B0@Tactical@@QAE?AUPoint2D@@XZ",
-   "module_symbol": "?get@Leaf_6a67b0@@QAEXI@Z"
-  },
-  {
    "site": "006f5f00",
    "target": "006aad40",
    "symbol": "?Unknown_006AAD40@UnknownSelection@@QAEXXZ",
@@ -5567,7 +5549,7 @@
    "module_symbol": "?Unknown_006A2970@@YIHH@Z"
   }
  ],
- "stand_in_reference_count": 24,
+ "stand_in_reference_count": 21,
  "residual_split": {
   "rows": 12,
   "bytes": 1974
