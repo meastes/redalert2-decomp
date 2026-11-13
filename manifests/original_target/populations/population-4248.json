@@ -4,8 +4,8 @@
     "id": "population-4248",
     "inventory_sha256": "756ed369d2d6372466a6e95d150f1c4dbabe49f7d504b7801b76e4360a95fb52",
     "gaps_sha256": "7141d33b1d4a10fec7c68601749a101c0e291bf8c5f048c84a3f9f0d37258256",
-    "historical_population_sha256": "808838b7b9f841cfa35aa09f654ec8602e76d77d169664d319e4a1018a36f528",
-    "historical_acceptance_sha256": "202df3ab17c8e3cac698ff9089f0f3d4407b4f2297ae5523ea6dbfe32dfac75d"
+    "historical_population_sha256": "a12f33e72aa51493424f92108ce3170400b322968759bd2c040ca79cee5e8e66",
+    "historical_acceptance_sha256": "90aa7dc35b7df5d2ecb16f57191b39f07524b67c5bf4745448fe2db313c163df"
   },
   "references": {
     "?OnServerTime@CChatEventSink@@UAGJJJ@Z": 7756112,
@@ -1753,7 +1753,7 @@
     "??_G?$VectorClass@PAVMSSfx@@@@UAEPAXI@Z": 5979776,
     "??_7?$VectorClass@PAVMSSfx@@@@6B@": 8024216,
     "?Reset@MessageListClass@@QAEXXZ": 5983296,
-    "?get@Leaf_5b55e0@@QAEIXZ": 5985760,
+    "?Get_Edit_Buf_005b55e0@Leaf_5b55e0@@QAEIXZ": 5985760,
     "?get@Leaf_5b5dc0@@QAEXXZ": 5987776,
     "?Clear@?$DynamicVectorClass@PAVHWND__@@@@UAEXXZ": 5988880,
     "?ID@?$DynamicVectorClass@PAVHWND__@@@@UAEHPBQAVHWND__@@@Z": 5988928,
@@ -14144,7 +14144,7 @@
     "?FUN_00781d3b@seed_0061ecc0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_005d5f40@@YAXI@Z": 7871803,
     "?FUN_005af430@Owner_005af430@seed_005af430@@QAEXD@Z": 5960752,
-    "?FUN_005b55f0@Owner_005b55f0@seed_005b55f0@@QAEXI@Z": 5985776,
+    "?Set_Edit_Color_005b55f0@Owner_005b55f0@seed_005b55f0@@QAEXI@Z": 5985776,
     "?FUN_005b69f0@seed_005b69f0@@YGXH@Z": 5990896,
     "?unknown_select_item_005c3480@seed_005c3480@@YIXPAUHWND__@@H@Z": 6042752,
     "?Compare_Wide_007837d3@seed_005c8680@@YAIPAG0@Z": 7878611,
