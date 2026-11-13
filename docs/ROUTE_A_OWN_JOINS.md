@@ -349,3 +349,26 @@ What an existing ruling reached:
   function binds); motlib and mpcoop bind the `unknown_geometry` statics at other addresses.
   worlddom, wolpersonainformation and tactical rows: frozen under another option set, not emitted,
   or their population changes when they leave.
+
+## Lane J1 batch 2 (base 07c6443ee; owner rulings 2026-11-13)
+
+- Own-population rows under another option set (`--adopt-options` now reaches the unit's own second
+  population): txtlabel2 0x006F2980, 0x006F2BD0 join under the unit's /Gr set (153 B; note "joined
+  under the unit's options (frozen under /O2 /Ob2 /G5 /Gy)"). The other five (0x006F24A0, 0x006F2A30,
+  0x006F2B50, 0x006F4400, 0x006F4C60; 437 B) stay: their population-4337 also holds eight
+  header-state rows of txtlabel2, and 0x006F4620 differs once they leave. mapgen's three
+  own-population option rows do not reproduce under the unit's set; auddev's 0x00402990 differs
+  under the unit's state (168 B), so its population's other five stay too.
+- wonline under /GR (population-4248, "/GR per population"): not switched. With the unit's text
+  re-bound (so its RTTI references enter the table), `??_R0?AVDialogControl@OwnerDraw@@@8` proves;
+  `??_R0?AUIUnknown@@@8` does not bind through the original's RTTI graph from wonline's object
+  (type finding: a COM interface class of wonline whose hierarchy the original's RTTI does not
+  hold). 0x00768260 stays out.
+- Operator files: `rename_files.py` names operators in the word form (`OPERATORS`); conversion
+  operators (`??B`) and the compiler's array iterators (`??_H`, `??_I`) keep their address. 60 files
+  renamed (operator_equal 48, operator_assign 6, operator_plus 3, operator_not_equal 2,
+  operator_minus 1); 2 collide in their folder and keep the address.
+
+Address-named files: 1,678 -> 1,615 on main b6e8a3bb8 (seed name 1,335, collision 252, no spelling 23, not one
+accepted row 5). The `$E` comment-only split rows and globals population-3698 wait for the review
+session.
