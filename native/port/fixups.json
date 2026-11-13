@@ -2870,6 +2870,13 @@
    "new": "    int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n    Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, Native_Sidebar_Height(unknown_value_8523e4));\n",
    "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar art's layout for the sidebar's height when the art is loaded.",
    "verified": false
+  },
+  {
+   "source": "src/recovered/cctooltip.cpp",
+   "old": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n",
+   "new": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n            int Native_Tooltip_Y(int region_x, int x, int width, int y, int screen_right);   // NATIVE (C3): link/native_enhancements.cpp\n            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n",
+   "why": "Native addition (C3, Game interface size; not original behaviour): CCToolTip::Show 0x0046DFC0 places a tip for a region (a sidebar cameo or button) beside it, at the region's y. With the interface larger than the map the sidebar column is shown that many times larger than the map (host.cpp split layout), so a sidebar tip drawn on the map side of the boundary sat at the sidebar's y on the map's scale, too high. Native_Tooltip_Y scales that y by the sidebar's ratio for a sidebar region whose tip lands on the map side; at interface 1x (the default and ORIGINAL) it returns y unchanged.",
+   "verified": false
   }
  ]
 }

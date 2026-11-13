@@ -154,6 +154,19 @@ int Native_Sidebar_Height(int screen_height)
 {
     return ra2_enh_sidebar_height(screen_height);
 }
+// A tooltip for a sidebar region (CCToolTip::Show 0x0046DFC0, native fixup) placed on the
+// map side of the boundary: its y was the region's, in the sidebar's rows; the host shows
+// the sidebar column ra2_enh_sidebar_scale times larger than the map, so on the map the
+// same height is y times that ratio. Unchanged at interface 1x.
+extern "C" __attribute__((weak)) double ra2_enh_sidebar_scale(void) { return 1.0; }
+int Native_Tooltip_Y(int region_x, int x, int width, int y, int screen_right)
+{
+    double ratio = ra2_enh_sidebar_scale();
+    int boundary = screen_right - 168;
+    if (ratio <= 1.0 || region_x < boundary || x + width > boundary) return y;
+    return (int)(y * ratio + 0.5);
+}
+
 // startup.cpp's call site sits in C linkage (its unit's extern "C" block): the same function
 // under the plain C name.
 extern "C" int Native_Sidebar_Height_C(int screen_height) __asm__("_Native_Sidebar_Height");
