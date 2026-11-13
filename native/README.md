@@ -899,9 +899,11 @@ the Mac app, SDL 3.4.2 built statically from `RA2_SDL_SOURCE` (default
 nothing is downloaded). The Simulator build is signed ad hoc; a device build needs
 the team id on the command line (`RA2_IOS_TEAM`, never in Git) and is a later
 step. `packaging/audit_ios_bundle.py` checks the bundle: an allowlist (the
-executable, Info.plist, SDL's licence, the signature), no game files, no
+executable, Info.plist, SDL's licence, the home-screen icon, the signature), no game files, no
 libraries outside the system, and with `RA2_GAME_EXE` that no sampled piece of
 game.exe's code or resources is in the executable.
+The home-screen icon is `packaging/make_icon.py --full-bleed` (plain shapes, iOS masks
+the corners) at 120/180/152/167 pixels, named by Info.plist's `CFBundleIcons` (lane I).
 First start: the app asks for the game folder once (Files' folder picker), copies
 the files the game reads (base MIX files, map packs and maps, INI/CSF/PKT files,
 game.exe and BINKW32.DLL; Yuri's Revenge files stay behind) into
