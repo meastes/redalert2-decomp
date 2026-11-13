@@ -3782,6 +3782,116 @@ void __fastcall unknown_5e9410(HWND window)
 }
 #endif
 
+// Not exact (RA2_NON_MATCHING): OwnerDraw::unknown_5e8130 at 0x005E8130, best score 17.45, 2026-11-13; differs: 324 instructions in the original, 272 in the draft (shape 43.96)
+#ifdef RA2_NON_MATCHING
+}   // namespace OwnerDraw: the draft declares its global helpers first
+bool __fastcall OwnerDraw_Control_Test_005e0760(unsigned int key, HWND window);
+int __fastcall OwnerDraw_Control_Height_005defb0(unsigned int key, HWND window);
+int __fastcall OwnerDraw_Control_Kind_005df8e0(unsigned int key, HWND window);
+int __fastcall OwnerDraw_Control_Flags_005e0010(unsigned int key, HWND window);
+
+namespace OwnerDraw {
+
+bool __fastcall unknown_5e0e40(unsigned int key, HWND window);
+bool __fastcall unknown_5e0ff0(unsigned int key, HWND window);
+int __fastcall unknown_5e1a20(unsigned int key, HWND window);
+bool __fastcall unknown_5e1050(unsigned int key, HWND window);
+int __fastcall unknown_5e1490(unsigned int key, HWND window);
+void *__fastcall unknown_5e1820(unsigned int key, HWND window);
+int __fastcall unknown_5e06c0(unsigned int key, HWND window);
+void const *__fastcall unknown_5e1a80(unsigned int key, HWND window, bool &allocated);
+
+// The record's animation fields +0x78..+0xA8 (the shared layout still holds them as padding;
+// Scout1219's layout: shape from 0x005E1A80, its allocated flag, timer state).
+struct UnknownControlRecordAnimation {
+    void const *unknown_78;     // +0x78 shape from 0x005E1A80
+    bool unknown_7c;            // +0x7C that shape was allocated
+    int unknown_80;
+    int unknown_84;
+    int unknown_88;
+    int unknown_8c;
+    int unknown_90;             // +0x90 (UnknownControlRecord::unknown_90)
+    int unknown_94;
+    int unknown_98;
+    int unknown_9c;
+    int unknown_a0;
+    int unknown_a4;
+    bool unknown_a8;
+};
+static inline UnknownControlRecordAnimation *Animation(UnknownControlRecord *record)
+{
+    return (UnknownControlRecordAnimation *)record->unknown_78;
+}
+
+// The record of key, or null (0x005E8130, 0x005FEE70).
+static inline void Lookup_8130(unsigned int const &key, UnknownControlRecord *&record)
+{
+    unknown_control_table_a73640.Get_Pointer(key, &record);
+}
+BOOL __stdcall unknown_5e8130(HWND window, LPARAM)
+{
+    HWND parent = GetParent(window);
+    unsigned int key = (unsigned int)window;
+    UnknownControlRecord *record = 0;
+    Lookup_8130(key, record);
+    if (record == 0) {
+        return TRUE;
+    }
+    if (OwnerDraw_Control_Test_005e0760((unsigned int)parent, window)) {
+        record->unknown_70 = 1;
+        Animation(record)->unknown_a8 = false;
+        Animation(record)->unknown_80 = 1;
+        Animation(record)->unknown_84 = OwnerDraw_Control_Height_005defb0((unsigned int)parent, window);
+        Animation(record)->unknown_88 = OwnerDraw_Control_Kind_005df8e0((unsigned int)parent, window);
+        Animation(record)->unknown_8c = OwnerDraw_Control_Flags_005e0010((unsigned int)parent, window);
+        record->unknown_90 = unknown_5e06c0((unsigned int)parent, window);
+        return TRUE;
+    }
+    bool animated = false;
+    if (unknown_5e0e40((unsigned int)parent, window)) {
+        record->unknown_70 = 2;
+        if (record->image_14 == 0) {
+            record->image_14 = (Surface *)unknown_5e1a20((unsigned int)parent, window);
+        }
+    } else {
+        if (unknown_5e0ff0((unsigned int)parent, window)) {
+            record->unknown_70 = 3;
+        } else if (unknown_5e1050((unsigned int)parent, window)) {
+            record->unknown_70 = 4;
+            animated = true;
+            if (Animation(record)->unknown_78 == 0) {
+                bool allocated = false;
+                void *art = unknown_5e1820((unsigned int)parent, window);
+                Animation(record)->unknown_78 = unknown_5e1a80((unsigned int)parent, window, allocated);
+                record->unknown_74 = (int)art;
+                Animation(record)->unknown_7c = allocated;
+            }
+        } else {
+            goto done;
+        }
+    }
+    Animation(record)->unknown_98 = 0;
+    Animation(record)->unknown_9c = GetTickCount();
+    Animation(record)->unknown_a0 = unknown_5e1490((unsigned int)parent, window);
+done:
+    if (Animation(record)->unknown_a0 < 1) {
+        if (animated && Animation(record)->unknown_78) {
+            Animation(record)->unknown_94 = ((short const *)Animation(record)->unknown_78)[3];
+            Animation(record)->unknown_a8 = false;
+        }
+    } else {
+        SetTimer(window, 0, Animation(record)->unknown_a0, 0);
+        if (animated) {
+            Animation(record)->unknown_a8 = true;
+        }
+    }
+    return TRUE;
+}
+
+}
+namespace OwnerDraw {
+#endif
+
 // The drop-down list window procedure of a combo box (0x005EAD20; TibSun ComboDropWinCtrlProc).
 LRESULT __stdcall unknown_combo_drop_proc_5ead20(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
@@ -5054,6 +5164,661 @@ LRESULT __stdcall unknown_button_proc_5f42d0(HWND window,UINT message,WPARAM wpa
 }
 }
 
+
+// Not exact (RA2_NON_MATCHING): OwnerDraw::unknown_control_proc_5ee460 at 0x005EE460, best score 64.93, 2026-11-13; differs: 2044 instructions in the original, 1976 in the draft (shape 97.11)
+#ifdef RA2_NON_MATCHING
+/*******************************************************************************
+ *                                O P E N  T S
+ *******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2026 OpenTS contributors
+ *
+ * See LICENSE.md for applicable additional terms and warranty disclaimers.
+ ******************************************************************************/
+// Adapted from TibSun ownrdraw.cpp CtrlProc; RA2 native branches, types and extents are authoritative.
+/*******************************************************************************
+ *                                O P E N  T S
+ *******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2025 Electronic Arts Inc.
+ * Copyright 2026 OpenTS contributors
+ *
+ * Contains material derived from Electronic Arts source code.
+ * Modified by OpenTS contributors, 2026.
+ * EA's GPLv3 Section 7 additional terms and supplemental warranty
+ * disclaimers apply; see LICENSE.md.
+ ******************************************************************************/
+
+
+/*******************************************************************************
+ *                                O P E N  T S
+ *******************************************************************************
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright 2025 Electronic Arts Inc.
+ * Copyright 2026 OpenTS contributors
+ *
+ * Contains material derived from Electronic Arts source code.
+ * Modified by OpenTS contributors, 2026.
+ * EA's GPLv3 Section 7 additional terms and supplemental warranty
+ * disclaimers apply; see LICENSE.md.
+ ******************************************************************************/
+
+
+// From TibSun arraylist.h; release assertions omitted; exact-target callback ABI.
+void *__cdecl operator new(unsigned int,void *);
+extern "C" double __cdecl floor(double);
+
+
+
+
+LRESULT __fastcall IME_Get_Default_Result_007380b0();
+// shared/win_stub.hpp's IME entry points (the unit includes that header further down).
+void IME_Reset();                                                                    // 0x00737D90
+BOOL __fastcall IME_Process_Message(HWND window, UINT message, WPARAM wparam, LPARAM lparam);   // 0x00737FC0
+void __fastcall Unknown_006FA0F0(char *dst, unsigned short const *src, int limit);
+void __fastcall Unknown_Rect_Shrink_006F1B30(Rect *rect, int x, int y);
+WIN32_IMPORT BOOL WINAPI GetUpdateRect(HWND, RECT *, BOOL);
+WIN32_IMPORT BOOL WINAPI IntersectRect(RECT *, RECT const *, RECT const *);
+WIN32_IMPORT HWND WINAPI GetWindow(HWND, UINT);
+WIN32_IMPORT HWND WINAPI WindowFromPoint(POINT);
+WIN32_IMPORT int WINAPI GetBkMode(HDC);
+WIN32_IMPORT COLORREF WINAPI GetBkColor(HDC);
+WIN32_IMPORT COLORREF WINAPI GetTextColor(HDC);
+namespace seed_005de980 { int __fastcall FUN_005de980(int *); }
+namespace OwnerDraw {
+// unknown_window_table_a73400 is defined by this population's initializer005DEB90.
+extern HWND unknown_dropdown_window_a763e4;
+extern HWND unknown_dropdown_owner_a763e8;
+LRESULT __stdcall unknown_button_proc_5f0320(HWND, UINT, WPARAM, LPARAM);
+LRESULT __stdcall unknown_list_proc_5f6690(HWND, UINT, WPARAM, LPARAM);
+BOOL __stdcall unknown_restore_child_5edd30(HWND, LPARAM);
+class UnknownWindowList;
+BOOL __stdcall unknown_add_window_5ff430(HWND, UnknownWindowList *);
+bool __fastcall unknown_show_tooltip_5ee110(bool);
+LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+{
+	static POINT min_update_rect = {0xFFFFFF, 0xFFFFFF};
+	static POINT max_update_rect;
+	static int num_rect_updates;
+
+	static bool was_in_focus = true;
+
+	static char in_programmatic_reorder;
+
+	if (message == 0x20) {
+		return(1);
+	}
+    if (IME_Process_Message(window, message, wparam, lparam)) return IME_Get_Default_Result_007380b0();
+
+	// Reference generic layouts: Dictionary56/pack8, ArrayList12. Existing globals remain canonical.
+    WNDPROC specific_proc = 0;
+	::unknown_window_table_a73400.Get_Value(window, specific_proc);
+
+	WNDPROC original_proc = 0;
+	::unknown_window_proc_table_a73688.Get_Value(window, original_proc);
+
+	if (message == 0x105 && wparam == 0x9) {
+		SendMessageA(MainWindow, 0x105, 0x9, lparam);
+	}
+
+	LRESULT result = 0;
+	BOOL show_tooltip = 0;
+    BOOL allow_proc = 1;
+	int anim_state = 0;
+
+	static WolDictionary<UnknownPairKey, bool> ctrlmessages((unsigned int (__fastcall *)(UnknownPairKey const &))seed_005de980::FUN_005de980);
+
+	UnknownPairKey key;
+	key.unknown_04 = (int)window;
+	key.unknown_00 = message;
+
+	RECT display_rect;
+	Window_Rect_In_Main_Client(window, &display_rect);
+	RECT window_rect;
+	GetWindowRect(window, &window_rect);
+	int offset_x = window_rect.left - display_rect.left;
+	int offset_y = window_rect.top - display_rect.top;
+
+
+	static WolArrayList<HWND> hwndarray;
+
+	if (hwndarray.Length() != 0) {
+		HWND topwindow = 0;
+		hwndarray.Get(topwindow, hwndarray.Length() - 1);
+
+		BOOL allow = 0;
+		BOOL forward = 0;
+		if (GetParent(window) == 0) {
+			allow = 1;
+		}
+		if (GetWindowLongA(window, -12) <= 0) {
+			allow = 1;
+		}
+
+		HWND parent = window;
+		while (parent != 0) {
+			if (parent == topwindow) {
+				allow = 1;
+				break;
+			}
+			parent = GetParent(parent);
+		}
+
+		if (message < 0x200 || message > 0x209) {
+			forward = 1;
+		}
+		if (message >= 0xa0 && message <= 0xa9) {
+			forward = 0;
+		}
+		if (message >= 0x100 && message <= 0x108) {
+			forward = 0;
+		}
+		if (message == 0x105 || message == 0x104 || message == 0x112 || message == 0x106) {
+			forward = 1;
+		}
+		if (message == 0x49b || message == 0x113 || message == 0x4ad) {
+			forward = 0;
+		}
+		if (!allow && !forward) {
+			return(0);
+		}
+	}
+
+	if (ctrlmessages.Contains(key)) {
+		if (message != 0x111 && message != 0x104 && message != 0x105
+			&& message != 0x112 && message != 0x106) {
+			return(0);
+		}
+	}
+
+	bool processing = true;
+	ctrlmessages.Remove(key);
+	ctrlmessages.Add(key, processing);
+
+	RECT client_rect;
+	GetClientRect(window, &client_rect);
+	RECT disp_rect;
+	Window_Rect_In_Main_Client(window, &disp_rect);
+
+	bool in_focus = unknown_flag_a40d28;
+
+	bool is_paint = false;
+	if (message == 0xf) {
+		is_paint = true;
+		if (!in_focus) {
+			ValidateRect(window, 0);
+			ctrlmessages.Remove(key);
+			return(0);
+		}
+	}
+
+	if (in_focus == true && !was_in_focus) {
+		InvalidateRect(MainWindow, 0, 0);
+		in_focus = unknown_flag_a40d28;
+	}
+	was_in_focus = in_focus;
+
+	RECT update_rect;
+	if (is_paint) {
+		++num_rect_updates;
+		GetUpdateRect(window, &update_rect, 0);
+		update_rect.left += disp_rect.left;
+		update_rect.right += disp_rect.left;
+		update_rect.top += disp_rect.top;
+		update_rect.bottom += disp_rect.top;
+	}
+
+	UnknownControlRecord *data = Get_Record(window);
+
+	if (message == 0x4a0) {
+		result = (data && data->attached_0c != 0);
+		goto cleanup;
+	}
+
+	if (message == 0x49f && data) {
+		HDC hdc = (HDC)lparam;
+		HGDIOBJ old = SelectObject(hdc, GetStockObject(0xd));
+		(*(HFONT *)((char *)data + 0x1E8)) = (HFONT)old;
+		SelectObject(hdc, old);
+		(*(int *)((char *)data + 0x1EC)) = GetBkMode(hdc);
+		(*(COLORREF *)((char *)data + 0x1F0)) = GetBkColor(hdc);
+		(*(COLORREF *)((char *)data + 0x1F4)) = GetTextColor(hdc);
+		result = 1;
+		goto cleanup;
+	}
+
+	if (message == 0x49e && data) {
+		HDC hdc = (HDC)lparam;
+		SelectObject(hdc, (*(HFONT *)((char *)data + 0x1E8)));
+		SetBkMode(hdc, (*(int *)((char *)data + 0x1EC)));
+		SetBkColor(hdc, (*(COLORREF *)((char *)data + 0x1F0)));
+		SetTextColor(hdc, (*(COLORREF *)((char *)data + 0x1F4)));
+		result = 1;
+		goto cleanup;
+	}
+
+	if (message == 0x49d && data) {
+		{
+			HWND linked = (HWND)data->attached_0c;
+			result = data->unknown_20;
+			data->unknown_20 = lparam;
+			if (linked != 0) {
+				UnknownControlRecord *linkeddata = 0;
+				::unknown_control_table_a73640.Get_Pointer((unsigned int const &)data->attached_0c, &linkeddata);
+				if (linkeddata != 0) {
+					linkeddata->unknown_20 = lparam;
+				}
+			}
+		}
+
+		goto call_custom_proc;
+	}
+
+	if (message == 0x4a9) {
+		HWND topwindow = 0;
+		hwndarray.Get(topwindow, hwndarray.Length() - 1);
+		result = (LRESULT)topwindow;
+
+		HWND target = window;
+		if (wparam) {
+			target = (HWND)wparam;
+		}
+
+		HWND found = 0;
+		int scan = 0;
+		for (int index = 0; index < hwndarray.Length(); index++) {
+			hwndarray.Get(found, scan);
+			if (found == target) {
+				hwndarray.Remove(scan);
+			} else {
+				scan++;
+			}
+		}
+
+		if (lparam) {
+			hwndarray.Add_Tail(target);
+			in_programmatic_reorder = 1;
+			SetWindowPos(target, 0, 0, 0, 0, 0, 0x1 | 0x2);
+			in_programmatic_reorder = 0;
+		}
+		goto cleanup;
+	}
+
+	if (hwndarray.Length() != 0) {
+
+		if (message == 0x46) {
+			if (in_programmatic_reorder != 1) {
+				HWND found = 0;
+				for (int index = 0; index < hwndarray.Length(); index++) {
+					hwndarray.Get(found, index);
+					if (found == window) {
+						int *wp = (int *)lparam;
+						if (index == hwndarray.Length() - 1 && wp[1] != 0 && (wp[6] & 0x4) == 0) {
+							wp[1] = 0;
+							InvalidateRect(window, 0, 0);
+							result = 0;
+						} else {
+							wp[6] |= 0x200 | 0x4;
+							InvalidateRect(window, 0, 0);
+							result = 0;
+						}
+						goto cleanup;
+					}
+				}
+			}
+			goto call_custom_proc;
+		}
+
+		if (message == 0x2) {
+			HWND found = 0;
+			int scan = 0;
+			for (int index = 0; index < hwndarray.Length(); index++) {
+				hwndarray.Get(found, scan);
+				if (found == window) {
+					hwndarray.Remove(scan);
+				} else {
+					scan++;
+				}
+			}
+		}
+	}
+
+	if (window == (HWND)unknown_tooltip_a737f0.unknown_11c
+		&& (message == 0x82 || message == 0x18 || message == 0x8)
+		&& unknown_tooltip_a737f0.shown_114) {
+		unknown_5ee3b0();
+	}
+
+	if (message == 0x14) {
+		result = 1;
+		goto cleanup;
+	} else if (message == 0x7) {
+		if (specific_proc == unknown_button_proc_5f0320 || specific_proc == unknown_list_proc_5f6690) {
+			SetFocus((HWND)wparam);
+		}
+        if (data && !data->unknown_38) { IME_Reset(); data->unknown_38 = 1; }
+    } else if (message == 8) {
+        data->unknown_38 = 0;
+	} else if (message == 0x18) {
+		if (wparam == 0 && data) {
+			(*(int *)((char *)data + 0x1FC)) = 0;
+		}
+	}
+	if (data) {
+		if (message == 0x49c) {
+			result = (LRESULT)data->image_14;
+			data->image_14 = (Surface *)lparam;
+			goto cleanup;
+		} else if (message == 0x4aa) {
+			result = (LRESULT)(*(Surface **)((char *)data + 0x18));
+			(*(Surface **)((char *)data + 0x18)) = (Surface *)lparam;
+			goto cleanup;
+		} else if (message == 0x49a) {
+			result = (*(int *)((char *)data + 0x24));
+			(*(int *)((char *)data + 0x24)) = lparam;
+			goto cleanup;
+		}
+		if ((*(int *)((char *)data + 0x24)) && (message == 0x113 || (message >= 0x200 && message <= 0x209))) {
+			RECT corner;
+			GetWindowRect(window, &corner);
+			WindowFromPoint(*(POINT *)&corner);
+		}
+	}
+    if (message == 0xC) allow_proc = false;
+    else if (message == 0xD) { allow_proc = false; result = 0; }
+    else if (message == 0x189) { allow_proc = false; result = 0; }
+    else if (message == 0x143 || message == 0x14C || message == 0x158 || message == 0x14D || message == 0x14A || message == 0x148 || message == 0x180 || message == 0x18F || message == 0x1A2 || message == 0x18C || message == 0x181) { allow_proc = false; result = -1; }
+    if (data) {
+        if (message == 0x4CE) { allow_proc = false; result = data->unknown_2c == 0; }
+        else if (message == 0x4B5) {
+            char *destination = (char *)lparam;
+            if (destination) {
+                *destination = 0;
+                if (data->text_28) {
+                    Unknown_006FA0F0(destination, data->text_28, wparam);
+                    if (wparam > 0) destination[wparam - 1] = 0;
+                }
+            }
+        } else if (message == 0x4B3) {
+            wchar_t *destination = (wchar_t *)lparam;
+            if (destination) {
+                *destination = 0;
+                if (data->text_28) {
+                    wcsncpy(destination, data->text_28, wparam);
+                    if ((int)wparam > 0) destination[wparam - 1] = 0;
+                }
+            }
+        } else if (message == 0x4EB) {
+            *(int *)((char *)data + 0x50) = lparam;
+        } else if (message == 0x4B4) {
+            data->Set_Text_600560((char const *)lparam);
+            data->unknown_2c = 1;
+        } else if (message == 0x4D1) {
+            result = *(int *)((char *)data + 0x30);
+            *(int *)((char *)data + 0x30) = wparam;
+            allow_proc = false;
+        } else if (message == 0x4B2) {
+            wchar_t const *text = data->text_28;
+            wchar_t const *new_text = (wchar_t const *)lparam;
+            bool either = text != 0 || new_text != 0;
+            bool added = text == 0 && new_text != 0;
+            bool removed = text != 0 && new_text == 0;
+            bool changed = added || removed || (either && wcscmp(text, new_text) != 0);
+            data->Set_Wide_Text_600510((wchar_t const *)lparam);
+            data->unknown_2c = 0;
+            if (changed && data->unknown_70 == 1 && data->unknown_94[0xA8 - 0x94]) {
+                KillTimer(window, 0);
+                data->unknown_94[0xA8 - 0x94] = 0;
+                SendMessageA(window, 0x4EE, 0, 0);
+            }
+        }
+    }
+    if (message == 0x200) {
+        HWND parent = GetParent(window);
+        HWND status = GetDlgItem(parent, 0x695);
+        if (status) {
+            WideString text;
+            unsigned int mx = (unsigned short)lparam;
+            unsigned int my = (unsigned short)((unsigned int)lparam >> 16);
+            text = unknown_5e21c0(parent, window, mx, my);
+            if (wcscmp(text.Get(), (wchar_t const *)L"") == 0) {
+                text = unknown_5e2160(parent, (int)window);
+                if (wcscmp(text.Get(), (wchar_t const *)L"") == 0) {
+                    char const *label = unknown_5e22b0((unsigned int)parent, window);
+                    WideString name(label ? StringTable::Load_String(label, 0, "D:\\Ra2\\ownrdraw.cpp", 0x76E) : (wchar_t const *)L"");
+                    text = name;
+                }
+            }
+            SendMessageA(status, 0x4B2, 0, (LPARAM)text.unknown_text_770430());
+        }
+    }
+
+	if (is_paint && data) {
+
+		if (data->unknown_20) {
+			ValidateRect(window, 0);
+			result = CallWindowProcA(specific_proc, window, 0x4a5, wparam, lparam);
+		} else {
+			Rect sibling_rect;
+			RECT intersect;
+
+			{
+				RECT tooltip_rect;
+				tooltip_rect.left = unknown_tooltip_a737f0.rect_00.X;
+				tooltip_rect.right = unknown_tooltip_a737f0.rect_00.Width + unknown_tooltip_a737f0.rect_00.X + 1;
+				tooltip_rect.top = unknown_tooltip_a737f0.rect_00.Y;
+				tooltip_rect.bottom = unknown_tooltip_a737f0.rect_00.Height + unknown_tooltip_a737f0.rect_00.Y + 1;
+				if (num_rect_updates == 1) {
+					RECT intersect;
+					if (IntersectRect(&intersect, &disp_rect, &tooltip_rect)) {
+						if (unknown_tooltip_a737f0.shown_114 && unknown_tooltip_a737f0.drawn_118 != 1 && unknown_tooltip_a737f0.surface_10 != 0) {
+							Rect drect = unknown_tooltip_a737f0.rect_00;
+							Rect srect(0, 0, unknown_tooltip_a737f0.rect_00.Width, unknown_tooltip_a737f0.rect_00.Height);
+							unknown_surface_839950->Copy_From(drect, *unknown_tooltip_a737f0.surface_10, srect, false, true);
+							unknown_tooltip_a737f0.drawn_118 = true;
+							show_tooltip = true;
+						}
+					}
+				}
+			}
+
+			if (min_update_rect.x >= disp_rect.left) {
+				min_update_rect.x = disp_rect.left;
+			}
+			if (min_update_rect.y >= disp_rect.top) {
+				min_update_rect.y = disp_rect.top;
+			}
+			if (max_update_rect.x <= disp_rect.right) {
+				max_update_rect.x = disp_rect.right;
+			}
+			if (max_update_rect.y <= disp_rect.bottom) {
+				max_update_rect.y = disp_rect.bottom;
+			}
+
+			HWND owner = window;
+			while (owner != 0) {
+				if (GetWindowLongA(owner, 0x4) != 0) {
+					break;
+				}
+				owner = GetParent(owner);
+			}
+
+			UnknownControlRecord *ownerdata = 0;
+			if (owner != 0) {
+				unknown_control_table_a73640.Get_Pointer((unsigned int const &)owner, &ownerdata);
+			}
+
+			int state;
+			if (owner == window) {
+				if ((*(int *)((char *)ownerdata + 0x1FC)) < 1) {
+					state = 1;
+					anim_state = 1;
+					goto call_proc_paint;
+				}
+				state = (*(int *)((char *)ownerdata + 0x1FC));
+			} else {
+				if (ownerdata == 0) {
+					goto skip_paint;
+				}
+				state = (*(int *)((char *)ownerdata + 0x1FC));
+			}
+
+			anim_state = state;
+			if (state < 1) {
+			skip_paint:
+				state = anim_state;
+				ValidateRect(window, 0);
+				result = 1;
+			} else {
+
+			call_proc_paint:
+				result = CallWindowProcA(specific_proc, window, message, wparam, lparam);
+				if (ownerdata != 0) {
+					(*(int *)((char *)ownerdata + 0x1FC)) = state;
+				}
+
+				{
+					WolArrayList<HWND> children;
+					EnumChildWindows(window, (WNDENUMPROC)unknown_add_window_5ff430, (LPARAM)&children);
+
+					HWND combo_owner = 0;
+					HWND child = 0;
+					for (int index = 0; index < children.Length(); index++) {
+						children.Get(child, index);
+
+						WNDPROC childproc = 0;
+						::unknown_window_proc_table_a73688.Get_Value(child, childproc);
+
+						if (childproc != (WNDPROC)unknown_combo_drop_proc_5ead20) {
+							InvalidateRect(child, 0, 0);
+							UpdateWindow(child);
+						} else {
+							combo_owner = child;
+						}
+					}
+
+					if (combo_owner != 0) {
+						InvalidateRect(combo_owner, 0, 0);
+						UpdateWindow(combo_owner);
+					} else if (unknown_dropdown_window_a763e4 != 0) {
+						if (unknown_dropdown_owner_a763e8 == owner) {
+							Rect drop_rect;
+							Window_Rect_In_Main_Client(unknown_dropdown_window_a763e4, (RECT *)&drop_rect);
+							RECT intersect;
+							if (IntersectRect(&intersect, &disp_rect, (const RECT *)&drop_rect)) {
+								InvalidateRect(unknown_dropdown_window_a763e4, 0, 0);
+								UpdateWindow(unknown_dropdown_window_a763e4);
+							}
+						}
+					}
+				}
+
+				state = anim_state;
+			}
+
+		finalize_paint:
+			if (state > 0) {
+				HWND sibling = owner;
+				while (window == owner || num_rect_updates == 1) {
+					if (sibling == 0) {
+						break;
+					}
+					sibling = GetWindow(sibling, 0x3);
+					if (sibling == 0) {
+						break;
+					}
+					if (GetWindowLongA(sibling, 0x4)) {
+						Window_Rect_In_Main_Client(sibling, (RECT *)&sibling_rect);
+						if (IntersectRect(&intersect, &disp_rect, (const RECT *)&sibling_rect)) {
+							InvalidateRect(sibling, 0, 0);
+							UpdateWindow(sibling);
+							break;
+						}
+					}
+				}
+			}
+		}
+		goto after_proc;
+	} else {
+        if (allow_proc) goto call_custom_proc;
+        goto after_proc;
+	}
+
+call_custom_proc:
+	if (specific_proc != 0) {
+		result = CallWindowProcA(specific_proc, window, message, wparam, lparam);
+	}
+
+after_proc:
+	if (message == 0x82) {
+		HWND destroyed = window;
+		UnknownControlRecord * destroydata;
+		unsigned int destroyed_key=(unsigned int)destroyed;
+		if (::unknown_control_table_a73640.Get_Pointer(destroyed_key, &destroydata)) {
+			if (destroydata != 0 && destroydata->surface_10 != 0) {
+				delete destroydata->surface_10;
+				destroydata->surface_10 = 0;
+				unknown_surface_count_a763d8--;
+			}
+		}
+		unknown_restore_child_5edd30(window, 0);
+	}
+
+cleanup:
+    ctrlmessages.Remove(key);
+    if (data && is_paint) {
+        if (GetWindowLongA(window, 4) && num_rect_updates > 1) *(int *)((char *)data + 0x1FC) = 2;
+        if (--num_rect_updates == 0) {
+            if (!data->unknown_20 && anim_state >= 1) {
+                Rect source(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
+                Rect destination(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
+                if (*(int *)((char *)data + 0x1FC) == 1) {
+                    *(int *)((char *)data + 0x1FC) = 2;
+                    if (GetWindowLongA(window, 4) && unknown_show_dialog_5e61b0(window)) *(int *)((char *)data + 0x1FC) = 3;
+                    Rect whole(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
+                    destination = Offset_Rect(whole, offset_x, offset_y);
+                    unknown_surface_839950->Lock();
+                    unknown_surface_839958->Lock();
+                    unknown_surface_839950->Copy_From(destination, *unknown_surface_839958, whole, false, true);
+                    unknown_surface_839958->Unlock();
+                    unknown_surface_839950->Unlock();
+                    WolArrayList<HWND> children;
+                    EnumChildWindows(window, (WNDENUMPROC)unknown_add_window_5ff430, (LPARAM)&children);
+                    HWND child = 0;
+                    for (int index = 0; index < children.Length(); index++) {
+                        children.Get(child, index);
+                        SendMessageA(child, 0x4AF, 0, 0);
+                    }
+                } else {
+                    destination = Offset_Rect(source, offset_x, offset_y);
+                    char class_name[128];
+                    GetClassNameA(window, class_name, sizeof(class_name));
+                    if (strcmp(class_name, "ComboBox") == 0) {
+                        Unknown_Rect_Shrink_006F1B30(&source, -1, -1);
+                        Unknown_Rect_Shrink_006F1B30(&destination, -1, -1);
+                    }
+                    unknown_surface_839950->Lock();
+                    unknown_surface_839958->Lock();
+                    unknown_surface_839950->Copy_From(destination, *unknown_surface_839958, source, false, true);
+                    unknown_surface_839958->Unlock();
+                    unknown_surface_839950->Unlock();
+                }
+            }
+            min_update_rect.x = 0xFFFFFF;
+            min_update_rect.y = 0xFFFFFF;
+            max_update_rect.x = 0;
+            max_update_rect.y = 0;
+        }
+    }
+    if (show_tooltip) unknown_show_tooltip_5ee110(true);
+    if (message == 0x110) {
+        result = 0;
+    }
+    return result;
+}
+
+}
+#endif
 
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors

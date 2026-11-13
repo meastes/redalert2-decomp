@@ -98,6 +98,38 @@ Quaternion Quaternion::operator=(Quaternion const &quat)
 }
 
 
+// Not exact (RA2_NON_MATCHING): Quaternion::Make_Closest at 0x00622290, best score 53.96, 2026-11-13; differs: 125 instructions in the original, 153 in the draft (shape 77.70)
+#ifdef RA2_NON_MATCHING
+// Quaternion &Quaternion::Make_Closest(Quaternion const &target) (0x00622290)
+// Use the nearer of the two representations of this rotation (TibSun quat.cpp Q::Make_Closest).
+inline float Quaternion::Length2() const
+{
+    return X * X + Y * Y + Z * Z + W * W;
+}
+
+Quaternion &Quaternion::Make_Closest(Quaternion const &qto)
+{
+    Quaternion t = *this;
+    Quaternion rel1 = t * Conjugate(qto);
+
+    Quaternion negthis = Quaternion(-X, -Y, -Z, -W);
+    Quaternion rel2 = negthis * Conjugate(qto);
+
+    float dot1 = rel1.Length2();
+    float dot2 = rel2.Length2();
+
+    // if we are on opposite hemisphere from qto, negate ourselves
+    if (dot2 < dot1) {
+        X = -X;
+        Y = -Y;
+        Z = -Z;
+        W = -W;
+    }
+
+    return(*this);
+}
+#endif
+
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors

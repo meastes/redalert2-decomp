@@ -4264,6 +4264,100 @@ Cell HouseClass::unknown_func_4eca30(int, int)
 }
 
 
+// Not exact (RA2_NON_MATCHING): HouseClass::Random_Cell_In_Zone at 0x004ECA50, best score 54.00, 2026-11-13; differs: 345 instructions in the original, 355 in the draft (shape 94.00)
+#ifdef RA2_NON_MATCHING
+// Cell HouseClass::Random_Cell_In_Zone(int zone) (0x004ECA50)
+// RA's Random_Cell_In_Zone: a random cell of a base zone. Core zone 0 is
+// scattered around the base centre; zones 1 to 4 pick a random direction in
+// their quadrant (north-east, south-east, south-west, north-west) and a
+// distance of one to two radii (+0x53C8, between 0x300 and 0x800 leptons)
+// from the base centre. A cell off the map is replaced by the nearest valid
+// one; a zone without a coordinate falls back to the core zone.
+#include "shared/bullet.hpp"
+#include "shared/dir_type.hpp"
+#include "shared/building_light.hpp"
+
+#define LESS_MAX(a, b) (((a) < (b)) ? (b) : (a))
+#ifndef MIN
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+static inline DirType Rotate_Back_One_Facing(DirType const &dir)
+{
+    int fraction = dir.Facing & 0x1FFF;
+    DirType sector(dir);
+    DirType back(sector.Snap_To_8().Raw - 1);
+    return DirType(back.Snap_To_8().Facing ^ fraction);
+}
+inline UnknownVector3 Move_Coord(CoordStruct const &start, DirType const &dir, int distance)
+{
+    double radians = (dir.Facing - 0x3FFF) * unknown_facing_radians_79b620;
+    int z = start.Z;
+    int y = (int)(start.Y - (double)Fast_Sin(radians) * distance);
+    int x = (int)(start.X + (double)Fast_Cos(radians) * distance);
+    UnknownVector3 result(x, y, z);
+    return result;
+}
+
+Cell HouseClass::Random_Cell_In_Zone(int zone)
+{
+    int radius = LESS_MAX(MIN(unknown_53c8, 0x800), 0x300);
+    int maxdist = radius * 2;
+    UnknownVector3 coord;
+    switch (zone) {
+    case 0:
+        coord = (UnknownVector3 const &)Coord_Scatter(BaseCenter, Random_Pick(0, radius), true);
+        break;
+    case 1: {
+        int distance = Random_Pick(radius, maxdist);
+        DirType dir(unknown_id_source_a3d290->Random()());
+        dir.Raw &= ~0xC000;
+        coord = Move_Coord(BaseCenter, Rotate_Back_One_Facing(dir), distance);
+        break;
+    }
+    case 2: {
+        int distance = Random_Pick(radius, maxdist);
+        DirType dir(unknown_id_source_a3d290->Random()());
+        dir.Raw &= ~0x8000;
+        dir.Raw |= 0x4000;
+        coord = Move_Coord(BaseCenter, Rotate_Back_One_Facing(dir), distance);
+        break;
+    }
+    case 3: {
+        int distance = Random_Pick(radius, maxdist);
+        DirType dir(unknown_id_source_a3d290->Random()());
+        dir.Raw &= ~0x4000;
+        dir.Raw |= 0x8000;
+        coord = Move_Coord(BaseCenter, Rotate_Back_One_Facing(dir), distance);
+        break;
+    }
+    case 4: {
+        int distance = Random_Pick(radius, maxdist);
+        DirType dir(unknown_id_source_a3d290->Random()());
+        dir.Raw |= 0xC000;
+        coord = Move_Coord(BaseCenter, Rotate_Back_One_Facing(dir), distance);
+        break;
+    }
+    default:
+        (CoordStruct &)coord = unknown_coord_a40f48;
+        break;
+    }
+    Cell cell;
+    if ((CoordStruct const &)coord == unknown_coord_a40f48) {
+        if (zone == 0) {
+            cell = Coord_Cell(BaseCenter);
+        } else {
+            cell = Random_Cell_In_Zone(0);
+        }
+    } else {
+        cell = Cell(coord.X / 256, coord.Y / 256);
+    }
+    if (!Map.Unknown_0055A660(cell, true)) {
+        cell = Map.Clip_To_Map(cell);
+    }
+    return cell;
+}
+#endif
+
 // void HouseClass::Make_Ally(ObjectClass *object, bool announce) (0x004ECF50)
 
 void HouseClass::Make_Ally(ObjectClass *object, bool announce)

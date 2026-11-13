@@ -2071,6 +2071,203 @@ Point2D Tactical::Clamp_Pixel_To_Tactical(Point2D const &pixel)
 }
 
 
+// Not exact (RA2_NON_MATCHING): Tactical::Draw_Pixel_Effects at 0x006A7E80, best score 86.26, 2026-11-13; differs: 287 instructions in the original, 288 in the draft (shape 98.78)
+#ifdef RA2_NON_MATCHING
+// Tactical pixel effects (0x006A7E80): the glints over ore and gem cells.
+#include "shared/frame_rate.hpp"
+#include "shared/pixel_fx.hpp"
+#include "shared/hicolor_pixel.hpp"
+#include "shared/win32_api.hpp"
+unsigned int Unknown_0053D840();
+extern unsigned long unknown_last_time_abfd70;
+
+void Tactical::Draw_Pixel_Effects(Rect const &area, Rect const &cliprect)
+{
+    if (unknown_a6eb1c < Unknown_0053D840()) {
+        return;
+    }
+    if (unknown_surface_83995c->Bytes_Per_Pixel() != 2) {
+        return;
+    }
+    if (unknown_a40b2c == 0) {
+        return;
+    }
+    char *pixels = (char *)unknown_surface_83995c->Lock();
+    if (pixels == 0) {
+        return;
+    }
+    DWORD now = timeGetTime();
+    unsigned int frames = now - unknown_last_time_abfd70;
+    unknown_last_time_abfd70 = now;
+    if (frames > 1000) {
+        frames = 1000;
+    }
+    int pitch = unknown_surface_83995c->Stride();
+    Point2D lepton = Unknown_006A2900(Point2D(area.Top_Left()) + Point2D(TacPixelX, TacPixelY) - unknown_rect_839630.Top_Left());
+    Cell origin(lepton.X / 256, lepton.Y / 256);
+    Cell base = origin;
+    int rows = area.Height / 15 + 17;
+    int columns = area.Width / 60 + 4;
+    base.X -= 2;
+    Cell scan;
+    for (int y = 0; y < rows; ++y) {
+        Cell step(y / 2, (y + 1) / 2);
+        scan = base + step;
+        for (int x = columns; x > 0; --x) {
+            if (Map.In_Radar(scan)) {
+                CellClass &cell = Map[scan];
+                int value = cell.Get_Tiberium_Value();
+                if (cell.Flags_12c & 0x10 && !cell.unknown_47cb50()
+                    && (cell.unknown_ec == 2 || value != 0)
+                    && cell.OccupierPtr == 0
+                    && !(cell.unknown_140 & 0x1000)) {
+                    PixelFXClass *effect = (PixelFXClass *)cell.unknown_fc;
+                    int type = value != 0;
+                    if (effect == 0) {
+                        effect = new PixelFXClass(type);
+                        cell.unknown_fc = (UnknownCellOwned *)effect;
+                    } else if (effect->Phase >= 0x2000) {
+                        effect->Init(type);
+                    }
+                    if (effect != 0 && effect->Reduce_Life(frames)) {
+                        Rect rect = cell.Cell_Render_Rect();
+                        Point2D point(rect.Width / 2, rect.Height / 2);
+                        point.X += rect.X;
+                        point.Y += rect.Y;
+                        point.X += effect->XOffset;
+                        point.Y += effect->YOffset;
+                        if (point.X >= cliprect.X && point.X < cliprect.Width + cliprect.X
+                            && point.Y >= cliprect.Y && point.Y < cliprect.Height + cliprect.Y) {
+                            effect->Update(frames);
+                            *(unsigned short *)(pixels + pitch * point.Y + point.X * 2) = (unsigned short)RGB_To_Pixel(effect->Current.Red, effect->Current.Green, effect->Current.Blue);
+                        }
+                    }
+                }
+            }
+            scan += Cell(1, -1);
+        }
+    }
+    unknown_surface_83995c->Unlock();
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): Tactical::Draw_Tiles(Cell const &, Rect const &) at 0x006A8560, best score 61.48, 2026-11-13; differs: 255 instructions in the original, 259 in the draft (shape 93.39)
+#ifdef RA2_NON_MATCHING
+// void Tactical::Draw_Tiles(Cell const &cell, Rect const &cliprect) (0x006A8560): draws a cell's iso tile and the taller
+// tiles that overhang it (TibSun Tactical::Draw_Tiles).
+#define CELL_DECLARE_DRAW_IT
+#include "shared/isometric_tile_type.hpp"
+
+static inline bool Has_Extra_Data(CellClass const *cellptr)
+{
+    int subtile = (unsigned char)cellptr->unknown_11a;
+    int ittype = cellptr->IsoTileIndex;
+    if (ittype == 0xFFFF || ittype == 0xFF) {
+        return false;
+    }
+    IsometricTileTypeClass *type = IsoTileTypes[ittype];
+    if (type == 0) {
+        return false;
+    }
+    IsoTileImageStruct *set = (IsoTileImageStruct *)type->Get_Image_Data();
+    if (set == 0) {
+        return false;
+    }
+    int last = set->unknown_00[1] * set->unknown_00[0] - 1;     // the image's cell count (header +0x00 x +0x04)
+    if (subtile >= last) {
+        subtile = last;
+    }
+    IsoTileCellStruct const *record = (IsoTileCellStruct const *)set->Tiles[subtile];
+    if (record == 0 || !record->IsHasExtraData) {
+        return false;
+    }
+    return true;
+}
+
+static inline CoordStruct Tile_Center(Cell const &cell)
+{
+    CoordStruct center;
+    center.X = cell.X * 256 + 256 / 2;
+    center.Y = cell.Y * 256 + 256 / 2;
+    center.Z = 0;
+    return center;
+}
+
+void Tactical::Draw_Tiles(Cell const &cell, Rect const &cliprect)
+{
+    CellClass *basecell = &Map[cell];
+
+    CoordStruct coord = Coord_Snap(Tile_Center(cell));
+    Point2D screen;
+    Coord_To_Pixel(coord, screen);
+    Point2D pixel;
+    if (basecell->unknown_11b < 2) {
+        pixel.X = screen.X - 30;
+        pixel.Y = screen.Y;
+        basecell->Draw_It(pixel, unknown_rect_839630, 0);
+    }
+
+    int x = cell.X;
+    int y = cell.Y;
+    for (int level = 0; level < 24; level += 2) {
+        for (int col = 0; col < 3; col++) {
+            int cx = x + ((col + 1) >> 1);
+            int cy = y - (col >> 1) + 1;
+            if (Map.In_Radar(Cell(cx, cy))) {
+                CellClass *cellptr = &Map[Cell(cx, cy)];
+                bool overlap = false;
+                bool draw = false;
+                int height = cellptr->unknown_11b;
+
+                if (col != 1) {
+                    if (height == level + 1) {
+                        draw = true;
+                        overlap = true;
+                    }
+                } else if (height > level && height < level + 4) {
+                    draw = true;
+                    overlap = true;
+                }
+
+                if (cellptr->unknown_11d > 0 && !draw) {
+                    int diff = height - level;
+                    if (col != 1) {
+                        if (diff < 0 && cellptr->unknown_11d + diff >= 0) {
+                            draw = true;
+                        } else {
+                            draw = overlap;
+                        }
+                    } else if (diff + 1 > 0) {
+                        draw = overlap;
+                    } else {
+                        draw = true;
+                        if (cellptr->unknown_11d + diff + 1 <= 0) {
+                            draw = overlap;
+                        }
+                    }
+                }
+
+                if (height == level && !draw) {
+                    if (!Has_Extra_Data(cellptr)) {
+                        continue;
+                    }
+                } else if (!draw) {
+                    continue;
+                }
+
+                Cell above(cx, cy);
+                coord = Coord_Snap(Tile_Center(above));
+                Point2D tilepixel;
+                Project_Tile_Left(*this, coord, tilepixel);
+                Map[above].Draw_It(tilepixel, unknown_rect_839630, 0);
+            }
+        }
+        x++;
+        y++;
+    }
+}
+#endif
+
 // bool Tactical::Unknown_006A8C80(Point2D *point) (0x006A8C80)
 // Clamps a view position to the scrollable area derived from the map size and the tactical window; true when
 // the point was changed.

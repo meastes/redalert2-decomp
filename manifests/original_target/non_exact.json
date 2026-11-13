@@ -84,9 +84,9 @@
     "__real@8@4000a000000000000000": "0079CA78"
    },
    "non_exact": {
-    "score": 99.77,
+    "score": 84.57,
     "date": "2026-11-13",
-    "differs": "same instructions; registers, stack slots or operands differ"
+    "differs": "the out-of-line Vector3::Length (0x00437710, joined into this unit by lane F on 2026-11-13) is inlined here; the original calls it (99.77 before the join)"
    },
    "draft_origin": "build/class-work/Scout1214/w3/ba_2.cpp"
   },
@@ -129,6 +129,33 @@
     "differs": "1873 instructions in the original, 1886 in the draft (shape 97.74)"
    },
    "draft_origin": "native/drafts/00440520.cpp (native tree copy; lane origin build/class-work/Scout761/keep/eo_F_9193.cpp); pointer-width casts spelled int/unsigned int (32-bit original form)"
+  },
+  {
+   "entry": "0045F710",
+   "name": "BulletClass::AI",
+   "bytes": 6438,
+   "source": "src/recovered/bullet.cpp",
+   "anchor": "0045F120",
+   "symbol": "?AI@BulletClass@@UAEXXZ",
+   "references": {
+    "_unknown_geometry_l": "00850310",
+    "_unknown_geometry_g": "00850348",
+    "?Projectile_Motion_00593870@@YIHAAUCoordStruct@@AAU?$TVelocity3D@N@@ABU1@ABUUnknownDirStruct@@_N444@Z": "00593870",
+    "?Unknown_00718D60@@YIPAVMatrix3D@@PAV1@H@Z": "00718D60",
+    "?Get_Cell_Ramp_006a7110@Tactical@@QAEHABUCoordStruct@@@Z": "006A7110",
+    "?Proximity_004ceee0@UnknownBulletData@@QAEHABUCoordStruct@@@Z": "004CEEE0",
+    "??_C@_04JOHA@NUKE?$AA@": "007D1238",
+    "??_C@_08KHCJ@NUKEBALL?$AA@": "007D122C",
+    "__real@8@3ffb8888888888888800": "0079D570",
+    "__real@8@3ffefbbbbbbbbbbbb800": "0079D560",
+    "__real@8@40069600000000000000": "0079D550"
+   },
+   "non_exact": {
+    "score": 60.04,
+    "date": "2026-11-13",
+    "differs": "1775 instructions in the original, 1766 in the draft (shape 94.89)"
+   },
+   "draft_origin": "build/class-work/Scout1218/keep/bullet_ai/z2h_HEAD_6111_ms8778.cpp with pre_ctor.h"
   },
   {
    "entry": "00475DB0",
@@ -209,6 +236,73 @@
    "draft_origin": "native/drafts/0049b0f0.cpp (native tree copy; lane origin build/class-work/Scout926/w/mu2.cpp)"
   },
   {
+   "entry": "004A0050",
+   "name": "DriveLocomotionClass::Draw_Matrix",
+   "bytes": 1189,
+   "source": "src/recovered/drive.cpp",
+   "anchor": "0049F450",
+   "symbol": "?Draw_Matrix@DriveLocomotionClass@@",
+   "references": {
+    "?Make_Identity@Matrix3D@@QAEXXZ": "00590060",
+    "?Get_Slope_Matrix@@YI?AVMatrix3D@@H@Z": "00718D60",
+    "?Get_Slope_Transition_Matrix@@YI?AVMatrix3D@@HHN@Z": "00718DF0",
+    "??D@YI?AVMatrix3D@@ABV0@0@Z": "00591180",
+    "??0Matrix3D@@QAE@ABUMatrix3DStruct@@@Z": "0058FE10",
+    "?Draw_Matrix@LocomotionClass@@UAGPAVMatrix3D@@PAV2@PAH@Z": "0053D030",
+    "?Translate_X@Matrix3D@@QAEXM@Z": "00590180",
+    "?Translate_Y@Matrix3D@@QAEXM@Z": "005901B0",
+    "?Translate_Z@Matrix3D@@QAEXM@Z": "005901E0",
+    "?Rotate_X@Matrix3D@@QAEXM@Z": "00590760",
+    "?Rotate_Y@Matrix3D@@QAEXM@Z": "00590880",
+    "?Fast_Sin@@YAMN@Z": "004BA480",
+    "?Fast_Cos@@YAMN@Z": "004BA4D0",
+    "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": "004A4D20",
+    "__real@8@3fff8000000000000000": "0079A708",
+    "__real@8@3ff7a3d70a3d70a3d800": "0079D170"
+   },
+   "non_exact": {
+    "score": 77.17,
+    "date": "2026-11-13",
+    "differs": "342 instructions in the original, 337 in the draft (shape 94.55)"
+   },
+   "draft_origin": "build/class-work/Scout1185/keep/4a0050_9591.cpp (Get_Slope_Matrix spelled over 0x0049FAA0)"
+  },
+  {
+   "entry": "004AC650",
+   "name": "DSurface::Draw_Depth_Antialiased_Line",
+   "bytes": 6064,
+   "source": "src/recovered/dsurface.cpp",
+   "anchor": "004AA2B0",
+   "symbol": "?Draw_Depth_Antialiased_Line@DSurface@@",
+   "references": {
+    "?Clip_Line@@YI_NAAUPoint2D@@0ABVRect@@@Z": "00775620",
+    "?Intersect@@YI?AVRect@@ABV1@0PAH1@Z": "0041FDF0",
+    "?Length@Point2D@@QBEHXZ": "0047D060",
+    "?Get_Buffer_Offset@ABuffer@@QAEPAGUPoint2D@@@Z": "00411230",
+    "?Get_Buffer_Offset@ZBuffer@@QAEPAGUPoint2D@@@Z": "00776340",
+    "?AlphaBuffer@@3PAVZBuffer@@A": "008315B4",
+    "?DepthBuffer@@3PAVZBuffer@@A": "00839C6C",
+    "?unknown_shift_852fb8@@3HA": "00852FB8",
+    "?unknown_shift_852fbc@@3HA": "00852FBC",
+    "?unknown_shift_852fc0@@3HA": "00852FC0",
+    "?unknown_shift_852fc4@@3HA": "00852FC4",
+    "?unknown_shift_852fc8@@3HA": "00852FC8",
+    "?unknown_shift_852fcc@@3HA": "00852FCC",
+    "__CIpow": "007821B0",
+    "__ftol": "0077F110",
+    "__real@8@3fff8000000000000000": "0079A708",
+    "__real@8@3ff88000000000000000": "007A0C80",
+    "_?GradientTable@?1??Draw_Depth_Antialiased_Line@DSurface@@UAE_NABVRect@@ABUPoint2D@@1ABVRGBClass@@HH_N333M@Z@4PAHA": "00852B70",
+    "_?onetime@?1??Draw_Depth_Antialiased_Line@DSurface@@UAE_NABVRect@@ABUPoint2D@@1ABVRGBClass@@HH_N333M@Z@4_NA": "00852FD8"
+   },
+   "non_exact": {
+    "score": 35.58,
+    "date": "2026-11-13",
+    "differs": "1619 instructions in the original, 1585 in the draft (shape 82.96)"
+   },
+   "draft_origin": "build/class-work/Scout1271/keep/aa_s4_named_frame0xc4_3558.cpp (TibSun dsurface.cpp)"
+  },
+  {
    "entry": "004B37C0",
    "name": "Show_Who_Was_Responsible_004b37c0",
    "bytes": 2924,
@@ -260,6 +354,30 @@
    "draft_origin": "build/class-work/Scout1018/keep/fill_color_combo_4d2080_fc1_8609.cpp"
   },
   {
+   "entry": "004ECA50",
+   "name": "HouseClass::Random_Cell_In_Zone",
+   "bytes": 1253,
+   "source": "src/recovered/house.cpp",
+   "anchor": "004E13F0",
+   "symbol": "?Random_Cell_In_Zone@HouseClass@@",
+   "references": {
+    "?Fast_Sin@@YAMN@Z": "004BA480",
+    "?Fast_Cos@@YAMN@Z": "004BA4D0",
+    "?unknown_facing_radians_79b620@@3NB": "0079B620",
+    "?unknown_coord_a40f48@@3UCoordStruct@@A": "00A40F48",
+    "?Map@@3VMouseClass@@A": "008324E0",
+    "?Unknown_0055A660@MapClass@@QAE_NABVCell@@_N@Z": "0055A660",
+    "??0UnknownVector3@@QAE@HHH@Z": "0041B630",
+    "?Coord_Scatter@@YI?AUCoordStruct@@ABU1@H_N@Z": "00491750"
+   },
+   "non_exact": {
+    "score": 54.0,
+    "date": "2026-11-13",
+    "differs": "345 instructions in the original, 355 in the draft (shape 94.00)"
+   },
+   "draft_origin": "build/class-work/Scout1046/w/rz0.cpp"
+  },
+  {
    "entry": "00500AA0",
    "name": "InfantryClass::unknown_slot93",
    "bytes": 4617,
@@ -285,6 +403,45 @@
     "differs": "1441 instructions in the original, 1446 in the draft (shape 99.34)"
    },
    "draft_origin": "build/class-work/Scout1227/keep/pc4_head_8618.cpp"
+  },
+  {
+   "entry": "005025C0",
+   "name": "InfantryClass::unknown_5025c0",
+   "bytes": 1876,
+   "source": "src/recovered/infantry.cpp",
+   "anchor": "004FF450",
+   "symbol": "?unknown_5025c0@InfantryClass@@QAEXXZ",
+   "references": {
+    "??_G?$VectorClass@PAVObjectClass@@@@UAEPAXI@Z": "0040CE20",
+    "??_G?$DynamicVectorClass@PAVObjectClass@@@@UAEPAXI@Z": "0047D090",
+    "??0UnknownVector3@@QAE@HHH@Z": "0041B630",
+    "?Length@?$TPoint3D@H@@QBEHXZ": "0041B780",
+    "??0?$TPoint3D@H@@QAE@HHH@Z": "0041B630",
+    "??G?$TPoint3D@H@@QBE?BV0@ABV0@@Z": "004348F0",
+    "?Length@CoordStruct@@QBEHXZ": "0041B780",
+    "??0CoordStruct@@QAE@HHH@Z": "0041B630",
+    "?Length@UnknownVector3@@QBEHXZ": "0041B780",
+    "??0UnknownFacingDir@@QAE@ABUCoordStruct@@0@Z": "00423EF0",
+    "?unknown_475d60@CellClass@@QBE?AUCoordStruct@@XZ": "00475D60",
+    "?Unknown_004764B0@UnknownCellClass@@QAE?AUCoordStruct@@ABU2@H_N@Z": "004764B0",
+    "?unknown_sin_4ba480@@YANN@Z": "004BA480",
+    "?unknown_cos_4ba4d0@@YANN@Z": "004BA4D0",
+    "?unknown_TubeClass_list_008661c8@@3V?$DynamicVectorClass@PAVTubeClass@@@@A": "008661C8",
+    "?unknown_facing_offsets_851ac0@@3QBUUnknownFacingOffset@@B": "00851AC0",
+    "?unknown_coord_a410f8@@3UCoordStruct@@A": "00A410F8",
+    "?unknown_tube_angle_scale_79b620@@3NB": "0079B620",
+    "?unknown_tube_diagonal_7a3a20@@3NB": "007A3A20",
+    "?unknown_tube_width_79a700@@3NB": "0079A700",
+    "?_com_issue_error@@YGXJ@Z": "00795940",
+    "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z": "004BFBD0",
+    "??GCoordStruct@@QBE?AU0@ABU0@@Z": "004348F0"
+   },
+   "non_exact": {
+    "score": 45.42,
+    "date": "2026-11-13",
+    "differs": "560 instructions in the original, 554 in the draft (shape 87.07)"
+   },
+   "draft_origin": "build/class-work/Scout1220/tn/inf_c1.cpp with Scout1218/keep/tunnel/pre_inf.h (TibSun Tunnel_AI)"
   },
   {
    "entry": "00521A90",
@@ -334,6 +491,32 @@
     "differs": "770 instructions in the original, 771 in the draft (shape 99.94)"
    },
    "draft_origin": "build/class-work/Scout1251/ipx/l1.cpp"
+  },
+  {
+   "entry": "0052C230",
+   "name": "IsometricTileTypeClass::Draw_Tile",
+   "bytes": 6967,
+   "source": "src/recovered/isotype.cpp",
+   "anchor": "00528570",
+   "symbol": "?Draw_Tile@IsometricTileTypeClass@@",
+   "references": {
+    "?IsoDrawData@@3UIsoBlitState@@A": "00A52F08",
+    "?IsoSpanTablesBuilt@@3DA": "00A6E395",
+    "?IsoTileUseAsmDrawFunc@@3DA": "00A6E394",
+    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": "0041E510",
+    "?_iso_row_offsets@@3PAGA": "00A6CF68",
+    "?_iso_run_lengths@@3PAY0GMM@EA": "00A53398",
+    "?_iso_start_cols@@3PAEA": "00A52594",
+    "_?_iso_row_bases@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHVRect@@HH_NH333H@Z@4QBHB": "007A49B0",
+    "_?_tilemask@?1??Draw_Tile@IsometricTileTypeClass@@QBEXPAVLightConvertClass@@HAAVSurface@@HHVRect@@HH_NH333H@Z@4QBEB": "007A4A28",
+    "_Iso_Blit_Asm2": "0077F3DF"
+   },
+   "non_exact": {
+    "score": 58.99,
+    "date": "2026-11-13",
+    "differs": "same instruction count (1807), shape 96.13: instruction choice and registers differ"
+   },
+   "draft_origin": "build/class-work/Scout1283/keep/draw_tile_T7_5899.cpp (TibSun isotype.cpp Draw_Tile)"
   },
   {
    "entry": "0052E390",
@@ -713,6 +896,61 @@
    "draft_origin": "lane M worktree build/laneM/w/mg/c1.cpp"
   },
   {
+   "entry": "00579960",
+   "name": "MapGeneratorClass::Read_Settings_00579960",
+   "bytes": 1897,
+   "source": "src/recovered/mapgen.cpp",
+   "anchor": "0056D4C0",
+   "symbol": "?Read_Settings_00579960@MapGeneratorClass@@QAEXXZ",
+   "references": {
+    "??_C@_07FFEJ@RMG?4INI?$AA@": "007E1884",
+    "??_C@_0BD@OHNL@RMGMinimumTiberium?$AA@": "007E1870",
+    "??_C@_0BD@BEOC@RMGMaximumTiberium?$AA@": "007E185C",
+    "??_C@_0BG@FMCH@RMGLevelLightSettings?$AA@": "007E1844",
+    "??_C@_0BG@FKAP@RMGVegetationMinimums?$AA@": "007E182C",
+    "??_C@_0BG@JGA@RMGVegetationMaximums?$AA@": "007E1814",
+    "??_C@_0BG@EMLN@TemperateAmbientLight?$AA@": "007E17FC",
+    "??_C@_0BB@ECKD@SnowAmbientLight?$AA@": "007E17E8",
+    "??_C@_0BE@FJKD@TemperateAmbientRed?$AA@": "007E17D4",
+    "??_C@_0BG@EICA@TemperateAmbientGreen?$AA@": "007E17BC",
+    "??_C@_0BF@ENDD@TemperateAmbientBlue?$AA@": "007E17A4",
+    "??_C@_0P@MAEF@SnowAmbientRed?$AA@": "007E1794",
+    "??_C@_0BB@EGDO@SnowAmbientGreen?$AA@": "007E1780",
+    "??_C@_0BA@FDKK@SnowAmbientBlue?$AA@": "007E1770",
+    "??_C@_08HFPJ@MaxTrees?$AA@": "007E1764",
+    "??_C@_0BH@IGBL@TemperateOrePatchLamps?$AA@": "007E174C",
+    "??_C@_0BC@HKBF@SnowOrePatchLamps?$AA@": "007E1738",
+    "??_C@_01KMAE@?0?$AA@": "007CE9C0",
+    "?unknown_general_section_7e0be4@@3PBDB": "007E0BE4",
+    "?Add@?$DynamicVectorClass@PBVBuildingTypeClass@@@@QAE_NABQBVBuildingTypeClass@@@Z": "0058EFF0",
+    "??0?$TypeList@PBVBuildingTypeClass@@@@QAE@XZ": "0058DC70",
+    "??0?$TypeList@PBVBuildingTypeClass@@@@QAE@ABV0@@Z": "0058EED0",
+    "??4?$TypeList@PBVBuildingTypeClass@@@@QAEAAV0@ABV0@@Z": "0058DCA0",
+    "??1?$TypeList@PBVBuildingTypeClass@@@@QAE@XZ": "004F7100"
+   },
+   "non_exact": {
+    "score": 61.57,
+    "date": "2026-11-13",
+    "differs": "539 instructions in the original, 546 in the draft (shape 58.62)"
+   },
+   "draft_origin": "drafted 2026-11-13 by lane G2 from the disassembly (Westwood Rules-reader idiom, TibSun findmake.h TGet_TypeList)"
+  },
+  {
+   "entry": "0057D3A0",
+   "name": "MapGeneratorClass::unknown_0057d3a0",
+   "bytes": 2415,
+   "source": "src/recovered/mapgen.cpp",
+   "anchor": "0056D4C0",
+   "symbol": "?unknown_0057d3a0@MapGeneratorClass@@",
+   "references": {},
+   "non_exact": {
+    "score": 51.42,
+    "date": "2026-11-13",
+    "differs": "696 instructions in the original, 821 in the draft (shape 87.94)"
+   },
+   "draft_origin": "drafted 2026-11-13 by lane G2 from the disassembly (TibSun Grow_Water_Region queue shape); codex1 r1378 reached 74.41 on Windows (draft not on the Mac)"
+  },
+  {
    "entry": "005820B0",
    "name": "MapGeneratorClass::Grow_Water_Region_005820b0",
    "bytes": 2230,
@@ -755,6 +993,45 @@
     "differs": "same instruction count (1664), shape 99.52: instruction choice and registers differ"
    },
    "draft_origin": "build/class-work/Scout1277/keep/mech_c2_8900.cpp"
+  },
+  {
+   "entry": "00593870",
+   "name": "Projectile_Motion",
+   "bytes": 2101,
+   "source": "src/recovered/missile.cpp",
+   "anchor": "00593680",
+   "symbol": "?Projectile_Motion@@",
+   "references": {
+    "?unknown_sqrt_4ba410@@YANN@Z": "004BA410",
+    "?unknown_math_4ba600@@YANNN@Z": "004BA600",
+    "?unknown_sin_4ba480@@YANN@Z": "004BA480",
+    "?unknown_cos_4ba4d0@@YANN@Z": "004BA4D0",
+    "_unknown_geometry_l": "00A70C08",
+    "_unknown_geometry_g": "00A70C40",
+    "_unknown_geometry_j": "00A70C30",
+    "??0?$TPoint3D@H@@QAE@HHH@Z": "0041B630",
+    "??G?$TPoint3D@H@@QBE?BV0@ABV0@@Z": "004348F0",
+    "?Length@?$TPoint3D@H@@QBEHXZ": "0041B780",
+    "??G?$TPoint2D@H@@QBE?BV0@ABV0@@Z": "0047D040",
+    "?Length@?$TPoint2D@H@@QBEHXZ": "0047D060",
+    "?Get_Pitch@?$TVelocity3D@N@@QBE?AVDirType@@XZ": "0041B6E0",
+    "?Horizontal_Speed@?$TVelocity3D@N@@QBENXZ": "0041B750",
+    "?Speed@?$TVelocity3D@N@@QBENXZ": "0041B7C0",
+    "?Speed@?$TVelocity2D@N@@QBENXZ": "0041B830",
+    "?Nonzero_Check@?$TVelocity2D@N@@QAEXXZ": "0041B860",
+    "??HDirType@@QBE?AV0@ABV0@@Z": "005940B0",
+    "??GDirType@@QBE?AV0@ABV0@@Z": "005940D0",
+    "??KDirType@@QBE?AV0@H@Z": "005940F0",
+    "?Is_Complete_Turn@DirType@@QAE_NABV1@0@Z": "00594110",
+    "?Turn@DirType@@QAE_NABV1@0@Z": "00594140",
+    "?Set_Pitch@?$TVelocity3D@N@@QAEXABVDirType@@@Z": "005941B0"
+   },
+   "non_exact": {
+    "score": 57.74,
+    "date": "2026-11-13",
+    "differs": "640 instructions in the original, 645 in the draft (shape 96.65)"
+   },
+   "draft_origin": "build/class-work/Scout1226/pm/pm_ov6.cpp"
   },
   {
    "entry": "005BCCF0",
@@ -940,6 +1217,26 @@
    "draft_origin": "native/drafts/005cbf20.cpp (native tree copy; lane origin build/class-work/Netshare247/c/best_5cbf20.cpp)"
   },
   {
+   "entry": "005E8130",
+   "name": "OwnerDraw::unknown_5e8130",
+   "bytes": 1110,
+   "source": "src/recovered/ownrdraw.cpp",
+   "anchor": "005DE660",
+   "symbol": "?unknown_5e8130@OwnerDraw@@",
+   "references": {
+    "__imp__GetParent@4": "0079A500",
+    "__imp__GetDlgCtrlID@4": "0079A3F4",
+    "__imp__GetTickCount@0": "0079A0CC",
+    "__imp__SetTimer@16": "0079A4D4"
+   },
+   "non_exact": {
+    "score": 17.45,
+    "date": "2026-11-13",
+    "differs": "324 instructions in the original, 272 in the draft (shape 43.96)"
+   },
+   "draft_origin": "build/class-work/Scout1219/keep/e8130_4920.cpp (the lane overlay members +0x78..+0xA8 as a draft-local view)"
+  },
+  {
    "entry": "005E9410",
    "name": "OwnerDraw::unknown_5e9410",
    "bytes": 1938,
@@ -966,6 +1263,41 @@
     "differs": "same instructions; registers, stack slots or operands differ"
    },
    "draft_origin": "build/class-work/Scout1214/w3/e9_0.cpp"
+  },
+  {
+   "entry": "005EE460",
+   "name": "OwnerDraw::unknown_control_proc_5ee460",
+   "bytes": 7252,
+   "source": "src/recovered/ownrdraw.cpp",
+   "anchor": "005DE660",
+   "symbol": "?unknown_control_proc_5ee460@OwnerDraw@@",
+   "references": {
+    "?shrink@?$Dictionary@UUnknownPairKey@OwnerDraw@@_N@@AAEXXZ": "00602890",
+    "?remove@?$Dictionary@UUnknownPairKey@OwnerDraw@@_N@@QAEDAAUUnknownPairKey@OwnerDraw@@AA_N@Z": "00602040",
+    "_$E85": "005F00E0",
+    "_?hwndarray@?9??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4V?$WolArrayList@PAUHWND__@@@@A": "00A73918",
+    "_?$S84@?9??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4EA": "00A763C8",
+    "_$E86": "005F00C0",
+    "?expand@?$Dictionary@UUnknownPairKey@OwnerDraw@@_N@@AAEXXZ": "006022A0",
+    "?Grow@?$WolArrayList@PAUHWND__@@@@QAE_NXZ": "00602940",
+    "?IME_Get_Default_Result_007380b0@@YIJXZ": "007380B0",
+    "_?in_programmatic_reorder@?1??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4DA": "00A7640C",
+    "_?max_update_rect@?1??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4UPOINT@@A": "00A76404",
+    "_?min_update_rect@?1??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4UPOINT@@A": "007E8D44",
+    "_?num_rect_updates@?1??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4HA": "00A76400",
+    "_?was_in_focus@?1??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4_NA": "007E8D40",
+    "__imp__WindowFromPoint@8": "0079A394",
+    "_?ctrlmessages@?9??unknown_control_proc_5ee460@OwnerDraw@@YGJPAUHWND__@@IIJ@Z@4V?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@A": "00A73398",
+    "?Remove_Entry@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QAE_NABUUnknownPairKey@OwnerDraw@@PA_N@Z": "00602040",
+    "?Shrink_Table@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QAEXXZ": "00602890",
+    "?Grow_Table@?$WolDictionary@UUnknownPairKey@OwnerDraw@@_N@@QAEXXZ": "006022A0"
+   },
+   "non_exact": {
+    "score": 64.93,
+    "date": "2026-11-13",
+    "differs": "2044 instructions in the original, 1976 in the draft (shape 97.11)"
+   },
+   "draft_origin": "build/class-work/Scout1225/w/s8.cpp (TibSun ownrdraw.cpp CtrlProc)"
   },
   {
    "entry": "00603750",
@@ -1094,6 +1426,44 @@
    "draft_origin": "build/class-work/Scout923/w/a_n2.cpp"
   },
   {
+   "entry": "00617340",
+   "name": "Planning_Left_Down",
+   "bytes": 818,
+   "source": "src/recovered/planmgr.cpp",
+   "anchor": "006101B0",
+   "symbol": "?Planning_Left_Down_00617340@@",
+   "references": {
+    "?Map@@3VMouseClass@@A": "008324E0",
+    "?Set_Default_Mouse@MouseClass@@UAEXH_N@Z": "0059F060",
+    "?Planning_Selection_Node_State@@YIHPAVPlanningNodeClass@@@Z": "00617A10",
+    "??_C@_0BN@ELEH@MSG?3PlanningModeInvalidNode?$AA@": "007EBEEC",
+    "??_C@_0BL@OMHN@MSG?3PlanningModeNoAircraft?$AA@": "007EBED0",
+    "??_C@_0BM@JDCL@MSG?3PlanningModeNoBuildings?$AA@": "007EBEB4",
+    "??_C@_0BL@CGPI@MSG?3PlanningModeNoUnknowns?$AA@": "007EBE98"
+   },
+   "non_exact": {
+    "score": 38.59,
+    "date": "2026-11-13",
+    "differs": "234 instructions in the original, 248 in the draft (shape 64.32)"
+   },
+   "draft_origin": "build/class-work/Scout1240/pl/ld0.cpp (its MouseClass view dropped: the unit has the real one)"
+  },
+  {
+   "entry": "00622290",
+   "name": "Quaternion::Make_Closest",
+   "bytes": 358,
+   "source": "src/recovered/quat.cpp",
+   "anchor": "00622160",
+   "symbol": "?Make_Closest@Quaternion@@",
+   "references": {},
+   "non_exact": {
+    "score": 53.96,
+    "date": "2026-11-13",
+    "differs": "125 instructions in the original, 153 in the draft (shape 77.70)"
+   },
+   "draft_origin": "lane M build/laneM/w/q/qa.cpp (TibSun quat.cpp)"
+  },
+  {
    "entry": "00626CB0",
    "name": "Unknown_00626CB0",
    "bytes": 741,
@@ -1198,6 +1568,26 @@
     "differs": "same instruction count (485), shape 98.97: instruction choice and registers differ"
    },
    "draft_origin": "build/class-work/Scout1226/chr/zm2.cpp"
+  },
+  {
+   "entry": "0065B780",
+   "name": "UnknownIDSource::UnknownIDSource(NoInitClass const &)",
+   "bytes": 171,
+   "source": "src/recovered/scenario.cpp",
+   "anchor": "0065B2C0",
+   "symbol": "??0UnknownIDSource@@QAE@ABVNoInitClass@@@Z",
+   "references": {
+    "??0?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z": "006634E0",
+    "??0?$DynamicVectorClass@H@@QAE@IPBH@Z": "0046D1F0",
+    "?unknown_empty_wide_839d4c@@3QBGB": "00839D4C",
+    "??_C@_0BE@DADK@D?3?2Ra2?2Scenario?4CPP?$AA@": "007F1DF0"
+   },
+   "non_exact": {
+    "score": 64.0,
+    "date": "2026-11-13",
+    "differs": "45 instructions in the original, 55 in the draft (shape 90.00)"
+   },
+   "draft_origin": "build/class-work/Scout1233/rb/65b780.cpp"
   },
   {
    "entry": "0065C520",
@@ -1399,6 +1789,41 @@
     "differs": "904 instructions in the original, 903 in the draft (shape 94.30)"
    },
    "draft_origin": "native/drafts/006a45a0.cpp (native tree copy; lane origin build/class-work/Scout958/w/keep/render_b3_5645.cpp)"
+  },
+  {
+   "entry": "006A7E80",
+   "name": "Tactical::Draw_Pixel_Effects",
+   "bytes": 954,
+   "source": "src/recovered/tactical.cpp",
+   "anchor": "006A20E0",
+   "symbol": "?Draw_Pixel_Effects@Tactical@@",
+   "references": {
+    "?unknown_last_time_abfd70@@3KA": "00ABFD70",
+    "?Unknown_0053D840@@YAIXZ": "0053D840"
+   },
+   "non_exact": {
+    "score": 86.26,
+    "date": "2026-11-13",
+    "differs": "287 instructions in the original, 288 in the draft (shape 98.78)"
+   },
+   "draft_origin": "native/drafts/006a7e80.cpp (native tree copy; lane origin build/class-work/Scout778/keep/px_8626.cpp)"
+  },
+  {
+   "entry": "006A8560",
+   "name": "Tactical::Draw_Tiles(Cell const &, Rect const &)",
+   "bytes": 824,
+   "source": "src/recovered/tactical.cpp",
+   "anchor": "006A20E0",
+   "symbol": "?Draw_Tiles@Tactical@@QAEXABVCell@@ABVRect@@@Z",
+   "references": {
+    "?Draw_It@CellClass@@QAEXABUPoint2D@@ABVRect@@H@Z": "00475680"
+   },
+   "non_exact": {
+    "score": 61.48,
+    "date": "2026-11-13",
+    "differs": "255 instructions in the original, 259 in the draft (shape 93.39)"
+   },
+   "draft_origin": "native/drafts/006a8560.cpp (native tree copy; lane origin build/class-work/Scout876/w/z1.cpp)"
   },
   {
    "entry": "006AC420",
@@ -1658,6 +2083,32 @@
    "draft_origin": "build/class-work/Scout1222/w/rt_n1.cpp"
   },
   {
+   "entry": "006FAA30",
+   "name": "UnitClass::Unknown_006FAA30",
+   "bytes": 1730,
+   "source": "src/recovered/unit.cpp",
+   "anchor": "006FA1E0",
+   "symbol": "?Unknown_006FAA30@UnitClass@@QAEXXZ",
+   "references": {
+    "?Cell_Tube_0047a130@@": "0047A130",
+    "?unknown_tube_speed_79d568@@": "0079D568",
+    "?unknown_diagonal_lepton_7a3a20@@": "007A3A20",
+    "?unknown_lepton_79a700@@": "0079A700",
+    "?unknown_facing_radians_79b620@@": "0079B620",
+    "?unknown_adjacent_offsets_00851ac0@@": "00851AC0",
+    "??GCoordStruct@@QBE?AU0@ABU0@@Z": "004348F0",
+    "??0CoordStruct@@QAE@HHH@Z": "0041B630",
+    "??0?$TPoint3D@H@@QAE@HHH@Z": "0041B630",
+    "?Length@CoordStruct@@QBEHXZ": "0041B780"
+   },
+   "non_exact": {
+    "score": 50.39,
+    "date": "2026-11-13",
+    "differs": "522 instructions in the original, 502 in the draft (shape 88.09)"
+   },
+   "draft_origin": "native/drafts/006faa30.cpp (native tree copy, constants back to their addresses; lane origin build/class-work/Scout1286/u/unit_d1.cpp, TibSun Tunnel_AI)"
+  },
+  {
    "entry": "006FF690",
    "name": "UnitClass::unknown_slot310",
    "bytes": 3861,
@@ -1767,6 +2218,42 @@
    "draft_origin": "build/class-work/Scout1214/keep/laser_v4_width_direct_6127.cpp"
   },
   {
+   "entry": "0075F530",
+   "name": "CChatEventSink::OnChannelJoin",
+   "bytes": 5780,
+   "source": "src/recovered/wonline.cpp",
+   "anchor": "0073A6F0",
+   "symbol": "?OnChannelJoin@CChatEventSink@@",
+   "references": {
+    "?unknown_b26508@@3PAXA": "00B26508",
+    "?unknown_b26520@@3PAXA": "00B26520",
+    "??_C@_0BA@KIIP@TXT_GAME_CLOSED?$AA@": "007FDE74",
+    "??_C@_0BA@PDHI@Joined?5Channel?6?$AA@": "007FDE30",
+    "??_C@_0BC@CLPJ@TXT_CANT_JOINCHAN?$AA@": "007FDE40",
+    "??_C@_0BN@CEKM@Sending?5observer?5slot?5of?5?$CFc?6?$AA@": "007FDE00",
+    "??_C@_0BO@MPBJ@Requesting?5ping?5for?5?$CFs?5at?5?$CFs?6?$AA@": "007FDDE0",
+    "??_C@_0M@GHGJ@TXT_JOINBAN?$AA@": "007FDE54",
+    "??_C@_0N@JP@TXT_JOINED_S?$AA@": "007FDE20",
+    "?Grow_00766e60@WolUserArray@@QAE_NXZ": "00766E60",
+    "?Broadcast_User_Pings_0075b1b0@@YIXXZ": "0075B1B0",
+    "?Wonline_Guest_Dialog_0074c660@@YGJPAUHWND__@@IIJ@Z": "0074C660",
+    "?lobby_name_format_7d9c94@@3QBGB": "007D9C94",
+    "?lobby_number_format_7fd91c@@3QBGB": "007FD91C",
+    "?unknown_7e6d90@@3HA": "007E6D90",
+    "?unknown_b2658c@@3PADA": "00B2658C",
+    "?unknown_b292ac@@3PAHA": "00B292AC",
+    "?unknown_b2abf0@@3HA": "00B2ABF0",
+    "?unknown_mode_a3d29c@@3PAVMultiplayerGameMode@@A": "00A3D29C",
+    "?Grow@WolUserArray@@QAE_NXZ": "00766E60"
+   },
+   "non_exact": {
+    "score": 75.54,
+    "date": "2026-11-13",
+    "differs": "1753 instructions in the original, 1832 in the draft (shape 96.29)"
+   },
+   "draft_origin": "build/class-work/Scout1233/keep/onchanneljoin_v5_9461.cpp (Remove from the lane's ov_ins overlay, declared under the guard)"
+  },
+  {
    "entry": "00773F00",
    "name": "XSurface::Plot_Line",
    "bytes": 511,
@@ -1795,6 +2282,21 @@
     "differs": "483 instructions in the original, 477 in the draft (shape 79.79)"
    },
    "draft_origin": "build/class-work/Scout1255/keep/draw_ellipse_c1_2229.cpp"
+  },
+  {
+   "entry": "0077C7D0",
+   "name": "VQA_Reset",
+   "bytes": 167,
+   "source": "src/recovered/vqalib_task.cpp",
+   "anchor": "0077B7A0",
+   "symbol": "?VQA_Unknown_0077C7D0@@",
+   "references": {},
+   "non_exact": {
+    "score": 66.67,
+    "date": "2026-11-13",
+    "differs": "36 instructions in the original, 39 in the draft (shape 77.33)"
+   },
+   "draft_origin": "build/class-work/VQA285/r/task_VQA_Reset_0077c7d0.cpp (TibSun VQA32 task.cpp VQA_Reset)"
   }
  ]
 }

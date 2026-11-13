@@ -3848,6 +3848,79 @@ MapGeneratorClass::MapGeneratorClass() :
 }
 #endif
 
+// Not exact (RA2_NON_MATCHING): MapGeneratorClass::Read_Settings_00579960 at 0x00579960, best score 61.57, 2026-11-13; differs: 539 instructions in the original, 546 in the draft (shape 58.62)
+#ifdef RA2_NON_MATCHING
+// void MapGeneratorClass::Read_Settings_00579960() (0x00579960)
+// Reads RMG.INI's [General] settings into the generator: the tiberium totals, the level light
+// and vegetation lists, the per-theater ambient lights, the tree limit and the ore-patch lamp
+// buildings (RA2 only; the lists are emptied first; drafted from the disassembly, Westwood
+// Rules-reader idiom: `x = ini.Get_...(section, "x", x)` and TibSun findmake.h TGet_TypeList).
+
+// The [General] section name (a pointer at 0x007E0BE4 to "General").
+extern char const *unknown_general_section_7e0be4;
+
+// TibSun findmake.h TGet_TypeList: a comma separated list of type names, each found or made;
+// the default list when the entry is missing.
+template<class T>
+inline TypeList<T const *> TGet_TypeList(CCINIClass const &ini, char const *section, char const *entry, TypeList<T const *> const &defvalue)
+{
+    char buffer[128];
+
+    if (ini.Get_String(section, entry, unknown_string_83c55c, buffer, sizeof(buffer)) != 0) {
+        TypeList<T const *> list;
+
+        char const *token = strtok(buffer, ",");
+
+        while (token != 0 && token[0] != '\0') {
+            T const *ptr = T::Find_Or_Make(token);
+
+            if (ptr) {
+                list.Add(ptr);
+            }
+
+            token = strtok(0, ",");
+        }
+        return(list);
+    }
+
+    return(defvalue);
+}
+
+void MapGeneratorClass::Read_Settings_00579960()
+{
+    CCFileClass file("RMG.INI");
+    CCINIClass *ini = new CCINIClass;
+    ini->Load(file, false, false);
+
+    RMGLevelLightSettings.Clear();
+    RMGVegetationMinimums.Clear();
+    RMGVegetationMaximums.Clear();
+    TemperateOrePatchLamps.Clear();
+    SnowOrePatchLamps.Clear();
+    TemperateAmbientLight.Clear();
+    SnowAmbientLight.Clear();
+
+    RMGMinimumTiberium = ini->Get_Int(unknown_general_section_7e0be4, "RMGMinimumTiberium", RMGMinimumTiberium);
+    RMGMaximumTiberium = ini->Get_Int(unknown_general_section_7e0be4, "RMGMaximumTiberium", RMGMaximumTiberium);
+    RMGLevelLightSettings = ini->Get_Integer_List(unknown_general_section_7e0be4, "RMGLevelLightSettings", RMGLevelLightSettings);
+    RMGVegetationMinimums = ini->Get_Integer_List(unknown_general_section_7e0be4, "RMGVegetationMinimums", RMGVegetationMinimums);
+    RMGVegetationMaximums = ini->Get_Integer_List(unknown_general_section_7e0be4, "RMGVegetationMaximums", RMGVegetationMaximums);
+    TemperateAmbientLight = ini->Get_Integer_List(unknown_general_section_7e0be4, "TemperateAmbientLight", TemperateAmbientLight);
+    SnowAmbientLight = ini->Get_Integer_List(unknown_general_section_7e0be4, "SnowAmbientLight", SnowAmbientLight);
+    TemperateAmbientRed = ini->Get_Integer_List(unknown_general_section_7e0be4, "TemperateAmbientRed", TemperateAmbientRed);
+    TemperateAmbientGreen = ini->Get_Integer_List(unknown_general_section_7e0be4, "TemperateAmbientGreen", TemperateAmbientGreen);
+    TemperateAmbientBlue = ini->Get_Integer_List(unknown_general_section_7e0be4, "TemperateAmbientBlue", TemperateAmbientBlue);
+    SnowAmbientRed = ini->Get_Integer_List(unknown_general_section_7e0be4, "SnowAmbientRed", SnowAmbientRed);
+    SnowAmbientGreen = ini->Get_Integer_List(unknown_general_section_7e0be4, "SnowAmbientGreen", SnowAmbientGreen);
+    SnowAmbientBlue = ini->Get_Integer_List(unknown_general_section_7e0be4, "SnowAmbientBlue", SnowAmbientBlue);
+    MaxTrees = ini->Get_Int(unknown_general_section_7e0be4, "MaxTrees", MaxTrees);
+    TemperateOrePatchLamps = TGet_TypeList<BuildingTypeClass>(*ini, unknown_general_section_7e0be4, "TemperateOrePatchLamps", TemperateOrePatchLamps);
+    SnowOrePatchLamps = TGet_TypeList<BuildingTypeClass>(*ini, unknown_general_section_7e0be4, "SnowOrePatchLamps", SnowOrePatchLamps);
+
+    delete ini;
+}
+#endif
+
 // Operation/name/return intent are hypotheses; physical RET28 and AL predicate. A member of the generator: both
 // callers (0x57C9E0, 0x57D3A0) pass this in ECX, which is not read (ra2-decomp YR twin MapGeneratorClass::FUN_0059BAB0).
 extern double const unknown_half_79a728,unknown_one_79a708;
@@ -7608,6 +7681,174 @@ bool MapGeneratorClass::Grow_Water_Region(int region,float scale,Rect const &bou
     delete[] nodes;
     delete queue;
     return success;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): MapGeneratorClass::unknown_0057d3a0 at 0x0057D3A0, best score 51.42, 2026-11-13; differs: 696 instructions in the original, 821 in the draft (shape 87.94)
+#ifdef RA2_NON_MATCHING
+// int MapGeneratorClass::unknown_0057d3a0(int count, Rect const &area, Point2D const &seed, bool ellipse,
+//     Cell const &origin, double weight, bool directional) (0x0057D3A0)
+// Grows one land patch of at least 400 cells for the land seeders (Seed_Land_Type1/Type2): from seed, or from
+// a random clear cell with no region (up to 200 tries; 0 when none is found), a priority queue spreads over the
+// four straight neighbours inside the generation diamond and area's ellipse, keyed by the distance to a centre
+// that drifts by the generator's gaussian times weight (or, when directional, by the direction-weighted
+// distance 0x0057D120). The reached cells take the working region, the region's shores are built, and a region
+// whose shores fail is turned back to plain tiles at the generator's cell height (0); otherwise the working
+// region id advances and the number of cells taken is returned. Drafted 2026-11-13 from the disassembly
+// (TibSun mapgen.cpp Grow_Water_Region queue shape; the vein heap of shared/vein_heap_core.hpp).
+
+int MapGeneratorClass::unknown_0057d3a0(int count, Rect const &area, Point2D const &seed, bool ellipse, Cell const &origin, double weight, bool directional)
+{
+    if (count <= 400) {
+        count = 400;
+    }
+    int capacity = count * 8 + 2;
+    if (capacity <= 100) {
+        capacity = 100;
+    }
+    UnknownVeinNode *nodes = new UnknownVeinNode[capacity];
+    UnknownVeinHeap *queue = new UnknownVeinHeap(capacity);
+
+    Cell start;
+    if (seed.X == 0 && seed.Y == 0) {
+        int tries = 0;
+        do {
+            unsigned x_max = Map.MapSize.Width - 1;
+            unsigned x;
+            do {
+                x = (unsigned)((unsigned)unknown_map_random_a705c0() * (double)(x_max + 1) * (1.0 / 4294967296.0));
+            } while (x > x_max);
+            unsigned y_max = Map.MapSize.Height - 1;
+            unsigned y;
+            do {
+                y = (unsigned)((unsigned)unknown_map_random_a705c0() * (double)(y_max + 1) * (1.0 / 4294967296.0));
+            } while (y > y_max);
+            start = Cell(x + 1, Map.MapSize.Width - x) + Cell(y, y);
+            if (++tries >= 200) {
+                break;
+            }
+        } while (Get_Cell_Data_Region(start) != 0 || !Map[start].unknown_47b7e0());
+        if (tries >= 200) {
+            return 0;
+        }
+    } else {
+        start = Cell(seed.X, seed.Y);
+    }
+
+    float x_weight = 0.0f;
+    float y_weight = 0.0f;
+    if (area != unknown_static_rect) {
+        int width = area.Width;
+        int height = area.Height;
+        if (width > height) {
+            x_weight = 1.0f;
+            y_weight = (float)((double)width / height * 1.2);
+        } else {
+            y_weight = 1.0f;
+            x_weight = (float)((double)height / width * 1.2);
+        }
+    }
+
+    double center_x = start.X;
+    double center_y = start.Y;
+    int placed = 0;
+    queue->Clear();
+
+    UnknownVeinNode *node = nodes;
+    int used = 1;
+    node->Position = start;
+    node->Key = 0;
+    Set_Cell_Data_Spread(start, WorkingRegionID);
+    queue->Insert(node);
+    UnknownVeinNode *current = queue->Remove_Min();
+
+    double half_width = area.Width * 0.5;
+    double x_scale = 1.0 / (half_width * half_width);
+    double half_height = area.Height * 0.5;
+    double y_scale = 1.0 / (half_height * half_height);
+
+    while (placed < count && current != 0) {
+        if (unknown_map_cells_a70a24 != 0) {
+            MapRegionClass::Get_Cell_Data(current->Position).RegionIndex = WorkingRegionID;
+        }
+        Map[current->Position].IsoTileIndex = 0;
+        UnknownVeinNode *next = &nodes[used];
+        for (int direction = 0; direction < 8; direction += 2) {
+            Cell adjacent = current->Position + unknown_adjacent_851a70[direction & 7];
+            int x = adjacent.X;
+            int y = adjacent.Y;
+            if (y + x > unknown_map_min_a70a1c && x - y < unknown_map_min_a70a1c &&
+                y - x < unknown_map_min_a70a1c && y + x <= unknown_map_max_a70a20) {
+                UnknownMapGenerationCell &data = MapRegionClass::Get_Cell_Data(adjacent);
+                if (data.RegionIndex == 0 && data.unknown_3c != (int)WorkingRegionID) {
+                    if (Map[adjacent].unknown_47b7e0() && used < capacity &&
+                        Cell_In_Generation_Shape_0057d290(adjacent, area, ellipse, x_scale, y_scale)) {
+                        next->Position = adjacent;
+                        Cell center((short)(center_x + 0.5), (short)(center_y + 0.5));
+                        double key;
+                        if (directional) {
+                            key = Direction_Weighted_Cell_Distance_0057d120(&center, &adjacent, &area, &origin, x_weight, y_weight);
+                        } else {
+                            int dx = adjacent.X - center.X;
+                            int dy = adjacent.Y - center.Y;
+                            key = unknown_sqrt_4ba410((double)(dx * dx + dy * dy))
+                                + (unsigned)unknown_map_random_a705c0() * 5.0 * (1.0 / 4294967296.0);
+                        }
+                        next->Key = (float)key;
+                        data.unknown_3c = WorkingRegionID;
+                        used++;
+                        queue->Insert(next++);
+                    }
+                }
+            }
+        }
+        center_x += unknown_map_gaussian_a6fd50.Next() * weight;
+        center_y += unknown_map_gaussian_a6fd50.Next() * weight;
+        placed++;
+        current = queue->Remove_Min();
+    }
+
+    for (current = queue->Remove_Min(); current != 0; current = queue->Remove_Min(), placed++) {
+        CellClass &cell = Map[current->Position];
+        UnknownMapGenerationCell &data = MapRegionClass::Get_Cell_Data(current->Position);
+        if (data.RegionIndex == 0 && cell.unknown_47b7e0()) {
+            cell.IsoTileIndex = 0;
+            data.RegionIndex = WorkingRegionID;
+        }
+    }
+
+    delete[] nodes;
+    delete queue;
+
+    bool shores = Map.Build_All_Shores(WorkingRegionID, true);
+
+    Map.Reset_Iterator();
+    for (CellClass *cell = Map.Iterate(); cell != 0; cell = Map.Iterate()) {
+        if (cell->IsoTileIndex >= unknown_tileset_a6cb74 && cell->IsoTileIndex < unknown_tileset_a6cb74 + 42) {
+            cell->IsoTileIndex = 0;
+            cell->unknown_11a = 0;
+        }
+    }
+
+    if (!shores) {
+        int tile = unknown_tileset_a52580;
+        int region = WorkingRegionID;
+        Map.Reset_Iterator();
+        for (CellClass *cell = Map.Iterate(); cell != 0; cell = Map.Iterate()) {
+            UnknownMapGenerationCell &data = MapRegionClass::Get_Cell_Data(cell->MapCoords);
+            if (data.RegionIndex == region) {
+                data.RegionIndex = 0;
+                data.unknown_4b = 0;
+                cell->IsoTileIndex = tile;
+                cell->unknown_11a = 0;
+                cell->unknown_11b = (char)CellHeight;
+            }
+        }
+        return 0;
+    }
+
+    WorkingRegionID++;
+    return placed;
 }
 #endif
 

@@ -6,6 +6,11 @@
 
 
 #define RA2_DSURFACE_DRAW_TRAIL_LINE  // DSurface::Draw_Trail_Line_4AE9C0 0x004AE9C0 is defined in this unit
+// Not exact (RA2_NON_MATCHING) prelude: header switches the drafts below need (guard-on compile only)
+#ifdef RA2_NON_MATCHING
+#define RGB_DECLARE_ACCESSORS
+#endif
+
 #include "shared/shape_file.hpp"
 #include "shared/unknown_geometry.hpp"
 #include "shared/crt_memory.hpp"
@@ -967,6 +972,508 @@ bool DSurface::Draw_Depth_Glow_Line(Rect const & cliprect, Point2D const & start
     return(false);
 }
 
+
+// Not exact (RA2_NON_MATCHING): DSurface::Draw_Depth_Antialiased_Line at 0x004AC650, best score 35.58, 2026-11-13; differs: 1619 instructions in the original, 1585 in the draft (shape 82.96)
+#ifdef RA2_NON_MATCHING
+// Draw an antialiased clipped 16-bit line between two screen points with
+// depths (TibSun dsurface.cpp Draw_Depth_Antialiased_Line): each step blends
+// color into the pixel and its neighbour by the line's coverage, through a
+// cubic gradient table, where the line is in front of the depth ring
+// (DepthBuffer 0x00839C6C) and the alpha ring (AlphaBuffer 0x008315B4) is
+// non-zero; the blend_* flags pick the channels, intensity scales the weights.
+#include "shared/crt_math.hpp"
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+
+bool DSurface::Draw_Depth_Antialiased_Line(Rect const & cliprect, Point2D const & startpoint, Point2D const & endpoint, RGBClass const & color, int start_depth, int end_depth, bool write_depth, bool blend_red, bool blend_green, bool blend_blue, float intensity)
+{
+    static int GradientTable[257];
+    static bool onetime = false;
+    if (!onetime) {
+        onetime = true;
+        for (int i = 0; i <= 256; i++) {
+            GradientTable[i] = (int)((pow((double)i / 128.0 - 1.0, 3.0) + 1.0) * 128.0);
+        }
+    }
+    Rect surfrect = Get_Rect();
+    surfrect.X += 1;
+    surfrect.Y += 1;
+    surfrect.Width -= 2;
+    surfrect.Height -= 2;
+    Rect clip = cliprect.Intersect(surfrect);
+    if (clip.Width == 0 && clip.Height == 0) {
+        return(false);
+    }
+    int red = color.Get_Red();
+    int green = color.Get_Green();
+    int blue = color.Get_Blue();
+    Point2D start = Offset_Point(startpoint, clip);
+    Point2D end = Offset_Point(endpoint, clip);
+    int astart = start_depth;
+    int aend = end_depth;
+    if (start.X > end.X) {
+        Point2D temp = start;
+        start = end;
+        end = temp;
+        astart = end_depth;
+        aend = start_depth;
+    }
+    Point2D origend = end;
+    int px = start.X;
+    int py = start.Y;
+    if (Clip_Line(start, end, clip)) {
+    int alpha_end = aend;
+    int alpha_start = astart;
+    if (end.X != origend.X || end.Y != origend.Y) {
+        Point2D clipped = Point2D(px, py) - end;
+        Point2D full = Point2D(px, py) - origend;
+        int fulllen = full.Length();
+        unsigned int amount = abs((int)((double)clipped.Length() / (double)fulllen * (double)(astart - aend)));
+        if (astart < aend) {
+            alpha_end = astart + amount;
+        } else {
+            alpha_end = astart - amount;
+        }
+    }
+    if (start.X != px || start.Y != py) {
+        Point2D clipped_point = start - origend;
+        Point2D full_point = Point2D(px, py) - origend;
+        int fulllen = full_point.Length();
+        int clipped = clipped_point.Length();
+        unsigned int amount = abs((int)((double)clipped / (double)fulllen * (double)(astart - aend)));
+        if (aend > astart) {
+            alpha_start = aend - amount;
+        } else {
+            alpha_start = aend + amount;
+        }
+    }
+    void * buffer = Lock(start);
+    if (DepthBuffer == 0) {
+        Unlock();
+        return(false);
+    }
+    Point2D point = start;
+    point.Y -= DepthBuffer->Area.Y;
+    unsigned short * zbuffer = DepthBuffer->Get_Buffer_Offset(point);
+    unsigned short * abuffer = AlphaBuffer->Get_Buffer_Offset(Point2D(start.X - AlphaBuffer->Area.X, start.Y - AlphaBuffer->Area.Y));
+    int start_y = start.Y;
+    int zwrap = -1;
+    ZBuffer *depth_buffer = DepthBuffer;
+    unsigned short z = (unsigned short)(alpha_start + (short)(depth_buffer->Area.Y + depth_buffer->Get_Scroll()) - start_y - clip.Y);
+    int zwidth = depth_buffer->Width;
+    if (buffer != 0) {
+    int dy = end.Y - start.Y;
+    int dx = end.X - start.X;
+    int xcount = end.X - start.X;
+    int adelta = alpha_end - alpha_start;
+    int pitch = Stride();
+    if (dy < 0) {
+        pitch = -pitch;
+        zwidth = -zwidth;
+        zwrap = 1;
+    }
+    int astep = 1;
+    int abs_dy = abs(dy);
+    int half_pitch = pitch / 2;
+    if (adelta < 0) {
+        astep = -1;
+    }
+    int dy2 = 2 * abs_dy;
+    int abs_adelta = abs(adelta);
+    int adelta2 = 2 * abs_adelta;
+    if (dx == 0 && abs_dy == 0) {
+        Unlock();
+        return(false);
+    }
+    if (abs_adelta > dx && abs_adelta > abs_dy) {
+        int weight = 256;
+        if (dx > abs_dy) {
+            int grad = (int)((double)abs_dy / (double)xcount * 256.0);
+            int xoff = 0;
+            if (dx > 0) {
+                int otherweight = 0;
+                int neg_grad = -grad;
+                int neighoff = 2 * half_pitch;
+                do {
+                    int cov = *abuffer;
+                    if (z < *zbuffer) {
+                        if (cov) {
+                            int lidx = (int)((double)weight * intensity);
+                            int oidx = (int)((double)otherweight * intensity);
+                            int lf = GradientTable[lidx];
+                            int lbk = GradientTable[256 - lidx];
+                            int nf = GradientTable[oidx];
+                            int nbk = GradientTable[256 - oidx];
+                            RGBClass line = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + 2 * xoff));
+                            RGBClass neighbor = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + neighoff));
+                            int outlg = line.Get_Green();
+                            int outng = neighbor.Get_Green();
+                            int outlr = line.Get_Red();
+                            int outnr = neighbor.Get_Red();
+                            int outlb = line.Get_Blue();
+                            int outnb = neighbor.Get_Blue();
+                            if (blend_red) {
+                                outlr = (cov * (red * nf + outlr * nbk)) >> 15;
+                                outnr = (cov * (red * lf + outnr * lbk)) >> 15;
+                            }
+                            if (blend_green) {
+                                outlg = (cov * (green * nf + outlg * nbk)) >> 15;
+                                outng = (cov * (green * lf + outng * lbk)) >> 15;
+                            }
+                            if (blend_blue) {
+                                outlb = (cov * (blue * nf + outlb * nbk)) >> 15;
+                                outnb = (cov * (blue * lf + outnb * lbk)) >> 15;
+                            }
+                            int wb = MIN(255, outnb);
+                            if (outng > 255) {
+                                outng = 255;
+                            }
+                            if (outnr > 255) {
+                                outnr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + 2 * xoff) = (unsigned short)Build_Hicolor_Pixel(outnr, outng, wb);
+                            if (outlb > 255) {
+                                outlb = 255;
+                            }
+                            if (outlg > 255) {
+                                outlg = 255;
+                            }
+                            if (outlr > 255) {
+                                outlr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + neighoff) = (unsigned short)Build_Hicolor_Pixel(outlr, outlg, outlb);
+                            if (write_depth) {
+                                *zbuffer = z;
+                            }
+                        }
+                    }
+                    weight -= grad;
+                    otherweight -= neg_grad;
+                    if (otherweight > 256) {
+                        otherweight -= 256;
+                        buffer = (unsigned char *)buffer + pitch;
+                        weight += 256;
+                        zbuffer += zwidth;
+                        if (zwidth > 0) {
+                            zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                        } else {
+                            zbuffer = (unsigned short *)DepthBuffer->Wrap_Underflow((unsigned int)zbuffer);
+                        }
+                        abuffer += zwidth;
+                        if (zwidth > 0) {
+                            abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                        } else {
+                            abuffer = (unsigned short *)AlphaBuffer->Wrap_Underflow((unsigned int)abuffer);
+                        }
+                        z += zwrap;
+                    }
+                    xoff++;
+                    neighoff += 2;
+                    zbuffer++;
+                    zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                    abuffer++;
+                    abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                    z += astep;
+                    xoff++;
+                    neighoff += 2;
+                } while (xoff < xcount);
+            }
+        } else {
+            int grad = (int)((double)xcount / (double)abs_dy * 256.0);
+            if (abs_dy > 0) {
+                int otherweight = 0;
+                int neg_grad = -grad;
+                int i = abs_dy;
+                int byteoff = 0;
+                int yadjust = zwrap + astep;
+                do {
+                    int cov = *abuffer;
+                    if (z < *zbuffer) {
+                        if (cov) {
+                            int lidx = (int)((double)weight * intensity);
+                            int oidx = (int)((double)otherweight * intensity);
+                            int lf = GradientTable[lidx];
+                            int lbk = GradientTable[256 - lidx];
+                            int nf = GradientTable[oidx];
+                            int nbk = GradientTable[256 - oidx];
+                            RGBClass line = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + byteoff));
+                            RGBClass neighbor = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + byteoff + 2));
+                            int outlb = line.Get_Blue();
+                            int outnb = neighbor.Get_Blue();
+                            int outnr = neighbor.Get_Red();
+                            int outlr = line.Get_Red();
+                            int outng = neighbor.Get_Green();
+                            int outlg = line.Get_Green();
+                            if (blend_red) {
+                                outnr = (cov * (red * nf + outnr * nbk)) >> 15;
+                                outlr = (cov * (red * lf + outlr * lbk)) >> 15;
+                            }
+                            if (blend_green) {
+                                outng = (cov * (green * nf + outng * nbk)) >> 15;
+                                outlg = (cov * (green * lf + outlg * lbk)) >> 15;
+                            }
+                            if (blend_blue) {
+                                outnb = (cov * (blue * nf + outnb * nbk)) >> 15;
+                                outlb = (cov * (blue * lf + outlb * lbk)) >> 15;
+                            }
+                            int wb = 255;
+                            if (outlb <= 255) {
+                                wb = outlb;
+                            }
+                            if (outlg > 255) {
+                                outlg = 255;
+                            }
+                            if (outlr > 255) {
+                                outlr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + byteoff) = (unsigned short)Build_Hicolor_Pixel(outlr, outlg, wb);
+                            if (outnb > 255) {
+                                outnb = 255;
+                            }
+                            if (outng > 255) {
+                                outng = 255;
+                            }
+                            if (outnr > 255) {
+                                outnr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + byteoff + 2) = (unsigned short)Build_Hicolor_Pixel(outnr, outng, outnb);
+                            if (write_depth) {
+                                *zbuffer = z;
+                            }
+                        }
+                    }
+                    weight -= grad;
+                    otherweight -= neg_grad;
+                    if (otherweight > 256) {
+                        otherweight -= 256;
+                        weight += 256;
+                        byteoff += 2;
+                        zbuffer++;
+                        zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                        abuffer++;
+                        abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                    }
+                    buffer = (unsigned char *)buffer + pitch;
+                    zbuffer += zwidth;
+                    if (zwidth > 0) {
+                        zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                    } else {
+                        zbuffer = (unsigned short *)DepthBuffer->Wrap_Underflow((unsigned int)zbuffer);
+                    }
+                    abuffer += zwidth;
+                    if (zwidth > 0) {
+                        abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                    } else {
+                        abuffer = (unsigned short *)AlphaBuffer->Wrap_Underflow((unsigned int)abuffer);
+                    }
+                    z += yadjust;
+                    i--;
+                } while (i != 0);
+            }
+        }
+    } else {
+        int weight = 256;
+        if (dx > abs_dy) {
+            int adda = adelta2 - dx;
+            int grad = (int)((double)abs_dy / (double)xcount * 256.0);
+            int xoff = 0;
+            if (dx > 0) {
+                int neg_grad = -grad;
+                int neighoff = 2 * half_pitch;
+                int otherweight = 0;
+                do {
+                    int cov = *abuffer;
+                    if (z < *zbuffer) {
+                        if (cov) {
+                            int lidx = (int)((double)weight * intensity);
+                            int oidx = (int)((double)otherweight * intensity);
+                            int lf = GradientTable[lidx];
+                            int lbk = GradientTable[256 - lidx];
+                            int nf = GradientTable[oidx];
+                            int nbk = GradientTable[256 - oidx];
+                            RGBClass line = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + 2 * xoff));
+                            RGBClass neighbor = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + neighoff));
+                            int outnr = neighbor.Get_Red();
+                            int outlr = line.Get_Red();
+                            int outng = neighbor.Get_Green();
+                            int outlg = line.Get_Green();
+                            int outnb = neighbor.Get_Blue();
+                            int outlb = line.Get_Blue();
+                            if (blend_red) {
+                                outlr = (cov * (red * nf + outlr * nbk)) >> 15;
+                                outnr = (cov * (red * lf + outnr * lbk)) >> 15;
+                            }
+                            if (blend_green) {
+                                outlg = (cov * (green * nf + outlg * nbk)) >> 15;
+                                outng = (cov * (green * lf + outng * lbk)) >> 15;
+                            }
+                            if (blend_blue) {
+                                outlb = (cov * (blue * nf + outlb * nbk)) >> 15;
+                                outnb = (cov * (blue * lf + outnb * lbk)) >> 15;
+                            }
+                            int wb = 255;
+                            if (outnb <= 255) {
+                                wb = outnb;
+                            }
+                            if (outng > 255) {
+                                outng = 255;
+                            }
+                            if (outnr > 255) {
+                                outnr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + 2 * xoff) = (unsigned short)Build_Hicolor_Pixel(outnr, outng, wb);
+                            if (outlb > 255) {
+                                outlb = 255;
+                            }
+                            if (outlg > 255) {
+                                outlg = 255;
+                            }
+                            if (outlr > 255) {
+                                outlr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + neighoff) = (unsigned short)Build_Hicolor_Pixel(outlr, outlg, outlb);
+                            if (write_depth) {
+                                *zbuffer = z;
+                            }
+                        }
+                    }
+                    weight -= grad;
+                    otherweight -= neg_grad;
+                    if (otherweight > 256) {
+                        otherweight -= 256;
+                        weight += 256;
+                        buffer = (unsigned char *)buffer + pitch;
+                        zbuffer += zwidth;
+                        if (zwidth > 0) {
+                            zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                        } else {
+                            zbuffer = (unsigned short *)DepthBuffer->Wrap_Underflow((unsigned int)zbuffer);
+                        }
+                        abuffer += zwidth;
+                        if (zwidth > 0) {
+                            abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                        } else {
+                            abuffer = (unsigned short *)AlphaBuffer->Wrap_Underflow((unsigned int)abuffer);
+                        }
+                        z += zwrap;
+                    }
+                    if (adda > 0) {
+                        z += astep;
+                        adda -= 2 * xcount;
+                    }
+                    adda += adelta2;
+                    zbuffer++;
+                    zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                    abuffer++;
+                    abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                    xoff++;
+                    neighoff += 2;
+                } while (xoff < xcount);
+            }
+        } else {
+            int adda = adelta2 - abs_dy;
+            int grad = (int)((double)xcount / (double)abs_dy * 256.0);
+            if (abs_dy > 0) {
+                int byteoff = 0;
+                int neg_grad = -grad;
+                int otherweight = 0;
+                int i = abs_dy;
+                do {
+                    int cov = *abuffer;
+                    if (z < *zbuffer) {
+                        if (cov) {
+                            int lidx = (int)((double)weight * intensity);
+                            int oidx = (int)((double)otherweight * intensity);
+                            int lf = GradientTable[lidx];
+                            int lbk = GradientTable[256 - lidx];
+                            int nf = GradientTable[oidx];
+                            int nbk = GradientTable[256 - oidx];
+                            RGBClass line = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + byteoff));
+                            RGBClass neighbor = Deconstruct_Hicolor_Pixel(*(unsigned short *)((char *)buffer + byteoff + 2));
+                            int outlb = line.Get_Blue();
+                            int outnb = neighbor.Get_Blue();
+                            int outlr = line.Get_Red();
+                            int outnr = neighbor.Get_Red();
+                            int outng = neighbor.Get_Green();
+                            int outlg = line.Get_Green();
+                            if (blend_red) {
+                                outlr = (cov * (red * lf + outlr * lbk)) >> 15;
+                                outnr = (cov * (red * nf + outnr * nbk)) >> 15;
+                            }
+                            if (blend_green) {
+                                outlg = (cov * (green * lf + outlg * lbk)) >> 15;
+                                outng = (cov * (green * nf + outng * nbk)) >> 15;
+                            }
+                            if (blend_blue) {
+                                outlb = (cov * (blue * lf + outlb * lbk)) >> 15;
+                                outnb = (cov * (blue * nf + outnb * nbk)) >> 15;
+                            }
+                            int wb = MIN(255, outlb);
+                            if (outlg > 255) {
+                                outlg = 255;
+                            }
+                            if (outlr > 255) {
+                                outlr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + byteoff) = (unsigned short)Build_Hicolor_Pixel(outlr, outlg, wb);
+                            if (outnb > 255) {
+                                outnb = 255;
+                            }
+                            if (outng > 255) {
+                                outng = 255;
+                            }
+                            if (outnr > 255) {
+                                outnr = 255;
+                            }
+                            *(unsigned short *)((char *)buffer + byteoff + 2) = (unsigned short)Build_Hicolor_Pixel(outnr, outng, outnb);
+                            if (write_depth) {
+                                *zbuffer = z;
+                            }
+                        }
+                    }
+                    weight -= grad;
+                    otherweight -= neg_grad;
+                    if (otherweight > 256) {
+                        otherweight -= 256;
+                        weight += 256;
+                        byteoff += 2;
+                        zbuffer++;
+                        zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                        abuffer++;
+                        abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                    }
+                    if (adda > 0) {
+                        z += astep;
+                        adda -= dy2;
+                    }
+                    adda += adelta2;
+                    buffer = (unsigned char *)buffer + pitch;
+                    z += zwrap;
+                    zbuffer += zwidth;
+                    if (zwidth > 0) {
+                        zbuffer = (unsigned short *)DepthBuffer->Wrap_Overflow((unsigned int)zbuffer);
+                    } else {
+                        zbuffer = (unsigned short *)DepthBuffer->Wrap_Underflow((unsigned int)zbuffer);
+                    }
+                    abuffer += zwidth;
+                    if (zwidth > 0) {
+                        abuffer = (unsigned short *)AlphaBuffer->Wrap_Overflow((unsigned int)abuffer);
+                    } else {
+                        abuffer = (unsigned short *)AlphaBuffer->Wrap_Underflow((unsigned int)abuffer);
+                    }
+                    i--;
+                } while (i != 0);
+            }
+        }
+    }
+    Unlock();
+    return(true);
+    }
+    Unlock();
+    return(false);
+    }
+    return(false);
+}
+#endif
 
 // DSurface slot 16 (0x004ADE00; an RA2 addition, not in TibSun). The TibSun
 // Draw_Depth_Glow_Line / Draw_Depth_Shaded_Line skeleton: clip, interpolate the

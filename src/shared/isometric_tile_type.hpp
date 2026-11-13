@@ -71,6 +71,10 @@ public:
         int Count;                                      // +0x0
         int Offset;                                     // +0x4
     };
+#ifdef RA2_NON_MATCHING
+    // TibSun isotype.cpp Draw_Tile (non-exact draft 0x0052C230).
+    void Draw_Tile(class LightConvertClass *drawer, int subtile, class Surface &surface, int x, int y, class Rect cliprect, int height, int brightness, bool use_z, int cell_variation, bool fill, bool depth_only, bool fog, signed int fog_color) const;
+#endif
 #ifdef ISOMETRIC_TILE_TYPE_DECLARE_STATICS
     // Static data members (declared only for the class's own unit: each one renumbers the
     // _$E initializers of every unit that sees it).
