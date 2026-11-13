@@ -4,8 +4,8 @@
     "id": "population-1659",
     "inventory_sha256": "0e347aa084b49cbd9c4c51d5ffd0f8e51a85856605687be820fbb86f133dd3f1",
     "gaps_sha256": "37b33e9230f88e1bdafca3941c5789a5c1379eb27a4167a27e49c8a4ccc2e5ee",
-    "historical_population_sha256": "623ff9ac5c5d84f1b6801caae844b7464c8903dc45c9086ded4eebe1f12983eb",
-    "historical_acceptance_sha256": "428007c29fcfb849f2579910bf2bc2f2ba6c40a55987255f1e2bf7916ce0ae06"
+    "historical_population_sha256": "fc77bd3881d84c3b11e3273179f276eb04c05d1dcb1738cd3a89f4ead1b96b48",
+    "historical_acceptance_sha256": "aa252bc674812bb31b07e7393383a3dd1f078cc724aa471aa8b80ce75befe054"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4199,7 +4199,7 @@
     "__imp__lstrlenA@4": 7971228,
     "__imp__RegOpenKeyExA@20": 7970828,
     "__imp__RegCloseKey@4": 7970820,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "__imp__RegQueryValueExA@24": 7970824,
     "??0WaypointClass@@QAE@XZ": 7490256,
     "??0WaypointClass@@QAE@ABU0@@Z": 7490272,

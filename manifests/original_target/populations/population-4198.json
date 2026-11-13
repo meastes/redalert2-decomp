@@ -4,8 +4,8 @@
     "id": "population-4198",
     "inventory_sha256": "306e112bef3fac042712256d4d3afaed4243a54693993cae9c8f97f77228dd0b",
     "gaps_sha256": "811079cfdc960679047d708a2dbb17d3567141f9e2e3120d676e4cfdc0b71d8a",
-    "historical_population_sha256": "b1e336a956e284274cdfddc7bab8b6918ff7875b4ea26a53b8d0a92d03e6e309",
-    "historical_acceptance_sha256": "0a3dda2d60b88a1c37678f91581a9c3dd4c2801d977396b255132595408451b1"
+    "historical_population_sha256": "fa3d9ea85438a151ee2181a525da4deb22aa73ed2a3e8d7b53073372279fce18",
+    "historical_acceptance_sha256": "3457b7151387e230f96b406b6a159c083e59275e13f694177605467c0c2cb204"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -7448,7 +7448,7 @@
     "?Compute_CRC@HouseClass@@UBEXAAVWWCRCEngine@@@Z": 5166992,
     "?Compute_CRC@FactoryClass@@UBEXAAVWWCRCEngine@@@Z": 4955136,
     "?Compute_CRC@EMPulseClass@@UBEXAAVWWCRCEngine@@@Z": 4936432,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "?Save@FactoryClass@@UAGJPAUIStream@@H@Z": 4955024,
     "?Unknown_00663240@UnknownIDSource@@QBE_NH@Z": 6697536,
     "?Set_Waypoint_Location@UnknownIDSource@@QAEXHVCell@@@Z": 6697984,

@@ -4,8 +4,8 @@
     "id": "population-2930",
     "inventory_sha256": "7dfe89dbb948e0c622af0adbb588c03f76fecf8bd0a3e42a6b29941ab396c24d",
     "gaps_sha256": "91c631d866f95b939d8d24bf48f884c386ee7ab760d6ff390b942a5688445205",
-    "historical_population_sha256": "53c8dfd7bc096188bcbc5ae19d9bf48a11fcbcb440b02d63c682c29f6e764813",
-    "historical_acceptance_sha256": "8496f00a491afc7f54cef47a9263822d79195f836753157eaa52f6b9156d520f"
+    "historical_population_sha256": "0e2e0e36bacca77bdd9703767216ab2afd46811157afcbe8b36ceb0b64b99f2e",
+    "historical_acceptance_sha256": "579b1ea26157351abb649bcdf99a5c332b9d2dd7b3cd247a955f3857977db85c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -2508,7 +2508,7 @@
     "__real@8@4001c000000000000000": 8007584,
     "__real@8@3ffefae147ae147ae000": 8056480,
     "?Cost_Of@BuildingTypeClass@@UBEHPAVHouseClass@@@Z": 4557424,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "??0Rect@@QAE@ABURectPoint2D@@HH@Z": 4537920,
     "?unknown_slot27@BuildingClass@@UAEHPBVCell@@_N1@Z": 4471712,
     "?AI@UnitClass@@UAEXXZ": 7319808,

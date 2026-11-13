@@ -4,8 +4,8 @@
     "id": "population-3625",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "085c8bdbc160af54f0fca7e425589a91d6298cd69c05b4efd8c1aa026d288007",
-    "historical_acceptance_sha256": "c5a1ffae443dbe07228d64b5b73bd917e305bc1b8fd3ea777d3d6b29f4260711"
+    "historical_population_sha256": "a1bd05d76b2f778fac891fa318f14e7793eb0ed99b34aac22ec0bbd22ff226ce",
+    "historical_acceptance_sha256": "7f2dd31c5deee452381d2b9b535c0c1b952ec6c17efb8689df02a612b3bb4964"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5814,7 +5814,7 @@
     "__imp__lstrlenA@4": 7971228,
     "__imp__RegOpenKeyExA@20": 7970828,
     "__imp__RegCloseKey@4": 7970820,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "__imp__RegQueryValueExA@24": 7970824,
     "?Read_INI@AnimTypeClass@@UAE_NAAVCCINIClass@@@Z": 4347536,
     "?Read_INI@TiberiumClass@@UAE_NAAVCCINIClass@@@Z": 7245104,

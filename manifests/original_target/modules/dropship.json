@@ -91,7 +91,7 @@
    "padding_bytes": 9
   },
   {
-   "symbol": "??0Unknown4A6AE0Owner@@QAE@XZ",
+   "symbol": "??0DropshipLoadoutClass@@QAE@XZ",
    "entry": "004a6910",
    "body_bytes": 29,
    "padding_bytes": 3
@@ -103,37 +103,37 @@
    "padding_bytes": 15
   },
   {
-   "symbol": "?Add_Type_004A6940@Unknown4A6AE0Owner@@QAE_NPAVTechnoTypeClass@@@Z",
+   "symbol": "?Add_Type_004A6940@DropshipLoadoutClass@@QAE_NPAVTechnoTypeClass@@@Z",
    "entry": "004a6940",
    "body_bytes": 193,
    "padding_bytes": 15
   },
   {
-   "symbol": "?Remove_Index_004A6A10@Unknown4A6AE0Owner@@QAE_NH@Z",
+   "symbol": "?Remove_Index_004A6A10@DropshipLoadoutClass@@QAE_NH@Z",
    "entry": "004a6a10",
    "body_bytes": 200,
    "padding_bytes": 8
   },
   {
-   "symbol": "?Clear_004A6AE0@Unknown4A6AE0Owner@@QAEXXZ",
+   "symbol": "?Clear_004A6AE0@DropshipLoadoutClass@@QAEXXZ",
    "entry": "004a6ae0",
    "body_bytes": 38,
    "padding_bytes": 10
   },
   {
-   "symbol": "?Swizzle_Types_004A6B10@Unknown4A6AE0Owner@@QAEXXZ",
+   "symbol": "?Swizzle_Types_004A6B10@DropshipLoadoutClass@@QAEXXZ",
    "entry": "004a6b10",
    "body_bytes": 43,
    "padding_bytes": 5
   },
   {
-   "symbol": "?Get_Type_004A6B40@Unknown4A6AE0Owner@@QAEPAVTechnoTypeClass@@H@Z",
+   "symbol": "?Get_Type_004A6B40@DropshipLoadoutClass@@QAEPAVTechnoTypeClass@@H@Z",
    "entry": "004a6b40",
    "body_bytes": 11,
    "padding_bytes": 5
   },
   {
-   "symbol": "?Find_Type_Index_004A6B50@Unknown4A6AE0Owner@@SIHPAVTechnoTypeClass@@@Z",
+   "symbol": "?Find_Type_Index_004A6B50@DropshipLoadoutClass@@SIHPAVTechnoTypeClass@@@Z",
    "entry": "004a6b50",
    "body_bytes": 60,
    "padding_bytes": 4
@@ -2417,7 +2417,7 @@
    "site": "004e1680",
    "target": "004a6910",
    "symbol": "??0UnknownHouseBase@@QAE@XZ",
-   "module_symbol": "??0Unknown4A6AE0Owner@@QAE@XZ"
+   "module_symbol": "??0DropshipLoadoutClass@@QAE@XZ"
   },
   {
    "site": "004e30c0",
@@ -2429,7 +2429,7 @@
    "site": "004eda60",
    "target": "004a6b10",
    "symbol": "?unknown_func_4a6b10@UnknownHouseBase@@QAEXXZ",
-   "module_symbol": "?Swizzle_Types_004A6B10@Unknown4A6AE0Owner@@QAEXXZ"
+   "module_symbol": "?Swizzle_Types_004A6B10@DropshipLoadoutClass@@QAEXXZ"
   },
   {
    "site": "0065bc70",
@@ -2441,7 +2441,7 @@
    "site": "004e18c0",
    "target": "004a6910",
    "symbol": "??0UnknownHouseBase@@QAE@XZ",
-   "module_symbol": "??0Unknown4A6AE0Owner@@QAE@XZ"
+   "module_symbol": "??0DropshipLoadoutClass@@QAE@XZ"
   }
  ],
  "stand_in_reference_count": 5,

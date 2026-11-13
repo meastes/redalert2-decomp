@@ -4,8 +4,8 @@
     "id": "population-4442",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "0738d465d82deb6ca0957083399c8f37649b233d6721bb6ba63f093472ceefc0",
-    "historical_acceptance_sha256": "1bd6df386b87776af25922488db261c55154160cc56c5c15b85c2c0bf8297a79",
+    "historical_population_sha256": "4c665369882d68cdf51b9dd0fa79c645e1dc9d566ea4703718e2bcebb56534ab",
+    "historical_acceptance_sha256": "2db84478d44547437f3feef56983d699389065871c789c2459fa64568222cb1b",
     "separate_units": true
   },
   "references": {
@@ -3274,7 +3274,7 @@
     "?Load@FactoryClass@@UAGJPAUIStream@@@Z": 4954688,
     "??_7CCINIClass@@6B@": 7973604,
     "?AI@InfantryClass@@UAEXXZ": 5254432,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "?AI@UnitClass@@UAEXXZ": 7319808,
     "?AI@AircraftClass@@UAEXXZ": 4278256,
     "?Save@FactoryClass@@UAGJPAUIStream@@H@Z": 4955024,

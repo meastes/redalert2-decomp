@@ -4,8 +4,8 @@
     "id": "population-1702",
     "inventory_sha256": "cbdba1c1e8822ab3763a1590eb233ef62d03db9efe8e7e7592d01c9738bb4f8f",
     "gaps_sha256": "aeb095a67bf3a5fc7a86f4287955710cdaf7b7538ee1f0a0fb6342f073e7b074",
-    "historical_population_sha256": "cf4ad64a9c4c11f47fac9970d3dd06adc9b14afff39961a09dfa2e6be3b6a310",
-    "historical_acceptance_sha256": "e5f36a6d5eab601522958a0cf45ff42fd53384e411f96b90e8840357a9969e27"
+    "historical_population_sha256": "d0d0091e5c45e950a2fca515aec11971446546f55f4adf7ea081cb7649575f40",
+    "historical_acceptance_sha256": "22872a517682d73f79a9a668575eedb499f108eba8095f3fdd727b14402960dc"
   },
   "references": {
     "_IID_IUnknown": 8060128,
@@ -3934,7 +3934,7 @@
     "?Resize@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAE_NHPBUDrawRecord@FoggedObjectClass@@@Z": 4989744,
     "__real@8@4001c000000000000000": 8007584,
     "__real@8@3ffefae147ae147ae000": 8056480,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "??0Rect@@QAE@ABURectPoint2D@@HH@Z": 4537920,
     "?AI@UnitClass@@UAEXXZ": 7319808,
     "?AI@AircraftClass@@UAEXXZ": 4278256,

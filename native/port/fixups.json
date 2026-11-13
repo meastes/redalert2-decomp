@@ -628,7 +628,7 @@
    "source": "src/shared/house.hpp",
    "old": "#include \"shared/region.hpp\"",
    "new": "#include \"shared/region.hpp\"\n#include \"shared/counter_class.hpp\"   // NATIVE: the subobjects' real classes (see below)\n#include \"shared/unknown_loadout.hpp\"",
-   "why": "Needed by the two member fixups below (UnknownHouseCounter is a CounterClass, UnknownHouseBase an Unknown4A6AE0Owner).",
+   "why": "Needed by the two member fixups below (UnknownHouseCounter is a CounterClass, UnknownHouseBase an DropshipLoadoutClass).",
    "verified": true
   },
   {
@@ -641,8 +641,8 @@
   {
    "source": "src/shared/house.hpp",
    "old": "    void unknown_func_4a6b10();             // 0x004A6B10 (after loading)\n    char unknown_00[0x2C];",
-   "new": "    void unknown_func_4a6b10();             // 0x004A6B10 (after loading)\n    Unknown4A6AE0Owner loadout_native;      // NATIVE: VC6 0x2C bytes = Unknown4A6AE0Owner (constructor 0x004A6910)",
-   "why": "UnknownHouseBase's constructor 0x004A6910 is Unknown4A6AE0Owner's (Unknown4A6AE0Owner_Constructor_004a6910.cpp; unknown_loadout.hpp checks sizeof 44); it holds five TechnoTypeClass pointers, so natively it is larger than 0x2C bytes of char. The native member is the real class at offset 0; i686 size unchanged.",
+   "new": "    void unknown_func_4a6b10();             // 0x004A6B10 (after loading)\n    DropshipLoadoutClass loadout_native;      // NATIVE: VC6 0x2C bytes = DropshipLoadoutClass (constructor 0x004A6910)",
+   "why": "UnknownHouseBase's constructor 0x004A6910 is DropshipLoadoutClass's (Unknown4A6AE0Owner_Constructor_004a6910.cpp; unknown_loadout.hpp checks sizeof 44); it holds five TechnoTypeClass pointers, so natively it is larger than 0x2C bytes of char. The native member is the real class at offset 0; i686 size unchanged.",
    "verified": true
   },
   {

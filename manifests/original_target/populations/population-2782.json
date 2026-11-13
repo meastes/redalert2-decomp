@@ -4,8 +4,8 @@
     "id": "population-2782",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f54d81071cb990c003e92fdd25e882cfe5b24ac15b9fbfa8dcce6105384718b8",
-    "historical_acceptance_sha256": "db1f05cef4e0dd6f5dbf7d61af8b426b1066b27bb8e03dcfd07a574f2916aa36",
+    "historical_population_sha256": "fdd7593005a31a2211321732bada2f7d1fed17b5ec2bb012cf690848b0e3ffab",
+    "historical_acceptance_sha256": "9c7f9dc86736861b8f3a9b768b776755ade48abd9ad45e1b7d1d7d592e6fb58b",
     "separate_units": true
   },
   "references": {
@@ -4046,7 +4046,7 @@
     "?Compute_CRC@EMPulseClass@@UBEXAAVWWCRCEngine@@@Z": 4936432,
     "?Set_00434820@CoordStruct@@QAEAAU1@HHH@Z": 4409376,
     "?unknown_47e2b0@Cell@@QAEXXZ": 4711088,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "??KCoordStruct@@QBE?AU0@H@Z": 7182192,
     "?Unknown_00663240@UnknownIDSource@@QBE_NH@Z": 6697536,
     "?Set_Waypoint_Location@UnknownIDSource@@QAEXHVCell@@@Z": 6697984,

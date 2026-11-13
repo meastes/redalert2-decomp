@@ -4,8 +4,8 @@
     "id": "population-1691",
     "inventory_sha256": "55bd9e82d10b8f0acd1836d7517e7983350ce596076d9ebcf7bef6730f2d929b",
     "gaps_sha256": "210d23b1ef0bce8054bf860bb898385fdc4cec97868383ee04c0d4832bc387a9",
-    "historical_population_sha256": "bca202b1d68e581d164a3a0313e7d3c7dd3b43ef2643b7b0a5e61e60455a10fa",
-    "historical_acceptance_sha256": "394abfe3ac45828d235ee6af79ad2422a46968b84f25c6d02bbb913bd8311215",
+    "historical_population_sha256": "35511c91c8a9129265bb94e827e48a821a178b0b388ec5d5c84f4f8b4995b988",
+    "historical_acceptance_sha256": "c589f1f58139986145aa8f2f53b3037748a770323dd67173f3b9497cf895b6f5",
     "separate_units": true
   },
   "references": {
@@ -742,10 +742,10 @@
     "?ID@?$DynamicVectorClass@PAVIConnectionPoint@@@@UAEHABQAVIConnectionPoint@@@Z": 4798064,
     "?ID@?$VectorClass@PAVIConnectionPoint@@@@UAEHPBQAVIConnectionPoint@@@Z": 4797856,
     "?unknown_405fe0@Unknown435FB0Sub@@QAEXXZ": 4218848,
-    "?unknown_4a6a10@Unknown4A6AE0Owner@@QAEXH@Z": 4876816,
+    "?unknown_4a6a10@DropshipLoadoutClass@@QAEXH@Z": 4876816,
     "?unknown_5348a0@@YG_NPAUUnknown53E330Object@@D@Z": 5458080,
     "?unknown_435fb0@Unknown435FB0Owner@@QAEXXZ": 4415408,
-    "?unknown_4a6ae0@Unknown4A6AE0Owner@@QAEXXZ": 4877024,
+    "?unknown_4a6ae0@DropshipLoadoutClass@@QAEXXZ": 4877024,
     "?unknown_53e330@Unknown53E330Owner@@QAE_NPAUUnknown53E330Object@@D@Z": 5497648,
     "?target@Call_402190_0@@QAEIXZ": 4198400,
     "?target@Call_402940_0@@QAEIXZ": 4223472,

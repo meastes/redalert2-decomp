@@ -4,8 +4,8 @@
     "id": "population-3668",
     "inventory_sha256": "8c96d07c59d9594da71a7bef6da41ee4b676d420a90147a15697d52e6f35b0c5",
     "gaps_sha256": "df177c8103268fc13c4dde60f1263da5ba5f0be5f2463bd639f35035f0938f6e",
-    "historical_population_sha256": "cb680b9f35da1c6b7f525a2de95091a84e5e56cfc1cb5720691229c8ff1e2dfb",
-    "historical_acceptance_sha256": "b75a6850569c1fe9563481e2af08291836c42f76223e3b80262e0f2dfe1a5522"
+    "historical_population_sha256": "dcdf75aa48ba0b6670964bfefc5b8e2e9cf9cb66d86679702061f90bfb1cad09",
+    "historical_acceptance_sha256": "7978c0fff51d396fb732d0608764e1957ae186bcc433f3a59db9c5909c995336"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5363,7 +5363,7 @@
     "__imp__lstrlenA@4": 7971228,
     "__imp__RegOpenKeyExA@20": 7970828,
     "__imp__RegCloseKey@4": 7970820,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "__imp__RegQueryValueExA@24": 7970824,
     "?unknown_452f50@BuildingClass@@QAEXH@Z": 4534096,
     "?Get_Wide_String@CampaignINI@@QBEHPBD0PAGH@Z": 5304336,
