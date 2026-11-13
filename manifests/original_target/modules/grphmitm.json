@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 521,
  "code": [
@@ -88,10 +89,38 @@
  "data": [
   {
    "symbol": "??_7GraphicMenuItem@@6B@",
-   "address": "007a2bd0",
-   "bytes": 24,
+   "address": "007a2bcc",
+   "bytes": 28,
    "kind": "vtable",
+   "section": 19
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GraphicMenuItem@@8",
+   "address": "007ba2e0",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 14
+  },
+  {
+   "symbol": "??_R2GraphicMenuItem@@8",
+   "address": "007ba394",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 15
+  },
+  {
+   "symbol": "??_R3GraphicMenuItem@@8",
+   "address": "007ba3a0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 16
+  },
+  {
+   "symbol": "??_R4GraphicMenuItem@@6B@",
+   "address": "007ba3b0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 18
   },
   {
    "symbol": "??_C@_04LFDA@Anim?$AA@",
@@ -106,6 +135,13 @@
    "bytes": 6,
    "kind": "string",
    "section": 10
+  },
+  {
+   "symbol": "??_R0?AVGraphicMenuItem@@@8",
+   "address": "007d9e38",
+   "bytes": 30,
+   "kind": "rtti",
+   "section": 17
   },
   {
    "symbol": "??_C@_0M@CHBD@SelectSound?$AA@",
@@ -135,9 +171,33 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7GraphicMenuItem@@6B@",
-   "address": "007a2bd0",
-   "bytes": 24,
+   "address": "007a2bcc",
+   "bytes": 28,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GraphicMenuItem@@8",
+   "address": "007ba2e0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2GraphicMenuItem@@8",
+   "address": "007ba394",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3GraphicMenuItem@@8",
+   "address": "007ba3a0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4GraphicMenuItem@@6B@",
+   "address": "007ba3b0",
+   "bytes": 20,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_04LFDA@Anim?$AA@",
@@ -150,6 +210,12 @@
    "address": "007cfddc",
    "bytes": 6,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVGraphicMenuItem@@@8",
+   "address": "007d9e38",
+   "bytes": 30,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0M@CHBD@SelectSound?$AA@",
@@ -301,6 +367,10 @@
   {
    "symbol": "??8Wstring@@QBE_NPBD@Z",
    "address": "0076da00"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Create_Anim_Item@@YIPAVGraphicMenuItem@@ABVWstring@@AAVINIClass@@PAXPBUPoint2D@@@Z",

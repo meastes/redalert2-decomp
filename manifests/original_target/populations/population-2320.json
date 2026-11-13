@@ -4,8 +4,8 @@
     "id": "population-2320",
     "inventory_sha256": "facea29c57ccac3709083e062b8e13ab8ea54cd43b81162142547de8d59c2b58",
     "gaps_sha256": "8ec163efee32c86b2326103e3c1ee7058c7f8b454f6989c44e38c84c2f512165",
-    "historical_population_sha256": "677ef7150dad1d7e3e303ffbfd9b126630fe789742f292a033dd26dbaa4cb82a",
-    "historical_acceptance_sha256": "7738a14695f333fc83314f47013a1accde49350514825a16580db99b970d7843"
+    "historical_population_sha256": "32265d0083ed86ec8eded4c8a5438e762389571f5eb1a0e2c3ce63e25532819b",
+    "historical_acceptance_sha256": "38d5524bf5912471af0e2529d50bfc783b0ebf3787c8e279fc736ebd2b06e38c"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -3512,7 +3512,48 @@
     "??_ENode@?$WolDictionary@VWstring@@UChannel@WOL@@@@QAEPAXI@Z": 7759840,
     "??_EWinModemClass@@UAEPAXI@Z": 7558672,
     "??_EWaveClass@@UAEPAXI@Z": 7489024,
-    "??_EWideString@@QAEPAXI@Z": 6296624
+    "??_EWideString@@QAEPAXI@Z": 6296624,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVCCFileClass@@@8": 8177840,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVBufferIOFileClass@@@8": 8177928,
+    "??_R0?AVCDFileClass@@@8": 8177960,
+    "??_R0?AVMapClass@@@8": 8181384,
+    "??_R0?AVDisplayClass@@@8": 8181408,
+    "??_R0?AVRadarClass@@@8": 8181440,
+    "??_R0?AVINIClass@@@8": 8183560,
+    "??_R0?AVGenericNode@@@8": 8183616,
+    "??_R0?AVGenericList@@@8": 8183648,
+    "??_R0?AVAbstractClass@@@8": 8184384,
+    "??_R0?AVSurface@@@8": 8184496,
+    "??_R0?AVXSurface@@@8": 8184520,
+    "??_R0?AVObjectClass@@@8": 8185160,
+    "??_R0?AVAnimClass@@@8": 8187032,
+    "??_R0?AVBuildingClass@@@8": 8189608,
+    "??_R0?AVBuildingTypeClass@@@8": 8191376,
+    "??_R0?AVBulletClass@@@8": 8196624,
+    "??_R0?AVCD@@@8": 8198488,
+    "??_R0?AVPipe@@@8": 8199824,
+    "??_R0?AVStraw@@@8": 8199872,
+    "??_R0?AVFileStraw@@@8": 8199896,
+    "??_R0?AVFilePipe@@@8": 8199928,
+    "??_R0?AVCellClass@@@8": 8203352,
+    "??_R0?AUILocomotion@@@8": 8216272,
+    "??_R0?AVFoggedObjectClass@@@8": 8225112,
+    "??_R0?AVInfantryClass@@@8": 8236736,
+    "??_R0?AVCacheStraw@@@8": 8238120,
+    "??_R0?AVMapSelect@@@8": 8264576,
+    "??_R0?AVMixFileClass@@@8": 8265192,
+    "??_R0?AVMSShapeAnim@@@8": 8280088,
+    "??_R0?AVMSPrintAnim@@@8": 8280272,
+    "??_R0?AVMSPCXAnim@@@8": 8280312,
+    "??_R0?AVTactical@@@8": 8350296,
+    "??_R0?AVTeamClass@@@8": 8351056,
+    "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
+    "??_R0?AVWaveClass@@@8": 8369160,
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "??_R0?AVPlayerProfile@@@8": 8376904
   },
   "regions": [
     {
@@ -3524,7 +3565,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 56,
       "body_sha256": "38e4af60fdd910703c226699cdab147aa107fcad678a7e8504c3820b7f911ab7",
@@ -3558,7 +3600,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 149,
       "body_sha256": "31abc668e3b9d5ea88dca618126d60f16dd25f3aa7cd7ea426a19b7706fd4143",
@@ -3640,7 +3683,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 156,
       "body_sha256": "4f6055ec06a0fe793a9167b4cda9ad4deee85fb4ab2ad62df09474503660d8d8",
@@ -3730,7 +3774,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 276,
       "body_sha256": "a05772f4b0dfff24a847388089156fbcac2512b51f44dddc6a45f0474ef582f2",
@@ -3772,7 +3817,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 52,
       "body_sha256": "06fbfa181cf994895618985b39323456cbb5060b773394ba597910bfa5b1026d",
@@ -3838,7 +3884,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 39,
       "body_sha256": "454fa1b915e88eebb3fbd7fbd3c345198f19b4f7bc7293c7fe2e9c8dd52c84db",

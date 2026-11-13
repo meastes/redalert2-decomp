@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1173,
  "code": [
@@ -271,115 +272,185 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
-   "address": "007a8fec",
-   "bytes": 28,
+   "address": "007a8fe8",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 40
+   "section": 47
   },
   {
    "symbol": "??_7?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
-   "address": "007a900c",
-   "bytes": 28,
+   "address": "007a9008",
+   "bytes": 32,
    "kind": "vtable",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c08c8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c08e0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c08f8",
+   "bytes": 9,
+   "kind": "rtti",
    "section": 43
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c0908",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
+   "address": "007c0918",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c092c",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c0938",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
+   "address": "007c0948",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 52
   },
   {
    "symbol": "??_C@_07MIIF@mph?4exe?$AA@",
    "address": "007ee844",
    "bytes": 8,
    "kind": "string",
-   "section": 64
+   "section": 74
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@@8",
+   "address": "007ee850",
+   "bytes": 69,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@@8",
+   "address": "007ee898",
+   "bytes": 76,
+   "kind": "rtti",
+   "section": 45
   },
   {
    "symbol": "??_C@_0BM@HCDL@Player?5list?5sent?5to?5router?6?$AA@",
    "address": "007ee8e4",
    "bytes": 28,
    "kind": "string",
-   "section": 50
+   "section": 60
   },
   {
    "symbol": "??_C@_0BP@EEBL@Marking?5player?5?$CFs?5as?5inactive?6?$AA@",
    "address": "007ee900",
    "bytes": 31,
    "kind": "string",
-   "section": 51
+   "section": 61
   },
   {
    "symbol": "??_C@_0CM@JMGI@About?5to?5send?5master?5player?5list@",
    "address": "007ee920",
    "bytes": 44,
    "kind": "string",
-   "section": 52
+   "section": 62
   },
   {
    "symbol": "??_C@_0CB@DHAE@Received?5TALK_HELLO?5from?5router?6@",
    "address": "007ee94c",
    "bytes": 33,
    "kind": "string",
-   "section": 61
+   "section": 71
   },
   {
    "symbol": "??_C@_0BF@JMCB@hRouterProcess?5?$DN?5?$CFd?6?$AA@",
    "address": "007ee970",
    "bytes": 21,
    "kind": "string",
-   "section": 62
+   "section": 72
   },
   {
    "symbol": "??_C@_0CI@MNDF@CreateProcess?5failed?5with?5error?5@",
    "address": "007ee988",
    "bytes": 40,
    "kind": "string",
-   "section": 63
+   "section": 73
   },
   {
    "symbol": "??_C@_0CL@PLML@Session?4PacketRouterAddressTrans@",
    "address": "007ee9b0",
    "bytes": 43,
    "kind": "string",
-   "section": 65
+   "section": 75
   },
   {
    "symbol": "??_C@_0BE@IBDL@mph?4exe?5?$CFd?4?$CFd?4?$CFd?4?$CFd?$AA@",
    "address": "007ee9dc",
    "bytes": 20,
    "kind": "string",
-   "section": 66
+   "section": 76
   },
   {
    "symbol": "??_C@_0CA@NNHN@Starting?5packet?5router?5process?6?$AA@",
    "address": "007ee9f0",
    "bytes": 32,
    "kind": "string",
-   "section": 67
+   "section": 77
   },
   {
    "symbol": "??_C@_0CK@FLJL@Received?5change?5of?5address?5notif@",
    "address": "007eea10",
    "bytes": 42,
    "kind": "string",
-   "section": 70
+   "section": 80
   },
   {
    "symbol": "??_C@_0CJ@FEPD@Got?5spurious?5message?5?$CFd?5from?5the@",
    "address": "007eea3c",
    "bytes": 41,
    "kind": "string",
-   "section": 71
+   "section": 81
   },
   {
    "symbol": "??_C@_0CG@MPLL@Sending?5TALK_REMOVE_PLAYER?5to?5ro@",
    "address": "007eeb18",
    "bytes": 38,
    "kind": "string",
-   "section": 88
+   "section": 98
   },
   {
    "symbol": "??_C@_0CD@FAPD@Sending?5TALK_PORT_BLITZ?5to?5route@",
    "address": "007eeb40",
    "bytes": 35,
    "kind": "string",
-   "section": 91
+   "section": 101
   }
  ],
  "data_ranges": [],
@@ -442,21 +513,81 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
-   "address": "007a8fec",
-   "bytes": 28,
+   "address": "007a8fe8",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
-   "address": "007a900c",
-   "bytes": 28,
+   "address": "007a9008",
+   "bytes": 32,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c08c8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c08e0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c08f8",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c0908",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
+   "address": "007c0918",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c092c",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@8",
+   "address": "007c0938",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@6B@",
+   "address": "007c0948",
+   "bytes": 20,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_07MIIF@mph?4exe?$AA@",
    "address": "007ee844",
    "bytes": 8,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@@8",
+   "address": "007ee850",
+   "bytes": 69,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@@8",
+   "address": "007ee898",
+   "bytes": 76,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0BM@HCDL@Player?5list?5sent?5to?5router?6?$AA@",
@@ -704,6 +835,10 @@
   {
    "symbol": "??BSystemTimerClass@@QBEJXZ",
    "address": "0069a430"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$DynamicVectorClass@PAUConnectionListStruct@OwnerTalkClass@@@@UAEPAXI@Z",

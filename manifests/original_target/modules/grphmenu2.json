@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 522,
  "code": [
@@ -38,6 +39,41 @@
  ],
  "code_bytes": 800,
  "data": [
+  {
+   "symbol": "??_R1A@?0A@A@GraphicMenuItem@@8",
+   "address": "007ba2e0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 17
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GraphicMenuAnimItem@@8",
+   "address": "007ba2f8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 18
+  },
+  {
+   "symbol": "??_R2GraphicMenuAnimItem@@8",
+   "address": "007ba310",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 19
+  },
+  {
+   "symbol": "??_R3GraphicMenuAnimItem@@8",
+   "address": "007ba320",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 20
+  },
+  {
+   "symbol": "??_R4GraphicMenuAnimItem@@6B@",
+   "address": "007ba330",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 22
+  },
   {
    "symbol": "??_C@_04GGHG@Rate?$AA@",
    "address": "007cef5c",
@@ -86,12 +122,56 @@
    "bytes": 8,
    "kind": "string",
    "section": 11
+  },
+  {
+   "symbol": "??_R0?AVGraphicMenuItem@@@8",
+   "address": "007d9e38",
+   "bytes": 30,
+   "kind": "rtti",
+   "section": 16
+  },
+  {
+   "symbol": "??_R0?AVGraphicMenuAnimItem@@@8",
+   "address": "007d9e58",
+   "bytes": 34,
+   "kind": "rtti",
+   "section": 21
   }
  ],
  "data_ranges": [],
  "data_bytes_proven": 0,
  "data_complete": true,
  "kept_elsewhere": [
+  {
+   "symbol": "??_R1A@?0A@A@GraphicMenuItem@@8",
+   "address": "007ba2e0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GraphicMenuAnimItem@@8",
+   "address": "007ba2f8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2GraphicMenuAnimItem@@8",
+   "address": "007ba310",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3GraphicMenuAnimItem@@8",
+   "address": "007ba320",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4GraphicMenuAnimItem@@6B@",
+   "address": "007ba330",
+   "bytes": 20,
+   "kind": "rtti"
+  },
   {
    "symbol": "??_C@_04GGHG@Rate?$AA@",
    "address": "007cef5c",
@@ -133,6 +213,18 @@
    "address": "007d9e2c",
    "bytes": 8,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVGraphicMenuItem@@@8",
+   "address": "007d9e38",
+   "bytes": 30,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGraphicMenuAnimItem@@@8",
+   "address": "007d9e58",
+   "bytes": 34,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -172,6 +264,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Contains@GraphicMenuAnimItem@@UAE_NABUPoint2D@@@Z",

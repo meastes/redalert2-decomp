@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 701,
  "code": [
@@ -97,10 +98,59 @@
   },
   {
    "symbol": "??_7CarryoverClass@@6B@",
-   "address": "0079d83c",
-   "bytes": 40,
+   "address": "0079d838",
+   "bytes": 44,
    "kind": "vtable",
+   "section": 49
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CarryoverClass@@8",
+   "address": "007b4a30",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R2CarryoverClass@@8",
+   "address": "007b4a48",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R3CarryoverClass@@8",
+   "address": "007b4a58",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R4CarryoverClass@@6B@",
+   "address": "007b4a68",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 42
+  },
+  {
+   "symbol": "??_R0?AVCarryoverClass@@@8",
+   "address": "007d17c0",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 47
   }
  ],
  "data_ranges": [],
@@ -163,9 +213,51 @@
   },
   {
    "symbol": "??_7CarryoverClass@@6B@",
-   "address": "0079d83c",
-   "bytes": 40,
+   "address": "0079d838",
+   "bytes": 44,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CarryoverClass@@8",
+   "address": "007b4a30",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2CarryoverClass@@8",
+   "address": "007b4a48",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3CarryoverClass@@8",
+   "address": "007b4a58",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4CarryoverClass@@6B@",
+   "address": "007b4a68",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVCarryoverClass@@@8",
+   "address": "007d17c0",
+   "bytes": 29,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -194,6 +286,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Add@LinkClass@@UAEAAV1@AAV1@@Z",

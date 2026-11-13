@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 907,
  "code": [
@@ -159,7 +160,7 @@
    "address": "0079b610",
    "bytes": 8,
    "kind": "table",
-   "section": 88
+   "section": 131
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -170,241 +171,543 @@
   },
   {
    "symbol": "??_7VoxelAnimTypeClass@@6BINoticeSource@@@",
-   "address": "007ae614",
-   "bytes": 4,
+   "address": "007ae610",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 40
+   "section": 67
   },
   {
    "symbol": "??_7VoxelAnimTypeClass@@6BINoticeSink@@@",
-   "address": "007ae61c",
-   "bytes": 4,
+   "address": "007ae618",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 41
+   "section": 68
   },
   {
    "symbol": "??_7VoxelAnimTypeClass@@6BIRTTITypeInfo@@@",
-   "address": "007ae624",
-   "bytes": 24,
+   "address": "007ae620",
+   "bytes": 28,
    "kind": "vtable",
-   "section": 42
+   "section": 69
   },
   {
    "symbol": "__real@8@3ff98ef920b8f5082800",
    "address": "007ae6e0",
    "bytes": 8,
    "kind": "table",
-   "section": 87
+   "section": 130
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CCFileClass@@8",
+   "address": "007b2500",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 100
+  },
+  {
+   "symbol": "??_R2CCFileClass@@8",
+   "address": "007b2518",
+   "bytes": 21,
+   "kind": "rtti",
+   "section": 101
+  },
+  {
+   "symbol": "??_R3CCFileClass@@8",
+   "address": "007b2530",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 102
+  },
+  {
+   "symbol": "??_R4CCFileClass@@6B@",
+   "address": "007b2540",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 104
+  },
+  {
+   "symbol": "??_R1A@?0A@A@FileClass@@8",
+   "address": "007b2558",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 93
+  },
+  {
+   "symbol": "??_R1A@?0A@A@RawFileClass@@8",
+   "address": "007b2570",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 95
+  },
+  {
+   "symbol": "??_R1A@?0A@A@BufferIOFileClass@@8",
+   "address": "007b2588",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 97
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CDFileClass@@8",
+   "address": "007b25a0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 99
+  },
+  {
+   "symbol": "??_R2CDFileClass@@8",
+   "address": "007b25b8",
+   "bytes": 17,
+   "kind": "rtti",
+   "section": 89
+  },
+  {
+   "symbol": "??_R3CDFileClass@@8",
+   "address": "007b25d0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 90
+  },
+  {
+   "symbol": "??_R4CDFileClass@@6B@",
+   "address": "007b25e0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 91
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 55
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractTypeClass@@8",
+   "address": "007b3210",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ObjectTypeClass@@8",
+   "address": "007b3570",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 61
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BINoticeSource@@@",
+   "address": "007c4a38",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BINoticeSink@@@",
+   "address": "007c4a50",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BIRTTITypeInfo@@@",
+   "address": "007c4a68",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R1A@?0A@A@VoxelAnimTypeClass@@8",
+   "address": "007c4a80",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 62
+  },
+  {
+   "symbol": "??_R2VoxelAnimTypeClass@@8",
+   "address": "007c4a98",
+   "bytes": 45,
+   "kind": "rtti",
+   "section": 63
+  },
+  {
+   "symbol": "??_R3VoxelAnimTypeClass@@8",
+   "address": "007c4ac8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 64,
+   "known_difference": "hierarchy ambiguous bit"
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BIPersistStream@@@",
+   "address": "007c4ad8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 66
+  },
+  {
+   "symbol": "??_R0?AVCCFileClass@@@8",
+   "address": "007cc8b0",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 103
+  },
+  {
+   "symbol": "??_R0?AVFileClass@@@8",
+   "address": "007cc8d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 92
+  },
+  {
+   "symbol": "??_R0?AVRawFileClass@@@8",
+   "address": "007cc8e8",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 94
+  },
+  {
+   "symbol": "??_R0?AVBufferIOFileClass@@@8",
+   "address": "007cc908",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 96
+  },
+  {
+   "symbol": "??_R0?AVCDFileClass@@@8",
+   "address": "007cc928",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 98
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 50
   },
   {
    "symbol": "??_C@_06CPHF@?$DMnone?$DO?$AA@",
    "address": "007cdecc",
    "bytes": 7,
    "kind": "string",
-   "section": 117
+   "section": 160
   },
   {
    "symbol": "??_C@_04KIKH@none?$AA@",
    "address": "007ce0ec",
    "bytes": 5,
    "kind": "string",
-   "section": 116
+   "section": 159
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R0?AVAbstractTypeClass@@@8",
+   "address": "007ce260",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R0?AVObjectTypeClass@@@8",
+   "address": "007ce9c8",
+   "bytes": 30,
+   "kind": "rtti",
+   "section": 60
   },
   {
    "symbol": "??_C@_07LOND@Warhead?$AA@",
    "address": "007ced5c",
    "bytes": 8,
    "kind": "string",
-   "section": 67
+   "section": 110
   },
   {
    "symbol": "??_C@_0N@DNBP@DamageRadius?$AA@",
    "address": "007ced64",
    "bytes": 13,
    "kind": "string",
-   "section": 68
+   "section": 111
   },
   {
    "symbol": "??_C@_0M@IPI@TrailerAnim?$AA@",
    "address": "007ced88",
    "bytes": 12,
    "kind": "string",
-   "section": 70
+   "section": 113
   },
   {
    "symbol": "??_C@_0L@DJNP@ExpireAnim?$AA@",
    "address": "007ced94",
    "bytes": 11,
    "kind": "string",
-   "section": 71
+   "section": 114
   },
   {
    "symbol": "??_C@_0L@JDDE@BounceAnim?$AA@",
    "address": "007ceda0",
    "bytes": 11,
    "kind": "string",
-   "section": 72
+   "section": 115
   },
   {
    "symbol": "??_C@_09MJBN@StopSound?$AA@",
    "address": "007cedac",
    "bytes": 10,
    "kind": "string",
-   "section": 73
+   "section": 116
   },
   {
    "symbol": "??_C@_0L@OGNJ@StartSound?$AA@",
    "address": "007cedc0",
    "bytes": 11,
    "kind": "string",
-   "section": 74
+   "section": 117
   },
   {
    "symbol": "??_C@_08IHLE@IsMeteor?$AA@",
    "address": "007cee58",
    "bytes": 9,
    "kind": "string",
-   "section": 91
+   "section": 134
   },
   {
    "symbol": "??_C@_0L@MFM@SpawnCount?$AA@",
    "address": "007cee64",
    "bytes": 11,
    "kind": "string",
-   "section": 80
+   "section": 123
   },
   {
    "symbol": "??_C@_06BMBE@Spawns?$AA@",
    "address": "007cee70",
    "bytes": 7,
    "kind": "string",
-   "section": 81
+   "section": 124
   },
   {
    "symbol": "??_C@_07HOLF@MinZVel?$AA@",
    "address": "007cee78",
    "bytes": 8,
    "kind": "string",
-   "section": 84
+   "section": 127
   },
   {
    "symbol": "??_C@_08CGML@MaxXYVel?$AA@",
    "address": "007cee80",
    "bytes": 9,
    "kind": "string",
-   "section": 82
+   "section": 125
   },
   {
    "symbol": "??_C@_0L@CMEP@Elasticity?$AA@",
    "address": "007cee8c",
    "bytes": 11,
    "kind": "string",
-   "section": 90
+   "section": 133
   },
   {
    "symbol": "??_C@_0L@PIJE@IsTiberium?$AA@",
    "address": "007ceed0",
    "bytes": 11,
    "kind": "string",
-   "section": 92
+   "section": 135
   },
   {
    "symbol": "??_C@_06ILDP@Damage?$AA@",
    "address": "007cef54",
    "bytes": 7,
    "kind": "string",
-   "section": 69
+   "section": 112
   },
   {
    "symbol": "??_C@_0M@EMBH@Translucent?$AA@",
    "address": "007cefbc",
    "bytes": 12,
    "kind": "string",
-   "section": 93
+   "section": 136
   },
   {
    "symbol": "??_C@_0L@CLCE@Normalized?$AA@",
    "address": "007cefc8",
    "bytes": 11,
    "kind": "string",
-   "section": 94
+   "section": 137
   },
   {
    "symbol": "??_C@_04DJPF@?4VXL?$AA@",
    "address": "007cfe60",
    "bytes": 5,
    "kind": "string",
-   "section": 64
+   "section": 107
+  },
+  {
+   "symbol": "??_R0?AVVoxelAnimTypeClass@@@8",
+   "address": "007f9430",
+   "bytes": 33,
+   "kind": "rtti",
+   "section": 65
   },
   {
    "symbol": "??_C@_0M@KOCN@ShareSource?$AA@",
    "address": "007f9454",
    "bytes": 12,
    "kind": "string",
-   "section": 65
+   "section": 108
   },
   {
    "symbol": "??_C@_0P@FNM@AttachedSystem?$AA@",
    "address": "007f9460",
    "bytes": 15,
    "kind": "string",
-   "section": 66
+   "section": 109
   },
   {
    "symbol": "??_C@_0L@LGCP@VoxelIndex?$AA@",
    "address": "007f9470",
    "bytes": 11,
    "kind": "string",
-   "section": 76
+   "section": 119
   },
   {
    "symbol": "??_C@_0BA@HCCE@ShareBarrelData?$AA@",
    "address": "007f947c",
    "bytes": 16,
    "kind": "string",
-   "section": 77
+   "section": 120
   },
   {
    "symbol": "??_C@_0BA@IAFA@ShareTurretData?$AA@",
    "address": "007f948c",
    "bytes": 16,
    "kind": "string",
-   "section": 78
+   "section": 121
   },
   {
    "symbol": "??_C@_0O@MGIB@ShareBodyData?$AA@",
    "address": "007f949c",
    "bytes": 14,
    "kind": "string",
-   "section": 79
+   "section": 122
   },
   {
    "symbol": "??_C@_07BBDO@MaxZVel?$AA@",
    "address": "007f94ac",
    "bytes": 8,
    "kind": "string",
-   "section": 83
+   "section": 126
   },
   {
    "symbol": "??_C@_08ONKA@Duration?$AA@",
    "address": "007f94b4",
    "bytes": 9,
    "kind": "string",
-   "section": 85
+   "section": 128
   },
   {
    "symbol": "??_C@_0BD@BMGJ@MaxAngularVelocity?$AA@",
    "address": "007f94c0",
    "bytes": 19,
    "kind": "string",
-   "section": 86
+   "section": 129
   },
   {
    "symbol": "??_C@_0BD@GFMC@MinAngularVelocity?$AA@",
    "address": "007f94d4",
    "bytes": 19,
    "kind": "string",
-   "section": 89
+   "section": 132
   }
  ],
  "data_ranges": [],
@@ -473,20 +776,20 @@
   },
   {
    "symbol": "??_7VoxelAnimTypeClass@@6BINoticeSource@@@",
-   "address": "007ae614",
-   "bytes": 4,
+   "address": "007ae610",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7VoxelAnimTypeClass@@6BINoticeSink@@@",
-   "address": "007ae61c",
-   "bytes": 4,
+   "address": "007ae618",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7VoxelAnimTypeClass@@6BIRTTITypeInfo@@@",
-   "address": "007ae624",
-   "bytes": 24,
+   "address": "007ae620",
+   "bytes": 28,
    "kind": "vtable"
   },
   {
@@ -494,6 +797,217 @@
    "address": "007ae6e0",
    "bytes": 8,
    "kind": "table"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CCFileClass@@8",
+   "address": "007b2500",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2CCFileClass@@8",
+   "address": "007b2518",
+   "bytes": 21,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3CCFileClass@@8",
+   "address": "007b2530",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4CCFileClass@@6B@",
+   "address": "007b2540",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@FileClass@@8",
+   "address": "007b2558",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@RawFileClass@@8",
+   "address": "007b2570",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@BufferIOFileClass@@8",
+   "address": "007b2588",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CDFileClass@@8",
+   "address": "007b25a0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2CDFileClass@@8",
+   "address": "007b25b8",
+   "bytes": 17,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3CDFileClass@@8",
+   "address": "007b25d0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4CDFileClass@@6B@",
+   "address": "007b25e0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractTypeClass@@8",
+   "address": "007b3210",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ObjectTypeClass@@8",
+   "address": "007b3570",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BINoticeSource@@@",
+   "address": "007c4a38",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BINoticeSink@@@",
+   "address": "007c4a50",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BIRTTITypeInfo@@@",
+   "address": "007c4a68",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@VoxelAnimTypeClass@@8",
+   "address": "007c4a80",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2VoxelAnimTypeClass@@8",
+   "address": "007c4a98",
+   "bytes": 45,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3VoxelAnimTypeClass@@8",
+   "address": "007c4ac8",
+   "bytes": 16,
+   "kind": "rtti",
+   "known_difference": "hierarchy ambiguous bit"
+  },
+  {
+   "symbol": "??_R4VoxelAnimTypeClass@@6BIPersistStream@@@",
+   "address": "007c4ad8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVCCFileClass@@@8",
+   "address": "007cc8b0",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVFileClass@@@8",
+   "address": "007cc8d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVRawFileClass@@@8",
+   "address": "007cc8e8",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVBufferIOFileClass@@@8",
+   "address": "007cc908",
+   "bytes": 32,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVCDFileClass@@@8",
+   "address": "007cc928",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_06CPHF@?$DMnone?$DO?$AA@",
@@ -506,6 +1020,48 @@
    "address": "007ce0ec",
    "bytes": 5,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAbstractTypeClass@@@8",
+   "address": "007ce260",
+   "bytes": 32,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVObjectTypeClass@@@8",
+   "address": "007ce9c8",
+   "bytes": 30,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_07LOND@Warhead?$AA@",
@@ -614,6 +1170,12 @@
    "address": "007cfe60",
    "bytes": 5,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVVoxelAnimTypeClass@@@8",
+   "address": "007f9430",
+   "bytes": 33,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0M@KOCN@ShareSource?$AA@",
@@ -779,6 +1341,10 @@
   {
    "symbol": "??RWWCRCEngine@@QAEX_N@Z",
    "address": "00493e80"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GCCFileClass@@UAEPAXI@Z",

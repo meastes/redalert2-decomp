@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 52,
  "code": [
@@ -40,10 +41,59 @@
  "data": [
   {
    "symbol": "??_7LZOStraw@@6B@",
-   "address": "007a58cc",
-   "bytes": 12,
+   "address": "007a58c8",
+   "bytes": 16,
    "kind": "vtable",
+   "section": 10
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Straw@@8",
+   "address": "007b4b50",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 4
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LZOStraw@@8",
+   "address": "007bd348",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 5
+  },
+  {
+   "symbol": "??_R2LZOStraw@@8",
+   "address": "007bd360",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 6
+  },
+  {
+   "symbol": "??_R3LZOStraw@@8",
+   "address": "007bd370",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R4LZOStraw@@6B@",
+   "address": "007bd380",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 9
+  },
+  {
+   "symbol": "??_R0?AVStraw@@@8",
+   "address": "007d1ec0",
+   "bytes": 20,
+   "kind": "rtti",
    "section": 3
+  },
+  {
+   "symbol": "??_R0?AVLZOStraw@@@8",
+   "address": "007dfb58",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 8
   }
  ],
  "data_ranges": [],
@@ -52,9 +102,51 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7LZOStraw@@6B@",
-   "address": "007a58cc",
-   "bytes": 12,
+   "address": "007a58c8",
+   "bytes": 16,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Straw@@8",
+   "address": "007b4b50",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LZOStraw@@8",
+   "address": "007bd348",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2LZOStraw@@8",
+   "address": "007bd360",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3LZOStraw@@8",
+   "address": "007bd370",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4LZOStraw@@6B@",
+   "address": "007bd380",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVStraw@@@8",
+   "address": "007d1ec0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLZOStraw@@@8",
+   "address": "007dfb58",
+   "bytes": 23,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -210,6 +302,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Get@Straw@@UAEHPAXH@Z",

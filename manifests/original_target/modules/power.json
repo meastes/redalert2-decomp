@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1184,
  "code": [
@@ -252,45 +253,45 @@
   },
   {
    "symbol": "??_7?$VectorClass@USubzoneConnectionStruct@@@@6B@",
-   "address": "0079a76c",
-   "bytes": 28,
+   "address": "0079a768",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 107
+   "section": 134
   },
   {
    "symbol": "__real@8@00000000000000000000",
    "address": "0079b610",
    "bytes": 8,
    "kind": "table",
-   "section": 76
+   "section": 93
   },
   {
    "symbol": "__real@8@4005c800000000000000",
    "address": "0079b7f0",
    "bytes": 8,
    "kind": "table",
-   "section": 75
+   "section": 92
   },
   {
    "symbol": "__real@8@4001a000000000000000",
    "address": "0079c278",
    "bytes": 8,
    "kind": "table",
-   "section": 69
+   "section": 86
   },
   {
    "symbol": "__real@8@3ff8a3d70a3d70a3d800",
    "address": "0079c518",
    "bytes": 8,
    "kind": "table",
-   "section": 74
+   "section": 91
   },
   {
    "symbol": "__real@8@4007c800000000000000",
    "address": "007a5e08",
    "bytes": 8,
    "kind": "table",
-   "section": 66
+   "section": 83
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -301,38 +302,227 @@
   },
   {
    "symbol": "??_7PowerClass@@6B@",
-   "address": "007a832c",
-   "bytes": 216,
+   "address": "007a8328",
+   "bytes": 220,
    "kind": "vtable",
-   "section": 44
+   "section": 61
   },
   {
    "symbol": "??_7?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@6B@",
-   "address": "007a8824",
-   "bytes": 28,
+   "address": "007a8820",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 92
+   "section": 114
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@USubzoneConnectionStruct@@@@8",
+   "address": "007b25f8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 129
+  },
+  {
+   "symbol": "??_R2?$VectorClass@USubzoneConnectionStruct@@@@8",
+   "address": "007b2610",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 130
+  },
+  {
+   "symbol": "??_R3?$VectorClass@USubzoneConnectionStruct@@@@8",
+   "address": "007b2618",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 131
+  },
+  {
+   "symbol": "??_R4?$VectorClass@USubzoneConnectionStruct@@@@6B@",
+   "address": "007b2628",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 133
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IUnknown@@8",
+   "address": "007b2a38",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IGameMap@@8",
+   "address": "007b2a50",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GScreenClass@@8",
+   "address": "007b2a68",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MapClass@@8",
+   "address": "007b2a80",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R1A@?0A@A@DisplayClass@@8",
+   "address": "007b2a98",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1A@?0A@A@RadarClass@@8",
+   "address": "007b2ab0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 55
+  },
+  {
+   "symbol": "??_R1A@?0A@A@PowerClass@@8",
+   "address": "007b2ac8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R2PowerClass@@8",
+   "address": "007c0030",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R3PowerClass@@8",
+   "address": "007c0050",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R4PowerClass@@6B@",
+   "address": "007c0060",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@8",
+   "address": "007c0370",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 109
+  },
+  {
+   "symbol": "??_R2?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@8",
+   "address": "007c0388",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 110
+  },
+  {
+   "symbol": "??_R3?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@8",
+   "address": "007c0390",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 111
+  },
+  {
+   "symbol": "??_R4?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@6B@",
+   "address": "007c03a0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 113
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@USubzoneConnectionStruct@@@@@8",
+   "address": "007cd310",
+   "bytes": 55,
+   "kind": "rtti",
+   "section": 132
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R0?AUIGameMap@@@8",
+   "address": "007cd650",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R0?AVGScreenClass@@@8",
+   "address": "007cd668",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R0?AVMapClass@@@8",
+   "address": "007cd688",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R0?AVDisplayClass@@@8",
+   "address": "007cd6a0",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R0?AVRadarClass@@@8",
+   "address": "007cd6c0",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R0?AVPowerClass@@@8",
+   "address": "007cd6e0",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 59
   },
   {
    "symbol": "??_C@_0L@IPOE@POWERP?4SHP?$AA@",
    "address": "007ebf0c",
    "bytes": 11,
    "kind": "string",
-   "section": 59
+   "section": 76
   },
   {
    "symbol": "??_C@_0BA@JNFD@TXT_POWER_DRAIN?$AA@",
    "address": "007ebf18",
    "bytes": 16,
    "kind": "string",
-   "section": 88
+   "section": 105
   },
   {
    "symbol": "??_C@_0BB@EJEP@D?3?2Ra2?2Power?4CPP?$AA@",
    "address": "007ebf28",
    "bytes": 17,
    "kind": "string",
-   "section": 89
+   "section": 106
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@@8",
+   "address": "007ee2a8",
+   "bytes": 83,
+   "kind": "rtti",
+   "section": 112
   }
  ],
  "data_ranges": [],
@@ -389,8 +579,8 @@
   },
   {
    "symbol": "??_7?$VectorClass@USubzoneConnectionStruct@@@@6B@",
-   "address": "0079a76c",
-   "bytes": 28,
+   "address": "0079a768",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
@@ -431,15 +621,171 @@
   },
   {
    "symbol": "??_7PowerClass@@6B@",
-   "address": "007a832c",
-   "bytes": 216,
+   "address": "007a8328",
+   "bytes": 220,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@6B@",
-   "address": "007a8824",
-   "bytes": 28,
+   "address": "007a8820",
+   "bytes": 32,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@USubzoneConnectionStruct@@@@8",
+   "address": "007b25f8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@USubzoneConnectionStruct@@@@8",
+   "address": "007b2610",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@USubzoneConnectionStruct@@@@8",
+   "address": "007b2618",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@USubzoneConnectionStruct@@@@6B@",
+   "address": "007b2628",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IUnknown@@8",
+   "address": "007b2a38",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IGameMap@@8",
+   "address": "007b2a50",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GScreenClass@@8",
+   "address": "007b2a68",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MapClass@@8",
+   "address": "007b2a80",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@DisplayClass@@8",
+   "address": "007b2a98",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@RadarClass@@8",
+   "address": "007b2ab0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@PowerClass@@8",
+   "address": "007b2ac8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2PowerClass@@8",
+   "address": "007c0030",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3PowerClass@@8",
+   "address": "007c0050",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4PowerClass@@6B@",
+   "address": "007c0060",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@8",
+   "address": "007c0370",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@8",
+   "address": "007c0388",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@8",
+   "address": "007c0390",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@6B@",
+   "address": "007c03a0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@USubzoneConnectionStruct@@@@@8",
+   "address": "007cd310",
+   "bytes": 55,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIGameMap@@@8",
+   "address": "007cd650",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGScreenClass@@@8",
+   "address": "007cd668",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVMapClass@@@8",
+   "address": "007cd688",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVDisplayClass@@@8",
+   "address": "007cd6a0",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVRadarClass@@@8",
+   "address": "007cd6c0",
+   "bytes": 25,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVPowerClass@@@8",
+   "address": "007cd6e0",
+   "bytes": 25,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0L@IPOE@POWERP?4SHP?$AA@",
@@ -458,6 +804,12 @@
    "address": "007ebf28",
    "bytes": 17,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@@8",
+   "address": "007ee2a8",
+   "bytes": 83,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -537,6 +889,10 @@
   {
    "symbol": "??BSystemTimerClass@@QBEJXZ",
    "address": "0069a430"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@UAEPAXI@Z",

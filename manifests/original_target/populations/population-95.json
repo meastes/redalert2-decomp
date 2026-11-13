@@ -4,8 +4,8 @@
     "id": "population-95",
     "inventory_sha256": "1f968da96796565cc2b46169ebebc8154b62dc6d5197e850bbc646c438cfe908",
     "gaps_sha256": "a892e45dc95e69d7520bf0ff27be858eb8dde8c69b282f545d94c9186c0a1a88",
-    "historical_population_sha256": "43594c0bfe9b5025bcef0cd79446adae96313c082aa4227842ae42099bc43365",
-    "historical_acceptance_sha256": "0b2460e1e4ed3b6323d5d59099a0ce14c5b0c6fbab33e12961d5ef0c256b5427"
+    "historical_population_sha256": "10ff531a3a201b34c84cee3593fda46852d03d9faec43fa8734f0465adbbde14",
+    "historical_acceptance_sha256": "c3fd7aeebbb5740e633c3e328c1597727599fbe7dbbb9efe5017b2465024360d"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -326,7 +326,11 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
-    "__purecall": 4950368
+    "__purecall": 4950368,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVPipe@@@8": 8199824,
+    "??_R0?AVLCWPipe@@@8": 8254272,
+    "??_R0?AVLZOPipe@@@8": 8256320
   },
   "regions": [
     {
@@ -338,7 +342,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 87,
       "body_sha256": "486aba7034202486bd45b4668ea853d9ea427d1700d5ae51e016e125915efa2b",
@@ -388,7 +393,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 53,
       "body_sha256": "fd15e2f528af16e97e51df1fc590d34de682278b1e7af1f87fd3397afac50a29",
@@ -446,7 +452,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 651,
       "body_sha256": "eb43f7b4d63ca3ac6d58dd4f205da72baaa1499437e92d7a8cbf9fabe60ddccc",
@@ -616,7 +623,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 233,
       "body_sha256": "026769f5fd6f351099a919ca57a610dd4720eac2b5e9017925df522c98cf268a",
@@ -722,7 +730,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 73,
       "body_sha256": "c191aba8f43e2207bbe054722a7ba8b1a2094e1d509a325545686090d4a7443b",

@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1185,
  "code": [
@@ -253,10 +254,73 @@
   },
   {
    "symbol": "??_7GScreenClass@@6B@",
-   "address": "007a2c3c",
-   "bytes": 88,
+   "address": "007a2c38",
+   "bytes": 92,
    "kind": "vtable",
+   "section": 51
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IUnknown@@8",
+   "address": "007b2a38",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IGameMap@@8",
+   "address": "007b2a50",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GScreenClass@@8",
+   "address": "007b2a68",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R2GScreenClass@@8",
+   "address": "007ba460",
+   "bytes": 13,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R3GScreenClass@@8",
+   "address": "007ba470",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R4GScreenClass@@6B@",
+   "address": "007ba480",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
    "section": 42
+  },
+  {
+   "symbol": "??_R0?AUIGameMap@@@8",
+   "address": "007cd650",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R0?AVGScreenClass@@@8",
+   "address": "007cd668",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 49
   }
  ],
  "data_ranges": [],
@@ -319,9 +383,63 @@
   },
   {
    "symbol": "??_7GScreenClass@@6B@",
-   "address": "007a2c3c",
-   "bytes": 88,
+   "address": "007a2c38",
+   "bytes": 92,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IUnknown@@8",
+   "address": "007b2a38",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IGameMap@@8",
+   "address": "007b2a50",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GScreenClass@@8",
+   "address": "007b2a68",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2GScreenClass@@8",
+   "address": "007ba460",
+   "bytes": 13,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3GScreenClass@@8",
+   "address": "007ba470",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4GScreenClass@@6B@",
+   "address": "007ba480",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIGameMap@@@8",
+   "address": "007cd650",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGScreenClass@@@8",
+   "address": "007cd668",
+   "bytes": 27,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -1429,6 +1547,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Buttons@GScreenClass@@2PAVGadgetClass@@A",

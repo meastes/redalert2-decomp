@@ -4,8 +4,8 @@
     "id": "population-98",
     "inventory_sha256": "4232d2dda98e295f61803dbc4fcbb292ea3d9f7538d3e795187a5a6002131795",
     "gaps_sha256": "822c18f53e7523905e56188baff31fb4ad04d8e9d13148cc461972c1cdae9d60",
-    "historical_population_sha256": "f98abac276b8074d35945aa40a28a2741ad8392a4c8df1c1d5f412d18acf3b7f",
-    "historical_acceptance_sha256": "e3f0d5e02d5d2c88ecbd59ead2890e987093d1a6abbfac5aaeddecfdce037968"
+    "historical_population_sha256": "e0747c32698d84421b8459641ca0a17c014e7b926eb71522e094f2e63e21e241",
+    "historical_acceptance_sha256": "309b6c5e22ab760b6d5480d3e70a0b05930c6e172a4393a418f6e3d23faf4c6a"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -833,7 +833,12 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AUIUnknown@@@8": 8181304,
+    "??_R0?AVPipe@@@8": 8199824,
+    "??_R0?AVPKPipe@@@8": 8305072,
+    "??_R0?AVBlowPipe@@@8": 8305096
   },
   "regions": [
     {
@@ -845,7 +850,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 53,
       "body_sha256": "a207b6e70cf728e31f34d120803161455624d1df972bcbc41c56bdf6af2098de",
@@ -887,7 +893,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 291,
       "body_sha256": "0872bb401adfea6a40eabfafd4771ef60f2fee74580ac1055554b91651a45f4e",
@@ -985,7 +992,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 64,
       "body_sha256": "fa7713ddea8ffd52fbfad6b9eca27dac9ee1dde4e3df373bf496c2af10fbe8ff",

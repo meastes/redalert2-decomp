@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 457,
  "code": [
@@ -166,17 +167,122 @@
  "data": [
   {
    "symbol": "??_7CStreamClass@@6BILinkStream@@@",
-   "address": "0079e6ec",
-   "bytes": 20,
+   "address": "0079e6e8",
+   "bytes": 24,
    "kind": "vtable",
-   "section": 3
+   "section": 18
   },
   {
    "symbol": "??_7CStreamClass@@6BIStream@@@",
-   "address": "0079e704",
-   "bytes": 60,
+   "address": "0079e700",
+   "bytes": 64,
    "kind": "vtable",
+   "section": 19
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 4
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 8
+  },
+  {
+   "symbol": "??_R4CStreamClass@@6BILinkStream@@@",
+   "address": "007b76e8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 3
+  },
+  {
+   "symbol": "??_R13?0A@A@ILinkStream@@8",
+   "address": "007b7700",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 6
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ISequentialStream@@8",
+   "address": "007b7718",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 10
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IStream@@8",
+   "address": "007b7730",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 12
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CStreamClass@@8",
+   "address": "007b7748",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 13
+  },
+  {
+   "symbol": "??_R2CStreamClass@@8",
+   "address": "007b7760",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 14
+  },
+  {
+   "symbol": "??_R3CStreamClass@@8",
+   "address": "007b7780",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 15
+  },
+  {
+   "symbol": "??_R4CStreamClass@@6BIStream@@@",
+   "address": "007b7790",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 17
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R0?AUILinkStream@@@8",
+   "address": "007d5910",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 5
+  },
+  {
+   "symbol": "??_R0?AUISequentialStream@@@8",
+   "address": "007d5930",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 9
+  },
+  {
+   "symbol": "??_R0?AUIStream@@@8",
+   "address": "007d5950",
+   "bytes": 22,
+   "kind": "rtti",
+   "section": 11
+  },
+  {
+   "symbol": "??_R0?AVCStreamClass@@@8",
+   "address": "007d5968",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 16
   }
  ],
  "data_ranges": [],
@@ -185,15 +291,105 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7CStreamClass@@6BILinkStream@@@",
-   "address": "0079e6ec",
-   "bytes": 20,
+   "address": "0079e6e8",
+   "bytes": 24,
    "kind": "vtable"
   },
   {
    "symbol": "??_7CStreamClass@@6BIStream@@@",
-   "address": "0079e704",
-   "bytes": 60,
+   "address": "0079e700",
+   "bytes": 64,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4CStreamClass@@6BILinkStream@@@",
+   "address": "007b76e8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@A@ILinkStream@@8",
+   "address": "007b7700",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ISequentialStream@@8",
+   "address": "007b7718",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IStream@@8",
+   "address": "007b7730",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CStreamClass@@8",
+   "address": "007b7748",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2CStreamClass@@8",
+   "address": "007b7760",
+   "bytes": 25,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3CStreamClass@@8",
+   "address": "007b7780",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4CStreamClass@@6BIStream@@@",
+   "address": "007b7790",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUILinkStream@@@8",
+   "address": "007d5910",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUISequentialStream@@@8",
+   "address": "007d5930",
+   "bytes": 32,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIStream@@@8",
+   "address": "007d5950",
+   "bytes": 22,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVCStreamClass@@@8",
+   "address": "007d5968",
+   "bytes": 27,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -213,6 +409,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?_com_issue_error@@YGXJ@Z",

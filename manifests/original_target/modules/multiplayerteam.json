@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 540,
  "code": [
@@ -199,10 +200,45 @@
   },
   {
    "symbol": "??_7MultiplayerTeam@@6B@",
-   "address": "007a7314",
-   "bytes": 12,
+   "address": "007a7310",
+   "bytes": 16,
    "kind": "vtable",
+   "section": 45
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MultiplayerTeam@@8",
+   "address": "007bdfe8",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 40
+  },
+  {
+   "symbol": "??_R2MultiplayerTeam@@8",
+   "address": "007bf1a4",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R3MultiplayerTeam@@8",
+   "address": "007bf1b0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R4MultiplayerTeam@@6B@",
+   "address": "007bf1c0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R0?AVMultiplayerTeam@@@8",
+   "address": "007e3398",
+   "bytes": 30,
+   "kind": "rtti",
+   "section": 43
   }
  ],
  "data_ranges": [],
@@ -265,9 +301,39 @@
   },
   {
    "symbol": "??_7MultiplayerTeam@@6B@",
-   "address": "007a7314",
-   "bytes": 12,
+   "address": "007a7310",
+   "bytes": 16,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MultiplayerTeam@@8",
+   "address": "007bdfe8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2MultiplayerTeam@@8",
+   "address": "007bf1a4",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3MultiplayerTeam@@8",
+   "address": "007bf1b0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4MultiplayerTeam@@6B@",
+   "address": "007bf1c0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVMultiplayerTeam@@@8",
+   "address": "007e3398",
+   "bytes": 30,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -381,6 +447,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?unknown_math_4ba520@@YANN@Z",

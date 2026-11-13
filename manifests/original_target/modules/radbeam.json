@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1329,
  "code": [
@@ -207,21 +208,21 @@
    "address": "0079b610",
    "bytes": 8,
    "kind": "table",
-   "section": 50
+   "section": 60
   },
   {
    "symbol": "__real@8@4005c800000000000000",
    "address": "0079b7f0",
    "bytes": 8,
    "kind": "table",
-   "section": 48
+   "section": 58
   },
   {
    "symbol": "__real@8@4002a000000000000000",
    "address": "0079d130",
    "bytes": 8,
    "kind": "table",
-   "section": 49
+   "section": 59
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -232,17 +233,87 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVRadBeam@@@@6B@",
-   "address": "007a885c",
-   "bytes": 28,
+   "address": "007a8858",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 40
+   "section": 47
   },
   {
    "symbol": "??_7?$VectorClass@PAVRadBeam@@@@6B@",
-   "address": "007a887c",
-   "bytes": 28,
+   "address": "007a8878",
+   "bytes": 32,
    "kind": "vtable",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVRadBeam@@@@8",
+   "address": "007c03b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVRadBeam@@@@8",
+   "address": "007c03d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVRadBeam@@@@8",
+   "address": "007c03e8",
+   "bytes": 9,
+   "kind": "rtti",
    "section": 43
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVRadBeam@@@@8",
+   "address": "007c03f8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVRadBeam@@@@6B@",
+   "address": "007c0408",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVRadBeam@@@@8",
+   "address": "007c041c",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVRadBeam@@@@8",
+   "address": "007c0428",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVRadBeam@@@@6B@",
+   "address": "007c0438",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVRadBeam@@@@@8",
+   "address": "007ee3a0",
+   "bytes": 41,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVRadBeam@@@@@8",
+   "address": "007ee3d0",
+   "bytes": 48,
+   "kind": "rtti",
+   "section": 45
   }
  ],
  "data_ranges": [],
@@ -323,15 +394,75 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVRadBeam@@@@6B@",
-   "address": "007a885c",
-   "bytes": 28,
+   "address": "007a8858",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@PAVRadBeam@@@@6B@",
-   "address": "007a887c",
-   "bytes": 28,
+   "address": "007a8878",
+   "bytes": 32,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVRadBeam@@@@8",
+   "address": "007c03b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVRadBeam@@@@8",
+   "address": "007c03d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVRadBeam@@@@8",
+   "address": "007c03e8",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVRadBeam@@@@8",
+   "address": "007c03f8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVRadBeam@@@@6B@",
+   "address": "007c0408",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVRadBeam@@@@8",
+   "address": "007c041c",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVRadBeam@@@@8",
+   "address": "007c0428",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVRadBeam@@@@6B@",
+   "address": "007c0438",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVRadBeam@@@@@8",
+   "address": "007ee3a0",
+   "bytes": 41,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVRadBeam@@@@@8",
+   "address": "007ee3d0",
+   "bytes": 48,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -373,6 +504,10 @@
   {
    "symbol": "??RRandom2Class@@QAEHHH@Z",
    "address": "006388a0"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$DynamicVectorClass@PAVRadBeam@@@@UAEPAXI@Z",

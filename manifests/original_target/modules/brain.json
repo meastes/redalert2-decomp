@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 595,
  "code": [
@@ -283,38 +284,269 @@
   },
   {
    "symbol": "??_7NeuronClass@@6BINoticeSource@@@",
-   "address": "0079cac4",
-   "bytes": 4,
+   "address": "0079cac0",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 38
+   "section": 61
   },
   {
    "symbol": "??_7NeuronClass@@6BINoticeSink@@@",
-   "address": "0079cacc",
-   "bytes": 4,
+   "address": "0079cac8",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 39
+   "section": 62
   },
   {
    "symbol": "??_7NeuronClass@@6BIRTTITypeInfo@@@",
-   "address": "0079cad4",
-   "bytes": 24,
+   "address": "0079cad0",
+   "bytes": 28,
    "kind": "vtable",
-   "section": 40
+   "section": 63
   },
   {
    "symbol": "??_7NeuronClass@@6BIPersistStream@@@",
-   "address": "0079caf0",
-   "bytes": 96,
+   "address": "0079caec",
+   "bytes": 100,
    "kind": "vtable",
-   "section": 41
+   "section": 64
   },
   {
    "symbol": "??_7BrainClass@@6B@",
-   "address": "0079cb74",
-   "bytes": 4,
+   "address": "0079cb70",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 61
+   "section": 94
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 55
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BINoticeSource@@@",
+   "address": "007b4010",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 38
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BINoticeSink@@@",
+   "address": "007b4028",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 39
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BIRTTITypeInfo@@@",
+   "address": "007b4040",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R1A@?0A@A@NeuronClass@@8",
+   "address": "007b4058",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R2NeuronClass@@8",
+   "address": "007b4070",
+   "bytes": 37,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R3NeuronClass@@8",
+   "address": "007b4098",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BIPersistStream@@@",
+   "address": "007b40a8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVNeuronClass@@@@8",
+   "address": "007b40c0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 83
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVNeuronClass@@@@8",
+   "address": "007b40d8",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 84
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVNeuronClass@@@@8",
+   "address": "007b40e0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 85
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVNeuronClass@@@@6B@",
+   "address": "007b40f0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 87
+  },
+  {
+   "symbol": "??_R1A@?0A@A@BrainClass@@8",
+   "address": "007b4108",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 88
+  },
+  {
+   "symbol": "??_R2BrainClass@@8",
+   "address": "007b4120",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 89
+  },
+  {
+   "symbol": "??_R3BrainClass@@8",
+   "address": "007b4128",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 90
+  },
+  {
+   "symbol": "??_R4BrainClass@@6B@",
+   "address": "007b4138",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 92
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R0?AVNeuronClass@@@8",
+   "address": "007cf5d8",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVNeuronClass@@@@@8",
+   "address": "007cf5f8",
+   "bytes": 45,
+   "kind": "rtti",
+   "section": 86
+  },
+  {
+   "symbol": "??_R0?AVBrainClass@@@8",
+   "address": "007cf628",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 91
   }
  ],
  "data_ranges": [],
@@ -377,33 +609,231 @@
   },
   {
    "symbol": "??_7NeuronClass@@6BINoticeSource@@@",
-   "address": "0079cac4",
-   "bytes": 4,
+   "address": "0079cac0",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7NeuronClass@@6BINoticeSink@@@",
-   "address": "0079cacc",
-   "bytes": 4,
+   "address": "0079cac8",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7NeuronClass@@6BIRTTITypeInfo@@@",
-   "address": "0079cad4",
-   "bytes": 24,
+   "address": "0079cad0",
+   "bytes": 28,
    "kind": "vtable"
   },
   {
    "symbol": "??_7NeuronClass@@6BIPersistStream@@@",
-   "address": "0079caf0",
-   "bytes": 96,
+   "address": "0079caec",
+   "bytes": 100,
    "kind": "vtable"
   },
   {
    "symbol": "??_7BrainClass@@6B@",
-   "address": "0079cb74",
-   "bytes": 4,
+   "address": "0079cb70",
+   "bytes": 8,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BINoticeSource@@@",
+   "address": "007b4010",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BINoticeSink@@@",
+   "address": "007b4028",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BIRTTITypeInfo@@@",
+   "address": "007b4040",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@NeuronClass@@8",
+   "address": "007b4058",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2NeuronClass@@8",
+   "address": "007b4070",
+   "bytes": 37,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3NeuronClass@@8",
+   "address": "007b4098",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4NeuronClass@@6BIPersistStream@@@",
+   "address": "007b40a8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVNeuronClass@@@@8",
+   "address": "007b40c0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVNeuronClass@@@@8",
+   "address": "007b40d8",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVNeuronClass@@@@8",
+   "address": "007b40e0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVNeuronClass@@@@6B@",
+   "address": "007b40f0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@BrainClass@@8",
+   "address": "007b4108",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2BrainClass@@8",
+   "address": "007b4120",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3BrainClass@@8",
+   "address": "007b4128",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4BrainClass@@6B@",
+   "address": "007b4138",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVNeuronClass@@@8",
+   "address": "007cf5d8",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVNeuronClass@@@@@8",
+   "address": "007cf5f8",
+   "bytes": 45,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVBrainClass@@@8",
+   "address": "007cf628",
+   "bytes": 25,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -439,6 +869,10 @@
   {
    "symbol": "??RWWCRCEngine@@QAEXJ@Z",
    "address": "00493f30"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$VectorClass@PAVNeuronClass@@@@UAEPAXI@Z",

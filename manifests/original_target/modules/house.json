@@ -1853,20 +1853,6 @@
    "section": 55
   },
   {
-   "symbol": "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f44",
-   "bytes": 28,
-   "kind": "vtable",
-   "section": 275
-  },
-  {
-   "symbol": "??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f64",
-   "bytes": 28,
-   "kind": "vtable",
-   "section": 274
-  },
-  {
    "symbol": "??_7?$DynamicVectorClass@PAVBuildingTypeClass@@@@6B@",
    "address": "007a2764",
    "bytes": 28,
@@ -2661,18 +2647,6 @@
   {
    "symbol": "??_7?$DynamicVectorClass@PAUIConnectionPoint@@@@6B@",
    "address": "0079e6a0",
-   "bytes": 28,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f44",
-   "bytes": 28,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f64",
    "bytes": 28,
    "kind": "vtable"
   },
@@ -10760,6 +10734,14 @@
    "reason": "relocation target unbound: ??_E?$VectorClass@H@@UAEPAXI@Z"
   },
   {
+   "symbol": null,
+   "reason": "bytes differ from the original"
+  },
+  {
+   "symbol": null,
+   "reason": "bytes differ from the original"
+  },
+  {
    "symbol": "??_7?$VectorClass@PAVAbstractClass@@@@6B@",
    "reason": "relocation target unbound: ??_E?$VectorClass@PAVAbstractClass@@@@UAEPAXI@Z"
   },
@@ -10777,7 +10759,7 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PBVTeamTypeClass@@@@6B@",
-   "reason": "no original address bound"
+   "reason": "relocation target unbound: ??_E?$DynamicVectorClass@PBVTeamTypeClass@@@@UAEPAXI@Z"
   }
  ],
  "stand_in_references": [

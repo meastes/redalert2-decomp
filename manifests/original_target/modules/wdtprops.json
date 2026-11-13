@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 647,
  "code": [
@@ -204,31 +205,31 @@
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
-   "address": "007a452c",
-   "bytes": 4,
+   "address": "007a4528",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 72
+   "section": 99
   },
   {
    "symbol": "??_7ReferenceCounted@@6B@",
-   "address": "007a8d14",
-   "bytes": 12,
+   "address": "007a8d10",
+   "bytes": 16,
    "kind": "vtable",
-   "section": 52
+   "section": 74
   },
   {
    "symbol": "??_7?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@6B@",
-   "address": "007af024",
-   "bytes": 4,
+   "address": "007af020",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 40
+   "section": 47
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTState@@@@6B@",
-   "address": "007af1a4",
-   "bytes": 4,
+   "address": "007af1a0",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 43
+   "section": 62
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -239,31 +240,220 @@
   },
   {
    "symbol": "??_7CampaignProperties@WorldDominationTour@@6B@",
-   "address": "007af34c",
-   "bytes": 12,
+   "address": "007af348",
+   "bytes": 16,
    "kind": "vtable",
+   "section": 63
+  },
+  {
+   "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
+   "address": "007bc618",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc630",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 94
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc648",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 95
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc658",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 96
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007bc668",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 98
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ReferenceCounted@@8",
+   "address": "007c0720",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R2ReferenceCounted@@8",
+   "address": "007c0738",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 68
+  },
+  {
+   "symbol": "??_R3ReferenceCounted@@8",
+   "address": "007c0740",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 69
+  },
+  {
+   "symbol": "??_R4ReferenceCounted@@6B@",
+   "address": "007c0750",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 70
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@8",
+   "address": "007c53e0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@8",
+   "address": "007c53f8",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@8",
+   "address": "007c5408",
+   "bytes": 16,
+   "kind": "rtti",
    "section": 44
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@6B@",
+   "address": "007c5418",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTState@@@@8",
+   "address": "007c58a8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTState@@@@8",
+   "address": "007c58c0",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTState@@@@8",
+   "address": "007c58d0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTState@@@@6B@",
+   "address": "007c58e0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 61
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CampaignProperties@WorldDominationTour@@8",
+   "address": "007c5d80",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R2CampaignProperties@WorldDominationTour@@8",
+   "address": "007c5d98",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R3CampaignProperties@WorldDominationTour@@8",
+   "address": "007c5da8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R4CampaignProperties@WorldDominationTour@@6B@",
+   "address": "007c5db8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R0?AVrc_ptr_base@@@8",
+   "address": "007ddac8",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
+   "address": "007ddae8",
+   "bytes": 39,
+   "kind": "rtti",
+   "section": 97
+  },
+  {
+   "symbol": "??_R0?AVReferenceCounted@@@8",
+   "address": "007ee550",
+   "bytes": 31,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@8",
+   "address": "007fb6b0",
+   "bytes": 65,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTState@@@@@8",
+   "address": "007fbcb0",
+   "bytes": 35,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R0?AVCampaignProperties@WorldDominationTour@@@8",
+   "address": "007fc248",
+   "bytes": 53,
+   "kind": "rtti",
+   "section": 55
   },
   {
    "symbol": "??_C@_0BN@OINK@?$CCWDT?3DefaultLongDescription?$CC?$AA@",
    "address": "007fc280",
    "bytes": 29,
    "kind": "string",
-   "section": 49
+   "section": 71
   },
   {
    "symbol": "??_C@_0BO@CPLG@?$CCWDT?3DefaultShortDescription?$CC?$AA@",
    "address": "007fc2a0",
    "bytes": 30,
    "kind": "string",
-   "section": 50
+   "section": 72
   },
   {
    "symbol": "??_C@_0BE@ENJO@D?3?2Ra2?2WDTProps?4cpp?$AA@",
    "address": "007fc2c0",
    "bytes": 20,
    "kind": "string",
-   "section": 51
+   "section": 73
   }
  ],
  "data_ranges": [],
@@ -320,26 +510,26 @@
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
-   "address": "007a452c",
-   "bytes": 4,
+   "address": "007a4528",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7ReferenceCounted@@6B@",
-   "address": "007a8d14",
-   "bytes": 12,
+   "address": "007a8d10",
+   "bytes": 16,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@6B@",
-   "address": "007af024",
-   "bytes": 4,
+   "address": "007af020",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTState@@@@6B@",
-   "address": "007af1a4",
-   "bytes": 4,
+   "address": "007af1a0",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
@@ -350,9 +540,171 @@
   },
   {
    "symbol": "??_7CampaignProperties@WorldDominationTour@@6B@",
-   "address": "007af34c",
-   "bytes": 12,
+   "address": "007af348",
+   "bytes": 16,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
+   "address": "007bc618",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc630",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc648",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc658",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007bc668",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ReferenceCounted@@8",
+   "address": "007c0720",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2ReferenceCounted@@8",
+   "address": "007c0738",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3ReferenceCounted@@8",
+   "address": "007c0740",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4ReferenceCounted@@6B@",
+   "address": "007c0750",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@8",
+   "address": "007c53e0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@8",
+   "address": "007c53f8",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@8",
+   "address": "007c5408",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@6B@",
+   "address": "007c5418",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTState@@@@8",
+   "address": "007c58a8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTState@@@@8",
+   "address": "007c58c0",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTState@@@@8",
+   "address": "007c58d0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTState@@@@6B@",
+   "address": "007c58e0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@CampaignProperties@WorldDominationTour@@8",
+   "address": "007c5d80",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2CampaignProperties@WorldDominationTour@@8",
+   "address": "007c5d98",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3CampaignProperties@WorldDominationTour@@8",
+   "address": "007c5da8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4CampaignProperties@WorldDominationTour@@6B@",
+   "address": "007c5db8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVrc_ptr_base@@@8",
+   "address": "007ddac8",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
+   "address": "007ddae8",
+   "bytes": 39,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVReferenceCounted@@@8",
+   "address": "007ee550",
+   "bytes": 31,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@@8",
+   "address": "007fb6b0",
+   "bytes": 65,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTState@@@@@8",
+   "address": "007fbcb0",
+   "bytes": 35,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVCampaignProperties@WorldDominationTour@@@8",
+   "address": "007fc248",
+   "bytes": 53,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0BN@OINK@?$CCWDT?3DefaultLongDescription?$CC?$AA@",
@@ -498,6 +850,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$rc_ptr@VCampaignProperties@WorldDominationTour@@@@UAEPAXI@Z",

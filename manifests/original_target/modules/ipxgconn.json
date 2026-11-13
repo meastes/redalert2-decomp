@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1137,
  "code": [
@@ -258,10 +259,10 @@
   },
   {
    "symbol": "??_7IPXConnClass@@6B@",
-   "address": "007a4644",
-   "bytes": 44,
+   "address": "007a4640",
+   "bytes": 48,
    "kind": "vtable",
-   "section": 49
+   "section": 61
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -272,101 +273,185 @@
   },
   {
    "symbol": "??_7IPXGlobalConnClass@@6B@",
-   "address": "007a4684",
-   "bytes": 72,
+   "address": "007a4680",
+   "bytes": 76,
    "kind": "vtable",
+   "section": 49
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConnectionClass@@8",
+   "address": "007b5110",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPXConnClass@@8",
+   "address": "007bc7b0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R2IPXConnClass@@8",
+   "address": "007bc7c8",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R3IPXConnClass@@8",
+   "address": "007bc7d8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R4IPXConnClass@@6B@",
+   "address": "007bc7e8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPXGlobalConnClass@@8",
+   "address": "007bc800",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R2IPXGlobalConnClass@@8",
+   "address": "007bc818",
+   "bytes": 13,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R3IPXGlobalConnClass@@8",
+   "address": "007bc828",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R4IPXGlobalConnClass@@6B@",
+   "address": "007bc838",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R0?AVConnectionClass@@@8",
+   "address": "007d3100",
+   "bytes": 30,
+   "kind": "rtti",
    "section": 40
+  },
+  {
+   "symbol": "??_R0?AVIPXConnClass@@@8",
+   "address": "007ddcc0",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R0?AVIPXGlobalConnClass@@@8",
+   "address": "007ddce0",
+   "bytes": 33,
+   "kind": "rtti",
+   "section": 47
   },
   {
    "symbol": "??_C@_0CP@EHAN@Failed?5to?5queue?5incoming?5packet?4@",
    "address": "007ddd04",
    "bytes": 47,
    "kind": "string",
-   "section": 60
+   "section": 72
   },
   {
    "symbol": "??_C@_0BN@BINA@Failed?5to?5ack?5global?5packet?6?$AA@",
    "address": "007ddd34",
    "bytes": 29,
    "kind": "string",
-   "section": 61
+   "section": 73
   },
   {
    "symbol": "??_C@_0CG@PEFH@Sending?5global?5ack?5packet?5to?5por@",
    "address": "007ddd54",
    "bytes": 38,
    "kind": "string",
-   "section": 62
+   "section": 74
   },
   {
    "symbol": "??_C@_0CM@PKLM@Queueing?5new?5global?5PACKET_DATA_@",
    "address": "007ddd7c",
    "bytes": 44,
    "kind": "string",
-   "section": 63
+   "section": 75
   },
   {
    "symbol": "??_C@_0CO@GPJM@Queueing?5new?5global?5PACKET_DATA_@",
    "address": "007ddda8",
    "bytes": 46,
    "kind": "string",
-   "section": 64
+   "section": 76
   },
   {
    "symbol": "??_C@_0CD@JPDG@Received?5global?5ack?5for?5packet?5?$CF@",
    "address": "007dddd8",
    "bytes": 35,
    "kind": "string",
-   "section": 65
+   "section": 77
   },
   {
    "symbol": "??_C@_0CH@ONKI@Queueing?5new?5global?5PACKET_ACK?5p@",
    "address": "007dddfc",
    "bytes": 39,
    "kind": "string",
-   "section": 66
+   "section": 78
   },
   {
    "symbol": "??_C@_0CC@HHEB@Done?5stripping?4?5Num?5receive?5?$DN?5?$CFd@",
    "address": "007dde24",
    "bytes": 34,
    "kind": "string",
-   "section": 79
+   "section": 91
   },
   {
    "symbol": "??_C@_0DA@NBJF@Leaving?5global?5packet?5due?5to?5age@",
    "address": "007dde48",
    "bytes": 48,
    "kind": "string",
-   "section": 80
+   "section": 92
   },
   {
    "symbol": "??_C@_0DC@DNOD@Stripping?5global?5packet?5due?5to?5a@",
    "address": "007dde78",
    "bytes": 50,
    "kind": "string",
-   "section": 81
+   "section": 93
   },
   {
    "symbol": "??_C@_0BE@PLEB@Checking?5packet?5?$CFd?6?$AA@",
    "address": "007ddeac",
    "bytes": 20,
    "kind": "string",
-   "section": 82
+   "section": 94
   },
   {
    "symbol": "??_C@_07GIJF@i?5?$DN?5?$CFd?6?$AA@",
    "address": "007ddec0",
    "bytes": 8,
    "kind": "string",
-   "section": 83
+   "section": 95
   },
   {
    "symbol": "??_C@_0EB@BOPL@Stripping?5queue?5entries?5older?5th@",
    "address": "007ddec8",
    "bytes": 65,
    "kind": "string",
-   "section": 84
+   "section": 96
   }
  ],
  "data_ranges": [],
@@ -423,8 +508,8 @@
   },
   {
    "symbol": "??_7IPXConnClass@@6B@",
-   "address": "007a4644",
-   "bytes": 44,
+   "address": "007a4640",
+   "bytes": 48,
    "kind": "vtable"
   },
   {
@@ -435,9 +520,81 @@
   },
   {
    "symbol": "??_7IPXGlobalConnClass@@6B@",
-   "address": "007a4684",
-   "bytes": 72,
+   "address": "007a4680",
+   "bytes": 76,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConnectionClass@@8",
+   "address": "007b5110",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPXConnClass@@8",
+   "address": "007bc7b0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2IPXConnClass@@8",
+   "address": "007bc7c8",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3IPXConnClass@@8",
+   "address": "007bc7d8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4IPXConnClass@@6B@",
+   "address": "007bc7e8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPXGlobalConnClass@@8",
+   "address": "007bc800",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2IPXGlobalConnClass@@8",
+   "address": "007bc818",
+   "bytes": 13,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3IPXGlobalConnClass@@8",
+   "address": "007bc828",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4IPXGlobalConnClass@@6B@",
+   "address": "007bc838",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVConnectionClass@@@8",
+   "address": "007d3100",
+   "bytes": 30,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVIPXConnClass@@@8",
+   "address": "007ddcc0",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVIPXGlobalConnClass@@@8",
+   "address": "007ddce0",
+   "bytes": 33,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0CP@EHAN@Failed?5to?5queue?5incoming?5packet?4@",
@@ -567,6 +724,10 @@
   {
    "symbol": "??BSystemTimerClass@@QBEJXZ",
    "address": "0069a430"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GIPXConnClass@@UAEPAXI@Z",

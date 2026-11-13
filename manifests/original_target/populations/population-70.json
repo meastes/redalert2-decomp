@@ -4,8 +4,8 @@
     "id": "population-70",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "afed0030ff95b86eee74cb86e46dd43d92133ecc6d4933aaf3d88d07c3d6bb59",
-    "historical_acceptance_sha256": "ba91110a71c426b7e5bf500e37da11a3781951df281734fa6529bbae943976e9"
+    "historical_population_sha256": "40f84eb8799db6e7b8595f807104d29c3db31eff6cb3b577dc69b0bed5f5b7de",
+    "historical_acceptance_sha256": "72672ad57ddf494b734261737c914fa5db2037db919e65f3f27e71713ac53c06"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -755,7 +755,14 @@
     "??_EStraw@@UAEPAXI@Z": 4844864,
     "??_EFileClass@@UAEPAXI@Z": 6522576,
     "??_ERawFileClass@@UAEPAXI@Z": 6526032,
-    "??_EWinModemClass@@UAEPAXI@Z": 7558672
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVStraw@@@8": 8199872,
+    "??_R0?AVFileStraw@@@8": 8199896,
+    "??_R0?AVMixFileClass@@@8": 8265192,
+    "??_R0?AVWinModemClass@@@8": 8374768
   },
   "regions": [
     {
@@ -767,7 +774,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 30,
       "body_sha256": "6398b2167c3d89f9bca7d0a0edf2d8341bcbf1b6b39d9c6b739b3ef9d85844dd",
@@ -810,7 +818,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 93,
       "body_sha256": "13454e5aa70128b46643b3360dbb9178eec6097bfa8187f27eae7a153b023582",
@@ -835,7 +844,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 48,
       "body_sha256": "c07fadd5d4c1f3ab8689f0ba181a9e5663bcda3b6f184b7c3fb0030ad745fff4",

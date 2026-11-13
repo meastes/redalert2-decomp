@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 563,
  "code": [
@@ -426,24 +427,24 @@
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
-   "address": "007a452c",
-   "bytes": 4,
+   "address": "007a4528",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 48
+   "section": 80
   },
   {
    "symbol": "??_7ReferenceCounted@@6B@",
-   "address": "007a8d14",
-   "bytes": 12,
+   "address": "007a8d10",
+   "bytes": 16,
    "kind": "vtable",
-   "section": 49
+   "section": 81
   },
   {
    "symbol": "??_7?$rc_ptr@VConflict@WorldDominationTour@@@@6B@",
-   "address": "007aefec",
-   "bytes": 4,
+   "address": "007aefe8",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 46
+   "section": 78
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -454,136 +455,605 @@
   },
   {
    "symbol": "??_7Conflict@WorldDominationTour@@6B@",
-   "address": "007af07c",
-   "bytes": 12,
+   "address": "007af078",
+   "bytes": 16,
    "kind": "vtable",
-   "section": 47
+   "section": 79
   },
   {
    "symbol": "??_7?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
-   "address": "007af0cc",
-   "bytes": 4,
+   "address": "007af0c8",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 73
+   "section": 120
   },
   {
    "symbol": "??_7?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@6B@",
-   "address": "007af0d4",
-   "bytes": 4,
+   "address": "007af0d0",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 76
+   "section": 123
   },
   {
    "symbol": "??_7?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
-   "address": "007af0dc",
-   "bytes": 4,
+   "address": "007af0d8",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 77
+   "section": 124
   },
   {
    "symbol": "??_7?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@6B@",
-   "address": "007af0e4",
-   "bytes": 16,
+   "address": "007af0e0",
+   "bytes": 20,
    "kind": "vtable",
-   "section": 83
+   "section": 135
   },
   {
    "symbol": "??_7?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@6B@",
-   "address": "007af0f8",
-   "bytes": 4,
+   "address": "007af0f4",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 98
+   "section": 155
   },
   {
    "symbol": "??_7GameOption@WorldDominationTour@@6B@",
-   "address": "007af118",
-   "bytes": 20,
+   "address": "007af114",
+   "bytes": 24,
    "kind": "vtable",
-   "section": 118
+   "section": 185
+  },
+  {
+   "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
+   "address": "007bc618",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 62
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc630",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc648",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc658",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007bc668",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ReferenceCounted@@8",
+   "address": "007c0720",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 73
+  },
+  {
+   "symbol": "??_R2ReferenceCounted@@8",
+   "address": "007c0738",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 74
+  },
+  {
+   "symbol": "??_R3ReferenceCounted@@8",
+   "address": "007c0740",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 75
+  },
+  {
+   "symbol": "??_R4ReferenceCounted@@6B@",
+   "address": "007c0750",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 77
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VConflict@WorldDominationTour@@@@8",
+   "address": "007c5390",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 63
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VConflict@WorldDominationTour@@@@8",
+   "address": "007c53a8",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 64
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VConflict@WorldDominationTour@@@@8",
+   "address": "007c53b8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 65
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VConflict@WorldDominationTour@@@@6B@",
+   "address": "007c53c8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 67
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Conflict@WorldDominationTour@@8",
+   "address": "007c54f8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 68
+  },
+  {
+   "symbol": "??_R2Conflict@WorldDominationTour@@8",
+   "address": "007c5510",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 69
+  },
+  {
+   "symbol": "??_R3Conflict@WorldDominationTour@@8",
+   "address": "007c5520",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 70
+  },
+  {
+   "symbol": "??_R4Conflict@WorldDominationTour@@6B@",
+   "address": "007c5530",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 72
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5548",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5560",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5578",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5588",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@6B@",
+   "address": "007c5598",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R2?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c55ac",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R3?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c55b8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R4?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@6B@",
+   "address": "007c55c8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VGameOption@WorldDominationTour@@@@8",
+   "address": "007c55e0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 98
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VGameOption@WorldDominationTour@@@@8",
+   "address": "007c55f8",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 99
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VGameOption@WorldDominationTour@@@@8",
+   "address": "007c5608",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 100
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
+   "address": "007c5618",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 102
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@8",
+   "address": "007c5630",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 108
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@8",
+   "address": "007c5648",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 109
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@8",
+   "address": "007c5658",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 110
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@6B@",
+   "address": "007c5668",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 112
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@8",
+   "address": "007c5680",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 103
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@8",
+   "address": "007c5698",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 104
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@8",
+   "address": "007c56a8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 105
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
+   "address": "007c56b8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 107
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@8",
+   "address": "007c56d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 130
+  },
+  {
+   "symbol": "??_R2?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@8",
+   "address": "007c56e8",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 131
+  },
+  {
+   "symbol": "??_R3?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@8",
+   "address": "007c56f0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 132
+  },
+  {
+   "symbol": "??_R4?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@6B@",
+   "address": "007c5700",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 134
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@8",
+   "address": "007c5718",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 150
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@8",
+   "address": "007c5730",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 151
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@8",
+   "address": "007c5740",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 152
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@6B@",
+   "address": "007c5750",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 154
+  },
+  {
+   "symbol": "??_R2GameOption@WorldDominationTour@@8",
+   "address": "007c5768",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 174
+  },
+  {
+   "symbol": "??_R3GameOption@WorldDominationTour@@8",
+   "address": "007c5778",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 175
+  },
+  {
+   "symbol": "??_R4GameOption@WorldDominationTour@@6B@",
+   "address": "007c5788",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 176
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GameOption@WorldDominationTour@@8",
+   "address": "007c57a0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 178
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$ValueGameOption@E@WorldDominationTour@@8",
+   "address": "007c57b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 179
+  },
+  {
+   "symbol": "??_R2?$ValueGameOption@E@WorldDominationTour@@8",
+   "address": "007c57d0",
+   "bytes": 13,
+   "kind": "rtti",
+   "section": 180
+  },
+  {
+   "symbol": "??_R3?$ValueGameOption@E@WorldDominationTour@@8",
+   "address": "007c57e0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 181
+  },
+  {
+   "symbol": "??_R4?$ValueGameOption@E@WorldDominationTour@@6B@",
+   "address": "007c57f0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 183
+  },
+  {
+   "symbol": "??_R0?AVrc_ptr_base@@@8",
+   "address": "007ddac8",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 61
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
+   "address": "007ddae8",
+   "bytes": 39,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R0?AVReferenceCounted@@@8",
+   "address": "007ee550",
+   "bytes": 31,
+   "kind": "rtti",
+   "section": 76
   },
   {
    "symbol": "??_C@_15MHMA@?$AA?0?$AA?5?$AA?$AA@",
    "address": "007f6520",
    "bytes": 6,
    "kind": "string",
-   "section": 125
+   "section": 192
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VConflict@WorldDominationTour@@@@@8",
+   "address": "007fb678",
+   "bytes": 55,
+   "kind": "rtti",
+   "section": 66
+  },
+  {
+   "symbol": "??_R0?AVConflict@WorldDominationTour@@@8",
+   "address": "007fb7e8",
+   "bytes": 43,
+   "kind": "rtti",
+   "section": 71
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@8",
+   "address": "007fb818",
+   "bytes": 74,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@8",
+   "address": "007fb868",
+   "bytes": 81,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VGameOption@WorldDominationTour@@@@@8",
+   "address": "007fb8c0",
+   "bytes": 57,
+   "kind": "rtti",
+   "section": 101
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@@8",
+   "address": "007fb900",
+   "bytes": 66,
+   "kind": "rtti",
+   "section": 111
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@@8",
+   "address": "007fb948",
+   "bytes": 61,
+   "kind": "rtti",
+   "section": 106
   },
   {
    "symbol": "??_C@_0N@CKNL@WDT?3NoCrates?$AA@",
    "address": "007fb988",
    "bytes": 13,
    "kind": "string",
-   "section": 66
+   "section": 113
   },
   {
    "symbol": "??_C@_0L@PNIA@WDT?3Crates?$AA@",
    "address": "007fb998",
    "bytes": 11,
    "kind": "string",
-   "section": 67
+   "section": 114
   },
   {
    "symbol": "??_C@_0BC@OEOG@WDT?3NoRedeployMCV?$AA@",
    "address": "007fb9a4",
    "bytes": 18,
    "kind": "string",
-   "section": 68
+   "section": 115
   },
   {
    "symbol": "??_C@_0BE@EAHD@WDT?3RedeployableMCV?$AA@",
    "address": "007fb9b8",
    "bytes": 20,
    "kind": "string",
-   "section": 69
+   "section": 116
   },
   {
    "symbol": "??_C@_0O@PPNB@WDT?3UnitCount?$AA@",
    "address": "007fb9cc",
    "bytes": 14,
    "kind": "string",
-   "section": 70
+   "section": 117
   },
   {
    "symbol": "??_C@_0BB@DFIC@WDT?3NotShortGame?$AA@",
    "address": "007fb9dc",
    "bytes": 17,
    "kind": "string",
-   "section": 71
+   "section": 118
   },
   {
    "symbol": "??_C@_0O@OPME@WDT?3ShortGame?$AA@",
    "address": "007fb9f0",
    "bytes": 14,
    "kind": "string",
-   "section": 72
+   "section": 119
   },
   {
    "symbol": "??_C@_0M@HOM@WDT?3NoBases?$AA@",
    "address": "007fba00",
    "bytes": 12,
    "kind": "string",
-   "section": 74
+   "section": 121
   },
   {
    "symbol": "??_C@_09FMPG@WDT?3Bases?$AA@",
    "address": "007fba0c",
    "bytes": 10,
    "kind": "string",
-   "section": 75
+   "section": 122
   },
   {
    "symbol": "??_C@_0O@KICH@WDT?3TechLevel?$AA@",
    "address": "007fba18",
    "bytes": 14,
    "kind": "string",
-   "section": 78
+   "section": 125
+  },
+  {
+   "symbol": "??_R0?AV?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@@8",
+   "address": "007fba28",
+   "bytes": 144,
+   "kind": "rtti",
+   "section": 133
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@@8",
+   "address": "007fbab8",
+   "bytes": 64,
+   "kind": "rtti",
+   "section": 153
+  },
+  {
+   "symbol": "??_R0?AVGameOption@WorldDominationTour@@@8",
+   "address": "007fbaf8",
+   "bytes": 45,
+   "kind": "rtti",
+   "section": 177
+  },
+  {
+   "symbol": "??_R0?AV?$ValueGameOption@E@WorldDominationTour@@@8",
+   "address": "007fbb28",
+   "bytes": 54,
+   "kind": "rtti",
+   "section": 182
   },
   {
    "symbol": "??_C@_0BI@NLJD@D?3?2Ra2?2wdtgameoptions?4h?$AA@",
    "address": "007fbb60",
    "bytes": 24,
    "kind": "string",
-   "section": 126
+   "section": 193
   }
  ],
  "data_ranges": [],
@@ -640,20 +1110,20 @@
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
-   "address": "007a452c",
-   "bytes": 4,
+   "address": "007a4528",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7ReferenceCounted@@6B@",
-   "address": "007a8d14",
-   "bytes": 12,
+   "address": "007a8d10",
+   "bytes": 16,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$rc_ptr@VConflict@WorldDominationTour@@@@6B@",
-   "address": "007aefec",
-   "bytes": 4,
+   "address": "007aefe8",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
@@ -664,51 +1134,429 @@
   },
   {
    "symbol": "??_7Conflict@WorldDominationTour@@6B@",
-   "address": "007af07c",
-   "bytes": 12,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
-   "address": "007af0cc",
-   "bytes": 4,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@6B@",
-   "address": "007af0d4",
-   "bytes": 4,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
-   "address": "007af0dc",
-   "bytes": 4,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@6B@",
-   "address": "007af0e4",
+   "address": "007af078",
    "bytes": 16,
    "kind": "vtable"
   },
   {
+   "symbol": "??_7?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
+   "address": "007af0c8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@6B@",
+   "address": "007af0d0",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
+   "address": "007af0d8",
+   "bytes": 8,
+   "kind": "vtable"
+  },
+  {
+   "symbol": "??_7?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@6B@",
+   "address": "007af0e0",
+   "bytes": 20,
+   "kind": "vtable"
+  },
+  {
    "symbol": "??_7?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@6B@",
-   "address": "007af0f8",
-   "bytes": 4,
+   "address": "007af0f4",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7GameOption@WorldDominationTour@@6B@",
-   "address": "007af118",
-   "bytes": 20,
+   "address": "007af114",
+   "bytes": 24,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
+   "address": "007bc618",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc630",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc648",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc658",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007bc668",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ReferenceCounted@@8",
+   "address": "007c0720",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2ReferenceCounted@@8",
+   "address": "007c0738",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3ReferenceCounted@@8",
+   "address": "007c0740",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4ReferenceCounted@@6B@",
+   "address": "007c0750",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VConflict@WorldDominationTour@@@@8",
+   "address": "007c5390",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VConflict@WorldDominationTour@@@@8",
+   "address": "007c53a8",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VConflict@WorldDominationTour@@@@8",
+   "address": "007c53b8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VConflict@WorldDominationTour@@@@6B@",
+   "address": "007c53c8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Conflict@WorldDominationTour@@8",
+   "address": "007c54f8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2Conflict@WorldDominationTour@@8",
+   "address": "007c5510",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3Conflict@WorldDominationTour@@8",
+   "address": "007c5520",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4Conflict@WorldDominationTour@@6B@",
+   "address": "007c5530",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5548",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5560",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5578",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c5588",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@6B@",
+   "address": "007c5598",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c55ac",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@8",
+   "address": "007c55b8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@6B@",
+   "address": "007c55c8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VGameOption@WorldDominationTour@@@@8",
+   "address": "007c55e0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VGameOption@WorldDominationTour@@@@8",
+   "address": "007c55f8",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VGameOption@WorldDominationTour@@@@8",
+   "address": "007c5608",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VGameOption@WorldDominationTour@@@@6B@",
+   "address": "007c5618",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@8",
+   "address": "007c5630",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@8",
+   "address": "007c5648",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@8",
+   "address": "007c5658",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@6B@",
+   "address": "007c5668",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@8",
+   "address": "007c5680",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@8",
+   "address": "007c5698",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@8",
+   "address": "007c56a8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@6B@",
+   "address": "007c56b8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@8",
+   "address": "007c56d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@8",
+   "address": "007c56e8",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@8",
+   "address": "007c56f0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@6B@",
+   "address": "007c5700",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@8",
+   "address": "007c5718",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@8",
+   "address": "007c5730",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@8",
+   "address": "007c5740",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@6B@",
+   "address": "007c5750",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2GameOption@WorldDominationTour@@8",
+   "address": "007c5768",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3GameOption@WorldDominationTour@@8",
+   "address": "007c5778",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4GameOption@WorldDominationTour@@6B@",
+   "address": "007c5788",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GameOption@WorldDominationTour@@8",
+   "address": "007c57a0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$ValueGameOption@E@WorldDominationTour@@8",
+   "address": "007c57b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$ValueGameOption@E@WorldDominationTour@@8",
+   "address": "007c57d0",
+   "bytes": 13,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$ValueGameOption@E@WorldDominationTour@@8",
+   "address": "007c57e0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$ValueGameOption@E@WorldDominationTour@@6B@",
+   "address": "007c57f0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVrc_ptr_base@@@8",
+   "address": "007ddac8",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
+   "address": "007ddae8",
+   "bytes": 39,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVReferenceCounted@@@8",
+   "address": "007ee550",
+   "bytes": 31,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_15MHMA@?$AA?0?$AA?5?$AA?$AA@",
    "address": "007f6520",
    "bytes": 6,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VConflict@WorldDominationTour@@@@@8",
+   "address": "007fb678",
+   "bytes": 55,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVConflict@WorldDominationTour@@@8",
+   "address": "007fb7e8",
+   "bytes": 43,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@8",
+   "address": "007fb818",
+   "bytes": 74,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@8",
+   "address": "007fb868",
+   "bytes": 81,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VGameOption@WorldDominationTour@@@@@8",
+   "address": "007fb8c0",
+   "bytes": 57,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@V?$ValueGameOption@E@WorldDominationTour@@@@@8",
+   "address": "007fb900",
+   "bytes": 66,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VFlagGameOption@WorldDominationTour@@@@@8",
+   "address": "007fb948",
+   "bytes": 61,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0N@CKNL@WDT?3NoCrates?$AA@",
@@ -769,6 +1617,30 @@
    "address": "007fba18",
    "bytes": 14,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@@8",
+   "address": "007fba28",
+   "bytes": 144,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VMapSizeGameOption@WorldDominationTour@@@@@8",
+   "address": "007fbab8",
+   "bytes": 64,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGameOption@WorldDominationTour@@@8",
+   "address": "007fbaf8",
+   "bytes": 45,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$ValueGameOption@E@WorldDominationTour@@@8",
+   "address": "007fbb28",
+   "bytes": 54,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0BI@NLJD@D?3?2Ra2?2wdtgameoptions?4h?$AA@",
@@ -868,6 +1740,10 @@
   {
    "symbol": "??HWideString@@QBE?AV0@PBG@Z",
    "address": "0076fed0"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GReferenceCounted@@UAEPAXI@Z",

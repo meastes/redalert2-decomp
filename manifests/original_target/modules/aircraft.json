@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1120,
  "code": [
@@ -769,213 +770,500 @@
   },
   {
    "symbol": "??_7AircraftClass@@6B@",
-   "address": "0079b0d8",
-   "bytes": 36,
+   "address": "0079b0d4",
+   "bytes": 40,
    "kind": "vtable",
-   "section": 50
+   "section": 91
   },
   {
    "symbol": "??_7AircraftClass@@6BINoticeSource@@@",
-   "address": "0079b100",
-   "bytes": 4,
+   "address": "0079b0fc",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 51
+   "section": 92
   },
   {
    "symbol": "??_7AircraftClass@@6BINoticeSink@@@",
-   "address": "0079b108",
-   "bytes": 4,
+   "address": "0079b104",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 52
+   "section": 93
   },
   {
    "symbol": "??_7AircraftClass@@6BIRTTITypeInfo@@@",
-   "address": "0079b110",
-   "bytes": 24,
+   "address": "0079b10c",
+   "bytes": 28,
    "kind": "vtable",
-   "section": 53
+   "section": 94
   },
   {
    "symbol": "__real@8@4008e100000000000000",
    "address": "0079b608",
    "bytes": 8,
    "kind": "table",
-   "section": 115
+   "section": 156
   },
   {
    "symbol": "__real@8@00000000000000000000",
    "address": "0079b610",
    "bytes": 8,
    "kind": "table",
-   "section": 121
+   "section": 162
   },
   {
    "symbol": "__real@8@40068000000000000000",
    "address": "0079b618",
    "bytes": 8,
    "kind": "table",
-   "section": 132
+   "section": 173
   },
   {
    "symbol": "__real@8@bff1c9116cc4faf2b800",
    "address": "0079b620",
    "bytes": 8,
    "kind": "table",
-   "section": 137
+   "section": 178
   },
   {
    "symbol": "__real@8@c00ca2f83d7b47677800",
    "address": "0079b628",
    "bytes": 8,
    "kind": "table",
-   "section": 135
+   "section": 176
   },
   {
    "symbol": "__real@8@3fffc90fdaa22168c000",
    "address": "0079b630",
    "bytes": 8,
    "kind": "table",
-   "section": 136
+   "section": 177
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 62
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 64
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 65
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 67
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 69
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 71
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 73
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 75
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6B@",
+   "address": "007b3360",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BINoticeSource@@@",
+   "address": "007b3378",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BINoticeSink@@@",
+   "address": "007b3390",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BIRTTITypeInfo@@@",
+   "address": "007b33a8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1FKI@?0A@1IUnknown@@8",
+   "address": "007b33c0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R1FKI@?0A@A@IFlyControl@@8",
+   "address": "007b33d8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R1OA@?0A@A@StageClass@@8",
+   "address": "007b33f0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R1NI@?0A@A@FlasherClass@@8",
+   "address": "007b3408",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ObjectClass@@8",
+   "address": "007b3420",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 77
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MissionClass@@8",
+   "address": "007b3438",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 79
+  },
+  {
+   "symbol": "??_R1A@?0A@A@RadioClass@@8",
+   "address": "007b3450",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 81
+  },
+  {
+   "symbol": "??_R1A@?0A@A@TechnoClass@@8",
+   "address": "007b3468",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 83
+  },
+  {
+   "symbol": "??_R1A@?0A@A@FootClass@@8",
+   "address": "007b3480",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 85
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AircraftClass@@8",
+   "address": "007b3498",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 86
+  },
+  {
+   "symbol": "??_R2AircraftClass@@8",
+   "address": "007b34b0",
+   "bytes": 73,
+   "kind": "rtti",
+   "section": 87
+  },
+  {
+   "symbol": "??_R3AircraftClass@@8",
+   "address": "007b3500",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 88
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BIPersistStream@@@",
+   "address": "007b3510",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 90
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 63
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 68
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 61
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 66
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 70
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 72
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 74
+  },
+  {
+   "symbol": "??_R0?AUIFlyControl@@@8",
+   "address": "007ce4e8",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 55
+  },
+  {
+   "symbol": "??_R0?AVStageClass@@@8",
+   "address": "007ce508",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R0?AVFlasherClass@@@8",
+   "address": "007ce528",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R0?AVObjectClass@@@8",
+   "address": "007ce548",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 76
+  },
+  {
+   "symbol": "??_R0?AVMissionClass@@@8",
+   "address": "007ce568",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 78
+  },
+  {
+   "symbol": "??_R0?AVRadioClass@@@8",
+   "address": "007ce588",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 80
+  },
+  {
+   "symbol": "??_R0?AVTechnoClass@@@8",
+   "address": "007ce5a8",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 82
+  },
+  {
+   "symbol": "??_R0?AVFootClass@@@8",
+   "address": "007ce5c8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 84
+  },
+  {
+   "symbol": "??_R0?AVAircraftClass@@@8",
+   "address": "007ce5e0",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 89
   },
   {
    "symbol": "??_C@_08JKPC@SGRYSMK1?$AA@",
    "address": "007ce620",
    "bytes": 9,
    "kind": "string",
-   "section": 118
+   "section": 159
   },
   {
    "symbol": "??_C@_0DG@HIJH@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
    "address": "007ce62c",
    "bytes": 54,
    "kind": "string",
-   "section": 145
+   "section": 186
   },
   {
    "symbol": "??_C@_0EG@PELC@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
    "address": "007ce664",
    "bytes": 70,
    "kind": "string",
-   "section": 148
+   "section": 189
   },
   {
    "symbol": "??_C@_0DB@JLLL@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
    "address": "007ce6ac",
    "bytes": 49,
    "kind": "string",
-   "section": 149
+   "section": 190
   },
   {
    "symbol": "??_C@_0DE@CJAB@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
    "address": "007ce6e0",
    "bytes": 52,
    "kind": "string",
-   "section": 150
+   "section": 191
   },
   {
    "symbol": "??_C@_0CB@NEJA@Do_MISSION_MOVE_Carryall?5?9?5LAND?6@",
    "address": "007ce714",
    "bytes": 33,
    "kind": "string",
-   "section": 151
+   "section": 192
   },
   {
    "symbol": "??_C@_0DH@KHHP@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
    "address": "007ce738",
    "bytes": 55,
    "kind": "string",
-   "section": 152
+   "section": 193
   },
   {
    "symbol": "??_C@_0DF@OLFC@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
    "address": "007ce770",
    "bytes": 53,
    "kind": "string",
-   "section": 153
+   "section": 194
   },
   {
    "symbol": "??_C@_0DG@CHLM@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
    "address": "007ce7a8",
    "bytes": 54,
    "kind": "string",
-   "section": 154
+   "section": 195
   },
   {
    "symbol": "??_C@_0DF@LMPK@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
    "address": "007ce7e0",
    "bytes": 53,
    "kind": "string",
-   "section": 155
+   "section": 196
   },
   {
    "symbol": "??_C@_0DM@EEKK@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
    "address": "007ce818",
    "bytes": 60,
    "kind": "string",
-   "section": 156
+   "section": 197
   },
   {
    "symbol": "??_C@_0FC@KFKI@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
    "address": "007ce854",
    "bytes": 82,
    "kind": "string",
-   "section": 157
+   "section": 198
   },
   {
    "symbol": "??_C@_0EG@ICAI@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
    "address": "007ce8a8",
    "bytes": 70,
    "kind": "string",
-   "section": 158
+   "section": 199
   },
   {
    "symbol": "??_C@_0DJ@CIBM@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
    "address": "007ce8f0",
    "bytes": 57,
    "kind": "string",
-   "section": 159
+   "section": 200
   },
   {
    "symbol": "??_C@_0DJ@OGKP@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
    "address": "007ce92c",
    "bytes": 57,
    "kind": "string",
-   "section": 160
+   "section": 201
   },
   {
    "symbol": "??_C@_0CI@JIHH@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
    "address": "007ce968",
    "bytes": 40,
    "kind": "string",
-   "section": 161
+   "section": 202
   },
   {
    "symbol": "??_C@_0CE@FLLK@?$CFs?0?$CFs?0?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFs?0?$CFs?0?$CFd?0?$CFd?0?$CFd@",
    "address": "007ce990",
    "bytes": 36,
    "kind": "string",
-   "section": 211
+   "section": 252
   },
   {
    "symbol": "??_C@_04COF@None?$AA@",
    "address": "007ce9b4",
    "bytes": 5,
    "kind": "string",
-   "section": 212
+   "section": 253
   },
   {
    "symbol": "??_C@_02MECO@?$CFd?$AA@",
    "address": "007ce9bc",
    "bytes": 3,
    "kind": "string",
-   "section": 213
+   "section": 254
   },
   {
    "symbol": "??_C@_01KMAE@?0?$AA@",
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 216
+   "section": 257
   }
  ],
  "data_ranges": [],
@@ -1038,26 +1326,26 @@
   },
   {
    "symbol": "??_7AircraftClass@@6B@",
-   "address": "0079b0d8",
-   "bytes": 36,
+   "address": "0079b0d4",
+   "bytes": 40,
    "kind": "vtable"
   },
   {
    "symbol": "??_7AircraftClass@@6BINoticeSource@@@",
-   "address": "0079b100",
-   "bytes": 4,
+   "address": "0079b0fc",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7AircraftClass@@6BINoticeSink@@@",
-   "address": "0079b108",
-   "bytes": 4,
+   "address": "0079b104",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7AircraftClass@@6BIRTTITypeInfo@@@",
-   "address": "0079b110",
-   "bytes": 24,
+   "address": "0079b10c",
+   "bytes": 28,
    "kind": "vtable"
   },
   {
@@ -1095,6 +1383,252 @@
    "address": "0079b630",
    "bytes": 8,
    "kind": "table"
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6B@",
+   "address": "007b3360",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BINoticeSource@@@",
+   "address": "007b3378",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BINoticeSink@@@",
+   "address": "007b3390",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BIRTTITypeInfo@@@",
+   "address": "007b33a8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1FKI@?0A@1IUnknown@@8",
+   "address": "007b33c0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1FKI@?0A@A@IFlyControl@@8",
+   "address": "007b33d8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1OA@?0A@A@StageClass@@8",
+   "address": "007b33f0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1NI@?0A@A@FlasherClass@@8",
+   "address": "007b3408",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ObjectClass@@8",
+   "address": "007b3420",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MissionClass@@8",
+   "address": "007b3438",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@RadioClass@@8",
+   "address": "007b3450",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@TechnoClass@@8",
+   "address": "007b3468",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@FootClass@@8",
+   "address": "007b3480",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AircraftClass@@8",
+   "address": "007b3498",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2AircraftClass@@8",
+   "address": "007b34b0",
+   "bytes": 73,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3AircraftClass@@8",
+   "address": "007b3500",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4AircraftClass@@6BIPersistStream@@@",
+   "address": "007b3510",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIFlyControl@@@8",
+   "address": "007ce4e8",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVStageClass@@@8",
+   "address": "007ce508",
+   "bytes": 25,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVFlasherClass@@@8",
+   "address": "007ce528",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVObjectClass@@@8",
+   "address": "007ce548",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVMissionClass@@@8",
+   "address": "007ce568",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVRadioClass@@@8",
+   "address": "007ce588",
+   "bytes": 25,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVTechnoClass@@@8",
+   "address": "007ce5a8",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVFootClass@@@8",
+   "address": "007ce5c8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAircraftClass@@@8",
+   "address": "007ce5e0",
+   "bytes": 28,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_08JKPC@SGRYSMK1?$AA@",
@@ -2714,6 +3248,10 @@
   {
    "symbol": "??RWWCRCEngine@@QAEX_N@Z",
    "address": "00493e80"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?AI@FootClass@@UAEXXZ",

@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1594,
  "code": [
@@ -106,14 +107,14 @@
    "address": "0079b628",
    "bytes": 8,
    "kind": "table",
-   "section": 76
+   "section": 87
   },
   {
    "symbol": "__real@8@3fffc90fdaa22168c000",
    "address": "0079b630",
    "bytes": 8,
    "kind": "table",
-   "section": 77
+   "section": 88
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -124,10 +125,87 @@
   },
   {
    "symbol": "??_7Dial8Class@@6B@",
-   "address": "0079e794",
-   "bytes": 136,
+   "address": "0079e790",
+   "bytes": 140,
    "kind": "vtable",
+   "section": 74
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 64
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GadgetClass@@8",
+   "address": "007b4f38",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 66
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ControlClass@@8",
+   "address": "007b4f50",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 68
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Dial8Class@@8",
+   "address": "007b7840",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 69
+  },
+  {
+   "symbol": "??_R2Dial8Class@@8",
+   "address": "007b7858",
+   "bytes": 17,
+   "kind": "rtti",
+   "section": 70
+  },
+  {
+   "symbol": "??_R3Dial8Class@@8",
+   "address": "007b7870",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 71
+  },
+  {
+   "symbol": "??_R4Dial8Class@@6B@",
+   "address": "007b7880",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 73
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 63
+  },
+  {
+   "symbol": "??_R0?AVGadgetClass@@@8",
+   "address": "007d2f30",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 65
+  },
+  {
+   "symbol": "??_R0?AVControlClass@@@8",
+   "address": "007d2f50",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 67
+  },
+  {
+   "symbol": "??_R0?AVDial8Class@@@8",
+   "address": "007d5c38",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 72
   }
  ],
  "data_ranges": [],
@@ -208,9 +286,75 @@
   },
   {
    "symbol": "??_7Dial8Class@@6B@",
-   "address": "0079e794",
-   "bytes": 136,
+   "address": "0079e790",
+   "bytes": 140,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GadgetClass@@8",
+   "address": "007b4f38",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ControlClass@@8",
+   "address": "007b4f50",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Dial8Class@@8",
+   "address": "007b7840",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2Dial8Class@@8",
+   "address": "007b7858",
+   "bytes": 17,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3Dial8Class@@8",
+   "address": "007b7870",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4Dial8Class@@6B@",
+   "address": "007b7880",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGadgetClass@@@8",
+   "address": "007d2f30",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVControlClass@@@8",
+   "address": "007d2f50",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVDial8Class@@@8",
+   "address": "007d5c38",
+   "bytes": 25,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -231,6 +375,10 @@
   {
    "symbol": "??BSystemTimerClass@@QBEJXZ",
    "address": "0069a430"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GDial8Class@@UAEPAXI@Z",

@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1377,
  "code": [
@@ -111,256 +112,291 @@
  "code_bytes": 4944,
  "data": [
   {
+   "symbol": "??_R1A@?0A@A@WinModemClass@@8",
+   "address": "007c60a0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 3
+  },
+  {
+   "symbol": "??_R2WinModemClass@@8",
+   "address": "007c60b8",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 4
+  },
+  {
+   "symbol": "??_R3WinModemClass@@8",
+   "address": "007c60c0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 5
+  },
+  {
+   "symbol": "??_R4WinModemClass@@6B@",
+   "address": "007c60d0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
    "symbol": "??_C@_02HAGF@OK?$AA@",
    "address": "007d5a40",
    "bytes": 3,
    "kind": "string",
-   "section": 68
+   "section": 73
   },
   {
    "symbol": "??_C@_01PLJA@0?$AA@",
    "address": "007e1a60",
    "bytes": 2,
    "kind": "string",
-   "section": 69
+   "section": 74
   },
   {
    "symbol": "??_C@_04KFCP@Enum?$AA@",
    "address": "007e2808",
    "bytes": 5,
    "kind": "string",
-   "section": 17
+   "section": 22
   },
   {
    "symbol": "??_C@_05BJKG@Modem?$AA@",
    "address": "007e299c",
    "bytes": 6,
    "kind": "string",
-   "section": 15
+   "section": 20
   },
   {
    "symbol": "??_C@_02BKOD@AT?$AA@",
    "address": "007e7ca8",
    "bytes": 3,
    "kind": "string",
-   "section": 52
+   "section": 57
   },
   {
    "symbol": "??_C@_01FEHD@?$AN?$AA@",
    "address": "007e7dc8",
    "bytes": 2,
    "kind": "string",
-   "section": 56
+   "section": 61
   },
   {
    "symbol": "??_C@_01MLA@P?$AA@",
    "address": "007f3268",
    "bytes": 2,
    "kind": "string",
-   "section": 59
+   "section": 64
   },
   {
    "symbol": "??_C@_01KGOM@T?$AA@",
    "address": "007f326c",
    "bytes": 2,
    "kind": "string",
-   "section": 62
+   "section": 67
+  },
+  {
+   "symbol": "??_R0?AVWinModemClass@@@8",
+   "address": "007fc9f0",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 6
   },
   {
    "symbol": "??_C@_0BF@GLCD@Closing?5serial?5port?6?$AA@",
    "address": "007fca0c",
    "bytes": 21,
    "kind": "string",
-   "section": 6
+   "section": 11
   },
   {
    "symbol": "??_C@_0N@IOME@FriendlyName?$AA@",
    "address": "007fca24",
    "bytes": 13,
    "kind": "string",
-   "section": 13
+   "section": 18
   },
   {
    "symbol": "??_C@_04NILH@0000?$AA@",
    "address": "007fca34",
    "bytes": 5,
    "kind": "string",
-   "section": 14
+   "section": 19
   },
   {
    "symbol": "??_C@_04PNFB@Root?$AA@",
    "address": "007fca3c",
    "bytes": 5,
    "kind": "string",
-   "section": 16
+   "section": 21
   },
   {
    "symbol": "??_C@_0CJ@IGCF@SetCommTimeouts?5returned?5error?5c@",
    "address": "007fca44",
    "bytes": 41,
    "kind": "string",
-   "section": 20
+   "section": 25
   },
   {
    "symbol": "??_C@_0CG@EMOK@GetCommState?5returned?5error?5code@",
    "address": "007fca70",
    "bytes": 38,
    "kind": "string",
-   "section": 21
+   "section": 26
   },
   {
    "symbol": "??_C@_0CB@JCGN@SetCommState?5returned?5error?5?$CFs?4?6@",
    "address": "007fca98",
    "bytes": 33,
    "kind": "string",
-   "section": 22
+   "section": 27
   },
   {
    "symbol": "??_C@_0BA@NAJH@Port?5opened?5OK?6?$AA@",
    "address": "007fcabc",
    "bytes": 16,
    "kind": "string",
-   "section": 23
+   "section": 28
   },
   {
    "symbol": "??_C@_0CM@KPPI@Failed?5to?5get?5valid?5port?5handle?4@",
    "address": "007fcacc",
    "bytes": 44,
    "kind": "string",
-   "section": 24
+   "section": 29
   },
   {
    "symbol": "??_C@_0BI@OLEM@Opening?5serial?5port?5?$CFs?6?$AA@",
    "address": "007fcaf8",
    "bytes": 24,
    "kind": "string",
-   "section": 25
+   "section": 30
   },
   {
    "symbol": "??_C@_04CHPO@?2?2?4?2?$AA@",
    "address": "007fcb10",
    "bytes": 5,
    "kind": "string",
-   "section": 26
+   "section": 31
   },
   {
    "symbol": "??_C@_0FN@CMFD@Enter_Failsafe_Mode?5?9?5EscapeComm@",
    "address": "007fcb18",
    "bytes": 93,
    "kind": "string",
-   "section": 29
+   "section": 34
   },
   {
    "symbol": "??_C@_0CB@BEPN@GetCommState?5returned?5error?5?$CFs?4?6@",
    "address": "007fcb78",
    "bytes": 33,
    "kind": "string",
-   "section": 30
+   "section": 35
   },
   {
    "symbol": "??_C@_0CI@HKEN@WinModemClass?5?9?5Entering?5failsaf@",
    "address": "007fcb9c",
    "bytes": 40,
    "kind": "string",
-   "section": 31
+   "section": 36
   },
   {
    "symbol": "??_C@_0FN@EINH@Leave_Failsafe_Mode?5?9?5EscapeComm@",
    "address": "007fcbc4",
    "bytes": 93,
    "kind": "string",
-   "section": 34
+   "section": 39
   },
   {
    "symbol": "??_C@_0CH@LKKO@WinModemClass?5?9?5Leaving?5failsafe@",
    "address": "007fcc24",
    "bytes": 39,
    "kind": "string",
-   "section": 35
+   "section": 40
   },
   {
    "symbol": "??_C@_0ED@NLL@Set_Serial_DTR?5?9?5EscapeCommFunct@",
    "address": "007fcc4c",
    "bytes": 67,
    "kind": "string",
-   "section": 38
+   "section": 43
   },
   {
    "symbol": "??_C@_0CP@PNAC@Reading?5from?5port?5handle?5failed?5@",
    "address": "007fcc90",
    "bytes": 47,
    "kind": "string",
-   "section": 41
+   "section": 46
   },
   {
    "symbol": "??_C@_0EL@LGAL@GetOverlappedResult?5in?5WinModemC@",
    "address": "007fccc0",
    "bytes": 75,
    "kind": "string",
-   "section": 42
+   "section": 47
   },
   {
    "symbol": "??_C@_0CN@JKPG@Writing?5to?5port?5handle?5failed?5wi@",
    "address": "007fcd0c",
    "bytes": 45,
    "kind": "string",
-   "section": 49
+   "section": 54
   },
   {
    "symbol": "??_C@_0BD@LCDB@Send?5to?5modem?3?5?$CFs?6?$AA@",
    "address": "007fcd3c",
    "bytes": 19,
    "kind": "string",
-   "section": 55
+   "section": 60
   },
   {
    "symbol": "??_C@_0BL@OPMN@Appending?5carriage?5return?6?$AA@",
    "address": "007fcd50",
    "bytes": 27,
    "kind": "string",
-   "section": 57
+   "section": 62
   },
   {
    "symbol": "??_C@_0BH@NKJG@Appending?5dial?5string?6?$AA@",
    "address": "007fcd6c",
    "bytes": 23,
    "kind": "string",
-   "section": 58
+   "section": 63
   },
   {
    "symbol": "??_C@_0BE@NNPM@Dial?5type?5is?5pulse?6?$AA@",
    "address": "007fcd84",
    "bytes": 20,
    "kind": "string",
-   "section": 60
+   "section": 65
   },
   {
    "symbol": "??_C@_0BD@JAIA@Dial?5type?5is?5tone?6?$AA@",
    "address": "007fcd98",
    "bytes": 19,
    "kind": "string",
-   "section": 61
+   "section": 66
   },
   {
    "symbol": "??_C@_03ECIG@ATD?$AA@",
    "address": "007fcdac",
    "bytes": 4,
    "kind": "string",
-   "section": 63
+   "section": 68
   },
   {
    "symbol": "??_C@_0BG@BLBP@Creating?5dial?5string?6?$AA@",
    "address": "007fcdb0",
    "bytes": 22,
    "kind": "string",
-   "section": 64
+   "section": 69
   },
   {
    "symbol": "??_C@_05EFDD@ERROR?$AA@",
    "address": "007fcdc8",
    "bytes": 6,
    "kind": "string",
-   "section": 67
+   "section": 72
   }
  ],
  "data_ranges": [],
@@ -368,6 +404,30 @@
  "data_complete": true,
  "kept_elsewhere": [
   {
+   "symbol": "??_R1A@?0A@A@WinModemClass@@8",
+   "address": "007c60a0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2WinModemClass@@8",
+   "address": "007c60b8",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3WinModemClass@@8",
+   "address": "007c60c0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4WinModemClass@@6B@",
+   "address": "007c60d0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
    "symbol": "??_C@_02HAGF@OK?$AA@",
    "address": "007d5a40",
    "bytes": 3,
@@ -414,6 +474,12 @@
    "address": "007f326c",
    "bytes": 2,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVWinModemClass@@@8",
+   "address": "007fc9f0",
+   "bytes": 28,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0BF@GLCD@Closing?5serial?5port?6?$AA@",
@@ -707,6 +773,10 @@
   {
    "symbol": "??BSystemTimerClass@@QBEJXZ",
    "address": "0069a430"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Debug_Printf@@YAXPBDZZ",

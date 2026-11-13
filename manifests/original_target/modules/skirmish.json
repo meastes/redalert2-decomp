@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1115,
  "code": [
@@ -174,10 +175,10 @@
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
-   "address": "007a452c",
-   "bytes": 4,
+   "address": "007a4528",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 80
+   "section": 87
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -185,6 +186,41 @@
    "bytes": 16,
    "kind": "table",
    "section": 3
+  },
+  {
+   "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
+   "address": "007bc618",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 81
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc630",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 82
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc648",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 83
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc658",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 84
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007bc668",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 86
   },
   {
    "symbol": "??_C@_13ECNF@?$AA?5?$AA?$AA@",
@@ -199,6 +235,20 @@
    "bytes": 7,
    "kind": "string",
    "section": 55
+  },
+  {
+   "symbol": "??_R0?AVrc_ptr_base@@@8",
+   "address": "007ddac8",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 80
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
+   "address": "007ddae8",
+   "bytes": 39,
+   "kind": "rtti",
+   "section": 85
   },
   {
    "symbol": "??_C@_0M@EOLM@RandMap?4img?$AA@",
@@ -339,8 +389,8 @@
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
-   "address": "007a452c",
-   "bytes": 4,
+   "address": "007a4528",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
@@ -348,6 +398,36 @@
    "address": "007ab4e8",
    "bytes": 16,
    "kind": "table"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
+   "address": "007bc618",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc630",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc648",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
+   "address": "007bc658",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
+   "address": "007bc668",
+   "bytes": 20,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_13ECNF@?$AA?5?$AA?$AA@",
@@ -360,6 +440,18 @@
    "address": "007db8f4",
    "bytes": 7,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVrc_ptr_base@@@8",
+   "address": "007ddac8",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
+   "address": "007ddae8",
+   "bytes": 39,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0M@EOLM@RandMap?4img?$AA@",
@@ -483,6 +575,10 @@
   {
    "symbol": "??4WideString@@QAEAAV0@PBG@Z",
    "address": "0076fb70"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Blit_Preview@MapPreviewClass@@QAEXPAUHWND__@@@Z",

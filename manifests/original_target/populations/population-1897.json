@@ -4,8 +4,8 @@
     "id": "population-1897",
     "inventory_sha256": "b86b0654de848483585292da3f6076ccedec9b47d67e1fcffbb67877e74fdc06",
     "gaps_sha256": "b9a14468ec7cb217b8ab97fdf872f211f67ad68d4ffa63b3d43b932b7cc7bc43",
-    "historical_population_sha256": "ad035ff8b87a4d9eaf45a2ac74ecf40c6860489ea63b9b90636b8618c7b848ee",
-    "historical_acceptance_sha256": "86db8286e42eb5848ee2efd42c151f7ecfbd67ff737d63080773f9dcd8065b7c"
+    "historical_population_sha256": "9b75224aca9833f1a2d81deb4d9bc77095e1dd3be8c79c69b41acc1d0cca8fba",
+    "historical_acceptance_sha256": "f9d8f1362300eb127a94789df8805c71fd6c164e70ef7e4ee846e8ba752127df"
   },
   "references": {
     "??RCRCEngine@@QAEJPBXH@Z": 4800448,
@@ -3443,7 +3443,43 @@
     "??_EMapSelect@@UAEPAXI@Z": 5832096,
     "??_EPlayerProfile@@UAEPAXI@Z": 7577744,
     "??_ECacheStraw@@UAEPAXI@Z": 5311184,
-    "??_EWideString@@QAEPAXI@Z": 6296624
+    "??_EWideString@@QAEPAXI@Z": 6296624,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVMapClass@@@8": 8181384,
+    "??_R0?AVDisplayClass@@@8": 8181408,
+    "??_R0?AVRadarClass@@@8": 8181440,
+    "??_R0?AVINIClass@@@8": 8183560,
+    "??_R0?AVGenericNode@@@8": 8183616,
+    "??_R0?AVGenericList@@@8": 8183648,
+    "??_R0?AVAbstractClass@@@8": 8184384,
+    "??_R0?AVSurface@@@8": 8184496,
+    "??_R0?AVXSurface@@@8": 8184520,
+    "??_R0?AVObjectClass@@@8": 8185160,
+    "??_R0?AVAnimClass@@@8": 8187032,
+    "??_R0?AVBuildingClass@@@8": 8189608,
+    "??_R0?AVBuildingTypeClass@@@8": 8191376,
+    "??_R0?AVBulletClass@@@8": 8196624,
+    "??_R0?AVPipe@@@8": 8199824,
+    "??_R0?AVStraw@@@8": 8199872,
+    "??_R0?AVFileStraw@@@8": 8199896,
+    "??_R0?AVFilePipe@@@8": 8199928,
+    "??_R0?AVCellClass@@@8": 8203352,
+    "??_R0?AUILocomotion@@@8": 8216272,
+    "??_R0?AVFoggedObjectClass@@@8": 8225112,
+    "??_R0?AVInfantryClass@@@8": 8236736,
+    "??_R0?AVCacheStraw@@@8": 8238120,
+    "??_R0?AVMapSelect@@@8": 8264576,
+    "??_R0?AVMixFileClass@@@8": 8265192,
+    "??_R0?AVMSShapeAnim@@@8": 8280088,
+    "??_R0?AVMSPrintAnim@@@8": 8280272,
+    "??_R0?AVTactical@@@8": 8350296,
+    "??_R0?AVTeamClass@@@8": 8351056,
+    "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
+    "??_R0?AVWaveClass@@@8": 8369160,
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "??_R0?AVPlayerProfile@@@8": 8376904
   },
   "regions": [
     {
@@ -3455,7 +3491,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 38,
       "body_sha256": "9fde4f83a7b772fe7a43bf5c80d93f8efee2a84abc620d5f8da1ae4d30b44ad1",
@@ -3497,7 +3534,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 68,
       "body_sha256": "2313ed1b3af2204ef562289ab8e8c82cd9742263729f886de73d176eb55623db",
@@ -3531,7 +3569,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 56,
       "body_sha256": "5de1f5e2aed7ff2b57666f5e7f3866e039501f240fa77092b285eb3bfabcad55",
@@ -3573,7 +3612,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 68,
       "body_sha256": "79178da5d3aa2ee150dade4ffca134684296a11068ea45d88a63221f7028a4bc",

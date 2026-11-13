@@ -4,8 +4,8 @@
     "id": "population-3672",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f409a440a2f1900b341eea41b1d1fcab1b9529079c03a8259cc4f6737a867e1e",
-    "historical_acceptance_sha256": "62fe500fae81916a782d6652c28dc360d1e3eb20eea6eed9db732955ff2c9722"
+    "historical_population_sha256": "3c69923e8bfff90ec7271ac30540cadbffbf284300065142ee4b3f365122d510",
+    "historical_acceptance_sha256": "b2521e46bf33e4a59e01d11f19a09aec10fe1cc69cf1cb4fe8814aa39d51d3b1"
   },
   "references": {
     "?Put@Pipe@@UAEHPBXH@Z": 6351600,
@@ -504,7 +504,11 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVCCINIClass@@@8": 8183584,
+    "??_R0?AVPipe@@@8": 8199824,
+    "??_R0?AVSHAPipe@@@8": 8199848
   },
   "regions": [
     {
@@ -516,7 +520,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 38,
       "body_sha256": "804ef2314282547a3bd396b4e4c5161ff010c8828a4ca517c6949bcf521898d9",
@@ -558,7 +563,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 16,
       "body_sha256": "951b1ba8a750b94a743fe0a1aa9f4cbae64bd97841f4774c79cf4865658cac13",

@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 804,
  "code": [
@@ -343,234 +344,353 @@
   },
   {
    "symbol": "??_7UDPInterfaceClass@@6B@",
-   "address": "007afb2c",
-   "bytes": 124,
+   "address": "007afb28",
+   "bytes": 128,
    "kind": "vtable",
-   "section": 40
+   "section": 54
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAE@@6B@",
-   "address": "007afbac",
-   "bytes": 28,
+   "address": "007afba8",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 41
+   "section": 55
   },
   {
    "symbol": "??_7?$VectorClass@PAE@@6B@",
-   "address": "007afbcc",
-   "bytes": 28,
+   "address": "007afbc8",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 54
+   "section": 71
+  },
+  {
+   "symbol": "??_R1A@?0A@A@WinsockInterfaceClass@@8",
+   "address": "007c6620",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAE@@8",
+   "address": "007c6750",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAE@@8",
+   "address": "007c6768",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAE@@8",
+   "address": "007c6780",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAE@@8",
+   "address": "007c6790",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAE@@6B@",
+   "address": "007c67a0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R1A@?0A@A@UDPInterfaceClass@@8",
+   "address": "007c67b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R2UDPInterfaceClass@@8",
+   "address": "007c67d0",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R3UDPInterfaceClass@@8",
+   "address": "007c67e0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R4UDPInterfaceClass@@6B@",
+   "address": "007c67f0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAE@@8",
+   "address": "007c6804",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 68
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAE@@8",
+   "address": "007c6810",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 69
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAE@@6B@",
+   "address": "007c6820",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 70
   },
   {
    "symbol": "??_C@_0CF@NPCK@gethostbyname?5failed?$CB?5Error?5code@",
    "address": "007e6554",
    "bytes": 37,
    "kind": "string",
-   "section": 87
+   "section": 104
   },
   {
    "symbol": "??_C@_0M@IBML@?$CFd?4?$CFd?4?$CFd?4?$CFd?$AA@",
    "address": "007f1fb4",
    "bytes": 12,
    "kind": "string",
-   "section": 61
+   "section": 78
   },
   {
    "symbol": "??_C@_0BN@JDKF@About?5to?5call?5gethostbyname?6?$AA@",
    "address": "007ff740",
    "bytes": 29,
    "kind": "string",
-   "section": 88
+   "section": 105
+  },
+  {
+   "symbol": "??_R0?AVWinsockInterfaceClass@@@8",
+   "address": "008005f0",
+   "bytes": 36,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAE@@@8",
+   "address": "00800e98",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 40
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAE@@@8",
+   "address": "00800eb8",
+   "bytes": 39,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R0?AVUDPInterfaceClass@@@8",
+   "address": "00800ee0",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 52
   },
   {
    "symbol": "??_C@_0CC@PEFM@Primary?5UDP?5Socket?5init?5complete@",
    "address": "00800f00",
    "bytes": 34,
    "kind": "string",
-   "section": 64
+   "section": 81
   },
   {
    "symbol": "??_C@_0CA@IAOD@Bind?5failed?5with?5error?5code?5?$CFd?6?$AA@",
    "address": "00800f24",
    "bytes": 32,
    "kind": "string",
-   "section": 65
+   "section": 82
   },
   {
    "symbol": "??_C@_0CJ@GDHB@About?5to?5bind?5the?5UDP?5socket?5to?5@",
    "address": "00800f44",
    "bytes": 41,
    "kind": "string",
-   "section": 66
+   "section": 83
   },
   {
    "symbol": "??_C@_0CC@FMML@About?5to?5open?5primary?5UDP?5socket@",
    "address": "00800f70",
    "bytes": 34,
    "kind": "string",
-   "section": 67
+   "section": 84
   },
   {
    "symbol": "??_C@_0CA@NDJO@Spare?5UDP?5Socket?5init?5complete?6?$AA@",
    "address": "00800f94",
    "bytes": 32,
    "kind": "string",
-   "section": 70
+   "section": 87
   },
   {
    "symbol": "??_C@_0CI@IGHL@Failed?5to?5bind?5spare?5socket?5to?5p@",
    "address": "00800fb4",
    "bytes": 40,
    "kind": "string",
-   "section": 71
+   "section": 88
   },
   {
    "symbol": "??_C@_0BF@OELP@Got?5spare?5socket?5?$CFd?6?$AA@",
    "address": "00800fdc",
    "bytes": 21,
    "kind": "string",
-   "section": 72
+   "section": 89
   },
   {
    "symbol": "??_C@_0CA@NPOB@About?5to?5open?5spare?5UDP?5socket?6?$AA@",
    "address": "00800ff4",
    "bytes": 32,
    "kind": "string",
-   "section": 73
+   "section": 90
   },
   {
    "symbol": "??_C@_0BJ@LEI@Closing?5spare?5socket?5?$CFd?6?$AA@",
    "address": "00801014",
    "bytes": 25,
    "kind": "string",
-   "section": 76
+   "section": 93
   },
   {
    "symbol": "??_C@_0CE@LHNC@Alternate?5UDP?5Socket?5init?5comple@",
    "address": "00801030",
    "bytes": 36,
    "kind": "string",
-   "section": 83
+   "section": 100
   },
   {
    "symbol": "??_C@_0BO@OJGD@About?5to?5bind?5the?5UDP?5socket?6?$AA@",
    "address": "00801054",
    "bytes": 30,
    "kind": "string",
-   "section": 84
+   "section": 101
   },
   {
    "symbol": "??_C@_0CE@HMIH@About?5to?5open?5alternate?5UDP?5sock@",
    "address": "00801074",
    "bytes": 36,
    "kind": "string",
-   "section": 85
+   "section": 102
   },
   {
    "symbol": "??_C@_0CC@GFGP@Found?5local?5address?3?5?$CFd?4?$CFd?4?$CFd?4?$CFd@",
    "address": "00801098",
    "bytes": 34,
    "kind": "string",
-   "section": 86
+   "section": 103
   },
   {
    "symbol": "??_C@_0BD@PBIF@Host?5name?5is?5?8?$CFs?8?6?$AA@",
    "address": "008010bc",
    "bytes": 19,
    "kind": "string",
-   "section": 89
+   "section": 106
   },
   {
    "symbol": "??_C@_0BO@OJIG@About?5to?5query?5the?5host?5name?6?$AA@",
    "address": "008010d0",
    "bytes": 30,
    "kind": "string",
-   "section": 90
+   "section": 107
   },
   {
    "symbol": "??_C@_0CG@MABK@Async?5select?5failed?5on?5spare?5soc@",
    "address": "008010f0",
    "bytes": 38,
    "kind": "string",
-   "section": 97
+   "section": 114
   },
   {
    "symbol": "??_C@_0DB@OJNJ@Marking?5address?5?$CFd?4?$CFd?4?$CFd?4?$CFd?5?$DL?5?$CFd@",
    "address": "00801118",
    "bytes": 49,
    "kind": "string",
-   "section": 102
+   "section": 119
   },
   {
    "symbol": "??_C@_0DM@HNIM@Throwing?5away?5malformed?5packet?5f@",
    "address": "0080114c",
    "bytes": 60,
    "kind": "string",
-   "section": 109
+   "section": 126
   },
   {
    "symbol": "??_C@_0BL@DGAO@recvfrom?5?$CFd?4?$CFd?4?$CFd?4?$CFd?5?$DL?5?$CFd?6?$AA@",
    "address": "00801188",
    "bytes": 27,
    "kind": "string",
-   "section": 110
+   "section": 127
   },
   {
    "symbol": "??_C@_0BN@NKKG@FD_READ?5?9?5Got?5error?5code?5?$CFd?6?$AA@",
    "address": "008011a4",
    "bytes": 29,
    "kind": "string",
-   "section": 111
+   "section": 128
   },
   {
    "symbol": "??_C@_0CM@JJEL@FD_WRITE?5?9?5?$CFd?4?$CFd?4?$CFd?4?$CFd?5?$DL?5?$CFd?5is?5u@",
    "address": "008011c4",
    "bytes": 44,
    "kind": "string",
-   "section": 112
+   "section": 129
   },
   {
    "symbol": "??_C@_0BK@CMAK@sendto?5returned?5error?5?$CFd?6?$AA@",
    "address": "008011f0",
    "bytes": 26,
    "kind": "string",
-   "section": 113
+   "section": 130
   },
   {
    "symbol": "??_C@_0BJ@KJOH@sendto?5?$CFd?4?$CFd?4?$CFd?4?$CFd?5?$DL?5?$CFd?6?$AA@",
    "address": "0080120c",
    "bytes": 25,
    "kind": "string",
-   "section": 114
+   "section": 131
   },
   {
    "symbol": "??_C@_0CP@OHOC@FD_WRITE?5?9?5No?5OutBuffers?5left?5?9?5@",
    "address": "00801228",
    "bytes": 47,
    "kind": "string",
-   "section": 115
+   "section": 132
   },
   {
    "symbol": "??_C@_0DC@HLE@FD_WRITE?5?9?5No?5AltOutBuffers?5left@",
    "address": "00801258",
    "bytes": 50,
    "kind": "string",
-   "section": 116
+   "section": 133
   },
   {
    "symbol": "??_C@_0BO@HLIP@FD_WRITE?5?9?5Got?5error?5code?5?$CFd?6?$AA@",
    "address": "0080128c",
    "bytes": 30,
    "kind": "string",
-   "section": 117
+   "section": 134
   },
   {
    "symbol": "??_C@_0BM@HFGK@FD_WRITE?5?9?5Using?5socket?5?$CFd?6?$AA@",
    "address": "008012ac",
    "bytes": 28,
    "kind": "string",
-   "section": 118
+   "section": 135
   }
  ],
  "data_ranges": [],
@@ -633,21 +753,99 @@
   },
   {
    "symbol": "??_7UDPInterfaceClass@@6B@",
-   "address": "007afb2c",
-   "bytes": 124,
+   "address": "007afb28",
+   "bytes": 128,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAE@@6B@",
-   "address": "007afbac",
-   "bytes": 28,
+   "address": "007afba8",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@PAE@@6B@",
-   "address": "007afbcc",
-   "bytes": 28,
+   "address": "007afbc8",
+   "bytes": 32,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@WinsockInterfaceClass@@8",
+   "address": "007c6620",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAE@@8",
+   "address": "007c6750",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAE@@8",
+   "address": "007c6768",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAE@@8",
+   "address": "007c6780",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAE@@8",
+   "address": "007c6790",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAE@@6B@",
+   "address": "007c67a0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@UDPInterfaceClass@@8",
+   "address": "007c67b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2UDPInterfaceClass@@8",
+   "address": "007c67d0",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3UDPInterfaceClass@@8",
+   "address": "007c67e0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4UDPInterfaceClass@@6B@",
+   "address": "007c67f0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAE@@8",
+   "address": "007c6804",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAE@@8",
+   "address": "007c6810",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAE@@6B@",
+   "address": "007c6820",
+   "bytes": 20,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0CF@NPCK@gethostbyname?5failed?$CB?5Error?5code@",
@@ -666,6 +864,30 @@
    "address": "007ff740",
    "bytes": 29,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVWinsockInterfaceClass@@@8",
+   "address": "008005f0",
+   "bytes": 36,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAE@@@8",
+   "address": "00800e98",
+   "bytes": 32,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAE@@@8",
+   "address": "00800eb8",
+   "bytes": 39,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVUDPInterfaceClass@@@8",
+   "address": "00800ee0",
+   "bytes": 32,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0CC@PEFM@Primary?5UDP?5Socket?5init?5complete@",
@@ -863,6 +1085,10 @@
   {
    "symbol": "??RRandom2Class@@QAEHHH@Z",
    "address": "006388a0"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$DynamicVectorClass@PAE@@UAEPAXI@Z",

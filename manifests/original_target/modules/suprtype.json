@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 550,
  "code": [
@@ -255,7 +256,7 @@
    "address": "0079b610",
    "bytes": 8,
    "kind": "table",
-   "section": 72
+   "section": 97
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -266,164 +267,339 @@
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BINoticeSource@@@",
-   "address": "007ac28c",
-   "bytes": 4,
+   "address": "007ac288",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 42
+   "section": 67
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BINoticeSink@@@",
-   "address": "007ac294",
-   "bytes": 4,
+   "address": "007ac290",
+   "bytes": 8,
    "kind": "vtable",
-   "section": 43
+   "section": 68
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BIRTTITypeInfo@@@",
-   "address": "007ac29c",
-   "bytes": 24,
+   "address": "007ac298",
+   "bytes": 28,
    "kind": "vtable",
-   "section": 44
+   "section": 69
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BIPersistStream@@@",
-   "address": "007ac2b8",
-   "bytes": 112,
+   "address": "007ac2b4",
+   "bytes": 116,
    "kind": "vtable",
-   "section": 45
+   "section": 70
   },
   {
    "symbol": "__real@4@4008e100000000000000",
    "address": "007ac328",
    "bytes": 4,
    "kind": "table",
-   "section": 71
+   "section": 96
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 55
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractTypeClass@@8",
+   "address": "007b3210",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 61
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BINoticeSource@@@",
+   "address": "007c3250",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BINoticeSink@@@",
+   "address": "007c3268",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BIRTTITypeInfo@@@",
+   "address": "007c3280",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R1A@?0A@A@SuperWeaponTypeClass@@8",
+   "address": "007c3298",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 62
+  },
+  {
+   "symbol": "??_R2SuperWeaponTypeClass@@8",
+   "address": "007c32b0",
+   "bytes": 41,
+   "kind": "rtti",
+   "section": 63
+  },
+  {
+   "symbol": "??_R3SuperWeaponTypeClass@@8",
+   "address": "007c32e0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 64
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BIPersistStream@@@",
+   "address": "007c32f0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 66
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 52
   },
   {
    "symbol": "??_C@_0L@GMMI@WeaponType?$AA@",
    "address": "007cdcb4",
    "bytes": 11,
    "kind": "string",
-   "section": 85
+   "section": 110
   },
   {
    "symbol": "??_C@_06NMFG@Action?$AA@",
    "address": "007cdcc8",
    "bytes": 7,
    "kind": "string",
-   "section": 84
+   "section": 109
   },
   {
    "symbol": "??_C@_06CPHF@?$DMnone?$DO?$AA@",
    "address": "007cdecc",
    "bytes": 7,
    "kind": "string",
-   "section": 94
+   "section": 119
   },
   {
    "symbol": "??_C@_04KIKH@none?$AA@",
    "address": "007ce0ec",
    "bytes": 5,
    "kind": "string",
-   "section": 93
+   "section": 118
+  },
+  {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R0?AVAbstractTypeClass@@@8",
+   "address": "007ce260",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 60
   },
   {
    "symbol": "??_C@_04BOIE@?4SHP?$AA@",
    "address": "007ced14",
    "bytes": 5,
    "kind": "string",
-   "section": 57
+   "section": 82
   },
   {
    "symbol": "??_C@_0L@PJAI@XXICON?4SHP?$AA@",
    "address": "007d61bc",
    "bytes": 11,
    "kind": "string",
-   "section": 56
+   "section": 81
   },
   {
    "symbol": "??_C@_04FCOP@Type?$AA@",
    "address": "007d9eec",
    "bytes": 5,
    "kind": "string",
-   "section": 78
+   "section": 103
+  },
+  {
+   "symbol": "??_R0?AVSuperWeaponTypeClass@@@8",
+   "address": "007f6678",
+   "bytes": 35,
+   "kind": "rtti",
+   "section": 65
   },
   {
    "symbol": "??_C@_0N@KDGD@SidebarImage?$AA@",
    "address": "007f669c",
    "bytes": 13,
    "kind": "string",
-   "section": 70
+   "section": 95
   },
   {
    "symbol": "??_C@_0N@OABL@RechargeTime?$AA@",
    "address": "007f66ac",
    "bytes": 13,
    "kind": "string",
-   "section": 73
+   "section": 98
   },
   {
    "symbol": "??_C@_0O@NIFP@ManualControl?$AA@",
    "address": "007f66bc",
    "bytes": 14,
    "kind": "string",
-   "section": 74
+   "section": 99
   },
   {
    "symbol": "??_C@_0P@INHI@UseChargeDrain?$AA@",
    "address": "007f66cc",
    "bytes": 15,
    "kind": "string",
-   "section": 75
+   "section": 100
   },
   {
    "symbol": "??_C@_0M@GIBM@AuxBuilding?$AA@",
    "address": "007f66dc",
    "bytes": 12,
    "kind": "string",
-   "section": 76
+   "section": 101
   },
   {
    "symbol": "??_C@_0N@NMHE@PreDependent?$AA@",
    "address": "007f66e8",
    "bytes": 13,
    "kind": "string",
-   "section": 77
+   "section": 102
   },
   {
    "symbol": "??_C@_09BEDK@ShowTimer?$AA@",
    "address": "007f66f8",
    "bytes": 10,
    "kind": "string",
-   "section": 79
+   "section": 104
   },
   {
    "symbol": "??_C@_09IJCF@PostClick?$AA@",
    "address": "007f6704",
    "bytes": 10,
    "kind": "string",
-   "section": 80
+   "section": 105
   },
   {
    "symbol": "??_C@_08OABN@PreClick?$AA@",
    "address": "007f6710",
    "bytes": 9,
    "kind": "string",
-   "section": 81
+   "section": 106
   },
   {
    "symbol": "??_C@_0BF@DLOH@DisableableFromShell?$AA@",
    "address": "007f671c",
    "bytes": 21,
    "kind": "string",
-   "section": 82
+   "section": 107
   },
   {
    "symbol": "??_C@_09MOIO@IsPowered?$AA@",
    "address": "007f6734",
    "bytes": 10,
    "kind": "string",
-   "section": 83
+   "section": 108
   }
  ],
  "data_ranges": [],
@@ -492,26 +668,26 @@
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BINoticeSource@@@",
-   "address": "007ac28c",
-   "bytes": 4,
+   "address": "007ac288",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BINoticeSink@@@",
-   "address": "007ac294",
-   "bytes": 4,
+   "address": "007ac290",
+   "bytes": 8,
    "kind": "vtable"
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BIRTTITypeInfo@@@",
-   "address": "007ac29c",
-   "bytes": 24,
+   "address": "007ac298",
+   "bytes": 28,
    "kind": "vtable"
   },
   {
    "symbol": "??_7SuperWeaponTypeClass@@6BIPersistStream@@@",
-   "address": "007ac2b8",
-   "bytes": 112,
+   "address": "007ac2b4",
+   "bytes": 116,
    "kind": "vtable"
   },
   {
@@ -519,6 +695,114 @@
    "address": "007ac328",
    "bytes": 4,
    "kind": "table"
+  },
+  {
+   "symbol": "??_R1M@?0A@A@INoticeSource@@8",
+   "address": "007b30b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R17?0A@A@INoticeSink@@8",
+   "address": "007b30d0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@A@IRTTITypeInfo@@8",
+   "address": "007b3100",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractClass@@8",
+   "address": "007b3160",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@AbstractTypeClass@@8",
+   "address": "007b3210",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BINoticeSource@@@",
+   "address": "007c3250",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BINoticeSink@@@",
+   "address": "007c3268",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BIRTTITypeInfo@@@",
+   "address": "007c3280",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@SuperWeaponTypeClass@@8",
+   "address": "007c3298",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2SuperWeaponTypeClass@@8",
+   "address": "007c32b0",
+   "bytes": 41,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3SuperWeaponTypeClass@@8",
+   "address": "007c32e0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4SuperWeaponTypeClass@@6BIPersistStream@@@",
+   "address": "007c32f0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVINoticeSink@@@8",
+   "address": "007cd618",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0L@GMMI@WeaponType?$AA@",
@@ -545,6 +829,42 @@
    "kind": "string"
   },
   {
+   "symbol": "??_R0?AVINoticeSource@@@8",
+   "address": "007ce1c8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIRTTITypeInfo@@@8",
+   "address": "007ce1e8",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAbstractClass@@@8",
+   "address": "007ce240",
+   "bytes": 28,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVAbstractTypeClass@@@8",
+   "address": "007ce260",
+   "bytes": 32,
+   "kind": "rtti"
+  },
+  {
    "symbol": "??_C@_04BOIE@?4SHP?$AA@",
    "address": "007ced14",
    "bytes": 5,
@@ -561,6 +881,12 @@
    "address": "007d9eec",
    "bytes": 5,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVSuperWeaponTypeClass@@@8",
+   "address": "007f6678",
+   "bytes": 35,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0N@KDGD@SidebarImage?$AA@",
@@ -696,6 +1022,10 @@
   {
    "symbol": "??RWWCRCEngine@@QAEX_N@Z",
    "address": "00493e80"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?AI@AbstractClass@@UAEXXZ",

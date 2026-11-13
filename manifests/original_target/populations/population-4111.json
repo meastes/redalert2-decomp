@@ -4,8 +4,8 @@
     "id": "population-4111",
     "inventory_sha256": "daf8b3c6312010a3611c5b8613ecc0bcee9407e4270bd5366701c6ca0630db6b",
     "gaps_sha256": "0df21741f4f262a1dcf9378e9e8fc39e72ac825777346993cd2e809edd2b7f80",
-    "historical_population_sha256": "10e1af9694fc9588d4ddae1fac12b1bc4ab1846044be75823362167a72bfb8b7",
-    "historical_acceptance_sha256": "b3abd104c52cea20368df56b11ef09e2734e18dec302948acd17f293f5c8c21b"
+    "historical_population_sha256": "48996757835710cf3c44fe81d93fe301b1f5e491ede64f0ce02c205038f19534",
+    "historical_acceptance_sha256": "99cd000e6c2aa0f004e64d473438d55153384511095b09d7114b4c0a74eac212"
   },
   "references": {
     "?Rasterize_Line_Span_0061c0a0@@YIXHHHHHHAAPAUPoint2D@@@Z": 6406304,
@@ -558,7 +558,20 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
-    "??_EXSurface@@UAEPAXI@Z": 4264736
+    "??_EXSurface@@UAEPAXI@Z": 4264736,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVMapClass@@@8": 8181384,
+    "??_R0?AVDisplayClass@@@8": 8181408,
+    "??_R0?AVRadarClass@@@8": 8181440,
+    "??_R0?AVSurface@@@8": 8184496,
+    "??_R0?AVXSurface@@@8": 8184520,
+    "??_R0?AVCellClass@@@8": 8203352,
+    "??_R0?AVFoggedObjectClass@@@8": 8225112,
+    "??_R0?AVMSShapeAnim@@@8": 8280088,
+    "??_R0?AVMSPrintAnim@@@8": 8280272,
+    "??_R0?AVTactical@@@8": 8350296,
+    "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
+    "??_R0?AVWaveClass@@@8": 8369160
   },
   "regions": [
     {
@@ -570,7 +583,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 602,
       "body_sha256": "3f7aa1463a1b36acd9531feabc311de59c9b2bd8ae6f8edc19567873b06edd3c",
@@ -620,7 +634,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 439,
       "body_sha256": "6ade5c4a7e178fa7672650e8680577c176f9fcdeb3edf35ee56102d3dad7e559",

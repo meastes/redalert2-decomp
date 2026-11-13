@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 699,
  "code": [
@@ -64,10 +65,59 @@
  "data": [
   {
    "symbol": "??_7NullModemConnClass@@6B@",
-   "address": "007a73c8",
-   "bytes": 40,
+   "address": "007a73c4",
+   "bytes": 44,
    "kind": "vtable",
+   "section": 10
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConnectionClass@@8",
+   "address": "007b5110",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 4
+  },
+  {
+   "symbol": "??_R1A@?0A@A@NullModemConnClass@@8",
+   "address": "007bf270",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 5
+  },
+  {
+   "symbol": "??_R2NullModemConnClass@@8",
+   "address": "007bf288",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 6
+  },
+  {
+   "symbol": "??_R3NullModemConnClass@@8",
+   "address": "007bf298",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R4NullModemConnClass@@6B@",
+   "address": "007bf2a8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 9
+  },
+  {
+   "symbol": "??_R0?AVConnectionClass@@@8",
+   "address": "007d3100",
+   "bytes": 30,
+   "kind": "rtti",
    "section": 3
+  },
+  {
+   "symbol": "??_R0?AVNullModemConnClass@@@8",
+   "address": "007e7450",
+   "bytes": 33,
+   "kind": "rtti",
+   "section": 8
   }
  ],
  "data_ranges": [],
@@ -76,9 +126,51 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7NullModemConnClass@@6B@",
-   "address": "007a73c8",
-   "bytes": 40,
+   "address": "007a73c4",
+   "bytes": 44,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConnectionClass@@8",
+   "address": "007b5110",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@NullModemConnClass@@8",
+   "address": "007bf270",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2NullModemConnClass@@8",
+   "address": "007bf288",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3NullModemConnClass@@8",
+   "address": "007bf298",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4NullModemConnClass@@6B@",
+   "address": "007bf2a8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVConnectionClass@@@8",
+   "address": "007d3100",
+   "bytes": 30,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVNullModemConnClass@@@8",
+   "address": "007e7450",
+   "bytes": 33,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -118,6 +210,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Discard_Undeliverable_Packets@ConnectionClass@@UAEHXZ",

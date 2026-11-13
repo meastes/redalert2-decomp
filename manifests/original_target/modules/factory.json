@@ -386,20 +386,6 @@
    "bytes": 96,
    "kind": "vtable",
    "section": 43
-  },
-  {
-   "symbol": "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f44",
-   "bytes": 28,
-   "kind": "vtable",
-   "section": 44
-  },
-  {
-   "symbol": "??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f64",
-   "bytes": 28,
-   "kind": "vtable",
-   "section": 47
   }
  ],
  "data_ranges": [],
@@ -482,18 +468,6 @@
    "symbol": "??_7FactoryClass@@6BIPersistStream@@@",
    "address": "007a0ee0",
    "bytes": 96,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$DynamicVectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f44",
-   "bytes": 28,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$VectorClass@PAVTechnoTypeClass@@@@6B@",
-   "address": "007a0f64",
-   "bytes": 28,
    "kind": "vtable"
   }
  ],
@@ -1367,6 +1341,14 @@
   {
    "symbol": "_$S3",
    "reason": "no original address bound"
+  },
+  {
+   "symbol": null,
+   "reason": "bytes differ from the original"
+  },
+  {
+   "symbol": null,
+   "reason": "bytes differ from the original"
   }
  ],
  "stand_in_references": [

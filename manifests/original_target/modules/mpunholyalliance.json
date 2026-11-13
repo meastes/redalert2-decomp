@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 641,
  "code": [
@@ -193,10 +194,59 @@
   },
   {
    "symbol": "??_7UnholyAlliance@@6B@",
-   "address": "007a6c84",
-   "bytes": 180,
+   "address": "007a6c80",
+   "bytes": 184,
    "kind": "vtable",
+   "section": 47
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MultiplayerGameMode@@8",
+   "address": "007bdf80",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R1A@?0A@A@UnholyAlliance@@8",
+   "address": "007be498",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R2UnholyAlliance@@8",
+   "address": "007be4b0",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R3UnholyAlliance@@8",
+   "address": "007be4c0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R4UnholyAlliance@@6B@",
+   "address": "007be4d0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R0?AVMultiplayerGameMode@@@8",
+   "address": "007e3350",
+   "bytes": 34,
+   "kind": "rtti",
    "section": 40
+  },
+  {
+   "symbol": "??_R0?AVUnholyAlliance@@@8",
+   "address": "007e57d0",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 45
   }
  ],
  "data_ranges": [],
@@ -259,9 +309,51 @@
   },
   {
    "symbol": "??_7UnholyAlliance@@6B@",
-   "address": "007a6c84",
-   "bytes": 180,
+   "address": "007a6c80",
+   "bytes": 184,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@MultiplayerGameMode@@8",
+   "address": "007bdf80",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@UnholyAlliance@@8",
+   "address": "007be498",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2UnholyAlliance@@8",
+   "address": "007be4b0",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3UnholyAlliance@@8",
+   "address": "007be4c0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4UnholyAlliance@@6B@",
+   "address": "007be4d0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVMultiplayerGameMode@@@8",
+   "address": "007e3350",
+   "bytes": 34,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVUnholyAlliance@@@8",
+   "address": "007e57d0",
+   "bytes": 29,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -293,6 +385,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?AssignStartingPositionsToHouse@MultiplayerGameMode@@UAE?AVCell@@HAAV?$DynamicVectorClass@VCell@@@@PA_N@Z",
