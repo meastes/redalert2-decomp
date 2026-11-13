@@ -123,7 +123,7 @@ def main():
                 break
         log = (out.parent / 'join-gate-native-ctest.log')
         text = log.read_text() if log.exists() else ''
-        passed = re.search(r'(\d+)% tests passed, (\d+) tests failed out of (\d+)', text)
+        passed = re.search(r'\d+% tests passed(?:, \d+ tests failed)? out of \d+', text)
         closure = re.search(r'link-closure baseline: (\d+) undefined \(baseline (\d+)\) ok', text)
         if closure is None and (native / 'Testing/Temporary/LastTest.log').exists():
             closure = re.search(r'link-closure baseline: (\d+) undefined \(baseline (\d+)\) ok',

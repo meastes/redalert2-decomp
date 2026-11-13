@@ -1985,7 +1985,7 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
         for unit, p in plan.items():
             if not p['candidates']:
                 continue
-            text, _ = place_in_address_order(read(p['module']), p['entries'], sorted(p['chunks'].items()))
+            text, _ = place_in_address_order(read(p['module']), p['entries'], sorted((e, p['chunks'][e]) for e in p['candidates']))
             draft = attempt / (unit + '.cpp')
             catalog_io.write_text_lf(draft, text)
             spec_modules[p['module']] = dict(draft=draft.relative_to(REPOSITORY).as_posix(),
