@@ -72,9 +72,9 @@
 // by HeaderStatics_empty_rect_init_00494320.cpp; no source of its own.
 
 
-// UnknownTab4EEC::UnknownTab4EEC() (0x00494510): TibSun's CreditClass constructor.
+// CreditClass::CreditClass() (0x00494510): TibSun's CreditClass constructor.
 
-UnknownTab4EEC::UnknownTab4EEC() :
+CreditClass::CreditClass() :
     unknown_00(0),
     unknown_04(0),
     unknown_08(false),
@@ -85,9 +85,9 @@ UnknownTab4EEC::UnknownTab4EEC() :
 }
 
 
-// UnknownTab4EEC::Unknown_00494530(bool forced) (0x00494530): TibSun's CreditClass::Graphic_Logic.
+// CreditClass::Unknown_00494530(bool forced) (0x00494530): TibSun's CreditClass::Graphic_Logic.
 
-void UnknownTab4EEC::Unknown_00494530(bool forced)
+void CreditClass::Unknown_00494530(bool forced)
 {
     if (forced || unknown_08) {
         int xx = unknown_surface_839948->Get_Width() / 2;
@@ -111,9 +111,9 @@ void UnknownTab4EEC::Unknown_00494530(bool forced)
 }
 
 
-// UnknownTab4EEC::Unknown_00494650(bool forced) (0x00494650): TibSun's CreditClass::AI.
+// CreditClass::Unknown_00494650(bool forced) (0x00494650): TibSun's CreditClass::AI.
 
-void UnknownTab4EEC::Unknown_00494650(bool forced)
+void CreditClass::Unknown_00494650(bool forced)
 {
     static int _last = 0;
 

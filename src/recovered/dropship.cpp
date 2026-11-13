@@ -103,13 +103,13 @@
 // by HeaderStatics_diagonal_init_004a6720.cpp; no source of its own.
 
 
-Unknown4A6AE0Owner::Unknown4A6AE0Owner()
+DropshipLoadoutClass::DropshipLoadoutClass()
     : Timer(0x7fffffff), unknown_0c(false), Count(0), Cost(0)
 {
 }
 
 
-bool Unknown4A6AE0Owner::Add_Type_004A6940(TechnoTypeClass *type)
+bool DropshipLoadoutClass::Add_Type_004A6940(TechnoTypeClass *type)
 {
     if (Count < 5) {
         int index = Find_Type_Index_004A6B50(type);
@@ -125,7 +125,7 @@ bool Unknown4A6AE0Owner::Add_Type_004A6940(TechnoTypeClass *type)
 }
 
 
-bool Unknown4A6AE0Owner::Remove_Index_004A6A10(int index)
+bool DropshipLoadoutClass::Remove_Index_004A6A10(int index)
 {
     if (Count <= 0 || index < 0 || index >= Count) return false;
     int scenarioIndex = Find_Type_Index_004A6B50(Types[index]);
@@ -139,7 +139,7 @@ bool Unknown4A6AE0Owner::Remove_Index_004A6A10(int index)
 }
 
 
-void Unknown4A6AE0Owner::Clear_004A6AE0()
+void DropshipLoadoutClass::Clear_004A6AE0()
 {
     unknown_0c = false;
     for (int count = Count; count > 0; --count) Remove_Index_004A6A10(0);
@@ -148,7 +148,7 @@ void Unknown4A6AE0Owner::Clear_004A6AE0()
 }
 
 
-void Unknown4A6AE0Owner::Swizzle_Types_004A6B10()
+void DropshipLoadoutClass::Swizzle_Types_004A6B10()
 {
     for (int index = 0; index < Count; ++index) {
         Swizzler.Swizzle((void **)&Types[index]);
@@ -156,13 +156,13 @@ void Unknown4A6AE0Owner::Swizzle_Types_004A6B10()
 }
 
 
-TechnoTypeClass *Unknown4A6AE0Owner::Get_Type_004A6B40(int index)
+TechnoTypeClass *DropshipLoadoutClass::Get_Type_004A6B40(int index)
 {
     return Types[index];
 }
 
 
-int __fastcall Unknown4A6AE0Owner::Find_Type_Index_004A6B50(TechnoTypeClass *type)
+int __fastcall DropshipLoadoutClass::Find_Type_Index_004A6B50(TechnoTypeClass *type)
 {
     TypeList<TechnoTypeClass *> &units = unknown_id_source_a3d290->AllowableUnits;
     if (!units.Count()) return -1;
@@ -506,7 +506,7 @@ void __fastcall Dropship_Screen_004A6B90()
             for (i = 0; i < button_count; ++i) {
                 int usage_index = -1;
                 if (i + cameo_top < candidates.Count()) {
-                    usage_index = Unknown4A6AE0Owner::Find_Type_Index_004A6B50(candidates[cameo_top + i]);
+                    usage_index = DropshipLoadoutClass::Find_Type_Index_004A6B50(candidates[cameo_top + i]);
                 }
 
                 if (i >= 8 || usage_index == -1 || unknown_id_source_a3d290->AllowableUnitCounts[usage_index] < unknown_id_source_a3d290->AllowableUnitMaximums[usage_index]) {
@@ -530,7 +530,7 @@ void __fastcall Dropship_Screen_004A6B90()
                 if (candidate_index >= 0 && candidate_index < candidates.Count()) {
                     TechnoTypeClass *techtype = candidates[cameo_top + input - 1];
 
-                    int usage_index = Unknown4A6AE0Owner::Find_Type_Index_004A6B50(techtype);
+                    int usage_index = DropshipLoadoutClass::Find_Type_Index_004A6B50(techtype);
                     if (money - techtype->Raw_Cost() >= 0 && (usage_index == -1 || unknown_id_source_a3d290->AllowableUnitCounts[usage_index] < unknown_id_source_a3d290->AllowableUnitMaximums[usage_index])) {
                         buttons[10 + selected_count]->Set_Shape((ShapeFileStruct const *)techtype->unknown_slot38(), 0, 0);
 
@@ -595,7 +595,7 @@ void __fastcall Dropship_Screen_004A6B90()
 
                     int usage_index = -1;
                     if (candidate_index < candidates.Count()) {
-                        usage_index = Unknown4A6AE0Owner::Find_Type_Index_004A6B50(candidates[candidate_index]);
+                        usage_index = DropshipLoadoutClass::Find_Type_Index_004A6B50(candidates[candidate_index]);
                     }
                     if (usage_index == -1 || unknown_id_source_a3d290->AllowableUnitCounts[usage_index] < unknown_id_source_a3d290->AllowableUnitMaximums[usage_index]) {
                         AlphaBuffer->Clear_Region_00411090(127, Rect(buttons[i]->X, buttons[i]->Y, 64, 48));
@@ -614,7 +614,7 @@ void __fastcall Dropship_Screen_004A6B90()
             } else if (input >= 11 && input < dropship_count * 5 + 11) {
                 int remove_index = input - 11;
                 if (remove_index < selections.Count()) {
-                    int usage_index = Unknown4A6AE0Owner::Find_Type_Index_004A6B50(selections[remove_index]);
+                    int usage_index = DropshipLoadoutClass::Find_Type_Index_004A6B50(selections[remove_index]);
                     if (usage_index != -1) {
                         if (unknown_id_source_a3d290->AllowableUnitCounts[usage_index] >= unknown_id_source_a3d290->AllowableUnitMaximums[usage_index]) {
                             for (j = 0; j < candidates.Count(); ++j) {
@@ -901,7 +901,7 @@ void __fastcall Dropship_Screen_004A6B90()
         }
 
         bool hover_allowed;
-        int usage_index = Unknown4A6AE0Owner::Find_Type_Index_004A6B50(hover_type);
+        int usage_index = DropshipLoadoutClass::Find_Type_Index_004A6B50(hover_type);
         if (usage_index != -1) {
             hover_allowed = unknown_id_source_a3d290->AllowableUnitCounts[usage_index] < unknown_id_source_a3d290->AllowableUnitMaximums[usage_index];
         } else {
@@ -930,7 +930,7 @@ void __fastcall Dropship_Screen_004A6B90()
     }
 
     for (i = 0; i < selections.Count(); ++i) {
-        ((Unknown4A6AE0Owner *)&unknown_player_a35db4->unknown_5560[i / 5])->Add_Type_004A6940(selections[i]);
+        ((DropshipLoadoutClass *)&unknown_player_a35db4->unknown_5560[i / 5])->Add_Type_004A6940(selections[i]);
     }
 
     delete drawer_dropship;

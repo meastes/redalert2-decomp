@@ -91,19 +91,19 @@
    "padding_bytes": 14
   },
   {
-   "symbol": "??0UnknownTab4EEC@@QAE@XZ",
+   "symbol": "??0CreditClass@@QAE@XZ",
    "entry": "00494510",
    "body_bytes": 22,
    "padding_bytes": 10
   },
   {
-   "symbol": "?Unknown_00494530@UnknownTab4EEC@@QAEX_N@Z",
+   "symbol": "?Unknown_00494530@CreditClass@@QAEX_N@Z",
    "entry": "00494530",
    "body_bytes": 283,
    "padding_bytes": 5
   },
   {
-   "symbol": "?Unknown_00494650@UnknownTab4EEC@@QAEX_N@Z",
+   "symbol": "?Unknown_00494650@CreditClass@@QAEX_N@Z",
    "entry": "00494650",
    "body_bytes": 264,
    "padding_bytes": 8
@@ -394,25 +394,25 @@
  "references_in": [
   {
    "site": "006a06e0",
-   "symbol": "??0UnknownTab4EEC@@QAE@XZ",
+   "symbol": "??0CreditClass@@QAE@XZ",
    "target": "00494510",
    "function_entry": true
   },
   {
    "site": "006a0f30",
-   "symbol": "?Unknown_00494650@UnknownTab4EEC@@QAEX_N@Z",
+   "symbol": "?Unknown_00494650@CreditClass@@QAEX_N@Z",
    "target": "00494650",
    "function_entry": true
   },
   {
    "site": "006a12d0",
-   "symbol": "?Unknown_00494530@UnknownTab4EEC@@QAEX_N@Z",
+   "symbol": "?Unknown_00494530@CreditClass@@QAEX_N@Z",
    "target": "00494530",
    "function_entry": true
   },
   {
    "site": "004d46c0",
-   "symbol": "??0UnknownTab4EEC@@QAE@XZ",
+   "symbol": "??0CreditClass@@QAE@XZ",
    "target": "00494510",
    "function_entry": true
   }

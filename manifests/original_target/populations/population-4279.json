@@ -4,8 +4,8 @@
     "id": "population-4279",
     "inventory_sha256": "60c9051a0bbb18428d471c337a46bbe3cda87b1f8cc820f3f618342048128eec",
     "gaps_sha256": "b1b6e97e26a79e6c7240fd0831533ce6de58b744c75e77d1043d3f8f8e29c36a",
-    "historical_population_sha256": "d9a21dc31f76a2a937bb4a1efd651d8e44df7d1e86dae278c231d15165ee9fac",
-    "historical_acceptance_sha256": "d5d9d992a27f4ff49dc0558dbe68d4480f737cf24c540b0c5cddc68a0cbdea92"
+    "historical_population_sha256": "e111415d056d568a77a4ef88829c056345f33d9849f257813792b69bba1a920c",
+    "historical_acceptance_sha256": "be03703c27855ab6ba1cf6e78a73416ad4a22e10693c04141145878c953b8284"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -7538,7 +7538,7 @@
     "__imp__RegCloseKey@4": 7970820,
     "_strstr": 7878320,
     "?Get_Buildup_Data@BuildingTypeClass@@UAEPAXXZ": 4581264,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "?Unlimbo@AircraftClass@@UAE_NPBUCoordStruct@@H@Z": 4276256,
     "?Render@BuildingClass@@UAE_NPAVRect@@_N1@Z": 4432384,
     "?Get_Render_Rect@BuildingClass@@UAE?AVRect@@XZ": 4525520,

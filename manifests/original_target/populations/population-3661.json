@@ -4,8 +4,8 @@
     "id": "population-3661",
     "inventory_sha256": "8d10881ab879567ae7fb70c5798a1f9864f41f6a2754c56d6aa87fc6aa87acdc",
     "gaps_sha256": "77a7ad72046be1995d51daa874b5eced65b2024dcc66f9387ab8c14cdb26e15c",
-    "historical_population_sha256": "aa785bdf944899bdf7a43af97ba5d34c28b3b6925d01200c80444d543c28f499",
-    "historical_acceptance_sha256": "7c223c86a11a60957b600be85382d0a567e8b0a270cfdfcceae352965ed2ac22"
+    "historical_population_sha256": "e57509a19526265bff4ccb32d7c99ffcc3e019646916d107f2f90844ce44814f",
+    "historical_acceptance_sha256": "025ec51978147173fcacb725bbc7457f2ef182260ff87d57eb7deb9fa82112c8"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4317,7 +4317,7 @@
     "__imp__lstrlenA@4": 7971228,
     "__imp__RegOpenKeyExA@20": 7970828,
     "__imp__RegCloseKey@4": 7970820,
-    "??0Unknown4A6AE0Owner@@QAE@XZ": 4876560,
+    "??0DropshipLoadoutClass@@QAE@XZ": 4876560,
     "__imp__RegQueryValueExA@24": 7970824,
     "??0RulesClass@@QAE@ABVNoInitClass@@@Z": 6554720,
     "??0RulesClass@@QAE@XZ": 6556544,
