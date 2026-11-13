@@ -66,6 +66,41 @@ def own_bound_line(catalog):
             .format(rows, body, donors))
 
 
+def generated_data_line():
+    """Generated data modules (docs/DECISIONS.md "fastmath tables as a generated data module"):
+    tracked generators whose assembled output build.py proves as one whole block."""
+    import json
+    path = REPOSITORY / 'manifests/original_target/generated_data.json'
+    modules = json.loads(path.read_text())['modules'] if path.exists() else []
+    size = sum(int(m['range'][1], 16) - int(m['range'][0], 16) for m in modules)
+    flagged = sum(len(m.get('flagged_constants', [])) for m in modules)
+    return ('| Generated data modules (tracked generator, no original bytes in the repository; each proven at '
+            'build time as one whole block at its original addresses; not C/C++ credit) | {:,} module(s), {:,} '
+            'bytes; {:,} flagged constant(s) ({}) |'.format(len(modules), size, flagged,
+                                                          ', '.join(m['name'] for m in modules) or 'none'))
+
+
+def data_bound_by_lines(catalog):
+    """Data-only bindings (docs/DECISIONS.md "Data-only symbols bound by section layout / bss by
+    elimination"): symbols each source declares (row field data_bound_by), and the bytes of the
+    proven module-map sections that hold a layout-bound symbol. Elimination earns nothing."""
+    import json
+    kinds = {'layout': set(), 'elimination': set()}
+    sources = set()
+    for row in catalog['regions']:
+        for name, kind in (row.get('data_bound_by') or {}).items():
+            kinds[kind].add((row['source'], name)); sources.add(row['source'])
+    layout_bytes = 0
+    for path in sorted((REPOSITORY / 'manifests/original_target/modules').glob('*.json')):
+        entry = json.loads(path.read_text())
+        layout_bytes += sum(c['bytes'] for c in entry.get('data', []) if 'layout' in (c.get('bound_by') or ()))
+    return ['| Data bound by enclosed section layout (flag data_bound_by: layout; the split into declarations '
+            'is a hypothesis) | {:,} symbols in {:,} source(s); {:,} bytes in the proven sections that hold them |'
+            .format(len(kinds['layout']), len({s for s, _ in kinds['layout']}), layout_bytes),
+            '| Data bound by bss elimination (flag data_bound_by: elimination; earns nothing by itself) '
+            '| {:,} symbols in {:,} source(s) |'.format(len(kinds['elimination']), len({s for s, _ in kinds['elimination']}))]
+
+
 DECLARATIONS_ONLY_DEFINE = re.compile(rb'^[ \t]*#[ \t]*define[ \t]+VECTOR_DECLARATIONS_ONLY\b', re.M)
 
 
@@ -493,7 +528,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None, drafts=(0, 0, 0.
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
-             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), declarations_only_line(catalog)] + local_path_lines() + [
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), declarations_only_line(catalog)] + data_bound_by_lines(catalog) + [generated_data_line()] + local_path_lines() + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),
