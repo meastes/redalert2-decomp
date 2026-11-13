@@ -5,8 +5,10 @@ docs/HANDOFF.md "no address in source file names").
     rename_files.py plan [--list]          what would move, and what keeps its address and why
     rename_files.py apply --count N        the next N moves as one apply_rename batch, then the
                                            re-key of every tracked text that names a moved path
-    rename_files.py rekey-text MOVES DIR   re-key the old paths in the text files under DIR (e.g.
-                                           the Windows coordination folder) from a moves record
+    rename_files.py rekey-text MOVES DIR --scope SUB...
+                                           re-key the old paths in the text files of DIR's
+                                           subfolders SUB (e.g. the Windows coordination folder's
+                                           assignments and status; dated records stay as written)
 
 A per-function source file (one accepted row) whose name carries an address gets the name of its
 function without the address:
@@ -236,6 +238,9 @@ def main():
     p = sub.add_parser('apply'); p.add_argument('--count', type=int, default=500)
     p.add_argument('--config', type=Path, default=catalog_io.config_path(REPOSITORY))
     p = sub.add_parser('rekey-text'); p.add_argument('moves', type=Path); p.add_argument('directory', type=Path)
+    p.add_argument('--scope', action='append', required=True, metavar='SUBFOLDER',
+                   help='only these subfolders of DIRECTORY (e.g. assignments, status); deliveries, messages and '
+                        'other dated records stay as written')
     args = parser.parse_args()
     if args.command == 'plan':
         result = plan()
@@ -251,7 +256,8 @@ def main():
     elif args.command == 'rekey-text':
         moves = json.loads(args.moves.read_text())
         root = args.directory.resolve()
-        paths = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p.suffix in TEXT_SUFFIXES]
+        paths = [p.relative_to(root).as_posix() for scope in args.scope for p in (root / scope).rglob('*')
+                 if p.is_file() and p.suffix in TEXT_SUFFIXES and not re.search(r'20\d{6}', p.name)]
         print('%d files re-keyed' % rekey_texts(moves, paths, root))
 
 
