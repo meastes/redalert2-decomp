@@ -258,7 +258,7 @@
    "padding_bytes": 2
   },
   {
-   "symbol": "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z",
+   "symbol": "?Set_Description@MultiMission@@QAEXPBG@Z",
    "entry": "00671fa0",
    "body_bytes": 69,
    "padding_bytes": 11
@@ -595,7 +595,7 @@
    "address": "0079b7f0",
    "bytes": 8,
    "kind": "table",
-   "section": 324
+   "section": 326
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAD@@6B@",
@@ -630,7 +630,7 @@
    "address": "007a2b34",
    "bytes": 4,
    "kind": "vtable",
-   "section": 279
+   "section": 281
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PBG@@6B@",
@@ -707,14 +707,14 @@
    "address": "007a9684",
    "bytes": 28,
    "kind": "vtable",
-   "section": 300
+   "section": 302
   },
   {
    "symbol": "__real@8@4005c7e6666666666800",
    "address": "007a96a0",
    "bytes": 8,
    "kind": "table",
-   "section": 323
+   "section": 325
   },
   {
    "symbol": "??_C@_04LJDI@Side?$AA@",
@@ -742,7 +742,7 @@
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 294
+   "section": 296
   },
   {
    "symbol": "??_C@_04KAJP@?$CF03d?$AA@",
@@ -770,14 +770,14 @@
    "address": "007d1444",
    "bytes": 12,
    "kind": "string",
-   "section": 296
+   "section": 298
   },
   {
    "symbol": "??_C@_02JOMG@CD?$AA@",
    "address": "007d1474",
    "bytes": 3,
    "kind": "string",
-   "section": 295
+   "section": 297
   },
   {
    "symbol": "??_C@_06JBJP@Digest?$AA@",
@@ -896,14 +896,14 @@
    "address": "007e375c",
    "bytes": 5,
    "kind": "string",
-   "section": 298
+   "section": 300
   },
   {
    "symbol": "??_C@_01FCOA@?5?$AA@",
    "address": "007e613c",
    "bytes": 2,
    "kind": "string",
-   "section": 293
+   "section": 295
   },
   {
    "symbol": "??_C@_01FBAH@1?$AA@",
@@ -1631,105 +1631,105 @@
    "address": "007f3998",
    "bytes": 6,
    "kind": "string",
-   "section": 272
+   "section": 274
   },
   {
    "symbol": "??_C@_0BN@GCIG@Can?8t?5see?5?4pkt?5inside?5?4mmx?$CB?6?$AA@",
    "address": "007f39a0",
    "bytes": 29,
    "kind": "string",
-   "section": 273
+   "section": 275
   },
   {
    "symbol": "??_C@_0BC@IPHL@MSG?3NoDescription?$AA@",
    "address": "007f39c0",
    "bytes": 18,
    "kind": "string",
-   "section": 307
+   "section": 309
   },
   {
    "symbol": "??_C@_0N@KMPH@MISSIONS?4MMX?$AA@",
    "address": "007f39fc",
    "bytes": 13,
    "kind": "string",
-   "section": 274
+   "section": 276
   },
   {
    "symbol": "??_C@_05BOFO@?$CK?4MMX?$AA@",
    "address": "007f3a0c",
    "bytes": 6,
    "kind": "string",
-   "section": 275
+   "section": 277
   },
   {
    "symbol": "??_C@_05DMNG@?$CK?4PKT?$AA@",
    "address": "007f3a14",
    "bytes": 6,
    "kind": "string",
-   "section": 276
+   "section": 278
   },
   {
    "symbol": "??_C@_09IFKA@MultiMaps?$AA@",
    "address": "007f3a1c",
    "bytes": 10,
    "kind": "string",
-   "section": 277
+   "section": 279
   },
   {
    "symbol": "??_C@_0N@IOHP@MISSIONS?4PKT?$AA@",
    "address": "007f3a28",
    "bytes": 13,
    "kind": "string",
-   "section": 278
+   "section": 280
   },
   {
    "symbol": "??_C@_0DO@BANC@Unable?5to?5locate?5scenario?5?$CFs?5?9?5N@",
    "address": "007f3b10",
    "bytes": 62,
    "kind": "string",
-   "section": 292
+   "section": 294
   },
   {
    "symbol": "??_C@_0BA@DPIH@DescriptionText?$AA@",
    "address": "007f3b50",
    "bytes": 16,
    "kind": "string",
-   "section": 297
+   "section": 299
   },
   {
    "symbol": "??_C@_0N@ENPG@No?5File?5Name?$AA@",
    "address": "007f3b60",
    "bytes": 13,
    "kind": "string",
-   "section": 308
+   "section": 310
   },
   {
    "symbol": "??_C@_08GOAK@standard?$AA@",
    "address": "007f3b70",
    "bytes": 9,
    "kind": "string",
-   "section": 319
+   "section": 321
   },
   {
    "symbol": "??_C@_0DE@JLNH@Sending?5guarenteed?5progress?5mess@",
    "address": "007f3b7c",
    "bytes": 52,
    "kind": "string",
-   "section": 322
+   "section": 324
   },
   {
    "symbol": "??_C@_0O@KIEL@Squad?52?5?$DN?5?$CFs?6?$AA@",
    "address": "007f3bb0",
    "bytes": 14,
    "kind": "string",
-   "section": 329
+   "section": 331
   },
   {
    "symbol": "??_C@_0O@NLPF@Squad?51?5?$DN?5?$CFs?6?$AA@",
    "address": "007f3bc0",
    "bytes": 14,
    "kind": "string",
-   "section": 330
+   "section": 332
   }
  ],
  "data_ranges": [],
@@ -3463,7 +3463,7 @@
   },
   {
    "site": "005c84e0",
-   "symbol": "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z",
+   "symbol": "?Set_Description@MultiMission@@QAEXPBG@Z",
    "target": "00671fa0",
    "function_entry": true
   },
@@ -3613,7 +3613,7 @@
   },
   {
    "site": "0059b2c0",
-   "symbol": "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z",
+   "symbol": "?Set_Description@MultiMission@@QAEXPBG@Z",
    "target": "00671fa0",
    "function_entry": true
   },
@@ -3673,7 +3673,7 @@
   },
   {
    "site": "0075c570",
-   "symbol": "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z",
+   "symbol": "?Set_Description@MultiMission@@QAEXPBG@Z",
    "target": "00671fa0",
    "function_entry": true
   },
@@ -6519,22 +6519,10 @@
    "module_symbol": "?FUN_006720c0@seed_006720c0@@YI_NH@Z"
   },
   {
-   "site": "005c84e0",
-   "target": "00671fa0",
-   "symbol": "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z",
-   "module_symbol": "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z"
-  },
-  {
    "site": "0053fbd0",
    "target": "006715c0",
    "symbol": "?Trap_Object_006715c0@SessionClass@@QAEXXZ",
    "module_symbol": "?get@Leaf_6715c0@@QAEXXZ"
-  },
-  {
-   "site": "0059b2c0",
-   "target": "00671fa0",
-   "symbol": "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z",
-   "module_symbol": "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z"
   },
   {
    "site": "005bb5d0",
@@ -6547,12 +6535,6 @@
    "target": "006720c0",
    "symbol": "?Unknown_006720C0@MultiMission@@QAE_NXZ",
    "module_symbol": "?FUN_006720c0@seed_006720c0@@YI_NH@Z"
-  },
-  {
-   "site": "0075c570",
-   "target": "00671fa0",
-   "symbol": "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z",
-   "module_symbol": "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z"
   },
   {
    "site": "005bd070",
@@ -6681,7 +6663,7 @@
    "module_symbol": "?unknown_save_chat_options@UnknownOptions_00670730@@QAEXXZ"
   }
  ],
- "stand_in_reference_count": 47,
+ "stand_in_reference_count": 44,
  "residual_split": {
   "rows": 51,
   "bytes": 3786

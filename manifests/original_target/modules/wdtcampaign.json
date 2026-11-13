@@ -622,28 +622,28 @@
    "address": "007bc630",
    "bytes": 24,
    "kind": "rtti",
-   "section": 104
+   "section": 109
   },
   {
    "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc648",
    "bytes": 9,
    "kind": "rtti",
-   "section": 105
+   "section": 110
   },
   {
    "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc658",
    "bytes": 16,
    "kind": "rtti",
-   "section": 106
+   "section": 111
   },
   {
    "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
    "address": "007bc668",
    "bytes": 20,
    "kind": "rtti",
-   "section": 108
+   "section": 113
   },
   {
    "symbol": "??_R1A@?0A@A@ReferenceCounted@@8",
@@ -706,28 +706,28 @@
    "address": "007c5288",
    "bytes": 24,
    "kind": "rtti",
-   "section": 109
+   "section": 104
   },
   {
    "symbol": "??_R2?$rc_ptr@VState@WorldDominationTour@@@@8",
    "address": "007c52a0",
    "bytes": 9,
    "kind": "rtti",
-   "section": 110
+   "section": 105
   },
   {
    "symbol": "??_R3?$rc_ptr@VState@WorldDominationTour@@@@8",
    "address": "007c52b0",
    "bytes": 16,
    "kind": "rtti",
-   "section": 111
+   "section": 106
   },
   {
    "symbol": "??_R4?$rc_ptr@VState@WorldDominationTour@@@@6B@",
    "address": "007c52c0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 113
+   "section": 108
   },
   {
    "symbol": "??_R1A@?0A@A@Campaign@WorldDominationTour@@8",
@@ -853,49 +853,49 @@
    "address": "007c542c",
    "bytes": 5,
    "kind": "rtti",
-   "section": 156
+   "section": 161
   },
   {
    "symbol": "??_R3?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@8",
    "address": "007c5438",
    "bytes": 16,
    "kind": "rtti",
-   "section": 157
+   "section": 162
   },
   {
    "symbol": "??_R4?$VectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@6B@",
    "address": "007c5448",
    "bytes": 20,
    "kind": "rtti",
-   "section": 158
+   "section": 163
   },
   {
    "symbol": "??_R1A@?0A@A@?$rc_ptr@VHistory@WorldDominationTour@@@@8",
    "address": "007c5460",
    "bytes": 24,
    "kind": "rtti",
-   "section": 159
+   "section": 156
   },
   {
    "symbol": "??_R2?$rc_ptr@VHistory@WorldDominationTour@@@@8",
    "address": "007c5478",
    "bytes": 9,
    "kind": "rtti",
-   "section": 160
+   "section": 157
   },
   {
    "symbol": "??_R3?$rc_ptr@VHistory@WorldDominationTour@@@@8",
    "address": "007c5488",
    "bytes": 16,
    "kind": "rtti",
-   "section": 161
+   "section": 158
   },
   {
    "symbol": "??_R4?$rc_ptr@VHistory@WorldDominationTour@@@@6B@",
    "address": "007c5498",
    "bytes": 20,
    "kind": "rtti",
-   "section": 163
+   "section": 160
   },
   {
    "symbol": "??_R1A@?0A@A@?$VectorCursor@V?$rc_ptr@VConflict@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@@@8",
@@ -993,7 +993,7 @@
    "address": "007ddae8",
    "bytes": 39,
    "kind": "rtti",
-   "section": 107
+   "section": 112
   },
   {
    "symbol": "??_R0?AVReferenceCounted@@@8",
@@ -1028,7 +1028,7 @@
    "address": "007fb578",
    "bytes": 52,
    "kind": "rtti",
-   "section": 112
+   "section": 107
   },
   {
    "symbol": "??_R0?AVCampaign@WorldDominationTour@@@8",
@@ -1084,7 +1084,7 @@
    "address": "007fb710",
    "bytes": 54,
    "kind": "rtti",
-   "section": 162
+   "section": 159
   },
   {
    "symbol": "??_C@_0M@NAME@WDTHist?4ini?$AA@",

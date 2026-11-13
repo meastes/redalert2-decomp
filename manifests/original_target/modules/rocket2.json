@@ -175,7 +175,7 @@
    "padding_bytes": 8
   },
   {
-   "symbol": "?FUN_0063fb40@Owner_0063fb40@seed_0063fb40@@QAEHH@Z",
+   "symbol": "?Name_From_Index@OwnerTalkClass@@QAEPADH@Z",
    "entry": "0063fb40",
    "body_bytes": 26,
    "padding_bytes": 6
@@ -708,7 +708,7 @@
   },
   {
    "site": "0062e840",
-   "symbol": "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z",
+   "symbol": "?Name_From_Index@OwnerTalkClass@@QAEPADH@Z",
    "target": "0063fb40",
    "function_entry": true
   },
@@ -1259,15 +1259,8 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [
-  {
-   "site": "0062e840",
-   "target": "0063fb40",
-   "symbol": "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z",
-   "module_symbol": "?FUN_0063fb40@Owner_0063fb40@seed_0063fb40@@QAEHH@Z"
-  }
- ],
- "stand_in_reference_count": 1,
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
  "residual_split": {
   "rows": 12,
   "bytes": 896
