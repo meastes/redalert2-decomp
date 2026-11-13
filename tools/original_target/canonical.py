@@ -612,9 +612,9 @@ def validate_catalog(repository, catalog, modules=True):
         require(paths.setdefault(row['source'], row['population']) == row['population'],
                 'Source shared across populations: ' + row['source'])
         if row.get('semantic_name'):
+            # (address-free file names, docs/DECISIONS.md: the name no longer carries the entry)
             require(Path(row['source']).stem == row['semantic_name'] and
-                    len(Path(row['source']).parts) > 3 and
-                    row['semantic_name'].endswith('_%08x' % va),
+                    len(Path(row['source']).parts) > 3,
                     'Understood operation requires descriptive filename and purpose directory')
         require(row['population'] in ids, 'Missing bound population')
         if 'bound_population' in row:

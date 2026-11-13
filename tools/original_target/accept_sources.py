@@ -473,9 +473,8 @@ def main():
         except ValueError as error:
             raise SystemExit('%s: %s' % (error, item['source']))
         # The canonical build requires a semantic name to be the file stem.
-        if item.get('semantic_name') and (Path(item['source']).stem != item['semantic_name'] or
-                                          not item['semantic_name'].endswith('_%08x' % int(item['entry'], 16))):
-            raise SystemExit('semantic_name must equal the source file stem and end with the entry: %s' % item['entry'])
+        if item.get('semantic_name') and Path(item['source']).stem != item['semantic_name']:
+            raise SystemExit('semantic_name must equal the source file stem: %s' % item['entry'])
     drafts = [item['draft'] for item in plan['sources']]
     if len(set(drafts)) != len(drafts):
         # Each draft is concatenated once per item into the unit; a second
