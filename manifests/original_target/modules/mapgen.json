@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 958,
+ "compile_group": 956,
  "code": [
   {
    "symbol": "_$E93",
@@ -66,6 +66,12 @@
    "padding_bytes": 9
   },
   {
+   "symbol": "?unknown_generation_cell_clear_0056dac0@seed_0056dac0@@YI_NPAF@Z",
+   "entry": "0056dac0",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Grid_Cell_Mark_0056daf0@@YIEABVCell@@@Z",
    "entry": "0056daf0",
    "body_bytes": 32,
@@ -82,6 +88,12 @@
    "entry": "0056db70",
    "body_bytes": 35,
    "padding_bytes": 13
+  },
+  {
+   "symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z",
+   "entry": "0056dba0",
+   "body_bytes": 31,
+   "padding_bytes": 1
   },
   {
    "symbol": "?Count_Grid_Cells_0056dbd0@MapRegionClass@@QAEXXZ",
@@ -1086,7 +1098,7 @@
    "padding_bytes": 6
   }
  ],
- "code_bytes": 112864,
+ "code_bytes": 112944,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -2589,6 +2601,12 @@
    "function_entry": true
   },
   {
+   "site": "006850b0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
    "site": "00712300",
    "symbol": "?Sift_Down@UnknownVeinHeap@@QAEXH@Z",
    "target": "0058f090",
@@ -2727,9 +2745,33 @@
    "function_entry": true
   },
   {
+   "site": "0055c520",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "0055c520",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "0055d410",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
    "site": "0055c2c0",
    "symbol": "??0UnknownMapGenerationCell@@QAE@XZ",
    "target": "0056d6c0",
+   "function_entry": true
+  },
+  {
+   "site": "0055c630",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
    "function_entry": true
   },
   {
@@ -2745,6 +2787,12 @@
    "function_entry": true
   },
   {
+   "site": "0055c630",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
    "site": "00567490",
    "symbol": "??0UnknownMapGenerationCell@@QAE@XZ",
    "target": "0056d6c0",
@@ -2754,6 +2802,12 @@
    "site": "005c84e0",
    "symbol": "?Do_Random_Map_Dialog_00577490@@YIHP6A_NXZ@Z",
    "target": "00577490",
+   "function_entry": true
+  },
+  {
+   "site": "00686c90",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
    "function_entry": true
   },
   {
@@ -2811,6 +2865,12 @@
    "function_entry": true
   },
   {
+   "site": "0055bd70",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
    "site": "00710250",
    "symbol": "?Sift_Down@UnknownVeinHeap@@QAEXH@Z",
    "target": "0058f090",
@@ -2820,6 +2880,42 @@
    "site": "00710250",
    "symbol": "?Remove_Min@UnknownVeinHeap@@QAEPAUUnknownVeinNode@@XZ",
    "target": "0058e1d0",
+   "function_entry": true
+  },
+  {
+   "site": "00685600",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "00685600",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "006863e0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "00567710",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "00567710",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
+   "function_entry": true
+  },
+  {
+   "site": "00567710",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "target": "0056dba0",
    "function_entry": true
   },
   {
@@ -5143,6 +5239,20 @@
    "bytes": 74,
    "population": "population-16",
    "bound": "own frozen bound (population-16)"
+  },
+  {
+   "entry": "0056dac0",
+   "bytes": 42,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "emitted": "unknown_generation_cell_clear_0056dac0 (0x0056DAC0): defined above in this unit; its definition is the row"
+  },
+  {
+   "entry": "0056dba0",
+   "bytes": 31,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "emitted": "Get_Generation_Cell_0056dba0 (0x0056DBA0): defined above in this unit; its definition is the row"
   }
  ],
  "residuals": [
@@ -5220,27 +5330,11 @@
   },
   {
    "kind": "split",
-   "entry": "0056dac0",
-   "bytes": 42,
-   "population": "population-3817",
-   "source": "src/recovered/mapgen/unknown_generation_cell_clear.cpp",
-   "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(2330) : error C2084: function 'bool __fastcall __fastcall seed_0056dac0::unknown_generation_cell_clear_0056dac0(short *)' already has a body)"
-  },
-  {
-   "kind": "split",
    "entry": "0056db40",
    "bytes": 33,
    "population": "population-3817",
    "source": "src/recovered/mapgen/Clear_Generation_Cell_Flag.cpp",
    "cause": "held by population-3817; not joined: rows of the unit differ when it joins (00587cf0)"
-  },
-  {
-   "kind": "split",
-   "entry": "0056dba0",
-   "bytes": 31,
-   "population": "population-42",
-   "source": "src/recovered/mapgen/Get_Generation_Cell.cpp",
-   "cause": "held by population-42; not joined: the unit does not compile with it (accepted.cpp(5584) : error C2084: function 'int __fastcall __fastcall seed_0056dba0::Get_Generation_Cell_0056dba0(short *)' already has a body)"
   },
   {
    "kind": "split",
@@ -6004,6 +6098,12 @@
  ],
  "stand_in_references": [
   {
+   "site": "006850b0",
+   "target": "0056dba0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
    "site": "005835f0",
    "target": "005704c0",
    "symbol": "?unknown_005704c0@@YAXXZ",
@@ -6014,12 +6114,90 @@
    "target": "005831c0",
    "symbol": "?Fixup_Cliff_Corners@MapGeneratorClass@@QAEXXZ",
    "module_symbol": "?Fixup_Cliff_Corners@@YAXXZ"
+  },
+  {
+   "site": "0055c520",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "0055c520",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "0055d410",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "0055c630",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "0055c630",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "00686c90",
+   "target": "0056dba0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "0055bd70",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "00685600",
+   "target": "0056dba0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "00685600",
+   "target": "0056dba0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "006863e0",
+   "target": "0056dba0",
+   "symbol": "?unknown_generation_cell_56dba0@@YIPAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "00567710",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "00567710",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
+  },
+  {
+   "site": "00567710",
+   "target": "0056dba0",
+   "symbol": "?Get_Cell_Data_0056dba0@@YIAAUUnknownMapGenerationCell@@ABVCell@@@Z",
+   "module_symbol": "?Get_Generation_Cell_0056dba0@seed_0056dba0@@YIHPAF@Z"
   }
  ],
- "stand_in_reference_count": 2,
+ "stand_in_reference_count": 16,
  "residual_split": {
-  "rows": 101,
-  "bytes": 13315
+  "rows": 99,
+  "bytes": 13242
  },
  "residual_flipped": {
   "rows": 0,
