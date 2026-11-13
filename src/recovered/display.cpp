@@ -3032,29 +3032,14 @@ int __fastcall FUN_0049ec40(int display_address)
 }  // namespace seed_0049ec40
 
 
-// 0x0049ec60: function not yet identified
-//
-// Body: 24 bytes (frozen inventory bound).
-// Referenced from 5 sites (unconditional call).
-// Ghidra prototype: void __thiscall FUN_0049ec60(int param_1,int param_2)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// void DisplayClass::Unknown_0049EC60(ObjectClass *object) (0x0049EC60; names.csv Set_To_Follow): stores the
+// object (+0x119C) and whether there is one (+0x1198).
 
-namespace seed_0049ec60 {
-
-struct Owner_0049ec60 { void FUN_0049ec60(int unknown_0x119c); };
-
-void Owner_0049ec60::FUN_0049ec60(int unknown_0x119c)
+void DisplayClass::Unknown_0049EC60(ObjectClass *object)
 {
-    int display_address = (int)this;
-    *(int *)(display_address + 0x119c) = unknown_0x119c;
-    *(bool *)(display_address + 0x1198) = unknown_0x119c != 0;
-    return;
+    unknown_119c = object;
+    unknown_1198 = object != 0;
 }
-
-}  // namespace seed_0049ec60
 
 
 // LayerClass scalar deleting destructor (0x0049EC80, slot 0)
