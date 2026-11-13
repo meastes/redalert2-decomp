@@ -12,12 +12,12 @@ namespace seed_0069be30 {
 
 extern unsigned int __fastcall FUN_0069bd60(void);
 
-void __fastcall FUN_0069be30(unsigned int param_1, unsigned int *param_2)
+void __fastcall FUN_0069be30(unsigned int unused_argument, unsigned int *output_value)
 {
-    unsigned int uVar1;
+    unsigned int result_value;
 
-    uVar1 = (unsigned int)(FUN_0069bd60());
-    *param_2 = uVar1;
+    result_value = (unsigned int)(FUN_0069bd60());
+    *output_value = result_value;
     return;
 }
 

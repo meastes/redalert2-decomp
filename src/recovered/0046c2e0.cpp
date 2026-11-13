@@ -10,9 +10,9 @@
 
 namespace seed_0046c2e0 {
 
-void __fastcall FUN_0046c2e0(int param_1)
+void __fastcall FUN_0046c2e0(int object_address)
 {
-    *(unsigned char *)(param_1 + 0x38) = 0;
+    *(unsigned char *)(object_address + 0x38) = 0;
     return;
 }
 

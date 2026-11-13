@@ -10,13 +10,13 @@
 
 namespace seed_0063fb40 {
 
-struct Owner_0063fb40 { int FUN_0063fb40(int param_2); };
+struct Owner_0063fb40 { int FUN_0063fb40(int index); };
 
-int Owner_0063fb40::FUN_0063fb40(int param_2)
+int Owner_0063fb40::FUN_0063fb40(int index)
 {
-    int param_1 = (int)this;
-    if (param_2 < *(int *)(param_1 + 0x10)) {
-        return *(int *)(*(int *)(param_1 + 4) + param_2 * 4) + 1;
+    int object_address = (int)this;
+    if (index < *(int *)(object_address + 0x10)) {
+        return *(int *)(*(int *)(object_address + 4) + index * 4) + 1;
     }
     return 0;
 }

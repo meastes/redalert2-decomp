@@ -10,10 +10,10 @@
 
 namespace seed_00402850 {
 
-void __fastcall FUN_00402850(int param_1)
+void __fastcall FUN_00402850(int object_address)
 {
-    *(unsigned int *)(param_1 + 8) = 0;
-    *(unsigned int *)(param_1 + 4) = 0;
+    *(unsigned int *)(object_address + 8) = 0;
+    *(unsigned int *)(object_address + 4) = 0;
     return;
 }
 

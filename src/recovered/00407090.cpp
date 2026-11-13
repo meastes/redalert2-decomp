@@ -10,9 +10,9 @@
 
 namespace seed_00407090 {
 
-void __fastcall FUN_00407090(unsigned int *param_1)
+void __fastcall FUN_00407090(unsigned int *flags_pointer)
 {
-    *param_1 = *param_1 | 1;
+    *flags_pointer = *flags_pointer | 1;
     return;
 }
 
