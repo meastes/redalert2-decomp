@@ -2320,10 +2320,14 @@ XCU_ADDRESS = 'address'         # a joining row of another population: address o
 
 
 def banner_end(lines):
-    """Index of the first line after a module's leading comment banner (comments and blanks)."""
+    """Index of the first line after a module's leading comment banner (its first run of comment
+    lines). A comment run that is the marker of a non-exact prelude (`#ifdef RA2_NON_MATCHING`
+    directly below) is no banner: it stays above its block."""
     index = 0
-    while index < len(lines) and (not lines[index].strip() or lines[index].lstrip().startswith('//')):
+    while index < len(lines) and lines[index].lstrip().startswith('//'):
         index += 1
+    if index < len(lines) and lines[index].strip().startswith('#ifdef RA2_NON_MATCHING'):
+        return 0
     return index
 
 
