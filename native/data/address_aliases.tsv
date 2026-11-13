@@ -320,7 +320,7 @@ __ZN16UnknownTechno20814unknown_6e2500Ev	__ZN13TemporalClass16Let_Go_Of_TargetEv
 __ZN20UnknownTechno20cView19unknown_func_6e2680Ev	__ZN13TemporalClass6Let_GoEv	0x006E2680	function	same address, IR signature void (ptr)
 __ZN16UnknownTechno20816Unknown_006E27B0EP11TechnoClass	__ZN13TemporalClass16Unknown_006E27B0EP11TechnoClass	0x006E27B0	function	same address, IR signature void (ptr, ptr)
 __Z16unknown_006e7cd0P21unknown_00a35d78_type	__ZN10ThemeClass2AIEv	0x006E7CD0	function	same address, IR signature void (ptr)
-__ZN13seed_006bc2c015Callee_006e7e2012FUN_006e7e20Ei	__ZN10ThemeClass10Queue_SongEi	0x006E7E20	function	same address, IR signature void (ptr, i32)
+__ZN13seed_006bc2c015Callee_006e7e2019Queue_Song_006e7e20Ei	__ZN10ThemeClass10Queue_SongEi	0x006E7E20	function	same address, IR signature void (ptr, i32)
 __ZN13seed_0051a87015Callee_006e851018From_Name_006e8510EPc	__ZNK10ThemeClass9From_NameEPKc	0x006E8510	function	same address, IR signature i32 (ptr, ptr)
 __Z16Unknown_006e9520v	__ZN13TiberiumClass11Init_SpreadEv	0x006E9520	function	same address, IR signature void ()
 __Z30Clear_Tiberium_Spread_006e9670v	__Z16Unknown_006E9670v	0x006E9670	function	same address, IR signature void ()
