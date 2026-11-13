@@ -183,8 +183,15 @@ transparent) or to the capture. The owner-draw procedures with no recovered body
 are behaviour rows (`link/behaviour_m14_ownerdraw.cpp`; input exact to the
 decompiles, painting simplified). Scripted input reaches the menus: a script
 line's first field `t<ms>` (milliseconds after the window opened) or
-`d<k>+<ms>` (after the k-th dialog was shown) instead of a frame number; timed
-lines play in the order written. `RA2_NATIVE_MSG_LOG=1` logs messages to dialogs
+`d<k>+<ms>` (after the k-th dialog was shown) or `s<k>+<ms>` (after the menu had
+settled once the k-th was shown: USER32 saw it read its queue for 250 ms with no work,
+input or pending repaint, its slide-in done; milestone `menu-settled`, C5) instead of a
+frame number; timed lines play in the order written. `RA2_NATIVE_IGNORE_FOCUS=1` (test
+runs, C5) keeps the system's focus reports from the game (scripted `blur`/`focus` still
+apply): on a busy machine another game window taking the focus made the menu redraw and
+slide its buttons in again, held presents, and stopped a skirmish (an inactive game
+waits in MSEngine::Check_Focus 0x005B3670); native-census and native-enhancements-frames
+set it. `RA2_NATIVE_MSG_LOG=1` logs messages to dialogs
 and controls, each shown dialog's controls (id, class, screen rectangle, text)
 and every routed click (`=2` adds paint, timer and motion). `--frames=N` reports
 `frames` after N Main_Loop frames of a game started from the menus; the
@@ -900,6 +907,16 @@ repeat the last three until `bss_globals.cpp` no longer changes.
    as on the chopping x87 (FSIN/FPTAN reduced by the FPU's 66-bit pi and rounded to
    64 bits, every float store truncated, arctangent limit tan(M_FPI/2 - 0.01)).
    Checked privately against the pinned target: all 38,927 words identical.
+   **Float-to-int conversion** (C5): VC6's `(int)` of a float is `_ftol` (0x0077F110,
+   fistp qword under the game's chop rounding, low 32 bits); arm64's `fcvtzs` saturates.
+   They differ only outside the int range, where a table index then went negative:
+   Fast_Atan2 0x004BA600 under a projectile falling almost straight down (Get_Pitch:
+   Z over a horizontal speed near 0) read 8 GB before its table (C4 sweep, ALL11T load,
+   SIGSEGV at 0xffffffff00ff3080). The four arctangent readers convert with
+   `ra2port::x87_ftol` (prelude.hpp), divide at the x87's 53-bit precision and wrap the
+   table address at 32 bits as the original's `[eax*4 + table]` does (port/fixups.json;
+   native-core-check checks both). Other `(int)` casts are unchanged: a site whose value
+   can leave the int range and then indexes memory needs the same treatment.
 5. **Platform seams** (`port/src`, `ra2_port`): the imported Win32 API (366 imports:
    KERNEL32, USER32, GDI32, WSOCK32, ole32, binkw32, ...) implemented on POSIX and
    SDL3 under the same C names; DirectDraw/DirectSound as C++ classes with the COM

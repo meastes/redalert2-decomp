@@ -38,7 +38,11 @@ def main():
     if not a.data_dir or not os.path.isdir(a.data_dir) or not a.game_exe or not os.path.isfile(a.game_exe):
         print('native-census: skipped (set RA2_NATIVE_CENSUS_DATA_DIR and RA2_NATIVE_CENSUS_GAME_EXE)')
         return SKIP
-    env = dict(os.environ, RA2_GAME_EXE=a.game_exe, RA2_NATIVE_MOVIE_SKIP='1', RA2_NATIVE_CRASH_TRACE='1')
+    # The system's focus reports are ignored (C5): an inactive game stops (MSEngine::Check_Focus
+    # 0x005B3670), and on a busy machine another game window taking the focus held this run until
+    # its time limit (the 900 s timeout under load).
+    env = dict(os.environ, RA2_GAME_EXE=a.game_exe, RA2_NATIVE_MOVIE_SKIP='1', RA2_NATIVE_CRASH_TRACE='1',
+               RA2_NATIVE_IGNORE_FOCUS='1')
     env.pop('RA2_NATIVE_TRAP_CONTINUE', None)   # a trap must end the run
     with tempfile.TemporaryDirectory(prefix='ra2-census-') as write_dir:
         cmd = [a.binary, '--data-dir', a.data_dir, '--run-to=frames', '--run-seconds=%d' % a.seconds,

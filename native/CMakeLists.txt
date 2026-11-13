@@ -159,7 +159,7 @@ endif()
 enable_testing()
 if(RA2_NATIVE_CHECKS)
 # 5. Proof: recovered RandomClass / Random3Class run natively.
-add_executable(native-core-check tests/core_check.cpp)
+add_executable(native-core-check tests/core_check.cpp "${RA2_NATIVE_GEN}/fast_math_tables.s")   # the arctangent table (C5 checks)
 target_link_libraries(native-core-check PRIVATE ra2_recovered)
 target_link_options(native-core-check PRIVATE -Wl,-dead_strip)
 add_test(NAME native-core-check COMMAND native-core-check)
@@ -344,9 +344,11 @@ if(RA2_NATIVE_SDL)
       set(RA2_NATIVE_CENSUS_GAME_EXE "$ENV{RA2_NATIVE_CENSUS_GAME_EXE}" CACHE FILEPATH "game.exe for the native-census test")
       add_test(NAME native-census COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/census.py"
                --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
-               --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --map "#5" --frames 600 --seconds 900
+               --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --map "#5" --frames 600 --seconds 420
                --log "${CMAKE_CURRENT_BINARY_DIR}/native-census.log")
-      set_tests_properties(native-census PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 1000)
+      # The run's own limit (420 s; about 40 s alone) ends it before ctest's timeout, so a
+      # stalled run still prints its milestones and the main thread's backtrace (C5).
+      set_tests_properties(native-census PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 480)
       # 9. Plain-virtual views against the real classes' arm64 vtables (Scout1288,
       #    tools/vtable_views.py, data/vtable_views.tsv): every view classified, and each
       #    slot the sources call through a view reaches the real class's entry for that

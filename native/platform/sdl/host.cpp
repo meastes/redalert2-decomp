@@ -73,6 +73,14 @@ bool app_mode = false;
 // The host pause (ra2port::request_pause, Scout1247) when the window loses the focus:
 // on in the app, off in test runs; RA2_NATIVE_FOCUS_PAUSE=1 or 0 overrides either.
 bool pause_on_focus_loss = false;
+// RA2_NATIVE_IGNORE_FOCUS=1 (test runs, C5): the system's focus reports are not passed on, so
+// the game stays active whatever window is in front. Another game window starting on a busy
+// machine (a second test, another lane's run) took the focus: the menu then redrew without its
+// buttons and slid them in again, presents were held while it was inactive (no window dumps),
+// and an inactive game stops (MSEngine::Check_Focus 0x005B3670), so a skirmish run waited for
+// the focus until its time limit. The scripted blur/focus lines still apply.
+bool ignore_system_focus = false;
+constexpr Sint32 kScriptedFocus = 0x52413246;   // window.data1 of a scripted blur/focus ('RA2F')
 // iOS: the app is in the background (nothing may be drawn there).
 bool in_background = false;
 // Why the host pause is wanted (Scout1248; update_pause): the window lost the focus
@@ -1048,6 +1056,7 @@ void pump_events()
         // Scout1223). The game hears of a focus change once it has held for 150 ms.
         case SDL_EVENT_WINDOW_FOCUS_GAINED:
         case SDL_EVENT_WINDOW_FOCUS_LOST:
+            if (ignore_system_focus && e.window.data1 != kScriptedFocus) break;
             window_focused = e.type == SDL_EVENT_WINDOW_FOCUS_GAINED;
             window_focus_ms = SDL_GetTicks();
             break;
@@ -1289,16 +1298,19 @@ bool open_audio(int rate, void (*mix)(short *out, int frames))
 // event that many milliseconds after the window opened (menus and dialogs,
 // where no Main_Loop frame runs; Scout1119, M14); the order of the lines is
 // kept within each kind. "d<k>+<ms>" plays it that many milliseconds after
-// the k-th dialog was shown (counting every dialog the game shows). Timed
-// lines play in the order written.
-struct Scripted { int frame; SDL_Event event; std::string spec; int ms = -1; int dialog = 0; };
+// the k-th dialog was shown (counting every dialog the game shows); "s<k>+<ms>"
+// that many milliseconds after the menu had settled once the k-th was shown (no
+// work, input or repaint for 250 ms: its slide-in done; USER32 exposure_check, C5).
+// Timed lines play in the order written.
+struct Scripted { int frame; SDL_Event event; std::string spec; int ms = -1; int dialog = 0; };   // dialog < 0: "s<k>"
 extern "C" long long ra2port_dialog_shown_ms(int k);
+extern "C" long long ra2port_dialog_settled_ms(int k);
 extern "C" long long ra2port_now_ms(void);
 std::vector<Scripted> script;
 size_t script_next = 0;
 
 int script_ms = -1;     // the line being read is timed ("t<ms>"): its events' offset
-int script_dialog = 0;  // ... after the k-th dialog was shown ("d<k>+<ms>")
+int script_dialog = 0;  // ... after the k-th dialog was shown ("d<k>+<ms>"), or settled (-k, "s<k>+<ms>")
 Uint64 script_start = 0;
 void script_mouse_event(int frame, Uint32 type, float x, float y, std::string const &spec, Uint8 button)
 {
@@ -1387,8 +1399,8 @@ void load_script()
         // Timed lines keep the frame arithmetic below (click: +1, +2) as 60 ms steps.
         script_ms = tokens[0][0] == 't' ? atoi(tokens[0].c_str() + 1) : -1;
         script_dialog = 0;
-        if (tokens[0][0] == 'd') {      // d<k>+<ms>: ms after the k-th dialog was shown
-            script_dialog = atoi(tokens[0].c_str() + 1);
+        if (tokens[0][0] == 'd' || tokens[0][0] == 's') {   // d<k>+<ms> / s<k>+<ms>: shown / settled
+            script_dialog = atoi(tokens[0].c_str() + 1) * (tokens[0][0] == 's' ? -1 : 1);
             const char *plus = strchr(tokens[0].c_str(), '+');
             script_ms = plus ? atoi(plus + 1) : 0;
         }
@@ -1549,7 +1561,7 @@ void play_timed()
     while (timed_next < timed.size()) {
         Scripted &s = script[timed[timed_next]];
         if (s.dialog) {
-            long long shown = ra2port_dialog_shown_ms(s.dialog);
+            long long shown = s.dialog > 0 ? ra2port_dialog_shown_ms(s.dialog) : ra2port_dialog_settled_ms(-s.dialog);
             if (shown < 0 || ra2port_now_ms() - shown < s.ms) break;
         } else if ((Uint64)s.ms > now) {
             break;
@@ -1567,6 +1579,7 @@ void play(Scripted &s, int number)
             e.key.windowID = id;
         } else if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST || e.type == SDL_EVENT_WINDOW_FOCUS_GAINED) {
             e.window.windowID = id;
+            e.window.data1 = kScriptedFocus;
         } else if (e.type == SDL_EVENT_QUIT) {
         } else if (e.type == SDL_EVENT_FINGER_DOWN || e.type == SDL_EVENT_FINGER_MOTION || e.type == SDL_EVENT_FINGER_UP) {
             e.tfinger.windowID = id;
@@ -1733,6 +1746,7 @@ void ra2_install_sdl_host()
 {
     ra2port::set_host(&sdl_host);
     if (const char *v = getenv("RA2_NATIVE_FOCUS_PAUSE")) pause_on_focus_loss = *v == '1';
+    if (const char *v = getenv("RA2_NATIVE_IGNORE_FOCUS")) ignore_system_focus = *v == '1';
     // Touches make their own gestures (touch.cpp), never SDL's mouse.
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
     touch_ui = SDL_HasScreenKeyboardSupport();
