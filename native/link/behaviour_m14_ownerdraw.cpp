@@ -1203,10 +1203,4 @@ LRESULT __stdcall unknown_new_edit_proc_5f22a0(HWND window, UINT message, WPARAM
     return Original(window, message, wparam, lparam);
 }
 
-// 0x005EAD00 (decompile: DefWindowProcA): the drop list's frame window procedure.
-LRESULT __stdcall unknown_new_edit_proc_5ead00(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
-{
-    return DefWindowProcA(window, message, wparam, lparam);
-}
-
 } // namespace OwnerDraw

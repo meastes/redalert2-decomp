@@ -25,15 +25,6 @@ void __fastcall Get_Join_Responses_005c08a0();
 WIN32_IMPORT HWND WINAPI GetNextDlgTabItem(HWND dialog, HWND control, BOOL previous);
 namespace ra2port { void *original_data_pointer(unsigned int va); }
 
-// 0x005C8CD0 (accepted as the seed seed_005c8cd0::Seat_First_Player_005c8cd0, whose int-typed globals
-// cannot carry native pointers): the slot index becomes the session's own slot and that slot
-// holds the first session player (the host seats itself; Get_Join_Responses seats a joiner).
-void __fastcall Seat_First_Player_005c8cd0(int slot)
-{
-    unknown_lobby_a3fa94 = slot;
-    unknown_player_slots_a3fa98[slot] = unknown_players_a3fa7c[0];
-}
-
 // 0x005C8CC0 (accepted seed Leaf_5c8cc0::get): a player into a lobby slot.
 void __fastcall Set_Player_Slot_005c8cc0(int slot, NodeNameType *player)
 {

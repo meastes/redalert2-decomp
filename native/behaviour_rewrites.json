@@ -951,16 +951,6 @@
    "source": "seed decompile 0x0070A240"
   },
   {
-   "entry": "0x004C7AC0",
-   "name": "FootClass::Override_Mission(int, AbstractClass *, AbstractClass *)",
-   "symbol": "__ZN9FootClass16Override_MissionEiP13AbstractClassS1_",
-   "origin_class": "accepted as a seed leaf only (no callable body)",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m10.cpp",
-   "source": "seed leaf 0x004C7AC0 (Leaf_4c7ac0::get); TibSun FootClass::Override_Mission"
-  },
-  {
    "entry": "0x0041F1C0",
    "name": "AlphaShapeClass::Draw_In_Area(Point2D const &, Rect const &)",
    "symbol": "__ZN15AlphaShapeClass12Draw_In_AreaERK7Point2DRK4Rect",
@@ -1255,16 +1245,6 @@
    "file": "native/link/behaviour_m14_ownerdraw.cpp",
    "source": "pass-6a decompile 005f22a0",
    "notes": "NewEdit (list box standing in for an edit): text in the record's WideString +0x3C, limit +0x48, keys/0x4B2-0x4B5 as the decompile; simplified painting; Scout1119 (M14)"
-  },
-  {
-   "entry": "0x005EAD00",
-   "name": "OwnerDraw::unknown_new_edit_proc_5ead00",
-   "origin_class": "unmatched (menus)",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m14_ownerdraw.cpp",
-   "source": "pass-6a decompile 005ead00",
-   "notes": "DefWindowProcA (the whole decompile); Scout1119 (M14)"
   },
   {
    "entry": "0x00770430",
@@ -2667,16 +2647,6 @@
    "notes": "Scout1177 M22 8-bit transparent copy"
   },
   {
-   "entry": "(25 entries)",
-   "name": "Blit*<T>::BlitBackward (the link closure's 25)",
-   "origin_class": "unmatched",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m22_blit.cpp",
-   "source": "0x00486210/0x00487570 pattern: forward slot with 0",
-   "notes": "Scout1177 M22 live blitter vtables"
-  },
-  {
    "entry": "(741 entries)",
    "name": "release_buffer_/release_object_/release_/storage_/allocate_storage_/allocate_words_<addr>",
    "origin_class": "unmatched",
@@ -2993,17 +2963,6 @@
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "inventory/decompiled/00672a10.c",
    "notes": "Scout1209 (r9): reached when the LAN host creates a game (Net_Join_Dialog 0x005BD070)"
-  },
-  {
-   "entry": "0x005C8CD0",
-   "name": "Seat_First_Player_005c8cd0",
-   "symbol": "",
-   "origin_class": "accepted seed under a scaffold name",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_r9_lan.cpp",
-   "source": "src/recovered/netshare/Seat_First_Player.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
   },
   {
    "entry": "0x005C8CC0",

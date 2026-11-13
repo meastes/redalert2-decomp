@@ -3321,7 +3321,7 @@ void __fastcall Format_User_Options_0073cff0(char *);
 int __fastcall Run_Control_Dialog_006011a0(int,DLGPROC,OwnerDraw::DialogControl *);
 long __stdcall Wonline_Create_Game_Dialog_00748e10(HWND,UINT,WPARAM,LPARAM);
 int __stdcall WOL_Game_Options_Proc_0074a710(HWND,UINT,WPARAM,LPARAM);
-namespace seed_005c8cd0 { void __fastcall Seat_First_Player_005c8cd0(int); }
+void __fastcall Seat_First_Player_005c8cd0(int slot);   // 0x005C8CD0 (netshare.cpp)
 void __fastcall unknown_5159b0(int,bool);
 extern char wol_password_find_7e613c[],wol_password_replace_7cf730[],wol_game_name_format_7fe938[];
 extern char wol_leave_debug_7fe6f8[],wol_leaving_label_7fe6e4[];
@@ -3447,7 +3447,7 @@ bool __fastcall Host_Game_007459a0()
         who->unknown_66e2d0(-3);
     }
     unknown_players_a3fa7c.Add(who);
-    seed_005c8cd0::Seat_First_Player_005c8cd0(0);
+    Seat_First_Player_005c8cd0(0);
     wcscpy(unknown_host_name_a3f618,name.Get());
     HRESULT result=unknown_chat_a72cfc->unknown_slot07(&channel);
     if(result==0x800401f8) {

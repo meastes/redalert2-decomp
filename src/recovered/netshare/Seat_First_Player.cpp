@@ -1,24 +1,13 @@
-// 0x005c8cd0: function not yet identified
-//
-// Body: 21 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: void __fastcall Seat_First_Player_005c8cd0(int param_1)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_005c8cd0 {
-
-extern "C" unsigned int * unknown_lobby_players_00a3fa80;
-extern "C" unsigned int unknown_lobby_00a3fa94;
-extern "C" unsigned int player_slots_00a3fa98;
+// void __fastcall Seat_First_Player_005c8cd0(int slot) (0x005C8CD0)
+// The slot index becomes the session's own slot and that slot holds the first session player
+// (the host seats itself; Get_Join_Responses seats a joiner).
+// @ref ?unknown_lobby_a3fa94@@3HA=00a3fa94
+// @ref ?unknown_player_slots_a3fa98@@3PAPAUNodeNameType@@A=00a3fa98
+// @ref ?unknown_players_a3fa7c@@3V?$DynamicVectorClass@PAUNodeNameType@@@@A=00a3fa7c
+#include "shared/lobby.hpp"
 
 void __fastcall Seat_First_Player_005c8cd0(int slot)
 {
-    unknown_lobby_00a3fa94 = slot;
-    (&player_slots_00a3fa98)[slot] = *unknown_lobby_players_00a3fa80;
-    return;
+    unknown_lobby_a3fa94 = slot;
+    unknown_player_slots_a3fa98[slot] = unknown_players_a3fa7c[0];
 }
-
-}  // namespace seed_005c8cd0
