@@ -1226,8 +1226,12 @@ bool Tactical::Blit_Tiles()
 }
 
 
-class Leaf_6a67b0 { public: void get(unsigned int a1); };
-void Leaf_6a67b0::get(unsigned int a1) { unsigned int scratch = (unsigned int)this; unsigned int out; unsigned int value; out = a1; value = *(unsigned int*)(scratch + 0xd64); *(unsigned int*)(out) = value; scratch = *(unsigned int*)(scratch + 0xd68); *(unsigned int*)(out + 4) = scratch; }
+// Point2D Tactical::Get_Tactical_Position() (0x006A67B0): the view position (+0xD64).
+
+Point2D Tactical::Get_Tactical_Position()
+{
+    return unknown_d64;
+}
 
 
 // Point2D Tactical::Unknown_006A67D0() (0x006A67D0): the view position less the
@@ -2734,12 +2738,26 @@ bool Tactical::Add_To_Selectables(ObjectClass *object, Point2D point)
 }
 
 
-class Leaf_6aa5a0 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_6aa5a0::get(unsigned int a1) { unsigned int self=(unsigned int)this, value=0, word=0; unsigned char spare=0; value = *(unsigned int*)(self + 0xd90); if ((value & value) != 0) goto L6aa5da; value = *(unsigned int*)(self + 0xd94); if ((value & value) != 0) goto L6aa5da; value = a1; word = *(unsigned int*)(value); *(unsigned int*)(self + 0xd90) = word; word = *(unsigned int*)(value + 4); *(unsigned int*)(self + 0xd94) = word; word = *(unsigned int*)(value); *(unsigned int*)(self + 0xd98) = word; value = *(unsigned int*)(value + 4); *(unsigned int*)(self + 0xd9c) = value; L6aa5da:; return value; }
+// void Tactical::Start_Rubber_Band(Point2D const &point) (0x006AA5A0): starts the selection band at point
+// unless one is open.
+
+void Tactical::Start_Rubber_Band(Point2D const &point)
+{
+    if (RubberBandStart.X == 0 && RubberBandStart.Y == 0) {
+        RubberBandStart = point;
+        RubberBandEnd = point;
+    }
+}
 
 
-class Leaf_6aa5e0 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_6aa5e0::get(unsigned int a1) { unsigned int self=(unsigned int)this, value=0, word=0; unsigned char spare=0; value = *(unsigned int*)(self + 0xd90); if ((value & value) != 0) goto L6aa5f4; value = *(unsigned int*)(self + 0xd94); if ((value & value) == 0) goto L6aa609; L6aa5f4:; value = a1; word = *(unsigned int*)(value); *(unsigned int*)(self + 0xd98) = word; value = *(unsigned int*)(value + 4); *(unsigned int*)(self + 0xd9c) = value; L6aa609:; return value; }
+// void Tactical::Modify_Rubber_Band(Point2D const &point) (0x006AA5E0): drags an open selection band to point.
+
+void Tactical::Modify_Rubber_Band(Point2D const &point)
+{
+    if (RubberBandStart.X != 0 || RubberBandStart.Y != 0) {
+        RubberBandEnd = point;
+    }
+}
 
 
 // void Tactical::Unknown_006AA610(void (__fastcall *callback)(ObjectClass *object)) (0x006AA610): ends the selection band: the

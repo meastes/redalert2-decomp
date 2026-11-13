@@ -148,8 +148,8 @@ public:
     void Draw_Objects(bool forced);
 #endif
 #endif
-    void Unknown_006AA5A0(Point2D const &point);   // 0x006AA5A0 starts a selection band at a point (DisplayClass slot 47; hypothesis)
-    void Unknown_006AA5E0(Point2D const &point);   // 0x006AA5E0 drags the band to a point (DisplayClass slot 47; hypothesis)
+    void Start_Rubber_Band(Point2D const &point);   // 0x006AA5A0 starts a selection band at a point (DisplayClass slot 47; hypothesis)
+    void Modify_Rubber_Band(Point2D const &point);   // 0x006AA5E0 drags the band to a point (DisplayClass slot 47; hypothesis)
     void Unknown_006AA770();                       // 0x006AA770 (DisplayClass slot 35: ends the band selection; hypothesis)
     void Unknown_006AAD40();                       // 0x006AAD40 (Planning.cpp; hypothesis: drops the pending command)
     // Registers a screen area for redraw, merging it with the dirty areas (0x006A3020;
@@ -157,7 +157,7 @@ public:
     void Register_Dirty_Area(Rect area, bool refresh_shroud);
     // Sets the view rectangle (0x006A65A0; DisplayClass slot 42).
     void Set_View_Dimensions_006a65a0(Rect const &rect);
-    Point2D Unknown_006A67B0();                     // 0x006A67B0 (the view position; recorded by Main_Loop)
+    Point2D Get_Tactical_Position();                     // 0x006A67B0 (the view position; recorded by Main_Loop)
     void Set_Tactical_Position_006a6640(Point2D const &point);    // 0x006A6640 (sets the view position, clamped)
 
     bool Blit_Tiles();                              // 0x006A6570 (the tile surface's tactical area onto the drawing surface)

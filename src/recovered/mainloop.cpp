@@ -360,7 +360,7 @@ static inline void Do_Record_Playback()
     unsigned int ltgt;
 
     if (unknown_session_a3d298.Record) {
-        coord = unknown_tactical_83996c->Unknown_006A67B0();
+        coord = unknown_tactical_83996c->Get_Tactical_Position();
         unknown_session_a3d298.RecordFile.Write(&coord, sizeof(coord));
 
         count = unknown_objects_a40c60.Count();

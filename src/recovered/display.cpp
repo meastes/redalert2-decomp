@@ -1811,7 +1811,7 @@ void DisplayClass::Mouse_Left_Held(Point2D const &xy)
         Point2D point(x, y);
         if (point != unknown_11d8) {
             unknown_tactical_83996c->unknown_d7d = true;
-            unknown_tactical_83996c->Unknown_006AA5E0(point);
+            unknown_tactical_83996c->Modify_Rubber_Band(point);
         }
     } else if (unknown_11cc) {
         Point2D const &start = unknown_11d0;
@@ -1821,7 +1821,7 @@ void DisplayClass::Mouse_Left_Held(Point2D const &xy)
             unknown_11cc = false;
             if (!unknown_11af && !unknown_11b0) {
                 unknown_tactical_83996c->unknown_d7d = true;
-                unknown_tactical_83996c->Unknown_006AA5A0(start);
+                unknown_tactical_83996c->Start_Rubber_Band(start);
                 Map.Override_Mouse_Shape(0, false);
             }
         }
