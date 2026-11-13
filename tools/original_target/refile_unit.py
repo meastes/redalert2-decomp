@@ -2106,7 +2106,8 @@ def unjoin(unit, entries, base):
     if item is None or not item.get('joined'):
         raise SystemExit('%s has no joined rows' % unit)
     module = item['source']
-    joined = {int(j['entry'], 16): j for j in item['joined']}
+    earlier = {int(j['entry'], 16) for j in base_modules.get(unit, {}).get('joined', [])}
+    joined = {int(j['entry'], 16): j for j in item['joined'] if int(j['entry'], 16) not in earlier}   # since `base`
     wanted = set(entries) if entries else set(joined)
     if wanted - set(joined):
         raise SystemExit('not joined rows of %s: %s' % (unit, ' '.join('%08x' % e for e in sorted(wanted - set(joined)))))
@@ -2160,10 +2161,17 @@ def unjoin(unit, entries, base):
             donor = next((r for r in catalog['regions'] if r['population'] == was['population']
                           and r['entry'] not in wanted), None)
             catalog['regions'][index] = dict(was, references=donor['references'] if donor else was.get('references'))
-        elif row['source'] == module:
-            row['source_sha256'] = digest
-            if unit_table is not None:
+        else:
+            if row['source'] == module:
+                row['source_sha256'] = digest
+            if unit_table is not None and row['population'] == pid:
                 row['references'] = unit_table
+    # the population records (verification receipts apply_rename wrote) of the unit and of the
+    # rows' donors as they were at `base`
+    touched = {pid} | {old[e]['population'] for e in wanted}
+    base_records = {p['id']: p for p in catalog_io.load_git(REPOSITORY, base, references=False).get('populations', [])}
+    catalog['populations'] = [base_records.get(p['id'], p) if p['id'] in touched else p
+                              for p in catalog.get('populations', [])]
     catalog_io.dump(catalog, cpath)
     # module item
     if whole:
