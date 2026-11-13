@@ -2481,7 +2481,7 @@
    "entry": "00716790",
    "bytes": 57,
    "population": "population-4391",
-   "source": "src/recovered/unowned/Speech_Save_00716790.cpp",
+   "source": "src/recovered/vox/Speech_Save.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   },
   {
@@ -2489,7 +2489,7 @@
    "entry": "007168f0",
    "bytes": 21,
    "population": "population-4391",
-   "source": "src/recovered/unowned/unknown_count_if_active_007168f0.cpp",
+   "source": "src/recovered/vox/unknown_count_if_active.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   }
  ],

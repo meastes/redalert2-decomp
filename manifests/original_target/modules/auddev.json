@@ -936,7 +936,7 @@
    "entry": "00402900",
    "bytes": 56,
    "population": "population-995",
-   "source": "src/recovered/unowned/Audio_Update_Devices_00402900.cpp",
+   "source": "src/recovered/auddev/Audio_Update_Devices.cpp",
    "cause": "frozen in another population's inventory pass (population-995)"
   },
   {
@@ -944,7 +944,7 @@
    "entry": "00402990",
    "bytes": 347,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_System_Shutdown_00402990.cpp",
+   "source": "src/recovered/auddev/Audio_System_Shutdown.cpp",
    "cause": "held by population-4133; not joined: differs under the unit's state (168 bytes differ)"
   },
   {
@@ -952,7 +952,7 @@
    "entry": "00402af0",
    "bytes": 142,
    "population": "population-3592",
-   "source": "src/recovered/unowned/Audio_Create_Driver_00402af0.cpp",
+   "source": "src/recovered/auddev/Audio_Create_Driver.cpp",
    "cause": "frozen in another population's inventory pass (population-3592)"
   },
   {
@@ -960,7 +960,7 @@
    "entry": "00402b80",
    "bytes": 44,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_Destroy_Driver_00402b80.cpp",
+   "source": "src/recovered/auddev/Audio_Destroy_Driver.cpp",
    "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -968,7 +968,7 @@
    "entry": "00402bb0",
    "bytes": 80,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_Destroy_Drivers_00402bb0.cpp",
+   "source": "src/recovered/auddev/Audio_Destroy_Drivers.cpp",
    "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -976,7 +976,7 @@
    "entry": "00402c20",
    "bytes": 20,
    "population": "population-4364",
-   "source": "src/recovered/unowned/Audio_List_Cursor_Next_00402c20.cpp",
+   "source": "src/recovered/auddev/Audio_List_Cursor_Next.cpp",
    "cause": "frozen in another population's inventory pass (population-4364)"
   },
   {
@@ -984,7 +984,7 @@
    "entry": "00402c40",
    "bytes": 40,
    "population": "population-4364",
-   "source": "src/recovered/unowned/Audio_Ready_Driver_Count_00402c40.cpp",
+   "source": "src/recovered/auddev/Audio_Ready_Driver_Count.cpp",
    "cause": "frozen in another population's inventory pass (population-4364)"
   },
   {
@@ -992,7 +992,7 @@
    "entry": "00402c70",
    "bytes": 632,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_Create_Device_00402c70.cpp",
+   "source": "src/recovered/auddev/Audio_Create_Device.cpp",
    "cause": "frozen in another population's inventory pass (population-4133)"
   },
   {
@@ -1000,7 +1000,7 @@
    "entry": "004031d0",
    "bytes": 20,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_First_Device_004031d0.cpp",
+   "source": "src/recovered/auddev/Audio_First_Device.cpp",
    "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -1008,7 +1008,7 @@
    "entry": "004031f0",
    "bytes": 20,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_Cursor_Advance_004031f0.cpp",
+   "source": "src/recovered/auddev/Audio_Cursor_Advance.cpp",
    "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -1016,7 +1016,7 @@
    "entry": "00403210",
    "bytes": 251,
    "population": "population-4133",
-   "source": "src/recovered/unowned/Audio_Destroy_Devices_00403210.cpp",
+   "source": "src/recovered/auddev/Audio_Destroy_Devices.cpp",
    "cause": "held by population-4133; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -1024,7 +1024,7 @@
    "entry": "004035b0",
    "bytes": 18,
    "population": "population-953",
-   "source": "src/recovered/unowned/Audio_Device_First_Channel_004035b0.cpp",
+   "source": "src/recovered/auddev/Audio_Device_First_Channel.cpp",
    "cause": "frozen in another population's inventory pass (population-953)"
   },
   {

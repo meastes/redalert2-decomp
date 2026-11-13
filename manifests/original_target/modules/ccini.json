@@ -5339,7 +5339,7 @@
    "entry": "0046cda0",
    "bytes": 37,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_Fetch_0046cda0.cpp",
+   "source": "src/recovered/classes/VectorClass_RGBClass/Fetch.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5371,7 +5371,7 @@
    "entry": "0046d880",
    "bytes": 39,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_Clear_0046d880.cpp",
+   "source": "src/recovered/classes/VectorClass_RGBClass/Clear.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5379,7 +5379,7 @@
    "entry": "0046d900",
    "bytes": 35,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_ID_pointer_0046d900.cpp",
+   "source": "src/recovered/classes/VectorClass_RGBClass/ID.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {

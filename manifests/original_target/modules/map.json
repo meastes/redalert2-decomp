@@ -20797,7 +20797,7 @@
    "entry": "0056b460",
    "bytes": 30,
    "population": "population-2629",
-   "source": "src/recovered/classes/ZoneConnectionClass/ZoneConnectionClass_constructor_0056b460.cpp",
+   "source": "src/recovered/classes/ZoneConnectionClass/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2629)"
   },
   {
@@ -20829,7 +20829,7 @@
    "entry": "0056bcd0",
    "bytes": 174,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_PassabilityType/VectorClass_PassabilityType_Resize_0056bcd0.cpp",
+   "source": "src/recovered/classes/VectorClass_PassabilityType/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20837,7 +20837,7 @@
    "entry": "0056bd80",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_PassabilityType/VectorClass_PassabilityType_Clear_0056bd80.cpp",
+   "source": "src/recovered/classes/VectorClass_PassabilityType/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20853,7 +20853,7 @@
    "entry": "0056bdf0",
    "bytes": 27,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_PassabilityType/VectorClass_PassabilityType_ID_pointer_0056bdf0.cpp",
+   "source": "src/recovered/classes/VectorClass_PassabilityType/ID.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20893,7 +20893,7 @@
    "entry": "0056c7d0",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/VectorClass_SubzoneConnectionHash_Clear_0056c7d0.cpp",
+   "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20901,7 +20901,7 @@
    "entry": "0056c840",
    "bytes": 36,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/VectorClass_SubzoneConnectionHash_ID_pointer_0056c840.cpp",
+   "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/ID.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {

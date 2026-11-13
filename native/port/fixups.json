@@ -184,14 +184,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/VectorClass_SubzoneConnectionHash_Clear_0056c7d0.cpp",
+   "source": "src/recovered/classes/VectorClass_SubzoneConnectionHash/Clear.cpp",
    "old": "class SubzoneConnectionStruct;\n\ntemplate <class A0, class A1>\nstruct HashObject;",
    "new": "#include \"shared/map_elements.hpp\"\n#include \"shared/hash_object.hpp\"",
    "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way).",
    "verified": true
   },
   {
-   "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Clear_0058e690.cpp",
+   "source": "src/recovered/classes/VectorClass_TRect_int/Clear.cpp",
    "old": "template <class A0>\nstruct TRect;",
    "new": "#include \"shared/trect.hpp\"",
    "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way).",
@@ -247,14 +247,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_save_window_position_00736cd0.cpp",
+   "source": "src/recovered/winfix/unknown_save_window_position.cpp",
    "old": "BOOL __stdcall unknown_save_child_window(HWND window, long parameter);",
    "new": "BOOL __stdcall unknown_save_child_window(HWND window, LPARAM parameter);",
    "why": "EnumChildWindows callback and its LPARAM: on Win32 `long` and LPARAM are one type and the parameter carries an INIClass pointer; natively LPARAM is pointer-sized, so the callback and the cast are spelled LPARAM (identical on VC6).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_save_window_position_00736cd0.cpp",
+   "source": "src/recovered/winfix/unknown_save_window_position.cpp",
    "old": "(long)&ini",
    "new": "(LPARAM)&ini",
    "why": "EnumChildWindows callback and its LPARAM: on Win32 `long` and LPARAM are one type and the parameter carries an INIClass pointer; natively LPARAM is pointer-sized, so the callback and the cast are spelled LPARAM (identical on VC6).",
@@ -275,7 +275,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+   "source": "src/recovered/conquer/Main_Game.cpp",
    "old": "    __asm {\n        mov ExceptionReturnStack, esp\n        mov ExceptionReturnFrame, ebp\n        lea eax, ret_addr\n        mov ExceptionReturnAddress, eax\n    }\n",
    "new": "    // NATIVE: the evidenced inline-assembly exception-return capture (TibSun conquer.cpp)\n    // records esp/ebp/resume address for the Win32 SEH handler; there is no SEH\n    // natively, so the values stay 0 and only the debug prints read them.\n",
    "why": "Main_Game 0x00481BF0 is accepted with the author's evidenced inline assembly (x86 registers). Natively nothing resumes through ExceptionReturn*: WinMain's native adaptation has no __try/__except, so the capture is dropped and the rest of the accepted body is compiled as is.",
@@ -331,21 +331,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+   "source": "src/recovered/conquer/Main_Game.cpp",
    "old": "bool __fastcall Select_Game(bool fade);                 // 0x005135F0\n",
    "new": "bool __fastcall Select_Game(bool fade);                 // 0x005135F0\n// native: test-harness seams (native/link/harness_skirmish.cpp); without --skirmish they call Select_Game / Main_Loop.\nbool Native_Select_Game_Seam(bool fade);\nbool Native_Main_Loop_Seam();\n",
    "why": "Test-harness seam (README 'Skirmish harness'): Main_Game's Select_Game and Main_Loop (unknown_53fbd0) calls go through native seams that call them unchanged unless ra2-native runs with --skirmish, which starts a skirmish without the menu dialogs and counts frames. Native-only; the exact build is untouched.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+   "source": "src/recovered/conquer/Main_Game.cpp",
    "old": "    while (Select_Game(fade)) {",
    "new": "    while (Native_Select_Game_Seam(fade)) {",
    "why": "Seam call (see the declaration fixup above).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
+   "source": "src/recovered/conquer/Main_Game.cpp",
    "old": "            if (unknown_53fbd0()) {",
    "new": "            if (Native_Main_Loop_Seam()) {",
    "why": "Seam call (see the declaration fixup above).",
@@ -968,14 +968,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Pool_Create_00407400.cpp",
+   "source": "src/recovered/audmpool/Audio_Pool_Create.cpp",
    "old": "    AudioPool *pool = (AudioPool *)operator new((size + 8) * count + 8);\n",
    "new": "    AudioPool *pool = (AudioPool *)operator new((size + sizeof(AudioPoolBlock)) * count + sizeof(AudioPool));   // NATIVE: was (size + 8) * count + 8\n",
    "why": "The pool's block link (AudioPoolBlock: a next pointer and an int) and header (AudioPool) are 8 bytes on VC6, spelled as 8 here; Audio_Pool_Alloc/Free 0x00407450/0x00407460 step by the struct (block + 1), which is 16 bytes natively, so the chain and the data overlapped (Scout1098: skirmish with audio faulted in Audio_Pool_Alloc). The native view sizes both from the structs. Same meaning.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/Audio_Pool_Create_00407400.cpp",
+   "source": "src/recovered/audmpool/Audio_Pool_Create.cpp",
    "old": "            AudioPoolBlock *next = (AudioPoolBlock *)(size + 8 + (char *)block);\n",
    "new": "            AudioPoolBlock *next = (AudioPoolBlock *)(size + sizeof(AudioPoolBlock) + (char *)block);   // NATIVE: was size + 8\n",
    "why": "The pool's block link (AudioPoolBlock: a next pointer and an int) and header (AudioPool) are 8 bytes on VC6, spelled as 8 here; Audio_Pool_Alloc/Free 0x00407450/0x00407460 step by the struct (block + 1), which is 16 bytes natively, so the chain and the data overlapped (Scout1098: skirmish with audio faulted in Audio_Pool_Alloc). The native view sizes both from the structs. Same meaning.",
@@ -1422,25 +1422,25 @@
    "why": "Pointer width (Scout1187, M23): the dialog stack walk 0x007359B0 / 0x00735970 (win32_window.hpp DialogStack at 0x00B25BB8) takes and returns a dialog's HWND as an int; every caller writes `(HWND)unknown_previous_key((int)dialog)` (native_units.py widens those casts). On VC6 both are 32 bits. Natively the key and the result are intptr_t, so the walk finds the dialog again: Set_Display_Mode 0x005434E0's relayout loop over the open dialogs (Unknown_005FF380 + Unknown_005E9F00) stopped at the first truncated HWND, which left the Options page unpainted after a resolution change. Same meaning."
   },
   {
-   "source": "src/recovered/unowned/unknown_previous_key_007359b0.cpp",
+   "source": "src/recovered/windlg/unknown_previous_key.cpp",
    "old": "int __fastcall unknown_previous_key(int key)",
    "new": "intptr_t __fastcall unknown_previous_key(intptr_t key)",
    "why": "Pointer width (Scout1187, M23): the dialog stack walk 0x007359B0 / 0x00735970 (win32_window.hpp DialogStack at 0x00B25BB8) takes and returns a dialog's HWND as an int; every caller writes `(HWND)unknown_previous_key((int)dialog)` (native_units.py widens those casts). On VC6 both are 32 bits. Natively the key and the result are intptr_t, so the walk finds the dialog again: Set_Display_Mode 0x005434E0's relayout loop over the open dialogs (Unknown_005FF380 + Unknown_005E9F00) stopped at the first truncated HWND, which left the Options page unpainted after a resolution change. Same meaning."
   },
   {
-   "source": "src/recovered/unowned/unknown_previous_key_007359b0.cpp",
+   "source": "src/recovered/windlg/unknown_previous_key.cpp",
    "old": "(int)DialogStack[",
    "new": "(intptr_t)DialogStack[",
    "why": "Pointer width (Scout1187, M23): the dialog stack walk 0x007359B0 / 0x00735970 (win32_window.hpp DialogStack at 0x00B25BB8) takes and returns a dialog's HWND as an int; every caller writes `(HWND)unknown_previous_key((int)dialog)` (native_units.py widens those casts). On VC6 both are 32 bits. Natively the key and the result are intptr_t, so the walk finds the dialog again: Set_Display_Mode 0x005434E0's relayout loop over the open dialogs (Unknown_005FF380 + Unknown_005E9F00) stopped at the first truncated HWND, which left the Options page unpainted after a resolution change. Same meaning."
   },
   {
-   "source": "src/recovered/unowned/unknown_next_key_00735970.cpp",
+   "source": "src/recovered/windlg/unknown_next_key.cpp",
    "old": "int __fastcall unknown_next_key(int key)",
    "new": "intptr_t __fastcall unknown_next_key(intptr_t key)",
    "why": "Pointer width (Scout1187, M23): the dialog stack walk 0x007359B0 / 0x00735970 (win32_window.hpp DialogStack at 0x00B25BB8) takes and returns a dialog's HWND as an int; every caller writes `(HWND)unknown_previous_key((int)dialog)` (native_units.py widens those casts). On VC6 both are 32 bits. Natively the key and the result are intptr_t, so the walk finds the dialog again: Set_Display_Mode 0x005434E0's relayout loop over the open dialogs (Unknown_005FF380 + Unknown_005E9F00) stopped at the first truncated HWND, which left the Options page unpainted after a resolution change. Same meaning."
   },
   {
-   "source": "src/recovered/unowned/unknown_next_key_00735970.cpp",
+   "source": "src/recovered/windlg/unknown_next_key.cpp",
    "old": "(int)DialogStack[",
    "new": "(intptr_t)DialogStack[",
    "why": "Pointer width (Scout1187, M23): the dialog stack walk 0x007359B0 / 0x00735970 (win32_window.hpp DialogStack at 0x00B25BB8) takes and returns a dialog's HWND as an int; every caller writes `(HWND)unknown_previous_key((int)dialog)` (native_units.py widens those casts). On VC6 both are 32 bits. Natively the key and the result are intptr_t, so the walk finds the dialog again: Set_Display_Mode 0x005434E0's relayout loop over the open dialogs (Unknown_005FF380 + Unknown_005E9F00) stopped at the first truncated HWND, which left the Options page unpainted after a resolution change. Same meaning."
@@ -1499,14 +1499,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_free_art_006f2390.cpp",
+   "source": "src/recovered/txtlabel2/unknown_free_art.cpp",
    "old": "delete [] unknown_art_ac1134;",
    "new": "delete unknown_art_ac1134;   // NATIVE: scalar delete through the virtual destructor (see fixups.json)",
    "why": "Delete form (Scout1191, M24; user report: Exit Game -> OK aborted in Unknown_Free_All_Art_006F1D20 with 'pointer being freed was not allocated'): 0x00AC1134/0x00AC113C hold the ConvertClass drawers that Unknown_Load_Palette_006F1FA0 makes with a scalar `new ConvertClass` (unknown_load_art_6f1fa0 is the same address). The sources write `delete []` (VC6 compiles it to the object's vtable slot 0, ConvertClass's scalar deleting destructor, with flag 3: the class has no vector deleting destructor, so it is a scalar delete). clang's array delete reads a count cookie before the object and frees ptr-16. Natively the delete is scalar through the same virtual destructor (the object's own). Same meaning.",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_free_art_006f2390.cpp",
+   "source": "src/recovered/txtlabel2/unknown_free_art.cpp",
    "old": "delete [] unknown_art_ac113c;",
    "new": "delete unknown_art_ac113c;   // NATIVE: scalar delete through the virtual destructor (see fixups.json)",
    "why": "Delete form (Scout1191, M24; user report: Exit Game -> OK aborted in Unknown_Free_All_Art_006F1D20 with 'pointer being freed was not allocated'): 0x00AC1134/0x00AC113C hold the ConvertClass drawers that Unknown_Load_Palette_006F1FA0 makes with a scalar `new ConvertClass` (unknown_load_art_6f1fa0 is the same address). The sources write `delete []` (VC6 compiles it to the object's vtable slot 0, ConvertClass's scalar deleting destructor, with flag 3: the class has no vector deleting destructor, so it is a scalar delete). clang's array delete reads a count cookie before the object and frees ptr-16. Natively the delete is scalar through the same virtual destructor (the object's own). Same meaning.",
@@ -1834,7 +1834,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/unknown_select_list_item_by_data_005c7160.cpp",
+   "source": "src/recovered/netshare/unknown_select_list_item_by_data.cpp",
    "old": "int __fastcall unknown_select_list_item_by_data_005c7160(HWND dialog, int data)\n",
    "new": "int __fastcall unknown_select_list_item_by_data_005c7160(HWND dialog, intptr_t data)   // NATIVE: list item data are pointers\n",
    "why": "The map selection dialog (0x005C69E0, Random Map) passes the new MultiMission pointer as the item data to find in list 0x553. VC6's int holds the pointer; on arm64 the int cut it, LB_GETITEMDATA's pointer never matched and item 0 (Isle of War) was selected, so the random map was never the chosen map (Scout1208 M28 open item; Scout1209). Pointer-width natively; the exact build is untouched.",
@@ -2604,21 +2604,21 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Layout_Interface_006f3e70.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Layout_Interface.cpp",
    "old": "    if (width >= 1024) {\n",
    "new": "    if (width > 800) {   /* NATIVE: centred above 800, as drawn (Scout1274) */\n",
    "why": "The interface layout centres the 800x600 menu panel only at 1024 wide or 768 high or more, while the functions that draw it (Unknown_Draw_Interface 0x006F3650, 0x006F3930: clip (w - 800) / 2 + 800 above 800 / 600) and the dialogs (0x005115F0: (w - 800) / 2 above 800) centre it at any size above 800x600. The original only offers 640x480, 800x600 and 1024x768 or more, where both agree. The touch app wants the usable screen's size (the Duo's 944x634): there the panel sat at the right edge, was clipped at the centred border and the dialog's buttons stood 72 pixels left of it, over unpainted noise. Natively the layout centres above 800x600 as the drawing does; at the original's sizes nothing changes. Scout1274.",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Layout_Interface_006f3e70.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Layout_Interface.cpp",
    "old": "    if (height >= 768) {\n",
    "new": "    if (height > 600) {   /* NATIVE: centred above 600, as drawn (Scout1274) */\n",
    "why": "The interface layout centres the 800x600 menu panel only at 1024 wide or 768 high or more, while the functions that draw it (Unknown_Draw_Interface 0x006F3650, 0x006F3930: clip (w - 800) / 2 + 800 above 800 / 600) and the dialogs (0x005115F0: (w - 800) / 2 above 800) centre it at any size above 800x600. The original only offers 640x480, 800x600 and 1024x768 or more, where both agree. The touch app wants the usable screen's size (the Duo's 944x634): there the panel sat at the right edge, was clipped at the centred border and the dialog's buttons stood 72 pixels left of it, over unpainted noise. Natively the layout centres above 800x600 as the drawing does; at the original's sizes nothing changes. Scout1274.",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Draw_Interface_Borders_006f34d0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Draw_Interface_Borders.cpp",
    "old": "    if (unknown_value_8523e0 >= 1024) {\n",
    "new": "    if (unknown_value_8523e0 > 800 || unknown_rect_ac11c0->Y > 0) {   /* NATIVE: whenever the panel is centred (Scout1274) */\n",
    "why": "The bands around the centred 800x600 menu panel are blacked out only at 1024 wide or more, where the original's layout centres the panel. With the layout centred above 800x600 natively (Unknown_Layout_Interface_006F3E70 fixups), the bands at the touch app's sizes (the Duo's 944x634) kept old surface contents as coloured noise. Natively they are blacked out whenever the panel is centred (wider than 800, or a top offset: higher than 600); the bands come from the panel rectangles, so at the original's sizes nothing changes. Scout1274.",
@@ -2823,7 +2823,7 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown42C350Table_Find_0042c350.cpp",
+   "source": "src/recovered/base/Unknown42C350Table_Find.cpp",
    "old": "struct Unknown42C350Table {\n    Unknown42C350Record *Find(Cell const &cell) const;\n    char unknown_pad0[8];\n    Unknown42C350Record *Data;   // +0x08\n    char unknown_pad1[8];\n    int Count;                      // +0x14\n};\n",
    "new": "struct Unknown42C350Table {\n    Unknown42C350Record *Find(Cell const &cell) const;\n#if defined(__LP64__)   // NATIVE (C3): BaseClass's arm64 layout (vtable 8, Nodes at +0x08: Vector +0x10, ActiveCount +0x20)\n    char unknown_pad0[0x10];\n    Unknown42C350Record *Data;   // +0x10\n    char unknown_pad1[8];\n    int Count;                      // +0x20\n#else\n    char unknown_pad0[8];\n    Unknown42C350Record *Data;   // +0x08\n    char unknown_pad1[8];\n    int Count;                      // +0x14\n#endif\n};\n",
    "why": "Native only (C3; NativeFix2 listed Count as unproven). 0x0042C350 lives in the Base module (manifests/original_target/modules/base.json) and its view matches BaseClass exactly on VC6: vtable +0x00, Nodes (DynamicVectorClass<BaseNodeClass>) at +0x04, so Nodes.Vector +0x08, ActiveCount +0x14, 16-byte BaseNodeClass records with the cell at +0x04 (TibSun base.cpp BaseClass::Get_Node(Cell)). Natively (clang arm64, the build's dialect flags, measured on shared/base.hpp) Nodes is at +0x08, Vector +0x10, ActiveCount +0x20 and BaseNodeClass is still 16 bytes; the padded view read Data at +0x08 and Count at +0x18, both wrong. Nothing reaches it today: game.exe has no call, jump or pointer to 0x0042C350 and no src/ or native/ source calls it. The padding now follows the real arm64 layout so a future caller reads the right fields. The i686 branch keeps the VC6 text.",
@@ -2858,14 +2858,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Draw_Sidebar_006f4620.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Draw_Sidebar.cpp",
    "old": "        Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, unknown_value_8523e4);\n",
    "new": "        int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n        Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, Native_Sidebar_Height(unknown_value_8523e4));\n",
    "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar art's layout (strip count, bottom pieces) for the sidebar's height when it is redrawn.",
    "verified": false
   },
   {
-   "source": "src/recovered/unowned/Unknown_Init_Sidebar_Art_006f4400.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Init_Sidebar_Art.cpp",
    "old": "    Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, unknown_value_8523e4);\n",
    "new": "    int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n    Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, Native_Sidebar_Height(unknown_value_8523e4));\n",
    "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar art's layout for the sidebar's height when the art is loaded.",

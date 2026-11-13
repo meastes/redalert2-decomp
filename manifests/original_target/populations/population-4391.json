@@ -4,8 +4,8 @@
     "id": "population-4391",
     "inventory_sha256": "bd13b49f75d369a227e1906a60800e6c62aaf67bca75975f6039ed48be421b15",
     "gaps_sha256": "279d62c1601ca48d0feda76075447ebd22fe4b49c7deebcbf298293298e5967c",
-    "historical_population_sha256": "71799cf4fa88c0b14f30cfea836e5a215a9253070df041fb2233d4dda49558ad",
-    "historical_acceptance_sha256": "6b9560edd3774595a21c5eab2336a582f72f5b64361eae38554376b05fc3b9fd"
+    "historical_population_sha256": "69c87c734e219ed1ce74ec3145419db0a1f2109eb0cfa5462abb680e2319a1e7",
+    "historical_acceptance_sha256": "247ae62a343d1802ea7578ba0ced2e5813788fe6efc05892e54735ee3e14a64c"
   },
   "references": {
     "?target@Call_402190_0@@QAEIXZ": 4198400,
@@ -9791,12 +9791,12 @@
         }
       ],
       "source_sha256": "b4b9663d6f6799b6970aefce50d245dec35ebad0b8720d699bc96054da0db6ee",
-      "source": "src/recovered/unowned/unknown_quarry_from_name_00622090.cpp",
+      "source": "src/recovered/quarry/unknown_quarry_from_name.cpp",
       "population": "population-4391",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_quarry_from_name_00622090",
+      "semantic_name": "unknown_quarry_from_name",
       "source_order": 233292
     },
     {
@@ -9863,12 +9863,12 @@
         }
       ],
       "source_sha256": "042455906484c20d2465b7182841cffabf62f0263644cb0bef14e4097093c50b",
-      "source": "src/recovered/unowned/Top_Level_Exception_Filter_0068e270.cpp",
+      "source": "src/recovered/startup/Top_Level_Exception_Filter.cpp",
       "population": "population-4391",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Top_Level_Exception_Filter_0068e270",
+      "semantic_name": "Top_Level_Exception_Filter",
       "source_order": 233294
     },
     {
@@ -9991,12 +9991,12 @@
         }
       ],
       "source_sha256": "a6238821dd0010c6c15a2de5645a7114d39286f7588e3ea85ef28da5ac12fb4b",
-      "source": "src/recovered/unowned/unknown_select_color_006f45a0.cpp",
+      "source": "src/recovered/txtlabel2/unknown_select_color.cpp",
       "population": "population-4391",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_select_color_006f45a0",
+      "semantic_name": "unknown_select_color",
       "source_order": 233297
     },
     {
@@ -10018,12 +10018,12 @@
       "full_extent_sha256": "b2fb8111c7512e21bcd96cece1a46edf33cd73454e00353e88ab3fc3cae978b8",
       "relocations": [],
       "source_sha256": "2b60ac9a29c76d2c6e3b493d397f7efa729e7bd2842b1ecb83d65799e2b1e641",
-      "source": "src/recovered/unowned/unknown_is_narrow_text_006f9e90.cpp",
+      "source": "src/recovered/uicmnds2/unknown_is_narrow_text.cpp",
       "population": "population-4391",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_is_narrow_text_006f9e90",
+      "semantic_name": "unknown_is_narrow_text",
       "source_order": 233299
     },
     {
@@ -10070,12 +10070,12 @@
         }
       ],
       "source_sha256": "185c5c823e4b00bb95d5a587aac43b818035b4a6ba21c25efaf07c4d2aec84fe",
-      "source": "src/recovered/unowned/unknown_upgrade_from_name_00713300.cpp",
+      "source": "src/recovered/version/unknown_upgrade_from_name.cpp",
       "population": "population-4391",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_upgrade_from_name_00713300",
+      "semantic_name": "unknown_upgrade_from_name",
       "source_order": 233300
     },
     {
@@ -10097,12 +10097,12 @@
       "full_extent_sha256": "7810f57e6159f068aaf7d30a803e9284ba5aa20b0fc4a7f471bfcc24a667195d",
       "relocations": [],
       "source_sha256": "cee1780d373906d8cc93b0adb634ed25e76fbbe8d7b17f858cbdcfe03391796f",
-      "source": "src/recovered/unowned/Speech_Save_00716790.cpp",
+      "source": "src/recovered/vox/Speech_Save.cpp",
       "population": "population-4391",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Speech_Save_00716790",
+      "semantic_name": "Speech_Save",
       "source_order": 233301
     },
     {
@@ -10149,12 +10149,12 @@
         }
       ],
       "source_sha256": "f132a59c1edbbec9a73a71aa4afa957656a4c2e3f54eecaa414b35727acaf7e7",
-      "source": "src/recovered/unowned/unknown_count_if_active_007168f0.cpp",
+      "source": "src/recovered/vox/unknown_count_if_active.cpp",
       "population": "population-4391",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_count_if_active_007168f0",
+      "semantic_name": "unknown_count_if_active",
       "source_order": 233302
     },
     {
@@ -10304,12 +10304,12 @@
         }
       ],
       "source_sha256": "57911f8a799b50e1180662329e0953e631cb3b5e8c67666125f93d8740bde13c",
-      "source": "src/recovered/unowned/unknown_open_dialog_300_0074db10.cpp",
+      "source": "src/recovered/wonline/unknown_open_dialog_300.cpp",
       "population": "population-4391",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_open_dialog_300_0074db10",
+      "semantic_name": "unknown_open_dialog_300",
       "source_order": 233335
     },
     {
@@ -10348,12 +10348,12 @@
         }
       ],
       "source_sha256": "baf46692df880f55f890a823b2f3e7a70e3517de00e74e92f17f160e70acffa4",
-      "source": "src/recovered/unowned/unknown_dialog_c2_call_0075ca30.cpp",
+      "source": "src/recovered/wonline/unknown_dialog_c2_call.cpp",
       "population": "population-4391",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_dialog_c2_call_0075ca30",
+      "semantic_name": "unknown_dialog_c2_call",
       "source_order": 233336
     },
     {
@@ -10375,12 +10375,12 @@
       "full_extent_sha256": "1f8ec29c91edb6a038e6259e090fc74376b257f83bc6ba7ad97c582959a0d9f1",
       "relocations": [],
       "source_sha256": "97bc2d2ac2754e22d80947d3a8eaace9a3993600450d305cdd8e8c42cb3f6462",
-      "source": "src/recovered/unowned/unknown_get_entry_00765e60.cpp",
+      "source": "src/recovered/wonline/WolServerArray_Get.cpp",
       "population": "population-4391",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_get_entry_00765e60",
+      "semantic_name": "WolServerArray_Get",
       "source_order": 233337
     },
     {

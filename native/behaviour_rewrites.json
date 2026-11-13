@@ -235,7 +235,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_asm_lib.cpp",
-   "source": "src/recovered/unowned/LCW_Comp_00534d40.cpp (evidenced __asm, TibSun lcw.cpp)",
+   "source": "src/recovered/lcw/LCW_Comp.cpp (evidenced __asm, TibSun lcw.cpp)",
    "test": "native/tests/asm_check.cpp (native-asm-check)",
    "notes": "register-program transliteration; the out-of-range esi[64] read is skipped (cannot change the output)"
   },
@@ -282,7 +282,7 @@
    "plan": "fixup",
    "exact": false,
    "file": "native/port/fixups.json",
-   "source": "src/recovered/unowned/Main_Game_00481bf0.cpp (evidenced __asm, TibSun conquer.cpp)",
+   "source": "src/recovered/conquer/Main_Game.cpp (evidenced __asm, TibSun conquer.cpp)",
    "notes": "already compiled natively through the Scout1058 fixup: the esp/ebp/resume-address capture for the SEH handler is dropped (no SEH natively)",
    "test": null
   },

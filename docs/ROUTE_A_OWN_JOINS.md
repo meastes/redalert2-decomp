@@ -144,9 +144,9 @@ body bytes.
 
 | Unit | Entry | File | Redefined type | Bytes |
 | --- | --- | --- | --- | ---: |
-| ownrdraw | 00600e50 | `src/recovered/unowned/unknown_get_window_wide_text_00600e50.cpp` | class `WideString` | 96 |
-| ownrdraw | 00600f10 | `src/recovered/unowned/unknown_get_list_item_wide_text_00600f10.cpp` | class `WideString` | 95 |
-| ownrdraw | 00600fd0 | `src/recovered/unowned/unknown_get_combo_item_wide_text_00600fd0.cpp` | class `WideString` | 95 |
+| ownrdraw | 00600e50 | `src/recovered/ownrdraw/unknown_get_window_wide_text.cpp` | class `WideString` | 96 |
+| ownrdraw | 00600f10 | `src/recovered/ownrdraw/unknown_get_list_item_wide_text.cpp` | class `WideString` | 95 |
+| ownrdraw | 00600fd0 | `src/recovered/ownrdraw/unknown_get_combo_item_wide_text.cpp` | class `WideString` | 95 |
 | startup | 00691eb0 | `src/recovered/classes/TClassFactory_Tactical/CreateInstance.cpp` | class `Tactical` | 117 |
 | startup | 006933b0 | `src/recovered/classes/TClassFactory_BombClass/CreateInstance.cpp` | class `BombClass` | 114 |
 | startup | 006936b0 | `src/recovered/classes/TClassFactory_TEventClass/CreateInstance.cpp` | class `TEventClass` | 114 |
@@ -163,8 +163,8 @@ body bytes.
 | startup | 006960b0 | `src/recovered/classes/TClassFactory_HouseClass/CreateInstance.cpp` | class `HouseClass` | 119 |
 | startup | 006975b0 | `src/recovered/classes/TClassFactory_WarheadTypeClass/CreateInstance.cpp` | class `WarheadTypeClass` | 119 |
 | startup | 00697730 | `src/recovered/classes/TClassFactory_WeaponTypeClass/CreateInstance.cpp` | class `WeaponTypeClass` | 119 |
-| subtitle | 0069bef0 | `src/recovered/unowned/unknown_subtitle_parse_color_0069bef0.cpp` | class `SubTitle` | 120 |
-| subtitle | 0069bf70 | `src/recovered/unowned/unknown_subtitle_parse_text_0069bf70.cpp` | class `SubTitle` | 9 |
+| subtitle | 0069bef0 | `src/recovered/subtitle/unknown_subtitle_parse_color.cpp` | class `SubTitle` | 120 |
+| subtitle | 0069bf70 | `src/recovered/subtitle/unknown_subtitle_parse_text.cpp` | class `SubTitle` | 9 |
 | tactical | 006a53f0 | `src/recovered/classes/Tactical/Tactical_unknown_6a53f0_006a53f0.cpp` | class `Tactical` | 66 |
 | theme | 006e8150 | `src/recovered/classes/ThemeClass/unknown_theme_length.cpp` | struct `ThemeControl` | 36 |
 | theme | 006e8180 | `src/recovered/classes/ThemeClass/ThemeClass_unknown_6e8180_006e8180.cpp` | class `ThemeClass` | 21 |
@@ -173,6 +173,6 @@ body bytes.
 | theme | 006e84e0 | `src/recovered/classes/ThemeClass/unknown_is_flagged.cpp` | struct `ThemeControl` | 44 |
 | wdtmap | 0072a6d0 | `src/recovered/unowned/UnknownToggle_Set_Unknown_74_0072a6d0.cpp` | class `MSEngine` | 69 |
 | wdtmap | 0072a720 | `src/recovered/unowned/UnknownToggle_Set_Unknown_68_0072a720.cpp` | class `UnknownShape_72a6d0` | 69 |
-| wonline | 0073c0b0 | `src/recovered/unowned/unknown_can_send_chat_0073c0b0.cpp` | class `WideString` | 97 |
+| wonline | 0073c0b0 | `src/recovered/wonline/unknown_can_send_chat.cpp` | class `WideString` | 97 |
 
 30 rows, 2,830 B.

@@ -12487,7 +12487,7 @@
    "entry": "00652710",
    "bytes": 10,
    "population": "population-2202",
-   "source": "src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp",
+   "source": "src/recovered/rules/unknown_art_ini_unique_id.cpp",
    "cause": "frozen in another population's inventory pass (population-2202)"
   },
   {
@@ -12495,7 +12495,7 @@
    "entry": "00652720",
    "bytes": 10,
    "population": "population-2202",
-   "source": "src/recovered/unowned/unknown_ini_8397a0_unique_id_00652720.cpp",
+   "source": "src/recovered/rules/unknown_ini_unique_id.cpp",
    "cause": "frozen in another population's inventory pass (population-2202)"
   },
   {
@@ -12511,7 +12511,7 @@
    "entry": "00652870",
    "bytes": 45,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/VectorClass_TerrainTypeClass_ptr_destructor_00652870.cpp",
+   "source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/Destructor.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {

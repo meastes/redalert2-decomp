@@ -12287,7 +12287,7 @@
    "entry": "00487b80",
    "bytes": 157,
    "population": "population-1397",
-   "source": "src/recovered/unowned/Remap_Alpha_Blend_Destination_75_00487b80.cpp",
+   "source": "src/recovered/convert/UnknownRemapAlphaBlitter_Blend_Destination_75.cpp",
    "cause": "frozen in another population's inventory pass (population-1397)"
   },
   {
@@ -12311,7 +12311,7 @@
    "entry": "00487d20",
    "bytes": 157,
    "population": "population-1397",
-   "source": "src/recovered/unowned/Remap_Alpha_Blend_Source_75_00487d20.cpp",
+   "source": "src/recovered/convert/UnknownRemapAlphaBlitter_Blend_Source_75.cpp",
    "cause": "held by population-1397; not joined: does not compile in the unit: accepted.cpp(2148) : error C2653: 'UnknownRemapAlphaBlitter' : is not a class or namespace name"
   },
   {

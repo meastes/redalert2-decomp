@@ -4,8 +4,8 @@
     "id": "population-3698",
     "inventory_sha256": "4cc6fbbae277de2aa5f54bc8335844228867de8d5c647826102563b21f7282cf",
     "gaps_sha256": "c1a5b0a01c67f73a667a0934832e35e24f65b9332cee30a2b1637e5383e37462",
-    "historical_population_sha256": "b2ca18c3e654273b466be7e823b85e0525ba7f45de5de7ae3ddb7fc104a4f978",
-    "historical_acceptance_sha256": "72b7e6e677e881246099d72bb7c9a547620f733e981069b90f2c51042ea75e4c"
+    "historical_population_sha256": "99e000f30327b31c700b14464282d671523e374940a01408d3e6957877a3fd47",
+    "historical_acceptance_sha256": "286c8329a78f4cdc78c8c69f10157b75e5b607f9ba684a43896e9a8e1eb6f63c"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -26326,12 +26326,12 @@
         }
       ],
       "source_sha256": "107c0bc7d762a2828a9fdbf0ffb1cce52f02f37d57ea00924f0e751404f7afb6",
-      "source": "src/recovered/classes/VersionClass/VersionClass_scalar_deleting_destructor_004d4980.cpp",
+      "source": "src/recovered/classes/VersionClass/Scalar_Deleting_Destructor.cpp",
       "population": "population-3698",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VersionClass_scalar_deleting_destructor_004d4980",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 163574
     },
     {
@@ -34845,12 +34845,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "766de125fdd559ced1a73bb0ecc1e40452deca02604f8bb99832b0e598fd7eb3",
-      "source": "src/recovered/classes/VectorClass_TerrainClass_ptr/VectorClass_TerrainClass_ptr_Fetch_004d4f40.cpp",
+      "source": "src/recovered/classes/VectorClass_TerrainClass_ptr/Fetch.cpp",
       "population": "population-3698",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_TerrainClass_ptr_Fetch_004d4f40",
+      "semantic_name": "Fetch",
       "source_order": 163575
     },
     {
@@ -34897,12 +34897,12 @@
       "full_extent_sha256": "c6868881439f371398a306736b476d92acc4acea388f0261fff975e3b7d52e82",
       "relocations": [],
       "source_sha256": "c1fdb01484b27fb9863ab13d030cf54e3bb3ea526e6617680ac290860e49ef8c",
-      "source": "src/recovered/classes/VectorClass_SideClass_ptr/VectorClass_SideClass_ptr_ID_object_004d8d90.cpp",
+      "source": "src/recovered/classes/VectorClass_SideClass_ptr/ID.cpp",
       "population": "population-3698",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SideClass_ptr_ID_object_004d8d90",
+      "semantic_name": "ID",
       "source_order": 163577
     },
     {
@@ -34923,12 +34923,12 @@
       "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
       "relocations": [],
       "source_sha256": "175aed87dc5d0444b90d16e5135e44f738711693afb480ae01f71956975b0294",
-      "source": "src/recovered/classes/VectorClass_TaskForceClass_ptr/VectorClass_TaskForceClass_ptr_ID_pointer_004d9290.cpp",
+      "source": "src/recovered/classes/VectorClass_TaskForceClass_ptr/ID.cpp",
       "population": "population-3698",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_TaskForceClass_ptr_ID_pointer_004d9290",
+      "semantic_name": "ID",
       "source_order": 163578
     },
     {

@@ -4795,7 +4795,7 @@
    "entry": "0056da00",
    "bytes": 190,
    "population": "population-3246",
-   "source": "src/recovered/unowned/Clear_Map_Regions_0056da00.cpp",
+   "source": "src/recovered/mapgen/Clear_Map_Regions.cpp",
    "cause": "frozen in another population's inventory pass (population-3246)"
   },
   {
@@ -4851,7 +4851,7 @@
    "entry": "0056ea00",
    "bytes": 32,
    "population": "population-3829",
-   "source": "src/recovered/unowned/Get_Cell_Unknown_3c_0056ea00.cpp",
+   "source": "src/recovered/mapgen/Get_Cell_Unknown_3c.cpp",
    "cause": "held by population-3829; not joined: differs in the batch apply (1)"
   },
   {
@@ -4883,7 +4883,7 @@
    "entry": "00575ce0",
    "bytes": 51,
    "population": "population-2679",
-   "source": "src/recovered/unowned/Find_Map_Region_By_Index_00575ce0.cpp",
+   "source": "src/recovered/mapgen/Find_Map_Region_By_Index.cpp",
    "cause": "frozen in another population's inventory pass (population-2679)"
   },
   {
@@ -5019,7 +5019,7 @@
    "entry": "00579770",
    "bytes": 39,
    "population": "population-2543",
-   "source": "src/recovered/unowned/Map_Random_Fraction_00579770.cpp",
+   "source": "src/recovered/mapgen/Map_Random_Fraction.cpp",
    "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
@@ -5027,7 +5027,7 @@
    "entry": "005797a0",
    "bytes": 97,
    "population": "population-2543",
-   "source": "src/recovered/unowned/Map_Random_Range_005797a0.cpp",
+   "source": "src/recovered/mapgen/Map_Random_Range.cpp",
    "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
@@ -5035,7 +5035,7 @@
    "entry": "00579810",
    "bytes": 22,
    "population": "population-2543",
-   "source": "src/recovered/unowned/Map_Gaussian_constructor_00579810.cpp",
+   "source": "src/recovered/mapgen/MapGaussianClass_Constructor.cpp",
    "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
@@ -5043,7 +5043,7 @@
    "entry": "00579830",
    "bytes": 155,
    "population": "population-2543",
-   "source": "src/recovered/unowned/Map_Gaussian_Next_00579830.cpp",
+   "source": "src/recovered/mapgen/MapGaussianClass_Next.cpp",
    "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
   },
   {
@@ -5051,7 +5051,7 @@
    "entry": "005798d0",
    "bytes": 21,
    "population": "population-953",
-   "source": "src/recovered/unowned/unknown_gaussian_value_005798d0.cpp",
+   "source": "src/recovered/mapgen/unknown_gaussian_value.cpp",
    "cause": "held by population-953; not joined: rows of the unit differ when it joins together with 005794d0.."
   },
   {
@@ -5067,7 +5067,7 @@
    "entry": "0057be50",
    "bytes": 69,
    "population": "population-2930",
-   "source": "src/recovered/unowned/Report_Generation_Progress_0057be50.cpp",
+   "source": "src/recovered/mapgen/Report_Generation_Progress.cpp",
    "cause": "held by population-2930; not joined: does not compile in the unit: accepted.cpp(4531) : error C2084: function 'void __stdcall Report_Generation_Progress_0057be50(int)' already has a body"
   },
   {
@@ -5083,7 +5083,7 @@
    "entry": "0057dd10",
    "bytes": 72,
    "population": "population-2680",
-   "source": "src/recovered/unowned/Clear_Tile_Set_0057dd10.cpp",
+   "source": "src/recovered/mapgen/Clear_Tile_Set.cpp",
    "cause": "frozen in another population's inventory pass (population-2680)"
   },
   {
@@ -5139,7 +5139,7 @@
    "entry": "0058d9a0",
    "bytes": 48,
    "population": "population-2898",
-   "source": "src/recovered/unowned/Generation_Path_Index_0058d9a0.cpp",
+   "source": "src/recovered/mapgen/Generation_Path_Index.cpp",
    "cause": "held by population-2898; not joined: differs in the batch apply (1)"
   },
   {
@@ -5147,7 +5147,7 @@
    "entry": "0058d9d0",
    "bytes": 61,
    "population": "population-2898",
-   "source": "src/recovered/unowned/Set_Generation_Path_Tile_Indices_0058d9d0.cpp",
+   "source": "src/recovered/mapgen/Set_Generation_Path_Tile_Indices.cpp",
    "cause": "held by population-2898; not joined: differs in the batch apply (1)"
   },
   {
@@ -5155,7 +5155,7 @@
    "entry": "0058da10",
    "bytes": 53,
    "population": "population-2553",
-   "source": "src/recovered/unowned/Generation_Cell_In_Bounds_0058da10.cpp",
+   "source": "src/recovered/mapgen/Generation_Cell_In_Bounds.cpp",
    "cause": "held by population-2553; not joined: does not compile in the unit: accepted.cpp(8343) : error C2084: function 'bool __fastcall __fastcall Generation_Cell_In_Bounds_0058da10(const class Cell &)' already has a body"
   },
   {
@@ -5203,7 +5203,7 @@
    "entry": "0058dc60",
    "bytes": 13,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Fetch_0058dc60.cpp",
+   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/Fetch.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5243,7 +5243,7 @@
    "entry": "0058dd80",
    "bytes": 13,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Fetch_0058dd80.cpp",
+   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/Fetch.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5267,7 +5267,7 @@
    "entry": "0058dde0",
    "bytes": 47,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Fetch_0058dde0.cpp",
+   "source": "src/recovered/classes/VectorClass_TRect_int/Fetch.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5307,7 +5307,7 @@
    "entry": "0058deb0",
    "bytes": 13,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Fetch_0058deb0.cpp",
+   "source": "src/recovered/classes/VectorClass_double/Fetch.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5331,7 +5331,7 @@
    "entry": "0058df50",
    "bytes": 174,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_Resize_0058df50.cpp",
+   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5387,7 +5387,7 @@
    "entry": "0058e310",
    "bytes": 174,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Resize_0058e310.cpp",
+   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5395,7 +5395,7 @@
    "entry": "0058e3c0",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_Clear_0058e3c0.cpp",
+   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5443,7 +5443,7 @@
    "entry": "0058e5a0",
    "bytes": 226,
    "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_Rect/VectorClass_Rect_Resize_0058e5a0.cpp",
+   "source": "src/recovered/classes/VectorClass_Rect/Resize.cpp",
    "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5451,7 +5451,7 @@
    "entry": "0058e690",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_TRect_int/VectorClass_TRect_int_Clear_0058e690.cpp",
+   "source": "src/recovered/classes/VectorClass_TRect_int/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5515,7 +5515,7 @@
    "entry": "0058e9a0",
    "bytes": 182,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_double/VectorClass_double_Resize_0058e9a0.cpp",
+   "source": "src/recovered/classes/VectorClass_double/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5699,7 +5699,7 @@
    "entry": "00713340",
    "bytes": 16,
    "population": "population-3833",
-   "source": "src/recovered/classes/VeterancyClass/VeterancyClass_constructor_00713340.cpp",
+   "source": "src/recovered/classes/VeterancyClass/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3833)"
   }
  ],

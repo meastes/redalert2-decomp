@@ -4,8 +4,8 @@
     "id": "population-4443",
     "inventory_sha256": "2c742ecb1dc3d6064401f2604c8eb537265139a39fa185b8da5621468ac0980d",
     "gaps_sha256": "d547a7060b9c421b15a98390a7a4e0b37c0594421b892943b8c3d47cc17aeafb",
-    "historical_population_sha256": "e1e04fd0e638bf0fcec08424592ea34288f728c2cc35f803a6734f726561244a",
-    "historical_acceptance_sha256": "c4d516b67f71e4d270cde685f7c0185e9ec83e78af667f26404b01de8a8884f0"
+    "historical_population_sha256": "84e30bf2ee2cf150056405ad8c9abb971dfa03dbfd2a2503265545402a2e52b2",
+    "historical_acceptance_sha256": "5226c3d97920049a1091d48fb317ba9185bc8da0c920f3d55e53540dfd3a80cf"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -13023,12 +13023,12 @@
       "full_extent_sha256": "328681926e9b26a103e1ac933e10f895776da901e045cf8d71a805b631b8c73e",
       "relocations": [],
       "source_sha256": "7e0c3683eb0366c909721687629ab4abc1bbe794bf02cf2071dc08427688b59e",
-      "source": "src/recovered/classes/VeinholeMonsterClass/VeinholeMonsterClass_Size_Of_00712710.cpp",
+      "source": "src/recovered/classes/VeinholeMonsterClass/Size_Of.cpp",
       "population": "population-4443",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VeinholeMonsterClass_Size_Of_00712710",
+      "semantic_name": "Size_Of",
       "source_order": 239505
     },
     {

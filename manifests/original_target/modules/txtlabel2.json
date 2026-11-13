@@ -1404,7 +1404,7 @@
    "entry": "006f1a20",
    "bytes": 20,
    "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_reset_flags_ac109c_006f1a20.cpp",
+   "source": "src/recovered/txtlabel2/unknown_reset_flags.cpp",
    "cause": "held by population-3353 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1444,7 +1444,7 @@
    "entry": "006f1ae0",
    "bytes": 13,
    "population": "population-1692",
-   "source": "src/recovered/unowned/Unknown_Point_Copy_006f1ae0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Point_Copy.cpp",
    "cause": "held by population-1692 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1452,7 +1452,7 @@
    "entry": "006f1af0",
    "bytes": 11,
    "population": "population-1692",
-   "source": "src/recovered/unowned/Unknown_Point_Assign_006f1af0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Point_Assign.cpp",
    "cause": "held by population-1692 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1492,7 +1492,7 @@
    "entry": "006f1fa0",
    "bytes": 269,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Load_Palette_006f1fa0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_Palette.cpp",
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1500,7 +1500,7 @@
    "entry": "006f20b0",
    "bytes": 127,
    "population": "population-4360",
-   "source": "src/recovered/unowned/Unknown_Load_Art_Sets_006f20b0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_Art_Sets.cpp",
    "cause": "population-4360 compiles each source alone; its file declares a global, function or class that another file of the unit declares differently (or repeats a class definition), so it cannot share one translation unit without a line being re-written"
   },
   {
@@ -1548,7 +1548,7 @@
    "entry": "006f2390",
    "bytes": 97,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_free_art_006f2390.cpp",
+   "source": "src/recovered/txtlabel2/unknown_free_art.cpp",
    "cause": "held by population-1642; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1620,7 +1620,7 @@
    "entry": "006f24a0",
    "bytes": 105,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Load_Loading_Palettes_006f24a0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_Loading_Palettes.cpp",
    "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1644,7 +1644,7 @@
    "entry": "006f25c0",
    "bytes": 264,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Load_MP_Loading_Palette_006f25c0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_MP_Loading_Palette.cpp",
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1660,7 +1660,7 @@
    "entry": "006f2710",
    "bytes": 57,
    "population": "population-1241",
-   "source": "src/recovered/unowned/Unknown_Load_Art_Once_006f2710.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_Art_Once.cpp",
    "cause": "held by population-1241; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1668,7 +1668,7 @@
    "entry": "006f2750",
    "bytes": 177,
    "population": "population-1241",
-   "source": "src/recovered/unowned/Unknown_Free_Art_Flagged_006f2750.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Free_Art_Flagged.cpp",
    "cause": "held by population-1241; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1700,7 +1700,7 @@
    "entry": "006f2840",
    "bytes": 273,
    "population": "population-1241",
-   "source": "src/recovered/unowned/Unknown_Load_Art_Flagged_006f2840.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_Art_Flagged.cpp",
    "cause": "held by population-1241; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1716,7 +1716,7 @@
    "entry": "006f2980",
    "bytes": 112,
    "population": "population-3726",
-   "source": "src/recovered/unowned/Unknown_Free_Art_Buffers_006f2980.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Free_Art_Buffers.cpp",
    "cause": "held by population-3726; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1732,7 +1732,7 @@
    "entry": "006f2a30",
    "bytes": 127,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Load_MP_Score_Art_006f2a30.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_MP_Score_Art.cpp",
    "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1780,7 +1780,7 @@
    "entry": "006f2bd0",
    "bytes": 41,
    "population": "population-3726",
-   "source": "src/recovered/unowned/Unknown_Free_Backdrop_006f2bd0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Free_Backdrop.cpp",
    "cause": "held by population-3726; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1828,7 +1828,7 @@
    "entry": "006f34d0",
    "bytes": 384,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Draw_Interface_Borders_006f34d0.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Draw_Interface_Borders.cpp",
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1916,7 +1916,7 @@
    "entry": "006f3e70",
    "bytes": 740,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Layout_Interface_006f3e70.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Layout_Interface.cpp",
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1932,7 +1932,7 @@
    "entry": "006f4400",
    "bytes": 72,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Init_Sidebar_Art_006f4400.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Init_Sidebar_Art.cpp",
    "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1940,7 +1940,7 @@
    "entry": "006f45a0",
    "bytes": 54,
    "population": "population-4391",
-   "source": "src/recovered/unowned/unknown_select_color_006f45a0.cpp",
+   "source": "src/recovered/txtlabel2/unknown_select_color.cpp",
    "cause": "held by population-4391; not joined: another option set (/O2 /Ob2 /G5 /Gy /GR)"
   },
   {
@@ -1964,7 +1964,7 @@
    "entry": "006f4620",
    "bytes": 1244,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Draw_Sidebar_006f4620.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Draw_Sidebar.cpp",
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1972,7 +1972,7 @@
    "entry": "006f4c60",
    "bytes": 43,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Load_Art_Pairs_006f4c60.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Load_Art_Pairs.cpp",
    "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1980,7 +1980,7 @@
    "entry": "006f4c90",
    "bytes": 1211,
    "population": "population-4337",
-   "source": "src/recovered/unowned/Unknown_Layout_Sidebar_006f4c90.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Layout_Sidebar.cpp",
    "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
@@ -1988,7 +1988,7 @@
    "entry": "006f5540",
    "bytes": 139,
    "population": "population-2809",
-   "source": "src/recovered/unowned/Unknown_Release_Reload_Art_Pairs_006f5540.cpp",
+   "source": "src/recovered/txtlabel2/Unknown_Release_Reload_Art_Pairs.cpp",
    "cause": "held by population-2809; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   }
  ],

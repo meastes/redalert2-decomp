@@ -4,8 +4,8 @@
     "id": "population-3246",
     "inventory_sha256": "e40c783bc09f6d5eba5f36cb6cd5a013c6a087c8b5eaad809918255a60a7b022",
     "gaps_sha256": "5fa89f0401f7477fa5984aaefcd14a1315e6a9c0ecade75d95bf4beadba3404d",
-    "historical_population_sha256": "514a73d0de87e020013ec626692db664fa4db21640d411f7d7211332e3d953aa",
-    "historical_acceptance_sha256": "ef21fd41c9d1814f02b71a15c376fa8161cdb6c3019bbffb731a0993f8212913"
+    "historical_population_sha256": "c19e744291702323121a9d05c912f0c7a70b57024ca3ddd90e5ace8006aec44e",
+    "historical_acceptance_sha256": "d8641841dce13a28c5fbdea4c70c3f0c8f086127e7852a70164c6a653c54e62a"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -28115,12 +28115,12 @@
         }
       ],
       "source_sha256": "990bccd9534c69e5f46771fa29b25bedfef974374dfccf85e864ec056ad9d335",
-      "source": "src/recovered/unowned/Clear_Map_Regions_0056da00.cpp",
+      "source": "src/recovered/mapgen/Clear_Map_Regions.cpp",
       "population": "population-3246",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Clear_Map_Regions_0056da00",
+      "semantic_name": "Clear_Map_Regions",
       "source_order": 135272
     },
     {

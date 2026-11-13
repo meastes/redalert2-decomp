@@ -4,8 +4,8 @@
     "id": "population-2717",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "ad7590d188fa8f2c96e19dff3b682edef3643b5ee0ed76036e0debcabd07bdb1",
-    "historical_acceptance_sha256": "14e1cf0d6c3a4fb35af294b42c447139204a9f27e21d3dbeadafc5b7d4ff81a9",
+    "historical_population_sha256": "d2bee18f5f6319709faa08e0f5ebf8333ae9d51fec140ba0486e8b98887bc235",
+    "historical_acceptance_sha256": "09112ac02ae15c60784910d691238ab15a537173d8ea0087535f64fbca987414",
     "separate_units": true
   },
   "references": {
@@ -1499,7 +1499,10 @@
     "??_7VeinholeMonsterClass@@6B@": 8054688,
     "??_EVeinholeMonsterClass@@UAEPAXI@Z": 7415600,
     "??_EMSPrintAnim@@UAEPAXI@Z": 5963392,
-    "??_EConvertClass@@UAEPAXI@Z": 4743456
+    "??_EConvertClass@@UAEPAXI@Z": 4743456,
+    "??1SubTitle@@QAE@XZ": 6926576,
+    "??0SubTitle@@QAE@XZ": 6926528,
+    "?Set_Text@TextLabelClass@@UAEXPBG@Z": 7280608
   },
   "regions": [
     {
@@ -1749,12 +1752,12 @@
         }
       ],
       "source_sha256": "fb4c2b34c8bbef9fc32570153a3521c99324fb595246bfde4e9247483bd9e1ef",
-      "source": "src/recovered/unowned/unknown_subtitle_parse_color_0069bef0.cpp",
+      "source": "src/recovered/subtitle/unknown_subtitle_parse_color.cpp",
       "population": "population-2717",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_subtitle_parse_color_0069bef0",
+      "semantic_name": "unknown_subtitle_parse_color",
       "source_order": 105346
     },
     {
@@ -1784,12 +1787,12 @@
         }
       ],
       "source_sha256": "4822bdac5c3d591be6aa22a38733b74b9f9340f929b46d6a736aa6899cce6523",
-      "source": "src/recovered/unowned/unknown_subtitle_parse_text_0069bf70.cpp",
+      "source": "src/recovered/subtitle/unknown_subtitle_parse_text.cpp",
       "population": "population-2717",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_subtitle_parse_text_0069bf70",
+      "semantic_name": "unknown_subtitle_parse_text",
       "source_order": 105347
     }
   ]

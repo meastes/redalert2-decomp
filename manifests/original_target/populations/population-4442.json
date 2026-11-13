@@ -4,8 +4,8 @@
     "id": "population-4442",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "2ea2a360b7600bbb1c9d7868a4cbee19c8f93c9f46e1bfc267bf00455c98206a",
-    "historical_acceptance_sha256": "d29167c72f5207177568fb512262c3aa3fe07d63084dfd479aeaa69a4be80bc0",
+    "historical_population_sha256": "901c1c3a9d0ca6bc8e854246a5f355fed00363900f98b23cf5dbb2505085ce8b",
+    "historical_acceptance_sha256": "5d01a735ab70aacbbea20f9efa0a2751a833bc21cc69145a5d7cd4c93df17648",
     "separate_units": true
   },
   "references": {
@@ -6484,12 +6484,12 @@
         }
       ],
       "source_sha256": "a3bbbfdc388b3b4efcbe4d11144630a50b106af00b8411395df67827ee5385be",
-      "source": "src/recovered/classes/VectorClass_SubzoneConnectionStruct/VectorClass_SubzoneConnectionStruct_Clear_0040b1a0.cpp",
+      "source": "src/recovered/classes/VectorClass_SubzoneConnectionStruct/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SubzoneConnectionStruct_Clear_0040b1a0",
+      "semantic_name": "Clear",
       "source_order": 239044
     },
     {
@@ -6684,12 +6684,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "dd2828fd4140a83880bfeb6bca0f5773504599bfb43649014470472c1871c0c7",
-      "source": "src/recovered/classes/VectorClass_TechnoClass_ptr/VectorClass_TechnoClass_ptr_Fetch_0040b600.cpp",
+      "source": "src/recovered/classes/VectorClass_TechnoClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_TechnoClass_ptr_Fetch_0040b600",
+      "semantic_name": "Fetch",
       "source_order": 239051
     },
     {
@@ -6884,12 +6884,12 @@
         }
       ],
       "source_sha256": "d1538f04ee2a6d1fba5b53972ed12f92830e0b2b4621406a8684dc3b448c9074",
-      "source": "src/recovered/classes/VectorClass_TechnoClass_ptr/VectorClass_TechnoClass_ptr_Clear_0040b960.cpp",
+      "source": "src/recovered/classes/VectorClass_TechnoClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_TechnoClass_ptr_Clear_0040b960",
+      "semantic_name": "Clear",
       "source_order": 239061
     },
     {
@@ -7275,12 +7275,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "5b772e0449be942fcbb736fc4d031acb0e1b1b6b179f3780e4849c864da5f688",
-      "source": "src/recovered/classes/VectorClass_LightConvertClass_ptr/VectorClass_LightConvertClass_ptr_Fetch_0040c190.cpp",
+      "source": "src/recovered/classes/VectorClass_LightConvertClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_LightConvertClass_ptr_Fetch_0040c190",
+      "semantic_name": "Fetch",
       "source_order": 239078
     },
     {
@@ -7336,12 +7336,12 @@
         }
       ],
       "source_sha256": "26bea1e83a558bcb4f0e6046d68cc4bd6a72249bec06b93b4a62ee852fc83e34",
-      "source": "src/recovered/classes/VectorClass_LightConvertClass_ptr/VectorClass_LightConvertClass_ptr_Clear_0040c290.cpp",
+      "source": "src/recovered/classes/VectorClass_LightConvertClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_LightConvertClass_ptr_Clear_0040c290",
+      "semantic_name": "Clear",
       "source_order": 239081
     },
     {
@@ -7727,12 +7727,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "5d1202a902c273a1ab9c58f7d039ea260dd0bd1976083eabcdcf63d2c9411f03",
-      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/VectorClass_ObjectClass_ptr_Fetch_0040cbb0.cpp",
+      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ObjectClass_ptr_Fetch_0040cbb0",
+      "semantic_name": "Fetch",
       "source_order": 239098
     },
     {
@@ -7788,12 +7788,12 @@
         }
       ],
       "source_sha256": "a7d2fc1815fcbd67cbdc4f2b16dbfb843977cfdbfeb6634755e42ff15024fcb1",
-      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/VectorClass_ObjectClass_ptr_Clear_0040ccb0.cpp",
+      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ObjectClass_ptr_Clear_0040ccb0",
+      "semantic_name": "Clear",
       "source_order": 239101
     },
     {
@@ -7953,12 +7953,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "63db9ed7de6a91bed11f6446c9cda0d453f89aa4dab7b7d4d61e17caa08a4c08",
-      "source": "src/recovered/classes/VectorClass_MixFileClass_ptr/VectorClass_MixFileClass_ptr_Fetch_0040d460.cpp",
+      "source": "src/recovered/classes/VectorClass_MixFileClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_MixFileClass_ptr_Fetch_0040d460",
+      "semantic_name": "Fetch",
       "source_order": 239108
     },
     {
@@ -8014,12 +8014,12 @@
         }
       ],
       "source_sha256": "4f7accf6438cbc35c64ee4f9b0e28612a7b6543577b473aee10acf35749b6765",
-      "source": "src/recovered/classes/VectorClass_MixFileClass_ptr/VectorClass_MixFileClass_ptr_Clear_0040d560.cpp",
+      "source": "src/recovered/classes/VectorClass_MixFileClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_MixFileClass_ptr_Clear_0040d560",
+      "semantic_name": "Clear",
       "source_order": 239111
     },
     {
@@ -8179,12 +8179,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "02196d4f6f5871f16f1de4769766be11e8a7e7ed57343a89d57b72809df42321",
-      "source": "src/recovered/classes/VectorClass_ScriptClass_ptr/VectorClass_ScriptClass_ptr_Fetch_0040e660.cpp",
+      "source": "src/recovered/classes/VectorClass_ScriptClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ScriptClass_ptr_Fetch_0040e660",
+      "semantic_name": "Fetch",
       "source_order": 239118
     },
     {
@@ -8240,12 +8240,12 @@
         }
       ],
       "source_sha256": "fcd67aa5d66c8623ac076445ef603582da4009627b0bdae291bc68539d2cc1d6",
-      "source": "src/recovered/classes/VectorClass_ScriptClass_ptr/VectorClass_ScriptClass_ptr_Clear_0040e760.cpp",
+      "source": "src/recovered/classes/VectorClass_ScriptClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ScriptClass_ptr_Clear_0040e760",
+      "semantic_name": "Clear",
       "source_order": 239121
     },
     {
@@ -8405,12 +8405,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "7512cdc623c6ac02c1bc3048f92c3ce4a7599a33097b89b0966188e0a75071a5",
-      "source": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/VectorClass_VoxelAnimClass_ptr_Fetch_0040ed10.cpp",
+      "source": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_VoxelAnimClass_ptr_Fetch_0040ed10",
+      "semantic_name": "Fetch",
       "source_order": 239128
     },
     {
@@ -8466,12 +8466,12 @@
         }
       ],
       "source_sha256": "98c75e86dd4ca4f232a61d80bb9379c710288c18259baa616e754d6996255310",
-      "source": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/VectorClass_VoxelAnimClass_ptr_Clear_0040ee10.cpp",
+      "source": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_VoxelAnimClass_ptr_Clear_0040ee10",
+      "semantic_name": "Clear",
       "source_order": 239131
     },
     {
@@ -8631,12 +8631,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "3ae27a152e0bb0b35f1cf6bc6033e410a13b489d2a421005f55e42a10e6bb6e4",
-      "source": "src/recovered/classes/VectorClass_WarheadTypeClass_ptr/VectorClass_WarheadTypeClass_ptr_Fetch_0040f410.cpp",
+      "source": "src/recovered/classes/VectorClass_WarheadTypeClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WarheadTypeClass_ptr_Fetch_0040f410",
+      "semantic_name": "Fetch",
       "source_order": 239138
     },
     {
@@ -8692,12 +8692,12 @@
         }
       ],
       "source_sha256": "807b7887a8993738d769b5a668609586efaec867228dedc4ec13beca3c15674e",
-      "source": "src/recovered/classes/VectorClass_WarheadTypeClass_ptr/VectorClass_WarheadTypeClass_ptr_Clear_0040f510.cpp",
+      "source": "src/recovered/classes/VectorClass_WarheadTypeClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WarheadTypeClass_ptr_Clear_0040f510",
+      "semantic_name": "Clear",
       "source_order": 239141
     },
     {
@@ -8857,12 +8857,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "bec244294b8afd6083351b3348e8f2257f517a4d355e452791e2622212e2b61d",
-      "source": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/VectorClass_WeaponTypeClass_ptr_Fetch_0040f9c0.cpp",
+      "source": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WeaponTypeClass_ptr_Fetch_0040f9c0",
+      "semantic_name": "Fetch",
       "source_order": 239148
     },
     {
@@ -8918,12 +8918,12 @@
         }
       ],
       "source_sha256": "6c8cc845dd0f67c58be056276757be274280d27e6499f4535121c10d752e285f",
-      "source": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/VectorClass_WeaponTypeClass_ptr_Clear_0040fac0.cpp",
+      "source": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WeaponTypeClass_ptr_Clear_0040fac0",
+      "semantic_name": "Clear",
       "source_order": 239151
     },
     {
@@ -9309,12 +9309,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "10d63502beea1e0d7e9dfef0754d7201274625c4536302ab52ba11fd6b2e9eb4",
-      "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/VectorClass_ParticleSystemTypeClass_ptr_Fetch_00453d10.cpp",
+      "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ParticleSystemTypeClass_ptr_Fetch_00453d10",
+      "semantic_name": "Fetch",
       "source_order": 239213
     },
     {
@@ -9370,12 +9370,12 @@
         }
       ],
       "source_sha256": "1eda79b141c380f0748a3dd1d7ea33cd0b19113da5a21e93b3514b7ccd3e1fcb",
-      "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/VectorClass_ParticleSystemTypeClass_ptr_Clear_00453fc0.cpp",
+      "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ParticleSystemTypeClass_ptr_Clear_00453fc0",
+      "semantic_name": "Clear",
       "source_order": 239223
     },
     {
@@ -9744,12 +9744,12 @@
         }
       ],
       "source_sha256": "a042af59f4cc19abfdf5afd6b0d21b48ceab7a2337819e047f855287fa570817",
-      "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_Clear_0046d880.cpp",
+      "source": "src/recovered/classes/VectorClass_RGBClass/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RGBClass_Clear_0046d880",
+      "semantic_name": "Clear",
       "source_order": 239294
     },
     {
@@ -9831,12 +9831,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "6ee0d89447fb386a041647b8dbe6bb4b4c95560af272978f0e0e7e0aea2bd489",
-      "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_Fetch_004910b0.cpp",
+      "source": "src/recovered/classes/VectorClass_char_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_char_ptr_Fetch_004910b0",
+      "semantic_name": "Fetch",
       "source_order": 239316
     },
     {
@@ -9892,12 +9892,12 @@
         }
       ],
       "source_sha256": "573cc62993c0968ad0d22fefff0185af5012abc6a2b27c1bd01c0f4d3e4a0ac7",
-      "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_Clear_004911d0.cpp",
+      "source": "src/recovered/classes/VectorClass_char_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_char_ptr_Clear_004911d0",
+      "semantic_name": "Clear",
       "source_order": 239319
     },
     {
@@ -9996,12 +9996,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "dffbbac6c15e55da8b235e22d26069dff6374e32530e0f6ec27c988cd7fe753e",
-      "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Fetch_004964c0.cpp",
+      "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass__DDSURFACEDESC_ptr_Fetch_004964c0",
+      "semantic_name": "Fetch",
       "source_order": 239324
     },
     {
@@ -10057,12 +10057,12 @@
         }
       ],
       "source_sha256": "621f3904877720855b8d893ad5e72a22f1639ed15b23acd9548c97805331827d",
-      "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Clear_004965c0.cpp",
+      "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Clear.cpp",
       "population": "population-4442",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass__DDSURFACEDESC_ptr_Clear_004965c0",
+      "semantic_name": "Clear",
       "source_order": 239327
     },
     {
@@ -10639,12 +10639,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "27d68aff2341ef67ab2e7b6069ac4eeab0a28cd046ada27f43b95cf15d6b2d53",
-      "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/VectorClass_ThemeControl_ptr_Fetch_004d4c40.cpp",
+      "source": "src/recovered/classes/VectorClass_ThemeControl_ptr/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ThemeControl_ptr_Fetch_004d4c40",
+      "semantic_name": "Fetch",
       "source_order": 239417
     },
     {
@@ -10691,12 +10691,12 @@
       "full_extent_sha256": "fc01596fbde7f18158625261022e8eb24b5d1283abf1a3a332e4bbcc7b3a165e",
       "relocations": [],
       "source_sha256": "eb01d3a1c04925ba045594e937d93cebf2820a43bebe6bcd28e41ef77e393c98",
-      "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_ID_pointer_0046d900.cpp",
+      "source": "src/recovered/classes/VectorClass_RGBClass/ID.cpp",
       "population": "population-4442",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RGBClass_ID_pointer_0046d900",
+      "semantic_name": "ID",
       "source_order": 239296
     },
     {
@@ -10976,7 +10976,7 @@
         }
       ],
       "source_sha256": "a5ae447b50997e9c35c8a8af2e65ea3f549af53d266dd3031b9110f7b00a0d7f",
-      "source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/VectorClass_TerrainTypeClass_ptr_destructor_00652870.cpp",
+      "source": "src/recovered/classes/VectorClass_TerrainTypeClass_ptr/Destructor.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11018,7 +11018,7 @@
         }
       ],
       "source_sha256": "0d2b48e5fe26c8e3a4368473867799ddcb4e4812d398eb46e118cde27c3eab1d",
-      "source": "src/recovered/classes/VectorClass_unsigned_int/VectorClass_unsigned_int_destructor_00732c50.cpp",
+      "source": "src/recovered/classes/VectorClass_unsigned_int/Destructor.cpp",
       "population": "population-4442",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11146,12 +11146,12 @@
         }
       ],
       "source_sha256": "860b345ba2a809b17dbd182434522e2f0f92d4bec7eca26d5590b7697677a550",
-      "source": "src/recovered/classes/VectorClass_TechnoClass_ptr/VectorClass_TechnoClass_ptr_Resize_0040b8b0.cpp",
+      "source": "src/recovered/classes/VectorClass_TechnoClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_TechnoClass_ptr_Resize_0040b8b0",
+      "semantic_name": "Resize",
       "source_order": 239060
     },
     {
@@ -11318,12 +11318,12 @@
         }
       ],
       "source_sha256": "3a6e15810cd2ea586823b4fffab78290d7c70672d1f4a4472b109089c59ad083",
-      "source": "src/recovered/classes/VectorClass_LightConvertClass_ptr/VectorClass_LightConvertClass_ptr_Resize_0040c1e0.cpp",
+      "source": "src/recovered/classes/VectorClass_LightConvertClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_LightConvertClass_ptr_Resize_0040c1e0",
+      "semantic_name": "Resize",
       "source_order": 239080
     },
     {
@@ -11490,12 +11490,12 @@
         }
       ],
       "source_sha256": "6aba08bfaf793d755e8bcbdcf5edbc015b89c3900de3af1777a68d113fe015ed",
-      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/VectorClass_ObjectClass_ptr_Resize_0040cc00.cpp",
+      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ObjectClass_ptr_Resize_0040cc00",
+      "semantic_name": "Resize",
       "source_order": 239100
     },
     {
@@ -11576,12 +11576,12 @@
         }
       ],
       "source_sha256": "987b786787b3632af4e1af098ef931fdea51e405eb298f70a28c435c7830c2ff",
-      "source": "src/recovered/classes/VectorClass_MixFileClass_ptr/VectorClass_MixFileClass_ptr_Resize_0040d4b0.cpp",
+      "source": "src/recovered/classes/VectorClass_MixFileClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_MixFileClass_ptr_Resize_0040d4b0",
+      "semantic_name": "Resize",
       "source_order": 239110
     },
     {
@@ -11662,12 +11662,12 @@
         }
       ],
       "source_sha256": "715d33096473f0a08ca8b99e4618889c4ca364e42efdb8289d88717fe4807919",
-      "source": "src/recovered/classes/VectorClass_ScriptClass_ptr/VectorClass_ScriptClass_ptr_Resize_0040e6b0.cpp",
+      "source": "src/recovered/classes/VectorClass_ScriptClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ScriptClass_ptr_Resize_0040e6b0",
+      "semantic_name": "Resize",
       "source_order": 239120
     },
     {
@@ -11748,12 +11748,12 @@
         }
       ],
       "source_sha256": "f6e03c7be35d0899c87c934805af47505b019471ee23fd62c1be73ca4d46184f",
-      "source": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/VectorClass_VoxelAnimClass_ptr_Resize_0040ed60.cpp",
+      "source": "src/recovered/classes/VectorClass_VoxelAnimClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_VoxelAnimClass_ptr_Resize_0040ed60",
+      "semantic_name": "Resize",
       "source_order": 239130
     },
     {
@@ -11834,12 +11834,12 @@
         }
       ],
       "source_sha256": "690b5f6bb20350699e6526136227faf3d8e4a13e9fd20f519e38fb2ab48e2144",
-      "source": "src/recovered/classes/VectorClass_WarheadTypeClass_ptr/VectorClass_WarheadTypeClass_ptr_Resize_0040f460.cpp",
+      "source": "src/recovered/classes/VectorClass_WarheadTypeClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WarheadTypeClass_ptr_Resize_0040f460",
+      "semantic_name": "Resize",
       "source_order": 239140
     },
     {
@@ -11920,12 +11920,12 @@
         }
       ],
       "source_sha256": "dee6b6af75ec8663dfaeb3c632eb27ff6bcc90848811cbaede6173b191de0ce0",
-      "source": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/VectorClass_WeaponTypeClass_ptr_Resize_0040fa10.cpp",
+      "source": "src/recovered/classes/VectorClass_WeaponTypeClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WeaponTypeClass_ptr_Resize_0040fa10",
+      "semantic_name": "Resize",
       "source_order": 239150
     },
     {
@@ -12092,12 +12092,12 @@
         }
       ],
       "source_sha256": "9044025d552fa84a2b642ada4de2c25cae300b9d52276250afd831564951851c",
-      "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/VectorClass_ParticleSystemTypeClass_ptr_Resize_00453f10.cpp",
+      "source": "src/recovered/classes/VectorClass_ParticleSystemTypeClass_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_ParticleSystemTypeClass_ptr_Resize_00453f10",
+      "semantic_name": "Resize",
       "source_order": 239222
     },
     {
@@ -12247,12 +12247,12 @@
       "full_extent_sha256": "8457cc53a8240392ac82c5f6efd8e5763a541523bfcf620277dd364830ca43d0",
       "relocations": [],
       "source_sha256": "dd6b3acfee493e9651082c110c7ed3c247f8b3e309a18dd5e04ae235c5e6c916",
-      "source": "src/recovered/classes/VectorClass_RGBClass/VectorClass_RGBClass_Fetch_0046cda0.cpp",
+      "source": "src/recovered/classes/VectorClass_RGBClass/Fetch.cpp",
       "population": "population-4442",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RGBClass_Fetch_0046cda0",
+      "semantic_name": "Fetch",
       "source_order": 239278
     },
     {
@@ -12290,12 +12290,12 @@
         }
       ],
       "source_sha256": "77ddbf92c7fd3601436d3e3eee5972c8814e32fc017a7d8ed036448732db85cb",
-      "source": "src/recovered/classes/VectorClass_char_ptr/VectorClass_char_ptr_Resize_00491120.cpp",
+      "source": "src/recovered/classes/VectorClass_char_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_char_ptr_Resize_00491120",
+      "semantic_name": "Resize",
       "source_order": 239318
     },
     {
@@ -12376,12 +12376,12 @@
         }
       ],
       "source_sha256": "a1790b26470a8b4daee834de2f89be75010070520f78d5ec7485d2c0c786eca0",
-      "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Resize_00496510.cpp",
+      "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Resize.cpp",
       "population": "population-4442",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass__DDSURFACEDESC_ptr_Resize_00496510",
+      "semantic_name": "Resize",
       "source_order": 239326
     },
     {

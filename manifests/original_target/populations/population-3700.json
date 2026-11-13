@@ -4,8 +4,8 @@
     "id": "population-3700",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "7897b80adec1a10a81188f2eeaa857caa48e5f0f01bc580059dab96b47d01324",
-    "historical_acceptance_sha256": "cfebbadb16b32ef59ecf451ddc14be3d62d727ab7602284ba8fc5880baf0f4ef"
+    "historical_population_sha256": "2163a551e6b656eca3359f7948c66c398877393d8869305aa09c4c5136b1fe78",
+    "historical_acceptance_sha256": "44549c54402ea1b4d0973bfab4d0275005404610b89c48233363cae83f4b5fe6"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3821,7 +3821,8 @@
     "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
     "??_R0?AVWaveClass@@@8": 8369160,
     "??_R0?AVWDTState@@@8": 8372688,
-    "??_R0?AVMSAnim@@@8": 8280064
+    "??_R0?AVMSAnim@@@8": 8280064,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -4000,12 +4001,12 @@
         }
       ],
       "source_sha256": "1e290dbba34d086e101f916c4db6d5ea9e703a446650d17c62d1301857d657f4",
-      "source": "src/recovered/unowned/unknown_stamp_timed_slot_00623300.cpp",
+      "source": "src/recovered/queue/unknown_stamp_timed_slot.cpp",
       "population": "population-3700",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "unknown_stamp_timed_slot_00623300",
+      "semantic_name": "unknown_stamp_timed_slot",
       "source_order": 163592
     },
     {
@@ -4138,12 +4139,12 @@
         }
       ],
       "source_sha256": "acb7901e4b452fdb7e53170dc0bcc67a24a7de397914532234c8f81e921b9f82",
-      "source": "src/recovered/unowned/Window_Rect_In_Main_Client_00735690.cpp",
+      "source": "src/recovered/windlg/Window_Rect_In_Main_Client.cpp",
       "population": "population-3700",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Window_Rect_In_Main_Client_00735690",
+      "semantic_name": "Window_Rect_In_Main_Client",
       "source_order": 163595
     },
     {

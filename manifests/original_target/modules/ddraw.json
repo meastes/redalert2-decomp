@@ -868,7 +868,7 @@
    "entry": "004964c0",
    "bytes": 13,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Fetch_004964c0.cpp",
+   "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Fetch.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -884,7 +884,7 @@
    "entry": "00496510",
    "bytes": 174,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Resize_00496510.cpp",
+   "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -892,7 +892,7 @@
    "entry": "004965c0",
    "bytes": 39,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/VectorClass__DDSURFACEDESC_ptr_Clear_004965c0.cpp",
+   "source": "src/recovered/classes/VectorClass__DDSURFACEDESC_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {

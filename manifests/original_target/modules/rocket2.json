@@ -1168,7 +1168,7 @@
    "entry": "0063fd70",
    "bytes": 171,
    "population": "population-2215",
-   "source": "src/recovered/unowned/unknown_wait_for_router_shutdown_0063fd70.cpp",
+   "source": "src/recovered/rocket2/OwnerTalkClass_Wait_For_Router_Shutdown.cpp",
    "cause": "frozen in another population's inventory pass (population-2215)"
   },
   {
@@ -1192,7 +1192,7 @@
    "entry": "0063ff60",
    "bytes": 13,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Fetch_0063ff60.cpp",
+   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Fetch.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {
@@ -1208,7 +1208,7 @@
    "entry": "0063ffb0",
    "bytes": 174,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Resize_0063ffb0.cpp",
+   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {
@@ -1216,7 +1216,7 @@
    "entry": "00640060",
    "bytes": 39,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Clear_00640060.cpp",
+   "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {

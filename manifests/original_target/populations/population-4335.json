@@ -4,8 +4,8 @@
     "id": "population-4335",
     "inventory_sha256": "a6b2a45facbcc29f978af77a99bd021b87de39fd76e3bba4f143e3f7b71f23f4",
     "gaps_sha256": "d4b49614d64dbe193e6f7d9874ee451c1b99ae691b5ea7496b3ab693982b01ec",
-    "historical_population_sha256": "6ca15b569e627157f8a045b31f833fd504bbe83bc28e0310bf3c995ea341f294",
-    "historical_acceptance_sha256": "84b7b79bbb2a1b5ae74d2c013c8f58a782dd2ab5e379c188f67d06244cd64bb4"
+    "historical_population_sha256": "70de1d9edff96dff7f14a323446e4174e2002959a27e71f43ce1e6cd0f996ae5",
+    "historical_acceptance_sha256": "0530f94b6059812b305bb300461b5dac89bf19443c23ef277fce1e50294d3080"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1160,7 +1160,17 @@
     "?get@Leaf_795940@@QAEII@Z": 7952704,
     "?Contains@GraphicMenuItem@@UAE_NABUPoint2D@@@Z": 5112256,
     "_?all@?1??Faction_Name@@YIABVWstring@@H@Z@4V2@A": 11709728,
-    "_?address@?1??Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z@4V3@A": 11234568
+    "_?address@?1??Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z@4V3@A": 11234568,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__ramp_corners": 8339828,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -1181,12 +1191,12 @@
       "full_extent_sha256": "9d72ad632e8c1c7a6831a179e2fb3df83e123254e4d9c3945a8b756aca6a70a9",
       "relocations": [],
       "source_sha256": "fc002dcb18091769e027b8137e7814f714f528bb5d6a35305d59b57b349edb25",
-      "source": "src/recovered/unowned/LCW_Uncomp_00534b50.cpp",
+      "source": "src/recovered/lcw/LCW_Uncomp.cpp",
       "population": "population-4335",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "LCW_Uncomp_00534b50",
+      "semantic_name": "LCW_Uncomp",
       "source_order": 229028
     },
     {
@@ -1207,12 +1217,12 @@
       "full_extent_sha256": "cbe6bda32b2036b27fe07ce49bfcb549c16922130154b02378a8b04683f238dd",
       "relocations": [],
       "source_sha256": "700e134418cc4905562e4306fdcfd62f6efb3894a8b5399b2f40f58c2565d770",
-      "source": "src/recovered/unowned/LCW_Comp_00534d40.cpp",
+      "source": "src/recovered/lcw/LCW_Comp.cpp",
       "population": "population-4335",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "LCW_Comp_00534d40",
+      "semantic_name": "LCW_Comp",
       "inline_asm": "evidenced",
       "inline_asm_citation": [
         "TibSun lcw.cpp:217",

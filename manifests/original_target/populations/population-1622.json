@@ -4,8 +4,8 @@
     "id": "population-1622",
     "inventory_sha256": "33439d82928a05e42fd800df6b273cb114154ef3657196ed1156cad52afa9369",
     "gaps_sha256": "8cf7adfaf6921f845a43110bb5fa7213da4a7b6ff5e4893e1869e86aa0fe079b",
-    "historical_population_sha256": "b96c9def72e844b435c2648b29e1f835f741762761433199834d91fcf5cc2f6a",
-    "historical_acceptance_sha256": "fbae2ef7ffe833c8cc3620eb873f96c94e3990ae2f427d36edd83eb6d0d4e541",
+    "historical_population_sha256": "a6c5ee8b2bd94e2b48ed5d98ef75b7808873368d1bae348a0cda976ead288661",
+    "historical_acceptance_sha256": "2f222a3193411143f09a0c0c7d3fbee3b89a133a4c500869cfa65b216f6a99ae",
     "separate_units": true
   },
   "references": {
@@ -2432,7 +2432,9 @@
     "??0ThemeControl@@QAE@XZ": 7239488,
     "??0Map@WorldDominationTour@@QAE@HHH@Z": 7508784,
     "??1Map@WorldDominationTour@@UAE@XZ": 7508976,
-    "??1AnimationPalette@Map@WorldDominationTour@@QAE@XZ": 7513600
+    "??1AnimationPalette@Map@WorldDominationTour@@QAE@XZ": 7513600,
+    "??YCentroid@WorldDominationTour@@QAEAAU01@ABUPoint2D@@@Z": 7514048,
+    "??0Centroid@WorldDominationTour@@QAE@XZ": 7514032
   },
   "regions": [
     {
@@ -2514,12 +2516,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "35130c88acda90f44653998924f8b55aafe74182e91bb555e49b0034d6c98693",
-      "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Fetch_0063c810.cpp",
+      "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RadarEventClass_ptr_Fetch_0063c810",
+      "semantic_name": "Fetch",
       "source_order": 54948
     },
     {
@@ -2575,12 +2577,12 @@
         }
       ],
       "source_sha256": "bc42916ba380f15e4904bb610d330834a6a69592584347d39655dce06aa7b5cb",
-      "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Clear_0063c910.cpp",
+      "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/Clear.cpp",
       "population": "population-1622",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RadarEventClass_ptr_Clear_0063c910",
+      "semantic_name": "Clear",
       "source_order": 54951
     },
     {
@@ -2740,12 +2742,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "9ae821ffff1e997d613541034151e563b939a92672e9d088f135a9f6501aa090",
-      "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Fetch_0063ff60.cpp",
+      "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Fetch_0063ff60",
+      "semantic_name": "Fetch",
       "source_order": 54958
     },
     {
@@ -2801,12 +2803,12 @@
         }
       ],
       "source_sha256": "aef8bc63536130409c073ddb167a6802b56132bd71f1a950e616d522fb3321a6",
-      "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Clear_00640060.cpp",
+      "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Clear.cpp",
       "population": "population-1622",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Clear_00640060",
+      "semantic_name": "Clear",
       "source_order": 54961
     },
     {
@@ -3044,12 +3046,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "0e9cb6336185a92aa0fc2d27dbea89f2d8c9a0c12e26b33494ccdc791f0ab064",
-      "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_Fetch_006739e0.cpp",
+      "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_PhoneEntryClass_ptr_Fetch_006739e0",
+      "semantic_name": "Fetch",
       "source_order": 54997
     },
     {
@@ -3331,12 +3333,12 @@
         }
       ],
       "source_sha256": "31909da477d16f916b07897b0fe2649b6cffed9be4fc502238a547161ef56764",
-      "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_Clear_00674620.cpp",
+      "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/Clear.cpp",
       "population": "population-1622",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_PhoneEntryClass_ptr_Clear_00674620",
+      "semantic_name": "Clear",
       "source_order": 55015
     },
     {
@@ -3470,12 +3472,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "ab2ae19754fc48bd55ca08470c5f7dad2fb67f4a2ec1f2b76d65905f80d50c85",
-      "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Fetch_0068aa70.cpp",
+      "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SpawnControl_ptr_Fetch_0068aa70",
+      "semantic_name": "Fetch",
       "source_order": 55025
     },
     {
@@ -3531,12 +3533,12 @@
         }
       ],
       "source_sha256": "60868db35fd4dbc2b3f9cf43e48597a478fa569b423a3baed7198788a9e626d5",
-      "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Clear_0068abd0.cpp",
+      "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Clear.cpp",
       "population": "population-1622",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SpawnControl_ptr_Clear_0068abd0",
+      "semantic_name": "Clear",
       "source_order": 55031
     },
     {
@@ -3679,12 +3681,12 @@
         }
       ],
       "source_sha256": "ceb5f701de5a3e5efeeef8a5c7bc5fecf0513aea7a9ceb541239ae603577c6cd",
-      "source": "src/recovered/classes/VectorClass_SwizzlePointerClass/VectorClass_SwizzlePointerClass_Clear_0069ff70.cpp",
+      "source": "src/recovered/classes/VectorClass_SwizzlePointerClass/Clear.cpp",
       "population": "population-1622",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SwizzlePointerClass_Clear_0069ff70",
+      "semantic_name": "Clear",
       "source_order": 55066
     },
     {
@@ -3931,12 +3933,12 @@
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
       "source_sha256": "49fa306b3cd14012f93beec44cae4e40a3d6091b0bca424140a20a88b0f5dc1e",
-      "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_Fetch_0072b050.cpp",
+      "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WDTAnimationPalette_ptr_Fetch_0072b050",
+      "semantic_name": "Fetch",
       "source_order": 55198
     },
     {
@@ -4295,12 +4297,12 @@
         }
       ],
       "source_sha256": "13964f40444233b78ff6627d46f62a1d7a79ed02e3541a82f6f7c23a4924fb52",
-      "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/VectorClass_RadarEventClass_ptr_Resize_0063c860.cpp",
+      "source": "src/recovered/classes/VectorClass_RadarEventClass_ptr/Resize.cpp",
       "population": "population-1622",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_RadarEventClass_ptr_Resize_0063c860",
+      "semantic_name": "Resize",
       "source_order": 54950
     },
     {
@@ -4381,12 +4383,12 @@
         }
       ],
       "source_sha256": "8a68f18615d3ece31ad1b4e95e4b3509a6e3f72f1161d99e749451bad9be28e9",
-      "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Resize_0063ffb0.cpp",
+      "source": "src/recovered/classes/VectorClass_OwnerTalkClass__ConnectionListStruct_ptr/Resize.cpp",
       "population": "population-1622",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_OwnerTalkClass__ConnectionListStruct_ptr_Resize_0063ffb0",
+      "semantic_name": "Resize",
       "source_order": 54960
     },
     {
@@ -4639,12 +4641,12 @@
         }
       ],
       "source_sha256": "0276808fa32991f3d63e3ea77b066f4511a080b5d61d633bf6bb5f6ca3186a2e",
-      "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/VectorClass_PhoneEntryClass_ptr_Resize_00674570.cpp",
+      "source": "src/recovered/classes/VectorClass_PhoneEntryClass_ptr/Resize.cpp",
       "population": "population-1622",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_PhoneEntryClass_ptr_Resize_00674570",
+      "semantic_name": "Resize",
       "source_order": 55014
     },
     {
@@ -4682,12 +4684,12 @@
         }
       ],
       "source_sha256": "fa1b49d86b0f402816e46f2814d3ec8987d42549443a34984a00a38bc344a87c",
-      "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/VectorClass_SpawnControl_ptr_Resize_0068ab20.cpp",
+      "source": "src/recovered/classes/VectorClass_SpawnControl_ptr/Resize.cpp",
       "population": "population-1622",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SpawnControl_ptr_Resize_0068ab20",
+      "semantic_name": "Resize",
       "source_order": 55030
     },
     {
@@ -4751,12 +4753,12 @@
       "full_extent_sha256": "00a734c1afc7d4d5c1a4819f4c53286e2a2eea22b0cb8c589353c3afec4f8725",
       "relocations": [],
       "source_sha256": "a0275c04ade67f7f60a4ac4949e316c4614258754902b965b3bc311caa96f0b9",
-      "source": "src/recovered/classes/VectorClass_SwizzlePointerClass/VectorClass_SwizzlePointerClass_Fetch_0069fe20.cpp",
+      "source": "src/recovered/classes/VectorClass_SwizzlePointerClass/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_SwizzlePointerClass_Fetch_0069fe20",
+      "semantic_name": "Fetch",
       "source_order": 55065
     },
     {
@@ -4820,12 +4822,12 @@
       "full_extent_sha256": "e55485338a5167962b08348dfa4c034063dffa5fff41bb840289861761102e8f",
       "relocations": [],
       "source_sha256": "d4fc4b6a625b5c80d1af6b260bea867373cd19fb27d4085709e9db84e9b5e633",
-      "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_Fetch_0072b060.cpp",
+      "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/Fetch.cpp",
       "population": "population-1622",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_WorldDominationTour__Centroid_Fetch_0072b060",
+      "semantic_name": "Fetch",
       "source_order": 55199
     },
     {

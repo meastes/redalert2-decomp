@@ -10106,7 +10106,7 @@
    "entry": "005de940",
    "bytes": 45,
    "population": "population-1910",
-   "source": "src/recovered/classes/WolLadderListCell/WolLadderListCell_Constructor_005de940.cpp",
+   "source": "src/recovered/classes/WolLadderListCell/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-1910)"
   },
   {
@@ -10138,7 +10138,7 @@
    "entry": "005defb0",
    "bytes": 1698,
    "population": "population-2754",
-   "source": "src/recovered/unowned/OwnerDraw_Control_Height_005defb0.cpp",
+   "source": "src/recovered/ownrdraw/OwnerDraw_Control_Height.cpp",
    "cause": "held by population-2754; not joined: does not compile in the unit: accepted.cpp(412) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
   },
   {
@@ -10154,7 +10154,7 @@
    "entry": "005df8e0",
    "bytes": 1828,
    "population": "population-2718",
-   "source": "src/recovered/unowned/OwnerDraw_Control_Kind_005df8e0.cpp",
+   "source": "src/recovered/ownrdraw/OwnerDraw_Control_Kind.cpp",
    "cause": "held by population-2718; not joined: does not compile in the unit: accepted.cpp(546) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
   },
   {
@@ -10162,7 +10162,7 @@
    "entry": "005e0010",
    "bytes": 1710,
    "population": "population-2727",
-   "source": "src/recovered/unowned/OwnerDraw_Control_Flags_005e0010.cpp",
+   "source": "src/recovered/ownrdraw/OwnerDraw_Control_Flags.cpp",
    "cause": "held by population-2727; not joined: does not compile in the unit: accepted.cpp(716) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
   },
   {
@@ -10186,7 +10186,7 @@
    "entry": "005e1fb0",
    "bytes": 22,
    "population": "population-4244",
-   "source": "src/recovered/unowned/unknown_send_byte_message_005e1fb0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_send_byte_message.cpp",
    "cause": "frozen in another population's inventory pass (population-4244)"
   },
   {
@@ -10202,7 +10202,7 @@
    "entry": "005e2010",
    "bytes": 38,
    "population": "population-4244",
-   "source": "src/recovered/unowned/unknown_send_word_pair_message_005e2010.cpp",
+   "source": "src/recovered/ownrdraw/unknown_send_word_pair_message.cpp",
    "cause": "frozen in another population's inventory pass (population-4244)"
   },
   {
@@ -10306,7 +10306,7 @@
    "entry": "005fc8a0",
    "bytes": 2544,
    "population": "population-3353",
-   "source": "src/recovered/ownrdraw/OwnerDraw_Load_Dialog_Images_5fc8a0_005fc8a0.cpp",
+   "source": "src/recovered/ownrdraw/OwnerDraw_Load_Dialog_Images.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
   },
   {
@@ -10322,7 +10322,7 @@
    "entry": "006002c0",
    "bytes": 43,
    "population": "population-974",
-   "source": "src/recovered/unowned/unknown_set_dialog_item_5b0_006002c0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_set_dialog_item_5b0.cpp",
    "cause": "frozen in another population's inventory pass (population-974)"
   },
   {
@@ -10354,7 +10354,7 @@
    "entry": "006007f0",
    "bytes": 54,
    "population": "population-974",
-   "source": "src/recovered/unowned/unknown_clear_combo_006007f0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_clear_combo.cpp",
    "cause": "frozen in another population's inventory pass (population-974)"
   },
   {
@@ -10362,7 +10362,7 @@
    "entry": "00600db0",
    "bytes": 54,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_clear_listbox_00600db0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_clear_listbox.cpp",
    "cause": "frozen in another population's inventory pass (population-1642)"
   },
   {
@@ -10370,7 +10370,7 @@
    "entry": "00600df0",
    "bytes": 95,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_get_window_text_00600df0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_get_window_text.cpp",
    "cause": "frozen in another population's inventory pass (population-1642)"
   },
   {
@@ -10378,7 +10378,7 @@
    "entry": "00600e50",
    "bytes": 96,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_get_window_wide_text_00600e50.cpp",
+   "source": "src/recovered/ownrdraw/unknown_get_window_wide_text.cpp",
    "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(8104) : error C2011: 'WideString' : 'class' type redefinition"
   },
   {
@@ -10386,7 +10386,7 @@
    "entry": "00600eb0",
    "bytes": 94,
    "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_get_window_item_text_00600eb0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_get_window_item_text.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
   },
   {
@@ -10394,7 +10394,7 @@
    "entry": "00600f10",
    "bytes": 95,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_get_list_item_wide_text_00600f10.cpp",
+   "source": "src/recovered/ownrdraw/unknown_get_list_item_wide_text.cpp",
    "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(8135) : error C2011: 'WideString' : 'class' type redefinition"
   },
   {
@@ -10402,7 +10402,7 @@
    "entry": "00600f70",
    "bytes": 94,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_get_combo_item_text_00600f70.cpp",
+   "source": "src/recovered/ownrdraw/unknown_get_combo_item_text.cpp",
    "cause": "frozen in another population's inventory pass (population-1642)"
   },
   {
@@ -10410,7 +10410,7 @@
    "entry": "00600fd0",
    "bytes": 95,
    "population": "population-1642",
-   "source": "src/recovered/unowned/unknown_get_combo_item_wide_text_00600fd0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_get_combo_item_wide_text.cpp",
    "cause": "held by population-1642; not joined: does not compile in the unit: accepted.cpp(8165) : error C2011: 'WideString' : 'class' type redefinition"
   },
   {

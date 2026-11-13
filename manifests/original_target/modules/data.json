@@ -1501,7 +1501,7 @@
    "entry": "00495550",
    "bytes": 55,
    "population": "population-3772",
-   "source": "src/recovered/unowned/unknown_load_alloc_data_00495550.cpp",
+   "source": "src/recovered/data/unknown_load_alloc_data.cpp",
    "cause": "frozen in another population's inventory pass (population-3772)"
   },
   {
@@ -1509,7 +1509,7 @@
    "entry": "00495590",
    "bytes": 3,
    "population": "population-4352",
-   "source": "src/recovered/unowned/Init_Language_Resources_00495590.cpp",
+   "source": "src/recovered/data/Init_Language_Resources.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
   }
  ],

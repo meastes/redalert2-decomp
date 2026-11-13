@@ -640,7 +640,7 @@
    "entry": "00409d00",
    "bytes": 524,
    "population": "population-997",
-   "source": "src/recovered/unowned/Audio_DS_Decode_Blocks_00409d00.cpp",
+   "source": "src/recovered/drv_dsnd/Audio_DS_Decode_Blocks.cpp",
    "cause": "frozen in another population's inventory pass (population-997)"
   },
   {
@@ -664,7 +664,7 @@
    "entry": "0040a990",
    "bytes": 606,
    "population": "population-995",
-   "source": "src/recovered/unowned/Audio_DS_Decode_Adpcm_Block_0040a990.cpp",
+   "source": "src/recovered/drv_dsnd/Audio_DS_Decode_Adpcm_Block.cpp",
    "cause": "frozen in another population's inventory pass (population-995)"
   }
  ],

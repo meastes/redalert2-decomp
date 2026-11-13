@@ -4,8 +4,8 @@
     "id": "population-4431",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "2a5c0540909297f2a864259fd8757ead34814a3f01558581d5038d95e85e9918",
-    "historical_acceptance_sha256": "cb97ba6f9bbd3873ce9dc227df33e10732d08e21bc143e28b1b3ee4241ed26ff"
+    "historical_population_sha256": "f5497abd860b1e41533b77d611d2327c1ae3f3db55e0d3acfa2313a88820994b",
+    "historical_acceptance_sha256": "c0cc48538cf96c55fa863a9f34199e429f5ee0f551bb777b56549bf5592c9cd3"
   },
   "references": {
     "_unknown_static_rect": 11710320,
@@ -2583,12 +2583,12 @@
         }
       ],
       "source_sha256": "6eb410f414d19d50bd60829c402f7b0b37db7d55af6c7d71a8f222adc3f0a578",
-      "source": "src/recovered/classes/XSurface/XSurface_Fill_Rect_007743c0.cpp",
+      "source": "src/recovered/classes/XSurface/Fill_Rect.cpp",
       "population": "population-4431",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "XSurface_Fill_Rect_007743c0",
+      "semantic_name": "Fill_Rect",
       "inline_asm": "evidenced",
       "inline_asm_citation": [
         "TibSun xsurface.cpp:806"

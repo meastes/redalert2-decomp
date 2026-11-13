@@ -2396,7 +2396,7 @@
    "entry": "006f6490",
    "bytes": 31,
    "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_dispatch_006f6490.cpp",
+   "source": "src/recovered/uicmnds/unknown_dispatch.cpp",
    "cause": "held by population-3353; not joined: does not compile in the unit: accepted.cpp(581) : error C2371: 'unknown_object_84e8d0' : redefinition; different basic types"
   },
   {
@@ -2420,7 +2420,7 @@
    "entry": "006f6660",
    "bytes": 8,
    "population": "population-2332",
-   "source": "src/recovered/unowned/unknown_clear_flag_ac1330_006f6660.cpp",
+   "source": "src/recovered/uicmnds/unknown_clear_flag.cpp",
    "cause": "frozen in another population's inventory pass (population-2332)"
   },
   {
@@ -2436,7 +2436,7 @@
    "entry": "006f7e40",
    "bytes": 89,
    "population": "population-1692",
-   "source": "src/recovered/unowned/Unknown_Health_Message_006f7e40.cpp",
+   "source": "src/recovered/uicmnds/Unknown_Health_Message.cpp",
    "cause": "frozen in another population's inventory pass (population-1692)"
   },
   {
@@ -2452,7 +2452,7 @@
    "entry": "006f8130",
    "bytes": 89,
    "population": "population-1692",
-   "source": "src/recovered/unowned/Unknown_Veterancy_Message_006f8130.cpp",
+   "source": "src/recovered/uicmnds/Unknown_Veterancy_Message.cpp",
    "cause": "frozen in another population's inventory pass (population-1692)"
   },
   {
@@ -2492,7 +2492,7 @@
    "entry": "00712710",
    "bytes": 6,
    "population": "population-4443",
-   "source": "src/recovered/classes/VeinholeMonsterClass/VeinholeMonsterClass_Size_Of_00712710.cpp",
+   "source": "src/recovered/classes/VeinholeMonsterClass/Size_Of.cpp",
    "cause": "frozen in another population's inventory pass (population-4443)"
   }
  ],
