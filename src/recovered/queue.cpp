@@ -3855,13 +3855,13 @@ extern "C" char s_Packet_received_too_late__007ed018[];
 extern "C" char s_Type___s_007ecfdc[];
 extern "C" char s___________Event_data_____________007ecfec[];
 
-void __fastcall FUN_0062e520(unsigned char *param_1)
+void __fastcall FUN_0062e520(unsigned char *event_bytes)
 {
     FUN_004068f0((int)(s_Packet_received_too_late__007ed018));
     FUN_004068f0((int)(s___________Event_data_____________007ecfec));
-    FUN_004068f0((int)(s_Type___s_007ecfdc), (int)((&PTR_s_EMPTY_007d65cc)[*param_1]));
-    FUN_004068f0((int)(s_Frame___d_007ecfcc), (int)(*(unsigned int *)(param_1 + 3)));
-    FUN_004068f0((int)(s_ID___d_007ecfbc), (int)((int)(char)param_1[2]));
+    FUN_004068f0((int)(s_Type___s_007ecfdc), (int)((&PTR_s_EMPTY_007d65cc)[*event_bytes]));
+    FUN_004068f0((int)(s_Frame___d_007ecfcc), (int)(*(unsigned int *)(event_bytes + 3)));
+    FUN_004068f0((int)(s_ID___d_007ecfbc), (int)((int)(char)event_bytes[2]));
     FUN_004068f0((int)(s_MaxAhead__d_007ecfac), (int)(DAT_00a3d560));
     FUN_004068f0((int)(s_Frame__d_007ecfa0), (int)(Frame_00a40d2c));
     FUN_004068f0((int)(s_FrameSendRate__d_007ecf8c), (int)(DAT_00a3d564));
@@ -4057,12 +4057,12 @@ template<> bool IndexClass<int,ObjectClass *>::Increase_Table_Size(int amount)
 
 namespace seed_0062ead0 {
 
-int  FUN_0062ead0(int *param_1, int *param_2)
+int  FUN_0062ead0(int *left_value, int *right_value)
 {
-    if (*param_1 == *param_2) {
+    if (*left_value == *right_value) {
         return 0;
     }
-    return ((*param_1 >= *param_2) - 1 & 0xfffffffe) + 1;
+    return ((*left_value >= *right_value) - 1 & 0xfffffffe) + 1;
 }
 
 }  // namespace seed_0062ead0

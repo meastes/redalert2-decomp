@@ -3204,18 +3204,18 @@ void __fastcall Read_Art_INI()
 
 namespace seed_00652810 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_0079d9d4;
 
-void __fastcall FUN_00652810(unsigned int *param_1)
+void __fastcall FUN_00652810(unsigned int *vector_words)
 {
-    *param_1 = (unsigned int)(&PTR_FUN_0079d9d4);
-    if ((param_1[1] != 0) && (*(char *)((int)param_1 + 0xd) != '\0')) {
-        FUN_00781d3b((unsigned int)(param_1[1]));
-        param_1[1] = 0;
+    *vector_words = (unsigned int)(&PTR_FUN_0079d9d4);
+    if ((vector_words[1] != 0) && (*(char *)((int)vector_words + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(vector_words[1]));
+        vector_words[1] = 0;
     }
-    *(unsigned char *)((int)param_1 + 0xd) = 0;
-    param_1[2] = 0;
+    *(unsigned char *)((int)vector_words + 0xd) = 0;
+    vector_words[2] = 0;
     return;
 }
 
@@ -3415,7 +3415,7 @@ void* Leaf_654520::get(unsigned int flags) { unsigned int pointer = *(unsigned i
 // Owner: VectorClass<VoxelAnimTypeClass *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
 // Body: 39 bytes (frozen inventory bound).
 // Referenced from 8 sites (computed call, data, unconditional call).
-// Ghidra prototype: void __fastcall FUN_006532b0(int param_1)
+// Ghidra prototype: void __fastcall Clear_006532b0(int param_1)
 // Callees with accepted source:
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //
@@ -3425,16 +3425,16 @@ void* Leaf_654520::get(unsigned int flags) { unsigned int pointer = *(unsigned i
 
 namespace seed_006532b0 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 
-void __fastcall FUN_006532b0(int param_1)
+void __fastcall Clear_006532b0(int vector_address)
 {
-    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
-        *(unsigned int *)(param_1 + 4) = 0;
+    if ((*(int *)(vector_address + 4) != 0) && (*(char *)(vector_address + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(vector_address + 4)));
+        *(unsigned int *)(vector_address + 4) = 0;
     }
-    *(unsigned char *)(param_1 + 0xd) = 0;
-    *(unsigned int *)(param_1 + 8) = 0;
+    *(unsigned char *)(vector_address + 0xd) = 0;
+    *(unsigned int *)(vector_address + 8) = 0;
     return;
 }
 

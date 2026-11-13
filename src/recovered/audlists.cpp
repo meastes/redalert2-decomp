@@ -226,13 +226,13 @@ AudioListNode *__fastcall Audio_List_Last(AudioListNode *list)
 
 namespace seed_004073c0 {
 
-int * __fastcall FUN_004073c0(int *param_1)
+int * __fastcall FUN_004073c0(int *node_words)
 {
-    param_1 = (int *)*param_1;
-    if ((param_1 == (int *)param_1[2]) && (param_1 = (int *)*param_1, param_1 == (int *)param_1[2])) {
-        param_1 = (int *)0x0;
+    node_words = (int *)*node_words;
+    if ((node_words == (int *)node_words[2]) && (node_words = (int *)*node_words, node_words == (int *)node_words[2])) {
+        node_words = (int *)0x0;
     }
-    return param_1;
+    return node_words;
 }
 
 }  // namespace seed_004073c0
@@ -250,16 +250,16 @@ int * __fastcall FUN_004073c0(int *param_1)
 
 namespace seed_004073e0 {
 
-int __fastcall FUN_004073e0(int param_1)
+int __fastcall FUN_004073e0(int list_address)
 {
-    int iVar1;
+    int node_address;
 
-    iVar1 = (int)(*(int *)(param_1 + 4));
-    if ((iVar1 == *(int *)(iVar1 + 8)) && (iVar1 = *(int *)(iVar1 + 4), iVar1 == *(int *)(iVar1 + 8)))
+    node_address = (int)(*(int *)(list_address + 4));
+    if ((node_address == *(int *)(node_address + 8)) && (node_address = *(int *)(node_address + 4), node_address == *(int *)(node_address + 8)))
     {
-        iVar1 = (int)(0);
+        node_address = (int)(0);
     }
-    return iVar1;
+    return node_address;
 }
 
 }  // namespace seed_004073e0

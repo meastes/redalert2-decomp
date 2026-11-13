@@ -1226,8 +1226,8 @@ int DisplayClass::TacticalClass::Action(unsigned flags, unsigned &key)
 }
 
 
-class Leaf_49af80 { public: void get(unsigned int a1); };
-void Leaf_49af80::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_49af80 { public: void get(unsigned int unused_argument_1); };
+void Leaf_49af80::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 // void DisplayClass::Mouse_Right_Release(Point2D const &xy) (0x0049AF90, slot 49)
@@ -3019,14 +3019,14 @@ void DisplayClass::Abort_Drag_Select()
 
 namespace seed_0049ec40 {
 
-int __fastcall FUN_0049ec40(int param_1)
+int __fastcall FUN_0049ec40(int display_address)
 {
-    int iVar1;
+    int result_address;
 
-    if ((*(char *)(param_1 + 0x1198) == '\0') || (iVar1 = *(int *)(param_1 + 0x119c), iVar1 == 0)) {
-        iVar1 = (int)(0);
+    if ((*(char *)(display_address + 0x1198) == '\0') || (result_address = *(int *)(display_address + 0x119c), result_address == 0)) {
+        result_address = (int)(0);
     }
-    return iVar1;
+    return result_address;
 }
 
 }  // namespace seed_0049ec40
@@ -3044,13 +3044,13 @@ int __fastcall FUN_0049ec40(int param_1)
 
 namespace seed_0049ec60 {
 
-struct Owner_0049ec60 { void FUN_0049ec60(int param_2); };
+struct Owner_0049ec60 { void FUN_0049ec60(int unknown_0x119c); };
 
-void Owner_0049ec60::FUN_0049ec60(int param_2)
+void Owner_0049ec60::FUN_0049ec60(int unknown_0x119c)
 {
-    int param_1 = (int)this;
-    *(int *)(param_1 + 0x119c) = param_2;
-    *(bool *)(param_1 + 0x1198) = param_2 != 0;
+    int display_address = (int)this;
+    *(int *)(display_address + 0x119c) = unknown_0x119c;
+    *(bool *)(display_address + 0x1198) = unknown_0x119c != 0;
     return;
 }
 
@@ -3072,8 +3072,8 @@ void Owner_0049ec60::FUN_0049ec60(int param_2)
 // operator delete when bit 0 of the flags is set.
 
 
-class Leaf_49ed00 { public: void get(unsigned int a1); };
-void Leaf_49ed00::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_49ed00 { public: void get(unsigned int unused_argument_1); };
+void Leaf_49ed00::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
 // bool MapClass::Is_Scrolling() (0x0049ED10, slot 26)

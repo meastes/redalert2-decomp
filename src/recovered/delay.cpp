@@ -205,10 +205,10 @@ double DelayTimerClass::Percent_Complete() const
 
 namespace seed_00496c50 {
 
-void __fastcall FUN_00496c50(int param_1)
+void __fastcall FUN_00496c50(int timer_address)
 {
-    *(unsigned char *)(param_1 + 0x18) = 0;
-    *(unsigned char *)(param_1 + 0x19) = 1;
+    *(unsigned char *)(timer_address + 0x18) = 0;
+    *(unsigned char *)(timer_address + 0x19) = 1;
     return;
 }
 
@@ -227,10 +227,10 @@ void __fastcall FUN_00496c50(int param_1)
 
 namespace seed_00496c60 {
 
-void __fastcall FUN_00496c60(int param_1)
+void __fastcall FUN_00496c60(int timer_address)
 {
-    *(unsigned char *)(param_1 + 0x18) = 0;
-    *(unsigned char *)(param_1 + 0x19) = 0;
+    *(unsigned char *)(timer_address + 0x18) = 0;
+    *(unsigned char *)(timer_address + 0x19) = 0;
     return;
 }
 
@@ -249,16 +249,16 @@ void __fastcall FUN_00496c60(int param_1)
 
 namespace seed_00496ce0 {
 
-void __fastcall End_Count_00496ce0(int param_1)
+void __fastcall End_Count_00496ce0(int timer_address)
 {
-    if (*(char *)(param_1 + 0x18) != '\0') {
-        if (*(char *)(param_1 + 0x19) != '\0') {
-            *(unsigned char *)(param_1 + 0x18) = 0;
-            *(unsigned char *)(param_1 + 0x19) = 1;
+    if (*(char *)(timer_address + 0x18) != '\0') {
+        if (*(char *)(timer_address + 0x19) != '\0') {
+            *(unsigned char *)(timer_address + 0x18) = 0;
+            *(unsigned char *)(timer_address + 0x19) = 1;
         }
-        if ((*(char *)(param_1 + 0x18) != '\0') && (*(char *)(param_1 + 0x19) == '\0')) {
-            *(unsigned char *)(param_1 + 0x18) = 0;
-            *(unsigned char *)(param_1 + 0x19) = 0;
+        if ((*(char *)(timer_address + 0x18) != '\0') && (*(char *)(timer_address + 0x19) == '\0')) {
+            *(unsigned char *)(timer_address + 0x18) = 0;
+            *(unsigned char *)(timer_address + 0x19) = 0;
         }
     }
     return;

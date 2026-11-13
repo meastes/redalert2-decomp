@@ -212,20 +212,20 @@ LightConvertClass::~LightConvertClass()
 namespace seed_00538f30 {
 
 extern void __fastcall FUN_00485310(void);
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a55dc;
 
-struct Owner_00538f30 { unsigned int * FUN_00538f30(unsigned char param_2); };
+struct Owner_00538f30 { unsigned int * FUN_00538f30(unsigned char deletion_flags); };
 
-unsigned int * Owner_00538f30::FUN_00538f30(unsigned char param_2)
+unsigned int * Owner_00538f30::FUN_00538f30(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007a55dc);
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a55dc);
     FUN_00485310();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_00538f30

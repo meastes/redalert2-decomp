@@ -1260,14 +1260,14 @@ void WideString::Copy_Padded(unsigned short *buffer, unsigned size) const
 
 namespace seed_00770330 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 
-void __fastcall FUN_00770330(int *param_1)
+void __fastcall FUN_00770330(int *string_words)
 {
-    if (*param_1 != 0) {
-        FUN_00781d3b((unsigned int)(*param_1));
+    if (*string_words != 0) {
+        FUN_00781d3b((unsigned int)(*string_words));
     }
-    *param_1 = 0;
+    *string_words = 0;
     return;
 }
 
@@ -1297,18 +1297,18 @@ unsigned short const *WideString::Get() const
 
 namespace seed_00770400 {
 
-extern unsigned int  FUN_00783605(short *param_1);
+extern unsigned int  FUN_00783605(short *text_buffer);
 
-struct Owner_00770400 { unsigned short FUN_00770400(unsigned int param_2); };
+struct Owner_00770400 { unsigned short FUN_00770400(unsigned int character_index); };
 
-unsigned short Owner_00770400::FUN_00770400(unsigned int param_2)
+unsigned short Owner_00770400::FUN_00770400(unsigned int character_index)
 {
-    int * param_1 = (int *)this;
-    unsigned int uVar1;
+    int * string_words = (int *)this;
+    unsigned int length;
 
-    uVar1 = (unsigned int)(FUN_00783605((short *)(*param_1)));
-    if (param_2 < uVar1) {
-        return *(unsigned short *)(*param_1 + param_2 * 2);
+    length = (unsigned int)(FUN_00783605((short *)(*string_words)));
+    if (character_index < length) {
+        return *(unsigned short *)(*string_words + character_index * 2);
     }
     return 0;
 }
@@ -1317,7 +1317,7 @@ unsigned short Owner_00770400::FUN_00770400(unsigned int param_2)
 
 
 class Leaf_770430 { public: unsigned int get(); };
-unsigned int Leaf_770430::get() { unsigned int ecx=(unsigned int)this, eax=0, edx=0; unsigned char al=0; eax = *(unsigned int*)(ecx); if ((eax & eax) != 0) goto L77043b; eax = 0x839d4c; L77043b:; return eax; }
+unsigned int Leaf_770430::get() { unsigned int string_address=(unsigned int)this, text_address=0, unused_value=0; unsigned char unused_byte=0; text_address = *(unsigned int*)(string_address); if ((text_address & text_address) != 0) goto L77043b; text_address = 0x839d4c; L77043b:; return text_address; }
 
 
 // 0x00770440: function not yet identified
@@ -1334,18 +1334,18 @@ unsigned int Leaf_770430::get() { unsigned int ecx=(unsigned int)this, eax=0, ed
 
 namespace seed_00770440 {
 
-extern unsigned int  FUN_00783605(short *param_1);
+extern unsigned int  FUN_00783605(short *text_buffer);
 
-struct Owner_00770440 { unsigned short FUN_00770440(unsigned int param_2); };
+struct Owner_00770440 { unsigned short FUN_00770440(unsigned int character_index); };
 
-unsigned short Owner_00770440::FUN_00770440(unsigned int param_2)
+unsigned short Owner_00770440::FUN_00770440(unsigned int character_index)
 {
-    int * param_1 = (int *)this;
-    unsigned int uVar1;
+    int * string_words = (int *)this;
+    unsigned int length;
 
-    uVar1 = (unsigned int)(FUN_00783605((short *)(*param_1)));
-    if (param_2 < uVar1) {
-        return *(unsigned short *)(*param_1 + param_2 * 2);
+    length = (unsigned int)(FUN_00783605((short *)(*string_words)));
+    if (character_index < length) {
+        return *(unsigned short *)(*string_words + character_index * 2);
     }
     return 0;
 }

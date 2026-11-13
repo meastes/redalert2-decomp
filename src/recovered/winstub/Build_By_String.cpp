@@ -13,10 +13,10 @@ namespace seed_00737b00 {
 extern "C" unsigned int __cdecl _strncpy(...);  // @ref __strncpy=007823d0
 extern "C" char s_gsmallwoo_007d8904[];
 
-char * __fastcall Build_By_String_00737b00(char *param_1)
+char * __fastcall Build_By_String_00737b00(char *destination)
 {
-    _strncpy(param_1,s_gsmallwoo_007d8904,0x20);
-    return param_1;
+    _strncpy(destination,s_gsmallwoo_007d8904,0x20);
+    return destination;
 }
 
 }  // namespace seed_00737b00

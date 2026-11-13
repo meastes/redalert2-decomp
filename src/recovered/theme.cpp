@@ -236,13 +236,13 @@ ThemeClass::ThemeClass() :
 
 namespace seed_006e7cb0 {
 
-struct Owner_006e7cb0 { int FUN_006e7cb0(unsigned int param_2); };
+struct Owner_006e7cb0 { int FUN_006e7cb0(unsigned int theme_index); };
 
-int Owner_006e7cb0::FUN_006e7cb0(unsigned int param_2)
+int Owner_006e7cb0::FUN_006e7cb0(unsigned int theme_index)
 {
-    int param_1 = (int)this;
-    if (param_2 < *(unsigned int *)(param_1 + 0x24)) {
-        return *(int *)(*(int *)(param_1 + 0x18) + param_2 * 4) + 0x200;
+    int theme_address = (int)this;
+    if (theme_index < *(unsigned int *)(theme_address + 0x24)) {
+        return *(int *)(*(int *)(theme_address + 0x18) + theme_index * 4) + 0x200;
     }
     return 0;
 }
@@ -524,29 +524,29 @@ extern "C" unsigned int DAT_00a35db4;
 extern "C" unsigned int Scen_00a3d290;
 extern "C" unsigned int Session_00a3d298;
 
-struct Owner_006e8440 { bool FUN_006e8440(unsigned int param_2); };
+struct Owner_006e8440 { bool FUN_006e8440(unsigned int theme_index); };
 
-bool Owner_006e8440::FUN_006e8440(unsigned int param_2)
+bool Owner_006e8440::FUN_006e8440(unsigned int theme_index)
 {
-    int param_1 = (int)this;
-    int iVar1;
+    int theme_address = (int)this;
+    int theme_entry_address;
 
-    if ((param_2 != 0xfffffffd) && (param_2 != 0xfffffffe)) {
-        if (param_2 >= *(unsigned int *)(param_1 + 0x24)) {
+    if ((theme_index != 0xfffffffd) && (theme_index != 0xfffffffe)) {
+        if (theme_index >= *(unsigned int *)(theme_address + 0x24)) {
             return 0;
         }
-        iVar1 = (int)(*(int *)(*(int *)(param_1 + 0x18) + param_2 * 4));
-        if (*(char *)(iVar1 + 0x28a) == '\0') {
+        theme_entry_address = (int)(*(int *)(*(int *)(theme_address + 0x18) + theme_index * 4));
+        if (*(char *)(theme_entry_address + 0x28a) == '\0') {
             return 0;
         }
-        if (*(char *)(iVar1 + 0x288) == '\0') {
+        if (*(char *)(theme_entry_address + 0x288) == '\0') {
             return 0;
         }
-        if (((DAT_00a35db4 != 0) && (*(int *)(iVar1 + 0x28c) != -1)) &&
-              (*(int *)(*(int *)(DAT_00a35db4 + 0x34) + 0xbc) != *(int *)(iVar1 + 0x28c))) {
+        if (((DAT_00a35db4 != 0) && (*(int *)(theme_entry_address + 0x28c) != -1)) &&
+              (*(int *)(*(int *)(DAT_00a35db4 + 0x34) + 0xbc) != *(int *)(theme_entry_address + 0x28c))) {
             return 0;
         }
-        if ((Session_00a3d298 == 0) && (*(int *)(Scen_00a3d290 + 0x834) < *(int *)(iVar1 + 0x280))) {
+        if ((Session_00a3d298 == 0) && (*(int *)(Scen_00a3d290 + 0x834) < *(int *)(theme_entry_address + 0x280))) {
             return 0;
         }
     }

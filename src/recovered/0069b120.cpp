@@ -13,29 +13,29 @@
 
 namespace seed_0069b120 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
-extern unsigned int  FUN_00783605(short *param_1);
-extern void  FUN_00783689(short *param_1, short *param_2);
+extern void  FUN_00781d3b(unsigned int allocation_address);
+extern unsigned int  FUN_00783605(short *text_argument);
+extern void  FUN_00783689(short *destination_buffer, short *source_buffer);
 extern "C" unsigned int __cdecl operator_new(...);  // @ref _operator_new=00782017
 
-struct Owner_0069b120 { void SubTitle_Set_Caption_0069b120(int param_2); };
+struct Owner_0069b120 { void SubTitle_Set_Caption_0069b120(int source_text); };
 
-void Owner_0069b120::SubTitle_Set_Caption_0069b120(int param_2)
+void Owner_0069b120::SubTitle_Set_Caption_0069b120(int source_text)
 {
-    int param_1 = (int)this;
-    int iVar1;
-    void *pvVar2;
+    int object_address = (int)this;
+    int length;
+    void *text_buffer;
 
-    if (*(int *)(param_1 + 0x14) != 0) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0x14)));
-        *(unsigned int *)(param_1 + 0x14) = 0;
+    if (*(int *)(object_address + 0x14) != 0) {
+        FUN_00781d3b((unsigned int)(*(int *)(object_address + 0x14)));
+        *(unsigned int *)(object_address + 0x14) = 0;
     }
-    if (param_2 != 0) {
-        iVar1 = (int)(FUN_00783605((short *)(param_2)));
-        pvVar2 = (void *)(operator_new(iVar1 * 2 + 2));
-        *(void **)(param_1 + 0x14) = pvVar2;
-        if (pvVar2 != (void *)0x0) {
-            FUN_00783689((short *)(pvVar2), (short *)(param_2));
+    if (source_text != 0) {
+        length = (int)(FUN_00783605((short *)(source_text)));
+        text_buffer = (void *)(operator_new(length * 2 + 2));
+        *(void **)(object_address + 0x14) = text_buffer;
+        if (text_buffer != (void *)0x0) {
+            FUN_00783689((short *)(text_buffer), (short *)(source_text));
         }
     }
     return;

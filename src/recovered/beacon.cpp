@@ -222,12 +222,12 @@ void UnknownBeacon::Unknown_0042DD60(CoordStruct coord, int house)
 
 namespace seed_0042ddb0 {
 
-struct Owner_0042ddb0 { void FUN_0042ddb0(unsigned char param_2); };
+struct Owner_0042ddb0 { void FUN_0042ddb0(unsigned char flag_value); };
 
-void Owner_0042ddb0::FUN_0042ddb0(unsigned char param_2)
+void Owner_0042ddb0::FUN_0042ddb0(unsigned char flag_value)
 {
-    int param_1 = (int)this;
-    *(unsigned char *)(param_1 + 0xc) = (param_2 & 1) << 1 | *(unsigned char *)(param_1 + 0xc) & 0xfd;
+    int object_address = (int)this;
+    *(unsigned char *)(object_address + 0xc) = (flag_value & 1) << 1 | *(unsigned char *)(object_address + 0xc) & 0xfd;
     return;
 }
 
@@ -266,9 +266,9 @@ void  FUN_0042ddd0(void)
 
 namespace seed_0042dde0 {
 
-void __fastcall FUN_0042dde0(int param_1)
+void __fastcall FUN_0042dde0(int object_address)
 {
-    *(unsigned char *)(param_1 + 0xc) = *(unsigned char *)(param_1 + 0xc) & 0xfe;
+    *(unsigned char *)(object_address + 0xc) = *(unsigned char *)(object_address + 0xc) & 0xfe;
     return;
 }
 
@@ -657,26 +657,26 @@ found:
 
 namespace seed_0042ebe0 {
 
-struct Callee_0042e990 { void FUN_0042e990(int param_2, int param_3); };
+struct Callee_0042e990 { void FUN_0042e990(int row_index, int column_index); };
 
-struct Owner_0042ebe0 { void FUN_0042ebe0(int param_2); };
+struct Owner_0042ebe0 { void FUN_0042ebe0(int row_index); };
 
-void Owner_0042ebe0::FUN_0042ebe0(int param_2)
+void Owner_0042ebe0::FUN_0042ebe0(int row_index)
 {
-    int param_1 = (int)this;
-    int iVar1;
-    int *piVar2;
+    int object_address = (int)this;
+    int column;
+    int *entry_words;
 
-    if (*(int *)(param_1 + 0x60) != 0) {
-        iVar1 = (int)(0);
-        piVar2 = (int *)(param_1 + param_2 * 0xc);
+    if (*(int *)(object_address + 0x60) != 0) {
+        column = (int)(0);
+        entry_words = (int *)(object_address + row_index * 0xc);
         do {
-            if (*piVar2 != 0) {
-                ((Callee_0042e990*)(param_1))->FUN_0042e990((int)(param_2), (int)(iVar1));
+            if (*entry_words != 0) {
+                ((Callee_0042e990*)(object_address))->FUN_0042e990((int)(row_index), (int)(column));
             }
-            iVar1 = (int)(iVar1 + 1);
-            piVar2 = (int *)(piVar2 + 1);
-        } while (iVar1 < 3);
+            column = (int)(column + 1);
+            entry_words = (int *)(entry_words + 1);
+        } while (column < 3);
     }
     return;
 }

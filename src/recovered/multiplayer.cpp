@@ -896,9 +896,9 @@ namespace seed_005b8bc0 {
 
 extern "C" void* PTR_FUN_007a72b0;
 
-void __fastcall FUN_005b8bc0(unsigned int *param_1)
+void __fastcall FUN_005b8bc0(unsigned int *object_words)
 {
-    *param_1 = (unsigned int)(&PTR_FUN_007a72b0);
+    *object_words = (unsigned int)(&PTR_FUN_007a72b0);
     return;
 }
 
@@ -960,19 +960,19 @@ void MultiplayerGameMode::unknown_delete_modes_5b8d40()
 
 namespace seed_005b8ec0 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a72b0;
 
-struct Owner_005b8ec0 { unsigned int * FUN_005b8ec0(unsigned char param_2); };
+struct Owner_005b8ec0 { unsigned int * FUN_005b8ec0(unsigned char deletion_flags); };
 
-unsigned int * Owner_005b8ec0::FUN_005b8ec0(unsigned char param_2)
+unsigned int * Owner_005b8ec0::FUN_005b8ec0(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007a72b0);
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a72b0);
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_005b8ec0
@@ -1013,7 +1013,7 @@ unsigned int * Owner_005b8ec0::FUN_005b8ec0(unsigned char param_2)
 // Owner: DynamicVectorClass<MultiplayerGameMode *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
 // Body: 42 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: void __fastcall FUN_005b9000(int param_1)
+// Ghidra prototype: void __fastcall Clear_005b9000(int param_1)
 // Callees with accepted source:
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //
@@ -1023,17 +1023,17 @@ unsigned int * Owner_005b8ec0::FUN_005b8ec0(unsigned char param_2)
 
 namespace seed_005b9000 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 
-void __fastcall FUN_005b9000(int param_1)
+void __fastcall Clear_005b9000(int vector_address)
 {
-    *(unsigned int *)(param_1 + 0x10) = 0;
-    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
-        *(unsigned int *)(param_1 + 4) = 0;
+    *(unsigned int *)(vector_address + 0x10) = 0;
+    if ((*(int *)(vector_address + 4) != 0) && (*(char *)(vector_address + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(vector_address + 4)));
+        *(unsigned int *)(vector_address + 4) = 0;
     }
-    *(unsigned char *)(param_1 + 0xd) = 0;
-    *(unsigned int *)(param_1 + 8) = 0;
+    *(unsigned char *)(vector_address + 0xd) = 0;
+    *(unsigned int *)(vector_address + 8) = 0;
     return;
 }
 

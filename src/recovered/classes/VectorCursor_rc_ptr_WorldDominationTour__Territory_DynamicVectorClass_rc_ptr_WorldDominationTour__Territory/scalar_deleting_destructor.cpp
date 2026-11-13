@@ -7,26 +7,23 @@
 // Callees with accepted source:
 //   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_007303d0 {
 
-extern void  operator_delete_00781d3b(undefined4);
+extern void  operator_delete_00781d3b(unsigned int);
 extern "C" void* VectorCursor_vtable_007af390;
 
-struct Owner_007303d0 { undefined4 * scalar_deleting_destructor_007303d0(byte flags); };
+struct Owner_007303d0 { unsigned int * scalar_deleting_destructor_007303d0(unsigned char flags); };
 
-undefined4 * Owner_007303d0::scalar_deleting_destructor_007303d0(byte flags)
+unsigned int * Owner_007303d0::scalar_deleting_destructor_007303d0(unsigned char flags)
 {
-    undefined4 * self = (undefined4 *)this;
-    *self = (undefined4)(&VectorCursor_vtable_007af390);
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&VectorCursor_vtable_007af390);
     if ((flags & 1) != 0) {
-        operator_delete_00781d3b((undefined4)(self));
+        operator_delete_00781d3b((unsigned int)(self));
     }
     return self;
 }

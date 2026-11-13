@@ -14,20 +14,20 @@
 namespace seed_005a7500 {
 
 extern void __fastcall FUN_005b6e20(void);
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a69dc;
 
-struct Owner_005a7500 { unsigned int * FUN_005a7500(unsigned char param_2); };
+struct Owner_005a7500 { unsigned int * FUN_005a7500(unsigned char deletion_flags); };
 
-unsigned int * Owner_005a7500::FUN_005a7500(unsigned char param_2)
+unsigned int * Owner_005a7500::FUN_005a7500(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007a69dc);
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a69dc);
     FUN_005b6e20();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_005a7500

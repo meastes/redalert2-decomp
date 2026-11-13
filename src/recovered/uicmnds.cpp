@@ -154,22 +154,22 @@ int __fastcall Unknown_006F5870(int group)
 
 namespace seed_006f58e0 {
 
-struct Callee_005b4da0 { unsigned int FUN_005b4da0(int, int, int, int, int, int, int); };
+struct Callee_005b4da0 { unsigned int Add_Message_005b4da0(int, int, int, int, int, int, int); };
 extern "C" unsigned int DAT_00a35db4;
 extern "C" unsigned int DAT_00a3dc70;
 
-void __fastcall FUN_006f58e0(unsigned int param_1, int param_2)
+void __fastcall FUN_006f58e0(unsigned int message_address, int delay)
 {
-    unsigned int uVar1;
+    unsigned int color;
 
-    if (param_2 == -1) {
-        param_2 = (int)(0xf0);
+    if (delay == -1) {
+        delay = (int)(0xf0);
     }
-    uVar1 = (unsigned int)(3);
+    color = (unsigned int)(3);
     if (DAT_00a35db4 != 0) {
-        uVar1 = (unsigned int)(*(unsigned int *)(DAT_00a35db4 + 0x15f40));
+        color = (unsigned int)(*(unsigned int *)(DAT_00a35db4 + 0x15f40));
     }
-    ((Callee_005b4da0*)(&DAT_00a3dc70))->FUN_005b4da0((int)(0), (int)(0), (int)(param_1), (int)(uVar1), (int)(0x4046), (int)(param_2), (int)(1));
+    ((Callee_005b4da0*)(&DAT_00a3dc70))->Add_Message_005b4da0((int)(0), (int)(0), (int)(message_address), (int)(color), (int)(0x4046), (int)(delay), (int)(1));
     return;
 }
 
@@ -578,7 +578,7 @@ void Unknown_006F6380()
 
 namespace seed_006f64b0 {
 
-struct Callee_0049cac0 { void FUN_0049cac0(int param_2); };
+struct Callee_0049cac0 { void FUN_0049cac0(int unknown_argument); };
 extern "C" unsigned int Map_008324e0;
 extern "C" unsigned int DAT_00a3d548;
 
@@ -1663,13 +1663,13 @@ namespace seed_006f8a00 {
 extern "C" unsigned int DAT_00ac1334;
 extern "C" unsigned int DAT_00ac1338;
 
-void __fastcall FUN_006f8a00(int param_1)
+void __fastcall FUN_006f8a00(int object_address)
 {
-    if (*(int *)(*(int *)(param_1 + 0x418) + 0xba0) == 5) {
-        DAT_00ac1338 = param_1;
+    if (*(int *)(*(int *)(object_address + 0x418) + 0xba0) == 5) {
+        DAT_00ac1338 = object_address;
         return;
     }
-    DAT_00ac1334 = param_1;
+    DAT_00ac1334 = object_address;
     return;
 }
 
@@ -1700,11 +1700,11 @@ void __fastcall Unknown_006F8A20(BuildingClass *building)
 
 
 class Leaf_6f8a50 { public: unsigned int get(); };
-unsigned int Leaf_6f8a50::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xac1334); return eax; }
+unsigned int Leaf_6f8a50::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int global_value; unsigned int unused_value; global_value = *(unsigned int*)(0xac1334); return global_value; }
 
 
 class Leaf_6f8a60 { public: unsigned int get(); };
-unsigned int Leaf_6f8a60::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xac1338); return eax; }
+unsigned int Leaf_6f8a60::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int global_value; unsigned int unused_value; global_value = *(unsigned int*)(0xac1338); return global_value; }
 
 
 // bool AbstractClass::Is_Techno() const (0x006F8A70): the COMDAT body of the header inline

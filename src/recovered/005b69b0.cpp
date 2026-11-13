@@ -14,25 +14,25 @@
 namespace seed_005b69b0 {
 
 extern unsigned int  FUN_00406f30(void);
-extern unsigned int  FUN_0078d816(char *param_1);
+extern unsigned int  FUN_0078d816(char *source_text);
 
-struct Owner_005b69b0 { unsigned int * MSSfx_Constructor_005b69b0(unsigned int param_2, int unused_1); };
+struct Owner_005b69b0 { unsigned int * MSSfx_Constructor_005b69b0(unsigned int source_address, int unused_1); };
 
-unsigned int * Owner_005b69b0::MSSfx_Constructor_005b69b0(unsigned int param_2, int unused_1)
+unsigned int * Owner_005b69b0::MSSfx_Constructor_005b69b0(unsigned int source_address, int unused_1)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    int iVar1;
-    unsigned int uVar2;
+    unsigned int * object_words = (unsigned int *)this;
+    int audio_status;
+    unsigned int sample_value;
 
-    *param_1 = 0;
-    param_1[1] = 0;
-    *(unsigned char *)(param_1 + 2) = 0;
-    iVar1 = (int)(FUN_00406f30());
-    if (iVar1 != 0) {
-        uVar2 = (unsigned int)(FUN_0078d816((char *)(param_2)));
-        *param_1 = uVar2;
+    *object_words = 0;
+    object_words[1] = 0;
+    *(unsigned char *)(object_words + 2) = 0;
+    audio_status = (int)(FUN_00406f30());
+    if (audio_status != 0) {
+        sample_value = (unsigned int)(FUN_0078d816((char *)(source_address)));
+        *object_words = sample_value;
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_005b69b0

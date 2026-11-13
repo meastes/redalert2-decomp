@@ -1982,16 +1982,16 @@ void TeamClass::TMission_unknown_6bc290(ScriptMissionClass const &mission, bool 
 
 namespace seed_006bc2c0 {
 
-struct Callee_006e7e20 { void FUN_006e7e20(int param_2); };
+struct Callee_006e7e20 { void Queue_Song_006e7e20(int value); };
 extern "C" unsigned int DAT_00a35d78;
 
-struct Owner_006bc2c0 { void FUN_006bc2c0(int param_2, int unused_1); };
+struct Owner_006bc2c0 { void FUN_006bc2c0(int argument_address, int unused_1); };
 
-void Owner_006bc2c0::FUN_006bc2c0(int param_2, int unused_1)
+void Owner_006bc2c0::FUN_006bc2c0(int argument_address, int unused_1)
 {
-    int param_1 = (int)this;
-    ((Callee_006e7e20*)(&DAT_00a35d78))->FUN_006e7e20((int)(*(unsigned int *)(param_2 + 4)));
-    *(unsigned char *)(param_1 + 0x80) = 1;
+    int team_address = (int)this;
+    ((Callee_006e7e20*)(&DAT_00a35d78))->Queue_Song_006e7e20((int)(*(unsigned int *)(argument_address + 4)));
+    *(unsigned char *)(team_address + 0x80) = 1;
     return;
 }
 
@@ -2563,20 +2563,20 @@ void TeamClass::unknown_func_6bd870(DynamicVectorClass<TechnoTypeClass *> &types
 
 namespace seed_006bd960 {
 
-struct Owner_006bd960 { void FUN_006bd960(int param_2, char param_3); };
+struct Owner_006bd960 { void FUN_006bd960(int argument_address, char apply_to_members); };
 
-void Owner_006bd960::FUN_006bd960(int param_2, char param_3)
+void Owner_006bd960::FUN_006bd960(int argument_address, char apply_to_members)
 {
-    int param_1 = (int)this;
-    unsigned int uVar1;
-    int iVar2;
+    int team_address = (int)this;
+    unsigned int member_value;
+    int member_address;
 
-    if (param_3 != '\0') {
-        uVar1 = (unsigned int)(*(unsigned int *)(param_2 + 4));
-        for (iVar2 = *(int *)(param_1 + 0x54); iVar2 != 0; iVar2 = *(int *)(iVar2 + 0x4c8)) {
-            *(unsigned int *)(iVar2 + 0xd8) = uVar1;
+    if (apply_to_members != '\0') {
+        member_value = (unsigned int)(*(unsigned int *)(argument_address + 4));
+        for (member_address = *(int *)(team_address + 0x54); member_address != 0; member_address = *(int *)(member_address + 0x4c8)) {
+            *(unsigned int *)(member_address + 0xd8) = member_value;
         }
-        *(unsigned char *)(param_1 + 0x80) = 1;
+        *(unsigned char *)(team_address + 0x80) = 1;
     }
     return;
 }

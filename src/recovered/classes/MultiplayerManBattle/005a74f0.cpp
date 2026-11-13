@@ -14,9 +14,9 @@ namespace seed_005a74f0 {
 extern void __fastcall FUN_005b6e20(void);
 extern "C" void* PTR_FUN_007a69dc;
 
-void __fastcall FUN_005a74f0(unsigned int *param_1)
+void __fastcall FUN_005a74f0(unsigned int *object_words)
 {
-    *param_1 = (unsigned int)(&PTR_FUN_007a69dc);
+    *object_words = (unsigned int)(&PTR_FUN_007a69dc);
     FUN_005b6e20();
     return;
 }

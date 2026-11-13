@@ -313,21 +313,21 @@ char *__fastcall Unknown_00737ad0(char *buffer, int size)
 
 namespace seed_00737b20 {
 
-extern unsigned int  FUN_00784130(unsigned int *param_1, char param_2);
+extern unsigned int  FUN_00784130(unsigned int *text_words, char delimiter);
 extern "C" char s_gsmallwoo_007d8904[];
 
-char * __fastcall FUN_00737b20(char *param_1)
+char * __fastcall FUN_00737b20(char *destination)
 {
-    int iVar1;
+    int separator_address;
 
-    *param_1 = s_gsmallwoo_007d8904[0];
-    param_1[1] = '\0';
-    param_1[2] = '\0';
-    iVar1 = (int)(FUN_00784130((unsigned int *)(s_gsmallwoo_007d8904), (char)(0x5f)));
-    if (iVar1 != 0) {
-        param_1[1] = *(char *)(iVar1 + 1);
+    *destination = s_gsmallwoo_007d8904[0];
+    destination[1] = '\0';
+    destination[2] = '\0';
+    separator_address = (int)(FUN_00784130((unsigned int *)(s_gsmallwoo_007d8904), (char)(0x5f)));
+    if (separator_address != 0) {
+        destination[1] = *(char *)(separator_address + 1);
     }
-    return param_1;
+    return destination;
 }
 
 }  // namespace seed_00737b20
@@ -701,20 +701,20 @@ void __fastcall Load_Title_Screen_00738190(char const *name, Surface *surface, P
 namespace seed_00738420 {
 
 extern void __fastcall FUN_006eb390(void);
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007af51c;
 
-struct Owner_00738420 { unsigned int * FUN_00738420(unsigned char param_2); };
+struct Owner_00738420 { unsigned int * FUN_00738420(unsigned char deletion_flags); };
 
-unsigned int * Owner_00738420::FUN_00738420(unsigned char param_2)
+unsigned int * Owner_00738420::FUN_00738420(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007af51c);
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007af51c);
     FUN_006eb390();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_00738420

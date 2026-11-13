@@ -782,8 +782,8 @@ void AnimClass::unknown_func_422680(AbstractClass *value)
 }
 
 
-class Leaf_422690 { public: void get(unsigned int a1); };
-void Leaf_422690::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0x160) = eax; }
+class Leaf_422690 { public: void get(unsigned int house); };
+void Leaf_422690::get(unsigned int house) { unsigned int animation_address = (unsigned int)this; unsigned int house_address; unsigned int unused_value; house_address = house; *(unsigned int*)(animation_address + 0x160) = house_address; }
 
 
 // int AnimClass::In_Which_Layer() const (0x004226A0)
@@ -1391,8 +1391,8 @@ class Leaf_423d10 { public: bool get(); };
 bool Leaf_423d10::get() { return false; }
 
 
-class Leaf_423d20 { public: unsigned int get(unsigned int a1, unsigned int a2); };
-unsigned int Leaf_423d20::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+class Leaf_423d20 { public: unsigned int get(unsigned int unused_argument_1, unsigned int unused_argument_2); };
+unsigned int Leaf_423d20::get(unsigned int unused_argument_1, unsigned int unused_argument_2) { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; return zero_value; }
 
 
 class Leaf_423d30 { public: bool get(); };
@@ -1440,28 +1440,28 @@ unsigned char __stdcall FUN_00423db0(int unused_0)
 }  // namespace seed_00423db0
 
 
-class Leaf_423dc0 { public: void get(unsigned int a1, unsigned int a2); };
-void Leaf_423dc0::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_423dc0 { public: void get(unsigned int unused_argument_1, unsigned int unused_argument_2); };
+void Leaf_423dc0::get(unsigned int unused_argument_1, unsigned int unused_argument_2) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_423dd0 { public: void get(unsigned int a1, unsigned int a2); };
-void Leaf_423dd0::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_423dd0 { public: void get(unsigned int unused_argument_1, unsigned int unused_argument_2); };
+void Leaf_423dd0::get(unsigned int unused_argument_1, unsigned int unused_argument_2) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_423de0 { public: void get(unsigned int a1); };
-void Leaf_423de0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_423de0 { public: void get(unsigned int unused_argument_1); };
+void Leaf_423de0::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_423df0 { public: void get(unsigned int a1); };
-void Leaf_423df0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+class Leaf_423df0 { public: void get(unsigned int unused_argument_1); };
+void Leaf_423df0::get(unsigned int unused_argument_1) { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; }
 
 
-class Leaf_423e00 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5); };
-unsigned int Leaf_423e00::get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+class Leaf_423e00 { public: unsigned int get(unsigned int unused_argument_1, unsigned int unused_argument_2, unsigned int unused_argument_3, unsigned int unused_argument_4, unsigned int unused_argument_5); };
+unsigned int Leaf_423e00::get(unsigned int unused_argument_1, unsigned int unused_argument_2, unsigned int unused_argument_3, unsigned int unused_argument_4, unsigned int unused_argument_5) { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; return zero_value; }
 
 
-class Leaf_423e10 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5); };
-unsigned int Leaf_423e10::get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+class Leaf_423e10 { public: unsigned int get(unsigned int unused_argument_1, unsigned int unused_argument_2, unsigned int unused_argument_3, unsigned int unused_argument_4, unsigned int unused_argument_5); };
+unsigned int Leaf_423e10::get(unsigned int unused_argument_1, unsigned int unused_argument_2, unsigned int unused_argument_3, unsigned int unused_argument_4, unsigned int unused_argument_5) { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; return zero_value; }
 
 
 class Leaf_423e20 { public: bool get(); };
@@ -1509,5 +1509,5 @@ UnknownFacingDir::UnknownFacingDir(CoordStruct const &from,CoordStruct const &to
 }
 
 
-class Leaf_423f60 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_423f60::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; return eax; }
+class Leaf_423f60 { public: unsigned int get(unsigned int unused_argument_1); };
+unsigned int Leaf_423f60::get(unsigned int unused_argument_1) { unsigned int object_address = (unsigned int)this; unsigned int result_address; unsigned int unused_value; result_address = object_address; return result_address; }

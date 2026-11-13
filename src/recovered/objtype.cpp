@@ -290,7 +290,7 @@ void ObjectTypeClass::One_Time()
 
 namespace seed_005d5f40 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" unsigned int DAT_00a72fe0;
 extern "C" unsigned int DAT_00a72fe4;
 extern "C" unsigned int DAT_00a72fe8;
