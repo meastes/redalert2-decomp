@@ -10,13 +10,13 @@
 
 namespace seed_00406f70 {
 
-extern void  FUN_0040a870(void);
+extern void  Audio_DS_Restart_Primary_0040a870(void);
 extern "C" unsigned int DAT_00831440;
 
 void  FUN_00406f70(void)
 {
     if ((DAT_00831440 != 0) && (DAT_00831440 = DAT_00831440 + -1, DAT_00831440 == 0)) {
-        FUN_0040a870();
+        Audio_DS_Restart_Primary_0040a870();
         return;
     }
     return;

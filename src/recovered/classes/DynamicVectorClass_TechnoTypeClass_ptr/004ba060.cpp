@@ -13,17 +13,17 @@
 
 namespace seed_004ba060 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 
-void __fastcall FUN_004ba060(int param_1)
+void __fastcall Clear_004ba060(int vector_address)
 {
-    *(unsigned int *)(param_1 + 0x10) = 0;
-    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
-        *(unsigned int *)(param_1 + 4) = 0;
+    *(unsigned int *)(vector_address + 0x10) = 0;
+    if ((*(int *)(vector_address + 4) != 0) && (*(char *)(vector_address + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(vector_address + 4)));
+        *(unsigned int *)(vector_address + 4) = 0;
     }
-    *(unsigned char *)(param_1 + 0xd) = 0;
-    *(unsigned int *)(param_1 + 8) = 0;
+    *(unsigned char *)(vector_address + 0xd) = 0;
+    *(unsigned int *)(vector_address + 8) = 0;
     return;
 }
 

@@ -4,8 +4,8 @@
     "id": "population-39",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "c88c3887df21470e9461f16d0a0e6702458915e646602bb202b021efe50f3454",
-    "historical_acceptance_sha256": "37925c0613038751d430e185436ac5df0d9abc8e95fc66bfd034eae60bb37e5d"
+    "historical_population_sha256": "b2a2e394f23a852f403d5337bc6e4cc52afefe2e24baa369de8e5d1b9600e404",
+    "historical_acceptance_sha256": "44ad41a9016a42539cee4457cdac63990176ec824e23be73d393f2bab0030f56"
   },
   "references": {
     "_DAT_00831440": 8590400,
@@ -26,7 +26,7 @@
     "__stricmp": 7872288,
     "??2@YAPAXI@Z": 7872535,
     "?FUN_00406f50@seed_00406f50@@YAXXZ": 4222800,
-    "?FUN_0040a860@seed_00406f50@@YAXXZ": 4237408,
+    "?Audio_DS_Stop_Primary_0040a860@seed_00406f50@@YAXXZ": 4237408,
     "__waypoint_none_00ab6e88": 11234952,
     "__strncpy": 7873488,
     "___amsg_exit": 7887784,
@@ -299,7 +299,7 @@
         {
           "offset": 10,
           "kind": 20,
-          "symbol": "?FUN_0040a860@seed_00406f50@@YAXXZ",
+          "symbol": "?Audio_DS_Stop_Primary_0040a860@seed_00406f50@@YAXXZ",
           "target": 4237408,
           "addend": 0,
           "resolved": 14594
@@ -313,7 +313,7 @@
           "resolved": 8590400
         }
       ],
-      "source_sha256": "94413fd81069927992d413f4dda39a913ac838eacbd7e359ece7bec26a10d794",
+      "source_sha256": "db7534d4d177879769f2bbd3d6bfcb1aae16eeb591e88d0520a29b2a68005b46",
       "source": "src/recovered/00406f50.cpp",
       "source_order": 6834,
       "population": "population-39",

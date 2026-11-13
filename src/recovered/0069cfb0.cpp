@@ -10,12 +10,12 @@
 
 namespace seed_0069cfb0 {
 
-struct Owner_0069cfb0 { void FUN_0069cfb0(unsigned char param_2); };
+struct Owner_0069cfb0 { void FUN_0069cfb0(unsigned char unknown_0x57); };
 
-void Owner_0069cfb0::FUN_0069cfb0(unsigned char param_2)
+void Owner_0069cfb0::FUN_0069cfb0(unsigned char unknown_0x57)
 {
-    int param_1 = (int)this;
-    *(unsigned char *)(param_1 + 0x57) = param_2;
+    int object_address = (int)this;
+    *(unsigned char *)(object_address + 0x57) = unknown_0x57;
     return;
 }
 

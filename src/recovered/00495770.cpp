@@ -20,12 +20,12 @@ extern "C" char s_DDRAW_DLL_Error_code____08X_007d59a8[];
 extern "C" char s_Direct_Draw_operation_processed_w_007d59c4[];
 extern "C" char s_Direct_X_007d599c[];
 
-void __fastcall FUN_00495770(int param_1, int param_2)
+void __fastcall FUN_00495770(int error_code, int show_success)
 {
-    CHAR local_50 [80];
+    CHAR error_message [80];
 
-    if (param_1 == 0) {
-        if (param_2 != 0) {
+    if (error_code == 0) {
+        if (show_success != 0) {
             MessageBoxA((int)(DAT_00b263d8), (int)(s_Direct_Draw_operation_processed_w_007d59c4), (int)(&DAT_007d59f4), (int)(0));
             return;
         }
@@ -35,8 +35,8 @@ void __fastcall FUN_00495770(int param_1, int param_2)
             (*DAT_008523ec)();
             return;
         }
-        FUN_007820f4((int)(local_50), (int)(s_DDRAW_DLL_Error_code____08X_007d59a8), (int)(param_1));
-        MessageBoxA((int)(DAT_00b263d8), (int)(local_50), (int)(s_Direct_X_007d599c), (int)(0x30));
+        FUN_007820f4((int)(error_message), (int)(s_DDRAW_DLL_Error_code____08X_007d59a8), (int)(error_code));
+        MessageBoxA((int)(DAT_00b263d8), (int)(error_message), (int)(s_Direct_X_007d599c), (int)(0x30));
     }
     return;
 }

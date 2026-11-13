@@ -4,8 +4,8 @@
     "id": "population-124",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "fb8fc7ccb9f004e962df4a1af6ea015d28bccd9a4d811c68b3ff0285280582b3",
-    "historical_acceptance_sha256": "469855c76fc431a439b37a4e1b27b8f10fb57db91bac855d3fe9af52d860395b"
+    "historical_population_sha256": "849d4ee0ba8ade5a1f3173da576409eedfee6ec96740c725544ddb55fb4c5acd",
+    "historical_acceptance_sha256": "29b9c79ac5068c65ec79801df08bb00e5c8e67ed2fb2bfbed3e3f4c9773eb1d2"
   },
   "references": {
     "_DAT_00839990": 8624528,
@@ -643,7 +643,7 @@
     "??_GMultiplayerSiege@@": 5946272,
     "??_GSBGadgetClass@SidebarClass@@UAEPAXI@Z": 6825056,
     "?FUN_006816b0@seed_006816b0@@YGIHH@Z": 6821552,
-    "?FUN_0059f250@Callee_0059f250@seed_006816b0@@QAEIHD@Z": 5894736,
+    "?Override_Mouse_Shape_0059f250@Callee_0059f250@seed_006816b0@@QAEIHD@Z": 5894736,
     "??_7SBGadgetClass@SidebarClass@@6B@": 8041204,
     "??0SBGadgetClass@SidebarClass@@QAE@XZ": 6797024,
     "??0SidebarClass@@QAE@XZ": 6797056,
@@ -3539,13 +3539,13 @@
         {
           "offset": 10,
           "kind": 20,
-          "symbol": "?FUN_0059f250@Callee_0059f250@seed_006816b0@@QAEIHD@Z",
+          "symbol": "?Override_Mouse_Shape_0059f250@Callee_0059f250@seed_006816b0@@QAEIHD@Z",
           "target": 5894736,
           "addend": 0,
           "resolved": 4294040466
         }
       ],
-      "source_sha256": "c67448898ed7f9468e349ced23be8c64cbf6bcc560fe43cab398ae6f74c86369",
+      "source_sha256": "c04d5125d34d30bb05ae0ecbd4c552bf1482a195a7ce608ad203ab679c2d3d78",
       "source": "src/recovered/classes/SidebarClass__SBGadgetClass/006816b0.cpp",
       "source_order": 11131,
       "population": "population-124",

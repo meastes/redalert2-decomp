@@ -12,9 +12,9 @@
 
 namespace seed_00406fc0 {
 
-int __fastcall FUN_00406fc0(int param_1)
+int __fastcall FUN_00406fc0(int object_address)
 {
-    return *(int *)(param_1 + 4) != *(int *)(param_1 + 8);
+    return *(int *)(object_address + 4) != *(int *)(object_address + 8);
 }
 
 }  // namespace seed_00406fc0
