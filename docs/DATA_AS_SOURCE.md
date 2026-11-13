@@ -1,0 +1,111 @@
+# Data as source: sizing and pilot (lane D, 2026-11-13)
+
+Byte-free counts. Every non-code byte of the image (headers, `.rdata`, `.data` with its
+uninitialised tail, `.rsrc`) gets one kind, and each kind is split by proof state. Nothing
+here is .text credit.
+
+## Method
+
+- Kinds come from the PE directories (headers, import descriptors, IAT, lookup and hint/name
+  tables, debug directory, resources), from the RTTI graph of the 770 vtables in
+  `manifests/rtti_classes.json` (vtable with its locator slot; COL, CHD, BCA, BCD, TD), from
+  Ghidra's string types (string, unicode, TerminatedCString, char[N]), and from the section a
+  byte sits in: other `.rdata` is a constant table, other raw `.data` is an initialised global
+  (runs of 4 or more zero bytes inside raw `.data` are "zero-valued"), `.data` past its raw size
+  is zero-initialised (bss). Float constants are the `__real@` targets of accepted rows. Library
+  data is data that only identified library code (CRT >= 0x781000, library.json) references.
+- "Proven (module maps)": the union of every section a module's object emits that
+  `module_ledger.py` laid at its original address and found equal (manifests/original_target/
+  modules/*.json, data and kept_elsewhere; deduplicated by address).
+- "Proven (other objects)": the same proof run over every compile group of a kept build
+  (`build.command --keep-intermediates`): sections emitted by non-module objects (residual rows'
+  files) that prove at their bound addresses.
+- "Referenced by matched code, not yet emitted": bytes from each relocation target of an
+  accepted row to the next known item start (Ghidra item, relocation target or proven copy;
+  at most 4 KB). Accepted source names them as `extern` (or as a compiler-numbered static it
+  does not define); a definition (or, for a string, the literal itself) makes them emitted.
+- "Rest": no accepted row references the item's start. It is reached through pointers in
+  data, from residual scaffold, or not at all.
+
+## Table
+
+| Kind | Bytes | Proven (module maps) | Proven (other objects) | Referenced by matched code, not yet emitted | Rest |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| String literals | 126,489 | 89,290 | 6,152 | 14,353 | 16,694 |
+| Float constants (`__real@`) | 1,436 | 1,260 | 176 | 0 | 0 |
+| Other constant tables (.rdata) | 80,664 | 12,246 | 548 | 17,780 | 50,090 |
+| Vtables (with locator slot) | 44,844 | 24,128 | 4,252 | 1,256 | 15,208 |
+| RTTI (COL, CHD, BCA, BCD, TD) | 95,236 | 593 | 0 | 0 | 94,643 |
+| Initialised globals (non-zero) | 228,102 | 11,118 | 95 | 47,145 | 169,744 |
+| Initialised globals (zero-valued runs in .data) | 25,705 | 1,652 | 8 | 9,741 | 14,304 |
+| Zero-initialised globals (bss) | 3,122,262 | 0 | 0 | 108,920 | 3,013,342 |
+| Library data (CRT only) | 10,976 | 0 | 0 | 4 | 10,972 |
+| Import (descriptors, IAT, ILT, names) | 9,532 | 0 | 0 | 1,104 | 8,428 |
+| Resources (.rsrc) | 90,040 | 0 | 0 | 0 | 90,040 |
+| Headers, debug directory | 4,124 | 0 | 0 | 0 | 4,124 |
+| **Total** | **3,839,410** | **140,287** | **11,231** | **200,303** | **3,487,589** |
+
+File-backed part (everything but bss): 717,148 bytes, of which 151,518 (21.1%) are proven at
+their original addresses today. The file also carries a 272-byte overlay.
+
+## The three questions, per kind
+
+| Kind | Already emitted and proven | Provable mechanically from accepted source | Needs authored definitions |
+| --- | --- | --- | --- |
+| String literals | 95,442 B (75%) | 14,353 B: strings our source spells as `extern char const x[]` at the literal's address; the literal in place of the extern is a rename (the pilot did two) | 16,694 B reached only from pointer tables, scaffold or nothing |
+| Float constants | all 1,436 B | - | - |
+| Constant tables | 12,794 B | part of 17,780 B (tables the code indexes; values from the original, layout from the code) | 50,090 B incl. switch-free lookup tables, CRT tables, unreferenced |
+| Vtables | 28,380 B | 1,256 B (vtables named by matched code but emitted nowhere) | 15,208 B: classes whose vtable no compiled object emits yet |
+| RTTI | 593 B | ~94.6 KB is emitted by `/GR` for every class whose vtable an object emits; it proves only if our class names, template arguments and base lists equal the original's (see pilot) | none in principle |
+| Initialised globals | 12,873 B | 56,886 B referenced (definitions with the original values) | 184,048 B unreferenced by matched code |
+| Bss | no byte proof possible (zero bytes); address/size layout only | 108,920 B referenced | rest: extents unknown without types |
+| Library data | - | 10,976 B belongs with the linked library members (library ledger), not authored source | - |
+| Import, resources, headers | - | linker/resource compiler outputs (import libraries, an .rc script) | the .rc script (90,040 B of resources) |
+
+## Pilot (house, campaign, terrtype)
+
+The existing module data check: `modules.json` `data` ranges, tiled completely by sections the
+module's object emits, each equal to the original at the address its first symbol is bound to
+(`module_ledger.py`; part of `refile_unit.py maps`). A unit's `.data` block is bounded by its
+neighbours' items (the previous unit's last string, the next unit's first type descriptor).
+
+- **campaign** (range 0x7D1410-0x7D1480, 112 B): population set to `/GR`; the CampaignClass
+  type descriptor and six literals tile it. Landed on the branch (apply_rename `options`, strict
+  audit exact, whole-file exact).
+- **terrtype** (0x7F81B8-0x7F825F, 167 B): `/GR`; type descriptor plus nine literals. Landed the
+  same way.
+- **house** (0x7D9FA0-0x7DAA31, 2,705 B): source changes make every byte emitted: the two
+  Adjust_Threat tables as function-local statics `_val`/`_thr` (TibSun house.cpp
+  HouseClass::Adjust_Threat), `unknown_flag_7d9fe8 = true`, two strings as literals instead of
+  externs. Under `/GR` the range is complete in a screen compile (2,548 B in 77 sections plus
+  alignment fill, all code rows exact), but the strict audit refuses the object: house's source
+  says `VectorClass<TechnoTypeClass *>` where the original RTTI names
+  `VectorClass<TechnoTypeClass const *>` (TDs at 0x7D7EB8/0x7D7EF0 differ), and it emits a
+  `DynamicVectorClass<TeamTypeClass const *>` vtable the original does not hold. Not landed;
+  draft and screens under build/laneD.
+- **tagtype** (tried as a small unit): `/GR` refused: our TagTypeClass hierarchy descriptor
+  differs from the original's (base list).
+
+Tool change: `module_ledger.coverage` accepts zero fill below the next section's alignment
+(8-aligned type descriptors after odd-length ones), not only below 4 bytes.
+
+Cost: about 1.2 lane-hours for the pilot: campaign and terrtype took minutes each once the
+screen existed (0.28 KB together); house took about 40 minutes to complete in screen (2.7 KB)
+and is blocked on types. About 0.3 h per KB when the class types are right.
+
+## What blocks the rest
+
+1. RTTI needs `/GR` per population, and `/GR` turns every wrong class name, template argument
+   (const-ness) or base list into a refusal. That is the largest kind (95 KB) and a type audit
+   for the whole tree: two of four pilot units failed it. The refusals are evidence, not noise.
+2. Initialised globals (228 KB) are mostly unreferenced by matched code or declared `extern` in
+   one unit and defined nowhere; each definition needs its original unit (the block it sits
+   in) and its values; header-defined statics repeat per unit (each unit's own
+   `unknown_geometry_*` block in bss).
+3. Bss cannot be proven by bytes; a layout proof (address and size of every uninitialised
+   symbol per unit) is a new check.
+4. COMDAT copies (vtables, TDs, `__real@`, strings with /Gf) are kept from the first object in
+   link order; a unit's block holds only the copies it was first to emit, so ranges must come
+   from the original's neighbours, never from what our object emits.
+5. Resources, imports and headers are linker and resource-compiler products: an .rc script and
+   the import libraries, not C++ definitions.

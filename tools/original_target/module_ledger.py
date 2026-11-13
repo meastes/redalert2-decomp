@@ -120,14 +120,27 @@ def prove_data(coff, bindings, original, module_code):
         except ValueError:
             same = False
         record = dict(address=base, bytes=len(data), names=[n for _, n in names], kind=section_kind([first]),
-                      section=index, locator=bool(locator))
+                      section=index, locator=bool(locator), align=section_alignment(section['flags']))
         (copies if same else failures).append(record if same else dict(record, reason='bytes differ from the original'))
     return copies, failures
 
 
+def section_alignment(flags):
+    """A COFF section's alignment (IMAGE_SCN_ALIGN_*), 1 when unstated."""
+    code = (flags >> 20) & 0xF
+    return 1 << (code - 1) if code else 1
+
+
+def fill_limit(copy):
+    """Zero bytes the linker may put in front of a copy: fewer than four, or fewer than the
+    copy's section alignment (an 8-aligned RTTI type descriptor after an odd-length one)."""
+    return max(4, copy.get('align', 1))
+
+
 def coverage(copies, ranges, original):
     """Tile each declared range with the proven copies: only zero fill of fewer than four
-    bytes may separate them. Returns (per-range results, copies outside every range)."""
+    bytes (or than the next copy's section alignment) may separate them. Returns (per-range
+    results, copies outside every range)."""
     inside = []
     results = []
     used = set()
@@ -138,7 +151,7 @@ def coverage(copies, ranges, original):
             used.add(id(c))
             if c['address'] < cursor:
                 gaps.append(dict(at='%08x' % c['address'], reason='overlaps the previous copy'))
-            elif c['address'] - cursor >= 4 or any(original(cursor, c['address'] - cursor)):
+            elif c['address'] - cursor >= fill_limit(c) or any(original(cursor, c['address'] - cursor)):
                 gaps.append(dict(at='%08x' % cursor, bytes=c['address'] - cursor, reason='not compiler-emitted'))
             proven += c['bytes']
             cursor = c['address'] + c['bytes']
