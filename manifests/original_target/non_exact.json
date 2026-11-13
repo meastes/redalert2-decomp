@@ -51,6 +51,26 @@
    "draft_origin": "native/drafts/0041f5e0.cpp (native tree copy; lane origin build/class-work/Scout1000/w/a2.cpp)"
   },
   {
+   "entry": "00427370",
+   "name": "AStarClass::Find_Path_Regular",
+   "bytes": 2506,
+   "source": "src/recovered/astar.cpp",
+   "anchor": "00426E70",
+   "symbol": "?Find_Path_Regular@AStarClass@@QAEPAUPathStruct@@ABVCell@@0PAVFootClass@@PAHH_N@Z",
+   "references": {
+    "_?NoneCell@?DI@??Find_Path_Regular@AStarClass@@QAEPAUUnknownPathType@@ABVCell@@0PAVFootClass@@PAHH_N@Z@4PAVCellClass@@A": "0084E808",
+    "_?_facing_costs@?1??Find_Path_Regular@AStarClass@@QAEPAUUnknownPathType@@ABVCell@@0PAVFootClass@@PAHH_N@Z@4PAMA": "007CF0DC",
+    "_?_offsets@?BJ@??Find_Path_Regular@AStarClass@@QAEPAUUnknownPathType@@ABVCell@@0PAVFootClass@@PAHH_N@Z@4QBHB": "0079C484",
+    "__real@8@3fff8126e978d4fdf000": "0079C4D0"
+   },
+   "non_exact": {
+    "score": 51.17,
+    "date": "2026-11-13",
+    "differs": "812 instructions in the original, 771 in the draft (shape 91.22)"
+   },
+   "draft_origin": "native/drafts/00427370.cpp (native tree copy; lane origin build/class-work/Scout965/keep/a0.cpp); pointer-width casts spelled int/unsigned int (32-bit original form)"
+  },
+  {
    "entry": "004370E0",
    "name": "BounceClass::AI",
    "bytes": 1448,
@@ -88,6 +108,27 @@
     "differs": "265 instructions in the original, 263 in the draft (shape 97.35)"
    },
    "draft_origin": "build/class-work/Scout773/keep/dt_p4_8258.cpp"
+  },
+  {
+   "entry": "00440520",
+   "name": "BuildingClass::Exit_Object",
+   "bytes": 6505,
+   "source": "src/recovered/building.cpp",
+   "anchor": "00438500",
+   "symbol": "?Exit_Object@BuildingClass@@UAEHPAVTechnoClass@@@Z",
+   "references": {
+    "?Pose_Dir_00417890@AircraftClass@@QBEIXZ": "00417890",
+    "?Fast_Atan2@@": "004BA600",
+    "?unknown_a40774@@3HA": "00A40774",
+    "_unknown_a40774": "00A40774",
+    "?Base_Cell_Weight_By_Distance_004f0290@@YIHPAVHouseClass@@ABVCell@@HH@Z": "004F0290"
+   },
+   "non_exact": {
+    "score": 86.73,
+    "date": "2026-11-13",
+    "differs": "1873 instructions in the original, 1886 in the draft (shape 97.74)"
+   },
+   "draft_origin": "native/drafts/00440520.cpp (native tree copy; lane origin build/class-work/Scout761/keep/eo_F_9193.cpp); pointer-width casts spelled int/unsigned int (32-bit original form)"
   },
   {
    "entry": "00475DB0",
@@ -829,6 +870,29 @@
     "differs": "2491 instructions in the original, 2495 in the draft (shape 94.67)"
    },
    "draft_origin": "native/drafts/005c3ff0.cpp (native tree copy; lane origin build/class-work/Netshare385/c/3ff0.cpp)"
+  },
+  {
+   "entry": "005C69E0",
+   "name": "Lobby_Dialog_Proc (Choose Map dialog)",
+   "bytes": 1920,
+   "source": "src/recovered/netshare.cpp",
+   "anchor": "005C29B0",
+   "symbol": "?Lobby_Dialog_Proc_005c69e0@@YGJPAUHWND__@@IIJ@Z",
+   "references": {
+    "??0?$DynamicVectorClass@PAVMultiMission@@@@QAE@IPBQAVMultiMission@@@Z": "005CD770",
+    "?Add@?$DynamicVectorClass@PAVMultiMission@@@@QAE_NABQAVMultiMission@@@Z": "005CD880",
+    "??0?$VectorClass@PAVMultiMission@@@@QAE@IPBQAVMultiMission@@@Z": "005CDAF0",
+    "??_7?$VectorClass@PAVMultiMission@@@@6B@": "007A7388",
+    "??_7?$DynamicVectorClass@PAVMultiMission@@@@6B@": "007A73A8",
+    "?unknown_map_list_busy_a72d58@@3_NA": "00A72D58",
+    "?unknown_map_mode_warning_a72d59@@3_NA": "00A72D59"
+   },
+   "non_exact": {
+    "score": 93.62,
+    "date": "2026-11-13",
+    "differs": "same instruction count (643), shape 97.82: instruction choice and registers differ"
+   },
+   "draft_origin": "native/drafts/005c69e0.cpp (native tree copy; lane origin build/class-work/Scout1005/keep/h5c69e0/best-9362-head.cpp); pointer-width casts spelled int/unsigned int (32-bit original form)"
   },
   {
    "entry": "005C7EF0",
