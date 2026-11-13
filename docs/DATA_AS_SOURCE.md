@@ -112,3 +112,53 @@ and is blocked on types. About 0.3 h per KB when the class types are right.
 
 Correction (2026-11-13): the first table counted 5,486 bss bytes as library data (the CRT-only rule ran over
 the uninitialised tail too); the file-backed total is 711,662, not 717,148.
+
+## State after the /GR batch (2026-11-13)
+
+Proven at the original addresses (module maps, deduplicated by address; `status.py`), after
+the strings batch (43 literals, 1,581 B) and /GR for 354 of 675 populations:
+
+| Kind (module ledger) | Bytes proven | Of the kind in the image |
+| --- | ---: | ---: |
+| String literals | 93,311 | 126,489 |
+| RTTI (COL, CHD, BCA, BCD, TD) | 76,027 | 95,236 |
+| Vtables | 36,524 | 44,844 |
+| Constant tables and float constants (`table`) | 13,205 | 82,100 |
+| Function statics (`static`) | 3,199 | in initialised globals |
+| **Total** | **222,266 of 711,662 file-backed (31.2%)** | |
+
+14 class hierarchy descriptors carry the original's ambiguous bit (docs/DECISIONS.md "Class
+hierarchy descriptor ambiguous bit") and count without their attributes word. Initialised
+globals still prove only per whole unit block (one `.data` section per object): about 354 KB
+of per-unit `.data` blocks, 98 KB of them proven, about 256 KB to author (fastmath 117 KB,
+smartdeform 26 KB, wonline 13 KB, then units under 8 KB).
+
+### Type findings that keep populations without /GR
+
+48 units (docs/ROUTE_A_RESIDUALS.md section 4 lists each with the refused classes):
+
+- **Const element types of the type lists.** The original names `TypeList`/`VectorClass`/
+  `DynamicVectorClass` of `AnimTypeClass const *`, `BuildingTypeClass const *`,
+  `VoxelAnimTypeClass const *`, `UnitTypeClass const *`, `AircraftTypeClass const *`,
+  `InfantryTypeClass const *`, `SmudgeTypeClass const *`, `TerrainTypeClass const *`,
+  `ParticleSystemTypeClass const *` (infatype, rules, techtype, tiberium, warhead, weapon,
+  houstype, smudtype), and `TechnoTypeClass const *` for FactoryClass's queue (factory, house).
+  Probe (AnimTypeClass only): the change reaches the shared reader `TypeListReader<T>::Get`
+  (ccini_class.hpp), which returns `TypeList<T *>` for every type, and locals in aircraft and
+  infantry; infatype and warhead compile but their rows lose bindings that a name-based rename
+  cannot split (the non-const instance at 0x004D55B0-0x004DD090 shares every decorated name with
+  the const one at 0x0050B100-0x0050B7D0, so `apply_rename` needs per-population renames). It is
+  one tree-wide batch for all type lists, not one list at a time. The FactoryClass batch flipped
+  the declaration-count-fragile rows (AI_Build_Defense, Print_CRCs, two sidebar rows): parked
+  for the end-phase re-roll.
+- **Class hierarchies:** CD (ccfile, init, loaddlg, mixfile, netshare, scenario, volinfo); an
+  INoticeSink base descriptor (_map, mouse, scroll, tab); BitFontClass, BitTextClass, TerrainClass,
+  ProgressScreenClass, RTacticalClass, StageClass, CounterClass, Unknown535910.
+- **Other vector element types:** Point2D (mschoice, radar, sidebar), Rect (mapgen, msengine),
+  MPlayerScoreType (mpcoop, multiplayer), TPoint3D<int>, WaypointClass, ToolTip, DDSURFACEDESC,
+  KamikazeControl, SwizzlePointerClass, AnimClass, WinsockBufferType, `unsigned short *`, `int`,
+  WIN32_FIND_DATA, UnknownGlobalPacket, the WorldDominationTour palettes and centroids.
+- **wonline:** the WOL COM event sinks (CComObject, ATL layouts).
+- **house:** an extra `DynamicVectorClass<TeamTypeClass const *>` vtable.
+- **globals, txtlabel2:** code rows differ under /GR.
+- **ipxconn:** option set `/Gr` (no recorded `/Gr` + `/GR` set).
