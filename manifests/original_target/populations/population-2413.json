@@ -4,8 +4,8 @@
     "id": "population-2413",
     "inventory_sha256": "cadf00e12a0ddcebd26789a46c34f27cfddb312213535120039cad7538fa30ef",
     "gaps_sha256": "38edb3385b286ae1cdf83931884d8081838d7287e3b970dac949b29b626c5bb2",
-    "historical_population_sha256": "b2ef75beba5332993acf095eb568b14109f4a62154b23eb0db338166b1f20b93",
-    "historical_acceptance_sha256": "072cb9615ee0c15d038245d2f727eec313cbd66d45d0fd03f0472204a3ff43c1"
+    "historical_population_sha256": "0b8392cc0c66cb70b8306a8bae81181765d99b2815e22c5c18e0b01b062a4419",
+    "historical_acceptance_sha256": "f4f0e5edf99d92c88715e9c43ea4c879895e4c452047c4829d3d1e01d2eeb54e"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3741,8 +3741,8 @@
     "?get@Leaf_5ab750@@QAE_NXZ": 5945168,
     "??1MSAnim@@UAE@XZ": 5949072,
     "??_7MSAnim@@6B@": 8023356,
-    "?get@Leaf_5ad810@@QAEXXZ": 5953552,
-    "?get@Leaf_5ad820@@QAEXI@Z": 5953568,
+    "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
+    "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "??8?$VectorClass@PAVMSTextEntry@@@@UBE_NABV0@@Z": 5970976,
     "??8?$VectorClass@PAVMapSelection@@@@UBE_NABV0@@Z": 5971584,
     "??8?$VectorClass@PAVMapStage@@@@UBE_NABV0@@Z": 5972192,
@@ -6130,7 +6130,6 @@
     "__real@8@3ffdb2b8c2573a243800": 8032832,
     "__real@8@3ffabea2f16e1be26000": 8032824,
     "__real@8@3ffedf66f2ed08ad4800": 8032816,
-    "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "?Get_Value@RangedGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z": 7505840,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
     "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,

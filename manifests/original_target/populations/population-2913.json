@@ -4,8 +4,8 @@
     "id": "population-2913",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "9ad05b1df190be86fa229a6e4309d14ab2c730516db3067a3d8758b8e65f64b6",
-    "historical_acceptance_sha256": "662facb0eabdf3e58c8eca9390baac085b4b9a0ebf3eecfd176968b81d2c8f5d",
+    "historical_population_sha256": "f676df8e6fa892bd183314253a123999bc6d9e5cea8539a8c5a6fee72b928814",
+    "historical_acceptance_sha256": "a4fdc398839a7cb83b631d88492556aa84177d8161cc3f6e4b48ab59355008e4",
     "separate_units": true
   },
   "references": {
@@ -5422,8 +5422,7 @@
     "?unknown_slot12@FreeForAll@@UAE_NXZ": 5927344,
     "?get@Leaf_5aa800@@QAEII@Z": 5941248,
     "?get@Leaf_5ab750@@QAE_NXZ": 5945168,
-    "?get@Leaf_5ad810@@QAEXXZ": 5953552,
-    "?get@Leaf_5ad820@@QAEXI@Z": 5953568,
+    "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
     "??1WideString@@QAE@XZ": 7797328,
     "??8?$VectorClass@PAVMSTextEntry@@@@UBE_NABV0@@Z": 5970976,
     "??8?$VectorClass@PAVMapSelection@@@@UBE_NABV0@@Z": 5971584,

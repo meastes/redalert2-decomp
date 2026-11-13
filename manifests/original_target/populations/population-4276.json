@@ -4,8 +4,8 @@
     "id": "population-4276",
     "inventory_sha256": "f0ba66bcc6cfa0153e4c98b8bbc9843455fe4ebed65e775b5274baff035c0824",
     "gaps_sha256": "a020107b9032433344665f35a0a6a6023553454934c00d9d781ccea5b9e260eb",
-    "historical_population_sha256": "9b743895c78366b04347dc0ee524ae8f06738a4cecbb78029234a8563e892d50",
-    "historical_acceptance_sha256": "467a37fed6b2738c124b6fdb562054e2d40d1c66c3ad6aa7b9ec22d8fd9229a1"
+    "historical_population_sha256": "b8084baf05d38ae674f508347b1310ca2821862d90155ec20320e12e87d5a7fe",
+    "historical_acceptance_sha256": "8b1670144c7197f9cbd9e61a6c50e26bad840ecbb2865e4d1462c5ee6e74056c"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6885,8 +6885,7 @@
     "?get@Storage_5a6d80@@QAEPAXIPAI@Z": 5926272,
     "?get@Leaf_5aa800@@QAEII@Z": 5941248,
     "?get@Leaf_5ab750@@QAE_NXZ": 5945168,
-    "?get@Leaf_5ad810@@QAEXXZ": 5953552,
-    "?get@Leaf_5ad820@@QAEXI@Z": 5953568,
+    "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
     "?Get_Edit_Buf_005b55e0@Leaf_5b55e0@@QAEIXZ": 5985760,
     "?get@Leaf_5b5dc0@@QAEXXZ": 5987776,
     "?get@Leaf_5b6870@@QAEPAXI@Z": 5990512,
@@ -8081,7 +8080,6 @@
     "?Unknown_006F3650@@YIXPAVSurface@@ABVRect@@_N@Z": 7288400,
     "?Dial@PhoneEdit@@QAE_NXZ": 6347904,
     "?Set_Owner_State@Territory@WorldDominationTour@@QAEXHPAVMSEngine@@_N@Z": 7540656,
-    "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
     "?Owner_Of@State@WorldDominationTour@@QBEHI@Z": 7538832,
     "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,

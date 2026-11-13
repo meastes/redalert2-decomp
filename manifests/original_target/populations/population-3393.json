@@ -4,8 +4,8 @@
     "id": "population-3393",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "c9d06debb588b0f6d6b2f804becc1cc8ffcc886cea4b38b5b5f03d2cec7a6bfa",
-    "historical_acceptance_sha256": "260a0ae301eb1293c101fe6f76014fdcdbbcb112a807fb57204cccd337e0222d"
+    "historical_population_sha256": "32486ce726c02b0992ff43da1b1765a44d82b6160479e40056327e1dbd834eb0",
+    "historical_acceptance_sha256": "8732463fdae0650206f2805f1a24cf26d926d79efa94a2fffc79c6f2100ff41a"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4285,8 +4285,8 @@
     "?get@Storage_5a6d80@@QAEPAXIPAI@Z": 5926272,
     "?get@Leaf_5aa800@@QAEII@Z": 5941248,
     "?get@Leaf_5ab750@@QAE_NXZ": 5945168,
-    "?get@Leaf_5ad810@@QAEXXZ": 5953552,
-    "?get@Leaf_5ad820@@QAEXI@Z": 5953568,
+    "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
+    "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "??1WideString@@QAE@XZ": 7797328,
     "??8?$VectorClass@PAVMSTextEntry@@@@UBE_NABV0@@Z": 5970976,
     "??8?$VectorClass@PAVMapSelection@@@@UBE_NABV0@@Z": 5971584,
@@ -6142,7 +6142,6 @@
     "__real@8@3ffdb2b8c2573a243800": 8032832,
     "__real@8@3ffabea2f16e1be26000": 8032824,
     "__real@8@3ffedf66f2ed08ad4800": 8032816,
-    "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
     "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Clear@UnknownVeinHeap@@QAEXXZ": 7416336,

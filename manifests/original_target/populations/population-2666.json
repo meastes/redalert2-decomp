@@ -4,8 +4,8 @@
     "id": "population-2666",
     "inventory_sha256": "457c223bbe3017670b62056b16b03ea6fdb4b79228becdd97c39b3a0a46ed65e",
     "gaps_sha256": "505127c4cdd739d9f6d1f1e87fd84ffa851f605ec57e351578df12c163260985",
-    "historical_population_sha256": "1da0b7ffd1650778006e62ed128b48549061caf68c78ca864caa5b61e6600773",
-    "historical_acceptance_sha256": "4892f36777c21a30dd72976ad728f6b8320aaf2c7b5db6e6bb8e9f620ffa703e"
+    "historical_population_sha256": "72f76d34d116b2059dc5102f7b92b3cba636068f60084545b984a29716751eb3",
+    "historical_acceptance_sha256": "c51e8b4c32d8262275e60dae9890b87f800b1110a80684ca8790dfcae96931b4"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2857,8 +2857,8 @@
     "?get@Leaf_5ab750@@QAE_NXZ": 5945168,
     "??1MSAnim@@UAE@XZ": 5949072,
     "??_7MSAnim@@6B@": 8023356,
-    "?get@Leaf_5ad810@@QAEXXZ": 5953552,
-    "?get@Leaf_5ad820@@QAEXI@Z": 5953568,
+    "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
+    "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "?Has_Finished@MSVQAnim@@UAE_NXZ": 5956720,
     "?Has_Finished@MSBitPrintAnim@@UAE_NXZ": 5956944,
     "?Has_Finished@MSPCXAnim@@UAE_NXZ": 5962736,
@@ -9988,7 +9988,6 @@
     "?Build_Converter_006637e0@@YIPAVConvertClass@@ABVHSVClass@@ABVPaletteClass@@1PAVSurface@@PAV3@@Z": 6698976,
     "??0ColorScheme@@QAE@XZ": 6699312,
     "?Draw_Matrix@HoverLocomotionClass@@UAGPAVMatrix3D@@PAV2@PAH@Z": 5225456,
-    "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "?Get_Value@RangedGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z": 7505840,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
     "?Unknown_00406100@UnknownAudioController@@QAIXPAUAudioEvent@@PAUAudioEventType@@@Z": 4219136,

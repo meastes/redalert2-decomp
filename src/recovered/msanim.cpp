@@ -415,12 +415,21 @@ void MSOverlayAnim::Draw(Surface *surface, Rect const *clip)
 }
 
 
-class Leaf_5ad810 { public: void get(); };
-void Leaf_5ad810::get() { *(unsigned int*)((char*)this + 0x40) = 0; }
+// void MSOverlayAnim::Restart() (0x005AD810): restarts the fade at the current frame.
+
+void MSOverlayAnim::Restart()
+{
+    unknown_40 = 0;
+}
 
 
-class Leaf_5ad820 { public: void get(unsigned int frame); };
-void Leaf_5ad820::get(unsigned int frame) { unsigned int animation_address = (unsigned int)this; unsigned int new_frame; unsigned int unused_value; new_frame = frame; *(unsigned int*)(animation_address + 0x40) = 0; *(unsigned int*)(animation_address + 0x28) = new_frame; }
+// void MSOverlayAnim::Set_Frame(unsigned frame) (0x005AD820): restarts the fade at a new frame.
+
+void MSOverlayAnim::Set_Frame(unsigned frame)
+{
+    unknown_40 = 0;
+    Frame = frame;
+}
 
 
 // void MSOverlayAnim::Restore(int unknown1) (0x005AD840, slot 8)
@@ -1135,30 +1144,14 @@ Rect MSPrintAnim::Get_Rect()
 }
 
 
-// 0x005af430: function not yet identified
-//
-// Body: 17 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: void __thiscall FUN_005af430(int param_1,char param_2)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// void MSPrintAnim::Set_Transient(bool transient) (0x005AF430): sets unknown_48 when it differs.
 
-namespace seed_005af430 {
-
-struct Owner_005af430 { void FUN_005af430(char unknown_0x48); };
-
-void Owner_005af430::FUN_005af430(char unknown_0x48)
+void MSPrintAnim::Set_Transient(bool transient)
 {
-    int animation_address = (int)this;
-    if (unknown_0x48 != *(char *)(animation_address + 0x48)) {
-        *(char *)(animation_address + 0x48) = unknown_0x48;
+    if (transient != unknown_48) {
+        unknown_48 = transient;
     }
-    return;
 }
-
-}  // namespace seed_005af430
 
 
 // bool MSPrintAnim::Has_Finished() (0x005AF450, slot 7): finished (as slot 4 sees it) and unknown_48 set
