@@ -142,13 +142,13 @@ unsigned int __fastcall Hash_Wide_Name_005c2bf0(WideString const &name)
 
 HWND Find_Lobby_Window_005c2c40()
 {
-    HWND window = Find_Dialog_00735940(0xc2);
+    HWND window = WS_Find_Dialog_00735940(0xc2);
     if (window == 0) {
-        window = Find_Dialog_00735940(0xc9);
+        window = WS_Find_Dialog_00735940(0xc9);
         if (window == 0) {
-            window = Find_Dialog_00735940(0xbc);
+            window = WS_Find_Dialog_00735940(0xbc);
             if (window == 0) {
-                window = Find_Dialog_00735940(0xbd);
+                window = WS_Find_Dialog_00735940(0xbd);
             }
         }
     }
@@ -899,7 +899,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
             return false;
         case '3':
             if (!Local_User_Is_Channel_Owner_0074d960()) {
-                HWND dialog = Find_Dialog_00735940(0xC9);
+                HWND dialog = WS_Find_Dialog_00735940(0xC9);
                 HWND preview = GetDlgItem(dialog, 0x3F2);
                 if (preview != 0) {
                     ShowWindow(preview, SW_SHOWNORMAL);
@@ -917,8 +917,8 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         return false;
     }
     if (copy[0] == 'O') {
-        HWND dialog = Find_Dialog_00735940(0xC9);
-        if (dialog != 0 || (dialog = Find_Dialog_00735940(0xBD)) != 0) {
+        HWND dialog = WS_Find_Dialog_00735940(0xC9);
+        if (dialog != 0 || (dialog = WS_Find_Dialog_00735940(0xBD)) != 0) {
             int old = unknown_lobby_flag_7e6d90;
             unknown_lobby_flag_7e6d90 = copy[1] == '8' ? -1 : copy[1] - '0';
             if (unknown_lobby_flag_7e6d90 != old) {
@@ -1067,7 +1067,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
     if (copy[0] == 'L') {
         WideString names = Wstring_To_Wide(Wstring(text + 1));
         Set_Slot_Names_005c8dd0(names.Get());
-        HWND dialog = Find_Dialog_00735940(0xC9);
+        HWND dialog = WS_Find_Dialog_00735940(0xC9);
         if (dialog != 0) {
             int slot = Find_First_Player_Slot_005c8c70();
             if (slot == -1) {
@@ -1107,7 +1107,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         return false;
     }
     if (copy[0] == 'G') {
-        if (Find_Dialog_00735940(0xC9) != 0) {
+        if (WS_Find_Dialog_00735940(0xC9) != 0) {
             unknown_lobby_flag_a3fab8 = true;
             if (unknown_chat_a72cfc != 0) {
                 Unknown_0075c980();
@@ -1120,7 +1120,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         return false;
     }
     if (copy[0] == 'K') {
-        if (Find_Dialog_00735940(0xC2) != 0 || Find_Dialog_00735940(0xBC) != 0) {
+        if (WS_Find_Dialog_00735940(0xC2) != 0 || WS_Find_Dialog_00735940(0xBC) != 0) {
             int state;
             switch (copy[1]) {
             case '1':
@@ -2026,13 +2026,13 @@ bool __fastcall Accept_Map_Selection_005c71f0(HWND dialog)
     mode->AssignTeamsAtStart();
     mode->UnfixAlliances();
     Unknown_007357E0(dialog, 1);
-    HWND setup = Find_Dialog_00735940(0xC2);
+    HWND setup = WS_Find_Dialog_00735940(0xC2);
     if (setup == 0) {
-        setup = Find_Dialog_00735940(0xC9);
+        setup = WS_Find_Dialog_00735940(0xC9);
         if (setup == 0) {
-            setup = Find_Dialog_00735940(0xBC);
+            setup = WS_Find_Dialog_00735940(0xBC);
             if (setup == 0) {
-                setup = Find_Dialog_00735940(0xBD);
+                setup = WS_Find_Dialog_00735940(0xBD);
             }
         }
     }
@@ -2114,7 +2114,7 @@ void __fastcall Unknown_005c7570(HWND dialog)
         }
         break;
     case 4:
-        if (Find_Dialog_00735940(0xC9) != 0) {
+        if (WS_Find_Dialog_00735940(0xC9) != 0) {
             bool present = false;
             if (Find_Local_Scenario_0066c5b0(unknown_session_a3d298.ScenarioFileName_658, unknown_session_a3d298.ScenarioFileLength_87c,
                     unknown_session_a3d298.ScenarioDigest_85a, unknown_session_a3d298.ScenarioIsOfficial_880, false)) {
@@ -3279,13 +3279,13 @@ unsigned int __fastcall Entry_For_Kind_005c96b0(int kind)
 void Unknown_Enable_Start_005c9700()
 {
     if (Current_Dialog_Id_00735b20() != 0xbc) {
-        HWND dialog = Find_Dialog_00735940(0xc2);
+        HWND dialog = WS_Find_Dialog_00735940(0xc2);
         if (dialog == 0) {
-            dialog = Find_Dialog_00735940(0xc9);
+            dialog = WS_Find_Dialog_00735940(0xc9);
             if (dialog == 0) {
-                dialog = Find_Dialog_00735940(0xbc);
+                dialog = WS_Find_Dialog_00735940(0xbc);
                 if (dialog == 0) {
-                    dialog = Find_Dialog_00735940(0xbd);
+                    dialog = WS_Find_Dialog_00735940(0xbd);
                 }
             }
         }
@@ -4807,7 +4807,7 @@ void __fastcall Unknown_005cd3f0(HWND dialog)
             wchar_t const *text;
             if (unknown_a72c68) {
                 text = StringTable::Load_String("GUI:Observe", 0, "D:\\Ra2\\netshare.cpp", 0x17C3);
-            } else if (Find_Dialog_00735940(0x113) == dialog) {
+            } else if (WS_Find_Dialog_00735940(0x113) == dialog) {
                 text = StringTable::Load_String("GUI:JoinGame", 0, "D:\\Ra2\\netshare.cpp", 0x17C7);
             } else {
                 text = StringTable::Load_String("GUI:Join", 0, "D:\\Ra2\\netshare.cpp", 0x17C9);
@@ -4826,15 +4826,15 @@ void __fastcall Unknown_005cd540(HWND dialog)
     if (dialog != 0) {
         Unknown_005cd3f0(dialog);
     }
-    HWND other = Find_Dialog_00735940(0x116);
+    HWND other = WS_Find_Dialog_00735940(0x116);
     if (other != 0) {
         Unknown_005cd3f0(other);
     }
-    other = Find_Dialog_00735940(0x113);
+    other = WS_Find_Dialog_00735940(0x113);
     if (other != 0) {
         Unknown_005cd3f0(other);
     }
-    other = Find_Dialog_00735940(0xbb);
+    other = WS_Find_Dialog_00735940(0xbb);
     if (other != 0) {
         Unknown_005cd3f0(other);
     }

@@ -4,8 +4,8 @@
     "id": "population-2774",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "87153d1678f9312d01658783ac5b920cca414cabf22eb89f6d2167a641e7c502",
-    "historical_acceptance_sha256": "668716ce9d5b893666547e47940ee4ef95b359dac2b0fd05e91da07ef7ba8b88",
+    "historical_population_sha256": "042741fcd8f196effb3e257affdb732bc91a4d5a400f34f6b507498fedb28b65",
+    "historical_acceptance_sha256": "f3b18bd78bd7f3d16fda504e8909a91a666dd8376ea5f670e0f9b6181e5a70ab",
     "separate_units": true
   },
   "references": {
@@ -4129,7 +4129,7 @@
     "?unknown_66e2a0@NodeNameType@@QAEHXZ": 6742688,
     "?unknown_lobby_names_7e6de8@@3PAPBDA": 8285672,
     "?Current_Dialog_Id_00735b20@@YAHXZ": 7559968,
-    "?Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
+    "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
     "__imp__SetWindowLongA@12": 7971976,
     "?unknown_flag_a40d84@@3_NA": 10751364,
     "?Unknown_Lobby_Entry_Name_005cd0e0@@YI?AVWstring@@PAUNodeNameType@@@Z": 6082784,
@@ -6923,7 +6923,7 @@
     "??_7?$VectorClass@PAUThemeControl@@@@6B@": 8006340,
     "??0WindowsVersionInfo@@QAE@XZ": 7564976,
     "__imp__GetVersionExA@4": 7971196,
-    "?Unknown_0063F070@OwnerTalkClass@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Create@CarryoverClass@@QBE_NXZ": 4623696,
     "__imp__CallWindowProcA@20": 7972032,
     "__imp__GetKeyNameTextA@12": 7971916,

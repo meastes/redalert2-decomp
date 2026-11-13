@@ -4,8 +4,8 @@
     "id": "population-4414",
     "inventory_sha256": "85447646f57a298137828c1d68c9974a5382b19b354a03e854273947f262caf1",
     "gaps_sha256": "25149f11ea60fd451156aecdeaa58236fd884bb7481f458011be849aea822183",
-    "historical_population_sha256": "3393aab6a5d2112ac43a5c0f4a4793a06fb502ea9dddaa8f2bbd77ab7d5de39f",
-    "historical_acceptance_sha256": "e6e285bbde2d979f21e3483487c9b25deb87af176f66f98b59a278b7e3a3a15f"
+    "historical_population_sha256": "2ec8b048167e2e72c4400caf74d6562639548da31b72bf9a7e57801f86ed1cca",
+    "historical_acceptance_sha256": "f33923fd8acb736ce190036fc1b67905eff2113a20571b8ac3c186a4ba86459c"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -8152,7 +8152,7 @@
     "?Audio_Event_Handle_Event@@YIPAUAudioEvent@@PAUAudioEventHandle@@@Z": 4219200,
     "?unknown_create_dialog_735700@@YIPAXPAXHPAUHWND__@@P6GJ1IIJ@ZJ@Z": 7558912,
     "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z": 6289376,
-    "?Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
+    "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
     "?Unknown_005cbdb0@@YI_NPAUHWND__@@H_N1@Z": 6077872,
     "?Set_Char@WideString@@QAE_NGI@Z": 7801168,
     "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
@@ -12018,7 +12018,7 @@
     "?Get_All_Totals_Sum@UnitTrackerClass@@QAEHXZ": 7390480,
     "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
     "?Destination@JumpjetLocomotionClass@@UAG?AUCoordStruct@@XZ": 5436256,
-    "?Unknown_0063F070@OwnerTalkClass@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?unknown_func_4ef740@HouseClass@@QAE_NPAVBuildingTypeClass@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@H@Z": 5175104,
     "?AI_Supers_004f3910@HouseClass@@QAEXXZ": 5191952,
     "?Query@?$UnknownComPtr@UIPersist@@$1?unknown_uuid_IPersist_7cf208@@3UGUID@@B@@QAEJABUUnknownLocomotionPtr@@@Z": 4541424,
@@ -12563,7 +12563,7 @@
     "?Allocate_Surfaces@@YI_NPAVRect@@000_N@Z": 5346560,
     "?Unknown_00486010@@YIXHHHHHH@Z": 4743184,
     "?Unknown_005FF380@@YIXPAUHWND__@@@Z": 6288256,
-    "?Unknown_00737b00@@YIPADPADH@Z": 7568128,
+    "?Build_By_String_00737b00@@YIPADPADH@Z": 7568128,
     "?Unknown_00737ad0@@YIPADPADH@Z": 7568080,
     "?unknown_5115f0@@YIXPAUHWND__@@@Z": 5314032,
     "?unknown_cancel_dialog_proc_600260@@YGHPAUHWND__@@IIJ@Z": 6292064,

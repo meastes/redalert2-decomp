@@ -124,7 +124,7 @@ char *OwnerTalkClass::Unknown_0063FB40(int index)
 
 // 0x00737B00 (accepted seed seed_00737b00::Build_By_String_00737b00): the builder's name for the CRC dump
 // header (the original's string at 0x007D8904, read from game.exe at run time).
-char *__fastcall Unknown_00737b00(char *buffer, int size)
+char *__fastcall Build_By_String_00737b00(char *buffer, int size)
 {
     (void)size;
     char const *name = (char const *)ra2port::original_data_pointer(0x007D8904u);

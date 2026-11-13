@@ -4,8 +4,8 @@
     "id": "population-4338",
     "inventory_sha256": "fa287561134d029ebc5a267c4f3deebdeff573c0f000549b10db41d1864eaae7",
     "gaps_sha256": "bd81d327a8f43f18b0d1d6b327bd664cccff8364330dfaa2fd052e0fff4091de",
-    "historical_population_sha256": "62551cd43ba0d9075a44df63f65f1b60bbe6f03d63500a7323e878a8cacd57c1",
-    "historical_acceptance_sha256": "1985df243975828a893267c9e45177be93b3369ddbb3ff68d6deecec32d197db"
+    "historical_population_sha256": "2a067e6ff2ad2e10b89f3119b2002e1a84c03b0706780831b6a2f9cbf64bb570",
+    "historical_acceptance_sha256": "8ee7cf679ebd9c0812686b85dcf7e0da9edb196bac2822a588efd9a68eceac8e"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9039,7 +9039,7 @@
     "??_GNode@?$WolDictionary@VWstring@@H@@QAEPAXI@Z": 7759776,
     "??_7?$VectorClass@PAUThemeControl@@@@6B@": 8006340,
     "??0WindowsVersionInfo@@QAE@XZ": 7564976,
-    "?Unknown_0063F070@OwnerTalkClass@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "??1NullModemConnClass@@UAE@XZ": 6085520,
     "?Packet_Overhead_Size@NullModemConnClass@@SAHXZ": 6085808,
     "?Get_UnknownHex_469f10@CCINIClass@@QBE?AUUnknownHexValue@@PBD0H@Z": 4628240,
@@ -9772,7 +9772,7 @@
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
     "?unknown_create_dialog_735700@@YIPAXPAXHPAUHWND__@@P6GJ1IIJ@ZJ@Z": 7558912,
     "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z": 6289376,
-    "?Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
+    "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
     "?Unknown_005cbdb0@@YI_NPAUHWND__@@H_N1@Z": 6077872,
     "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
     "?unknown_get_window_wide_text@@YIJPAUHWND__@@AAVWideString@@@Z": 6295120,

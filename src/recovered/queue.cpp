@@ -3024,7 +3024,7 @@ void __fastcall Print_CRCs(EventClass *event)
     fprintf(file, "Internal Version %s\n", VerNum.Version_Name());
     time[0] = 0;
     Build_Time_Text(time, sizeof(time));
-    fprintf(file, "Release Build: %s by %s - %s\r\n", Unknown_00737ad0(machine, sizeof(machine)), Unknown_00737b00(builder, sizeof(builder)), time);
+    fprintf(file, "Release Build: %s by %s - %s\r\n", Unknown_00737ad0(machine, sizeof(machine)), Build_By_String_00737b00(builder, sizeof(builder)), time);
     family = 5;
     has_mmx = 0;
     Get_CPU_Info(&family, &has_mmx, 0, 0);
@@ -3662,7 +3662,7 @@ void __fastcall Unknown_0062DBA0(int index, EventClass *event)
     fprintf(file, "Internal Version %s\n", VerNum.Version_Name());
     time[0] = 0;
     Build_Time_Text(time, sizeof(time));
-    fprintf(file, "Release Build: %s by %s - %s\r\n", Unknown_00737ad0(machine, sizeof(machine)), Unknown_00737b00(builder, sizeof(builder)), time);
+    fprintf(file, "Release Build: %s by %s - %s\r\n", Unknown_00737ad0(machine, sizeof(machine)), Build_By_String_00737b00(builder, sizeof(builder)), time);
     family = 5;
     has_mmx = 0;
     Get_CPU_Info(&family, &has_mmx, 0, 0);

@@ -211,7 +211,7 @@ void __fastcall Reject_Join_005bc3e0(NodeNameType *node)
 
 bool __fastcall Unknown_005bc430(int count, bool unknown_1, bool unknown_2)
 {
-    HWND dialog = Find_Dialog_00735940(0xBC);
+    HWND dialog = WS_Find_Dialog_00735940(0xBC);
     return Unknown_005cbdb0(dialog, count, unknown_1, unknown_2);
 }
 
@@ -367,7 +367,7 @@ void __fastcall Set_Player_Value_005bcbc0(char const *name, int value)
     if (name == 0) {
         name = unknown_name_a3d3a0;
         if (value == 0) {
-            HWND dialog = Find_Dialog_00735940(0xBD);
+            HWND dialog = WS_Find_Dialog_00735940(0xBD);
             Unknown_005cd030(dialog, true);
         }
     }
@@ -434,9 +434,9 @@ int __fastcall Set_Slot_Country_Color_005bccf0(char const *name, int country, in
     if (slot == -1) {
         return 0;
     }
-    HWND dialog = Find_Dialog_00735940(0xBC);
+    HWND dialog = WS_Find_Dialog_00735940(0xBC);
     if (dialog == 0) {
-        dialog = Find_Dialog_00735940(0xBD);
+        dialog = WS_Find_Dialog_00735940(0xBD);
     }
     NodeNameType *entry = unknown_player_slots_a3fa98[slot];
     if (entry->unknown_66e290() != country) {
@@ -1971,7 +1971,7 @@ void __fastcall Get_Join_Responses_005c08a0()
                     }
                 }
                 Unknown_Enable_Start_005c9700();
-                HWND dialog = Find_Dialog_00735940(0xBD);
+                HWND dialog = WS_Find_Dialog_00735940(0xBD);
                 Unknown_005cd030(dialog, true);
                 Debug_Printf("New Player");
                 display_users = true;
@@ -2119,9 +2119,9 @@ void __fastcall Get_Join_Responses_005c08a0()
                         if (tok) {
                             newcolor = atol(tok);
                         }
-                        HWND dialog = Find_Dialog_00735940(0xBC);
+                        HWND dialog = WS_Find_Dialog_00735940(0xBC);
                         if (!dialog) {
-                            dialog = Find_Dialog_00735940(0xBD);
+                            dialog = WS_Find_Dialog_00735940(0xBD);
                         }
                         bool house_changed = unknown_player_slots_a3fa98[i]->unknown_66e290() != newhouse;
                         if (house_changed) {
@@ -2186,7 +2186,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             }
             if (player_removed) {
                 Unknown_Enable_Start_005c9700();
-                HWND dialog = Find_Dialog_00735940(0xBD);
+                HWND dialog = WS_Find_Dialog_00735940(0xBD);
                 Unknown_005cd030(dialog, true);
                 if (Current_Dialog_Id_00735b20() == 0x6B) {
                     HWND window = Unknown_00735B10();

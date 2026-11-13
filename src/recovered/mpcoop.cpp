@@ -175,7 +175,7 @@ void MPCooperative::unknown_slot8()
     unknown_lobby_flag_7e6d90 = -1;
     Debug_Printf("Sending observer slot of 8");
     Send_Game_Options_005c3c60("O8");
-    if (Find_Dialog_00735940(0xC2) != 0 || Find_Dialog_00735940(0xBC) != 0) {
+    if (WS_Find_Dialog_00735940(0xC2) != 0 || WS_Find_Dialog_00735940(0xBC) != 0) {
         if (unknown_campaign_44 != 0) {
             int type;
             unknown_campaign_44->Get_Campaign_Type_0048e6b0(&type);
