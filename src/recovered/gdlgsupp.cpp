@@ -631,6 +631,45 @@ bool __fastcall Color_Entry_Taken_4d2060(int entry)
 }
 
 
+// Not exact (RA2_NON_MATCHING): Fill_Color_Combo_4d2080 at 0x004D2080, best score 24.42, 2026-11-13; differs: 21 instructions in the original, 151 in the draft (shape 24.42)
+#ifdef RA2_NON_MATCHING
+// void __fastcall Fill_Color_Combo_4d2080(HWND dialog, int id) (0x004D2080)
+// Fills a player row's colour combo box with "GUI:RandomAsSymbols" (item data -2)
+// and every colour table entry that is free or held by this row's player (item
+// data: the entry), selects the row's own colour (or the random item) and shows
+// the box again when it was visible.
+
+void __fastcall Fill_Color_Combo_4d2080(HWND dialog, int id)
+{
+    HWND combo = GetDlgItem(dialog, id);
+    bool hidden = ShowWindow(combo, SW_HIDE) == 0;
+    SendMessageA(combo, CB_RESETCONTENT, 0, 0);
+    SendMessageA(combo, 0x4DD, 0, 1);
+    SendMessageA(combo, 0x4DE, 0, 9);
+    int item = SendMessageA(combo, 0x4C2, 0, (LPARAM)StringTable::Load_String("GUI:RandomAsSymbols", 0, "D:\\Ra2\\GDlgSupp.cpp", 502));
+    SendMessageA(combo, CB_SETITEMDATA, item, -2);
+    SendMessageA(combo, 0x498, item, -1);
+    int player = Color_Combo_Player_4d1d10(id);
+    int selected = 0;
+    for (int index = 0; index < 8; index++) {
+        bool mine = unknown_color_entries_8660d8[index].Index == player;
+        if (mine || unknown_color_entries_8660d8[index].Index == -1) {
+            item = SendMessageA(combo, 0x4C2, 0, (LPARAM)unknown_color_entries_8660d8[index].Name);
+            SendMessageA(combo, 0x498, item, unknown_color_entries_8660d8[index].Color);
+            SendMessageA(combo, CB_SETITEMDATA, item, index);
+            if (mine) {
+                selected = item;
+            }
+        }
+    }
+    SendMessageA(combo, CB_SETCURSEL, selected, 0);
+    SendMessageA(combo, 0x4F1, 0, 0);
+    if (!hidden) {
+        ShowWindow(combo, SW_SHOW);
+    }
+}
+#endif
+
 // void __fastcall Fill_Random_Color_Combo_4d2250(HWND dialog, int id) (0x004D2250)
 // Fills a colour combo box with "GUI:RandomAsSymbols" alone (item data -2)
 // and selects it; hidden while it is filled when it was visible.

@@ -1022,6 +1022,75 @@ void SidebarClass::Unknown_0067E1C0()
 }
 
 
+// Not exact (RA2_NON_MATCHING): SidebarClass::unknown_slot54 at 0x0067E210, best score 99.04, 2026-11-13; differs: same instruction count (314), shape 99.04: instruction choice and registers differ
+#ifdef RA2_NON_MATCHING
+// bool SidebarClass::unknown_slot54(int control) (0x0067E210, slot 54)
+// Shows (1), hides (0) or toggles (-1) the sidebar, adding or removing its
+// buttons and the active strip; true when the state changed.
+
+bool SidebarClass::unknown_slot54(int control)
+{
+    bool old = unknown_4ee1;
+    if ((unknown_flags_a3f600 & 2) && unknown_game_mode_a3d298 && unknown_game_mode_a3d298 != 5) {
+        return old;
+    }
+    if (control != -1) {
+        unknown_4ee1 = (control == 1);
+    } else {
+        unknown_4ee1 = !old;
+    }
+    bool changed = (unknown_4ee1 != old);
+    if (changed) {
+        Set_Buttons(unknown_4ee1);
+        if (unknown_4ee1) {
+            Reposition_Sidebar();
+            unknown_4ee2 = true;
+            unknown_button_ab96b8.Zap();
+            Add_A_Button(unknown_button_ab96b8);
+            unknown_button_abcc58.Zap();
+            Add_A_Button(unknown_button_abcc58);
+            int index;
+            for (index = 0; index < 4; index++) {
+                unknown_buttons_ab9508[index].Zap();
+                unknown_buttons_ab9508[index].IsPressed = false;
+                Add_A_Button(unknown_buttons_ab9508[index]);
+            }
+            unknown_button_abcbe8.Zap();
+            Map.Add_A_Button(unknown_button_abcbe8);
+            unknown_button_abccc0.Zap();
+            Map.Add_A_Button(unknown_button_abccc0);
+            Background.Zap();
+            Add_A_Button(Background);
+            RadarButton.Zap();
+            Add_A_Button(RadarButton);
+            for (index = 0; index < 4; index++) {
+                Column[index].unknown_40 = 0;
+                if (Column[index].BuildableCount > 0) {
+                    unknown_buttons_ab9508[index].Enable();
+                }
+            }
+            unknown_buttons_ab9508[unknown_4ed8].Turn_On();
+            Column[unknown_4ed8].Activate();
+            Unknown_0067C850();
+        } else {
+            Unknown_005A09E0();
+            Remove_A_Button(unknown_button_ab96b8);
+            Remove_A_Button(unknown_button_abcc58);
+            Remove_A_Button(Background);
+            for (int index = 0; index < 4; index++) {
+                Remove_A_Button(unknown_buttons_ab9508[index]);
+            }
+            Remove_A_Button(unknown_button_abcbe8);
+            Remove_A_Button(unknown_button_abccc0);
+            Column[unknown_4ed8].Deactivate();
+            Remove_A_Button(RadarButton);
+        }
+        Flag_To_Redraw(2);
+    }
+    return changed;
+}
+#endif
+
 // int __fastcall SidebarClass::Unknown_0067E640(int value) (0x0067E640)
 
 int __fastcall SidebarClass::Unknown_0067E640(int value)

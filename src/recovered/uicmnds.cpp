@@ -902,6 +902,37 @@ int __fastcall Unknown_006F6FE0(TechnoClass *techno, int argument)
 }
 
 
+// Not exact (RA2_NON_MATCHING): FUN_006f7020 at 0x006F7020, best score 52.31, 2026-11-13; differs: 66 instructions in the original, 129 in the draft (shape 64.62)
+#ifdef RA2_NON_MATCHING
+int __fastcall Unknown_006F7190(TechnoClass *techno, char const *name);
+DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F6930(UnknownTest test, int argument);
+DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);
+
+
+void __fastcall Unknown_006F7020(char const *name)
+{
+    UnknownTest test = (UnknownTest)Unknown_006F7190;
+    DynamicVectorClass<TechnoClass *> *list;
+    if (unknown_flag_ac133c) {
+        list = new DynamicVectorClass<TechnoClass *>(0, 0);
+        int count = Technos.Count();
+        for (int index = 0; index < count; index++) {
+            TechnoClass *techno = Technos[index];
+            if (test(techno, (int)name)) {
+                list->Add(techno);
+            }
+        }
+    } else {
+        list = Unknown_006F69F0(test, (int)name);
+    }
+    int total = list->Count();
+    for (int index = 0; index < total; index++) {
+        (*list)[index]->Unselect();
+    }
+    delete list;
+}
+#endif
+
 // int __fastcall Unknown_006F7190(TechnoClass *techno, char const *name) (0x006F7190)
 // Whether a player-side techno in play has the type name (0x005D27D0).
 
@@ -918,6 +949,110 @@ int __fastcall Unknown_006F7190(TechnoClass *techno, char const *name)
     return 0;
 }
 
+
+// Not exact (RA2_NON_MATCHING): FUN_006f71e0 at 0x006F71E0, best score 48.78, 2026-11-13; differs: 69 instructions in the original, 136 in the draft (shape 65.37)
+#ifdef RA2_NON_MATCHING
+int __fastcall Unknown_006F7190(TechnoClass *techno, char const *name);
+DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F6930(UnknownTest test, int argument);
+DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);
+#include "shared/techno.hpp"
+
+void __fastcall Unknown_006F71E0(char const *name)
+{
+    unsigned char sound = unknown_sound_enabled_7d88d6;
+    unknown_sound_enabled_7d88d6 = false;
+    UnknownTest test = (UnknownTest)Unknown_006F7190;
+    DynamicVectorClass<TechnoClass *> *list;
+    if (unknown_flag_ac133c) {
+        list = new DynamicVectorClass<TechnoClass *>(0, 0);
+        int count = Technos.Count();
+        for (int index = 0; index < count; index++) {
+            TechnoClass *techno = Technos[index];
+            if (test(techno, (int)name)) {
+                list->Add(techno);
+            }
+        }
+    } else {
+        list = Unknown_006F69F0(test, (int)name);
+    }
+    int total = list->Count();
+    for (int index = 0; index < total; index++) {
+        (*list)[index]->unknown_slot80();
+    }
+    delete list;
+    unknown_sound_enabled_7d88d6 = sound != 0;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): FUN_006f7360 at 0x006F7360, best score 37.13, 2026-11-13; differs: 234 instructions in the original, 240 in the draft (shape 92.41)
+#ifdef RA2_NON_MATCHING
+extern int unknown_state_ac132c;
+bool __fastcall unknown_matches_any_name(TechnoClass *techno, DynamicVectorClass<char const *> const &names);
+void __fastcall Unknown_006F58E0(wchar_t const *text, int delay);
+void __fastcall Unknown_006F6790(wchar_t *buffer);
+int __fastcall Unknown_006F6FE0(TechnoClass *techno, int argument);
+DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F6930(UnknownTest test, int argument);
+DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);
+DynamicVectorClass<char const *> *Unknown_006F76C0();
+
+// Whether no techno of the list with one of the names is on the screen (+0x77 clear).
+static bool None_Named_On_Screen(DynamicVectorClass<TechnoClass *> *list, DynamicVectorClass<char const *> *names)
+{
+    int count = list->Count();
+    for (int index = 0; index < count; index++) {
+        TechnoClass *techno = (*list)[index];
+        if (unknown_matches_any_name(techno, *names) && !techno->unknown_77) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Calls slot 80 on each techno of the list whose type is one of the names.
+static void Select_Named(DynamicVectorClass<TechnoClass *> *list, DynamicVectorClass<char const *> *names)
+{
+    int total = list->Count();
+    for (int item = 0; item < total; item++) {
+        TechnoClass *techno = (*list)[item];
+        if (unknown_matches_any_name(techno, *names)) {
+            techno->unknown_slot80();
+        }
+    }
+}
+
+void __fastcall Unknown_006F7360()
+{
+    if (unknown_int_a3d548 != 0) {
+        return;
+    }
+    unknown_selected_83996c->Unknown_006AAD70();
+    if (unknown_state_ac132c != 2) {
+        unknown_flag_ac133c = false;
+    }
+    DynamicVectorClass<char const *> *names = Unknown_006F76C0();
+    DynamicVectorClass<TechnoClass *> *list;
+    if (unknown_flag_ac133c) {
+        list = Unknown_006F6930((UnknownTest)Unknown_006F6FE0, 0);
+    } else {
+        list = Unknown_006F69F0((UnknownTest)Unknown_006F6FE0, 0);
+        if (None_Named_On_Screen(list, names)) {
+            unknown_flag_ac133c = true;
+        }
+        if (unknown_flag_ac133c) {
+            delete list;
+            list = Unknown_006F6930((UnknownTest)Unknown_006F6FE0, 0);
+        }
+    }
+    Select_Named(list, names);
+    wchar_t buffer[256];
+    Unknown_006F6790(buffer);
+    Unknown_006F58E0(buffer, -1);
+    unknown_state_ac132c = 2;
+    unknown_flag_ac1330 = false;
+    delete names;
+    delete list;
+}
+#endif
 
 // void __fastcall Unknown_006F7670() (0x006F7670)
 // When the stopwatch of 0x006F7650 is running it is stopped; if it ran at most 500 ms

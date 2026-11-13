@@ -620,8 +620,14 @@ def validate_catalog(repository, catalog, modules=True):
         entries.add(va); orders.add(row['source_order'])
         cursor = va + row['full_extent_bytes']
     require(bool(entries), 'Empty canonical source catalog')
-    require(set(paths) == {p.relative_to(repository).as_posix() for p in (repository/'src/recovered').rglob('*.cpp')},
+    # Draft-only files (non_exact.json: a non-exact draft of a unit without a module, guarded by
+    # RA2_NON_MATCHING) are the only uncatalogued sources; the exact build never compiles them.
+    import non_exact
+    drafts = non_exact.draft_only_sources(repository, catalog)
+    require(set(paths) | drafts == {p.relative_to(repository).as_posix() for p in (repository/'src/recovered').rglob('*.cpp')},
             'Uncatalogued/missing canonical sources')
+    problems = non_exact.validate(repository, catalog)
+    require(not problems, 'Non-exact drafts: ' + '; '.join(problems[:5]))
     if modules:
         validate_modules(repository, catalog)
     return read

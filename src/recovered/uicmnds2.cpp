@@ -387,3 +387,153 @@ void __fastcall Reverse_String_006f9d50(char *start, char *end)
         start++;
     }
 }
+
+// Not exact (RA2_NON_MATCHING): Read_Text_File_006f9790 at 0x006F9790, best score 71.31, 2026-11-13; differs: 440 instructions in the original, 564 in the draft (shape 87.05)
+#ifdef RA2_NON_MATCHING
+extern "C" char *__cdecl fgets(char *buffer, int count, void *file);                           // 0x00785547
+extern "C" int __cdecl _stricmp(char const *left, char const *right);                          // 0x00781F20
+int __cdecl Unknown_isspace_00784aa8(short character);                                         // 0x00784AA8
+void __fastcall Unknown_006F92A0(void *file, char *source, char *text, char *label, int limit);   // 0x006F92A0
+void __fastcall Reverse_String_006f9d50(char *start, char *end);                                 // 0x006F9D50
+
+// Converts a text-file string to wide characters, expanding its escapes; with the text option set, runs of
+// letters are reversed first (format specifications and escaped characters stay in place).
+static void Convert_String(wchar_t *wide, char *text)
+{
+    int escape = 0;
+    if (unknown_text_option_ad0450 != 0) {
+        char *run = 0;
+        char *reversed = unknown_reversed_text_acd410;
+        char *next = text;
+        char c;
+        while ((c = *next++) != 0) {
+            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+                if (run == 0) {
+                    run = reversed;
+                }
+                *reversed++ = c;
+            } else {
+                if (run != 0) {
+                    Reverse_String_006f9d50(run, reversed - 1);
+                    run = 0;
+                }
+                *reversed++ = c;
+                if (c == '\\') {
+                    *reversed++ = *next++;
+                } else if (c == '%') {
+                    char f = *next++;
+                    while (f != 0 && !((f >= 'a' && f <= 'z') || (f >= 'A' && f <= 'Z'))) {
+                        *reversed++ = f;
+                        f = *next++;
+                    }
+                    *reversed++ = f;
+                }
+            }
+        }
+        if (run != 0) {
+            Reverse_String_006f9d50(run, reversed - 1);
+        }
+        *reversed = 0;
+        text = unknown_reversed_text_acd410;
+    }
+    while (*text != 0) {
+        if (escape == 1) {
+            escape = 0;
+            switch (*text) {
+                case 0:
+                    return;
+                case '\\':
+                    *wide++ = '\\';
+                    break;
+                case '\'':
+                    *wide++ = '\'';
+                    break;
+                case '"':
+                    *wide++ = '"';
+                    break;
+                case '?':
+                    *wide++ = '?';
+                    break;
+                case 't':
+                    *wide++ = '\t';
+                    break;
+                case 'n':
+                    *wide++ = '\n';
+                    break;
+                default:
+                    *wide++ = *text & 0xFF;
+                    break;
+            }
+        } else if (*text != '\\') {
+            *wide++ = *text & 0xFF;
+        } else {
+            escape = 1;
+        }
+        text++;
+    }
+    *wide = 0;
+}
+
+// int Read_Text_File_006f9790() (0x006F9790): reads the labels of the open text file (a label line, its quoted
+// strings, then END) into the tables Init sized; 0 when the file ends inside a label.
+int __fastcall Read_Text_File_006f9790()
+{
+    int label = 0;
+    int string_index = 0;
+    while (true) {
+        if (fgets(unknown_line_acf410, 0x1000, unknown_text_file_ad0430) == 0) {
+            break;
+        }
+        Strip_Line(unknown_line_acf410);
+        if (*(unsigned short *)unknown_line_acf410 == '//') {
+            continue;
+        }
+        if (unknown_line_acf410[0] == 0) {
+            continue;
+        }
+        for (int index = 0; index < label; index++) {
+            if (_stricmp(unknown_labels_ad0440[index].Name, unknown_line_acf410) == 0) {
+            }
+        }
+        strcpy(unknown_labels_ad0440[label].Name, unknown_line_acf410);
+        int length = strlen(unknown_line_acf410);
+        if (length > unknown_max_label_length_ad0428) {
+            unknown_max_label_length_ad0428 = length;
+        }
+        unknown_labels_ad0440[label].FirstString = string_index;
+        int count = 0;
+        while (true) {
+            if (fgets(unknown_line_acf410, 0xFFF, unknown_text_file_ad0430) == 0) {
+                return 0;
+            }
+            Strip_Line(unknown_line_acf410);
+            if (unknown_line_acf410[0] == '"') {
+                int line_length = strlen(unknown_line_acf410);
+                unknown_line_acf410[line_length] = '\n';
+                unknown_line_acf410[line_length + 1] = 0;
+                Unknown_006F92A0(unknown_text_file_ad0430, &unknown_line_acf410[1], unknown_text_ac3378, unknown_label_ac4380, 0x1000);
+                Convert_String(unknown_wide_text_ac93fc, unknown_text_ac3378);
+                Collapse_White_Space(unknown_wide_text_ac93fc);
+                int wide_length = wcslen(unknown_wide_text_ac93fc) + 1;
+                unknown_texts_ad0444[string_index + count] = new wchar_t[wide_length];
+                wcscpy(unknown_texts_ad0444[string_index + count], unknown_wide_text_ac93fc);
+                int speech_length = strlen(unknown_label_ac4380) + 1;
+                if (speech_length > 1) {
+                    unknown_speech_ad0448[string_index + count] = new char[speech_length];
+                    strcpy(unknown_speech_ad0448[string_index + count], unknown_label_ac4380);
+                }
+                count++;
+                continue;
+            }
+            if (_stricmp(unknown_line_acf410, "END") == 0) {
+                unknown_labels_ad0440[label].StringCount = count;
+                label++;
+                string_index += count;
+                break;
+            }
+        }
+    }
+    return 1;
+}
+#endif
+

@@ -123,6 +123,20 @@ DynamicVectorClass<ColorScheme *> *UnknownSchemeListIterator::Next()
 }
 
 
+// Not exact (RA2_NON_MATCHING): Unknown_00603750 at 0x00603750, best score 70.35, 2026-11-13; differs: same instruction count (172), shape 98.84: instruction choice and registers differ
+#ifdef RA2_NON_MATCHING
+// void __fastcall Unknown_00603750(int theater) (0x00603750; Init_Theater 0x00519E70): makes the table on first
+// use and switches it to the theater (nothing when it is unchanged).
+
+void __fastcall Unknown_00603750(int theater)
+{
+    SchemeTable *table = Scheme_Table();
+    if (table->unknown_00 != theater) {
+        table->Set_Theater(theater);
+    }
+}
+#endif
+
 // void Unknown_00603950() (0x00603950; RulesClass::Process 0x006433A0): frees the extra palette names and empties
 // the name and colour lists (the table is made on first use).
 

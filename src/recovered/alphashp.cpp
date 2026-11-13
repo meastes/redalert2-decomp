@@ -213,6 +213,125 @@ void AlphaShapeClass::Update_All()
 }
 
 
+// Not exact (RA2_NON_MATCHING): AlphaShapeClass::Draw_In_Area at 0x0041F1C0, best score 41.92, 2026-11-13; differs: 312 instructions in the original, 313 in the draft (shape 90.24)
+#ifdef RA2_NON_MATCHING
+#include "shared/rect.hpp"
+inline Rect &operator+=(Rect &rect, Point2D const &point) { rect.X += point.X; rect.Y += point.Y; return rect; }
+// void AlphaShapeClass::Draw_In_Area(Point2D const &point, Rect const &cliprect) (0x0041F1C0)
+// Blends every live shape into the alpha (depth) buffer, limited to the
+// diamond of the tile at point (60x30 pixels).
+#include "shared/alpha_shape_list.hpp"
+#include "shared/blit.hpp"
+#include "shared/display.hpp"
+#include "shared/tactical.hpp"
+
+#ifndef MIN
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#endif
+#ifndef MAX
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#endif
+
+void __fastcall AlphaShapeClass::Draw_In_Area(Point2D const &point, Rect const &cliprect)
+{
+#define _s "\x20"
+#define _X "\xDB"
+    static unsigned char const _tilemask[] = {
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s
+        _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s
+        _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s
+        _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X
+        _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s
+        _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s
+        _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+        _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _X _X _X _X _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s _s
+    };
+#undef _s
+#undef _X
+
+    for (int index = 0; index < unknown_AlphaShapeClass_list_0083c648.Count(); index++) {
+        if (!unknown_AlphaShapeClass_list_0083c648[index]->unknown_3c) {
+            Rect r1 = unknown_AlphaShapeClass_list_0083c648[index]->Bounds;
+            r1 -= Point2D(unknown_tactical_83996c->TacPixelX, unknown_tactical_83996c->TacPixelY);
+            r1 += Point2D(unknown_rect_839630.X, unknown_rect_839630.Y);
+            Rect r2 = Intersect(r1, cliprect);
+            Rect r3(point.X, point.Y, 60, 30);
+            Rect r4 = Intersect(r2, r3);
+            if (r4.Is_Valid()) {
+                int dx = r4.X - r3.X;
+                int dy = r4.Y - r3.Y;
+                ShapeFileStruct const *shape = unknown_AlphaShapeClass_list_0083c648[index]->Image;
+                Rect shape_rect = shape->Get_Frame_Rect(0);
+                int top = MAX(r4.Y, shape_rect.Y + r1.Y);
+                int src_y = top - shape_rect.Y - r1.Y;
+                int bottom = MIN(r4.Y + r4.Height, shape_rect.Y + shape_rect.Height + r1.Y);
+                int left = MAX(r4.X, shape_rect.X + r1.X);
+                int src_x = left - shape_rect.X - r1.X;
+                int right = MIN(r4.X + r4.Width, shape_rect.X + shape_rect.Width + r1.X);
+                int shape_skip = shape_rect.Width - right + shape_rect.X + src_x + r1.X;
+                int alpha_skip = AlphaBuffer->Width - right + left;
+                int mask_skip = 60 - r4.Width;
+                unsigned char const *maskptr = &_tilemask[60 * dy + dx];
+                unsigned char *shapedata = (unsigned char *)shape->Get_Frame_Data(0);
+                unsigned short *alphaptr = AlphaBuffer->Get_Buffer_Offset(Point2D(left, top - unknown_rect_839630.Y));
+                unsigned char *shapeptr = &shapedata[src_x + src_y * shape_rect.Width];
+                if (&alphaptr[right - left + (bottom - top) * AlphaBuffer->Width + 2] >= (unsigned short *)AlphaBuffer->BufferTail) {
+                    for (int y = top; y < bottom; y++) {
+                        for (int x = left; x < right; x++) {
+                            unsigned char pixel = *shapeptr++;
+                            if (*maskptr++ != ' ') {
+                                *alphaptr = unknown_alpha_table_83c670[pixel * 256 + *alphaptr];
+                            }
+                            alphaptr++;
+                            alphaptr = AlphaBuffer->Wrap_Pointer(alphaptr);
+                        }
+                        shapeptr += shape_skip;
+                        maskptr += mask_skip;
+                        alphaptr += alpha_skip;
+                        alphaptr = AlphaBuffer->Wrap_Pointer(alphaptr);
+                    }
+                } else {
+                    for (int y = top; y < bottom; y++) {
+                        for (int x = left; x < right; x++) {
+                            unsigned char pixel = *shapeptr++;
+                            if (*maskptr++ != ' ') {
+                                *alphaptr = unknown_alpha_table_83c670[pixel * 256 + *alphaptr];
+                            }
+                            ++alphaptr;
+                        }
+                        shapeptr += shape_skip;
+                        alphaptr += alpha_skip;
+                        maskptr += mask_skip;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
+
 // void AlphaShapeClass::Init_Alpha_Table() (0x0041F950)
 // Each entry is the product of its two index bytes over 127, clamped to a byte.
 

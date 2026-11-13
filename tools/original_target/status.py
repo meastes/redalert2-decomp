@@ -207,10 +207,12 @@ def best_scores(index_path, sweep_path):
     return best
 
 
-def functions(treemap, false_rows, best):
+def functions(treemap, false_rows, best, drafts=()):
     """In-scope function counts and the partial-match average. In scope: entry below CRT_START, outside
     the HANDWRITTEN ranges, not a known false row. Each unaccepted function counts at its best recorded
-    score (0 when none is recorded), weighted by bytes and per function."""
+    score (0 when none is recorded), weighted by bytes and per function. `drafts`: entries of non-exact
+    drafts placed in source (non_exact.json); `with_source` counts in-scope functions that are exact or
+    have such a draft."""
     asm = [(a, b) for a, b, _ in HANDWRITTEN]
     rows = [r for r in treemap if r['entry'] < CRT_START and not inside(r['entry'], asm)
             and r['entry'] not in false_rows]
@@ -220,7 +222,9 @@ def functions(treemap, false_rows, best):
     total = sum(r['bytes'] for r in rows)
     weighted = sum(r['bytes'] for r in done) + sum(r['bytes'] * best.get(r['entry'], 0.0) / 100 for r in open_rows)
     per_function = (len(done) * 100 + sum(best.get(r['entry'], 0.0) for r in open_rows)) / len(rows) if rows else 0.0
+    drafts = set(drafts)
     return dict(total=len(rows), done=len(done), scored=len(scored), open=len(open_rows),
+                with_source=len(done) + sum(1 for r in open_rows if r['entry'] in drafts),
                 fuzzy_bytes=100.0 * weighted / total if total else 0.0, fuzzy_functions=per_function)
 
 
@@ -253,7 +257,9 @@ def load_functions(repository=REPOSITORY):
     false_path = repository / 'manifests/original_target/false_rows.json'
     false_rows = {int(r['entry'], 16) for r in json.loads(false_path.read_text())['rows']} if false_path.exists() else set()
     best = best_scores(repository / 'docs/MISSES_INDEX.md', repository / 'build/sweep-6b/results.jsonl')
-    return functions(json.loads(path.read_text()), false_rows, best)
+    import non_exact
+    drafts = {int(r['entry'], 16) for r in non_exact.load_manifest(repository).get('rows', [])}
+    return functions(json.loads(path.read_text()), false_rows, best, drafts)
 
 
 def coverage(catalog):
@@ -411,7 +417,15 @@ def route_a_line(modules):
                 modules['route_a_switches'], modules['route_a_stand_in_references'], route_a_split_causes(modules)))
 
 
-def render(catalog, text, rows, funcs=None, lib=None, asm=None):
+def non_exact_line(drafts):
+    """STATUS line for non-exact drafts in source: (functions, bytes, mean score); no .text credit."""
+    count, size, mean = drafts
+    return ('| Non-exact drafts in source (#ifdef RA2_NON_MATCHING, manifests/original_target/non_exact.json; '
+            'never compiled by the exact build; no .text credit) | {:,} functions, {:,} bytes, mean score {:.2f} |'
+            .format(count, size, mean))
+
+
+def render(catalog, text, rows, funcs=None, lib=None, asm=None, drafts=(0, 0, 0.0)):
     now = coverage(catalog)
     modules = module_form(catalog=catalog)
     calibrated = calibrated_coverage(catalog)
@@ -472,7 +486,10 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None):
              '| Partial-match average (unmatched functions at best recorded score, 0 if none, sized by inventory bounds; {:,} of {:,} '
              'scored) | {:.2f}% by bytes, {:.2f}% per function |'.format(funcs['scored'], funcs['open'],
                                                                        funcs['fuzzy_bytes'], funcs['fuzzy_functions']),
-             ] if funcs else []) + [
+             '| In-scope functions with source (exact or draft: accepted rows plus non-exact drafts in source) '
+             '| {:,} of {:,} ({:.2f}%) |'.format(funcs.get('with_source', funcs['done']), funcs['total'],
+                                               100.0 * funcs.get('with_source', funcs['done']) / funcs['total']),
+             ] if funcs else []) + [non_exact_line(drafts)] + [
              '| Original .text scaffold bytes | {:,} |'.format(scaffold),
              '| Logical .text bytes | {:,} |'.format(text),
              '| Compiler populations | {} |'.format(len(populations)), '']
@@ -502,7 +519,9 @@ def main():
     args = parser.parse_args()
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
     text = args.text_bytes or text_bytes(json.loads(args.config.read_bytes())['executable'])
-    block = render(catalog, text, history(), load_functions(), load_library(), load_assembly())
+    import non_exact
+    block = render(catalog, text, history(), load_functions(), load_library(), load_assembly(),
+                   non_exact.summary(REPOSITORY))
     if not args.write:
         print(block); return
     path = REPOSITORY / 'docs/STATUS.md'

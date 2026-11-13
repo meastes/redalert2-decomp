@@ -1213,9 +1213,12 @@ def anchor_lines(module_text, entries):
     module text names in a `//` line (the pour's per-row header comment)."""
     lines = module_text.split('\n')
     found = {}
+    # Non-exact drafts (#ifdef RA2_NON_MATCHING blocks, non_exact.py) never anchor an accepted row.
+    import non_exact
+    guarded = {n for a, b in non_exact.guarded_blocks(module_text)[0] for n in range(a - 1, b + 1)}
     for entry in entries:
         pattern = re.compile(r'^\s*//.*\b0x0*%X\b' % entry, re.I)
-        at = next((i for i, l in enumerate(lines) if pattern.match(l)), None)
+        at = next((i for i, l in enumerate(lines) if i not in guarded and pattern.match(l)), None)
         if at is None:
             continue
         while at > 0 and lines[at - 1].lstrip().startswith('//'):

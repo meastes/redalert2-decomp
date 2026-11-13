@@ -427,6 +427,105 @@ particle_done:
 }
 
 
+// Not exact (RA2_NON_MATCHING): ParticleClass::unknown_func_609540 at 0x00609540, best score 66.45, 2026-11-13; differs: 306 instructions in the original, 308 in the draft (shape 96.74)
+#ifdef RA2_NON_MATCHING
+// void ParticleClass::unknown_func_609540() (0x00609540)
+// Spark behaviour (TibSun ParticleClass::Spark_Behavior_AI): the spark falls
+// under gravity until it meets the ground, a bridge deck or a wall, where it
+// glances off along the cell slope and is flagged done; its colour then moves
+// a step further along the type's colour list.
+#include "shared/unknown_vector3.hpp"
+// Original immutable double at 0x007A10F8 (0.05).
+extern "C" double const Particle_Color_Step_007a10f8;
+
+void ParticleClass::unknown_func_609540()
+{
+    CoordStruct coord = Coord;
+    unknown_fc.Z -= Rules->unknown_1320;
+    Vector3 velocity(unknown_fc.X, unknown_fc.Y, unknown_fc.Z);
+    Vector3 position(coord.X, coord.Y, coord.Z);
+    double gravity = Rules->unknown_1320;
+    velocity.Z -= gravity;
+
+    CoordStruct old_coord;
+    old_coord.Set_00434820(position.X, position.Y, position.Z);
+    position.Add_004376e0(velocity);
+    CoordStruct coord2;
+    coord2.Set_00434820(position.X, position.Y, position.Z);
+
+    int height_gl;
+    int height_bridge = Bridge_Height(coord2, height_gl);
+
+    CellClass *cellptr = &Map[coord2];
+    bool start_under_bridge = false;
+    bool end_under_bridge = false;
+    if ((cellptr->unknown_140 & 0x100) || (Map[old_coord].unknown_140 & 0x100)) {
+        if (coord2.Z >= height_bridge) {
+            if (old_coord.Z < height_bridge) {
+                end_under_bridge = true;
+            }
+        } else {
+            if (old_coord.Z >= height_bridge) {
+                start_under_bridge = true;
+            }
+        }
+    }
+
+    bool blocked = false;
+    if (!start_under_bridge && !end_under_bridge) {
+        if (position.Z >= (double)height_gl && position.Z - 150.0f < (double)height_gl) {
+            BuildingClass *building = static_cast<BuildingClass *>(cellptr->Cell_Building());
+            if (building || cellptr->Has_Wall_Or_Gate(-1, -1)) {
+                blocked = true;
+                if (building) {
+                    if (building->Type->LaserFence && building->unknown_4ec >= 8) {
+                        blocked = false;
+                    }
+                    if (building->unknown_slot31()) {
+                        blocked = false;
+                    }
+                }
+            } else {
+                blocked = false;
+            }
+        }
+    }
+
+    float ground_z = (float)height_gl;
+    bool sloped = true;
+    if (position.Z >= ground_z) {
+        if (!start_under_bridge && !end_under_bridge && !blocked) {
+            sloped = false;
+        }
+    }
+    if (sloped) {
+        if (start_under_bridge) {
+            position.Z = height_bridge;
+        } else if (end_under_bridge) {
+            position.Z = (float)(height_bridge - 20);
+        } else if ((float)(height_gl - 100) < position.Z) {
+            position.Z = ground_z;
+        }
+        velocity = Slope_Vector(velocity, coord2, 1);
+        unknown_121 = true;
+    }
+
+    Set_Coord((CoordStruct const &)UnknownVector3(position.X, position.Y, position.Z));
+    double color_change = unknown_id_source_a3d290->Random()(0, 0x7ffffffe) * 4.656612877414201e-10;
+    color_change *= Particle_Color_Step_007a10f8;
+    color_change += Class->ColorSpeed;
+    ColorState.Fraction = color_change + ColorState.Fraction;
+    if (ColorState.Fraction > 1.0) {
+        if (ColorState.ColorIndex < Class->ColorList.Count() - 2) {
+            ColorState.ColorIndex++;
+            ColorState.Fraction = 0;
+        } else {
+            ColorState.Fraction = 1.0;
+        }
+    }
+}
+#endif
+
 // void ParticleClass::Behavior_AI() (0x00609C90)
 // Runs the behaviour routine of the type's BehavesLike value, then counts
 // the lifetime down and flags the particle done at zero.
