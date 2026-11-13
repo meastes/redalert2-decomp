@@ -86,6 +86,18 @@ def joined_under_gr_line():
             '{:,} units |'.format(rows, body, units))
 
 
+def address_named_line(catalog):
+    """Address-free source file names (rename_files.py): the per-function files that still
+    carry an address, by why they keep it."""
+    import rename_files
+    counts = rename_files.remaining_counts(catalog)
+    total = sum(n for k, n in counts.items())
+    other = total - counts['collision'] - counts['seed name'] - counts['renameable']
+    return ('| Address-named source files remaining (collision / seed name; rename_files.py) | {:,} files: '
+            'collision {:,}, seed name {:,}, not yet renamed {:,}, other {:,} (no unit or folder spelling, not one '
+            'accepted row) |'.format(total, counts['collision'], counts['seed name'], counts['renameable'], other))
+
+
 def generated_data_line():
     """Generated data modules (docs/DECISIONS.md "fastmath tables as a generated data module"):
     tracked generators whose assembled output build.py proves as one whole block."""
@@ -548,7 +560,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None, drafts=(0, 0, 0.
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
-             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), joined_under_gr_line(), declarations_only_line(catalog)] + data_bound_by_lines(catalog) + [generated_data_line()] + local_path_lines() + [
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), joined_under_gr_line(), address_named_line(catalog), declarations_only_line(catalog)] + data_bound_by_lines(catalog) + [generated_data_line()] + local_path_lines() + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),
