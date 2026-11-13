@@ -26,6 +26,8 @@ than compare little. It also checks each run's settings line. Needs the installe
 game (as native-census): skipped (77) without --data-dir/--game-exe.
 
   enhancements_frames.py --binary <ra2-native> --data-dir <game folder> --game-exe <game.exe> --work <dir>
+                         [--wine-prefix <dir> [--wine <wine>]]   the Windows build under Wine (tests/wine.py;
+                                                                skipped without Wine)
 """
 import argparse
 import glob
@@ -35,8 +37,10 @@ import struct
 import subprocess
 import sys
 
+import wine as winehost
 
-def run(a, tag, enhancements):
+
+def run(a, tag, enhancements, prefix=None):
     work = os.path.join(a.work, tag)
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(os.path.join(work, 'write'))
@@ -52,6 +56,8 @@ def run(a, tag, enhancements):
         env['RA2_NATIVE_ENHANCEMENTS'] = enhancements
     cmd = [a.binary, '--data-dir', a.data_dir, '--run-to=never', '--run-seconds=%d' % a.seconds,
            '--write-dir=' + os.path.join(work, 'write'), '--game-args=-noaudio', '--input-script=' + script]
+    if prefix:
+        cmd, env = prefix.command(cmd), prefix.env(env)
     p = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
     with open(os.path.join(work, 'run.log'), 'w') as f:
         f.write(p.stdout)
@@ -92,14 +98,27 @@ def main():
     ap.add_argument('--settle-ms', type=int, default=5000, help='time on the main menu after it settled (the last frames are compared)')
     ap.add_argument('--compare', type=int, default=6, help='settled frames compared from each run (the last ones)')
     ap.add_argument('--seconds', type=int, default=120)
+    ap.add_argument('--wine-prefix', default='', help='run the Windows .exe under Wine in this fresh prefix')
+    ap.add_argument('--wine', default='')
     a = ap.parse_args()
     if not a.data_dir or not os.path.isdir(a.data_dir) or not a.game_exe or not os.path.isfile(a.game_exe):
         print('enhancements-frames: no installed game given; skipped')
         return 77
+    prefix = None
+    if a.wine_prefix:
+        wine = winehost.find_wine(a.wine)
+        if not wine:
+            print('enhancements-frames: Windows build and no Wine (set RA2_NATIVE_WINE); skipped')
+            return 77
+        prefix = winehost.Prefix(wine, a.wine_prefix)
     os.makedirs(a.work, exist_ok=True)
     results = {}
-    for tag, enh in (('default', ''), ('original', 'preset=original'), ('enhanced', 'preset=enhanced')):
-        results[tag] = run(a, tag, enh)
+    try:
+        for tag, enh in (('default', ''), ('original', 'preset=original'), ('enhanced', 'preset=enhanced')):
+            results[tag] = run(a, tag, enh, prefix)
+    finally:
+        if prefix:
+            prefix.close()
     bad = []
     for tag, want in (('default', 'vsync off, scaling sharp'), ('original', 'vsync off, scaling sharp'),
                       ('enhanced', 'vsync on, scaling smooth')):

@@ -164,8 +164,10 @@ if(WIN32)
 endif()
 
 # The iOS build (build-ios.command, Scout1247) makes the game app only: the checks
-# below run on the Mac build. The Windows build is cross-compiled: its checks would
-# run on Windows (not yet registered).
+# below run on the Mac build. The Windows build is cross-compiled: the unit checks
+# below are the Mac build's; its game checks (census, enhancements, link closure,
+# vtable views) are registered further down and run its .exe under Wine when one is
+# found (cmake/windows.cmake, RA2_NATIVE_WINE), skipped otherwise.
 if(CMAKE_SYSTEM_NAME STREQUAL "iOS" OR WIN32)
   set(RA2_NATIVE_CHECKS OFF)
 else()
@@ -248,6 +250,19 @@ if(RA2_NATIVE_SDL)
       set(ra2_closure_target_args --target windows "--nm=${CMAKE_NM}" "--sysroot=${RA2_LLVM_MINGW}/x86_64-w64-mingw32")
     else()
       set(ra2_closure_target_args "--sdk=${CMAKE_OSX_SYSROOT}" --frameworks ${ra2_closure_frameworks})
+    endif()
+    # The Enhancements page's settings persist and ORIGINAL resets them (lane C7): the
+    # page's code against a stand-in host, two runs (a fresh start). Windows: under Wine.
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+      add_executable(native-enhancements-settings tests/enhancements_settings.cpp platform/sdl/enhancements.cpp)
+      if(WIN32)
+        target_link_libraries(native-enhancements-settings PRIVATE SDL3::SDL3 ra2_port)   # host_compat.h's headers
+        target_link_options(native-enhancements-settings PRIVATE -static)
+      endif()
+      add_test(NAME native-enhancements-settings COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/enhancements_settings.py"
+               --binary $<TARGET_FILE:native-enhancements-settings> --work "${CMAKE_CURRENT_BINARY_DIR}/enhancements-settings"
+               ${ra2_wine_args_settings})
+      set_tests_properties(native-enhancements-settings PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)
     endif()
     if(RA2_NATIVE_SUBSYSTEM STREQUAL "all")
       # The game: SDL3 host + every recovered object (initialiser order) +
@@ -366,7 +381,7 @@ if(RA2_NATIVE_SDL)
       add_test(NAME native-census COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/census.py"
                --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
                --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --map "#5" --frames 600 --seconds 420
-               --log "${CMAKE_CURRENT_BINARY_DIR}/native-census.log")
+               --log "${CMAKE_CURRENT_BINARY_DIR}/native-census.log" ${ra2_wine_args_census})
       # The run's own limit (420 s; about 40 s alone) ends it before ctest's timeout, so a
       # stalled run still prints its milestones and the main thread's backtrace (C5).
       set_tests_properties(native-census PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 480)
@@ -384,7 +399,7 @@ if(RA2_NATIVE_SDL)
       #     grown set.
       if(RA2_NATIVE_LINK_CLOSURE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
         add_test(NAME native-link-closure COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/link_closure_baseline.py"
-                 --build "${CMAKE_CURRENT_BINARY_DIR}")
+                 --build "${CMAKE_CURRENT_BINARY_DIR}" ${ra2_closure_check_args})
         set_tests_properties(native-link-closure PROPERTIES SKIP_RETURN_CODE 77)
         add_test(NAME native-link-closure-selftest COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/link_closure_baseline.py"
                  --self-test)
@@ -395,7 +410,8 @@ if(RA2_NATIVE_SDL)
       if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
         add_test(NAME native-enhancements-frames COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/enhancements_frames.py"
                  --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
-                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/enhancements-frames")
+                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/enhancements-frames"
+                 ${ra2_wine_args_frames})
         set_tests_properties(native-enhancements-frames PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
       endif()
     else()
