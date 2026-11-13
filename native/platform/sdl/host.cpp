@@ -88,12 +88,21 @@ bool layout_dirty = true;
 // The touch controls (Scout1248): on where the screen is touched (iOS), or with
 // RA2_NATIVE_TOUCH_UI=1 (tests). A column of toggles at the usable part's left edge:
 // force fire (Ctrl), force move (Alt), add to the selection (Shift) stay held while
-// on; the keyboard; the interface scale (takes effect at the next start).
+// on; attack-move for the next tap (Ctrl and Shift held together, the original's
+// keyboard form: Unknown_Can_Force_Order 0x006F6670 reads 0x00A40BAC and 0x00A40BB4,
+// Options +0x94 KeyForceAttack (Ctrl) and +0x9C KeySelect (Shift); cleared by the next
+// left click); Deploy (the D key, DeployObject's default); Guard (the G key, GuardObject's
+// default); the keyboard; Escape (a key press); the interface scale (takes effect at the
+// next start). (Lane I: attack-move, Deploy, Guard, Escape.)
 bool touch_ui = false;
 bool system_toolbar = false;   // the iOS glass toolbar holds the toggles (hostos::toolbar_create; Scout1249)
 struct Toggle { const char *label; int vk; bool on; };
-Toggle toggles[] = {{"FIRE", 0x11, false}, {"MOVE", 0x12, false}, {"ADD", 0x10, false}, {"KEYS", 0, false}, {"SCALE", 0, false}};
-constexpr int kToggleCount = 5, kKeysToggle = 3, kScaleToggle = 4;
+Toggle toggles[] = {{"FIRE", 0x11, false}, {"MOVE", 0x12, false}, {"ADD", 0x10, false}, {"A-MOVE", 0, false},
+                    {"DEPLOY", 0, false}, {"GUARD", 0, false}, {"KEYS", 0, false}, {"ESC", 0, false}, {"SCALE", 0, false}};
+constexpr int kToggleCount = 9, kFireToggle = 0, kAddToggle = 2, kAttackMove = 3, kDeployItem = 4, kGuardItem = 5,
+              kKeysToggle = 6, kEscItem = 7, kScaleToggle = 8;
+bool skip_shown = false;   // the Skip button over a cutscene (lane I)
+Uint64 attack_move_clear_at = 0;   // when the order's release has been read (0: armed or off)
 double ui_scale = 1.0;
 double started_scale = 1.0;   // the scale this run's resolution was picked with
 void (*scale_changed)(double) = nullptr;
@@ -206,6 +215,10 @@ SDL_Mutex *deferred_lock = nullptr;
 
 void sync_toolbar();
 void toolbar_tapped(int i);
+void press_escape();
+void set_attack_move(bool on);
+void sync_toolbar();
+void redraw();
 float pixel_density()
 {
     int ww = 0, wh = 0, pw = 0, ph = 0;
@@ -231,8 +244,11 @@ void update_layout()
     if (touch_ui && !system_toolbar && native) {
         static const hostos::ToolbarItem items[kToggleCount] = {
             {"scope", "Fire"}, {"arrow.up.and.down.and.arrow.left.and.right", "Move"},
-            {"plus.square.on.square", "Add"}, {"keyboard", "Keys"}, {"textformat.size", "1x"}};
+            {"plus.square.on.square", "Add"}, {"target", "A-Move"}, {"arrow.down.to.line", "Deploy"},
+            {"shield", "Guard"},
+            {"keyboard", "Keys"}, {"escape", "Esc"}, {"textformat.size", "1x"}};
         system_toolbar = hostos::toolbar_create(native, items, kToggleCount, toolbar_tapped);
+        if (system_toolbar) hostos::skip_button_create(native, press_escape);
         if (system_toolbar) sync_toolbar();
     }
     if (system_toolbar) hostos::toolbar_place(usable);
@@ -537,6 +553,10 @@ void touch_button(int b, bool down, float x, float y)
     }
     fprintf(stderr, "touch: %s %s at %.0f,%.0f\n", b ? "right" : "left", down ? "down" : "up", x, y);
     mouse_button(b, down, x, y);
+    // Attack-move lasts one order: the left click that gives it clears it, once the game
+    // has read the release with the keys still down (it gives the order on the release,
+    // reading the keys then: about a quarter second later, pump_events).
+    if (b == 0 && !down && toggles[kAttackMove].on) attack_move_clear_at = SDL_GetTicks() + 250;
 }
 void touch_pan_logged(float dx, float dy, float x, float y)
 {
@@ -583,11 +603,58 @@ void sync_toolbar()
 }
 void press_toggle(int i);
 void toolbar_tapped(int i) { press_toggle(i); }
+// Escape as the keyboard sends it (lane I: the toolbar's Esc and the Skip button over a
+// cutscene, which BinkClass::Play 0x00430430 ends on key 0x81B): a key press and release
+// through SDL's own key events, read at the next event pump like a real key.
+void press_key(SDL_Keycode key, SDL_Scancode code, const char *name)
+{
+    fprintf(stderr, "host: %s pressed (touch control)\n", name);
+    SDL_Event e;
+    SDL_zero(e);
+    e.type = SDL_EVENT_KEY_DOWN;
+    e.key.key = key;
+    e.key.scancode = code;
+    e.key.down = true;
+    SDL_PushEvent(&e);
+    e.type = SDL_EVENT_KEY_UP;
+    e.key.down = false;
+    SDL_PushEvent(&e);
+}
+void press_escape() { press_key(SDLK_ESCAPE, SDL_SCANCODE_ESCAPE, "Escape"); }
+// A modifier held for a toggle: down while any toggle that holds it is on.
+void hold_modifier(int vk, bool on)
+{
+    HWND w = ra2port::main_window();
+    ra2port::set_key_state(vk, on);
+    ra2port::post_message(w, on ? 0x0100 : 0x0101, (WPARAM)vk, (LPARAM)(on ? 1 : (1 | (3u << 30))));
+}
+// Attack-move armed or cleared: Ctrl and Shift held together (each also stays held while
+// its own Fire or Add toggle is on).
+void set_attack_move(bool on)
+{
+    attack_move_clear_at = 0;
+    if (toggles[kAttackMove].on == on) return;
+    toggles[kAttackMove].on = on;
+    if (!toggles[kFireToggle].on) hold_modifier(0x11, on);
+    if (!toggles[kAddToggle].on) hold_modifier(0x10, on);
+    fprintf(stderr, "host: attack-move %s\n", on ? "armed for the next tap" : "cleared");
+    sync_toolbar();
+    redraw();
+}
 void press_toggle(int i)
 {
     Toggle &t = toggles[i];
     HWND w = ra2port::main_window();
-    if (i == kScaleToggle) {
+    if (i == kEscItem) {
+        press_escape();
+    } else if (i == kDeployItem) {
+        press_key(SDLK_D, SDL_SCANCODE_D, "D (Deploy)");
+    } else if (i == kGuardItem) {
+        press_key(SDLK_G, SDL_SCANCODE_G, "G (Guard)");
+    } else if (i == kAttackMove) {
+        set_attack_move(!t.on);
+        return;
+    } else if (i == kScaleToggle) {
         ui_scale = ui_scale < 1.1 ? 1.25 : ui_scale < 1.4 ? 1.5 : 1.0;
         fprintf(stderr, "host: interface scale %.2f (at the next start)\n", ui_scale);
         if (scale_changed) scale_changed(ui_scale);
@@ -601,7 +668,8 @@ void press_toggle(int i)
         hostos::toolbar_notice(notice);
     } else {
         t.on = !t.on;
-        if (t.vk) {
+        // A modifier attack-move holds stays down for it.
+        if (t.vk && !(toggles[kAttackMove].on && (t.vk == 0x11 || t.vk == 0x10))) {
             ra2port::set_key_state(t.vk, t.on);
             ra2port::post_message(w, t.on ? 0x0100 : 0x0101, (WPARAM)t.vk, (LPARAM)(t.on ? 1 : (1 | (3u << 30))));
         }
@@ -751,6 +819,16 @@ void pump_events()
     // at the screen's top left corner, where a game edge-scrolls the map away (lane I:
     // a checkpoint resumed without a touch showed a black map). The touch app starts
     // with the pointer in the middle of the picture.
+    if (attack_move_clear_at && SDL_GetTicks() >= attack_move_clear_at) {
+        attack_move_clear_at = 0;
+        set_attack_move(false);
+    }
+    // The Skip button follows the cutscene (lane I: ra2port::movie_playing).
+    if (system_toolbar && ra2port::movie_playing() != skip_shown) {
+        skip_shown = !skip_shown;
+        hostos::skip_button_show(skip_shown);
+        fprintf(stderr, "host: skip button %s\n", skip_shown ? "shown (movie playing)" : "hidden");
+    }
     static bool pointer_placed = false;
     if (touch_ui && w && !pointer_placed) {
         pointer_placed = true;

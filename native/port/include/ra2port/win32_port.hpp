@@ -149,6 +149,11 @@ uint64_t last_checkpoint_saved_ns();
 // the main menu and Load Saved Game in the single-player menu (resume_dialog_command:
 // the control to send a dialog as it opens, 0 for none), and the Load dialog's entry
 // loads the file instead of listing the saves (ra2port_take_resume, once).
+// A cutscene is playing (lane I; port/src/bink.cpp): a Bink movie with sound, at least
+// 400 pixels wide, is open (Play_Movie 0x005A02D0's BinkClass; the menus' silent
+// animations and the radar's small in-game movies do not count). The touch host shows
+// its Skip button meanwhile. RA2 plays no VQA movies on this path.
+bool movie_playing();
 void request_resume(const char *file);
 bool resume_pending();
 int resume_dialog_command(unsigned dialog);

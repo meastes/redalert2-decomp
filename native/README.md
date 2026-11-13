@@ -926,7 +926,13 @@ pointer within 10 pixels of the picture's edge (no edge scrolling from touches).
 look of the user's duo-vnc toolbar: dark interactive UIGlassEffect, capsule corners, SF
 Symbols) sit under a "…" button at the usable area's top left that slides them in and out,
 so nothing stays over the map: Fire holds Ctrl (force fire), Move holds Alt (force move)
-and Add holds Shift (add to the selection) while on (accent tint), Keys shows the keyboard
+and Add holds Shift (add to the selection) while on (accent tint); A-Move arms the original's
+attack-move for the next tap (Ctrl and Shift held together, the keyboard form the game checks in
+Unknown_Can_Force_Order 0x006F6670: 0x00A40BAC and 0x00A40BB4 are Options +0x94 KeyForceAttack
+and +0x9C KeySelect; tinted while armed, cleared a quarter second after the next left click's
+release); Deploy and Guard press D and G (the DeployObject and GuardObject commands' default
+keys; a player who rebinds them in Options > Keyboard would need the toolbar to follow); Esc presses Escape (lane I);
+Keys shows the keyboard
 (it also appears while an edit control has the focus, `ra2port_text_input_wanted`) and
 the last item picks the interface scale (1x, 1.25x, 1.5x; next start, which a note under the
 toolbar says for 3 s: `hostos::toolbar_notice`). `RA2_NATIVE_TOOLBAR_TAPS="<ms>:<item>;..."`
@@ -960,6 +966,15 @@ the app goes to the background, and every 3 minutes of play, the end of the Main
 saves CHECKPT.SAV ("Checkpoint", listed by Load Saved Game, read by the Mac app too) unless
 a network game runs; a pause asked for with a checkpoint waits for it up to a second.
 `RA2_NATIVE_CHECKPOINT_SECONDS=N` sets the period (tests: also on the Mac).
+**Skipping cutscenes (lane I).** While a cutscene plays (`ra2port::movie_playing`,
+port/src/bink.cpp: a Bink movie with sound at least 400 pixels wide is open; the menus'
+silent animations and the radar's small movies do not count) a glass "Skip" button sits at
+the usable area's top right (`hostos::skip_button_create/_show`); tapping it, like the
+toolbar's Esc, pushes an Escape press and release through SDL's key events, the keyboard's
+own path (BinkClass::Play 0x00430430 stops on Escape unless the movie is marked
+unskippable). A Windows touch host would supply the button and toolbar in its own host
+file; the movie test and the key press are shared. Test taps: `RA2_NATIVE_TOOLBAR_TAPS`
+item -2 is the Skip button (ignored while hidden).
 **Resume at start (lane I).** When going to the background saved a checkpoint, the host
 writes `resume.pending` in the settings folder and removes it when the app comes back; a
 start that finds it (the system ended the app in the background) asks "Resume your

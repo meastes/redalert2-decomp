@@ -154,6 +154,8 @@ bool toolbar_create(void *, ToolbarItem const *, int, void (*)(int)) { return fa
 void toolbar_set(int, bool, const char *) {}
 void toolbar_place(Rect) {}
 void toolbar_notice(const char *text) { fprintf(stderr, "host: notice \"%s\"\n", text); }
+void skip_button_create(void *, void (*)()) {}
+void skip_button_show(bool) {}
 bool app_active() { return false; }
 
 #elif TARGET_OS_IOS
@@ -325,11 +327,14 @@ void watch_audio_interruptions(void (*callback)(bool))
 @property(nonatomic) void (*tapped)(int);
 @property(nonatomic, strong) UIVisualEffectView *notice;   // a note under the bar (toolbar_notice)
 @property(nonatomic) NSUInteger noticeSerial;
+@property(nonatomic, strong) UIVisualEffectView *skip;      // the Skip button over a cutscene
+@property(nonatomic) void (*skipTapped)();
+@property(nonatomic) CGRect usable;                          // the usable area, window points
 @end
 
 namespace {
 RA2Toolbar *toolbar = nil;
-const CGFloat kBar = 48, kGap = 8, kItem = 58;
+const CGFloat kBar = 48, kGap = 8, kItem = 46;   // nine items fit beside the Skip button on the Duo
 UIColor *text_colour() { return [UIColor colorWithWhite:0.95 alpha:1]; }
 UIColor *accent_colour() { return [UIColor colorWithRed:0xF5 / 255.0 green:0x9E / 255.0 blue:0x8B / 255.0 alpha:1]; }
 // Dark glass, as duo-vnc's toolbar (a blur before iOS 26).
@@ -370,6 +375,10 @@ UIVisualEffectView *glass_view(BOOL capsule)
 - (void)itemTapped:(UIButton *)button
 {
     if (self.tapped) self.tapped((int)button.tag);
+}
+- (void)skipPressed
+{
+    if (self.skipTapped) self.skipTapped();
 }
 @end
 
@@ -440,7 +449,12 @@ bool toolbar_create(void *native_window, ToolbarItem const *items, int count, vo
                 if (!toolbar) return;
                 fprintf(stderr, "host: toolbar test tap %d\n", item);
                 UIButton *b = nil;
-                if (item < 0) {
+                if (item == -2) {
+                    // A hidden Skip button cannot be touched: the test tap does nothing then.
+                    if (!toolbar.skip || toolbar.skip.hidden) { fprintf(stderr, "host: toolbar test tap -2: skip button hidden\n"); return; }
+                    for (UIView *sub in toolbar.skip.contentView.subviews)
+                        if ([sub isKindOfClass:UIButton.class]) b = (UIButton *)sub;
+                } else if (item < 0) {
                     for (UIView *sub in toolbar.more.contentView.subviews)
                         if ([sub isKindOfClass:UIButton.class]) b = (UIButton *)sub;
                 } else if (item < (int)toolbar.buttons.count) {
@@ -506,9 +520,59 @@ void toolbar_place(Rect usable)
     if (!toolbar) return;
     UIView *view = toolbar.holder.superview;
     CGRect in_view = view ? [view convertRect:CGRectMake(usable.x, usable.y, usable.w, usable.h) fromView:nil] : CGRectZero;
+    toolbar.usable = in_view;
     CGRect f = toolbar.holder.frame;
     f.origin = CGPointMake(in_view.origin.x + 8, in_view.origin.y + 8);
     toolbar.holder.frame = f;
+    if (toolbar.skip) {
+        CGRect k = toolbar.skip.frame;
+        k.origin = CGPointMake(CGRectGetMaxX(in_view) - k.size.width - 8, in_view.origin.y + 8);
+        toolbar.skip.frame = k;
+    }
+}
+
+void skip_button_create(void *, void (*tapped)())
+{
+    if (!toolbar || toolbar.skip) return;
+    UIView *view = toolbar.holder.superview;
+    UIVisualEffectView *v = glass_view(YES);
+    v.frame = CGRectMake(0, 0, 96, kBar);
+    UIButton *b = [UIButton buttonWithType:UIButtonTypeSystem];
+    UIButtonConfiguration *c = [UIButtonConfiguration plainButtonConfiguration];
+    c.image = [UIImage systemImageNamed:@"forward.end.fill"];
+    c.preferredSymbolConfigurationForImage = [UIImageSymbolConfiguration configurationWithPointSize:14 weight:UIImageSymbolWeightSemibold];
+    c.title = @"Skip";
+    c.imagePlacement = NSDirectionalRectEdgeTrailing;
+    c.imagePadding = 6;
+    c.titleTextAttributesTransformer = ^NSDictionary *(NSDictionary *in) {
+        NSMutableDictionary *out = [in mutableCopy];
+        out[NSFontAttributeName] = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold];
+        return out;
+    };
+    b.configuration = c;
+    b.tintColor = text_colour();
+    b.frame = v.contentView.bounds;
+    b.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    b.accessibilityLabel = @"Skip movie";
+    [b addTarget:toolbar action:@selector(skipPressed) forControlEvents:UIControlEventTouchUpInside];
+    [v.contentView addSubview:b];
+    v.hidden = YES;
+    v.alpha = 0;
+    [view addSubview:v];
+    toolbar.skip = v;
+    toolbar.skipTapped = tapped;
+    CGRect u = toolbar.usable;
+    if (!CGRectIsEmpty(u)) v.frame = CGRectMake(CGRectGetMaxX(u) - 96 - 8, u.origin.y + 8, 96, kBar);
+}
+
+void skip_button_show(bool show)
+{
+    if (!toolbar || !toolbar.skip) return;
+    UIVisualEffectView *v = toolbar.skip;
+    [v.superview bringSubviewToFront:v];
+    if (show) v.hidden = NO;
+    [UIView animateWithDuration:0.2 animations:^{ v.alpha = show ? 1 : 0; }
+                     completion:^(BOOL) { if (!show && v.alpha == 0) v.hidden = YES; }];
 }
 
 bool app_active()
