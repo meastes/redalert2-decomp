@@ -270,6 +270,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVInfantryTypeClass@@@@QAE_NABQAVInfantryTypeClass@@@Z",
+   "entry": "004fabf0",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?ID@?$DynamicVectorClass@PAVInfantryTypeClass@@@@UAEHABQAVInfantryTypeClass@@@Z",
    "entry": "004fac40",
    "body_bytes": 38,
@@ -321,6 +327,12 @@
    "symbol": "?Resize@?$DynamicVectorClass@PAVUnitTypeClass@@@@UAE_NHPBQAVUnitTypeClass@@@Z",
    "entry": "004faf10",
    "body_bytes": 176,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Add@?$DynamicVectorClass@PAVUnitTypeClass@@@@QAE_NABQAVUnitTypeClass@@@Z",
+   "entry": "004fafc0",
+   "body_bytes": 80,
    "padding_bytes": 0
   },
   {
@@ -378,6 +390,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE_NABQAVAircraftTypeClass@@@Z",
+   "entry": "004fb390",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?ID@?$DynamicVectorClass@PAVAircraftTypeClass@@@@UAEHABQAVAircraftTypeClass@@@Z",
    "entry": "004fb3e0",
    "body_bytes": 38,
@@ -420,7 +438,7 @@
    "padding_bytes": 0
   }
  ],
- "code_bytes": 8798,
+ "code_bytes": 9038,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1384,14 +1402,8 @@
   },
   {
    "site": "00647f40",
-   "symbol": "?Clear@?$VectorClass@PAVUnitTypeClass@@@@UAEXXZ",
-   "target": "004fadd0",
-   "function_entry": true
-  },
-  {
-   "site": "00647f40",
-   "symbol": "??4?$VectorClass@PAVUnitTypeClass@@@@QAEAAV0@ABV0@@Z",
-   "target": "004fac70",
+   "symbol": "?Add@?$DynamicVectorClass@PAVUnitTypeClass@@@@QAE_NABQAVUnitTypeClass@@@Z",
+   "target": "004fafc0",
    "function_entry": true
   },
   {
@@ -1404,6 +1416,30 @@
    "site": "00647f40",
    "symbol": "??4?$VectorClass@PAVUnitTypeClass@@@@QAEAAV0@ABV0@@Z",
    "target": "004fac70",
+   "function_entry": true
+  },
+  {
+   "site": "00647f40",
+   "symbol": "?Add@?$DynamicVectorClass@PAVUnitTypeClass@@@@QAE_NABQAVUnitTypeClass@@@Z",
+   "target": "004fafc0",
+   "function_entry": true
+  },
+  {
+   "site": "00647f40",
+   "symbol": "?Clear@?$VectorClass@PAVUnitTypeClass@@@@UAEXXZ",
+   "target": "004fadd0",
+   "function_entry": true
+  },
+  {
+   "site": "00647f40",
+   "symbol": "??4?$VectorClass@PAVUnitTypeClass@@@@QAEAAV0@ABV0@@Z",
+   "target": "004fac70",
+   "function_entry": true
+  },
+  {
+   "site": "00647f40",
+   "symbol": "?Add@?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE_NABQAVAircraftTypeClass@@@Z",
+   "target": "004fb390",
    "function_entry": true
   },
   {
@@ -1426,6 +1462,12 @@
   },
   {
    "site": "00647f40",
+   "symbol": "?Add@?$DynamicVectorClass@PAVInfantryTypeClass@@@@QAE_NABQAVInfantryTypeClass@@@Z",
+   "target": "004fabf0",
+   "function_entry": true
+  },
+  {
+   "site": "00647f40",
    "symbol": "?Clear@?$VectorClass@PAVInfantryTypeClass@@@@UAEXXZ",
    "target": "004faa00",
    "function_entry": true
@@ -1440,6 +1482,42 @@
    "site": "0064e6b0",
    "symbol": "??0?$TypeList@PAVAircraftTypeClass@@@@QAE@XZ",
    "target": "004fa630",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVAircraftTypeClass@@@@QAE_NABQAVAircraftTypeClass@@@Z",
+   "target": "004fb390",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVUnitTypeClass@@@@QAE_NABQAVUnitTypeClass@@@Z",
+   "target": "004fafc0",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVUnitTypeClass@@@@QAE_NABQAVUnitTypeClass@@@Z",
+   "target": "004fafc0",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVInfantryTypeClass@@@@QAE_NABQAVInfantryTypeClass@@@Z",
+   "target": "004fabf0",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVInfantryTypeClass@@@@QAE_NABQAVInfantryTypeClass@@@Z",
+   "target": "004fabf0",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVInfantryTypeClass@@@@QAE_NABQAVInfantryTypeClass@@@Z",
+   "target": "004fabf0",
    "function_entry": true
   },
   {
@@ -2084,6 +2162,27 @@
    "bytes": 74,
    "population": "population-16",
    "bound": "own frozen bound (population-16)"
+  },
+  {
+   "entry": "004fabf0",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<InfantryTypeClass *>::Add (shared/vector_class.hpp)"
+  },
+  {
+   "entry": "004fafc0",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<UnitTypeClass *>::Add (shared/vector_class.hpp)"
+  },
+  {
+   "entry": "004fb390",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<AircraftTypeClass *>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -2097,14 +2196,6 @@
   },
   {
    "kind": "split",
-   "entry": "004fabf0",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/004fabf0.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
-  {
-   "kind": "split",
    "entry": "004fae60",
    "bytes": 93,
    "population": "population-28",
@@ -2113,27 +2204,11 @@
   },
   {
    "kind": "split",
-   "entry": "004fafc0",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/004fafc0.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
-  {
-   "kind": "split",
    "entry": "004fb230",
    "bytes": 93,
    "population": "population-28",
    "source": "src/recovered/word_storage/InitializeWordStorage_004fb230.cpp",
    "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
-  },
-  {
-   "kind": "split",
-   "entry": "004fb390",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/004fb390.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -2201,8 +2276,8 @@
  ],
  "stand_in_reference_count": 5,
  "residual_split": {
-  "rows": 8,
-  "bytes": 791
+  "rows": 5,
+  "bytes": 551
  },
  "residual_flipped": {
   "rows": 1,

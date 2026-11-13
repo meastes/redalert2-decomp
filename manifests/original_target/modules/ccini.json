@@ -739,6 +739,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "entry": "0046d300",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?ID@?$DynamicVectorClass@H@@UAEHABH@Z",
    "entry": "0046d350",
    "body_bytes": 38,
@@ -871,7 +877,7 @@
    "padding_bytes": 13
   }
  ],
- "code_bytes": 17920,
+ "code_bytes": 18000,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -2212,6 +2218,12 @@
    "function_entry": true
   },
   {
+   "site": "0050ab40",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
    "site": "004f9550",
    "symbol": "?Get_ColorScheme@CCINIClass@@QBEHPBD0H@Z",
    "target": "00469f50",
@@ -2407,6 +2419,12 @@
    "site": "00733220",
    "symbol": "?Get_RGB@CCINIClass@@QBE?AVRGBClass@@PBD0ABV2@@Z",
    "target": "0046a010",
+   "function_entry": true
+  },
+  {
+   "site": "00733c90",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
    "function_entry": true
   },
   {
@@ -3736,6 +3754,246 @@
    "function_entry": true
   },
   {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "0064e6b0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
    "site": "00652520",
    "symbol": "?Load@CCINIClass@@QAEHAAVFileClass@@_N1@Z",
    "target": "004696b0",
@@ -4132,6 +4390,18 @@
    "function_entry": true
   },
   {
+   "site": "006610c0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006610c0",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
    "site": "006433a0",
    "symbol": "?Load@CCINIClass@@QAEHAAVFileClass@@_N1@Z",
    "target": "004696b0",
@@ -4459,6 +4729,72 @@
    "site": "00542d60",
    "symbol": "?Save@CCINIClass@@QAEHAAVFileClass@@_N@Z",
    "target": "004698f0",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z",
+   "target": "0046d300",
    "function_entry": true
   },
   {
@@ -5291,6 +5627,14 @@
    "population": "population-22",
    "bound": "own frozen bound (population-22)",
    "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0046d300",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<int>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -5360,14 +5704,6 @@
   },
   {
    "kind": "split",
-   "entry": "0046d300",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/0046d300.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
-  {
-   "kind": "split",
    "entry": "0046d880",
    "bytes": 39,
    "population": "population-4442",
@@ -5420,8 +5756,8 @@
  ],
  "stand_in_reference_count": 3,
  "residual_split": {
-  "rows": 12,
-  "bytes": 698
+  "rows": 11,
+  "bytes": 618
  },
  "residual_flipped": {
   "rows": 0,

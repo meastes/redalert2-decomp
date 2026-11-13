@@ -169,13 +169,19 @@
    "padding_bytes": 2
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVParticleClass@@@@QAE_NABQAVParticleClass@@@Z",
+   "entry": "0060d050",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?get@Storage_60d0a0@@QAEPAXIPAI@Z",
    "entry": "0060d0a0",
    "body_bytes": 74,
    "padding_bytes": 6
   }
  ],
- "code_bytes": 8528,
+ "code_bytes": 8608,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1796,18 +1802,17 @@
    "population": "population-16",
    "bound": "own frozen bound (population-16)",
    "options": "joined under the unit's /GR (frozen without it)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "0060d050",
    "bytes": 80,
    "population": "population-19",
-   "source": "src/recovered/0060d050.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<ParticleClass *>::Add (shared/vector_class.hpp)"
   }
  ],
+ "residuals": [],
  "unit_functions": 31,
  "data_unproven": [
   {
@@ -1853,8 +1858,8 @@
  ],
  "stand_in_reference_count": 5,
  "residual_split": {
-  "rows": 1,
-  "bytes": 80
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

@@ -1615,6 +1615,12 @@
    "padding_bytes": 4
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@VCell@@@@QAE_NABVCell@@@Z",
+   "entry": "0056ba30",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "??8?$VectorClass@PAVCellClass@@@@UBE_NABV0@@Z",
    "entry": "0056ba80",
    "body_bytes": 62,
@@ -1813,7 +1819,7 @@
    "padding_bytes": 15
   }
  ],
- "code_bytes": 144304,
+ "code_bytes": 144384,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -20741,6 +20747,14 @@
    "population": "population-15",
    "bound": "own frozen bound (population-15)",
    "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0056ba30",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<Cell>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -20807,14 +20821,6 @@
    "population": "population-2913",
    "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/SubzoneTrackingStruct_Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2913)"
-  },
-  {
-   "kind": "split",
-   "entry": "0056ba30",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/0056ba30.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -21060,8 +21066,8 @@
  ],
  "stand_in_reference_count": 20,
  "residual_split": {
-  "rows": 22,
-  "bytes": 1984
+  "rows": 21,
+  "bytes": 1904
  },
  "residual_flipped": {
   "rows": 0,

@@ -456,13 +456,19 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z",
+   "entry": "00663540",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "??4?$VectorClass@VCell@@@@QAEAAV0@ABV0@@Z",
    "entry": "00663590",
    "body_bytes": 124,
    "padding_bytes": 4
   }
  ],
- "code_bytes": 31712,
+ "code_bytes": 31792,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -5637,6 +5643,13 @@
    "bytes": 93,
    "population": "population-28",
    "bound": "own frozen bound (population-28)"
+  },
+  {
+   "entry": "00663540",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<TechnoTypeClass *>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -5663,14 +5676,6 @@
    "population": "population-42",
    "source": "src/recovered/scenario/Clear_All_Waypoints.cpp",
    "cause": "held by population-42; not joined: does not compile in the unit: accepted.cpp(2899) : error C2084: function 'void __fastcall __fastcall seed_00663220::Clear_All_Waypoints_00663220(int)' already has a body"
-  },
-  {
-   "kind": "split",
-   "entry": "00663540",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/00663540.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   }
  ],
  "unit_functions": 83,
@@ -5776,8 +5781,8 @@
  ],
  "stand_in_reference_count": 14,
  "residual_split": {
-  "rows": 4,
-  "bytes": 1021
+  "rows": 3,
+  "bytes": 941
  },
  "residual_flipped": {
   "rows": 0,

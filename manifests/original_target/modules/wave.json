@@ -281,9 +281,15 @@
    "entry": "007246d0",
    "body_bytes": 93,
    "padding_bytes": 3
+  },
+  {
+   "symbol": "?Add@?$DynamicVectorClass@PAVCellClass@@@@QAE_NABQAVCellClass@@@Z",
+   "entry": "00724730",
+   "body_bytes": 80,
+   "padding_bytes": 0
   }
  ],
- "code_bytes": 10512,
+ "code_bytes": 10592,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1825,18 +1831,17 @@
    "population": "population-28",
    "bound": "own frozen bound (population-28)",
    "options": "joined under the unit's /GR (frozen without it)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "00724730",
    "bytes": 80,
    "population": "population-19",
-   "source": "src/recovered/00724730.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<CellClass *>::Add (shared/vector_class.hpp)"
   }
  ],
+ "residuals": [],
  "unit_functions": 50,
  "data_unproven": [
   {
@@ -1868,8 +1873,8 @@
  ],
  "stand_in_reference_count": 2,
  "residual_split": {
-  "rows": 1,
-  "bytes": 80
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

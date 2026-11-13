@@ -167,9 +167,15 @@
    "entry": "00413590",
    "body_bytes": 99,
    "padding_bytes": 13
+  },
+  {
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "entry": "004137b0",
+   "body_bytes": 80,
+   "padding_bytes": 0
   }
  ],
- "code_bytes": 4208,
+ "code_bytes": 4288,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -465,6 +471,42 @@
    "function_entry": true
   },
   {
+   "site": "006f7800",
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "target": "004137b0",
+   "function_entry": true
+  },
+  {
+   "site": "006f6d00",
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "target": "004137b0",
+   "function_entry": true
+  },
+  {
+   "site": "006f6d00",
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "target": "004137b0",
+   "function_entry": true
+  },
+  {
+   "site": "006f6d00",
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "target": "004137b0",
+   "function_entry": true
+  },
+  {
+   "site": "006f7b80",
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "target": "004137b0",
+   "function_entry": true
+  },
+  {
+   "site": "006f7ec0",
+   "symbol": "?Add@?$DynamicVectorClass@PAVTechnoClass@@@@QAE_NABQAVTechnoClass@@@Z",
+   "target": "004137b0",
+   "function_entry": true
+  },
+  {
    "site": "0052fca0",
    "symbol": "?Unknown_004131E0@AircraftTrackerClass@@QAEXPAVFootClass@@@Z",
    "target": "004131e0",
@@ -682,6 +724,14 @@
    "population": "population-3817",
    "bound": "own frozen bound (population-3817)",
    "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004137b0",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<TechnoClass *>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -708,14 +758,6 @@
    "population": "population-3943",
    "source": "src/recovered/classes/UnknownTracker839EA0/Clear.cpp",
    "cause": "tried alone, the unit does not compile or verify with it: compile failed: accepted.cpp(289) : error C2084: function 'void __thiscall UnknownTracker839EA0::Clear_00413540(void)' already has a body"
-  },
-  {
-   "kind": "split",
-   "entry": "004137b0",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/004137b0.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   }
  ],
  "unit_functions": 31,
@@ -735,8 +777,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 3,
-  "bytes": 417
+  "rows": 2,
+  "bytes": 337
  },
  "residual_flipped": {
   "rows": 1,

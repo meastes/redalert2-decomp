@@ -624,6 +624,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE_NABQAVVoxelAnimTypeClass@@@Z",
+   "entry": "00653450",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?ID@?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@UAEHABQAVVoxelAnimTypeClass@@@Z",
    "entry": "006534a0",
    "body_bytes": 38,
@@ -684,6 +690,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVSmudgeTypeClass@@@@QAE_NABQAVSmudgeTypeClass@@@Z",
+   "entry": "00653840",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?ID@?$DynamicVectorClass@PAVSmudgeTypeClass@@@@UAEHABQAVSmudgeTypeClass@@@Z",
    "entry": "00653890",
    "body_bytes": 38,
@@ -729,6 +741,12 @@
    "symbol": "?Resize@?$DynamicVectorClass@PAVTerrainTypeClass@@@@UAE_NHPBQAVTerrainTypeClass@@@Z",
    "entry": "00653aa0",
    "body_bytes": 176,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Add@?$DynamicVectorClass@PAVTerrainTypeClass@@@@QAE_NABQAVTerrainTypeClass@@@Z",
+   "entry": "00653b50",
+   "body_bytes": 80,
    "padding_bytes": 0
   },
   {
@@ -876,7 +894,7 @@
    "padding_bytes": 6
   }
  ],
- "code_bytes": 83008,
+ "code_bytes": 83248,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -10894,6 +10912,12 @@
   },
   {
    "site": "006daf60",
+   "symbol": "?Add@?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE_NABQAVVoxelAnimTypeClass@@@Z",
+   "target": "00653450",
+   "function_entry": true
+  },
+  {
+   "site": "006daf60",
    "symbol": "??0?$TypeList@PAVVoxelAnimTypeClass@@@@QAE@ABV0@@Z",
    "target": "00654570",
    "function_entry": true
@@ -11148,6 +11172,12 @@
    "site": "006de260",
    "symbol": "??0?$TypeList@PAVVoxelAnimTypeClass@@@@QAE@XZ",
    "target": "00652a70",
+   "function_entry": true
+  },
+  {
+   "site": "006de260",
+   "symbol": "?Add@?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE_NABQAVVoxelAnimTypeClass@@@Z",
+   "target": "00653450",
    "function_entry": true
   },
   {
@@ -12479,6 +12509,27 @@
    "bytes": 74,
    "population": "population-16",
    "bound": "own frozen bound (population-16)"
+  },
+  {
+   "entry": "00653450",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<VoxelAnimTypeClass *>::Add (shared/vector_class.hpp)"
+  },
+  {
+   "entry": "00653840",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<SmudgeTypeClass *>::Add (shared/vector_class.hpp)"
+  },
+  {
+   "entry": "00653b50",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<TerrainTypeClass *>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -12529,30 +12580,6 @@
    "population": "population-28",
    "source": "src/recovered/word_storage/InitializeWordStorage_00653340.cpp",
    "cause": "frozen in another population's inventory pass (population-28)"
-  },
-  {
-   "kind": "split",
-   "entry": "00653450",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/00653450.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
-  {
-   "kind": "split",
-   "entry": "00653840",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/00653840.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
-  {
-   "kind": "split",
-   "entry": "00653b50",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/00653b50.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -12636,8 +12663,8 @@
  ],
  "stand_in_reference_count": 7,
  "residual_split": {
-  "rows": 12,
-  "bytes": 878
+  "rows": 9,
+  "bytes": 638
  },
  "residual_flipped": {
   "rows": 0,
