@@ -96,6 +96,7 @@ void enhancement_set(const char *key, const char *value)
 #endif
 #ifdef RA2_NATIVE_GAME
 #include <string>
+extern "C" int ra2_enh_sidebar_height(int screen_height);   // platform/sdl/enhancements.cpp
 void ra2_enhancements_store(std::string (*get)(const char *), void (*set)(const char *, const char *));
 #endif
 
@@ -260,6 +261,16 @@ int main(int argc, char **argv)
             }
             int gw = 0, gh = 0;
             app::game_resolution(r.w, r.h, scale, gw, gh);
+            // Game interface size (enhancements, C3): a sidebar column shown larger than the
+            // map takes more of the width, so the game's width gives that back (never below 800).
+            {
+                int sidebar = ra2_enh_sidebar_height(gh);
+                if (sidebar > 0 && sidebar < gh) {
+                    double ratio = (double)gh / sidebar;
+                    int narrower = ((int)(gw - 168 * (ratio - 1) + 0.5)) & ~7;
+                    gw = narrower < 800 ? 800 : narrower;
+                }
+            }
             fprintf(stderr, "app: usable %.0fx%.0f points (window %dx%d), scale %g\n", r.w, r.h, ww, wh, scale);
             app::set_ini_resolution(ra2port::write_dir() ? ra2port::write_dir() : app::game_write_dir().c_str(), folder, gw, gh);
             ra2_sdl_host_touch_options(scale, save_ui_scale, 180);

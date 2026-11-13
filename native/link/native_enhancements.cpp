@@ -144,3 +144,20 @@ void Native_Enhancements_Button_Text(HWND options)
 {
     set_text(options, 0x7F80, "ENHANCEMENTS");
 }
+
+// The sidebar surface's height for a screen this tall (Game interface size, C3): the
+// screen's own height unless the interface is larger than the map (the host then shows
+// the sidebar column that much larger). Called by native fixups at the sidebar surface
+// allocations (Allocate_Surfaces' callers) and the sidebar layout's callers (0x006F4C90).
+extern "C" __attribute__((weak)) int ra2_enh_sidebar_height(int screen_height) { return screen_height; }
+int Native_Sidebar_Height(int screen_height)
+{
+    return ra2_enh_sidebar_height(screen_height);
+}
+// startup.cpp's call site sits in C linkage (its unit's extern "C" block): the same function
+// under the plain C name.
+extern "C" int Native_Sidebar_Height_C(int screen_height) __asm__("_Native_Sidebar_Height");
+int Native_Sidebar_Height_C(int screen_height)
+{
+    return ra2_enh_sidebar_height(screen_height);
+}

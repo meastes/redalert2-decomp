@@ -18,6 +18,7 @@
 
 namespace ra2port { void set_key_state(int vk, bool down); }
 void ra2_enhancements_start();   // platform/sdl/enhancements.cpp
+bool ra2_enh_sidebar_split(int picture_height, double *ratio);   // platform/sdl/enhancements.cpp
 // A scripted point "@ID..." as game pixels (port/src/run_progress.cpp asks the
 // skirmish harness); 0 when it has no answer.
 extern "C" int ra2port_resolve_point(const char *spec, int *x, int *y);
@@ -89,6 +90,14 @@ Uint64 checkpoint_period_ms = 0, last_checkpoint_ms = 0;
 hostos::Rect usable = {0, 0, 800, 600};
 hostos::Rect picture = {0, 0, 800, 600};
 int pic_w = 800, pic_h = 600;     // the game picture's size in game pixels
+// The split layout (Game interface size above 1x, platform/sdl/enhancements.cpp): in play the
+// game's sidebar surface is shorter than the screen, and the sidebar column (the picture's right
+// kSidebarWidth pixels, its top pic_h / split_ratio rows) is shown split_ratio times larger than
+// the map. picture is then the whole window area used; split_scale is the map's scale.
+constexpr int kSidebarWidth = 168;
+bool split_on = false;            // drawn and mapped split now (in play, no dialog up)
+bool split_fitted = false;        // the window was sized for the split picture
+double split_ratio = 1.0, split_scale = 1.0;
 bool layout_dirty = true;
 
 // The touch controls (Scout1248): on where the screen is touched (iOS), or with
@@ -200,6 +209,10 @@ void fit_window(int width, int height)
 {
     if (!window || is_fullscreen()) return;
     int w = width, h = height;
+    // The split layout's window: the map at one point per pixel, the sidebar column larger.
+    double ratio = 1.0;
+    split_fitted = ra2_enh_sidebar_split(height, &ratio);
+    if (split_fitted) w = (int)(width - kSidebarWidth + kSidebarWidth * ratio + 0.5);
     // RA2_NATIVE_WINDOW_ZOOM=<factor> (tests): the window that many times the picture, so
     // the picture is scaled (tests/enhancements_frames.py compares the scaling modes).
     static const double zoom = getenv("RA2_NATIVE_WINDOW_ZOOM") ? atof(getenv("RA2_NATIVE_WINDOW_ZOOM")) : 0.0;
@@ -265,16 +278,46 @@ void update_layout()
         if (system_toolbar) sync_toolbar();
     }
     if (system_toolbar) hostos::toolbar_place(usable);
-    double scale = SDL_min(usable.w / pic_w, usable.h / pic_h);
-    picture = hostos::Rect{usable.x + (usable.w - pic_w * scale) / 2, usable.y + (usable.h - pic_h * scale) / 2, pic_w * scale, pic_h * scale};
+    // Split (Game interface size): in play with no dialog up and a sidebar surface shorter
+    // than the screen. Dialogs in play draw over the whole picture, which is then shown whole.
+    split_ratio = 1.0;
+    split_on = !ra2port_menu_shown() && ra2_enh_sidebar_split(pic_h, &split_ratio);
+    double pw = split_on ? pic_w - kSidebarWidth + kSidebarWidth * split_ratio : pic_w;
+    double scale = SDL_min(usable.w / pw, usable.h / pic_h);
+    split_scale = scale;
+    picture = hostos::Rect{usable.x + (usable.w - pw * scale) / 2, usable.y + (usable.h - pic_h * scale) / 2, pw * scale, pic_h * scale};
 }
+// The sidebar column's left edge in window points (split layout).
+double split_edge() { return picture.x + (pic_w - kSidebarWidth) * split_scale; }
 void window_to_game(float wx, float wy, float *gx, float *gy)
 {
+    if (split_on && wx >= split_edge()) {
+        double s = split_scale * split_ratio;
+        *gx = (float)(pic_w - kSidebarWidth + (wx - split_edge()) / s);
+        *gy = (float)((wy - picture.y) / s);
+        return;
+    }
+    if (split_on) {
+        *gx = (float)((wx - picture.x) / split_scale);
+        *gy = (float)((wy - picture.y) / split_scale);
+        return;
+    }
     *gx = picture.w > 0 ? (float)((wx - picture.x) * pic_w / picture.w) : wx;
     *gy = picture.h > 0 ? (float)((wy - picture.y) * pic_h / picture.h) : wy;
 }
 void game_to_window(float gx, float gy, float *wx, float *wy)
 {
+    if (split_on && gx >= pic_w - kSidebarWidth) {
+        double s = split_scale * split_ratio;
+        *wx = (float)(split_edge() + (gx - (pic_w - kSidebarWidth)) * s);
+        *wy = (float)(picture.y + gy * s);
+        return;
+    }
+    if (split_on) {
+        *wx = (float)(picture.x + gx * split_scale);
+        *wy = (float)(picture.y + gy * split_scale);
+        return;
+    }
     *wx = (float)(picture.x + gx * picture.w / pic_w);
     *wy = (float)(picture.y + gy * picture.h / pic_h);
 }
@@ -1082,13 +1125,38 @@ void present_now(const void *pixels, int width, int height, int pitch)
         tex_w = width;
         tex_h = height;
     }
+    // The split layout follows the game: the window is refitted when the sidebar surface's
+    // height changes for this picture (a game starting), the layout when a dialog in play
+    // opens or closes.
+    {
+        double ratio = 1.0;
+        bool possible = ra2_enh_sidebar_split(pic_h, &ratio);
+        if (possible != split_fitted) {
+            fit_window(pic_w, pic_h);
+            layout_dirty = true;
+        }
+        if ((possible && !ra2port_menu_shown()) != split_on) layout_dirty = true;
+    }
     if (layout_dirty) update_layout();
     if (pixels) SDL_UpdateTexture(texture, nullptr, pixels, pitch);
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
     float density = pixel_density();
     SDL_FRect dst = {(float)(picture.x * density), (float)(picture.y * density), (float)(picture.w * density), (float)(picture.h * density)};
-    if (texture) SDL_RenderTexture(renderer, texture, nullptr, &dst);
+    if (texture && split_on) {
+        // The map at split_scale; the sidebar column's rows that its surface holds at
+        // split_ratio times that, filling the height.
+        float map_w = (float)(pic_w - kSidebarWidth);
+        float side_h = (float)(pic_h / split_ratio);
+        SDL_FRect map_src = {0, 0, map_w, (float)pic_h};
+        SDL_FRect map_dst = {dst.x, dst.y, (float)(map_w * split_scale * density), dst.h};
+        SDL_FRect side_src = {map_w, 0, (float)kSidebarWidth, side_h};
+        SDL_FRect side_dst = {(float)(split_edge() * density), dst.y, (float)(kSidebarWidth * split_ratio * split_scale * density), dst.h};
+        SDL_RenderTexture(renderer, texture, &map_src, &map_dst);
+        SDL_RenderTexture(renderer, texture, &side_src, &side_dst);
+    } else if (texture) {
+        SDL_RenderTexture(renderer, texture, nullptr, &dst);
+    }
     draw_overlay(density);
     // RA2_NATIVE_WINDOW_DUMP=<file> (test runs): every 2 s, the whole window
     // as drawn (device pixels: the scaling, letterbox and fullscreen) to
