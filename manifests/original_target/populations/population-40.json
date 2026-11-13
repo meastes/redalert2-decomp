@@ -4,8 +4,8 @@
     "id": "population-40",
     "inventory_sha256": "a6e83d732959f1475aeb0c48bcfb990e9e75a3c13374eabebd19ad7f943521f1",
     "gaps_sha256": "d61d0da403b90e2409ab0cfa93e9dac80f1c06f0588399193bd138173c322f82",
-    "historical_population_sha256": "8a32770141280e877f205282c2e808f4d1492e01d4abc3e4d0e943655eae1604",
-    "historical_acceptance_sha256": "3c51fa0f0a0b9aceef3e66ce992b4bcda02d48cb7cf1450167e96b133003b8a3"
+    "historical_population_sha256": "419a9bc35a81244ae8be45dff84a39873be4db4ebacbeac0053a0aa6e1291083",
+    "historical_acceptance_sha256": "30f79f8b7d2f2b013bc2c4de551d2759b595d98794c08fafc570e97f2769b5aa"
   },
   "references": {
     "?FUN_004010a0@": 4198560,
@@ -292,7 +292,20 @@
     "?Audio_Event_Type_Loops_Forever_00406660@seed_00406660@@YIIH@Z": 4220512,
     "?FUN_0040e180@Owner_0040e180@seed_0040e180@@QAEXH@Z": 4252032,
     "?FUN_004010a0@seed_004010a0@@YIIPAE@Z": 4198560,
-    "__ramp_corners": 8339828
+    "__ramp_corners": 8339828,
+    "??_GLayerClass@@UAEPAXI@Z": 4844672,
+    "?Owner@TechnoClass@@UBEHXZ": 7107616,
+    "?FUN_0040caf0@seed_0040caf0@@YIXPAH@Z": 4246256,
+    "?Owner@AbstractClass@@UBEHXZ": 4260400,
+    "?x@?1???A?$IndexClass@HPAUINISection@INIClass@@@@QBEABQAUINISection@INIClass@@ABH@Z@4PAU23@A": 11712044,
+    "?x@?1???A?$IndexClass@HPAUINIEntry@INIClass@@@@QBEABQAUINIEntry@INIClass@@ABH@Z@4PAU23@A": 11712048,
+    "??_7LayerClass@@6B@": 7989352,
+    "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
+    "?x@?1???A?$IndexClass@JPAVAbstractClass@@@@QBEABQAVAbstractClass@@ABJ@Z@4PAV2@A": 11712040,
+    "_?unknown@?3??Faction_Name@@YIABVWstring@@H@Z@4V2@A": 11709704,
+    "_?unknown@?3??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709652,
+    "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,
+    "??_ELayerClass@@UAEPAXI@Z": 4844672
   },
   "regions": [
     {
@@ -556,13 +569,13 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "cf95f14663a9abe381f1c796cc609b128ad8335a5705ca791ee0f517c218d274",
       "relocations": [],
-      "source_sha256": "808cd487fb88917e1a2f52e2355b9800442521c36bbacb1dd272a6ef1b655a56",
+      "source_sha256": "54a5c8de386ca0b8474350c5b371851ba41191f06ac729264937ae5235d4ddd3",
       "source": "src/recovered/classes/LayerClass/0040caf0.cpp",
       "source_order": 6857,
       "population": "population-40",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 4252032,

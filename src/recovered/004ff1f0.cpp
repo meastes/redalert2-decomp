@@ -16,10 +16,10 @@ extern unsigned int  FUN_004ff1e0(void);
 
 bool  FUN_004ff1f0(void)
 {
-    char cVar1;
+    char result_byte;
 
-    cVar1 = (char)(FUN_004ff1e0());
-    return cVar1 == '\0';
+    result_byte = (char)(FUN_004ff1e0());
+    return result_byte == '\0';
 }
 
 }  // namespace seed_004ff1f0

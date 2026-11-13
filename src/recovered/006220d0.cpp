@@ -12,9 +12,9 @@ namespace seed_006220d0 {
 
 extern "C" void* PTR_DAT_007a8620;
 
-unsigned char * __fastcall FUN_006220d0(int param_1)
+unsigned char * __fastcall FUN_006220d0(int index)
 {
-    return (unsigned char *)((&PTR_DAT_007a8620)[param_1]);
+    return (unsigned char *)((&PTR_DAT_007a8620)[index]);
 }
 
 }  // namespace seed_006220d0

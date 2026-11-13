@@ -10,10 +10,10 @@
 
 namespace seed_004c2030 {
 
-unsigned int __fastcall FUN_004c2030(int param_1)
+unsigned int __fastcall FUN_004c2030(int object_address)
 {
-    if (0 < *(int *)(param_1 + 0x6c)) {
-        return **(unsigned int **)(param_1 + 0x60);
+    if (0 < *(int *)(object_address + 0x6c)) {
+        return **(unsigned int **)(object_address + 0x60);
     }
     return 0;
 }
