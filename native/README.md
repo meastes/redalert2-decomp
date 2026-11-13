@@ -1135,7 +1135,17 @@ The toolchain is the extracted llvm-mingw release (20261020, macOS universal), f
 `RA2_LLVM_MINGW` or under the main checkout's `private/toolchains/llvm-mingw-20261020/`;
 nothing is installed. SDL3 is built statically from source, as for iOS. `RA2_WINDOWS_GUI=ON`
 links for the GUI subsystem (no console; the test runs' logs need the console, the default).
-The checks (ctest) are not registered for this cross build.
+
+Checks (C7): `ctest --test-dir build/native-win` runs on the Mac. `native-census`,
+`native-enhancements-frames` and `native-enhancements-settings` run the .exe under Wine, each
+in a fresh prefix of its own under `build/native-win/wine/` (`tests/wine.py`), and are skipped
+when no Wine is found (`RA2_NATIVE_WINE`, cache or environment, else `wine` on PATH, else the
+Wine bundle under the main checkout's `private/tools/wine-11.18`; a local test host, never
+shipped). `native-link-closure` compares the Windows closure with the Mac baseline
+(`--target=windows`: Win64's `long long` is the Mac's 64-bit `long`), `native-vtable-views`
+reads the .exe's COFF names. The unit checks (core, asm, view audit) are the Mac build's. What
+Wine cannot check (a real window, audio, fullscreen, DPI scaling) is listed with commands in
+`platform/win/REAL_WINDOWS_CHECKS.md`.
 
 What the Windows build adds (`cmake/windows.cmake`, `platform/win/`):
 - **Dialect** (`dialect_win.hpp`, forced before the prelude): `__GNUC__` for the mingw-w64
@@ -1161,6 +1171,11 @@ What the Windows build adds (`cmake/windows.cmake`, `platform/win/`):
   intptr_t/uintptr_t) to their Win64 spelling, and applies aliases as `-alternatename`
   directives. Repeated definitions keep the first in link order (`--allow-multiple-definition`,
   weaken_duplicates.py's rule). The main thread's stack is 8 MiB, as on macOS.
+- **Initialiser order** (`ctors_win.c`, C7): the units' static initialisers run in link order,
+  the original's `_initterm` order, as dyld runs them on macOS. The mingw-w64 runtime runs the
+  `.ctors` list backwards (the trace went #3609 down to #0); ctors_win.c replaces its
+  `__main`/`__do_global_ctors` and runs the prioritised entries (libc++'s) first, as the runtime
+  does, then the plain ones forwards. `RA2_NATIVE_INIT_TRACE=1` under Wine prints the Mac's trace.
 
 Known differences: SDL's IME and keyboard-layout version checks call ImmGetContext,
 ImmNotifyIME and GetFileVersionInfo*/VerQueryValueA by their plain names and get the port's
