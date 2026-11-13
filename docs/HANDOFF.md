@@ -22,6 +22,13 @@ Earlier owner periods are in [history/](history/).
    the lane re-verify at the HEAD it will land on.
 6. Post the status in the AGENTS.md "Status format" at the next landing or hand-back.
 
+## In flight (owner, 2026-11-13 ~10:40Z): start here after a compaction
+
+- Main cebe906f2. Landed today: codex1 r1986-r1993 (names, Ghidra header removal); own-bound joins 1,242 rows / 169 units (874 under the unit's /GR); address-free renames 849 files (1,816 address-named files remain: 1,545 seed/view names, 250 collisions, 21 other; overload suffixes declined until real names); native: interface size (v2 part 1), sidebar tooltip fix, x86_64 Windows build (llvm-mingw 20261020 in private/toolchains, user-approved download).
+- Lanes: C4 map zoom (enhancements v2 part 2; dialog 800x600 swap or fixed-step fallback); N2 names-only transliteration (units not codex1's, not lane N's); G2 remaining non-exact drafts and stale drafts. Pacing (review 10:07Z): under pace, one extra Opus lane, a second if the next 5-hour window ends under 60; show points/hour per status.
+- Windows: codex1 transliteration then the 30 placeholder redefinitions (ROUTE_A_OWN_JOINS.md); codex4 native Windows exe smoke test (drop/native-win-508a6b96f), then native re-checks. Re-key coordination paths only with rename_files.py rekey-text --scope assignments --scope status.
+- Known flakes under load: native-enhancements-frames (ORIGINAL frame 0, dialog area) and native-census timeout; both pass alone. Hand to the native lane.
+
 ## Owner state (2026-11-04 01:30Z): start here
 
 - **Numbers.** 80.68% matched .text (see STATUS.md), up from 67.38% at the account switch below. The queue is empty; [STATUS.md](STATUS.md) has current figures.
