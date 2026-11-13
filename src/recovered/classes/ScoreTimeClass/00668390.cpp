@@ -13,19 +13,19 @@
 
 namespace seed_00668390 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  FUN_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a928c;
 
-struct Owner_00668390 { unsigned int * FUN_00668390(unsigned char param_2); };
+struct Owner_00668390 { unsigned int * FUN_00668390(unsigned char deletion_flags); };
 
-unsigned int * Owner_00668390::FUN_00668390(unsigned char param_2)
+unsigned int * Owner_00668390::FUN_00668390(unsigned char deletion_flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007a928c);
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a928c);
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
     }
-    return param_1;
+    return object_words;
 }
 
 }  // namespace seed_00668390

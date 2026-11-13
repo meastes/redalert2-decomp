@@ -16,15 +16,15 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetDlgItem(int, int);  /
 extern "C" __declspec(dllimport) unsigned int __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
 extern "C" void* PTR_LAB_007d1598;
 
-void __fastcall FUN_0069a780(HWND param_1, int param_2, unsigned int param_3)
+void __fastcall FUN_0069a780(HWND parent_window, int control_id, unsigned int format_argument)
 {
     HWND hWnd;
-    unsigned char local_40 [64];
+    unsigned char text_buffer [64];
 
-    FUN_00783764((int)(local_40), (int)(&PTR_LAB_007d1598), (int)(param_3));
-    hWnd = (HWND)(GetDlgItem((int)(param_1), (int)(param_2)));
+    FUN_00783764((int)(text_buffer), (int)(&PTR_LAB_007d1598), (int)(format_argument));
+    hWnd = (HWND)(GetDlgItem((int)(parent_window), (int)(control_id)));
                                         /* WARNING: Subroutine does not return */
-    SendMessageA((int)(hWnd), (int)(0x4b2), (int)(0), (int)((LPARAM)local_40));
+    SendMessageA((int)(hWnd), (int)(0x4b2), (int)(0), (int)((LPARAM)text_buffer));
 }
 
 }  // namespace seed_0069a780

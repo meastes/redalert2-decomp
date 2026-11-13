@@ -15,7 +15,7 @@ namespace seed_00698cd0 {
 
 extern void __cdecl FUN_00698cf0(void);
 struct Callee_0069a430 { unsigned int FUN_0069a430(); };
-extern unsigned int  FUN_0078298a(unsigned int param_1);
+extern unsigned int  FUN_0078298a(unsigned int callback_address);
 extern "C" unsigned int DAT_00abd4c0;
 extern "C" unsigned int DAT_00abd4c4;
 

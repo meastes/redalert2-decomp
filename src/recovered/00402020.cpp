@@ -10,9 +10,9 @@
 
 namespace seed_00402020 {
 
-unsigned int __fastcall FUN_00402020(int param_1)
+unsigned int __fastcall FUN_00402020(int object_address)
 {
-    return *(unsigned int *)(param_1 + 0x14);
+    return *(unsigned int *)(object_address + 0x14);
 }
 
 }  // namespace seed_00402020
