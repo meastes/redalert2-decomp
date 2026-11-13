@@ -520,6 +520,9 @@ void release_button(int b)
     button_down[b] = false;
     ra2port::set_key_state(b ? 0x02 : 0x01, false);
     ra2port::post_message(ra2port::main_window(), b ? 0x0205 : 0x0202, 0, mouse_lparam(held[b].x, held[b].y));   // WM_RBUTTONUP / WM_LBUTTONUP
+    // Start the one-shot expiry after the actual release is queued. A quick tap's
+    // release may wait for game frames in release_held_buttons.
+    if (b == 0 && toggles[kAttackMove].on) attack_move_clear_at = SDL_GetTicks() + 250;
 }
 // The game has seen the button held: two game frames ran since the press, or
 // none ran for 50 ms (the menus read the queue only).
@@ -661,10 +664,6 @@ void touch_button(int b, bool down, float x, float y)
     }
     fprintf(stderr, "touch: %s %s at %.0f,%.0f\n", b ? "right" : "left", down ? "down" : "up", x, y);
     mouse_button(b, down, x, y);
-    // Attack-move lasts one order: the left click that gives it clears it, once the game
-    // has read the release with the keys still down (it gives the order on the release,
-    // reading the keys then: about a quarter second later, pump_events).
-    if (b == 0 && !down && toggles[kAttackMove].on) attack_move_clear_at = SDL_GetTicks() + 250;
 }
 void touch_pan_logged(float dx, float dy, float x, float y)
 {

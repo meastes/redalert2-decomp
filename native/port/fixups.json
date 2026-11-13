@@ -2837,13 +2837,6 @@
    "verified": false
   },
   {
-   "source": "src/recovered/cctooltip.cpp",
-   "old": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n",
-   "new": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n            int Native_Tooltip_Y(int region_x, int x, int width, int y, int screen_right);   // NATIVE (C3): link/native_enhancements.cpp\n            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n",
-   "why": "Native addition (C3, Game interface size; not original behaviour): CCToolTip::Show 0x0046DFC0 places a tip for a region (a sidebar cameo or button) beside it, at the region's y. With the interface larger than the map the sidebar column is shown that many times larger than the map (host.cpp split layout), so a sidebar tip drawn on the map side of the boundary sat at the sidebar's y on the map's scale, too high. Native_Tooltip_Y scales that y by the sidebar's ratio for a sidebar region whose tip lands on the map side; at interface 1x (the default and ORIGINAL) it returns y unchanged.",
-   "verified": false
-  },
-  {
    "source": "src/recovered/display.cpp",
    "old": "    unknown_rect_839630 = rect;\n    if (unknown_tactical_83996c != 0) {\n",
    "new": "    Rect Native_Map_View(Rect const &rect);   // NATIVE (C4): link/native_map_zoom.cpp\n    unknown_rect_839630 = Native_Map_View(rect);\n    if (unknown_tactical_83996c != 0) {\n",
@@ -2971,8 +2964,8 @@
   },
   {
    "source": "src/recovered/cctooltip.cpp",
-   "old": "            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n    }\n    return true;\n",
-   "new": "            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n        Native_Tooltip_Zoom(area == &unknown_rect_839630, &record->unknown_00, &record->unknown_04, record->unknown_08, record->unknown_0c);\n    }\n    return true;\n",
+   "old": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n    }\n    return true;\n",
+   "new": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n        Native_Tooltip_Zoom(area == &unknown_rect_839630, &record->unknown_00, &record->unknown_04, record->unknown_08, record->unknown_0c);\n    }\n    return true;\n",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: CCToolTip::Show 0x0046DFC0 places a tip for the map side in screen pixels (a command bar button's above the bar, a sidebar button's left of the sidebar); with the view zoomed such a tip lies outside the view, so Native_Tooltip_Zoom moves it into the view at the same place on screen. Unchanged at 1x.",
    "verified": false
   },
@@ -2981,6 +2974,13 @@
    "old": "    unknown_int_83962c = unknown_int_839634 + unknown_int_83963c + unknown_int_7add84 - 0x9E;\n",
    "new": "    unknown_int_83962c = Native_Sidebar_Bottom(unknown_int_839634 + unknown_int_83963c) + unknown_int_7add84 - 0x9E;\n",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar keeps its height. SidebarClass::Unknown_0067B910 takes the view's bottom edge (0x00839634 + 0x0083963C) as the command bar's top; Native_Sidebar_Bottom answers the tactical rectangle's bottom while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. Found by the played check: after a load while zoomed the sidebar was laid out for the view's height.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/loaddlg.cpp",
+   "old": "                                    WWMessageBox(L\" \").Process(StringTable::Load_String(\"TXT_ERROR_LOADING_GAME\", 0, \"D:\\\\Ra2\\\\LoadDlg.CPP\", 0x218),\n                                        StringTable::Load_String(\"TXT_OK\", 0, \"D:\\\\Ra2\\\\LoadDlg.CPP\", 0x218), 0, 0, false);\n                                    ShowWindow(dialog, 0);\n                                    State = -1;",
+   "new": "                                    WWMessageBox(L\" \").Process(StringTable::Load_String(\"TXT_ERROR_LOADING_GAME\", 0, \"D:\\\\Ra2\\\\LoadDlg.CPP\", 0x218),\n                                        StringTable::Load_String(\"TXT_OK\", 0, \"D:\\\\Ra2\\\\LoadDlg.CPP\", 0x218), 0, 0, false);\n                                    ShowWindow(dialog, 5);   /* NATIVE: the list stays shown after the error (codex4 R684, C5) */\n                                    State = -1;",
+   "why": "Native load-error recovery (codex4 R684; not original behaviour): LoadOptionsClass's dialog loop (LoadDlg.CPP 0x218) shows the dialog for TXT_ERROR_LOADING_GAME and then hides it again while its State = -1 loop goes on, so after OK nothing of the load dialog was left to click (Back hit no control) and the game sat on an empty screen (real Windows native exe, a save with its CONTENTS stream missing). Natively the dialog stays shown, so another save or Back can be chosen. Applied by C5 after the Mac gates.",
    "verified": false
   }
  ]
