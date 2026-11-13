@@ -561,7 +561,7 @@
   },
   {
    "site": "006ac800",
-   "symbol": "?FUN_0040ff90@seed_006ac800@@YIXXZ",
+   "symbol": "?AbstractClass_dtor_0040ff90@seed_006ac800@@YIXXZ",
    "target": "0040ff90",
    "function_entry": true
   },
@@ -645,7 +645,7 @@
   },
   {
    "site": "006ac400",
-   "symbol": "?FUN_004100c0@seed_006ac400@@YGIHHH@Z",
+   "symbol": "?AbstractClass_Save_004100c0@seed_006ac400@@YGIHHH@Z",
    "target": "004100c0",
    "function_entry": true
   },
@@ -693,7 +693,7 @@
   },
   {
    "site": "006e9380",
-   "symbol": "?FUN_00410180@seed_006e9380@@YGIPAH0@Z",
+   "symbol": "?AbstractClass_GetSizeMax_00410180@seed_006e9380@@YGIPAH0@Z",
    "target": "00410180",
    "function_entry": true
   },
@@ -2278,7 +2278,7 @@
   {
    "site": "006ac800",
    "target": "0040ff90",
-   "symbol": "?FUN_0040ff90@seed_006ac800@@YIXXZ",
+   "symbol": "?AbstractClass_dtor_0040ff90@seed_006ac800@@YIXXZ",
    "module_symbol": "??1AbstractClass@@UAE@XZ"
   },
   {
@@ -2296,13 +2296,13 @@
   {
    "site": "006ac400",
    "target": "004100c0",
-   "symbol": "?FUN_004100c0@seed_006ac400@@YGIHHH@Z",
+   "symbol": "?AbstractClass_Save_004100c0@seed_006ac400@@YGIHHH@Z",
    "module_symbol": "?Save@AbstractClass@@UAGJPAUIStream@@H@Z"
   },
   {
    "site": "006e9380",
    "target": "00410180",
-   "symbol": "?FUN_00410180@seed_006e9380@@YGIPAH0@Z",
+   "symbol": "?AbstractClass_GetSizeMax_00410180@seed_006e9380@@YGIPAH0@Z",
    "module_symbol": "?GetSizeMax@AbstractClass@@UAGJPATULARGE_INTEGER@@@Z"
   }
  ],

@@ -183,25 +183,25 @@
   },
   {
    "site": "00726ac0",
-   "symbol": "?FUN_00639510@seed_00726ac0@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726ac0@@YIXXZ",
    "target": "00639510",
    "function_entry": true
   },
   {
    "site": "00726af0",
-   "symbol": "?FUN_00639510@seed_00726af0@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726af0@@YIXXZ",
    "target": "00639510",
    "function_entry": true
   },
   {
    "site": "00726b40",
-   "symbol": "?FUN_00639510@seed_00726b40@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726b40@@YIXXZ",
    "target": "00639510",
    "function_entry": true
   },
   {
    "site": "00726b70",
-   "symbol": "?FUN_00639510@seed_00726b70@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726b70@@YIXXZ",
    "target": "00639510",
    "function_entry": true
   },
@@ -231,7 +231,7 @@
   },
   {
    "site": "0072b0c0",
-   "symbol": "?FUN_00639510@seed_0072b0c0@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_0072b0c0@@YIXXZ",
    "target": "00639510",
    "function_entry": true
   },
@@ -267,7 +267,7 @@
   },
   {
    "site": "00730310",
-   "symbol": "?FUN_00639510@seed_00730310@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00730310@@YIXXZ",
    "target": "00639510",
    "function_entry": true
   },
@@ -2077,31 +2077,31 @@
   {
    "site": "00726ac0",
    "target": "00639510",
-   "symbol": "?FUN_00639510@seed_00726ac0@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726ac0@@YIXXZ",
    "module_symbol": "??1rc_ptr_base@@UAE@XZ"
   },
   {
    "site": "00726af0",
    "target": "00639510",
-   "symbol": "?FUN_00639510@seed_00726af0@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726af0@@YIXXZ",
    "module_symbol": "??1rc_ptr_base@@UAE@XZ"
   },
   {
    "site": "00726b40",
    "target": "00639510",
-   "symbol": "?FUN_00639510@seed_00726b40@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726b40@@YIXXZ",
    "module_symbol": "??1rc_ptr_base@@UAE@XZ"
   },
   {
    "site": "00726b70",
    "target": "00639510",
-   "symbol": "?FUN_00639510@seed_00726b70@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00726b70@@YIXXZ",
    "module_symbol": "??1rc_ptr_base@@UAE@XZ"
   },
   {
    "site": "0072b0c0",
    "target": "00639510",
-   "symbol": "?FUN_00639510@seed_0072b0c0@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_0072b0c0@@YIXXZ",
    "module_symbol": "??1rc_ptr_base@@UAE@XZ"
   },
   {
@@ -2113,7 +2113,7 @@
   {
    "site": "00730310",
    "target": "00639510",
-   "symbol": "?FUN_00639510@seed_00730310@@YIXXZ",
+   "symbol": "?rc_ptr_base_dtor_00639510@seed_00730310@@YIXXZ",
    "module_symbol": "??1rc_ptr_base@@UAE@XZ"
   }
  ],

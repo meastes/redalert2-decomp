@@ -146,20 +146,12 @@ int ConnectionClass::Send_Packet(void *buf, int buflen, int ack_req, unsigned ch
 }
 
 
-extern char const received_ack_format_007d32e8[];
-extern char const no_ack_queue_full_007d32a0[];
-extern char const queue_failed_007d325c[];
-extern char const connect_source_007d328c[];
-extern char const invalid_packet_code_007d3158[];
-extern char const ack_queue_full_007d3218[];
-extern char const queue_receive_error_007d31d4[];
-extern char const sending_ack_format_007d31a0[];
 int ConnectionClass::Receive_Packet(void *buf, int buflen)
 {
     CommHeaderType *packet = (CommHeaderType *)buf;
     if (packet->MagicNumber != MagicNum) { ++unknown_18; return 0; }
     if (packet->Code == PACKET_ACK) {
-        Debug_Printf(received_ack_format_007d32e8, packet->PacketID);
+        Debug_Printf("Received ACK for packet %d\n", packet->PacketID);
         for (int index = 0; index < Queue->SendCount; ++index) {
             SendQueueType *entry = Queue->Get_Send(index);
             if (entry && packet->PacketID == ((CommHeaderType *)entry->Buffer)->PacketID
@@ -173,11 +165,11 @@ int ConnectionClass::Receive_Packet(void *buf, int buflen)
     if (packet->Code == PACKET_DATA_NOACK) {
         if (Queue->MaxReceive - Queue->ReceiveCount <= 1) {
             ++unknown_14;
-            Debug_Printf(no_ack_queue_full_007d32a0);
+            Debug_Printf("Error - ConnectClass::Receive_Packet Queue full on PACKET_DATA_NOACK\n");
             return 0;
         }
         if (!Queue->Queue_Receive(buf, buflen, 0, 0)) {
-            Debug_Printf(queue_failed_007d325c, connect_source_007d328c, 0x14c);
+            Debug_Printf("Error - unable to queue incoming packet. %s %s\n", "D:\\Ra2\\Connect.CPP", 0x14c);
             ++unknown_14;
             return 0;
         }
@@ -196,11 +188,11 @@ int ConnectionClass::Receive_Packet(void *buf, int buflen)
                     goto send_ack;
             }
             if (Queue->MaxReceive - Queue->ReceiveCount <= 1 && packet->PacketID != LastSeqID + 1) {
-                Debug_Printf(ack_queue_full_007d3218);
+                Debug_Printf("Error - ConnectClass::Receive_Packet Queue full on PACKET_DATA_ACK\n");
                 return 0;
             }
             if (!Queue->Queue_Receive(buf, buflen, 0, 0)) {
-                Debug_Printf(queue_receive_error_007d31d4);
+                Debug_Printf("Error - ConnectClass::Receive_Packet Queue->Queue_Receive error\n");
                 return 0;
             }
             ++NumRecAck;
@@ -232,11 +224,11 @@ send_ack:
         ack.PacketID = receivedID;
         if (unknown_flag_a3fba8) ack.unknown_03 = packet->unknown_03;
         else ack.unknown_03 = 0;
-        Debug_Printf(sending_ack_format_007d31a0, receivedID, ack.unknown_03);
+        Debug_Printf("Sending ACK for packet %d to be forwarded to %02x\n", receivedID, ack.unknown_03);
         Send((char *)&ack, sizeof(ack), 0, 0, this == unknown_connection_a409c4, 0);
         return 1;
     }
-    Debug_Printf(invalid_packet_code_007d3158);
+    Debug_Printf("Error - ConnectClass::Receive_Packet did not understand packet->Code\n");
     return 0;
 }
 

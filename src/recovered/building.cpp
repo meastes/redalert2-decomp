@@ -2296,7 +2296,6 @@ bool BuildingClass::unknown_slot77(int action, Cell const *arg2, Cell const *arg
 
 // 00440140: select a reachable rally cell and queue the building's target event.
 // Full original body is 777 bytes, including both queue-add paths, plus 7 NOPs.
-extern char const unknown_rally_speech_007cf810[];
 void BuildingClass::unknown_440140(Cell const *cell, bool announce)
 {
     int speed = 0;
@@ -2314,7 +2313,7 @@ void BuildingClass::unknown_440140(Cell const *cell, bool announce)
         return;
     }
     if (announce && House->Is_Player_Control() && !Type->ConstructionYard) {
-        Speech_Play_Name(unknown_rally_speech_007cf810,-1,-1);
+        Speech_Play_Name("EVA_NewRallyPointEstablished",-1,-1);
     }
 }
 
@@ -2972,10 +2971,6 @@ extern "C" char const unknown_turret_separator_007cf730[];
 extern "C" unsigned int grand_turret_frames_007acab0[32];
 extern "C" Cell grand_none_0084ed10;
 extern "C" Cell grand_south_step_00851a80;
-extern "C" char const grand_eva_nuclear_007cf87c[];
-extern "C" char const grand_eva_iron_007cf864[];
-extern "C" char const grand_eva_weather_007cf84c[];
-extern "C" char const grand_eva_chrono_007cf830[];
 // Aircraft heading member's original 9-byte body was independently reproduced.
 // No canonical rename or header migration has been applied.
 void BuildingClass::unknown_slot282(bool captured)
@@ -3064,10 +3059,10 @@ void BuildingClass::unknown_slot282(bool captured)
         (Type->SuperWeapon == -1 || !Supers[Type->SuperWeapon]->Type->AuxBuilding ||
          House->unknown_5460.unknown_func_491d10(Supers[Type->SuperWeapon]->Type->AuxBuilding->ArrayIndex) != 0)) {
         switch (Type->SuperWeapon) {
-        case 0: Speech_Play_Name(grand_eva_nuclear_007cf87c, -1, -1); break;
-        case 1: Speech_Play_Name(grand_eva_iron_007cf864, -1, -1); break;
-        case 2: Speech_Play_Name(grand_eva_weather_007cf84c, -1, -1); break;
-        case 3: Speech_Play_Name(grand_eva_chrono_007cf830, -1, -1); break;
+        case 0: Speech_Play_Name("EVA_NuclearSiloDetected", -1, -1); break;
+        case 1: Speech_Play_Name("EVA_IronCurtainDetected", -1, -1); break;
+        case 2: Speech_Play_Name("EVA_WeatherDeviceReady", -1, -1); break;
+        case 3: Speech_Play_Name("EVA_ChronosphereDetected", -1, -1); break;
         }
     }
     if (Type->WeaponsFactory && Type->Naval) {

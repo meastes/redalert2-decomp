@@ -1927,7 +1927,6 @@ int __fastcall Handle_Timeout(ConnManClass *net, UnknownFrameTiming *their)
 
 // Saved repeated-megamission unit lists; original006279D0.
 #include "shared/debug_printf.hpp"
-extern char const queue_cache_debug_007ecbcc[];
 bool __fastcall Unknown_006279D0(unsigned char *count, int *size, char *whom, char *units, bool save)
 {
     bool matched = false;
@@ -1963,7 +1962,7 @@ bool __fastcall Unknown_006279D0(unsigned char *count, int *size, char *whom, ch
             }
         }
         if (oldest == -1) oldest = 0;
-        Debug_Printf(queue_cache_debug_007ecbcc, *count, oldest);
+        Debug_Printf("Compress: Saving new megamission list with %d units to slot %d\n", *count, oldest);
         unknown_megamission_frames_aabe94[oldest] = Frame;
         memcpy(unknown_megamission_lists_a76ca8[oldest], whom, 5);
         memcpy(unknown_megamission_lists_a76ca8[oldest] + 5, units, *count * 5 - 5);

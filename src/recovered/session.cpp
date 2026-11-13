@@ -363,7 +363,6 @@ DynamicVectorClass<unsigned short const *>::DynamicVectorClass(unsigned size, un
 }
 extern "C" int session_ctor_trace_b26cbc[2048];
 extern "C" int session_ctor_trace_b291a4[64];
-extern "C" char const session_record_bin[];
 extern "C" char const session_empty[];
 UnknownSessionState::UnknownSessionState() : Mode(0)
 {
@@ -389,7 +388,7 @@ UnknownSessionState::UnknownSessionState() : Mode(0)
  memset(unknown_2ec,0,sizeof(unknown_2ec)); unknown_2e4=0; unknown_2e8=0;
  unknown_62c=false; unknown_62d=false; LoadGame=0; unknown_634=0;
  LastMessage[0]=0; WWChat=0;
- RecordFile.Set_Name(session_record_bin);
+ RecordFile.Set_Name("RECORD.BIN");
  Record=false; Play=false; Attract=false;
  unknown_236c=0; unknown_237c=false; NetProtect=true; NetOpen=false;
  HostName_2380[0]=0; GProductID=0; unknown_2824=0; unknown_290c=1; unknown_27b0=0x22e;
@@ -1085,17 +1084,10 @@ void __fastcall Read_Map_Header_006707d0(char const *filename, unsigned short *d
 
 
 // Read_Scenario_Descriptions00670C50: register maps from packet lists, archives and loose files.
-extern "C" char const session_missing_packet[];
 extern "C" wchar_t *__cdecl wcsncat(wchar_t *, wchar_t const *, unsigned int);
 void __fastcall Unknown_006FA0C0(wchar_t *buffer, char const *text, int length);
 void __fastcall Read_Map_Header_006707d0(char const *, unsigned short *, char *, char *, bool *, int *, int *);
-extern "C" char const session_missions[];
-extern "C" char const session_maps[];
-extern "C" char const session_pkt_pattern[];
-extern "C" char const session_mmx_pattern[];
-extern "C" char const session_base_mmx[];
 extern "C" char const session_pkt_ext[];
-extern "C" char const session_mpr_pattern[];
 extern "C" wchar_t const session_range_format[];
 extern "C" wchar_t const session_single_format[];
 extern "C" wchar_t const session_space[];
@@ -1135,30 +1127,30 @@ void UnknownSessionState::Read_Scenario_Descriptions()
     int max_players;
 
     Scenarios.Clear();
-    CCFileClass file(session_missions);
+    CCFileClass file("MISSIONS.PKT");
     if (file.Is_Available()) {
         ini.Load(file, false);
-        int count = ini.Entry_Count(session_maps);
+        int count = ini.Entry_Count("MultiMaps");
         for (int index = 0; index < count; index++) {
-            if (ini.Get_String(session_maps, ini.Get_Entry(session_maps, index), session_empty, name_buffer, sizeof(name_buffer))) {
+            if (ini.Get_String("MultiMaps", ini.Get_Entry("MultiMaps", index), session_empty, name_buffer, sizeof(name_buffer))) {
                 Scenarios.Add(new MultiMission(ini, name_buffer));
             }
         }
     }
     ini.Clear();
     file.Close();
-    HANDLE handle = FindFirstFileA(session_pkt_pattern, &block);
+    HANDLE handle = FindFirstFileA("*.PKT", &block);
     if (handle != (HANDLE)-1) {
         do {
             if (!(block.dwFileAttributes & 0x116)) {
                 char const *filename = block.cAlternateFileName;
                 if (strlen(filename) == 0) filename = block.cFileName;
-                if (_stricmp(filename, session_missions)) {
+                if (_stricmp(filename, "MISSIONS.PKT")) {
                     file.Set_Name(filename);
                     ini.Load(file, false);
-                    int count = ini.Entry_Count(session_maps);
+                    int count = ini.Entry_Count("MultiMaps");
                     for (int index = 0; index < count; index++) {
-                        if (ini.Get_String(session_maps, ini.Get_Entry(session_maps, index), session_empty, name_buffer, sizeof(name_buffer))) {
+                        if (ini.Get_String("MultiMaps", ini.Get_Entry("MultiMaps", index), session_empty, name_buffer, sizeof(name_buffer))) {
                             Scenarios.Add(new MultiMission(ini, name_buffer));
                         }
                     }
@@ -1169,7 +1161,7 @@ void UnknownSessionState::Read_Scenario_Descriptions()
     }
     ini.Clear();
     file.Close();
-    handle = FindFirstFileA(session_mmx_pattern, &block);
+    handle = FindFirstFileA("*.MMX", &block);
     int required_cd = CD::RequiredCD;
     CD::Set_Required_CD(-2);
     if (handle != (HANDLE)-1) {
@@ -1177,7 +1169,7 @@ void UnknownSessionState::Read_Scenario_Descriptions()
             if (!(block.dwFileAttributes & 0x116)) {
                 char const *filename = block.cAlternateFileName;
                 if (strlen(filename) == 0) filename = block.cFileName;
-                if (_stricmp(filename, session_base_mmx)) {
+                if (_stricmp(filename, "MISSIONS.MMX")) {
                     MixFileClass *archive = new MixFileClass(filename, &FastKey);
                     if (archive != 0) {
                         unknown_mixes_837480.Add(archive);
@@ -1189,9 +1181,9 @@ void UnknownSessionState::Read_Scenario_Descriptions()
                         file.Set_Name(packet_name);
                         if (file.Is_Available()) {
                             ini.Load(file, false);
-                            int count = ini.Entry_Count(session_maps);
+                            int count = ini.Entry_Count("MultiMaps");
                             for (int index = 0; index < count; index++) {
-                                if (ini.Get_String(session_maps, ini.Get_Entry(session_maps, index), session_empty, name_buffer, sizeof(name_buffer))) {
+                                if (ini.Get_String("MultiMaps", ini.Get_Entry("MultiMaps", index), session_empty, name_buffer, sizeof(name_buffer))) {
                                     MultiMission *mission = new MultiMission(ini, name_buffer);
                                     if (mission != 0) {
                                         if (mission->Get_Min_Players() != mission->Get_Max_Players()) {
@@ -1212,7 +1204,7 @@ void UnknownSessionState::Read_Scenario_Descriptions()
                             }
                             ini.Clear();
                         } else {
-                            Debug_Printf(session_missing_packet);
+                            Debug_Printf("Can't see .pkt inside .mmx!\n");
                         }
                     }
                 }
@@ -1223,7 +1215,7 @@ void UnknownSessionState::Read_Scenario_Descriptions()
     if (handle != (HANDLE)-1) FindClose(handle);
     ini.Clear();
     file.Close();
-    handle = FindFirstFileA(session_mpr_pattern, &block);
+    handle = FindFirstFileA("*.MPR", &block);
     bool official = false;
     if (handle != (HANDLE)-1) {
         do {

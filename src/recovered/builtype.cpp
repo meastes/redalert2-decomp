@@ -494,7 +494,6 @@ void BuildingTypeClass::unknown_func_4584d0(int index, int value0, int value1, i
 
 
 // Load the shared building depth shape and remap its nonzero pixels.
-extern "C" char const unknown_building_depth_filename_007cfdb0[];
 extern ShapeFileStruct *unknown_building_depth_shape_85029c;
 void BuildingTypeClass::unknown_func_458510()
 {
@@ -502,9 +501,9 @@ void BuildingTypeClass::unknown_func_458510()
         operator delete(unknown_building_depth_shape_85029c);
         unknown_building_depth_shape_85029c=0;
     }
-    int size=CCFileClass(unknown_building_depth_filename_007cfdb0).Size();
+    int size=CCFileClass("BUILDNGZ.SHP").Size();
     unknown_building_depth_shape_85029c=(ShapeFileStruct *)operator new(size);
-    memcpy(unknown_building_depth_shape_85029c,MixFileClass::Retrieve(unknown_building_depth_filename_007cfdb0),size);
+    memcpy(unknown_building_depth_shape_85029c,MixFileClass::Retrieve("BUILDNGZ.SHP"),size);
     unsigned char *pixels=(unsigned char *)unknown_building_depth_shape_85029c->Get_Frame_Data(0);
     int width=unknown_building_depth_shape_85029c->Get_Width();
     int height=unknown_building_depth_shape_85029c->Get_Height();

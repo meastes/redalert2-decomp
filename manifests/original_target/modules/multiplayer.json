@@ -1658,7 +1658,7 @@
   },
   {
    "site": "005aa780",
-   "symbol": "?FUN_005b6e20@seed_005aa780@@YIXXZ",
+   "symbol": "?MultiplayerGameMode_dtor_005b6e20@seed_005aa780@@YIXXZ",
    "target": "005b6e20",
    "function_entry": true
   },
@@ -1688,7 +1688,7 @@
   },
   {
    "site": "005aa760",
-   "symbol": "?FUN_005b6e20@seed_005aa760@@YIXXZ",
+   "symbol": "?MultiplayerGameMode_dtor_005b6e20@seed_005aa760@@YIXXZ",
    "target": "005b6e20",
    "function_entry": true
   },
@@ -1712,7 +1712,7 @@
   },
   {
    "site": "005aa720",
-   "symbol": "?FUN_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z",
+   "symbol": "?MultiplayerGameMode_ctor_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z",
    "target": "005b6cd0",
    "function_entry": true
   },
@@ -3365,7 +3365,7 @@
   {
    "site": "005aa780",
    "target": "005b6e20",
-   "symbol": "?FUN_005b6e20@seed_005aa780@@YIXXZ",
+   "symbol": "?MultiplayerGameMode_dtor_005b6e20@seed_005aa780@@YIXXZ",
    "module_symbol": "??1MultiplayerGameMode@@UAE@XZ"
   },
   {
@@ -3383,7 +3383,7 @@
   {
    "site": "005aa760",
    "target": "005b6e20",
-   "symbol": "?FUN_005b6e20@seed_005aa760@@YIXXZ",
+   "symbol": "?MultiplayerGameMode_dtor_005b6e20@seed_005aa760@@YIXXZ",
    "module_symbol": "??1MultiplayerGameMode@@UAE@XZ"
   },
   {
@@ -3395,7 +3395,7 @@
   {
    "site": "005aa720",
    "target": "005b6cd0",
-   "symbol": "?FUN_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z",
+   "symbol": "?MultiplayerGameMode_ctor_005b6cd0@Callee_005b6cd0@seed_005aa720@@QAEXIIIIEI@Z",
    "module_symbol": "??0MultiplayerGameMode@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z"
   },
   {

@@ -262,11 +262,67 @@
    "section": 51
   },
   {
+   "symbol": "??_C@_0EG@JJJM@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d3158",
+   "bytes": 70,
+   "kind": "string",
+   "section": 54
+  },
+  {
+   "symbol": "??_C@_0DD@CCEC@Sending?5ACK?5for?5packet?5?$CFd?5to?5be?5@",
+   "address": "007d31a0",
+   "bytes": 51,
+   "kind": "string",
+   "section": 55
+  },
+  {
+   "symbol": "??_C@_0EB@KLNL@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d31d4",
+   "bytes": 65,
+   "kind": "string",
+   "section": 56
+  },
+  {
+   "symbol": "??_C@_0EE@MADI@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d3218",
+   "bytes": 68,
+   "kind": "string",
+   "section": 57
+  },
+  {
+   "symbol": "??_C@_0DA@GDOO@Error?5?9?5unable?5to?5queue?5incoming@",
+   "address": "007d325c",
+   "bytes": 48,
+   "kind": "string",
+   "section": 58
+  },
+  {
+   "symbol": "??_C@_0BD@MDF@D?3?2Ra2?2Connect?4CPP?$AA@",
+   "address": "007d328c",
+   "bytes": 19,
+   "kind": "string",
+   "section": 59
+  },
+  {
+   "symbol": "??_C@_0EG@MBIH@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d32a0",
+   "bytes": 70,
+   "kind": "string",
+   "section": 60
+  },
+  {
+   "symbol": "??_C@_0BM@NHHA@Received?5ACK?5for?5packet?5?$CFd?6?$AA@",
+   "address": "007d32e8",
+   "bytes": 28,
+   "kind": "string",
+   "section": 61
+  },
+  {
    "symbol": "??_C@_0DE@IMCJ@ConnectionClass?3?3Service_Send_Qu@",
    "address": "007d3304",
    "bytes": 52,
    "kind": "string",
-   "section": 60
+   "section": 68
   }
  ],
  "data_ranges": [],
@@ -349,6 +405,54 @@
    "symbol": "??_C@_0BB@GHDM@NumSendAck?5?$DN?5?$CFd?6?$AA@",
    "address": "007d3144",
    "bytes": 17,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0EG@JJJM@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d3158",
+   "bytes": 70,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DD@CCEC@Sending?5ACK?5for?5packet?5?$CFd?5to?5be?5@",
+   "address": "007d31a0",
+   "bytes": 51,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0EB@KLNL@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d31d4",
+   "bytes": 65,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0EE@MADI@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d3218",
+   "bytes": 68,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DA@GDOO@Error?5?9?5unable?5to?5queue?5incoming@",
+   "address": "007d325c",
+   "bytes": 48,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BD@MDF@D?3?2Ra2?2Connect?4CPP?$AA@",
+   "address": "007d328c",
+   "bytes": 19,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0EG@MBIH@Error?5?9?5ConnectClass?3?3Receive_Pa@",
+   "address": "007d32a0",
+   "bytes": 70,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BM@NHHA@Received?5ACK?5for?5packet?5?$CFd?6?$AA@",
+   "address": "007d32e8",
+   "bytes": 28,
    "kind": "string"
   },
   {
@@ -499,38 +603,6 @@
   {
    "symbol": "?UnQueue_Send@CommBufferClass@@QAEHPAXPAHH01PAG@Z",
    "address": "00480550"
-  },
-  {
-   "symbol": "?ack_queue_full_007d3218@@3QBDB",
-   "address": "007d3218"
-  },
-  {
-   "symbol": "?connect_source_007d328c@@3QBDB",
-   "address": "007d328c"
-  },
-  {
-   "symbol": "?invalid_packet_code_007d3158@@3QBDB",
-   "address": "007d3158"
-  },
-  {
-   "symbol": "?no_ack_queue_full_007d32a0@@3QBDB",
-   "address": "007d32a0"
-  },
-  {
-   "symbol": "?queue_failed_007d325c@@3QBDB",
-   "address": "007d325c"
-  },
-  {
-   "symbol": "?queue_receive_error_007d31d4@@3QBDB",
-   "address": "007d31d4"
-  },
-  {
-   "symbol": "?received_ack_format_007d32e8@@3QBDB",
-   "address": "007d32e8"
-  },
-  {
-   "symbol": "?sending_ack_format_007d31a0@@3QBDB",
-   "address": "007d31a0"
   },
   {
    "symbol": "?unknown_connection_a409c4@@3PAVConnectionClass@@A",

@@ -852,32 +852,130 @@
    "section": 145
   },
   {
+   "symbol": "??_C@_0EG@PELC@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
+   "address": "007ce664",
+   "bytes": 70,
+   "kind": "string",
+   "section": 148
+  },
+  {
+   "symbol": "??_C@_0DB@JLLL@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
+   "address": "007ce6ac",
+   "bytes": 49,
+   "kind": "string",
+   "section": 149
+  },
+  {
+   "symbol": "??_C@_0DE@CJAB@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
+   "address": "007ce6e0",
+   "bytes": 52,
+   "kind": "string",
+   "section": 150
+  },
+  {
+   "symbol": "??_C@_0CB@NEJA@Do_MISSION_MOVE_Carryall?5?9?5LAND?6@",
+   "address": "007ce714",
+   "bytes": 33,
+   "kind": "string",
+   "section": 151
+  },
+  {
+   "symbol": "??_C@_0DH@KHHP@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce738",
+   "bytes": 55,
+   "kind": "string",
+   "section": 152
+  },
+  {
+   "symbol": "??_C@_0DF@OLFC@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce770",
+   "bytes": 53,
+   "kind": "string",
+   "section": 153
+  },
+  {
+   "symbol": "??_C@_0DG@CHLM@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce7a8",
+   "bytes": 54,
+   "kind": "string",
+   "section": 154
+  },
+  {
+   "symbol": "??_C@_0DF@LMPK@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce7e0",
+   "bytes": 53,
+   "kind": "string",
+   "section": 155
+  },
+  {
+   "symbol": "??_C@_0DM@EEKK@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce818",
+   "bytes": 60,
+   "kind": "string",
+   "section": 156
+  },
+  {
+   "symbol": "??_C@_0FC@KFKI@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce854",
+   "bytes": 82,
+   "kind": "string",
+   "section": 157
+  },
+  {
+   "symbol": "??_C@_0EG@ICAI@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce8a8",
+   "bytes": 70,
+   "kind": "string",
+   "section": 158
+  },
+  {
+   "symbol": "??_C@_0DJ@CIBM@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce8f0",
+   "bytes": 57,
+   "kind": "string",
+   "section": 159
+  },
+  {
+   "symbol": "??_C@_0DJ@OGKP@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce92c",
+   "bytes": 57,
+   "kind": "string",
+   "section": 160
+  },
+  {
+   "symbol": "??_C@_0CI@JIHH@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce968",
+   "bytes": 40,
+   "kind": "string",
+   "section": 161
+  },
+  {
    "symbol": "??_C@_0CE@FLLK@?$CFs?0?$CFs?0?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFs?0?$CFs?0?$CFd?0?$CFd?0?$CFd@",
    "address": "007ce990",
    "bytes": 36,
    "kind": "string",
-   "section": 197
+   "section": 211
   },
   {
    "symbol": "??_C@_04COF@None?$AA@",
    "address": "007ce9b4",
    "bytes": 5,
    "kind": "string",
-   "section": 198
+   "section": 212
   },
   {
    "symbol": "??_C@_02MECO@?$CFd?$AA@",
    "address": "007ce9bc",
    "bytes": 3,
    "kind": "string",
-   "section": 199
+   "section": 213
   },
   {
    "symbol": "??_C@_01KMAE@?0?$AA@",
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 202
+   "section": 216
   }
  ],
  "data_ranges": [],
@@ -1008,6 +1106,90 @@
    "symbol": "??_C@_0DG@HIJH@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
    "address": "007ce62c",
    "bytes": 54,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0EG@PELC@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
+   "address": "007ce664",
+   "bytes": 70,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DB@JLLL@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
+   "address": "007ce6ac",
+   "bytes": 49,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DE@CJAB@Do_MISSION_MOVE_Carryall?5?9?5LAND?5@",
+   "address": "007ce6e0",
+   "bytes": 52,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CB@NEJA@Do_MISSION_MOVE_Carryall?5?9?5LAND?6@",
+   "address": "007ce714",
+   "bytes": 33,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DH@KHHP@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce738",
+   "bytes": 55,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DF@OLFC@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce770",
+   "bytes": 53,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DG@CHLM@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce7a8",
+   "bytes": 54,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DF@LMPK@Do_MISSION_MOVE_Carryall?5?9?5FLY_T@",
+   "address": "007ce7e0",
+   "bytes": 53,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DM@EEKK@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce818",
+   "bytes": 60,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0FC@KFKI@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce854",
+   "bytes": 82,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0EG@ICAI@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce8a8",
+   "bytes": 70,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DJ@CIBM@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce8f0",
+   "bytes": 57,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0DJ@OGKP@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce92c",
+   "bytes": 57,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0CI@JIHH@Do_MISSION_MOVE_Carryall?5?9?5VALID@",
+   "address": "007ce968",
+   "bytes": 40,
    "kind": "string"
   },
   {
@@ -4172,62 +4354,6 @@
   {
    "symbol": "_strtok",
    "address": "00782ec2"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce664",
-   "address": "007ce664"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce6ac",
-   "address": "007ce6ac"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce6e0",
-   "address": "007ce6e0"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce714",
-   "address": "007ce714"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce738",
-   "address": "007ce738"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce770",
-   "address": "007ce770"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce7a8",
-   "address": "007ce7a8"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce7e0",
-   "address": "007ce7e0"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce818",
-   "address": "007ce818"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce854",
-   "address": "007ce854"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce8a8",
-   "address": "007ce8a8"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce8f0",
-   "address": "007ce8f0"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce92c",
-   "address": "007ce92c"
-  },
-  {
-   "symbol": "_unknown_aircraft_move_log_7ce968",
-   "address": "007ce968"
   },
   {
    "symbol": "_unknown_uuid_ILocomotion_7ce600",
