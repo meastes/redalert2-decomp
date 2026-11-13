@@ -372,6 +372,28 @@ def references_container_member(row):
     return any(CONTAINER_MEMBER_SYMBOL.search(r['symbol']) for r in row.get('relocations') or [])
 
 
+# Data-only bindings (review 2026-11-13, docs/DECISIONS.md "Data-only symbols bound by section
+# layout / bss by elimination"): `data_bound_by` {symbol: "layout" | "elimination"} with a
+# non-empty `data_bound_by_note` (the split into declarations is a hypothesis), the same on
+# every row of the source; the strict audit (data_bindings.py) checks the conditions.
+DATA_BOUND_BY_KEYS = ('data_bound_by', 'data_bound_by_note')
+
+
+def validate_data_bound_by(row, source_rows):
+    import data_bindings
+    if not any(row.get(k) is not None for k in DATA_BOUND_BY_KEYS):
+        require(not any(r.get('data_bound_by') for r in source_rows),
+                'data_bound_by must be on every row of its source: %08x' % row['entry'])
+        return
+    try:
+        data_bindings.declared([row])
+    except data_bindings.BindingRefused as error:
+        raise ValueError('%s: %08x' % (error, row['entry']))
+    require(all(r.get('data_bound_by') == row['data_bound_by'] and
+                r.get('data_bound_by_note') == row['data_bound_by_note'] for r in source_rows),
+            'data_bound_by differs between rows of one source: %08x' % row['entry'])
+
+
 def validate_declarations_only(row, data):
     """Refuse a declarations-only flag that disagrees with the row's source text and body;
     return whether the row is flagged."""
@@ -617,6 +639,7 @@ def validate_catalog(repository, catalog, modules=True):
         validate_count_calibrated(row)
         validate_split_declaration(row)
         validate_declarations_only(row, data)
+        validate_data_bound_by(row, module_rows.get(row['source'], ()))
         entries.add(va); orders.add(row['source_order'])
         cursor = va + row['full_extent_bytes']
     require(bool(entries), 'Empty canonical source catalog')

@@ -37,6 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from coff import Coff
 import catalog_io
+import data_bindings
 from verify_manifest import hierarchy_bit_only
 
 MODULES = REPOSITORY / 'manifests/original_target/modules.json'
@@ -173,7 +174,25 @@ def coverage(copies, ranges, original):
 
 
 def known_field(copy):
-    return {'known_difference': copy['known_difference']} if copy.get('known_difference') else {}
+    out = {'known_difference': copy['known_difference']} if copy.get('known_difference') else {}
+    if copy.get('bound_by'):
+        out['bound_by'] = copy['bound_by']
+    return out
+
+
+def data_only_bindings(coff, rows, bindings, rtti, original, source):
+    """The source's declared data-only bindings (data_bindings.py), {} when it declares none."""
+    declared = data_bindings.declared(rows)
+    if not declared:
+        return {}
+    extents = {}
+    for index, section in enumerate(coff.sections, 1):
+        symbols = data_bindings.section_symbols(coff, index)
+        for i, (value, name) in enumerate(symbols):
+            extents[name] = (symbols[i + 1][0] if i + 1 < len(symbols) else section['size']) - value
+    others = data_bindings.other_proven_copies(MAPS, source)
+    ends, starts = data_bindings.independent_items(bindings, rtti, others, extents.get)
+    return data_bindings.bind(coff, declared, bindings, original, ends, starts)
 
 
 def module_rows(catalog, source):
@@ -217,7 +236,13 @@ def ledger(build_dir, catalog, original, modules):
         bindings = dict(rows[0]['references'])
         bindings.update(rtti)
         module_code = {r['symbol']: r['entry'] for r in rows}
+        derived = data_only_bindings(coff, rows, bindings, rtti, original, item['source'])
+        bindings.update({n: a for n, (a, _, _) in derived.items()})
         copies, failures = prove_data(coff, bindings, original, module_code)
+        for c in copies:
+            kinds = sorted({derived[n][1] for n in c['names'] if n in derived})
+            if kinds:
+                c['bound_by'] = kinds
         ranges, outside = coverage(copies, item['ranges'], original)
         undefined = sorted(s['name'] for s in coff.symbols.values() if s['section'] == 0 and s['storage'] == 2
                            and s['name'] not in module_code)

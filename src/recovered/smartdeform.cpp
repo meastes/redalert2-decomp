@@ -21,6 +21,72 @@
 
 #include "shared/vector_elements.hpp"
 
+// Corner heights of each ramp shape, indexed by a cell's ramp number (TibSun
+// smartdeform.cpp _ramp_corners; values checked against the original image: a full
+// height of 30 pixels, half 15). _ramp_corners0 is all zero and sits in .bss.
+#define NUM_CORNERS 4
+#define RAMP_FULL_HEIGHT 30
+#define RAMP_HALF_HEIGHT (RAMP_FULL_HEIGHT / 2)
+#define RAMP_COUNT 21
+
+// A flat tile
+static int _ramp_corners0[NUM_CORNERS] = {00, 00, 00, 00};
+
+// Standard (two corners high).
+static int _ramp_corners1[NUM_CORNERS] = {00, RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT, 00};
+static int _ramp_corners2[NUM_CORNERS] = {00, 00, RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT};
+static int _ramp_corners3[NUM_CORNERS] = {RAMP_HALF_HEIGHT, 00, 00, RAMP_HALF_HEIGHT};
+static int _ramp_corners4[NUM_CORNERS] = {RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT, 00, 00};
+
+// Tile outside corners (one corner high).
+static int _ramp_corners5[NUM_CORNERS] = {00, 00, RAMP_HALF_HEIGHT, 00};
+static int _ramp_corners6[NUM_CORNERS] = {00, 00, 00, RAMP_HALF_HEIGHT};
+static int _ramp_corners7[NUM_CORNERS] = {RAMP_HALF_HEIGHT, 00, 00, 00};
+static int _ramp_corners8[NUM_CORNERS] = {00, RAMP_HALF_HEIGHT, 00, 00};
+
+// Tile inside corners (three corners high).
+static int _ramp_corners9[NUM_CORNERS] = {00, RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT};
+static int _ramp_corners10[NUM_CORNERS] = {RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT};
+static int _ramp_corners11[NUM_CORNERS] = {RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT};
+static int _ramp_corners12[NUM_CORNERS] = {RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT, RAMP_HALF_HEIGHT, 00};
+
+// Steep (two corners high, one corner double high).
+static int _ramp_corners13[NUM_CORNERS] = {00, RAMP_HALF_HEIGHT, RAMP_FULL_HEIGHT, RAMP_HALF_HEIGHT};
+static int _ramp_corners14[NUM_CORNERS] = {RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT, RAMP_FULL_HEIGHT};
+static int _ramp_corners15[NUM_CORNERS] = {RAMP_FULL_HEIGHT, RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT};
+static int _ramp_corners16[NUM_CORNERS] = {RAMP_HALF_HEIGHT, RAMP_FULL_HEIGHT, RAMP_HALF_HEIGHT, 00};
+
+// Double ramps (two corners high, alternating).
+static int _ramp_corners17[NUM_CORNERS] = {00, RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT};
+static int _ramp_corners18[NUM_CORNERS] = {RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT, 00};
+static int _ramp_corners19[NUM_CORNERS] = {00, RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT};
+static int _ramp_corners20[NUM_CORNERS] = {RAMP_HALF_HEIGHT, 00, RAMP_HALF_HEIGHT, 00};
+
+static int * _ramp_corners[RAMP_COUNT] = {
+    _ramp_corners0,
+    _ramp_corners1,
+    _ramp_corners2,
+    _ramp_corners3,
+    _ramp_corners4,
+    _ramp_corners5,
+    _ramp_corners6,
+    _ramp_corners7,
+    _ramp_corners8,
+    _ramp_corners9,
+    _ramp_corners10,
+    _ramp_corners11,
+    _ramp_corners12,
+    _ramp_corners13,
+    _ramp_corners14,
+    _ramp_corners15,
+    _ramp_corners16,
+    _ramp_corners17,
+    _ramp_corners18,
+    _ramp_corners19,
+    _ramp_corners20
+};
+
+
 // The unit's list of UndoInfoStruct (0x00ABCE18; name is a hypothesis).
 DynamicVectorClass<UndoInfoStruct> unknown_UndoInfoStruct_list_00abce18;
 
@@ -196,7 +262,6 @@ bool __fastcall unknown_undo_cell_free_685150(CellClass *cell, bool flag)
 // the cell's corner height times 15 and are locked unless the four cells
 // sharing the corner are free; the corners of position are marked as centre.
 
-extern int *unknown_ramp_corners_7f4174[19];
 extern int unknown_undo_rows_8286e0;
 
 void __fastcall Build_Deform_Grid_00685290(bool flag, Cell position)
@@ -230,7 +295,7 @@ void __fastcall Build_Deform_Grid_00685290(bool flag, Cell position)
                 && cell.Y >= Map.unknown_124 && cell.Y <= Map.unknown_124 + Map.unknown_12c) {
                 int ramp = Map[cell].unknown_11c;
                 int level = Map[cell].unknown_11b * 15;
-                value = *unknown_ramp_corners_7f4174[ramp] + level;
+                value = *_ramp_corners[ramp] + level;
                 if (!unknown_undo_cell_free_685150(&Map[cell], flag)
                     || !unknown_undo_cell_free_685150(&Map[cell - Cell(0, 1)], flag)
                     || !unknown_undo_cell_free_685150(&Map[cell - Cell(1, 1)], flag)
@@ -256,7 +321,6 @@ void __fastcall Build_Deform_Grid_00685290(bool flag, Cell position)
 // budget at the third corner, which leaves TPoint2D operator+ 0x0042ADD0 and
 // the bounds test 0x0058DA10 out of line from there on.
 
-extern int *unknown_ramp_corners_7f4174[19];
 extern int unknown_undo_rows_8286e0;
 
 void Init_Deform_Grid_RMG_00685600()
@@ -287,7 +351,7 @@ void Init_Deform_Grid_RMG_00685600()
             if (Generation_Cell_In_Bounds_0058da10(cell)) {
                 int ramp = Map[cell].unknown_11c;
                 int level = Map[cell].unknown_11b * 15;
-                value = *unknown_ramp_corners_7f4174[ramp] + level;
+                value = *_ramp_corners[ramp] + level;
                 if (Generation_Cell_In_Bounds_0058da10(position + Cell(0, -1))
                     && !unknown_undo_cell_open_6850b0(&Map[position + Cell(0, -1)], true)) {
                     grid->unknown_04 = 1;
@@ -322,7 +386,6 @@ void Init_Deform_Grid_RMG_00685600()
 #include "shared/tactical.hpp"
 
 extern Rect unknown_rect_839630;
-extern int *unknown_ramp_corners_7f4174[19];
 
 bool __fastcall Commit_Deform_Grid_00685ac0(bool forced, Cell center)
 {
@@ -398,7 +461,7 @@ bool __fastcall Commit_Deform_Grid_00685ac0(bool forced, Cell center)
                     heights[j] -= lowest;
                 }
                 for (int ramp = 0; ramp < 19; ramp++) {
-                    int *corners = unknown_ramp_corners_7f4174[ramp];
+                    int *corners = _ramp_corners[ramp];
                     if (corners[0] == heights[0] && corners[1] == heights[1]
                         && corners[2] == heights[2] && corners[3] == heights[3]) {
                         cell->unknown_11c = ramp;
@@ -454,7 +517,6 @@ bool __fastcall Commit_Deform_Grid_00685ac0(bool forced, Cell center)
 // its corners; then frees the grid.
 #include "shared/tileset_index.hpp"
 
-extern int *unknown_ramp_corners_7f4174[19];
 
 bool Commit_Deform_Grid_RMG_006863e0()
 {
@@ -493,7 +555,7 @@ bool Commit_Deform_Grid_RMG_006863e0()
                 heights[j] -= lowest;
             }
             for (int ramp = 0; ramp < 19; ramp++) {
-                int *corners = unknown_ramp_corners_7f4174[ramp];
+                int *corners = _ramp_corners[ramp];
                 if (corners[0] == heights[0] && corners[1] == heights[1]
                     && corners[2] == heights[2] && corners[3] == heights[3]) {
                     cell->unknown_11c = ramp;
