@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "513f4ffcd08a120d364b61a013886276441950f63cda93f633acd7adbaf99d6c",
-    "historical_acceptance_sha256": "e776f3f6595acf06ee5dc5c350182dd1dfd93a54dd0df40b074e1a3fe92cf167"
+    "historical_population_sha256": "4c52e5d622a970e324d0681fa07d9c4428663f685807704cc6a5071a7274a839",
+    "historical_acceptance_sha256": "b998fca931fe6b49f5dbe1e81e8554e948eb18fb8e49adaae6db758228864aef"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -11357,7 +11357,7 @@
     "?FUN_00781d3b@seed_005a6230@@YAXI@Z": 7871803,
     "?FUN_005ac390@seed_005ac390@@YGII@Z": 5948304,
     "_DAT_00a3d2b8": 10736312,
-    "?FUN_005b73a0@seed_005ac390@@YGIH@Z": 5993376,
+    "?CheckStartConditions_005b73a0@seed_005ac390@@YGIH@Z": 5993376,
     "?unknown_focus_next_tab_item_005def80@seed_005def80@@YI_NPAXI@Z": 6156160,
     "__imp__GetParent@4": 7972096,
     "__imp__GetNextDlgTabItem@12": 7972092,

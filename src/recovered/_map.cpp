@@ -80,12 +80,12 @@ MouseClass Map;
 // Map_0040d060.cpp; no source of its own.
 
 
-class Leaf_40d100 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_40d100::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 1; return eax; }
+class Leaf_40d100 { public: unsigned int get(unsigned int unused_argument); };
+unsigned int Leaf_40d100::get(unsigned int unused_argument) { unsigned int unused_this_address = (unsigned int)this; unsigned int return_value; unsigned int unused_value; return_value = 1; return return_value; }
 
 
-class Leaf_40d110 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_40d110::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 1; return eax; }
+class Leaf_40d110 { public: unsigned int get(unsigned int unused_argument); };
+unsigned int Leaf_40d110::get(unsigned int unused_argument) { unsigned int unused_this_address = (unsigned int)this; unsigned int return_value; unsigned int unused_value; return_value = 1; return return_value; }
 
 
 // ScrollClass::Init_IO (0x0040D140)

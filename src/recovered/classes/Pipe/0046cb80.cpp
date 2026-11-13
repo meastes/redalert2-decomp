@@ -8,17 +8,15 @@
 // Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
 #include "shared/ghidra_types.hpp"
 
 namespace seed_0046cb80 {
 
-void __fastcall FUN_0046cb80(int *param_1)
+void __fastcall FUN_0046cb80(int *pipe)
 {
                                         /* WARNING: Could not recover jumptable at 0x0046cb82. Too many branches */
                                         /* WARNING: Treating indirect jump as call */
-    (**(code **)(*param_1 + 4))();
+    (**(code **)(*pipe + 4))();
     return;
 }
 

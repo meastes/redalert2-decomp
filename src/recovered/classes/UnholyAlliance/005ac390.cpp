@@ -13,16 +13,16 @@
 
 namespace seed_005ac390 {
 
-extern unsigned int __stdcall FUN_005b73a0(int);
+extern unsigned int __stdcall CheckStartConditions_005b73a0(int);
 extern "C" char DAT_00a3d2b8;
 
-unsigned int __stdcall FUN_005ac390(unsigned int param_1)
+unsigned int __stdcall FUN_005ac390(unsigned int message_address)
 {
-    char cVar1;
+    char result_byte;
 
     if (DAT_00a3d2b8 != '\0') {
-        cVar1 = (char)(FUN_005b73a0((int)(param_1)));
-        if (cVar1 != '\0') {
+        result_byte = (char)(CheckStartConditions_005b73a0((int)(message_address)));
+        if (result_byte != '\0') {
             return 1;
         }
     }

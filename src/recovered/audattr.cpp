@@ -63,7 +63,7 @@ void __fastcall Audio_Level_Set_Combine(AudioLevelSet *set, AudioLevelSet *other
 
 
 class Leaf_401170 { public: void get(); };
-void Leaf_401170::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; edx = *(unsigned int*)(ecx); eax = 0xfffffffd; edx = (edx) & (eax); *(unsigned int*)(ecx) = edx; edx = *(unsigned int*)(ecx + 0x50); edx = (edx) & (eax); *(unsigned int*)(ecx + 0x50) = edx; edx = *(unsigned int*)(ecx + 0x28); edx = (edx) & (eax); *(unsigned int*)(ecx + 0x28) = edx; }
+void Leaf_401170::get() { unsigned int level_set_address = (unsigned int)this; unsigned int clear_changed_mask; unsigned int level_flags; level_flags = *(unsigned int*)(level_set_address); clear_changed_mask = 0xfffffffd; level_flags = (level_flags) & (clear_changed_mask); *(unsigned int*)(level_set_address) = level_flags; level_flags = *(unsigned int*)(level_set_address + 0x50); level_flags = (level_flags) & (clear_changed_mask); *(unsigned int*)(level_set_address + 0x50) = level_flags; level_flags = *(unsigned int*)(level_set_address + 0x28); level_flags = (level_flags) & (clear_changed_mask); *(unsigned int*)(level_set_address + 0x28) = level_flags; }
 
 
 // int AudioLevelSet::Scale_Frequency(int value) (0x00401190): value scaled by the frequency level's

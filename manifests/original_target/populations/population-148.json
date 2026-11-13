@@ -4,8 +4,8 @@
     "id": "population-148",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "d125fd9192e6c1615abd2a3b40c7551e500dfa46fff68b46cafacfc2ed131637",
-    "historical_acceptance_sha256": "c032b2d9ad69179ac89c126a8dfb626160dd0a0ab8b5ecc4e8a6453fa2e36c67"
+    "historical_population_sha256": "6b7f647b5d2881689516eac51c25476c28d0729690c916b79042628f55854e3a",
+    "historical_acceptance_sha256": "ca193bb7612c463c0602d72413d8732b2e4c2da7992bfbf20360a687176affbc"
   },
   "references": {
     "_DAT_008504a8": 8717480,
@@ -369,7 +369,7 @@
     "??0MultiplayerGameMode@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5991632,
     "??0UnholyAlliance@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5948208,
     "?FUN_005ac390@seed_005ac390@@YGII@Z": 5948304,
-    "?FUN_005b73a0@seed_005ac390@@YGIH@Z": 5993376,
+    "?CheckStartConditions_005b73a0@seed_005ac390@@YGIH@Z": 5993376,
     "??_7MultiplayerGameMode@@6B@": 8024504,
     "??_GMultiplayerGameMode@@UAEPAXI@Z": 6000144,
     "__ramp_corners": 8339828,
@@ -661,13 +661,13 @@
         {
           "offset": 15,
           "kind": 20,
-          "symbol": "?FUN_005b73a0@seed_005ac390@@YGIH@Z",
+          "symbol": "?CheckStartConditions_005b73a0@seed_005ac390@@YGIH@Z",
           "target": 5993376,
           "addend": 0,
           "resolved": 45053
         }
       ],
-      "source_sha256": "015d7d2adfd86575f4928d8c7518abf9bfe97cdac834d0831657f9f150302403",
+      "source_sha256": "17c9c489187193549ec2e232d3b9d0bbc926023ca98e50c6672765537634904a",
       "source": "src/recovered/classes/UnholyAlliance/005ac390.cpp",
       "source_order": 11622,
       "population": "population-148",
