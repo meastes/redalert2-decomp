@@ -34,10 +34,20 @@ class NamingTests(unittest.TestCase):
 
     def test_seed_and_view_names_keep_address(self):
         for symbol in ('?FUN_004010a0@seed_004010a0@@YIIPAE@Z', '?get@Leaf_4dd090@@QAEPAXI@Z',
-                       '?target@Call_6bc210_0@@QAEII@Z', '_$E2', '??HCoordStruct@@QBE?AU0@ABU0@@Z',
-                       '?Unknown_0047FCC0@@YGHUCoordStruct@@@Z'):
+                       '?target@Call_6bc210_0@@QAEII@Z', '_$E2', '??B?$TTimerClass@VSystemTimerClass@@@@QBEHXZ',
+                       '??_I@YGXPAXIHP6EX0@Z@Z', '?Unknown_0047FCC0@@YGHUCoordStruct@@@Z'):
             with self.subTest(symbol=symbol):
                 self.assertEqual(rf.new_name(row(symbol), False), (None, 'seed name'))
+
+    def test_operators_take_the_word_form(self):
+        self.assertEqual(rf.new_name(row('??HCoordStruct@@QBE?AU0@ABU0@@Z'), False), ('CoordStruct_operator_plus', None))
+        self.assertEqual(rf.new_name(row('??8HSVClass@@QBE_NABV0@@Z'), True), ('operator_equal', None))
+        self.assertEqual(rf.new_name(row('??9HSVClass@@QBE_NABV0@@Z'), True), ('operator_not_equal', None))
+        self.assertEqual(rf.new_name(row('??4PaletteClass@@QAEAAV0@ABV0@@Z'), True), ('operator_assign', None))
+        self.assertEqual(rf.new_name(row('??8?$VectorClass@N@@UBE_NABV0@@Z'), True), ('operator_equal', None))
+        self.assertEqual(rf.new_name(row('??A?$VectorClass@N@@QAEAANH@Z'), True), ('operator_index', None))
+        # a template class outside the class folders still has no spelling
+        self.assertEqual(rf.new_name(row('??8?$VectorClass@N@@UBE_NABV0@@Z'), False), (None, 'no spelling'))
 
     def test_address_tokens(self):
         self.assertTrue(rf.address_named('src/recovered/00405110.cpp'))

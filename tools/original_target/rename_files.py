@@ -21,7 +21,8 @@ namespace is not part of the name. Files that keep their address name (counted i
 "Address-named source files remaining"):
   - collision: the new name is not unique in its folder (case-insensitive, existing files included);
   - seed name: the function's own name is a placeholder (FUN_, a Leaf/Call/Cleanup view, a $E
-    initialiser, an operator, a name that is only an address);
+    initialiser, a conversion operator or array iterator, a name that is only an address);
+Operators take the word form (operator_equal, operator_not_equal, operator_assign, ...: OPERATORS).
   - no spelling: a template class outside the class folders (the folder spelling is unknown) or a
     row with no unit.
 Object bytes do not depend on the file name: every compile group is staged as accepted.cpp
@@ -45,6 +46,19 @@ SEED_NAMESPACE = re.compile(r'^seed_[0-9a-fA-F]{6,8}$')
 VIEW_CLASS = re.compile(r'^(?:Leaf|Call|Cleanup|Target|Append|Thunk|View)_[0-9a-fA-F]{6,8}(?:_\d+)?$')
 SPECIAL = {'?0': 'Constructor', '?1': 'Destructor', '?_G': 'Scalar_Deleting_Destructor',
            '?_E': 'Vector_Deleting_Destructor'}
+# Operators in the word form the tree's files already use (owner ruling 2026-11-13, DECISIONS
+# "Own-population rows frozen under another option set; wonline /GR; operator file names").
+# Conversion operators (??B, named by their target type) and the compiler's array iterators
+# (??_H, ??_I) have no word here and keep their address.
+OPERATORS = {'?2': 'operator_new', '?3': 'operator_delete', '?4': 'operator_assign', '?7': 'operator_not',
+             '?8': 'operator_equal', '?9': 'operator_not_equal', '?A': 'operator_index', '?C': 'operator_arrow',
+             '?D': 'operator_star', '?E': 'operator_increment', '?F': 'operator_decrement', '?G': 'operator_minus',
+             '?H': 'operator_plus', '?I': 'operator_and', '?K': 'operator_divide', '?L': 'operator_modulo',
+             '?M': 'operator_less', '?N': 'operator_less_equal', '?O': 'operator_greater',
+             '?P': 'operator_greater_equal', '?R': 'operator_call', '?X': 'operator_multiply_assign',
+             '?Y': 'operator_plus_assign', '?Z': 'operator_minus_assign', '?_0': 'operator_divide_assign',
+             '?_2': 'operator_and_assign', '?_3': 'operator_or_assign', '?U': 'operator_or',
+             '?S': 'operator_complement', '?_U': 'operator_new_array', '?_V': 'operator_delete_array'}
 TEXT_SUFFIXES = {'.json', '.tsv', '.md', '.cpp', '.hpp', '.h', '.txt', '.py', '.cmake', '.sh'}
 
 
@@ -66,6 +80,9 @@ def function_name(symbol):
     for code in ('?_G', '?_E', '?0', '?1'):
         if body.startswith(code):
             return SPECIAL[code], body[len(code):]
+    for code in sorted(OPERATORS, key=len, reverse=True):
+        if body.startswith(code):
+            return OPERATORS[code], body[len(code):]
     match = re.match(r'([A-Za-z_]\w*)@', body)
     return (match.group(1), body[match.end():]) if match else None
 
@@ -107,7 +124,7 @@ def new_name(row, in_class_folder):
     scopes = [x for x in scopes if not SEED_NAMESPACE.match(x)]
     if any(ADDRESS_TOKEN.search(x) for x in scopes):
         return None, 'seed name'
-    if method in SPECIAL.values() and not scopes:
+    if (method in SPECIAL.values() or method in OPERATORS.values()) and not scopes:
         return None, 'seed name'
     return '_'.join(list(reversed(scopes)) + [method]), None
 
