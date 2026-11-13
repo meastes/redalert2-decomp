@@ -2325,7 +2325,7 @@
    "entry": "006c0360",
    "bytes": 53,
    "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Clear_006c0360.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-2685)"
   },
   {
@@ -2349,7 +2349,7 @@
    "entry": "006c05f0",
    "bytes": 70,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_AITriggerTypeDistribution/VectorClass_AITriggerTypeDistribution_ID_object_006c05f0.cpp",
+   "source": "src/recovered/classes/VectorClass_AITriggerTypeDistribution/ID.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2365,7 +2365,7 @@
    "entry": "006c0660",
    "bytes": 285,
    "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Resize_006c0660.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-2685)"
   },
   {
@@ -2373,7 +2373,7 @@
    "entry": "006c0790",
    "bytes": 87,
    "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Add_006c0790.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/Add.cpp",
    "cause": "frozen in another population's inventory pass (population-2685)"
   },
   {
@@ -2381,7 +2381,7 @@
    "entry": "006c0830",
    "bytes": 84,
    "population": "population-3308",
-   "source": "src/recovered/classes/VectorClass_DiscreteDistributionClass_AITriggerTypeClass___DistributionObject_AITriggerTypeClass_ptr/VectorClass_DiscreteDistributionClass_AITriggerTypeClass___DistributionObject_AITriggerTypeClass_ptr_scalar_deleting_destructor_006c0830.cpp",
+   "source": "src/recovered/classes/VectorClass_DiscreteDistributionClass_AITriggerTypeClass___DistributionObject_AITriggerTypeClass_ptr/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3308)"
   },
   {
@@ -2389,7 +2389,7 @@
    "entry": "006c0890",
    "bytes": 59,
    "population": "population-3308",
-   "source": "src/recovered/classes/AITriggerTypeDistribution/AITriggerTypeDistribution_vector_deleting_destructor_006c0890.cpp",
+   "source": "src/recovered/classes/AITriggerTypeDistribution/Vector_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3308)"
   },
   {
@@ -2397,7 +2397,7 @@
    "entry": "006c09a0",
    "bytes": 162,
    "population": "population-3308",
-   "source": "src/recovered/classes/VectorClass_DiscreteDistributionClass_AITriggerTypeClass___DistributionObject_AITriggerTypeClass_ptr/VectorClass_DiscreteDistributionClass_AITriggerTypeClass___DistributionObject_AITriggerTypeClass_ptr_constructor_006c09a0.cpp",
+   "source": "src/recovered/classes/VectorClass_DiscreteDistributionClass_AITriggerTypeClass___DistributionObject_AITriggerTypeClass_ptr/Constructor.cpp",
    "cause": "held by population-3308; not joined: its population changes when it leaves"
   }
  ],

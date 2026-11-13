@@ -4,8 +4,8 @@
     "id": "population-4399",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "515427080d4e90a33eb6b32480db250c901b6a9cd90ababd1043edb02fdae2b2",
-    "historical_acceptance_sha256": "4b9731269ffefa947f0156210d858120d6e126a2a308ce59fe93155a4fdaec5c"
+    "historical_population_sha256": "9bcb4aa3286333d7b9f4f0d36a61038469995558c60dada6130649910cc83b4a",
+    "historical_acceptance_sha256": "d88e4edb2ab88f900e583a110522a98dad509a9978d2b3d3e24cdfc200038338"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3847,7 +3847,8 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
-    "??_EWinModemClass@@UAEPAXI@Z": 7558672
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -3885,12 +3886,12 @@
         }
       ],
       "source_sha256": "83c0a4aed1633006f041fe81b4c7e903083f70d040834158be0ae6210e00739a",
-      "source": "src/recovered/classes/VectorClass_DiskID/VectorClass_DiskID_constructor_00674aa0.cpp",
+      "source": "src/recovered/classes/VectorClass_DiskID/Constructor.cpp",
       "population": "population-4399",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_DiskID_constructor_00674aa0",
+      "semantic_name": "Constructor",
       "source_order": 233703,
       "declarations_only": true,
       "declarations_only_note": "the explicit constructor specialization would sit beside every generic VectorClass<DiskID> member, whose vtable is not an original copy here"

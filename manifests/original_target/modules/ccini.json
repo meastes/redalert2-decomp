@@ -5307,7 +5307,7 @@
    "entry": "0046cbb0",
    "bytes": 30,
    "population": "population-70",
-   "source": "src/recovered/classes/FileStraw/FileStraw_scalar_deleting_destructor_0046cbb0.cpp",
+   "source": "src/recovered/classes/FileStraw/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-70)"
   },
   {
@@ -5315,7 +5315,7 @@
    "entry": "0046cbd0",
    "bytes": 30,
    "population": "population-71",
-   "source": "src/recovered/classes/FilePipe/FilePipe_scalar_deleting_destructor_0046cbd0.cpp",
+   "source": "src/recovered/classes/FilePipe/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-71)"
   },
   {
@@ -5323,7 +5323,7 @@
    "entry": "0046cd40",
    "bytes": 42,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_RGBClass/DynamicVectorClass_RGBClass_Clear_0046cd40.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_RGBClass/Clear.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5331,7 +5331,7 @@
    "entry": "0046cd70",
    "bytes": 35,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_RGBClass/DynamicVectorClass_RGBClass_ID_pointer_0046cd70.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_RGBClass/ID.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {

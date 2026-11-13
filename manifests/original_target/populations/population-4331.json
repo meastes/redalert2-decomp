@@ -4,8 +4,8 @@
     "id": "population-4331",
     "inventory_sha256": "9839d639c391b8b8b3193638f5738b0fbe2f33d6f6a1abda6fe1797123972faa",
     "gaps_sha256": "9646ebca2fe4b1a9e0403ddd8616c054eb8dc01169f57d42ffdaa70d754edf6e",
-    "historical_population_sha256": "558df95f10e0695dedcc1783b0ea62c1ab6b6bb3b747507dd0d8cc005cc10552",
-    "historical_acceptance_sha256": "aac271285a35bc6d528a04d0b667f93c548d9593c62062dd5b78b80895018523"
+    "historical_population_sha256": "50e16b235b4393ff9e6c543b186a4883aeffa2b2c05f384ca038a23ab187c2e0",
+    "historical_acceptance_sha256": "6f96d676b82e6b567b92842a014151717adea03fa26771d1902adafa25149c66"
   },
   "references": {
     "?target@Call_402190_0@@QAEIXZ": 4198400,
@@ -603,7 +603,15 @@
     "?BlitForward@?$BlitTransXlat@G@@": 4743616,
     "?BlitForward@?$BlitTransXlat@G@@UBEXPAXPBXHH00HH@Z": 4743616,
     "__real@8@3ffe947ae147ae147800": 8049000,
-    "__real@8@3fe3c8000000c8000000": 8019992
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__ramp_corners": 8339828,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -624,12 +632,12 @@
       "full_extent_sha256": "480e3a87d36114b026780be96f21cb03a5bf3f3be592f314b4e57db4421a5029",
       "relocations": [],
       "source_sha256": "4fc9fcdb16a05eb6ede5bf08b55ca8bc71e392e2110dcb10834b48fbf638ce19",
-      "source": "src/recovered/classes/BlitTransXlat_unsigned_short/BlitTransXlat_BlitForward_004861c0.cpp",
+      "source": "src/recovered/classes/BlitTransXlat_unsigned_short/BlitForward.cpp",
       "population": "population-4331",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BlitTransXlat_BlitForward_004861c0",
+      "semantic_name": "BlitForward",
       "inline_asm": "evidenced",
       "inline_asm_citation": [
         "TibSun blitblit.h:2352",

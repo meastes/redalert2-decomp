@@ -7729,7 +7729,7 @@
    "entry": "00453cc0",
    "bytes": 42,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/DynamicVectorClass_ParticleSystemTypeClass_ptr_Clear_00453cc0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/Clear.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -7801,7 +7801,7 @@
    "entry": "00454050",
    "bytes": 176,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/DynamicVectorClass_ParticleSystemTypeClass_ptr_Resize_00454050.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/Resize.cpp",
    "cause": "held by population-4442; not joined: not emitted by the unit's own use of its lists"
   },
   {

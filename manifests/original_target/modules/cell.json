@@ -9456,7 +9456,7 @@
    "entry": "0045efe0",
    "bytes": 240,
    "population": "population-4462",
-   "source": "src/recovered/classes/BuildingTypeClass/BuildingTypeClass_Union_0045efe0.cpp",
+   "source": "src/recovered/classes/BuildingTypeClass/Union.cpp",
    "cause": "frozen in another population's inventory pass (population-4462)"
   },
   {
@@ -9464,7 +9464,7 @@
    "entry": "0047a130",
    "bytes": 38,
    "population": "population-4395",
-   "source": "src/recovered/classes/CellClass/CellClass_Cell_Tube_0047a130.cpp",
+   "source": "src/recovered/classes/CellClass/Cell_Tube.cpp",
    "cause": "frozen in another population's inventory pass (population-4395)"
   },
   {
@@ -9472,7 +9472,7 @@
    "entry": "0047a410",
    "bytes": 56,
    "population": "population-4429",
-   "source": "src/recovered/classes/CellClass/0047a410.cpp",
+   "source": "src/recovered/classes/CellClass/recover.cpp",
    "cause": "frozen in another population's inventory pass (population-4429)"
   },
   {
@@ -9480,7 +9480,7 @@
    "entry": "0047cf10",
    "bytes": 23,
    "population": "population-4352",
-   "source": "src/recovered/classes/CellClass/CellClass_Bridge_Adjusted_Height_0047CF10.cpp",
+   "source": "src/recovered/classes/CellClass/Bridge_Adjusted_Height.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
   }
  ],

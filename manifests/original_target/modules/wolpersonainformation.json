@@ -1964,7 +1964,7 @@
    "entry": "00739920",
    "bytes": 42,
    "population": "population-4391",
-   "source": "src/recovered/classes/PlayerProfile/PlayerProfile_Set_Server_00739920.cpp",
+   "source": "src/recovered/classes/PlayerProfile/Set_Server.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   },
   {
@@ -1972,7 +1972,7 @@
    "entry": "00739950",
    "bytes": 96,
    "population": "population-123",
-   "source": "src/recovered/classes/PlayerProfile/PlayerProfile_Set_Locale_00739950.cpp",
+   "source": "src/recovered/classes/PlayerProfile/Set_Locale.cpp",
    "cause": "frozen in another population's inventory pass (population-123)"
   },
   {
@@ -1980,7 +1980,7 @@
    "entry": "007399b0",
    "bytes": 21,
    "population": "population-4352",
-   "source": "src/recovered/classes/PlayerProfile/PlayerProfile_Set_Country_007399b0.cpp",
+   "source": "src/recovered/classes/PlayerProfile/Set_Country.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
   },
   {
@@ -1988,7 +1988,7 @@
    "entry": "007399d0",
    "bytes": 21,
    "population": "population-4352",
-   "source": "src/recovered/classes/PlayerProfile/PlayerProfile_Set_Color_007399d0.cpp",
+   "source": "src/recovered/classes/PlayerProfile/Set_Color.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
   },
   {
@@ -1996,7 +1996,7 @@
    "entry": "007399f0",
    "bytes": 93,
    "population": "population-42",
-   "source": "src/recovered/classes/PlayerProfile/PlayerProfile_Set_Ladder_007399f0.cpp",
+   "source": "src/recovered/classes/PlayerProfile/Set_Ladder.cpp",
    "cause": "frozen in another population's inventory pass (population-42)"
   },
   {

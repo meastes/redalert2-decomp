@@ -4,8 +4,8 @@
     "id": "population-27",
     "inventory_sha256": "5b41afa1757ff1a04d1bdf4723b42ae7795b7f46488a650b0b3e3786cdca48e0",
     "gaps_sha256": "76d1285f957de8fadd2cd3da1a2b1a99abfff8862513c9f58798826b8a4a1757",
-    "historical_population_sha256": "05949d004d8060208bb387c6604cb7fa6476b7790c408f7d1044412c390737f7",
-    "historical_acceptance_sha256": "34c7bcb20f1dfde9ada62385b916d07333b94b4c1c3322e89c2b47534971de84"
+    "historical_population_sha256": "5e677bf899dbe43f079ad7ff0b872bb151ada6b3764f17d3fcaf73211e7a9104",
+    "historical_acceptance_sha256": "7efb023265f62a4ee4092896cb90f3aba27949b75c079cab3391009c65fed044"
   },
   "references": {
     "_allocate_6918b0": 7872535,
@@ -2088,7 +2088,54 @@
     "??0FoggedObjectClass@@QAE@ABUCoordStruct@@HI@Z": 4981680,
     "??0FoggedObjectClass@@QAE@PAVAnimClass@@@Z": 4983536,
     "??0FoggedObjectClass@@QAE@PAVBuildingClass@@_N@Z": 4982384,
-    "??_7FoggedObjectClass@@6B@": 7999816
+    "??_7FoggedObjectClass@@6B@": 7999816,
+    "?GetClassID@EMPulseClass@@UAGJPAUGUID@@@Z": 4936512,
+    "?unknown_slot6@CommandClass@@UBE_NH@Z": 5353088,
+    "?unknown_slot7@PlanningModeCommandClass@@UBE_NH@Z": 5356000,
+    "?unknown_slot5@CombatantSelectCommandClass@@UBE_NH@Z": 5356160,
+    "?unknown_slot5@TypeSelectCommandClass@@UBE_NH@Z": 5356320,
+    "?unknown_slot7@TypeSelectCommandClass@@UBE_NH@Z": 5356352,
+    "?unknown_slot5@HealthNavCommandClass@@UBE_NH@Z": 5356512,
+    "?unknown_slot5@VeterancyNavCommandClass@@UBE_NH@Z": 5356672,
+    "?GetClassID@LightSourceClass@@UAGJPAUGUID@@@Z": 5471072,
+    "?GetClassID@Tactical@@UAGJPAUGUID@@@Z": 6996704,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "?unknown_slot5@CommandClass@@UBE_NH@Z": 5353072,
+    "?unknown_slot7@CommandClass@@UBE_NH@Z": 5353104,
+    "?unknown_slot6@PlanningModeCommandClass@@UBE_NH@Z": 5355984,
+    "?unknown_slot6@TypeSelectCommandClass@@UBE_NH@Z": 5356336,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "??1Tactical@@UAE@XZ": 6956816,
+    "?Read@WinsockInterfaceClass@@UAEHPAXPAH01PAG@Z": 7779744,
+    "?Load@RadarClass@@UAEJPAUIStream@@@Z": 6499312,
+    "?Load@DisplayClass@@UAEJPAUIStream@@@Z": 4843536,
+    "?Save@RadarClass@@UAEJPAUIStream@@@Z": 6499856,
+    "?Save@DisplayClass@@UAEJPAUIStream@@@Z": 4843584,
+    "_?startup@?1??Override_Mouse_Shape@MouseClass@@UAE_NH_N@Z@4_NA": 10948517,
+    "?Load@MouseClass@@UAEJPAUIStream@@@Z": 5895472,
+    "?Load@SidebarClass@@UAEJPAUIStream@@@Z": 6824592,
+    "?Save@MouseClass@@UAEJPAUIStream@@@Z": 5897344,
+    "?Save@SidebarClass@@UAEJPAUIStream@@@Z": 6824608,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?Save@MouseClass@@QAEJPAUIStream@@@Z": 5897344,
+    "?Load@MouseClass@@QAEJPAUIStream@@@Z": 5895472,
+    "__ramp_corners": 8339828,
+    "__real@4@40018000000000000000": 7980236,
+    "__real@4@4002a000000000000000": 7980232,
+    "__real@4@40008000000000000000": 7980228,
+    "__real@8@400d8000000000000000": 7983264,
+    "__real@8@3fffccccccccccccd000": 8020032,
+    "__real@8@3ffaa3d70a3d70a3d800": 7998288,
+    "__real@8@3ffe947ae147ae147800": 8049000,
+    "__real@8@3fe3c8000000c8000000": 8019992,
+    "_WinMain@16": 6873728,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -2125,7 +2172,7 @@
           "resolved": 67004
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_Tactical/TClassFactory_Tactical_CreateInstance_00691eb0.cpp",
+      "source": "src/recovered/classes/TClassFactory_Tactical/CreateInstance.cpp",
       "source_sha256": "219885b8ed411032afae53c19d5cbcc70acb7a053ab122fb45bfc61f1aa7526f",
       "source_order": 5160,
       "population": "population-27",
@@ -2166,7 +2213,7 @@
           "resolved": 337647
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_TEventClass/TClassFactory_TEventClass_CreateInstance_006936b0.cpp",
+      "source": "src/recovered/classes/TClassFactory_TEventClass/CreateInstance.cpp",
       "source_sha256": "03b198cf0b10a79d33b864dbb94f5a6a8951882f5496566d5de84fd1a4d5454d",
       "source_order": 5189,
       "population": "population-27",
@@ -2207,7 +2254,7 @@
           "resolved": 104447
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_TActionClass/TClassFactory_TActionClass_CreateInstance_00693b30.cpp",
+      "source": "src/recovered/classes/TClassFactory_TActionClass/CreateInstance.cpp",
       "source_sha256": "a185e28f8d939d31a844de8ffd3f27cdcf90396ce9dcdb906a9427e5deee9ccc",
       "source_order": 5194,
       "population": "population-27",
@@ -2248,7 +2295,7 @@
           "resolved": 368698
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_TriggerTypeClass/TClassFactory_TriggerTypeClass_CreateInstance_00693e30.cpp",
+      "source": "src/recovered/classes/TClassFactory_TriggerTypeClass/CreateInstance.cpp",
       "source_sha256": "1702e80e0c7079e4890f6315caf4f52c59c575e11333233e0ed8c3161f84cb70",
       "source_order": 5197,
       "population": "population-27",
@@ -2289,7 +2336,7 @@
           "resolved": 128381
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_TagClass/TClassFactory_TagClass_CreateInstance_006942b0.cpp",
+      "source": "src/recovered/classes/TClassFactory_TagClass/CreateInstance.cpp",
       "source_sha256": "e0bddca6ea70a74f57126417fce423c0f26d3e8387b79fb34f091c42a0a78915",
       "source_order": 5202,
       "population": "population-27",
@@ -2330,7 +2377,7 @@
           "resolved": 131322
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_TagTypeClass/TClassFactory_TagTypeClass_CreateInstance_00694430.cpp",
+      "source": "src/recovered/classes/TClassFactory_TagTypeClass/CreateInstance.cpp",
       "source_sha256": "0b09e330972e2728d78154f127d58b2bf6b934fcf56225abb0cfab93d5e189b4",
       "source_order": 5204,
       "population": "population-27",
@@ -2371,7 +2418,7 @@
           "resolved": 482186
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_UnitTypeClass/TClassFactory_UnitTypeClass_CreateInstance_00694a30.cpp",
+      "source": "src/recovered/classes/TClassFactory_UnitTypeClass/CreateInstance.cpp",
       "source_sha256": "c6bb3ec04e9f676f46662cb7652488ef631f43266d67bf1f9991522238949088",
       "source_order": 5211,
       "population": "population-27",
@@ -2412,7 +2459,7 @@
           "resolved": 4292619978
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_BuildingTypeClass/TClassFactory_BuildingTypeClass_CreateInstance_00694bb0.cpp",
+      "source": "src/recovered/classes/TClassFactory_BuildingTypeClass/CreateInstance.cpp",
       "source_sha256": "bc5e573fe748aa298ec376441422c8c28ae81ff56a1d47ef19f15af615f906a4",
       "source_order": 5213,
       "population": "population-27",
@@ -2453,7 +2500,7 @@
           "resolved": 4292670570
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_BulletTypeClass/TClassFactory_BulletTypeClass_CreateInstance_00695030.cpp",
+      "source": "src/recovered/classes/TClassFactory_BulletTypeClass/CreateInstance.cpp",
       "source_sha256": "76bff4cccbe6acfa76fdf2b568f960032c5f89463d7030c42c79b9d1849214d7",
       "source_order": 5219,
       "population": "population-27",
@@ -2494,7 +2541,7 @@
           "resolved": 413064
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_UnitClass/TClassFactory_UnitClass_CreateInstance_00695630.cpp",
+      "source": "src/recovered/classes/TClassFactory_UnitClass/CreateInstance.cpp",
       "source_sha256": "1b60d15d3097e2c05a3a09e8e9b3d78da795d468488f6c3c7667e169765622f4",
       "source_order": 5226,
       "population": "population-27",
@@ -2535,7 +2582,7 @@
           "resolved": 4293276026
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_HouseTypeClass/TClassFactory_HouseTypeClass_CreateInstance_00695f30.cpp",
+      "source": "src/recovered/classes/TClassFactory_HouseTypeClass/CreateInstance.cpp",
       "source_sha256": "947eb9733b86966b286f18e0b5c10d6893774443609e5fe9e19f0f94e00fb2b8",
       "source_order": 5237,
       "population": "population-27",
@@ -2576,7 +2623,7 @@
           "resolved": 4293179338
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_HouseClass/TClassFactory_HouseClass_CreateInstance_006960b0.cpp",
+      "source": "src/recovered/classes/TClassFactory_HouseClass/CreateInstance.cpp",
       "source_sha256": "03ff01ab049ffb1a256ffcf3590ce107569e15358aff65174bca8106217e2a59",
       "source_order": 5239,
       "population": "population-27",
@@ -2617,7 +2664,7 @@
           "resolved": 636714
         }
       ],
-      "source": "src/recovered/classes/TClassFactory_WeaponTypeClass/TClassFactory_WeaponTypeClass_CreateInstance_00697730.cpp",
+      "source": "src/recovered/classes/TClassFactory_WeaponTypeClass/CreateInstance.cpp",
       "source_sha256": "914e46fc52723f2bda475f7fdbbc27ffd6dbd23e07c514f36bd065ceea836442",
       "source_order": 5265,
       "population": "population-27",

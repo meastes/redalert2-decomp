@@ -4,8 +4,8 @@
     "id": "population-2688",
     "inventory_sha256": "72560ee40d9982cfd66ff8a7ab4123db55b136ab1d4ef68ea2eefec0c537d48b",
     "gaps_sha256": "0cd3b6300732a62ad984dbe4c7b87f4e2fcef785409edae5021ed4460a9225d0",
-    "historical_population_sha256": "fb2770fc31b3ee49b74b31236910988f5cf403f4c71eccde988e4d135ac0fc9f",
-    "historical_acceptance_sha256": "552da8ed0332715b50f0248bb8d72976b564e4340b2da34a9e22030b865abb85"
+    "historical_population_sha256": "7ee3f6fb1e0b3663e2a3f104a85011610e087a7010b19470c89ff34caa6f0635",
+    "historical_acceptance_sha256": "7f6f379b637b25784ed4887baedc5dad7749ba03591af62e7b12243ed63f0b9d"
   },
   "references": {
     "?unknown_map_dialog_modified_a70068@@3_NA": 10944616,
@@ -2687,7 +2687,15 @@
     "??_EInfantryTypeClass@@UAEPAXI@Z": 5287824,
     "??_EState@WorldDominationTour@@UAEPAXI@Z": 7539024,
     "??_ELoadOptionsClass@@UAEPAXI@Z": 5491184,
-    "??_EMapPreviewClass@@QAEPAXI@Z": 5884800
+    "??_EMapPreviewClass@@QAEPAXI@Z": 5884800,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
+    "__ramp_corners": 8339828,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -2837,12 +2845,12 @@
         }
       ],
       "source_sha256": "cbacfd064d0de36e5ecad35523058eecf5a28516c7099b20681e469e676245e6",
-      "source": "src/recovered/classes/MapSeedClass/Read_Dialog_Parameters_00578420.cpp",
+      "source": "src/recovered/classes/MapSeedClass/Read_Dialog_Parameters.cpp",
       "population": "population-2688",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Read_Dialog_Parameters_00578420",
+      "semantic_name": "Read_Dialog_Parameters",
       "source_order": 104523
     }
   ]

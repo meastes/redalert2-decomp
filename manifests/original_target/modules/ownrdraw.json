@@ -10114,7 +10114,7 @@
    "entry": "005de970",
    "bytes": 3,
    "population": "population-3817",
-   "source": "src/recovered/005de970.cpp",
+   "source": "src/recovered/ownrdraw/unknown_hash_key.cpp",
    "cause": "held by population-3817; not joined: rows of the unit differ when it joins (005fb270)"
   },
   {
@@ -10122,7 +10122,7 @@
    "entry": "005de980",
    "bytes": 7,
    "population": "population-42",
-   "source": "src/recovered/005de980.cpp",
+   "source": "src/recovered/ownrdraw/unknown_product.cpp",
    "cause": "held by population-42; not joined: rows of the unit differ when it joins (005fb270)"
   },
   {
@@ -10130,7 +10130,7 @@
    "entry": "005def80",
    "bytes": 47,
    "population": "population-148",
-   "source": "src/recovered/005def80.cpp",
+   "source": "src/recovered/ownrdraw/unknown_focus_next_tab_item.cpp",
    "cause": "held by population-148; not joined: rows of the unit differ when it joins (005e5150)"
   },
   {
@@ -10146,7 +10146,7 @@
    "entry": "005df660",
    "bytes": 632,
    "population": "population-42",
-   "source": "src/recovered/005df660.cpp",
+   "source": "src/recovered/ownrdraw/unknown_kind_test.cpp",
    "cause": "held by population-42; not joined: rows of the unit differ when it joins (005fb270)"
   },
   {
@@ -10178,7 +10178,7 @@
    "entry": "005e0da0",
    "bytes": 149,
    "population": "population-42",
-   "source": "src/recovered/005e0da0.cpp",
+   "source": "src/recovered/ownrdraw/Is_Listed_Kind.cpp",
    "cause": "held by population-42; not joined: rows of the unit differ when it joins (005fb270)"
   },
   {
@@ -10194,7 +10194,7 @@
    "entry": "005e1fd0",
    "bytes": 22,
    "population": "population-3817",
-   "source": "src/recovered/005e1fd0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_send_4e6.cpp",
    "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
@@ -10234,7 +10234,7 @@
    "entry": "005e7db0",
    "bytes": 30,
    "population": "population-2913",
-   "source": "src/recovered/005e7db0.cpp",
+   "source": "src/recovered/ownrdraw/unknown_count_children.cpp",
    "cause": "frozen in another population's inventory pass (population-2913)"
   },
   {
@@ -10290,7 +10290,7 @@
    "entry": "005ead00",
    "bytes": 29,
    "population": "population-67",
-   "source": "src/recovered/005ead00.cpp",
+   "source": "src/recovered/ownrdraw/unknown_new_edit_proc.cpp",
    "cause": "held by population-67; not joined: a declaration in its file conflicts with another declaration of the same name in the unit (the native build refuses it)"
   },
   {
@@ -10314,7 +10314,7 @@
    "entry": "005ff400",
    "bytes": 35,
    "population": "population-2913",
-   "source": "src/recovered/005ff400.cpp",
+   "source": "src/recovered/ownrdraw/Redraw_Window.cpp",
    "cause": "frozen in another population's inventory pass (population-2913)"
   },
   {
@@ -10426,7 +10426,7 @@
    "entry": "006010c0",
    "bytes": 17,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/OwnerDraw_SimpleDialogControl_Constructor_006010c0.cpp",
+   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Constructor.cpp",
    "cause": "held by population-3809; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -10434,7 +10434,7 @@
    "entry": "006010e0",
    "bytes": 7,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__DialogControl/006010e0.cpp",
+   "source": "src/recovered/classes/OwnerDraw__DialogControl/Destructor.cpp",
    "cause": "held by population-3809; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -10442,7 +10442,7 @@
    "entry": "006010f0",
    "bytes": 128,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/OwnerDraw_SimpleDialogControl_Set_Window_006010f0.cpp",
+   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Set_Window.cpp",
    "cause": "held by population-3809; not joined: does not compile in the unit: accepted.cpp(8234) : error C2039: 'unknown_registry_a73640' : is not a member of 'OwnerDraw'"
   },
   {
@@ -10450,7 +10450,7 @@
    "entry": "00601170",
    "bytes": 4,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/00601170.cpp",
+   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/unknown_slot2.cpp",
    "cause": "held by population-3809; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -10458,7 +10458,7 @@
    "entry": "00601180",
    "bytes": 4,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/00601180.cpp",
+   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Get_Window.cpp",
    "cause": "held by population-3809; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -10466,7 +10466,7 @@
    "entry": "00601190",
    "bytes": 3,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/00601190.cpp",
+   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/unknown_slot4.cpp",
    "cause": "held by population-3809; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
@@ -10474,7 +10474,7 @@
    "entry": "00601450",
    "bytes": 32,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__DialogControl/00601450.cpp",
+   "source": "src/recovered/classes/OwnerDraw__DialogControl/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3809)"
   },
   {
@@ -10482,7 +10482,7 @@
    "entry": "00601470",
    "bytes": 32,
    "population": "population-3809",
-   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/00601470.cpp",
+   "source": "src/recovered/classes/OwnerDraw__SimpleDialogControl/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3809)"
   },
   {

@@ -4,8 +4,8 @@
     "id": "population-70",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "40f84eb8799db6e7b8595f807104d29c3db31eff6cb3b577dc69b0bed5f5b7de",
-    "historical_acceptance_sha256": "72672ad57ddf494b734261737c914fa5db2037db919e65f3f27e71713ac53c06"
+    "historical_population_sha256": "85f7f0b03041f91a3ec5e5410dfa89df60974d351738cab518a2fc10441fb6a8",
+    "historical_acceptance_sha256": "f26f3e05461def13c96eff42ef9202beddb9f53c28e1a992b8f82fad53b545a6"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -762,7 +762,8 @@
     "??_R0?AVStraw@@@8": 8199872,
     "??_R0?AVFileStraw@@@8": 8199896,
     "??_R0?AVMixFileClass@@@8": 8265192,
-    "??_R0?AVWinModemClass@@@8": 8374768
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -801,12 +802,12 @@
         }
       ],
       "source_sha256": "dcb28b2206b41c92bbfc2ebd11b22b358aa6739ae3e1608a0e0db9673c1dfa9c",
-      "source": "src/recovered/classes/FileStraw/FileStraw_scalar_deleting_destructor_0046cbb0.cpp",
+      "source": "src/recovered/classes/FileStraw/Scalar_Deleting_Destructor.cpp",
       "population": "population-70",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FileStraw_scalar_deleting_destructor_0046cbb0",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 8087
     },
     {

@@ -515,7 +515,7 @@
    "entry": "00717040",
    "bytes": 6,
    "population": "population-4352",
-   "source": "src/recovered/00717040.cpp",
+   "source": "src/recovered/voxdrsys/VoxelDrawSystem_Get_Surface.cpp",
    "cause": "held by population-4352; needs header state the unit does not have: #include \"shared/surface.hpp\""
   },
   {
@@ -531,7 +531,7 @@
    "entry": "00717cd0",
    "bytes": 3,
    "population": "population-3516",
-   "source": "src/recovered/classes/Vector3/Vector3_default_constructor_00717cd0.cpp",
+   "source": "src/recovered/classes/Vector3/Constructor.cpp",
    "cause": "not exact in the unit's text in any form (one include block, blocks held, lines in place, canonical text): Function symbol ambiguous/missing: ??0Vector3@@QAE@XZ"
   }
  ],

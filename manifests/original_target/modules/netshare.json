@@ -6172,7 +6172,7 @@
    "entry": "005c3480",
    "bytes": 38,
    "population": "population-3817",
-   "source": "src/recovered/005c3480.cpp",
+   "source": "src/recovered/netshare/unknown_select_item.cpp",
    "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
@@ -6204,7 +6204,7 @@
    "entry": "005c8cd0",
    "bytes": 21,
    "population": "population-2913",
-   "source": "src/recovered/005c8cd0.cpp",
+   "source": "src/recovered/netshare/Seat_First_Player.cpp",
    "cause": "held by population-2913; not joined: a declaration in its file conflicts with another declaration of the same name in the unit (the native build refuses it)"
   },
   {
@@ -6220,7 +6220,7 @@
    "entry": "005cd590",
    "bytes": 42,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_MultiMission_ptr/DynamicVectorClass_MultiMission_ptr_Clear_005cd590.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_MultiMission_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {

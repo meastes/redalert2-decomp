@@ -4,8 +4,8 @@
     "id": "population-3599",
     "inventory_sha256": "7e0f80636a58bd7c81cafb318475f89d1031edf63c3fe00abaa988ab31559e35",
     "gaps_sha256": "ff3c2e3ae0ca25c0a058d5eb25ffda2c3d6e7cefc14dd532795816be2c14c6da",
-    "historical_population_sha256": "55d4b894debd6d2c1fc1489e169fd3fae9aead3a8992693a09808d17885ebd31",
-    "historical_acceptance_sha256": "0b57aada0ab048b21f786a0c6a5ff4e9ceed6b8450a1f5591a8b953aca1caa8c"
+    "historical_population_sha256": "68b36347283ae508d9bb9abb2544c952c6969e5f1f38bc81dfaf790d5fcf8828",
+    "historical_acceptance_sha256": "dd51743d9f1982dddfe298231005071ae132b3bb5b12c13a95258fa30a84a135"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10067,7 +10067,7 @@
         }
       ],
       "source_sha256": "cc7319e6569a1d1cae61a9c9b84d93b616b5a01a9948a29c3804185372725f94",
-      "source": "src/recovered/classes/AnimTypeClass/AnimTypeClass_constructor_00424e30.cpp",
+      "source": "src/recovered/classes/AnimTypeClass/Constructor.cpp",
       "population": "population-3599",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -11596,7 +11596,7 @@
         }
       ],
       "source_sha256": "5c64b54e327c90cf755c8a9de6ae2737c2b7c3d359feec93f7471a174f8d04e7",
-      "source": "src/recovered/classes/AnimTypeClass/Find_Or_Make_Type_AnimTypeClass_00426890.cpp",
+      "source": "src/recovered/classes/AnimTypeClass/Find_Or_Make_Type.cpp",
       "population": "population-3599",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",

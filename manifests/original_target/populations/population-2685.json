@@ -4,8 +4,8 @@
     "id": "population-2685",
     "inventory_sha256": "08121d1095bbf818f1857101706dda303d214d8ed2f3956ba0caeb7ea5077ba3",
     "gaps_sha256": "a01045e5252c2a8c68dafd3133f41c6ef602bcd4a73ee78654e8efd4059acda0",
-    "historical_population_sha256": "c3b4a3f96719f08a4cddd80595e77e3ac8a84f94ec39f3df7998260de6892924",
-    "historical_acceptance_sha256": "b42470fdd70f312d38daebb651bbc0a46a504ffd164b46f5088ca053e0c6c785",
+    "historical_population_sha256": "9e84693d9e97de866efd13411aee76792352b78b740c7bc584891e2686f6ac70",
+    "historical_acceptance_sha256": "9eb48fbad6184662191e1241647de556a6ff207fb77cddc211d765426a6069c1",
     "separate_units": true
   },
   "references": {
@@ -2152,7 +2152,51 @@
     "??_7InfantryTypeClass@@6B@": 8010360,
     "??_EWDTState@@": 7522816,
     "??_GWDTState@@": 7522816,
-    "??_EInfantryTypeClass@@UAEPAXI@Z": 5287824
+    "??_EInfantryTypeClass@@UAEPAXI@Z": 5287824,
+    "??0FootClass@@QAE@ABVNoInitClass@@@Z": 4992096,
+    "??_7FootClass@@6BIPersistStream@@@": 8000160,
+    "??_7FootClass@@6BIRTTITypeInfo@@@": 8000132,
+    "??_7FootClass@@6BINoticeSink@@@": 8000124,
+    "??_7FootClass@@6BINoticeSource@@@": 8000116,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Clear@VoxelLibrary@@QAEXXZ": 7442704,
+    "??0FootClass@@QAE@PAVHouseClass@@@Z": 4991280,
+    "??1FootClass@@UAE@XZ": 4992176,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "?Objects@RulesClass@@QAE_NAAVCCINIClass@@@Z": 6627952,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
+    "??_E?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@QAEPAXI@Z": 5040880,
+    "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
+    "__ramp_corners": 8339828,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_7FootClass@@6B@": 8000160,
+    "?Array@AlphaLightingRemapClass@@2V?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@A": 8635864,
+    "?Array@LaserDrawList@@2V?$DynamicVectorClass@PAVLaserDrawClass@@@@A": 10938008,
+    "?Array@RadBeamList@@2V?$DynamicVectorClass@PAVRadBeam@@@@A": 11232480,
+    "??1RadarEventClass@@QAE@XZ": 6535232,
+    "??0RadarEventClass@@QAE@W4RadarEventType@@VCell@@@Z": 6534848,
+    "?AI@ShapeButtonClass@@QAE_NXZ": 6771488,
+    "?AI@SpawnManagerClass@@UAEXXZ": 6855824,
+    "?AI@LineTrail@@QAEXXZ": 5477680,
+    "?AI@SpotLightClass@@QAEXXZ": 6149728,
+    "?AI@Tactical@@UAEXXZ": 6958544,
+    "?AI@ThemeClass@@QAEXXZ": 7240912,
+    "?AI@VoxelAnimClass@@UAEXXZ": 7394176,
+    "?AI@HouseClass@@UAEXXZ": 5128464,
+    "?AI@TeamClass@@UAEXXZ": 7043792,
+    "?AI@StripClass@SidebarClass@@QAE_NAAHABUPoint2D@@@Z": 6811728,
+    "?AI@LogicClass@@QAEXXZ": 5494928,
+    "?AI@KamikazeTrackerClass@@QAEXXZ": 5445568,
+    "?AI@TemporalClass@@UAEXXZ": 7217712,
+    "?AI@ParasiteClass@@UAEXXZ": 6319952,
+    "?AI@IonBlastClass@@QAEXXZ": 5378880,
+    "?AI@VeinholeMonsterClass@@UAEXXZ": 7406160,
+    "?AI@BuildingClass@@UAEXXZ": 4442416,
+    "?AI@BuildingLightClass@@UAEXXZ": 4405616,
+    "?AI@AnimClass@@UAEXXZ": 4331280
   },
   "regions": [
     {
@@ -2206,12 +2250,12 @@
         }
       ],
       "source_sha256": "6a92e0b3d7ff25b06b5fddf6bc538630c0e239773ddc1aacd26ed95bcde4b015",
-      "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/DynamicVectorClass_BuildingTypeDistribution_Resize_004f82c0.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Resize.cpp",
       "population": "population-2685",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_BuildingTypeDistribution_Resize_004f82c0",
+      "semantic_name": "Resize",
       "source_order": 104500
     },
     {
@@ -2249,12 +2293,12 @@
         }
       ],
       "source_sha256": "31826df8035f2f2c0f9a7c28068d70f9cfffec655acb020adf090d6e1ad17af8",
-      "source": "src/recovered/classes/DynamicVectorClass_PassabilityType/DynamicVectorClass_PassabilityType_Resize_0056be10.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_PassabilityType/Resize.cpp",
       "population": "population-2685",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_PassabilityType_Resize_0056be10",
+      "semantic_name": "Resize",
       "source_order": 104504
     },
     {
@@ -2275,12 +2319,12 @@
       "full_extent_sha256": "f22477776f7356c2bfdd03ed5a5aebc8dc8d6e74d002e296ff415d39fcc13d2f",
       "relocations": [],
       "source_sha256": "a326c69bdf15dbbb7c302e98ddd12e41a5295c71b67b9c1b411098247463b75a",
-      "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Delete_index_0063ca50.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/Delete.cpp",
       "population": "population-2685",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_RadarEventClass_ptr_Delete_index_0063ca50",
+      "semantic_name": "Delete",
       "source_order": 104509
     },
     {
@@ -2361,12 +2405,12 @@
         }
       ],
       "source_sha256": "0bedd1fb4336c002958c6e04123333e472b85d80928a1fef9c222aaa6f9c0794",
-      "source": "src/recovered/classes/DynamicVectorClass_GlobalPacketType_ptr/DynamicVectorClass_GlobalPacketType_ptr_Resize_00674450.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_GlobalPacketType_ptr/Resize.cpp",
       "population": "population-2685",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_GlobalPacketType_ptr_Resize_00674450",
+      "semantic_name": "Resize",
       "source_order": 104511
     },
     {
@@ -2404,12 +2448,12 @@
         }
       ],
       "source_sha256": "c3ca26f33d0c5b0fdf0a6798aad521a1ee833d40c6bc64f412eeed3d1cdf0fa8",
-      "source": "src/recovered/classes/DynamicVectorClass_PhoneEntryClass_ptr/DynamicVectorClass_PhoneEntryClass_ptr_Resize_006746b0.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_PhoneEntryClass_ptr/Resize.cpp",
       "population": "population-2685",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_PhoneEntryClass_ptr_Resize_006746b0",
+      "semantic_name": "Resize",
       "source_order": 104512
     },
     {
@@ -2439,12 +2483,12 @@
         }
       ],
       "source_sha256": "d558da2ef01e7a2c41961c6a0a0335b67fa897d5afbb4222bf49e968a86b64cc",
-      "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Clear_006c0360.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/Clear.cpp",
       "population": "population-2685",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_AITriggerTypeDistribution_Clear_006c0360",
+      "semantic_name": "Clear",
       "source_order": 104515
     },
     {
@@ -2498,12 +2542,12 @@
         }
       ],
       "source_sha256": "15722277e64d45dfd8c8ee96c02335427a010aaaa1239cb8b03e36d700680d32",
-      "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Resize_006c0660.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/Resize.cpp",
       "population": "population-2685",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_AITriggerTypeDistribution_Resize_006c0660",
+      "semantic_name": "Resize",
       "source_order": 104516
     },
     {
@@ -2524,12 +2568,12 @@
       "full_extent_sha256": "632ff76fb4fe54d2077a208ca4f9ec82eacbd71fad65aac6239153a58ff6dcbb",
       "relocations": [],
       "source_sha256": "b10bc018744497fb8b8e7ea8c1fb09c902df9a9e769203bbf645513b2ee94c4c",
-      "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Add_006c0790.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/Add.cpp",
       "population": "population-2685",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_AITriggerTypeDistribution_Add_006c0790",
+      "semantic_name": "Add",
       "source_order": 104517
     },
     {
@@ -2567,12 +2611,12 @@
         }
       ],
       "source_sha256": "7fd61aa358a38f0956e31e98bd6c8a3aa5c3716520a26d124764753b86817743",
-      "source": "src/recovered/classes/DynamicVectorClass_tConnInfoStruct_ptr/DynamicVectorClass_tConnInfoStruct_ptr_Resize_007666a0.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_tConnInfoStruct_ptr/Resize.cpp",
       "population": "population-2685",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_tConnInfoStruct_ptr_Resize_007666a0",
+      "semantic_name": "Resize",
       "source_order": 104519
     }
   ]

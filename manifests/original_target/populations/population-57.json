@@ -4,8 +4,8 @@
     "id": "population-57",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "19bc7ce30c098a195ff03a2a28198e6584bd1a8ec4feb1a01489a89fe5f5472e",
-    "historical_acceptance_sha256": "775143d08dd337adfefd9b64245efd8212f8233bffa07ca8d21987ccd8e4c43a"
+    "historical_population_sha256": "d330bab13095e7c567d8a667d76af0fe6f4063de1a6d144b5f5ef2fa80e319b8",
+    "historical_acceptance_sha256": "fd59b196f547de482ea9bd74c48d67ec90de4ddb1cd113fc2a71e2de4cc2e08c"
   },
   "references": {
     "?Open@BufferIOFileClass@@UAEHPBDH@Z": 4388640,
@@ -750,7 +750,8 @@
     "??_R0?AVRawFileClass@@@8": 8177896,
     "??_R0?AVBufferIOFileClass@@@8": 8177928,
     "??_R0?AVMixFileClass@@@8": 8265192,
-    "??_R0?AVWinModemClass@@@8": 8374768
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -1660,12 +1661,12 @@
         }
       ],
       "source_sha256": "76670e8fe588817da03eab943ec56126ad8ddb941b7207c0aba062d724b09795",
-      "source": "src/recovered/classes/BufferIOFileClass/BufferIOFileClass_scalar_deleting_destructor_0042fdf0.cpp",
+      "source": "src/recovered/classes/BufferIOFileClass/Scalar_Deleting_Destructor.cpp",
       "population": "population-57",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BufferIOFileClass_scalar_deleting_destructor_0042fdf0",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 7514
     }
   ]

@@ -1842,7 +1842,7 @@
    "entry": "005a2320",
    "bytes": 52,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattle/MultiplayerBattle_constructor_005a2320.cpp",
+   "source": "src/recovered/classes/MultiplayerBattle/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1850,7 +1850,7 @@
    "entry": "005a2360",
    "bytes": 11,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattle/MultiplayerBattle_destructor_005a2360.cpp",
+   "source": "src/recovered/classes/MultiplayerBattle/Destructor.cpp",
    "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(844) : error C2653: 'MultiplayerBattle' : is not a class or namespace name"
   },
   {
@@ -1858,7 +1858,7 @@
    "entry": "005a2370",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattle/MultiplayerBattle_unknown_slot12_005a2370.cpp",
+   "source": "src/recovered/classes/MultiplayerBattle/unknown_slot12.cpp",
    "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(852) : error C2653: 'MultiplayerBattle' : is not a class or namespace name"
   },
   {
@@ -1866,7 +1866,7 @@
    "entry": "005a2380",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot1_005a2380.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot1.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1874,7 +1874,7 @@
    "entry": "005a2390",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot2_005a2390.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot2.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1882,7 +1882,7 @@
    "entry": "005a23a0",
    "bytes": 5,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot3_005a23a0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot3.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1890,7 +1890,7 @@
    "entry": "005a23b0",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot8_005a23b0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot8.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1898,7 +1898,7 @@
    "entry": "005a23c0",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot9_005a23c0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot9.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1906,7 +1906,7 @@
    "entry": "005a23d0",
    "bytes": 30,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot18_005a23d0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot18.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1914,7 +1914,7 @@
    "entry": "005a23f0",
    "bytes": 30,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot17_005a23f0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot17.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1922,7 +1922,7 @@
    "entry": "005a2410",
    "bytes": 5,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot19_005a2410.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot19.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1930,7 +1930,7 @@
    "entry": "005a2420",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot22_005a2420.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot22.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1938,7 +1938,7 @@
    "entry": "005a2430",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot25_005a2430.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot25.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1946,7 +1946,7 @@
    "entry": "005a2440",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot30_005a2440.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot30.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1954,7 +1954,7 @@
    "entry": "005a2450",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot31_005a2450.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot31.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1962,7 +1962,7 @@
    "entry": "005a2460",
    "bytes": 4,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot32_005a2460.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot32.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1970,7 +1970,7 @@
    "entry": "005a2470",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot33_005a2470.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot33.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1978,7 +1978,7 @@
    "entry": "005a2480",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot34_005a2480.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot34.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1986,7 +1986,7 @@
    "entry": "005a2490",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot35_005a2490.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot35.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -1994,7 +1994,7 @@
    "entry": "005a24a0",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot36_005a24a0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot36.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -2002,7 +2002,7 @@
    "entry": "005a24b0",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot37_005a24b0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot37.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -2010,7 +2010,7 @@
    "entry": "005a24c0",
    "bytes": 1,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot38_005a24c0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot38.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -2018,7 +2018,7 @@
    "entry": "005a24d0",
    "bytes": 30,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot39_005a24d0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot39.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -2026,7 +2026,7 @@
    "entry": "005a24f0",
    "bytes": 3,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerGameMode/MultiplayerGameMode_unknown_slot40_005a24f0.cpp",
+   "source": "src/recovered/classes/MultiplayerGameMode/unknown_slot40.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -2034,7 +2034,7 @@
    "entry": "005a2500",
    "bytes": 36,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattle/MultiplayerBattle_scalar_deleting_destructor_005a2500.cpp",
+   "source": "src/recovered/classes/MultiplayerBattle/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   },
   {
@@ -2042,7 +2042,7 @@
    "entry": "005a2530",
    "bytes": 32,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_constructor_005a2530.cpp",
+   "source": "src/recovered/classes/MultiplayerBattleTeam/Constructor.cpp",
    "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(860) : error C2653: 'MultiplayerBattleTeam' : is not a class or namespace name"
   },
   {
@@ -2050,7 +2050,7 @@
    "entry": "005a2550",
    "bytes": 88,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_unknown_create_005a2550.cpp",
+   "source": "src/recovered/classes/MultiplayerBattleTeam/unknown_create_battle_team.cpp",
    "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(870) : error C2143: syntax error : missing ';' before '*'"
   },
   {
@@ -2058,7 +2058,7 @@
    "entry": "005a25b0",
    "bytes": 18,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_IsTeamIncluded_005a25b0.cpp",
+   "source": "src/recovered/classes/MultiplayerBattleTeam/IsTeamIncluded.cpp",
    "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(845) : error C2653: 'MultiplayerBattleTeam' : is not a class or namespace name"
   },
   {
@@ -2066,7 +2066,7 @@
    "entry": "005a25d0",
    "bytes": 18,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_SetPlayerTeam_005a25d0.cpp",
+   "source": "src/recovered/classes/MultiplayerBattleTeam/SetPlayerTeam.cpp",
    "cause": "held by population-2393; not joined: does not compile in the unit: accepted.cpp(854) : error C2653: 'MultiplayerBattleTeam' : is not a class or namespace name"
   },
   {
@@ -2074,7 +2074,7 @@
    "entry": "005a25f0",
    "bytes": 30,
    "population": "population-2393",
-   "source": "src/recovered/classes/MultiplayerBattleTeam/MultiplayerBattleTeam_scalar_deleting_destructor_005a25f0.cpp",
+   "source": "src/recovered/classes/MultiplayerBattleTeam/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2393)"
   }
  ],

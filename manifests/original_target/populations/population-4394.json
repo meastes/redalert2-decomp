@@ -4,8 +4,8 @@
     "id": "population-4394",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "04d36338335bdd7e43e23bfbef070ac0785ff73d83cba2e18e0315fd2eb8d76f",
-    "historical_population_sha256": "65d3ea73fdc0126d4d9db371509dce02bd0679d71742c1bff54b66613db66aa3",
-    "historical_acceptance_sha256": "e0db4291ab38ccc2a9a2e96d92c5adc6bf93248c79dff82aab0472c017929c14",
+    "historical_population_sha256": "b6541eb28b035118ae600ac65483d543787a1f91995474f1f0a42ee9f4922330",
+    "historical_acceptance_sha256": "13a881e48fa16a178997e6c54de40643bbaa264f3c5c6bd8fef8b851125c9400",
     "separate_units": true
   },
   "references": {
@@ -3739,7 +3739,15 @@
     "_wcscat": 7878239,
     "?Is_Loaded_006fa030@StringTable@@SAHXZ": 7315504,
     "?unknown_labels_ad0440@@3PAUStringLabel@@A": 11338816,
-    "_?empty@?1??Version_Name@@YIPBDXZ@4_NA": 8362264
+    "_?empty@?1??Version_Name@@YIPBDXZ@4_NA": 8362264,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "__ramp_corners": 8339828,
+    "__except_handler3": 7885524,
+    "__except_list": 0,
+    "__real@8@3ffefd70a3d70a3d7000": 7986552,
+    "__real@8@bff6b6db6db6db6db800": 8026880
   },
   "regions": [
     {
@@ -4119,12 +4127,12 @@
         }
       ],
       "source_sha256": "8a6247086bc4f30aa54edc4d8d37976f1bdaee26015beee766bc002d3018695f",
-      "source": "src/recovered/classes/StringTable/StringTable_Load_String_006f9ec0.cpp",
+      "source": "src/recovered/classes/StringTable/Load_String.cpp",
       "population": "population-4394",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "StringTable_Load_String_006f9ec0",
+      "semantic_name": "Load_String",
       "source_order": 233584
     },
     {

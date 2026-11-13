@@ -4653,7 +4653,7 @@
    "entry": "0049ed40",
    "bytes": 30,
    "population": "population-68",
-   "source": "src/recovered/classes/Straw/Straw_scalar_deleting_destructor_0049ed40.cpp",
+   "source": "src/recovered/classes/Straw/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-68)"
   },
   {
@@ -4661,7 +4661,7 @@
    "entry": "0049ed60",
    "bytes": 40,
    "population": "population-3950",
-   "source": "src/recovered/classes/BufferStraw/BufferStraw_scalar_deleting_destructor_0049ed60.cpp",
+   "source": "src/recovered/classes/BufferStraw/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3950)"
   },
   {
@@ -4669,7 +4669,7 @@
    "entry": "0049ed90",
    "bytes": 25,
    "population": "population-4436",
-   "source": "src/recovered/classes/Surface/Surface_constructor_int_int_0049ed90.cpp",
+   "source": "src/recovered/classes/Surface/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-4436)"
   }
  ],

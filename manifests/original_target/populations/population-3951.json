@@ -4,8 +4,8 @@
     "id": "population-3951",
     "inventory_sha256": "03ecbee929b1d0cb500c02f0dc0bb33490460112988c229ac65b7770faad6db2",
     "gaps_sha256": "cd6c8e39f428aa4a3a56598b7c33710e0cbd5a00d63c37ad907b851527b40cb2",
-    "historical_population_sha256": "f0bb8f143c967b96dce27aaf1e6496dfeb9bd68fa3f410c0839652461cd37bf6",
-    "historical_acceptance_sha256": "98367eb3f6b5f004c81c775308115d6359021c097473c2b1c6d28e91f48bd7cd"
+    "historical_population_sha256": "b040b83d489897a7a89dd5fba4a12d41aaab1a4c550758ffd6fa7c29425e7dc2",
+    "historical_acceptance_sha256": "b96bfd9a83fc4039c6d71e022b1243310f7a5a5af8ae83ea8c34ab945dc46363"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -13698,7 +13698,10 @@
     "??_R0?AVWinsockInterfaceClass@@@8": 8390128,
     "??_R0?AVIPXInterfaceClass@@@8": 8390168,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -17937,12 +17940,12 @@
       ],
       "source_sha256": "e81844054659065d9add1d3fbf1e9fb8fb33e4f5a6ebf5961227a1ce55d0e458",
       "switch_data_bytes": 180,
-      "source": "src/recovered/classes/EventClass/EventClass_Execute_004b65c0.cpp",
+      "source": "src/recovered/classes/EventClass/Execute.cpp",
       "population": "population-3951",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "EventClass_Execute_004b65c0",
+      "semantic_name": "Execute",
       "source_order": 185163
     },
     {

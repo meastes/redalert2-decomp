@@ -135,7 +135,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/CDTimerClass_FrameTimerClass/CDTimerClass_FrameTimerClass_Stop_006b32c0.cpp",
+   "source": "src/recovered/classes/CDTimerClass_FrameTimerClass/Stop.cpp",
    "old": "template<> void CDTimerClass<FrameTimerClass>::Stop()\n{\n    if (Started != -1) {\n        DelayTime = Value();\n        Started = -1;\n    }\n}",
    "new": "template <class T> void CDTimerClass<T>::Stop()\n{\n    if (Started != -1) {\n        DelayTime = Value();\n        Started = -1;\n    }\n}",
    "why": "RA2_CDTIMER_STOP_SOURCE declares Stop only; an earlier file of the group (TActionClass 0x006B0A60) calls CDTimerClass<FrameTimerClass>::Stop before this explicit specialisation, which ISO C++ forbids (VC6 accepted it). Native states the same body as the member template's generic definition (identical to cd_timer.hpp's inline Stop); FrameTimerClass is the only instantiation that reaches it in this unit.",
@@ -156,7 +156,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/IndexClass_int_INISection_ptr/Index_INISection_Constructor_004910c0.cpp",
+   "source": "src/recovered/classes/IndexClass_int_INISection_ptr/Constructor.cpp",
    "old": "template<> IndexClass<int, INIClass::INISection *>::IndexClass() :\n    IndexTable(0), IndexCount(0), IndexSize(0), IsSorted(false), Archive(0)\n{\n}",
    "new": "template IndexClass<int, INIClass::INISection *>::IndexClass();",
    "why": "ISO C++ forbids an explicit specialisation after the member's first use, which VC6 accepted: in this compile group an earlier file includes the header first, so the inline generic body is the one in effect and was already instantiated. The specialisation's body is the generic body token for token, so native emits an explicit instantiation of it (same code and symbol). (shared/ini_class.hpp's generic IndexClass() initialises the same five members to 0/false.)",
@@ -177,7 +177,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/DynamicVectorClass_SubzoneConnectionHash_Clear_0056adb0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/Clear.cpp",
    "old": "class SubzoneConnectionStruct;\n\ntemplate <class A0, class A1>\nstruct HashObject;",
    "new": "#include \"shared/map_elements.hpp\"\n#include \"shared/hash_object.hpp\"",
    "why": "Explicit instantiation over an element type the file only forward-declares: VC6 compiles delete[] of an incomplete type as a plain array free; ISO C++ must complete the class template. Native includes the element's definition (no destructor, so delete[] frees the same way).",
@@ -1374,7 +1374,7 @@
    "why": "Pointer width (Scout1177, M22, found by scanning for int parameters cast to object pointers after the slot 25/280 faults): TechnoClass slot 259 (0x006D48D0/FootClass 0x004C8020) takes an AbstractClass * as a DWORD (EventClass::Execute 0x004B65C0 passes (int)TargetAt(...).As_Abstract(); FootClass stores it at +0x490). Natively the parameter is pointer-sized intptr_t, so the address survives; the VC6 meaning is kept."
   },
   {
-   "source": "src/recovered/classes/EventClass/EventClass_Execute_004b65c0.cpp",
+   "source": "src/recovered/classes/EventClass/Execute.cpp",
    "old": "techno->unknown_slot259((int)TargetAt(0x18).As_Abstract());",
    "new": "techno->unknown_slot259((intptr_t)TargetAt(0x18).As_Abstract());",
    "why": "Pointer width (Scout1177, M22, found by scanning for int parameters cast to object pointers after the slot 25/280 faults): TechnoClass slot 259 (0x006D48D0/FootClass 0x004C8020) takes an AbstractClass * as a DWORD (EventClass::Execute 0x004B65C0 passes (int)TargetAt(...).As_Abstract(); FootClass stores it at +0x490). Natively the parameter is pointer-sized intptr_t, so the address survives; the VC6 meaning is kept."
@@ -1557,14 +1557,14 @@
    "source": "src/recovered/mapgen.cpp",
    "old": "namespace seed_00663220 { void __fastcall Clear_All_Waypoints_00663220(int address); }",
    "new": "namespace seed_00663220 {   // NATIVE: Clear_All_Waypoints written over the real member\nextern \"C\" unsigned int _waypoint_none_00ab6e88;\ninline void __fastcall Clear_All_Waypoints_00663220(UnknownIDSource *scenario)\n{\n    unsigned int *waypoint = (unsigned int *)scenario->Waypoints;\n    for (int remaining = 101; remaining != 0; --remaining) *waypoint++ = _waypoint_none_00ab6e88;\n}\n}",
-   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/00663220.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
+   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/scenario/Clear_All_Waypoints.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
    "old": "seed_00663220::Clear_All_Waypoints_00663220(reinterpret_cast<int>(unknown_id_source_a3d290));",
    "new": "seed_00663220::Clear_All_Waypoints_00663220(unknown_id_source_a3d290);   // NATIVE",
-   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/00663220.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
+   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/scenario/Clear_All_Waypoints.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
@@ -1932,7 +1932,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/EventClass/EventClass_Execute_004b65c0.cpp",
+   "source": "src/recovered/classes/EventClass/Execute.cpp",
    "old": "            delete [] (char *)Data.LongsCell.Long1;\n",
    "new": "            delete [] (char *)Native_Event_Data_Release(Data.LongsCell.Long1);\n",
    "why": "Type 0x1F events carry variable data whose address the original keeps in the event's 32-bit field at +0x07 (Data.LongsCell.Long1). The event stays the original 0x6F bytes and is copied byte for byte into packets, so natively the field holds a 32-bit handle and native/link/native_event_data.cpp maps it to the data; the data itself still follows the event on the wire, unchanged (Scout1209 r10).",
@@ -1960,7 +1960,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/EventClass/EventClass_Execute_004b65c0.cpp",
+   "source": "src/recovered/classes/EventClass/Execute.cpp",
    "old": "#include \"shared/unknown_geometry.hpp\"\n",
    "new": "#include \"shared/unknown_geometry.hpp\"\nint Native_Event_Data_Handle(void *data);   // NATIVE: native/link/native_event_data.cpp\nvoid *Native_Event_Data(int handle);\nvoid *Native_Event_Data_Release(int handle);\n",
    "why": "Declares the native event-data handle functions the rows above use (Scout1209 r10).",
@@ -2051,14 +2051,14 @@
    "verified": true
   },
   {
-   "source": "src/recovered/classes/ThemeClass/ThemeClass_unknown_theme_length_006e8150.cpp",
+   "source": "src/recovered/classes/ThemeClass/unknown_theme_length.cpp",
    "old": "struct ThemeControl {\n    char unknown_000[0x284];\n    float unknown_284;                      // +0x284\n};\n\nclass ThemeClass {\npublic:\n    int unknown_theme_length(unsigned theme) const;\n\n    char unknown_00[0x18];\n    ThemeControl **Themes;                  // +0x18 (vector storage)\n    int unknown_1c;\n    int unknown_20;\n    unsigned ThemeCount;                    // +0x24 (active count)\n};\n\nint ThemeClass::unknown_theme_length(unsigned theme) const\n{\n    if (theme < ThemeCount) {\n        return (int)Themes[theme]->unknown_284;\n    }\n    return 0;\n}\n",
    "new": "#define THEME_CONTROL_RECORD\n#define THEME_SOUND_CONTROLS\n#include \"shared/theme.hpp\"   // NATIVE: the real ThemeClass (the unit's own view puts the records at the VC6 offsets +0x18/+0x24)\n\nint ThemeClass::unknown_theme_length(unsigned theme) const\n{\n    if (theme < (unsigned)Themes.Count()) {\n        return (int)Themes[theme]->Duration;\n    }\n    return 0;\n}\n",
    "why": "ThemeClass::unknown_theme_length 0x006E8150 (and unknown_is_flagged 0x006E84E0) declare their own ThemeClass with the record storage at +0x18 and the count at +0x24 (the VC6 DynamicVectorClass at +0x14); on arm64 +0x18 is the vector's vtable pointer, so the Sound options list (Sound_Option_Dialog_Func 0x00688DA0 fills it from every theme) dereferenced vtable entries as records: SIGSEGV in unknown_theme_length+0x14 (user report, Scout1236). Natively the real ThemeClass: Count() and operator[] of the Themes vector, the same +0x284 duration / +0x288 flag of the record.",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/ThemeClass/ThemeClass_unknown_is_flagged_006e84e0.cpp",
+   "source": "src/recovered/classes/ThemeClass/unknown_is_flagged.cpp",
    "old": "struct ThemeControl {\n    char unknown_000[0x288];\n    bool unknown_288;                       // +0x288\n};\n\nclass ThemeClass {\npublic:\n    bool unknown_is_flagged(unsigned theme) const;\n\n    char unknown_00[0x18];\n    ThemeControl **Themes;                  // +0x18 (vector storage)\n    int unknown_1c;\n    int unknown_20;\n    unsigned ThemeCount;                    // +0x24 (active count)\n};\n\nbool ThemeClass::unknown_is_flagged(unsigned theme) const\n{\n    if (theme == (unsigned)-3 || theme == (unsigned)-2 || theme >= ThemeCount) {\n        return false;\n    }\n    return Themes[theme]->unknown_288 ? true : false;\n}\n",
    "new": "#define THEME_CONTROL_RECORD\n#define THEME_SOUND_CONTROLS\n#include \"shared/theme.hpp\"   // NATIVE: the real ThemeClass (the unit's own view puts the records at the VC6 offsets +0x18/+0x24)\n\nbool ThemeClass::unknown_is_flagged(unsigned theme) const\n{\n    if (theme == (unsigned)-3 || theme == (unsigned)-2 || theme >= (unsigned)Themes.Count()) {\n        return false;\n    }\n    return Themes[theme]->unknown_288 ? true : false;\n}\n",
    "why": "The same for unknown_is_flagged 0x006E84E0 (Scout1236): see the 0x006E8150 fixup.",

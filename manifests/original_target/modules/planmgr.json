@@ -5189,7 +5189,7 @@
    "entry": "00614840",
    "bytes": 6,
    "population": "population-42",
-   "source": "src/recovered/00614840.cpp",
+   "source": "src/recovered/planmgr/Planning_Active.cpp",
    "cause": "held by population-42; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   },
   {
@@ -5213,7 +5213,7 @@
    "entry": "0061a290",
    "bytes": 22,
    "population": "population-3817",
-   "source": "src/recovered/0061a290.cpp",
+   "source": "src/recovered/planmgr/unknown_kind_b_value.cpp",
    "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
@@ -5221,7 +5221,7 @@
    "entry": "0061a2b0",
    "bytes": 22,
    "population": "population-3817",
-   "source": "src/recovered/0061a2b0.cpp",
+   "source": "src/recovered/planmgr/unknown_kind_1d_value.cpp",
    "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {

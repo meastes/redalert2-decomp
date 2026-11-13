@@ -10763,7 +10763,7 @@
    "entry": "004e5e30",
    "bytes": 1464,
    "population": "population-4382",
-   "source": "src/recovered/classes/HouseClass/HouseClass_Begin_Production_004e5e30.cpp",
+   "source": "src/recovered/classes/HouseClass/Begin_Production.cpp",
    "cause": "native vtable-views check reads calls per file: inside house.cpp its TechnoTypeClass slot-34 call is read as a call through the session view UnknownSessionA3D29C that another function of the unit names"
   },
   {
@@ -10779,7 +10779,7 @@
    "entry": "004f6d40",
    "bytes": 42,
    "population": "population-1596",
-   "source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr_Clear_004f6d40.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/Clear.cpp",
    "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10795,7 +10795,7 @@
    "entry": "004f6d90",
    "bytes": 13,
    "population": "population-1596",
-   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/VectorClass_HouseClass__BuildChoiceClass_ptr_Fetch_004f6d90.cpp",
+   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/Fetch.cpp",
    "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10803,7 +10803,7 @@
    "entry": "004f6da0",
    "bytes": 42,
    "population": "population-1596",
-   "source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/DynamicVectorClass_TeamTypeClass_ptr_Clear_004f6da0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/Clear.cpp",
    "cause": "held by population-1596; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10827,7 +10827,7 @@
    "entry": "004f6e60",
    "bytes": 53,
    "population": "population-2016",
-   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/DynamicVectorClass_BuildingTypeDistribution_Clear_004f6e60.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-2016)"
   },
   {
@@ -10843,7 +10843,7 @@
    "entry": "004f6ec0",
    "bytes": 28,
    "population": "population-2016",
-   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/VectorClass_BuildingTypeDistribution_Fetch_004f6ec0.cpp",
+   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/Fetch.cpp",
    "cause": "frozen in another population's inventory pass (population-2016)"
   },
   {
@@ -10859,7 +10859,7 @@
    "entry": "004f7270",
    "bytes": 161,
    "population": "population-4303",
-   "source": "src/recovered/classes/DynamicVectorClass_BaseNodeClass/DynamicVectorClass_BaseNodeClass_Insert_After_004f7270.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_BaseNodeClass/Insert_After.cpp",
    "cause": "held by population-4303; not joined: needs header state the unit does not have: #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS // Length() in the growth test"
   },
   {
@@ -10875,7 +10875,7 @@
    "entry": "004f79c0",
    "bytes": 174,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/VectorClass_HouseClass__BuildChoiceClass_ptr_Resize_004f79c0.cpp",
+   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10883,7 +10883,7 @@
    "entry": "004f7a70",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/VectorClass_HouseClass__BuildChoiceClass_ptr_Clear_004f7a70.cpp",
+   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10907,7 +10907,7 @@
    "entry": "004f7b00",
    "bytes": 176,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr_Resize_004f7b00.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_HouseClass__BuildChoiceClass_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10963,7 +10963,7 @@
    "entry": "004f7d60",
    "bytes": 176,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/DynamicVectorClass_TeamTypeClass_ptr_Resize_004f7d60.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_TeamTypeClass_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10987,7 +10987,7 @@
    "entry": "004f8100",
    "bytes": 257,
    "population": "population-2016",
-   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/VectorClass_BuildingTypeDistribution_Resize_004f8100.cpp",
+   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-2016)"
   },
   {
@@ -10995,7 +10995,7 @@
    "entry": "004f8210",
    "bytes": 50,
    "population": "population-2016",
-   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/VectorClass_BuildingTypeDistribution_Clear_004f8210.cpp",
+   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-2016)"
   },
   {
@@ -11003,7 +11003,7 @@
    "entry": "004f8250",
    "bytes": 70,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/VectorClass_BuildingTypeDistribution_ID_object_004f8250.cpp",
+   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/ID.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -11019,7 +11019,7 @@
    "entry": "004f82c0",
    "bytes": 285,
    "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/DynamicVectorClass_BuildingTypeDistribution_Resize_004f82c0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-2685)"
   },
   {
@@ -11027,7 +11027,7 @@
    "entry": "004f83f0",
    "bytes": 87,
    "population": "population-2016",
-   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/DynamicVectorClass_BuildingTypeDistribution_Add_004f83f0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeDistribution/Add.cpp",
    "cause": "frozen in another population's inventory pass (population-2016)"
   },
   {
@@ -11059,7 +11059,7 @@
    "entry": "004fef20",
    "bytes": 35,
    "population": "population-42",
-   "source": "src/recovered/classes/Cell/Cell_Equal_004fef20.cpp",
+   "source": "src/recovered/classes/Cell/Equal.cpp",
    "cause": "frozen in another population's inventory pass (population-42)"
   }
  ],

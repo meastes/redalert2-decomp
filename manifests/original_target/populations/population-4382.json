@@ -4,8 +4,8 @@
     "id": "population-4382",
     "inventory_sha256": "5e09bf3a0f33d259dcdf962fd73840b52de18279c15e186a4b9580bbc8ce1733",
     "gaps_sha256": "23de4e14877f0fa0c7e5836453b7e1167c4a630816489878e5a15c634eaf158d",
-    "historical_population_sha256": "63a82da45323ebd97d5c1a639e3762822da0873b23445c4b453d916dcbc34af7",
-    "historical_acceptance_sha256": "83067c26a1409484c850f395d672e73749cddfc3953206526894acdcef05fb1b"
+    "historical_population_sha256": "eaec1a99f0aa274bcb29692e417bb23760cd2528100e95f8200d222ea562e9bf",
+    "historical_acceptance_sha256": "09fd305ebd23e210754ddf8ca90c96dbb865fd6a16a0d309cd3348f58597b939"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -40202,12 +40202,12 @@
       ],
       "source_sha256": "d85436b8fc18406a32b08b0164af1e302bfff87c1697b6ed143eddcca4da5e39",
       "switch_data_bytes": 240,
-      "source": "src/recovered/classes/HouseClass/HouseClass_Begin_Production_004e5e30.cpp",
+      "source": "src/recovered/classes/HouseClass/Begin_Production.cpp",
       "population": "population-4382",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HouseClass_Begin_Production_004e5e30",
+      "semantic_name": "Begin_Production",
       "source_order": 232625
     },
     {

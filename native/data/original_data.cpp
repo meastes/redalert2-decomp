@@ -1172,7 +1172,7 @@ __asm__(".globl _vtable_61bab0\n.set _vtable_61bab0, _base_dispatch_0061af90\n")
 __asm__(".globl _vtable_61bb00\n.set _vtable_61bb00, _base_dispatch_0061af90\n");
 // row	_array_extension_dispatch_00621fa0	0x007A8604	28	bytes	array_extension_dispatch_00621fa0	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0339[32] __asm__("_array_extension_dispatch_00621fa0");
-// row	_unknown_quarry_names_7a8620	0x007A8620	48	ptrs	unknown_quarry_names_7a8620	src/recovered/VQA32/drawer_UnVQ_Nop_00778430.cpp
+// row	_unknown_quarry_names_7a8620	0x007A8620	48	ptrs	unknown_quarry_names_7a8620	src/recovered/vqalib/drawer/UnVQ_Nop.cpp
 // row	_PTR_DAT_007a8620	0x007A8620	48	ptr	PTR_DAT_007a8620	src/recovered/004919b0.cpp
 alignas(16) unsigned char ra2_orig_0340[96] __asm__("_unknown_quarry_names_7a8620");
 __asm__(".globl _PTR_DAT_007a8620\n.set _PTR_DAT_007a8620, _unknown_quarry_names_7a8620\n");
@@ -1186,7 +1186,7 @@ __asm__(".globl _vtable_6365f0\n.set _vtable_6365f0, _vtable_6365a0\n");
 // row	_vtable_6382c0	0x007A8B84	32	bytes	vtable_6382c0	src/recovered/classes/VectorClass_BombClass_ptr/0040bad0.cpp
 alignas(16) unsigned char ra2_orig_0343[32] __asm__("_vtable_638270");
 __asm__(".globl _vtable_6382c0\n.set _vtable_6382c0, _vtable_638270\n");
-// row	_unknown_radar_event_types_7a8d58	0x007A8D58	276	bytes	unknown_radar_event_types_7a8d58	src/recovered/classes/ScoreFontClass/ScoreFontClass_String_Pixel_Width_00667a60.cpp
+// row	_unknown_radar_event_types_7a8d58	0x007A8D58	276	bytes	unknown_radar_event_types_7a8d58	src/recovered/classes/ScoreFontClass/String_Pixel_Width.cpp
 alignas(16) unsigned char ra2_orig_0344[288] __asm__("_unknown_radar_event_types_7a8d58");
 // row	_vtable_63cac0	0x007A8E8C	36	bytes	vtable_63cac0	src/recovered/classes/VectorClass_BombClass_ptr/0040bad0.cpp
 // row	_vtable_63cb10	0x007A8E8C	36	bytes	vtable_63cb10	src/recovered/classes/VectorClass_SubzoneConnectionStruct/0040b230.cpp
@@ -1352,13 +1352,13 @@ alignas(16) unsigned char ra2_orig_0389[16] __asm__("_unknown_actions_section_7a
 alignas(16) unsigned char ra2_orig_0390[16] __asm__("_unknown_events_section_7ada58");
 // row	_unknown_screen_widths_7add68	0x007ADD68	12	bytes	unknown_screen_widths_7add68	src/recovered/004b3580.cpp
 alignas(16) unsigned char ra2_orig_0391[16] __asm__("_unknown_screen_widths_7add68");
-// row	__ZN9OwnerDraw14unknown_7add6cE	0x007ADD6C	4	bytes	OwnerDraw::unknown_7add6c	src/recovered/classes/CNetUtilEventSink/0075d1f0.cpp
+// row	__ZN9OwnerDraw14unknown_7add6cE	0x007ADD6C	4	bytes	OwnerDraw::unknown_7add6c	src/recovered/classes/CNetUtilEventSink/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0392[16] __asm__("__ZN9OwnerDraw14unknown_7add6cE");
 // row	_title_width_threshold_007add70	0x007ADD70	4	bytes	title_width_threshold_007add70	src/recovered/header_statics/007371b0/HeaderStatics_empty_rect_init_007371b0.cpp
 alignas(16) unsigned char ra2_orig_0393[16] __asm__("_title_width_threshold_007add70");
 // row	_unknown_screen_heights_7add74	0x007ADD74	12	bytes	unknown_screen_heights_7add74	src/recovered/004b3580.cpp
 alignas(16) unsigned char ra2_orig_0394[16] __asm__("_unknown_screen_heights_7add74");
-// row	__ZN9OwnerDraw14unknown_7add78E	0x007ADD78	4	bytes	OwnerDraw::unknown_7add78	src/recovered/classes/CNetUtilEventSink/0075d1f0.cpp
+// row	__ZN9OwnerDraw14unknown_7add78E	0x007ADD78	4	bytes	OwnerDraw::unknown_7add78	src/recovered/classes/CNetUtilEventSink/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0395[16] __asm__("__ZN9OwnerDraw14unknown_7add78E");
 // row	_unknown_int_7add84	0x007ADD84	60	bytes	unknown_int_7add84	src/recovered/header_statics/0059ede0/HeaderStatics_diagonal_init_0059ede0.cpp
 alignas(16) unsigned char ra2_orig_0396[64] __asm__("_unknown_int_7add84");
@@ -2180,7 +2180,7 @@ alignas(16) unsigned char ra2_orig_0754[16] __asm__("_unknown_bootcamp_voc_7db55
 alignas(16) unsigned char ra2_orig_0755[16] __asm__("_unknown_movie_choice_7db558");
 // row	_unknown_7db55c	0x007DB55C	4	bytes	unknown_7db55c	src/recovered/header_statics/00511400/HeaderStatics_empty_rect_init_00511400.cpp
 alignas(16) unsigned char ra2_orig_0756[16] __asm__("_unknown_7db55c");
-// row	_unknown_taunt_time_7db560	0x007DB560	4	bytes	unknown_taunt_time_7db560	src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp
+// row	_unknown_taunt_time_7db560	0x007DB560	4	bytes	unknown_taunt_time_7db560	src/recovered/classes/TauntCommandClass/Execute.cpp
 alignas(16) unsigned char ra2_orig_0757[16] __asm__("_unknown_taunt_time_7db560");
 // row	_unknown_performance_profile_7db564	0x007DB564	68	bytes	unknown_performance_profile_7db564	src/recovered/004b3580.cpp
 alignas(16) unsigned char ra2_orig_0758[80] __asm__("_unknown_performance_profile_7db564");
@@ -2998,21 +2998,21 @@ alignas(16) unsigned char ra2_orig_0953[48] __asm__("_unknown_resource_labels_7e
 alignas(16) unsigned char ra2_orig_0954[32] __asm__("_unknown_time_labels_7e0b10");
 // row	_unknown_size_labels_7e0b20	0x007E0B20	16	ptrs	unknown_size_labels_7e0b20	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0955[32] __asm__("_unknown_size_labels_7e0b20");
-// row	_unknown_region_min_7e0b30	0x007E0B30	20	bytes	unknown_region_min_7e0b30	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_region_min_7e0b30	0x007E0B30	20	bytes	unknown_region_min_7e0b30	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0956[32] __asm__("_unknown_region_min_7e0b30");
-// row	_unknown_region_max_7e0b44	0x007E0B44	20	bytes	unknown_region_max_7e0b44	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_region_max_7e0b44	0x007E0B44	20	bytes	unknown_region_max_7e0b44	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0957[32] __asm__("_unknown_region_max_7e0b44");
-// row	_unknown_water_min_7e0b58	0x007E0B58	20	bytes	unknown_water_min_7e0b58	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_water_min_7e0b58	0x007E0B58	20	bytes	unknown_water_min_7e0b58	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0958[32] __asm__("_unknown_water_min_7e0b58");
-// row	_unknown_water_max_7e0b6c	0x007E0B6C	20	bytes	unknown_water_max_7e0b6c	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_water_max_7e0b6c	0x007E0B6C	20	bytes	unknown_water_max_7e0b6c	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0959[32] __asm__("_unknown_water_max_7e0b6c");
-// row	_unknown_access_max_7e0b80	0x007E0B80	40	bytes	unknown_access_max_7e0b80	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_access_max_7e0b80	0x007E0B80	40	bytes	unknown_access_max_7e0b80	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0960[48] __asm__("_unknown_access_max_7e0b80");
-// row	_unknown_urban_max_7e0ba8	0x007E0BA8	20	bytes	unknown_urban_max_7e0ba8	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_urban_max_7e0ba8	0x007E0BA8	20	bytes	unknown_urban_max_7e0ba8	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0961[32] __asm__("_unknown_urban_max_7e0ba8");
-// row	_unknown_rugged_min_7e0bbc	0x007E0BBC	20	bytes	unknown_rugged_min_7e0bbc	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_rugged_min_7e0bbc	0x007E0BBC	20	bytes	unknown_rugged_min_7e0bbc	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0962[32] __asm__("_unknown_rugged_min_7e0bbc");
-// row	_unknown_rugged_max_7e0bd0	0x007E0BD0	24	bytes	unknown_rugged_max_7e0bd0	src/recovered/classes/MapSeedClass/MapSeedClass_constructor_00576f50.cpp
+// row	_unknown_rugged_max_7e0bd0	0x007E0BD0	24	bytes	unknown_rugged_max_7e0bd0	src/recovered/classes/MapSeedClass/Constructor.cpp
 alignas(16) unsigned char ra2_orig_0963[32] __asm__("_unknown_rugged_max_7e0bd0");
 // row	_unknown_urban_building_names_7e0be8	0x007E0BE8	72	ptrs	unknown_urban_building_names_7e0be8	src/recovered/header_statics/0056d2d0/HeaderStatics_diagonal_init_0056d2d0.cpp
 alignas(16) unsigned char ra2_orig_0964[144] __asm__("_unknown_urban_building_names_7e0be8");
@@ -3188,7 +3188,7 @@ alignas(16) unsigned char ra2_orig_1042[16] __asm__("_wol_name_error_007e6c90");
 alignas(16) unsigned char ra2_orig_1043[32] __asm__("_wol_observers_label_7e6cdc");
 // row	_guest_label_7e6d74	0x007E6D74	4	bytes	guest_label_7e6d74	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_1044[16] __asm__("_guest_label_7e6d74");
-// row	_unknown_lobby_flag_7e6d90	0x007E6D90	4	bytes	unknown_lobby_flag_7e6d90	src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp
+// row	_unknown_lobby_flag_7e6d90	0x007E6D90	4	bytes	unknown_lobby_flag_7e6d90	src/recovered/classes/TauntCommandClass/Execute.cpp
 alignas(16) unsigned char ra2_orig_1045[16] __asm__("_unknown_lobby_flag_7e6d90");
 // row	_player_list_colors_007e6d94	0x007E6D94	36	bytes	player_list_colors_007e6d94	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 // row	_unknown_color_values_7e6d94	0x007E6D94	36	bytes	unknown_color_values_7e6d94	src/recovered/header_statics/0066acb0/HeaderStatics_empty_rect_init_0066acb0.cpp
@@ -3222,7 +3222,7 @@ alignas(16) unsigned char ra2_orig_1056[16] __asm__("_unknown_old_money_7e6ddc")
 alignas(16) unsigned char ra2_orig_1057[16] __asm__("_unknown_old_units_7e6de0");
 // row	_unknown_slot_count_7e6de4	0x007E6DE4	4	bytes	unknown_slot_count_7e6de4	src/recovered/header_statics/0068d950/HeaderStatics_empty_rect_init_0068d950.cpp
 alignas(16) unsigned char ra2_orig_1058[16] __asm__("_unknown_slot_count_7e6de4");
-// row	_unknown_lobby_names_7e6de8	0x007E6DE8	112	ptrs	unknown_lobby_names_7e6de8	src/recovered/classes/TauntCommandClass/TauntCommandClass_Execute_0051b5f0.cpp
+// row	_unknown_lobby_names_7e6de8	0x007E6DE8	112	ptrs	unknown_lobby_names_7e6de8	src/recovered/classes/TauntCommandClass/Execute.cpp
 alignas(16) unsigned char ra2_orig_1059[224] __asm__("_unknown_lobby_names_7e6de8");
 // row	_session_one	0x007E6F6C	4	bytes	session_one	src/recovered/header_statics/0066e0a0/HeaderStatics_empty_rect_init_0066e0a0.cpp
 alignas(16) unsigned char ra2_orig_1060[16] __asm__("_session_one");
@@ -3740,7 +3740,7 @@ alignas(16) unsigned char ra2_orig_1297[16] __asm__("_vein_step_7f9604");
 alignas(16) unsigned char ra2_orig_1298[160] __asm__("_vein_stage_7f9614");
 // row	_vein_gas_7f96cc	0x007F96CC	12	bytes	vein_gas_7f96cc	src/recovered/header_statics/0070f590/HeaderStatics_empty_rect_init_0070f590.cpp
 alignas(16) unsigned char ra2_orig_1299[16] __asm__("_vein_gas_7f96cc");
-// row	_unknown_ability_names_7f9978	0x007F9978	244	ptrs	unknown_ability_names_7f9978	src/recovered/VQA32/drawer_UnVQ_Nop_00778430.cpp
+// row	_unknown_ability_names_7f9978	0x007F9978	244	ptrs	unknown_ability_names_7f9978	src/recovered/vqalib/drawer/UnVQ_Nop.cpp
 alignas(16) unsigned char ra2_orig_1300[496] __asm__("_unknown_ability_names_7f9978");
 // row	_unknown_voc_priority_7f9a6c	0x007F9A6C	4	bytes	unknown_voc_priority_7f9a6c	src/recovered/unowned/unknown_art_ini_unique_id_00652710.cpp
 alignas(16) unsigned char ra2_orig_1301[16] __asm__("_unknown_voc_priority_7f9a6c");
@@ -3758,7 +3758,7 @@ alignas(16) unsigned char ra2_orig_1306[112] __asm__("_unknown_voc_limit_7f9a80"
 alignas(16) unsigned char ra2_orig_1307[112] __asm__("_unknown_vox_volume_7f9bd4");
 // row	_unknown_angles_7f9d84	0x007F9D84	24	bytes	unknown_angles_7f9d84	src/recovered/header_statics/00717ce0/HeaderStatics_diagonal_init_00717ce0.cpp
 alignas(16) unsigned char ra2_orig_1308[32] __asm__("_unknown_angles_7f9d84");
-// row	_unknown_table_7f9d9c	0x007F9D9C	68	bytes	unknown_table_7f9d9c	src/recovered/VQA32/drawer_UnVQ_Nop_00778430.cpp
+// row	_unknown_table_7f9d9c	0x007F9D9C	68	bytes	unknown_table_7f9d9c	src/recovered/vqalib/drawer/UnVQ_Nop.cpp
 alignas(16) unsigned char ra2_orig_1309[80] __asm__("_unknown_table_7f9d9c");
 // row	_unknown_views_7f9e60	0x007F9E60	288	bytes	unknown_views_7f9e60	src/recovered/header_statics/0041baa0/HeaderStatics_diagonal_init_0041baa0.cpp
 alignas(16) unsigned char ra2_orig_1310[288] __asm__("_unknown_views_7f9e60");
@@ -3766,7 +3766,7 @@ alignas(16) unsigned char ra2_orig_1310[288] __asm__("_unknown_views_7f9e60");
 alignas(16) unsigned char ra2_orig_1311[48] __asm__("_unknown_normal_tables_7f9f80");
 // row	_unknown_normal_counts_7f9f94	0x007F9F94	4456	bytes	unknown_normal_counts_7f9f94	src/recovered/header_statics/00719040/HeaderStatics_static_rect_init_00719040.cpp
 alignas(16) unsigned char ra2_orig_1312[4464] __asm__("_unknown_normal_counts_7f9f94");
-// row	_unknown_table_7fbb78	0x007FBB78	132	bytes	unknown_table_7fbb78	src/recovered/classes/ThemeClass/ThemeClass_Suspend_006e8270.cpp
+// row	_unknown_table_7fbb78	0x007FBB78	132	bytes	unknown_table_7fbb78	src/recovered/classes/ThemeClass/Suspend.cpp
 alignas(16) unsigned char ra2_orig_1313[144] __asm__("_unknown_table_7fbb78");
 // row	_unknown_flag_7fbd04	0x007FBD04	1	bytes	unknown_flag_7fbd04	src/recovered/unowned/unknown_reset_globals_ab62e0_00627330.cpp
 alignas(16) unsigned char ra2_orig_1314[16] __asm__("_unknown_flag_7fbd04");
@@ -3804,9 +3804,9 @@ alignas(16) unsigned char ra2_orig_1329[48] __asm__("_s_Communications__IO__erro
 alignas(16) unsigned char ra2_orig_1330[48] __asm__("_s_Communications__Break__detected__007fcff8");
 // row	_s_Communications__Framing__error_d_007fd01c	0x007FD01C	44	bytes	s_Communications__Framing__error_d_007fd01c	src/recovered/004951d0.cpp
 alignas(16) unsigned char ra2_orig_1331[48] __asm__("_s_Communications__Framing__error_d_007fd01c");
-// row	_unknown_layout_width_7fd048	0x007FD048	4	bytes	unknown_layout_width_7fd048	src/recovered/classes/BombClass/00436100.cpp
+// row	_unknown_layout_width_7fd048	0x007FD048	4	bytes	unknown_layout_width_7fd048	src/recovered/classes/BombClass/recover.cpp
 alignas(16) unsigned char ra2_orig_1332[16] __asm__("_unknown_layout_width_7fd048");
-// row	_unknown_layout_height_7fd04c	0x007FD04C	4	bytes	unknown_layout_height_7fd04c	src/recovered/classes/BombClass/00436100.cpp
+// row	_unknown_layout_height_7fd04c	0x007FD04C	4	bytes	unknown_layout_height_7fd04c	src/recovered/classes/BombClass/recover.cpp
 alignas(16) unsigned char ra2_orig_1333[16] __asm__("_unknown_layout_height_7fd04c");
 // row	_s_SUN_HLP_007fd094	0x007FD094	8	bytes	s_SUN_HLP_007fd094	src/recovered/classes/TClassFactory_CStreamClass/TClassFactory_CStreamClass_AddRef_00691560.cpp
 alignas(16) unsigned char ra2_orig_1334[16] __asm__("_s_SUN_HLP_007fd094");

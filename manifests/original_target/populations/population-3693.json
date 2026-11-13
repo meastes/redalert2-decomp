@@ -4,8 +4,8 @@
     "id": "population-3693",
     "inventory_sha256": "eac0e7b8819d7d7696da399ae1d6b95433b2a65179ad9560a66e904a336e932a",
     "gaps_sha256": "76d6a40aaecad0ee58e528f55c594efafc248df0b94a324e16f4a2c78c632f60",
-    "historical_population_sha256": "0716db1f34032d3017e530c0b222611f3c0fefa8aadcef0d1612929c4ba9d535",
-    "historical_acceptance_sha256": "9bdb753330e0751e69b5ce60192c527f8018053cf7b09bf3eabbe3de76776695"
+    "historical_population_sha256": "aa3edf49f2a6fd2e7366e74fd8c4eac9cc4a5466ba44ad8a32577d8ec218dcfc",
+    "historical_acceptance_sha256": "ed6f934c5d5cd3a4de1394b9c1311ffcb7f126ccb544cd48a38ea95214966d52"
   },
   "references": {
     "_unknown_empty_rect": 11710240,
@@ -4159,7 +4159,8 @@
     "??_R0?AVWDTState@@@8": 8372688,
     "??_R0?AVWinModemClass@@@8": 8374768,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -7823,12 +7824,12 @@
       "full_extent_sha256": "57f9adde7e32b480059e3fde6242f3705bd9070fa8c41d7ba5f9e6c9838e011d",
       "relocations": [],
       "source_sha256": "819cc7c1d67d9c69062c753a92a8066da9c9bc1ebd776e2a2eea9b8ad0330749",
-      "source": "src/recovered/classes/Rect/Rect_Construct_0042bcd0.cpp",
+      "source": "src/recovered/classes/Rect/Constructor.cpp",
       "population": "population-3693",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Rect_Construct_0042bcd0",
+      "semantic_name": "Constructor",
       "source_order": 163006
     },
     {

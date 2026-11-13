@@ -671,7 +671,7 @@
    "entry": "0069b190",
    "bytes": 236,
    "population": "population-3436",
-   "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Create_0069b190.cpp",
+   "source": "src/recovered/classes/VQAMovieCompanion/unknown_create_companion.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(16) : error C2143: syntax error : missing ';' before '*'"
   },
   {
@@ -679,7 +679,7 @@
    "entry": "0069b280",
    "bytes": 31,
    "population": "population-3436",
-   "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_constructor_0069b280.cpp",
+   "source": "src/recovered/classes/VQAMovieCompanion/Constructor.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(15) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
@@ -687,7 +687,7 @@
    "entry": "0069b2a0",
    "bytes": 83,
    "population": "population-3436",
-   "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_destructor_0069b2a0.cpp",
+   "source": "src/recovered/classes/VQAMovieCompanion/Destructor.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(22) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
@@ -695,7 +695,7 @@
    "entry": "0069b300",
    "bytes": 286,
    "population": "population-3436",
-   "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Load_Sub_Titles_0069b300.cpp",
+   "source": "src/recovered/classes/VQAMovieCompanion/Load_Sub_Titles.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(39) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
@@ -727,7 +727,7 @@
    "entry": "0069b500",
    "bytes": 378,
    "population": "population-3436",
-   "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Draw_Sub_Title_0069b500.cpp",
+   "source": "src/recovered/classes/VQAMovieCompanion/Draw_Sub_Title.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(32) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {

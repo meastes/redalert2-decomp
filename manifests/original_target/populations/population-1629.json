@@ -4,8 +4,8 @@
     "id": "population-1629",
     "inventory_sha256": "f3a98455000b8fe059e57fa20a0681efd006683052ca29e59175c8546167ee53",
     "gaps_sha256": "cbffbccdcd728aa1288b3ac916d053b7ac1430a62f737654790917baf720cb08",
-    "historical_population_sha256": "326ee36de9ba5d579e44e2293b1804653d48b9f0e67b393174bf039a5a30273a",
-    "historical_acceptance_sha256": "cd175e82f990c575f907b3275a3882d40ff5c2765dba19258afb8ef48f29ec1c"
+    "historical_population_sha256": "2c52c3d6d4f12a981bfaac70551e9f5bfb3d2a451964a8ef35c35fcbd654eabf",
+    "historical_acceptance_sha256": "ecfaa66eee2e498a414bb8df76485aa90b1f6a5d59d5edb93af7b09c4082f5b1"
   },
   "references": {
     "_unknown_empty_rect": 11275224,
@@ -4076,7 +4076,10 @@
     "??_R0?AVWWMouseClass@@@8": 8393584,
     "?Set_Cursor@MonoClass@@QAEXHH@Z": 5890624,
     "??_R0?AVCD@@@8": 8198488,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -4301,12 +4304,12 @@
         }
       ],
       "source_sha256": "757fa2eaee22e76ca288d1fff07742fa16d2111c5a4a41e19dd9bf4fd959f292",
-      "source": "src/recovered/classes/ToggleClass/ToggleClass_Action_006eb180.cpp",
+      "source": "src/recovered/classes/ToggleClass/Action.cpp",
       "population": "population-1629",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ToggleClass_Action_006eb180",
+      "semantic_name": "Action",
       "source_order": 55410
     }
   ]

@@ -1293,7 +1293,7 @@
    "entry": "00638310",
    "bytes": 74,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_constructor_00638310.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1301,7 +1301,7 @@
    "entry": "00638360",
    "bytes": 51,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_destructor_00638360.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1309,7 +1309,7 @@
    "entry": "006383a0",
    "bytes": 30,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Create_006383a0.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Create.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1317,7 +1317,7 @@
    "entry": "006383c0",
    "bytes": 30,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Delete_006383c0.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Delete.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1325,7 +1325,7 @@
    "entry": "006383e0",
    "bytes": 5,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Is_Available_006383e0.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Is_Available.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1333,7 +1333,7 @@
    "entry": "006383f0",
    "bytes": 4,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Is_Open_006383f0.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Is_Open.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1357,7 +1357,7 @@
    "entry": "00638460",
    "bytes": 126,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Read_00638460.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Read.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1365,7 +1365,7 @@
    "entry": "006384e0",
    "bytes": 123,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Seek_006384e0.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Seek.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1373,7 +1373,7 @@
    "entry": "00638560",
    "bytes": 4,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Size_00638560.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Size.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1381,7 +1381,7 @@
    "entry": "00638570",
    "bytes": 141,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Write_00638570.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Write.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1389,7 +1389,7 @@
    "entry": "00638600",
    "bytes": 5,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Close_00638600.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Close.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1397,7 +1397,7 @@
    "entry": "00638610",
    "bytes": 6,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_File_Name_00638610.cpp",
+   "source": "src/recovered/classes/RAMFileClass/File_Name.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1405,7 +1405,7 @@
    "entry": "00638620",
    "bytes": 8,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Set_Name_00638620.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Set_Name.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1413,7 +1413,7 @@
    "entry": "00638630",
    "bytes": 3,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Get_Date_Time_00638630.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Get_Date_Time.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1421,7 +1421,7 @@
    "entry": "00638640",
    "bytes": 5,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Set_Date_Time_00638640.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Set_Date_Time.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   },
   {
@@ -1429,7 +1429,7 @@
    "entry": "00638650",
    "bytes": 3,
    "population": "population-1001",
-   "source": "src/recovered/classes/RAMFileClass/RAMFileClass_Error_00638650.cpp",
+   "source": "src/recovered/classes/RAMFileClass/Error.cpp",
    "cause": "frozen in another population's inventory pass (population-1001)"
   }
  ],

@@ -4,8 +4,8 @@
     "id": "population-2570",
     "inventory_sha256": "f01b3a5496ee5f460cc0f89bafa96df8f84788e8b44a1fdd5caab8e8cfdb63f0",
     "gaps_sha256": "09b456ada54df906b3c5bbb591a3292a177884544773afa6d500bced6cb90eba",
-    "historical_population_sha256": "39d76f4dfc7e21feb3a69138fa936dcf4ff8a6ff3bb62ec1423a9c7b155b56e8",
-    "historical_acceptance_sha256": "5acbbfb8f0444f7f1f4bb4b00a918d2cb771a8b751d787668c42bbab9a337fce"
+    "historical_population_sha256": "811f0ccf5cdb62fae38c304497375a981735e9ddeaeac6b95c4cc9f0186a5268",
+    "historical_acceptance_sha256": "6fe1c9371833b8fbc9ca465e572e5472b18216cbb675300fcfce7e98ba2fd727"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11565,7 +11565,11 @@
     "__pad": 7980572,
     "__decoder": 7980580,
     "??0RandomClass@@QAE@I@Z": 6522608,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "__ramp_corners": 8339828,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?Compare_Nodes_006d98d0@seed_006d98d0@@YAHPAH0@Z": 7182544
   },
   "regions": [
     {
@@ -12505,12 +12509,12 @@
       "full_extent_sha256": "bb928379849515847f45aa049c60f465153177f81e8afc0a8bfa252b606c8dfb",
       "relocations": [],
       "source_sha256": "cb1f2f83450c6ce69b35a2e0529f952b793acb1250fe030c169169466316d1d1",
-      "source": "src/recovered/classes/SmudgeTypeClass/SmudgeTypeClass_Size_Of_00688c00.cpp",
+      "source": "src/recovered/classes/SmudgeTypeClass/Size_Of.cpp",
       "population": "population-2570",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SmudgeTypeClass_Size_Of_00688c00",
+      "semantic_name": "Size_Of",
       "source_order": 98451
     },
     {
@@ -12531,12 +12535,12 @@
       "full_extent_sha256": "7d043569ce0bdb08296d7ac6849e3e3281b3d90d09d70cf19458c7b457863ecc",
       "relocations": [],
       "source_sha256": "be3b8bb53e028bc5d4928f4a8e1456bab797ac5c8324d0dd0e75119c9f7fb8e2",
-      "source": "src/recovered/classes/SmudgeTypeClass/SmudgeTypeClass_Fetch_Heap_ID_00688c10.cpp",
+      "source": "src/recovered/classes/SmudgeTypeClass/Fetch_Heap_ID.cpp",
       "population": "population-2570",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SmudgeTypeClass_Fetch_Heap_ID_00688c10",
+      "semantic_name": "Fetch_Heap_ID",
       "source_order": 98452
     },
     {
@@ -14158,12 +14162,12 @@
         }
       ],
       "source_sha256": "159445fef2c1018a12ca90243ef0444d6b10dc5e48a23a05a9b82e09f6f8a4a8",
-      "source": "src/recovered/classes/SmudgeTypeClass/SmudgeTypeClass_scalar_deleting_destructor_00688c20.cpp",
+      "source": "src/recovered/classes/SmudgeTypeClass/Scalar_Deleting_Destructor.cpp",
       "population": "population-2570",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "SmudgeTypeClass_scalar_deleting_destructor_00688c20",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 98453
     }
   ]

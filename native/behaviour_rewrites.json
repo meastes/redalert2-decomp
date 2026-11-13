@@ -247,7 +247,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_asm_lib.cpp",
-   "source": "src/recovered/classes/BlitTransXlat_unsigned_short/BlitTransXlat_BlitForward_004861c0.cpp (evidenced __asm, TibSun blitblit.h)",
+   "source": "src/recovered/classes/BlitTransXlat_unsigned_short/BlitForward.cpp (evidenced __asm, TibSun blitblit.h)",
    "test": "native/tests/asm_check.cpp (native-asm-check)"
   },
   {
@@ -368,7 +368,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_launch.cpp",
-   "source": "seed src/recovered/005de970.cpp"
+   "source": "seed src/recovered/ownrdraw/unknown_hash_key.cpp"
   },
   {
    "entry": "0x005DE970",
@@ -378,7 +378,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_launch.cpp",
-   "source": "seed src/recovered/005de970.cpp (second declared name of the row)"
+   "source": "seed src/recovered/ownrdraw/unknown_hash_key.cpp (second declared name of the row)"
   },
   {
    "entry": "0x005E8720",
@@ -608,7 +608,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_frame.cpp",
-   "source": "seed src/recovered/00614840.cpp"
+   "source": "seed src/recovered/planmgr/Planning_Active.cpp"
   },
   {
    "entry": "0x00496CE0",
@@ -3002,7 +3002,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
-   "source": "src/recovered/005c8cd0.cpp (accepted seed)",
+   "source": "src/recovered/netshare/Seat_First_Player.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
   },
   {
@@ -3035,7 +3035,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
-   "source": "src/recovered/005def80.cpp (accepted seed)",
+   "source": "src/recovered/ownrdraw/unknown_focus_next_tab_item.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
   },
   {
@@ -3145,7 +3145,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
-   "source": "src/recovered/0075ca00.cpp (accepted seed)",
+   "source": "src/recovered/wonline/unknown_send_4dc.cpp (accepted seed)",
    "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target"
   },
   {
