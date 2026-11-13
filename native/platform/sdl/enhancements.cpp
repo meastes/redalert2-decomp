@@ -23,6 +23,13 @@ void ra2_host_set_fullscreen(bool on);
 bool ra2_host_is_fullscreen();
 bool ra2_host_touch();
 
+// The host's fullscreen shortcut (host.cpp): Alt+Return on Windows, the Command key's on the Mac.
+#if defined(_WIN32)
+#define RA2_FULLSCREEN_KEYS "Alt+Return"
+#else
+#define RA2_FULLSCREEN_KEYS "Cmd+Return or Cmd+F"
+#endif
+
 namespace {
 
 struct Row {
@@ -37,7 +44,7 @@ struct Row {
 const std::vector<Row> &rows()
 {
     static const std::vector<Row> r = {
-        {"fullscreen", "Fullscreen", "Fill the screen (also Cmd+Return or Cmd+F).",
+        {"fullscreen", "Fullscreen", "Fill the screen (also " RA2_FULLSCREEN_KEYS ").",
          {"off", "on"}, {"Off", "On"}, false},
         {"vsync", "Vertical sync", "Draw in step with the display to avoid tearing.",
          {"off", "on"}, {"Off", "On"}, true},

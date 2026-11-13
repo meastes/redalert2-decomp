@@ -245,12 +245,22 @@ std::string wait_pick(Pick &p)
     }
     return p.path;
 }
+// Where the folder picker first opens, and where the app keeps its own files (the setup
+// question's wording). Windows (lane C7): the system's default folder; SDL's Windows
+// dialog splits a Mac path into a folder and a file name.
+#if defined(_WIN32)
+const char *const kDefaultFolder = nullptr;
+const char kOwnFiles[] = "in your AppData folder";
+#else
+const char *const kDefaultFolder = "/Applications";
+const char kOwnFiles[] = "in your Library";
+#endif
 std::string pick_folder(std::string const &start)
 {
     Pick p;
     std::string answer;
     if (scripted_answer(answer)) p.path = answer, p.done = true;
-    else SDL_ShowOpenFolderDialog(picked, &p, nullptr, start.empty() ? "/Applications" : start.c_str(), false);
+    else SDL_ShowOpenFolderDialog(picked, &p, nullptr, start.empty() ? kDefaultFolder : start.c_str(), false);
     std::string path = wait_pick(p);
     fprintf(stderr, "app: folder chosen: %s\n", path.empty() ? "(cancelled)" : path.c_str());
     return path;
@@ -284,11 +294,13 @@ bool setup(Settings &settings, bool force, std::string &data_dir, std::string &g
         force = false;
         int b = ask(kTitle, note + "Choose the folder where Red Alert 2 is installed (it holds ra2.mix and game.exe).\n\n"
                     "The game reads its files from there and never changes them; settings and saved games are "
-                    "kept in your Library.", {"Choose Folder…", "Quit"});
+                    "kept " + std::string(kOwnFiles) + ".", {"Choose Folder…", "Quit"});
         if (b != 0) return false;
         std::string chosen = pick_folder(is_dir(dir) ? dir : "");
         if (chosen.empty()) return false;
-        while (chosen.size() > 1 && chosen.back() == '/') chosen.pop_back();
+        // A trailing separator goes (Windows: either kind, not a drive's root "D:\").
+        while (chosen.size() > 1 && (chosen.back() == '/' || chosen.back() == '\\') && chosen[chosen.size() - 2] != ':')
+            chosen.pop_back();
         dir = chosen;
         std::string missing = missing_mix(dir);
         note = missing.empty() ? "" : dir + "\ndoes not look like a Red Alert 2 installation: " + missing +
