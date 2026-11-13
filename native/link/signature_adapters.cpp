@@ -114,9 +114,9 @@ extern "C" int ra2_adapter_0024(void * a0, int a1, int a2) { return ra2_adapter_
 extern "C" int ra2_adapter_target_0025(void *, int, bool) __asm__("__ZNK10MouseClass21Get_Mouse_Start_FrameEib");
 extern "C" int ra2_adapter_0025(void * a0, int a1, int a2) __asm__("__ZN13Target_6f67606targetEjj");
 extern "C" int ra2_adapter_0025(void * a0, int a1, int a2) { return ra2_adapter_target_0025(a0, a1, (((unsigned int)(int)a2 & 0xFFu) != 0)); }
-// 0x0059F250 seed_006816b0::Callee_0059f250::FUN_0059f250(int, char) -> MouseClass::Override_Mouse_Shape(int, bool) [return width, width]
+// 0x0059F250 seed_006816b0::Callee_0059f250::Override_Mouse_Shape_0059f250(int, char) -> MouseClass::Override_Mouse_Shape(int, bool) [return width, width]
 extern "C" bool ra2_adapter_target_0026(void *, int, bool) __asm__("__ZN10MouseClass20Override_Mouse_ShapeEib");
-extern "C" int ra2_adapter_0026(void * a0, int a1, signed char a2) __asm__("__ZN13seed_006816b015Callee_0059f25012FUN_0059f250Eic");
+extern "C" int ra2_adapter_0026(void * a0, int a1, signed char a2) __asm__("__ZN13seed_006816b015Callee_0059f25029Override_Mouse_Shape_0059f250Eic");
 extern "C" int ra2_adapter_0026(void * a0, int a1, signed char a2) { return (int)(unsigned int)(int)ra2_adapter_target_0026(a0, a1, (((unsigned int)(int)a2 & 0xFFu) != 0)); }
 // 0x005A02D0 Unknown_005A02D0(char const*, int, int, int, int, int) -> Play_Movie(char const*, int, bool, bool, bool, bool) [width]
 extern "C" void ra2_adapter_target_0027(void *, int, bool, bool, bool, bool) __asm__("__Z10Play_MoviePKcibbbb");
