@@ -153,6 +153,7 @@ std::string device_report() { return ""; }
 bool toolbar_create(void *, ToolbarItem const *, int, void (*)(int)) { return false; }
 void toolbar_set(int, bool, const char *) {}
 void toolbar_place(Rect) {}
+void toolbar_notice(const char *text) { fprintf(stderr, "host: notice \"%s\"\n", text); }
 bool app_active() { return false; }
 
 #elif TARGET_OS_IOS
@@ -322,6 +323,8 @@ void watch_audio_interruptions(void (*callback)(bool))
 @property(nonatomic, strong) NSMutableArray<UIButton *> *buttons;
 @property(nonatomic) BOOL open;
 @property(nonatomic) void (*tapped)(int);
+@property(nonatomic, strong) UIVisualEffectView *notice;   // a note under the bar (toolbar_notice)
+@property(nonatomic) NSUInteger noticeSerial;
 @end
 
 namespace {
@@ -426,7 +429,63 @@ bool toolbar_create(void *native_window, ToolbarItem const *items, int count, vo
     t.open = NO;
     [view addSubview:t.holder];
     toolbar = t;
+    // Tests: the toolbar's own actions at given times (host_os.hpp).
+    if (const char *taps = getenv("RA2_NATIVE_TOOLBAR_TAPS")) {
+        for (NSString *entry in [[NSString stringWithUTF8String:taps] componentsSeparatedByString:@";"]) {
+            NSArray<NSString *> *parts = [entry componentsSeparatedByString:@":"];
+            if (parts.count != 2) continue;
+            double ms = parts[0].doubleValue;
+            int item = parts[1].intValue;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(ms * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
+                if (!toolbar) return;
+                fprintf(stderr, "host: toolbar test tap %d\n", item);
+                UIButton *b = nil;
+                if (item < 0) {
+                    for (UIView *sub in toolbar.more.contentView.subviews)
+                        if ([sub isKindOfClass:UIButton.class]) b = (UIButton *)sub;
+                } else if (item < (int)toolbar.buttons.count) {
+                    b = toolbar.buttons[item];
+                }
+                [b sendActionsForControlEvents:UIControlEventTouchUpInside];
+            });
+        }
+    }
     return true;
+}
+
+void toolbar_notice(const char *text)
+{
+    fprintf(stderr, "host: notice \"%s\"\n", text);
+    if (!toolbar) return;
+    UIView *view = toolbar.holder.superview;
+    if (!toolbar.notice) {
+        UIVisualEffectView *n = glass_view(YES);
+        UILabel *label = [UILabel new];
+        label.tag = 1;
+        label.textColor = text_colour();
+        label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
+        label.textAlignment = NSTextAlignmentCenter;
+        [n.contentView addSubview:label];
+        n.userInteractionEnabled = NO;
+        n.alpha = 0;
+        [view addSubview:n];
+        toolbar.notice = n;
+    }
+    UIVisualEffectView *n = toolbar.notice;
+    UILabel *label = [n.contentView viewWithTag:1];
+    label.text = [NSString stringWithUTF8String:text];
+    CGSize size = [label sizeThatFits:CGSizeMake(view.bounds.size.width - 32, 30)];
+    CGRect bar = toolbar.holder.frame;
+    n.frame = CGRectMake(bar.origin.x, CGRectGetMaxY(bar) + kGap, size.width + 32, 34);
+    label.frame = n.contentView.bounds;
+    if (@available(iOS 26.0, *)) {} else n.layer.cornerRadius = 17;
+    [view bringSubviewToFront:n];
+    NSUInteger serial = ++toolbar.noticeSerial;
+    [UIView animateWithDuration:0.2 animations:^{ n.alpha = 1; }];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (!toolbar || toolbar.noticeSerial != serial) return;
+        [UIView animateWithDuration:0.3 animations:^{ n.alpha = 0; }];
+    });
 }
 
 void toolbar_set(int index, bool on, const char *title)

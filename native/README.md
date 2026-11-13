@@ -928,7 +928,9 @@ Symbols) sit under a "…" button at the usable area's top left that slides them
 so nothing stays over the map: Fire holds Ctrl (force fire), Move holds Alt (force move)
 and Add holds Shift (add to the selection) while on (accent tint), Keys shows the keyboard
 (it also appears while an edit control has the focus, `ra2port_text_input_wanted`) and
-the last item picks the interface scale (1x, 1.25x, 1.5x; next start). On the Mac
+the last item picks the interface scale (1x, 1.25x, 1.5x; next start, which a note under the
+toolbar says for 3 s: `hostos::toolbar_notice`). `RA2_NATIVE_TOOLBAR_TAPS="<ms>:<item>;..."`
+(tests; item -1 is "…") sends the toolbar buttons' own actions for Simulator runs. On the Mac
 (`RA2_NATIVE_TOUCH_UI=1`, tests) the host draws a plain column of the same toggles. The
 touch app hides the game's own cursor (`link/native_touch_cursor.cpp`: one extra
 WWMouseClass::Hide_Mouse whenever it is shown; `RA2_NATIVE_TOUCH_CURSOR=1` keeps it). Input scripts take `tdown|tmove|tup X Y
@@ -944,6 +946,11 @@ centre above 800x600, so between them the art and the buttons landed apart over 
 noise; three fixups (Unknown_Layout_Interface 0x006F3E70 and the border blackout 0x006F34D0)
 centre and black out the bands above 800x600 natively (Scout1274; r27 had held iOS to 4:3).
 `RA2_NATIVE_USABLE_POINTS=<w>x<h>` (tests) picks the resolution as if that much of the screen were clear.
+Options' Set Game Resolution shows the current mode: the DirectDraw shim lists the
+current mode among the usual ones, and a size the dialog lists only with
+AllowHiResModes (a width other than 640/800/1024, or above 768 high) gets
+`AllowHiResModes=yes` in RA2.INI [Video] with the size (lane I; before, the box was
+blank at 824x600). Each start sets the screen's size again, whatever was picked there.
 The host pause's reasons are combined (`update_pause`): the background (an SDL event
 watch, so it takes effect before the game reads its queue again), the focus lost, a
 folded or upright device (usable area under 480x320 points or portrait; a note is drawn
