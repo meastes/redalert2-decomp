@@ -27,6 +27,30 @@
    "draft_origin": "build/class-work/Scout1214/w/a_0.cpp"
   },
   {
+   "entry": "0041F5E0",
+   "name": "AlphaShapeClass::Draw_All",
+   "bytes": 866,
+   "source": "src/recovered/alphashp.cpp",
+   "anchor": "0041E970",
+   "symbol": "?Unknown_0041F5E0@@YIXABVRect@@@Z",
+   "references": {
+    "?unknown_AlphaShapeClass_list_0083c648@@3V?$DynamicVectorClass@PAVAlphaShapeClass@@@@A": "0083C648",
+    "?unknown_alpha_table_83c670@@3PAEA": "0083C670",
+    "?Intersect@@YI?AVRect@@ABV1@0PAH1@Z": "0041FDF0",
+    "?Get_Buffer_Offset@ABuffer@@QAEPAGUPoint2D@@@Z": "00411230",
+    "?AlphaBuffer@@3PAVABuffer@@A": "008315B4",
+    "?unknown_rect_839630@@3VRect@@A": "00839630",
+    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "_unknown_empty_rect": "0083C600"
+   },
+   "non_exact": {
+    "score": 27.34,
+    "date": "2026-11-13",
+    "differs": "274 instructions in the original, 282 in the draft (shape 82.37)"
+   },
+   "draft_origin": "native/drafts/0041f5e0.cpp (native tree copy; lane origin build/class-work/Scout1000/w/a2.cpp)"
+  },
+  {
    "entry": "004370E0",
    "name": "BounceClass::AI",
    "bytes": 1448,
@@ -96,6 +120,52 @@
     "differs": "669 instructions in the original, 673 in the draft (shape 98.66)"
    },
    "draft_origin": "build/class-work/Scout1273/w/pv_p4.cpp"
+  },
+  {
+   "entry": "004994D0",
+   "name": "DisplayClass::Unknown_004994D0",
+   "bytes": 832,
+   "source": "src/recovered/display.cpp",
+   "anchor": "00498760",
+   "symbol": "?Unknown_004994D0@DisplayClass@@QAE?AVCell@@ABV2@@Z",
+   "references": {
+    "?Map@@3VMouseClass@@A": "008324E0",
+    "?WWMouse@@3PAVMouse@@A": "00839C68",
+    "?unknown_rect_839630@@3VRect@@A": "00839630",
+    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "?unknown_a40d13@@3_NA": "00A40D13",
+    "?Click_Cell_Calc@RadarClass@@QAE?AVCell@@ABUPoint2D@@@Z": "0062FBD0",
+    "?Pixel_To_Cell@Tactical@@QAE?AVCell@@ABUPoint2D@@@Z": "006A6BD0",
+    "?Clamp_Cursor_To_Tactical@Tactical@@QAE?AVCell@@ABV2@PBV2@@Z": "006AA970",
+    "?Unknown_004998C0@DisplayClass@@QAEXABVCell@@_N@Z": "004998C0",
+    "?Passes_Proximity_Check_004991D0@DisplayClass@@QBE_NPBVObjectTypeClass@@HPBVCell@@ABV3@@Z": "004991D0",
+    "?Unknown_00499390@DisplayClass@@QAE_NPAVBuildingTypeClass@@HHPBVCell@@@Z": "00499390"
+   },
+   "non_exact": {
+    "score": 69.2,
+    "date": "2026-11-13",
+    "differs": "223 instructions in the original, 225 in the draft (shape 96.88)"
+   },
+   "draft_origin": "native/drafts/004994d0.cpp (native tree copy; lane origin build/class-work/Scout1075/keep/scp_k6_natural_7848.cpp)"
+  },
+  {
+   "entry": "0049B0F0",
+   "name": "DisplayClass::unknown_slot46",
+   "bytes": 2145,
+   "source": "src/recovered/display.cpp",
+   "anchor": "00498760",
+   "symbol": "?unknown_slot46@DisplayClass@@UAEXABVCell@@_NPAVObjectClass@@H1@Z",
+   "references": {
+    "?Unknown_006F6740@@YAHXZ": "006F6740",
+    "?Unknown_006F6740b@@YAHXZ": "006F6740",
+    "?Unknown_006F6730@@YAHXZ": "006F6730"
+   },
+   "non_exact": {
+    "score": 60.15,
+    "date": "2026-11-13",
+    "differs": "751 instructions in the original, 928 in the draft (shape 85.77)"
+   },
+   "draft_origin": "native/drafts/0049b0f0.cpp (native tree copy; lane origin build/class-work/Scout926/w/mu2.cpp)"
   },
   {
    "entry": "004B37C0",
@@ -174,6 +244,21 @@
     "differs": "1441 instructions in the original, 1446 in the draft (shape 99.34)"
    },
    "draft_origin": "build/class-work/Scout1227/keep/pc4_head_8618.cpp"
+  },
+  {
+   "entry": "00521A90",
+   "name": "IonBlastClass::One_Time",
+   "bytes": 541,
+   "source": "src/recovered/ionblast.cpp",
+   "anchor": "00520FA0",
+   "symbol": "?One_Time@IonBlastClass@@SAXXZ",
+   "references": {},
+   "non_exact": {
+    "score": 88.31,
+    "date": "2026-11-13",
+    "differs": "same instruction count (154), shape 99.35: instruction choice and registers differ"
+   },
+   "draft_origin": "native/drafts/00521a90.cpp (native tree copy; lane origin build/class-work/Scout1076/wt/native/drafts/00521a90.cpp)"
   },
   {
    "entry": "00525F60",
@@ -281,6 +366,63 @@
     "differs": "1180 instructions in the original, 1195 in the draft (shape 89.09)"
    },
    "draft_origin": "build/class-work/Scout1252/keep/ld_a1_9186.cpp"
+  },
+  {
+   "entry": "005484E0",
+   "name": "MapClass::Set_Map_Dimensions",
+   "bytes": 5322,
+   "source": "src/recovered/map.cpp",
+   "anchor": "00543FE0",
+   "symbol": "?Set_Map_Dimensions@MapClass@@UAEXPBVRect@@_NH1@Z",
+   "references": {
+    "??4AbstractClass@@QAEAAV0@ABV0@@Z": "0056A9F0",
+    "?unknown_dummy_cell_a6f9f8@@3VCellClass@@A": "00A6F9F8",
+    "?unknown_cell_a6f238@@3VCell@@A": "00A6F238",
+    "?unknown_objects_a40368@@3V?$DynamicVectorClass@PAVObjectClass@@@@A": "00A40368",
+    "?Anims@@3V?$DynamicVectorClass@PAVAnimClass@@@@A": "00A40960",
+    "?unknown_TubeClass_list_008661c8@@3V?$DynamicVectorClass@PAVTubeClass@@@@A": "008661C8",
+    "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A": "00A3D290",
+    "?unknown_a40774@@3HA": "00A40774",
+    "?unknown_map_min_a70a1c@@3HA": "00A70A1C",
+    "?unknown_map_max_a70a20@@3HA": "00A70A20",
+    "?unknown_int_8325d0@@3HA": "008325D0",
+    "?unknown_int_8325d4@@3HA": "008325D4",
+    "?Set_CellID@CellClass@@QAEXABVCell@@@Z": "0047A450",
+    "??Y?$TPoint2D@F@@QAEABV0@ABV0@@Z": "0056AA20",
+    "??H?$TPoint2D@F@@QBE?BV0@ABV0@@Z": "0042ADD0",
+    "?unknown_833968@@3HA": "00833968",
+    "??2@YAPAXI@Z": "00782017",
+    "??3@YAXPAX@Z": "00781D3B"
+   },
+   "non_exact": {
+    "score": 87.33,
+    "date": "2026-11-13",
+    "differs": "1404 instructions in the original, 1429 in the draft (shape 96.93)"
+   },
+   "draft_origin": "native/drafts/005484e0.cpp (native tree copy; lane origin build/class-work/Scout1013/keep/smd_9460.cpp)"
+  },
+  {
+   "entry": "0054EBD0",
+   "name": "MapClass::Unknown_0054EBD0",
+   "bytes": 1646,
+   "source": "src/recovered/map.cpp",
+   "anchor": "00543FE0",
+   "symbol": "?Zone_Reset@MapClass@@QAEHXZ",
+   "references": {
+    "??2@YAPAXI@Z": "00782017",
+    "??3@YAXPAX@Z": "00781D3B",
+    "?LastAdjacentZone@@3HA": "00A6FC34",
+    "?unknown_table_7e00c4@@3PAY07HA": "007E00C4",
+    "?Zone_Span@MapClass@@QAEHPAUUnknownMapElem4@@HAAH@Z": "0054F250",
+    "??_7?$DynamicVectorClass@W4PassabilityType@@@@6B@": "007A5AB8",
+    "??_7?$VectorClass@W4PassabilityType@@@@6B@": "007A5A98"
+   },
+   "non_exact": {
+    "score": 83.05,
+    "date": "2026-11-13",
+    "differs": "547 instructions in the original, 556 in the draft (shape 97.55)"
+   },
+   "draft_origin": "native/drafts/0054ebd0.cpp (native tree copy; lane origin build/class-work/Scout641/w/keep/zone_reset_8441.cpp)"
   },
   {
    "entry": "0054FDA0",
@@ -535,6 +677,104 @@
    "draft_origin": "build/class-work/Scout932/keep/n1.cpp"
   },
   {
+   "entry": "005BEFE0",
+   "name": "Host_Dialog_Proc_005befe0",
+   "bytes": 2507,
+   "source": "src/recovered/netdlg2.cpp",
+   "anchor": "005BBD20",
+   "symbol": "?Host_Dialog_Proc_005befe0@@YGJPAUHWND__@@IIJ@Z",
+   "references": {
+    "??_C@_0BD@ELLL@D?3?2Ra2?2netdlg2?4cpp?$AA@": "007E69C8",
+    "??_C@_11LOCGONAA@?$AA?$AA@": "00839D4C",
+    "?Unknown_005e22b0@@YIPBDPAUHWND__@@0@Z": "005E22B0",
+    "?Unknown_005e8710@@YIXPAUHWND__@@@Z": "005E8710",
+    "?Unknown_005e5fc0@@YIXPAUHWND__@@@Z": "005E5FC0",
+    "?Unknown_005c7570@@YIXPAUHWND__@@@Z": "005C7570",
+    "?Change_Scenario_Slots_005cb8d0@@YIXPAUHWND__@@HH@Z": "005CB8D0",
+    "?Unknown_005cb560@@YIXPAUHWND__@@@Z": "005CB560",
+    "?Unknown_005cbf20@@YIXPAUHWND__@@HHH@Z": "005CBF20",
+    "?unknown_center_on_owner_737060@@YIXPAUHWND__@@@Z": "00737060",
+    "?Load_Lobby_Options_005cca30@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z": "005CCA30",
+    "?Init_Clipping@UnknownVersionObject@@QAEXXZ": "00713160",
+    "?Select_Scenario_005c7c30@@YI_NH@Z": "005C7C30",
+    "?Open_Lobby_Dialog_005c6960@@YIHPAUHWND__@@@Z": "005C6960",
+    "?Is_Host_005c86a0@@YA_NXZ": "005C86A0",
+    "?unknown_host_shown_7e6dc0@@3_NA": "007E6DC0",
+    "?unknown_lobby_result_a71e8c@@3HA": "00A71E8C",
+    "?ProgressScreen@@3VProgressScreenClass@@A": "00A769E8",
+    "??3@YAXPAX@Z": "00781D3B",
+    "??1MapPreviewClass@@QAE@XZ": "0061D440",
+    "__imp__ChildWindowFromPointEx@16": "0079A3A4",
+    "_srand": "0078469D",
+    "_rand": "007846AA",
+    "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z": "005CC890",
+    "?Unknown_Clear_Closed_Slots_005cacb0@@YI_NPAUHWND__@@@Z": "005CACB0",
+    "?unknown_set_dialog_item_text_005c34b0@@YIXPAUHWND__@@@Z": "005C34B0",
+    "?unknown_set_dialog_wide_text_005c3450@@YIXPAUHWND__@@PAUUnknownTextOwner_005c3450@@@Z": "005C3450"
+   },
+   "non_exact": {
+    "score": 85.37,
+    "date": "2026-11-13",
+    "differs": "756 instructions in the original, 755 in the draft (shape 96.23)"
+   },
+   "draft_origin": "native/drafts/005befe0.cpp (native tree copy; lane origin build/class-work/Scout595/w/best_5befe0_95.68.cpp)"
+  },
+  {
+   "entry": "005C3FF0",
+   "name": "Decode_Pub_Gameopt_005c3ff0 (Receive_Game_Options)",
+   "bytes": 8191,
+   "source": "src/recovered/netshare.cpp",
+   "anchor": "005C29B0",
+   "symbol": "?Decode_Pub_Gameopt_005c3ff0@@YI_NPBD0@Z",
+   "references": {
+    "__strdup": "0078D816",
+    "??_C@_01KFMA@?$EA?$AA@": "007E6EEC",
+    "??_C@_02EHJP@A0?$AA@": "007E6ED0",
+    "??_C@_02HFAJ@K1?$AA@": "007E6F20",
+    "??_C@_02IKLA@K2?$AA@": "007E6F24",
+    "??_C@_02MAKK@?0?3?$AA@": "007E6EF0",
+    "??_C@_02NPJO@K0?$AA@": "007E6F40",
+    "??_C@_0BA@BMJO@GUI?3JoinerNoMap?$AA@": "007E6F44",
+    "??_C@_0BB@NEO@TXT_COLOR_IN_USE?$AA@": "007E6ED8",
+    "??_C@_0BD@KADM@TXT_NAT_NO_PREVIEW?$AA@": "007E7054",
+    "??_C@_0BG@CLKC@Not?5same?5scenario?4?4?4?6?$AA@": "007E6F54",
+    "??_C@_0BG@MAHE@GUI?3JoinerMapTransfer?$AA@": "007E6F28",
+    "??_C@_0BK@MGDO@Decoding?5game?5options?5?$CFs?6?$AA@": "007E6F90",
+    "??_C@_0CC@IAJJ@Got?5Ping?5game?5options?5string?4?5?$CFs@": "007E6FAC",
+    "??_C@_0CH@LDN@Setting?5Campaign?5info?5for?5Mode?5?$CF@": "007E6FF8",
+    "??_C@_0CI@PIJC@Handling?5Campaign?5info?5for?5Mode?5@": "007E6FD0",
+    "??_C@_0DE@OIF@?$EA?$EA?$EA?$EA?5Decoding?5cooperative?5campai@": "007E7020",
+    "??_C@_1CK@DKKA@?$AAG?$AAa?$AAm?$AAe?$AAo?$AAp?$AAt?$AA?5?$AAp?$AAa?$AAr?$AAs?$AAe?$AA?5?$AAf?$AAa?$AAi?$AAl?$AAe?$AAd@": "007E6EF4",
+    "?Set_Slot_Country_Color_005bccf0@@YIHPBDHH@Z": "005BCCF0",
+    "?Unknown_0073bdb0@@YA_NXZ": "0073BDB0",
+    "?Unknown_0073d150@@YIXABVWstring@@H@Z": "0073D150",
+    "?Wide_From_7_Bit@@YI?AVWideString@@ABVWstring@@@Z": "007716D0",
+    "?unknown_a72d08@@3HA": "00A72D08",
+    "?unknown_old_2a_a72d53@@3_NA": "00A72D53",
+    "?unknown_old_2b_a72d54@@3_NA": "00A72D54",
+    "?unknown_old_2c_a72d55@@3_NA": "00A72D55",
+    "?unknown_old_a8_a72d56@@3_NA": "00A72D56",
+    "?unknown_old_crates_a72d57@@3_NA": "00A72D57",
+    "?unknown_old_money_7e6ddc@@3HA": "007E6DDC",
+    "?unknown_old_speed_7e6dd8@@3HA": "007E6DD8",
+    "?unknown_old_units_7e6de0@@3HA": "007E6DE0",
+    "?unknown_scenario_name_a3d342@@3PAGA": "00A3D342",
+    "?unknown_slot_a3fc34@@3PAHA": "00A3FC34",
+    "?unknown_slot_a40238@@3PAHA": "00A40238",
+    "?unknown_slot_addresses_a3fbd4@@3PAVIPXAddressClass@@A": "00A3FBD4",
+    "?unknown_b2abd9@@3_NA": "00B2ABD9",
+    "?unknown_b2ac40@@3HA": "00B2AC40",
+    "_atoi": "00782DFD",
+    "_atol": "00782D72"
+   },
+   "non_exact": {
+    "score": 64.58,
+    "date": "2026-11-13",
+    "differs": "2491 instructions in the original, 2495 in the draft (shape 94.67)"
+   },
+   "draft_origin": "native/drafts/005c3ff0.cpp (native tree copy; lane origin build/class-work/Netshare385/c/3ff0.cpp)"
+  },
+  {
    "entry": "005C7EF0",
    "name": "Upload_Map_Preview_005c7ef0",
    "bytes": 1325,
@@ -563,6 +803,21 @@
     "differs": "369 instructions in the original, 374 in the draft (shape 96.37)"
    },
    "draft_origin": "build/class-work/Scout1222/w/up_a5.cpp"
+  },
+  {
+   "entry": "005CBF20",
+   "name": "Unknown_005cbf20",
+   "bytes": 2003,
+   "source": "src/recovered/netshare.cpp",
+   "anchor": "005C29B0",
+   "symbol": "?Unknown_005cbf20@@YIXPAUHWND__@@HPAUNodeNameType@@H@Z",
+   "references": {},
+   "non_exact": {
+    "score": 53.74,
+    "date": "2026-11-13",
+    "differs": "619 instructions in the original, 624 in the draft (shape 85.92)"
+   },
+   "draft_origin": "native/drafts/005cbf20.cpp (native tree copy; lane origin build/class-work/Netshare247/c/best_5cbf20.cpp)"
   },
   {
    "entry": "005E9410",
@@ -739,6 +994,69 @@
    "draft_origin": "build/class-work/Scout1181/keep/dsb_r2_7578.cpp"
   },
   {
+   "entry": "006282D0",
+   "name": "Extract_Compressed_Events",
+   "bytes": 1455,
+   "source": "src/recovered/queue.cpp",
+   "anchor": "00622FB0",
+   "symbol": "?Extract_Compressed_Events@@YIHPAXH@Z",
+   "references": {
+    "?Frame@@3HA": "00A40D2C",
+    "?DoList@@3V?$QueueClass@VEventClass@@$0EAAA@@@A": "00866270",
+    "?unknown_event_lengths_7d659c@@3PAEA": "007D659C",
+    "?unknown_unit_lists_aabed0@@3PAY0IA@VxTargetClass@@A": "00AABED0",
+    "?unknown_unit_counts_a76b74@@3PAHA": "00A76B74",
+    "??_C@_0BK@JECE@Decoding?5new?5MEGAMISSION?6?$AA@": "007ECEC0",
+    "??_C@_0CE@PFCF@Frame?5?$CFd?3Empty?5megamission?5decod@": "007ECE9C",
+    "??_C@_0CM@NLGB@Frame?5?$CFd?3?5Empty?5event?5being?5adde@": "007ECDC8",
+    "??_C@_0DA@CDMK@Used?5old?5unit?5list?5in?5slot?5?$CFd?5?9?5@": "007ECDF4",
+    "??_C@_0DK@MOHO@Got?5new?5unit?5list?5for?5player?5?$CFd?5@": "007ECE60",
+    "??_C@_0DM@COCM@Frame?5?$CFd?3Empty?5megamission?5decod@": "007ECE24"
+   },
+   "non_exact": {
+    "score": 32.83,
+    "date": "2026-11-13",
+    "differs": "414 instructions in the original, 506 in the draft (shape 74.78)"
+   },
+   "draft_origin": "native/drafts/006282d0.cpp (native tree copy; lane origin build/class-work/Scout1174/keep/extract_ex2_5762.cpp)"
+  },
+  {
+   "entry": "00635C30",
+   "name": "RadBeam::unknown_635c30",
+   "bytes": 456,
+   "source": "src/recovered/radbeam.cpp",
+   "anchor": "006357B0",
+   "symbol": "?unknown_635c30@RadBeam@@QAEXXZ",
+   "references": {
+    "?unknown_deg_to_rad_7ee398@@3NA": "007EE398",
+    "__real@8@4007b400000000000000": "007A8898"
+   },
+   "non_exact": {
+    "score": 96.92,
+    "date": "2026-11-13",
+    "differs": "same instruction count (130), shape 96.92: instruction choice and registers differ"
+   },
+   "draft_origin": "native/drafts/00635c30.cpp (native tree copy; lane origin build/class-work/Scout993/w/c0.cpp)"
+  },
+  {
+   "entry": "00636130",
+   "name": "RadBeam::unknown_636130",
+   "bytes": 429,
+   "source": "src/recovered/radbeam.cpp",
+   "anchor": "006357B0",
+   "symbol": "?unknown_636130@RadBeam@@QAEXXZ",
+   "references": {
+    "?unknown_deg_to_rad_7ee398@@3NA": "007EE398",
+    "__real@8@4006b400000000000000": "007A88A0"
+   },
+   "non_exact": {
+    "score": 71.9,
+    "date": "2026-11-13",
+    "differs": "120 instructions in the original, 122 in the draft (shape 94.21)"
+   },
+   "draft_origin": "native/drafts/00636130.cpp (native tree copy; lane origin build/class-work/Scout993/w/a3.cpp)"
+  },
+  {
    "entry": "0063A880",
    "name": "FUN_0063a880",
    "bytes": 1567,
@@ -783,6 +1101,29 @@
     "differs": "same instructions; registers, stack slots or operands differ"
    },
    "draft_origin": "build/class-work/Scout1218/wfp/w/w0.cpp"
+  },
+  {
+   "entry": "00673090",
+   "name": "FUN_00673090",
+   "bytes": 1845,
+   "source": "src/recovered/session.cpp",
+   "anchor": "0066E0A0",
+   "symbol": "?Allocate_Ports_00673090@UnknownSessionState@@QAEXXZ",
+   "references": {
+    "??_C@_0CN@NAB@Allocating?5port?5numbers?5and?5loca@": "007F3CDC",
+    "??_C@_0CD@LBNG@Allocated?5port?5for?5player?5?$CFs?5?9?5?$CF@": "007F3CB8",
+    "??_C@_0CK@HMFD@Adjusted?5port?5number?5to?5?$CFd?5for?5p@": "007F3C8C",
+    "??_C@_0EP@EAAE@Two?5player?5behand?5the?5same?5NAT?5b@": "007F3C3C",
+    "??_C@_0BJ@JGMO@Using?5?$CFd?5for?5local?5port?6?$AA@": "007F3C20",
+    "??_C@_0CC@MBMH@?$CFs?5has?5the?5same?5IP?5address?5as?5me@": "007F3BFC",
+    "??_C@_0CL@HGMK@Talking?5to?5NAT?5player?5?$CFs?5on?5IP?5a@": "007F3BD0"
+   },
+   "non_exact": {
+    "score": 83.07,
+    "date": "2026-11-13",
+    "differs": "538 instructions in the original, 543 in the draft (shape 97.87)"
+   },
+   "draft_origin": "native/drafts/00673090.cpp (native tree copy; lane origin build/class-work/Scout775/keep/ap_z1_8290_loose9238.cpp)"
   },
   {
    "entry": "00676010",
@@ -855,6 +1196,25 @@
    "draft_origin": "build/class-work/Scout1227/w/s54_head.cpp"
   },
   {
+   "entry": "006802D0",
+   "name": "SidebarClass::StripClass::Unknown_006802D0",
+   "bytes": 1732,
+   "source": "src/recovered/sidebar.cpp",
+   "anchor": "0067B2C0",
+   "symbol": "?Unknown_006802D0@StripClass@SidebarClass@@QAE_NXZ",
+   "references": {
+    "?Unknown_004E3660@UnknownSidebarHouse@@QAEHPAVTechnoTypeClass@@HH@Z": "004E3660",
+    "?Unknown_004EB580@UnknownSidebarHouse@@QAEPAVFactoryClass@@H_NH@Z": "004EB580",
+    "_memmove": "00783290"
+   },
+   "non_exact": {
+    "score": 39.6,
+    "date": "2026-11-13",
+    "differs": "531 instructions in the original, 469 in the draft (shape 76.20)"
+   },
+   "draft_origin": "native/drafts/006802d0.cpp (native tree copy; lane origin build/class-work/Sidebar361/w/rc_0.cpp)"
+  },
+  {
    "entry": "0068C040",
    "name": "UnknownBitmapWriter::CacheBMP_0068c040",
    "bytes": 97,
@@ -911,6 +1271,21 @@
    "draft_origin": "build/class-work/Scout1248/w/ri_A.cpp"
   },
   {
+   "entry": "006C3F00",
+   "name": "TechnoClass::unknown_slot248",
+   "bytes": 1407,
+   "source": "src/recovered/techno.cpp",
+   "anchor": "006C0A50",
+   "symbol": "?unknown_slot248@TechnoClass@@UAEXABUPoint2D@@ABVRect@@_N@Z",
+   "references": {},
+   "non_exact": {
+    "score": 58.26,
+    "date": "2026-11-13",
+    "differs": "461 instructions in the original, 459 in the draft (shape 92.83)"
+   },
+   "draft_origin": "native/drafts/006c3f00.cpp (native tree copy; lane origin build/class-work/Scout1059/keep/hb2.cpp)"
+  },
+  {
    "entry": "006C9DF0",
    "name": "TechnoClass::unknown_6c9df0",
    "bytes": 560,
@@ -929,6 +1304,23 @@
     "differs": "same instructions; registers, stack slots or operands differ"
    },
    "draft_origin": "build/class-work/Scout1185/keep/6c9df0_9946.cpp"
+  },
+  {
+   "entry": "006CD340",
+   "name": "TechnoClass::unknown_slot186",
+   "bytes": 747,
+   "source": "src/recovered/techno.cpp",
+   "anchor": "006C0A50",
+   "symbol": "?unknown_slot186@TechnoClass@@UAE_NXZ",
+   "references": {
+    "?unknown_45ec40@BuildingTypeClass@@QBE_NXZ": "0045EC40"
+   },
+   "non_exact": {
+    "score": 77.51,
+    "date": "2026-11-13",
+    "differs": "224 instructions in the original, 225 in the draft (shape 95.32)"
+   },
+   "draft_origin": "native/drafts/006cd340.cpp (native tree copy; lane origin build/class-work/Scout753/w/keep/s0_8196.cpp)"
   },
   {
    "entry": "006D0990",
@@ -950,6 +1342,25 @@
     "differs": "288 instructions in the original, 287 in the draft (shape 93.91)"
    },
    "draft_origin": "build/class-work/Scout1275/keep/link_c1_8696_callfirst.cpp"
+  },
+  {
+   "entry": "006D5F40",
+   "name": "TechnoClass::unknown_slot223",
+   "bytes": 745,
+   "source": "src/recovered/techno.cpp",
+   "anchor": "006C0A50",
+   "symbol": "?unknown_slot223@TechnoClass@@UAEXABUCoordStruct@@M@Z",
+   "references": {
+    "__real@4@3fefd1b7170000000000": "007AD008",
+    "__real@4@3ffaa3d70a0000000000": "007AD004",
+    "__real@4@3ffacccccd0000000000": "007AD000"
+   },
+   "non_exact": {
+    "score": 63.62,
+    "date": "2026-11-13",
+    "differs": "218 instructions in the original, 219 in the draft (shape 98.86)"
+   },
+   "draft_origin": "native/drafts/006d5f40.cpp (native tree copy; lane origin build/class-work/Scout767/w/keep/rk5.cpp)"
   },
   {
    "entry": "006F7020",
@@ -1054,6 +1465,27 @@
     "differs": "440 instructions in the original, 564 in the draft (shape 87.05)"
    },
    "draft_origin": "build/class-work/Scout1222/w/rt_n1.cpp"
+  },
+  {
+   "entry": "006FF690",
+   "name": "UnitClass::unknown_slot310",
+   "bytes": 3861,
+   "source": "src/recovered/unit.cpp",
+   "anchor": "006FA1E0",
+   "symbol": "?unknown_slot310@UnitClass@@UAEXUPoint2D@@VRect@@H@Z",
+   "references": {
+    "?Unit_Isometric_View_00717f90@@": "00717F90",
+    "?unknown_use_voxel_cache_839a58@@": "00839A58",
+    "?unknown_player_house_a35db4@@": "00A35DB4",
+    "?unknown_bridge_height_ad057c@@": "00AD057C",
+    "?unknown_cache_empty_b2b624@@": "00B2B624"
+   },
+   "non_exact": {
+    "score": 86.76,
+    "date": "2026-11-13",
+    "differs": "1076 instructions in the original, 1084 in the draft (shape 98.33)"
+   },
+   "draft_origin": "native/drafts/006ff690.cpp (native tree copy; lane origin build/class-work/Scout974/best_8676.cpp)"
   },
   {
    "entry": "0070C0A0",

@@ -557,6 +557,255 @@ void MapClass::unknown_slot24()
 }
 
 
+// Not exact (RA2_NON_MATCHING): MapClass::Set_Map_Dimensions at 0x005484E0, best score 87.33, 2026-11-13; differs: 1404 instructions in the original, 1429 in the draft (shape 96.93)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x5484E0 MapClass::Set_Map_Dimensions (Set_Map_Dimensions)
+// entry 0x5484E0; exact-match score 94.60 (Scout1013 best; loose 98.86); plan "draft, verify"
+// origin lane: Scout1013 (build/class-work/Scout1013/keep/smd_9460.cpp; from Scout1002 w3/smd0.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1089 (native/drafts.json). Not original bytes.
+// Native adaptation (Scout1089): the draft was scored with Scout1013's private overlay
+// (RA2_MAP_SET_DIMENSIONS stand-in members in map_techno.hpp, RA2_CELL_ADD_IN_PLACE
+// Cell::operator+= in coord.hpp). Natively the Map unit's stand-in ObjectClass/AnimClass
+// do not lay out like the real classes (pointer widths), so the members the overlay
+// added are read through native helpers compiled against the real headers
+// (native/link/behaviour_map_dimensions.cpp), and the tube cells use Cell + Cell
+// (same value as the base operator+= 0x0056AA20). Each changed line is marked NATIVE.
+// void MapClass::Set_Map_Dimensions (0x005484E0): TibSun Set_Map_Dimensions.
+#include "shared/object_lists.hpp"
+// NATIVE: shared/main_loop.hpp left out (its min() repeats always.hpp's without the overlay's guard; nothing used)
+#include "shared/unknown_vector3.hpp"
+
+// NATIVE: real-layout accessors (native/link/behaviour_map_dimensions.cpp).
+CoordStruct ra2native_object_coord_5484e0(ObjectClass const *object);
+Cell ra2native_object_cell_5484e0(ObjectClass const *object);
+bool ra2native_anim_attached_5484e0(ObjectClass const *anim);
+bool ra2native_is_gas_system_5484e0(ObjectClass const *object);
+
+extern int unknown_833968;
+extern int unknown_int_8325d0;   // NATIVE: declared here (shared/main_loop.hpp, left out above)
+extern int unknown_int_8325d4;   // NATIVE
+
+void MapClass::Set_Map_Dimensions(Rect const *rect, bool reset_cells, int cell_height, bool refresh_map)
+{
+    int i = 0;
+    int w = MapSize.Width;
+    CellClass *cells_base = 0;
+    CellClass *cells = 0;
+    int h = 2 * unknown_int_8325d4 + 8;
+    CellClass *cptr;
+    Cell cell(unknown_cell_a6f238);
+
+    for (int j = 0; j < unknown_objects_a40368.Count(); j++) {
+        unknown_objects_a40368[j]->Mark(0);
+    }
+
+    for (; i < Cells.Length(); i++) {
+        if (!In_Radar(Cell(i % 512, i / 512))) {
+            CellClass *c = Cells[i];
+            if (c != 0) {
+                c->unknown_11b = cell_height;
+            }
+        }
+    }
+
+    int cellcount;
+
+    if (!reset_cells) {
+        cellcount = 0;
+        cells_base = (CellClass *) new char[h * w * sizeof(CellClass)];
+        cells = cells_base;
+        Reset_Iterator();
+        cptr = Iterate();
+        cell = cptr->Fetch_CellID();
+        while (cptr != 0) {
+            cells_base[cellcount] = *cptr;
+            cells_base[cellcount].unknown_2c = 0;
+            cells_base[cellcount].unknown_30 = 0;
+            cptr = Iterate();
+            cellcount++;
+        }
+    }
+
+    MapSize = *rect;
+    MapSize.X = 0;
+    MapSize.Y = 0;
+
+    if (MapSize.Width > 63 || MapSize.Height > 63) {
+        unknown_833968 = 2;
+    }
+
+    unknown_map_min_a70a1c = unknown_int_8325d0;
+    unknown_map_max_a70a20 = unknown_int_8325d0 + 2 * unknown_int_8325d4;
+
+    int y = 0;
+    unknown_120 = 1;
+    unknown_124 = 1;
+    int msize = rect->Height + rect->Width - 1;
+    unknown_128 = msize;
+    unknown_12c = msize;
+
+    for (; y < 2 * unknown_12c + 2; y++) {
+        for (int x = 0; x < unknown_128 + 2; x++) {
+            Cell cell(x, y);
+            if (In_Radar(cell)) {
+                int idx = (512 * y) + x;
+                CellClass *c = Cells[idx];
+                if (c == 0) {
+                    CellClass *cc = new CellClass;
+                    cc->Set_CellID(cell);
+                    Cells[idx] = cc;
+                } else {
+                    c = new(c) CellClass;
+                    c->Set_CellID(cell);
+                }
+                Cells[idx]->unknown_11b = cell_height;
+            }
+        }
+    }
+
+    bool freshcalled = false;
+
+    if (!reset_cells) {
+        Reset_Iterator();
+        Cell icell = Iterate()->Fetch_CellID();
+        Cell cellpos = Cell(rect->Y + rect->X, rect->Y - rect->X);
+        Cell offset = (icell - cell) - cellpos;
+
+        for (i = 0; i < cellcount; i++) {
+            CellClass *src = &cells[i];
+            Cell scell = src->MapCoords;
+            Cell shifted = scell + offset;
+
+            CellClass *c = &(*this)[shifted];
+
+            Cell dcell = c->Fetch_CellID();
+            if (c != 0) {
+                *c = *src;
+                c->Set_CellID(dcell);
+            }
+        }
+
+        Reset_Iterator();
+        cptr = Iterate();
+        while (cptr != 0) {
+
+            Cell c = cptr->Fetch_CellID();
+
+            if (c.X + c.Y < MapSize.Width - 2 * rect->Y + 1 ||
+                c.Y - c.X > MapSize.Width + 2 * rect->X - 1 ||
+                c.X + c.Y > MapSize.Width + 2 * (h + MapSize.Height - rect->Y - unknown_int_8325d4) ||
+                c.X - c.Y > MapSize.Width + 2 * (w - rect->X - unknown_int_8325d0) - 1) {
+
+                int cellindex = c.X + c.Y * 512;
+
+                delete Cells[cellindex];
+                Cells[cellindex] = new CellClass;
+                Cells[cellindex]->Set_CellID(c);
+                Cells[cellindex]->IsoTileIndex = 0xFFFF;
+                Cells[cellindex]->unknown_11a = 0;
+                Cells[cellindex]->unknown_11c = 0;
+                Cells[cellindex]->OverlayIndex = -1;
+                Cells[cellindex]->unknown_11b = cell_height;
+            }
+            cptr = Iterate();
+        }
+
+        for (i = 0; i < 101; i++) {
+            if (unknown_id_source_a3d290->Unknown_00663240(i)) {
+                unknown_id_source_a3d290->Set_Waypoint_Location(i, unknown_id_source_a3d290->Get_Waypoint_Location(i) + offset);
+            }
+        }
+
+        for (i = 0; i < unknown_TubeClass_list_008661c8.Count(); i++) {
+            TubeClass *tube = unknown_TubeClass_list_008661c8[i];
+            tube->EnterCell = tube->EnterCell + offset;   // NATIVE: overlay Cell::operator+= (base 0x0056AA20)
+            tube->ExitCell = tube->ExitCell + offset;     // NATIVE
+        }
+
+        CoordStruct coord = CoordStruct(offset, 0) - CoordStruct(128, 128, 0);
+
+        for (i = 0; i < unknown_objects_a40368.Count(); i++) {
+            ObjectClass *obj = unknown_objects_a40368[i];
+            if (obj->Kind_Of() != 4) {
+                obj->Set_Coord(ra2native_object_coord_5484e0(obj) + coord);   // NATIVE: Coord +0x88
+            }
+        }
+
+        for (i = 0; i < Anims.Count(); i++) {
+            AnimClass *anim = Anims[i];
+            if (!ra2native_anim_attached_5484e0(anim)) {   // NATIVE: AnimClass +0xB4
+                anim->Set_Coord(ra2native_object_coord_5484e0(anim) + coord);   // NATIVE
+            }
+        }
+
+        unknown_a40774++;
+
+        for (i = 0; i < unknown_objects_a40368.Count(); i++) {
+            if (unknown_objects_a40368[i]->Kind_Of() != 0x18 || !ra2native_is_gas_system_5484e0(unknown_objects_a40368[i])) {   // NATIVE: Class +0x98, BehavesLike +0x284 == 1
+                Cell cell = ra2native_object_cell_5484e0(unknown_objects_a40368[i]);   // NATIVE: slot 104
+                Cell const *list = unknown_objects_a40368[i]->Occupy_List(0);
+                while (*list != Cell(0x7FFF, 0x7FFF)) {
+                    Cell ncell = cell + *list;
+                    if (!In_Radar(ncell)) {
+                        unknown_objects_a40368[i]->Limbo();
+                        delete unknown_objects_a40368[i];
+                        i--;
+                        break;
+                    }
+                    list++;
+                }
+            }
+        }
+
+        unknown_a40774--;
+
+        for (i = 0; i < Cells.Length(); i++) {
+            CellClass *c1 = Cells[i];
+            CellClass **c2 = &Cells[i];
+            if (c1 != 0) {
+                if (!In_Radar(Cell(i % 512, i / 512))) {
+                    *c2 = 0;
+                    delete c1;
+                }
+            }
+        }
+
+        Reset_Iterator();
+        cptr = Iterate();
+        while (cptr != 0) {
+            if (cptr->IsBridgeDeck && cptr->unknown_2c == 0) {
+                unsigned facing = !cptr->IsBridgeEastWest * 2;
+                if (cptr->OverlayIndex == 0x18 || cptr->OverlayIndex == 0x19) {
+                    cptr->Set_Under_Bridge(facing, true);
+                } else {
+                    cptr->Set_Under_Rail_Bridge(facing, true);
+                }
+            }
+            cptr = Iterate();
+        }
+
+        if (refresh_map) {
+            Fresh_Map();
+            freshcalled = true;
+        }
+
+        for (i = 0; i < unknown_objects_a40368.Count(); i++) {
+            unknown_objects_a40368[i]->Mark(1);
+        }
+
+        Map.Flag_To_Redraw(2);
+    }
+
+    if (!freshcalled && refresh_map) {
+        Fresh_Map();
+    }
+
+    new(&unknown_dummy_cell_a6f9f8) CellClass;
+    delete (void *)cells_base;
+}
+#endif
+
 // void MapClass::Fresh_Map() (0x005499C0)
 // Rebuilds the zone data for the map size: frees and reallocates the +0x64
 // elements ((width + height + 1) squared, +0x68) and the +0x6C buffer (ten
@@ -2308,6 +2557,197 @@ int MapClass::Unknown_0054F250(UnknownMapElem4 * data, int zone, int & skip)
 	return(filled);
 }
 
+
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_0054EBD0 at 0x0054EBD0, best score 83.05, 2026-11-13; differs: 547 instructions in the original, 556 in the draft (shape 97.55)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x54EBD0 MapClass::Zone_Reset (Zone_Reset)
+// entry 0x54EBD0; exact-match score 84.41 (misses_index best); plan "draft, verify"
+// origin lane: Scout641 (build/class-work/Scout641/w/keep/zone_reset_8441.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1089 (native/drafts.json). Not original bytes.
+// Native adaptation (Scout1089): overlay names replaced by HEAD's; each changed line is marked NATIVE.
+// int MapClass::Zone_Reset() (0x0054EBD0; TibSun MapClass::Zone_Reset)
+// Rebuilds the zones: clears the zone adjacency table and the twelve movement zone
+// tables, numbers every contiguous span of +0x64 elements (Zone_Span 0x0054F250, the
+// passability of each new zone collected in a local list), files the zone pairs of the
+// passable zone connections, builds each zone's neighbour list from the table, then
+// for each of the 12 rows of 0x007E00C4 floods the zones whose passability the row
+// treats alike into movement zones (2 up; zone 0 gets -1). Answers the zone of the
+// largest span (TibSun answers its row-0 movement zone).
+// NATIVE: the overlay hZR names (PassabilityType, LastAdjacentZone, Zone_Span) spelled with HEAD's names.
+enum PassabilityType { PASSABLE_OUTSIDE = 7 };   // NATIVE: hZR map.hpp (RA2 outside value 7)
+extern int unknown_zone_a6fc34;                  // NATIVE: hZR LastAdjacentZone (0x00A6FC34)
+
+int MapClass::Zone_Reset()
+{
+    int i;
+    int j;
+    int k;
+    int bestzone = -1;
+    int bestspan = -1;
+
+    UnknownMapElem4 *end = &CellZones[CellZoneCount];
+
+    DynamicVectorClass<PassabilityType> vec;
+    vec.Set_Growth_Step(300);
+
+    unknown_14->Clear();
+
+    for (i = 0; i < 12; i++) {
+        if (unknown_18[i] != 0) {
+            delete unknown_18[i];
+            unknown_18[i] = 0;
+        }
+    }
+
+    UnknownMapElem4 *czone = CellZones;
+    for (; czone < end; czone++) {
+        czone->unknown_02 = 0;
+    }
+
+    int zone = 1;
+
+    vec.Add(PASSABLE_OUTSIDE);
+
+    int skip = 0;
+    czone = CellZones;
+    while (czone < end) {
+        PassabilityType pass = (PassabilityType)czone->unknown_00;
+        if (pass != PASSABLE_OUTSIDE && czone->unknown_02 == 0) {
+            unknown_zone_a6fc34 = 0;   // NATIVE
+            int span = Unknown_0054F250(czone, zone, skip);   // NATIVE: Zone_Span
+            if (span > bestspan) {
+                bestzone = (unsigned short)zone;
+                bestspan = span;
+            }
+            vec.Add(pass);
+            zone++;
+            czone += skip;
+        } else {
+            czone++;
+        }
+    }
+
+    unknown_48 = (unsigned short)zone;
+
+    for (i = ZoneConnections.Count() - 1; i >= 0; i--) {
+        if (ZoneConnections[i].unknown_08) {
+            int from_zone = Unknown_0054FA60(ZoneConnections[i].From);
+            int to_zone = Unknown_0054FA60(ZoneConnections[i].To);
+            if (to_zone != from_zone) {
+                if (to_zone < from_zone) {
+                    int temp = to_zone;
+                    to_zone = from_zone;
+                    from_zone = temp;
+                }
+                unknown_14->Add_Object(HashObject<unsigned int, unsigned int>(from_zone, to_zone));
+            }
+        }
+    }
+
+    unsigned short *zone_degree = new unsigned short[unknown_48];
+    for (i = 0; i < unknown_48; i++) {
+        zone_degree[i] = 0;
+    }
+
+    for (i = 0; i < 256; i++) {
+        DynamicVectorClass<HashObject<unsigned int, unsigned int> > &bucket = unknown_14->Buckets[i];
+        if (bucket.Count() > 0) {
+            j = bucket.Count();
+            HashObject<unsigned int, unsigned int> *obj = &bucket[0];
+            do {
+                unsigned int value = obj->Value;
+                unsigned short zone1 = (unsigned short)value;
+                unsigned short zone2 = (unsigned short)(value >> 16);
+                zone_degree[zone1]++;
+                zone_degree[zone2]++;
+                obj++;
+            } while (--j);
+        }
+    }
+
+    unsigned short **zone_neighbors = new unsigned short *[unknown_48];
+    for (i = 0; i < unknown_48; i++) {
+        zone_neighbors[i] = new unsigned short[zone_degree[i]];
+    }
+
+    for (i = 0; i < unknown_48; i++) {
+        zone_degree[i] = 0;
+    }
+
+    for (i = 0; i < 256; i++) {
+        DynamicVectorClass<HashObject<unsigned int, unsigned int> > &bucket = unknown_14->Buckets[i];
+        if (bucket.Count() > 0) {
+            j = bucket.Count();
+            HashObject<unsigned int, unsigned int> *obj = &bucket[0];
+            do {
+                unsigned int value = obj->Value;
+                unsigned short zone1 = (unsigned short)value;
+                unsigned short zone2 = (unsigned short)(value >> 16);
+                zone_neighbors[zone1][zone_degree[zone1]] = zone2;
+                zone_neighbors[zone2][zone_degree[zone2]] = zone1;
+                zone_degree[zone1]++;
+                zone_degree[zone2]++;
+                obj++;
+            } while (--j);
+        }
+    }
+
+    unsigned char *zone_passability = new unsigned char[unknown_48];
+    for (i = 0; i < unknown_48; i++) {
+        zone_passability[i] = vec[i];
+    }
+
+    unsigned short *stack = new unsigned short[unknown_48];
+
+    for (int mzone = 0; mzone < 12; mzone++) {
+        int next_movement_zone = 2;
+        int *table = unknown_table_7e00c4[mzone];
+
+        unsigned short *nzone = new unsigned short[unknown_48];
+        unknown_18[mzone] = nzone;
+
+        for (j = 0; j < unknown_48; j++) {
+            nzone[j] = table[zone_passability[j]] != 1;
+        }
+
+        for (int zone_index = 0; zone_index < unknown_48; zone_index++) {
+            if (nzone[zone_index] == 0) {
+                int stackcount = 1;
+                stack[0] = zone_index;
+                nzone[zone_index] = next_movement_zone;
+                int passable = table[zone_passability[zone_index]];
+                while (stackcount) {
+                    int current = stack[--stackcount];
+                    unsigned short *neighbors = zone_neighbors[current];
+                    int degree = zone_degree[current];
+                    for (k = degree - 1; k >= 0; k--) {
+                        int neighbor = neighbors[k];
+                        if (table[zone_passability[neighbor]] == passable && nzone[neighbor] == 0) {
+                            stack[stackcount++] = neighbor;
+                            nzone[neighbor] = next_movement_zone;
+                        }
+                    }
+                }
+                next_movement_zone++;
+            }
+        }
+
+        nzone[0] = -1;
+    }
+
+    for (i = 0; i < unknown_48; i++) {
+        delete zone_neighbors[i];
+    }
+
+    delete [] zone_passability;
+    delete [] zone_neighbors;
+    delete [] zone_degree;
+    delete [] stack;
+
+    return bestzone;
+}
+#endif
 
 // bool MapClass::Unknown_0054F7C0(Cell const &from, Cell const &to, int zone, bool arg4,
 //     bool bridge, bool arg6) (0x0054F7C0)
