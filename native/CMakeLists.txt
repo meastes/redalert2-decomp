@@ -132,6 +132,21 @@ if(NOT ra2_tables_result EQUAL 0)
 endif()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/fast_math_tables.py")
 list(APPEND RA2_NATIVE_DATA "${RA2_NATIVE_GEN}/fast_math_tables.s")
+# Field maps for reading the original game's saves (C6, README "Original saves"):
+# i686 and arm64 record layouts of the units that load each type in
+# data/original_save_types.txt (tools/original_layouts.py). The arm64 game only;
+# without them (other builds) port/src/original_save.cpp has none.
+if(RA2_NATIVE_SUBSYSTEM STREQUAL "all" AND CMAKE_SYSTEM_PROCESSOR MATCHES "arm64|aarch64" AND NOT WIN32)
+  add_custom_command(
+    OUTPUT "${RA2_NATIVE_GEN}/original_layouts.cpp"
+    COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/original_layouts.py"
+            --build "${CMAKE_CURRENT_BINARY_DIR}" --out "${RA2_NATIVE_GEN}/original_layouts.cpp"
+            --report "${RA2_NATIVE_GEN}/original_layouts.json"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/original_layouts.py" "${CMAKE_CURRENT_SOURCE_DIR}/data/original_save_types.txt"
+            "${CMAKE_CURRENT_SOURCE_DIR}/port/include/ra2port/prelude.hpp" "${RA2_NATIVE_GEN}/units.cmake" ${RA2_NATIVE_UNITS}
+    VERBATIM)
+  list(APPEND RA2_NATIVE_DATA "${RA2_NATIVE_GEN}/original_layouts.cpp")
+endif()
 add_library(ra2_data OBJECT ${RA2_NATIVE_DATA})
 target_link_libraries(ra2_data PUBLIC ra2_dialect)
 
@@ -178,6 +193,12 @@ add_test(NAME native-asm-check COMMAND native-asm-check)
 #    or uses one (tools/view_audit.py, Scout1108). Needs the generated units.
 add_test(NAME native-view-audit COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/view_audit.py"
          --build "${CMAKE_CURRENT_BINARY_DIR}")
+# 7b. Original saves (C6): every type in data/original_save_types.txt has an i686
+#     layout of the original's size whose members all pair with the arm64 layout.
+if(RA2_NATIVE_SUBSYSTEM STREQUAL "all" AND CMAKE_SYSTEM_PROCESSOR MATCHES "arm64|aarch64" AND NOT WIN32)
+  add_test(NAME native-original-layouts COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/original_layouts.py"
+           --build "${CMAKE_CURRENT_BINARY_DIR}" --out "${CMAKE_CURRENT_BINARY_DIR}/original_layouts_check.cpp" --check)
+endif()
 endif()
 
 # Libraries whose exports the link closure counts as system (default: Homebrew's

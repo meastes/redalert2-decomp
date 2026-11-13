@@ -697,7 +697,7 @@ menu with the window at 0.75x the picture (`RA2_NATIVE_WINDOW_ZOOM`) and proves 
 ORIGINAL preset's frames byte-identical to the defaults outside the menu's animated
 pixels, and the ENHANCED preset's different.
 
-### Original saves (C6, roadmap (d); in progress)
+### Original saves (C6, roadmap (d))
 
 The user's saves from the original game (base RA2, internal version 0x288CC) are
 read in place, never copied or written. `port/src/storage.cpp` reads a compound
@@ -707,16 +707,41 @@ set is not read. Load Saved Game lists them beside the port's saves with
 "(Original) " before the description (in memory only). Saving after loading one
 writes the port's own format into the write folder; StgCreateDocfile refuses to
 replace a compound file and DeleteFileA to delete one (also without a write folder).
+
 While an original is open `ra2port_original_save_mode` is set, and the typed
 `ISequentialStream::Read` overload (port/fixups.json, com_persist.hpp; prelude
 `original_read_kind`) sends each read to `ra2port_original_read`
-(`port/src/original_save.cpp`): a pointer or a pointer-width integer (intptr_t,
+(`port/src/original_save.cpp`). A pointer or a pointer-width integer (intptr_t,
 uintptr_t, size_t) is read as 4 bytes and widened, so swizzle ids are the
-original's 32-bit addresses; an object (a class or union destination) is to be
-converted from its i686 layout (not yet: read as is, `RA2_NATIVE_ORIGINAL_LOG=1`
-names each type once); other reads are unchanged. A void * buffer takes the
-virtual Read. The port's own saves read exactly as before (mode 0).
-`RA2_NATIVE_STG_LOG=1` logs the open of each original.
+original's 32-bit addresses. An object (a class or union destination: the eight
+`Read(this, ...)` loads, AbstractClass::Load's Size_Of() among them, and every
+struct or list a load reads) is read as its i686 image and spread over the arm64
+object by a field map: the destination's own type when the read is one of it,
+else the most derived type (from the vtable's RTTI, checked to be the game's;
+VeinholeMonsterClass is read over raw memory), else an array of the destination's
+type. Other reads, and reads into a void * buffer, are unchanged. The port's own
+saves read exactly as before (mode 0).
+
+The field maps (`gen/original_layouts.cpp`, a build step) come from
+`tools/original_layouts.py`: for each type in `data/original_save_types.txt` the
+clang record layouts (canonical types) of the unit that defines its Load, for
+i686-pc-windows-msvc (VC6's layout: the overlay's i686 branches) and for the arm64
+dialect, paired member by member by path (bases, members, array elements;
+anonymous members by order): COPY same-size scalars, WIDEN pointers (zero-extended)
+and intptr_t (sign-extended), BITS for bit-fields; vtable pointers and members only
+the port has keep their values. Every record of the units that read streams is
+added when all those units lay it out alike (light views such as MapClass are left
+out). `size=` gives the original's object size (Size_Of slot 12, a locomotor's Size
+slot 9), and ctest `native-original-layouts` checks each type's i686 layout against
+it and that every member pairs (66 sizes; the five classes C5's probe found
+different match when taken from their Load units). `RA2_NATIVE_ORIGINAL_LOG=1`
+logs each conversion; a type read without a map is reported once on stderr
+(`original-save: no layout for ...`). `RA2_NATIVE_STG_LOG=1` logs the open of each
+original. All five of the user's saves (Allied 1, 2 twice, 3 twice) load from the
+menu and play on; saving then writes a port save that loads in a fresh process.
+Not supported: writing original-format saves, Yuri's Revenge, multiplayer saves,
+other internal versions; the x86_64 Windows build has no field maps (LLP64: its
+typed overload is not compiled).
 
 ## Layers
 
