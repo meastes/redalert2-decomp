@@ -386,7 +386,7 @@ static inline void Do_Record_Playback()
 
     if (unknown_session_a3d298.Play) {
         if (unknown_session_a3d298.RecordFile.Read(&coord, sizeof(coord)) == sizeof(coord)) {
-            unknown_tactical_83996c->Unknown_006A6640(coord);
+            unknown_tactical_83996c->Set_Tactical_Position_006a6640(coord);
         }
 
         if (unknown_session_a3d298.RecordFile.Read(&count, sizeof(count)) == sizeof(count)) {
@@ -824,8 +824,8 @@ void __fastcall Message_Input(int &input)
                     label->IsHidden = true;
                 }
                 unknown_session_a3d298.Messages.unknown_18 = false;
-                wcscpy(name, Unknown_006FA180("_"));
-                unknown_object_84e8d0.Unknown_0042EC20(name, -1, -1, false);
+                wcscpy(name, Narrow_To_Wide_006fa180("_"));
+                unknown_object_84e8d0.EditBeaconMessage_0042ec20(name, -1, -1, false);
             } else {
                 unknown_session_a3d298.Messages.unknown_18 = true;
             }
@@ -850,15 +850,15 @@ void __fastcall Message_Input(int &input)
 
     if ((unknown_object_84e8d0.Unknown_0042E940(unknown_player_a35db4->ArrayIndex) && copy_input && rc == 1) || rc == 2 || rc == 4 || IMEComposing) {
         if (copy_input == 0x1B) {
-            unknown_object_84e8d0.Unknown_0042EC20(0, -1, -1, true);
+            unknown_object_84e8d0.EditBeaconMessage_0042ec20(0, -1, -1, true);
         } else {
             wcsncpy(edit, unknown_session_a3d298.Messages.Get_Edit_Buf(), 162);
             edit[161] = 0;
             wcsncat(edit, IMECompositionString, 162);
             edit[161] = 0;
-            wcsncat(edit, Unknown_006FA180("_"), 162);
+            wcsncat(edit, Narrow_To_Wide_006fa180("_"), 162);
             edit[161] = 0;
-            unknown_object_84e8d0.Unknown_0042EC20(edit, -1, -1, false);
+            unknown_object_84e8d0.EditBeaconMessage_0042ec20(edit, -1, -1, false);
         }
     }
 
@@ -868,7 +868,7 @@ void __fastcall Message_Input(int &input)
             if (rc == 3 || rc == 4) {
                 *(int *)packet = 0x68;
             }
-            Unknown_006FA0F0(packet + 4, unknown_players_a3fa7c[0]->Name, -1);
+            WideToCharString_006fa0f0(packet + 4, unknown_players_a3fa7c[0]->Name, -1);
             packet[0x18] = (char)unknown_a3d3b4;
             if (rc == 3) {
                 wcscpy((wchar_t *)(packet + 0x19), unknown_session_a3d298.Messages.Get_Edit_Buf());
@@ -882,7 +882,7 @@ void __fastcall Message_Input(int &input)
             }
         } else if (unknown_session_a3d298.Type == 3 || unknown_session_a3d298.Type == 4) {
             if (unknown_object_84e8d0.Unknown_0042E940(unknown_player_a35db4->ArrayIndex)) {
-                unknown_object_84e8d0.Unknown_0042EC20(unknown_session_a3d298.Messages.Get_Edit_Buf(), -1, -1, true);
+                unknown_object_84e8d0.EditBeaconMessage_0042ec20(unknown_session_a3d298.Messages.Get_Edit_Buf(), -1, -1, true);
             } else {
                 if (unknown_session_a3d298.Type == 4) {
                     if (rc == 3) {
@@ -956,8 +956,8 @@ void __fastcall Message_Input(int &input)
                         while (*p != 0 && wcsncmp(p, L" ", 1) == 0) {
                             p++;
                         }
-                        swprintf(prefix, L"%s > %s", unknown_players_a3fa7c[0]->Name, Unknown_006FA180(unknown_last_pager_b2ac48));
-                        if (wcslen(Unknown_006FA180(unknown_last_pager_b2ac48)) == 0) {
+                        swprintf(prefix, L"%s > %s", unknown_players_a3fa7c[0]->Name, Narrow_To_Wide_006fa180(unknown_last_pager_b2ac48));
+                        if (wcslen(Narrow_To_Wide_006fa180(unknown_last_pager_b2ac48)) == 0) {
                             unknown_session_a3d298.Messages.Add_Message(0, unknown_a3d3b4,
                                 StringTable::Load_String("TXT_NAME_NOT_SPECIFIED", 0, "D:\\Ra2\\MainLoop.CPP", 2069),
                                 unknown_session_a3d298.Unknown_006715D0(unknown_a3d3b4), 0x4046, (int)(Rules->MessageDelay * 900.0), false);
@@ -995,7 +995,7 @@ void __fastcall Message_Input(int &input)
                 if (rc == 3 || rc == 4) {
                     unknown_session_a3d298.GPacket.Command = 12;
                 }
-                strcpy(unknown_session_a3d298.GPacket.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+                strcpy(unknown_session_a3d298.GPacket.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
                 unknown_session_a3d298.GPacket.Message.unknown_110 = unknown_session_a3d298.unknown_11c;
                 unknown_session_a3d298.GPacket.Message.unknown_114 = Unknown_005bba50(unknown_session_a3d298.HostName_2380);
                 unknown_session_a3d298.GPacket.Message.unknown_2f = 0;
@@ -1051,7 +1051,7 @@ void __fastcall Message_Input(int &input)
                     unknown_ipx_manager_a40978.Service();
                 }
 
-                wchar_t *from = Unknown_006FA180(unknown_session_a3d298.GPacket.Name);
+                wchar_t *from = Narrow_To_Wide_006fa180(unknown_session_a3d298.GPacket.Name);
                 unknown_session_a3d298.Messages.Add_Message(from, unknown_session_a3d298.GPacket.Message.unknown_110,
                     unknown_session_a3d298.GPacket.Message.Buf, unknown_session_a3d298.Unknown_006715D0(unknown_session_a3d298.GPacket.Message.unknown_110),
                     0x4046, (int)(Rules->MessageDelay * 900.0), false);

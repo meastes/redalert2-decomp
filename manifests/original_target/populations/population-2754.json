@@ -4,8 +4,8 @@
     "id": "population-2754",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "9738de781fa9e253e795ad40af2745a14dd4e15036921ddb5f7650fa480c33ff",
-    "historical_acceptance_sha256": "8990700ae0cfa0667dcea6ea97dcb446f8eac401b8af832c1fb5cf1ba95e851e",
+    "historical_population_sha256": "75884a1ae72f3592cd42d1a232d2163e8ca950339f1ab9aa971540ace7d25318",
+    "historical_acceptance_sha256": "c0a819b8bc1aac64a04b9804ddaff0f1fa60b2c384a185d39ead5d1ab611a0a3",
     "separate_units": true
   },
   "references": {
@@ -1901,7 +1901,7 @@
     "?Narrow_Copy_00771280@@YI?AVWstring@@ABVWideString@@@Z": 7803520,
     "?Draw_It@OverlayTypeClass@@UAEXPBUPoint2D@@PBVRect@@H@Z": 6146272,
     "?Draw_It@SmudgeTypeClass@@UAEXPBUPoint2D@@PBVRect@@HHPBVCell@@@Z": 6848720,
-    "?unknown_remove_node@UnknownNodeList_006003d0@@QAEXPAUUnknownNode_006003d0@@@Z": 6292496,
+    "?Remove_Node_00600410@UnknownNodeList_006003d0@@QAEXPAUUnknownNode_006003d0@@@Z": 6292496,
     "?Release@LocomotionClass@@W3AGKXZ": 4979904,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?Draw_It@ProgressScreenClass@@QAEXUPoint2D@@@Z": 6422608,

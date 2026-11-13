@@ -2776,7 +2776,7 @@ int __stdcall Unknown_005171D0(HWND window, UINT message, WPARAM wparam, LPARAM 
         {
             HWND item = GetDlgItem(window, 0x71D);
             swprintf(buffer, L"%s %s", StringTable::Load_String("GUI:Version", 0, "D:\\Ra2\\Init.CPP", 5723),
-                Unknown_006FA180(VerNum.Version_Name()));
+                Narrow_To_Wide_006fa180(VerNum.Version_Name()));
             SendMessageA(item, 0x4B2, 0, (LPARAM)buffer);
         }
         return 0;
@@ -5141,9 +5141,9 @@ void CenterBaseCommandClass::Execute(int key) const
         }
     }
     if (yard != unknown_geometry_l) {
-        unknown_tactical_83996c->Unknown_006A66B0(yard);
+        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(yard);
     } else if (other != unknown_geometry_l) {
-        unknown_tactical_83996c->Unknown_006A66B0(other);
+        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(other);
     }
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
@@ -6011,7 +6011,7 @@ void View1CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[0].X * 256 + 128, unknown_id_source_a3d290->Views[0].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Unknown_006A66B0(coord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6062,7 +6062,7 @@ void View2CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[1].X * 256 + 128, unknown_id_source_a3d290->Views[1].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Unknown_006A66B0(coord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6113,7 +6113,7 @@ void View3CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[2].X * 256 + 128, unknown_id_source_a3d290->Views[2].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Unknown_006A66B0(coord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6164,7 +6164,7 @@ void View4CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[3].X * 256 + 128, unknown_id_source_a3d290->Views[3].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Unknown_006A66B0(coord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6582,7 +6582,7 @@ wchar_t const *MultiplayerSyncCommandClass::Get_Description() const
 
 extern bool unknown_extra_sync_info_ab62e8;
 // An ASCII string widened into a rotating static buffer (as in shared/ipx_manager.hpp).
-wchar_t *__fastcall Unknown_006FA180(char const *text);
+wchar_t *__fastcall Narrow_To_Wide_006fa180(char const *text);
 
 // The in-game message list (MessageListClass in Westwood's code; only the
 // call used here).
@@ -6597,9 +6597,9 @@ void MultiplayerSyncCommandClass::Execute(int key) const
 {
     unknown_extra_sync_info_ab62e8 = !unknown_extra_sync_info_ab62e8;
     if (unknown_extra_sync_info_ab62e8) {
-        unknown_message_list_a3dc70.Add_Message(0, 0, Unknown_006FA180("Extra sync info ON"), 3, 0x4046, 150, false);
+        unknown_message_list_a3dc70.Add_Message(0, 0, Narrow_To_Wide_006fa180("Extra sync info ON"), 3, 0x4046, 150, false);
     } else {
-        unknown_message_list_a3dc70.Add_Message(0, 0, Unknown_006FA180("Extra sync info OFF"), 3, 0x4046, 150, false);
+        unknown_message_list_a3dc70.Add_Message(0, 0, Narrow_To_Wide_006fa180("Extra sync info OFF"), 3, 0x4046, 150, false);
     }
 }
 

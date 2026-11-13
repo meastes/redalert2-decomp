@@ -4,8 +4,8 @@
     "id": "population-3404",
     "inventory_sha256": "9f56d266568bda21f516411a71773c44ead8b1ae164eb3f6f0b2a171e055a676",
     "gaps_sha256": "b7f82ca41a6a0cf94979d2f29b9748246b5b38e139a0a5297ab2be087e272dae",
-    "historical_population_sha256": "8cc09d0def7bacac2cebb63334c9ad1d62909407f973f4c6932739b8177781ba",
-    "historical_acceptance_sha256": "d473fb1dc3e462acc44b60bff9d3fdcfdf3e8ec4ab559d8e38ce7b6d1656b53f"
+    "historical_population_sha256": "c1401b15e5e6f3357fe9280a38f2d12f6609757bb5c6ca477655784e080f079e",
+    "historical_acceptance_sha256": "e77953bae2565496199996373e07152b07daa09fe9e3c028805b1348c9ce416a"
   },
   "references": {
     "_unknown_empty_rect": 8710576,
@@ -891,7 +891,7 @@
     "?Is_Finished@VQMovieHandle@@UAE_NXZ": 5904464,
     "?Waiting@VQMovieHandle@@UAEXXZ": 5904544,
     "?InitSubtitles@VQMovieHandle@@UAEXH@Z": 5904624,
-    "?Unknown_0069B4F0@VQAMovieCompanion@@QAEXH@Z": 6927600,
+    "?SetCallback_0069b4f0@VQAMovieCompanion@@QAEXH@Z": 6927600,
     "?SeekToFrame@VQMovieHandle@@UAEXH@Z": 5904656,
     "?Reset_VQA@VQAClass@@QAEXXZ": 7459344,
     "?Seek_To_Frame@VQAClass@@QAEXH@Z": 7457888,
@@ -2440,7 +2440,7 @@
     "?VQA_Unknown_0077BF10@@YIHPAUVQAHandle@@HH@Z": 7847696,
     "?VQA_Unknown_0077BE70@@YIXPAUVQAHandle@@@Z": 7847536,
     "?VQA_Unknown_0077C7D0@@YIXPAUVQAHandle@@@Z": 7849936,
-    "?Unknown_0069B4E0@VQAMovieCompanion@@QAEXXZ": 6927584,
+    "?Reset_0069b4e0@VQAMovieCompanion@@QAEXXZ": 6927584,
     "?Set_Draw_Buffer@VQAClass@@QAE_NHHHHH@Z": 7459392,
     "?VQA_Unknown_0077C480@@YIHPAUVQAHandle@@HHHHH@Z": 7849088,
     "?Handle_Codebook_Event@VQAClass@@QAEXPAXI@Z": 7459520,
@@ -3668,7 +3668,7 @@
     "?Print_Box@BitTextClass@@QAE_NPAVBitFontClass@@PAVSurface@@PBGHHHHHHH@Z": 4400272,
     "?Unknown_0042E290@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4383376,
     "?Unknown_0042EED0@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4386512,
-    "?Unknown_0042EFD0@Unknown84E8D0@@QAE_NXZ": 4386768,
+    "?Is_Flashing_0042efd0@Unknown84E8D0@@QAE_NXZ": 4386768,
     "?Insert_After@?$DynamicVectorClass@VBaseNodeClass@@@@QAE_NABVBaseNodeClass@@H@Z": 5206640,
     "__real@8@3ffda0d97bb4e7870000": 7999744,
     "?AI@Tactical@@UAEXXZ": 6958544,
@@ -3938,7 +3938,7 @@
     "?VQA_Unknown_0070BF60@@YAXPAE00KKK@Z": 7389024,
     "?VQA_Unknown_0077C440@@YIHPAUVQAHandle@@P6AXPAE11KKK@Z2@Z": 7849024,
     "?VQA_Unknown_0077CBA0@@YIHPAUVQAHandle@@@Z": 7850912,
-    "?Unknown_0069B420@VQAMovieCompanion@@QAE_NH@Z": 6927392,
+    "?Process_0069b420@VQAMovieCompanion@@QAE_NH@Z": 6927392,
     "?Play_VQA_Frame@VQAClass@@QAEXH@Z": 7458640,
     "?unknown_vqa_paused_af901c@@3_NA": 11505692,
     "??0Cell@@QAE@XZ": 4582640,
@@ -4086,7 +4086,7 @@
     "??0Surface@@QAE@HH@Z": 4844944,
     "?Destroy_Low_Bridge_Span@MapClass@@QAEXABVCell@@@Z": 5598192,
     "?Unknown_0042E940@Unknown84E8D0@@QAEPAVUnknownBeacon@@H@Z": 4385088,
-    "?Unknown_0042EC20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
+    "?EditBeaconMessage_0042ec20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
     "??_GWstring@@QAEPAXI@Z": 7759808,
     "__real@8@4004d800000000000000": 8045168,
     "??0UnknownBeacon@@QAE@XZ": 4381152,
@@ -5661,7 +5661,7 @@
           "resolved": 4294966767
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -5687,7 +5687,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7e19f772b2984b5f6764d18e1d2788db169e78d515d771c23dffb4899d191b28",
       "relocations": [],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -5723,7 +5723,7 @@
           "resolved": 152
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -5758,7 +5758,7 @@
           "resolved": 98
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -5817,7 +5817,7 @@
           "resolved": 7971284
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -5876,7 +5876,7 @@
           "resolved": 7971284
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -5902,7 +5902,7 @@
       "full_extent_bytes": 288,
       "full_extent_sha256": "7e7c22053cafda8839c714a80137a72cd8a76d748dead9efa21bdbe60090fb03",
       "relocations": [],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -5937,7 +5937,7 @@
           "resolved": 7972256
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -5963,7 +5963,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "b860d94381fd2b5c6daa4b41fbc84cbeaba307bf3db609fbe262e4c3fc5ed592",
       "relocations": [],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -5992,13 +5992,13 @@
         {
           "offset": 13,
           "kind": 20,
-          "symbol": "?Unknown_0069B4F0@VQAMovieCompanion@@QAEXH@Z",
+          "symbol": "?SetCallback_0069b4f0@VQAMovieCompanion@@QAEXH@Z",
           "target": 6927600,
           "addend": 0,
           "resolved": 2535679
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -6033,7 +6033,7 @@
           "resolved": 7972260
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -6059,7 +6059,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "084d3cf95dd742fdc5764844e23b88f61da6b7e7947891dac44d55778aeb566b",
       "relocations": [],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -6094,7 +6094,7 @@
           "resolved": 7972276
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -6145,7 +6145,7 @@
           "resolved": 137
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -6196,7 +6196,7 @@
           "resolved": 9
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -6222,7 +6222,7 @@
       "full_extent_bytes": 176,
       "full_extent_sha256": "2908c6305cefed65b919e3e5fd5d2ceb51e4aedd55ccf403ccf6f59ca720824d",
       "relocations": [],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -6481,7 +6481,7 @@
           "resolved": 1057792
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -6694,7 +6694,7 @@
         {
           "offset": 321,
           "kind": 20,
-          "symbol": "?Unknown_0069B420@VQAMovieCompanion@@QAE_NH@Z",
+          "symbol": "?Process_0069b420@VQAMovieCompanion@@QAE_NH@Z",
           "target": 6927392,
           "addend": 0,
           "resolved": 2534619
@@ -6740,7 +6740,7 @@
           "resolved": 7972276
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -6839,7 +6839,7 @@
           "resolved": 262
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -6865,7 +6865,7 @@
       "full_extent_bytes": 192,
       "full_extent_sha256": "5cc6f6133bc071b07d8606412f9735ec96efea1163d2cd57cc77ac3ff751313f",
       "relocations": [],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -7020,7 +7020,7 @@
           "resolved": 4294966552
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -7295,7 +7295,7 @@
           "resolved": 7972252
         }
       ],
-      "source_sha256": "7bbafc4cbf1747fa155440c3929dddac271805f3392ffeef6255b9ea14e95c8b",
+      "source_sha256": "4173f0acd6a1a5faea5b028d02b7d406f56da135da325a034c63680508eab409",
       "source": "src/recovered/bfiofile2.cpp",
       "population": "population-3404",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",

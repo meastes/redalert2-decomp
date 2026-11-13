@@ -648,9 +648,9 @@ bool DisplayClass::Scroll_Map(int arg1, int *arg2, bool arg3)
         return false;
     }
     if (value != 0 && !arg3) {
-        return unknown_tactical_83996c->Unknown_006AA840(arg1) != -1;
+        return unknown_tactical_83996c->Scroll_Dir_006aa840(arg1) != -1;
     }
-    unknown_tactical_83996c->Unknown_006A8B70(arg1, value);
+    unknown_tactical_83996c->Scroll_Map_006a8b70(arg1, value);
     return true;
 }
 
@@ -1848,7 +1848,7 @@ void DisplayClass::Unknown_0049C670()
     }
     unknown_id_source_a3d290->Views[0]=unknown_id_source_a3d290->Views[1]=unknown_id_source_a3d290->Views[2]=unknown_id_source_a3d290->Views[3]=Cell(center);
     unknown_id_source_a3d290->AltHomeCell=unknown_id_source_a3d290->HomeCell;
-    if (unknown_tactical_83996c) unknown_tactical_83996c->Unknown_006A66B0(center);
+    if (unknown_tactical_83996c) unknown_tactical_83996c->Set_Tactical_Position_006a66b0(center);
 }
 
 
@@ -2301,7 +2301,7 @@ void DisplayClass::Read_INI_0049CFD0(CCINIClass &ini)
     homecoord.X = homecell.X * 256 + 128;
     homecoord.Y = homecell.Y * 256 + 128;
     homecoord.Z = 0;
-    unknown_tactical_83996c->Unknown_006A66B0(homecoord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(homecoord);
 
     char const * const celltags = "CellTags";
     int len = ini.Entry_Count(celltags);
@@ -2731,7 +2731,7 @@ void DisplayClass::Unknown_0049E3B0()
             center = sum / (unknown_objects_a40c60.Count() - 1);
         }
 
-        unknown_tactical_83996c->Unknown_006A66B0(center);
+        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(center);
     }
 }
 

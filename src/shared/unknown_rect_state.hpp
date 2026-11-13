@@ -6,7 +6,7 @@
 #include "shared/win32_api.hpp"
 
 struct UnknownRectState_004321b0 {
-    void unknown_reset_004321b0();  // 0x004321B0
+    void Reset_004321b0();  // 0x004321B0
 
     int unknown_00;                 // +0x00 (not written by the reset)
     int unknown_04;                 // +0x04

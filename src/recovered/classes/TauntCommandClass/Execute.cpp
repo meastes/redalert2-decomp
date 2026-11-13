@@ -27,7 +27,7 @@
 // @ref ?Unknown_005bba50@@YIHPAG@Z=005bba50
 // @ref ?Unknown_Play_Taunt_00715fb0@@YIXD@Z=00715fb0
 // @ref ?Unknown_0063F4C0@OwnerTalkClass@@QAEEH@Z=0063f4c0
-// @ref ?Unknown_006FA120@@YIPADPBG@Z=006fa120
+// @ref ?Wide_To_Narrow_006fa120@@YIPADPBG@Z=006fa120
 // @ref _wcscmp=007837d3
 // @ref ?Service@IPXManagerClass@@UAEHXZ=00525f60
 
@@ -55,7 +55,7 @@ void TauntCommandClass::Execute(int key) const
     unknown_taunt_time_7db560 = now;
     UnknownTauntPacket packet;
     packet.Type = 0x1D;
-    strcpy(packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+    strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
     packet.Session = unknown_a3d3b4;
     packet.Checksum = Unknown_005bba50(unknown_host_name_a3f618);
     unsigned char high = unknown_players_a3fa7c[0]->unknown_4b << 4;

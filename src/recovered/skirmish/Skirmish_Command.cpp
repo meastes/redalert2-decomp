@@ -196,7 +196,7 @@ void __fastcall Skirmish_Command(HWND dialog, int id, HWND control, int code)
         wchar_t name[20];
         HWND edit = Get_Item(dialog, 0x6A0);
         SendMessageA(edit, 0x4B3, 20, (LPARAM)name);
-        Unknown_006FA0F0(unknown_session_a3d298.Handle, name, -1);
+        WideToCharString_006fa0f0(unknown_session_a3d298.Handle, name, -1);
         int local_side = Side_Combo_Data_4d1c70(dialog, 0x6A1, -1);
         unknown_session_a3d298.Set_Value_00672a30(local_side, true);
         for (index = 0; index < 7; index++) {
@@ -237,7 +237,7 @@ void __fastcall Skirmish_Command(HWND dialog, int id, HWND control, int code)
         unknown_session_a3d298.Set_Value_00672ae0(local_color, true);
         NodeNameType *node = new NodeNameType;
         if (node) {
-            wcscpy(node->Name, Unknown_006FA180(unknown_session_a3d298.Handle));
+            wcscpy(node->Name, Narrow_To_Wide_006fa180(unknown_session_a3d298.Handle));
             node->unknown_4b = unknown_session_a3d298.unknown_124;
             node->unknown_53 = unknown_session_a3d298.unknown_11c;
             node->unknown_63 = -1;

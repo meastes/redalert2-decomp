@@ -4,8 +4,8 @@
     "id": "population-4368",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f30ec9bb64483e7210976beb6eb4755a5f19759defa901da336e3a0413e8e1d7",
-    "historical_acceptance_sha256": "4b4f7c9816ad6427d54b143629cb4ac87417acada8b23df5959e885d378345dd"
+    "historical_population_sha256": "6934603497ddaf902c9e4b22e320eb4a3c13a7cfedaa9602ccb8a28ee545f0f7",
+    "historical_acceptance_sha256": "7740eaa13444e5390d766f4e64bf2d8997ef8e073c863f370da1573128f93895"
   },
   "references": {
     "?Audio_Now@@YI_JXZ": 4231888,
@@ -2302,7 +2302,7 @@
     "?FUN_004010a0@": 4198560,
     "?FUN_004026a0@": 4204192,
     "?FUN_004026b0@": 4204208,
-    "?FUN_00403810@": 4208656,
+    "?AudioDeviceService_00403810@": 4208656,
     "?Audio_Event_Type_Range_00405110@": 4215056,
     "?Audio_Event_Type_Flags_00405140@": 4215104,
     "?Audio_Event_Set_Flag_8_004052f0@": 4215536,

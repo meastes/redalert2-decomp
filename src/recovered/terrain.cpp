@@ -70,7 +70,7 @@ int TerrainClass::Take_Damage(int *damage, int distance, WarheadTypeClass *warhe
         }
         if (result == 4) {
             if (Class->SpawnsTiberium) {
-                new AnimClass(Select_Damage_Anim(100, Rules->unknown_c74, Land_Type_At(Get_Coord(this)), &Get_Coord(this)), Get_Coord(this), 0, 1, 0x2600, Unknown_0047FCC0(Get_Coord(this)));
+                new AnimClass(Select_Damage_Anim(100, Rules->unknown_c74, Land_Type_At(Get_Coord(this)), &Get_Coord(this)), Get_Coord(this), 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(Get_Coord(this)));
                 Unknown_0047E2C0(Get_Coord(this), 100, 0, Rules->unknown_c74, 1);
                 unknown_slot104().unknown_47e2b0();
             } else if (unknown_b4) {

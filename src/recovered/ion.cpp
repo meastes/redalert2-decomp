@@ -522,7 +522,7 @@ void __fastcall Storm_Strike_0051FE50(CoordStruct coord)
     int land = cellptr.unknown_ec;
     int damage = Rules->LightningDamage;
     AnimTypeClass *anim = Select_Damage_Anim(damage, Rules->LightningWarhead, land, &where);
-    new AnimClass(anim, where, 0, 1, 0x2600, Unknown_0047FCC0(where));
+    new AnimClass(anim, where, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(where));
 
     bool changed = false;
     ObjectClass *building = cellptr.Cell_Building();

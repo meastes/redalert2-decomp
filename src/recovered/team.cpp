@@ -479,7 +479,7 @@ void TeamClass::unknown_func_6b88b0()
                     value /= 2;
                 }
                 if (value < best) {
-                    cell = unknown_func_6baa60()->Unknown_004BB3F0(Coord_Cell(unknown_34->Center_Coord()), cell, 2, 4);
+                    cell = unknown_func_6baa60()->Safety_Point_004bb3f0(Coord_Cell(unknown_34->Center_Coord()), cell, 2, 4);
                     if (cell != unknown_geometry_k) {
                         best = value;
                         best_cell = cell;

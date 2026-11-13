@@ -4,8 +4,8 @@
     "id": "population-3539",
     "inventory_sha256": "581cd964f0a860551ff371b65340107678e0fc690ced4e3b7b370f9423b1f441",
     "gaps_sha256": "4d30f006364241db658b5163bb493ee6bfc6537c3bb7d645d837cd3e5be029dd",
-    "historical_population_sha256": "f7208c7e5e3cd575fa2ca2b8f852fe03bae77295b3f50aa27ff4e63631e867f9",
-    "historical_acceptance_sha256": "c925d584eddc6d40d9720687bdefe22d141966fbc92ee8b3f30b5f8b01bb6bf8"
+    "historical_population_sha256": "101fb0214ce079c0ca594c61e9a3aa38209d94ac3a2ef7820e1b755901f743aa",
+    "historical_acceptance_sha256": "c3af4bf89cd5c936c7a0e5800f2eb540fd661fff96328ff3c21d7f6e1889974e"
   },
   "references": {
     "_unknown_empty_rect": 11259808,
@@ -3105,7 +3105,7 @@
     "?Print_Box@BitTextClass@@QAE_NPAVBitFontClass@@PAVSurface@@PBGHHHHHHH@Z": 4400272,
     "?Unknown_0042E290@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4383376,
     "?Unknown_0042EED0@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4386512,
-    "?Unknown_0042EFD0@Unknown84E8D0@@QAE_NXZ": 4386768,
+    "?Is_Flashing_0042efd0@Unknown84E8D0@@QAE_NXZ": 4386768,
     "?Insert_After@?$DynamicVectorClass@VBaseNodeClass@@@@QAE_NABVBaseNodeClass@@H@Z": 5206640,
     "?AI@Tactical@@UAEXXZ": 6958544,
     "??0LightConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@HHH_NPBEH@Z": 5474400,
@@ -3538,7 +3538,7 @@
     "?Render@VoxelDrawSystem@@YI?AUSurfaceRegion@@XZ": 7436512,
     "?Destroy_Low_Bridge_Span@MapClass@@QAEXABVCell@@@Z": 5598192,
     "?Unknown_0042E940@Unknown84E8D0@@QAEPAVUnknownBeacon@@H@Z": 4385088,
-    "?Unknown_0042EC20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
+    "?EditBeaconMessage_0042ec20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
     "??0UnknownBeacon@@QAE@XZ": 4381152,
     "??1Unknown84E8D0@@QAE@XZ": 4382976,
     "?Unknown_0042E740@Unknown84E8D0@@QAE_NUCoordStruct@@@Z": 4384576,
@@ -3901,7 +3901,7 @@
     "?Load@Group@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@H@Z": 7545024,
     "?Stop@Voices@WorldDominationTour@@QAEXXZ": 7547376,
     "?Load@AircraftClass@@UAGJPAUIStream@@@Z": 4303744,
-    "?Unknown_006FA0F0@@YIXPADPBGH@Z": 7315696,
+    "?WideToCharString_006fa0f0@@YIXPADPBGH@Z": 7315696,
     "?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z": 7396784,
     "?Load@BuildingLightClass@@UAGJPAUIStream@@@Z": 4407520,
     "?Unknown_Reload_Art_Set_006F31B0@@YIXXZ": 7287216,

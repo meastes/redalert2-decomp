@@ -3112,7 +3112,7 @@
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
-   "source": "src/recovered/00737b00.cpp (accepted seed); string from game.exe at run time",
+   "source": "src/recovered/winstub/Build_By_String.cpp (accepted seed); string from game.exe at run time",
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
   },
   {

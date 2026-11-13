@@ -996,7 +996,7 @@ void BuildingTypeClass::unknown_func_459640()
                 delete unknown_b8.unknown_04;
                 unknown_b8.unknown_04=new UnknownPairSecond(&motion);
                 if(unknown_b8.unknown_04 && !unknown_b8.unknown_04->unknown_00) {
-                    unknown_b8.unknown_04->unknown_59ed30(unknown_b8.unknown_00->Get_Layer_Info(0,0)->unknown_0c);
+                    unknown_b8.unknown_04->Scale_0059ed30(unknown_b8.unknown_00->Get_Layer_Info(0,0)->unknown_0c);
                 }
             }
             char *suffix=strstr(_strupr(name+4),_strupr("TUR"));
@@ -1020,7 +1020,7 @@ void BuildingTypeClass::unknown_func_459640()
             delete unknown_c0.unknown_04;
             unknown_c0.unknown_04=new UnknownPairSecond(&motion);
             if(unknown_c0.unknown_04 && !unknown_c0.unknown_04->unknown_00) {
-                unknown_c0.unknown_04->unknown_59ed30(unknown_c0.unknown_00->Get_Layer_Info(0,0)->unknown_0c);
+                unknown_c0.unknown_04->Scale_0059ed30(unknown_c0.unknown_00->Get_Layer_Info(0,0)->unknown_0c);
             }
         }
     }

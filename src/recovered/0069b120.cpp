@@ -2,7 +2,7 @@
 //
 // Body: 76 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void __thiscall FUN_0069b120(int param_1,int param_2)
+// Ghidra prototype: void __thiscall SubTitle_Set_Caption_0069b120(int param_1,int param_2)
 // Callees with accepted source:
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //   FUN_00783605 -> src/recovered/00783605.cpp
@@ -18,9 +18,9 @@ extern unsigned int  FUN_00783605(short *param_1);
 extern void  FUN_00783689(short *param_1, short *param_2);
 extern "C" unsigned int __cdecl operator_new(...);  // @ref _operator_new=00782017
 
-struct Owner_0069b120 { void FUN_0069b120(int param_2); };
+struct Owner_0069b120 { void SubTitle_Set_Caption_0069b120(int param_2); };
 
-void Owner_0069b120::FUN_0069b120(int param_2)
+void Owner_0069b120::SubTitle_Set_Caption_0069b120(int param_2)
 {
     int param_1 = (int)this;
     int iVar1;

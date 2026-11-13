@@ -4803,7 +4803,7 @@
    "entry": "0056dac0",
    "bytes": 42,
    "population": "population-3817",
-   "source": "src/recovered/0056dac0.cpp",
+   "source": "src/recovered/mapgen/unknown_generation_cell_clear.cpp",
    "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(2330) : error C2084: function 'bool __fastcall __fastcall seed_0056dac0::FUN_0056dac0(short *)' already has a body)"
   },
   {

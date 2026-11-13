@@ -358,7 +358,7 @@ public:
     void Unknown_0042E370(int house, CoordStruct coord, int slot);   // 0x0042E370 (places a beacon; slot -1: the first free one)
     void Unknown_0042E290(Surface *surface, Rect rect);     // 0x0042E290 (draws the allied beacons)
     void Unknown_0042EED0(Surface *surface, Rect rect);     // 0x0042EED0 (draws the allied beacons during the blink phase)
-    bool Unknown_0042EFD0();                               // 0x0042EFD0 (an allied beacon is shown and the blink phase is on)
+    bool Is_Flashing_0042efd0();                               // 0x0042EFD0 (an allied beacon is shown and the blink phase is on)
     void Unknown_0042E150();                    // 0x0042E150 (frees the per-house blocks; last call of 0x00519960)
     void Unknown_0042E1A0();                    // 0x0042E1A0 (Read_Scenario_INI)
     void Unknown_0042EBE0(int house); // removes the house beacon slots, original56-byte RET4
@@ -367,7 +367,7 @@ public:
     // The house's beacon whose text is being edited (flag 2; house -1: any), else none (0x0042E940).
     UnknownBeacon *Unknown_0042E940(int house);
     // Sets the edited beacon's text (none: the edit was cancelled; done: the text is final; 0x0042EC20).
-    void Unknown_0042EC20(unsigned short const *text, int x, int y, bool done);
+    void EditBeaconMessage_0042ec20(unsigned short const *text, int x, int y, bool done);
 #endif
 #ifdef UNKNOWN_BEACONS_DECLARE_MEMBERS
     // Removes the beacon in the house's slot (house and slot -1: the edited one; 0x0042E990).

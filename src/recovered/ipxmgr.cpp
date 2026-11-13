@@ -355,7 +355,7 @@ int IPXManagerClass::unknown_5255b0()
         return 0;
     }
     unknown_50 = new IPXConnClass(Pvt_NumPackets, Pvt_NumPackets, Pvt_MaxPacketLen, ProductID,
-        &unknown_players_a3fa7c[0]->Address, -1, Unknown_006FA180("Multicast"));
+        &unknown_players_a3fa7c[0]->Address, -1, Narrow_To_Wide_006fa180("Multicast"));
     if (!unknown_50) {
         return 0;
     }
@@ -771,7 +771,7 @@ int IPXManagerClass::Service()
                                 strncpy(name,(char *)(message+1),20);
                                 for (i=0;i<unknown_players_a3fa7c.Count();++i) {
                                     wchar_t *wide_name=unknown_players_a3fa7c[i]->Name;
-                                    if (!_stricmp(Unknown_006FA120(wide_name),name)) {
+                                    if (!_stricmp(Wide_To_Narrow_006fa120(wide_name),name)) {
                                         if (!unknown_players_a3fa7c[i]->Address.Is_Same_Node(address) || *(unsigned short *)unknown_players_a3fa7c[i]->Address.NetworkNumber!=port) {
                                             Debug_Printf("Player %s is having his port translated to %d\n",name,port);
                                             unsigned short old_port=unknown_node_ids_a402ba[i];
@@ -786,7 +786,7 @@ int IPXManagerClass::Service()
                                             unknown_player_slots_a3fa98[unknown_session_a3d298.Unknown_00672F90(i)]->Address.Set_Port(port);
                                             for (int connection=0;connection<NumConnections;++connection) {
                                                 wchar_t *connection_name=Connection[connection]->Name;
-                                                if (!_stricmp(Unknown_006FA120(connection_name),name)) {
+                                                if (!_stricmp(Wide_To_Narrow_006fa120(connection_name),name)) {
                                                     Connection[connection]->Address=address;
                                                     Connection[connection]->Address.Set_Port(port);
                                                     Debug_Printf("Set address for connection %d to %s\n",connection,Connection[connection]->Address.As_String());
@@ -1122,7 +1122,7 @@ void IPXManagerClass::Store_Stats()
         if (house != 0 && house != unknown_player_a35db4) {
             UnknownNetworkPlayerStatistics &stats = player_statistics_00a3d584[i];
             if (stats.unknown_00[0] == '\0') {
-                Unknown_006FA0F0(stats.unknown_00, Connection[i]->Name, -1);
+                WideToCharString_006fa0f0(stats.unknown_00, Connection[i]->Name, -1);
                 stats.Address = Connection[i]->Address;
             }
 

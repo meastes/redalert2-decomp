@@ -1563,7 +1563,7 @@ void UnitClass::unknown_slot93(int reason)
         int land=current_cell->unknown_ec;
         if (!Locomotor.Checked()->Is_Moving() && Can_Enter_Cell(current_cell,-1,-1,0,1)==7 && (!unknown_79 || !(current_cell->unknown_140&0x100)) && !unknown_325) {
             if (Mission!=7) {
-                new AnimClass(Select_Damage_Anim(Strength,Rules->unknown_c74,land,&Position_Coord_004f3f40()),Position_Coord_004f3f40(),0,1,0x2600,Unknown_0047FCC0(Position_Coord_004f3f40()));
+                new AnimClass(Select_Damage_Anim(Strength,Rules->unknown_c74,land,&Position_Coord_004f3f40()),Position_Coord_004f3f40(),0,1,0x2600,Get_Explosion_Z_0047fcc0(Position_Coord_004f3f40()));
                 int damage=Strength;
                 Unknown_0047F600(Center_Coord(),damage,Rules->unknown_c74,0,0);
                 Take_Damage(&damage,0,Rules->unknown_c74,0,true,0);

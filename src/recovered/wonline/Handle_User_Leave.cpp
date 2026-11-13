@@ -36,7 +36,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
         Debug_Printf(leave_debug_local_7fe45c);
         if (unknown_b2ac40 != 0) Debug_Printf(leave_debug_started_7fe42c);
         wchar_t name[64];
-        Unknown_006FA0C0(name,unknown_channel_b299c0.name,-1);
+        Char_To_Wide_006fa0c0(name,unknown_channel_b299c0.name,-1);
         if (strncmp(unknown_channel_b299c0.name,lobby_prefix_7fd358,7) == 0) {
             int number = atol(unknown_channel_b299c0.name+strlen(lobby_prefix_7fd358));
             int page = number/8;
@@ -122,7 +122,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
     }
     if (user) {
         for (int slot=0;slot<8;++slot) {
-            if (unknown_player_slots_a3fa98[slot] && !strcmp(Unknown_006FA120(unknown_player_slots_a3fa98[slot]->Name),user->name)) {
+            if (unknown_player_slots_a3fa98[slot] && !strcmp(Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[slot]->Name),user->name)) {
                 HWND lobby=Find_Lobby_Window_005c2c40();
                 if (lobby) Set_Player_Ping_4d1060(lobby,slot,-1);
                 break;
@@ -157,7 +157,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
     if (unknown_channel_b299c0.unknown_00 != 0) {
         Unknown_Release_Slot_by_Name_005c9270(user->name);
         for (int player=0;player<unknown_players_a3fa7c.Count();++player) {
-            if (!_stricmp(Unknown_006FA120(unknown_players_a3fa7c[player]->Name),user->name)) {
+            if (!_stricmp(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[player]->Name),user->name)) {
                 NodeNameType *entry=unknown_players_a3fa7c[player];
                 unknown_players_a3fa7c.Delete(player);
                 unknown_session_a3d298.Unknown_00672F20(player);
@@ -167,7 +167,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
         }
         for (int slot=0;slot<8;++slot) {
             if (!unknown_player_slots_a3fa98[slot] || !Unknown_005c9320(unknown_player_slots_a3fa98[slot])) wol_player_pings_b292ac[slot]=-1;
-            char *name=Unknown_006FA120(unknown_player_slots_a3fa98[slot]->Name);
+            char *name=Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[slot]->Name);
             Store_User_Ping_0075b110(name,wol_player_pings_b292ac[slot]);
         }
         if (unknown_b2ac58) {
@@ -210,8 +210,8 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
 // @ref ?Unknown_005c9700@@YAXXZ=005c9700
 // @ref ?Unknown_005cd030@@YIXPAUHWND__@@_N@Z=005cd030
 // @ref ?Unknown_00672F20@UnknownSessionState@@QAEXH@Z=00672f20
-// @ref ?Unknown_006FA0C0@@YIXPAGPBDH@Z=006fa0c0
-// @ref ?Unknown_006FA120@@YIPADPBG@Z=006fa120
+// @ref ?Char_To_Wide_006fa0c0@@YIXPAGPBDH@Z=006fa0c0
+// @ref ?Wide_To_Narrow_006fa120@@YIPADPBG@Z=006fa120
 // @ref ?Unknown_00735B10@@YIPAUHWND__@@XZ=00735b10
 // @ref ?Unknown_0073FEE0@@YIXH_N@Z=0073fee0
 // @ref ?Unknown_0073c480@@YIXXZ=0073c480

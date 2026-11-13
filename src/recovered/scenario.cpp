@@ -654,7 +654,7 @@ void __fastcall Toggle_Display_Mode_0065c480(bool preferred)
 // serial line loses its carrier. Name hypothesis.
 #include "shared/win_modem.hpp"
 
-char *__fastcall Unknown_006FA120(unsigned short const *string);
+char *__fastcall Wide_To_Narrow_006fa120(unsigned short const *string);
 
 bool __fastcall Wait_For_Players_0065c520()
 {
@@ -677,8 +677,8 @@ bool __fastcall Wait_For_Players_0065c520()
             for (int i = 1, player = 1; i < unknown_players_a3fa7c.Count(); player++, i++) {
                 if (ProgressScreen.Get_Progress(player) < 0.999) {
                     NodeNameType *entry = unknown_players_a3fa7c[i];
-                    char *name = Unknown_006FA120(entry->Name);
-                    Debug_Printf("Player %s failed to make it into the game. Dropping %s\n", name, Unknown_006FA120(entry->Name));
+                    char *name = Wide_To_Narrow_006fa120(entry->Name);
+                    Debug_Printf("Player %s failed to make it into the game. Dropping %s\n", name, Wide_To_Narrow_006fa120(entry->Name));
                     int house = unknown_players_a3fa7c[i]->ID;
                     Destroy_Connection_005bb5d0(house, 1);
                     HouseClass *hp = Houses[house];

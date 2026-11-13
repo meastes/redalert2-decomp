@@ -38,7 +38,7 @@ HRESULT __stdcall CChatEventSink::OnPrivateGameOptions(HRESULT,WOL::User *user,c
             unsigned int port=atol(options+2);
             Debug_Printf(port_debug_7fe030,user->name,port&0xffff);
             for(int i=0;i<8;++i) {
-                if(!_stricmp(Unknown_006FA120(unknown_player_slots_a3fa98[i]->Name),user->name)) {
+                if(!_stricmp(Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[i]->Name),user->name)) {
                     unknown_session_a3d298.unknown_2dc0[i]=(unsigned short)port;
                     break;
                 }
@@ -81,8 +81,8 @@ HRESULT __stdcall CChatEventSink::OnPrivateGameOptions(HRESULT,WOL::User *user,c
             if(token) sscanf(token,hex_format_7db4b0,&value);
             unknown_session_a3d298.unknown_2fa0.unknown[row]=value;
             Debug_Printf(options_debug_7fdfd0,user->name,country,color,address.As_String(),unknown_session_a3d298.unknown_299c.unknown[row],value);
-            HWND window=(HWND)Unknown_00735940(0xc2);
-            if(!window) window=(HWND)Unknown_00735940(0xc9);
+            HWND window=(HWND)WS_Find_Dialog_00735940(0xc2);
+            if(!window) window=(HWND)WS_Find_Dialog_00735940(0xc9);
             int old_country=unknown_player_slots_a3fa98[row]->unknown_66e290();
             NodeNameType *player=unknown_player_slots_a3fa98[row];
             bool become_observer=false,become_player=false,changed=false;

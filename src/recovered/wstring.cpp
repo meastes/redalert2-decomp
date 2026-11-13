@@ -1854,13 +1854,13 @@ WideString __fastcall unknown_number_text_width_771130(int number, int width)
 // The wide copy of a narrow string: the text is widened into a scratch buffer
 // (0x006FA0C0), copied into the result and the buffer freed.
 // The same function and mangled name as shared/campaign.hpp (wchar_t there is unsigned short); this unit does not include it.
-void __fastcall Unknown_006FA0C0(unsigned short *buffer, char const *text, int length);
+void __fastcall Char_To_Wide_006fa0c0(unsigned short *buffer, char const *text, int length);
 
 WideString __fastcall Wstring_To_Wide(Wstring const &string)
 {
     int length = (string.Buffer == 0) ? 0 : strlen(string.Buffer);
     unsigned short *buffer = new unsigned short[length + 1];
-    Unknown_006FA0C0(buffer, (string.Buffer == 0) ? "" : string.Buffer, length);
+    Char_To_Wide_006fa0c0(buffer, (string.Buffer == 0) ? "" : string.Buffer, length);
     WideString wide(buffer);
     delete buffer;
     return wide;
@@ -1868,13 +1868,13 @@ WideString __fastcall Wstring_To_Wide(Wstring const &string)
 
 
 // Wstring __fastcall Narrow_Copy_00771280(WideString const &wide) (0x00771280)
-void __fastcall Unknown_006FA0F0(char *dst, unsigned short const *src, int limit);
+void __fastcall WideToCharString_006fa0f0(char *dst, unsigned short const *src, int limit);
 
 Wstring __fastcall Narrow_Copy_00771280(WideString const &wide)
 {
     int length = wide.Length();
     char *buffer = new char[length + 1];
-    Unknown_006FA0F0(buffer, wide, length);
+    WideToCharString_006fa0f0(buffer, wide, length);
     Wstring narrow(buffer);
     delete buffer;
     return narrow;

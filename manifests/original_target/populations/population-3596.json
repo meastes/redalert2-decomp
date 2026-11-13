@@ -4,8 +4,8 @@
     "id": "population-3596",
     "inventory_sha256": "fa6360d3c063d0db5bf1a979ca7caa1ab799c13b61ed6bcfbf9eb2e6e5bf54cd",
     "gaps_sha256": "73865ab148abd4a8018cea96df2870b599c0fd4329ec8c614e1579acf3248994",
-    "historical_population_sha256": "e1f56e0ed8b6f8ef54aae0b965b825cdd3d2c011c24cb7951269fa4767fd2271",
-    "historical_acceptance_sha256": "de886a318f8ab7223dbd9b25e32a3c25fdda9b2852ce8764b45c076fc55a8c28"
+    "historical_population_sha256": "986899fcd2089a21322d7b32f766f05b37ac70fd3a37b3c66b4da5d67b1ff215",
+    "historical_acceptance_sha256": "3455eeb33504871f9a3d9ba35a7ae683d101d4953ddc0f1b26ca7d24939d4290"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5707,7 +5707,7 @@
     "?Execute@MultiplayerSyncCommandClass@@UBEXH@Z": 5363744,
     "?Execute@CursorPositionCommandClass@@UBEXH@Z": 5364112,
     "?unknown_int_a3d548@@3HA": 10736968,
-    "?Unknown_006FA120@@YIPADPBG@Z": 7315744,
+    "?Wide_To_Narrow_006fa120@@YIPADPBG@Z": 7315744,
     "?Unknown_0051A2B0@@YIXXZ": 5350064,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
     "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
@@ -6079,7 +6079,7 @@
     "?Print_Box@BitTextClass@@QAE_NPAVBitFontClass@@PAVSurface@@PBGHHHHHHH@Z": 4400272,
     "?Unknown_0042E290@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4383376,
     "?Unknown_0042EED0@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4386512,
-    "?Unknown_0042EFD0@Unknown84E8D0@@QAE_NXZ": 4386768,
+    "?Is_Flashing_0042efd0@Unknown84E8D0@@QAE_NXZ": 4386768,
     "??_7?$VectorClass@V?$rc_ptr@VWDTTerritory@@@@@@6B@": 8057576,
     "??0LightConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@HHH_NPBEH@Z": 5474400,
     "??_7LightConvertClass@@6B@": 8017372,
@@ -6358,7 +6358,7 @@
     "??_7?$VectorClass@PBVParticleSystemTypeClass@@@@6B@": 7983276,
     "?Render@VoxelDrawSystem@@YI?AUSurfaceRegion@@XZ": 7436512,
     "?Unknown_0042E940@Unknown84E8D0@@QAEPAVUnknownBeacon@@H@Z": 4385088,
-    "?Unknown_0042EC20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
+    "?EditBeaconMessage_0042ec20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
     "?Is_Powered@SuperClass@@QBE_NXZ": 6936416,
     "??0UnknownBeacon@@QAE@XZ": 4381152,
     "??1Unknown84E8D0@@QAE@XZ": 4382976,
@@ -7852,7 +7852,7 @@
         {
           "offset": 291,
           "kind": 20,
-          "symbol": "?Unknown_006FA120@@YIPADPBG@Z",
+          "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
           "target": 7315744,
           "addend": 0,
           "resolved": 2538985
@@ -7874,7 +7874,7 @@
           "resolved": 4294411673
         }
       ],
-      "source_sha256": "3bbd9ebb1edf03817cd76e0d8d5aef3a5f59ca8b5d26f02696487556709641db",
+      "source_sha256": "76e4020262b9ea5b86532f258eec68585e1723656e82002771b28a98ec6eebf8",
       "source": "src/recovered/classes/CoopCampaignClass/Collect_Coop_Player_Score.cpp",
       "population": "population-3596",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",

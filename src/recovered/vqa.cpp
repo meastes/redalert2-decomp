@@ -473,7 +473,7 @@ int VQAClass::Play_VQA(int frame, bool unknown)
                     PaletteChanged = false;
                 }
                 if (Companion) {
-                    Companion->Unknown_0069B420(VQA_Unknown_0077CBA0(Handle));
+                    Companion->Process_0069b420(VQA_Unknown_0077CBA0(Handle));
                 }
                 if (Callback540) {
                     Callback540();
@@ -555,7 +555,7 @@ bool VQAClass::Advance_Frame(bool *unknown)
                 PaletteChanged = false;
             }
             if (Companion) {
-                Companion->Unknown_0069B420(VQA_Unknown_0077CBA0(Handle));
+                Companion->Process_0069b420(VQA_Unknown_0077CBA0(Handle));
             }
             if (Callback540) {
                 Callback540();
@@ -622,7 +622,7 @@ void VQAClass::Reset_VQA()
 {
     VQA_Unknown_0077C7D0(Handle);
     if (Companion != 0) {
-        Companion->Unknown_0069B4E0();
+        Companion->Reset_0069b4e0();
     }
 }
 

@@ -94,11 +94,11 @@ HRESULT __stdcall CChatEventSink::OnChannelList(HRESULT result, WOL::Channel *ch
     SetEvent(unknown_channel_event_b26504);
     if (Is_Online_Session()) Debug_Printf("Received channel list, user list is %d long\n", unknown_user_list_count_b2a728);
     else {
-        HWND dialog = (HWND)Unknown_00735940(0x116);
+        HWND dialog = (HWND)WS_Find_Dialog_00735940(0x116);
         if (dialog) Unknown_00755180(dialog);
         if (!request) {
             Unknown_0073ee80();
-            dialog = (HWND)Unknown_00735940(0x113);
+            dialog = (HWND)WS_Find_Dialog_00735940(0x113);
             if (dialog) {
                 KillTimer(dialog, 0x55d);
                 EnableWindow(GetDlgItem(dialog, 0x55d), true);

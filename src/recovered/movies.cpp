@@ -521,7 +521,7 @@ void VQMovieHandle::Set_Position(int x, int y)
 
 void VQMovieHandle::InitSubtitles(int unknown)
 {
-    Movie->Companion->Unknown_0069B4F0(unknown);
+    Movie->Companion->SetCallback_0069b4f0(unknown);
 }
 
 

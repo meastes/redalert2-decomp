@@ -1624,7 +1624,7 @@ void Unknown_006F88F0()
         CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
         int height = Map[coord].unknown_11b * 256 / 2;
         coord -= CoordStruct(height, height, 0);
-        unknown_tactical_83996c->Unknown_006A66B0(coord);
+        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
         if (unknown_833684 != 0) {
             Map.Unknown_004994D0(unknown_geometry_k);
         }

@@ -592,7 +592,7 @@ void LoadOptionsClass::Clear_List()
 // receiver/RET4/caller evidence. No accepted foreign ABI changed.
 
 // Existing canonical rotating-buffer conversion, repeated without broad IPX includes.
-wchar_t *__fastcall Unknown_006FA180(char const *text);
+wchar_t *__fastcall Narrow_To_Wide_006fa180(char const *text);
 // Documented Win32 imports absent from the small shared Win32 subset.
 WIN32_IMPORT BOOL WINAPI SystemTimeToFileTime(SYSTEMTIME const *system_time, FILETIME *file_time);
 WIN32_IMPORT BOOL WINAPI FileTimeToLocalFileTime(FILETIME const *file_time, FILETIME *local_time);
@@ -638,7 +638,7 @@ void LoadOptionsClass::Fill_List_0053c040(HWND list)
             entry->unknown_120 = 0;
             entry->unknown_124 = unknown_a3d3bc;
             entry->unknown_1a8 = -1;
-            swprintf((wchar_t *)entry->unknown_128, L"%s", Unknown_006FA180(unknown_name_a3d3a0));
+            swprintf((wchar_t *)entry->unknown_128, L"%s", Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
         }
         GetSystemTime(&system_time);
         SystemTimeToFileTime(&system_time, &entry->LastWriteTime);

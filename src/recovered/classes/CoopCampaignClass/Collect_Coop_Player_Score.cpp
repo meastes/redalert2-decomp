@@ -48,7 +48,7 @@ void __fastcall Collect_Coop_Player_Score_0048e210(MPlayerScoreType &output, boo
                     output.Score += house->unknown_5418;
                 }
                 char const *result = output.Winner > 0 ? "Winner" : "Loser";
-                char *name = Unknown_006FA120(output.Name);
+                char *name = Wide_To_Narrow_006fa120(output.Name);
                 Debug_Printf("@@@@ %s: %s\n Scheme: %d\n Lost = %d\n Kills = %d\n Built = %d\n Score = %d\n",
                              name, result, output.Scheme,
                              output.Lost, output.Kills, output.Built, output.Score);

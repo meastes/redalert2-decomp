@@ -140,7 +140,7 @@ void OwnerTalkClass::Unknown_0063F2A0()
         if (hptr->Unknown_004F52F0() && !hptr->unknown_13e) {
             ConnectionListStruct *connection = new ConnectionListStruct;
             connection->ID = house;
-            strncpy(connection->Name, Unknown_006FA120(hptr->UIName), 20);
+            strncpy(connection->Name, Wide_To_Narrow_006fa120(hptr->UIName), 20);
             for (int index = 0; index < unknown_session_a3d298.Players.Count(); index++) {
                 if (unknown_session_a3d298.Players[index]->ID == house) {
                     NetNumType net;

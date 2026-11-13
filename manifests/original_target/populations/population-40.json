@@ -4,14 +4,14 @@
     "id": "population-40",
     "inventory_sha256": "a6e83d732959f1475aeb0c48bcfb990e9e75a3c13374eabebd19ad7f943521f1",
     "gaps_sha256": "d61d0da403b90e2409ab0cfa93e9dac80f1c06f0588399193bd138173c322f82",
-    "historical_population_sha256": "143fb1d12684dd37f34456a62438444f1a43813c760ea1724498ad6e083addea",
-    "historical_acceptance_sha256": "d6a21042b8f75e595ab69bcbbea6a6ffcbf06a587f77f06f9324d05ad9b80f64"
+    "historical_population_sha256": "018327ae8fec7dbc1499867425da2f9b9857483d5ddd2aa6c27988dcbbc394e3",
+    "historical_acceptance_sha256": "13d475655935b75e4f99d7ad1963043976cbb083a765e3789e19ebe3c9fcb895"
   },
   "references": {
     "?FUN_004010a0@": 4198560,
     "?FUN_004026a0@": 4204192,
     "?FUN_004026b0@": 4204208,
-    "?FUN_00403810@": 4208656,
+    "?AudioDeviceService_00403810@": 4208656,
     "_Audio_Events_Ready_00830fb8": 8589240,
     "?Audio_Event_Type_Range_00405110@": 4215056,
     "?Audio_Event_Type_Flags_00405140@": 4215104,
@@ -306,14 +306,14 @@
     "_?unknown@?3??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709652,
     "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,
     "??_ELayerClass@@UAEPAXI@Z": 4844672,
-    "?FUN_00403810@seed_00403810@@YIXH@Z": 4208656
+    "?AudioDeviceService_00403810@seed_00403810@@YIXH@Z": 4208656
   },
   "regions": [
     {
       "entry": 4208656,
       "method": "00403810",
-      "symbol": "?FUN_00403810@seed_00403810@@YIXH@Z",
-      "symbol_prefix": "?FUN_00403810@",
+      "symbol": "?AudioDeviceService_00403810@seed_00403810@@YIXH@Z",
+      "symbol_prefix": "?AudioDeviceService_00403810@",
       "options": [
         "/O1",
         "/Ob2",
@@ -326,8 +326,8 @@
       "full_extent_bytes": 6,
       "full_extent_sha256": "e386488e1be8deb9ff2bd193f8413aff1cb9d4f76ae9ad5c981bd47a2de4bad4",
       "relocations": [],
-      "source_sha256": "c503f8c16d21ef5456ac026e74d4128146d2b6e6cadeccf4fa9b3556a357ef55",
-      "source": "src/recovered/00403810.cpp",
+      "source_sha256": "9b1e00c4d79fbf6bad103bdf426aaf0cf811f22a33fca84f7579725e757ab20d",
+      "source": "src/recovered/auddev/AudioDeviceService.cpp",
       "source_order": 6838,
       "population": "population-40",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

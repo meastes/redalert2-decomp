@@ -114,7 +114,7 @@ bool CampaignClass::Read_INI(CCINIClass &ini)
             char buffer[1024];
             ini.Get_String(ID, "Description", 0, buffer, sizeof(buffer));
             strcat(buffer, " - for debug/testing");
-            Unknown_006FA0C0(Description, buffer, -1);
+            Char_To_Wide_006fa0c0(Description, buffer, -1);
         }
         return true;
     }

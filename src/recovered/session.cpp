@@ -650,7 +650,7 @@ void UnknownSessionState::Read_MultiPlayer_Settings()
     unsigned short handle[20];
     unknown_ini_839740.Get_Unicode("MultiPlayer", "Handle",
                                    StringTable::Load_String("TXT_NONAME", 0, "D:\\Ra2\\Session.CPP", 0x4b2), handle, 20);
-    Unknown_006FA0F0(Handle, handle, -1);
+    WideToCharString_006fa0f0(Handle, handle, -1);
 
     unknown_12c = unknown_ini_839740.Get_Int("MultiPlayer", "Color", unknown_12c);
     unknown_130 = unknown_ini_839740.Get_Int("MultiPlayer", "ColorEx", unknown_130);
@@ -726,7 +726,7 @@ void UnknownSessionState::Read_MultiPlayer_Settings()
 
         tokenptr = strtok(buf, "|");
         if (tokenptr) {
-            Unknown_006FA0C0(phone->Name, tokenptr, -1);
+            Char_To_Wide_006fa0c0(phone->Name, tokenptr, -1);
             _wcsupr(phone->Name);
         } else {
             phone->Name[0] = 0;
@@ -953,7 +953,7 @@ void UnknownSessionState::Write_MultiPlayer_Settings()
     unknown_ini_839740.Put_Int("MultiPlayer", "PhoneIndex", CurPhoneIdx);
     unknown_ini_839740.Put_Bool("MultiPlayer", "WOLLimitResolution", WOLLimitResolution);
     unknown_ini_839740.Put_Int("MultiPlayer", "LastNickSlot", LastNickSlot);
-    unknown_ini_839740.Put_Unicode("MultiPlayer", "Handle", Unknown_006FA180(Handle));
+    unknown_ini_839740.Put_Unicode("MultiPlayer", "Handle", Narrow_To_Wide_006fa180(Handle));
     unknown_ini_839740.Put_Int("MultiPlayer", "Color", unknown_12c);
     unknown_ini_839740.Put_Int("MultiPlayer", "ColorEx", unknown_130);
     unknown_ini_839740.Put_HousesType("MultiPlayer", "Side", unknown_134);
@@ -1122,7 +1122,7 @@ void __fastcall Read_Map_Header_006707d0(char const *filename, unsigned short *d
     ini.Get_String("Basic", "GameMode", "", modes, 0x100);
     char name[0x40];
     ini.Get_String("Basic", "Name", "No Name", name, 0x40);
-    Unknown_006FA0C0(description, name, -1);
+    Char_To_Wide_006fa0c0(description, name, -1);
     digest_ini.Get_String("Digest", "1", "No Digest", digest, 0x20);
     *official = ini.Get_Bool("Basic", "Official", false);
     Debug_Printf("MPR %s (%d/%d): official: %d, desc: %s\n", filename, *min_players, *max_players, *official, name);
@@ -1134,7 +1134,7 @@ void __fastcall Read_Map_Header_006707d0(char const *filename, unsigned short *d
 
 // Read_Scenario_Descriptions00670C50: register maps from packet lists, archives and loose files.
 extern "C" wchar_t *__cdecl wcsncat(wchar_t *, wchar_t const *, unsigned int);
-void __fastcall Unknown_006FA0C0(wchar_t *buffer, char const *text, int length);
+void __fastcall Char_To_Wide_006fa0c0(wchar_t *buffer, char const *text, int length);
 void __fastcall Read_Map_Header_006707d0(char const *, unsigned short *, char *, char *, bool *, int *, int *);
 extern "C" char const session_pkt_ext[];
 extern "C" wchar_t const session_range_format[];
@@ -1273,7 +1273,7 @@ void UnknownSessionState::Read_Scenario_Descriptions()
                 if (strlen(filename) == 0) filename = block.cFileName;
                 ini.Get_String(session_basic, session_name, session_no_name, name_buffer, sizeof(name_buffer));
                 ini.Get_String(session_digest, session_one, session_no_digest, digest_buffer, sizeof(digest_buffer));
-                Unknown_006FA0C0(wide_name, name_buffer, -1);
+                Char_To_Wide_006fa0c0(wide_name, name_buffer, -1);
                 official = ini.Get_Bool(session_basic, session_official, false);
                 min_players = 2;
                 max_players = 4;
@@ -1360,7 +1360,7 @@ MultiMission::MultiMission(INIClass &ini, char const *section)
     if (ini.Is_Present(section, "DescriptionText")) {
         char text[0x2C];
         ini.Get_String(section, "DescriptionText", "", text, 0x2C);
-        Unknown_006FA0C0(Description, text, -1);
+        Char_To_Wide_006fa0c0(Description, text, -1);
     } else {
         ini.Get_Wide_String(section, "Description", Description, 0x2C);
     }
@@ -1544,7 +1544,7 @@ void UnknownSessionState::Loading_Progress_00672160(int percent)
         memset(&packet, 0, sizeof(packet));
         packet.Command = 0x0F;
         packet.Progress.Percent = (int)(ProgressScreen.Get_Progress(0) * 100.0);
-        strcpy(packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+        strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
         if (packet.Progress.Percent < 99.95) {
             unknown_ipx_manager_a40978.Send_Global_Message(&packet, 0x33, 0, 0, 0, 0);
         } else {
@@ -1975,8 +1975,8 @@ int UnknownSessionState::Unknown_00672F90(int player)
 {
     for (int slot = 0; slot < 8; slot++) {
         NodeNameType *entry = unknown_player_slots_a3fa98[slot];
-        char *name = Unknown_006FA120(unknown_players_a3fa7c[player]->Name);
-        if (_stricmp(name, Unknown_006FA120(entry->Name)) == 0) {
+        char *name = Wide_To_Narrow_006fa120(unknown_players_a3fa7c[player]->Name);
+        if (_stricmp(name, Wide_To_Narrow_006fa120(entry->Name)) == 0) {
             return slot;
         }
     }
@@ -1988,7 +1988,7 @@ int UnknownSessionState::Unknown_00672F90(int player)
 int UnknownSessionState::Unknown_00672FF0(char const *name)
 {
     for (int slot = 0; slot < 8; slot++) {
-        if (_stricmp(name, Unknown_006FA120(unknown_player_slots_a3fa98[slot]->Name)) == 0) {
+        if (_stricmp(name, Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[slot]->Name)) == 0) {
             return slot;
         }
     }
@@ -2001,8 +2001,8 @@ int UnknownSessionState::Unknown_00673030(int slot)
 {
     for (int index = 0; index < unknown_players_a3fa7c.Count(); index++) {
         NodeNameType *entry = unknown_player_slots_a3fa98[slot];
-        char *name = Unknown_006FA120(unknown_players_a3fa7c[index]->Name);
-        if (_stricmp(name, Unknown_006FA120(entry->Name)) == 0) {
+        char *name = Wide_To_Narrow_006fa120(unknown_players_a3fa7c[index]->Name);
+        if (_stricmp(name, Wide_To_Narrow_006fa120(entry->Name)) == 0) {
             return index;
         }
     }
@@ -2042,7 +2042,7 @@ void UnknownSessionState::Allocate_Ports_00673090()
         slot = Unknown_00672F90(index);
         if (slot >= 0 && slot < 8) {
             Players[index]->Address.Set_Port(unknown_2fa0.unknown[slot]);
-            char *name = Unknown_006FA120(Players[index]->Name);
+            char *name = Wide_To_Narrow_006fa120(Players[index]->Name);
             Debug_Printf("Allocated port for player %s - %s\n", name, Players[index]->Address.As_String());
         }
     }
@@ -2075,23 +2075,23 @@ void UnknownSessionState::Allocate_Ports_00673090()
         IPXAddressClass address = order[index]->Address;
         for (other = 0; other < order.Count(); other++) {
             if (other != index && !used[other] && address.Is_Same_Node(order[other]->Address)) {
-                int first = Unknown_00672FF0(Unknown_006FA120(order[other]->Name));
-                int second = Unknown_00672FF0(Unknown_006FA120(order[index]->Name));
+                int first = Unknown_00672FF0(Wide_To_Narrow_006fa120(order[other]->Name));
+                int second = Unknown_00672FF0(Wide_To_Narrow_006fa120(order[index]->Name));
                 if (unknown_2fa0.unknown[first] == unknown_2fa0.unknown[second]) {
                     order[other]->Address.Set_Port(unknown_2fa0.unknown[first] + bump++);
                     used[other] = true;
                     Debug_Printf("Adjusted port number to %d for player %s\n", (unsigned short)bump - 1,
-                        Unknown_006FA120(order[other]->Name));
+                        Wide_To_Narrow_006fa120(order[other]->Name));
                 } else {
                     Debug_Printf("Two player behand the same NAT but they are using different port bases anyway\n");
                 }
-                char *name = Unknown_006FA120(order[index]->Name);
+                char *name = Wide_To_Narrow_006fa120(order[index]->Name);
                 if (_stricmp(name, unknown_wstring_b26cb8.Get()) == 0) {
-                    strcpy(unknown_2dd0 + 0x24 * names++, Unknown_006FA120(order[other]->Name));   // NATIVE: char[8][0x24] rows (codex4 r506)
+                    strcpy(unknown_2dd0 + 0x24 * names++, Wide_To_Narrow_006fa120(order[other]->Name));   // NATIVE: char[8][0x24] rows (codex4 r506)
                 }
-                name = Unknown_006FA120(order[other]->Name);
+                name = Wide_To_Narrow_006fa120(order[other]->Name);
                 if (_stricmp(name, unknown_wstring_b26cb8.Get()) == 0) {
-                    strcpy(unknown_2dd0 + 0x24 * names++, Unknown_006FA120(order[index]->Name));   // NATIVE: char[8][0x24] rows
+                    strcpy(unknown_2dd0 + 0x24 * names++, Wide_To_Narrow_006fa120(order[index]->Name));   // NATIVE: char[8][0x24] rows
                 }
             }
         }
@@ -2114,15 +2114,15 @@ void UnknownSessionState::Allocate_Ports_00673090()
     local.Get_Node(node);
     for (index = 1; index < Players.Count(); index++) {
         if (local.Is_Same_Node(Players[index]->Address)) {
-            Debug_Printf("%s has the same IP address as me\n", Unknown_006FA120(Players[index]->Name));
+            Debug_Printf("%s has the same IP address as me\n", Wide_To_Narrow_006fa120(Players[index]->Name));
             for (slot = 0; slot < 8; slot++) {
                 NodeNameType *entry = PlayerSlots[slot];
-                char *name = Unknown_006FA120(Players[index]->Name);
-                if (_stricmp(name, Unknown_006FA120(entry->Name)) == 0) {
+                char *name = Wide_To_Narrow_006fa120(Players[index]->Name);
+                if (_stricmp(name, Wide_To_Narrow_006fa120(entry->Name)) == 0) {
                     NetNodeType nat;
                     unknown_293c.Addresses[slot].Get_Node(nat);
                     Players[index]->Address.Set_Address(0, nat, *(unsigned short *)Players[index]->Address.NetworkNumber);   // NATIVE: the UDP port word
-                    name = Unknown_006FA120(Players[index]->Name);
+                    name = Wide_To_Narrow_006fa120(Players[index]->Name);
                     Debug_Printf("Talking to NAT player %s on IP address %s\n", name, Players[index]->Address.As_String());
                 }
             }

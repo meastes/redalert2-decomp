@@ -273,7 +273,7 @@ void JumpjetLocomotionClass::unknown_52fd50()
     }
     Cell cell = LinkedTo->unknown_slot104();
     if (cell != LinkedTo->unknown_458) {
-        unknown_tracker_839ea0.Unknown_00413600(LinkedTo, LinkedTo->unknown_458, cell);
+        unknown_tracker_839ea0.Update_00413600(LinkedTo, LinkedTo->unknown_458, cell);
     }
     if (height >= unknown_78) {
         if (unknown_tracker_839ea0.Unknown_004132E0(LinkedTo)) {
@@ -370,7 +370,7 @@ void JumpjetLocomotionClass::unknown_530180()
     CoordStruct position = LinkedTo->Coord;
     Cell cell = LinkedTo->unknown_slot104();
     if (cell != LinkedTo->unknown_458) {
-        unknown_tracker_839ea0.Unknown_00413600(LinkedTo, LinkedTo->unknown_458, cell);
+        unknown_tracker_839ea0.Update_00413600(LinkedTo, LinkedTo->unknown_458, cell);
     }
     CoordStruct const &to = unknown_3c;
     UnknownFacingDir dir;

@@ -427,7 +427,7 @@ void FlyLocomotionClass::unknown_4bcd50()
 {
     Cell here=LinkedTo->unknown_slot104();
     if (here!=LinkedTo->unknown_458 && Is_Moving_Now()) {
-        unknown_tracker_839ea0.Unknown_00413600(LinkedTo,LinkedTo->unknown_458,here);
+        unknown_tracker_839ea0.Update_00413600(LinkedTo,LinkedTo->unknown_458,here);
     }
     if (LinkedTo->Get_Mission()==7 && unknown_5c) {
         unknown_5c=false;
@@ -474,7 +474,7 @@ void FlyLocomotionClass::unknown_4bcd50()
             }
             LinkedTo->Take_Damage(&LinkedTo->Strength,0,Rules->unknown_c74,0,true,1);
             Cell cell=Cell(coord);
-            new AnimClass(Select_Damage_Anim(damage,Rules->unknown_c74,Fly_Land_004bcd50(Map[cell]),&oldcoord),coord,0,1,0x2600,Unknown_0047FCC0(coord));
+            new AnimClass(Select_Damage_Anim(damage,Rules->unknown_c74,Fly_Land_004bcd50(Map[cell]),&oldcoord),coord,0,1,0x2600,Get_Explosion_Z_0047fcc0(coord));
             Unknown_0047F600(coord,damage,Rules->unknown_c74,0,0);
             Unknown_0047E2C0(coord,damage,0,Rules->unknown_c74,1);
             return;

@@ -57,13 +57,13 @@ bool __fastcall Get_File_From_Host_0066aef0(char *return_name, int gametype, boo
     } else {
         memset(&net_send_packet, 0, sizeof(net_send_packet));
         net_send_packet.Command = 0x10;
-        Unknown_006FA0F0(net_send_packet.Name, unknown_players_a3fa7c[0]->Name, -1);
+        WideToCharString_006fa0f0(net_send_packet.Name, unknown_players_a3fa7c[0]->Name, -1);
         if (unknown_session_a3d298.Type == 3) {
             unknown_ipx_manager_a40978.Send_Global_Message(&net_send_packet, sizeof(net_send_packet), 1, &unknown_address_a3db2c, 0, 0);
         } else {
             WOL::User *host = Unknown_0074DA60();
             if (host != 0) {
-                unknown_ipx_manager_a40978.unknown_5259a0(&net_send_packet, sizeof(net_send_packet), 1, Unknown_006FA180(host->name));
+                unknown_ipx_manager_a40978.unknown_5259a0(&net_send_packet, sizeof(net_send_packet), 1, Narrow_To_Wide_006fa180(host->name));
             }
         }
         while (unknown_ipx_manager_a40978.Global_Num_Send() > 0 && response_timer) {
@@ -124,11 +124,11 @@ bool __fastcall Get_File_From_Host_0066aef0(char *return_name, int gametype, boo
     } else {
         memset(&net_send_packet, 0, sizeof(net_send_packet));
         net_send_packet.Command = 0x15;
-        strcpy(net_send_packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+        strcpy(net_send_packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
         if (unknown_session_a3d298.Type == 4) {
             WOL::User *host = Unknown_0074DA60();
             if (host != 0) {
-                unknown_ipx_manager_a40978.unknown_5259a0(&net_send_packet, sizeof(net_send_packet), 1, Unknown_006FA180(host->name));
+                unknown_ipx_manager_a40978.unknown_5259a0(&net_send_packet, sizeof(net_send_packet), 1, Narrow_To_Wide_006fa180(host->name));
             }
         } else {
             unknown_ipx_manager_a40978.Send_Global_Message(&net_send_packet, sizeof(net_send_packet), 1, &unknown_address_a3db2c, 0, 0);

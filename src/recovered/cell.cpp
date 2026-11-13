@@ -2728,7 +2728,7 @@ crate_money:
                     CoordStruct frag_coord = Coord_Scatter(Ground_Coord(), Random_Pick(0, 2 * 256), false);
                     Unknown_0047E2C0(frag_coord, damage, (TechnoClass *)0, Rules->unknown_c74, true);
                     AnimTypeClass *anim = Select_Damage_Anim(damage, Rules->unknown_c74, 0, &frag_coord);
-                    new AnimClass(anim, frag_coord, 0, 1, 0x2600, Unknown_0047FCC0(frag_coord));
+                    new AnimClass(anim, frag_coord, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(frag_coord));
                     Unknown_0047F600(frag_coord, damage, Rules->unknown_c74, 0, 0);
                 }
                 }

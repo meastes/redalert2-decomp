@@ -117,7 +117,7 @@ CoopCampaignClass::CoopCampaignClass()
 }
 
 
-char *__fastcall Unknown_006FA120(unsigned short const *string);
+char *__fastcall Wide_To_Narrow_006fa120(unsigned short const *string);
 CoopCampaignClass::CoopCampaignClass(unsigned short const *first, unsigned short const *second)
 {
     Set_Names(first,second);
@@ -154,18 +154,18 @@ CoopCampaignClass::~CoopCampaignClass()
 }
 
 
-char *__fastcall Unknown_006FA120(unsigned short const *string);
+char *__fastcall Wide_To_Narrow_006fa120(unsigned short const *string);
 void CoopCampaignClass::Set_Names(unsigned short const *first, unsigned short const *second)
 {
-    if(first) strcpy(FirstName,Unknown_006FA120(first));
+    if(first) strcpy(FirstName,Wide_To_Narrow_006fa120(first));
     else FirstName[0]=0;
-    if(second) strcpy(SecondName,Unknown_006FA120(second));
+    if(second) strcpy(SecondName,Wide_To_Narrow_006fa120(second));
     else SecondName[0]=0;
 }
 
 
 void __fastcall Collect_Coop_Player_Score_0048e210(MPlayerScoreType &output, bool skip_first);
-char *__fastcall Unknown_006FA120(unsigned short const *string);
+char *__fastcall Wide_To_Narrow_006fa120(unsigned short const *string);
 extern "C" int __cdecl sprintf(char *destination, char const *format, ...);
 extern char const next_map_log_007d4f38[];
 extern char const local_player_log_007d4f24[];
@@ -191,14 +191,14 @@ bool CoopCampaignClass::Next_Map_0048e360()
     Collect_Coop_Player_Score_0048e210(first,false);
     MPlayerScoreType second;
     Collect_Coop_Player_Score_0048e210(second,true);
-    if(strcmp(FirstName,Unknown_006FA120(first.Name))==0) {
-        Debug_Printf(local_player_log_007d4f24,Unknown_006FA120(first.Name));
+    if(strcmp(FirstName,Wide_To_Narrow_006fa120(first.Name))==0) {
+        Debug_Printf(local_player_log_007d4f24,Wide_To_Narrow_006fa120(first.Name));
         Kills[0]+=first.Kills; Kills[1]+=second.Kills;
         Built[0]+=first.Built; Built[1]+=second.Built;
         Lost[0]+=first.Lost; Lost[1]+=second.Lost;
         Score[0]+=first.Score; Score[1]+=second.Score;
     } else {
-        Debug_Printf(assume_local_player_log_007d4f08,Unknown_006FA120(second.Name));
+        Debug_Printf(assume_local_player_log_007d4f08,Wide_To_Narrow_006fa120(second.Name));
         Kills[1]+=first.Kills; Kills[0]+=second.Kills;
         Built[1]+=first.Built; Built[0]+=second.Built;
         Lost[1]+=first.Lost; Lost[0]+=second.Lost;
@@ -240,7 +240,7 @@ bool CoopCampaignClass::Get_Current_Map_0048e6f0(int *value)
 
 
 void __fastcall Collect_Coop_Player_Score_0048e210(MPlayerScoreType &output, bool skip_first);
-char *__fastcall Unknown_006FA120(unsigned short const *string);
+char *__fastcall Wide_To_Narrow_006fa120(unsigned short const *string);
 bool CoopCampaignClass::Get_Player_Scores_0048e710(DynamicVectorClass<MPlayerScoreType *> &scores, int *time)
 {
     if(!Initialized) return false;
@@ -252,7 +252,7 @@ bool CoopCampaignClass::Get_Player_Scores_0048e710(DynamicVectorClass<MPlayerSco
     Collect_Coop_Player_Score_0048e210(*first,false);
     MPlayerScoreType *second=new MPlayerScoreType;
     Collect_Coop_Player_Score_0048e210(*second,true);
-    if(strcmp(FirstName,Unknown_006FA120(first->Name))!=0) {
+    if(strcmp(FirstName,Wide_To_Narrow_006fa120(first->Name))!=0) {
         MPlayerScoreType *temp=first;
         first=second;
         second=temp;

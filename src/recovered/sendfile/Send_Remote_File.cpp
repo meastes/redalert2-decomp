@@ -66,7 +66,7 @@ bool __fastcall Send_Remote_File_0066bb20(char const *file_name, int gametype, b
         net_file_info.Command = 0x11;
         strcpy(net_file_info.ScenarioInfo.ShortFileName, file_name);
         net_file_info.ScenarioInfo.FileLength = file_length;
-        strcpy(net_file_info.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+        strcpy(net_file_info.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
         if (to_players) {
             for (int i = 1; i < unknown_players_a3fa7c.Count(); i++) {
                 do {
@@ -171,7 +171,7 @@ bool __fastcall Send_Remote_File_0066bb20(char const *file_name, int gametype, b
                     if (file_length >= 192) {
                         send_packet.BlockLength = 192;
                     }
-                    strcpy(send_packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+                    strcpy(send_packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
                     file_length -= send_packet.BlockLength;
                     if (file.Read(send_packet.RawData, send_packet.BlockLength) == send_packet.BlockLength) {
                         Debug_Printf("Sending file chunk %d/%d, %d sec left\n", block_number, total_blocks, (long)response_timer);

@@ -431,7 +431,7 @@ bool ObjectTypeClass::unknown_func_5d6150(char const *image, int index)
     }
 
     if (voxel_loaded && motion_loaded) {
-        unknown_c8[index].unknown_04->unknown_59ed30(unknown_c8[index].unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+        unknown_c8[index].unknown_04->Scale_0059ed30(unknown_c8[index].unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
         return true;
     }
     delete unknown_c8[index].unknown_00;
@@ -483,7 +483,7 @@ bool ObjectTypeClass::unknown_func_5d63f0(char const *image, int index)
     }
 
     if (voxel_loaded && motion_loaded) {
-        unknown_140[index].unknown_04->unknown_59ed30(unknown_140[index].unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+        unknown_140[index].unknown_04->Scale_0059ed30(unknown_140[index].unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
         return true;
     }
     delete unknown_140[index].unknown_00;
@@ -548,7 +548,7 @@ void ObjectTypeClass::Fetch_Voxel_Image()
         delete unknown_b0.unknown_04;
         unknown_b0.unknown_04 = new UnknownPairSecond(&motion);
         if (unknown_b0.unknown_04 != 0 && !unknown_b0.unknown_04->unknown_00) {
-            unknown_b0.unknown_04->unknown_59ed30(unknown_b0.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+            unknown_b0.unknown_04->Scale_0059ed30(unknown_b0.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
         } else {
             failed = true;
         }
@@ -573,7 +573,7 @@ void ObjectTypeClass::Fetch_Voxel_Image()
                 delete unknown_b8.unknown_04;
                 unknown_b8.unknown_04 = new UnknownPairSecond(&motion);
                 if (unknown_b8.unknown_04 != 0 && !unknown_b8.unknown_04->unknown_00) {
-                    unknown_b8.unknown_04->unknown_59ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+                    unknown_b8.unknown_04->Scale_0059ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
                 } else {
                     failed = true;
                 }
@@ -595,7 +595,7 @@ void ObjectTypeClass::Fetch_Voxel_Image()
                 delete unknown_b8.unknown_04;
                 unknown_b8.unknown_04 = new UnknownPairSecond(&motion);
                 if (unknown_b8.unknown_04 != 0 && !unknown_b8.unknown_04->unknown_00) {
-                    unknown_b8.unknown_04->unknown_59ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+                    unknown_b8.unknown_04->Scale_0059ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
                 } else {
                     failed = true;
                 }
@@ -625,7 +625,7 @@ void ObjectTypeClass::Fetch_Voxel_Image()
             delete unknown_b8.unknown_04;
             unknown_b8.unknown_04 = new UnknownPairSecond(&motion);
             if (unknown_b8.unknown_04 != 0 && !unknown_b8.unknown_04->unknown_00) {
-                unknown_b8.unknown_04->unknown_59ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+                unknown_b8.unknown_04->Scale_0059ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
             } else {
                 failed = true;
             }
@@ -657,7 +657,7 @@ void ObjectTypeClass::Fetch_Voxel_Image()
                 delete unknown_c0.unknown_04;
                 unknown_c0.unknown_04 = new UnknownPairSecond(&motion);
                 if (unknown_c0.unknown_04 != 0 && !unknown_c0.unknown_04->unknown_00) {
-                    unknown_c0.unknown_04->unknown_59ed30(unknown_c0.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+                    unknown_c0.unknown_04->Scale_0059ed30(unknown_c0.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
                 } else {
                     failed = true;
                 }
@@ -733,7 +733,7 @@ void ObjectTypeClass::Fetch_Aux_Voxel_Image()
                 CCFileClass motion(fullname);
                 delete unknown_b8.unknown_04;
                 unknown_b8.unknown_04 = new UnknownPairSecond(&motion);
-                unknown_b8.unknown_04->unknown_59ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+                unknown_b8.unknown_04->Scale_0059ed30(unknown_b8.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
             }
         }
 
@@ -749,7 +749,7 @@ void ObjectTypeClass::Fetch_Aux_Voxel_Image()
                 CCFileClass motion(fullname);
                 delete unknown_c0.unknown_04;
                 unknown_c0.unknown_04 = new UnknownPairSecond(&motion);
-                unknown_c0.unknown_04->unknown_59ed30(unknown_c0.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
+                unknown_c0.unknown_04->Scale_0059ed30(unknown_c0.unknown_00->Get_Layer_Info(0, 0)->unknown_0c);
             }
         }
     }

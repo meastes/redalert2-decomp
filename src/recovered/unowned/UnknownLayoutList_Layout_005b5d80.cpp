@@ -16,10 +16,10 @@ struct UnknownLayoutList_005b5d80 {
     char unknown_18;
     bool unknown_19;
     bool unknown_1a;
-    void Layout_005b5d80();
+    void Compute_Y_005b5d80();
 };
 
-void UnknownLayoutList_005b5d80::Layout_005b5d80()
+void UnknownLayoutList_005b5d80::Compute_Y_005b5d80()
 {
     int position;
     if (unknown_19 && unknown_1a) {
