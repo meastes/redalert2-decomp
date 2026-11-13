@@ -3189,11 +3189,34 @@ void __fastcall Read_Art_INI()
 }
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<int>::operator=(TypeList<int> const &) -- 0x00652790
+// The implicit assignment (DynamicVectorClass's assignment expanded, then
+// the list's own +0x18 field), kept out of line in the Rules unit for
+// the integer lists; element type from the callers: the source lists come from CCINIClass::Get_Integer_List (0x0046B1B0) and the temporary is destroyed through VectorClass<int> (vtable 0x0079D9D4, 0x00652810); 18 call sites 0x00646728-0x0064B1D4.
+// TypeList<InfantryTypeClass *>::operator=(TypeList<InfantryTypeClass *> const &) -- 0x006528A0
+// The implicit assignment (DynamicVectorClass's assignment expanded, then
+// the list's own +0x18 field), kept out of line in the Rules unit for
+// the infantry type lists; element type from the callers: the temporary read by 0x00653E90 (e.g. "AllyParaDropInf", 0x0064A150) is destroyed through VectorClass<InfantryTypeClass *> (vtable 0x007A3118, 0x00652840).
+// TypeList<TerrainTypeClass *>::operator=(TypeList<TerrainTypeClass *> const &) -- 0x00652920
+// The implicit assignment (DynamicVectorClass's assignment expanded, then
+// the list's own +0x18 field), kept out of line in the Rules unit for
+// the terrain type lists; element type from the callers: the temporary read by 0x00654150 ("DefaultMirageDisguises", 0x0064B550) is destroyed through VectorClass<TerrainTypeClass *> (vtable 0x007A9158, 0x00652870).
+// TypeList<BuildingTypeClass *>::operator=(TypeList<BuildingTypeClass *> const &) -- 0x006529A0
+// The implicit assignment (DynamicVectorClass's assignment expanded, then
+// the list's own +0x18 field), kept out of line in the Rules unit for
+// the building type lists; element type from the callers: the temporary read by 0x00653BD0 (e.g. "BuildNavalYard", 0x0064CE99) is destroyed through VectorClass<BuildingTypeClass *> (vtable 0x007A2F08).
+
+
 // void TypeList<BuildingTypeClass *>::Save(IStream *stream) (0x00652A20)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
 #include "shared/type_list.hpp"
 // @symbol ?Save@?$TypeList@PAVBuildingTypeClass@@@@QAEXPAUIStream@@@Z
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<VoxelAnimTypeClass *>::TypeList, default constructor (0x00652A70; vtable 0x007A90F8).
 
 
 // void TypeList<VoxelAnimTypeClass *>::Save(IStream *stream) (0x00652AA0)
@@ -3208,16 +3231,28 @@ void __fastcall Read_Art_INI()
 // VectorClass<VoxelAnimTypeClass *>::Fetch (0x00652B40; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 6).
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<AnimTypeClass *>::TypeList, default constructor (0x00652B50; vtable 0x007A3B3C).
+
+
 // void TypeList<AnimTypeClass *>::Save(IStream *stream) (0x00652B80)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
 // @symbol ?Save@?$TypeList@PAVAnimTypeClass@@@@QAEXPAUIStream@@@Z
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<int>::TypeList, default constructor (0x00652BD0; vtable 0x0079D9F4).
+
+
 // void TypeList<int>::Save(IStream *stream) (0x00652C00)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
 // @symbol ?Save@?$TypeList@H@@QAEXPAUIStream@@@Z
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<SmudgeTypeClass *>::TypeList, default constructor (0x00652C50; vtable 0x007A90D8).
 
 
 // void TypeList<SmudgeTypeClass *>::Save(IStream *stream) (0x00652C80)
@@ -3242,6 +3277,10 @@ void __fastcall Read_Art_INI()
 // VectorClass<SmudgeTypeClass *>::Fetch (0x00652DB0; VectorClass<SmudgeTypeClass *> vtable 0x007a9138 slot 6).
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<UnitTypeClass *>::TypeList, default constructor (0x00652DC0; vtable 0x007A30D8).
+
+
 // void TypeList<UnitTypeClass *>::Save(IStream *stream) (0x00652DF0)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
@@ -3254,16 +3293,42 @@ void __fastcall Read_Art_INI()
 // @symbol ?Save@?$TypeList@PAVAircraftTypeClass@@@@QAEXPAUIStream@@@Z
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<InfantryTypeClass *>::TypeList, default constructor (0x00652E90; vtable 0x007A30F8).
+
+
 // void TypeList<InfantryTypeClass *>::Save(IStream *stream) (0x00652EC0)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
 // @symbol ?Save@?$TypeList@PAVInfantryTypeClass@@@@QAEXPAUIStream@@@Z
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<TerrainTypeClass *>::TypeList, default constructor (0x00652F10; vtable 0x007A90B8).
+
+
 // void TypeList<TerrainTypeClass *>::Save(IStream *stream) (0x00652F40)
 // The Rules unit's copy of TypeList<T>::Save (shared/type_list.hpp), emitted where
 // RulesClass::Save (0x0064DE70) calls it out of line.
 // @symbol ?Save@?$TypeList@PAVTerrainTypeClass@@@@QAEXPAUIStream@@@Z
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<VoxelAnimTypeClass *> scalar deleting destructor (0x00652FF0; vtable 0x007A90F8 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A9118. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x00652A70.
+// TypeList<SmudgeTypeClass *> scalar deleting destructor (0x00653040; vtable 0x007A90D8 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A9138. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x00652C50.
+// TypeList<TerrainTypeClass *> scalar deleting destructor (0x00653090; vtable 0x007A90B8 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A9158. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x00652F10.
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -3375,3 +3440,10 @@ template class TypeListReader<TerrainTypeClass>;
 // Replaces the contents with an owned copy (shared/vector_class.hpp); the
 // copy kept out of line in the Rules unit. Element type from the callers:
 // its one caller, the TypeList<TerrainTypeClass *> copy constructor expanded in 0x00654150, calls it on an object whose vptr was just set to VectorClass<TerrainTypeClass *> (0x007A9158).
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<VoxelAnimTypeClass *>::TypeList, copy constructor (0x00654570; vtable 0x007A90F8).
+// TypeList<SmudgeTypeClass *>::TypeList, copy constructor (0x00654600; vtable 0x007A90D8).
+// TypeList<UnitTypeClass *>::TypeList, copy constructor (0x00654690; vtable 0x007A30D8).
+// TypeList<InfantryTypeClass *>::TypeList, copy constructor (0x00654720; vtable 0x007A30F8).

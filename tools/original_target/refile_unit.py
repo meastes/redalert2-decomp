@@ -12,6 +12,9 @@
     refile_unit.py join-template-batch UNIT...         the same for several units in one apply_rename batch
     refile_unit.py join-template UNIT [--dry-run]      container members (shared/vector_class.hpp) frozen in
                                                        other populations into the unit, each on its own bound
+        [--family vector|class_factory|type_list]      the one template header whose members join (default
+                                                       vector; class_factory: shared/class_factory.hpp,
+                                                       type_list: shared/type_list.hpp)
     refile_unit.py maps BUILD_DIR                      module maps from a --keep-intermediates build
 
 The canonical build already compiles each population as one translation unit (its
@@ -1135,6 +1138,47 @@ CONTAINER_ALL_BLOCK = re.compile(r'^[ \t]*#[ \t]*ifndef[ \t]+VECTOR_IMPLEMENT_AL
 CONTAINER_INSTANTIATION = re.compile(r'^[ \t]*template[ \t]+class[ \t]+((?:Dynamic)?VectorClass[ \t]*<.*>)[ \t]*;[ \t]*$')
 
 
+CLASS_FACTORY_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"shared/class_factory(?:_\w+)?\.hpp"[ \t]*$')
+TYPE_LIST_SWITCH_LINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+((?:VECTOR|TYPELIST)_IMPLEMENT_\w+)[ \t]*$')
+
+
+def class_factory_member_file(text):
+    """A TClassFactory<T> member of shared/class_factory.hpp (or one of its former
+    one-member headers): an explicit instantiation or specialization of TClassFactory<T>."""
+    if not any(CLASS_FACTORY_INCLUDE.match(l) for l in text.splitlines()):
+        return False
+    return bool(re.search(r'^[ \t]*template[ \t]+class[ \t]+TClassFactory[ \t]*<', text, re.M) or
+                re.search(r'^[ \t]*template[ \t]*<[ \t]*>[^;{]*\bTClassFactory[ \t]*<', text, re.M))
+
+
+def class_factory_own_lines(text, state):
+    """Directive lines a class-factory member file brings that the unit lacks; its include of
+    the family header (or a former one-member header) does not count once the unit holds
+    shared/class_factory.hpp."""
+    holds = ('include', '"shared/class_factory.hpp"') in state
+    return [line for kind, line in split_lines(text)
+            if kind in ('include', 'define', 'undef') and directive_key(kind, line) not in state
+            and not (holds and CLASS_FACTORY_INCLUDE.match(line))]
+
+
+def type_list_member_file(text):
+    """A TypeList<T> member of shared/type_list.hpp: an explicit specialization of a
+    TypeList<T> member."""
+    if '#include "shared/type_list.hpp"' not in text:
+        return False
+    return bool(re.search(r'^[ \t]*template[ \t]*<[ \t]*>[^;{]*\bTypeList[ \t]*<', text, re.M) or
+                re.search(r'^[ \t]*template[ \t]+class[ \t]+TypeList[ \t]*<', text, re.M))
+
+
+def type_list_own_lines(text, state):
+    """Directive lines a TypeList member file brings that the unit lacks; its member switches
+    (`#define VECTOR_IMPLEMENT_*`, `TYPELIST_IMPLEMENT_*`) and the header's include once the
+    unit's closure holds it do not count."""
+    return [line for kind, line in split_lines(text)
+            if kind in ('include', 'define', 'undef') and directive_key(kind, line) not in state
+            and not TYPE_LIST_SWITCH_LINE.match(line)]
+
+
 def container_member_file(text):
     """True when a row's file is a container template member of the one container header:
     it includes shared/vector_class.hpp and explicitly instantiates or specializes a
@@ -1300,7 +1344,7 @@ def own_frozen_bound(config, row, parsed={}):
     return None
 
 
-def join_template_plan(catalog, config, item, read, closure, module=None):
+def join_template_plan(catalog, config, item, read, closure, module=None, family='vector'):
     """Container member rows of a re-filed unit that may try to join `module` (default the
     unit's file): (candidates {entry: row}, refused {entry: cause}, pid). Split and flipped
     residuals both count."""
@@ -1320,9 +1364,9 @@ def join_template_plan(catalog, config, item, read, closure, module=None):
         if row is None or row['source'] == module:
             continue
         text = read(row['source'])
-        if not container_member_file(text) or row['population'] == pid:
+        if not FAMILIES[family]['member'](text) or row['population'] == pid:
             continue
-        own = container_own_lines(text, state)
+        own = FAMILIES[family]['own'](text, state)
         if row['options'] != options:
             refused[row['entry']] = 'another option set (%s)' % ' '.join(row['options'])
         elif counts[row['source']] > 1:
@@ -1357,8 +1401,21 @@ def unit_without_member_switches(module_text):
     return '\n'.join(lines)
 
 
-MEMBER_LAYOUT_LINE = re.compile(r'^//\s*Layout and behaviour: shared/vector_class\.hpp\.?\s*$')
+MEMBER_LAYOUT_LINE = re.compile(r'^//\s*Layout and behaviour: shared/(?:vector_class|type_list)\.hpp'
+                                r'(?:, shared/vector_class\.hpp)?\.?\s*$')
 MEMBER_RUN_HEADER = '// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):'
+FAMILIES = {
+    'vector': dict(member=container_member_file, own=container_own_lines, strip=True, use='its lists', one='its list',
+                   header=MEMBER_RUN_HEADER),
+    'class_factory': dict(member=class_factory_member_file, own=class_factory_own_lines, strip=False,
+                          use='its class factories', one='TClassFactory<T> (the constructor)',
+                          header='// Class factory members this unit emits by its own use of TClassFactory<T> '
+                                 '(bodies: shared/class_factory.hpp):'),
+    'type_list': dict(member=type_list_member_file, own=type_list_own_lines, strip=False, use='its type lists',
+                      one='its type list',
+                      header='// TypeList members this unit emits by its own use of its type lists '
+                             '(bodies: shared/type_list.hpp):'),
+}
 
 
 def member_comment(text):
@@ -1377,22 +1434,55 @@ def member_comment(text):
     return '\n'.join(lines)
 
 
-def emitted_join_text(module_text, unit_entries, candidates, read, strip_switches=True):
+def emitted_join_text(module_text, unit_entries, candidates, read, strip_switches=True, family='vector'):
     """The unit text (member switches dropped when `strip_switches`) with each candidate's
     description in address order: the unit's own use of the list emits the member, so the
     row brings no code of its own (no explicit instantiation, whose extra members no row
     accounts for)."""
     if strip_switches:
         module_text = unit_without_member_switches(module_text)
-    chunks = [(e, member_comment(read(r['source'])) or '// %08x: emitted by this unit\'s use of its list' % e)
+    chunks = [(e, member_comment(read(r['source'])) or '// %08x: emitted by this unit\'s use of %s' % (
+        e, FAMILIES[family]['one']))
               for e, r in sorted(candidates.items())]
-    return place_in_address_order(module_text, unit_entries, chunks, MEMBER_RUN_HEADER)
+    return place_in_address_order(module_text, unit_entries, chunks, FAMILIES[family]['header'])
 
 
-def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
+def swap_headers(copies):
+    """Write header copies ({tree path: copy path}) into the tree for the screen compiles;
+    returns the tree's bytes to put back (restore_headers), also at exit."""
+    import atexit
+    saved = {path: (REPOSITORY / path).read_bytes() for path in copies}
+    for path, copy in copies.items():
+        (REPOSITORY / path).write_bytes((REPOSITORY / copy).read_bytes())
+    atexit.register(restore_headers, saved)
+    return saved
+
+
+def restore_headers(saved):
+    """Put the tree's headers back once (the exit hook then finds nothing to do, so a header
+    the apply wrote stays)."""
+    for path, data in saved.items():
+        if (REPOSITORY / path).read_bytes() != data:
+            (REPOSITORY / path).write_bytes(data)
+    saved.clear()
+
+
+def header_spec(copies):
+    """The apply_rename `headers` / `header_base` fields for header copies made from HEAD."""
+    if not copies:
+        return {}
+    base = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPOSITORY, capture_output=True, text=True,
+                          check=True).stdout.strip()
+    return dict(headers=dict(copies), header_base=base)
+
+
+def join_template(unit, config_path, dry_run=False, attempts=8, into=None, family='vector', header_copies=None):
     """Join a re-filed unit's container template member rows into its translation unit
     (`into`: another source of the unit, e.g. the file that defines its lists): only rows the
-    unit's own use emits join, each with its description only."""
+    unit's own use emits join, each with its description only. `header_copies` ({tree path:
+    copy}): the family header's new form, compiled in the screens and applied with the join
+    in the same apply_rename batch (its header users are verified there)."""
+    header_copies = header_copies or {}
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
@@ -1401,22 +1491,23 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
     if item is None or item.get('route') != 'A':
         raise SystemExit('%s is not a re-filed unit' % unit)
     module = into or item['source']
-    strip = into is None
+    strip = into is None and FAMILIES[family]['strip']
     read = lambda path: (REPOSITORY / path).read_text(errors='replace')
     from build import include_closure
     from canonical import validate_headers
     headers = validate_headers(REPOSITORY, catalog)
     closure = include_closure(read(module).encode(), headers, {})
     state = module_state(read(module), closure)
-    candidates, refused, table, pid = join_template_plan(catalog, config, item, read, closure, module)
+    candidates, refused, table, pid = join_template_plan(catalog, config, item, read, closure, module, family)
     members = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
     unit_entries = [r['entry'] for r in members]
-    print('%s: %d container member rows: %d may try, %d refused before any compile' % (
-        unit, len(candidates) + len(refused), len(candidates), len(refused)), flush=True)
+    print('%s: %d %s member rows: %d may try, %d refused before any compile' % (
+        unit, len(candidates) + len(refused), family, len(candidates), len(refused)), flush=True)
     folder = REPOSITORY / PENDING / unit / ('join-template-%d' % time.time_ns())
     from verify_manifest import Audit
     audit = Audit(REPOSITORY, config['executable'])
     log, flipped, number, implicit = [], {}, 0, set()
+    saved_headers = swap_headers(header_copies)
     # Screen 0: the unit alone; members its own use already emits need no explicit line.
     if candidates:
         base = unit_without_member_switches(read(module)) if strip else read(module)
@@ -1440,12 +1531,12 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
             log.append(dict(screen=0, compiled=False, errors=[l for l in compile_log.splitlines() if ' error ' in l][:5]))
         log.append(dict(screen=0, implicit=['%08x' % e for e in sorted(implicit)]))
         for e in [e for e in candidates if e not in implicit]:
-            flipped[e] = 'not emitted by the unit\'s own use of its lists'
+            flipped[e] = 'not emitted by the unit\'s own use of %s' % FAMILIES[family]['use']
             candidates.pop(e)
         print('screen 0: %d rows emitted by the unit\'s own use' % len(implicit), flush=True)
     while candidates and number < attempts:
         number += 1
-        text, spans = emitted_join_text(read(module), unit_entries, candidates, read, strip)
+        text, spans = emitted_join_text(read(module), unit_entries, candidates, read, strip, family)
         obj, compile_log, offset = screen_compile(config, catalog, pid, module, text, folder / ('screen-%02d' % number))
         if obj is None:
             inside, outside = screen_errors(compile_log, spans, offset)
@@ -1474,6 +1565,7 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
             continue
         if not missed:
             break
+    restore_headers(saved_headers)
     report = dict(unit=unit, module=module, population=pid,
                   screened_exact=sorted('%08x' % e for e in candidates),
                   screened_exact_bytes=sum(r['body_bytes'] for r in candidates.values()),
@@ -1493,7 +1585,7 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
     joined, applied = None, 0
     while candidates and applied < attempts:
         applied += 1
-        text, spans = emitted_join_text(read(module), unit_entries, candidates, read, strip)
+        text, spans = emitted_join_text(read(module), unit_entries, candidates, read, strip, family)
         attempt = folder / ('apply-%02d' % applied)
         attempt.mkdir(parents=True)
         draft = attempt / Path(module).name
@@ -1501,7 +1593,8 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
         spec_item = dict(draft=draft.relative_to(REPOSITORY).as_posix(), regions=['%08x' % e for e in unit_entries],
                          joins=['%08x' % e for e in sorted(candidates)], joins_bound='own')
         catalog_io.write_text_lf(attempt / 'spec.json', json.dumps(dict(
-            name='join-template-%s-%02d' % (unit, applied), renames={}, modules={module: spec_item}), indent=1) + '\n')
+            name='join-template-%s-%02d' % (unit, applied), renames={}, modules={module: spec_item},
+            **header_spec(header_copies)), indent=1) + '\n')
         result = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('apply_rename.py')),
                                  str(attempt / 'spec.json'), '--config', str(config_path), '--output', str(attempt / 'out')],
                                 cwd=REPOSITORY, capture_output=True, text=True)
@@ -1559,7 +1652,7 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None):
     return report
 
 
-def join_template_batch(units, config_path, attempts=8):
+def join_template_batch(units, config_path, attempts=8, family='vector'):
     """join_template for several units in one apply_rename batch (one audit setup, one
     catalog write): each unit is screened alone first (join_template --dry-run), then every
     unit's draft and its screened rows go into one spec. A row that differs in the batch
@@ -1567,7 +1660,7 @@ def join_template_batch(units, config_path, attempts=8):
     started = time.monotonic()
     screened = {}
     for unit in units:
-        report = join_template(unit, config_path, dry_run=True)
+        report = join_template(unit, config_path, dry_run=True, family=family)
         if report['screened_exact']:
             screened[unit] = report
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
@@ -1591,7 +1684,8 @@ def join_template_batch(units, config_path, attempts=8):
         for unit, p in plan.items():
             if not p['candidates']:
                 continue
-            text, _ = emitted_join_text(read(p['module']), p['entries'], p['candidates'], read, True)
+            text, _ = emitted_join_text(read(p['module']), p['entries'], p['candidates'], read,
+                                        FAMILIES[family]['strip'], family)
             draft = attempt / (unit + '.cpp')
             catalog_io.write_text_lf(draft, text)
             spec_modules[p['module']] = dict(draft=draft.relative_to(REPOSITORY).as_posix(),
@@ -1719,7 +1813,12 @@ def main():
     p = sub.add_parser('join-template'); p.add_argument('unit')
     p.add_argument('--into', help='another source of the unit to join into (e.g. the file that defines its lists)')
     p.add_argument('--dry-run', action='store_true', help='plan and screen compiles only; nothing is written')
+    p.add_argument('--header', action='append', default=[], metavar='TREE=COPY',
+                   help='the family header\'s new form (a copy made from HEAD): screened and applied with the join')
     p = sub.add_parser('join-template-batch'); p.add_argument('units', nargs='+')
+    for name in ('join-template', 'join-template-batch'):
+        sub.choices[name].add_argument('--family', choices=sorted(FAMILIES), default='vector',
+                                       help='the one template header whose members join (default vector)')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
     for name in ('plan', 'run', 'native', 'maps', 'join', 'join-template', 'join-template-batch'):
         sub.choices[name].add_argument('--config', type=Path, default=catalog_io.config_path(REPOSITORY),
@@ -1784,9 +1883,10 @@ def main():
     elif args.command == 'join':
         raise SystemExit(0 if join_one(args.unit, int(args.entry, 16), args.config) else 1)
     elif args.command == 'join-template-batch':
-        join_template_batch(args.units, args.config)
+        join_template_batch(args.units, args.config, family=args.family)
     elif args.command == 'join-template':
-        join_template(args.unit, args.config, args.dry_run, into=args.into)
+        copies = dict(item.split('=', 1) for item in args.header)
+        join_template(args.unit, args.config, args.dry_run, into=args.into, family=args.family, header_copies=copies)
     elif args.command == 'maps':
         raise SystemExit(subprocess.call([sys.executable, '-B', str(Path(__file__).with_name('module_ledger.py')),
                                           str(args.build_dir), '--write', '--config', str(args.config)], cwd=REPOSITORY))

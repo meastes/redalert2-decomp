@@ -276,6 +276,14 @@ void InfantryTypeClass::Read_Sequence()
 
 extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<AnimTypeClass *> scalar deleting destructor (0x0050B200; vtable 0x007A3B3C slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A3B5C. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x0050B100.
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<AnimTypeClass *>::Fetch (0x0050B1F0; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 6).
 // VectorClass<AnimTypeClass *>::operator equal (0x0050B300; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 1).
@@ -565,6 +573,11 @@ int InfantryTypeClass::Fetch_Heap_ID() const
 // Compiler generated after the unit's last member (destructor inlined).
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<int>::TypeList, noinit constructor (0x0050B0F0; vtable 0x0079D9F4).
+// TypeList<AnimTypeClass *>::TypeList, noinit constructor (0x0050B100; vtable 0x007A3B3C).
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<AnimTypeClass *>::Clear (0x0050B110; TypeList<AnimTypeClass *> vtable 0x007a3b3c slot 3).
 // DynamicVectorClass<AnimTypeClass *>::ID_pointer (0x0050B140; TypeList<AnimTypeClass *> vtable 0x007a3b3c slot 5).
@@ -596,3 +609,7 @@ TypeList<int> __fastcall Get_Voc_List(CCINIClass &ini, char const *section, char
     }
     return defvalue;
 }
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<AnimTypeClass *>::TypeList, copy constructor (0x0050B7D0; vtable 0x007A3B3C).

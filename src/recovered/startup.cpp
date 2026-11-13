@@ -1361,6 +1361,453 @@ HRESULT IUnknownPtr::CreateInstance(GUID const &clsid, IUnknown *outer, unsigned
 }
 
 
+// Class factory members this unit emits by its own use of TClassFactory<T> (bodies: shared/class_factory.hpp):
+// 006914e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<CStreamClass>::QueryInterface(GUID const &iid, void **object) (0x006914F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<CStreamClass>::AddRef (0x00691560); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<CStreamClass>::Release (0x00691580); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<CStreamClass>::LockServer (0x00691630); body: shared/class_factory.hpp
+// 00691660: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<WaveClass>::QueryInterface(GUID const &iid, void **object) (0x00691670)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<WaveClass>::AddRef (0x006916E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<WaveClass>::Release (0x00691700); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<WaveClass>::LockServer (0x006917B0); body: shared/class_factory.hpp
+// 006917e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TerrainTypeClass>::QueryInterface(GUID const &iid, void **object) (0x006917F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TerrainTypeClass>::AddRef (0x00691860); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TerrainTypeClass>::Release (0x00691880); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TerrainTypeClass>::LockServer (0x00691930); body: shared/class_factory.hpp
+// 00691960: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TerrainClass>::QueryInterface(GUID const &iid, void **object) (0x00691970)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TerrainClass>::AddRef (0x006919E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TerrainClass>::Release (0x00691A00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TerrainClass>::LockServer (0x00691AB0); body: shared/class_factory.hpp
+// 00691ae0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<SuperWeaponTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00691AF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<SuperWeaponTypeClass>::AddRef (0x00691B60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<SuperWeaponTypeClass>::Release (0x00691B80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<SuperWeaponTypeClass>::LockServer (0x00691C30); body: shared/class_factory.hpp
+// 00691c60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<SuperClass>::QueryInterface(GUID const &iid, void **object) (0x00691C70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<SuperClass>::AddRef (0x00691CE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<SuperClass>::Release (0x00691D00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<SuperClass>::LockServer (0x00691DB0); body: shared/class_factory.hpp
+// 00691de0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<Tactical>::QueryInterface(GUID const &iid, void **object) (0x00691DF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<Tactical>::AddRef (0x00691E60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<Tactical>::Release (0x00691E80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<Tactical>::LockServer (0x00691F30); body: shared/class_factory.hpp
+// 00691f60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<CellClass>::QueryInterface(GUID const &iid, void **object) (0x00691F70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<CellClass>::AddRef (0x00691FE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<CellClass>::Release (0x00692000); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<CellClass>::LockServer (0x006920B0); body: shared/class_factory.hpp
+// 006920e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<EMPulseClass>::QueryInterface(GUID const &iid, void **object) (0x006920F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<EMPulseClass>::AddRef (0x00692160); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<EMPulseClass>::Release (0x00692180); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<EMPulseClass>::LockServer (0x00692230); body: shared/class_factory.hpp
+// 00692260: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<LightSourceClass>::QueryInterface(GUID const &iid, void **object) (0x00692270)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<LightSourceClass>::AddRef (0x006922E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<LightSourceClass>::Release (0x00692300); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<LightSourceClass>::LockServer (0x006923B0); body: shared/class_factory.hpp
+// 006923e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<SideClass>::QueryInterface(GUID const &iid, void **object) (0x006923F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<SideClass>::AddRef (0x00692460); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<SideClass>::Release (0x00692480); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<SideClass>::LockServer (0x00692530); body: shared/class_factory.hpp
+// 00692560: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TiberiumClass>::QueryInterface(GUID const &iid, void **object) (0x00692570)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TiberiumClass>::AddRef (0x006925E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TiberiumClass>::Release (0x00692600); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TiberiumClass>::LockServer (0x006926B0); body: shared/class_factory.hpp
+// 006926e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TubeClass>::QueryInterface(GUID const &iid, void **object) (0x006926F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TubeClass>::AddRef (0x00692760); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TubeClass>::Release (0x00692780); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TubeClass>::LockServer (0x00692830); body: shared/class_factory.hpp
+// 00692860: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<CampaignClass>::QueryInterface(GUID const &iid, void **object) (0x00692870)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<CampaignClass>::AddRef (0x006928E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<CampaignClass>::Release (0x00692900); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<CampaignClass>::LockServer (0x006929B0); body: shared/class_factory.hpp
+// 006929e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<BuildingLightClass>::QueryInterface(GUID const &iid, void **object) (0x006929F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<BuildingLightClass>::AddRef (0x00692A60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<BuildingLightClass>::Release (0x00692A80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<BuildingLightClass>::LockServer (0x00692B30); body: shared/class_factory.hpp
+// 00692b60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<WaypointPathClass>::QueryInterface(GUID const &iid, void **object) (0x00692B70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<WaypointPathClass>::AddRef (0x00692BE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<WaypointPathClass>::Release (0x00692C00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<WaypointPathClass>::LockServer (0x00692CB0); body: shared/class_factory.hpp
+// 00692ce0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TemporalClass>::QueryInterface(GUID const &iid, void **object) (0x00692CF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TemporalClass>::AddRef (0x00692D60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TemporalClass>::Release (0x00692D80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TemporalClass>::LockServer (0x00692E30); body: shared/class_factory.hpp
+// 00692e60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<SpawnManagerClass>::QueryInterface(GUID const &iid, void **object) (0x00692E70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<SpawnManagerClass>::AddRef (0x00692EE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<SpawnManagerClass>::Release (0x00692F00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<SpawnManagerClass>::LockServer (0x00692FB0); body: shared/class_factory.hpp
+// 00692fe0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<CaptureManagerClass>::QueryInterface(GUID const &iid, void **object) (0x00692FF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<CaptureManagerClass>::AddRef (0x00693060); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<CaptureManagerClass>::Release (0x00693080); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<CaptureManagerClass>::LockServer (0x00693130); body: shared/class_factory.hpp
+// 00693160: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ParasiteClass>::QueryInterface(GUID const &iid, void **object) (0x00693170)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ParasiteClass>::AddRef (0x006931E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ParasiteClass>::Release (0x00693200); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ParasiteClass>::LockServer (0x006932B0); body: shared/class_factory.hpp
+// 006932e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<BombClass>::QueryInterface(GUID const &iid, void **object) (0x006932F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<BombClass>::AddRef (0x00693360); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<BombClass>::Release (0x00693380); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<BombClass>::LockServer (0x00693430); body: shared/class_factory.hpp
+// 00693460: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<RadSiteClass>::QueryInterface(GUID const &iid, void **object) (0x00693470)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<RadSiteClass>::AddRef (0x006934E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<RadSiteClass>::Release (0x00693500); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<RadSiteClass>::LockServer (0x006935B0); body: shared/class_factory.hpp
+// 006935e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TEventClass>::QueryInterface(GUID const &iid, void **object) (0x006935F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TEventClass>::AddRef (0x00693660); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TEventClass>::Release (0x00693680); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TEventClass>::LockServer (0x00693730); body: shared/class_factory.hpp
+// 00693760: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<VoxelAnimTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00693770)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<VoxelAnimTypeClass>::AddRef (0x006937E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<VoxelAnimTypeClass>::Release (0x00693800); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<VoxelAnimTypeClass>::LockServer (0x006938B0); body: shared/class_factory.hpp
+// 006938e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<VoxelAnimClass>::QueryInterface(GUID const &iid, void **object) (0x006938F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<VoxelAnimClass>::AddRef (0x00693960); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<VoxelAnimClass>::Release (0x00693980); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<VoxelAnimClass>::LockServer (0x00693A30); body: shared/class_factory.hpp
+// 00693a60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TActionClass>::QueryInterface(GUID const &iid, void **object) (0x00693A70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TActionClass>::AddRef (0x00693AE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TActionClass>::Release (0x00693B00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TActionClass>::LockServer (0x00693BB0); body: shared/class_factory.hpp
+// 00693be0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TriggerClass>::QueryInterface(GUID const &iid, void **object) (0x00693BF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TriggerClass>::AddRef (0x00693C60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TriggerClass>::Release (0x00693C80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TriggerClass>::LockServer (0x00693D30); body: shared/class_factory.hpp
+// 00693d60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TriggerTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00693D70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TriggerTypeClass>::AddRef (0x00693DE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TriggerTypeClass>::Release (0x00693E00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TriggerTypeClass>::LockServer (0x00693EB0); body: shared/class_factory.hpp
+// 00693ee0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ScriptClass>::QueryInterface(GUID const &iid, void **object) (0x00693EF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ScriptClass>::AddRef (0x00693F60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ScriptClass>::Release (0x00693F80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ScriptClass>::LockServer (0x00694030); body: shared/class_factory.hpp
+// 00694060: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ScriptTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694070)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ScriptTypeClass>::AddRef (0x006940E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ScriptTypeClass>::Release (0x00694100); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ScriptTypeClass>::LockServer (0x006941B0); body: shared/class_factory.hpp
+// 006941e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TagClass>::QueryInterface(GUID const &iid, void **object) (0x006941F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TagClass>::AddRef (0x00694260); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TagClass>::Release (0x00694280); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TagClass>::LockServer (0x00694330); body: shared/class_factory.hpp
+// 00694360: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TagTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694370)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TagTypeClass>::AddRef (0x006943E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TagTypeClass>::Release (0x00694400); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TagTypeClass>::LockServer (0x006944B0); body: shared/class_factory.hpp
+// 006944e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TeamClass>::QueryInterface(GUID const &iid, void **object) (0x006944F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TeamClass>::AddRef (0x00694560); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TeamClass>::Release (0x00694580); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TeamClass>::LockServer (0x00694630); body: shared/class_factory.hpp
+// 00694660: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TeamTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694670)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TeamTypeClass>::AddRef (0x006946E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TeamTypeClass>::Release (0x00694700); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TeamTypeClass>::LockServer (0x006947B0); body: shared/class_factory.hpp
+// 006947e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TaskForceClass>::QueryInterface(GUID const &iid, void **object) (0x006947F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TaskForceClass>::AddRef (0x00694860); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TaskForceClass>::Release (0x00694880); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TaskForceClass>::LockServer (0x00694930); body: shared/class_factory.hpp
+// 00694960: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<UnitTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694970)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<UnitTypeClass>::AddRef (0x006949E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<UnitTypeClass>::Release (0x00694A00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<UnitTypeClass>::LockServer (0x00694AB0); body: shared/class_factory.hpp
+// 00694ae0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<BuildingTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694AF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<BuildingTypeClass>::AddRef (0x00694B60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<BuildingTypeClass>::Release (0x00694B80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<BuildingTypeClass>::LockServer (0x00694C30); body: shared/class_factory.hpp
+// 00694c60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<AircraftTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694C70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<AircraftTypeClass>::AddRef (0x00694CE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<AircraftTypeClass>::Release (0x00694D00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<AircraftTypeClass>::LockServer (0x00694DB0); body: shared/class_factory.hpp
+// 00694de0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<InfantryTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694DF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<InfantryTypeClass>::AddRef (0x00694E60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<InfantryTypeClass>::Release (0x00694E80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<InfantryTypeClass>::LockServer (0x00694F30); body: shared/class_factory.hpp
+// 00694f60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<BulletTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00694F70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<BulletTypeClass>::AddRef (0x00694FE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<BulletTypeClass>::Release (0x00695000); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<BulletTypeClass>::LockServer (0x006950B0); body: shared/class_factory.hpp
+// 006950e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<IsometricTileTypeClass>::QueryInterface(GUID const &iid, void **object) (0x006950F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<IsometricTileTypeClass>::AddRef (0x00695160); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<IsometricTileTypeClass>::Release (0x00695180); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<IsometricTileTypeClass>::LockServer (0x00695230); body: shared/class_factory.hpp
+// 00695260: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<OverlayTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00695270)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<OverlayTypeClass>::AddRef (0x006952E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<OverlayTypeClass>::Release (0x00695300); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<OverlayTypeClass>::LockServer (0x006953B0); body: shared/class_factory.hpp
+// 006953e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<SmudgeTypeClass>::QueryInterface(GUID const &iid, void **object) (0x006953F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<SmudgeTypeClass>::AddRef (0x00695460); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<SmudgeTypeClass>::Release (0x00695480); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<SmudgeTypeClass>::LockServer (0x00695530); body: shared/class_factory.hpp
+// 00695560: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<UnitClass>::QueryInterface(GUID const &iid, void **object) (0x00695570)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<UnitClass>::AddRef (0x006955E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<UnitClass>::Release (0x00695600); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<UnitClass>::LockServer (0x006956B0); body: shared/class_factory.hpp
+// 006956e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<BuildingClass>::QueryInterface(GUID const &iid, void **object) (0x006956F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<BuildingClass>::AddRef (0x00695760); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<BuildingClass>::Release (0x00695780); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<BuildingClass>::LockServer (0x00695830); body: shared/class_factory.hpp
+// 00695860: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<AircraftClass>::QueryInterface(GUID const &iid, void **object) (0x00695870)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<AircraftClass>::AddRef (0x006958E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<AircraftClass>::Release (0x00695900); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<AircraftClass>::LockServer (0x006959B0); body: shared/class_factory.hpp
+// 006959e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<InfantryClass>::QueryInterface(GUID const &iid, void **object) (0x006959F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<InfantryClass>::AddRef (0x00695A60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<InfantryClass>::Release (0x00695A80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<InfantryClass>::LockServer (0x00695B30); body: shared/class_factory.hpp
+// 00695b60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<AnimClass>::QueryInterface(GUID const &iid, void **object) (0x00695B70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<AnimClass>::AddRef (0x00695BE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<AnimClass>::Release (0x00695C00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<AnimClass>::LockServer (0x00695CB0); body: shared/class_factory.hpp
+// 00695ce0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<AnimTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00695CF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<AnimTypeClass>::AddRef (0x00695D60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<AnimTypeClass>::Release (0x00695D80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<AnimTypeClass>::LockServer (0x00695E30); body: shared/class_factory.hpp
+// 00695e60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<HouseTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00695E70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<HouseTypeClass>::AddRef (0x00695EE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<HouseTypeClass>::Release (0x00695F00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<HouseTypeClass>::LockServer (0x00695FB0); body: shared/class_factory.hpp
+// 00695fe0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<HouseClass>::QueryInterface(GUID const &iid, void **object) (0x00695FF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<HouseClass>::AddRef (0x00696060); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<HouseClass>::Release (0x00696080); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<HouseClass>::LockServer (0x00696130); body: shared/class_factory.hpp
+// 00696160: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<DriveLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696170)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<DriveLocomotionClass>::AddRef (0x006961E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<DriveLocomotionClass>::Release (0x00696200); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<DriveLocomotionClass>::LockServer (0x006962B0); body: shared/class_factory.hpp
+// 006962e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<JumpjetLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x006962F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<JumpjetLocomotionClass>::AddRef (0x00696360); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<JumpjetLocomotionClass>::Release (0x00696380); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<JumpjetLocomotionClass>::LockServer (0x00696430); body: shared/class_factory.hpp
+// 00696460: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<HoverLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696470)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<HoverLocomotionClass>::AddRef (0x006964E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<HoverLocomotionClass>::Release (0x00696500); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<HoverLocomotionClass>::LockServer (0x006965B0); body: shared/class_factory.hpp
+// 006965e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<RocketLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x006965F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<RocketLocomotionClass>::AddRef (0x00696660); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<RocketLocomotionClass>::Release (0x00696680); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<RocketLocomotionClass>::LockServer (0x00696730); body: shared/class_factory.hpp
+// 00696760: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TunnelLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696770)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TunnelLocomotionClass>::AddRef (0x006967E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TunnelLocomotionClass>::Release (0x00696800); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TunnelLocomotionClass>::LockServer (0x006968B0); body: shared/class_factory.hpp
+// 006968e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<WalkLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x006968F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<WalkLocomotionClass>::AddRef (0x00696960); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<WalkLocomotionClass>::Release (0x00696980); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<WalkLocomotionClass>::LockServer (0x00696A30); body: shared/class_factory.hpp
+// 00696a60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<DropPodLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696A70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<DropPodLocomotionClass>::AddRef (0x00696AE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<DropPodLocomotionClass>::Release (0x00696B00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<DropPodLocomotionClass>::LockServer (0x00696BB0); body: shared/class_factory.hpp
+// 00696be0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<FlyLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696BF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<FlyLocomotionClass>::AddRef (0x00696C60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<FlyLocomotionClass>::Release (0x00696C80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<FlyLocomotionClass>::LockServer (0x00696D30); body: shared/class_factory.hpp
+// 00696d60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<TeleportLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696D70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<TeleportLocomotionClass>::AddRef (0x00696DE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<TeleportLocomotionClass>::Release (0x00696E00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<TeleportLocomotionClass>::LockServer (0x00696EB0); body: shared/class_factory.hpp
+// 00696ee0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<MechLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00696EF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<MechLocomotionClass>::AddRef (0x00696F60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<MechLocomotionClass>::Release (0x00696F80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<MechLocomotionClass>::LockServer (0x00697030); body: shared/class_factory.hpp
+// 00697060: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ShipLocomotionClass>::QueryInterface(GUID const &iid, void **object) (0x00697070)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ShipLocomotionClass>::AddRef (0x006970E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ShipLocomotionClass>::Release (0x00697100); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ShipLocomotionClass>::LockServer (0x006971B0); body: shared/class_factory.hpp
+// 006971e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<BulletClass>::QueryInterface(GUID const &iid, void **object) (0x006971F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<BulletClass>::AddRef (0x00697260); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<BulletClass>::Release (0x00697280); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<BulletClass>::LockServer (0x00697330); body: shared/class_factory.hpp
+// 00697360: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<FactoryClass>::QueryInterface(GUID const &iid, void **object) (0x00697370)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<FactoryClass>::AddRef (0x006973E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<FactoryClass>::Release (0x00697400); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<FactoryClass>::LockServer (0x006974B0); body: shared/class_factory.hpp
+// 006974e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<WarheadTypeClass>::QueryInterface(GUID const &iid, void **object) (0x006974F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<WarheadTypeClass>::AddRef (0x00697560); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<WarheadTypeClass>::Release (0x00697580); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<WarheadTypeClass>::LockServer (0x00697630); body: shared/class_factory.hpp
+// 00697660: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<WeaponTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00697670)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<WeaponTypeClass>::AddRef (0x006976E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<WeaponTypeClass>::Release (0x00697700); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<WeaponTypeClass>::LockServer (0x006977B0); body: shared/class_factory.hpp
+// 006977e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ParticleClass>::QueryInterface(GUID const &iid, void **object) (0x006977F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ParticleClass>::AddRef (0x00697860); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ParticleClass>::Release (0x00697880); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ParticleClass>::LockServer (0x00697930); body: shared/class_factory.hpp
+// 00697960: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ParticleTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00697970)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ParticleTypeClass>::AddRef (0x006979E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ParticleTypeClass>::Release (0x00697A00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ParticleTypeClass>::LockServer (0x00697AB0); body: shared/class_factory.hpp
+// 00697ae0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ParticleSystemClass>::QueryInterface(GUID const &iid, void **object) (0x00697AF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ParticleSystemClass>::AddRef (0x00697B60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ParticleSystemClass>::Release (0x00697B80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ParticleSystemClass>::LockServer (0x00697C30); body: shared/class_factory.hpp
+// 00697c60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<ParticleSystemTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00697C70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<ParticleSystemTypeClass>::AddRef (0x00697CE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<ParticleSystemTypeClass>::Release (0x00697D00); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<ParticleSystemTypeClass>::LockServer (0x00697DB0); body: shared/class_factory.hpp
+// 00697de0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<AITriggerTypeClass>::QueryInterface(GUID const &iid, void **object) (0x00697DF0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<AITriggerTypeClass>::AddRef (0x00697E60); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<AITriggerTypeClass>::Release (0x00697E80); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<AITriggerTypeClass>::LockServer (0x00697F30); body: shared/class_factory.hpp
+// 00697f60: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<NeuronClass>::QueryInterface(GUID const &iid, void **object) (0x00697F70)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<NeuronClass>::AddRef (0x00697FE0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<NeuronClass>::Release (0x00698000); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<NeuronClass>::LockServer (0x006980B0); body: shared/class_factory.hpp
+// 006980e0: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<FoggedObjectClass>::QueryInterface(GUID const &iid, void **object) (0x006980F0)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<FoggedObjectClass>::AddRef (0x00698160); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<FoggedObjectClass>::Release (0x00698180); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<FoggedObjectClass>::LockServer (0x00698230); body: shared/class_factory.hpp
+// 00698260: TClassFactory<T>::TClassFactory, emitted by this unit's use of TClassFactory<T> (the constructor)
+// HRESULT __stdcall TClassFactory<AlphaShapeClass>::QueryInterface(GUID const &iid, void **object) (0x00698270)
+// IUnknown and IClassFactory give the factory itself (body: shared/class_factory.hpp).
+// unsigned long __stdcall TClassFactory<AlphaShapeClass>::AddRef (0x006982E0); body: shared/class_factory.hpp
+// unsigned long __stdcall TClassFactory<AlphaShapeClass>::Release (0x00698300); body: shared/class_factory.hpp
+// HRESULT __stdcall TClassFactory<AlphaShapeClass>::LockServer (0x006983B0); body: shared/class_factory.hpp
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<unsigned long>::operator equal (0x006983F0; VectorClass<unsigned long> vtable 0x007ab9c0 slot 1).
 // VectorClass<unsigned long>::Resize (0x00698430; VectorClass<unsigned long> vtable 0x007ab9c0 slot 2).

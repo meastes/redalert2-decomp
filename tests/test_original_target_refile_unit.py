@@ -767,5 +767,40 @@ class RouteAModuleCheckTests(unittest.TestCase):
         self.assertEqual(len(problems), 1)
 
 
+class TemplateFamilyTests(unittest.TestCase):
+    """join-template --family: each family takes only members of its one header."""
+
+    QI = ('// QueryInterface\n#include "shared/class_factory_query_interface.hpp"\n'
+          '// @ref _IID_IClassFactory=007afcf0\n\nclass WaveClass;\n\ntemplate class TClassFactory<WaveClass>;\n')
+    CTOR = ('#include "shared/class_factory.hpp"\nclass WaveClass;\n'
+            'template <> TClassFactory<WaveClass>::TClassFactory() : references(0) {}\n')
+    TL = ('// TypeList<int> copy constructor.\n// Layout and behaviour: shared/type_list.hpp.\n'
+          '#define VECTOR_IMPLEMENT_VECTOR_COPY_CONSTRUCTOR\n#include "shared/type_list.hpp"\n\n'
+          'template <>\nTypeList<int>::TypeList(TypeList<int> const &list)\n    : DynamicVectorClass<int>(list)\n{\n}\n')
+    VEC = ('#define VECTOR_IMPLEMENT_VECTOR_CLEAR\n#include "shared/vector_class.hpp"\n'
+           'template class VectorClass<int>;\n')
+
+    def test_member_predicates_stay_within_their_header(self):
+        F = refile_unit.FAMILIES
+        self.assertTrue(F['class_factory']['member'](self.QI))
+        self.assertTrue(F['class_factory']['member'](self.CTOR))
+        self.assertFalse(F['class_factory']['member'](self.TL))
+        self.assertTrue(F['type_list']['member'](self.TL))
+        self.assertFalse(F['type_list']['member'](self.VEC))
+        self.assertTrue(F['vector']['member'](self.VEC))
+        self.assertFalse(F['vector']['member'](self.QI))
+
+    def test_own_lines(self):
+        F = refile_unit.FAMILIES
+        holds = {('include', '"shared/class_factory.hpp"')}
+        self.assertEqual(F['class_factory']['own'](self.QI, holds), [])
+        self.assertEqual(len(F['class_factory']['own'](self.QI, set())), 1)
+        self.assertEqual(F['type_list']['own'](self.TL, {('include', '"shared/type_list.hpp"')}), [])
+        self.assertEqual(len(F['type_list']['own'](self.TL, set())), 1)     # the include, not the switch
+
+    def test_member_comment_drops_the_layout_line(self):
+        self.assertEqual(refile_unit.member_comment(self.TL), '// TypeList<int> copy constructor.')
+
+
 if __name__ == '__main__':
     unittest.main()
