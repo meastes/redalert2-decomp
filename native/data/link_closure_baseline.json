@@ -1,12 +1,12 @@
 {
  "about": "Undefined symbols of the Mac ra2-native link closure (RA2_NATIVE_SUBSYSTEM=all, drafts and link closure on, WIN64_PARAMS on) that tests/link_closure_baseline.py allows. Names only (no bytes). Regenerate with tests/link_closure_baseline.py --build <dir> --write when the set shrinks.",
- "total": 243,
+ "total": 238,
  "by_class": {
   "c-address": 25,
   "c-data": 1,
   "c-function": 4,
   "cxx-data": 3,
-  "cxx-function": 210
+  "cxx-function": 205
  },
  "symbols": [
   {
@@ -405,11 +405,6 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Target_537b506targetEj",
-   "name": "Target_537b50::target(unsigned int)",
-   "cls": "cxx-function"
-  },
-  {
    "symbol": "__ZN13Target_5794d06targetEj",
    "name": "Target_5794d0::target(unsigned int)",
    "cls": "cxx-function"
@@ -435,11 +430,6 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13WinModemClass15Get_Port_HandleEv",
-   "name": "WinModemClass::Get_Port_Handle()",
-   "cls": "cxx-function"
-  },
-  {
    "symbol": "__ZN13WinModemClass16Get_Modem_StatusEv",
    "name": "WinModemClass::Get_Modem_Status()",
    "cls": "cxx-function"
@@ -447,21 +437,6 @@
   {
    "symbol": "__ZN13WinModemClass17Serial_Port_CloseEv",
    "name": "WinModemClass::Serial_Port_Close()",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13WinModemClass17Set_Echo_FunctionEPFvcE",
-   "name": "WinModemClass::Set_Echo_Function(void (*)(char))",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13WinModemClass18Set_Abort_FunctionEPFivE",
-   "name": "WinModemClass::Set_Abort_Function(int (*)())",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13WinModemClass19Set_Modem_Dial_TypeEi",
-   "name": "WinModemClass::Set_Modem_Dial_Type(int)",
    "cls": "cxx-function"
   },
   {

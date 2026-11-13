@@ -55,7 +55,7 @@
    "padding_bytes": 6
   },
   {
-   "symbol": "?get@Leaf_7348a0@@QAEXI@Z",
+   "symbol": "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z",
    "entry": "007348a0",
    "body_bytes": 10,
    "padding_bytes": 6
@@ -109,19 +109,19 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "?get@Leaf_7354a0@@QAEXI@Z",
+   "symbol": "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z",
    "entry": "007354a0",
    "body_bytes": 10,
    "padding_bytes": 6
   },
   {
-   "symbol": "?get@Leaf_7354b0@@QAEXI@Z",
+   "symbol": "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z",
    "entry": "007354b0",
    "body_bytes": 10,
    "padding_bytes": 6
   },
   {
-   "symbol": "?get@Leaf_7354c0@@QAEIXZ",
+   "symbol": "?Get_Port_Handle@WinModemClass@@QAEPAXXZ",
    "entry": "007354c0",
    "body_bytes": 4,
    "padding_bytes": 12
@@ -849,18 +849,6 @@
    "address": "007354d0"
   },
   {
-   "symbol": "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z",
-   "address": null
-  },
-  {
-   "symbol": "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z",
-   "address": null
-  },
-  {
-   "symbol": "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z",
-   "address": null
-  },
-  {
    "symbol": "?unknown_flag_a40d28@@3_NA",
    "address": "00a40d28"
   },
@@ -1103,36 +1091,11 @@
  "data_unproven": [
   {
    "symbol": "??_7WinModemClass@@6B@",
-   "reason": "relocation target unbound: ?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z"
+   "reason": "relocation target unbound: ?Get_Modem_Status@WinModemClass@@UAEIXZ"
   }
  ],
- "stand_in_references": [
-  {
-   "site": "005d00e0",
-   "target": "007354c0",
-   "symbol": "?Get_Port_Handle@WinModemClass@@QAEPAXXZ",
-   "module_symbol": "?get@Leaf_7354c0@@QAEIXZ"
-  },
-  {
-   "site": "005cdf00",
-   "target": "007354c0",
-   "symbol": "?Get_Port_Handle@WinModemClass@@QAEPAXXZ",
-   "module_symbol": "?get@Leaf_7354c0@@QAEIXZ"
-  },
-  {
-   "site": "005cdf00",
-   "target": "007354c0",
-   "symbol": "?Get_Port_Handle@WinModemClass@@QAEPAXXZ",
-   "module_symbol": "?get@Leaf_7354c0@@QAEIXZ"
-  },
-  {
-   "site": "005cdf00",
-   "target": "007354c0",
-   "symbol": "?Get_Port_Handle@WinModemClass@@QAEPAXXZ",
-   "module_symbol": "?get@Leaf_7354c0@@QAEIXZ"
-  }
- ],
- "stand_in_reference_count": 4,
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
  "residual_split": {
   "rows": 2,
   "bytes": 106

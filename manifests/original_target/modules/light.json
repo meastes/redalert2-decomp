@@ -175,7 +175,7 @@
    "padding_bytes": 7
   },
   {
-   "symbol": "?get@Leaf_537b50@@QAEII@Z",
+   "symbol": "?Compute_CRC@LightSourceClass@@UBEXAAVWWCRCEngine@@@Z",
    "entry": "00537b50",
    "body_bytes": 13,
    "padding_bytes": 3
@@ -1435,8 +1435,8 @@
    "address": "00410260"
   },
   {
-   "symbol": "?Compute_CRC@LightSourceClass@@UBEXAAVWWCRCEngine@@@Z",
-   "address": "00537b50"
+   "symbol": "?Compute_CRC@AbstractClass@@UBEXAAVWWCRCEngine@@@Z",
+   "address": "004101b0"
   },
   {
    "symbol": "?Create_ID@AbstractClass@@UAGXXZ",
@@ -1557,10 +1557,6 @@
   {
    "symbol": "?What_Am_I@AbstractClass@@UAGHXZ",
    "address": "0040ffb0"
-  },
-  {
-   "symbol": "?target@Target_537b50@@QAEII@Z",
-   "address": "004101b0"
   },
   {
    "symbol": "?unknown_flag_7df630@@3_NA",

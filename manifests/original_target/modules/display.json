@@ -511,7 +511,7 @@
    "padding_bytes": 9
   },
   {
-   "symbol": "?FUN_0049ec60@Owner_0049ec60@seed_0049ec60@@QAEXH@Z",
+   "symbol": "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z",
    "entry": "0049ec60",
    "body_bytes": 24,
    "padding_bytes": 8
@@ -3909,6 +3909,10 @@
    "address": "008324e0"
   },
   {
+   "symbol": "?Modify_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z",
+   "address": "006aa5e0"
+  },
+  {
    "symbol": "?Mouse_Enter@GadgetClass@@UAEXXZ",
    "address": "004cf200"
   },
@@ -4089,6 +4093,10 @@
    "address": "00715b40"
   },
   {
+   "symbol": "?Start_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z",
+   "address": "006aa5a0"
+  },
+  {
    "symbol": "?Sticky_Process@GadgetClass@@MAEXI@Z",
    "address": "004cf5b0"
   },
@@ -4223,14 +4231,6 @@
   {
    "symbol": "?Unknown_00663240@ScenarioClass@@QBE_NH@Z",
    "address": "00663240"
-  },
-  {
-   "symbol": "?Unknown_006AA5A0@Tactical@@QAEXABUPoint2D@@@Z",
-   "address": "006aa5a0"
-  },
-  {
-   "symbol": "?Unknown_006AA5E0@Tactical@@QAEXABUPoint2D@@@Z",
-   "address": "006aa5e0"
   },
   {
    "symbol": "?Unknown_006AA610@Tactical@@QAEXP6IXPAVObjectClass@@@Z@Z",
@@ -4710,12 +4710,6 @@
    "module_symbol": "?FUN_0049ec40@seed_0049ec40@@YIHH@Z"
   },
   {
-   "site": "005d2df0",
-   "target": "0049ec60",
-   "symbol": "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z",
-   "module_symbol": "?FUN_0049ec60@Owner_0049ec60@seed_0049ec60@@QAEXH@Z"
-  },
-  {
    "site": "0066abe0",
    "target": "0049af80",
    "symbol": "?Mouse_Right_Press@DisplayClass@@UAEXABUPoint2D@@@Z",
@@ -4728,40 +4722,16 @@
    "module_symbol": "?FUN_0049ec40@seed_0049ec40@@YIHH@Z"
   },
   {
-   "site": "005d3c10",
-   "target": "0049ec60",
-   "symbol": "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z",
-   "module_symbol": "?FUN_0049ec60@Owner_0049ec60@seed_0049ec60@@QAEXH@Z"
-  },
-  {
    "site": "0062fcc0",
    "target": "00499a20",
    "symbol": "?AI@DisplayClass@@UAEXAAHABUPoint2D@@@Z",
    "module_symbol": "?get@Leaf_499a20@@QAEIII@Z"
   },
   {
-   "site": "0051c140",
-   "target": "0049ec60",
-   "symbol": "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z",
-   "module_symbol": "?FUN_0049ec60@Owner_0049ec60@seed_0049ec60@@QAEXH@Z"
-  },
-  {
    "site": "0051d4c0",
    "target": "0049ec40",
    "symbol": "?Unknown_0049EC40@DisplayClass@@QAEPAVObjectClass@@XZ",
    "module_symbol": "?FUN_0049ec40@seed_0049ec40@@YIHH@Z"
-  },
-  {
-   "site": "0051d4c0",
-   "target": "0049ec60",
-   "symbol": "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z",
-   "module_symbol": "?FUN_0049ec60@Owner_0049ec60@seed_0049ec60@@QAEXH@Z"
-  },
-  {
-   "site": "0051d4c0",
-   "target": "0049ec60",
-   "symbol": "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z",
-   "module_symbol": "?FUN_0049ec60@Owner_0049ec60@seed_0049ec60@@QAEXH@Z"
   },
   {
    "site": "0066a400",
@@ -4830,7 +4800,7 @@
    "module_symbol": "?get@Leaf_49a5b0@@QAEIII@Z"
   }
  ],
- "stand_in_reference_count": 22,
+ "stand_in_reference_count": 17,
  "residual_split": {
   "rows": 4,
   "bytes": 124
