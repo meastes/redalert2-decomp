@@ -299,8 +299,6 @@ __Z16Unknown_00688460RK11CoordStructiib	__ZN15SmudgeTypeClass13Create_ScorchERK1
 __Z16Unknown_00688750RK11CoordStructiib	__ZN15SmudgeTypeClass13Create_CraterERK11CoordStructiib	0x00688750	function	same address, IR signature void (ptr, i32, i32, i1 zeroext)
 __Z24Register_Game_Start_Timev	__Z33Register_Game_Start_Time_0069a130v	0x0069A130	function	same address, IR signature void ()
 __Z16Unknown_0069A160v	__Z21unknown_restart_timerv	0x0069A160	function	same address, IR signature void ()
-__ZN12StorageClass10Add_AmountEfi	__ZN22UnknownFloats_0069ae5011unknown_addEfi	0x0069AE50	function	same address, IR signature float (ptr, float, i32)
-__ZN12StorageClass13Remove_AmountEfi	__ZN22UnknownFloats_0069ae7012unknown_takeEfi	0x0069AE70	function	same address, IR signature float (ptr, float, i32)
 __ZN16UnknownSuperView19unknown_func_69cfc0Eb	__ZN10SuperClass8RechargeEb	0x0069CFC0	function	same address, IR signature void (ptr, i1 zeroext)
 __ZN16UnknownSuperView19unknown_func_69d090EbPK4Cell	__ZN10SuperClass10DischargedEbRK4Cell	0x0069D090	function	same address, IR signature void (ptr, i1 zeroext, ptr)
 __ZN16UnknownSuperView19unknown_func_69d390Eb	__ZN10SuperClass14unknown_69d390Eb	0x0069D390	function	same address, IR signature zeroext i1 (ptr, i1 zeroext)
