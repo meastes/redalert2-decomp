@@ -4,8 +4,8 @@
     "id": "population-3772",
     "inventory_sha256": "7027007fc497e35b8ea7db7f028d112cc67b1a2cd185151697be95118fff65f2",
     "gaps_sha256": "d18e52d3777afc02df6c7124a8190ae7f44e7390783121c7b155d5c23192fd63",
-    "historical_population_sha256": "ad4db662fb2c07d55b8e0c29516a6e92b6d181fb5ee28151d6d4387a1b941b11",
-    "historical_acceptance_sha256": "0924a89a2089bde5ba2346c1acb18d67a313f3dc19a1003791d45e58076725f3",
+    "historical_population_sha256": "9a81cfff14ed91eb24ceb2db5967e35af41a56f3f1f90a5abaa8aa1901bef343",
+    "historical_acceptance_sha256": "bbe0df5ef0b73d6f883d1af1f6c8d87d4260105485771f34bc0f66b469a6376c",
     "separate_units": true
   },
   "references": {
@@ -226,7 +226,7 @@
     "?unknown_load_alloc_data_00495550@@YIPAXAAVFileClass@@@Z": 4805968,
     "?unknown_ask_insert_disk_00498710@@YG_NH@Z": 4818704,
     "?unknown_slot_ready_004f3120@@YI_NPBUUnknownSlotOwner_004f3120@@@Z": 5189920,
-    "?unknown_frame_table_value_00529300@UnknownImageOwner_00529300@@QAEHH@Z": 5411584,
+    "?Land_Type@IsometricTileTypeClass@@QAEHH@Z": 5411584,
     "?unknown_combo_selected_data_005c99d0@@YIHPAUHWND__@@HH@Z": 6068688,
     "?unknown_disk_available_00498750@@YG_NH@Z": 4818768,
     "__imp__timeGetTime@0": 7972132,
