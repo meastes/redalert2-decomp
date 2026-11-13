@@ -4,8 +4,8 @@
     "id": "population-3655",
     "inventory_sha256": "8123e43e975adfdec36fcb2f277ae221d3b2dd8ea22dcc7da0a71d661dfe4696",
     "gaps_sha256": "9772e28b0629154cf368f017f6b3eec17bdff5a99c1871e5fe89bb358c7e751a",
-    "historical_population_sha256": "5ea6e236c56827cd9bcab15c146de86a59a5c99344e2c414740252e0b41ea025",
-    "historical_acceptance_sha256": "34ff6ce4808803938dd7e7ad174266720cf1a6e8fc13bf25c9b7f0754e01bed9"
+    "historical_population_sha256": "fbaea23bf1966e7a66b90673e8d060eb2f0c6fa7795c4449d7e2ced8dcf5fc89",
+    "historical_acceptance_sha256": "be7837be396dbde35417b21c533bd311997288e2420eb55066de5f99cb351a8d"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6354,7 +6354,7 @@
     "?Load@ThemeClass@@QAEJPAUIStream@@@Z": 7242560,
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
-    "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@TiberiumClass@@UAGJPAUIStream@@@Z": 7246176,
     "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,
     "?Adjust@PaletteClass@@QAEXH@Z": 6303904,

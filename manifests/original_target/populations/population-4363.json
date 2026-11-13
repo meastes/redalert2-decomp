@@ -4,8 +4,8 @@
     "id": "population-4363",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "70c12eec1067034e54b739ae4d826cbb039cc9430547310dd798e560ddc4c44c",
-    "historical_acceptance_sha256": "e719ca2cf133bd2b892d97ad7815ca83eea06fb17fa1d2b5e6714ad6d188ab2f"
+    "historical_population_sha256": "5bec33f4db3fe9b21814dc85bfe1e7f7b0e94a07c57c49e23fe78caddd5622bb",
+    "historical_acceptance_sha256": "67ea5f14e404928de326b64ceb3537c606ae568b067e7136fb740b9c487da1e4"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -6552,7 +6552,7 @@
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@UnknownHouseCounter@@QAEXPAUIStream@@@Z": 4791824,
     "?Load@ScenarioClass@@QAEXPAUIStream@@@Z": 6688960,
-    "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@Voices@WorldDominationTour@@QAEXAAVINIClass@@ABVWstring@@@Z": 7542688,
     "?Load@VoxelAnimClass@@UAGJPAUIStream@@@Z": 7396784,
     "?Load@VoxelAnimTypeClass@@UAGJPAUIStream@@@Z": 7400496,
@@ -7449,7 +7449,7 @@
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
     "?Save@UnknownHouseCounter@@QAEXPAUIStream@@@Z": 4791728,
     "?Save@ScenarioClass@@QAEXPAUIStream@@@Z": 6688608,
-    "?Save@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760496,
+    "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
     "?Save@VeinholeMonsterClass@@UAGJPAUIStream@@H@Z": 7414480,
     "?Save@VoxelAnimClass@@UAGJPAUIStream@@H@Z": 7396944,
     "?Save@VoxelAnimTypeClass@@UAGJPAUIStream@@H@Z": 7400688,

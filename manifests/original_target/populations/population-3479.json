@@ -4,8 +4,8 @@
     "id": "population-3479",
     "inventory_sha256": "77a448df21360e20e42a6fcc24dfef47525ec671c5d78ea1996f597fc33430f8",
     "gaps_sha256": "3d709b33ffd7880c68b9bf7fe0b8bae3e28003065de7050d5d6bf7d1ed88c7ca",
-    "historical_population_sha256": "81b778e9320012025f72c559b31366a7308f9f97d327e02851d402aa10b05ad9",
-    "historical_acceptance_sha256": "d59908ca27bb9aade78e2f03a165314f55dd3cb1bc439bf2fc8f8e3dd942dfd0"
+    "historical_population_sha256": "126e61cc03dfe7f22e11f3c35e9b7e44445461967865a16ecbb0a452da185089",
+    "historical_acceptance_sha256": "3f42c46565fe0b03084bfaa0fd87ad79c42e48b63fb72cb6680b137fbe460dc5"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1852,7 +1852,7 @@
     "?Init@PhoneEntryEdit@@QAEXXZ": 6351104,
     "??0RadarEventClass@@QAE@W4RadarEventType@@VCell@@@Z": 6534848,
     "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
-    "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@TiberiumClass@@UAGJPAUIStream@@@Z": 7246176,
     "__imp__GetTickCount": 7971020,
     "__imp__GetSystemTime": 7971024,
