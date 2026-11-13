@@ -4,8 +4,8 @@
     "id": "population-2426",
     "inventory_sha256": "e6ad37108d9ab5c0d37d452816cdec03e48725674ebf2fbf09c94ebc7276dc0d",
     "gaps_sha256": "4eec48f3fb623e2b0c4312ac319be0614e07a6627d811324282bbb0091902439",
-    "historical_population_sha256": "6cac50df507b0acc0db907c184736317174d23aba0cb5fed59f677af80c58f57",
-    "historical_acceptance_sha256": "d80c51eed014603cc4583a96f6da20c0f66caec2457b73a7d8facf2db94e0303"
+    "historical_population_sha256": "142482417f9dae99227c213fe0b0a0d6f043e9b04d78f3e7d12df48a22079be6",
+    "historical_acceptance_sha256": "8cae48b4bfb8c298079165ce8a384ea2cb0c0406de97d6eac516619a779071fc"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3304,7 +3304,7 @@
     "?Set_Size@Wstring@@QAEXH@Z": 7792208,
     "?Set_Text@EditClass@@UAEXPAGH@Z": 4926096,
     "?Set_Text@StaticButtonClass@@UAEXPBG_N@Z": 6916256,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Set_Text@TActionClass@@QAEXPBD@Z": 7024320,
     "?Set_Text@TextButtonClass@@UAEXPBG_N@Z": 7238464,
     "?Sight_From@MapClass@@QAEXABUCoordStruct@@HPAVHouseClass@@_N2222@Z": 5546256,
@@ -4467,7 +4467,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,

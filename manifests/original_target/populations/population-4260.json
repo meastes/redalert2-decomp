@@ -4,8 +4,8 @@
     "id": "population-4260",
     "inventory_sha256": "f86644b9db7412aa0475437fc93dc008f6402ce2e12f5d0ba2faa599333ade5a",
     "gaps_sha256": "58fea66ddbec081c7e9dc97ed9a7f0fdb6e52c0fe76a6a039fb917dad688ab80",
-    "historical_population_sha256": "0ba731917462c875beadfc3976ff136142637fee7f9f7addaa16e5a20b1a8208",
-    "historical_acceptance_sha256": "2dbfd2f9abd03904aa77acf265763f1fb93bbf32afdacb8b9c928de4ea81dac3"
+    "historical_population_sha256": "56de211ed002e4c81baa2e4f60aa09dfe846e17a27825015defef82666a5a122",
+    "historical_acceptance_sha256": "15fdf4054f8f836c96b8109900a975921647b3507d41d0dcb4c4cd684313b438"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4363,7 +4363,7 @@
     "?Set_Size@Wstring@@QAEXH@Z": 7792208,
     "?Set_Text@EditClass@@UAEXPAGH@Z": 4926096,
     "?Set_Text@StaticButtonClass@@UAEXPBG_N@Z": 6916256,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Set_Text@TActionClass@@QAEXPBD@Z": 7024320,
     "?Set_Text@TextButtonClass@@UAEXPBG_N@Z": 7238464,
     "?Set_Turret_Weapon@TechnoTypeClass@@QAEXHH@Z": 7206544,
@@ -8253,7 +8253,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -11739,7 +11739,7 @@
     "?unknown_color_ac1028@@3UUnknownColor_006f45a0@@A": 11276328,
     "?DialogStackCount@@3HA": 11689440,
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "?RadarEventClass_unknown_all_63b910@@YAXXZ": 6535440,
     "?Speech_Stop@@YIX_N@Z": 7429600,
     "?Speech_Clear@@YIXXZ": 7428016,

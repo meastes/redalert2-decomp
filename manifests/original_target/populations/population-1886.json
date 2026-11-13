@@ -4,8 +4,8 @@
     "id": "population-1886",
     "inventory_sha256": "481c0a5d3bb8312204e906f1987c3260a3cdbe840c5c715b9e2dc49a0df76f2c",
     "gaps_sha256": "82b45117a2fe70c78ec83081a058887aa64d19777e11d604be503aac15ebf8c2",
-    "historical_population_sha256": "7c113cf4b729fb8f2ef2447124a3950e3873bac7e4522b6df328ea4dd931b6a5",
-    "historical_acceptance_sha256": "381311e64f3b80668f24b6429d7ae6cce47b26d2596a8e2c1b946535eb953fd6"
+    "historical_population_sha256": "8e9c4617ccf7837f042cedfb6b8f912eab39acf3ebd4338c9ed8831dc4a380f1",
+    "historical_acceptance_sha256": "ada13d960e8f7744a4e9753bc77a0f3d56e772e023c47d8b3952aeca267dc7eb"
   },
   "references": {
     "_unknown_empty_rect": 8728704,
@@ -2168,7 +2168,7 @@
     "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z": 4396128,
     "?Set_Clipping@BitFontClass@@QAEEE@Z": 4396112,
     "?Set_Color@BitFontClass@@QAEGG@Z": 4396080,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "?Set_Cursor@WWMouseClass@@UAEXABUPoint2D@@PBUShapeFileStruct@@H@Z": 7806192,
     "?Set_Focus@EditClass@@": 4927264,
     "?Set_Focus@EditClass@@UAEXXZ": 4927264,
@@ -2196,7 +2196,7 @@
     "?Set_Text@EditClass@@": 4926096,
     "?Set_Text@EditClass@@UAEXPAGH@Z": 4926096,
     "?Set_Text@StaticButtonClass@@UAEXPBG_N@Z": 6916256,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Set_Text@TActionClass@@QAEXPBD@Z": 7024320,
     "?Set_Text@TextButtonClass@@UAEXPBG_N@Z": 7238464,
     "?Set_Thumb_Size@SliderClass@@UAEXH@Z": 6834560,

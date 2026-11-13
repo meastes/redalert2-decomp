@@ -4,8 +4,8 @@
     "id": "population-4363",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "73cb6c5adaae422ebf5560e6f331dad3b07dbf07dd68ac7ac86d1f85c96381db",
-    "historical_acceptance_sha256": "bc0f7a4720436270f2f254f1feebac30807307c48a13cc4f03eaddd75ff538e1"
+    "historical_population_sha256": "f00e6b59da5200e34e6f5317dfa759cf38ee4e652b28deb95fd8c5f4dc261bf4",
+    "historical_acceptance_sha256": "d410effd1d26225240ed1eb2e3bd20fcc1be370394d19c6e0134683da2a1b9a3"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -7489,7 +7489,7 @@
     "?Set_Clipping@BitFontClass@@QAEEE@Z": 4396112,
     "?Set_Color@BitFontClass@@QAEGG@Z": 4396080,
     "?Set_Color@RadBeam@@QAEXABVRGBClass@@@Z": 6510352,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "?Set_Color_007399d0@PlayerProfile@@": 7576016,
     "?Set_Color_007399d0@PlayerProfile@@QAEII@Z": 7576016,
     "?Set_Country_007399b0@PlayerProfile@@": 7575984,
@@ -7560,7 +7560,7 @@
     "?Set_Tactical_Position@RadarClass@@UAEXABUCoordStruct@@@Z": 6488864,
     "?Set_Text@EditClass@@UAEXPAGH@Z": 4926096,
     "?Set_Text@StaticButtonClass@@UAEXPBG_N@Z": 6916256,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Set_Text@TActionClass@@QAEXPBD@Z": 7024320,
     "?Set_Text@TextButtonClass@@UAEXPBG_N@Z": 7238464,
     "?Set_Text@TextLabelClass@@UAEXPBG@Z": 7280608,
@@ -8853,7 +8853,7 @@
     "?get@Leaf_69a640@@": 6923840,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
     "?get@Leaf_69b0c0@@": 6926528,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,

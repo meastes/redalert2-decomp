@@ -4,8 +4,8 @@
     "id": "population-3716",
     "inventory_sha256": "b29148bfeae6f90b9e8ff30e7d435964ee928e3f6f7ad861a139b9c90e1986a2",
     "gaps_sha256": "6e12e5c77b02a7dd121263dc6cf3950490cb3a5191753cebe4810c6f9248750d",
-    "historical_population_sha256": "6460a7818424ed8b6cecd031a8a26381ba923163d288d8d6348c0410e4238896",
-    "historical_acceptance_sha256": "5be5dd91d4f137c150e2d97d841c31f1acc7e292310f9c880c17989298e9da1a"
+    "historical_population_sha256": "fc71315f23d32f12447be7ef88d16f835746a967e65828275cc33298f83da071",
+    "historical_acceptance_sha256": "04fe87a64f4f5d13ab12e66ab7dac47d47b2f7a7103daf9b6e0be4de1b7792d4"
   },
   "references": {
     "?Adjust@RGBClass@@QAEXHABV1@@Z": 6541088,
@@ -2156,7 +2156,7 @@
     "?Get_Height@AnimFile@@UAEHXZ": 4342688,
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "?Name@UnknownSound_405150@@QAEPBDXZ": 4215120,
     "?Clear@UnknownTable_70c540@@QAEXXZ": 7390528,

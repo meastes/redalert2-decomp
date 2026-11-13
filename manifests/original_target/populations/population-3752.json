@@ -4,8 +4,8 @@
     "id": "population-3752",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "a15e786d88dcffa18b5dda41bed7bc1725946c13df3e219ae337394957fd2c0b",
-    "historical_acceptance_sha256": "59a212d00038089f683e7700819eddfe648bdd3ec5165d6d97f9ddbeef272e80"
+    "historical_population_sha256": "015931426294745e174121e1484ee21b64ff91a77182e3ca43bcc0f00d3d7437",
+    "historical_acceptance_sha256": "d74da5617573c6c03356cecac1f08713b990120aa06986d99c7cb2b5b32fd4dc"
   },
   "references": {
     "?BombList@@3VBombListClass@@A": 8594144,
@@ -4314,7 +4314,7 @@
     "??_7WinModemClass@@6B@": 8058080,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "_strncmp": 7878672,
     "?Contains_Any@WideString@@QBE_NPBG@Z": 7804224,
     "?unknown_color_scheme_index_663d90@@YIHPBDH@Z": 6700432,

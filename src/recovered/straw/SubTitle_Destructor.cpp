@@ -1,25 +1,12 @@
-// 0x0069b0f0: function not yet identified
-//
-// Body: 15 bytes (frozen inventory bound).
-// Referenced from 2 sites (unconditional call).
-// Ghidra prototype: void __fastcall SubTitle_Destructor_0069b0f0(int param_1)
-// Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// SubTitle::~SubTitle() -- 0x0069B0F0
+// Purpose: frees the owned text copy (+0x14).
+// Assumptions: name from the ra2-decomp YR twin (SubTitle::~SubTitle, straw.cpp).
+#include "shared/subtitle.hpp"
+// @ref ??3@YAXPAX@Z=00781d3b
 
-namespace seed_0069b0f0 {
-
-extern void  FUN_00781d3b(unsigned int allocation_address);
-
-void __fastcall SubTitle_Destructor_0069b0f0(int object_address)
+SubTitle::~SubTitle()
 {
-    if (*(int *)(object_address + 0x14) != 0) {
-        FUN_00781d3b((unsigned int)(*(int *)(object_address + 0x14)));
+    if (Text != 0) {
+        delete [] Text;
     }
-    return;
 }
-
-}  // namespace seed_0069b0f0

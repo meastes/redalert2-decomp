@@ -4,8 +4,8 @@
     "id": "population-3700",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "c0a027dd1ca94496c8c6be9b11984048f913d10bf81b6698f51100b2a9ca2381",
-    "historical_acceptance_sha256": "bf6b4de0e23264aefa0f4ba2399ce92ae80e228ce7df0b74b3b14bb5d590d816"
+    "historical_population_sha256": "374c6ec115b98c3b9e041384e8e22e3bac2ee8bea3f529905f75e6bfa52b0ec6",
+    "historical_acceptance_sha256": "eb787e361c81c31475fb8a60fd2ddbd15b41f7e08b66f60ab92dfd0d25f4c283"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4106,7 +4106,7 @@
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "_strncmp": 7878672,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "?Partial_Adjust@PaletteClass@@QAEXHABV1@PA_N@Z": 6304096,
