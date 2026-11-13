@@ -697,6 +697,27 @@ menu with the window at 0.75x the picture (`RA2_NATIVE_WINDOW_ZOOM`) and proves 
 ORIGINAL preset's frames byte-identical to the defaults outside the menu's animated
 pixels, and the ENHANCED preset's different.
 
+### Original saves (C6, roadmap (d); in progress)
+
+The user's saves from the original game (base RA2, internal version 0x288CC) are
+read in place, never copied or written. `port/src/storage.cpp` reads a compound
+file (the format ole32's StgCreateDocfile wrote) read only: the root storage's
+streams, so SaveVersionInfo::Load takes its stream branch; the summary property
+set is not read. Load Saved Game lists them beside the port's saves with
+"(Original) " before the description (in memory only). Saving after loading one
+writes the port's own format into the write folder; StgCreateDocfile refuses to
+replace a compound file and DeleteFileA to delete one (also without a write folder).
+While an original is open `ra2port_original_save_mode` is set, and the typed
+`ISequentialStream::Read` overload (port/fixups.json, com_persist.hpp; prelude
+`original_read_kind`) sends each read to `ra2port_original_read`
+(`port/src/original_save.cpp`): a pointer or a pointer-width integer (intptr_t,
+uintptr_t, size_t) is read as 4 bytes and widened, so swizzle ids are the
+original's 32-bit addresses; an object (a class or union destination) is to be
+converted from its i686 layout (not yet: read as is, `RA2_NATIVE_ORIGINAL_LOG=1`
+names each type once); other reads are unchanged. A void * buffer takes the
+virtual Read. The port's own saves read exactly as before (mode 0).
+`RA2_NATIVE_STG_LOG=1` logs the open of each original.
+
 ## Layers
 
 1. **Native view** (`tools/native_units.py`, run at configure time). Reads the
