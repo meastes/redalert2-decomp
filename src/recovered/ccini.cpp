@@ -1498,6 +1498,10 @@ void* Leaf_46cf50::get(unsigned int flags) { unsigned int pointer = *(unsigned i
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<int>::Add (0x0046D300): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<int>::VectorClass(unsigned size, int const *array) (0x0046D020; stores the VectorClass<int> vtable 0x0079d9d4).
 // VectorClass<int>::operator equal (0x0046D070; VectorClass<int> vtable 0x0079d9d4 slot 1).
 // VectorClass<int>::Resize (0x0046D0B0; VectorClass<int> vtable 0x0079d9d4 slot 2).

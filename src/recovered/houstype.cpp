@@ -488,6 +488,10 @@ unsigned long __stdcall HouseTypeClass::Release()
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<InfantryTypeClass *>::Add (0x004FABF0): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<InfantryTypeClass *>::Resize (0x004FAB40; TypeList<InfantryTypeClass *> vtable 0x007a30f8 slot 2).
 // DynamicVectorClass<InfantryTypeClass *>::ID_object (0x004FAC40; TypeList<InfantryTypeClass *> vtable 0x007a30f8 slot 4).
 
@@ -509,6 +513,10 @@ unsigned long __stdcall HouseTypeClass::Release()
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<UnitTypeClass *>::Add (0x004FAFC0): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<UnitTypeClass *>::Resize (0x004FAF10; TypeList<UnitTypeClass *> vtable 0x007a30d8 slot 2).
 // DynamicVectorClass<UnitTypeClass *>::ID_object (0x004FB010; TypeList<UnitTypeClass *> vtable 0x007a30d8 slot 4).
 
@@ -527,6 +535,10 @@ unsigned long __stdcall HouseTypeClass::Release()
 
 // DynamicVectorClass<AircraftTypeClass *> scalar deleting destructor (0x004FB290): instantiated in the HouseType unit by HouseTypeClass::Read_INI's
 // veteran lists from shared/vector_class.hpp; no source of its own.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AircraftTypeClass *>::Add (0x004FB390): emitted by this unit's use of its list.
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):

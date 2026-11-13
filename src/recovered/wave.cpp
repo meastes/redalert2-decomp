@@ -18,7 +18,6 @@
 #include "shared/weapon_type.hpp"
 #include "shared/overlay_type.hpp"
 #include "shared/rules.hpp"
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #include "shared/tactical.hpp"
 #include "shared/matrix3d.hpp"
 
@@ -1088,3 +1087,7 @@ WordStorage_007246d0* WordStorage_007246d0::initialize(
     unknown_0x10 = 0;
     return this;
 }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<CellClass *>::Add (0x00724730): emitted by this unit's use of its list.

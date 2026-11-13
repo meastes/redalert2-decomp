@@ -11,14 +11,9 @@
 #include "shared/unknown_static_rect.hpp"
 #include "shared/vector_class.hpp"
 #include "shared/foot.hpp"
-#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/rect.hpp"
 #define Tracker_Min(a,b) (((a)<(b)) ? (a) : (b))
 #define Tracker_Max(a,b) (((a)>(b)) ? (a) : (b))
-#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
-#define VECTOR_IMPLEMENT_DYNAMIC_ADD
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
-#define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 #include "shared/map_view.hpp"
 #include "shared/cell_class.hpp"
 #include "shared/cell.hpp"
@@ -347,3 +342,7 @@ unsigned int  FUN_004132d0(void)
 }
 
 }  // namespace seed_004132d0
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TechnoClass *>::Add (0x004137B0): emitted by this unit's use of its list.

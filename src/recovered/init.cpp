@@ -6984,6 +6984,10 @@ void Cleanup_51e0a0::get() { unsigned int* pointer=items; capacity=0; if(pointer
 // DynamicVectorClass<CCINIClass *>::Resize (0x0051E280; DynamicVectorClass<CCINIClass *> vtable 0x007A3C24 slot 2, named by its RTTI).
 
 
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<CommandClass const *>::Add (0x0051E360): emitted by this unit's use of its list.
+
+
 // IndexClass<int, CommandClass *>::Add_Index (0x0051E3B0): the hotkey table's template member,
 // emitted in this unit for unknown_init_commands_5173c0 (0x005173C0), its only caller.
 // Layout and behaviour: shared/ini_class.hpp.

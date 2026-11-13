@@ -1846,6 +1846,10 @@ void Cleanup_42ae60::get() { unsigned int* pointer=items; capacity=0; if(pointer
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<unsigned int>::Add (0x0042B0F0): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<unsigned int>::Clear (0x0042AE00; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 3).
 // DynamicVectorClass<unsigned int>::ID_pointer (0x0042AE30; DynamicVectorClass<unsigned int> vtable 0x0079c4dc slot 5).
 // VectorClass<unsigned int>::Fetch (0x0042AE50; VectorClass<unsigned int> vtable 0x0079c4fc slot 6).

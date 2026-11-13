@@ -353,6 +353,10 @@ WordStorage_0050b480* WordStorage_0050b480::initialize(
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AnimTypeClass *>::Add (0x0050B590): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<AnimTypeClass *>::Fetch (0x0050B1F0; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 6).
 // VectorClass<AnimTypeClass *>::operator equal (0x0050B300; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 1).
 // VectorClass<AnimTypeClass *>::Resize (0x0050B340; VectorClass<AnimTypeClass *> vtable 0x007a3b5c slot 2).

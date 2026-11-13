@@ -4510,6 +4510,10 @@ void* Leaf_4cdf90::get(unsigned int flags) { unsigned int pointer = *(unsigned i
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<AbstractClass *>::Add (0x004CE210): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<AbstractClass *>::operator equal (0x004CDFE0; VectorClass<AbstractClass *> vtable 0x007a179c slot 1).
 // VectorClass<AbstractClass *>::Resize (0x004CE020; VectorClass<AbstractClass *> vtable 0x007a179c slot 2).
 // VectorClass<AbstractClass *>::Clear (0x004CE0D0; VectorClass<AbstractClass *> vtable 0x007a179c slot 3).
