@@ -82,7 +82,7 @@ RocketLocomotionClass size=88
 TunnelLocomotionClass size=60
 # Read with sizeof(*this) (or a literal size) by their own loads:
 ScenarioClass
-EnvironmentClass g0758_p3643.cpp   # Read_004B5C50 0x004B5C50
+EnvironmentClass g0752_p3643.cpp   # Read_004B5C50 0x004B5C50
 MouseClass size=20284              # MouseClass::Load reads 0x4F3C bytes
 RulesClass
 BaseClass

@@ -5350,7 +5350,7 @@
    "bytes": 41,
    "population": "population-41",
    "source": "src/recovered/mapgen/unknown_generation_cell_38.cpp",
-   "cause": "held by population-41; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-41; not joined: differs under the unit's state (7 bytes differ)"
   },
   {
    "kind": "split",
@@ -5542,7 +5542,7 @@
    "bytes": 97,
    "population": "population-2543",
    "source": "src/recovered/mapgen/Map_Random_Range.cpp",
-   "cause": "held by population-2543; not joined: another option set (/O2 /Ob1 /G5 /Gy)"
+   "cause": "held by population-2543; not joined: the unit does not compile with it (accepted.cpp(4226) : error C2084: function 'unsigned int __fastcall __fastcall Map_Random_Range_005797a0(unsigned int,unsigned int)' already has a body)"
   },
   {
    "kind": "split",
