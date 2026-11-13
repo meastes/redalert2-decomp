@@ -12,10 +12,10 @@ namespace seed_0069ed30 {
 
 extern "C" unsigned int DAT_00a40d2c;
 
-void __fastcall FUN_0069ed30(int *param_1)
+void __fastcall FUN_0069ed30(int *timer_words)
 {
-    if (*param_1 == -1) {
-        *param_1 = DAT_00a40d2c;
+    if (*timer_words == -1) {
+        *timer_words = DAT_00a40d2c;
     }
     return;
 }

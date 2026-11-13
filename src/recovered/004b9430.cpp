@@ -10,13 +10,13 @@
 
 namespace seed_004b9430 {
 
-unsigned char __fastcall FUN_004b9430(int param_1)
+unsigned char __fastcall FUN_004b9430(int object_address)
 {
-    unsigned char uVar1;
+    unsigned char previous_value;
 
-    uVar1 = (unsigned char)(*(unsigned char *)(param_1 + 0x59));
-    *(unsigned char *)(param_1 + 0x59) = 0;
-    return uVar1;
+    previous_value = (unsigned char)(*(unsigned char *)(object_address + 0x59));
+    *(unsigned char *)(object_address + 0x59) = 0;
+    return previous_value;
 }
 
 }  // namespace seed_004b9430

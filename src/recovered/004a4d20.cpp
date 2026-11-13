@@ -12,20 +12,20 @@ namespace seed_004a4d20 {
 
 extern "C" unsigned int DAT_00a40d2c;
 
-int __fastcall FUN_004a4d20(int *param_1)
+int __fastcall FUN_004a4d20(int *timer_words)
 {
-    int iVar1;
-    int iVar2;
+    int remaining;
+    int elapsed;
 
-    iVar1 = (int)(param_1[2]);
-    if (*param_1 != -1) {
-        iVar2 = (int)(DAT_00a40d2c - *param_1);
-        if (iVar2 < iVar1) {
-            return iVar1 - iVar2;
+    remaining = (int)(timer_words[2]);
+    if (*timer_words != -1) {
+        elapsed = (int)(DAT_00a40d2c - *timer_words);
+        if (elapsed < remaining) {
+            return remaining - elapsed;
         }
-        iVar1 = (int)(0);
+        remaining = (int)(0);
     }
-    return iVar1;
+    return remaining;
 }
 
 }  // namespace seed_004a4d20

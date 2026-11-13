@@ -13,16 +13,16 @@
 
 namespace seed_004dfd10 {
 
-struct Owner_004dfd10 { unsigned int FUN_004dfd10(int *param_2); };
+struct Owner_004dfd10 { unsigned int FUN_004dfd10(int *mouse); };
 
-unsigned int Owner_004dfd10::FUN_004dfd10(int *param_2)
+unsigned int Owner_004dfd10::FUN_004dfd10(int *mouse)
 {
-    int param_1 = (int)this;
-    if (*(char *)(param_1 + 9) != '\0') {
-        if ((*param_2 >= *(int *)(param_1 + 0x14)) &&
-              (*param_2 < *(int *)(param_1 + 0x1c) + *(int *)(param_1 + 0x14))) {
-            if ((param_2[1] >= *(int *)(param_1 + 0x18)) &&
-                  (param_2[1] < *(int *)(param_1 + 0x20) + *(int *)(param_1 + 0x18))) {
+    int item_address = (int)this;
+    if (*(char *)(item_address + 9) != '\0') {
+        if ((*mouse >= *(int *)(item_address + 0x14)) &&
+              (*mouse < *(int *)(item_address + 0x1c) + *(int *)(item_address + 0x14))) {
+            if ((mouse[1] >= *(int *)(item_address + 0x18)) &&
+                  (mouse[1] < *(int *)(item_address + 0x20) + *(int *)(item_address + 0x18))) {
                 return 1;
             }
         }

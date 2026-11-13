@@ -4,8 +4,8 @@
     "id": "population-2913",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "b4386bf60f73af466b5f5ff91c2832ee84e168d7a5a5ab87478cd5ee7b0a4bd9",
-    "historical_acceptance_sha256": "5dc65b440af2cc9c1c314c52ea814f461c1d075543b2277d8ae920ad884fbc80",
+    "historical_population_sha256": "5263fadf7f1888a549f1342368c33885ab3c2444962a2dbbfa6118166432540e",
+    "historical_acceptance_sha256": "615457529484f41d6f437f38819d90ae24a2cc11269b01d4e968fdd9dbf1a984",
     "separate_units": true
   },
   "references": {
@@ -4792,7 +4792,7 @@
           "resolved": 7971964
         }
       ],
-      "source_sha256": "566bfcc2506739fc25ee40620e0a82fdab37fcc51e15d55fb988adeb7feebc42",
+      "source_sha256": "db48da7399168e67da3ea39c6cadf23ea0284b13c54c727f500a6bc4752a24b9",
       "source": "src/recovered/00495770.cpp",
       "population": "population-2913",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",

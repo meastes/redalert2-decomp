@@ -4,8 +4,8 @@
     "id": "population-123",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "a9dd507bda7034e35be437070cd851bf3046f45cf0bcc81852be3d82044c1d39",
-    "historical_acceptance_sha256": "4df29f07166dffb460ab895c24c61a3842afa6dcda08a52da510547265cc6da9"
+    "historical_population_sha256": "f75a791b8a8a8fe5f08c645a3ec350dc8a617de6553075b389481f12c2d845ab",
+    "historical_acceptance_sha256": "b917b9ab04f30645a4cf3bc547c7b51d33180350d2732dabb2128f6b5bd5d938"
   },
   "references": {
     "_DAT_008325d0": 8594896,
@@ -3006,7 +3006,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "b673d37f97937411a4d04e13f527b369009cbcc5eeeaadddf0fcb04480274929",
       "relocations": [],
-      "source_sha256": "2394178a34353567dd89eade7221c7ab42686efc78ff3de5a194401829fb2022",
+      "source_sha256": "56fbeaadd13a35f3264e5ca0ff081742434688fe103aae7ce069af780c3b91f8",
       "source": "src/recovered/classes/GraphicMenuAnimItem/004df760.cpp",
       "source_order": 11039,
       "population": "population-123",
@@ -3031,7 +3031,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "a9f426a467f1921e500e62e0b70e143a0d71ee015e87ed7642133b60a2fad2e3",
       "relocations": [],
-      "source_sha256": "f0aa0f4a2e2b7da5c56bbe67b9b688667920d0efbd234b4e81f1b5b31b1dba0f",
+      "source_sha256": "45903eb28f48bdcb829d362c9cd05a3dc906d915ecae4428df7cbe2a5ca94754",
       "source": "src/recovered/classes/GraphicMenuImageItem/004dfd10.cpp",
       "source_order": 11040,
       "population": "population-123",

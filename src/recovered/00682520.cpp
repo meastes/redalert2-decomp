@@ -1,3 +1,3 @@
 
 class Leaf_682520 { public: unsigned int get(); };
-unsigned int Leaf_682520::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; ecx = 0; *(unsigned int*)(eax) = ecx; edx = *(unsigned int*)(0xa40d2c); *(unsigned int*)(eax + 4) = edx; *(unsigned int*)(eax + 0xc) = ecx; *(unsigned int*)(eax + 0x10) = ecx; *(unsigned int*)(eax + 0x14) = 1; return eax; }
+unsigned int Leaf_682520::get() { unsigned int initialization_value = (unsigned int)this; unsigned int object_address; unsigned int current_frame; object_address = initialization_value; initialization_value = 0; *(unsigned int*)(object_address) = initialization_value; current_frame = *(unsigned int*)(0xa40d2c); *(unsigned int*)(object_address + 4) = current_frame; *(unsigned int*)(object_address + 0xc) = initialization_value; *(unsigned int*)(object_address + 0x10) = initialization_value; *(unsigned int*)(object_address + 0x14) = 1; return object_address; }
