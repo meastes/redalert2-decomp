@@ -66,6 +66,26 @@ def own_bound_line(catalog):
             .format(rows, body, donors))
 
 
+JOINED_UNDER_GR = "joined under the unit's /GR"
+
+
+def joined_under_gr(repository=None):
+    """(rows, bytes, units) of rows that joined their unit only by taking the unit's /GR
+    (docs/DECISIONS.md "Own-bound joins widened"; the manifest note on each joined entry)."""
+    path = (repository or Path(__file__).resolve().parents[2]) / 'manifests/original_target/modules.json'
+    modules = json.loads(path.read_text()) if path.exists() else {}
+    rows = [(u, j) for u, item in modules.items() for j in item.get('joined', [])
+            if str(j.get('options', '')).startswith(JOINED_UNDER_GR)]
+    return len(rows), sum(j.get('bytes', 0) for _, j in rows), len({u for u, _ in rows})
+
+
+def joined_under_gr_line():
+    rows, body, units = joined_under_gr()
+    return ('| Rows joined under the unit\'s /GR (frozen without /GR; every RTTI structure the unit emits still '
+            'proven at its original address; manifest note "joined under the unit\'s /GR") | {:,} rows, {:,} bytes, '
+            '{:,} units |'.format(rows, body, units))
+
+
 def generated_data_line():
     """Generated data modules (docs/DECISIONS.md "fastmath tables as a generated data module"):
     tracked generators whose assembled output build.py proves as one whole block."""
@@ -528,7 +548,7 @@ def render(catalog, text, rows, funcs=None, lib=None, asm=None, drafts=(0, 0, 0.
              'credit ({}) |'.format(modules['modules'], modules['functions'], modules['code_bytes'], modules['data_bytes'],
                                      modules['data_sections'], modules['kept_elsewhere_bytes'], modules['header_gaps'],
                                      modules['header_gap_modules'], ', '.join(modules['names']) or 'none'),
-             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), declarations_only_line(catalog)] + data_bound_by_lines(catalog) + [generated_data_line()] + local_path_lines() + [
+             ] + ([route_a_line(modules)] if modules['route_a_units'] else []) + [own_bound_line(catalog), joined_under_gr_line(), declarations_only_line(catalog)] + data_bound_by_lines(catalog) + [generated_data_line()] + local_path_lines() + [
              '| C runtime / library bytes (.text >= 0x{:X}; library ledger, not source credit) '
              '| {:,} ({:.2f}% of .text; {:,} matched) |'.format(CRT_START, split['crt'], 100.0 * split['crt'] / text,
                                                               split['crt_matched']),
