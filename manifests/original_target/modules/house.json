@@ -10867,7 +10867,7 @@
    "entry": "004f7980",
    "bytes": 62,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/VectorClass_HouseClass__BuildChoiceClass_ptr_operator_equal_004f7980.cpp",
+   "source": "src/recovered/classes/VectorClass_HouseClass__BuildChoiceClass_ptr/operator_equal.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10923,7 +10923,7 @@
    "entry": "004f7be0",
    "bytes": 62,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/VectorClass_TeamTypeClass_ptr_operator_equal_004f7be0.cpp",
+   "source": "src/recovered/classes/VectorClass_TeamTypeClass_ptr/operator_equal.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -10979,7 +10979,7 @@
    "entry": "004f80a0",
    "bytes": 82,
    "population": "population-2016",
-   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/VectorClass_BuildingTypeDistribution_operator_equal_004f80a0.cpp",
+   "source": "src/recovered/classes/VectorClass_BuildingTypeDistribution/operator_equal.cpp",
    "cause": "frozen in another population's inventory pass (population-2016)"
   },
   {

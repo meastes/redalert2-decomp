@@ -1141,7 +1141,7 @@
    "entry": "0041faf0",
    "bytes": 62,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_operator_equal_0041faf0.cpp",
+   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/operator_equal.cpp",
    "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {

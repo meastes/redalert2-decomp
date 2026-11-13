@@ -5677,7 +5677,7 @@
    "entry": "0058db80",
    "bytes": 132,
    "population": "population-2553",
-   "source": "src/recovered/classes/DynamicVectorClass_int/DynamicVectorClass_int_operator_assign_0058db80.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_int/operator_assign.cpp",
    "cause": "held by population-2553; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5717,7 +5717,7 @@
    "entry": "0058dca0",
    "bytes": 132,
    "population": "population-2553",
-   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeClass_ptr/DynamicVectorClass_BuildingTypeClass_ptr_operator_assign_0058dca0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_BuildingTypeClass_ptr/operator_assign.cpp",
    "cause": "held by population-2553; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5789,7 +5789,7 @@
    "entry": "0058df10",
    "bytes": 62,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/VectorClass_MapRegionClass_ptr_operator_equal_0058df10.cpp",
+   "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/operator_equal.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5845,7 +5845,7 @@
    "entry": "0058e2d0",
    "bytes": 62,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/VectorClass__WIN32_FIND_DATAA_ptr_operator_equal_0058e2d0.cpp",
+   "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/operator_equal.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5901,7 +5901,7 @@
    "entry": "0058e530",
    "bytes": 102,
    "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_Rect/VectorClass_Rect_operator_equal_0058e530.cpp",
+   "source": "src/recovered/classes/VectorClass_Rect/operator_equal.cpp",
    "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -5965,7 +5965,7 @@
    "entry": "0058e960",
    "bytes": 62,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_double/VectorClass_double_operator_equal_0058e960.cpp",
+   "source": "src/recovered/classes/VectorClass_double/operator_equal.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {

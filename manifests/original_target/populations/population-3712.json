@@ -4,8 +4,8 @@
     "id": "population-3712",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "660e7565f93372dae39b10f7d82d772138ecb8d562ba24942e39377b120be882",
-    "historical_acceptance_sha256": "c0750de3a4e4140c154fedb6c58e87654ce959edcc77938ce4fc8515102b0a4f"
+    "historical_population_sha256": "c89049917d3a3df52f77f0c6df0a64fe607e2847283224708193463556f58b95",
+    "historical_acceptance_sha256": "619b42b19361c4a5e433c3cb23a9068d14dc9d49eade50d0157810a110f73033"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3151,12 +3151,12 @@
       "full_extent_sha256": "1dd37d1f16f009e464ae6811b0dad87eb59c01c3a15c2e77adf0df6b3d6264f8",
       "relocations": [],
       "source_sha256": "d540a5ed85bec55b0b4d980f19e8dbc933e0e539334914d158bff4a80436c11c",
-      "source": "src/recovered/classes/HSVClass/HSVClass_operator_equal_004ff170.cpp",
+      "source": "src/recovered/classes/HSVClass/operator_equal.cpp",
       "population": "population-3712",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HSVClass_operator_equal_004ff170",
+      "semantic_name": "operator_equal",
       "source_order": 164274
     },
     {
@@ -3254,12 +3254,12 @@
       "full_extent_sha256": "904629950709d27575dc376f4203dc923324f24b1001654c24d582323c4a0565",
       "relocations": [],
       "source_sha256": "70122fa523369804a687b962b1d26190be109d08fc291aa8e14297c8aa2c861f",
-      "source": "src/recovered/classes/HSVClass/HSVClass_operator_not_equal_004ff1a0.cpp",
+      "source": "src/recovered/classes/HSVClass/operator_not_equal.cpp",
       "population": "population-3712",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "HSVClass_operator_not_equal_004ff1a0",
+      "semantic_name": "operator_not_equal",
       "source_order": 164275
     }
   ]

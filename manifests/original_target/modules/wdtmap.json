@@ -1930,7 +1930,7 @@
    "entry": "0072af50",
    "bytes": 21,
    "population": "population-3774",
-   "source": "src/recovered/classes/VectorCursor_TRect_int_VectorClass_TRect_int/VectorCursor_TRect_assign_0072af50.cpp",
+   "source": "src/recovered/classes/VectorCursor_TRect_int_VectorClass_TRect_int/operator_assign.cpp",
    "cause": "held by population-3774; not joined: needs header state the unit does not have: #define VECTOR_CURSOR_REFERENCE_FORM"
   },
   {
@@ -2002,7 +2002,7 @@
    "entry": "0072b110",
    "bytes": 70,
    "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/VectorClass_rc_ptr_WorldDominationTour__Territory_operator_equal_0072b110.cpp",
+   "source": "src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/operator_equal.cpp",
    "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -2042,7 +2042,7 @@
    "entry": "0072b460",
    "bytes": 62,
    "population": "population-1622",
-   "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/VectorClass_WDTAnimationPalette_ptr_operator_equal_0072b460.cpp",
+   "source": "src/recovered/classes/VectorClass_WDTAnimationPalette_ptr/operator_equal.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -2082,7 +2082,7 @@
    "entry": "0072b6c0",
    "bytes": 92,
    "population": "population-2187",
-   "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/VectorClass_WorldDominationTour__Centroid_operator_equal_0072b6c0.cpp",
+   "source": "src/recovered/classes/VectorClass_WorldDominationTour__Centroid/operator_equal.cpp",
    "cause": "held by population-2187; not joined: not emitted by the unit's own use of its lists"
   },
   {

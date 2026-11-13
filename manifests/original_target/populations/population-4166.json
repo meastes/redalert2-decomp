@@ -4,8 +4,8 @@
     "id": "population-4166",
     "inventory_sha256": "dfcbaa7cd2a23d9715b4c5f67c132a0881924f9e8ba74e97a74fbc8b711ecc79",
     "gaps_sha256": "4b9dd7d97a121e1783d13a25ddba17449988926439eeae7259f11c429ebdc80c",
-    "historical_population_sha256": "7cec68211427d7d31f3ebb8d44a694b0944d1f5fcfaaa97d021c8a3e7a3e51b2",
-    "historical_acceptance_sha256": "9031eb686a32a95ab253792e7d4f89d0092251b944364e6b5a56e9cbc9079191"
+    "historical_population_sha256": "25492484e465a03f897f7205c3a43b5364e31f22f358c665ac2430544a0b3245",
+    "historical_acceptance_sha256": "c9f1a294e39cb7b8e55be7037e3e6709962ff74485d79e2e94f146e1d6eb1fff"
   },
   "references": {
     "?target@Call_402190_0@@QAEIXZ": 4198400,
@@ -1782,12 +1782,12 @@
       "full_extent_sha256": "9793d0b2d631283f5bb1839fc73da1deeb3ede4db11a513954bdc696e1cdd184",
       "relocations": [],
       "source_sha256": "9b7b729f3c9e17d8248e7785e5d821494a9bfc690ee711087592b82a62c46d93",
-      "source": "src/recovered/classes/Blit/Blit_Point2D_operator_plus_00435540.cpp",
+      "source": "src/recovered/classes/Blit/operator_plus.cpp",
       "population": "population-4166",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Blit_Point2D_operator_plus_00435540",
+      "semantic_name": "operator_plus",
       "source_order": 210373
     },
     {

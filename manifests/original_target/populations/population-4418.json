@@ -4,8 +4,8 @@
     "id": "population-4418",
     "inventory_sha256": "a03052fc790966c1d618ec4bcb4e056a8de953e628f903008437cc6eb0dd46a3",
     "gaps_sha256": "08e88490cf94f19ffab21b058b78a99b27facc0a0edb95695b0560f4d05ac3ae",
-    "historical_population_sha256": "2b7881e173641a75f2b10a7a61436f3818aa75bd91eacdf48d23fcc27d02a3ed",
-    "historical_acceptance_sha256": "1fff040616aa7da251c535bec8ac87fa420ff5df4137f077eda3b6261e12312f"
+    "historical_population_sha256": "ae99a0657689ca82b843a3a0e58565579b460de54c7fb4cbefa0cb85403e0515",
+    "historical_acceptance_sha256": "12ab087817a25e3c89387ea63da7bf71076ead0819503a28ccb60d5dc791a332"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -37483,12 +37483,12 @@
       "full_extent_sha256": "105502a94ef94437ceef5fd4279703bb3bd33618377d65798c41dc6a1e163810",
       "relocations": [],
       "source_sha256": "df8922cc01f2b970ed771724c39f186275586a5e7830ae8c9a919fc820c92e1d",
-      "source": "src/recovered/classes/TPoint2D/TPoint2D_short_operator_plus_0042add0.cpp",
+      "source": "src/recovered/classes/TPoint2D/operator_plus.cpp",
       "population": "population-4418",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "TPoint2D_short_operator_plus_0042add0",
+      "semantic_name": "operator_plus",
       "source_order": 235802
     },
     {

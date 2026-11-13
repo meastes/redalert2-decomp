@@ -4,8 +4,8 @@
     "id": "population-1683",
     "inventory_sha256": "fef9b6fc21f4e735d72bafb5d1ff82923eb4a39178498008357848e934735bbf",
     "gaps_sha256": "4270cf624f3b730af85ac7b63cbd95d111dccec42beab0ec831e3f908f8aca93",
-    "historical_population_sha256": "c4e91190cb6a996a6e484742976cd032aa74440071cebaf360f8629b788b246b",
-    "historical_acceptance_sha256": "eeab779cb43b763237015abe56501a8f903f44d48c300d4fb6bd2649dcfe285d",
+    "historical_population_sha256": "bb35cd3e377772829b8ef66635c435153e9b690a5f50a2b48aaf27da571e6205",
+    "historical_acceptance_sha256": "f74bbe8caebe5b5ef76dbd5c30850145a5ef70f24cb043d2cc5c548e8c6e60a4",
     "separate_units": true
   },
   "references": {
@@ -2085,7 +2085,8 @@
     "??_7InfantryTypeClass@@6B@": 8010360,
     "??_EWDTState@@": 7522816,
     "??_GWDTState@@": 7522816,
-    "??_EInfantryTypeClass@@UAEPAXI@Z": 5287824
+    "??_EInfantryTypeClass@@UAEPAXI@Z": 5287824,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536
   },
   "regions": [
     {
@@ -2184,12 +2185,12 @@
       "full_extent_sha256": "e35c468d50ba44bd3aa4f857eb8e4f703feb46f5454fa2b175f06727e6b642a6",
       "relocations": [],
       "source_sha256": "fb2a4cafc2939e31b1bb287151cfd19c56439b311b683e0f462d25e37fdcaa74",
-      "source": "src/recovered/classes/VectorClass_CellDistribution/VectorClass_CellDistribution_operator_equal_004ce4f0.cpp",
+      "source": "src/recovered/classes/VectorClass_CellDistribution/operator_equal.cpp",
       "population": "population-1683",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_CellDistribution_operator_equal_004ce4f0",
+      "semantic_name": "operator_equal",
       "source_order": 56326
     },
     {
