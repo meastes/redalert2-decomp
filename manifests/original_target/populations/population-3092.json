@@ -4,8 +4,8 @@
     "id": "population-3092",
     "inventory_sha256": "2731a920403dcdf2b925c817b33704ad5f4c99c1d2546380034766868d886072",
     "gaps_sha256": "cb3fb5be8b0422d025103c4e9f69ecb40563f8db5951ff78b86241daf46e28ea",
-    "historical_population_sha256": "3eb53be3fa15c81da9a73bfafe73b744e022539f7ec58ae82e1b1a796b0689ae",
-    "historical_acceptance_sha256": "c647e3fb7743b1d70e1c06ecfc3648009dd4d7d205146627e9c7872ed27a7af2"
+    "historical_population_sha256": "9af12a1f6875c56d2058282e5d8303efb3721f259894a3b0360acdc2918e361c",
+    "historical_acceptance_sha256": "5fd2c1eb4203c4dcf3a4364dd022e093e900cf5126ac1c9fc6f8e4402f880fea"
   },
   "references": {
     "_unknown_empty_rect": 8710160,
@@ -4176,7 +4176,7 @@
     "?Draw_It@CellClass@@QAEXABUPoint2D@@ABVRect@@_N@Z": 4675200,
     "?unknown_slot28@UnitClass@@UAEHPAVObjectClass@@_N@Z": 7355344,
     "__real@4@40069600000000000000": 7981736,
-    "?Add@?$WolDictionary@IUUnknownControlRecord@OwnerDraw@@@@QAE_NABIABUUnknownControlRecord@OwnerDraw@@@Z": 6296800,
+    "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z": 6296800,
     "?Assign_Destination@InfantryClass@@UAEXPAVAbstractClass@@_N@Z": 5250272,
     "__real@8@400f8000000000000000": 8017344,
     "?Delete@?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@QAE_NH@Z": 6482432,

@@ -4,8 +4,8 @@
     "id": "population-1923",
     "inventory_sha256": "f58491ac760dc81ca4123096dd9f30f3ca5538df046dd6ff031c066745a743ec",
     "gaps_sha256": "67077e852fbdbb6ab241936348dc34dc8a843a1983ad95a05b0b1854ff287c44",
-    "historical_population_sha256": "bc7cb50adcadcd23615f4a38f6478bd4318338fc9a5ab1cad2d4c502844c8686",
-    "historical_acceptance_sha256": "749b6474434097ead7583fffbd33e3cd27ce4c6529a122350a0bc2259a856fa5"
+    "historical_population_sha256": "31aa1408fd60e7d1744b0a0fef239d30ff7d1e9b76c4d68f6c4e42baf922bf1c",
+    "historical_acceptance_sha256": "e2b74c478ff313d143df246247d47c2f1dc75dfc2e82ddf5a32f7e8829cf9a02"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -3629,8 +3629,8 @@
     "?Execute@ScreenCaptureCommandClass@@UBEXH@Z": 5363056,
     "__wcsdup": 7958579,
     "?One_Time@SessionClass@@QAEXXZ": 6745520,
-    "?Read@UnknownGameOptions@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
-    "?Write@UnknownGameOptions@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
+    "?Read@SessionOptionsClass@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
+    "?Write@SessionOptionsClass@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
     "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
     "__imp__GetSystemTime@4": 7971024,
     "__imp__GetTickCount@0": 7971020,
@@ -4040,7 +4040,7 @@
     "?Init@BounceClass@@QAEXABUCoordStruct@@NNNN@Z": 4418672,
     "?Draw_It@CellClass@@QAEXABUPoint2D@@ABVRect@@_N@Z": 4675200,
     "__real@4@40069600000000000000": 7981736,
-    "?Add@?$WolDictionary@IUUnknownControlRecord@OwnerDraw@@@@QAE_NABIABUUnknownControlRecord@OwnerDraw@@@Z": 6296800,
+    "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z": 6296800,
     "?Assign_Destination@InfantryClass@@UAEXPAVAbstractClass@@_N@Z": 5250272,
     "__real@8@400f8000000000000000": 8017344,
     "?Delete@?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@QAE_NH@Z": 6482432,

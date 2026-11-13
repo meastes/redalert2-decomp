@@ -4,8 +4,8 @@
     "id": "population-3542",
     "inventory_sha256": "9d27bfeaf39b73ebf24e93ec9ce3c691f9e873f57856befc5b3147d839230783",
     "gaps_sha256": "6b58d5b5c03845b0678e5ef0ce479b365cea3e4a1d631447677c250f9e0105dc",
-    "historical_population_sha256": "889714643f28dcec29a06df15d8f5a089cf52263c3c164d3c83192ab18be851b",
-    "historical_acceptance_sha256": "a7c7959f51ac3b0d97ba6cd19ba8fc3aaa1ff54229dacb608493c7191511bfef"
+    "historical_population_sha256": "818ed3abda1e7e7dfbe49b9631cc6d1e0d168eaa76730a3b21a7273771cddfe0",
+    "historical_acceptance_sha256": "a92816a1fbf973bad3f775420771894c44996bfdfdf783ab0597ad96de54d4f8"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6279,7 +6279,7 @@
     "__imp__CreateDialogIndirectParamA@20": 7971912,
     "?CurrentDialog@@3PAUHWND__@@A": 11689428,
     "?CurrentDialogResource@@3HA": 11689432,
-    "?Get@UnknownControlIndex@OwnerDraw@@QBE_NABIAAPAUUnknownControlRecord@2@@Z": 6297360,
+    "?Get@UnknownControlIndex@OwnerDraw@@QBE_NABIAAPAUWinData@2@@Z": 6297360,
     "?Unknown_0073ccb0@@YIXPAD@Z": 7589040,
     "?Build_Game_Options_005bc940@@YIXPAD@Z": 6015296,
     "?unknown_slot_count_7e6de4@@3HA": 8285668,
@@ -6689,7 +6689,7 @@
     "?Draw_It@CellClass@@QAEXABUPoint2D@@ABVRect@@_N@Z": 4675200,
     "?AI_Build_Defense@HouseClass@@QAE_NHPAV?$DynamicVectorClass@VCell@@@@@Z": 5181840,
     "?unknown_slot28@UnitClass@@UAEHPAVObjectClass@@_N@Z": 7355344,
-    "?Add@?$WolDictionary@IUUnknownControlRecord@OwnerDraw@@@@QAE_NABIABUUnknownControlRecord@OwnerDraw@@@Z": 6296800,
+    "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z": 6296800,
     "?Assign_Destination@InfantryClass@@UAEXPAVAbstractClass@@_N@Z": 5250272,
     "?Delete@?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@QAE_NH@Z": 6482432,
     "??_7?$VectorClass@V?$TRect@H@@@@6B@": 8019632,

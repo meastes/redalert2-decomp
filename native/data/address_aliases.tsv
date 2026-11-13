@@ -239,7 +239,7 @@ __Z16Unknown_005c5ff0P6HWND__P13WolDictionaryI10WideStringbE	__Z28Save_List_Sele
 __ZN15MapPreviewClass16unknown_005c7ef0Ev	__Z27Upload_Map_Preview_005c7ef0P15MapPreviewClass	0x005C7EF0	function	same address, IR signature void (ptr)
 __Z16Unknown_005c9700v	__Z29Unknown_Enable_Start_005c9700v	0x005C9700	function	same address, IR signature void ()
 __Z16Unknown_005cb560P6HWND__	__Z29Clear_Observer_Slots_005cb560P6HWND__	0x005CB560	function	same address, IR signature void (ptr)
-__Z16Unknown_005cca30P6HWND__P18UnknownGameOptions	__Z27Load_Lobby_Options_005cca30P6HWND__P18UnknownGameOptions	0x005CCA30	function	same address, IR signature void (ptr, ptr)
+__Z16Unknown_005cca30P6HWND__P19SessionOptionsClass	__Z27Load_Lobby_Options_005cca30P6HWND__P19SessionOptionsClass	0x005CCA30	function	same address, IR signature void (ptr, ptr)
 __ZNK22UnknownObject_006f761019unknown_func_5d27d0EPKc	__ZNK11ObjectClass19unknown_func_5d27d0EPKc	0x005D27D0	function	same address, IR signature zeroext i1 (ptr, ptr)
 __ZN11ObjectClass14unknown_5d47d0Ev	__ZNK11ObjectClass16Unknown_005D47D0Ev	0x005D47D0	function	same address, IR signature i32 (ptr)
 __ZN11TechnoClass14unknown_5d4c00EP9CellClass	__ZN11ObjectClass14unknown_5d4c00EP13AbstractClass	0x005D4C00	function	same address, IR signature i32 (ptr, ptr)

@@ -490,7 +490,7 @@ CoordStruct TechnoClass::unknown_slot181(int which)
 // The infantry type (for the disguise types): InfantryClass itself comes from shared/infantry.hpp.
 
 // Takes a type's recoil timing (travel and the three frame counts).
-inline void Copy_Recoil(UnknownTechnoBlock &block, RecoilControl const &data)
+inline void Copy_Recoil(RecoilData &block, RecoilControl const &data)
 {
     block.unknown_00 = data.Travel;
     block.unknown_04 = data.CompressFrames;
@@ -3165,7 +3165,7 @@ inline bool Has_Ability_006ca890(TechnoClass *techno, int ability)
     return false;
 }
 template<class T> inline T MIN_006ca890(T a, T b) { return a < b ? a : b; }
-inline void Recoil_Start_006ca890(UnknownTechnoBlock &block)
+inline void Recoil_Start_006ca890(RecoilData &block)
 {
     if (block.unknown_00 != 0) {
         block.unknown_18 = 1;
@@ -8252,11 +8252,11 @@ void TechnoClass::unknown_6d8820()
 }
 
 
-// void UnknownTechnoBlock::unknown_6d8b90() (0x006D8B90)
+// void RecoilData::unknown_6d8b90() (0x006D8B90)
 // Starts the rise: state 1 for +0x04 frames (at least one), stepping the value by
 // amount / frames each frame.
 
-void UnknownTechnoBlock::unknown_6d8b90()
+void RecoilData::unknown_6d8b90()
 {
     if (unknown_00 != 0) {
         unknown_18 = 1;
@@ -8269,11 +8269,11 @@ void UnknownTechnoBlock::unknown_6d8b90()
 }
 
 
-// void UnknownTechnoBlock::unknown_6d8bc0() (0x006D8BC0)
+// void RecoilData::unknown_6d8bc0() (0x006D8BC0)
 // One frame: adds the step to the value; at the end of a state moves on
 // (1: hold +0x0C frames, 2: fall to 0 over +0x08 frames, 3: idle).
 
-void UnknownTechnoBlock::unknown_6d8bc0()
+void RecoilData::unknown_6d8bc0()
 {
     if (unknown_18 != 0) {
         unknown_14 = unknown_10 + unknown_14;

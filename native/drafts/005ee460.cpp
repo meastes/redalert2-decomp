@@ -157,7 +157,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 	static WolArrayList<HWND> hwndarray;
 
 	HWND owner;
-	UnknownControlRecord *ownerdata;
+	WinData *ownerdata;
 	int state;
 
 	if (hwndarray.Length() != 0) {
@@ -244,7 +244,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 		update_rect.right += disp_rect.left;
 	}
 
-	UnknownControlRecord *data = Get_Record(window);
+	WinData *data = Get_Record(window);
 
 	if (message == 0x4a0) {
 		result = (data && data->attached_0c != 0);
@@ -279,7 +279,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 			result = data->unknown_20;
 			data->unknown_20 = lparam;
 			if (linked != 0) {
-				UnknownControlRecord *linkeddata = 0;
+				WinData *linkeddata = 0;
 				::unknown_control_table_a73640.Get_Pointer((unsigned int const &)data->attached_0c, &linkeddata);
 				if (linkeddata != 0) {
 					linkeddata->unknown_20 = lparam;
@@ -627,7 +627,7 @@ call_custom_proc:
 after_proc:
 	if (message == 0x82) {
 		HWND destroyed = window;
-		UnknownControlRecord * destroydata;
+		WinData * destroydata;
 		unsigned int destroyed_key=(unsigned int)destroyed;
 		if (::unknown_control_table_a73640.Get_Pointer(destroyed_key, &destroydata)) {
 			if (destroydata != 0 && destroydata->surface_10 != 0) {

@@ -20,7 +20,7 @@ unsigned int __fastcall Is_Listed_Kind_005e0da0(int);    // 0x005E0DA0 (returns 
 bool __fastcall OwnerDraw_Control_Test_005e0760(unsigned int key, HWND window)
 {
 
-    OwnerDraw::UnknownControlRecord *record = OwnerDraw::unknown_registry_a73640.Find(key);
+    OwnerDraw::WinData *record = OwnerDraw::unknown_registry_a73640.Find(key);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
     // Is_Listed_Kind_005e0da0 is defined returning int 0/1, but this caller saw a char/bool return (it tests only al).

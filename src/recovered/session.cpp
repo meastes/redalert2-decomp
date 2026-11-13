@@ -211,10 +211,10 @@ void NodeNameType::unknown_66e300(int value)
 }
 
 
-// UnknownGameOptions (the 0x7C option block; session +0x13C, +0x1B8, +0x234).
+// SessionOptionsClass (the 0x7C option block; session +0x13C, +0x1B8, +0x234).
 
 // The defaults: credits 10000, ten units, the five flags set, the rest 0.
-UnknownGameOptions::UnknownGameOptions() :
+SessionOptionsClass::SessionOptionsClass() :
     GameMode(0),
     ScenIndex(0),
     GameSpeed(0),
@@ -571,7 +571,7 @@ bool SessionClass::Am_I_Master(HouseClass *house)
 }
 
 
-void UnknownGameOptions::Read(CCINIClass &ini, char const *section, int other_slots, int first_slot)
+void SessionOptionsClass::Read(CCINIClass &ini, char const *section, int other_slots, int first_slot)
 {
     GameMode = ini.Get_Int(section, "GameMode", MultiplayerGameMode::unknown_first_mode_5b6ec0()->Get_ID());
     ScenIndex = ini.Get_Int(section, "ScenIndex", 0);
@@ -921,7 +921,7 @@ bool SessionClass::Log_To_File(_iobuf *out)
 }
 
 
-void UnknownGameOptions::Write(CCINIClass &ini, char const *section)
+void SessionOptionsClass::Write(CCINIClass &ini, char const *section)
 {
     ini.Put_Int(section, "GameMode", GameMode);
     ini.Put_Int(section, "ScenIndex", ScenIndex);

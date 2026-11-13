@@ -4,8 +4,8 @@
     "id": "population-1642",
     "inventory_sha256": "0933c53798ded41043a14dd9aa2477a34fdbd7609771c87cf964fccf825a2a42",
     "gaps_sha256": "d848eea4214bb28c137d691b8e4d40698e8f7107ae953e9f7c67c646814321ec",
-    "historical_population_sha256": "6e2830baa3dc3385b444d8bacc59ab885f3f23f65f57c0acf4a281e4d62e5a29",
-    "historical_acceptance_sha256": "581ca1d14f6ed0aa04c13c56d8d42e59825dc50fccb348138d15888f3a87d5ae",
+    "historical_population_sha256": "d2e328a5bfa0fb24ff7a1cd86f3e3af6fee708c857f95b9d0db09ab2aa494bfc",
+    "historical_acceptance_sha256": "891176b4a2c60cb75a5a48c87b0fa9cafa080cbdfcf92cc0cb6e41e59e21484c",
     "separate_units": true
   },
   "references": {
@@ -5199,8 +5199,8 @@
     "?Draw@MSShapeAnim@@UAEXPAVSurface@@PBVRect@@@Z": 5950384,
     "?Draw@MSFadeAnim@@UAEXPAVSurface@@PBVRect@@@Z": 5952016,
     "?Draw@MSOverlayAnim@@UAEXPAVSurface@@PBVRect@@@Z": 5953200,
-    "?Read@UnknownGameOptions@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
-    "?Write@UnknownGameOptions@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
+    "?Read@SessionOptionsClass@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
+    "?Write@SessionOptionsClass@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
     "?Increase_Table_Size@?$IndexClass@HPAVCommandClass@@@@QAE_NH@Z": 5367648,
     "?Next@UnknownSchemeListIterator@@QAEPAV?$DynamicVectorClass@PAVColorScheme@@@@XZ": 6305344,
     "?CRC@@3PAKA": 11230940,

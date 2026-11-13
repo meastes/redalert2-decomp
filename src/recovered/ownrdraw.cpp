@@ -195,7 +195,7 @@ inline void UnknownNodeList_006003d0::Remove_Node_00600410(UnknownNode_006003d0 
 
 namespace OwnerDraw {
 
-inline UnknownControlRecord::~UnknownControlRecord()
+inline WinData::~WinData()
 {
     Set_Wide_Text_600510(0);
     while (list_34) {
@@ -209,11 +209,11 @@ inline UnknownControlRecord::~UnknownControlRecord()
 // The key's value as its hash (0x005DE970, shared with the window tables).
 unsigned int __fastcall unknown_hash_key_5de970(unsigned int const &key);
 
-WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord> unknown_control_table_a73640(unknown_hash_key_5de970);
+WolDictionary<unsigned int, OwnerDraw::WinData> unknown_control_table_a73640(unknown_hash_key_5de970);
 
 
 // Compiler-generated atexit destructor of unknown_control_table_a73640 (defined in the previous draft,
-// 0x005DED60): WolDictionary's destructor with ~UnknownControlRecord inline; no handwritten body.
+// 0x005DED60): WolDictionary's destructor with ~WinData inline; no handwritten body.
 
 
 #include "shared/rules.hpp"
@@ -222,7 +222,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e06c0(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -239,7 +239,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e0e40(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -268,7 +268,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e0ff0(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -282,7 +282,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e1050(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -312,7 +312,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e1240(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -336,7 +336,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e12a0(HWND dialog, HWND window)
 {
-    UnknownControlRecord *record = Get_Record(dialog);
+    WinData *record = Get_Record(dialog);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
     if (Is_Listed_Kind_5e8590(kind) && id == 0x71c) {
@@ -356,7 +356,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e1490(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -373,7 +373,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e1640(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -408,7 +408,7 @@ namespace OwnerDraw {
 
 void *__fastcall unknown_5e1820(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -437,7 +437,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e1a20(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -458,7 +458,7 @@ namespace OwnerDraw {
 
 void const *__fastcall unknown_5e1a80(unsigned int key, HWND window, bool &allocated)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -512,7 +512,7 @@ inline bool __fastcall Is_Text_Control(HWND control)
         return true;
     }
     if (strcmp(name, "ListBox") == 0) {
-        UnknownControlRecord *record = 0;
+        WinData *record = 0;
         if (unknown_control_table_a73640.Get_Pointer(key, &record)) {
             return record->unknown_68 == 1;
         }
@@ -525,7 +525,7 @@ inline bool __fastcall Is_Text_Control(HWND control)
 
 int __fastcall unknown_5e1ca0(HWND dialog, HWND window)
 {
-    UnknownControlRecord *record = Get_Record(dialog);
+    WinData *record = Get_Record(dialog);
     if (record != 0) {
         int kind = record->unknown_6c;
         if (kind == 0x10d || kind == 0xd9 || kind == 0xf0 || kind == 0xce || kind == 0x120 ||
@@ -548,7 +548,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e1f30(HWND control, Surface *image)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_70 = 2;
@@ -575,7 +575,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e2040(HWND control, int value)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_c0 = value;
@@ -589,7 +589,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e20a0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         return record->unknown_c0;
@@ -666,7 +666,7 @@ namespace OwnerDraw {
 // its record pointer gets no frame slot in 0x005E22B0).
 inline int Record_Kind(unsigned int key)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     return record != 0 ? record->unknown_6c : 0;
 }
@@ -1850,7 +1850,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e46c0(HWND control, bool value)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_bc = value;
@@ -1864,7 +1864,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e4720(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         return record->unknown_bc;
@@ -1907,13 +1907,13 @@ inline bool Is_Owner_Button(HWND window)
 }
 inline bool Is_Free_Record(HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)window, &record);
     return record != 0 && record->unknown_68 == 0;
 }
 inline int Kind_Of(unsigned int key)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     return record != 0 ? record->unknown_6c : 0;
 }
@@ -2012,7 +2012,7 @@ inline int Last_Step(int const *order, int pieces)
 // dialog with 0x4EC (in) or 0x4ED (out) (0x005E5150; YR DrawCampaignMenuTransition).
 void __fastcall unknown_5e5150(HWND dialog, bool reverse)
 {
-    UnknownControlRecord *record = Get_Record(dialog);
+    WinData *record = Get_Record(dialog);
     bool has_d7 = record ? record->unknown_d7 : false;
     record = Get_Record(dialog);
     bool has_d6 = record ? record->unknown_d6 : false;
@@ -2215,7 +2215,7 @@ void __fastcall unknown_5e5150(HWND dialog, bool reverse)
 // and clears the flag (0x005E5F20).
 void __fastcall unknown_dialog_5e5f20(HWND window)
 {
-    OwnerDraw::UnknownControlRecord *record = 0;
+    OwnerDraw::WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)window, &record);
     if (record && record->unknown_be) {
         HWND item = GetDlgItem(window, 0x71a);
@@ -2238,7 +2238,7 @@ bool __fastcall unknown_5e5fc0(HWND dialog)
     if (unknown_session_a3d298.Unknown_00672F10()) {
         return false;
     }
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)dialog, &record);
     if (!record) {
         return false;
@@ -2281,7 +2281,7 @@ bool __fastcall unknown_show_dialog_5e61b0(HWND dialog)
     if (unknown_session_a3d298.Unknown_00672F10()) {
         return false;
     }
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)dialog, &record);
     if (!record) {
         return false;
@@ -2309,7 +2309,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e62d0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_bd = true;
@@ -2323,7 +2323,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e6330(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_bd = false;
@@ -2337,7 +2337,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e6390(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_d4 = true;
@@ -2351,7 +2351,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5e63f0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_d4 = false;
@@ -2366,7 +2366,7 @@ void __fastcall unknown_5e63f0(HWND control)
 namespace OwnerDraw {
 bool __fastcall Select_Control_Rect_005e6450(HWND dialog,HWND control,Rect *bounds)
 {
-    UnknownControlRecord *record = Get_Record(dialog);
+    WinData *record = Get_Record(dialog);
     int kind = record ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(control);
     Rect *selected = 0;
@@ -2449,7 +2449,7 @@ bool __fastcall unknown_5e7230(unsigned int key, HWND window)
         return false;
     }
     HWND control = window;
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int const &)control, &record);
     if (record && record->unknown_68 == 0) {
         return ::OwnerDraw_Control_Test_005e6860(key, window);
@@ -2464,7 +2464,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e72c0(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -2524,7 +2524,7 @@ bool __fastcall unknown_5e7620(unsigned int key, HWND window)
     if ((GetWindowLongA(window, GWL_STYLE) & BS_OWNERDRAW) != BS_OWNERDRAW) {
         return false;
     }
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)window, &record);
     if (record && record->unknown_68 == 0) {
         return unknown_5e72c0(key, window);
@@ -2543,7 +2543,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e76b0(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -2571,7 +2571,7 @@ inline bool Is_Plain_Control(HWND window)
 {
     if ((GetWindowLongA(window, GWL_STYLE) & BS_OWNERDRAW) == BS_OWNERDRAW) {
         HWND control = window;
-        UnknownControlRecord *record = 0;
+        WinData *record = 0;
         unknown_control_table_a73640.Get_Pointer((unsigned int const &)control, &record);
         if (record != 0 && record->unknown_68 == 0) {
             return true;
@@ -2627,7 +2627,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e79a0(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -2707,7 +2707,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5e7c80(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -2772,7 +2772,7 @@ namespace OwnerDraw {
 
 BOOL __stdcall unknown_5e7eb0(HWND window, LPARAM)
 {
-    UnknownControlRecord *record = Get_Record(window);
+    WinData *record = Get_Record(window);
     if (record != 0) {
         HWND parent = GetParent(window);
         if (unknown_5e7740((unsigned int)parent, window)) {
@@ -2847,7 +2847,7 @@ namespace OwnerDraw {
 BOOL __stdcall unknown_5e8720(HWND window, LPARAM)
 {
     HWND parent = GetParent(window);
-    UnknownControlRecord *record = Get_Record(window);
+    WinData *record = Get_Record(window);
     if (record) {
         record->unknown_dc = unknown_5e12a0(parent, window);
         record->unknown_c8 = unknown_5e1ca0(parent, window);
@@ -3123,7 +3123,7 @@ void __fastcall unknown_5e9410(HWND window);
 
 inline bool Is_Lobby_Control(unsigned int key, HWND window)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
@@ -3181,7 +3181,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5e9f40(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     return record ? record->unknown_74 : 0;
 }
@@ -3193,7 +3193,7 @@ namespace OwnerDraw {
 // Enables the owner-draw flags for the original ordered dialog-kind set, 005E9FA0.
 bool __fastcall unknown_5e9fa0(HWND dialog)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)dialog, &record);
     if (!record) return false;
     int kind = record->unknown_6c;
@@ -3265,17 +3265,17 @@ namespace OwnerDraw {
 
 // A control's registry record, or null. The setters 0x005EA390..0x005EAAA0 read their record through it;
 // 0x005FF7E0 inlines them with this helper's Get left out of line, which needs the key as its own local.
-inline UnknownControlRecord *unknown_control_record(HWND control)
+inline WinData *unknown_control_record(HWND control)
 {
     unsigned int key = (unsigned int)control;
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     return record;
 }
 
 bool __fastcall unknown_5ea230(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(*(unsigned int *)&control, &record);
     if (!record) {
         return false;
@@ -3313,7 +3313,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea330(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         return record->unknown_d6;
@@ -3328,7 +3328,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea390(HWND control)
 {
-    UnknownControlRecord *record = unknown_control_record(control);
+    WinData *record = unknown_control_record(control);
     if (!record) {
         return false;
     }
@@ -3342,7 +3342,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5ea430(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_d6 = true;
@@ -3356,7 +3356,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5ea490(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_d6 = false;
@@ -3370,7 +3370,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea4f0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         return record->unknown_d5;
@@ -3385,7 +3385,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea550(HWND control)
 {
-    UnknownControlRecord *record = unknown_control_record(control);
+    WinData *record = unknown_control_record(control);
     if (!record) {
         return false;
     }
@@ -3399,7 +3399,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5ea600(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_d5 = true;
@@ -3413,7 +3413,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5ea660(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         record->unknown_d5 = false;
@@ -3427,7 +3427,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea6c0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     return record ? record->unknown_d7 : false;
 }
@@ -3439,7 +3439,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea720(HWND control)
 {
-    UnknownControlRecord *record = unknown_control_record(control);
+    WinData *record = unknown_control_record(control);
     if (!record) {
         return false;
     }
@@ -3453,7 +3453,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea7b0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         return record->unknown_d8;
@@ -3468,7 +3468,7 @@ namespace OwnerDraw {
 
 bool __fastcall unknown_5ea810(HWND control)
 {
-    UnknownControlRecord *record = unknown_control_record(control);
+    WinData *record = unknown_control_record(control);
     if (!record) {
         return false;
     }
@@ -3482,7 +3482,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5ea8a0(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     return record ? record->unknown_e0 : 0;
 }
@@ -3494,7 +3494,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5ea900(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     return record ? record->unknown_e4 : 0;
 }
@@ -3516,7 +3516,7 @@ namespace OwnerDraw {
 // (unknown_74) and the two shapes unknown_e0 / unknown_e4.
 void __fastcall unknown_set_control_art_5ea960(unsigned int key)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     if (record != 0) {
         int kind = record->unknown_6c;
@@ -3555,7 +3555,7 @@ namespace OwnerDraw {
 
 void __fastcall unknown_5eaaa0(HWND control, int value)
 {
-    UnknownControlRecord *record = unknown_control_record(control);
+    WinData *record = unknown_control_record(control);
     if (record) {
         record->unknown_6c = value;
     }
@@ -3568,7 +3568,7 @@ namespace OwnerDraw {
 
 int __fastcall unknown_5eab00(HWND control)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)control, &record);
     if (record) {
         return record->unknown_6c;
@@ -3810,7 +3810,7 @@ struct UnknownControlRecordAnimation {
     int unknown_84;
     int unknown_88;
     int unknown_8c;
-    int unknown_90;             // +0x90 (UnknownControlRecord::unknown_90)
+    int unknown_90;             // +0x90 (WinData::unknown_90)
     int unknown_94;
     int unknown_98;
     int unknown_9c;
@@ -3818,13 +3818,13 @@ struct UnknownControlRecordAnimation {
     int unknown_a4;
     bool unknown_a8;
 };
-static inline UnknownControlRecordAnimation *Animation(UnknownControlRecord *record)
+static inline UnknownControlRecordAnimation *Animation(WinData *record)
 {
     return (UnknownControlRecordAnimation *)record->unknown_78;
 }
 
 // The record of key, or null (0x005E8130, 0x005FEE70).
-static inline void Lookup_8130(unsigned int const &key, UnknownControlRecord *&record)
+static inline void Lookup_8130(unsigned int const &key, WinData *&record)
 {
     unknown_control_table_a73640.Get_Pointer(key, &record);
 }
@@ -3832,7 +3832,7 @@ BOOL __stdcall unknown_5e8130(HWND window, LPARAM)
 {
     HWND parent = GetParent(window);
     unsigned int key = (unsigned int)window;
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     Lookup_8130(key, record);
     if (record == 0) {
         return TRUE;
@@ -3911,19 +3911,19 @@ LRESULT __stdcall unknown_combo_drop_proc_5ead20(HWND window, UINT message, WPAR
     if (unknown_combo_owner_a763f4) {
         parent = GetParent(unknown_combo_owner_a763f4);
     }
-    UnknownControlRecord *parent_data = 0;
+    WinData *parent_data = 0;
     if (parent) {
         unknown_control_table_a73640.Get_Pointer((unsigned int const &)parent, &parent_data);
         Window_Rect_In_Main_Client(parent, &parent_rect);
     }
     unknown_dropdown_owner_a763e8 = parent;
     unknown_dropdown_window_a763e4 = window;
-    UnknownControlRecord *data = 0;
+    WinData *data = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int const &)window, &data);
     if (data == 0) {
         Debug_Printf("ComboBox dropdown windata = NULL\n");
     }
-    UnknownControlRecord *master = 0;
+    WinData *master = 0;
     if (unknown_combo_owner_a763f4) {
         unknown_control_table_a73640.Get_Pointer((unsigned int const &)unknown_combo_owner_a763f4, &master);
     }
@@ -4243,7 +4243,7 @@ LRESULT __stdcall unknown_combo_drop_proc_5ead20(HWND window, UINT message, WPAR
             data->attached_0c = scroll;
             data->scroll_width_04 = scrollbar_width;
             unknown_5ed180(scroll, 0);
-            UnknownControlRecord *scroll_data = 0;
+            WinData *scroll_data = 0;
             unknown_control_table_a73640.Get_Pointer((unsigned int const &)data->attached_0c, &scroll_data);
             scroll_data->owner_08 = window;
             scroll_data->alternate_cd = data->alternate_cd;
@@ -4368,9 +4368,9 @@ namespace OwnerDraw {
 // Sets one window's paint suppression flag, giving it a record when it has none (TibSun SetUserData2).
 BOOL __stdcall Set_Paint_Disabled_5ecf40(HWND window, LPARAM lparam)
 {
-    UnknownControlRecord *data = 0;
+    WinData *data = 0;
     if (!unknown_control_table_a73640.Get_Pointer((unsigned int const &)window, &data)) {
-        UnknownControlRecord temp;
+        WinData temp;
         unknown_control_table_a73640.Add((unsigned int const &)window, temp);
         unknown_control_table_a73640.Get_Pointer((unsigned int const &)window, &data);
     }
@@ -4478,9 +4478,9 @@ BOOL __stdcall unknown_5ed180(HWND window, LPARAM lparam)
     if (!unknown_window_proc_table_a73688.Contains(window)) {
         unknown_window_proc_table_a73688.Add(window, original_proc);
     }
-    UnknownControlRecord *data = 0;
+    WinData *data = 0;
     if (!unknown_control_table_a73640.Get_Pointer((unsigned int const &)window, &data)) {
-        UnknownControlRecord temp;
+        WinData temp;
         unknown_control_table_a73640.Add((unsigned int const &)window, temp);
         unknown_control_table_a73640.Get_Pointer((unsigned int const &)window, &data);
     }
@@ -4517,7 +4517,7 @@ void __fastcall Unknown_Remove_Modeless_Dialog_00522b80(HWND__ *dialog);
 
 namespace OwnerDraw {
 
-// ~UnknownControlRecord: inline, defined beside the control registry's definition (0x005DED60's source).
+// ~WinData: inline, defined beside the control registry's definition (0x005DED60's source).
 
 // The GWL_USERDATA block of a subclassed window (layout unknown). Hypothesis: a class with an inline empty
 // destructor; that `delete` is a later /Ob2 inline site, so the 0xA73400 remove calls Shrink_Table 0x602730.
@@ -4714,7 +4714,7 @@ LRESULT __stdcall unknown_default_proc_5f0210(HWND window, UINT message, WPARAM 
     Window_Rect_In_Main_Client(window, &area);
     RECT client;
     GetClientRect(window, &client);
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int const &)window, &record);
     if (message == 0x133) {
         SetTextColor((HDC)wparam, unknown_color_a733e4);
@@ -4744,7 +4744,7 @@ LRESULT __stdcall unknown_edit_control_proc_5f1900(HWND window,UINT message,WPAR
 {
     WNDPROC previous=0;
     unknown_window_proc_table_a73688.Get_Value(window, previous);
-    UnknownControlRecord *data = 0;
+    WinData *data = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)window, &data);
     char class_name[32];
     char narrow[0x800];
@@ -4922,8 +4922,8 @@ namespace OwnerDraw {
 LRESULT __stdcall unknown_checkbox_proc_5f3cf0(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
     unsigned int key=(unsigned int)window;
-    UnknownControlRecord *record=0;
-    UnknownControlRecord *&data=record;
+    WinData *record=0;
+    WinData *&data=record;
     unknown_control_table_a73640.Get_Pointer(key, &data);
     if(data) {
     switch(message) {
@@ -5025,7 +5025,7 @@ extern "C" __declspec(dllimport) BOOL __stdcall LockWindowUpdate(HWND window);
 namespace OwnerDraw {
 LRESULT __stdcall unknown_button_proc_5f42d0(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
-    UnknownControlRecord *data=0;
+    WinData *data=0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)window, &data);
     RECT display; memset(&display,0,sizeof(display));
     Window_Rect_In_Main_Client(window,&display);
@@ -5368,7 +5368,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 		update_rect.bottom += disp_rect.top;
 	}
 
-	UnknownControlRecord *data = Get_Record(window);
+	WinData *data = Get_Record(window);
 
 	if (message == 0x4a0) {
 		result = (data && data->attached_0c != 0);
@@ -5403,7 +5403,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 			result = data->unknown_20;
 			data->unknown_20 = lparam;
 			if (linked != 0) {
-				UnknownControlRecord *linkeddata = 0;
+				WinData *linkeddata = 0;
 				::unknown_control_table_a73640.Get_Pointer((unsigned int const &)data->attached_0c, &linkeddata);
 				if (linkeddata != 0) {
 					linkeddata->unknown_20 = lparam;
@@ -5643,7 +5643,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 				owner = GetParent(owner);
 			}
 
-			UnknownControlRecord *ownerdata = 0;
+			WinData *ownerdata = 0;
 			if (owner != 0) {
 				unknown_control_table_a73640.Get_Pointer((unsigned int const &)owner, &ownerdata);
 			}
@@ -5752,7 +5752,7 @@ call_custom_proc:
 after_proc:
 	if (message == 0x82) {
 		HWND destroyed = window;
-		UnknownControlRecord * destroydata;
+		WinData * destroydata;
 		unsigned int destroyed_key=(unsigned int)destroyed;
 		if (::unknown_control_table_a73640.Get_Pointer(destroyed_key, &destroydata)) {
 			if (destroydata != 0 && destroydata->surface_10 != 0) {
@@ -5848,7 +5848,7 @@ void __fastcall unknown_draw_edge_glows_5fd810(Surface *surface, Rect const &rec
                                                int left_alpha, int top_alpha, int right_alpha, int bottom_alpha);
 void __fastcall unknown_draw_arrow_5fd960(Surface *surface, Rect const &rect, int upward, int pressed, bool prefixed);
 
-// A scroll bar's view of its registry record (UnknownControlRecord, 0x200 bytes): the shared fields it
+// A scroll bar's view of its registry record (WinData, 0x200 bytes): the shared fields it
 // reads and its state from +0xE8.
 struct UnknownScrollBarRecord {
     char unknown_00[0x08];
@@ -5975,7 +5975,7 @@ LRESULT __stdcall unknown_scroll_bar_proc_5f9fb0(HWND window, UINT message, WPAR
         Rect src_rect(0, 0, client_rect.right, client_rect.bottom);
         Rect full_rect(display_rect.left, display_rect.top, client_rect.right, client_rect.bottom);
         HWND parent = GetParent(window);
-        UnknownControlRecord *parent_data = 0;
+        WinData *parent_data = 0;
         if (parent) {
             unknown_control_table_a73640.Get_Pointer((unsigned int const &)parent, &parent_data);
         }
@@ -6222,7 +6222,7 @@ LRESULT __stdcall unknown_progress_proc_5faff0(HWND window, UINT message, WPARAM
 {
     RECT rect;
     Window_Rect_In_Main_Client(window, &rect);
-    UnknownControlRecord *data = 0;
+    WinData *data = 0;
     unknown_control_table_a73640.Get_Pointer((unsigned int)window, &data);
     if (data) {
         switch (message) {
@@ -6297,7 +6297,7 @@ LRESULT __stdcall unknown_trackbar_proc_5fb270(HWND window, UINT message, WPARAM
     Window_Rect_In_Main_Client(window, &display_rect);
     int number_width = 50;
 
-    UnknownControlRecord *data = Get_Record(window);
+    WinData *data = Get_Record(window);
     if (data == 0) {
         return 0;
     }
@@ -6641,7 +6641,7 @@ LRESULT __stdcall unknown_group_box_proc_5fc020(HWND window, UINT message, WPARA
     switch (message) {
     case 0xf: {
         int gap = 0;
-        UnknownControlRecord *record = Get_Record(window);
+        WinData *record = Get_Record(window);
         if (!record) {
             return 0;
         }
@@ -6695,7 +6695,7 @@ LRESULT __stdcall unknown_hotkey_proc_5fc330(HWND window, UINT message, WPARAM w
         Window_Rect_In_Main_Client(window, &area);
         Rect screen(area.left, area.top, area.right - area.left + 1, area.bottom - area.top + 1);
         Rect local(0, 0, screen.Width, screen.Height);
-        UnknownControlRecord *record = 0;
+        WinData *record = 0;
         unknown_control_table_a73640.Get_Pointer((unsigned int)window, &record);
         if (!record) {
             return 0;
@@ -7162,7 +7162,7 @@ void __fastcall Unknown_005FE380(long item)
         }
         if (draw->CtlType == 4) {
             HWND window = draw->hwndItem;
-            OwnerDraw::UnknownControlRecord *record = 0;
+            OwnerDraw::WinData *record = 0;
             unknown_control_table_a73640.Get_Pointer((unsigned int)window, &record);
             if (record) {
                 record->unknown_e8 = draw->itemState;
@@ -7180,8 +7180,8 @@ namespace OwnerDraw {
 // the copy is taken (from the parent's cached copy or the screen) and dimmed on first use.
 void __fastcall unknown_draw_dimmed_back_5fe490(Rect const &area, HWND window, int alpha)
 {
-    UnknownControlRecord *record = 0;
-    UnknownControlRecord *parent_record = 0;
+    WinData *record = 0;
+    WinData *parent_record = 0;
     unknown_control_table_a73640.Get_Pointer(*(unsigned int *)&window, &record);
     RECT client;
     GetClientRect(window, &client);
@@ -7403,7 +7403,7 @@ namespace OwnerDraw {
 // background surface.
 extern char const *unknown_dialog_back_name_7e8d1c;
 // One more inline level over Get: at this depth Bucket_Index stays out of line (0x00602020).
-static inline void Lookup(unsigned int const &key, UnknownControlRecord *&record)
+static inline void Lookup(unsigned int const &key, WinData *&record)
 {
     unknown_control_table_a73640.Get_Pointer(key, &record);
 }
@@ -7411,9 +7411,9 @@ void __fastcall unknown_draw_dialog_back_5fee70(HWND window)
 {
     ConvertClass *drawer = 0;
     unsigned int key = (unsigned int)window;
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     Lookup(key, record);
-    UnknownControlRecord *const &found = record;
+    WinData *const &found = record;
     if (found) {
         RECT client;
         GetClientRect(window, &client);
@@ -7507,7 +7507,7 @@ namespace OwnerDraw {
 // Deletes a registered control's surface (+0x10).
 void __fastcall unknown_5ff380(unsigned int key)
 {
-    UnknownControlRecord *record = 0;
+    WinData *record = 0;
     unknown_control_table_a73640.Get_Pointer(key, &record);
     if (record && record->surface_10) {
         delete record->surface_10;
@@ -7801,9 +7801,9 @@ int __stdcall unknown_cancel_dialog_proc_600260(HWND window, UINT message, WPARA
 
 namespace OwnerDraw {
 
-UnknownControlRecord::UnknownControlRecord()
+WinData::WinData()
 {
-    memset(this, 0, sizeof(UnknownControlRecord));
+    memset(this, 0, sizeof(WinData));
     unknown_68 = 0xb;
     font_64 = BitFont;
     unknown_3c = new WideString;
@@ -7818,7 +7818,7 @@ UnknownControlRecord::UnknownControlRecord()
 // Copies the owner-draw record list; full original162code+14NOP independently verified.
 
 namespace OwnerDraw {
-inline void UnknownControlRecord::Copy_List_600460(UnknownNode_006003d0 const *source)
+inline void WinData::Copy_List_600460(UnknownNode_006003d0 const *source)
 {
     while (list_34) {
         UnknownNode_006003d0 *node = list_34;
@@ -7857,7 +7857,7 @@ inline void UnknownControlRecord::Copy_List_600460(UnknownNode_006003d0 const *s
 
 namespace OwnerDraw {
 
-void UnknownControlRecord::Set_Text_600560(char const *text)
+void WinData::Set_Text_600560(char const *text)
 {
     if (text_28) {
         operator delete(text_28);
@@ -7874,7 +7874,7 @@ void UnknownControlRecord::Set_Text_600560(char const *text)
 
 namespace OwnerDraw {
 
-inline UnknownControlRecord &UnknownControlRecord::operator=(UnknownControlRecord const &other)
+inline WinData &WinData::operator=(WinData const &other)
 {
     UnknownNode_006003d0 *list = list_34;
     wchar_t *text = text_28;
@@ -7882,7 +7882,7 @@ inline UnknownControlRecord &UnknownControlRecord::operator=(UnknownControlRecor
     if (this == &other) {
         return *this;
     }
-    memcpy(this, &other, sizeof(UnknownControlRecord));
+    memcpy(this, &other, sizeof(WinData));
     text_28 = text;
     unknown_3c = kept_3c;
     list_34 = list;
@@ -7901,12 +7901,12 @@ inline UnknownControlRecord &UnknownControlRecord::operator=(UnknownControlRecor
 
 namespace OwnerDraw {
 
-UnknownControlRecord &UnknownControlRecord::unknown_copy_6006e0(UnknownControlRecord const &other)
+WinData &WinData::unknown_copy_6006e0(WinData const &other)
 {
     UnknownNode_006003d0 *list = list_34;
     wchar_t *text = text_28;
     WideString *kept_3c = unknown_3c;
-    memcpy(this, &other, sizeof(UnknownControlRecord));
+    memcpy(this, &other, sizeof(WinData));
     text_28 = text;
     unknown_3c = kept_3c;
     list_34 = list;
@@ -8189,7 +8189,7 @@ bool __fastcall unknown_control_test_601260(HWND window)
     if(!strcmp(name,control_edit_class_7e8df0))return true;
     if(!strcmp(name,control_new_edit_class_7e8de8))return true;
     if(!strcmp(name,control_list_class_7e8de0)) {
-        UnknownControlRecord *record=0;
+        WinData *record=0;
         unsigned int const &key=(unsigned int const &)window;
         if(unknown_control_table_a73640.Get_Pointer(key, &record))return record->unknown_68==1;
     }
@@ -8329,12 +8329,12 @@ template<> void WolArrayList<UnknownListEntry_6017c0>::Clear_Vector()
 
 
 // wlib Dictionary::add, the out-of-line instance (0x005ECC90 calls it): expands operator= and leaves Copy_List 0x00600460 out of line.
-template bool WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Add(unsigned int const &key, OwnerDraw::UnknownControlRecord const &value);
+template bool WolDictionary<unsigned int, OwnerDraw::WinData>::Add(unsigned int const &key, OwnerDraw::WinData const &value);
 
 
 // wlib Dictionary<HWND, WinData>::getPointer out of line for the control registry (keyed by the window's
 // value): looks up key; on a hit stores its record's address in value and returns true (0x00601710).
-template bool WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Get_Pointer(unsigned int const &key, OwnerDraw::UnknownControlRecord **value) const;
+template bool WolDictionary<unsigned int, OwnerDraw::WinData>::Get_Pointer(unsigned int const &key, OwnerDraw::WinData **value) const;
 
 
 // UnknownListEntry_6017c0::UnknownListEntry_6017c0(UnknownListEntry_6017c0 const &) (0x00601780): the 24-byte
@@ -8409,17 +8409,17 @@ template<> unsigned int WolDictionary<HWND, WNDPROC>::Key_Hash(HWND const &key) 
 // wlib Dictionary<HWND, WinData>::remove(key, value) out of line for the control registry: removes key,
 // passing its record back; the table shrinks (shrink() out of line, 0x006027E0) once its load falls to the
 // shrink threshold (0x00601C50).
-template bool WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Remove_Entry(unsigned int const &key, OwnerDraw::UnknownControlRecord *old_value);
+template bool WolDictionary<unsigned int, OwnerDraw::WinData>::Remove_Entry(unsigned int const &key, OwnerDraw::WinData *old_value);
 
 
 // wlib Dictionary<HWND, WinData>::expand out of line for the control registry: doubles the bucket count and
 // rehashes every node; a fixed-size table is left alone (0x00601F70).
-template void WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Grow_Table();
+template void WolDictionary<unsigned int, OwnerDraw::WinData>::Grow_Table();
 
 
 // wlib Dictionary::keyHash, the control registry's out-of-line instance (0x00602020): the template's own
 // instance (shared/wol_dictionary.hpp), emitted for the call sites /Ob2 refuses (see the template).
-template unsigned int WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Key_Hash(unsigned int const &key) const;
+template unsigned int WolDictionary<unsigned int, OwnerDraw::WinData>::Key_Hash(unsigned int const &key) const;
 
 
 // 00602040: pair-keyed active-message dictionary removal,607 code bytes +1 padding.
@@ -8577,12 +8577,12 @@ UnknownListState_6025a0::UnknownListState_6025a0(UnknownListState_6025a0 const &
 template void WolDictionary<HWND, WNDPROC>::Shrink_Table();
 
 
-// void WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Shrink_Table() (0x006027E0): the
+// void WolDictionary<unsigned int, OwnerDraw::WinData>::Shrink_Table() (0x006027E0): the
 // control registry 0x00A73640 (nodes of 0x208 bytes; called from Remove_Entry 0x00601C50, 0x005EC360 and
 // 0x005F8740). wlib Dictionary::shrink out of line, the template's own instance (the registry's atexit
 // destructor 0x005DEE00 expands the same body through Shrink_Buckets; RA2_WOL_DICTIONARY_SHRINK_ACCESSORS).
 
-template void WolDictionary<unsigned int, OwnerDraw::UnknownControlRecord>::Shrink_Table();
+template void WolDictionary<unsigned int, OwnerDraw::WinData>::Shrink_Table();
 
 
 // void WolDictionary<OwnerDraw::UnknownPairKey, int>::Shrink_Table() (0x00602890): the pair-keyed table
