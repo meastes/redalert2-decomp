@@ -252,8 +252,11 @@ Save_Game 0x006554A0 as the options menu's Save ends in; with
 `RA2_NATIVE_SAVE_LEAVE=1` the game is then left as the menu's Abort does. Ole32
 structured storage is ported (`port/src/storage.cpp`: IStorage, IStream,
 IPropertySetStorage, OleSaveToStream/OleLoadFromStream; one host file per
-storage in the port's own container format, `RA2NSTG1`; `RA2_NATIVE_STG_LOG=1`
-logs it). LZO1X's dictionary keeps 32-bit offsets natively (its 64 KB work
+storage in the port's own container format, `RA2NSTG2` (C6: version 2 saves
+MouseClass whole, its native sizeof instead of VC6's 0x4F3C bytes, which lost the
+Map/Mouse hierarchy's tail from every version 1 save; `RA2NSTG1` saves still load,
+MouseClass::Load reading 0x4F3C bytes of them as before, `ra2port_port_save_version`);
+`RA2_NATIVE_STG_LOG=1` logs it). LZO1X's dictionary keeps 32-bit offsets natively (its 64 KB work
 memory held 16,384 VC6 pointers), swizzle IDs are pointer-wide (the saved
 object address is 8 bytes natively), FindFirstFileA also lists the write
 directory (saved games), and the load dialog's list shows the saves' descriptions.
@@ -738,7 +741,11 @@ added when all those units lay it out alike (light views such as MapClass are le
 out). `size=` gives the original's object size (Size_Of slot 12, a locomotor's Size
 slot 9), and ctest `native-original-layouts` checks each type's i686 layout against
 it and that every member pairs (66 sizes; the five classes C5's probe found
-different match when taken from their Load units). `RA2_NATIVE_ORIGINAL_LOG=1`
+different match when taken from their Load units). A row can name the member
+function that reads the type and give `load=<address>`: when a rename leaves a listed
+name undefined, the check names the class that now carries that address, else the
+nearest RTTI and Load class names. The tool reads only the units `gen/units.cmake`
+lists (`gen/units` keeps files of earlier configures). `RA2_NATIVE_ORIGINAL_LOG=1`
 logs each conversion; a type read without a map is reported once on stderr
 (`original-save: no layout for ...`). `RA2_NATIVE_STG_LOG=1` logs the open of each
 original. All five of the user's saves (Allied 1, 2 twice, 3 twice) load from the
