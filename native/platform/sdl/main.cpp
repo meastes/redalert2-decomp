@@ -84,7 +84,19 @@ void save_app_settings()
     app_settings.values["fullscreen"] = ra2_sdl_host_fullscreen() ? "1" : "0";
     app_settings.save();
 }
+// The enhancements' settings (platform/sdl/enhancements.cpp): enh_* keys of this file,
+// never RA2.INI.
+std::string enhancement_get(const char *key) { return app_settings.get(key); }
+void enhancement_set(const char *key, const char *value)
+{
+    app_settings.values[key] = value;
+    app_settings.save();
 }
+}
+#endif
+#ifdef RA2_NATIVE_GAME
+#include <string>
+void ra2_enhancements_store(std::string (*get)(const char *), void (*set)(const char *, const char *));
 #endif
 
 int main(int argc, char **argv)
@@ -226,6 +238,7 @@ int main(int argc, char **argv)
             fprintf(stderr, "app: writes go to %s\n", game_writes.c_str());
         }
         ra2_sdl_host_options(true, app_settings.get("fullscreen") == "1", save_app_settings);
+        ra2_enhancements_store(enhancement_get, enhancement_set);
         atexit(save_app_settings);
         if (hostos::imports_game_files() && app_window) {
             // The touch app (Scout1248): the in-game resolution from the usable part of the
