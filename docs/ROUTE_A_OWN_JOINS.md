@@ -227,3 +227,25 @@ Left, with causes (stand-ins after this batch: 139 rows / 15,373 B; 0x005EAD00 n
   `namespace` block (ownrdraw) or symbol not found under the unit's state.
 - smartdeform 0x00687330/0x00687380: the unit's rows carry `data_bound_by`.
 - codex1's 30 placeholder redefinitions (C2011): not touched.
+
+## Lane S1 batch 2: convert class sweep and the Append_* container joins (base 65862f634)
+
+| What | Rows | Bytes |
+| --- | ---: | ---: |
+| convert: 40 seed scalar deleting destructors (20 `Blit*Alpha`, 18 `RLEBlit*Alpha`, `BlitTransXlat`, `RLEBlitTransXlat`, all `<unsigned short>`) become the compiler-generated `??_G` of each class's inline virtual destructor, emitted with its vtable (unit rows renamed, seed text removed; no join) | 40 | (in the unit already) |
+| convert: the 20 `BlitBackward` stand-ins whose headers define the member inline join as the COMDATs convert.cpp emits (DECISIONS "Header inline member the original emits as a COMDAT"; `emitted` note on each `joined` entry) | 20 | 900 |
+| `Append_*` seed views as `DynamicVectorClass<T>::Add`, emitted by the unit's own use of its list (container join; join-template's text: the unit without member switches, a description per member; only wave and ahandle2 had switches) | 18 | 1,440 |
+| **Joined** | **38** | **2,340** |
+
+29 of the joined rows (1,620 B) are under the unit's /GR. Every `Add<T*>` has the same bytes, so `T` was named from each row's callers inside its unit (the relocation of the original call site in the unit's object), never from the bytes.
+The rename and the join went into one `apply_rename` batch per step (renames + `modules` joins, own frozen
+bound). This is because the member has no source of its own, so it cannot be made exact in its own file first.
+
+Left (3 dead-view rows):
+- mapgen 0x0058EFF0: mapgen emits no `Add`; its callers are in rules.cpp and techtype.cpp (the row
+  is held for another unit);
+- netshare 0x005CD880: its callers are outside accepted rows (unit's use not provable yet);
+- uicmnds 0x006F8B40: the one caller in an accepted row does not relocate to an `Add` (inlined or
+  another call form); two candidate instantiations (`TechnoClass *`, `char const *`).
+
+Stand-ins after batch 2: 101 rows / 13,033 B.
