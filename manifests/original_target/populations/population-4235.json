@@ -4,8 +4,8 @@
     "id": "population-4235",
     "inventory_sha256": "3f54c0e551b036669c18b4d4a5d9e97c28493eca113b04be1d91fece82ac5cbd",
     "gaps_sha256": "9ef6f5269597739e9db790831568d18a6c710427f5d7be98f87bb75e668ae6b1",
-    "historical_population_sha256": "072a7d23e558f12a02c22bccb960db60e66e3bb01a1903b6ab5be311b5694ec5",
-    "historical_acceptance_sha256": "95f56c97fb7620ea6dfeb8580a4e4414a0439c602f485c67916c9bdbb508309e"
+    "historical_population_sha256": "f91b82dd08138c04c3d9e78556278430c347831dee4153a469615bbd3d8510a5",
+    "historical_acceptance_sha256": "b2e2eea665a92524a0a07185c004e0aeb210f45f6b408db31d72604ef3b6833e"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -7928,7 +7928,7 @@
     "?DrawTeamDropdown@MultiplayerGameMode@@UAEXPAUHWND__@@PBV?$DynamicVectorClass@PAVMultiMission@@@@PAVMultiMission@@@Z": 5993808,
     "?unknown_slot18@MultiplayerGameMode@@UAE_NHV?$DynamicVectorClass@H@@PBD1@Z": 5907408,
     "?unknown_set_dialog_item_text@@YIXJ@Z": 7657296,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "?Load@MouseClass@@UAEJPAUIStream@@@Z": 5895472,
     "?Load@SidebarClass@@UAEJPAUIStream@@@Z": 6824592,

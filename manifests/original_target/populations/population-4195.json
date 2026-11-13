@@ -4,8 +4,8 @@
     "id": "population-4195",
     "inventory_sha256": "31d639dbaf9424d5a06d0d3dff0394405aaf49af7f8c2ec587c0c470a7bde64e",
     "gaps_sha256": "c39982183334853b1d09bc43d6f8f5b7a3ee17249bfc4054e8b26a97dfef201c",
-    "historical_population_sha256": "af8e9fd62bf295e28346393d226641a5870ad4b18bf716a226af88dbe13ba5a7",
-    "historical_acceptance_sha256": "6740ba88e393a7549bdf0d55809dd642c2749711f1ba9277672459382cf669f2"
+    "historical_population_sha256": "1b28c0b00c525cdac33b63ceb31f07b2f37c3f75eb9a4ca616943011064570fc",
+    "historical_acceptance_sha256": "d75ff8c32cf9dbcb3fd30aec879fc9ab4cf78d1c6225324513d0bad125778715"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11614,11 +11614,10 @@
     "?unknown_move_window_600120@@YIXPAUHWND__@@HH@Z": 6291744,
     "?unknown_choice_dialog_600c80@@YI_NPBG@Z": 6294656,
     "?Draw_Cursor@ScoreClass@@QAEXHH@Z": 6714016,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "?Has_Saved_Games_0053c5c0@LoadOptionsClass@@QAE_NXZ": 5490112,
     "??1LoadOptionsClass@@UAE@XZ": 5484848,
-    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Fill_List_0053c040@LoadOptionsClass@@QAEXPAUHWND__@@@Z": 5488704,
     "?Seed_Land@MapGeneratorClass@@QAEXXZ": 5750432,
     "?Seed_Land_Type2@MapGeneratorClass@@QAEXXZ": 5753312,

@@ -4,8 +4,8 @@
     "id": "population-4244",
     "inventory_sha256": "a25b373685c33d93386dc1c0371af8d3ed37aaf1fa7d2a10d656151c70ed640d",
     "gaps_sha256": "8c2de6fda00f381424fdfdc96849cce3c291cfe014806ef443cb5d0247a5b382",
-    "historical_population_sha256": "8fceae4ba460aeffb639e79d68407d5088741d8091a657f8820a26895c0d390b",
-    "historical_acceptance_sha256": "d4fc031a8d1d64bc8b000234ef12f0ddba6d04ad07dd7927a6d4a75075c0b54e"
+    "historical_population_sha256": "6266918098ad804ec5e25d6e379e67542c30c275aefa5ae5bb6ab32da54e9d4e",
+    "historical_acceptance_sha256": "bc0b3be97741a8132a2c8aae5e3e8f5eeedfd6c9d4be7c0ac323d8c0a03433c5"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -576,7 +576,7 @@
     "__imp__SetTimer": 7972052,
     "__imp__timeGetTime": 7972132,
     "?unknown_set_dialog_item_text@@YIXJ@Z": 7657296,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "?unknown_slot28@InfantryClass@@UAEHPAVObjectClass@@_N@Z": 5264272,
     "?unknown_slot27@InfantryClass@@UAEHPBVCell@@_N1@Z": 5269072,

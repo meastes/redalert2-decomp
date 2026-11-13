@@ -4,8 +4,8 @@
     "id": "population-4258",
     "inventory_sha256": "cdfe2b5bbf767d244b3780a740b1cd5542eaa62455b233b10d1817a089248388",
     "gaps_sha256": "3752e1b60a0f7fb51c1419fd0c47bfb5f7beef2cba17ea20bcd1365a06c6ed4f",
-    "historical_population_sha256": "a23d8940aea867592a483babb49da0a6b280743c4b550cdff548a00acf6068a2",
-    "historical_acceptance_sha256": "6aece80f013235f4bdea130a2758f875fc5a7f975e1c0180cc3c7dc438fa4193"
+    "historical_population_sha256": "3715fb0a5e186b474b3086965bfbc181b0e01abbeaeb6e74ddf20150b56a07a3",
+    "historical_acceptance_sha256": "0c3f3d66794cbdd1b9cd8f3ac2e4dd47aa69d2107920a7ca37e5032f3fee3e94"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9326,7 +9326,7 @@
     "??_7NullModemConnClass@@6B@": 8025032,
     "?Write_To_Serial_Port@WinModemClass@@QAEXPAEH@Z": 7556208,
     "??_GNullModemConnClass@@UAEPAXI@Z": 6085840,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "?unknown_reset_globals_ab62e0@@YAXXZ": 6452016,
     "?unknown_ab62ec@@3HA": 11231980,
@@ -9473,7 +9473,6 @@
     "?unknown_active_object_7f4ccc@@3KA": 8342732,
     "?unknown_flag_abd48c@@3_NA": 11261068,
     "?unknown_block_abd488@@3PAXA": 11261064,
-    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "??1NullModemConnClass@@UAE@XZ": 6085520,
     "?Packet_Overhead_Size@NullModemConnClass@@SAHXZ": 6085808,
     "?Unknown_0063FE20@OwnerTalkClass@@QAEXH@Z": 6553120,

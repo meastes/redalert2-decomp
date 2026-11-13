@@ -283,7 +283,6 @@ __Z16Unknown_0063A690P10HouseClassiiiP9CellClassP13AbstractClassii	__Z24Create_A
 __Z16Unknown_0063B5B0i4Cell	__Z18Submit_Radar_Event14RadarEventType4Cell	0x0063B5B0	function	same address, IR signature zeroext i1 (i32, i64)
 __Z16Unknown_0063C6C0RK4Cell	__Z37RadarEventClass_unknown_remember_cellRK4Cell	0x0063C6C0	function	same address, IR signature void (ptr)
 __Z16Unknown_0063C790v	__Z35RadarEventClass_unknown_reset_cellsv	0x0063C790	function	same address, IR signature void ()
-__ZN14OwnerTalkClass14Reset_0063f070Ev	__ZN25UnknownOwnedList_0063f07014Reset_0063f070Ev	0x0063F070	function	same address, IR signature void (ptr)
 __Z16Unknown_0065C1F0i	__Z20Pause_Count_0065c1f0i	0x0065C1F0	function	same address, IR signature void (i32)
 __Z16Unknown_0065C310v	__Z22Release_Pause_0065c310v	0x0065C310	function	same address, IR signature void ()
 __ZN12NodeNameType18Get_Color_0066e2a0Ev	__ZN12NodeNameType14unknown_66e2a0Ev	0x0066E2A0	function	same address, IR signature i32 (ptr)

@@ -4,8 +4,8 @@
     "id": "population-3131",
     "inventory_sha256": "dcae65f86b47705e93450509c6060d40166c364b27329fd4f6ec0df665c34497",
     "gaps_sha256": "64f2d20582546adfc37681f307ee35a3bce5aa477fa903a8a96615eb195543a1",
-    "historical_population_sha256": "fe6ea1c0aba9be497bfda9200c1ea4f794c14d2059db251212217953fb77c51a",
-    "historical_acceptance_sha256": "37c561326e6d2c433f532b1b6e9f2fc31ae8cbf29be021ac88586010eed80e9f"
+    "historical_population_sha256": "5197d2747f29b1d7b6f1a9c9a39eebd1cc64a45d02d338908465776c9be09ead",
+    "historical_acceptance_sha256": "9b4ce1c798a4b2712fe79d4fb8f5dabe710515f9bacf934271bc2ab5432dba7c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1244,7 +1244,7 @@
     "?RadarEventClass_unknown_delete_all_63b890@@YAXXZ": 6535312,
     "?RadarEventClass_unknown_delete_all_63c640@@YAXXZ": 6538816,
     "?unknown_reset_flags_ab6831@@YAXXZ": 6540224,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?unknown_release@UnknownComHolder_00658050@@QAEXXZ": 6651984,
     "?unknown_release@UnknownComHolder_0065b2a0@@QAEXXZ": 6664864,
     "?unknown_find_or_make_palette@@YIHPBDABVHSVClass@@PAX2H@Z": 6700192,
