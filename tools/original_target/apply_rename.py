@@ -44,6 +44,10 @@ still joins the module's translation unit: it keeps the population that froze it
 population's pass (canonical.bound_population). Nothing else is relaxed: same option
 set, the unit's table has precedence, neither population has a closed compiler-output
 policy, and the row must reproduce its complete extent in the module's unit.
+`"joins_options": "unit_gr"` lets a row frozen without /GR take the unit's /GR;
+`"joins_options": "unit"` lets a row frozen under any other recorded option set take the
+unit's (docs/DECISIONS.md "Stand-ins frozen under another optimisation option than their
+unit"; refile_unit.py join-own --adopt-options checks that the unit's set is evidenced).
 `flags` sets row fields on every row of a source (a judgment-call flag such as
 `declarations_only` that the changed text requires; canonical.validate_catalog checks it).
 A module item may also give `inline_asm_citation`: {entry: [citation, ...]} for its
@@ -222,12 +226,17 @@ def gr_only_difference(row_options, unit_options):
     return '/GR' in unit_options and [o for o in unit_options if o != '/GR'] == list(row_options)
 
 
-def join_rows(catalog, module, rows, joins, config, own_bound=False, adopt_gr=False):
+def join_rows(catalog, module, rows, joins, config, own_bound=False, adopt_gr=False, adopt_options=False, renumber=None):
     """Move the `joins` rows into the module's population (see the module docstring);
     return the populations they leave. `own_bound`: a row the module population's pass
     does not freeze equally keeps its own frozen population as `bound_population`.
     `adopt_gr` (`"joins_options": "unit_gr"`): a row whose option set is the unit's without
-    /GR joins and takes the unit's options (it must still reproduce its complete extent)."""
+    /GR joins and takes the unit's options (it must still reproduce its complete extent).
+    `adopt_options` (`"joins_options": "unit"`): a row under any other recorded option set
+    takes the unit's options (the same condition).
+    `renumber` ({entry: {old: new}}, `"joins_renumber"`): a joining row's unit-counter names
+    (`_$E<n>`, `_$S<n>`) take the numbers refile_unit.py gave them past the unit's, so the
+    re-binding after the compile (rebind_initializers) never meets two rows with one name."""
     home = {r['population'] for r in rows if r['entry'] not in joins}
     if len(home) != 1:
         raise SystemExit('%s: regions of several populations' % module)
@@ -242,8 +251,18 @@ def join_rows(catalog, module, rows, joins, config, own_bound=False, adopt_gr=Fa
         if row['entry'] not in joins or row['population'] == pid:
             continue
         name = '%s: join %08x' % (module, row['entry'])
+        mapping = (renumber or {}).get(row['entry'])
+        if mapping:
+            if any(not COMPILER_NUMBERED.match(n) or not COMPILER_NUMBERED.match(v) for n, v in mapping.items()):
+                raise SystemExit('%s: joins_renumber names only compiler-numbered names' % name)
+            for key in ('symbol', 'symbol_prefix'):
+                row[key] = mapping.get(row.get(key), row.get(key))
+            for relocation in row.get('relocations') or []:
+                relocation['symbol'] = mapping.get(relocation['symbol'], relocation['symbol'])
+            if row.get('references'):
+                row['references'] = {mapping.get(n, n): v for n, v in row['references'].items()}
         if row['options'] != options:
-            if not (adopt_gr and gr_only_difference(row['options'], options)):
+            if not (adopt_options or (adopt_gr and gr_only_difference(row['options'], options))):
                 raise SystemExit('%s: recorded under another option set' % name)
             row['options'] = list(options)
         frozen = row.get('bound_population', row['population'])
@@ -271,8 +290,11 @@ def join_rows(catalog, module, rows, joins, config, own_bound=False, adopt_gr=Fa
         # donor population's whole table (another unit's COMDAT copies of the unit's own
         # names would re-bind the unit's vtables and stand-ins).
         brought = own if 'bound_population' in row else {**(row.get('references') or {}), **own}
+        # A renumbered row's unit-counter names are its own placeholders (no unit name has their
+        # numbers): it brings them, so the re-binding after the compile finds their addresses.
+        placeholders = set((mapping or {}).values())
         for symbol, target in sorted(brought.items()):
-            if not COMPILER_NUMBERED.match(symbol):
+            if not COMPILER_NUMBERED.match(symbol) or symbol in placeholders:
                 table.setdefault(symbol, target)
         left.add(row['population'])
         row['population'] = pid
@@ -302,10 +324,11 @@ def apply_modules(catalog, spec, files, removed, config=None):
         if joins:
             if item.get('joins_bound', 'equal') not in ('equal', 'own'):
                 raise SystemExit('%s: joins_bound is "equal" or "own"' % module)
-            if item.get('joins_options', 'same') not in ('same', 'unit_gr'):
-                raise SystemExit('%s: joins_options is "same" or "unit_gr"' % module)
+            if item.get('joins_options', 'same') not in ('same', 'unit_gr', 'unit'):
+                raise SystemExit('%s: joins_options is "same", "unit_gr" or "unit"' % module)
             affected |= join_rows(catalog, module, rows, joins, config, item.get('joins_bound') == 'own',
-                                  item.get('joins_options') == 'unit_gr')
+                                  item.get('joins_options') == 'unit_gr', item.get('joins_options') == 'unit',
+                                  {int(e, 16): m for e, m in item.get('joins_renumber', {}).items()})
         if len({r['population'] for r in rows}) != 1:
             raise SystemExit('%s: regions of several populations' % module)
         files[module] = (REPOSITORY / item['draft']).read_bytes()

@@ -257,6 +257,104 @@ class JoinRowsOwnBoundTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, 'another option set'):
             self.join(own_bound=True)
 
+    def test_adopt_options_takes_the_units_set_and_adopt_gr_alone_does_not(self):
+        o1 = ['/O1', '/Ob2', '/G5', '/Gy']
+        self.catalog['regions'][1]['options'] = list(o1)
+        with self.assertRaisesRegex(SystemExit, 'another option set'):
+            self.join(own_bound=True, adopt_gr=True)
+        self.assertEqual(self.join(own_bound=True, adopt_options=True), {'population-2'})
+        self.assertEqual(self.catalog['regions'][1]['options'], OPTIONS)
+
+
+class UnitCounterRenumberTests(unittest.TestCase):
+    """join-own: a joining row's `_$E<n>`/`_$S<n>` names take numbers the unit does not use."""
+    def test_names_move_past_the_unit_and_donors_stay_apart(self):
+        members = [dict(symbol='_$E7', symbol_prefix='_$E7', relocations=[dict(symbol='_$E9', target=1)])]
+        candidates = {
+            0x10: dict(population='population-2', symbol='_$E4', symbol_prefix='_$E4',
+                       relocations=[dict(symbol='_$E2', target=0x20), dict(symbol='_atexit', target=5)]),
+            0x20: dict(population='population-2', symbol='_$E2', symbol_prefix='_$E2', relocations=[]),
+            0x30: dict(population='population-3', symbol='_$E4', symbol_prefix='_$E4', relocations=[])}
+        chunks = {0x10: '// @ref _$E2=00000020\nWstring w;', 0x20: '// destructor', 0x30: ''}
+        renumber = refile_unit.renumber_counted(candidates, chunks, members, {'_$S11': 3}, 'x // @ref _$E12=1')
+        self.assertEqual(renumber[0x10], {'_$E2': '_$E100013', '_$E4': '_$E100014'})
+        self.assertIs(renumber[0x10], renumber[0x20])            # one block per donor population
+        self.assertEqual(renumber[0x30], {'_$E4': '_$E100015'})
+        row = refile_unit.renumbered_row(candidates[0x10], renumber[0x10])
+        self.assertEqual((row['symbol'], [r['symbol'] for r in row['relocations']]), ('_$E100014', ['_$E100013', '_atexit']))
+        self.assertEqual(candidates[0x10]['symbol'], '_$E4')     # the catalog row is untouched
+        text = refile_unit.renumbered_text(chunks[0x10], renumber[0x10])
+        self.assertEqual(text, '// @ref _$E100013=00000020\nWstring w;')
+        self.assertEqual(refile_unit.counted_references(row, text), {'_$E100013': 0x20})
+
+    def test_join_rows_applies_the_renumbering(self):
+        catalog = dict(populations=[dict(id='population-1'), dict(id='population-2')], regions=[
+            dict(entry=0x10, population='population-1', source='m', options=list(OPTIONS), references={},
+                 relocations=[], source_order=1, symbol='_$E1', symbol_prefix='_$E1'),
+            dict(entry=0x40, population='population-2', source='s', options=list(OPTIONS), references={'_$E2': 0x60},
+                 relocations=[dict(symbol='_$E2', target=0x60)], source_order=2, symbol='_$E1',
+                 symbol_prefix='_$E1')])
+        config = dict(populations={})
+        saved = apply_rename.frozen_bounds
+        self.addCleanup(setattr, apply_rename, 'frozen_bounds', saved)
+        apply_rename.frozen_bounds = lambda config: (lambda pid, row: ('own', None) if pid == 'population-2' else None)
+        apply_rename.join_rows(catalog, 'm', catalog['regions'], {0x40}, config, own_bound=True,
+                               renumber={0x40: {'_$E1': '_$E5', '_$E2': '_$E6'}})
+        row = catalog['regions'][1]
+        self.assertEqual((row['symbol'], row['symbol_prefix'], row['relocations'][0]['symbol']), ('_$E5', '_$E5', '_$E6'))
+        # the placeholder it relocates to is bound in the unit's table (the re-binding needs its address)
+        self.assertEqual(catalog['regions'][0]['references'].get('_$E6'), 0x60)
+
+
+class AdoptOptionsTests(unittest.TestCase):
+    """refile_unit.py join-own --adopt-options (docs/DECISIONS.md "Stand-ins frozen under another
+    optimisation option than their unit")."""
+    O1 = ['/O1', '/Ob2', '/G5', '/Gy']
+
+    def test_notes_name_the_frozen_set(self):
+        self.assertIsNone(refile_unit.options_note(OPTIONS, OPTIONS))
+        self.assertEqual(refile_unit.options_note(OPTIONS, OPTIONS + ['/GR']),
+                         "joined under the unit's /GR (frozen without it)")
+        self.assertEqual(refile_unit.options_note(self.O1, OPTIONS + ['/GR']),
+                         "joined under the unit's options (frozen under /O1 /Ob2 /G5 /Gy)")
+        # a row frozen with /GR in a unit without it is another option set, not the /GR case
+        self.assertEqual(refile_unit.options_note(OPTIONS + ['/GR'], OPTIONS),
+                         "joined under the unit's options (frozen under /O2 /Ob2 /G5 /Gy /GR)")
+
+    def test_other_options_excludes_the_same_set_and_the_units_gr(self):
+        self.assertFalse(refile_unit.other_options(OPTIONS, OPTIONS))
+        self.assertFalse(refile_unit.other_options(OPTIONS, OPTIONS + ['/GR']))
+        self.assertTrue(refile_unit.other_options(self.O1, OPTIONS))
+        self.assertTrue(refile_unit.other_options(OPTIONS + ['/GR'], OPTIONS))
+
+    def test_a_row_stays_out_unless_unit_rows_differ_under_its_set(self):
+        candidates = {0x10: dict(options=list(self.O1)), 0x20: dict(options=OPTIONS + ['/Gr']),
+                      0x30: dict(options=list(OPTIONS))}
+        chunks = {e: 'text' for e in candidates}
+        refused = {}
+        evidence = {tuple(self.O1): (3, 9), tuple(OPTIONS + ['/Gr']): (0, 9)}
+        refile_unit.refuse_unevidenced(candidates, chunks, refused, evidence)
+        self.assertEqual(sorted(candidates), [0x10, 0x30])
+        self.assertEqual(sorted(chunks), [0x10, 0x30])
+        self.assertRegex(refused[0x20], 'not evidenced against /O2 /Ob2 /G5 /Gy /Gr')
+
+    def test_evidence_compiles_the_unit_unchanged_under_each_set(self):
+        calls = []
+
+        def compile_(config, catalog, pid, module, text, folder, options=None):
+            calls.append((text, tuple(options)))
+            return (None if options == ['/O2', '/Ob1', '/G5', '/Gy'] else 'obj'), '', 0
+        saved = refile_unit.screen_compile, refile_unit.screen_rows
+        self.addCleanup(lambda: setattr(refile_unit, 'screen_compile', saved[0]) or
+                        setattr(refile_unit, 'screen_rows', saved[1]))
+        refile_unit.screen_compile = compile_
+        refile_unit.screen_rows = lambda audit, obj, rows, table, bounds: {rows[0]['entry']: 'differs'}
+        members = [dict(entry=1), dict(entry=2)]
+        out = refile_unit.option_evidence({}, {}, None, 'u', 'm', 'p', members, lambda path: 'UNIT TEXT', {},
+                                          {tuple(self.O1), ('/O2', '/Ob1', '/G5', '/Gy')}, Path('/nonexistent'))
+        self.assertEqual(out, {tuple(self.O1): (1, 2), ('/O2', '/Ob1', '/G5', '/Gy'): (2, 2)})
+        self.assertEqual({text for text, _ in calls}, {'UNIT TEXT'})
+
 
 class ContainerJoinTests(unittest.TestCase):
     MODULE = ('// unit\n#include "shared/vector_class.hpp"\n\n'

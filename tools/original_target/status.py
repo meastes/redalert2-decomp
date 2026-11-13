@@ -67,23 +67,39 @@ def own_bound_line(catalog):
 
 
 JOINED_UNDER_GR = "joined under the unit's /GR"
+JOINED_UNDER_OPTIONS = "joined under the unit's options"
+
+
+def joined_under(prefix, repository=None):
+    """(rows, bytes, units) of joined rows whose manifest note starts with `prefix`."""
+    path = (repository or Path(__file__).resolve().parents[2]) / 'manifests/original_target/modules.json'
+    modules = json.loads(path.read_text()) if path.exists() else {}
+    rows = [(u, j) for u, item in modules.items() for j in item.get('joined', [])
+            if str(j.get('options', '')).startswith(prefix)]
+    return len(rows), sum(j.get('bytes', 0) for _, j in rows), len({u for u, _ in rows})
 
 
 def joined_under_gr(repository=None):
     """(rows, bytes, units) of rows that joined their unit only by taking the unit's /GR
     (docs/DECISIONS.md "Own-bound joins widened"; the manifest note on each joined entry)."""
-    path = (repository or Path(__file__).resolve().parents[2]) / 'manifests/original_target/modules.json'
-    modules = json.loads(path.read_text()) if path.exists() else {}
-    rows = [(u, j) for u, item in modules.items() for j in item.get('joined', [])
-            if str(j.get('options', '')).startswith(JOINED_UNDER_GR)]
-    return len(rows), sum(j.get('bytes', 0) for _, j in rows), len({u for u, _ in rows})
+    return joined_under(JOINED_UNDER_GR, repository)
+
+
+def joined_under_options(repository=None):
+    """(rows, bytes, units) of rows frozen under another option set than their unit's (more than
+    /GR) that joined under the unit's (docs/DECISIONS.md "Stand-ins frozen under another
+    optimisation option than their unit"; note "joined under the unit's options (frozen under X)")."""
+    return joined_under(JOINED_UNDER_OPTIONS, repository)
 
 
 def joined_under_gr_line():
     rows, body, units = joined_under_gr()
+    other = joined_under_options()
     return ('| Rows joined under the unit\'s /GR (frozen without /GR; every RTTI structure the unit emits still '
-            'proven at its original address; manifest note "joined under the unit\'s /GR") | {:,} rows, {:,} bytes, '
-            '{:,} units |'.format(rows, body, units))
+            'proven at its original address; manifest note "joined under the unit\'s /GR") / under the unit\'s '
+            'options (frozen under another option set; the unit\'s set evidenced by its own rows; manifest note '
+            '"joined under the unit\'s options (frozen under X)") | /GR: {:,} rows, {:,} bytes, {:,} units; '
+            'options: {:,} rows, {:,} bytes, {:,} units |'.format(rows, body, units, *other))
 
 
 def address_named_line(catalog):

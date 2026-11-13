@@ -1280,9 +1280,10 @@ def screen_errors(log, spans, offset=0):
     return inside, outside
 
 
-def screen_compile(config, catalog, pid, module, text, folder):
+def screen_compile(config, catalog, pid, module, text, folder, options=None):
     """Compile the unit's compile group with `text` as the module source (as build.py joins
-    it); (object path or None, compile log, lines ahead of the module text)."""
+    it); (object path or None, compile log, lines ahead of the module text). `options`: compile
+    under that option set instead of the group's (the option-evidence screen of join-own)."""
     from build import compile_units
     from canonical import compiler_arguments
     from canonical import separate_unit_populations
@@ -1301,7 +1302,7 @@ def screen_compile(config, catalog, pid, module, text, folder):
     source = folder / 'accepted.cpp'
     source.write_bytes(b'\n'.join(parts))
     unit = dict(cwd=folder, source=source, obj=folder / 'accepted.obj', log=folder / 'compile.log',
-                returncode=folder / 'returncode.txt', args=compiler_arguments(rows[0]['options']))
+                returncode=folder / 'returncode.txt', args=compiler_arguments(options or rows[0]['options']))
     compile_units(config, folder, [unit], 'screen', parallel=False)
     log = (folder / 'compile.log').read_text(errors='replace') if (folder / 'compile.log').exists() else ''
     ok = (folder / 'returncode.txt').exists() and (folder / 'returncode.txt').read_text().strip() == '0'
@@ -1795,7 +1796,160 @@ def dead_view_files(cache={}):
     return cache['files']
 
 
-def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, adopt_gr=False, refuse=None):
+# A unit-counter name (`_$E<n>` initializer or atexit destructor, `_$S<n>` guard flag): its
+# number is never an identity (initializer_rebind.py), so a joining row's names, numbered by its
+# own population's compile, take numbers no name of the unit uses before the compile; the
+# re-binding by content then gives them the unit's fresh names (apply_rename, own_join_screen).
+UNIT_COUNTED = re.compile(r'^_\$([ES])(\d+)$')
+UNIT_COUNTED_TOKEN = re.compile(r'_\$[ES](\d+)')
+PLACEHOLDER_OFFSET = 100000
+REF_BINDING = re.compile(r'@ref\s+([^\s=]+)=(?:0x)?([0-9a-fA-F]+)')
+
+
+def counted_names(row, text=''):
+    """The `_$E<n>`/`_$S<n>` names a row uses (symbol, prefix, relocations, references, @ref lines)."""
+    names = {row.get('symbol'), row.get('symbol_prefix')}
+    names |= {r.get('symbol') for r in row.get('relocations') or []}
+    names |= set(row.get('references') or {})
+    names |= {n for n, _ in REF_BINDING.findall(text)}
+    return {n for n in names if n and UNIT_COUNTED.match(n)}
+
+
+def renumber_counted(candidates, chunks, members, table, module_text):
+    """{entry: {old: new}}: the unit-counter names of the joining rows, renumbered past every
+    number the unit's rows, table and text use (one block per donor population, so two donors'
+    `_$E4` stay apart; an initializer and the destructor it registers keep their pairing)."""
+    used = [int(m) for m in UNIT_COUNTED_TOKEN.findall(module_text)]
+    for row in members:
+        used += [int(UNIT_COUNTED.match(n).group(2)) for n in counted_names(row)]
+    used += [int(UNIT_COUNTED.match(n).group(2)) for n in table if UNIT_COUNTED.match(n)]
+    # Far past the unit's own numbers: a placeholder must never equal a name the fresh compile
+    # gives (initializer_rebind keeps an unchanged name when content binds several candidates).
+    following = max(used + [0]) + 1 + PLACEHOLDER_OFFSET
+    by_population = collections.defaultdict(set)
+    for e, row in candidates.items():
+        by_population[row['population']] |= counted_names(row, chunks.get(e, ''))
+    mappings = {}
+    for population in sorted(by_population):
+        mapping = {}
+        for name in sorted(by_population[population], key=lambda n: (int(UNIT_COUNTED.match(n).group(2)), n)):
+            mapping[name] = '_$%s%d' % (UNIT_COUNTED.match(name).group(1), following)
+            following += 1
+        mappings[population] = mapping
+    return {e: mappings[row['population']] for e, row in candidates.items() if mappings[row['population']]}
+
+
+def renumbered_row(row, mapping):
+    """A copy of `row` with its unit-counter names renamed by `mapping`."""
+    import copy
+    out = copy.deepcopy(row)
+    for key in ('symbol', 'symbol_prefix'):
+        if out.get(key) in mapping:
+            out[key] = mapping[out[key]]
+    for r in out.get('relocations') or []:
+        r['symbol'] = mapping.get(r['symbol'], r['symbol'])
+    if out.get('references'):
+        out['references'] = {mapping.get(n, n): v for n, v in out['references'].items()}
+    return out
+
+
+def renumbered_text(text, mapping):
+    """`// @ref` lines of a joining row's text with its unit-counter names renamed."""
+    import initializer_rebind
+    return initializer_rebind.rebind_source_refs(text, mapping)
+
+
+def counted_references(row, text):
+    """{name: address} of the unit-counter names a (renumbered) joining row binds: its @ref
+    lines and relocation receipts (join_references leaves these out)."""
+    out = {}
+    for relocation in row.get('relocations') or []:
+        if UNIT_COUNTED.match(relocation['symbol']):
+            out.setdefault(relocation['symbol'], relocation['target'])
+    for name, value in REF_BINDING.findall(text):
+        if UNIT_COUNTED.match(name):
+            out.setdefault(name, int(value, 16))
+    return out
+
+
+def rebound_for_screen(coff, rows, table, original):
+    """(rows, table) copies with the unit-counter names re-bound to the fresh object by content
+    and position (initializer_rebind.group_mapping), as apply_rename re-binds them after its
+    compile; the rows unchanged when nothing moves."""
+    import copy
+    import initializer_rebind
+    if not initializer_rebind.uses_initializers(rows, table):
+        return rows, table
+    shared = dict(table)
+    copies = []
+    for row in rows:
+        clone = copy.deepcopy(dict(row, references=None))
+        clone['references'] = shared
+        copies.append(clone)
+    mapping = initializer_rebind.group_mapping(coff, copies, shared, original)
+    if mapping:
+        initializer_rebind.rebind_rows(copies, mapping)
+    return copies, (copies[0]['references'] if copies else shared)
+
+
+def record_option_causes(item, causes):
+    """Residuals of a module item recorded as "another option set" take the cause measured by a
+    join-own --adopt-options run ({entry: cause}); other residuals keep theirs."""
+    out = []
+    for r in item.get('residuals', []):
+        e = int(r['entry'], 16)
+        if e in causes and 'another option set' in r.get('cause', ''):
+            r = dict(r, cause='held by %s; not joined: %s' % (r['population'], scrub_cause(causes[e])))
+        out.append(r)
+    item['residuals'] = out
+
+
+def options_note(row_options, unit_options):
+    """The manifest note of a row joined under its unit's option set, or None (same set)."""
+    if list(row_options) == list(unit_options):
+        return None
+    if apply_rename.gr_only_difference(row_options, unit_options):
+        return 'joined under the unit\'s /GR (frozen without it)'
+    return 'joined under the unit\'s options (frozen under %s)' % ' '.join(row_options)
+
+
+def other_options(row_options, unit_options):
+    """True when a row's frozen option set differs from its unit's by more than the unit's /GR
+    (the `--adopt-options` case)."""
+    return list(row_options) != list(unit_options) and not apply_rename.gr_only_difference(row_options, unit_options)
+
+
+def option_evidence(config, catalog, audit, unit, module, pid, members, read, table, option_sets, folder):
+    """{option set (tuple): (unit rows that differ, unit rows)} : the unit compiled unchanged
+    under each other option set. The unit's own set is evidenced against X only when some of
+    its rows reproduce under its own set and not under X (docs/DECISIONS.md "Stand-ins frozen
+    under another optimisation option than their unit")."""
+    out = {}
+    for n, options in enumerate(sorted(option_sets)):
+        obj, log, _ = screen_compile(config, catalog, pid, module, read(module), folder / ('options-%02d' % n),
+                                     options=list(options))
+        if obj is None:
+            out[options] = (len(members), len(members))      # the unit does not even compile under X
+            continue
+        out[options] = (len(screen_rows(audit, obj, members, table, None)), len(members))
+    return out
+
+
+def refuse_unevidenced(candidates, chunks, refused, evidence):
+    """Move the candidates whose frozen option set the unit's set is not evidenced against
+    (option_evidence: no unit row differs under it) to `refused`. Rows whose set has no
+    evidence entry (the unit's own set, or the unit's /GR only) stay."""
+    for e, row in list(candidates.items()):
+        differ, total = evidence.get(tuple(row['options']), (1, 1))
+        if not differ:
+            refused[e] = ('the unit\'s option set is not evidenced against %s (all %d unit rows reproduce '
+                          'under it too)' % (' '.join(row['options']), total))
+            candidates.pop(e)
+            chunks.pop(e)
+
+
+def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, adopt_gr=False, refuse=None,
+                  adopt_options=False):
     """(candidates {entry: row}, chunks {entry: text}, refused {entry: cause}, table, pid) for the
     split rows of `unit` of the given split classes."""
     module = item['source']
@@ -1811,7 +1965,14 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
     # A unit whose rows carry a data_bound_by declaration (canonical.validate_data_bound_by: on
     # every row of the source) is not joined into: the joining row would need that flag too.
     bound_by = any(r.get('data_bound_by') for r in members)
+    facts = holder_facts(catalog)
+    leaving = collections.Counter(r.get('population') for r in item.get('residuals', []) if r.get('kind') == 'split')
     for _, residual, key in classify_split_rows([item], read, catalog):
+        # A comment-only row (an atexit destructor, an initializer another source of its
+        # population emits) of the unit's own second population moves with its emitter.
+        if key == 'emitted' and 'own_population' in classes and \
+                holder_class(residual, item, facts, leaving) == 'own_population':
+            key = 'own_population'
         if key not in classes:
             continue
         if bound_by:
@@ -1825,7 +1986,9 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
             continue
         text = read(row['source'])
         own = own_lines(text, state)
-        if row['options'] != options and not (adopt_gr and apply_rename.gr_only_difference(row['options'], options)):
+        # --adopt-options reaches stand-ins only (the ruling's scope); other classes keep the /GR rule
+        if row['options'] != options and not (adopt_options and key == 'stand_in') and not (
+                adopt_gr and apply_rename.gr_only_difference(row['options'], options)):
             refused[row['entry']] = 'another option set (%s)' % ' '.join(row['options'])
         elif counts[row['source']] > 1:
             refused[row['entry']] = 'its file holds several rows (%s)' % row['source']
@@ -1860,8 +2023,15 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
             refused[e] = bad[candidates[e]['source']]
             candidates.pop(e)
             chunks.pop(e)
+    # unit-counter names (_$E<n>, _$S<n>) take numbers the unit does not use (renumber_counted)
+    renumber = renumber_counted(candidates, chunks, members, table, module_text)
+    for e, mapping in renumber.items():
+        candidates[e] = dict(renumbered_row(candidates[e], mapping), renumber=mapping)
+        chunks[e] = renumbered_text(chunks[e], mapping)
     for e, row in candidates.items():
         table.update(join_references(dict(row, references={}), table))
+        for name, target in counted_references(row, chunks[e]).items():
+            table.setdefault(name, target)
     return candidates, chunks, refused, table, pid
 
 
@@ -1884,8 +2054,11 @@ def own_join_screen(config, catalog, audit, unit, module, pid, members, read, ca
             log.append(dict(screen=counter[0], rows=len(subset), compiled=False, inside=len(inside),
                             outside=outside[:3]))
             return None, inside, outside
-        missed = screen_rows(audit, obj, [candidates[e] for e in subset], table, None)
-        missed_members = screen_rows(audit, obj, members, table, None)
+        from coff import Coff
+        rows, bound = rebound_for_screen(Coff(obj.read_bytes()), members + [candidates[e] for e in sorted(subset)],
+                                         table, audit.original)
+        missed = screen_rows(audit, obj, rows[len(members):], bound, None)
+        missed_members = screen_rows(audit, obj, rows[:len(members)], bound, None)
         log.append(dict(screen=counter[0], rows=len(subset), compiled=True, differ=len(missed),
                         unit_rows_differ=['%08x' % e for e in sorted(missed_members)][:8]))
         return (missed, missed_members), None, None
@@ -1940,11 +2113,16 @@ def own_join_screen(config, catalog, audit, unit, module, pid, members, read, ca
 
 
 def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attempts=80, apply_attempts=8, adopt_gr=False,
-             refuse=None):
+             refuse=None, adopt_options=False):
     """Own-bound joins of code-bearing split rows (stand-ins, the unit's own second population)
     for several units: each unit is screened alone, then every unit's draft goes into one
     apply_rename batch (`joins_bound: own`); a row that differs in the batch leaves and the batch
-    runs again. Writes a report with rows, bytes and causes per class."""
+    runs again. Writes a report with rows, bytes and causes per class.
+    `adopt_options` (implies `adopt_gr`): rows frozen under another option set join under the
+    unit's, only when the unit compiled unchanged under the row's set loses some of its own
+    rows (the unit's set is evidenced, not chosen for the joining rows); the report lists that
+    evidence per unit."""
+    adopt_gr = adopt_gr or adopt_options
     started = time.monotonic()
     config = json.loads(Path(config_path).read_text())
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
@@ -1967,10 +2145,17 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
         closure = include_closure(read(module).encode(), headers, {})
         classes_of = {int(r['entry'], 16): k for _, r, k in classify_split_rows([item], read, catalog)}
         candidates, chunks, refused, table, pid = own_join_plan(catalog, config, unit, item, read, closure, classes, fixups,
-                                                                adopt_gr, refuse)
+                                                                adopt_gr, refuse, adopt_options)
         members = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
         log = []
         exact, flipped = {}, {}
+        evidence = {}
+        if adopt_options and candidates:
+            unit_options = members[0]['options']
+            sets = {tuple(r['options']) for r in candidates.values() if other_options(r['options'], unit_options)}
+            evidence = option_evidence(config, catalog, audit, unit, module, pid, members, read, table, sets,
+                                       folder / unit / 'options')
+            refuse_unevidenced(candidates, chunks, refused, evidence)
         if candidates:
             exact, flipped = own_join_screen(config, catalog, audit, unit, module, pid, members, read, candidates,
                                              chunks, table, folder / unit, attempts, log)
@@ -1978,7 +2163,8 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
             unit, len(candidates), len(exact), len(refused), len(flipped)), flush=True)
         plan[unit] = dict(module=module, entries=[r['entry'] for r in members], candidates=exact,
                           chunks={e: chunks[e] for e in exact}, causes={**refused, **flipped}, classes=classes_of)
-        report_units[unit] = dict(screens=log)
+        report_units[unit] = dict(screens=log, option_evidence={
+            ' '.join(k): dict(unit_rows_differ=v[0], unit_rows=v[1]) for k, v in sorted(evidence.items())})
     by_entry = {r['entry']: r for r in catalog['regions']}
     applied, joined = 0, None
     while not dry_run and any(p['candidates'] for p in plan.values()) and applied < apply_attempts:
@@ -1995,7 +2181,11 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
             spec_modules[p['module']] = dict(draft=draft.relative_to(REPOSITORY).as_posix(),
                                              regions=['%08x' % e for e in p['entries']],
                                              joins=['%08x' % e for e in sorted(p['candidates'])], joins_bound='own',
-                                             **(dict(joins_options='unit_gr') if adopt_gr else {}))
+                                             **({'joins_renumber': {'%08x' % e: r['renumber'] for e, r in
+                                                                    sorted(p['candidates'].items()) if r.get('renumber')}}
+                                                if any(r.get('renumber') for r in p['candidates'].values()) else {}),
+                                             **(dict(joins_options='unit') if adopt_options else
+                                                dict(joins_options='unit_gr') if adopt_gr else {}))
         catalog_io.write_text_lf(attempt / 'spec.json', json.dumps(dict(
             name='join-own-batch-%02d' % applied, renames={}, modules=spec_modules), indent=1) + '\n')
         result = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('apply_rename.py')),
@@ -2046,8 +2236,9 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
                              joined_bytes=sum(r['body_bytes'] for r in p['candidates'].values()) if (joined or dry_run) else 0,
                              classes={'%08x' % e: k for e, k in p['classes'].items() if k in classes},
                              causes={'%08x' % e: c for e, c in sorted(p['causes'].items())},
-                             screens=report_units[unit]['screens'])
-    report = dict(dry_run=dry_run, adopt_gr=adopt_gr, applied=bool(joined), apply_attempts=applied, units=summary,
+                             screens=report_units[unit]['screens'],
+                             option_evidence=report_units[unit]['option_evidence'])
+    report = dict(dry_run=dry_run, adopt_gr=adopt_gr, adopt_options=adopt_options, applied=bool(joined), apply_attempts=applied, units=summary,
                   rows=sum(len(s['joined']) for s in summary.values()),
                   bytes=sum(s['joined_bytes'] for s in summary.values()), seconds=round(time.monotonic() - started, 1))
     folder.mkdir(parents=True, exist_ok=True)
@@ -2062,8 +2253,9 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
                 item['joined'].append(collections.OrderedDict(entry='%08x' % e, bytes=row['body_bytes'],
                                                               population=row['population'],
                                                               bound='own frozen bound (%s)' % row['population']))
-                if adopt_gr and row['options'] != catalog_options[p['module']]:
-                    item['joined'][-1]['options'] = 'joined under the unit\'s /GR (frozen without it)'
+                note = options_note(row['options'], catalog_options[p['module']]) if adopt_gr else None
+                if note:
+                    item['joined'][-1]['options'] = note
                 moved[row['source']] = p['module']
                 chunks[row['source']] = p['chunks'][e]
             residuals = []
@@ -2082,6 +2274,11 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
         subprocess.run([sys.executable, '-B', str(REPOSITORY / 'native/tools/initterm_manifest.py')], cwd=REPOSITORY,
                        capture_output=True, text=True)
         report.update(native=native, native_problems=problems)
+    elif not dry_run and adopt_options:
+        # nothing joined: the rows recorded as "another option set" get their measured causes
+        for unit, p in plan.items():
+            record_option_causes(modules[unit], p['causes'])
+        catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
     catalog_io.write_text_lf(folder / 'report.json', json.dumps(report, indent=1) + '\n')
     print('join-own: %d rows, %d bytes (%s); report %s' % (report['rows'], report['bytes'],
                                                          'applied' if joined else 'not applied', folder / 'report.json'))
@@ -2338,6 +2535,9 @@ def main():
                    help='a row that does not try, with the cause recorded (e.g. one the native build refuses)')
     p.add_argument('--adopt-gr', action='store_true',
                    help='a row whose option set is the unit\'s without /GR joins under the unit\'s options')
+    p.add_argument('--adopt-options', action='store_true',
+                   help='(implies --adopt-gr) a row frozen under another option set joins under the unit\'s, when the '
+                        'unit compiled under the row\'s set loses some of its own rows (docs/DECISIONS.md)')
     p = sub.add_parser('unjoin'); p.add_argument('unit'); p.add_argument('entries', nargs='*')
     p.add_argument('--base', required=True, help='the revision before the join (rows, files and residuals come back from it)')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
@@ -2409,7 +2609,7 @@ def main():
         units = list(units_with_own_join_rows(args.classes.split(','))) if args.units == ['all'] else args.units
         refuse = {int(e, 16): c.strip() for e, _, c in (item.partition('=') for item in args.refuse)}
         join_own(units, args.config, tuple(args.classes.split(',')), args.dry_run, args.attempts, adopt_gr=args.adopt_gr,
-                 refuse=refuse)
+                 refuse=refuse, adopt_options=args.adopt_options)
     elif args.command == 'join-template-batch':
         join_template_batch(args.units, args.config, family=args.family)
     elif args.command == 'join-template':
