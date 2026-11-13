@@ -11908,6 +11908,10 @@ template <> bool HashTableClass<unsigned int, SubzoneConnectionStruct>::Add_Obje
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<Cell>::Add (0x0056BA30): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<SubzoneTrackingStruct>::ID_object (0x0056B9F0; virtual slot 4).
 // Layout and behaviour: shared/vector_class.hpp; element comparison: shared/subzone_tracking.hpp.
 // VectorClass<CellClass *>::operator equal (0x0056BA80; VectorClass<CellClass *> vtable 0x007a59b8 slot 1).

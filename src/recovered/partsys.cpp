@@ -801,3 +801,7 @@ void ParticleSystemClass::Compute_CRC(WWCRCEngine &crc) const
 extern "C" unsigned char table_60d0a0[]; extern "C" void* __cdecl storage_60d0a0(unsigned int);
 class Storage_60d0a0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
 void* Storage_60d0a0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_60d0a0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_60d0a0(requested << 2); owns=1; } return this; }
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<ParticleClass *>::Add (0x0060D050): emitted by this unit's use of its list.

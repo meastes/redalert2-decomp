@@ -3555,6 +3555,12 @@ WordStorage_00653a40* WordStorage_00653a40::initialize(
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<VoxelAnimTypeClass *>::Add (0x00653450): emitted by this unit's use of its list.
+// DynamicVectorClass<SmudgeTypeClass *>::Add (0x00653840): emitted by this unit's use of its list.
+// DynamicVectorClass<TerrainTypeClass *>::Add (0x00653B50): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<VoxelAnimTypeClass *>::Resize (0x006533A0; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 2).
 // DynamicVectorClass<VoxelAnimTypeClass *>::ID_object (0x006534A0; TypeList<VoxelAnimTypeClass *> vtable 0x007a90f8 slot 4).
 // VectorClass<AnimTypeClass *>::operator=(VectorClass<AnimTypeClass *> const &) -- 0x006534D0

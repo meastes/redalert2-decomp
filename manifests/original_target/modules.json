@@ -2000,6 +2000,14 @@
     "population": "population-15",
     "bound": "own frozen bound (population-15)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0056ba30",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<Cell>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -2066,14 +2074,6 @@
     "population": "population-2913",
     "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/SubzoneTrackingStruct_Constructor.cpp",
     "cause": "frozen in another population's inventory pass (population-2913)"
-   },
-   {
-    "kind": "split",
-    "entry": "0056ba30",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/0056ba30.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -2353,6 +2353,13 @@
     "bytes": 74,
     "population": "population-22",
     "bound": "own frozen bound (population-22)"
+   },
+   {
+    "entry": "0051e360",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<CommandClass const *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -2379,14 +2386,6 @@
     "population": "population-14",
     "source": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
     "cause": "frozen in another population's inventory pass (population-14)"
-   },
-   {
-    "kind": "split",
-    "entry": "0051e360",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/0051e360.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -2799,6 +2798,14 @@
     "population": "population-02",
     "bound": "own frozen bound (population-02)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "004ce210",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<AbstractClass *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -2809,14 +2816,6 @@
     "population": "population-1683",
     "source": "src/recovered/classes/VectorClass_CellDistribution/Fetch.cpp",
     "cause": "frozen in another population's inventory pass (population-1683)"
-   },
-   {
-    "kind": "split",
-    "entry": "004ce210",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/004ce210.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -6156,6 +6155,27 @@
     "bytes": 74,
     "population": "population-16",
     "bound": "own frozen bound (population-16)"
+   },
+   {
+    "entry": "00653450",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<VoxelAnimTypeClass *>::Add (shared/vector_class.hpp)"
+   },
+   {
+    "entry": "00653840",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<SmudgeTypeClass *>::Add (shared/vector_class.hpp)"
+   },
+   {
+    "entry": "00653b50",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<TerrainTypeClass *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -6206,30 +6226,6 @@
     "population": "population-28",
     "source": "src/recovered/word_storage/InitializeWordStorage_00653340.cpp",
     "cause": "frozen in another population's inventory pass (population-28)"
-   },
-   {
-    "kind": "split",
-    "entry": "00653450",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/00653450.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-   },
-   {
-    "kind": "split",
-    "entry": "00653840",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/00653840.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-   },
-   {
-    "kind": "split",
-    "entry": "00653b50",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/00653b50.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -7494,6 +7490,22 @@
     "population": "population-15",
     "bound": "own frozen bound (population-15)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0061b300",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<PlanningNodeClass *>::Add (shared/vector_class.hpp)"
+   },
+   {
+    "entry": "0061b940",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<PlanningTokenClass *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -7552,22 +7564,6 @@
     "population": "population-3300",
     "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Delete_object_0061ad90.cpp",
     "cause": "held by population-3300; not joined: its population changes when it leaves (0061bd30)"
-   },
-   {
-    "kind": "split",
-    "entry": "0061b300",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/0061b300.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-   },
-   {
-    "kind": "split",
-    "entry": "0061b940",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/0061b940.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -16681,6 +16677,13 @@
     "bytes": 93,
     "population": "population-28",
     "bound": "own frozen bound (population-28)"
+   },
+   {
+    "entry": "00663540",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<TechnoTypeClass *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -16707,14 +16710,6 @@
     "population": "population-42",
     "source": "src/recovered/scenario/Clear_All_Waypoints.cpp",
     "cause": "held by population-42; not joined: does not compile in the unit: accepted.cpp(2899) : error C2084: function 'void __fastcall __fastcall seed_00663220::Clear_All_Waypoints_00663220(int)' already has a body"
-   },
-   {
-    "kind": "split",
-    "entry": "00663540",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/00663540.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    }
   ],
   "unit_functions": 83
@@ -17103,6 +17098,14 @@
     "population": "population-22",
     "bound": "own frozen bound (population-22)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0042b0f0",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<unsigned int>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -17129,14 +17132,6 @@
     "population": "population-11",
     "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0042ae90.cpp",
     "cause": "frozen in another population's inventory pass (population-11)"
-   },
-   {
-    "kind": "split",
-    "entry": "0042b0f0",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/0042b0f0.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -20402,6 +20397,14 @@
     "population": "population-22",
     "bound": "own frozen bound (population-22)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0046d300",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<int>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -20468,14 +20471,6 @@
     "population": "population-28",
     "source": "src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp",
     "cause": "frozen in another population's inventory pass (population-28)"
-   },
-   {
-    "kind": "split",
-    "entry": "0046d300",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/0046d300.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -24736,18 +24731,17 @@
     "population": "population-28",
     "bound": "own frozen bound (population-28)",
     "options": "joined under the unit's /GR (frozen without it)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "00724730",
     "bytes": 80,
     "population": "population-19",
-    "source": "src/recovered/00724730.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<CellClass *>::Add (shared/vector_class.hpp)"
    }
   ],
+  "residuals": [],
   "unit_functions": 50
  },
  "smartdeform": {
@@ -25296,6 +25290,27 @@
     "bytes": 74,
     "population": "population-16",
     "bound": "own frozen bound (population-16)"
+   },
+   {
+    "entry": "004fabf0",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<InfantryTypeClass *>::Add (shared/vector_class.hpp)"
+   },
+   {
+    "entry": "004fafc0",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<UnitTypeClass *>::Add (shared/vector_class.hpp)"
+   },
+   {
+    "entry": "004fb390",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<AircraftTypeClass *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -25309,14 +25324,6 @@
    },
    {
     "kind": "split",
-    "entry": "004fabf0",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/004fabf0.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-   },
-   {
-    "kind": "split",
     "entry": "004fae60",
     "bytes": 93,
     "population": "population-28",
@@ -25325,27 +25332,11 @@
    },
    {
     "kind": "split",
-    "entry": "004fafc0",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/004fafc0.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-   },
-   {
-    "kind": "split",
     "entry": "004fb230",
     "bytes": 93,
     "population": "population-28",
     "source": "src/recovered/word_storage/InitializeWordStorage_004fb230.cpp",
     "cause": "held by population-28; needs header state the unit does not have: #include \"shared/word_storage_layout.hpp\""
-   },
-   {
-    "kind": "split",
-    "entry": "004fb390",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/004fb390.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    },
    {
     "kind": "split",
@@ -25530,18 +25521,17 @@
     "population": "population-16",
     "bound": "own frozen bound (population-16)",
     "options": "joined under the unit's /GR (frozen without it)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "0060d050",
     "bytes": 80,
     "population": "population-19",
-    "source": "src/recovered/0060d050.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<ParticleClass *>::Add (shared/vector_class.hpp)"
    }
   ],
+  "residuals": [],
   "unit_functions": 31
  },
  "nullmgr": {
@@ -26267,18 +26257,16 @@
     "bytes": 74,
     "population": "population-16",
     "bound": "own frozen bound (population-16)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "0050b590",
     "bytes": 80,
     "population": "population-19",
-    "source": "src/recovered/0050b590.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
+    "bound": "own frozen bound (population-19)",
+    "emitted": "container member DynamicVectorClass<AnimTypeClass *>::Add (shared/vector_class.hpp)"
    }
   ],
+  "residuals": [],
   "unit_functions": 62
  },
  "loaddlg": {
@@ -30961,6 +30949,14 @@
     "population": "population-3817",
     "bound": "own frozen bound (population-3817)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "004137b0",
+    "bytes": 80,
+    "population": "population-19",
+    "bound": "own frozen bound (population-19)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "container member DynamicVectorClass<TechnoClass *>::Add (shared/vector_class.hpp)"
    }
   ],
   "residuals": [
@@ -30987,14 +30983,6 @@
     "population": "population-3943",
     "source": "src/recovered/classes/UnknownTracker839EA0/Clear.cpp",
     "cause": "tried alone, the unit does not compile or verify with it: compile failed: accepted.cpp(289) : error C2084: function 'void __thiscall UnknownTracker839EA0::Clear_00413540(void)' already has a body"
-   },
-   {
-    "kind": "split",
-    "entry": "004137b0",
-    "bytes": 80,
-    "population": "population-19",
-    "source": "src/recovered/004137b0.cpp",
-    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    }
   ],
   "unit_functions": 31

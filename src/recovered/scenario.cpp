@@ -3124,6 +3124,10 @@ WordStorage_006634e0* WordStorage_006634e0::initialize(
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
+// DynamicVectorClass<TechnoTypeClass *>::Add (0x00663540): emitted by this unit's use of its list.
+
+
+// Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<Cell>::operator=(VectorClass<Cell> const &) (0x00663590).
 // Replaces the contents with an owned copy (shared/vector_class.hpp); the copy kept out of
 // line in the Scenario unit (Multiplayer_Start_Waypoints 0x0065FFF0 calls it).
