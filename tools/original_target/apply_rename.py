@@ -216,10 +216,18 @@ def frozen_bounds(config):
     return bound
 
 
-def join_rows(catalog, module, rows, joins, config, own_bound=False):
+def gr_only_difference(row_options, unit_options):
+    """True when the unit's option set is the row's plus /GR (lane F measurement: a row
+    frozen before its unit gained /GR joins under the unit's options)."""
+    return '/GR' in unit_options and [o for o in unit_options if o != '/GR'] == list(row_options)
+
+
+def join_rows(catalog, module, rows, joins, config, own_bound=False, adopt_gr=False):
     """Move the `joins` rows into the module's population (see the module docstring);
     return the populations they leave. `own_bound`: a row the module population's pass
-    does not freeze equally keeps its own frozen population as `bound_population`."""
+    does not freeze equally keeps its own frozen population as `bound_population`.
+    `adopt_gr` (`"joins_options": "unit_gr"`): a row whose option set is the unit's without
+    /GR joins and takes the unit's options (it must still reproduce its complete extent)."""
     home = {r['population'] for r in rows if r['entry'] not in joins}
     if len(home) != 1:
         raise SystemExit('%s: regions of several populations' % module)
@@ -235,7 +243,9 @@ def join_rows(catalog, module, rows, joins, config, own_bound=False):
             continue
         name = '%s: join %08x' % (module, row['entry'])
         if row['options'] != options:
-            raise SystemExit('%s: recorded under another option set' % name)
+            if not (adopt_gr and gr_only_difference(row['options'], options)):
+                raise SystemExit('%s: recorded under another option set' % name)
+            row['options'] = list(options)
         frozen = row.get('bound_population', row['population'])
         own = bound(frozen, row)
         here = bound(pid, row)
@@ -292,7 +302,10 @@ def apply_modules(catalog, spec, files, removed, config=None):
         if joins:
             if item.get('joins_bound', 'equal') not in ('equal', 'own'):
                 raise SystemExit('%s: joins_bound is "equal" or "own"' % module)
-            affected |= join_rows(catalog, module, rows, joins, config, item.get('joins_bound') == 'own')
+            if item.get('joins_options', 'same') not in ('same', 'unit_gr'):
+                raise SystemExit('%s: joins_options is "same" or "unit_gr"' % module)
+            affected |= join_rows(catalog, module, rows, joins, config, item.get('joins_bound') == 'own',
+                                  item.get('joins_options') == 'unit_gr')
         if len({r['population'] for r in rows}) != 1:
             raise SystemExit('%s: regions of several populations' % module)
         files[module] = (REPOSITORY / item['draft']).read_bytes()

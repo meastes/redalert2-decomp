@@ -1773,6 +1773,496 @@ def join_template_batch(units, config_path, attempts=8, family='vector'):
     return report
 
 
+# ----------------------------------------------------------------------------- own-bound joins of code-bearing rows
+
+# Lane F measurement (review session's call 2026-11-13): the container-join machinery
+# (own frozen bound, bound_population, both populations re-verified by apply_rename) applied
+# to split rows that bring their own code: stand-ins (placeholder form) and the rows of a
+# unit's own second population. The row's text goes into the unit's file in address order,
+# as it is, with only the directives the unit already holds dropped; a row whose file needs
+# header state the unit lacks never tries. Nothing is re-written to make a row match.
+OWN_JOIN_CLASSES = ('stand_in', 'own_population')
+
+
+def dead_view_files(cache={}):
+    """Sources native/data/vtable_views.tsv classes `dead` (no other object references the
+    functions the file defines): the check reads the file's object, so inside a unit's object
+    it no longer holds."""
+    if 'files' not in cache:
+        path = REPOSITORY / 'native/data/vtable_views.tsv'
+        rows = [l.split('\t') for l in path.read_text().splitlines() if l and not l.startswith('#')] if path.exists() else []
+        cache['files'] = {f[0] for f in rows if len(f) > 2 and f[2] == 'dead'}
+    return cache['files']
+
+
+def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, adopt_gr=False):
+    """(candidates {entry: row}, chunks {entry: text}, refused {entry: cause}, table, pid) for the
+    split rows of `unit` of the given split classes."""
+    module = item['source']
+    members = [r for r in catalog['regions'] if r['source'] == module]
+    pid, options = members[0]['population'], members[0]['options']
+    table = dict(members[0].get('references') or {})
+    policies = {p['id'] for p in catalog.get('populations', []) if p.get('compiler_output_policy')}
+    by_entry = {r['entry']: r for r in catalog['regions']}
+    counts = collections.Counter(r['source'] for r in catalog['regions'])
+    module_text = read(module)
+    state = module_state(module_text, closure)
+    candidates, chunks, refused = {}, {}, {}
+    for _, residual, key in classify_split_rows([item], read, catalog):
+        if key not in classes:
+            continue
+        row = by_entry.get(int(residual['entry'], 16))
+        if row is None or row['source'] == module:
+            continue
+        text = read(row['source'])
+        own = own_lines(text, state)
+        if row['options'] != options and not (adopt_gr and apply_rename.gr_only_difference(row['options'], options)):
+            refused[row['entry']] = 'another option set (%s)' % ' '.join(row['options'])
+        elif counts[row['source']] > 1:
+            refused[row['entry']] = 'its file holds several rows (%s)' % row['source']
+        elif row['population'] == pid:
+            refused[row['entry']] = 'already in the unit population'
+        elif {pid, row['population']} & policies:
+            refused[row['entry']] = 'a closed compiler-output population'
+        elif re.search(r'\b_?_asm\b', text):
+            refused[row['entry']] = 'evidenced inline assembly keeps its per-file attribution'
+        elif own:
+            refused[row['entry']] = 'needs header state the unit does not have: %s' % '; '.join(
+                ' '.join(l.split()) for l in own)[:200]
+        elif own_frozen_bound(config, row):
+            refused[row['entry']] = own_frozen_bound(config, row)
+        elif row['source'] in dead_view_files():
+            refused[row['entry']] = ('its file holds a vtable view classed dead, which the native check '
+                                     '(vtable_views.py) reads per object')
+        else:
+            conflict = join_conflict(row, table, text)
+            if conflict:
+                refused[row['entry']] = 'binding: %s' % conflict
+                continue
+            chunk = own_join_chunk(text, state)
+            candidates[row['entry']] = row
+            chunks[row['entry']] = chunk
+    # native fixups of a joining file must re-key into the unit's text
+    if candidates:
+        text, _ = place_in_address_order(module_text, [r['entry'] for r in members], sorted(chunks.items()))
+        moved = {candidates[e]['source']: module for e in candidates}
+        bad = unplaceable_fixups(fixups, moved, text, {candidates[e]['source']: c for e, c in chunks.items()})
+        for e in [e for e in candidates if candidates[e]['source'] in bad]:
+            refused[e] = bad[candidates[e]['source']]
+            candidates.pop(e)
+            chunks.pop(e)
+    for e, row in candidates.items():
+        table.update(join_references(dict(row, references={}), table))
+    return candidates, chunks, refused, table, pid
+
+
+def own_join_screen(config, catalog, audit, unit, module, pid, members, read, candidates, chunks, table, folder,
+                    attempts, log):
+    """Screen compiles of the unit with the joining rows' text placed in address order:
+    rows that do not compile or reproduce their complete extent leave; when the unit's own
+    rows differ, the joining rows are halved until the culprits are found. Returns
+    (exact {entry: row}, flipped {entry: cause})."""
+    unit_entries = [r['entry'] for r in members]
+    flipped = {}
+    counter = [0]
+
+    def screen(subset):
+        counter[0] += 1
+        text, spans = place_in_address_order(read(module), unit_entries, sorted((e, chunks[e]) for e in subset))
+        obj, compile_log, offset = screen_compile(config, catalog, pid, module, text, folder / ('screen-%03d' % counter[0]))
+        if obj is None:
+            inside, outside = screen_errors(compile_log, spans, offset)
+            log.append(dict(screen=counter[0], rows=len(subset), compiled=False, inside=len(inside),
+                            outside=outside[:3]))
+            return None, inside, outside
+        missed = screen_rows(audit, obj, [candidates[e] for e in subset], table, None)
+        missed_members = screen_rows(audit, obj, members, table, None)
+        log.append(dict(screen=counter[0], rows=len(subset), compiled=True, differ=len(missed),
+                        unit_rows_differ=['%08x' % e for e in sorted(missed_members)][:8]))
+        return (missed, missed_members), None, None
+
+    def solve(subset, depth=0):
+        """The exact rows of `subset`."""
+        subset = set(subset)
+        while subset and counter[0] < attempts:
+            result, inside, outside = screen(subset)
+            if result is None:
+                if inside:
+                    for e, cause in inside.items():
+                        flipped[e] = 'does not compile in the unit: %s' % cause[:200]
+                    subset -= set(inside)
+                    continue
+                if len(subset) == 1:
+                    e = next(iter(subset))
+                    flipped[e] = 'the unit does not compile with it (%s)' % ((outside or ['no error line'])[0][:160])
+                    return set()
+                half = sorted(subset)
+                return solve(half[:len(half) // 2], depth + 1) | solve(half[len(half) // 2:], depth + 1)
+            missed, missed_members = result
+            for e, reason in missed.items():
+                flipped[e] = 'differs under the unit\'s state (%s)' % reason
+            subset -= set(missed)
+            if missed:
+                continue
+            if not missed_members:
+                return subset
+            if len(subset) == 1:
+                e = next(iter(subset))
+                flipped[e] = 'rows of the unit differ when it joins (%s)' % ', '.join(
+                    '%08x' % m for m in sorted(missed_members)[:4])
+                return set()
+            half = sorted(subset)
+            first = solve(half[:len(half) // 2], depth + 1)
+            second = solve(half[len(half) // 2:], depth + 1)
+            union = first | second
+            if union == set(half):
+                # each half is exact alone, not together: the second half leaves
+                for e in second:
+                    flipped[e] = 'rows of the unit differ when it joins together with %08x..' % min(first)
+                union = first
+            subset = union
+            continue        # the union is screened again
+        for e in subset:
+            flipped.setdefault(e, 'screen budget spent')
+        return set()
+
+    exact = solve(set(candidates))
+    return {e: candidates[e] for e in exact}, flipped
+
+
+def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attempts=80, apply_attempts=8, adopt_gr=False):
+    """Own-bound joins of code-bearing split rows (stand-ins, the unit's own second population)
+    for several units: each unit is screened alone, then every unit's draft goes into one
+    apply_rename batch (`joins_bound: own`); a row that differs in the batch leaves and the batch
+    runs again. Writes a report with rows, bytes and causes per class."""
+    started = time.monotonic()
+    config = json.loads(Path(config_path).read_text())
+    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
+    read = lambda path: (REPOSITORY / path).read_text(errors='replace')
+    from build import include_closure
+    from canonical import validate_headers
+    from verify_manifest import Audit
+    headers = validate_headers(REPOSITORY, catalog)
+    audit = Audit(REPOSITORY, config['executable'])
+    fixups = native_fixups()
+    folder = REPOSITORY / PENDING / ('join-own-%d' % time.time_ns())
+    plan, report_units = {}, {}
+    for unit in units:
+        item = modules.get(unit)
+        if item is None or item.get('route') != 'A':
+            print('%s: not a re-filed unit' % unit, flush=True)
+            continue
+        module = item['source']
+        closure = include_closure(read(module).encode(), headers, {})
+        classes_of = {int(r['entry'], 16): k for _, r, k in classify_split_rows([item], read, catalog)}
+        candidates, chunks, refused, table, pid = own_join_plan(catalog, config, unit, item, read, closure, classes, fixups,
+                                                                adopt_gr)
+        members = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
+        log = []
+        exact, flipped = {}, {}
+        if candidates:
+            exact, flipped = own_join_screen(config, catalog, audit, unit, module, pid, members, read, candidates,
+                                             chunks, table, folder / unit, attempts, log)
+        print('%s: %d tried, %d screened exact, %d refused before compile, %d not exact' % (
+            unit, len(candidates), len(exact), len(refused), len(flipped)), flush=True)
+        plan[unit] = dict(module=module, entries=[r['entry'] for r in members], candidates=exact,
+                          chunks={e: chunks[e] for e in exact}, causes={**refused, **flipped}, classes=classes_of)
+        report_units[unit] = dict(screens=log)
+    by_entry = {r['entry']: r for r in catalog['regions']}
+    applied, joined = 0, None
+    while not dry_run and any(p['candidates'] for p in plan.values()) and applied < apply_attempts:
+        applied += 1
+        attempt = folder / ('apply-%02d' % applied)
+        attempt.mkdir(parents=True)
+        spec_modules = {}
+        for unit, p in plan.items():
+            if not p['candidates']:
+                continue
+            text, _ = place_in_address_order(read(p['module']), p['entries'], sorted(p['chunks'].items()))
+            draft = attempt / (unit + '.cpp')
+            catalog_io.write_text_lf(draft, text)
+            spec_modules[p['module']] = dict(draft=draft.relative_to(REPOSITORY).as_posix(),
+                                             regions=['%08x' % e for e in p['entries']],
+                                             joins=['%08x' % e for e in sorted(p['candidates'])], joins_bound='own',
+                                             **(dict(joins_options='unit_gr') if adopt_gr else {}))
+        catalog_io.write_text_lf(attempt / 'spec.json', json.dumps(dict(
+            name='join-own-batch-%02d' % applied, renames={}, modules=spec_modules), indent=1) + '\n')
+        result = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('apply_rename.py')),
+                                 str(attempt / 'spec.json'), '--config', str(config_path), '--output', str(attempt / 'out')],
+                                cwd=REPOSITORY, capture_output=True, text=True)
+        catalog_io.write_text_lf(attempt / 'apply.log', result.stdout + result.stderr)
+        if result.returncode == 0:
+            joined = True
+            break
+        misses = json.loads((attempt / 'out/misses.json').read_text()) if (attempt / 'out/misses.json').exists() else None
+        if misses is None:
+            out_log = result.stdout + result.stderr
+            named = set(re.findall(r'source (src/recovered/[^,\]]+)', out_log))
+            out = [u for u, p in plan.items() if p['module'] in named and p['candidates']]
+            if not out:
+                raise SystemExit('join-own: apply_rename refused:\n%s' % out_log[-2000:])
+            for unit in out:
+                for e in list(plan[unit]['candidates']):
+                    reason = re.search(r'(Unsupported allocatable data section \S+|Unaccounted emitted code section bytes)', out_log)
+                    plan[unit]['causes'][e] = 'the joined unit fails the strict audit (%s)' % (
+                        reason.group(1) if reason else 'refused')
+                    plan[unit]['candidates'].pop(e)
+            continue
+        missed = {int(m['entry'], 16) for m in misses}
+        dropped = 0
+        for unit, p in plan.items():
+            drop = missed & set(p['candidates'])
+            if not drop and missed & set(p['entries']):
+                drop = set(p['candidates'])
+            for e in drop:
+                p['causes'][e] = 'differs in the batch apply (%d)' % applied
+                p['candidates'].pop(e)
+                dropped += 1
+        if not dropped:
+            outside = {by_entry[e]['population'] for e in missed if e in by_entry}
+            for unit, p in plan.items():
+                for e in [e for e, r in p['candidates'].items() if r['population'] in outside]:
+                    p['causes'][e] = 'its population changes when it leaves (%s)' % ', '.join(
+                        '%08x' % m for m in sorted(missed)[:4])
+                    p['candidates'].pop(e)
+                    dropped += 1
+        print('batch apply %d: %d rows differ, %d joining rows leave' % (applied, len(missed), dropped), flush=True)
+        if not dropped:
+            raise SystemExit('join-own: misses outside every joining row: %s' % sorted('%08x' % e for e in missed)[:8])
+    summary = collections.OrderedDict()
+    for unit, p in plan.items():
+        summary[unit] = dict(joined=sorted('%08x' % e for e in p['candidates']) if (joined or dry_run) else [],
+                             joined_bytes=sum(r['body_bytes'] for r in p['candidates'].values()) if (joined or dry_run) else 0,
+                             classes={'%08x' % e: k for e, k in p['classes'].items() if k in classes},
+                             causes={'%08x' % e: c for e, c in sorted(p['causes'].items())},
+                             screens=report_units[unit]['screens'])
+    report = dict(dry_run=dry_run, adopt_gr=adopt_gr, applied=bool(joined), apply_attempts=applied, units=summary,
+                  rows=sum(len(s['joined']) for s in summary.values()),
+                  bytes=sum(s['joined_bytes'] for s in summary.values()), seconds=round(time.monotonic() - started, 1))
+    folder.mkdir(parents=True, exist_ok=True)
+    if joined:
+        moved, chunks = {}, {}
+        catalog_options = {p['module']: next(r['options'] for r in catalog['regions'] if r['source'] == p['module'])
+                           for p in plan.values()}
+        for unit, p in plan.items():
+            item = modules[unit]
+            item.setdefault('joined', [])
+            for e, row in sorted(p['candidates'].items()):
+                item['joined'].append(collections.OrderedDict(entry='%08x' % e, bytes=row['body_bytes'],
+                                                              population=row['population'],
+                                                              bound='own frozen bound (%s)' % row['population']))
+                if adopt_gr and row['options'] != catalog_options[p['module']]:
+                    item['joined'][-1]['options'] = 'joined under the unit\'s /GR (frozen without it)'
+                moved[row['source']] = p['module']
+                chunks[row['source']] = p['chunks'][e]
+            residuals = []
+            for residual in item.get('residuals', []):
+                e = int(residual['entry'], 16)
+                if e in p['candidates']:
+                    continue
+                if e in p['causes']:
+                    residual = dict(residual, cause='held by %s; not joined: %s' % (
+                        residual['population'], scrub_cause(p['causes'][e])))
+                residuals.append(residual)
+            item['residuals'] = residuals
+        catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
+        catalog_io.write_text_lf(folder / 'moved.json', json.dumps(dict(moved=moved, chunks=chunks), indent=1) + '\n')
+        native, problems = rekey_native(moved)
+        subprocess.run([sys.executable, '-B', str(REPOSITORY / 'native/tools/initterm_manifest.py')], cwd=REPOSITORY,
+                       capture_output=True, text=True)
+        report.update(native=native, native_problems=problems)
+    catalog_io.write_text_lf(folder / 'report.json', json.dumps(report, indent=1) + '\n')
+    print('join-own: %d rows, %d bytes (%s); report %s' % (report['rows'], report['bytes'],
+                                                         'applied' if joined else 'not applied', folder / 'report.json'))
+    return report
+
+
+def own_join_chunk(text, state):
+    """A joining row's part of the unit text, as join-own places it: the row's file poured
+    in place, the directives the unit already holds dropped."""
+    body, _ = pour([(0, '', text)], 'inplace')
+    return '\n'.join(line for kind, line in split_lines(body)
+                     if not (kind in ('include', 'define') and directive_key(kind, line) in state)).strip('\n')
+
+
+def git_show(revision, path):
+    result = subprocess.run(['git', 'show', '%s:%s' % (revision, path)], cwd=REPOSITORY, capture_output=True)
+    return result.stdout if result.returncode == 0 else None
+
+
+def unjoin(unit, entries, base):
+    """Undo own-bound joins of `unit` (all its joined rows, or `entries`): each row's file,
+    catalog row and residual come back as committed at `base` (the revision before the join)
+    and its part leaves the unit's text. Unjoining every joined row of a unit also restores the
+    unit's module item and its population's reference table from `base`, so a join followed
+    by an unjoin gives back the pre-join tree. Native path-keyed rows (fixups, vtable views)
+    re-keyed to the unit go back to the row's file; drafts, view layouts and behaviour
+    rewrites that name a moved file refuse (restore by hand)."""
+    modules = json.loads(MODULES.read_text(), object_pairs_hook=collections.OrderedDict)
+    base_modules = json.loads(git_show(base, MODULES.relative_to(REPOSITORY).as_posix()),
+                              object_pairs_hook=collections.OrderedDict)
+    item = modules.get(unit)
+    if item is None or not item.get('joined'):
+        raise SystemExit('%s has no joined rows' % unit)
+    module = item['source']
+    joined = {int(j['entry'], 16): j for j in item['joined']}
+    wanted = set(entries) if entries else set(joined)
+    if wanted - set(joined):
+        raise SystemExit('not joined rows of %s: %s' % (unit, ' '.join('%08x' % e for e in sorted(wanted - set(joined)))))
+    whole = wanted == set(joined)
+    cpath = catalog_io.locate(REPOSITORY)
+    catalog = catalog_io.load(cpath)
+    old = {r['entry']: r for r in catalog_io.load_git(REPOSITORY, base)['regions']}
+    # The unit text is rebuilt from `base`: its text then, with the parts of the rows joined
+    # since that stay joined, placed as join-own places them. The current text must be exactly
+    # that placement with every joined-since row (no other edit since `base`).
+    base_text = git_show(base, module)
+    if base_text is None:
+        raise SystemExit('%s is not in %s' % (module, base))
+    base_text = base_text.decode(errors='replace')
+    from build import include_closure
+    from canonical import validate_headers
+    state = module_state(base_text, include_closure(base_text.encode(), validate_headers(REPOSITORY, catalog), {}))
+    base_entries = [r['entry'] for r in old.values() if r['source'] == module]
+    since, sources = {}, {}
+    for entry in joined:
+        was = old.get(entry)
+        if was is None or was['source'] == module:
+            if entry in wanted:
+                raise SystemExit('%08x: not joined since %s' % (entry, base))
+            continue
+        source = git_show(base, was['source'])
+        if source is None:
+            raise SystemExit('%08x: %s is not in %s' % (entry, was['source'], base))
+        sources[entry] = (was['source'], source)
+        since[entry] = own_join_chunk(source.decode(errors='replace'), state)
+    placed, _ = place_in_address_order(base_text, base_entries, sorted(since.items()))
+    if placed != (REPOSITORY / module).read_text():
+        raise SystemExit('%s changed since %s other than by the joins; unjoin by hand' % (module, base))
+    module_text, _ = place_in_address_order(base_text, base_entries,
+                                            sorted((e, c) for e, c in since.items() if e not in wanted))
+    if not any(e not in wanted for e in since):
+        module_text = base_text
+    moved = {}
+    for entry in sorted(wanted):
+        path, data = sources[entry]
+        (REPOSITORY / path).parent.mkdir(parents=True, exist_ok=True)
+        (REPOSITORY / path).write_bytes(data)
+        moved[path] = module
+    catalog_io.write_text_lf(REPOSITORY / module, module_text)
+    digest = catalog_io.sha((REPOSITORY / module).read_bytes())
+    pid = next(r['population'] for r in catalog['regions'] if r['source'] == module)
+    unit_table = next((r.get('references') for r in old.values() if r['source'] == module), None) if whole else None
+    for index, row in enumerate(catalog['regions']):
+        if row['entry'] in wanted:
+            was = old[row['entry']]
+            donor = next((r for r in catalog['regions'] if r['population'] == was['population']
+                          and r['entry'] not in wanted), None)
+            catalog['regions'][index] = dict(was, references=donor['references'] if donor else was.get('references'))
+        elif row['source'] == module:
+            row['source_sha256'] = digest
+            if unit_table is not None:
+                row['references'] = unit_table
+    catalog_io.dump(catalog, cpath)
+    # module item
+    if whole:
+        modules[unit] = base_modules[unit]
+    else:
+        base_residuals = {int(r['entry'], 16): r for r in base_modules[unit].get('residuals', [])}
+        item['joined'] = [j for j in item['joined'] if int(j['entry'], 16) not in wanted]
+        item['residuals'] = sorted(item.get('residuals', []) + [base_residuals[e] for e in sorted(wanted)],
+                                   key=lambda r: int(r['entry'], 16))
+    catalog_io.write_text_lf(MODULES, json.dumps(modules, indent=1) + '\n')
+    problems = restore_native(moved, base)
+    subprocess.run([sys.executable, '-B', str(REPOSITORY / 'native/tools/initterm_manifest.py')], cwd=REPOSITORY,
+                   capture_output=True, text=True)
+    print('%s: %d rows unjoined%s' % (unit, len(wanted), ' (the whole unit: module item restored)' if whole else ''))
+    if problems:
+        raise SystemExit('native rows to restore by hand:\n  ' + '\n  '.join(problems))
+
+
+def restore_native(moved, base):
+    """Native path-keyed rows of the files in `moved` ({file: unit module}) back to the file,
+    from `base`: fixups (the re-keyed entries of a file sit where the file's entries were) and
+    vtable views. Returns the rows it cannot restore."""
+    problems = []
+    path = REPOSITORY / 'native/port/fixups.json'
+    raw = git_show(base, 'native/port/fixups.json')
+    if path.exists() and raw is not None:
+        before = json.loads(raw)['fixups']
+        current_raw = path.read_text()
+        document = json.loads(current_raw)
+        current = document['fixups']
+        def widened(fixup, base_fixup, module):
+            """`fixup` is `base_fixup` re-keyed into `module` (rekey_fixups: the same text
+            widened backwards by whole lines)."""
+            if fixup['source'] != module or fixup['why'] != base_fixup['why'] or \
+                    fixup.get('verified') != base_fixup.get('verified'):
+                return False
+            if not (fixup['old'].endswith(base_fixup['old']) and fixup['new'].endswith(base_fixup['new'])):
+                return False
+            return fixup['old'][:len(fixup['old']) - len(base_fixup['old'])] == \
+                fixup['new'][:len(fixup['new']) - len(base_fixup['new'])]
+        # rekey_native replaces each fixup of a moved file, in place, by one or more widened copies
+        queues = {p: [f for f in before if f['source'] == p] for p in moved}
+        out, changed, last = [], False, None
+        for fixup in current:
+            if last is not None and widened(fixup, last[1], moved[last[0]]):
+                continue                                  # another occurrence of the same fixup
+            source = next((p for p in moved if queues[p] and widened(fixup, queues[p][0], moved[p])), None)
+            if source is None:
+                out.append(fixup)
+                last = None
+                continue
+            last = (source, queues[source].pop(0))
+            out.append(last[1])
+            changed = True
+        problems += ['fixups.json: %d fixups of %s not found re-keyed' % (len(q), p) for p, q in queues.items() if q]
+        if changed:
+            for style in (dict(indent=1, ensure_ascii=False), dict(indent=1), dict(indent=2, ensure_ascii=False)):
+                if json.dumps(document, **style) + '\n' == current_raw:
+                    break
+            catalog_io.write_text_lf(path, json.dumps(dict(document, fixups=out), **style) + '\n')
+    path = REPOSITORY / 'native/data/vtable_views.tsv'
+    raw = git_show(base, 'native/data/vtable_views.tsv')
+    if path.exists() and raw is not None:
+        keep = {}
+        for line in raw.decode().split('\n'):
+            first, tab, rest = line.partition('\t')
+            if tab and first in moved:
+                keep[(moved[first], rest)] = first
+        lines = path.read_text().split('\n')
+        for index, line in enumerate(lines):
+            first, tab, rest = line.partition('\t')
+            if tab and (first, rest) in keep:
+                lines[index] = keep[(first, rest)] + tab + rest
+        catalog_io.write_text_lf(path, '\n'.join(lines))
+    for name, key in (('native/drafts.json', 'host_source'), ('native/port/view_layouts.json', 'source'),
+                      ('native/behaviour_rewrites.json', None)):
+        raw = git_show(base, name)
+        if raw is None:
+            continue
+        text = raw.decode()
+        for source in moved:
+            if json.dumps(source) in text:
+                problems.append('%s names %s' % (name, source))
+    return problems
+
+
+def units_with_own_join_rows(classes):
+    """Route A units with split rows of the given classes, largest bytes first."""
+    catalog = catalog_io.load(catalog_io.locate(REPOSITORY))
+    modules = json.loads(MODULES.read_text())
+    read = lambda path: (REPOSITORY / path).read_text(errors='replace')
+    items = [dict(e, unit=u) for u, e in modules.items() if e.get('route') == 'A']
+    sizes = collections.Counter()
+    for entry, row, key in classify_split_rows(items, read, catalog):
+        if key in classes:
+            sizes[entry['unit']] += row['bytes']
+    return [u for u, _ in sizes.most_common()]
+
+
 def list_units(top):
     catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
     units = load_unit_map()
@@ -1822,8 +2312,16 @@ def main():
     for name in ('join-template', 'join-template-batch'):
         sub.choices[name].add_argument('--family', choices=sorted(FAMILIES), default='vector',
                                        help='the one template header whose members join (default vector)')
+    p = sub.add_parser('join-own'); p.add_argument('units', nargs='+')
+    p.add_argument('--classes', default=','.join(OWN_JOIN_CLASSES), help='split classes that try (default: %(default)s)')
+    p.add_argument('--dry-run', action='store_true', help='plan and screen compiles only; nothing is written')
+    p.add_argument('--attempts', type=int, default=80, help='screen compiles per unit (24 was too few for wonline, mapgen)')
+    p.add_argument('--adopt-gr', action='store_true',
+                   help='a row whose option set is the unit\'s without /GR joins under the unit\'s options')
+    p = sub.add_parser('unjoin'); p.add_argument('unit'); p.add_argument('entries', nargs='*')
+    p.add_argument('--base', required=True, help='the revision before the join (rows, files and residuals come back from it)')
     p = sub.add_parser('maps'); p.add_argument('build_dir', type=Path)
-    for name in ('plan', 'run', 'native', 'maps', 'join', 'join-template', 'join-template-batch'):
+    for name in ('plan', 'run', 'native', 'maps', 'join', 'join-template', 'join-template-batch', 'join-own'):
         sub.choices[name].add_argument('--config', type=Path, default=catalog_io.config_path(REPOSITORY),
                                        help='compiler config (default: RA2_CONFIG, else private/original-target.local.json)')
     args = parser.parse_args()
@@ -1885,6 +2383,11 @@ def main():
         print('%d causes re-stated in modules.json, %d module maps re-stated' % (len(changed), maps))
     elif args.command == 'join':
         raise SystemExit(0 if join_one(args.unit, int(args.entry, 16), args.config) else 1)
+    elif args.command == 'unjoin':
+        unjoin(args.unit, [int(e, 16) for e in args.entries], args.base)
+    elif args.command == 'join-own':
+        units = list(units_with_own_join_rows(args.classes.split(','))) if args.units == ['all'] else args.units
+        join_own(units, args.config, tuple(args.classes.split(',')), args.dry_run, args.attempts, adopt_gr=args.adopt_gr)
     elif args.command == 'join-template-batch':
         join_template_batch(args.units, args.config, family=args.family)
     elif args.command == 'join-template':
