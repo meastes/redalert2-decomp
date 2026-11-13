@@ -1808,8 +1808,14 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
     module_text = read(module)
     state = module_state(module_text, closure)
     candidates, chunks, refused = {}, {}, {}
+    # A unit whose rows carry a data_bound_by declaration (canonical.validate_data_bound_by: on
+    # every row of the source) is not joined into: the joining row would need that flag too.
+    bound_by = any(r.get('data_bound_by') for r in members)
     for _, residual, key in classify_split_rows([item], read, catalog):
         if key not in classes:
+            continue
+        if bound_by:
+            refused[int(residual['entry'], 16)] = 'the unit\'s rows carry a data_bound_by declaration (it would have to cover the row)'
             continue
         row = by_entry.get(int(residual['entry'], 16))
         if row is None or row['source'] == module:
