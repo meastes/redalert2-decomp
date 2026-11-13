@@ -28,8 +28,8 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | In-scope matched C/C++ bytes (of .text minus CRT, handwritten assembly and in-scope padding) | 3,271,465 of 3,515,691 (93.05%) |
 | In-scope functions matched (game code below 0x781000, handwritten ranges and known false rows excluded) | 17,887 of 17,987 (99.44%) |
 | Partial-match average (unmatched functions at best recorded score, 0 if none, sized by inventory bounds; 93 of 100 scored) | 98.92% by bytes, 99.85% per function |
-| In-scope functions with source (exact or draft: accepted rows plus non-exact drafts in source) | 17,940 of 17,987 (99.74%) |
-| Non-exact drafts in source (#ifdef RA2_NON_MATCHING, manifests/original_target/non_exact.json; never compiled by the exact build; no .text credit) | 53 functions, 72,835 bytes, mean score 71.36 |
+| In-scope functions with source (exact or draft: accepted rows plus non-exact drafts in source) | 17,960 of 17,987 (99.85%) |
+| Non-exact drafts in source (#ifdef RA2_NON_MATCHING, manifests/original_target/non_exact.json; never compiled by the exact build; no .text credit) | 77 functions, 122,361 bytes, mean score 70.61 |
 | Original .text scaffold bytes | 246,597 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 675 |
@@ -2878,6 +2878,8 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `18f393726` | 2026-11-12 18:59 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `c9a48112a` | 2026-11-12 19:11 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `bd109482e` | 2026-11-12 19:58 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `78f7eecf2` | 2026-11-12 20:11 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `0db5c6866` | 2026-11-12 20:26 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 
 <!-- /generated:status -->
 
