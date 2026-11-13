@@ -55,10 +55,22 @@
    "padding_bytes": 1
   },
   {
+   "symbol": "?Unknown_Free_Art_Buffers_006F2980@@YIXXZ",
+   "entry": "006f2980",
+   "body_bytes": 112,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?Unknown_006F2AB0@@YIXXZ",
    "entry": "006f2ab0",
    "body_bytes": 101,
    "padding_bytes": 11
+  },
+  {
+   "symbol": "?Unknown_Free_Backdrop_006F2BD0@@YIXXZ",
+   "entry": "006f2bd0",
+   "body_bytes": 41,
+   "padding_bytes": 7
   },
   {
    "symbol": "?Unknown_006F2C00@@YIXXZ",
@@ -241,7 +253,7 @@
    "padding_bytes": 10
   }
  ],
- "code_bytes": 5840,
+ "code_bytes": 6000,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -542,6 +554,10 @@
    "address": "00ac10ec"
   },
   {
+   "symbol": "?unknown_art_ac10f0@@3PAXA",
+   "address": "00ac10f0"
+  },
+  {
    "symbol": "?unknown_art_ac10f8@@3PAXA",
    "address": "00ac10f8"
   },
@@ -552,6 +568,14 @@
   {
    "symbol": "?unknown_art_ac1104@@3PAXA",
    "address": "00ac1104"
+  },
+  {
+   "symbol": "?unknown_art_ac1108@@3PAXA",
+   "address": "00ac1108"
+  },
+  {
+   "symbol": "?unknown_art_ac110c@@3PAXA",
+   "address": "00ac110c"
   },
   {
    "symbol": "?unknown_art_ac1120@@3PAXA",
@@ -888,6 +912,18 @@
   {
    "symbol": "?unknown_flag_ac11b0@@3_NA",
    "address": "00ac11b0"
+  },
+  {
+   "symbol": "?unknown_flag_ac1214@@3_NA",
+   "address": "00ac1214"
+  },
+  {
+   "symbol": "?unknown_flag_ac1215@@3_NA",
+   "address": "00ac1215"
+  },
+  {
+   "symbol": "?unknown_flag_ac1216@@3_NA",
+   "address": "00ac1216"
   },
   {
    "symbol": "?unknown_flag_ac1217@@3_NA",
@@ -1301,7 +1337,22 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "006f2980",
+   "bytes": 112,
+   "population": "population-3726",
+   "bound": "own frozen bound (population-3726)",
+   "options": "joined under the unit's options (frozen under /O2 /Ob2 /G5 /Gy)"
+  },
+  {
+   "entry": "006f2bd0",
+   "bytes": 41,
+   "population": "population-3726",
+   "bound": "own frozen bound (population-3726)",
+   "options": "joined under the unit's options (frozen under /O2 /Ob2 /G5 /Gy)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1621,7 +1672,7 @@
    "bytes": 105,
    "population": "population-4337",
    "source": "src/recovered/txtlabel2/Unknown_Load_Loading_Palettes.cpp",
-   "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
+   "cause": "held by population-4337; not joined: its population changes when it leaves (006f4620)"
   },
   {
    "kind": "split",
@@ -1661,7 +1712,7 @@
    "bytes": 57,
    "population": "population-1241",
    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Once.cpp",
-   "cause": "held by population-1241; not joined: does not compile in the unit: accepted.cpp(400) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
+   "cause": "held by population-1241; not joined: does not compile in the unit: accepted.cpp(437) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1669,7 +1720,7 @@
    "bytes": 177,
    "population": "population-1241",
    "source": "src/recovered/txtlabel2/Unknown_Free_Art_Flagged.cpp",
-   "cause": "held by population-1241; not joined: does not compile in the unit: accepted.cpp(430) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
+   "cause": "held by population-1241; not joined: does not compile in the unit: accepted.cpp(467) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1701,7 +1752,7 @@
    "bytes": 273,
    "population": "population-1241",
    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Flagged.cpp",
-   "cause": "held by population-1241; not joined: does not compile in the unit: accepted.cpp(485) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
+   "cause": "held by population-1241; not joined: does not compile in the unit: accepted.cpp(522) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1713,19 +1764,11 @@
   },
   {
    "kind": "split",
-   "entry": "006f2980",
-   "bytes": 112,
-   "population": "population-3726",
-   "source": "src/recovered/txtlabel2/Unknown_Free_Art_Buffers.cpp",
-   "cause": "held by population-3726; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
    "entry": "006f29f0",
    "bytes": 55,
    "population": "population-3726",
    "source": "src/recovered/unowned/Unknown_Free_Art_Pair_006f29f0.cpp",
-   "cause": "held by population-3726; not joined: does not compile in the unit: accepted.cpp(544) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
+   "cause": "held by population-3726; not joined: does not compile in the unit: accepted.cpp(612) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1733,7 +1776,7 @@
    "bytes": 127,
    "population": "population-4337",
    "source": "src/recovered/txtlabel2/Unknown_Load_MP_Score_Art.cpp",
-   "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
+   "cause": "held by population-4337; not joined: its population changes when it leaves (006f4620)"
   },
   {
    "kind": "split",
@@ -1765,7 +1808,7 @@
    "bytes": 90,
    "population": "population-4337",
    "source": "src/recovered/unowned/Unknown_Load_Backdrop_006f2b50.cpp",
-   "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
+   "cause": "held by population-4337; not joined: its population changes when it leaves (006f4620)"
   },
   {
    "kind": "split",
@@ -1774,14 +1817,6 @@
    "population": "population-974",
    "source": "src/recovered/unowned/unknown_load_art_7f8710_006f2bb0.cpp",
    "cause": "held by population-974 under another option set (/O2 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "006f2bd0",
-   "bytes": 41,
-   "population": "population-3726",
-   "source": "src/recovered/txtlabel2/Unknown_Free_Backdrop.cpp",
-   "cause": "held by population-3726; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
   },
   {
    "kind": "kept",
@@ -1925,7 +1960,7 @@
    "bytes": 143,
    "population": "population-1226",
    "source": "src/recovered/unowned/Unknown_Release_Art_Pairs_006f42d0.cpp",
-   "cause": "held by population-1226; not joined: does not compile in the unit: accepted.cpp(1220) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
+   "cause": "held by population-1226; not joined: does not compile in the unit: accepted.cpp(1370) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1933,7 +1968,7 @@
    "bytes": 72,
    "population": "population-4337",
    "source": "src/recovered/txtlabel2/Unknown_Init_Sidebar_Art.cpp",
-   "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
+   "cause": "held by population-4337; not joined: its population changes when it leaves (006f4620)"
   },
   {
    "kind": "split",
@@ -1941,7 +1976,7 @@
    "bytes": 54,
    "population": "population-4391",
    "source": "src/recovered/txtlabel2/unknown_select_color.cpp",
-   "cause": "held by population-4391; not joined: does not compile in the unit: accepted.cpp(1396) : error C2371: 'unknown_color_ac10f4' : redefinition; different basic types"
+   "cause": "held by population-4391; not joined: does not compile in the unit: accepted.cpp(1568) : error C2371: 'unknown_color_ac10f4' : redefinition; different basic types"
   },
   {
    "kind": "kept",
@@ -1973,7 +2008,7 @@
    "bytes": 43,
    "population": "population-4337",
    "source": "src/recovered/txtlabel2/Unknown_Load_Art_Pairs.cpp",
-   "cause": "held by population-4337; not joined: another option set (/O2 /Ob2 /G5 /Gy)"
+   "cause": "held by population-4337; not joined: its population changes when it leaves (006f4620)"
   },
   {
    "kind": "split",
@@ -1989,7 +2024,7 @@
    "bytes": 139,
    "population": "population-2809",
    "source": "src/recovered/txtlabel2/Unknown_Release_Reload_Art_Pairs.cpp",
-   "cause": "held by population-2809; not joined: does not compile in the unit: accepted.cpp(1732) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
+   "cause": "held by population-2809; not joined: does not compile in the unit: accepted.cpp(1925) : error C2011: 'UnknownArtData_006f2390' : 'class' type redefinition"
   }
  ],
  "unit_functions": 133,
@@ -2016,8 +2051,8 @@
  ],
  "stand_in_reference_count": 3,
  "residual_split": {
-  "rows": 78,
-  "bytes": 7586
+  "rows": 76,
+  "bytes": 7433
  },
  "residual_flipped": {
   "rows": 1,
