@@ -162,3 +162,53 @@ smartdeform 26 KB, wonline 13 KB, then units under 8 KB).
 - **house:** an extra `DynamicVectorClass<TeamTypeClass const *>` vtable.
 - **globals, txtlabel2:** code rows differ under /GR.
 - **ipxconn:** option set `/Gr` (no recorded `/Gr` + `/GR` set).
+## Authored-globals pilot (lane AG, 2026-11-13; review's bounded pilot)
+
+Rule: author only definitions whose type is evidenced (accepted use site, TibSun/Renegade/YR
+twin, constructor); credit a block only when the unit's whole .data section proves at the
+original addresses. Result: 0 bytes credited in about 3.5 lane-hours; nothing landed.
+
+- **Unit blocks are smaller than the census spans.** A unit's raw .data is its object's one
+  non-COMDAT `.data` section (definition order) followed by its COMDATs (literals, type
+  descriptors) in emission order (smartdeform, smudge). The census spans run to the next
+  single-unit item and swallow other objects: smartdeform's "26 KB" is 508 B
+  (0x7F4034-0x7F4230); the four undo ints at 0x8286E0 are TibSun's `extern "C"`
+  DeformPointXAdd/YAdd/Width/Height, defined in the ripple assembly module, followed by
+  other late-linked objects' tables.
+- **smartdeform (508 B): screen-complete, parked.** TibSun smartdeform.cpp `_ramp_corners0..20`
+  and `_ramp_corners[21]` (values equal the original; full height 30) give a `.data` section
+  laid out exactly as the original (arrays 1-20, then the table) beside the two proven type
+  descriptors; all 38 rows stay exact. `_ramp_corners0` is all zero and lands in `.bss`
+  (0xABCE9C), like the original. The strict audit refuses the object ("Unsupported
+  allocatable data section"): the arrays are referenced only from the table and
+  `_ramp_corners0` only from data, so nothing binds them. Binding the arrays by the section
+  layout of the code-bound table, and `_ramp_corners0` by bss elimination (every other bss
+  item of the unit is bound; the one 16-byte hole at 0xABCE9C-0xABCEAC fits it; our .bss
+  order differs from the original's, so layout cannot place it), would complete the block.
+  That is an acceptance-model question for the review. Draft: build/ag (lane worktree).
+- **wonline: not completable.** Its `.data` section (0x7FD2D8-0x7FD538, 608 B) holds about
+  150 B typed by use, about 45 B of int arrays whose extent no use fixes, and about 410 B
+  untyped, mostly a 12 x 32-byte TCP state-name table ("CLOSED" ... "DELETE_TCB") that
+  nothing in the image references. The COMDAT region after it (to 0x8004BC, about 12 KB)
+  holds literals that 130 split residual rows (CChatEventSink, CNetUtilEventSink,
+  CDownloadEventSink, Handle_User_Leave, WOL settings) use from other populations, so the
+  wonline object cannot tile it until those rows join.
+- **fastmath: tables are formulas, not C++ data.** The 155,712 B at 0x801DC4-0x827E04 are the
+  five tables of TibSun's fastmathtab.asm (an assembly data module: sin 10,244, asin 4,100,
+  tan 4,100, atan 4,098, sqrt 16,386 dwords, zero-padded). Under x87 round-toward-zero to
+  float every computed entry is reproduced bit for bit: sin(i*pi/4096) 10,241/10,241, asin(i/
+  2048-1) 4,097/4,097, tan(i*pi/2048) 4,097/4,097, atan by float-accumulated steps 4,097/
+  4,097, sqrt mantissas (Graphics Gems, i<<10 with exponents 127/128) 16,384/16,384. The six
+  entries at multiples of pi/2 need the x87 fsin/fptan reduction by its 66-bit pi (modelled
+  exactly). One 4-byte constant, the atan step (atan_tab[4097] = 0x3CC7FE84, about
+  99.997/4096), is not derived yet (TibSun's pi/size/pi*tan_tab[1017] does not give it).
+  Round to nearest matches only about half the entries. A generator run at build time could
+  produce the module without original bytes in the repository; whether to do that (or land
+  the literal table) is the user's call.
+- **What the rest is** (unproven raw .data, 294,670 B, by first referencer of each item):
+  fastmath tables 157 KB; strings with an accepted use 24.8 KB; strings referenced only by
+  residual code or data 13.8 KB; unreferenced strings and type-descriptor names 15.5 KB; type
+  descriptors 2.7 KB; other items typed by an accepted use 7.4 KB; items referenced only by
+  residual code or data 47.1 KB; unreferenced 26.3 KB. So of the census's ~256 KB to author,
+  about 156 KB is the fastmath module, about 35 KB has an evidenced type (literal or accepted
+  use or RTTI), and about 65-90 KB is untyped today.
