@@ -2507,16 +2507,6 @@
    "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
   },
   {
-   "entry": "0x00537B50",
-   "name": "LightSourceClass::Compute_CRC",
-   "origin_class": "unmatched",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m22_modes.cpp",
-   "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
-  },
-  {
    "entry": "0x005A6280",
    "name": "MPCooperative::unknown_slot1",
    "origin_class": "unmatched",
