@@ -2586,6 +2586,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z",
+   "entry": "0051e360",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?Add_Index@?$IndexClass@HPAVCommandClass@@@@QAE_NABHABQAVCommandClass@@@Z",
    "entry": "0051e3b0",
    "body_bytes": 199,
@@ -2628,7 +2634,7 @@
    "padding_bytes": 10
   }
  ],
- "code_bytes": 53424,
+ "code_bytes": 53504,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -12141,6 +12147,13 @@
    "bytes": 74,
    "population": "population-22",
    "bound": "own frozen bound (population-22)"
+  },
+  {
+   "entry": "0051e360",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "emitted": "container member DynamicVectorClass<CommandClass const *>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -12167,14 +12180,6 @@
    "population": "population-14",
    "source": "src/recovered/word_sequences/FindFirstWordIndex_0051e330.cpp",
    "cause": "frozen in another population's inventory pass (population-14)"
-  },
-  {
-   "kind": "split",
-   "entry": "0051e360",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/0051e360.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -12434,8 +12439,8 @@
  ],
  "stand_in_reference_count": 35,
  "residual_split": {
-  "rows": 6,
-  "bytes": 825
+  "rows": 5,
+  "bytes": 745
  },
  "residual_flipped": {
   "rows": 0,

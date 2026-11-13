@@ -1723,6 +1723,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVPlanningNodeClass@@@@QAE_NABQAVPlanningNodeClass@@@Z",
+   "entry": "0061b300",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?Delete@?$DynamicVectorClass@PAVPlanningNodeClass@@@@QAE_NH@Z",
    "entry": "0061b350",
    "body_bytes": 49,
@@ -1831,6 +1837,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?Add@?$DynamicVectorClass@PAVPlanningTokenClass@@@@QAE_NABQAVPlanningTokenClass@@@Z",
+   "entry": "0061b940",
+   "body_bytes": 80,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "?Delete@?$DynamicVectorClass@PAVPlanningTokenClass@@@@QAE_NABQAVPlanningTokenClass@@@Z",
    "entry": "0061b990",
    "body_bytes": 65,
@@ -1921,7 +1933,7 @@
    "padding_bytes": 15
   }
  ],
- "code_bytes": 45728,
+ "code_bytes": 45888,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -5173,6 +5185,22 @@
    "population": "population-15",
    "bound": "own frozen bound (population-15)",
    "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0061b300",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<PlanningNodeClass *>::Add (shared/vector_class.hpp)"
+  },
+  {
+   "entry": "0061b940",
+   "bytes": 80,
+   "population": "population-19",
+   "bound": "own frozen bound (population-19)",
+   "options": "joined under the unit's /GR (frozen without it)",
+   "emitted": "container member DynamicVectorClass<PlanningTokenClass *>::Add (shared/vector_class.hpp)"
   }
  ],
  "residuals": [
@@ -5231,22 +5259,6 @@
    "population": "population-3300",
    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Delete_object_0061ad90.cpp",
    "cause": "held by population-3300; not joined: its population changes when it leaves (0061bd30)"
-  },
-  {
-   "kind": "split",
-   "entry": "0061b300",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/0061b300.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
-  {
-   "kind": "split",
-   "entry": "0061b940",
-   "bytes": 80,
-   "population": "population-19",
-   "source": "src/recovered/0061b940.cpp",
-   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -5350,8 +5362,8 @@
  ],
  "stand_in_reference_count": 11,
  "residual_split": {
-  "rows": 10,
-  "bytes": 592
+  "rows": 8,
+  "bytes": 432
  },
  "residual_flipped": {
   "rows": 0,
