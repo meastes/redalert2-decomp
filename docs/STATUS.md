@@ -21,7 +21,7 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 376 unit(s): 14,653 functions, 3,125,602 code bytes; residual rows in their own files: **split 1,473 rows, 125,490 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 15 rows, 1,367 bytes** (not exact when moved), kept by rule 13 rows, 4,078 bytes; 686 per-unit switches kept; 6,074 stand-in references from other units. Split rows by cause (read from each row's file and its holding population, no compile): template members 334 rows, 29,004 bytes (the file sets a container implementation switch such as VECTOR_IMPLEMENT_* or instantiates a template); needs another unit's header state 332 rows, 37,715 bytes (another switch, another include or ghidra_types.hpp); stand-ins 201 rows, 18,341 bytes (placeholder-form rows); emitted by another source 353 rows, 13,558 bytes (comment-only files: an inline constructor, dynamic initialiser or compiler-generated destructor another source emits; moves only with its emitter); held by a population that compiles each source alone 90 rows, 7,194 bytes (the holding population compiles each source alone); other option set 89 rows, 9,163 bytes (compiled under another option set than the unit's group); the unit's own second population 47 rows, 9,104 bytes (every row of the holding population is this unit's: a second compile group a join would empty); no bound in the unit's frozen pass 24 rows, 1,064 bytes (a mixed population; the unit's frozen inventory pass gives no equal bound); not yet classified 3 rows, 347 bytes (nothing in the text or the holding population decides). |
 | Rows bound by their own frozen population (joined into a unit's translation unit; bound, gap padding and provenance from `bound_population`'s pass) | 2,770 rows, 181,020 bytes, 129 donor populations |
 | Rows joined under the unit's /GR (frozen without /GR; every RTTI structure the unit emits still proven at its original address; manifest note "joined under the unit's /GR") | 874 rows, 57,063 bytes, 139 units |
-| Address-named source files remaining (collision / seed name; rename_files.py) | 1,774 files: collision 252, seed name 1,493, not yet renamed 0, other 29 (no unit or folder spelling, not one accepted row) |
+| Address-named source files remaining (collision / seed name; rename_files.py) | 1,773 files: collision 252, seed name 1,492, not yet renamed 0, other 29 (no unit or folder spelling, not one accepted row) |
 | Files depending on VECTOR_DECLARATIONS_ONLY (container members left undefined; per file, no bytes counted) | 4 (Constructor.cpp, Resize.cpp, gamedlg.cpp, ownrdraw.cpp) |
 | Data bound by enclosed section layout (flag data_bound_by: layout; the split into declarations is a hypothesis) | 20 symbols in 1 source(s); 404 bytes in the proven sections that hold them |
 | Data bound by bss elimination (flag data_bound_by: elimination; earns nothing by itself) | 1 symbols in 1 source(s) |
@@ -2920,6 +2920,11 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `1396ccf8a` | 2026-11-13 08:16 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `571064965` | 2026-11-13 08:50 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `a5b67762f` | 2026-11-13 09:16 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `51bac5b45` | 2026-11-13 09:57 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `e8daeb6a8` | 2026-11-13 10:03 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `8266bedc3` | 2026-11-13 10:05 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `3498bb795` | 2026-11-13 10:10 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `7757479b9` | 2026-11-13 10:13 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 
 <!-- /generated:status -->
 
