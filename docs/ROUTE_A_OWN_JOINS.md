@@ -277,3 +277,42 @@ Stand-ins left (98 rows / 12,954 B). No existing ruling reaches these:
 
 Not counted above: ownrdraw 0x005EAD00 (29 B), on its real declaration since batch 1, now
 classes as unclassified; it flips 0x005FB270.
+
+## Lane J1: stand-ins frozen under another option set (base 6534e862e)
+
+`refile_unit.py join-own --adopt-options` (DECISIONS "Stand-ins frozen under another optimisation
+option than their unit"): a stand-in frozen under another option set joins under the unit's set
+(`apply_rename` `"joins_options": "unit"`, note "joined under the unit's options (frozen under X)",
+STATUS on the /GR-join line in its own count). Before screening, the unit is compiled unchanged
+under each frozen set X; the unit's set counts as evidenced against X only when some of its own
+rows then differ (a row whose X has no such evidence stays out). No `#pragma optimize`. Only the
+stand-in class adopts options; own-population rows keep the /GR rule.
+
+Result: **0 of the 36 rows (1,659 B) join**. Every unit's set is evidenced except wonline's:
+
+| Unit | Frozen set X | Unit rows that differ under X |
+| --- | --- | ---: |
+| _map, ahandle, animfile, blowfish, checkbox, combuf, dial8, dib, empulse, gscreen, hsv, statbtn, subtitle, team, techno, tooltip, winfix, winstub, wstring | /O1 /Ob2 /G5 /Gy | all (19, 15, 20, 5, 2, 17, 5, 3, 36, 30, 6, 8, 23, 111, 256, 41, 19, 35, 108) |
+| map, planmgr | /O1 /Ob2 /G5 /Gy | 300 of 301, 319 of 320 |
+| mapgen | /O1 /Ob2 /G5 /Gy; /O2 /Ob1 /G5 /Gy | 181 of 181; 79 of 181 |
+| sidebar | /O2 /Ob2 /G6 /Gy | 59 of 110 |
+| txtlabel2 (unit /O2 /Ob2 /G5 /Gy /Gr) | /O2 /Ob2 /G5 /Gy; the same with /GR | 10 of 38 each |
+| wonline (unit without /GR) | /O2 /Ob2 /G5 /Gy /GR | 0 of 356: not evidenced, row stays out |
+
+Rows left (causes recorded in modules.json):
+- 23 rows / 478 B do not reproduce under the unit's set (3-14 bytes differ): the 22 /O1 stand-ins
+  (incl. the eleven 23-byte `Leaf_` zero-fill initialisers, map 0055AA50 and mapgen 0056E9A0) and
+  sidebar 006824F0 (/G6). A stand-in that reproduces only
+  under /O1 is evidence that its function belongs to another (an /O1) translation unit than the
+  unit map says, not a candidate for this unit.
+- txtlabel2, 10 rows / 1,035 B: 8 do not compile in the unit (C2011 `UnknownArtData_006f2390`
+  placeholder redefinition, C2371 `unknown_color_ac10f4`: codex1's placeholder cleanup);
+  006F1A60/006F1AA0 are not emitted under the names the unit gives them.
+- mapgen 005797A0 (97 B): C2084, the unit already defines `Map_Random_Range_005797a0`; the unit's
+  copy is not the out-of-line row (S1 batch 3 probe).
+- tab 006A17B0 (15 B): dead vtable view.
+- wonline 00768260 (34 B): the unit's non-/GR set is not evidenced against the row's /GR set.
+
+Seen on the way (not joined, a case for the owner): txtlabel2 has 7 own-population rows
+(006F24A0, 006F2980, 006F2A30, 006F2B50, 006F2BD0, 006F4400, 006F4C60; 590 B) frozen under
+/O2 /Ob2 /G5 /Gy that screen exact under the unit's /Gr set. The ruling covers stand-ins only.
