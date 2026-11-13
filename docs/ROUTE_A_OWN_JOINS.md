@@ -316,3 +316,36 @@ Rows left (causes recorded in modules.json):
 Seen on the way (not joined, a case for the owner): txtlabel2 has 7 own-population rows
 (006F24A0, 006F2980, 006F2A30, 006F2B50, 006F2BD0, 006F4400, 006F4C60; 590 B) frozen under
 /O2 /Ob2 /G5 /Gy that screen exact under the unit's /Gr set. The ruling covers stand-ins only.
+
+### Address-named files: what holds the remainder (lane J1, 1,680 at base, 1,678 after)
+
+STATUS splits them into collision / seed name / no spelling / not one accepted row. Finer, at base:
+
+| Cause | Files | Where they sit |
+| --- | ---: | --- |
+| `$E` initialisers and atexit destructors (`_$E<n>` symbols) | 1,113 | 654 in no unit (mostly `header_statics/<addr>/` groups and the globals population-3698), 357 split residuals, 96 in units not re-filed, 6 flipped. 298 of the split ones are comment-only rows emitted by another file of their population |
+| Placeholder class (address in the class name, e.g. `UnknownToggle_0072a6d0`) | 98 | 89 split residuals |
+| `Leaf_`/`Append_`/`Storage_` views | 77 | 29 no unit, 23 split, 21 units not re-filed |
+| Operators (`??8` ==, `??9` !=, `??4` =, `??H` +, `??G` -, `??B` conversion, `??_I`, `??_H`) | 65 | 47 are `operator==`; no spelling rule for operators |
+| Name is only `Unknown`/`unknown` plus an address | 34 | |
+| `FUN_` with no source name | 12 | |
+| Collision (two rows want one name in one folder) | 250 | 179 split residuals; they clear only when a partner file goes |
+| No spelling (template class outside the class folders, or no unit) | 24 | |
+| Not one accepted row | 5 | 4 orphan files with no row, 1 file with 339 rows |
+
+What an existing ruling reached:
+- The comment-only rows of a unit's own second population now join with their emitter
+  (own-population ruling), and the joining rows' `_$E<n>`/`_$S<n>` names take placeholder numbers
+  past the unit's, so the re-binding after the compile meets no clash (`joins_renumber`).
+- planmgr 0x0061BD30 joined; its collision partner 0x0061AD90 then took its address-free name
+  (`Delete.cpp`): 2 files fewer.
+- wonline's global-string initializers and destructors (25 rows, 0x0073BCC0-0x0073C450, one
+  population per string) reproduce byte for byte in wonline.cpp, but the strict audit then refuses the unit's
+  second `.CRT$XCU` section: the initializer pointers are not one contiguous run in the original
+  table. That is evidence they are not wonline's (the files already say the owning unit is not
+  identified); they stay.
+- The header-statics groups (audevent, keyboard, lightcon, msglist, netdlg2, revent, theme,
+  txtlabel, wdtnet, coopcamp, 12-16 rows each) are not emitted under the unit's state (no `_$E`
+  function binds); motlib and mpcoop bind the `unknown_geometry` statics at other addresses.
+  worlddom, wolpersonainformation and tactical rows: frozen under another option set, not emitted,
+  or their population changes when they leave.

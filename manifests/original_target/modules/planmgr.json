@@ -1915,6 +1915,12 @@
    "padding_bytes": 7
   },
   {
+   "symbol": "?Delete@?$DynamicVectorClass@PAVPlanningMemberClass@@@@QAE_NH@Z",
+   "entry": "0061bd30",
+   "body_bytes": 49,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "??0?$VectorClass@PAVPlanningNodeClass@@@@QAE@IPBQAVPlanningNodeClass@@@Z",
    "entry": "0061bd70",
    "body_bytes": 74,
@@ -1933,7 +1939,7 @@
    "padding_bytes": 15
   }
  ],
- "code_bytes": 45888,
+ "code_bytes": 45952,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -5201,6 +5207,13 @@
    "bound": "own frozen bound (population-19)",
    "options": "joined under the unit's /GR (frozen without it)",
    "emitted": "container member DynamicVectorClass<PlanningTokenClass *>::Add (shared/vector_class.hpp)"
+  },
+  {
+   "entry": "0061bd30",
+   "bytes": 49,
+   "population": "population-3300",
+   "bound": "own frozen bound (population-3300)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
  "residuals": [
@@ -5259,14 +5272,6 @@
    "population": "population-3300",
    "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/Delete.cpp",
    "cause": "held by population-3300; not joined: its population changes when it leaves (0061bd30)"
-  },
-  {
-   "kind": "split",
-   "entry": "0061bd30",
-   "bytes": 49,
-   "population": "population-3300",
-   "source": "src/recovered/classes/DynamicVectorClass_PlanningMemberClass_ptr/DynamicVectorClass_PlanningMemberClass_ptr_Delete_index_0061bd30.cpp",
-   "cause": "frozen in another population's inventory pass (population-3300)"
   }
  ],
  "unit_functions": 347,
@@ -5362,8 +5367,8 @@
  ],
  "stand_in_reference_count": 11,
  "residual_split": {
-  "rows": 8,
-  "bytes": 432
+  "rows": 7,
+  "bytes": 383
  },
  "residual_flipped": {
   "rows": 0,

@@ -1779,7 +1779,7 @@
    "bytes": 19,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_b_init_006e7580.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E124)"
   },
   {
    "kind": "split",
@@ -1787,7 +1787,7 @@
    "bytes": 19,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_c_init_006e75a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E125)"
   },
   {
    "kind": "split",
@@ -1795,7 +1795,7 @@
    "bytes": 19,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_angle45_init_006e75c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E126)"
   },
   {
    "kind": "split",
@@ -1803,7 +1803,7 @@
    "bytes": 19,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_angle60_init_006e75e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E127)"
   },
   {
    "kind": "split",
@@ -1811,7 +1811,7 @@
    "bytes": 19,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_angle90_init_006e7600.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E128)"
   },
   {
    "kind": "split",
@@ -1819,7 +1819,7 @@
    "bytes": 49,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_g_init_006e7620.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E129)"
   },
   {
    "kind": "split",
@@ -1827,7 +1827,7 @@
    "bytes": 33,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_h_init_006e7660.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E130)"
   },
   {
    "kind": "split",
@@ -1835,7 +1835,7 @@
    "bytes": 44,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_i_init_006e7690.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E131)"
   },
   {
    "kind": "split",
@@ -1843,7 +1843,7 @@
    "bytes": 39,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_j_init_006e76c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E132)"
   },
   {
    "kind": "split",
@@ -1851,7 +1851,7 @@
    "bytes": 15,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_k_init_006e76f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E133)"
   },
   {
    "kind": "split",
@@ -1859,7 +1859,7 @@
    "bytes": 18,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_l_init_006e7700.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E134)"
   },
   {
    "kind": "split",
@@ -1867,7 +1867,7 @@
    "bytes": 23,
    "population": "population-486",
    "source": "src/recovered/header_statics/006e7550/HeaderStatics_static_rect_init_006e7720.cpp",
-   "cause": "frozen in another population's inventory pass (population-486)"
+   "cause": "held by population-486; not joined: binding: _unknown_static_rect is 00832248 in the unit and 00ac0a60 in the row's population"
   },
   {
    "kind": "split",
@@ -1875,7 +1875,7 @@
    "bytes": 36,
    "population": "population-4391",
    "source": "src/recovered/classes/ThemeClass/unknown_theme_length.cpp",
-   "cause": "held by population-4391; not joined: does not compile in the unit: accepted.cpp(463) : error C2011: 'ThemeControl' : 'struct' type redefinition"
+   "cause": "held by population-4391; not joined: does not compile in the unit: accepted.cpp(507) : error C2011: 'ThemeControl' : 'struct' type redefinition"
   },
   {
    "kind": "split",
@@ -1883,7 +1883,7 @@
    "bytes": 21,
    "population": "population-2332",
    "source": "src/recovered/classes/ThemeClass/Fade_Stream.cpp",
-   "cause": "held by population-2332; not joined: does not compile in the unit: accepted.cpp(497) : error C2011: 'ThemeClass' : 'class' type redefinition"
+   "cause": "held by population-2332; not joined: does not compile in the unit: accepted.cpp(541) : error C2011: 'ThemeClass' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1891,7 +1891,7 @@
    "bytes": 85,
    "population": "population-2214",
    "source": "src/recovered/classes/ThemeClass/Suspend.cpp",
-   "cause": "held by population-2214; not joined: does not compile in the unit: accepted.cpp(566) : error C2011: 'ThemeClass' : 'class' type redefinition"
+   "cause": "held by population-2214; not joined: does not compile in the unit: accepted.cpp(610) : error C2011: 'ThemeClass' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1899,7 +1899,7 @@
    "bytes": 45,
    "population": "population-3353",
    "source": "src/recovered/classes/ThemeClass/Save.cpp",
-   "cause": "held by population-3353; not joined: does not compile in the unit: accepted.cpp(343) : error C2011: 'ThemeClass' : 'class' type redefinition"
+   "cause": "held by population-3353; not joined: does not compile in the unit: accepted.cpp(387) : error C2011: 'ThemeClass' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -1907,7 +1907,7 @@
    "bytes": 44,
    "population": "population-3046",
    "source": "src/recovered/classes/ThemeClass/unknown_is_flagged.cpp",
-   "cause": "held by population-3046; not joined: does not compile in the unit: accepted.cpp(688) : error C2011: 'ThemeControl' : 'struct' type redefinition"
+   "cause": "held by population-3046; not joined: does not compile in the unit: accepted.cpp(732) : error C2011: 'ThemeControl' : 'struct' type redefinition"
   },
   {
    "kind": "split",
