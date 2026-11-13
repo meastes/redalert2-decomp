@@ -4,8 +4,8 @@
     "id": "population-4394",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "04d36338335bdd7e43e23bfbef070ac0785ff73d83cba2e18e0315fd2eb8d76f",
-    "historical_population_sha256": "f0dadffdf2138ed8da8d9d76807cac348051f1c675f471db72daee93b8e31257",
-    "historical_acceptance_sha256": "1fac9d100ef4a07b925d5914b1b5cf284390d142acbaa1d5acef78493eca57c5",
+    "historical_population_sha256": "29a52b799e7804fee3885cb7fc51f543ae72aeef6ccac31769be6d89f5869aba",
+    "historical_acceptance_sha256": "fbc203ace1174c991cc8278ebab4ac8f5917430e4c4fc4cbdd4bd4118730b59f",
     "separate_units": true
   },
   "references": {
@@ -3642,7 +3642,7 @@
     "_?unknown@?3??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709652,
     "?Insert@?$WolArrayList@VWstring@@@@QAE_NABVWstring@@H@Z": 7764416,
     "?Save_007395d0@PlayerProfile@@QAEXABVWstring@@@Z": 7574992,
-    "?Get@UnknownControlIndex@OwnerDraw@@QBE_NABIAAPAUUnknownControlRecord@2@@Z": 6297360,
+    "?Get@UnknownControlIndex@OwnerDraw@@QBE_NABIAAPAUWinData@2@@Z": 6297360,
     "?Get@Base64Straw@@UAEHPAXH@Z": 4372560,
     "??0INIClass@@QAE@XZ": 5352784,
     "?Replace@Wstring@@QAE_NPBD0@Z": 7793296,

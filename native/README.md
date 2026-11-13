@@ -200,7 +200,7 @@ dialogs draw (their background art, the sidebar buttons with their labels, the
 skirmish dialog's controls) and their controls sit where the original's
 placement puts them (main menu buttons on the sidebar slots at x 756). Four
 native causes: GetWindowLongA(GWL_HWNDPARENT) answered 0 (the layout pass
-0x00735BC0 then used an unset RECT); UnknownControlRecord's first 16 bytes are
+0x00735BC0 then used an unset RECT); WinData's first 16 bytes are
 an int and two HWNDs in the combo drop-list unit only (24 bytes on arm64), so
 the dialog kind 0x005EAAA0 stored read back wrong elsewhere (fixup pads the
 other variants); a PeekMessage without PM_REMOVE cleared a dialog's pending

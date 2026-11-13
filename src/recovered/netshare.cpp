@@ -4485,11 +4485,11 @@ void __fastcall Load_Random_Map_Preview_005cc800(HWND dialog)
 }
 
 
-// void __fastcall Save_Lobby_Options_005cc890(HWND dialog, UnknownGameOptions *options) (0x005CC890)
+// void __fastcall Save_Lobby_Options_005cc890(HWND dialog, SessionOptionsClass *options) (0x005CC890)
 // Copies the session's game settings and each slot's entry kind, side and colour (read from the lobby
 // dialog's combo boxes) into a per-game-type settings block.
 
-void __fastcall Save_Lobby_Options_005cc890(HWND dialog, UnknownGameOptions *options)
+void __fastcall Save_Lobby_Options_005cc890(HWND dialog, SessionOptionsClass *options)
 {
     options->GameMode = unknown_session_a3d298.GameModeIndex;
     options->ScenIndex = unknown_session_a3d298.ScenarioIndex;
@@ -4514,14 +4514,14 @@ void __fastcall Save_Lobby_Options_005cc890(HWND dialog, UnknownGameOptions *opt
 }
 
 
-// void __fastcall Load_Lobby_Options_005cca30(HWND dialog, UnknownGameOptions *options) (0x005CCA30)
+// void __fastcall Load_Lobby_Options_005cca30(HWND dialog, SessionOptionsClass *options) (0x005CCA30)
 // Restores the lobby from a per-game-type settings block (the inverse of Save_Lobby_Options_005cc890):
 // the game mode (the first registered mode when the saved one is unknown, or refuses a network session
 // test through slot 1), the map (the mode's first playable map when it cannot play the saved one), each
 // slot's entry kind (slots past the limit close; observers and computers fall back to open where they
 // are not allowed), side and colour, then the session's game settings.
 
-void __fastcall Load_Lobby_Options_005cca30(HWND dialog, UnknownGameOptions *options)
+void __fastcall Load_Lobby_Options_005cca30(HWND dialog, SessionOptionsClass *options)
 {
     if (options->GameMode < 1 || options->GameMode > MultiplayerGameMode::unknown_mode_count_5b6f80()) {
         options->GameMode = MultiplayerGameMode::unknown_first_mode_5b6ec0()->Get_ID();

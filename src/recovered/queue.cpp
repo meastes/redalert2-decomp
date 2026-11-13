@@ -64,12 +64,12 @@
 // by HeaderStatics_diagonal_init_00622fb0.cpp; no source of its own.
 
 
-// UnknownFrameTiming::UnknownFrameTiming() (0x00623210): an empty frame-sync
+// FrameSyncStruct::FrameSyncStruct() (0x00623210): an empty frame-sync
 // record (frame -1). Out of line; the array initializers 0x00623230 and
 // 0x006232D0 expand it.
 #include "shared/queue.hpp"
 
-UnknownFrameTiming::UnknownFrameTiming() :
+FrameSyncStruct::FrameSyncStruct() :
     Frame(-1),
     unknown_04(0),
     unknown_08(0),
@@ -81,7 +81,7 @@ UnknownFrameTiming::UnknownFrameTiming() :
 
 
 // Queue.CPP's frame-sync records 0x00AABCF0 (seven; dynamic initializer 0x00623230).
-UnknownFrameTiming unknown_timing_aabcf0[7];
+FrameSyncStruct unknown_timing_aabcf0[7];
 
 
 // void __fastcall Unknown_00623260() (0x00623260): IPXManagerClass::unknown_527800 in an IPX game.
@@ -113,7 +113,7 @@ UnknownElapsedTimer unknown_timer_a780c0;
 
 
 // The other players' frame-sync records 0x00AABDD0 (seven; dynamic initializer 0x006232D0).
-UnknownFrameTiming unknown_their_timing_aabdd0[7];
+FrameSyncStruct unknown_their_timing_aabdd0[7];
 
 
 // The 256 saved game states 0x00A780D8 (dynamic initializer 0x00623320, which
@@ -331,7 +331,7 @@ extern unsigned short const unknown_caption_7d64f4[];
 MonoClass *__fastcall Mono_Page_0059da50(int page);
 void Mono_Window_Show_0059d9c0();
 int __fastcall Wait_For_Players(int first_time, ConnManClass *net, int resend, int dialog,
-    int timeout, char *buffer, int sent, UnknownFrameTiming *their);
+    int timeout, char *buffer, int sent, FrameSyncStruct *their);
 
 #define WestwoodMAX(a,b) (((a)>(b))?(a):(b))
 #define WestwoodMIN(a,b) (((a)<(b))?(a):(b))
@@ -543,7 +543,7 @@ static void __fastcall Queue_AI_Multiplayer()
             Stop_Game_00623b00(!is_error);
             return;
         }
-        UnknownFrameTiming *timing=unknown_their_timing_aabdd0;
+        FrameSyncStruct *timing=unknown_their_timing_aabdd0;
         for(i=0;i<7;i++)unknown_a3fb84[i]=0;
         for(;(int)timing<(int)(unknown_their_timing_aabdd0+7);timing++)timing->Frame=0;
         net->Reset_Response_Time(true);
@@ -752,7 +752,7 @@ extern HWND unknown_parent_b263d8;              // 0x00B263D8
 extern bool unknown_flag_a3d8c5;                // 0x00A3D8C5
 extern int unknown_stall_counts_a3d5d8[][26];   // 0x00A3D5D8 (per connection: frame stalls, command stalls)
 int __fastcall Wait_For_Players(int first_time, ConnManClass *net, int resend_delta, int dialog_time, int timeout,
-    char *multi_packet_buf, int my_sent, UnknownFrameTiming *their);
+    char *multi_packet_buf, int my_sent, FrameSyncStruct *their);
 
 enum {
     MAX_EVENTS = 64,
@@ -776,7 +776,7 @@ static inline void Close_Reconnect_Dialog()
     }
 }
 
-static inline int Process_Reconnect_Dialog(ConnManClass *net, CDTimerClass<SystemTimerClass> *timeout_timer, UnknownFrameTiming *their,
+static inline int Process_Reconnect_Dialog(ConnManClass *net, CDTimerClass<SystemTimerClass> *timeout_timer, FrameSyncStruct *their,
     int num_conn, int reconn, int fresh, UnknownElapsedTimer *timer)
 {
     int new_time;
@@ -899,7 +899,7 @@ static inline int Process_Reconnect_Dialog(ConnManClass *net, CDTimerClass<Syste
     return 0;
 }
 
-static inline int Can_Advance(ConnManClass *net, int max_ahead, UnknownFrameTiming *their, int *frame_stall, int *count_stall)
+static inline int Can_Advance(ConnManClass *net, int max_ahead, FrameSyncStruct *their, int *frame_stall, int *count_stall)
 {
     int their_oldest_frame;
     int count_ok;
@@ -937,7 +937,7 @@ static inline int Can_Advance(ConnManClass *net, int max_ahead, UnknownFrameTimi
 }
 
 int __fastcall Wait_For_Players(int first_time, ConnManClass *net, int resend_delta, int dialog_time, int timeout,
-    char *multi_packet_buf, int my_sent, UnknownFrameTiming *their)
+    char *multi_packet_buf, int my_sent, FrameSyncStruct *their)
 {
     int packetlen;
     int id;
@@ -1335,14 +1335,14 @@ void __fastcall Send_FrameSync(ConnManClass *net, int cmd_count)
 
 
 // RetcodeType __fastcall Process_Receive_Packet(ConnManClass *net, char *multi_packet_buf, int id, int packetlen,
-// UnknownFrameTiming *their, UnknownElapsedTimer *timer) (0x006265C0; Red Alert's Process_Receive_Packet,
+// FrameSyncStruct *their, UnknownElapsedTimer *timer) (0x006265C0; Red Alert's Process_Receive_Packet,
 // with Breakup_Receive_Packet and Extract_Uncompressed_Events inline and the router's packets first).
 
 static int Breakup_Receive_Packet(void *buf, int bufsize);
 static int Extract_Uncompressed_Events(void *buf, int bufsize);
 
 RetcodeType __fastcall Process_Receive_Packet(ConnManClass *net, char *multi_packet_buf, int id, int packetlen,
-    UnknownFrameTiming *their, UnknownElapsedTimer *timer)
+    FrameSyncStruct *their, UnknownElapsedTimer *timer)
 {
     EventClass *event = (EventClass *)multi_packet_buf;
     RetcodeType retcode = RC_NORMAL;
@@ -1417,7 +1417,7 @@ RetcodeType __fastcall Process_Receive_Packet(ConnManClass *net, char *multi_pac
             unknown_a402cc = most;
         }
     } else {
-    UnknownFrameTiming *t = &their[index];
+    FrameSyncStruct *t = &their[index];
     if (t->Frame < (long)(event->Frame - event->ByteAt(0x0D))) {
         if (t->Frame == -1) {
             retcode = RC_PLAYER_READY;
@@ -1848,9 +1848,9 @@ BOOL __stdcall Unknown_00627350(HWND dialog, UINT message, WPARAM wparam, LPARAM
 }
 
 
-// void __fastcall Kick_Player_Now(ConnManClass *net, int index, UnknownFrameTiming *their, unsigned char error) (0x00627740).
+// void __fastcall Kick_Player_Now(ConnManClass *net, int index, FrameSyncStruct *their, unsigned char error) (0x00627740).
 
-void __fastcall Kick_Player_Now(ConnManClass *net, int index, UnknownFrameTiming *their, unsigned char error)
+void __fastcall Kick_Player_Now(ConnManClass *net, int index, FrameSyncStruct *their, unsigned char error)
 {
     bool recent = false;
     int id;
@@ -1893,9 +1893,9 @@ void __fastcall Kick_Player_Now(ConnManClass *net, int index, UnknownFrameTiming
 }
 
 
-// int __fastcall Handle_Timeout(ConnManClass *net, UnknownFrameTiming *their) (0x00627910): reconnect a modem game or kick the oldest network player.
+// int __fastcall Handle_Timeout(ConnManClass *net, FrameSyncStruct *their) (0x00627910): reconnect a modem game or kick the oldest network player.
 
-int __fastcall Handle_Timeout(ConnManClass *net, UnknownFrameTiming *their)
+int __fastcall Handle_Timeout(ConnManClass *net, FrameSyncStruct *their)
 {
     int oldest_index;
     int i, j;
@@ -2338,7 +2338,7 @@ int __fastcall Extract_Compressed_Events(void *buf, int bufsize)
 #endif
 
 // int __fastcall Execute_DoList(int max_houses, int base_house, ConnManClass *net,
-//     CDTimerClass<FrameTimerClass> *skip_crc, UnknownFrameTiming *their) (0x00628880; Red Alert's Execute_DoList)
+//     CDTimerClass<FrameTimerClass> *skip_crc, FrameSyncStruct *their) (0x00628880; Red Alert's Execute_DoList)
 extern int unknown_max_ahead_frame2_a3d23c;     // 0x00A3D23C (Red Alert's NewMaxAheadFrame2)
 extern int unknown_max_ahead_frame1_a3d258;     // 0x00A3D258 (Red Alert's NewMaxAheadFrame1)
 extern int unknown_exit_frame1_a402e0;          // 0x00A402E0
@@ -2349,7 +2349,7 @@ extern bool unknown_debug_print_events_a40d1c;  // 0x00A40D1C
 void __fastcall Unknown_00629290(int start, int count);
 
 int __fastcall Execute_DoList(int max_houses, int base_house, ConnManClass *net,
-    CDTimerClass<FrameTimerClass> *skip_crc, UnknownFrameTiming *their)
+    CDTimerClass<FrameTimerClass> *skip_crc, FrameSyncStruct *their)
 {
     int count = DoList.Count;
     int house_count = Houses.Count();
@@ -3891,9 +3891,9 @@ void  FUN_0062e5b0(void)
 }  // namespace seed_0062e5b0
 
 
-// void __fastcall Unknown_0062E5C0(UnknownFrameTiming *their, int index) (0x0062E5C0): a player's frames behind.
+// void __fastcall Unknown_0062E5C0(FrameSyncStruct *their, int index) (0x0062E5C0): a player's frames behind.
 
-void __fastcall Unknown_0062E5C0(UnknownFrameTiming *their, int index)
+void __fastcall Unknown_0062E5C0(FrameSyncStruct *their, int index)
 {
     long frame;
     unsigned int delay;

@@ -432,182 +432,182 @@
    "source": "src/shared/owner_draw_dialog_control.hpp",
    "old": "    char unknown_78[0x90 - 0x78];",
    "new": "    // NATIVE: named for the animation callback 0x005E8130 (Scout1004 draft, keep/e8130_ke.cpp); VC6 offsets kept.\n    void const *unknown_78;     // +0x78 animation frame data (0x005E1A80)\n    bool unknown_7c;            // +0x7C the data was allocated\n    char unknown_7d[3];\n    int unknown_80;             // +0x80\n    int unknown_84;             // +0x84 0x005DEFB0\n    int unknown_88;             // +0x88 0x005DF8E0\n    int unknown_8c;             // +0x8C 0x005E0010",
-   "why": "UnknownControlRecord +0x78..+0x8F is a char run in src/shared; the EnumChildWindows callback 0x005E8130 (behaviour row, Scout1004's 49.20 draft) stores a frame-data pointer at +0x78 and ints at +0x80..+0x8C. Natively a pointer cannot live in a 4-byte char slot, so the run is named with the draft's types; the i686 offsets are unchanged (0x78 + 4 + 4 + 4*4 = 0x90) and no accepted row names these bytes. Migrate to src/shared when the record is settled.",
+   "why": "WinData +0x78..+0x8F is a char run in src/shared; the EnumChildWindows callback 0x005E8130 (behaviour row, Scout1004's 49.20 draft) stores a frame-data pointer at +0x78 and ints at +0x80..+0x8C. Natively a pointer cannot live in a 4-byte char slot, so the run is named with the draft's types; the i686 offsets are unchanged (0x78 + 4 + 4 + 4*4 = 0x90) and no accepted row names these bytes. Migrate to src/shared when the record is settled.",
    "verified": true
   },
   {
    "source": "src/shared/owner_draw_dialog_control.hpp",
    "old": "    char unknown_94[0xb0 - 0x94];",
    "new": "    // NATIVE: named for 0x005E8130 (see +0x78).\n    int unknown_94;             // +0x94 frame count (the data's fourth short)\n    int unknown_98;             // +0x98 current frame\n    unsigned int unknown_9c;    // +0x9C GetTickCount at start\n    int unknown_a0;             // +0xA0 timer period (0x005E1490)\n    int unknown_a4;\n    bool unknown_a8;            // +0xA8 the timer runs\n    char unknown_a9[0xb0 - 0xa9];",
-   "why": "UnknownControlRecord +0x94..+0xAF: named as the 0x005E8130 draft uses them (ints at +0x94..+0xA0, a bool at +0xA8); i686 offsets unchanged (0x94 + 5*4 + 1 + 7 = 0xB0). No accepted row names these bytes.",
+   "why": "WinData +0x94..+0xAF: named as the 0x005E8130 draft uses them (ints at +0x94..+0xA0, a bool at +0xA8); i686 offsets unchanged (0x94 + 5*4 + 1 + 7 = 0xB0). No accepted row names these bytes.",
    "verified": true
   },
   {
    "source": "src/shared/owner_draw_dialog_control.hpp",
    "old": "    char unknown_04[0x10 - 0x04];\n#endif\n#else\n    char unknown_00[0x10];\n#endif\n    Surface *surface_10;",
    "new": "    char unknown_04[RA2_NATIVE_PAD(0x18 - 0x04, 0x10 - 0x04)];   // NATIVE: as the drop-list unit's int + two HWNDs\n#endif\n#else\n    char unknown_00[RA2_NATIVE_PAD(0x18, 0x10)];   // NATIVE: as the drop-list unit's int + two HWNDs\n#endif\n    Surface *surface_10;",
-   "why": "UnknownControlRecord's first 0x10 bytes are an int and two HWNDs in the combo drop-list unit (RA2_COMBO_DROP_UNIT, 0x005EAD20) and a char run elsewhere: 24 bytes against 16 on arm64, so every later member sat 8 bytes further in that population's units (unknown_6c at native +148 there, +140 in 0x005E6860's): the dialog kind 0xE2 that 0x005EAAA0 stored was read back as 9, and the main menu buttons missed their sidebar placement (0x005E8C50, x 667 instead of 756). The char runs take the drop-list unit's arm64 size; VC6 layout unchanged (Scout1121, M14b).",
+   "why": "WinData's first 0x10 bytes are an int and two HWNDs in the combo drop-list unit (RA2_COMBO_DROP_UNIT, 0x005EAD20) and a char run elsewhere: 24 bytes against 16 on arm64, so every later member sat 8 bytes further in that population's units (unknown_6c at native +148 there, +140 in 0x005E6860's): the dialog kind 0xE2 that 0x005EAAA0 stored was read back as 9, and the main menu buttons missed their sidebar placement (0x005E8C50, x 667 instead of 756). The char runs take the drop-list unit's arm64 size; VC6 layout unchanged (Scout1121, M14b).",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_5e9f40(HWND control)",
    "new": "intptr_t __fastcall unknown_5e9f40(HWND control)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_5ea900(HWND control)",
    "new": "intptr_t __fastcall unknown_5ea900(HWND control)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "int __fastcall unknown_5ea8a0(HWND control)",
    "new": "intptr_t __fastcall unknown_5ea8a0(HWND control)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_e0 = (int)unknown_shape_ac1128;\n            record->unknown_e4 = (int)",
    "new": "            record->unknown_e0 = (int)unknown_shape_ac1128;\n            record->unknown_e4 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_74 = (int)Unknown_Get_Art_006f3480();\n            record->unknown_e0 = (int)",
    "new": "            record->unknown_74 = (int)Unknown_Get_Art_006f3480();\n            record->unknown_e0 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else {\n            record->unknown_74 = (int)",
    "new": "        } else {\n            record->unknown_74 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (int)",
    "new": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)",
    "new": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (int)",
    "new": "        } else if (kind == 0xBC7) {\n            record->unknown_74 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (int)",
    "new": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)",
    "new": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (int)",
    "new": "        } else if (kind == 0xBC6) {\n            record->unknown_74 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_e0 = (int)unknown_shape_ac1104;\n            record->unknown_e4 = (int)",
    "new": "            record->unknown_e0 = (int)unknown_shape_ac1104;\n            record->unknown_e4 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_74 = (int)Unknown_Get_Art_6f2b40();\n            record->unknown_e0 = (int)",
    "new": "            record->unknown_74 = (int)Unknown_Get_Art_6f2b40();\n            record->unknown_e0 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0x108) {\n            record->unknown_74 = (int)",
    "new": "        } else if (kind == 0x108) {\n            record->unknown_74 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (int)",
    "new": "            record->unknown_e0 = (int)unknown_shape_ac110c;\n            record->unknown_e4 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (int)",
    "new": "            record->unknown_74 = (int)Unknown_Get_Art_6f2830();\n            record->unknown_e0 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "        } else if (kind == 0x103) {\n            record->unknown_74 = (int)",
    "new": "        } else if (kind == 0x103) {\n            record->unknown_74 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_e4 = (int)",
    "new": "            record->unknown_e4 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_e0 = (int)",
    "new": "            record->unknown_e0 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/recovered/ownrdraw.cpp",
    "old": "            record->unknown_74 = (int)",
    "new": "            record->unknown_74 = (intptr_t)",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/shared/owner_draw_dialog_control.hpp",
    "old": "    int unknown_e0;\n    int unknown_e4;\n",
    "new": "    intptr_t unknown_e0;   // NATIVE: pointer-sized (the 640 background shape, 0x005EA960)\n    intptr_t unknown_e4;   // NATIVE: pointer-sized (the background shape, 0x005EA960)\n",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {
    "source": "src/shared/owner_draw_dialog_control.hpp",
    "old": "    int unknown_70;     // +0x70 0x005E1F30 sets 2 with an image\n    int unknown_74;\n",
    "new": "    int unknown_70;     // +0x70 0x005E1F30 sets 2 with an image\n    intptr_t unknown_74;   // NATIVE: pointer-sized (the background drawer, 0x005EA960)\n",
-   "why": "UnknownControlRecord +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
+   "why": "WinData +0x74 (the dialog background's drawer), +0xE0 and +0xE4 (its 640 and full-size shapes) hold pointers that 0x005EA960 stores with (int) casts and 0x005E9F40/0x005EA8A0/0x005EA900 return as int; natively they were cut to 32 bits and the main menu's background draw 0x005FEE70 faulted in CC_Draw_Shape once the dialogs got their WM_PAINT (Scout1121, M14b). Pointer-sized natively; VC6 unchanged.",
    "verified": true
   },
   {

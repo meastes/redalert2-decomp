@@ -4940,7 +4940,7 @@ extern char guest_label_7e8e28[];
 extern char guest_label_7eb2e4[];
 extern char guest_label_7eb2d8[];
 extern char wol_source_file_007fd62c[];
-void __fastcall Save_Lobby_Options_005cc890(HWND,UnknownGameOptions *);
+void __fastcall Save_Lobby_Options_005cc890(HWND,SessionOptionsClass *);
 void __fastcall Change_Scenario_Slots_005cb8d0(HWND,int,int);
 bool __fastcall Unknown_005c9320(NodeNameType *);
 void __fastcall Unknown_0073c480();
@@ -4950,7 +4950,7 @@ void __fastcall Update_Channel_Player_Limit_00749f20();
 void Unknown_Enable_Start_005c9700();
 bool __fastcall Unknown_005c93a0(NodeNameType *);
 bool __fastcall Unknown_Clear_Closed_Slots_005cacb0(HWND);
-void __fastcall Unknown_005cca30(HWND,UnknownGameOptions *);
+void __fastcall Unknown_005cca30(HWND,SessionOptionsClass *);
 void __fastcall Unknown_005e5150(HWND,bool);
 extern "C" char *__stdcall inet_ntoa(unsigned long);
 

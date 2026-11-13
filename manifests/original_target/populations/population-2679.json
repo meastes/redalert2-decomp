@@ -4,8 +4,8 @@
     "id": "population-2679",
     "inventory_sha256": "3af864b095381b52596821fc72a61d7cf1f3cae7e018c830daf463f66374c209",
     "gaps_sha256": "97d87df891be20df62c8c7e711b33cf7416971096437f14a139c7760ae370efc",
-    "historical_population_sha256": "56d6360bf41fcdbeedfdd030545cfc0041fd8ec7b03ab64fa63b19444a28ffc5",
-    "historical_acceptance_sha256": "9ac82d49fff2b55b948d1de3acce65c0a6c76afba61d11cd69f0a23bf5fa7df2"
+    "historical_population_sha256": "91794fa297883fbfa9940654ab93672cb84abc8b6a820c43dfb66b852f4c3f09",
+    "historical_acceptance_sha256": "cd0282dfbfacce002524d74be9ec67a1feb5e2ce7893eb1017b719e4bb547642"
   },
   "references": {
     "?unknown_map_regions_a6fd28@@3V?$DynamicVectorClass@PAVMapRegionClass@@@@A": 10943784,
@@ -2723,7 +2723,7 @@
     "?Draw_It@CellClass@@QAEXABUPoint2D@@ABVRect@@_N@Z": 4675200,
     "??_7?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@6B@": 8007628,
     "__real@4@40069600000000000000": 7981736,
-    "?Add@?$WolDictionary@IUUnknownControlRecord@OwnerDraw@@@@QAE_NABIABUUnknownControlRecord@OwnerDraw@@@Z": 6296800,
+    "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z": 6296800,
     "?Assign_Destination@InfantryClass@@UAEXPAVAbstractClass@@_N@Z": 5250272,
     "??_7?$DynamicVectorClass@V?$rc_ptr@VConflict@WorldDominationTour@@@@@@6B@": 8056836,
     "__real@8@400f8000000000000000": 8017344,

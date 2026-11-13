@@ -4,8 +4,8 @@
     "id": "population-71",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "43c81e8864933bc1190a871ee85c8a7c5aaf987cb89ca952a1d566711cd566e1",
-    "historical_acceptance_sha256": "2bfb9ae5c99c00b3926cb22a119f5f92c8c985f588df6bae211d0ea93105f9e1"
+    "historical_population_sha256": "97689b1b87e4d132c8b7d92bbe9f8967f478ae3e715a4e98c695687226afbe84",
+    "historical_acceptance_sha256": "6a4cab83c0bb6c91ff8011c699b089827267335c79b041ffa7cf5f383ef5141c"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -443,8 +443,8 @@
     "__imp__SetTimer@16": 7972052,
     "__imp__GetStockObject@4": 7970948,
     "__wcsdup": 7958579,
-    "?Read@UnknownGameOptions@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
-    "?Write@UnknownGameOptions@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
+    "?Read@SessionOptionsClass@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
+    "?Write@SessionOptionsClass@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
     "__imp__GetSystemTime@4": 7971024,
     "__imp__GetTickCount@0": 7971020,
     "__imp__GlobalMemoryStatus@4": 7971028,

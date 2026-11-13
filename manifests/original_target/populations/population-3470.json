@@ -4,8 +4,8 @@
     "id": "population-3470",
     "inventory_sha256": "3941ffaf58770c95f49d9d167a1dca8787ff8ee59dab0b46bd38e6b2777fc98b",
     "gaps_sha256": "5c00959e71b753ed63039d5ec0edb4a6ebeaa4b94c6cfc3673e9baf6f95adfc5",
-    "historical_population_sha256": "feebdb8483d8401e92339115f5d26fe860859c5837c0df1f1417583d671ddc7b",
-    "historical_acceptance_sha256": "18b90bd87d446fd9929fd6b4f166e904e5ddef6652daec3693ae6b28fcff86a8"
+    "historical_population_sha256": "d793907685a41f2aae2313fe67a7fc007b9c00ce3a79c27d8673708a8787be0f",
+    "historical_acceptance_sha256": "ffe2de6d9d44d1a3652267d192171e544bf97a6066d5a0227b2f1a78cbdf7fbd"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -7542,8 +7542,8 @@
     "?Unknown_0049E3B0@DisplayClass@@QAEXXZ": 4842416,
     "?Unknown_006A67D0@Tactical@@QAE?AUPoint2D@@XZ": 6973392,
     "?One_Time@SessionClass@@QAEXXZ": 6745520,
-    "?Read@UnknownGameOptions@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
-    "?Write@UnknownGameOptions@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
+    "?Read@SessionOptionsClass@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
+    "?Write@SessionOptionsClass@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
     "?Init@NullModemClass@@QAEHHHPADHDHH@Z": 6095072,
     "?Init_Random@@YIXXZ": 5330704,
     "__imp__GetSystemTime@4": 7971024,
@@ -8832,7 +8832,7 @@
     "?unknown_slot28@UnitClass@@UAEHPAVObjectClass@@_N@Z": 7355344,
     "__real@4@40069600000000000000": 7981736,
     "?Start@?$CDTimerClass@VFrameTimerClass@@@@QAEXXZ": 6942000,
-    "?Add@?$WolDictionary@IUUnknownControlRecord@OwnerDraw@@@@QAE_NABIABUUnknownControlRecord@OwnerDraw@@@Z": 6296800,
+    "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z": 6296800,
     "?Pre_Rotate_Y@Matrix3D@@QAEXM@Z": 5834064,
     "?Assign_Destination@InfantryClass@@UAEXPAVAbstractClass@@_N@Z": 5250272,
     "__real@8@400f8000000000000000": 8017344,

@@ -13,7 +13,7 @@ unsigned char __fastcall unknown_kind_test_005df660(int);   // 0x005DF660
 int __fastcall OwnerDraw_Control_Kind_005df8e0(unsigned int key, HWND window)
 {
 
-    OwnerDraw::UnknownControlRecord *record = OwnerDraw::unknown_registry_a73640.Find(key);
+    OwnerDraw::WinData *record = OwnerDraw::unknown_registry_a73640.Find(key);
     int kind = record != 0 ? record->unknown_6c : 0;
     int id = GetDlgCtrlID(window);
     if (((((((((((kind != 0x10c) && (kind != 0x94)) && (kind != 0xa3)) &&

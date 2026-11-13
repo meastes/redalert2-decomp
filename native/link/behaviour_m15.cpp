@@ -11,15 +11,15 @@
 // control registry 0x00A73640's out-of-line lookup that Get_Record
 // (0x005FC020 inline) calls, e.g. Default_Dialog_Proc 0x005FFB00's WM_PAINT.
 // The accepted ownrdraw rows spell the same registry as wlib's
-// WolDictionary<unsigned int, UnknownControlRecord> (one storage natively), and
+// WolDictionary<unsigned int, WinData> (one storage natively), and
 // 0x00601710 is that template's getPointer: the UnknownControlIndex name
 // forwards to it (pass-6a decompile 00601710: false when empty or absent,
 // else the record's address stored and true).
-extern "C" bool ra2_owner_draw_index_get(void const *self, unsigned int const &key, OwnerDraw::UnknownControlRecord *&value)
-    __asm__("__ZNK9OwnerDraw19UnknownControlIndex3GetERKjRPNS_20UnknownControlRecordE");
-bool ra2_owner_draw_index_get(void const *, unsigned int const &key, OwnerDraw::UnknownControlRecord *&value)
+extern "C" bool ra2_owner_draw_index_get(void const *self, unsigned int const &key, OwnerDraw::WinData *&value)
+    __asm__("__ZNK9OwnerDraw19UnknownControlIndex3GetERKjRPNS_7WinDataE");
+bool ra2_owner_draw_index_get(void const *, unsigned int const &key, OwnerDraw::WinData *&value)
 {
-    OwnerDraw::UnknownControlRecord *record = 0;
+    OwnerDraw::WinData *record = 0;
     if (!unknown_control_table_a73640.Get_Pointer(key, &record) || record == 0) {
         return false;
     }

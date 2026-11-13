@@ -4,8 +4,8 @@
     "id": "population-3592",
     "inventory_sha256": "8d7b4df22700d115e0a93a715a72b311061200224df7f9d31f7db8388635972c",
     "gaps_sha256": "92afc86b53f16a06d796e18a4f55556618e5f2147cd71086568ed188e04c1d3e",
-    "historical_population_sha256": "b3bb690a32a7201f8e0c142d548adc373ac0ff106129acade45f0037d4bb24b5",
-    "historical_acceptance_sha256": "e7f63a55cee16b92705455a5710d58cb125e7683591a0a48d1c6dd8d32d61b49"
+    "historical_population_sha256": "9732924e1a2d644e9de9d2044c0fb2ac12ea11083ccb44de64080ff0747a2b73",
+    "historical_acceptance_sha256": "5c372bcb1cc423a84b2f3319475491ab7ab629aa3bf89fbdfc7427f2131d4c10"
   },
   "references": {
     "?Audio_List_Add_Tail@@YIXPAUAudioListNode@@0@Z": 4223824,
@@ -1360,8 +1360,8 @@
     "?Unknown_0051A2B0@@YA_NXZ": 5350064,
     "?Unknown_00496460@@YAXPBDZZ": 4809824,
     "__wcsdup": 7958579,
-    "?Read@UnknownGameOptions@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
-    "?Write@UnknownGameOptions@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
+    "?Read@SessionOptionsClass@@QAEXAAVCCINIClass@@PBDHH@Z": 6746608,
+    "?Write@SessionOptionsClass@@QAEXAAVCCINIClass@@PBD@Z": 6750832,
     "?Init@NullModemClass@@QAEHHHPADHDHH@Z": 6095072,
     "__imp__GetSystemTime@4": 7971024,
     "?Seed@@3IA": 10751292,

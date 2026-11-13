@@ -4,8 +4,8 @@
     "id": "population-123",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "bb3d3ae91f9a0b66093bbc03cb77d1cea467c60f9f0bed475de357ad08057fef",
-    "historical_acceptance_sha256": "4e2698aaefd11d5919b223af55f4172b3d50d59ed5caae7c234537a49765a96a"
+    "historical_population_sha256": "15b75aade3a2da91147279755bce68fdb29a5542576e48ac8ede358c6095b701",
+    "historical_acceptance_sha256": "63323578c24a9a2c1648895fae4eae62ec79d2aeb0ae641169508a8d65e16dbb"
   },
   "references": {
     "_DAT_008325d0": 8594896,
@@ -2706,7 +2706,7 @@
     "?Get@UnknownSelection@@QAEPAVObjectClass@@H@Z": 6997952,
     "?Insert@?$WolArrayList@VWstring@@@@QAE_NABVWstring@@H@Z": 7764416,
     "?Save_007395d0@PlayerProfile@@QAEXABVWstring@@@Z": 7574992,
-    "?Get@UnknownControlIndex@OwnerDraw@@QBE_NABIAAPAUUnknownControlRecord@2@@Z": 6297360,
+    "?Get@UnknownControlIndex@OwnerDraw@@QBE_NABIAAPAUWinData@2@@Z": 6297360,
     "?Get@Base64Straw@@UAEHPAXH@Z": 4372560,
     "??0INIClass@@QAE@XZ": 5352784,
     "?Replace@Wstring@@QAE_NPBD0@Z": 7793296,
@@ -2993,7 +2993,7 @@
     "?Length@?$TPoint3D@H@@QBEHXZ": 4306816,
     "?Add@?$DynamicVectorClass@PAVParticleClass@@@@QAE_NABQAVParticleClass@@@Z": 6344784,
     "?Add@?$DynamicVectorClass@VCell@@@@QAE_NABVCell@@@Z": 5683760,
-    "?Add@?$WolDictionary@IUUnknownControlRecord@OwnerDraw@@@@QAE_NABIABUUnknownControlRecord@OwnerDraw@@@Z": 6296800,
+    "?Add@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIABUWinData@OwnerDraw@@@Z": 6296800,
     "?Add@?$DynamicVectorClass@PAVPlanningTokenClass@@@@QAE_NABQAVPlanningTokenClass@@@Z": 6404416,
     "?Add@?$DynamicVectorClass@PBD@@QAE_NABQBD@Z": 7310144,
     "_?dir@?4??Edge_Scroll_00669EC0@ScrollClass@@QAEXABUPoint2D@@@Z@4UUnknownFacingDir@@A": 11235488,
