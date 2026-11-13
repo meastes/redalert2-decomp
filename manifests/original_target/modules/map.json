@@ -3656,7 +3656,7 @@
   },
   {
    "site": "006631a0",
-   "symbol": "?target@Target_6631a0@@QAEII@Z",
+   "symbol": "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z",
    "target": "00548070",
    "function_entry": true
   },
@@ -20950,12 +20950,6 @@
    "module_symbol": "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z"
   },
   {
-   "site": "006631a0",
-   "target": "00548070",
-   "symbol": "?target@Target_6631a0@@QAEII@Z",
-   "module_symbol": "??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z"
-  },
-  {
    "site": "006824f0",
    "target": "00547a60",
    "symbol": "?target@Call_6824f0_0@@QAEII@Z",
@@ -21064,7 +21058,7 @@
    "module_symbol": "?Unknown_00562F50@MapClass@@QAEXPAVCellClass@@@Z"
   }
  ],
- "stand_in_reference_count": 20,
+ "stand_in_reference_count": 19,
  "residual_split": {
   "rows": 21,
   "bytes": 1904

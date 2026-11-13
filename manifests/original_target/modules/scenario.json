@@ -390,7 +390,7 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "?get@Leaf_6631a0@@QAEII@Z",
+   "symbol": "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z",
    "entry": "006631a0",
    "body_bytes": 25,
    "padding_bytes": 7
@@ -426,7 +426,7 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "?get@Leaf_663400@@QAEXII@Z",
+   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
    "entry": "00663400",
    "body_bytes": 18,
    "padding_bytes": 14
@@ -5032,10 +5032,6 @@
    "address": "0078298a"
   },
   {
-   "symbol": "?target@Target_6631a0@@QAEII@Z",
-   "address": "00548070"
-  },
-  {
    "symbol": "?unknown_44df40@BuildingClass@@SIXXZ",
    "address": "0044df40"
   },
@@ -5695,24 +5691,6 @@
  ],
  "stand_in_references": [
   {
-   "site": "006bb020",
-   "target": "006631a0",
-   "symbol": "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z",
-   "module_symbol": "?get@Leaf_6631a0@@QAEII@Z"
-  },
-  {
-   "site": "006bb260",
-   "target": "006631a0",
-   "symbol": "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z",
-   "module_symbol": "?get@Leaf_6631a0@@QAEII@Z"
-  },
-  {
-   "site": "0049dcd0",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
    "site": "00633d30",
    "target": "0065c1f0",
    "symbol": "?Unknown_0065C1F0@@YIXH@Z",
@@ -5731,55 +5709,13 @@
    "module_symbol": "?Pause_Count_0065c1f0@@YIXH@Z"
   },
   {
-   "site": "006bb0f0",
-   "target": "006631a0",
-   "symbol": "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z",
-   "module_symbol": "?get@Leaf_6631a0@@QAEII@Z"
-  },
-  {
-   "site": "00576170",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
-   "site": "0049cfd0",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
-   "site": "0057ae00",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
-   "site": "0057ae00",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
-   "site": "0057ae00",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
-   "site": "0057ae00",
-   "target": "00663400",
-   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
-   "module_symbol": "?get@Leaf_663400@@QAEXII@Z"
-  },
-  {
    "site": "006adae0",
    "target": "0065c1f0",
    "symbol": "?Unknown_0065C1F0@@YIXH@Z",
    "module_symbol": "?Pause_Count_0065c1f0@@YIXH@Z"
   }
  ],
- "stand_in_reference_count": 14,
+ "stand_in_reference_count": 4,
  "residual_split": {
   "rows": 3,
   "bytes": 941

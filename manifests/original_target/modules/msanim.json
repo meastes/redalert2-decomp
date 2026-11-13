@@ -121,13 +121,13 @@
    "padding_bytes": 6
   },
   {
-   "symbol": "?get@Leaf_5ad810@@QAEXXZ",
+   "symbol": "?Restart@MSOverlayAnim@@QAEXXZ",
    "entry": "005ad810",
    "body_bytes": 8,
    "padding_bytes": 8
   },
   {
-   "symbol": "?get@Leaf_5ad820@@QAEXI@Z",
+   "symbol": "?Set_Frame@MSOverlayAnim@@QAEXI@Z",
    "entry": "005ad820",
    "body_bytes": 17,
    "padding_bytes": 15
@@ -331,7 +331,7 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "?FUN_005af430@Owner_005af430@seed_005af430@@QAEXD@Z",
+   "symbol": "?Set_Transient@MSPrintAnim@@QAEX_N@Z",
    "entry": "005af430",
    "body_bytes": 17,
    "padding_bytes": 15
@@ -2250,28 +2250,16 @@
    "site": "0072a720",
    "target": "005ad820",
    "symbol": "?Unknown_005AD820@UnknownShape_72a6d0@@QAEXH@Z",
-   "module_symbol": "?get@Leaf_5ad820@@QAEXI@Z"
+   "module_symbol": "?Set_Frame@MSOverlayAnim@@QAEXI@Z"
   },
   {
    "site": "0072a6d0",
    "target": "005ad820",
    "symbol": "?Unknown_005AD820@UnknownShape_72a6d0@@QAEXH@Z",
-   "module_symbol": "?get@Leaf_5ad820@@QAEXI@Z"
-  },
-  {
-   "site": "00730fb0",
-   "target": "005ad820",
-   "symbol": "?Set_Frame@MSOverlayAnim@@QAEXI@Z",
-   "module_symbol": "?get@Leaf_5ad820@@QAEXI@Z"
-  },
-  {
-   "site": "00730fb0",
-   "target": "005ad810",
-   "symbol": "?Restart@MSOverlayAnim@@QAEXXZ",
-   "module_symbol": "?get@Leaf_5ad810@@QAEXXZ"
+   "module_symbol": "?Set_Frame@MSOverlayAnim@@QAEXI@Z"
   }
  ],
- "stand_in_reference_count": 7,
+ "stand_in_reference_count": 5,
  "residual_split": {
   "rows": 0,
   "bytes": 0
