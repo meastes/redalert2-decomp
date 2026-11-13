@@ -4,8 +4,8 @@
     "id": "population-3118",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "86fd8d91ed1123fa93af6cdcdac19b9c653b0fd7cca5b1b95bb6675e17e2bb60",
-    "historical_acceptance_sha256": "87682ccd7577cfcc9fd207d33acbcf4709f8217cefa0ea881340ada5f11b3518"
+    "historical_population_sha256": "f18c38c31b2c331f4f5c6f18bf13507fb09fd15c891ba691a40ca754381f5702",
+    "historical_acceptance_sha256": "467d9f123984b267a9a5cdb843fe6fd9c05f2b55351dda7bbe5e86b981fe6af2"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -883,7 +883,7 @@
     "?End_0046cb80@": 4639616,
     "?FUN_0046d8b0@": 4642992,
     "?FUN_0046da30@": 4643376,
-    "?Is_Sensed_0047c2e0@": 4702944,
+    "?Is_Sensed@CellClass@@": 4702944,
     "?Is_Disguise_Sensed_0047c300@": 4702976,
     "?Unshroud_0047c900@": 4704512,
     "?RadLevel_Increase_0047cea0@": 4705952,

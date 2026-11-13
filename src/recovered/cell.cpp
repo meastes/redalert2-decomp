@@ -4545,27 +4545,12 @@ bool CellClass::Is_House_Bit(int house) const
 }
 
 
-// 0x0047c2e0: function not yet identified
-//
-// Body: 17 bytes (frozen inventory bound).
-// Referenced from 19 sites (unconditional call).
-// Ghidra prototype: bool __thiscall Is_Sensed_0047c2e0(int param_1,int param_2)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// bool CellClass::Is_Sensed(int house) const (0x0047C2E0): a sensor of the house covers the cell.
 
-namespace seed_0047c2e0 {
-
-struct Owner_0047c2e0 { bool Is_Sensed_0047c2e0(int house); };
-
-bool Owner_0047c2e0::Is_Sensed_0047c2e0(int house)
+bool CellClass::Is_Sensed(int house) const
 {
-    int self = (int)this;
-    return 0 < *(short *)(self + 0x7c + house * 2);
+    return unknown_7c[house] > 0;
 }
-
-}  // namespace seed_0047c2e0
 
 
 // 0x0047c300: function not yet identified
