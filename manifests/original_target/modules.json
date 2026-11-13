@@ -4950,6 +4950,20 @@
     "bytes": 74,
     "population": "population-16",
     "bound": "own frozen bound (population-16)"
+   },
+   {
+    "entry": "0056dac0",
+    "bytes": 42,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "emitted": "unknown_generation_cell_clear_0056dac0 (0x0056DAC0): defined above in this unit; its definition is the row"
+   },
+   {
+    "entry": "0056dba0",
+    "bytes": 31,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "emitted": "Get_Generation_Cell_0056dba0 (0x0056DBA0): defined above in this unit; its definition is the row"
    }
   ],
   "residuals": [
@@ -5027,27 +5041,11 @@
    },
    {
     "kind": "split",
-    "entry": "0056dac0",
-    "bytes": 42,
-    "population": "population-3817",
-    "source": "src/recovered/mapgen/unknown_generation_cell_clear.cpp",
-    "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(2330) : error C2084: function 'bool __fastcall __fastcall seed_0056dac0::unknown_generation_cell_clear_0056dac0(short *)' already has a body)"
-   },
-   {
-    "kind": "split",
     "entry": "0056db40",
     "bytes": 33,
     "population": "population-3817",
     "source": "src/recovered/mapgen/Clear_Generation_Cell_Flag.cpp",
     "cause": "held by population-3817; not joined: rows of the unit differ when it joins (00587cf0)"
-   },
-   {
-    "kind": "split",
-    "entry": "0056dba0",
-    "bytes": 31,
-    "population": "population-42",
-    "source": "src/recovered/mapgen/Get_Generation_Cell.cpp",
-    "cause": "held by population-42; not joined: the unit does not compile with it (accepted.cpp(5584) : error C2084: function 'int __fastcall __fastcall seed_0056dba0::Get_Generation_Cell_0056dba0(short *)' already has a body)"
    },
    {
     "kind": "split",
@@ -21532,6 +21530,14 @@
     "population": "population-3817",
     "bound": "own frozen bound (population-3817)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0059da40",
+    "bytes": 6,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "emitted": "Mono_Viewed_Page_0059da40 (0x0059DA40): defined above in this unit; its definition is the row"
    }
   ],
   "residuals": [
@@ -21638,14 +21644,6 @@
     "population": "population-274",
     "source": "src/recovered/header_statics/0059d590/HeaderStatics_l_init_0059d760.cpp",
     "cause": "frozen in another population's inventory pass (population-274)"
-   },
-   {
-    "kind": "split",
-    "entry": "0059da40",
-    "bytes": 6,
-    "population": "population-3817",
-    "source": "src/recovered/motlib/Mono_Viewed_Page.cpp",
-    "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(213) : error C2084: function 'unsigned int __cdecl seed_0059da40::Mono_Viewed_Page_0059da40(void)' already has a body)"
    },
    {
     "kind": "split",
