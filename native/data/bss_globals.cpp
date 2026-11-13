@@ -283,7 +283,7 @@ alignas(16) unsigned char ra2_bss_0215[16] __asm__("_unknown_a3d258");  // 0x00A
 __asm__(".globl _unknown_max_ahead_frame1_a3d258\n.set _unknown_max_ahead_frame1_a3d258, _unknown_a3d258\n");  // same address: unknown_max_ahead_frame1_a3d258
 alignas(16) unsigned char ra2_bss_0216[16] __asm__("_Scen_00a3d290");  // 0x00A3D290 Scen_00a3d290
 __asm__(".globl _unknown_id_source_a3d290\n.set _unknown_id_source_a3d290, _Scen_00a3d290\n");  // same address: unknown_id_source_a3d290
-alignas(16) unsigned char ra2_bss_0217[16] __asm__("_unknown_lobby_state_a3d2b0");  // 0x00A3D2B0 unknown_lobby_state_a3d2b0 (?unknown_lobby_state_a3d2b0@@3VUnknownLobbyState@@A)
+alignas(16) unsigned char ra2_bss_0217[16] __asm__("_unknown_lobby_state_a3d2b0");  // 0x00A3D2B0 unknown_lobby_state_a3d2b0 (?unknown_lobby_state_a3d2b0@@3VGameOptionsType@@A)
 alignas(16) unsigned char ra2_bss_0218[832] __asm__("_player_statistics_00a3d584");  // 0x00A3D584 player_statistics_00a3d584 (?player_statistics_00a3d584@@3PAUUnknownNetworkPlayerStatistics@@A)
 alignas(16) unsigned char ra2_bss_0219[40] __asm__("_unknown_item_data_00a3d8dc");  // 0x00A3D8DC unknown_item_data_00a3d8dc
 alignas(16) unsigned char ra2_bss_0220[648] __asm__("_unknown_address_a3db2c");  // 0x00A3DB2C unknown_address_a3db2c (?unknown_address_a3db2c@@3VIPXAddressClass@@A)
