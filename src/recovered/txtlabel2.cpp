@@ -317,6 +317,37 @@ void __fastcall Unknown_Free_Art_Sets_006F2510()
 }
 
 
+// void Unknown_Free_Art_Buffers_006F2980() -- 0x006F2980
+// Frees the three flagged art buffers (0x00AC110C, 0x00AC10F0, 0x00AC1108; each freed only when
+// it was allocated) and clears their pointers: the body of 0x006F2750 without its loaded test.
+
+extern bool unknown_flag_ac1214;
+extern bool unknown_flag_ac1215;
+extern bool unknown_flag_ac1216;
+extern void *unknown_art_ac110c;
+extern void *unknown_art_ac10f0;
+extern void *unknown_art_ac1108;
+
+void __fastcall Unknown_Free_Art_Buffers_006F2980()
+{
+    if (unknown_flag_ac1214) {
+        operator delete(unknown_art_ac110c);
+        unknown_flag_ac1214 = false;
+    }
+    unknown_art_ac110c = 0;
+    if (unknown_flag_ac1215) {
+        operator delete(unknown_art_ac10f0);
+        unknown_flag_ac1215 = false;
+    }
+    unknown_art_ac10f0 = 0;
+    if (unknown_flag_ac1216) {
+        operator delete(unknown_art_ac1108);
+        unknown_flag_ac1216 = false;
+    }
+    unknown_art_ac1108 = 0;
+}
+
+
 // void Unknown_006F2AB0() -- 0x006F2AB0
 // Once loaded (flag 0x00AC1174): clears the flag, releases the backdrop shape at 0x00AC1104
 // (freed only when it was allocated, flag 0x00AC1217) and the art pair at
@@ -346,6 +377,22 @@ void __fastcall Unknown_006F2AB0()
             unknown_art_ac1170 = 0;
         }
     }
+}
+
+
+// void Unknown_Free_Backdrop_006F2BD0() -- 0x006F2BD0
+// Frees the backdrop shape 0x00AC1104 when it was allocated (flag 0x00AC1217) and clears it.
+
+extern bool unknown_flag_ac1217;
+extern void *unknown_art_ac1104;
+
+void __fastcall Unknown_Free_Backdrop_006F2BD0()
+{
+    if (unknown_flag_ac1217) {
+        operator delete(unknown_art_ac1104);
+        unknown_flag_ac1217 = false;
+    }
+    unknown_art_ac1104 = 0;
 }
 
 
