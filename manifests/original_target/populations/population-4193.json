@@ -4,8 +4,8 @@
     "id": "population-4193",
     "inventory_sha256": "d8d29c41fad96ba60556b6fd7506bc2be8f18395f484789539d5dc0b807da69e",
     "gaps_sha256": "29c4e739db27923f9ef73bf9c739bb806ec0dc53463a1ddba8d63aa9d3b4f638",
-    "historical_population_sha256": "b09a58bb8fc19431582507c49efaed004480ef42d078f60b7b342afa0d4b8157",
-    "historical_acceptance_sha256": "24473b5542796c9e22039374f1a13e50b21f500137f5ea2c49c5d3de5afef8d6"
+    "historical_population_sha256": "96a6d600effbc531ae7ee7ed03f12602da39fab494f0cd61e969af238e391bab",
+    "historical_acceptance_sha256": "4469fad3a410ed8c5bfd753aaf0c5361d24596dd5a340991819ea2e2f9899c73"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -7794,7 +7794,7 @@
     "?get@Leaf_4c2080@@QAEPAXI@Z": 4989056,
     "?get@Leaf_4c2480@@QAEPAXI@Z": 4990080,
     "?get@Leaf_4c24d0@@QAEPAXI@Z": 4990160,
-    "?Override_Mission_004c7ac0@Leaf_4c7ac0@@QAEIIII@Z": 5012160,
+    "?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z": 5012160,
     "?get@Leaf_4c9bc0@@QAEXII@Z": 5020608,
     "?get@Leaf_4cd060@@QAEXI@Z": 5034080,
     "?get@Leaf_4cd070@@QAEXI@Z": 5034096,
@@ -9491,7 +9491,6 @@
     "?Set_Mission@AircraftClass@@UAEXH@Z": 4305184,
     "?QueueMission@AircraftClass@@UAEXH_N@Z": 4305248,
     "?Override_Mission@AircraftClass@@UAEXHPAVAbstractClass@@0@Z": 4305312,
-    "?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z": 5012160,
     "?unknown_slot162@AircraftClass@@UAE?AUUnknownFacingDir@@XZ": 4306400,
     "?Do_MISSION_MOVE@FootClass@@UAEHXZ": 4995280,
     "?unknown_slot291@FootClass@@UAE_NXZ": 5000032,

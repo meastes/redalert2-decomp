@@ -4,8 +4,8 @@
     "id": "population-4369",
     "inventory_sha256": "02e2e7d6a9667dfb0d2cd8bcd84eaf305cf499e34f5896da9c6c956b26ac5f16",
     "gaps_sha256": "671d73875583eb5b7cbd22694f5aaa4955581fbcc6dfafae7b739061c73bd2c8",
-    "historical_population_sha256": "0088dec78d6172da771a51a77c4166c92c4c1f32d90d7e3105eca1f3ceaa8fbc",
-    "historical_acceptance_sha256": "18d537965473bf340cdc8441fbce071d414013a14b7f0bd2454322cf9671d6cf"
+    "historical_population_sha256": "bb66565981fb978e891ee69bd15e0135324c44107ce72bfd522a38a7e70b6de2",
+    "historical_acceptance_sha256": "82319612509a7c800cc287d085bcb65cf76bf0bba874e432a6a7a747a6dfcaeb"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -2208,7 +2208,7 @@
     "?get@Leaf_4c2080@@QAEPAXI@Z": 4989056,
     "?get@Leaf_4c2480@@QAEPAXI@Z": 4990080,
     "?get@Leaf_4c24d0@@QAEPAXI@Z": 4990160,
-    "?Override_Mission_004c7ac0@Leaf_4c7ac0@@QAEIIII@Z": 5012160,
+    "?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z": 5012160,
     "?get@Leaf_4c9bc0@@QAEXII@Z": 5020608,
     "?get@Leaf_4cd060@@QAEXI@Z": 5034080,
     "?get@Leaf_4cd070@@QAEXI@Z": 5034096,

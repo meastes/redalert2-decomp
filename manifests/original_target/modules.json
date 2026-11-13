@@ -2792,17 +2792,16 @@
     "population": "population-22",
     "bound": "own frozen bound (population-22)",
     "options": "joined under the unit's /GR (frozen without it)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "004c7ac0",
     "bytes": 56,
     "population": "population-02",
-    "source": "src/recovered/classes/FootClass/004c7ac0.cpp",
-    "cause": "held by population-02; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-   },
+    "bound": "own frozen bound (population-02)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "004cdf10",

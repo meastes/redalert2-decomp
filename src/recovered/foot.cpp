@@ -1751,6 +1751,19 @@ void FootClass::unknown_slot93(int why)
 }
 
 
+// void FootClass::Override_Mission(int mission, AbstractClass *target, AbstractClass *destination) (0x004C7AC0, slot 119)
+// The navigation target (+0x494) is remembered in +0x498, TechnoClass's override runs, then
+// Assign_Destination (slot 260) takes the destination, immediate. TibSun FootClass::Override_Mission
+// has the same shape (SuspendedNavCom = NavCom).
+
+void FootClass::Override_Mission(int mission, AbstractClass *target, AbstractClass *destination)
+{
+    unknown_498 = unknown_494;
+    TechnoClass::Override_Mission(mission, target, destination);
+    Assign_Destination(destination, true);
+}
+
+
 // bool FootClass::Restore_Mission() (0x004C7B00)
 // TechnoClass's; on success also slot 260 with unknown_498.
 
