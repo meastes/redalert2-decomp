@@ -4,8 +4,8 @@
     "id": "population-4296",
     "inventory_sha256": "c8ade57a7ef121cfc197baea3a1c21f881ffdf4a120f25eb855a6a58faed8963",
     "gaps_sha256": "bce33ede8698077d6b1b0f7a5b8dc058830b5f67f95202c7848c1361291e61b3",
-    "historical_population_sha256": "011cb6c896245ab07277793515e2a3838a6c1f1365c0383f43dc8fb5ab0d011d",
-    "historical_acceptance_sha256": "6e96c218322ebf155005c58bc22f9d3e48c11fa0cfeb01e48909d489295558e2"
+    "historical_population_sha256": "d608bce004caa9a8d86d903f88c043c697a9bf3844f3a45ded2860648d6b3234",
+    "historical_acceptance_sha256": "f7a83bf29c29babcd0c1ccc69a0932e9c44f6598b0e0032446562865399f2c52"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11168,8 +11168,8 @@
     "??_R0?AVMouse@@@8": 8393616,
     "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
     "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
-    "?FUN_00639960@seed_00639960@@YAEXZ": 6527328,
-    "?FUN_0063a680@seed_0063a680@@YGEHHH@Z": 6530688,
+    "?unknown_return_false_00639960@seed_00639960@@YAEXZ": 6527328,
+    "?unknown_return_false_0063a680@seed_0063a680@@YGEHHH@Z": 6530688,
     "__ramp_corners": 8339828
   },
   "regions": [
@@ -11780,8 +11780,8 @@
     {
       "entry": 6527328,
       "method": "00639960",
-      "symbol": "?FUN_00639960@seed_00639960@@YAEXZ",
-      "symbol_prefix": "?FUN_00639960@",
+      "symbol": "?unknown_return_false_00639960@seed_00639960@@YAEXZ",
+      "symbol_prefix": "?unknown_return_false_00639960@",
       "options": [
         "/O2",
         "/Ob2",
@@ -11795,7 +11795,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1c93847ee0f29c8102c08f41566abe2ae27a71ab314eec709e90e3a28353e543",
       "relocations": [],
-      "source_sha256": "2ab714e619b88c8a5703d89921f5cac3b7218bf0e7e6b446631a9e375ee26ccf",
+      "source_sha256": "566267f228d25cc1b8c33e9481a8bf4f4112705246ecd3012c3c538c3476554e",
       "source": "src/recovered/reinf.cpp",
       "population": "population-4296",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11807,8 +11807,8 @@
     {
       "entry": 6530688,
       "method": "0063a680",
-      "symbol": "?FUN_0063a680@seed_0063a680@@YGEHHH@Z",
-      "symbol_prefix": "?FUN_0063a680@",
+      "symbol": "?unknown_return_false_0063a680@seed_0063a680@@YGEHHH@Z",
+      "symbol_prefix": "?unknown_return_false_0063a680@",
       "options": [
         "/O2",
         "/Ob2",
@@ -11822,7 +11822,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "aaed9d2b17a94a68dba40da558687d8aa9b60d311549f974d96c61c9b1ec9397",
       "relocations": [],
-      "source_sha256": "2ab714e619b88c8a5703d89921f5cac3b7218bf0e7e6b446631a9e375ee26ccf",
+      "source_sha256": "566267f228d25cc1b8c33e9481a8bf4f4112705246ecd3012c3c538c3476554e",
       "source": "src/recovered/reinf.cpp",
       "population": "population-4296",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -12130,7 +12130,7 @@
           "resolved": 4293061007
         }
       ],
-      "source_sha256": "2ab714e619b88c8a5703d89921f5cac3b7218bf0e7e6b446631a9e375ee26ccf",
+      "source_sha256": "566267f228d25cc1b8c33e9481a8bf4f4112705246ecd3012c3c538c3476554e",
       "source": "src/recovered/reinf.cpp",
       "population": "population-4296",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -12625,7 +12625,7 @@
           "resolved": 4293061615
         }
       ],
-      "source_sha256": "2ab714e619b88c8a5703d89921f5cac3b7218bf0e7e6b446631a9e375ee26ccf",
+      "source_sha256": "566267f228d25cc1b8c33e9481a8bf4f4112705246ecd3012c3c538c3476554e",
       "source": "src/recovered/reinf.cpp",
       "population": "population-4296",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -12996,7 +12996,7 @@
           "resolved": 10749812
         }
       ],
-      "source_sha256": "2ab714e619b88c8a5703d89921f5cac3b7218bf0e7e6b446631a9e375ee26ccf",
+      "source_sha256": "566267f228d25cc1b8c33e9481a8bf4f4112705246ecd3012c3c538c3476554e",
       "source": "src/recovered/reinf.cpp",
       "population": "population-4296",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",

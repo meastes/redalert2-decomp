@@ -1881,7 +1881,7 @@ void UnknownComPtr<IPersistStream, &unknown_uuid_IPersistStream_7d5f38>::Release
 
 namespace seed_004a4d20 {
 
-extern "C" unsigned int DAT_00a40d2c;
+extern "C" unsigned int Frame_00a40d2c;
 
 int __fastcall FUN_004a4d20(int *timer_words)
 {
@@ -1890,7 +1890,7 @@ int __fastcall FUN_004a4d20(int *timer_words)
 
     remaining = (int)(timer_words[2]);
     if (*timer_words != -1) {
-        elapsed = (int)(DAT_00a40d2c - *timer_words);
+        elapsed = (int)(Frame_00a40d2c - *timer_words);
         if (elapsed < remaining) {
             return remaining - elapsed;
         }

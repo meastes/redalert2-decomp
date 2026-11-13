@@ -27,13 +27,13 @@ bool __fastcall Can_Place_Paved_Road_00588a30(Rect const &area,bool first,bool s
 // @ref __real@8@3ffdf5c28f5c28f5c000=007a6050
 // Existing accepted cell-protection predicate, legacy fastcall/short-pointer ABI retained.
 namespace seed_0056dac0 {
-bool __fastcall FUN_0056dac0(short *position)
+bool __fastcall unknown_generation_cell_clear_0056dac0(short *position)
 {
     unsigned index=(unsigned)(int)position[1]*(unsigned)unknown_map_cell_side_84e804+(unsigned)(int)position[0];
     return unknown_map_cells_a70a24[index].unknown_45[0]==0;
 }
 }
-// @ref ?FUN_0056dac0@=0056dac0
+// @ref ?unknown_generation_cell_clear_0056dac0@=0056dac0
 void MapGeneratorClass::Generate_Rural_Areas()
 {
     Set_Generation_Path_Tile_Indices_0058d9d0();
@@ -49,7 +49,7 @@ void MapGeneratorClass::Generate_Rural_Areas()
             position=MapRegionClass::Pick_Random_Clear_Map_Cell_0056d7a0();
             ++localTries;
             if(localTries>=20)break;
-            if(seed_0056dac0::FUN_0056dac0((short *)&position) && Can_Place_Paved_Road_00588a30(Rect(position.X-4,position.Y-4,8,8),false,false) && Map.Unknown_0055A660(position,true))break;
+            if(seed_0056dac0::unknown_generation_cell_clear_0056dac0((short *)&position) && Can_Place_Paved_Road_00588a30(Rect(position.X-4,position.Y-4,8,8),false,false) && Map.Unknown_0055A660(position,true))break;
         }
         if(localTries!=20 && Generate_Rural_Roads(position)) {
             Generate_Rural_Buildings(position);

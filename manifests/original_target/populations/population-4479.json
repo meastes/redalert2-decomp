@@ -4,8 +4,8 @@
     "id": "population-4479",
     "inventory_sha256": "56e9fef3567efd6569e4ee27252d8520e540970a87188461a55108189d1f9585",
     "gaps_sha256": "cffc97a9f7f734b5ef0183c6a02b2a9b39f53c59cb4d8914914c6813984695e9",
-    "historical_population_sha256": "a970cb2f85305360fd0d0a0a4c04e4c87c16ce8562af1bb7250c04b2b62ff27f",
-    "historical_acceptance_sha256": "e17b22308d70aeea772ba25bd7ed776769130a56714ee4dd8020d9b810996f68"
+    "historical_population_sha256": "98a78e07cb5fad233ae45ea7133514ffc0bb38879d0f19799fa02375dadaa68e",
+    "historical_acceptance_sha256": "882e77275ef78fbdc3acff4884f40a441c3a7ded3adcc21443c802c2e7bde868"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -991,7 +991,7 @@
     "_PTR_FUN_007a0d94": 7998868,
     "_PTR_FUN_007a0d9c": 7998876,
     "_PTR_FUN_007a0db8": 7998904,
-    "_DAT_00a40d2c": 10751276,
+    "_Frame_00a40d2c": 10751276,
     "_PTR_s_EMPTY_007d65cc": 8218060,
     "_s_Adding_event__s_007d6890": 8218768,
     "_PTR_FUN_0079d9d4": 7985620,
@@ -1059,8 +1059,8 @@
     "_s___________Event_data_____________007ecfec": 8310764,
     "_unknown_list_00a35d0c": 10706188,
     "_unknown_list_00a35d64": 10706276,
-    "_DAT_00a3d290": 10736272,
-    "_DAT_00a3d298": 10736280,
+    "_Scen_00a3d290": 10736272,
+    "_Session_00a3d298": 10736280,
     "_DAT_00ab6fa4": 11235236,
     "?FUN_00667840@": 6715456,
     "?FUN_00667900@": 6715648,

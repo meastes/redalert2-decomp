@@ -2970,14 +2970,14 @@ void Leaf_663400::get(unsigned int a1, unsigned int a2) { unsigned int self = (u
 namespace seed_00663420 {
 
 struct Callee_00548070 { unsigned int Cell_At_00548070(short *); };
-extern "C" unsigned int DAT_008324e0;
+extern "C" unsigned int Map_008324e0;
 
 struct Owner_00663420 { void Get_Waypoint_CellClass_00663420(int index); };
 
 void Owner_00663420::Get_Waypoint_CellClass_00663420(int index)
 {
     int self = (int)this;
-    ((Callee_00548070*)(&DAT_008324e0))->Cell_At_00548070((short *)(self + 0x632 + index * 4));
+    ((Callee_00548070*)(&Map_008324e0))->Cell_At_00548070((short *)(self + 0x632 + index * 4));
     return;
 }
 
@@ -3012,8 +3012,8 @@ namespace seed_00663490 {
 
 extern "C" unsigned int unknown_list_00a35d0c;
 extern "C" unsigned int unknown_list_00a35d64;
-extern "C" unsigned int DAT_00a3d290;
-extern "C" unsigned int DAT_00a3d298;
+extern "C" unsigned int Scen_00a3d290;
+extern "C" unsigned int Session_00a3d298;
 extern "C" unsigned int * unknown_lobby_players_00a3fa80;
 
 unsigned int  unknown_player_value_00663490(void)
@@ -3022,9 +3022,9 @@ unsigned int  unknown_player_value_00663490(void)
     int index;
 
     result = (unsigned int)(0);
-    if (DAT_00a3d298 == 0) {
-        if (*(int *)(DAT_00a3d290 + 0x224c) != -1) {
-            return *(unsigned int *)(*(int *)(unknown_list_00a35d64 + *(int *)(DAT_00a3d290 + 0x224c) * 4) + 0x98);
+    if (Session_00a3d298 == 0) {
+        if (*(int *)(Scen_00a3d290 + 0x224c) != -1) {
+            return *(unsigned int *)(*(int *)(unknown_list_00a35d64 + *(int *)(Scen_00a3d290 + 0x224c) * 4) + 0x98);
         }
     }
     else {

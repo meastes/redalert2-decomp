@@ -127,7 +127,7 @@ bool SmudgeClass::Mark(int arg1)
 //
 // Body: 3 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_006877e0(void)
+// Ghidra prototype: void Disown_006877e0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -135,7 +135,7 @@ bool SmudgeClass::Mark(int arg1)
 
 namespace seed_006877e0 {
 
-void __stdcall FUN_006877e0(int unused_0)
+void __stdcall Disown_006877e0(int unused_0)
 {
     return;
 }

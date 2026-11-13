@@ -140,7 +140,7 @@ void __fastcall FUN_0053b190(int param_1)
 namespace seed_0053b1b0 {
 
 extern unsigned int __fastcall FUN_0053b770(void);
-extern "C" unsigned int DAT_00a3d290;
+extern "C" unsigned int Scen_00a3d290;
 
 struct Owner_0053b1b0 { void FUN_0053b1b0(int param_2); };
 
@@ -149,7 +149,7 @@ void Owner_0053b1b0::FUN_0053b1b0(int param_2)
     int param_1 = (int)this;
     *(unsigned int *)(param_1 + 4) = 2;
     if (param_2 == 0) {
-        param_2 = (int)(DAT_00a3d290 + 0x940);
+        param_2 = (int)(Scen_00a3d290 + 0x940);
     }
     *(int *)(param_1 + 0xc) = param_2;
     FUN_0053b770();

@@ -2516,7 +2516,7 @@ bool __fastcall Is_Host_Name_005c8660(unsigned int name)
 //
 // Body: 28 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: bool __fastcall FUN_005c8680(int param_1)
+// Ghidra prototype: bool __fastcall unknown_is_host_player_005c8680(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -2528,7 +2528,7 @@ extern unsigned int  Compare_Wide_007837d3(unsigned short *, unsigned short *);
 extern "C" unsigned int host_name_00a3f618;
 extern "C" unsigned int unknown_lobby_players_00a3fa80;
 
-bool __fastcall FUN_005c8680(int index)
+bool __fastcall unknown_is_host_player_005c8680(int index)
 {
     int result;
 

@@ -4,8 +4,8 @@
     "id": "population-41",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "c21b800d0f363227ff99c9c0e6127bc46a9398ba44fa21915264fc1c7fec7e9a",
-    "historical_acceptance_sha256": "07523d57feffe2cf04dcb07f9b2476817329ed97a0b6838c52b21c295425f7f1"
+    "historical_population_sha256": "bcee268e324d4e5d4a11d724cad3be3b0090fa57823da2864a43546ada154dc4",
+    "historical_acceptance_sha256": "5d8f8828081c02bb4d0ce9257e71474ab945b730a2c14ec900b86ff3b08832d6"
   },
   "references": {
     "_DAT_00a40b2c": 10750764,
@@ -16,7 +16,7 @@
     "?FUN_00595bc0@": 5856192,
     "_host_name_00a3f618": 10745368,
     "_unknown_lobby_players_00a3fa80": 10746496,
-    "?FUN_005c8680@": 6063744,
+    "?unknown_is_host_player_005c8680@": 6063744,
     "?Compare_Wide_007837d3@": 7878611,
     "?FUN_006751d0@": 6771152,
     "?FUN_0069bd60@": 6929760,
@@ -286,7 +286,7 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
     "__purecall": 4950368,
-    "?FUN_005c8680@seed_005c8680@@YI_NH@Z": 6063744,
+    "?unknown_is_host_player_005c8680@seed_005c8680@@YI_NH@Z": 6063744,
     "?Compare_Wide_007837d3@seed_005c8680@@YAIPAG0@Z": 7878611,
     "?Compare_Wide_007837d3@seed_005c8660@@YAIPAG0@Z": 7878611,
     "?Compare_Wide_007837d3@@YAHPBG0@Z": 7878611,

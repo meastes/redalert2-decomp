@@ -134,7 +134,7 @@ float __cdecl Fast_Atan2(double y, double x)
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_004ba6c0(void)
+// Ghidra prototype: void fastmath_blank_1_004ba6c0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -142,7 +142,7 @@ float __cdecl Fast_Atan2(double y, double x)
 
 namespace seed_004ba6c0 {
 
-void  FUN_004ba6c0(void)
+void  fastmath_blank_1_004ba6c0(void)
 {
     return;
 }
@@ -154,7 +154,7 @@ void  FUN_004ba6c0(void)
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_004ba6d0(void)
+// Ghidra prototype: void fastmath_blank_3_004ba6d0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -162,7 +162,7 @@ void  FUN_004ba6c0(void)
 
 namespace seed_004ba6d0 {
 
-void  FUN_004ba6d0(void)
+void  fastmath_blank_3_004ba6d0(void)
 {
     return;
 }
@@ -174,7 +174,7 @@ void  FUN_004ba6d0(void)
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_004ba6e0(void)
+// Ghidra prototype: void fastmath_blank_2_004ba6e0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -182,7 +182,7 @@ void  FUN_004ba6d0(void)
 
 namespace seed_004ba6e0 {
 
-void  FUN_004ba6e0(void)
+void  fastmath_blank_2_004ba6e0(void)
 {
     return;
 }

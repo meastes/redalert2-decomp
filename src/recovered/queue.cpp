@@ -3844,7 +3844,7 @@ extern void  FUN_004068f0(int);
 extern void  FUN_004068f0(int, int);
 extern "C" unsigned int DAT_00a3d560;
 extern "C" unsigned int DAT_00a3d564;
-extern "C" unsigned int DAT_00a40d2c;
+extern "C" unsigned int Frame_00a40d2c;
 extern "C" void* PTR_s_EMPTY_007d65cc;
 extern "C" char s_FrameSendRate__d_007ecf8c[];
 extern "C" char s_Frame___d_007ecfcc[];
@@ -3863,7 +3863,7 @@ void __fastcall FUN_0062e520(unsigned char *param_1)
     FUN_004068f0((int)(s_Frame___d_007ecfcc), (int)(*(unsigned int *)(param_1 + 3)));
     FUN_004068f0((int)(s_ID___d_007ecfbc), (int)((int)(char)param_1[2]));
     FUN_004068f0((int)(s_MaxAhead__d_007ecfac), (int)(DAT_00a3d560));
-    FUN_004068f0((int)(s_Frame__d_007ecfa0), (int)(DAT_00a40d2c));
+    FUN_004068f0((int)(s_Frame__d_007ecfa0), (int)(Frame_00a40d2c));
     FUN_004068f0((int)(s_FrameSendRate__d_007ecf8c), (int)(DAT_00a3d564));
     return;
 }

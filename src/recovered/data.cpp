@@ -104,7 +104,7 @@ int __fastcall Load_Compressed_Data_Scaled_00495520(FileClass &file, Buffer cons
 //
 // Body: 3 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 FUN_004954d0(void)
+// Ghidra prototype: undefined4 Fetch_String_004954d0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -112,7 +112,7 @@ int __fastcall Load_Compressed_Data_Scaled_00495520(FileClass &file, Buffer cons
 
 namespace seed_004954d0 {
 
-unsigned int  FUN_004954d0(void)
+unsigned int  Fetch_String_004954d0(void)
 {
     return 0;
 }

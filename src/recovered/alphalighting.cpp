@@ -91,7 +91,7 @@ AlphaLightingRemapClass::AlphaLightingRemapClass(int level)
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_0041e600(void)
+// Ghidra prototype: void unknown_empty_0041e600(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -99,7 +99,7 @@ AlphaLightingRemapClass::AlphaLightingRemapClass(int level)
 
 namespace seed_0041e600 {
 
-void  FUN_0041e600(void)
+void  unknown_empty_0041e600(void)
 {
     return;
 }

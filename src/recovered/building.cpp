@@ -6018,7 +6018,7 @@ void BuildingClass::unknown_44d2d0(int layer)
 //
 // Body: 89 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void __fastcall FUN_0044d320(int param_1)
+// Ghidra prototype: void __fastcall unknown_temporal_freeze_0044d320(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -6026,7 +6026,7 @@ void BuildingClass::unknown_44d2d0(int layer)
 
 namespace seed_0044d320 {
 
-void __fastcall FUN_0044d320(int self)
+void __fastcall unknown_temporal_freeze_0044d320(int self)
 {
     int anim;
     int offset;
@@ -6056,7 +6056,7 @@ void __fastcall FUN_0044d320(int self)
 //
 // Body: 76 bytes (frozen inventory bound).
 // Referenced from 2 sites (unconditional call).
-// Ghidra prototype: void __fastcall FUN_0044d380(int param_1)
+// Ghidra prototype: void __fastcall unknown_temporal_thaw_0044d380(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -6064,7 +6064,7 @@ void __fastcall FUN_0044d320(int self)
 
 namespace seed_0044d380 {
 
-void __fastcall FUN_0044d380(int self)
+void __fastcall unknown_temporal_thaw_0044d380(int self)
 {
     int anim;
     int offset;
@@ -8734,7 +8734,7 @@ template <> void UnknownComPtr<ILocomotion,&unknown_uuid_ILocomotion_7ce600>::_A
 
 namespace seed_00453eb0 {
 
-extern "C" unsigned int DAT_00a40d2c;
+extern "C" unsigned int Frame_00a40d2c;
 
 int __fastcall CDTimer_Value_00453eb0(int *timer)
 {
@@ -8743,7 +8743,7 @@ int __fastcall CDTimer_Value_00453eb0(int *timer)
 
     remaining = (int)(timer[2]);
     if (*timer != -1) {
-        elapsed = (int)(DAT_00a40d2c - *timer);
+        elapsed = (int)(Frame_00a40d2c - *timer);
         if (elapsed < remaining) {
             return remaining - elapsed;
         }

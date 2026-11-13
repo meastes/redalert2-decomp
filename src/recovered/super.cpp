@@ -1045,12 +1045,12 @@ int SuperClass::Size_Of() const
 
 namespace seed_0069ed30 {
 
-extern "C" unsigned int DAT_00a40d2c;
+extern "C" unsigned int Frame_00a40d2c;
 
 void __fastcall FUN_0069ed30(int *timer_words)
 {
     if (*timer_words == -1) {
-        *timer_words = DAT_00a40d2c;
+        *timer_words = Frame_00a40d2c;
     }
     return;
 }
