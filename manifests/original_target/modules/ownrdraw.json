@@ -1252,14 +1252,14 @@
    "address": "0079b7f8",
    "bytes": 4,
    "kind": "table",
-   "section": 690
+   "section": 695
   },
   {
    "symbol": "__real@8@3ffcccccccccccccd000",
    "address": "0079c260",
    "bytes": 8,
    "kind": "table",
-   "section": 645
+   "section": 650
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -1273,35 +1273,35 @@
    "address": "007a7b18",
    "bytes": 4,
    "kind": "table",
-   "section": 687
+   "section": 692
   },
   {
    "symbol": "__real@4@3ffe99999a0000000000",
    "address": "007a7b1c",
    "bytes": 4,
    "kind": "table",
-   "section": 688
+   "section": 693
   },
   {
    "symbol": "__real@4@3ffb8000000000000000",
    "address": "007a7b20",
    "bytes": 4,
    "kind": "table",
-   "section": 689
+   "section": 694
   },
   {
    "symbol": "??_7DialogControl@OwnerDraw@@6B@",
    "address": "007a7b28",
    "bytes": 20,
    "kind": "vtable",
-   "section": 751
+   "section": 756
   },
   {
    "symbol": "??_C@_15KLDP@?$AA?$CF?$AAd?$AA?$AA@",
    "address": "007d1598",
    "bytes": 6,
    "kind": "string",
-   "section": 650
+   "section": 655
   },
   {
    "symbol": "??_C@_08EIKH@ComboBox?$AA@",
@@ -3656,123 +3656,158 @@
    "section": 607
   },
   {
+   "symbol": "??_C@_0M@LCMI@GUI?3ToolTip?$AA@",
+   "address": "007eadc0",
+   "bytes": 12,
+   "kind": "string",
+   "section": 616
+  },
+  {
    "symbol": "??_C@_17FKIN@?$AA?$CF?$AAh?$AAs?$AA?$AA@",
    "address": "007eadcc",
    "bytes": 8,
    "kind": "string",
-   "section": 661
+   "section": 666
+  },
+  {
+   "symbol": "??_C@_0P@EIDI@b?$CFc?$CFc_ri?$CFd?4pcx?$AA@",
+   "address": "007eadd4",
+   "bytes": 15,
+   "kind": "string",
+   "section": 639
+  },
+  {
+   "symbol": "??_C@_0P@HDGM@b?$CFc?$CFc_mi?$CFd?4pcx?$AA@",
+   "address": "007eade4",
+   "bytes": 15,
+   "kind": "string",
+   "section": 640
+  },
+  {
+   "symbol": "??_C@_0P@DLEC@b?$CFc?$CFc_li?$CFd?4pcx?$AA@",
+   "address": "007eadf4",
+   "bytes": 15,
+   "kind": "string",
+   "section": 641
   },
   {
    "symbol": "??_C@_15BFAC@?$AA?$AN?$AA?6?$AA?$AA@",
    "address": "007eaea8",
    "bytes": 6,
    "kind": "string",
-   "section": 632
+   "section": 633
+  },
+  {
+   "symbol": "??_C@_0L@DLL@c?$CFce_i?4pcx?$AA@",
+   "address": "007eaec0",
+   "bytes": 11,
+   "kind": "string",
+   "section": 636
   },
   {
    "symbol": "??_C@_0M@OLJK@sbgripb?4pcx?$AA@",
    "address": "007eaf04",
    "bytes": 12,
    "kind": "string",
-   "section": 639
+   "section": 644
   },
   {
    "symbol": "??_C@_0N@CNPN@gsbgripb?4pcx?$AA@",
    "address": "007eaf10",
    "bytes": 13,
    "kind": "string",
-   "section": 640
+   "section": 645
   },
   {
    "symbol": "??_C@_0M@CJBA@sbgript?4pcx?$AA@",
    "address": "007eaf20",
    "bytes": 12,
    "kind": "string",
-   "section": 641
+   "section": 646
   },
   {
    "symbol": "??_C@_0N@OPHH@gsbgript?4pcx?$AA@",
    "address": "007eaf2c",
    "bytes": 13,
    "kind": "string",
-   "section": 642
+   "section": 647
   },
   {
    "symbol": "??_C@_0M@IKEK@sbgripm?4pcx?$AA@",
    "address": "007eaf3c",
    "bytes": 12,
    "kind": "string",
-   "section": 643
+   "section": 648
   },
   {
    "symbol": "??_C@_0N@EMCN@gsbgripm?4pcx?$AA@",
    "address": "007eaf48",
    "bytes": 13,
    "kind": "string",
-   "section": 644
+   "section": 649
   },
   {
    "symbol": "??_C@_0N@EK@trakgrip?4pcx?$AA@",
    "address": "007eaf58",
    "bytes": 13,
    "kind": "string",
-   "section": 651
+   "section": 656
   },
   {
    "symbol": "??_C@_09DJBB@trofr?4pcx?$AA@",
    "address": "007eaf68",
    "bytes": 10,
    "kind": "string",
-   "section": 652
+   "section": 657
   },
   {
    "symbol": "??_C@_09PKLB@trofl?4pcx?$AA@",
    "address": "007eaf74",
    "bytes": 10,
    "kind": "string",
-   "section": 653
+   "section": 658
   },
   {
    "symbol": "??_C@_09FKJE@trofm?4pcx?$AA@",
    "address": "007eaf80",
    "bytes": 10,
    "kind": "string",
-   "section": 654
+   "section": 659
   },
   {
    "symbol": "??_C@_01PJOB@?$CL?$AA@",
    "address": "007eaf8c",
    "bytes": 2,
    "kind": "string",
-   "section": 662
+   "section": 667
   },
   {
    "symbol": "??_C@_0P@INFD@gdnarrow?$CFc?4pcx?$AA@",
    "address": "007eb550",
    "bytes": 15,
    "kind": "string",
-   "section": 671
+   "section": 676
   },
   {
    "symbol": "??_C@_0P@BHGD@guparrow?$CFc?4pcx?$AA@",
    "address": "007eb560",
    "bytes": 15,
    "kind": "string",
-   "section": 672
+   "section": 677
   },
   {
    "symbol": "??_C@_0L@HADO@bits_a?4pcx?$AA@",
    "address": "007eb570",
    "bytes": 11,
    "kind": "string",
-   "section": 705
+   "section": 710
   },
   {
    "symbol": "??_C@_0L@HBBE@bits_i?4pcx?$AA@",
    "address": "007eb57c",
    "bytes": 11,
    "kind": "string",
-   "section": 706
+   "section": 711
   }
  ],
  "data_ranges": [],
@@ -5898,15 +5933,45 @@
    "kind": "string"
   },
   {
+   "symbol": "??_C@_0M@LCMI@GUI?3ToolTip?$AA@",
+   "address": "007eadc0",
+   "bytes": 12,
+   "kind": "string"
+  },
+  {
    "symbol": "??_C@_17FKIN@?$AA?$CF?$AAh?$AAs?$AA?$AA@",
    "address": "007eadcc",
    "bytes": 8,
    "kind": "string"
   },
   {
+   "symbol": "??_C@_0P@EIDI@b?$CFc?$CFc_ri?$CFd?4pcx?$AA@",
+   "address": "007eadd4",
+   "bytes": 15,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0P@HDGM@b?$CFc?$CFc_mi?$CFd?4pcx?$AA@",
+   "address": "007eade4",
+   "bytes": 15,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0P@DLEC@b?$CFc?$CFc_li?$CFd?4pcx?$AA@",
+   "address": "007eadf4",
+   "bytes": 15,
+   "kind": "string"
+  },
+  {
    "symbol": "??_C@_15BFAC@?$AA?$AN?$AA?6?$AA?$AA@",
    "address": "007eaea8",
    "bytes": 6,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0L@DLL@c?$CFce_i?4pcx?$AA@",
+   "address": "007eaec0",
+   "bytes": 11,
    "kind": "string"
   },
   {
@@ -6004,31 +6069,31 @@
  "references_in": [
   {
    "site": "005e5130",
-   "symbol": "?FUN_005e4780@seed_005e5130@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e4780@seed_005e5130@@YAXXZ",
    "target": "005e4780",
    "function_entry": true
   },
   {
    "site": "005e5140",
-   "symbol": "?FUN_005e4780@seed_005e5140@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e4780@seed_005e5140@@YAXXZ",
    "target": "005e4780",
    "function_entry": true
   },
   {
    "site": "005e7db0",
-   "symbol": "?FUN_005e7d00@seed_005e7db0@@YAXXZ",
+   "symbol": "?unknown_count_proc_005e7d00@seed_005e7db0@@YAXXZ",
    "target": "005e7d00",
    "function_entry": true
   },
   {
    "site": "005e8120",
-   "symbol": "?FUN_005e7eb0@seed_005e8120@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e7eb0@seed_005e8120@@YAXXZ",
    "target": "005e7eb0",
    "function_entry": true
   },
   {
    "site": "005e8710",
-   "symbol": "?FUN_005e86d0@seed_005e8710@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e86d0@seed_005e8710@@YAXXZ",
    "target": "005e86d0",
    "function_entry": true
   },
@@ -8589,10 +8654,6 @@
    "address": "00774100"
   },
   {
-   "symbol": "?FUN_005df660@seed_005df660@@YIEH@Z",
-   "address": "005df660"
-  },
-  {
    "symbol": "?Fill@XSurface@@UAE_NH@Z",
    "address": "00774e20"
   },
@@ -9113,6 +9174,10 @@
    "address": "007add80"
   },
   {
+   "symbol": "?unknown_kind_test_005df660@seed_005df660@@YIEH@Z",
+   "address": "005df660"
+  },
+  {
    "symbol": "?unknown_list_proc_5f6690@OwnerDraw@@YGJPAUHWND__@@IIJ@Z",
    "address": "005f6690"
   },
@@ -9593,24 +9658,8 @@
    "address": "00a73398"
   },
   {
-   "symbol": "_unknown_button_left_format_7eadf4",
-   "address": "007eadf4"
-  },
-  {
-   "symbol": "_unknown_button_middle_format_7eade4",
-   "address": "007eade4"
-  },
-  {
-   "symbol": "_unknown_button_right_format_7eadd4",
-   "address": "007eadd4"
-  },
-  {
    "symbol": "_unknown_checkbox_checked_7eaef0",
    "address": "007eaef0"
-  },
-  {
-   "symbol": "_unknown_checkbox_format_7eaec0",
-   "address": "007eaec0"
   },
   {
    "symbol": "_unknown_checkbox_left_7eaee4",
@@ -9643,10 +9692,6 @@
   {
    "symbol": "_unknown_ownrdraw_file_7e8df8",
    "address": "007e8df8"
-  },
-  {
-   "symbol": "_unknown_tooltip_label_7eadc0",
-   "address": "007eadc0"
   },
   {
    "symbol": "_wcscat",
@@ -10146,31 +10191,31 @@
   {
    "site": "005e5130",
    "target": "005e4780",
-   "symbol": "?FUN_005e4780@seed_005e5130@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e4780@seed_005e5130@@YAXXZ",
    "module_symbol": "?unknown_5e4780@OwnerDraw@@YGHPAUHWND__@@J@Z"
   },
   {
    "site": "005e5140",
    "target": "005e4780",
-   "symbol": "?FUN_005e4780@seed_005e5140@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e4780@seed_005e5140@@YAXXZ",
    "module_symbol": "?unknown_5e4780@OwnerDraw@@YGHPAUHWND__@@J@Z"
   },
   {
    "site": "005e7db0",
    "target": "005e7d00",
-   "symbol": "?FUN_005e7d00@seed_005e7db0@@YAXXZ",
+   "symbol": "?unknown_count_proc_005e7d00@seed_005e7db0@@YAXXZ",
    "module_symbol": "?unknown_5e7d00@OwnerDraw@@YGHPAUHWND__@@J@Z"
   },
   {
    "site": "005e8120",
    "target": "005e7eb0",
-   "symbol": "?FUN_005e7eb0@seed_005e8120@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e7eb0@seed_005e8120@@YAXXZ",
    "module_symbol": "?unknown_5e7eb0@OwnerDraw@@YGHPAUHWND__@@J@Z"
   },
   {
    "site": "005e8710",
    "target": "005e86d0",
-   "symbol": "?FUN_005e86d0@seed_005e8710@@YAXXZ",
+   "symbol": "?unknown_enum_proc_005e86d0@seed_005e8710@@YAXXZ",
    "module_symbol": "?unknown_5e86d0@OwnerDraw@@YGHPAUHWND__@@J@Z"
   },
   {

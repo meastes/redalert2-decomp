@@ -4469,7 +4469,6 @@ UnknownTooltipState::UnknownTooltipState()
 extern "C" long __cdecl time(long *);
 extern "C" int __cdecl swprintf(unsigned short *, unsigned short const *, ...);
 extern "C" unsigned short *__cdecl wcscpy(unsigned short *, unsigned short const *);
-extern "C" char const unknown_tooltip_label_7eadc0[];
 extern "C" char const unknown_ownrdraw_file_7e8df8[];
 namespace OwnerDraw {
 extern long unknown_tooltip_time_a763fc;
@@ -4478,7 +4477,7 @@ bool __fastcall unknown_start_tooltip_5edfd0(Rect const &area, unsigned short co
 {
     unknown_5ee3b0();
     unknown_tooltip_time_a763fc = time(0);
-    swprintf(unknown_tooltip_a737f0.text_14, StringTable::Load_String(unknown_tooltip_label_7eadc0, 0, unknown_ownrdraw_file_7e8df8, 0x1a88));
+    swprintf(unknown_tooltip_a737f0.text_14, StringTable::Load_String("GUI:ToolTip", 0, unknown_ownrdraw_file_7e8df8, 0x1a88));
     if (text) wcscpy(unknown_tooltip_a737f0.text_14, text);
     unknown_tooltip_a737f0.rect_00 = area;
     unknown_tooltip_a737f0.shown_114 = 1;
@@ -4805,7 +4804,6 @@ int __fastcall unknown_edit_text_5f2120(HWND window, wchar_t *text, int size, in
 
 
 // Checkbox callback005F3CF0: complete native1393code+104switch/alignment+7padding.
-extern "C" char const unknown_checkbox_format_7eaec0[];
 extern "C" char const unknown_checkbox_unchecked_7eaecc[];
 extern "C" char const unknown_checkbox_right_7eaed8[];
 extern "C" char const unknown_checkbox_left_7eaee4[];
@@ -4848,7 +4846,7 @@ LRESULT __stdcall unknown_checkbox_proc_5f3cf0(HWND window,UINT message,WPARAM w
             } else {
                 char letter='u';
                 if(checked)letter='c';
-                sprintf(image_name,unknown_checkbox_format_7eaec0,letter);
+                sprintf(image_name,"c%ce_i.pcx",letter);
             }
             Surface *image=unknown_bitmap_writer_a76378.Get_Image_0068ca40(image_name,0);
             int height=image->Get_Height();
@@ -4914,9 +4912,6 @@ zero_result:
 
 
 extern "C" __declspec(dllimport) BOOL __stdcall LockWindowUpdate(HWND window);
-extern "C" char const unknown_button_left_format_7eadf4[];
-extern "C" char const unknown_button_middle_format_7eade4[];
-extern "C" char const unknown_button_right_format_7eadd4[];
 namespace OwnerDraw {
 LRESULT __stdcall unknown_button_proc_5f42d0(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
@@ -4979,7 +4974,7 @@ LRESULT __stdcall unknown_button_proc_5f42d0(HWND window,UINT message,WPARAM wpa
             origin.Y+=(rect.Height-height)/2;
             if(state & 1)origin.Y+=2;
             char name[40];
-            sprintf(name,unknown_button_left_format_7eadf4,updown,'e',height);
+            sprintf(name,"b%c%c_li%d.pcx",updown,'e',height);
             Surface *image=unknown_bitmap_writer_a76378.Get_Image_0068ca40(name,0);
             origin.Height=image->Get_Height();
             Rect destination,source;
@@ -4991,14 +4986,14 @@ LRESULT __stdcall unknown_button_proc_5f42d0(HWND window,UINT message,WPARAM wpa
             destination.Height=height;
             source.Height=height;
             unknown_surface_839958->Copy_From(destination,*image,source,false,true);
-            sprintf(name,unknown_button_middle_format_7eade4,updown,'e',height);
+            sprintf(name,"b%c%c_mi%d.pcx",updown,'e',height);
             image=unknown_bitmap_writer_a76378.Get_Image_0068ca40(name,0);
             Rect middle=origin;
             middle.X+=width;
             middle.Width-=margin;
             middle.Height=image->Get_Height();
             unknown_bitmap_writer_a76378.Draw_0068cce0(middle,unknown_surface_839958,image,0,0);
-            sprintf(name,unknown_button_right_format_7eadd4,updown,'e',height);
+            sprintf(name,"b%c%c_ri%d.pcx",updown,'e',height);
             image=unknown_bitmap_writer_a76378.Get_Image_0068ca40(name,0);
             destination=origin;
             destination.X+=origin.Width-margin;

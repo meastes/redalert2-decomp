@@ -3866,6 +3866,14 @@
    "address": "004068f0"
   },
   {
+   "symbol": "?Deinit_Tiberium_Growth_System_006ea130@seed_006ea130@@YAXXZ",
+   "address": "006ea130"
+  },
+  {
+   "symbol": "?Deinit_Tiberium_Spread_System_006e9670@seed_006e9670@@YAXXZ",
+   "address": "006e9670"
+  },
+  {
    "symbol": "?Delete@RawFileClass@@UAEHXZ",
    "address": "00639240"
   },
@@ -3892,14 +3900,6 @@
   {
    "symbol": "?Error@RawFileClass@@UAEXHHPBD@Z",
    "address": "00638b30"
-  },
-  {
-   "symbol": "?FUN_006e9670@seed_006e9670@@YAXXZ",
-   "address": "006e9670"
-  },
-  {
-   "symbol": "?FUN_006ea130@seed_006ea130@@YAXXZ",
-   "address": "006ea130"
   },
   {
    "symbol": "?Find_Entry@INIClass@@QBEPAUINIEntry@1@PBD0@Z",
@@ -5302,10 +5302,6 @@
    "address": "007821b0"
   },
   {
-   "symbol": "__DAT_00ab6e88",
-   "address": "00ab6e88"
-  },
-  {
    "symbol": "__fltused",
    "address": null
   },
@@ -5332,6 +5328,10 @@
   {
    "symbol": "__strupr",
    "address": "007961e4"
+  },
+  {
+   "symbol": "__waypoint_none_00ab6e88",
+   "address": "00ab6e88"
   },
   {
    "symbol": "_atoi",

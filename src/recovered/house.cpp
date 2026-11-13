@@ -1031,7 +1031,6 @@ extern int low_power_notice_a40fc8;
 extern bool unknown_sell_mode_83368d;
 extern CoordStruct const unknown_coord_a40f48;
 extern char const eva_insufficient_funds_007cf9e8[];
-extern char const eva_low_power_007da284[];
 extern char const txt_low_power_007da260[];
 extern char const house_cpp_path_007da270[];
 
@@ -1148,7 +1147,7 @@ void HouseClass::AI()
                 if (unknown_5460.unknown_func_491d10(Rules->unknown_7c8[0]->ArrayIndex)>0 ||
                     unknown_5460.unknown_func_491d10(Rules->unknown_7c8[1]->ArrayIndex)>0) {
                     if (!low_power_notice_a40fc8) {
-                        Speech_Play_Name(eva_low_power_007da284,-1,-1);
+                        Speech_Play_Name("EVA_LowPower",-1,-1);
                         unknown_session_a3d298.Messages.Add_Message(0,0,StringTable::Load_String(txt_low_power_007da260,0,house_cpp_path_007da270,0x892),
                             ColorSchemeIndex,0x4046,(int)(Rules->MessageDelay*900.0),false);
                         low_power_notice_a40fc8=1;

@@ -1010,20 +1010,6 @@ void AircraftClass::unknown_416420()
 // All446 code instructions and four original switch edges: R354 original-only proof.
 // Existing UnknownCellClass view and Foot subtype interpretation remain hypotheses.
 // No new Cell/Rules/Bullet fields or foreign interface is proposed or applied.
-extern "C" char const unknown_aircraft_move_log_7ce968[];
-extern "C" char const unknown_aircraft_move_log_7ce92c[];
-extern "C" char const unknown_aircraft_move_log_7ce8f0[];
-extern "C" char const unknown_aircraft_move_log_7ce8a8[];
-extern "C" char const unknown_aircraft_move_log_7ce854[];
-extern "C" char const unknown_aircraft_move_log_7ce818[];
-extern "C" char const unknown_aircraft_move_log_7ce7e0[];
-extern "C" char const unknown_aircraft_move_log_7ce7a8[];
-extern "C" char const unknown_aircraft_move_log_7ce770[];
-extern "C" char const unknown_aircraft_move_log_7ce738[];
-extern "C" char const unknown_aircraft_move_log_7ce714[];
-extern "C" char const unknown_aircraft_move_log_7ce6e0[];
-extern "C" char const unknown_aircraft_move_log_7ce6ac[];
-extern "C" char const unknown_aircraft_move_log_7ce664[];
 
 int AircraftClass::Move_Carryall_00416670()
 {
@@ -1031,9 +1017,9 @@ int AircraftClass::Move_Carryall_00416670()
     CoordStruct occupant_position;
     switch (unknown_a8) {
     case 0: {
-        Debug_Printf(unknown_aircraft_move_log_7ce968);
+        Debug_Printf("Do_MISSION_MOVE_Carryall - VALIDATE_LZ\n");
         if (!unknown_494) {
-            Debug_Printf(unknown_aircraft_move_log_7ce92c);
+            Debug_Printf("Do_MISSION_MOVE_Carryall - VALIDATE_LZ - NavCom == NULL\n");
             unknown_slot261(false, true);
             break;
         }
@@ -1043,12 +1029,12 @@ int AircraftClass::Move_Carryall_00416670()
             bool const &target_is_techno = target->AbstractFlags.IsTechno;
             if (target_is_techno && !target->Owning_House()->Is_Ally(this)) goto select_destination;
             if (target->Kind_Of() == 1) {
-                Debug_Printf(unknown_aircraft_move_log_7ce8f0);
+                Debug_Printf("Do_MISSION_MOVE_Carryall - VALIDATE_LZ - target != NULL\n");
                 if (Contact(0) != target) unknown_slot149(3);
                 if (unknown_slot150(2, target) == 1) {
-                    Debug_Printf(unknown_aircraft_move_log_7ce8a8);
+                    Debug_Printf("Do_MISSION_MOVE_Carryall - VALIDATE_LZ - RADIO_HELLO got RADIO_ROGER\n");
                     if (unknown_slot149(36) != 1) {
-                        Debug_Printf(unknown_aircraft_move_log_7ce854);
+                        Debug_Printf("Do_MISSION_MOVE_Carryall - VALIDATE_LZ - RADIO_WANT_RIDE did not get RADIO_ROGER\n");
                         unknown_slot149(3);
                         unknown_slot261(false, true);
                         break;
@@ -1065,7 +1051,7 @@ select_destination:
         Assign_Destination(Select_Landing_Destination_004185b0(unknown_494), true);
         if (Team) Team->unknown_func_6b79e0(unknown_494);
         unknown_a8 = 1;
-        Debug_Printf(unknown_aircraft_move_log_7ce818);
+        Debug_Printf("Do_MISSION_MOVE_Carryall - VALIDATE_LZ - Status = TAKE_OFF\n");
         break;
     }
     case 1: {
@@ -1080,7 +1066,7 @@ select_destination:
     }
     case 2:
         if (unknown_494 && unknown_494->Kind_Of() != 11 && Contact(0) != unknown_494) {
-            Debug_Printf(unknown_aircraft_move_log_7ce7e0);
+            Debug_Printf("Do_MISSION_MOVE_Carryall - FLY_TO_LZ - Lost contact\n");
             unknown_a8 = 0;
             return 1;
         }
@@ -1089,7 +1075,7 @@ select_destination:
             return 1;
         }
         if (Locomotor.Checked()->Get_Status() == 1) {
-            Debug_Printf(unknown_aircraft_move_log_7ce7a8);
+            Debug_Printf("Do_MISSION_MOVE_Carryall - FLY_TO_LZ - Begin landing\n");
             if (unknown_494 && unknown_494->Kind_Of() == 1) {
                 CoordStruct current_position = Coord;
                 Cell current_cell = Coord_Cell(current_position);
@@ -1097,19 +1083,19 @@ select_destination:
                 Cell target_cell = Coord_Cell(target_position);
                 if (target_cell != current_cell) {
                     unknown_a8 = 0;
-                    Debug_Printf(unknown_aircraft_move_log_7ce770);
+                    Debug_Printf("Do_MISSION_MOVE_Carryall - FLY_TO_LZ - Target moved\n");
                     return 1;
                 }
             }
             unknown_5bc = false;
         }
         if (!Locomotor.Checked()->Is_Moving()) {
-            Debug_Printf(unknown_aircraft_move_log_7ce738);
+            Debug_Printf("Do_MISSION_MOVE_Carryall - FLY_TO_LZ - Stopped moving\n");
             unknown_a8 = 3;
         }
         return 1;
     case 3: {
-        Debug_Printf(unknown_aircraft_move_log_7ce714);
+        Debug_Printf("Do_MISSION_MOVE_Carryall - LAND\n");
         if (Cargo.Object && unknown_3f8) {
             unknown_5bc = true;
             return 1;
@@ -1121,16 +1107,16 @@ select_destination:
             unknown_a8 = 0;
             return 1;
         }
-        Debug_Printf(unknown_aircraft_move_log_7ce6e0);
+        Debug_Printf("Do_MISSION_MOVE_Carryall - LAND - Picking up cargo\n");
         Mark(0);
         bridge_position = Coord;
         occupant_position = Coord;
         FootClass *passenger = reinterpret_cast<UnknownCellClass *>(&Map[occupant_position])->Unknown_00473E30(
             (reinterpret_cast<UnknownCellClass *>(&Map[bridge_position])->Flags >> 8) & 1);
         if (passenger && passenger == Contact(0)) {
-            Debug_Printf(unknown_aircraft_move_log_7ce6ac);
+            Debug_Printf("Do_MISSION_MOVE_Carryall - LAND - Got Cell_Unit\n");
             if (unknown_slot149(19) == 1) {
-                Debug_Printf(unknown_aircraft_move_log_7ce664);
+                Debug_Printf("Do_MISSION_MOVE_Carryall - LAND - RADIO_NEED_TO_MOVE got RADIO_ROGER\n");
                 passenger->Limbo();
                 passenger->unknown_79 = false;
                 passenger->unknown_37c = true;

@@ -676,7 +676,7 @@
  "references_in": [
   {
    "site": "0072af00",
-   "symbol": "?FUN_005ac690@seed_0072af00@@YIXXZ",
+   "symbol": "?MSAnim_dtor_005ac690@seed_0072af00@@YIXXZ",
    "target": "005ac690",
    "function_entry": true
   },
@@ -688,7 +688,7 @@
   },
   {
    "site": "007291f0",
-   "symbol": "?FUN_005ac690@seed_007291f0@@YIXXZ",
+   "symbol": "?MSAnim_dtor_005ac690@seed_007291f0@@YIXXZ",
    "target": "005ac690",
    "function_entry": true
   },
@@ -1372,7 +1372,7 @@
   {
    "site": "0072af00",
    "target": "005ac690",
-   "symbol": "?FUN_005ac690@seed_0072af00@@YIXXZ",
+   "symbol": "?MSAnim_dtor_005ac690@seed_0072af00@@YIXXZ",
    "module_symbol": "??1MSAnim@@UAE@XZ"
   },
   {
@@ -1384,7 +1384,7 @@
   {
    "site": "007291f0",
    "target": "005ac690",
-   "symbol": "?FUN_005ac690@seed_007291f0@@YIXXZ",
+   "symbol": "?MSAnim_dtor_005ac690@seed_007291f0@@YIXXZ",
    "module_symbol": "??1MSAnim@@UAE@XZ"
   }
  ],

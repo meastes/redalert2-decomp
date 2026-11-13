@@ -1569,7 +1569,7 @@
    "address": "0079b608",
    "bytes": 8,
    "kind": "table",
-   "section": 228
+   "section": 233
   },
   {
    "symbol": "__real@8@c00ca2f83d7b47677800",
@@ -1597,14 +1597,14 @@
    "address": "0079c528",
    "bytes": 8,
    "kind": "table",
-   "section": 469
+   "section": 474
   },
   {
    "symbol": "__real@8@4001c90fdaa22168c000",
    "address": "0079c9b8",
    "bytes": 8,
    "kind": "table",
-   "section": 470
+   "section": 475
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -1695,84 +1695,84 @@
    "address": "0079d0f0",
    "bytes": 28,
    "kind": "vtable",
-   "section": 212
+   "section": 217
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVReestablish@@@@6B@",
    "address": "0079d110",
    "bytes": 28,
    "kind": "vtable",
-   "section": 217
+   "section": 222
   },
   {
    "symbol": "__real@8@4006e100000000000000",
    "address": "0079d138",
    "bytes": 8,
    "kind": "table",
-   "section": 307
+   "section": 312
   },
   {
    "symbol": "__real@8@4009e100000000000000",
    "address": "0079d140",
    "bytes": 8,
    "kind": "table",
-   "section": 308
+   "section": 313
   },
   {
    "symbol": "__real@8@4003a000000000000000",
    "address": "0079d150",
    "bytes": 8,
    "kind": "table",
-   "section": 443
+   "section": 448
   },
   {
    "symbol": "__real@8@4000c90fdaa22168c000",
    "address": "0079d158",
    "bytes": 8,
    "kind": "table",
-   "section": 467
+   "section": 472
   },
   {
    "symbol": "__real@8@400196cbe3f9990e9000",
    "address": "0079d160",
    "bytes": 8,
    "kind": "table",
-   "section": 468
+   "section": 473
   },
   {
    "symbol": "__real@8@3ffca2f9836e4e441800",
    "address": "0079d168",
    "bytes": 8,
    "kind": "table",
-   "section": 471
+   "section": 476
   },
   {
    "symbol": "__real@8@3ff7a3d70a3d70a3d800",
    "address": "0079d170",
    "bytes": 8,
    "kind": "table",
-   "section": 472
+   "section": 477
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVFoggedObjectClass@@@@6B@",
    "address": "0079d17c",
    "bytes": 28,
    "kind": "vtable",
-   "section": 500
+   "section": 505
   },
   {
    "symbol": "??_7?$VectorClass@PAVFoggedObjectClass@@@@6B@",
    "address": "0079d19c",
    "bytes": 28,
    "kind": "vtable",
-   "section": 679
+   "section": 684
   },
   {
    "symbol": "??_C@_01KMAE@?0?$AA@",
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 290
+   "section": 295
   },
   {
    "symbol": "_?_facing_bits@?7??unknown_44dc40@BuildingClass@@QAEXH@Z@4PAHA",
@@ -1796,53 +1796,88 @@
    "section": 165
   },
   {
+   "symbol": "??_C@_0BN@CMFF@EVA_NewRallyPointEstablished?$AA@",
+   "address": "007cf810",
+   "bytes": 29,
+   "kind": "string",
+   "section": 172
+  },
+  {
+   "symbol": "??_C@_0BJ@BJBE@EVA_ChronosphereDetected?$AA@",
+   "address": "007cf830",
+   "bytes": 25,
+   "kind": "string",
+   "section": 185
+  },
+  {
+   "symbol": "??_C@_0BH@JDOJ@EVA_WeatherDeviceReady?$AA@",
+   "address": "007cf84c",
+   "bytes": 23,
+   "kind": "string",
+   "section": 186
+  },
+  {
+   "symbol": "??_C@_0BI@PLGC@EVA_IronCurtainDetected?$AA@",
+   "address": "007cf864",
+   "bytes": 24,
+   "kind": "string",
+   "section": 187
+  },
+  {
+   "symbol": "??_C@_0BI@JPGK@EVA_NuclearSiloDetected?$AA@",
+   "address": "007cf87c",
+   "bytes": 24,
+   "kind": "string",
+   "section": 188
+  },
+  {
    "symbol": "??_C@_0O@MHGH@EVA_Repairing?$AA@",
    "address": "007cf894",
    "bytes": 14,
    "kind": "string",
-   "section": 186
+   "section": 191
   },
   {
    "symbol": "??_C@_0BM@POLG@EVA_PrimaryBuildingSelected?$AA@",
    "address": "007cf8a4",
    "bytes": 28,
    "kind": "string",
-   "section": 209
+   "section": 214
   },
   {
    "symbol": "??_C@_0BG@DIHB@EVA_InsufficientFunds?$AA@",
    "address": "007cf9e8",
    "bytes": 22,
    "kind": "string",
-   "section": 245
+   "section": 250
   },
   {
    "symbol": "??_C@_0BB@LLKG@EVA_UnitRepaired?$AA@",
    "address": "007cfa00",
    "bytes": 17,
    "kind": "string",
-   "section": 246
+   "section": 251
   },
   {
    "symbol": "??_C@_0CO@IIJI@Weapons?5factory?5bib?5clear?5?9?5kick@",
    "address": "007cfa28",
    "bytes": 46,
    "kind": "string",
-   "section": 258
+   "section": 263
   },
   {
    "symbol": "??_C@_0BD@BHPD@EVA_BuildingOnLine?$AA@",
    "address": "007cfa58",
    "bytes": 19,
    "kind": "string",
-   "section": 289
+   "section": 294
   },
   {
    "symbol": "??_C@_0BE@MBKF@EVA_BuildingOffLine?$AA@",
    "address": "007cfa98",
    "bytes": 20,
    "kind": "string",
-   "section": 342
+   "section": 347
   }
  ],
  "data_ranges": [],
@@ -2093,6 +2128,36 @@
    "symbol": "??_C@_0DF@NBIL@Creating?5survivor?5type?5?8?$CFs?8?5from@",
    "address": "007cf7d8",
    "bytes": 53,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BN@CMFF@EVA_NewRallyPointEstablished?$AA@",
+   "address": "007cf810",
+   "bytes": 29,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BJ@BJBE@EVA_ChronosphereDetected?$AA@",
+   "address": "007cf830",
+   "bytes": 25,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BH@JDOJ@EVA_WeatherDeviceReady?$AA@",
+   "address": "007cf84c",
+   "bytes": 23,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BI@PLGC@EVA_IronCurtainDetected?$AA@",
+   "address": "007cf864",
+   "bytes": 24,
+   "kind": "string"
+  },
+  {
+   "symbol": "??_C@_0BI@JPGK@EVA_NuclearSiloDetected?$AA@",
+   "address": "007cf87c",
+   "bytes": 24,
    "kind": "string"
   },
   {
@@ -4713,10 +4778,6 @@
    "address": "007cf678"
   },
   {
-   "symbol": "?unknown_rally_speech_007cf810@@3QBDB",
-   "address": "007cf810"
-  },
-  {
    "symbol": "?unknown_rect_839630@@3VRect@@A",
    "address": "00839630"
   },
@@ -5339,22 +5400,6 @@
   {
    "symbol": "_exit_cell_none_0084ed10",
    "address": "0084ed10"
-  },
-  {
-   "symbol": "_grand_eva_chrono_007cf830",
-   "address": "007cf830"
-  },
-  {
-   "symbol": "_grand_eva_iron_007cf864",
-   "address": "007cf864"
-  },
-  {
-   "symbol": "_grand_eva_nuclear_007cf87c",
-   "address": "007cf87c"
-  },
-  {
-   "symbol": "_grand_eva_weather_007cf84c",
-   "address": "007cf84c"
   },
   {
    "symbol": "_grand_none_0084ed10",

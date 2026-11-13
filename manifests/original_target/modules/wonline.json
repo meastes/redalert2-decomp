@@ -4747,6 +4747,10 @@
    "address": "005c9800"
   },
   {
+   "symbol": "?Count_AI_Slots_005c9400@seed_005c9400@@YAHXZ",
+   "address": "005c9400"
+  },
+  {
    "symbol": "?Create@RawFileClass@@UAEHXZ",
    "address": "00639200"
   },
@@ -4797,18 +4801,6 @@
   {
    "symbol": "?Error@RawFileClass@@UAEXHHPBD@Z",
    "address": "00638b30"
-  },
-  {
-   "symbol": "?FUN_005c8cd0@seed_005c8cd0@@YIXH@Z",
-   "address": "005c8cd0"
-  },
-  {
-   "symbol": "?FUN_005c9320@seed_005c9320@@YIIH@Z",
-   "address": "005c9320"
-  },
-  {
-   "symbol": "?FUN_005c9400@seed_005c9400@@YAHXZ",
-   "address": "005c9400"
   },
   {
    "symbol": "?Fill_Color_Combo_4d2080@@YIXPAUHWND__@@H@Z",
@@ -5041,6 +5033,10 @@
   {
    "symbol": "?Is_Open@CCFileClass@@UBE_NXZ",
    "address": "004691e0"
+  },
+  {
+   "symbol": "?Is_Real_Player_Entry_005c9320@seed_005c9320@@YIIH@Z",
+   "address": "005c9320"
   },
   {
    "symbol": "?Is_Same_Node@IPXAddressClass@@QAE_NAAV1@@Z",
@@ -5425,6 +5421,10 @@
   {
    "symbol": "?Scenario_Slot_Limit_005c65a0@@YIHH@Z",
    "address": "005c65a0"
+  },
+  {
+   "symbol": "?Seat_First_Player_005c8cd0@seed_005c8cd0@@YIXH@Z",
+   "address": "005c8cd0"
   },
   {
    "symbol": "?Seek@BufferIOFileClass@@UAEJJH@Z",
