@@ -1795,7 +1795,7 @@ def dead_view_files(cache={}):
     return cache['files']
 
 
-def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, adopt_gr=False):
+def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, adopt_gr=False, refuse=None):
     """(candidates {entry: row}, chunks {entry: text}, refused {entry: cause}, table, pid) for the
     split rows of `unit` of the given split classes."""
     module = item['source']
@@ -1816,6 +1816,9 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
             continue
         if bound_by:
             refused[int(residual['entry'], 16)] = 'the unit\'s rows carry a data_bound_by declaration (it would have to cover the row)'
+            continue
+        if refuse and int(residual['entry'], 16) in refuse:
+            refused[int(residual['entry'], 16)] = refuse[int(residual['entry'], 16)]
             continue
         row = by_entry.get(int(residual['entry'], 16))
         if row is None or row['source'] == module:
@@ -1936,7 +1939,8 @@ def own_join_screen(config, catalog, audit, unit, module, pid, members, read, ca
     return {e: candidates[e] for e in exact}, flipped
 
 
-def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attempts=80, apply_attempts=8, adopt_gr=False):
+def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attempts=80, apply_attempts=8, adopt_gr=False,
+             refuse=None):
     """Own-bound joins of code-bearing split rows (stand-ins, the unit's own second population)
     for several units: each unit is screened alone, then every unit's draft goes into one
     apply_rename batch (`joins_bound: own`); a row that differs in the batch leaves and the batch
@@ -1963,7 +1967,7 @@ def join_own(units, config_path, classes=OWN_JOIN_CLASSES, dry_run=False, attemp
         closure = include_closure(read(module).encode(), headers, {})
         classes_of = {int(r['entry'], 16): k for _, r, k in classify_split_rows([item], read, catalog)}
         candidates, chunks, refused, table, pid = own_join_plan(catalog, config, unit, item, read, closure, classes, fixups,
-                                                                adopt_gr)
+                                                                adopt_gr, refuse)
         members = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
         log = []
         exact, flipped = {}, {}
@@ -2330,6 +2334,8 @@ def main():
     p.add_argument('--classes', default=','.join(OWN_JOIN_CLASSES), help='split classes that try (default: %(default)s)')
     p.add_argument('--dry-run', action='store_true', help='plan and screen compiles only; nothing is written')
     p.add_argument('--attempts', type=int, default=80, help='screen compiles per unit (24 was too few for wonline, mapgen)')
+    p.add_argument('--refuse', action='append', default=[], metavar='ENTRY=CAUSE',
+                   help='a row that does not try, with the cause recorded (e.g. one the native build refuses)')
     p.add_argument('--adopt-gr', action='store_true',
                    help='a row whose option set is the unit\'s without /GR joins under the unit\'s options')
     p = sub.add_parser('unjoin'); p.add_argument('unit'); p.add_argument('entries', nargs='*')
@@ -2401,7 +2407,9 @@ def main():
         unjoin(args.unit, [int(e, 16) for e in args.entries], args.base)
     elif args.command == 'join-own':
         units = list(units_with_own_join_rows(args.classes.split(','))) if args.units == ['all'] else args.units
-        join_own(units, args.config, tuple(args.classes.split(',')), args.dry_run, args.attempts, adopt_gr=args.adopt_gr)
+        refuse = {int(e, 16): c.strip() for e, _, c in (item.partition('=') for item in args.refuse)}
+        join_own(units, args.config, tuple(args.classes.split(',')), args.dry_run, args.attempts, adopt_gr=args.adopt_gr,
+                 refuse=refuse)
     elif args.command == 'join-template-batch':
         join_template_batch(args.units, args.config, family=args.family)
     elif args.command == 'join-template':
