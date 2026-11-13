@@ -959,7 +959,17 @@ Checkpoints (`ra2port::request_checkpoint`; link/harness_save.cpp `Native_Checkp
 the app goes to the background, and every 3 minutes of play, the end of the Main_Loop pass
 saves CHECKPT.SAV ("Checkpoint", listed by Load Saved Game, read by the Mac app too) unless
 a network game runs; a pause asked for with a checkpoint waits for it up to a second.
-`RA2_NATIVE_CHECKPOINT_SECONDS=N` sets the period (tests: also on the Mac). Every 30 s of
+`RA2_NATIVE_CHECKPOINT_SECONDS=N` sets the period (tests: also on the Mac).
+**Resume at start (lane I).** When going to the background saved a checkpoint, the host
+writes `resume.pending` in the settings folder and removes it when the app comes back; a
+start that finds it (the system ended the app in the background) asks "Resume your
+game?" (Main Menu / Resume; `RA2_NATIVE_RESUME_ANSWER=resume|menu` for tests). Resume
+goes through the game's own menus: the port presses Single Player in the main menu (0xE2)
+and Load Saved Game in the single-player menu (0x100), and the Load dialog's entry
+(link/behaviour_m15.cpp, Load_Dialog 0x0053B190) takes Dialog 0x0053B770's steps for
+CHECKPT.SAV instead of waiting for a row. The touch app also starts with the pointer in
+the middle of the picture (the game's cursor began at the top left corner, which
+edge-scrolled a resumed map out of view). Every 30 s of
 play the log gets the frame rate and, on iOS, memory footprint and thermal state.
 The iOS build is optimised at -O2 (`RA2_IOS_OPT`); the Mac tree at -O2 passes the census.
 Two template members that only -O0 builds emitted out of line are instantiated in

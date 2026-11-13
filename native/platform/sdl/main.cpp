@@ -250,6 +250,36 @@ int main(int argc, char **argv)
             fprintf(stderr, "app: usable %.0fx%.0f points (window %dx%d), scale %g\n", r.w, r.h, ww, wh, scale);
             app::set_ini_resolution(ra2port::write_dir() ? ra2port::write_dir() : app::game_write_dir().c_str(), folder, gw, gh);
             ra2_sdl_host_touch_options(scale, save_ui_scale, 180);
+            // Resume at start (lane I): the system ended the app in the background after a
+            // checkpoint (host.cpp's marker). Offer it once; Resume goes through the menus to
+            // the load (ra2port::request_resume). RA2_NATIVE_RESUME_ANSWER=resume|menu
+            // answers for tests.
+            std::string marker = hostos::settings_dir() + "/resume.pending";
+            std::string checkpoint = std::string(ra2port::write_dir() ? ra2port::write_dir() : app::game_write_dir().c_str()) + "/CHECKPT.SAV";
+            FILE *found = fopen(marker.c_str(), "r");
+            if (found) {
+                fclose(found);
+                remove(marker.c_str());
+                FILE *save = fopen(checkpoint.c_str(), "rb");
+                if (save) {
+                    fclose(save);
+                    int answer = 0;
+                    if (const char *a = getenv("RA2_NATIVE_RESUME_ANSWER")) {
+                        answer = !strcmp(a, "resume") ? 1 : 0;
+                    } else {
+                        const SDL_MessageBoxButtonData buttons[] = {
+                            {SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Main Menu"},
+                            {SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Resume"},
+                        };
+                        const SDL_MessageBoxData box = {SDL_MESSAGEBOX_INFORMATION, app_window, "Resume your game?",
+                            "Red Alert 2 was closed while a game was running. Resume from the checkpoint saved then?",
+                            2, buttons, nullptr};
+                        if (!SDL_ShowMessageBox(&box, &answer)) answer = 0;
+                    }
+                    fprintf(stderr, "app: resume offered: %s\n", answer == 1 ? "resume" : "main menu");
+                    if (answer == 1) ra2port::request_resume("CHECKPT.SAV");
+                }
+            }
         }
         // lan=1 in the settings file turns on the Network (LAN) button, as RA2_NATIVE_LAN=1 does
         // for a test run: a Finder-launched app has no environment of its own (packaging/README.md).
