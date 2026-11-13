@@ -4,8 +4,8 @@
     "id": "population-2666",
     "inventory_sha256": "457c223bbe3017670b62056b16b03ea6fdb4b79228becdd97c39b3a0a46ed65e",
     "gaps_sha256": "505127c4cdd739d9f6d1f1e87fd84ffa851f605ec57e351578df12c163260985",
-    "historical_population_sha256": "2d506da9b9802119fd2cb62271cf9710ec19de7b894bdc990d6627967e7c3f83",
-    "historical_acceptance_sha256": "32e9344abf547a5ae54fd9a024f5ee00f0161b3fe853edd4516bded9ce031e5b"
+    "historical_population_sha256": "1da0b7ffd1650778006e62ed128b48549061caf68c78ca864caa5b61e6600773",
+    "historical_acceptance_sha256": "4892f36777c21a30dd72976ad728f6b8320aaf2c7b5db6e6bb8e9f620ffa703e"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3154,9 +3154,9 @@
     "?get@Leaf_6594d0@@QAEXI@Z": 6657232,
     "?get@Leaf_659510@@QAEXI@Z": 6657296,
     "?get@Leaf_659520@@QAEIXZ": 6657312,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?target@Target_6631a0@@QAEII@Z": 5537904,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?Compute_CRC@ScriptClass@@UBEXAAVWWCRCEngine@@@Z": 6719568,
     "?GetClassID@ScriptClass@@UAGJPAUGUID@@@Z": 6719840,
@@ -5572,7 +5572,6 @@
     "?unknown_661560@ScenarioClass@@QAE_NI_N@Z": 6690144,
     "?Unknown_0055D990@MapClass@@QAEXABVCell@@@Z": 5626256,
     "?Setup_Trigger_Scroll@Tactical@@QAEXABUCoordStruct@@H@Z": 6958256,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?Compute_CRC@HouseClass@@UBEXAAVWWCRCEngine@@@Z": 5166992,
     "?AI@RadarClass@@UAEXAAHABUPoint2D@@@Z": 6487232,
     "?AI@DisplayClass@@UAEXAAHABUPoint2D@@@Z": 4823584,
@@ -7397,7 +7396,6 @@
     "?Unknown_0049DB60@DisplayClass@@QAEHPAXH@Z": 4840288,
     "?Unknown_00663240@ScenarioClass@@QBE_NH@Z": 6697536,
     "?Unknown_0049DCD0@DisplayClass@@QAEXPAX@Z": 4840656,
-    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Scroll@MonoClass@@QAEXH@Z": 5891088,
     "?Print@MonoClass@@QAEXPBD@Z": 5891792,
     "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": 4538032,

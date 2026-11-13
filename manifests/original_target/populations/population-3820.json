@@ -4,8 +4,8 @@
     "id": "population-3820",
     "inventory_sha256": "43f0a7f1418852672433a98c8f9e4fd8c2f4523486c39d6b7de99522d44545cf",
     "gaps_sha256": "fe124168a4492470ff9a4eb46d4e36e0bead1982f2de3d93031086f12ceb1621",
-    "historical_population_sha256": "664413ffc655d518b634085bd6cb5a3e6c0c868e5e17809ead3aa5733f9e6f1b",
-    "historical_acceptance_sha256": "81aaf02e19a1cd736c4291060e94693310aac2b3af2d05e442830adaa5b5b56a"
+    "historical_population_sha256": "510e8f359dfa6e7fdd07b48f566fef2e3d65203f32abf52d8e49603c11f2d37c",
+    "historical_acceptance_sha256": "eb5fcba64712ffbd64f6b348cdb173c3bfc2275d0764d057413b8f03872fe8e1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5894,8 +5894,8 @@
     "?get@Storage_6549b0@@QAEPAXIPAI@Z": 6638000,
     "?get@Storage_654a00@@QAEPAXIPAI@Z": 6638080,
     "?get@Append_658070@@QAEEPBI@Z": 6652016,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Compute_CRC@ScriptClass@@UBEXAAVWWCRCEngine@@@Z": 6719568,
     "?GetClassID@ScriptClass@@UAGJPAUGUID@@@Z": 6719840,
     "?get@Leaf_668ea0@@QAEXXZ": 6721184,
@@ -7506,7 +7506,6 @@
     "?Unknown_0051FC50@@YA_NXZ": 5373008,
     "?unknown_func_4eeb90@HouseClass@@QAEXXZ": 5172112,
     "?unknown_ini_8396d0@@3PAVCCINIClass@@A": 8623824,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?Compute_CRC@HouseClass@@UBEXAAVWWCRCEngine@@@Z": 5166992,
     "?Compute_CRC@FactoryClass@@UBEXAAVWWCRCEngine@@@Z": 4955136,
     "?Compute_CRC@EMPulseClass@@UBEXAAVWWCRCEngine@@@Z": 4936432,
@@ -7544,7 +7543,6 @@
     "??0TabClass@@QAE@ABVNoInitClass@@@Z": 5898080,
     "??_GTabClass@@UAEPAXI@Z": 5898128,
     "?Unknown_00663240@ScenarioClass@@QBE_NH@Z": 6697536,
-    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Scroll@MonoClass@@QAEXH@Z": 5891088,
     "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": 4538032,
     "??9HSVClass@@QBE_NABV0@@Z": 5239200,

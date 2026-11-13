@@ -4,8 +4,8 @@
     "id": "population-4193",
     "inventory_sha256": "d8d29c41fad96ba60556b6fd7506bc2be8f18395f484789539d5dc0b807da69e",
     "gaps_sha256": "29c4e739db27923f9ef73bf9c739bb806ec0dc53463a1ddba8d63aa9d3b4f638",
-    "historical_population_sha256": "665168373a0f0998d1463b2c99cbb1d9c1f592252309991b85436ba33fd3fe00",
-    "historical_acceptance_sha256": "3646f128ad5cc816ba4d857aed96c37a871ffbebcddd6de74a7aaa621942c73d"
+    "historical_population_sha256": "e7eff2c072d1f02c5b645c079e1fdcabafd69ea7fbf7515c82db7f4669654b7b",
+    "historical_acceptance_sha256": "b543dc70e0fec362b20d9aedea1633fc894f9870d9758ab10cad2e602e67beef"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -8219,8 +8219,6 @@
     "?get@Storage_6549b0@@QAEPAXIPAI@Z": 6638000,
     "?get@Storage_654a00@@QAEPAXIPAI@Z": 6638080,
     "?get@Append_658070@@QAEEPBI@Z": 6652016,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
     "?get@Leaf_668ea0@@QAEXXZ": 6721184,
     "?get@Leaf_6715c0@@QAEXXZ": 6755776,
     "?get@Leaf_671f90@@QAEIXZ": 6758288,
@@ -12748,7 +12746,7 @@
     "?get@Leaf_633130@@": 6500656,
     "?get@Leaf_6394e0@@": 6526176,
     "?get@Leaf_639710@@": 6526736,
-    "?get@Leaf_663400@@": 6697984,
+    "?Set_Waypoint_Location@ScenarioClass@@": 6697984,
     "?get@Leaf_668ea0@@": 6721184,
     "?get@Leaf_6715c0@@": 6755776,
     "?get@Leaf_671f90@@": 6758288,

@@ -4,8 +4,8 @@
     "id": "population-2478",
     "inventory_sha256": "caed048a9cc397d6a20a6d052fd52103d6fcc75507a598f015552757621c8f95",
     "gaps_sha256": "57b0a112a6d7a707dd791edc5cd13960150db3212d8574eceb61b59ff6e5e167",
-    "historical_population_sha256": "3294219669ab2867c8fdbbf5c8aaa61f656ef36d0bc94ef1af71a149541e3d02",
-    "historical_acceptance_sha256": "47634174c0f126fb1eac33ea12226e78fda1be2b17b8b4cb6afcb69c396661f0"
+    "historical_population_sha256": "838cfbdd61f2aee4b711bae111f3492ac6ff5c521f633b6b2d511e600f1b9e60",
+    "historical_acceptance_sha256": "e14fe7a1dec2d95a6fc58663167e68b12b01ab411a53831664c5fc37cb20adc2"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5078,8 +5078,8 @@
     "?get@Leaf_6594d0@@QAEXI@Z": 6657232,
     "?get@Leaf_659510@@QAEXI@Z": 6657296,
     "?get@Leaf_659520@@QAEIXZ": 6657312,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?get@Leaf_668ea0@@QAEXXZ": 6721184,
     "?get@Leaf_66e290@@QAEIXZ": 6742672,
@@ -6159,7 +6159,6 @@
     "?Clear_Occupy_Bit@BuildingClass@@UAEXABUCoordStruct@@@Z": 4517680,
     "?unknown_6612c0@ScenarioClass@@QAE_NI_N@Z": 6689472,
     "?unknown_661560@ScenarioClass@@QAE_NI_N@Z": 6690144,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?Compute_CRC@HouseClass@@UBEXAAVWWCRCEngine@@@Z": 5166992,
     "??_7OverlayClass@@6B@": 8026100,
     "??_EOverlayClass@@UAEPAXI@Z": 6144768,
@@ -6359,7 +6358,6 @@
     "?Save@SidebarClass@@UAEJPAUIStream@@@Z": 6824608,
     "??_GTabClass@@UAEPAXI@Z": 5898128,
     "?Unknown_00663240@ScenarioClass@@QBE_NH@Z": 6697536,
-    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Scroll@MonoClass@@QAEXH@Z": 5891088,
     "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": 4538032,
     "??0UnknownFacingDir@@QAE@ABUCoordStruct@@0@Z": 4341488,

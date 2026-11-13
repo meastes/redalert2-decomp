@@ -1577,16 +1577,6 @@
    "notes": "reached by an aircraft taking off (the win loop, frame ~19k); Scout1133 (M16)"
   },
   {
-   "entry": "0x006631A0",
-   "name": "ScenarioClass::unknown_6631a0 (the cell of a waypoint)",
-   "origin_class": "unmatched",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m16.cpp",
-   "source": "pass-6a decompile 006631a0",
-   "notes": "Scout1133 (M16)"
-  },
-  {
    "entry": "0x0058FE10",
    "name": "Matrix3D::Matrix3D(COMMatrix3DStruct const &) (the copy constructor's COM view)",
    "origin_class": "unmatched (second declaration of an accepted body)",
@@ -2429,16 +2419,6 @@
   {
    "entry": "0x0040CB00",
    "name": "LayerClass::unknown_slot9",
-   "origin_class": "unmatched",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m22_misc.cpp",
-   "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 coverage ranking"
-  },
-  {
-   "entry": "0x00663400",
-   "name": "ScenarioClass::Set_Waypoint_Location",
    "origin_class": "unmatched",
    "plan": "behaviour rewrite",
    "exact": false,

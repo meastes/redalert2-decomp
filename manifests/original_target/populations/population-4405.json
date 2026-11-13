@@ -4,8 +4,8 @@
     "id": "population-4405",
     "inventory_sha256": "c6b081ea298ce6ce40f3449457e2092b420dd98904de884728f60b0d33e2c164",
     "gaps_sha256": "390084c009b787bbd1e4c6e2bb4bb695461ba9c523b54b50393f91740d7d4717",
-    "historical_population_sha256": "4a8be8d25d3aa7488cace805bb57c0608bd1085576af2cf56dd7df620ecc7cd4",
-    "historical_acceptance_sha256": "19cae3153b3eef3849c2ceb9319d5196901923f120f52f0f5a47da14385d4220"
+    "historical_population_sha256": "31f5102e24e1b0d19ff1cbad81dbcc78767b9811f2593ba8d91e45cc0c4fc1d9",
+    "historical_acceptance_sha256": "3160de17815aab009069f5cfd9f7691d97d7d58dc92c117da221e65a8a7fef80"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6207,8 +6207,7 @@
     "?get@Leaf_6594d0@@QAEXI@Z": 6657232,
     "?get@Leaf_659510@@QAEXI@Z": 6657296,
     "?get@Leaf_659520@@QAEIXZ": 6657312,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?get@Leaf_668ea0@@QAEXXZ": 6721184,
     "?get@Leaf_66e290@@QAEIXZ": 6742672,
     "?get@Leaf_66e2a0@@QAEIXZ": 6742688,
@@ -6686,7 +6685,6 @@
     "?unknown_615360@TechnoClass@@QAE_NXZ": 6378336,
     "?unknown_6612c0@ScenarioClass@@QAE_NI_N@Z": 6689472,
     "?unknown_661560@ScenarioClass@@QAE_NI_N@Z": 6690144,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?Kill_Nodes@SpawnManagerClass@@QAEXXZ": 6855536,
     "?Abandon_Target@SpawnManagerClass@@QAEXXZ": 6857904,
     "?unknown_6b8fb0@UnknownPassengerTeam@@QAEXPAVObjectClass@@H_N@Z": 7049136,

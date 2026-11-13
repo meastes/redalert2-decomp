@@ -4,8 +4,8 @@
     "id": "population-4417",
     "inventory_sha256": "adcc046aabb2a1e955e9e54751fdaa99ba3007c115757c838813bf0317feb91d",
     "gaps_sha256": "44cb728f46c22ba4c70a960a24cab09755916233cc710934d56b9c6f244aadcc",
-    "historical_population_sha256": "dd9be7beb91c9fb91cd47d758d59ae07e669d4b57fbe9bb73014a4ac6f35d3da",
-    "historical_acceptance_sha256": "201d712be255f7e6f33c4cff852f0e3c58188f823ed511134fb0fde4c09a1481"
+    "historical_population_sha256": "bdbea37e2c07cb134f264f9a10d92a15ebec80eeed58513ddec0d1fa1d65c563",
+    "historical_acceptance_sha256": "178b313e3ce4e4a8dac034051297a7417d4d32105d904bfe3b5463988a22a411"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3743,8 +3743,8 @@
     "?get@Leaf_6594d0@@QAEXI@Z": 6657232,
     "?get@Leaf_659510@@QAEXI@Z": 6657296,
     "?get@Leaf_659520@@QAEIXZ": 6657312,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?Compute_CRC@ScriptClass@@UBEXAAVWWCRCEngine@@@Z": 6719568,
     "?GetClassID@ScriptClass@@UAGJPAUGUID@@@Z": 6719840,
@@ -6236,7 +6236,6 @@
     "?Clear_Occupy_Bit@BuildingClass@@UAEXABUCoordStruct@@@Z": 4517680,
     "?unknown_6612c0@ScenarioClass@@QAE_NI_N@Z": 6689472,
     "?unknown_661560@ScenarioClass@@QAE_NI_N@Z": 6690144,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?Compute_CRC@HouseClass@@UBEXAAVWWCRCEngine@@@Z": 5166992,
     "?Unknown_00476AC0@UnknownCellClass@@QAEPAV1@H@Z": 4680384,
     "??_7OverlayClass@@6B@": 8026100,
@@ -6350,7 +6349,6 @@
     "?Save@SidebarClass@@UAEJPAUIStream@@@Z": 6824608,
     "??_GTabClass@@UAEPAXI@Z": 5898128,
     "?Unknown_00663240@ScenarioClass@@QBE_NH@Z": 6697536,
-    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Scroll@MonoClass@@QAEXH@Z": 5891088,
     "?Value@?$CDTimerClass@VFrameTimerClass@@@@QBEJXZ": 4538032,
     "??_ETabClass@@UAEPAXI@Z": 5898128,
