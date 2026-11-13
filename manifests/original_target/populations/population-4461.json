@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "ce0a1d95ef16dae97b3ad80c95c6263f10cd620ac8fbeae99feb1311427edc36",
-    "historical_acceptance_sha256": "eb7e52793072c003743e5a85d35c63c0973409840f4d3ea53555018ffcad859d"
+    "historical_population_sha256": "ed3702fb8e35a8dc24826bd20eb83f4d4c18313d50960603e4e9c9f2c0550a09",
+    "historical_acceptance_sha256": "6edc17aec2cfbd45dc0ee2b48c9e253f4f072bcb16537caa42e829965fb1d93f"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4788,7 +4788,7 @@
     "??_G?$DynamicVectorClass@PAVMSSfx@@@@UAEPAXI@Z": 5979856,
     "?get@Leaf_5b4c40@@QAEIXZ": 5983296,
     "?target@Target_5b4c40@@QAEIIIIIIIIIIII@Z": 5983328,
-    "?get@Leaf_5b55e0@@QAEIXZ": 5985760,
+    "?Get_Edit_Buf_005b55e0@Leaf_5b55e0@@QAEIXZ": 5985760,
     "?get@Leaf_5b5dc0@@QAEXXZ": 5987776,
     "_recover_5b5de0": 5987808,
     "_opaque_code_address_5b5de0_5b5e20": 5987872,
@@ -9556,7 +9556,7 @@
     "?FUN_005aab80@seed_005aab80@@YIXPAXHI@Z": 5942144,
     "?FUN_00783764@seed_005aab80@@YAIHHH@Z": 7878500,
     "?FUN_005af430@Owner_005af430@seed_005af430@@QAEXD@Z": 5960752,
-    "?FUN_005b55f0@Owner_005b55f0@seed_005b55f0@@QAEXI@Z": 5985776,
+    "?Set_Edit_Color_005b55f0@Owner_005b55f0@seed_005b55f0@@QAEXI@Z": 5985776,
     "?FUN_005b69f0@seed_005b69f0@@YGXH@Z": 5990896,
     "?unknown_select_item_005c3480@seed_005c3480@@YIXPAUHWND__@@H@Z": 6042752,
     "_unknown_item_data_00a3d8dc": 10737884,
@@ -11087,7 +11087,7 @@
     "?Mark_For_Redraw@ObjectClass@@UAEXXZ": 6108896,
     "?Clear_0061abf0@seed_0061abf0@@YIXH@Z": 6401008,
     "?operator_delete_00781d3b@seed_0061abf0@@YAXI@Z": 7871803,
-    "?FUN_00637fb0@seed_00637fb0@@YIXH@Z": 6520752,
+    "?Clear_00637fb0@seed_00637fb0@@YIXH@Z": 6520752,
     "?FUN_00781d3b@seed_00637fb0@@YAXI@Z": 7871803,
     "?FUN_006532b0@seed_006532b0@@YIXH@Z": 6632112,
     "?FUN_00781d3b@seed_006532b0@@YAXI@Z": 7871803,

@@ -4,8 +4,8 @@
     "id": "population-130",
     "inventory_sha256": "11605ca7bd7a86cd6779f3df89ebb87136fa2eb6d722fa5d4283f703f27df88a",
     "gaps_sha256": "173cd90943a9cc60add2a2f81535f16c248e658fc9dc2cd583b8c89c664be23b",
-    "historical_population_sha256": "a2b78a438d0add5e530b15e81fef32b8a0fc2416646061bedad773d68a505fd5",
-    "historical_acceptance_sha256": "b8f1e62e8d9fff8ff5931574faf91cafd2727814deb99664de23f824159cad53"
+    "historical_population_sha256": "724295b0cbb6357601464f09c4d373b10019eb5a58b1a0f3a7c59e9d568d78d0",
+    "historical_acceptance_sha256": "44a52959b18c7c5323280fd1970688262f05c322083842f2907f0f68fb37ba32"
   },
   "references": {
     "_DAT_00839980": 8624512,
@@ -502,7 +502,7 @@
     "??_GRadSiteClass@@UAEPAXI@Z": 6520720,
     "??1RadSiteClass@@UAE@XZ": 6517680,
     "??0RadSiteClass@@QAE@XZ": 6517408,
-    "?FUN_00637fb0@seed_00637fb0@@YIXH@Z": 6520752,
+    "?Clear_00637fb0@seed_00637fb0@@YIXH@Z": 6520752,
     "??_7RadSiteClass@@6BIPersistStream@@@": 8031184,
     "??_7RadSiteClass@@6BIRTTITypeInfo@@@": 8031156,
     "??_7RadSiteClass@@6BINoticeSink@@@": 8031148,
@@ -862,8 +862,8 @@
     {
       "entry": 6520752,
       "method": "00637fb0",
-      "symbol": "?FUN_00637fb0@seed_00637fb0@@YIXH@Z",
-      "symbol_prefix": "?FUN_00637fb0@",
+      "symbol": "?Clear_00637fb0@seed_00637fb0@@YIXH@Z",
+      "symbol_prefix": "?Clear_00637fb0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -885,7 +885,7 @@
           "resolved": 1351024
         }
       ],
-      "source_sha256": "ab37baddd7dc4a8ac9ff987c8a8ab5bf697d372cf17dc52a34d5f9d411b34527",
+      "source_sha256": "be4e00788b675ea04fa69555aa2c24be78a0e9e679ca2989d37dc855e37e3b72",
       "source": "src/recovered/classes/DynamicVectorClass_RadSiteClass_ptr/00637fb0.cpp",
       "source_order": 11300,
       "population": "population-130",

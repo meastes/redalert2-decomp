@@ -10,13 +10,13 @@
 
 namespace seed_005b55f0 {
 
-struct Owner_005b55f0 { void FUN_005b55f0(unsigned int param_2); };
+struct Owner_005b55f0 { void Set_Edit_Color_005b55f0(unsigned int color); };
 
-void Owner_005b55f0::FUN_005b55f0(unsigned int param_2)
+void Owner_005b55f0::Set_Edit_Color_005b55f0(unsigned int color)
 {
-    int param_1 = (int)this;
-    if (*(char *)(param_1 + 0x19) != '\0') {
-        *(unsigned int *)(*(int *)(param_1 + 0x24) + 0x34) = param_2;
+    int message_list_address = (int)this;
+    if (*(char *)(message_list_address + 0x19) != '\0') {
+        *(unsigned int *)(*(int *)(message_list_address + 0x24) + 0x34) = color;
     }
     return;
 }
