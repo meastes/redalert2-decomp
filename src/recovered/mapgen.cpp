@@ -201,6 +201,12 @@ void MapRegionClass::Count_Grid_Cells_0056dbd0()
 }
 
 
+// unknown_generation_cell_clear_0056dac0 (0x0056DAC0): defined above in this unit; its definition is the row.
+
+
+// Get_Generation_Cell_0056dba0 (0x0056DBA0): defined above in this unit; its definition is the row.
+
+
 // Cell MapRegionClass::Pick_Random_Region_Cell_0056dc20() (0x0056DC20): a random generation-grid cell that
 // belongs to this region and is not the (0,0) placeholder. The inner loop is Map_Random_Range_005797a0(0, count - 1)
 // (0x005797A0, Map_Random_Fraction_00579770 inline) as written in the region-generation unit.

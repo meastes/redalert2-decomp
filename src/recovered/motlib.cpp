@@ -142,6 +142,9 @@ unsigned int  Mono_Window_Is_Active_0059da20(void)
 }  // namespace seed_0059da20
 
 
+// Mono_Viewed_Page_0059da40 (0x0059DA40): defined above in this unit; its definition is the row.
+
+
 // void Mono_Clear_All_Pages() (0x0059DAD0)
 
 void Mono_Clear_All_Pages()
