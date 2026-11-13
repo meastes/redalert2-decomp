@@ -4,8 +4,8 @@
     "id": "population-40",
     "inventory_sha256": "a6e83d732959f1475aeb0c48bcfb990e9e75a3c13374eabebd19ad7f943521f1",
     "gaps_sha256": "d61d0da403b90e2409ab0cfa93e9dac80f1c06f0588399193bd138173c322f82",
-    "historical_population_sha256": "cf1ede2f6ae5646da3cf73570ef9cd718255c0f3739224dd219d0ee7266f7965",
-    "historical_acceptance_sha256": "d691b9eed37afa6c6e2ccb406d0da43b653d144ca1c8cfa0f72cb5876f43f3cb"
+    "historical_population_sha256": "8a32770141280e877f205282c2e808f4d1492e01d4abc3e4d0e943655eae1604",
+    "historical_acceptance_sha256": "3c51fa0f0a0b9aceef3e66ce992b4bcda02d48cb7cf1450167e96b133003b8a3"
   },
   "references": {
     "?FUN_004010a0@": 4198560,
@@ -290,7 +290,9 @@
     "?Audio_Event_Handle_Set_00406100@seed_00406100@@YIXPAHHH@Z": 4219136,
     "?Audio_Event_Handle_Event_00406140@seed_00406140@@YIHPAH@Z": 4219200,
     "?Audio_Event_Type_Loops_Forever_00406660@seed_00406660@@YIIH@Z": 4220512,
-    "?FUN_0040e180@Owner_0040e180@seed_0040e180@@QAEXH@Z": 4252032
+    "?FUN_0040e180@Owner_0040e180@seed_0040e180@@QAEXH@Z": 4252032,
+    "?FUN_004010a0@seed_004010a0@@YIIPAE@Z": 4198560,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -310,13 +312,13 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "9e3caba04fadce59f9617045caaebde1de54c40ab42f40211472165ce76b46c2",
       "relocations": [],
-      "source_sha256": "b6e60f5a4dc13a6e6a338d8318a5daf62b67c40431215476c8a7fc607566c422",
+      "source_sha256": "10d4eaacb24976585e1973c2db539899b038a3063738284e0db03cb4817400d1",
       "source": "src/recovered/004010a0.cpp",
       "source_order": 6835,
       "population": "population-40",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 4208656,

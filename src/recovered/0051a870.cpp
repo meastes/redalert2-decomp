@@ -4,17 +4,14 @@
 // Referenced from 0 sites.
 // Ghidra prototype: void FUN_0051a870(void)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_0051a870 {
 
-struct Callee_006e8510 { undefined4 FUN_006e8510(char *param_2); };
-extern "C" undefined4 DAT_00a35d78;
+struct Callee_006e8510 { unsigned int FUN_006e8510(char *param_2); };
+extern "C" unsigned int DAT_00a35d78;
 extern "C" char s_INTRO_007dbc90[];
 
 void  FUN_0051a870(void)

@@ -8,28 +8,25 @@
 //   FUN_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_0072c9d0 {
 
 extern void __fastcall FUN_00639710(void);
-extern void  FUN_00781d3b(undefined4 param_1);
+extern void  FUN_00781d3b(unsigned int param_1);
 extern "C" void* PTR_FUN_007af2d8;
 
-struct Owner_0072c9d0 { undefined4 * FUN_0072c9d0(byte param_2); };
+struct Owner_0072c9d0 { unsigned int * FUN_0072c9d0(unsigned char param_2); };
 
-undefined4 * Owner_0072c9d0::FUN_0072c9d0(byte param_2)
+unsigned int * Owner_0072c9d0::FUN_0072c9d0(unsigned char param_2)
 {
-    undefined4 * param_1 = (undefined4 *)this;
-    *param_1 = (undefined4)(&PTR_FUN_007af2d8);
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007af2d8);
     FUN_00639710();
     if ((param_2 & 1) != 0) {
-        FUN_00781d3b((undefined4)(param_1));
+        FUN_00781d3b((unsigned int)(param_1));
     }
     return param_1;
 }

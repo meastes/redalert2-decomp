@@ -4,18 +4,15 @@
 // Referenced from 1 site (data).
 // Ghidra prototype: void FUN_00792ad4(void)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00792ad4 {
 
 extern void __cdecl FUN_00792a8e(void);
-extern "C" __declspec(dllimport) undefined4 __stdcall SetUnhandledExceptionFilter(int);  // @ref __imp__SetUnhandledExceptionFilter@4=0079a13c
-extern "C" undefined4 DAT_00b2b33c;
+extern "C" __declspec(dllimport) unsigned int __stdcall SetUnhandledExceptionFilter(int);  // @ref __imp__SetUnhandledExceptionFilter@4=0079a13c
+extern "C" unsigned int DAT_00b2b33c;
 
 void  FUN_00792ad4(void)
 {

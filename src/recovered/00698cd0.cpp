@@ -7,25 +7,22 @@
 //   FUN_00698cf0 -> src/recovered/00698cf0.cpp
 //   FUN_0078298a -> src/recovered/0078298a.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00698cd0 {
 
 extern void __cdecl FUN_00698cf0(void);
-struct Callee_0069a430 { undefined4 FUN_0069a430(); };
-extern undefined4  FUN_0078298a(undefined4 param_1);
-extern "C" undefined4 DAT_00abd4c0;
-extern "C" undefined4 DAT_00abd4c4;
+struct Callee_0069a430 { unsigned int FUN_0069a430(); };
+extern unsigned int  FUN_0078298a(unsigned int param_1);
+extern "C" unsigned int DAT_00abd4c0;
+extern "C" unsigned int DAT_00abd4c4;
 
 void  FUN_00698cd0(void)
 {
     DAT_00abd4c0 = ((Callee_0069a430*)(&DAT_00abd4c4))->FUN_0069a430();
-    FUN_0078298a((undefined4)(FUN_00698cf0));
+    FUN_0078298a((unsigned int)(FUN_00698cf0));
     return;
 }
 

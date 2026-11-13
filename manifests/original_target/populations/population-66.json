@@ -4,8 +4,8 @@
     "id": "population-66",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "fe1beeb61d5e9e21a6193156850a320b73f19a89f7b234f4522bcaa19a3cfd46",
-    "historical_acceptance_sha256": "a9f9d07e333a8d245b209606a6261a7d9eb9434952c33fded24675e077467ee9"
+    "historical_population_sha256": "19d17337d1997302c621062d7650c89a0ef74449d0e9f6f0cb7eb33dee532ce0",
+    "historical_acceptance_sha256": "bb0e9f3beda5411e4e8b84961d38e53a343a09e1da7d29ee684f6d582bd40373"
   },
   "references": {
     "?FUN_0051afa0@": 5353376,
@@ -692,7 +692,85 @@
     "_?unknown@?3??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709652,
     "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,
     "??_ETerritory@WorldDominationTour@@UAEPAXI@Z": 7541392,
-    "?scalar_deleting_destructor_007303f0@Owner_007303f0@seed_007303f0@@QAEPAIE@Z": 7537648
+    "?scalar_deleting_destructor_007303f0@Owner_007303f0@seed_007303f0@@QAEPAIE@Z": 7537648,
+    "?FUN_00538f30@Owner_00538f30@seed_00538f30@@QAEPAIE@Z": 5476144,
+    "?FUN_00485310@seed_00538f30@@YIXXZ": 4739856,
+    "??0LightConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@HHH_NPBEH@Z": 5474400,
+    "??_7LightConvertClass@@6B@": 8017372,
+    "??1LightConvertClass@@UAE@XZ": 5476128,
+    "__ramp_corners": 8339828,
+    "??_ELightConvertClass@@": 5476144,
+    "??_GLightConvertClass@@": 5476144,
+    "?FUN_005a22d0@Owner_005a22d0@seed_005a22d0@@QAEPAIE@Z": 5907152,
+    "?FUN_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z": 5928192,
+    "??0MultiplayerManBattle@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5928112,
+    "??_7MultiplayerManBattle@@6B@": 8022492,
+    "??_EMultiplayerManBattle@@": 5928192,
+    "??_GMultiplayerManBattle@@": 5928192,
+    "?FUN_005abba0@Owner_005abba0@seed_005abba0@@QAEPAIE@Z": 5946272,
+    "??0MultiplayerSiege@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5944736,
+    "??_7MultiplayerSiege@@6B@": 8022924,
+    "??_EMultiplayerSiege@@": 5946272,
+    "??_GMultiplayerSiege@@": 5946272,
+    "?FUN_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z": 5947072,
+    "??0MultiplayerSiegeDefenderTeam@@QAE@XZ": 5946816,
+    "??_7MultiplayerSiegeDefenderTeam@@6B@": 8023124,
+    "??_EMultiplayerSiegeDefenderTeam@@": 5947072,
+    "??_GMultiplayerSiegeDefenderTeam@@": 5947072,
+    "?FUN_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z": 5947120,
+    "??0MultiplayerSiegeAttackerTeam@@QAE@XZ": 5946976,
+    "??_7MultiplayerSiegeAttackerTeam@@6B@": 8023140,
+    "??_EMultiplayerSiegeAttackerTeam@@": 5947120,
+    "??_GMultiplayerSiegeAttackerTeam@@": 5947120,
+    "??1MultiplayerGameMode@@UAE@XZ": 5991968,
+    "?FUN_005b8ec0@Owner_005b8ec0@seed_005b8ec0@@QAEPAIE@Z": 6000320,
+    "??0MultiplayerGameMode@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5991632,
+    "??_7MultiplayerGameMode@@6B@": 8024504,
+    "??_GMultiplayerGameMode@@UAEPAXI@Z": 6000144,
+    "??_7InitializerBase@MultiplayerGameMode@@6B@": 8024752,
+    "??0InitializerBase@MultiplayerGameMode@@QAE@XZ": 5997696,
+    "??_EInitializerBase@MultiplayerGameMode@@": 6000320,
+    "??_GInitializerBase@MultiplayerGameMode@@": 6000320,
+    "??_EMultiplayerGameMode@@UAEPAXI@Z": 6000144,
+    "?FUN_00652810@seed_00652810@@YIXPAI@Z": 6629392,
+    "?FUN_00668390@Owner_00668390@seed_00668390@@QAEPAIE@Z": 6718352,
+    "??0ScoreTimeClass@@QAE@HHPBXHHPAVConvertClass@@@Z": 6717248,
+    "??_7ScoreTimeClass@@6B@": 8032888,
+    "??_EScoreTimeClass@@": 6718352,
+    "??_GScoreTimeClass@@": 6718352,
+    "?FUN_006ec220@Owner_006ec220@seed_006ec220@@QAEPAIE@Z": 7258656,
+    "??0ToolTip@@QAE@XZ": 6955200,
+    "??1ReferenceCounted@@UAE@XZ": 6526736,
+    "??_7ReferenceCounted@@6B@": 8031508,
+    "??_GReferenceCounted@@UAEPAXI@Z": 6526800,
+    "?FUN_00728c30@Owner_00728c30@seed_00728c30@@QAEPAIE@Z": 7506992,
+    "?FUN_00639710@seed_00728c30@@YIXXZ": 6526736,
+    "?FUN_00639710@seed_0072c9d0@@YIXXZ": 6526736,
+    "?FUN_00639710@seed_0072bea0@@YIXXZ": 6526736,
+    "??_7MapSizeGameOption@WorldDominationTour@@6B@": 8057196,
+    "??_EMapSizeGameOption@WorldDominationTour@@": 7506992,
+    "??_GMapSizeGameOption@WorldDominationTour@@": 7506992,
+    "??_EReferenceCounted@@UAEPAXI@Z": 6526800,
+    "?FUN_0072c9d0@Owner_0072c9d0@seed_0072c9d0@@QAEPAIE@Z": 7522768,
+    "??0WDTTerritory@@QAE@XZ": 7519744,
+    "??_7WDTTerritory@@6B@": 8057560,
+    "??_EWDTTerritory@@": 7522768,
+    "??_GWDTTerritory@@": 7522768,
+    "?FUN_00732c80@Owner_00732c80@seed_00732c80@@QAEPAIE@Z": 7548032,
+    "??1Anim@Voices@WorldDominationTour@@UAE@XZ": 7547616,
+    "??_7Anim@Voices@WorldDominationTour@@6B@": 8057868,
+    "??1Voices@WorldDominationTour@@QAE@XZ": 7542400,
+    "??0Voices@WorldDominationTour@@QAE@H@Z": 7541952,
+    "??0Anim@Voices@WorldDominationTour@@QAE@PAV12@@Z": 7547552,
+    "??_EAnim@Voices@WorldDominationTour@@": 7548032,
+    "??_GAnim@Voices@WorldDominationTour@@": 7548032,
+    "?FUN_00738420@Owner_00738420@seed_00738420@@QAEPAIE@Z": 7570464,
+    "?FUN_006eb390@seed_00738420@@YIXXZ": 7254928,
+    "??_7CCToolTip@@6B@": 8058140,
+    "??_ECCToolTip@@": 7570464,
+    "??_GCCToolTip@@": 7570464,
+    "?FUN_0073a0c0@Owner_0073a0c0@seed_0073a0c0@@QAEPAIE@Z": 7577792,
+    "?FUN_00770330@seed_00770330@@YIXPAH@Z": 7799600
   },
   "regions": [
     {
@@ -737,13 +815,13 @@
           "resolved": 2395632
         }
       ],
-      "source_sha256": "8c5912da75f942ba287d789d3c515822110b20efc75ab7bd00eb517c4a375f92",
+      "source_sha256": "2f9332b1a07dd86bafddbd07700c96970e1aba0b25366cb8c7c9cbdfaa87bbeb",
       "source": "src/recovered/classes/LightConvertClass/00538f30.cpp",
       "source_order": 7787,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5484128,
@@ -871,13 +949,13 @@
           "resolved": 1964587
         }
       ],
-      "source_sha256": "09ff18a281b056e5b09918ca9cd235428a879bd896ee38e89a03c0840eba2f59",
+      "source_sha256": "d7ca776f7525631ad48b6c7d1f2f20e7c5d395a431c7690ac376d8fb5c155e05",
       "source": "src/recovered/classes/DynamicVectorClass_char_ptr/005a22d0.cpp",
       "source_order": 7795,
       "population": "population-66",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5928192,
@@ -921,13 +999,13 @@
           "resolved": 1943584
         }
       ],
-      "source_sha256": "7b1cab5c8c251815a287a057184d707bb1ea4ce55c9a66b21f616f176bb6c54a",
+      "source_sha256": "e7f4a9258e74b4eb014e05752d23823b819480d0adb59c5acaeeed36ab3d56c2",
       "source": "src/recovered/classes/MultiplayerManBattle/005a7500.cpp",
       "source_order": 7800,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5941120,
@@ -1063,13 +1141,13 @@
           "resolved": 1925504
         }
       ],
-      "source_sha256": "5ede09b5306ec2f7ab7090c696ce8fc17e65fe24fa665387ca15d6b78ffa70eb",
+      "source_sha256": "908d42fa7d911b6f6e0fd83df813006d434c8180158ff6ef5e579e29f30ebda5",
       "source": "src/recovered/classes/MultiplayerSiege/005abba0.cpp",
       "source_order": 7803,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5947072,
@@ -1113,13 +1191,13 @@
           "resolved": 1924704
         }
       ],
-      "source_sha256": "f505fb3949b127031216de77fd32ddc8f608a642357b9bf8b01a8fd242521bd5",
+      "source_sha256": "223871689227448e707b349c97faa6fda5b1bf4cd6796f8e5444ee21953f5e2c",
       "source": "src/recovered/classes/MultiplayerSiegeDefenderTeam/005abec0.cpp",
       "source_order": 7804,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 5947120,
@@ -1163,13 +1241,13 @@
           "resolved": 1924656
         }
       ],
-      "source_sha256": "c2268c1896b92e641493bd46190e254deeb2b6b1b7e9262b1099cb5c05290906",
+      "source_sha256": "ce9ba258f9b5fca1fc599e1aaa3b97e04758b2fcfbe0d3b5e0a6d80fecee95c6",
       "source": "src/recovered/classes/MultiplayerSiegeAttackerTeam/005abef0.cpp",
       "source_order": 7805,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 6000320,
@@ -1205,13 +1283,13 @@
           "resolved": 1871460
         }
       ],
-      "source_sha256": "4ebca864bbbd0a7ae59b79fd13bb61c99e85bb7c2f770466fb87caa2f19a5bca",
+      "source_sha256": "f86dcd018dd4e3e73bd9d6a0d6b9b2126b5c08bcb249884a62312a07be5c3230",
       "source": "src/recovered/classes/MultiplayerGameMode__InitializerBase/005b8ec0.cpp",
       "source_order": 7812,
       "population": "population-66",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 6292752,
@@ -1347,13 +1425,13 @@
           "resolved": 1242381
         }
       ],
-      "source_sha256": "71d35d8accb6e79c96dda655990f50fa01ee4da9771da907b22ec1497fbd3fc8",
+      "source_sha256": "8bb1a8353661921a1046ef384527a5b00021673bfb56d403fe0550740af585c2",
       "source": "src/recovered/classes/VectorClass_int/00652810.cpp",
       "source_order": 7823,
       "population": "population-66",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 6718352,
@@ -1389,13 +1467,13 @@
           "resolved": 1153428
         }
       ],
-      "source_sha256": "ff263d7de7e7d14804b7a813d658a43bb12b40965828b5472f0150c681227613",
+      "source_sha256": "1c350a75fcef611dda968a3160600a1c6f277a5ba40e696311125ab5af35262d",
       "source": "src/recovered/classes/ScoreTimeClass/00668390.cpp",
       "source_order": 7827,
       "population": "population-66",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 6926576,
@@ -1613,13 +1691,13 @@
           "resolved": 613083
         }
       ],
-      "source_sha256": "c1f20f85078b512e1849f87a6250ab71c74d9b572b720e4a32e08d241c288d74",
+      "source_sha256": "7ba6e54357df1fbc42f8d2a00c714b055d43c92d0c86630f1de8aa93acdafb26",
       "source": "src/recovered/classes/DynamicVectorClass_ToolTip_ptr/006ec220.cpp",
       "source_order": 7914,
       "population": "population-66",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 7498432,
@@ -1905,13 +1983,13 @@
           "resolved": 364784
         }
       ],
-      "source_sha256": "c3b745e0638a44e5380bbdffac36e9333ce31c7db00465b95cdb33527f143b3b",
+      "source_sha256": "a46579d48baa085943bdd047d5d9d7ec3ded4b3fbca72cc37f06d776fc0fa58e",
       "source": "src/recovered/classes/WorldDominationTour__MapSizeGameOption/00728c30.cpp",
       "source_order": 7933,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 7515904,
@@ -2139,13 +2217,13 @@
           "resolved": 349008
         }
       ],
-      "source_sha256": "4fa006fadeb8b8dc0743c0a780fdb674d35382ca3d84016648782f25bfaefdd2",
+      "source_sha256": "f985c47645a00f6f63b4bd7506b731ab2df5a5807b1e88b139b2e8cb69249a98",
       "source": "src/recovered/classes/WDTTerritory/0072c9d0.cpp",
       "source_order": 7939,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 7537616,
@@ -2273,13 +2351,13 @@
           "resolved": 323744
         }
       ],
-      "source_sha256": "f11d2565baa7d631335e6fb5e7ddb4b1feba5f91080ad86e294a179b7a3a10a1",
+      "source_sha256": "c15f6a47b529f3eb1198249599dc6430d24c90c10b68415888ddc1a446a92250",
       "source": "src/recovered/classes/WorldDominationTour__Voices__Anim/00732c80.cpp",
       "source_order": 7943,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 7570464,
@@ -2323,13 +2401,13 @@
           "resolved": 301312
         }
       ],
-      "source_sha256": "222b8071affc9e9d7bc6f6168997f24991183d6459297b6280401a7ccc332edd",
+      "source_sha256": "3948d62282a95a428cb40c1231d1760d9de8fddb7e50fc129e9b392541ea5dd2",
       "source": "src/recovered/classes/CCToolTip/00738420.cpp",
       "source_order": 7945,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 7577792,
@@ -2373,13 +2451,13 @@
           "resolved": 293984
         }
       ],
-      "source_sha256": "59a0fa64e8f92b73e607c55a95fbad12cb0f3c3b63b0655c1c27107108570c0e",
+      "source_sha256": "7e06af8919f72491302530ee9f1e1b191fe9e7ec7c0e03a74b5c40fce6e04333",
       "source": "src/recovered/0073a0c0.cpp",
       "source_order": 7946,
       "population": "population-66",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 7771056,
@@ -2507,13 +2585,13 @@
           "resolved": 72188
         }
       ],
-      "source_sha256": "804bb8cefb1560ffd110925dcdf3ee9094523fc4e458181101bb1be3c5114cc0",
+      "source_sha256": "d3ade0c6b247a6a7f8f16b57e7882f83dcbc9e6d0925e7a3f60bb4f2cffb33ab",
       "source": "src/recovered/00770330.cpp",
       "source_order": 7954,
       "population": "population-66",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     }
   ]
 }

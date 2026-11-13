@@ -4,18 +4,17 @@
 // Referenced from 0 sites.
 // Ghidra prototype: bool FUN_006f9f80(void)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
 // Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to
 // match the original; edit freely, this file is no longer regenerated.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_006f9f80 {
 
-extern undefined4  FUN_00781f20(byte *param_1, byte *param_2);
-extern "C" undefined4 DAT_007f8da0;
-extern "C" undefined4 DAT_007f8e34;
+extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern "C" unsigned int DAT_007f8da0;
+extern "C" unsigned int DAT_007f8e34;
 
 int  FUN_006f9f80(void)
 {
@@ -25,7 +24,7 @@ int  FUN_006f9f80(void)
     if (iVar1 == 0) {
         return true;
     }
-    iVar1 = (int)(FUN_00781f20((byte *)(iVar1), (byte *)(&DAT_007f8e34)));
+    iVar1 = (int)(FUN_00781f20((unsigned char *)(iVar1), (unsigned char *)(&DAT_007f8e34)));
     return iVar1 == 0;
 }
 

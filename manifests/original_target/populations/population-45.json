@@ -4,8 +4,8 @@
     "id": "population-45",
     "inventory_sha256": "8085d756ffb6a84acc8aa70fa8e36467cde9d5ede45733344307c9b6eec6edd5",
     "gaps_sha256": "5f92d428c07a002b96a5719f41d08e087ce1a9edfaebcded1657baa19aad7e70",
-    "historical_population_sha256": "83280df6a2fc35b7d9b651381d0f811a36b9adddc4b4534e45f88bb7c3cc94e9",
-    "historical_acceptance_sha256": "8a7b59e9aaf6508ba3d8cda39e62a86fedc5b31dd23b4f459f9fa82e3baa0a0c"
+    "historical_population_sha256": "1d7cf8ab4d7fbfe7a0a3dfd8e95001c2482d7a0adf885c2b205746da732a7b9b",
+    "historical_acceptance_sha256": "9e48712086151ce8925a9d947ebae981641c1b0ec0a353c0668ca0ee58bdd067"
   },
   "references": {
     "?unknown_none_cell_00453b80@": 4537216,
@@ -536,7 +536,10 @@
     "?Debug_Log_004068f0@seed_00734950@@YAXH@Z": 4221168,
     "?FUN_004068f0@seed_0062e520@@YAXH@Z": 4221168,
     "?FUN_004068f0@seed_0062e520@@YAXHH@Z": 4221168,
-    "?FUN_004068f0@seed_00412710@@YAXH@Z": 4221168
+    "?FUN_004068f0@seed_00412710@@YAXH@Z": 4221168,
+    "?FUN_004cde90@seed_004cde90@@YIHPAH@Z": 5037712,
+    "?FUN_00795940@seed_004cde90@@YGXI@Z": 7952704,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -599,13 +602,13 @@
           "resolved": 2914974
         }
       ],
-      "source_sha256": "b613d92f30791125fa1c7743500037432b820eb50936b0b9af55295463cb9380",
+      "source_sha256": "e816bb16798885ea6a4000eb32531368a706d811152ce9ee2c5f35ac344a7d38",
       "source": "src/recovered/004cde90.cpp",
       "source_order": 7267,
       "population": "population-45",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 6997952,
