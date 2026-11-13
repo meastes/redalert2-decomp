@@ -1,3 +1,9 @@
-class Target_486f50 { public: virtual void v0(); virtual unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6, unsigned int p7); };
-class Leaf_486f50 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7); };
-unsigned int Leaf_486f50::get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7) { return ((Target_486f50*)(this))->target((unsigned int)(a1), (unsigned int)(a2), (unsigned int)(a3), (unsigned int)(a4), (unsigned int)(a5), (unsigned int)(a6), (unsigned int)(a7), (unsigned int)(0)); }
+// BlitTransZRemapXlat<unsigned short>::BlitBackward (0x00486F50): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+#include "shared/basic_xlat_blitters.hpp"
+template <>
+void BlitTransZRemapXlat<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                       int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}

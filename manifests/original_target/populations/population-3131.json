@@ -4,8 +4,8 @@
     "id": "population-3131",
     "inventory_sha256": "dcae65f86b47705e93450509c6060d40166c364b27329fd4f6ec0df665c34497",
     "gaps_sha256": "64f2d20582546adfc37681f307ee35a3bce5aa477fa903a8a96615eb195543a1",
-    "historical_population_sha256": "5197d2747f29b1d7b6f1a9c9a39eebd1cc64a45d02d338908465776c9be09ead",
-    "historical_acceptance_sha256": "9b4ce1c798a4b2712fe79d4fb8f5dabe710515f9bacf934271bc2ab5432dba7c"
+    "historical_population_sha256": "89c3dbc5d87d5101e87a44c54af986b7d58a95173b1b3496defe74bec1d0f966",
+    "historical_acceptance_sha256": "bfe2d180bcb1a1dbc29917241113183d6ad0103a79024f42ff6d82100f226193"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4696,7 +4696,7 @@
     "?FUN_005abe10@": 5946896,
     "?FUN_005abeb0@": 5947056,
     "?FUN_005b8bc0@": 5999552,
-    "?Seat_First_Player_005c8cd0@": 6065360,
+    "?Seat_First_Player_005c8cd0@@": 6065360,
     "?unknown_enum_children_005e5130@": 6181168,
     "?unknown_enum_children_005e5140@": 6181184,
     "?unknown_count_children_005e7db0@": 6192560,
@@ -5063,7 +5063,7 @@
     "??_EInitializerBase@MultiplayerGameMode@@": 6000320,
     "??_GInitializerBase@MultiplayerGameMode@@": 6000320,
     "??_EMultiplayerGameMode@@UAEPAXI@Z": 6000144,
-    "?Seat_First_Player_005c8cd0@seed_005c8cd0@@YIXH@Z": 6065360,
+    "?Seat_First_Player_005c8cd0@@YIXH@Z": 6065360,
     "?unknown_enum_children_005e5130@seed_005e5130@@YIXPAUHWND__@@@Z": 6181168,
     "?unknown_enum_proc_005e4780@seed_005e5130@@YAXXZ": 6178688,
     "?unknown_enum_proc_005e4780@seed_005e5140@@YAXXZ": 6178688,

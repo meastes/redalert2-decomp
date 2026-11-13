@@ -1,21 +1,11 @@
-// 0x005ead00: function not yet identified
-//
-// Body: 29 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: void unknown_new_edit_proc_005ead00(HWND param_1,UINT param_2,WPARAM param_3,LPARAM param_4)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// LRESULT __stdcall OwnerDraw::unknown_new_edit_proc_5ead00(HWND, UINT, WPARAM, LPARAM) (0x005EAD00)
+// The "NewEdit" window class procedure (registered by 0x005EAC30): every message goes to
+// DefWindowProcA.
+// @ref __imp__DefWindowProcA@16=0079a388
+#include "shared/win32_api.hpp"
+#include "shared/owner_draw_dialog_control.hpp"
 
-namespace seed_005ead00 {
-
-extern "C" __declspec(dllimport) unsigned int __stdcall DefWindowProcA(int, int, int, int);  // @ref __imp__DefWindowProcA@16=0079a388
-
-void __stdcall unknown_new_edit_proc_005ead00(void * window, unsigned int message, unsigned int wparam, unsigned int lparam)
+LRESULT __stdcall OwnerDraw::unknown_new_edit_proc_5ead00(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
 {
-    DefWindowProcA((int)(window), (int)(message), (int)(wparam), (int)(lparam));
-    return;
+    return DefWindowProcA(window, message, wparam, lparam);
 }
-
-}  // namespace seed_005ead00

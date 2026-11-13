@@ -176,3 +176,54 @@ body bytes.
 | wonline | 0073c0b0 | `src/recovered/wonline/unknown_can_send_chat.cpp` | class `WideString` | 97 |
 
 30 rows, 2,830 B.
+
+## Lane S1: stand-in declaration cleanup (batch 1, base fe02c9894)
+
+Stand-ins outside codex1's 30, rewritten on the unit's real class and header (the name the
+original would have used), then joined with `refile_unit.py join-own UNIT --adopt-gr`. Body
+shapes unchanged; no calibration, split declarations or dummies.
+
+| Unit | Rows | Bytes | What |
+| --- | ---: | ---: | --- |
+| convert | 32 | 1,440 | Blitter `BlitBackward` slot-2 entries: the seed call views (classed dead) became explicit specializations `X<T>::BlitBackward`, the form convert.cpp already has for `BlitTransLucent50ZRead<unsigned short>` (0x00487570); class and slot read from each vtable's RTTI. The 25 native behaviour rewrites in `native/link/behaviour_m22_blit.cpp` are retired. |
+| foot | 1 | 56 | `FootClass::Override_Mission` 0x004C7AC0 (TibSun shape). foot.hpp emits header static initializers in a file of its own, so its rename and own-bound join ran as one `apply_rename` batch (renames + `modules` joins; modules.json entry written as join-own writes it). Native rewrite retired. |
+| netshare | 1 | 21 | `Seat_First_Player_005c8cd0` on lobby.hpp's session globals (wonline's caller re-declared without the seed namespace). Native rewrite retired. |
+| ownrdraw | 2 | 10 | 0x005DE970, 0x005DE980: no change, now join (lane F: rows of the unit differed). |
+| mapgen, queue, wonline | 25 | 1,412 | No change, now join (lane F: differed in the batch apply or flipped unit rows). |
+| **Total** | **61** | **2,939** | 37 rows / 1,593 B joined under the unit's /GR (noted per `joined` entry). |
+
+Rewritten but not joined:
+- ownrdraw 0x005EAD00 (29 B): now `OwnerDraw::unknown_new_edit_proc_5ead00` defined by qualified name
+  (own file exact, native rewrite retired); in the unit it flips 0x005FB270 (the same row that
+  0x005DEF80, 0x005DF660 and 0x005E0DA0 flip). Natively its population-67 group meets the seed
+  0x005C2940's int-typed `GetDlgItem`/`SendMessageA`; a native fixup points that seed at the SDK
+  declarations (`native/port/fixups.json`).
+
+Left, with causes (stand-ins after this batch on fe02c9894: 139 rows / 15,373 B; 0x005EAD00 now classes as unclassified):
+- 41 rows / 2,580 B, a dead vtable view:
+  - convert, 20 rows `X<unsigned short>::BlitBackward` (Alpha, ZRead/Warp/ReadWrite Alpha
+    families): their headers define `BlitBackward` inline and the classes' destructors and
+    vtables are still seed rows in convert.cpp, so the real row is compiler-emitted with the class
+    (moves with a convert class sweep, not a declaration cleanup);
+  - 21 rows `Append_*` (`DynamicVectorClass<T>::Add` seed views in map, init, foot, mapgen,
+    rules, planmgr, scenario, astar, netshare, ccini, uicmnds, wave, houstype, partsys,
+    infatype, ahandle2): their real form is a vector_class.hpp member the unit emits (container
+    join), not a declaration cleanup.
+- 36 rows / 1,659 B: another option set (unchanged).
+- wdtsel 0x00730310-0x007303F0, 6 rows / 117 B (stand-ins after codex1 r2015): frozen in another
+  population's inventory pass (no own frozen bound for the join).
+- ownrdraw 0x005DEFB0, 0x005DF8E0, 0x005E0010, 0x005E0760 (6,830 B): use the stand-in index's
+  inline `Find`; the unit's registry is wlib's `WolDictionary` (`Get_Pointer`, another statement
+  shape). Joining needs a body change: left.
+- 11 rows / 1,003 B flip unit rows when joined (mapgen 00589AC0/00587CF0, ownrdraw 005E5150/005FB270).
+- mapgen 0x0056DAC0, 0x0056DBA0, scenario 0x00663220, motlib 0x0059DA40 (C2084): the unit already
+  defines the function (an inline copy for its callers); the row is its out-of-line emission.
+- uicmnds 0x006F6490: `BeaconManagerClass::Unknown_0042E990` is declared only under
+  `UNKNOWN_BEACONS_DECLARE_MEMBERS`, which uicmnds.cpp does not define (another header state).
+- uicmnds2 0x006F9FE0: the unit declares the observer with its own placeholder struct in
+  uicmnds2.cpp (`UnknownObserver_006f9fb0`); one declaration for both needs a shared header for a
+  class not yet identified.
+- ownrdraw 0x005EAC10/0x005EAC20 (1 B each) and techno 0x006D98D0: placed inside the unit's
+  `namespace` block (ownrdraw) or symbol not found under the unit's state.
+- smartdeform 0x00687330/0x00687380: the unit's rows carry `data_bound_by`.
+- codex1's 30 placeholder redefinitions (C2011): not touched.
