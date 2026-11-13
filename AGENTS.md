@@ -34,7 +34,11 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
   build never compiles them and keeps the original bytes; flagged `non_exact`
   with score in the manifest, no .text credit, refused by the strict audit if they
   claim acceptance or contain instruction arrays or inline asm, and reported as
-  their own category.
+  their own category. Exception (user, 2026-11-13, confirmed in the owner
+  session): bit 4 of the attributes field of each class hierarchy descriptor
+  (`??_R3`) is accepted as a recorded known difference, because VC6 SP3 fills it
+  from uninitialised memory per compile; every other byte is still compared,
+  nothing is credited for it, and STATUS counts the affected descriptors.
 - **Fidelity:** preserve widths, wrapping, signed division, FP stores, layouts and
   ordered reads/writes/calls. Type/ABI/class hypotheses stay explicit until evidenced.
 - **Private material:** executables, assets, compiler/media, extracted data,
