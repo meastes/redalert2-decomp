@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 450,
  "code": [
@@ -235,94 +236,129 @@
   },
   {
    "symbol": "??_7ConnectionClass@@6B@",
-   "address": "0079ddcc",
-   "bytes": 40,
+   "address": "0079ddc8",
+   "bytes": 44,
    "kind": "vtable",
+   "section": 45
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConnectionClass@@8",
+   "address": "007b5110",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 40
+  },
+  {
+   "symbol": "??_R2ConnectionClass@@8",
+   "address": "007b5128",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 41
+  },
+  {
+   "symbol": "??_R3ConnectionClass@@8",
+   "address": "007b5130",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R4ConnectionClass@@6B@",
+   "address": "007b5140",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R0?AVConnectionClass@@@8",
+   "address": "007d3100",
+   "bytes": 30,
+   "kind": "rtti",
+   "section": 43
   },
   {
    "symbol": "??_C@_0N@CJME@buflen?5?$DN?5?$CFd?6?$AA@",
    "address": "007d3120",
    "bytes": 13,
    "kind": "string",
-   "section": 49
+   "section": 54
   },
   {
    "symbol": "??_C@_0BD@CCED@MaxPacketLen?5?$DN?5?$CFd?6?$AA@",
    "address": "007d3130",
    "bytes": 19,
    "kind": "string",
-   "section": 50
+   "section": 55
   },
   {
    "symbol": "??_C@_0BB@GHDM@NumSendAck?5?$DN?5?$CFd?6?$AA@",
    "address": "007d3144",
    "bytes": 17,
    "kind": "string",
-   "section": 51
+   "section": 56
   },
   {
    "symbol": "??_C@_0EG@JJJM@Error?5?9?5ConnectClass?3?3Receive_Pa@",
    "address": "007d3158",
    "bytes": 70,
    "kind": "string",
-   "section": 54
+   "section": 59
   },
   {
    "symbol": "??_C@_0DD@CCEC@Sending?5ACK?5for?5packet?5?$CFd?5to?5be?5@",
    "address": "007d31a0",
    "bytes": 51,
    "kind": "string",
-   "section": 55
+   "section": 60
   },
   {
    "symbol": "??_C@_0EB@KLNL@Error?5?9?5ConnectClass?3?3Receive_Pa@",
    "address": "007d31d4",
    "bytes": 65,
    "kind": "string",
-   "section": 56
+   "section": 61
   },
   {
    "symbol": "??_C@_0EE@MADI@Error?5?9?5ConnectClass?3?3Receive_Pa@",
    "address": "007d3218",
    "bytes": 68,
    "kind": "string",
-   "section": 57
+   "section": 62
   },
   {
    "symbol": "??_C@_0DA@GDOO@Error?5?9?5unable?5to?5queue?5incoming@",
    "address": "007d325c",
    "bytes": 48,
    "kind": "string",
-   "section": 58
+   "section": 63
   },
   {
    "symbol": "??_C@_0BD@MDF@D?3?2Ra2?2Connect?4CPP?$AA@",
    "address": "007d328c",
    "bytes": 19,
    "kind": "string",
-   "section": 59
+   "section": 64
   },
   {
    "symbol": "??_C@_0EG@MBIH@Error?5?9?5ConnectClass?3?3Receive_Pa@",
    "address": "007d32a0",
    "bytes": 70,
    "kind": "string",
-   "section": 60
+   "section": 65
   },
   {
    "symbol": "??_C@_0BM@NHHA@Received?5ACK?5for?5packet?5?$CFd?6?$AA@",
    "address": "007d32e8",
    "bytes": 28,
    "kind": "string",
-   "section": 61
+   "section": 66
   },
   {
    "symbol": "??_C@_0DE@IMCJ@ConnectionClass?3?3Service_Send_Qu@",
    "address": "007d3304",
    "bytes": 52,
    "kind": "string",
-   "section": 68
+   "section": 73
   }
  ],
  "data_ranges": [],
@@ -385,9 +421,39 @@
   },
   {
    "symbol": "??_7ConnectionClass@@6B@",
-   "address": "0079ddcc",
-   "bytes": 40,
+   "address": "0079ddc8",
+   "bytes": 44,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConnectionClass@@8",
+   "address": "007b5110",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2ConnectionClass@@8",
+   "address": "007b5128",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3ConnectionClass@@8",
+   "address": "007b5130",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4ConnectionClass@@6B@",
+   "address": "007b5140",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVConnectionClass@@@8",
+   "address": "007d3100",
+   "bytes": 30,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0N@CJME@buflen?5?$DN?5?$CFd?6?$AA@",
@@ -559,6 +625,10 @@
   {
    "symbol": "??BSystemTimerClass@@QBEJXZ",
    "address": "0069a430"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Add_Delay@CommBufferClass@@QAEXK@Z",

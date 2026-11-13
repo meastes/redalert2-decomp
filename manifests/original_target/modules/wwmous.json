@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 862,
  "code": [
@@ -64,24 +65,185 @@
  "data": [
   {
    "symbol": "??_7Surface@@6B@",
-   "address": "0079b020",
-   "bytes": 136,
+   "address": "0079b01c",
+   "bytes": 140,
    "kind": "vtable",
-   "section": 71
+   "section": 96
   },
   {
    "symbol": "??_7WWMouseClass@@6B@",
-   "address": "007afbec",
-   "bytes": 72,
+   "address": "007afbe8",
+   "bytes": 76,
    "kind": "vtable",
-   "section": 18
+   "section": 28
   },
   {
    "symbol": "??_7Mouse@@6B@",
-   "address": "007afc38",
-   "bytes": 72,
+   "address": "007afc34",
+   "bytes": 76,
    "kind": "vtable",
+   "section": 29
+  },
+  {
+   "symbol": "??_R2XSurface@@8",
+   "address": "007b3278",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 67
+  },
+  {
+   "symbol": "??_R3XSurface@@8",
+   "address": "007b3288",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 68
+  },
+  {
+   "symbol": "??_R4XSurface@@6B@",
+   "address": "007b3298",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 70
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Surface@@8",
+   "address": "007b32b0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 65
+  },
+  {
+   "symbol": "??_R1A@?0A@A@XSurface@@8",
+   "address": "007b32c8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 66
+  },
+  {
+   "symbol": "??_R1A@?0A@A@BSurface@@8",
+   "address": "007b32e0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 59
+  },
+  {
+   "symbol": "??_R2BSurface@@8",
+   "address": "007b32f8",
+   "bytes": 13,
+   "kind": "rtti",
+   "section": 60
+  },
+  {
+   "symbol": "??_R3BSurface@@8",
+   "address": "007b3308",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 61
+  },
+  {
+   "symbol": "??_R4BSurface@@6B@",
+   "address": "007b3318",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 63
+  },
+  {
+   "symbol": "??_R2Surface@@8",
+   "address": "007b332c",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 93
+  },
+  {
+   "symbol": "??_R3Surface@@8",
+   "address": "007b3338",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 94
+  },
+  {
+   "symbol": "??_R4Surface@@6B@",
+   "address": "007b3348",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 95
+  },
+  {
+   "symbol": "??_R1A@?0A@A@WWMouseClass@@8",
+   "address": "007c6838",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 18
+  },
+  {
+   "symbol": "??_R2WWMouseClass@@8",
+   "address": "007c6850",
+   "bytes": 9,
+   "kind": "rtti",
    "section": 19
+  },
+  {
+   "symbol": "??_R3WWMouseClass@@8",
+   "address": "007c6860",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 20
+  },
+  {
+   "symbol": "??_R4WWMouseClass@@6B@",
+   "address": "007c6870",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 22
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Mouse@@8",
+   "address": "007c6888",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 23
+  },
+  {
+   "symbol": "??_R2Mouse@@8",
+   "address": "007c68a0",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 24
+  },
+  {
+   "symbol": "??_R3Mouse@@8",
+   "address": "007c68a8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 25
+  },
+  {
+   "symbol": "??_R4Mouse@@6B@",
+   "address": "007c68b8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 27
+  },
+  {
+   "symbol": "??_R0?AVSurface@@@8",
+   "address": "007ce2b0",
+   "bytes": 22,
+   "kind": "rtti",
+   "section": 64
+  },
+  {
+   "symbol": "??_R0?AVXSurface@@@8",
+   "address": "007ce2c8",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 69
+  },
+  {
+   "symbol": "??_R0?AVBSurface@@@8",
+   "address": "007ce2e0",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 62
   },
   {
    "symbol": "??_C@_0DI@MILH@Unable?5to?5change?5the?5priority?5of@",
@@ -105,25 +267,39 @@
    "section": 13
   },
   {
+   "symbol": "??_R0?AVWWMouseClass@@@8",
+   "address": "00801370",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 21
+  },
+  {
+   "symbol": "??_R0?AVMouse@@@8",
+   "address": "00801390",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 26
+  },
+  {
    "symbol": "??_C@_0CC@EGPP@Calc_Confining_Rect?$CI?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ@",
    "address": "008013a4",
    "bytes": 34,
    "kind": "string",
-   "section": 40
+   "section": 50
   },
   {
    "symbol": "??_C@_0BB@KEPO@Capture_Mouse?$CI?$CJ?6?$AA@",
    "address": "008013c8",
    "bytes": 17,
    "kind": "string",
-   "section": 110
+   "section": 135
   },
   {
    "symbol": "??_C@_0BB@NBHB@Release_Mouse?$CI?$CJ?6?$AA@",
    "address": "008013dc",
    "bytes": 17,
    "kind": "string",
-   "section": 113
+   "section": 138
   }
  ],
  "data_ranges": [],
@@ -132,21 +308,159 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7Surface@@6B@",
-   "address": "0079b020",
-   "bytes": 136,
+   "address": "0079b01c",
+   "bytes": 140,
    "kind": "vtable"
   },
   {
    "symbol": "??_7WWMouseClass@@6B@",
-   "address": "007afbec",
-   "bytes": 72,
+   "address": "007afbe8",
+   "bytes": 76,
    "kind": "vtable"
   },
   {
    "symbol": "??_7Mouse@@6B@",
-   "address": "007afc38",
-   "bytes": 72,
+   "address": "007afc34",
+   "bytes": 76,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R2XSurface@@8",
+   "address": "007b3278",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3XSurface@@8",
+   "address": "007b3288",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4XSurface@@6B@",
+   "address": "007b3298",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Surface@@8",
+   "address": "007b32b0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@XSurface@@8",
+   "address": "007b32c8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@BSurface@@8",
+   "address": "007b32e0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2BSurface@@8",
+   "address": "007b32f8",
+   "bytes": 13,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3BSurface@@8",
+   "address": "007b3308",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4BSurface@@6B@",
+   "address": "007b3318",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2Surface@@8",
+   "address": "007b332c",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3Surface@@8",
+   "address": "007b3338",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4Surface@@6B@",
+   "address": "007b3348",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@WWMouseClass@@8",
+   "address": "007c6838",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2WWMouseClass@@8",
+   "address": "007c6850",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3WWMouseClass@@8",
+   "address": "007c6860",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4WWMouseClass@@6B@",
+   "address": "007c6870",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@Mouse@@8",
+   "address": "007c6888",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2Mouse@@8",
+   "address": "007c68a0",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3Mouse@@8",
+   "address": "007c68a8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4Mouse@@6B@",
+   "address": "007c68b8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVSurface@@@8",
+   "address": "007ce2b0",
+   "bytes": 22,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVXSurface@@@8",
+   "address": "007ce2c8",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVBSurface@@@8",
+   "address": "007ce2e0",
+   "bytes": 23,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0DI@MILH@Unable?5to?5change?5the?5priority?5of@",
@@ -165,6 +479,18 @@
    "address": "00801358",
    "bytes": 18,
    "kind": "string"
+  },
+  {
+   "symbol": "??_R0?AVWWMouseClass@@@8",
+   "address": "00801370",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVMouse@@@8",
+   "address": "00801390",
+   "bytes": 20,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0CC@EGPP@Calc_Confining_Rect?$CI?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ@",
@@ -246,6 +572,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GBSurface@@UAEPAXI@Z",

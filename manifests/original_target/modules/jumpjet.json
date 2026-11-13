@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1131,
  "code": [
@@ -207,21 +208,21 @@
    "address": "0079b610",
    "bytes": 8,
    "kind": "table",
-   "section": 114
+   "section": 131
   },
   {
    "symbol": "__real@8@3fffc000000000000000",
    "address": "0079d568",
    "bytes": 8,
    "kind": "table",
-   "section": 115
+   "section": 132
   },
   {
    "symbol": "__real@8@3ffec000000000000000",
    "address": "007a05d8",
    "bytes": 8,
    "kind": "table",
-   "section": 104
+   "section": 121
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -232,17 +233,136 @@
   },
   {
    "symbol": "??_7JumpjetLocomotionClass@@6BILocomotion@@@",
-   "address": "007a52a4",
-   "bytes": 196,
+   "address": "007a52a0",
+   "bytes": 200,
    "kind": "vtable",
-   "section": 42
+   "section": 59
   },
   {
    "symbol": "??_7JumpjetLocomotionClass@@6BIPersistStream@@@",
-   "address": "007a536c",
-   "bytes": 40,
+   "address": "007a5368",
+   "bytes": 44,
    "kind": "vtable",
+   "section": 60
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 43
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 51
+  },
+  {
+   "symbol": "??_R13?0A@A@ILocomotion@@8",
+   "address": "007b7ac0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 45
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LocomotionClass@@8",
+   "address": "007b7ad8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R4JumpjetLocomotionClass@@6BILocomotion@@@",
+   "address": "007bcb88",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R1A@?0A@A@JumpjetLocomotionClass@@8",
+   "address": "007bcba0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R2JumpjetLocomotionClass@@8",
+   "address": "007bcbb8",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 55
+  },
+  {
+   "symbol": "??_R3JumpjetLocomotionClass@@8",
+   "address": "007bcbd8",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R4JumpjetLocomotionClass@@6BIPersistStream@@@",
+   "address": "007bcbe8",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R0?AUILocomotion@@@8",
+   "address": "007d5ed0",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R0?AVLocomotionClass@@@8",
+   "address": "007d5ef0",
+   "bytes": 30,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R0?AVJumpjetLocomotionClass@@@8",
+   "address": "007df240",
+   "bytes": 37,
+   "kind": "rtti",
+   "section": 57
   }
  ],
  "data_ranges": [],
@@ -323,15 +443,117 @@
   },
   {
    "symbol": "??_7JumpjetLocomotionClass@@6BILocomotion@@@",
-   "address": "007a52a4",
-   "bytes": 196,
+   "address": "007a52a0",
+   "bytes": 200,
    "kind": "vtable"
   },
   {
    "symbol": "??_7JumpjetLocomotionClass@@6BIPersistStream@@@",
-   "address": "007a536c",
-   "bytes": 40,
+   "address": "007a5368",
+   "bytes": 44,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R13?0A@1IUnknown@@8",
+   "address": "007b30e8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@1IUnknown@@8",
+   "address": "007b3118",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersist@@8",
+   "address": "007b3130",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@IPersistStream@@8",
+   "address": "007b3148",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R13?0A@A@ILocomotion@@8",
+   "address": "007b7ac0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LocomotionClass@@8",
+   "address": "007b7ad8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4JumpjetLocomotionClass@@6BILocomotion@@@",
+   "address": "007bcb88",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@JumpjetLocomotionClass@@8",
+   "address": "007bcba0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2JumpjetLocomotionClass@@8",
+   "address": "007bcbb8",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3JumpjetLocomotionClass@@8",
+   "address": "007bcbd8",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4JumpjetLocomotionClass@@6BIPersistStream@@@",
+   "address": "007bcbe8",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIUnknown@@@8",
+   "address": "007cd638",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersist@@@8",
+   "address": "007ce208",
+   "bytes": 23,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUIPersistStream@@@8",
+   "address": "007ce220",
+   "bytes": 29,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AUILocomotion@@@8",
+   "address": "007d5ed0",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLocomotionClass@@@8",
+   "address": "007d5ef0",
+   "bytes": 30,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVJumpjetLocomotionClass@@@8",
+   "address": "007df240",
+   "bytes": 37,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -364,6 +586,10 @@
   {
    "symbol": "??RRandom2Class@@QAEHHH@Z",
    "address": "006388a0"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GJumpjetLocomotionClass@@UAEPAXI@Z",

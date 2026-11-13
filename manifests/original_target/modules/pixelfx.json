@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 816,
  "code": [
@@ -64,10 +65,45 @@
  "data": [
   {
    "symbol": "??_7PixelFXClass@@6B@",
-   "address": "007a817c",
-   "bytes": 4,
+   "address": "007a8178",
+   "bytes": 8,
    "kind": "vtable",
+   "section": 10
+  },
+  {
+   "symbol": "??_R1A@?0A@A@PixelFXClass@@8",
+   "address": "007bfc00",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 5
+  },
+  {
+   "symbol": "??_R2PixelFXClass@@8",
+   "address": "007bfc18",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 6
+  },
+  {
+   "symbol": "??_R3PixelFXClass@@8",
+   "address": "007bfc20",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R4PixelFXClass@@6B@",
+   "address": "007bfc30",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 9
+  },
+  {
+   "symbol": "??_R0?AVPixelFXClass@@@8",
+   "address": "007eb990",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 8
   }
  ],
  "data_ranges": [],
@@ -76,9 +112,39 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7PixelFXClass@@6B@",
-   "address": "007a817c",
-   "bytes": 4,
+   "address": "007a8178",
+   "bytes": 8,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@PixelFXClass@@8",
+   "address": "007bfc00",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2PixelFXClass@@8",
+   "address": "007bfc18",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3PixelFXClass@@8",
+   "address": "007bfc20",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4PixelFXClass@@6B@",
+   "address": "007bfc30",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVPixelFXClass@@@8",
+   "address": "007eb990",
+   "bytes": 27,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -87,6 +153,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?PixelFXTypes@@3PAUPixelFXTypeStruct@@A",

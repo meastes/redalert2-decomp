@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1109,
  "code": [
@@ -216,17 +217,17 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVTechnoClass@@@@6B@",
-   "address": "0079a79c",
-   "bytes": 28,
+   "address": "0079a798",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 46
+   "section": 53
   },
   {
    "symbol": "??_7?$VectorClass@PAVTechnoClass@@@@6B@",
-   "address": "0079a7fc",
-   "bytes": 28,
+   "address": "0079a7f8",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 49
+   "section": 59
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -234,6 +235,76 @@
    "bytes": 16,
    "kind": "table",
    "section": 3
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2640",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 47
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2658",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2670",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 49
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2680",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 50
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVTechnoClass@@@@6B@",
+   "address": "007b2690",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVTechnoClass@@@@8",
+   "address": "007b270c",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 56
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2718",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 57
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVTechnoClass@@@@6B@",
+   "address": "007b2728",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 58
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVTechnoClass@@@@@8",
+   "address": "007cd348",
+   "bytes": 45,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVTechnoClass@@@@@8",
+   "address": "007cd378",
+   "bytes": 52,
+   "kind": "rtti",
+   "section": 51
   }
  ],
  "data_ranges": [],
@@ -290,14 +361,14 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVTechnoClass@@@@6B@",
-   "address": "0079a79c",
-   "bytes": 28,
+   "address": "0079a798",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@PAVTechnoClass@@@@6B@",
-   "address": "0079a7fc",
-   "bytes": 28,
+   "address": "0079a7f8",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
@@ -305,6 +376,66 @@
    "address": "0079b0b0",
    "bytes": 16,
    "kind": "table"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2640",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2658",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2670",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2680",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVTechnoClass@@@@6B@",
+   "address": "007b2690",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVTechnoClass@@@@8",
+   "address": "007b270c",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVTechnoClass@@@@8",
+   "address": "007b2718",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVTechnoClass@@@@6B@",
+   "address": "007b2728",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVTechnoClass@@@@@8",
+   "address": "007cd348",
+   "bytes": 45,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVTechnoClass@@@@@8",
+   "address": "007cd378",
+   "bytes": 52,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -444,6 +575,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$DynamicVectorClass@PAVTechnoClass@@@@UAEPAXI@Z",

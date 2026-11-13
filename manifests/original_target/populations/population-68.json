@@ -4,8 +4,8 @@
     "id": "population-68",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f19d88c61bc899ffe1ee80d30b2683a815951da44ae0a7310f6f14d498a4aa8b",
-    "historical_acceptance_sha256": "705b39c1e7ff101e4da540867030304d9b618988757bc29959f2a308bae82213"
+    "historical_population_sha256": "b879857d94aa073ab1fd7a0353991672b43f09d77777a3e14beb1448e7880d30",
+    "historical_acceptance_sha256": "8af3819d4af9267bca74c21f36f809fd82548b5efd76f024b0a8f67952ea6627"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -480,7 +480,10 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__purecall": 4950368,
-    "??_EStraw@@UAEPAXI@Z": 4844864
+    "??_EStraw@@UAEPAXI@Z": 4844864,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVStraw@@@8": 8199872
   },
   "regions": [
     {
@@ -492,7 +495,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 30,
       "body_sha256": "969b8ac4a0d9edb31c5e8220c595951a9398ccbf0a3af842715563659012625f",
@@ -535,7 +539,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 50,
       "body_sha256": "62e2afcfd2a2a4235d93a959cdb3757007566a269356e2e4d2118db2229395de",
@@ -569,7 +574,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 67,
       "body_sha256": "20f9ca753ece2a2e94d4931d65f5b1aa6d4ca704a3866532b5abe737ac18c2a4",
@@ -594,7 +600,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 30,
       "body_sha256": "5bf143545676ce6bf0d3b4b77efbd2fc07b3f2e1d9ae045d47d8b53202b63b4e",

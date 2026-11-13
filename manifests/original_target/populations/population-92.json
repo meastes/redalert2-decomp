@@ -4,8 +4,8 @@
     "id": "population-92",
     "inventory_sha256": "b1242a1c86e14d02a746d47db0dce68000d4e6a2fd83d5a701dfefd38d5b56e8",
     "gaps_sha256": "77405ac63716da17f854111cee2c8f54f0efcac38f29544c1582e8d38d90f926",
-    "historical_population_sha256": "4fb1e75f800ade4455432850cb59bb659208b4650187983094c0fe937084c12b",
-    "historical_acceptance_sha256": "a76a2bc393d2fbfef47d5f2dc4b7a2201c293ebfe24d797e649ec4bfdcb18070"
+    "historical_population_sha256": "2ea51a928f898a128b0dfa94f1a9f6d2e2794dd6d6cc483e82c8c65cbf19e38e",
+    "historical_acceptance_sha256": "e401f43752d9c2d495329f8eadceb3500a3a2c319a932ba9306b5802a4b8ec07"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -332,7 +332,11 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
-    "__purecall": 4950368
+    "__purecall": 4950368,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVStraw@@@8": 8199872,
+    "??_R0?AVLCWPipe@@@8": 8254272,
+    "??_R0?AVLCWStraw@@@8": 8254296
   },
   "regions": [
     {
@@ -344,7 +348,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 103,
       "body_sha256": "deeec5c723fbed850e553ef1a8345d247d58280c73010047ba3a0d30591d476c",
@@ -394,7 +399,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 53,
       "body_sha256": "1d64488c77c33088b18f6da21760959e4128e69110748f16c3dbb37caa34adaf",
@@ -452,7 +458,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 346,
       "body_sha256": "64c2df0dbfb7b3d07ffed8525f90564a3b6b0d4aafaf225882ee1b584905269f",
@@ -534,7 +541,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 73,
       "body_sha256": "12bc6bb2e6bc2058119c9a7488155c50e399ecd37e9d49d50b0cd94dc4b231a3",

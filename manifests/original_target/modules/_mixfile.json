@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 881,
  "code": [
@@ -58,17 +59,87 @@
  "data": [
   {
    "symbol": "??_7?$DynamicVectorClass@PAVMixFileClass@@@@6B@",
-   "address": "0079aa34",
-   "bytes": 28,
+   "address": "0079aa30",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 13
+   "section": 20
   },
   {
    "symbol": "??_7?$VectorClass@PAVMixFileClass@@@@6B@",
-   "address": "0079aa54",
-   "bytes": 28,
+   "address": "0079aa50",
+   "bytes": 32,
    "kind": "vtable",
+   "section": 26
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2ba0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 14
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2bb8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 15
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2bd0",
+   "bytes": 9,
+   "kind": "rtti",
    "section": 16
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2be0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 17
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVMixFileClass@@@@6B@",
+   "address": "007b2bf0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 19
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2c04",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 23
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2c10",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 24
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVMixFileClass@@@@6B@",
+   "address": "007b2c20",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 25
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVMixFileClass@@@@@8",
+   "address": "007cd910",
+   "bytes": 46,
+   "kind": "rtti",
+   "section": 13
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVMixFileClass@@@@@8",
+   "address": "007cd940",
+   "bytes": 53,
+   "kind": "rtti",
+   "section": 18
   }
  ],
  "data_ranges": [],
@@ -77,15 +148,75 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7?$DynamicVectorClass@PAVMixFileClass@@@@6B@",
-   "address": "0079aa34",
-   "bytes": 28,
+   "address": "0079aa30",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@PAVMixFileClass@@@@6B@",
-   "address": "0079aa54",
-   "bytes": 28,
+   "address": "0079aa50",
+   "bytes": 32,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2ba0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2bb8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2bd0",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2be0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVMixFileClass@@@@6B@",
+   "address": "007b2bf0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2c04",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVMixFileClass@@@@8",
+   "address": "007b2c10",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVMixFileClass@@@@6B@",
+   "address": "007b2c20",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVMixFileClass@@@@@8",
+   "address": "007cd910",
+   "bytes": 46,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVMixFileClass@@@@@8",
+   "address": "007cd940",
+   "bytes": 53,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -106,6 +237,10 @@
   {
    "symbol": "??8?$VectorClass@PAVMixFileClass@@@@UBE_NABV0@@Z",
    "address": "0040d470"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$DynamicVectorClass@PAVMixFileClass@@@@UAEPAXI@Z",

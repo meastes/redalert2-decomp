@@ -4,8 +4,8 @@
     "id": "population-3749",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f19ef454c6769a5b53d834ca8a844afcb06306e984af11e4039c500093dbaf33",
-    "historical_acceptance_sha256": "2c5591546c88dedf868dd42ebaf079c35236de323d52dff5bc78e5399781918c"
+    "historical_population_sha256": "f4f57c68bdd5de7661b0fcda09b62ea092f76101dde1518c1fcf207f67b0d279",
+    "historical_acceptance_sha256": "a2b09fd6363366f6e5d64ea03e6b0c100ba6c061af1d1d60ad8930fca9073c82"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -754,7 +754,12 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "??_EWinModemClass@@UAEPAXI@Z": 7558672,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?RDTSC@@YAXXZ": 5947232,
+    "?TSC_Low@@3KA": 10950528,
+    "?TSC_High@@3KA": 10950524,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVWinModemClass@@@8": 8374768
   },
   "regions": [
     {
@@ -766,7 +771,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 23,
       "body_sha256": "833ce5b5f16d747a2417f96b0c9ce3b1fba58ec15d7d35018c3289c56ac888a0",
@@ -800,7 +806,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 144,
       "body_sha256": "45806a28d0c4b3d05bb894d95aa4485e4ee5d6d91af3541dcdcc11eb6ad0c510",
@@ -874,7 +881,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 149,
       "body_sha256": "c0e76d693bbcdd40190dcae64d05c9cf8e7b4a6fcb5030f3886efb8154b817e3",

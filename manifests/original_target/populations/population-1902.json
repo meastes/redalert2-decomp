@@ -4,8 +4,8 @@
     "id": "population-1902",
     "inventory_sha256": "64d222ff8137ac96ac076bb75804cc9b3cb86b5cfcb8a31798687ee9f1cb994a",
     "gaps_sha256": "d8e0497a3ac0298e9ab9360a2a14f7516342574281e67adc4744be1cdc99b2a6",
-    "historical_population_sha256": "c8a9dee63a2534883290bb5a4bcd5373655707c01ae60b1eb5dab5037f6c978d",
-    "historical_acceptance_sha256": "e54626cbf06d303975d99e0368699deaeba1bfc709df6fb8fa3ecf44ce5db013"
+    "historical_population_sha256": "9acbd21d2e8b8ea006dc22583b9c5ff78bb3cb94dd1430dd9ec36bed796d64c3",
+    "historical_acceptance_sha256": "bbbf623e2f185007c790e64a50bea1493586f187831ccdf76c6ecec8296d93a1"
   },
   "references": {
     "_sprintf": 7872756,
@@ -3050,7 +3050,26 @@
     "??_EMapClass@@UAEPAXI@Z": 5679568,
     "??_ETerrainClass@@UAEPAXI@Z": 7228240,
     "??_EWinModemClass@@UAEPAXI@Z": 7558672,
-    "??_ETActionClass@@UAEPAXI@Z": 7024848
+    "??_ETActionClass@@UAEPAXI@Z": 7024848,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVCCFileClass@@@8": 8177840,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVBufferIOFileClass@@@8": 8177928,
+    "??_R0?AVCDFileClass@@@8": 8177960,
+    "??_R0?AVMapClass@@@8": 8181384,
+    "??_R0?AVRadarClass@@@8": 8181440,
+    "??_R0?AVCCINIClass@@@8": 8183584,
+    "??_R0?AVTechnoClass@@@8": 8185256,
+    "??_R0?AVCD@@@8": 8198488,
+    "??_R0?AUIStream@@@8": 8214864,
+    "??_R0?AVMixFileClass@@@8": 8265192,
+    "??_R0?AVMSAnim@@@8": 8280064,
+    "??_R0?AVTActionClass@@@8": 8350544,
+    "??_R0?AVTerrainClass@@@8": 8351024,
+    "??_R0?AVWDTState@@@8": 8372688,
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "??_R0?AVMouse@@@8": 8393616
   },
   "regions": [
     {
@@ -3062,7 +3081,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 473,
       "body_sha256": "de9e70a68fa873df365446d02a6138c0c0ff8de78c7dabe9cfe8a62ecc877a21",
@@ -3208,7 +3228,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 327,
       "body_sha256": "84338590bd5e1f2ca487f37869eb4e5f963529b429ce579f31b27dea127e6434",

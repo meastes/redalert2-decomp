@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 1164,
  "code": [
@@ -285,7 +286,7 @@
    "address": "0079d158",
    "bytes": 8,
    "kind": "table",
-   "section": 52
+   "section": 62
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -296,17 +297,87 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVEBolt@@@@6B@",
-   "address": "007a0c9c",
-   "bytes": 28,
+   "address": "007a0c98",
+   "bytes": 32,
    "kind": "vtable",
-   "section": 42
+   "section": 49
   },
   {
    "symbol": "??_7?$VectorClass@PAVEBolt@@@@6B@",
-   "address": "007a0cbc",
-   "bytes": 28,
+   "address": "007a0cb8",
+   "bytes": 32,
    "kind": "vtable",
+   "section": 55
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVEBolt@@@@8",
+   "address": "007b7f08",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 43
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVEBolt@@@@8",
+   "address": "007b7f20",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 44
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVEBolt@@@@8",
+   "address": "007b7f38",
+   "bytes": 9,
+   "kind": "rtti",
    "section": 45
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVEBolt@@@@8",
+   "address": "007b7f48",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 46
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVEBolt@@@@6B@",
+   "address": "007b7f58",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 48
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVEBolt@@@@8",
+   "address": "007b7f6c",
+   "bytes": 5,
+   "kind": "rtti",
+   "section": 52
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVEBolt@@@@8",
+   "address": "007b7f78",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 53
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVEBolt@@@@6B@",
+   "address": "007b7f88",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 54
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVEBolt@@@@@8",
+   "address": "007d63d0",
+   "bytes": 39,
+   "kind": "rtti",
+   "section": 42
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVEBolt@@@@@8",
+   "address": "007d63f8",
+   "bytes": 46,
+   "kind": "rtti",
+   "section": 47
   }
  ],
  "data_ranges": [],
@@ -375,15 +446,75 @@
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVEBolt@@@@6B@",
-   "address": "007a0c9c",
-   "bytes": 28,
+   "address": "007a0c98",
+   "bytes": 32,
    "kind": "vtable"
   },
   {
    "symbol": "??_7?$VectorClass@PAVEBolt@@@@6B@",
-   "address": "007a0cbc",
-   "bytes": 28,
+   "address": "007a0cb8",
+   "bytes": 32,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$VectorClass@PAVEBolt@@@@8",
+   "address": "007b7f08",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVEBolt@@@@8",
+   "address": "007b7f20",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$DynamicVectorClass@PAVEBolt@@@@8",
+   "address": "007b7f38",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$DynamicVectorClass@PAVEBolt@@@@8",
+   "address": "007b7f48",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$DynamicVectorClass@PAVEBolt@@@@6B@",
+   "address": "007b7f58",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2?$VectorClass@PAVEBolt@@@@8",
+   "address": "007b7f6c",
+   "bytes": 5,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3?$VectorClass@PAVEBolt@@@@8",
+   "address": "007b7f78",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4?$VectorClass@PAVEBolt@@@@6B@",
+   "address": "007b7f88",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$VectorClass@PAVEBolt@@@@@8",
+   "address": "007d63d0",
+   "bytes": 39,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AV?$DynamicVectorClass@PAVEBolt@@@@@8",
+   "address": "007d63f8",
+   "bytes": 46,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -439,6 +570,10 @@
   {
    "symbol": "??RRandom2Class@@QAEHHH@Z",
    "address": "006388a0"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_G?$DynamicVectorClass@PAVEBolt@@@@UAEPAXI@Z",

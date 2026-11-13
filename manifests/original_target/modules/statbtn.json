@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 409,
  "code": [
@@ -64,10 +65,73 @@
  "data": [
   {
    "symbol": "??_7StaticButtonClass@@6B@",
-   "address": "007ac0d0",
-   "bytes": 144,
+   "address": "007ac0cc",
+   "bytes": 148,
    "kind": "vtable",
+   "section": 12
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 4
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GadgetClass@@8",
+   "address": "007b4f38",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 6
+  },
+  {
+   "symbol": "??_R1A@?0A@A@StaticButtonClass@@8",
+   "address": "007c30b8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R2StaticButtonClass@@8",
+   "address": "007c30d0",
+   "bytes": 13,
+   "kind": "rtti",
+   "section": 8
+  },
+  {
+   "symbol": "??_R3StaticButtonClass@@8",
+   "address": "007c30e0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 9
+  },
+  {
+   "symbol": "??_R4StaticButtonClass@@6B@",
+   "address": "007c30f0",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 11
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti",
    "section": 3
+  },
+  {
+   "symbol": "??_R0?AVGadgetClass@@@8",
+   "address": "007d2f30",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 5
+  },
+  {
+   "symbol": "??_R0?AVStaticButtonClass@@@8",
+   "address": "007f60b0",
+   "bytes": 32,
+   "kind": "rtti",
+   "section": 10
   }
  ],
  "data_ranges": [],
@@ -76,9 +140,63 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7StaticButtonClass@@6B@",
-   "address": "007ac0d0",
-   "bytes": 144,
+   "address": "007ac0cc",
+   "bytes": 148,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GadgetClass@@8",
+   "address": "007b4f38",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@StaticButtonClass@@8",
+   "address": "007c30b8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2StaticButtonClass@@8",
+   "address": "007c30d0",
+   "bytes": 13,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3StaticButtonClass@@8",
+   "address": "007c30e0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4StaticButtonClass@@6B@",
+   "address": "007c30f0",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGadgetClass@@@8",
+   "address": "007d2f30",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVStaticButtonClass@@@8",
+   "address": "007f60b0",
+   "bytes": 32,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -115,6 +233,10 @@
   {
    "symbol": "??4Buffer@@QAEAAV0@ABV0@@Z",
    "address": "004383d0"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "?Action@GadgetClass@@MAEHIAAI@Z",

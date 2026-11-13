@@ -4,8 +4,8 @@
     "id": "population-99",
     "inventory_sha256": "86391290ff7ef8f2bc2e67fbf16771ef64a347dffc829d414f74a4c672c7c641",
     "gaps_sha256": "c0072eea1904f77b24439f4ddf9a2f114157635adf80c6ce94612be334897dbf",
-    "historical_population_sha256": "065eff2710ada71679a8512a7f2f26cde4f76439ceae7c7869807a5d0f779c47",
-    "historical_acceptance_sha256": "e34ed3e22ff83bc56ddd18e0290b94fbb1211ff102daf44a1d2b436ba260bca5"
+    "historical_population_sha256": "54543ec594beab46cf3de7d5aabf8f89397cdba20334b1acdaf765f66f2b736c",
+    "historical_acceptance_sha256": "1dad453d2c813e8acbdefd808cd078acc2462a3557fc4c5f0438dff138f96a0d"
   },
   "references": {
     "?Encrypt@BlowfishEngine@@QAEHPBXHPAX@Z": 4412976,
@@ -1020,7 +1020,13 @@
     "__encoder": 7980576,
     "__pad": 7980572,
     "__decoder": 7980580,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AUIUnknown@@@8": 8181304,
+    "??_R0?AVStraw@@@8": 8199872,
+    "??_R0?AVBlowStraw@@@8": 8265128,
+    "??_R0?AVMixFileClass@@@8": 8265192,
+    "??_R0?AVBlowPipe@@@8": 8305096
   },
   "regions": [
     {
@@ -1032,7 +1038,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 227,
       "body_sha256": "960b07332a3c820504f57ddc464ddf36325810daed5ed99a90290da9fd3005c0",
@@ -1106,7 +1113,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 64,
       "body_sha256": "69a558edfbf3af0e5e73927d9b8cd706603bc60ebbac4615d9a9b154dc5e10f3",

@@ -4,8 +4,8 @@
     "id": "population-3690",
     "inventory_sha256": "db9b4b7ea7bd5885baac63cd52a300120c67c120d631b960bac4169986164e82",
     "gaps_sha256": "f82c2ce029a41914e9f8121d23f606d4119dee0b8d4e9a3259805628a9bd5baa",
-    "historical_population_sha256": "20ea91277b3cdbf669d969c8b7d7ff3bf8afb770e087b32ce1c5b25161c06459",
-    "historical_acceptance_sha256": "b9aff906a31cef74376d0e47f4e956181207ea9d58addea1d9389cf0e28c1ea9"
+    "historical_population_sha256": "78fafe8f5aea0dc3dc8f72b6c351e07fd96a54effbeed1922bbc31e4947f1e4c",
+    "historical_acceptance_sha256": "97ccb4f9ec3bf0ccef9f12069a36cff710e360d28e8e25a00b1ddaaef10341cc"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -7347,7 +7347,90 @@
     "??_EWinModemClass@@UAEPAXI@Z": 7558672,
     "??_EWaveClass@@UAEPAXI@Z": 7489024,
     "??_Erc_ptr_base@@UAEPAXI@Z": 6526336,
-    "??_EWideString@@QAEPAXI@Z": 6296624
+    "??_EWideString@@QAEPAXI@Z": 6296624,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVCCFileClass@@@8": 8177840,
+    "??_R0?AVFileClass@@@8": 8177872,
+    "??_R0?AVRawFileClass@@@8": 8177896,
+    "??_R0?AVBufferIOFileClass@@@8": 8177928,
+    "??_R0?AVCDFileClass@@@8": 8177960,
+    "??_R0?AUIUnknown@@@8": 8181304,
+    "??_R0?AVMapClass@@@8": 8181384,
+    "??_R0?AVDisplayClass@@@8": 8181408,
+    "??_R0?AVRadarClass@@@8": 8181440,
+    "??_R0?AVINIClass@@@8": 8183560,
+    "??_R0?AVCCINIClass@@@8": 8183584,
+    "??_R0?AVGenericNode@@@8": 8183616,
+    "??_R0?AVGenericList@@@8": 8183648,
+    "??_R0?AUIPersist@@@8": 8184328,
+    "??_R0?AUIPersistStream@@@8": 8184352,
+    "??_R0?AVAbstractClass@@@8": 8184384,
+    "??_R0?AVSurface@@@8": 8184496,
+    "??_R0?AVXSurface@@@8": 8184520,
+    "??_R0?AVBSurface@@@8": 8184544,
+    "??_R0?AVObjectClass@@@8": 8185160,
+    "??_R0?AVTechnoClass@@@8": 8185256,
+    "??_R0?AVFootClass@@@8": 8185288,
+    "??_R0?AVAnimClass@@@8": 8187032,
+    "??_R0?AVAnimTypeClass@@@8": 8187128,
+    "??_R0?AVBitFont@@@8": 8189200,
+    "??_R0?AVBuildingClass@@@8": 8189608,
+    "??_R0?AVBuildingTypeClass@@@8": 8191376,
+    "??_R0?AVBulletClass@@@8": 8196624,
+    "??_R0?AVCD@@@8": 8198488,
+    "??_R0?AVPipe@@@8": 8199824,
+    "??_R0?AVStraw@@@8": 8199872,
+    "??_R0?AVFileStraw@@@8": 8199896,
+    "??_R0?AVFilePipe@@@8": 8199928,
+    "??_R0?AVCellClass@@@8": 8203352,
+    "??_R0?AVConvertClass@@@8": 8207080,
+    "??_R0?AUISequentialStream@@@8": 8214832,
+    "??_R0?AUIStream@@@8": 8214864,
+    "??_R0?AUILocomotion@@@8": 8216272,
+    "??_R0?AVDSurface@@@8": 8217240,
+    "??_R0?AVFactoryClass@@@8": 8224552,
+    "??_R0?AVFoggedObjectClass@@@8": 8225112,
+    "??_R0?AVHouseClass@@@8": 8233384,
+    "??_R0?AVInfantryClass@@@8": 8236736,
+    "??_R0?AVInfantryTypeClass@@@8": 8237392,
+    "??_R0?AVCacheStraw@@@8": 8238120,
+    "??_R0?AVrc_ptr_base@@@8": 8248008,
+    "??_R0?AVIPXManagerClass@@@8": 8249136,
+    "??_R0?AVLightConvertClass@@@8": 8255600,
+    "??_R0?AVMSEngine@@@8": 8264552,
+    "??_R0?AVMapSelect@@@8": 8264576,
+    "??_R0?AVMixFileClass@@@8": 8265192,
+    "??_R0?AVMultiplayerGameMode@@@8": 8270672,
+    "??_R0?AVMultiplayerTeam@@@8": 8270744,
+    "??_R0?AVMPCooperative@@@8": 8270824,
+    "??_R0?AVMSAnim@@@8": 8280064,
+    "??_R0?AVMSShapeAnim@@@8": 8280088,
+    "??_R0?AVMSPrintAnim@@@8": 8280272,
+    "??_R0?AVMSPCXAnim@@@8": 8280312,
+    "??_R0?AVMSFont@@@8": 8281456,
+    "??_R0?AVOverlayTypeClass@@@8": 8293248,
+    "??_R0?AVParticleClass@@@8": 8304744,
+    "??_R0?AVReferenceCounted@@@8": 8316240,
+    "??_R0?AVTactical@@@8": 8350296,
+    "??_R0?AVTActionClass@@@8": 8350544,
+    "??_R0?AVTeamTypeClass@@@8": 8350992,
+    "??_R0?AVTerrainClass@@@8": 8351024,
+    "??_R0?AVTeamClass@@@8": 8351056,
+    "??_R0?AVTiberiumClass@@@8": 8357016,
+    "??_R0?AVUnitTypeClass@@@8": 8359920,
+    "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
+    "??_R0?AVWaveClass@@@8": 8369160,
+    "??_R0?AVWDTTerritory@@@8": 8372536,
+    "??_R0?AVWDTState@@@8": 8372688,
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "??_R0?AVPlayerProfile@@@8": 8376904,
+    "??_R0?AVSimpleWonlineDialogControl@@@8": 8377656,
+    "??_R0?AVCNetUtilEventSink@@@8": 8378712,
+    "??_R0?AVCChatEventSink@@@8": 8378944,
+    "??_R0?AVWonlineStringDialogControl@@@8": 8382576,
+    "??_R0?AVCDownloadEventSink@@@8": 8389648,
+    "??_R0?AVWWMouseClass@@@8": 8393584,
+    "??_R0?AVMouse@@@8": 8393616
   },
   "regions": [
     {
@@ -7359,7 +7442,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 23,
       "body_sha256": "e976c61184316c6fd9457aebb8e2778a9d6950b36a5b8e49b870d4c4b8bbce73",
@@ -7417,7 +7501,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 40,
       "body_sha256": "3188293dbf765b0177651e311b8297bbc1eeea0e40a4b7f1a20590abf5f99236",
@@ -7483,7 +7568,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 19,
       "body_sha256": "eac1fcf323f6fc0702c32eca69693aec84a18f375a2629dc6591650aec8c8d7b",
@@ -7533,7 +7619,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 19,
       "body_sha256": "a5b117fc3c152f994fbc2c3f03b4feb1f655f8b54e67f570e091fbc4b3cc14e0",
@@ -7583,7 +7670,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 19,
       "body_sha256": "9eac4043ad7fc45729f0675a42b7661b9b13b2322328d55cecead302f21a6509",
@@ -7633,7 +7721,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 19,
       "body_sha256": "e59227e0d6782b52a47af2e8d4eb8e9cee64f5156200d69e638c5b08a3b5e824",
@@ -7683,7 +7772,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 19,
       "body_sha256": "e9a4fd139e7acf92e33e93bf35d0cc7f4b188029dda26c97c524042fd241fc26",
@@ -7733,7 +7823,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 49,
       "body_sha256": "4823f91d3a444f50bcf1d45a85a3daa8d9af3fa9563e901662b846ea4bce7eff",
@@ -7815,7 +7906,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 33,
       "body_sha256": "2cc806e1eba29a7de16b66b6f310d4bc0a302ec4092bebf3ab7ef3e951ab22e9",
@@ -7873,7 +7965,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 44,
       "body_sha256": "4a5f7a4fed954fe91aa74499d6c90190ea008cfad763d82ddbfaa1b26b336753",
@@ -7931,7 +8024,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 39,
       "body_sha256": "af550e66d3e43c7bdc63957a35410af8d4c1a2ab240ea5b988a370a7c4278e15",
@@ -7989,7 +8083,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 15,
       "body_sha256": "46fe107a72e574e23dfe5ec9e84ada89115fc80199d847b1096cd3ddbdf15008",
@@ -8031,7 +8126,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 18,
       "body_sha256": "51cac946c3751c76666e9fb4d8e91236ffadef5830883f6d201600667fcb9237",
@@ -8081,7 +8177,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 310,
       "body_sha256": "0b5216184df6042f0197160ccb40c67ce122276ac523b9ab769ab3777fa3aca5",
@@ -8299,7 +8396,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 310,
       "body_sha256": "3c4ed2083ff9eb6442ed012bcd166d55e7995cef89a9cdd9a7793803d90e8b7a",
@@ -8517,7 +8615,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 309,
       "body_sha256": "bc9772a83b557578d13dfcb049c97463fd0b47224d04b0bceb8002732f864374",
@@ -8743,7 +8842,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 309,
       "body_sha256": "2a972a29f3033b0207d37b772ee35298b84d90c150cae1097a3e2bcd54054761",
@@ -8969,7 +9069,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 524,
       "body_sha256": "d8d81b0d096e18a716ead7ce7c52736f26a2a3054ee1c45f4c406f9fa83a4c81",
@@ -9363,7 +9464,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 960,
       "body_sha256": "7ab5625269011d17e7b07ef92b2d416180d7f971c3889efa4230a782abd96901",
@@ -10013,7 +10115,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 238,
       "body_sha256": "07edb06fdb0991d25cb2609dd2093195090dea281e01f0c23f3fd697ef135143",
@@ -10183,7 +10286,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 263,
       "body_sha256": "1291a53e99836127b79dfbecae2fb10407c32f88fcd26fbb56aaf2b2de1d0f3d",
@@ -10377,7 +10481,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 238,
       "body_sha256": "d089290b339e7abbb3abe5bd4e8b15cf5a4f619c412952039bee97387932bc8a",
@@ -10547,7 +10652,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 263,
       "body_sha256": "9f4e9880f1c3d4a7cfaa373689d90b9c9a932c9b1614ad3348d970b000775d17",
@@ -10741,7 +10847,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 112,
       "body_sha256": "9a627839514b111cdfcf5b30d9239588f64bbb56a6ee26807627c12f650a9a0c",
@@ -10791,7 +10898,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 46,
       "body_sha256": "9faa928fc644a80b27b06cb3eb2bc98417925ece79722526b3a027de2b6d0ee5",
@@ -10849,7 +10957,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 279,
       "body_sha256": "38f23e4dc67f807299110cf3b05e205fe90a46aaa75ebfce4e7c210cc4e1df73",
@@ -10995,7 +11104,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 836,
       "body_sha256": "96af63c1892f458a190a8c5154efeea93767cfb2f0e94e62c83f3eb10c39e07f",

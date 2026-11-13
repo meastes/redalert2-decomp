@@ -281,20 +281,6 @@
    "section": 7
   },
   {
-   "symbol": "??_7?$DynamicVectorClass@PAG@@6B@",
-   "address": "007a5714",
-   "bytes": 28,
-   "kind": "vtable",
-   "section": 8
-  },
-  {
-   "symbol": "??_7?$VectorClass@PAG@@6B@",
-   "address": "007a5734",
-   "bytes": 28,
-   "kind": "vtable",
-   "section": 17
-  },
-  {
    "symbol": "??_7SliderClass@@6B@",
    "address": "007a5754",
    "bytes": 180,
@@ -316,18 +302,6 @@
    "symbol": "??_7ListClass@@6B@",
    "address": "007a5644",
    "bytes": 204,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$DynamicVectorClass@PAG@@6B@",
-   "address": "007a5714",
-   "bytes": 28,
-   "kind": "vtable"
-  },
-  {
-   "symbol": "??_7?$VectorClass@PAG@@6B@",
-   "address": "007a5734",
-   "bytes": 28,
    "kind": "vtable"
   },
   {
@@ -932,6 +906,14 @@
   {
    "symbol": "_$S3",
    "reason": "no original address bound"
+  },
+  {
+   "symbol": null,
+   "reason": "bytes differ from the original"
+  },
+  {
+   "symbol": null,
+   "reason": "bytes differ from the original"
   },
   {
    "symbol": "??_7ShapeButtonClass@@6B@",

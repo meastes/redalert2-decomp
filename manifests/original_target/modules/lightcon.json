@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 646,
  "code": [
@@ -34,16 +35,65 @@
  "data": [
   {
    "symbol": "??_7LightConvertClass@@6B@",
-   "address": "007a55dc",
-   "bytes": 8,
+   "address": "007a55d8",
+   "bytes": 12,
    "kind": "vtable",
-   "section": 3
+   "section": 10
   },
   {
    "symbol": "__real@8@3ffb8637bd05af6c6800",
    "address": "007a55e8",
    "bytes": 8,
    "kind": "table",
+   "section": 15
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConvertClass@@8",
+   "address": "007b5228",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 4
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LightConvertClass@@8",
+   "address": "007bd000",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 5
+  },
+  {
+   "symbol": "??_R2LightConvertClass@@8",
+   "address": "007bd018",
+   "bytes": 9,
+   "kind": "rtti",
+   "section": 6
+  },
+  {
+   "symbol": "??_R3LightConvertClass@@8",
+   "address": "007bd028",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R4LightConvertClass@@6B@",
+   "address": "007bd038",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 9
+  },
+  {
+   "symbol": "??_R0?AVConvertClass@@@8",
+   "address": "007d3ae8",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 3
+  },
+  {
+   "symbol": "??_R0?AVLightConvertClass@@@8",
+   "address": "007df870",
+   "bytes": 32,
+   "kind": "rtti",
    "section": 8
   }
  ],
@@ -53,8 +103,8 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7LightConvertClass@@6B@",
-   "address": "007a55dc",
-   "bytes": 8,
+   "address": "007a55d8",
+   "bytes": 12,
    "kind": "vtable"
   },
   {
@@ -62,6 +112,48 @@
    "address": "007a55e8",
    "bytes": 8,
    "kind": "table"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ConvertClass@@8",
+   "address": "007b5228",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LightConvertClass@@8",
+   "address": "007bd000",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2LightConvertClass@@8",
+   "address": "007bd018",
+   "bytes": 9,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3LightConvertClass@@8",
+   "address": "007bd028",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4LightConvertClass@@6B@",
+   "address": "007bd038",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVConvertClass@@@8",
+   "address": "007d3ae8",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLightConvertClass@@@8",
+   "address": "007df870",
+   "bytes": 32,
+   "kind": "rtti"
   }
  ],
  "failures": [],
@@ -97,6 +189,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GLightConvertClass@@UAEPAXI@Z",

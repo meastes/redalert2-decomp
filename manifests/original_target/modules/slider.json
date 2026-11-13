@@ -7,7 +7,8 @@
   "/O2",
   "/Ob2",
   "/G5",
-  "/Gy"
+  "/Gy",
+  "/GR"
  ],
  "compile_group": 800,
  "code": [
@@ -88,24 +89,115 @@
  "data": [
   {
    "symbol": "??_7SliderClass@@6B@",
-   "address": "007a5754",
-   "bytes": 180,
+   "address": "007a5750",
+   "bytes": 184,
    "kind": "vtable",
+   "section": 22
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 8
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GadgetClass@@8",
+   "address": "007b4f38",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 10
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ControlClass@@8",
+   "address": "007b4f50",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 12
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GaugeClass@@8",
+   "address": "007b8788",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 14
+  },
+  {
+   "symbol": "??_R1A@?0A@A@SliderClass@@8",
+   "address": "007bd1c0",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 15
+  },
+  {
+   "symbol": "??_R2SliderClass@@8",
+   "address": "007bd1d8",
+   "bytes": 21,
+   "kind": "rtti",
+   "section": 16
+  },
+  {
+   "symbol": "??_R3SliderClass@@8",
+   "address": "007bd1f0",
+   "bytes": 16,
+   "kind": "rtti",
+   "section": 17
+  },
+  {
+   "symbol": "??_R4SliderClass@@6B@",
+   "address": "007bd200",
+   "bytes": 20,
+   "kind": "rtti",
+   "section": 19
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti",
+   "section": 7
+  },
+  {
+   "symbol": "??_R0?AVGadgetClass@@@8",
+   "address": "007d2f30",
+   "bytes": 26,
+   "kind": "rtti",
    "section": 9
+  },
+  {
+   "symbol": "??_R0?AVControlClass@@@8",
+   "address": "007d2f50",
+   "bytes": 27,
+   "kind": "rtti",
+   "section": 11
+  },
+  {
+   "symbol": "??_R0?AVGaugeClass@@@8",
+   "address": "007d84f0",
+   "bytes": 25,
+   "kind": "rtti",
+   "section": 13
+  },
+  {
+   "symbol": "??_R0?AVSliderClass@@@8",
+   "address": "007df940",
+   "bytes": 26,
+   "kind": "rtti",
+   "section": 18
   },
   {
    "symbol": "??_C@_0N@KOFD@BTN?9MINS?4SHP?$AA@",
    "address": "007f4014",
    "bytes": 13,
    "kind": "string",
-   "section": 7
+   "section": 20
   },
   {
    "symbol": "??_C@_0N@NIHK@BTN?9PLUS?4SHP?$AA@",
    "address": "007f4024",
    "bytes": 13,
    "kind": "string",
-   "section": 8
+   "section": 21
   }
  ],
  "data_ranges": [],
@@ -114,9 +206,87 @@
  "kept_elsewhere": [
   {
    "symbol": "??_7SliderClass@@6B@",
-   "address": "007a5754",
-   "bytes": 180,
+   "address": "007a5750",
+   "bytes": 184,
    "kind": "vtable"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@LinkClass@@8",
+   "address": "007b4a18",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GadgetClass@@8",
+   "address": "007b4f38",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@ControlClass@@8",
+   "address": "007b4f50",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@GaugeClass@@8",
+   "address": "007b8788",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R1A@?0A@A@SliderClass@@8",
+   "address": "007bd1c0",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R2SliderClass@@8",
+   "address": "007bd1d8",
+   "bytes": 21,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R3SliderClass@@8",
+   "address": "007bd1f0",
+   "bytes": 16,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R4SliderClass@@6B@",
+   "address": "007bd200",
+   "bytes": 20,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVLinkClass@@@8",
+   "address": "007d17a8",
+   "bytes": 24,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGadgetClass@@@8",
+   "address": "007d2f30",
+   "bytes": 26,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVControlClass@@@8",
+   "address": "007d2f50",
+   "bytes": 27,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVGaugeClass@@@8",
+   "address": "007d84f0",
+   "bytes": 25,
+   "kind": "rtti"
+  },
+  {
+   "symbol": "??_R0?AVSliderClass@@@8",
+   "address": "007df940",
+   "bytes": 26,
+   "kind": "rtti"
   },
   {
    "symbol": "??_C@_0N@KOFD@BTN?9MINS?4SHP?$AA@",
@@ -178,6 +348,10 @@
   {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
+  },
+  {
+   "symbol": "??_7type_info@@6B@",
+   "address": "007b15e4"
   },
   {
    "symbol": "??_GSliderClass@@UAEPAXI@Z",

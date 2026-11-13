@@ -160,3 +160,58 @@ without /GR until the type is fixed (docs/DECISIONS.md "/GR per population").
 | --- | --- | --- | --- | --- | --- |
 | FactoryClass::Queue (house, factory, team) | element type is `TechnoTypeClass const *`, ours `TechnoTypeClass *` | RTTI at vtables 0x007A0F44/0x007A0F64 (type descriptors 0x007D7EB8/0x007D7EF0); TibSun factory.h `DynamicVectorClass<const TechnoTypeClass *> QueuedObjects` | `shared/factory_class_decl.hpp` Queue const; house.cpp `needed` lists and locals, factory.cpp two locals, `TeamClass::unknown_func_6bd870` const; 18 renames (factory copies 0x004BA060-0x004BA3CF, both vtables, constructor 0x004BA3C0, the team function); TechnoTypes (0x00A40AB8, vtable 0x0079DA14/0x007A0B9C) and ccini's copies stay non-const (their RTTI is non-const) | four declaration-count-fragile rows flip: house AI_Build_Defense 0x004F1190 (4 B), sidebar 0x006809F0 (4 B) and 0x006819A0 (2 B), queue Print_CRCs 0x0062A360 (4 B); factory, team, building, logic, init, saveload stay exact | owner 2026-11-13: park house /GR; re-roll the four rows under the corrected header at the end phase |
 | DynamicVectorClass<TeamTypeClass const *> (house) | house emits a vtable the original does not hold | no original RTTI for it (??_R2/R3/R4 unbound) | not attempted | | parked with house |
+
+### /GR census (2026-11-13): populations left without /GR
+
+Every module population was compiled under /GR at the fixed compile folder; 356 of 405 passed (all rows exact, every emitted RTTI structure equal to the original with the ??_R3 bit rule) and were switched; ipxconn keeps its option set (`/Gr`, no recorded /Gr+/GR set). The 48 below stay without /GR; the class each refused structure names is the type finding (a template argument that is `T const *` or another type in the original, a class hierarchy that differs, or a vtable the original does not hold). Raw census: lane D build/laneD/gr_all.jsonl.
+
+| Unit | Population | Classes named by the refused RTTI structures |
+| --- | --- | --- |
+| _map | population-4270 | `??_R1EOOI@?0A@A@INoticeSink@@8` |
+| bitfont | population-4371 | `BitFontClass@@@8` |
+| bittext | population-4216 | `BitTextClass@@@8` |
+| builtype | population-4462 | `?$VectorClass@U?$TPoint3D@H@@@@@8` |
+| ccfile | population-4460 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| counter | population-1701 | `??_R1A@?0A@A@?$VectorClass@H@@8`; `??_R2CounterClass@@8`; `??_R2?$VectorClass@H@@8` |
+| ddraw | population-4060 | `?$VectorClass@PAUDDSURFACEDESC@@@@@8`; `?$DynamicVectorClass@PAUDDSURFACEDESC@@@@@8` |
+| factory | population-4446 | `??_R1CE@?0A@A@StageClass@@8`; `?$VectorClass@PAVTechnoTypeClass@@@@@8`; `?$DynamicVectorClass@PAVTechnoTypeClass@@@@@8` |
+| globals | population-1596 | `code rows differ under /GR: 004d69b0, 004d69f0, 004d6aa0, 004d6ad0` |
+| house | population-4382 | `?$VectorClass@PAVTechnoTypeClass@@@@@8`; `?$DynamicVectorClass@PAVTechnoTypeClass@@@@@8`; `??_R2?$DynamicVectorClass@PBVTeamTypeClass@@@@8`; `??_R3?$DynamicVectorClass@PBVTeamTypeClass@@@@8`; `??_R4?$DynamicVectorClass@PBVTeamTypeClass@@@@6B@`; `??_7?$DynamicVectorClass@PBVTeamTypeClass@@@@6B@` |
+| houstype | population-3625 | `?$VectorClass@PAVUnitTypeClass@@@@@8`; `?$DynamicVectorClass@PAVUnitTypeClass@@@@@8`; `?$TypeList@PAVUnitTypeClass@@@@@8`; `?$VectorClass@PAVAircraftTypeClass@@@@@8`; `?$DynamicVectorClass@PAVAircraftTypeClass@@@@@8`; `?$TypeList@PAVAircraftTypeClass@@@@@8` (+3) |
+| infatype | population-3263 | `?$VectorClass@PAVAnimTypeClass@@@@@8`; `?$DynamicVectorClass@PAVAnimTypeClass@@@@@8`; `?$TypeList@PAVAnimTypeClass@@@@@8` |
+| init | population-4400 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| ion | population-4379 | `?$VectorClass@PAVAnimClass@@@@@8`; `?$DynamicVectorClass@PAVAnimClass@@@@@8` |
+| kamikaze | population-3656 | `?$VectorClass@PAVKamikazeControl@@@@@8`; `?$DynamicVectorClass@PAVKamikazeControl@@@@@8` |
+| ldprgmgr | population-4267 | `??_R1A@?0A@A@Unknown535910@@8`; `??_R2Unknown535910@@8`; `??_R3Unknown535910@@8`; `Unknown535910@@@8` |
+| list | population-1635 | `?$VectorClass@PAG@@@8`; `?$DynamicVectorClass@PAG@@@8` |
+| loaddlg | population-4429 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| mapgen | population-4346 | `?$VectorClass@PAUWIN32_FIND_DATA@@@@@8`; `?$DynamicVectorClass@PAUWIN32_FIND_DATA@@@@@8`; `?$DynamicVectorClass@VRect@@@@@8`; `?$VectorClass@VRect@@@@@8` |
+| mixfile | population-3764 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| mouse | population-2666 | `??_R1EOOI@?0A@A@INoticeSink@@8` |
+| mpcoop | population-4359 | `?$VectorClass@PAVMPlayerScoreType@@@@@8`; `?$DynamicVectorClass@PAVMPlayerScoreType@@@@@8` |
+| mschoice | population-2668 | `?$VectorClass@UPoint2D@@@@@8`; `?$DynamicVectorClass@UPoint2D@@@@@8` |
+| msengine | population-4223 | `?$VectorClass@VRect@@@@@8` |
+| multiplayer | population-4359 | `?$VectorClass@PAVMPlayerScoreType@@@@@8`; `?$DynamicVectorClass@PAVMPlayerScoreType@@@@@8` |
+| netshare | population-4258 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| progress | population-3898 | `??_R1A@?0A@A@ProgressScreenClass@@8`; `??_R2ProgressScreenClass@@8`; `??_R3ProgressScreenClass@@8` |
+| radar | population-4448 | `RTacticalClass@@@8`; `?$VectorClass@UPoint2D@@@@@8`; `?$DynamicVectorClass@UPoint2D@@@@@8` |
+| rules | population-3626 | `?$VectorClass@PAVBuildingTypeClass@@@@@8`; `?$DynamicVectorClass@PAVBuildingTypeClass@@@@@8`; `?$TypeList@PAVBuildingTypeClass@@@@@8`; `?$VectorClass@PAVVoxelAnimTypeClass@@@@@8`; `?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@@8`; `?$TypeList@PAVVoxelAnimTypeClass@@@@@8` (+18) |
+| scenario | population-4195 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| scroll | population-4218 | `??_R1EOOI@?0A@A@INoticeSink@@8` |
+| session | population-4457 | `?$VectorClass@PAUUnknownGlobalPacket@@@@@8`; `?$DynamicVectorClass@PAUUnknownGlobalPacket@@@@@8` |
+| sidebar | population-4430 | `?$VectorClass@UPoint2D@@@@@8`; `?$DynamicVectorClass@UPoint2D@@@@@8` |
+| smudtype | population-2570 | `?$VectorClass@PAVSmudgeTypeClass@@@@@8`; `?$DynamicVectorClass@PAVSmudgeTypeClass@@@@@8` |
+| swizzle | population-2710 | `?$VectorClass@USwizzlePointerClass@@@@@8`; `?$DynamicVectorClass@USwizzlePointerClass@@@@@8` |
+| tab | population-4406 | `??_R1EOOI@?0A@A@INoticeSink@@8` |
+| techtype | population-4341 | `?$VectorClass@PAVParticleSystemTypeClass@@@@@8`; `?$DynamicVectorClass@PAVParticleSystemTypeClass@@@@@8`; `?$TypeList@PAVParticleSystemTypeClass@@@@@8`; `?$VectorClass@PAVVoxelAnimTypeClass@@@@@8`; `?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@@8`; `?$TypeList@PAVVoxelAnimTypeClass@@@@@8` (+6) |
+| terrain | population-3691 | `??_R1A@?0A@A@TerrainClass@@8`; `??_R2TerrainClass@@8`; `??_R3TerrainClass@@8` |
+| tiberium | population-4444 | `?$VectorClass@PAVAnimTypeClass@@@@@8`; `?$DynamicVectorClass@PAVAnimTypeClass@@@@@8`; `?$TypeList@PAVAnimTypeClass@@@@@8` |
+| tooltip | population-3429 | `?$VectorClass@PAVToolTip@@@@@8`; `?$DynamicVectorClass@PAVToolTip@@@@@8` |
+| txtlabel2 | population-4360 | `code rows differ under /GR: 006f1b60, 006f20b0, 006f22c0, 006f2d00` |
+| volinfo | population-3962 | `??_R1A@?0A@A@CD@@8`; `??_R2CD@@8`; `??_R3CD@@8` |
+| warhead | population-3520 | `?$VectorClass@PAVAnimTypeClass@@@@@8`; `?$DynamicVectorClass@PAVAnimTypeClass@@@@@8`; `?$TypeList@PAVAnimTypeClass@@@@@8` |
+| waypoint | population-3675 | `?$VectorClass@UWaypointClass@@@@@8`; `?$DynamicVectorClass@UWaypointClass@@@@@8` |
+| wdtmap | population-4107 | `?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@@8`; `?$DynamicVectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@@8`; `?$VectorClass@UCentroid@WorldDominationTour@@@@@8` |
+| weapon | population-2437 | `?$VectorClass@PAVAnimTypeClass@@@@@8`; `?$DynamicVectorClass@PAVAnimTypeClass@@@@@8`; `?$TypeList@PAVAnimTypeClass@@@@@8` |
+| wonline | population-4248 | `INetUtilEvent@WOL@@@8`; `??_R1A@?0A@A@INetUtilEvent@WOL@@8`; `??_R1A@?0A@A@CNetUtilEventSink@@8`; `??_R1A@?0A@A@?$CComObject@VCNetUtilEventSink@@@ATL@@8`; `??_R2?$CComObject@VCNetUtilEventSink@@@ATL@@8`; `??_R3?$CComObject@VCNetUtilEventSink@@@ATL@@8` (+17) |
+| wsproto | population-3655 | `?$VectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@@8`; `?$DynamicVectorClass@PAVWinsockBufferType@WinsockInterfaceClass@@@@@8` |

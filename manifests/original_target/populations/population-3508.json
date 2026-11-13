@@ -4,8 +4,8 @@
     "id": "population-3508",
     "inventory_sha256": "8677572ed066686b8c033dc3c1bb676c744297637c12b771b1e7899115f1fbf7",
     "gaps_sha256": "3c91339d64002cda4ca820f14fc7e762eeb2c64ec795ab8870c6bb6be7e2a6e8",
-    "historical_population_sha256": "4010b1fc876c4af40678fbb49b16828bbd3602106648eafdfc8c2fd037cf2205",
-    "historical_acceptance_sha256": "cbb081282a5faa48db0fb937bb524b3da0171e70a2f23715ce1d016ae544eb63"
+    "historical_population_sha256": "32765d3e80578b6bdbd5d90f9712176df4fec6edafb9a465500e8c6ebd8d4c45",
+    "historical_acceptance_sha256": "ff1566f3aee701d9b58b5e487175c1b17a223f6df749b2d096d157861b7fe633"
   },
   "references": {
     "_unknown_static_rect": 11260096,
@@ -666,7 +666,22 @@
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
-    "??_EWWMouseClass@@UAEPAXI@Z": 7812880
+    "??_EWWMouseClass@@UAEPAXI@Z": 7812880,
+    "??_7type_info@@6B@": 8066532,
+    "??_R0?AVMapClass@@@8": 8181384,
+    "??_R0?AVDisplayClass@@@8": 8181408,
+    "??_R0?AVRadarClass@@@8": 8181440,
+    "??_R0?AVSurface@@@8": 8184496,
+    "??_R0?AVXSurface@@@8": 8184520,
+    "??_R0?AVBSurface@@@8": 8184544,
+    "??_R0?AVCellClass@@@8": 8203352,
+    "??_R0?AVDSurface@@@8": 8217240,
+    "??_R0?AVFoggedObjectClass@@@8": 8225112,
+    "??_R0?AVMSShapeAnim@@@8": 8280088,
+    "??_R0?AVMSPrintAnim@@@8": 8280272,
+    "??_R0?AVTactical@@@8": 8350296,
+    "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
+    "??_R0?AVWWMouseClass@@@8": 8393584
   },
   "regions": [
     {
@@ -678,7 +693,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 23,
       "body_sha256": "9c13401d1f2a61262ed8872106ce1aa2d4630fe9fee8c4bd6df51e7451153192",
@@ -736,7 +752,8 @@
         "/O2",
         "/Ob2",
         "/G5",
-        "/Gy"
+        "/Gy",
+        "/GR"
       ],
       "body_bytes": 1100,
       "body_sha256": "a042e530e009995c051bb87d56ba2961e8509384a5c7c33422237934bd28246d",
