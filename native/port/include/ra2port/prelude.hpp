@@ -108,6 +108,21 @@ static_assert(sizeof(IsoTileRef) == 4, "IsoTileRef keeps the file's 4-byte slot"
 struct factory_tag {};
 constexpr factory_tag factory_alloc = {};
 
+// VC6's (int) of a floating value: _ftol (0x0077F110) stores the x87 value with
+// fistp qword under the game's round-toward-zero control word and returns the low
+// 32 bits. A value outside the 64-bit range (or a NaN) stores the integer
+// indefinite 0x8000000000000000, low half 0; a value between 2^31 and 2^63 wraps.
+// arm64's fcvtzs saturates to INT_MIN/INT_MAX instead (and NaN gives 0), so a
+// table index the original wraps or zeroes comes out INT_MIN natively, which abs()
+// keeps negative (C5: Fast_Atan2 0x004BA600 reading 8 GB before its table).
+inline int x87_ftol(double value)
+{
+    if (!(value >= -9223372036854775808.0 && value < 9223372036854775808.0)) {
+        return 0;
+    }
+    return (int)(unsigned int)(unsigned long long)(long long)value;
+}
+
 }  // namespace ra2port
 
 inline void *operator new(size_t size, ra2port::factory_tag) { return ::operator new(2 * size); }

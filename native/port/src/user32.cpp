@@ -70,6 +70,7 @@ std::vector<HWND> dialog_windows;   // dialogs in creation order (mouse routing:
 int cursor_count = 0;
 int dialogs_shown = 0;   // dialogs from templates shown so far (--run-to `menu`)
 std::vector<DWORD> dialog_show_times;   // when each was shown (scripted input "d<k>+<ms>")
+std::vector<DWORD> dialog_settle_times;   // when the menu had settled after each (scripted input "s<k>+<ms>", C5)
 POINT cursor = {0, 0};
 // The screen size: the desktop until the game sets a DirectDraw display mode.
 int screen_width = 800, screen_height = 600;
@@ -719,6 +720,18 @@ static void exposure_check(const MSG *found, std::chrono::steady_clock::time_poi
     if (activity || (app_active && now - last_peek > milliseconds(animating ? 50 : 3))) idle_since = now;
     animating = found && !activity;
     last_peek = steady_clock::now();
+    // Test runs (C5): the menu has settled once, after the latest dialog was shown, the game
+    // has been reading its queue for 250 ms with no work, input or pending repaint in between
+    // (its slide-in done; only the timed animations go on). Scripted input anchors on it
+    // ("s<k>+<ms>"), so a busy machine that draws the menu slowly waits longer instead of
+    // dumping a half-drawn one.
+    if (dialog_settle_times.size() < dialog_show_times.size() && app_active && !exposure_pending && !hold_presents
+            && now - idle_since >= milliseconds(250) && dialog_shown() && !dialogs_dirty()) {
+        char detail[64];
+        snprintf(detail, sizeof detail, "after dialog %zu shown", dialog_show_times.size());
+        while (dialog_settle_times.size() < dialog_show_times.size()) dialog_settle_times.push_back(now_ms());
+        progress("menu-settled", detail);
+    }
     if (!exposure_pending) return;
     bool shown = false;
     for (HWND d : dialog_windows) if (Window *w = win(d)) shown = shown || w->visible;
@@ -1773,5 +1786,10 @@ extern "C" HWND ra2port_window_at(POINT p, bool enabled_only)
 extern "C" long long ra2port_dialog_shown_ms(int k)
 {
     return k >= 1 && k <= (int)dialog_show_times.size() ? (long long)dialog_show_times[k - 1] : -1;
+}
+// The time the menu had settled after the k-th dialog was shown (exposure_check), -1 until then.
+extern "C" long long ra2port_dialog_settled_ms(int k)
+{
+    return k >= 1 && k <= (int)dialog_settle_times.size() ? (long long)dialog_settle_times[k - 1] : -1;
 }
 extern "C" long long ra2port_now_ms(void) { return (long long)now_ms(); }

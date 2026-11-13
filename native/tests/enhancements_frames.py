@@ -5,7 +5,14 @@ Every enhancement (platform/sdl/enhancements.cpp) is off by default, and the ORI
 preset sets each one back to that default. This test runs the game to the main menu
 three times with the window at 0.75x the picture (RA2_NATIVE_WINDOW_ZOOM, so the picture
 is scaled and the scaling mode shows) and compares the window as drawn
-(RA2_NATIVE_WINDOW_DUMP) once the menu has settled.
+(RA2_NATIVE_WINDOW_DUMP) once the menu has settled: the frames compared are taken after
+the port's `menu-settled` milestone (USER32 saw the menu idle for 250 ms once it was
+shown; the last button's tail still slides in for about half a second after it, timed
+by WM_TIMER, so the frames compared start 2 s after it), not after a wall-clock delay
+from start-up, and the system's focus reports
+are ignored (RA2_NATIVE_IGNORE_FOCUS=1): on a busy machine another game window taking the
+focus made the menu redraw and slide its buttons in again, and slowed menus were dumped
+half drawn (C5).
 
 The settled menu still animates (the button column's lights) on a wall clock, so two
 runs never dump the same animation frame at the same moment. The animated pixels are
@@ -35,10 +42,11 @@ def run(a, tag, enhancements):
     os.makedirs(os.path.join(work, 'write'))
     script = os.path.join(work, 'menu.script')
     with open(script, 'w') as f:
-        f.write('d1+%d quit\n' % a.settle_ms)
+        f.write('s1+%d quit\n' % a.settle_ms)
     env = dict(os.environ)
     env.update({'RA2_GAME_EXE': a.game_exe, 'RA2_NATIVE_MOVIE_SKIP': '1', 'RA2_NATIVE_WINDOW_ZOOM': '0.75',
-                'RA2_NATIVE_WINDOW_DUMP': os.path.join(work, 'w'), 'RA2_NATIVE_WINDOW_DUMP_MS': '500'})
+                'RA2_NATIVE_WINDOW_DUMP': os.path.join(work, 'w'), 'RA2_NATIVE_WINDOW_DUMP_MS': '500',
+                'RA2_NATIVE_IGNORE_FOCUS': '1'})
     env.pop('RA2_NATIVE_ENHANCEMENTS', None)
     if enhancements:
         env['RA2_NATIVE_ENHANCEMENTS'] = enhancements
@@ -49,7 +57,8 @@ def run(a, tag, enhancements):
         f.write(p.stdout)
     dumps = sorted(glob.glob(os.path.join(work, 'w.*.bmp')), key=lambda s: int(s.rsplit('.', 2)[1]))
     settings = [l for l in p.stdout.splitlines() if l.startswith('enhancements: vsync')]
-    return dumps, (settings[0] if settings else '')
+    settled = any(l.startswith('run-to: reached menu-settled') for l in p.stdout.splitlines())
+    return dumps, (settings[0] if settings else ''), settled
 
 
 def pixels(path):
@@ -80,7 +89,7 @@ def main():
     ap.add_argument('--data-dir', default='')
     ap.add_argument('--game-exe', default='')
     ap.add_argument('--work', required=True)
-    ap.add_argument('--settle-ms', type=int, default=9000, help='time on the main menu (the last frames are compared)')
+    ap.add_argument('--settle-ms', type=int, default=5000, help='time on the main menu after it settled (the last frames are compared)')
     ap.add_argument('--compare', type=int, default=6, help='settled frames compared from each run (the last ones)')
     ap.add_argument('--seconds', type=int, default=120)
     a = ap.parse_args()
@@ -94,7 +103,9 @@ def main():
     bad = []
     for tag, want in (('default', 'vsync off, scaling sharp'), ('original', 'vsync off, scaling sharp'),
                       ('enhanced', 'vsync on, scaling smooth')):
-        dumps, settings = results[tag]
+        dumps, settings, settled = results[tag]
+        if not settled:
+            bad.append('%s: the menu never settled (no menu-settled milestone; see %s)' % (tag, os.path.join(a.work, tag, 'run.log')))
         if len(dumps) < a.compare:
             bad.append('%s: %d frames dumped, %d needed (see %s)' % (tag, len(dumps), a.compare, os.path.join(a.work, tag, 'run.log')))
         if want not in settings:

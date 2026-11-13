@@ -2597,6 +2597,27 @@
    "verified": true
   },
   {
+   "source": "src/recovered/fastmath.cpp",
+   "old": "    int index = abs((int)(number / unknown_atan_step_817df8));\n",
+   "new": "    int index = abs(ra2port::x87_ftol((double)value / unknown_atan_step_817df8));   /* NATIVE: _ftol of the unnarrowed x87 quotient (C5) */\n",
+   "why": "arm64's float-to-int conversion (fcvtzs) saturates where VC6's _ftol (0x0077F110: fistp qword under the game's round-toward-zero control word, low 32 bits returned) wraps or stores the integer indefinite: for a quotient at or beyond -2^31 (a projectile falling almost straight down: TVelocity3D::Get_Pitch passes Z over a horizontal speed near 0) clang gives INT_MIN, abs() keeps it negative under -fwrapv, the index passes the < 0x1001 test and the table read lands 8 GB before the table (C4 campaign sweep, ALL11T load: SIGSEGV in Fast_Atan2 at 0xffffffff00ff3080, the table's address - 2^33). ra2port::x87_ftol (prelude.hpp) converts as _ftol does. The original Fast_Atan (0x004BA5B0: fld qword value, fdiv dword step, call _ftol) divides the double argument unnarrowed in the x87 at 53-bit precision; Fast_Atan_Float (0x004BAC50: fld dword value, fdiv dword step, call _ftol) divides its float argument the same way. Natively the quotient is taken in double, as in the Scout1281 fastmath fixups. Native-only (VC6 compiles the accepted text to the original); never migrated into src/.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/fastmath.cpp",
+   "old": "    int index = abs((int)(fy / fx / unknown_atan_step_817df8));\n",
+   "new": "    int index = abs(ra2port::x87_ftol((double)fy / fx / unknown_atan_step_817df8));   /* NATIVE: _ftol of the x87 quotient (C5) */\n",
+   "why": "arm64's float-to-int conversion (fcvtzs) saturates where VC6's _ftol (0x0077F110: fistp qword under the game's round-toward-zero control word, low 32 bits returned) wraps or stores the integer indefinite: for a quotient at or beyond -2^31 (a projectile falling almost straight down: TVelocity3D::Get_Pitch passes Z over a horizontal speed near 0) clang gives INT_MIN, abs() keeps it negative under -fwrapv, the index passes the < 0x1001 test and the table read lands 8 GB before the table (C4 campaign sweep, ALL11T load: SIGSEGV in Fast_Atan2 at 0xffffffff00ff3080, the table's address - 2^33). ra2port::x87_ftol (prelude.hpp) converts as _ftol does. The original Fast_Atan2 (0x004BA600: fld dword fy, fdiv dword fx, fdiv dword step, call _ftol) and Fast_Atan2_Float (0x004BABA0, the same sequence) divide in the x87 at 53-bit precision; clang divided in float. Natively the quotient is taken in double. Native-only; never migrated into src/.",
+   "verified": true
+  },
+  {
+   "source": "src/recovered/fastmath.cpp",
+   "old": "        result = unknown_atan_table_813df4[index];\n",
+   "new": "        result = unknown_atan_table_813df4[index & 0x3FFFFFFF];   /* NATIVE: the x86 address index*4 + table wraps at 32 bits (C5) */\n",
+   "why": "The four arctangent readers (0x004BA5B0, 0x004BA600, 0x004BABA0, 0x004BAC50) load `fld dword [eax*4 + 0x813df4]` after `cdq; xor; sub` (abs) and `cmp eax, 0x1001; jge`. The one negative index that passes the test, abs(INT_MIN) = INT_MIN (a _ftol result of -2^31 modulo 2^32), addresses 0x813df4 + 0x200000000, which the 32-bit address arithmetic wraps to entry 0. Natively the index is reduced the same way (identical for every index 0..0x1000). Native-only; never migrated into src/.",
+   "verified": true
+  },
+  {
    "source": "src/recovered/uicmnds.cpp",
    "old": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, int argument);",
    "new": "DynamicVectorClass<TechnoClass *> *__fastcall Unknown_006F69F0(UnknownTest test, intptr_t argument);",
