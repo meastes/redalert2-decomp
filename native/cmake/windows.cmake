@@ -79,8 +79,39 @@ function(ra2_windows_game_link target)
   # The main thread's stack: 8 MiB, as on macOS (Windows' default 1 MiB overflows in
   # the start-up path).
   target_link_options(${target} PRIVATE "LINKER:--stack,8388608")
+  # The static initialisers in link order, the original's _initterm order (the units'
+  # order), as on macOS: the mingw-w64 runtime runs them backwards (ctors_win.c).
+  target_sources(${target} PRIVATE "${ra2_win_dir}/ctors_win.c")
   target_link_libraries(${target} PRIVATE ws2_32 iphlpapi winmm shell32 ole32 uuid)
   if(RA2_WINDOWS_GUI)
     target_link_options(${target} PRIVATE -mwindows)
   endif()
 endfunction()
+
+# The game checks on the Mac (CMakeLists.txt: native-census, native-enhancements-frames,
+# native-enhancements-settings): the .exe runs under Wine in a fresh prefix of each test's
+# own under the build folder (tests/wine.py), and the test is skipped when no Wine is
+# found. Wine is a local test host, never shipped: RA2_NATIVE_WINE (cache or environment),
+# else `wine` on PATH, else the Wine bundle kept under the main checkout's private/tools.
+set(RA2_NATIVE_WINE "$ENV{RA2_NATIVE_WINE}" CACHE FILEPATH "Wine for the Windows build's checks on the Mac (optional; tests skip without it)")
+if(NOT RA2_NATIVE_WINE)
+  find_program(ra2_wine_found wine)
+  if(ra2_wine_found)
+    set(RA2_NATIVE_WINE "${ra2_wine_found}")
+  else()
+    get_filename_component(ra2_checkout "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+    string(REGEX REPLACE "/\\.claude/worktrees/[^/]+$" "" ra2_main_checkout "${ra2_checkout}")
+    foreach(root IN ITEMS "${ra2_checkout}" "${ra2_main_checkout}")
+      set(candidate "${root}/private/tools/wine-11.18/Wine Devel.app/Contents/Resources/wine/bin/wine")
+      if(EXISTS "${candidate}")
+        set(RA2_NATIVE_WINE "${candidate}")
+        break()
+      endif()
+    endforeach()
+  endif()
+endif()
+foreach(check census frames settings)
+  set(ra2_wine_args_${check} --wine-prefix "${CMAKE_CURRENT_BINARY_DIR}/wine/${check}" --wine "${RA2_NATIVE_WINE}")
+endforeach()
+# The link-closure baseline is the Mac link's: Win64's long long is the Mac's long.
+set(ra2_closure_check_args --target=windows)
