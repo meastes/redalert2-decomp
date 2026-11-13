@@ -690,8 +690,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_004b53d012FUN_004100c0Eiii",
-   "name": "seed_004b53d0::FUN_004100c0(int, int, int)",
+   "symbol": "__ZN13seed_004b53d013Save_004100c0Eiii",
+   "name": "seed_004b53d0::Save_004100c0(int, int, int)",
    "cls": "cxx-function"
   },
   {
@@ -710,8 +710,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00537bf012FUN_004100c0Eiii",
-   "name": "seed_00537bf0::FUN_004100c0(int, int, int)",
+   "symbol": "__ZN13seed_00537bf013Save_004100c0Eiii",
+   "name": "seed_00537bf0::Save_004100c0(int, int, int)",
    "cls": "cxx-function"
   },
   {
@@ -720,18 +720,18 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0053b19012FUN_0053b770Ev",
-   "name": "seed_0053b190::FUN_0053b770()",
+   "symbol": "__ZN13seed_0053b19015Dialog_0053b770Ev",
+   "name": "seed_0053b190::Dialog_0053b770()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0053b1b012FUN_0053b770Ev",
-   "name": "seed_0053b1b0::FUN_0053b770()",
+   "symbol": "__ZN13seed_0053b1b015Dialog_0053b770Ev",
+   "name": "seed_0053b1b0::Dialog_0053b770()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0053b1e012FUN_0053b770Ev",
-   "name": "seed_0053b1e0::FUN_0053b770()",
+   "symbol": "__ZN13seed_0053b1e015Dialog_0053b770Ev",
+   "name": "seed_0053b1e0::Dialog_0053b770()",
    "cls": "cxx-function"
   },
   {
@@ -955,8 +955,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_006f58e015Callee_005b4da012FUN_005b4da0Eiiiiiii",
-   "name": "seed_006f58e0::Callee_005b4da0::FUN_005b4da0(int, int, int, int, int, int, int)",
+   "symbol": "__ZN13seed_006f58e015Callee_005b4da020Add_Message_005b4da0Eiiiiiii",
+   "name": "seed_006f58e0::Callee_005b4da0::Add_Message_005b4da0(int, int, int, int, int, int, int)",
    "cls": "cxx-function"
   },
   {
