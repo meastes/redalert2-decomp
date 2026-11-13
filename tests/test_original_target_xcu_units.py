@@ -65,6 +65,19 @@ class XcuUnitsTest(unittest.TestCase):
         self.assertEqual(set(xcu_units.FLAG_TIERS) | {'single', 'stay', 'group'}, set(xcu_units.TIERS))
 
 
+class LiftGroupsTest(unittest.TestCase):
+    def test_one_group_one_tier(self):
+        records = [dict(file='a', tier='xcu-prefix', unit='u', reason='r'),
+                   dict(file='b', tier='xcu-exclusion', unit='u', reason='r'),
+                   dict(file='c', tier='xcu-prefix+map', unit='u', reason='r'),
+                   dict(file='d', tier='xcu-prefix', unit='v', reason='r'),       # another group
+                   dict(file='e', tier='stay', unit=None, reason='r')]
+        out = {r['file']: r['tier'] for r in xcu_units.lift_groups(
+            records, {'a': 'p1', 'b': 'p1', 'c': 'p1', 'e': 'p1', 'd': 'p2'})}
+        self.assertEqual(out, {'a': 'xcu-exclusion', 'b': 'xcu-exclusion', 'c': 'xcu-exclusion',
+                               'd': 'xcu-prefix', 'e': 'stay'})
+
+
 class XcuJoinTest(unittest.TestCase):
     """refile_unit.py join-xcu placement, the unit_evidence flag (canonical) and its STATUS lines."""
 
