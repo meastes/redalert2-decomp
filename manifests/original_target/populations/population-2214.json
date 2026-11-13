@@ -4,8 +4,8 @@
     "id": "population-2214",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "8992591e4a8b652611fa61a83bfb88d8df3d7b9d5a38403f488c83543c029e3f",
-    "historical_acceptance_sha256": "cf3da3c0f75fde8642bd62063a6c4c3740e2ae4b95b4b47a8510ea158fb34ac2",
+    "historical_population_sha256": "279ab06be7c7d3a420566f0aac0135f113c5624e3b8cd3ccf6ae9d4c5893e1a7",
+    "historical_acceptance_sha256": "b573b0f4016aa63a340740d1d61d7de39588402e0d5cc9548c12d00ca47da011",
     "separate_units": true
   },
   "references": {
@@ -349,7 +349,7 @@
     "__imp__SetTimer@16": 7972052,
     "__imp__SetTimer": 7972052,
     "__imp__timeGetTime": 7972132,
-    "??1PacketField_004BAD50@@QAE@XZ": 4960352,
+    "??1FieldClass@@QAE@XZ": 4960352,
     "?Unknown_004F52B0@UnknownHouse_00610770@@QAE_NXZ": 5198512,
     "?unknown_player_a35db4@@3PAUUnknownHouse_00610770@@A": 10706356,
     "?unknown_list_a76648@@3V?$DynamicVectorClass@PAUUnknownItem_006142f0@@@@A": 10970696,
@@ -2990,7 +2990,7 @@
     "?Clone@CStreamClass@@UAGJPAPAUIStream@@@Z": 4804560,
     "?Clone@EnumConnectionsClass@@UAGJPAPAUIEnumConnections@@@Z": 4793232,
     "?Clone@EnumConnectionPointsClass@@UAGJPAPAUIEnumConnectionPoints@@@Z": 4795680,
-    "?unknown_object_84e8d0@@3VUnknown84E8D0@@A": 8710352,
+    "?unknown_object_84e8d0@@3VBeaconManagerClass@@A": 8710352,
     "?unknown_14@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525040,
     "?unknown_10@CampaignProperties@WorldDominationTour@@QBE?AVWstring@@XZ": 7525088,
     "?Set_Server_00739920@PlayerProfile@@QAEXABVWstring@@@Z": 7575840,

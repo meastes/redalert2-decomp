@@ -192,7 +192,7 @@
    "padding_bytes": 1
   },
   {
-   "symbol": "?FUN_0051fc70@seed_0051fc70@@YA_NXZ",
+   "symbol": "?unknown_nuke_flash_state_2_0051fc70@seed_0051fc70@@YA_NXZ",
    "entry": "0051fc70",
    "body_bytes": 15,
    "padding_bytes": 1
@@ -971,6 +971,10 @@
    "address": "00a40d2c"
   },
   {
+   "symbol": "?Get_Explosion_Z_0047fcc0@@YGHUCoordStruct@@@Z",
+   "address": "0047fcc0"
+  },
+  {
    "symbol": "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A",
    "address": "00a32298"
   },
@@ -1045,10 +1049,6 @@
   {
    "symbol": "?Unknown_0047F600@@YIXUCoordStruct@@HPAVWarheadTypeClass@@HH@Z",
    "address": "0047f600"
-  },
-  {
-   "symbol": "?Unknown_0047FCC0@@YGHUCoordStruct@@@Z",
-   "address": "0047fcc0"
   },
   {
    "symbol": "?Unknown_0049E5E0@DisplayClass@@QAEXXZ",
@@ -1127,14 +1127,6 @@
    "address": "004ba410"
   },
   {
-   "symbol": "_DAT_00a5193c",
-   "address": "00a5193c"
-  },
-  {
-   "symbol": "_DAT_00a5193c",
-   "address": "00a5193c"
-  },
-  {
    "symbol": "__CIpow",
    "address": "007821b0"
   },
@@ -1149,6 +1141,14 @@
   {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_nuke_flash_state_00a5193c",
+   "address": "00a5193c"
+  },
+  {
+   "symbol": "_nuke_flash_state_00a5193c",
+   "address": "00a5193c"
   },
   {
    "symbol": "_release_buffer_520f00",
@@ -1399,7 +1399,7 @@
    "site": "0053d890",
    "target": "0051fc70",
    "symbol": "?Unknown_0051FC70@@YA_NXZ",
-   "module_symbol": "?FUN_0051fc70@seed_0051fc70@@YA_NXZ"
+   "module_symbol": "?unknown_nuke_flash_state_2_0051fc70@seed_0051fc70@@YA_NXZ"
   },
   {
    "site": "004fc9e0",

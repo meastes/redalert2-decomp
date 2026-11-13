@@ -13,67 +13,67 @@
  "compile_group": 146,
  "code": [
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDD@Z",
+   "symbol": "??0FieldClass@@QAE@PBDD@Z",
    "entry": "004bad50",
    "body_bytes": 84,
    "padding_bytes": 12
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "entry": "004badb0",
    "body_bytes": 84,
    "padding_bytes": 12
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDF@Z",
+   "symbol": "??0FieldClass@@QAE@PBDF@Z",
    "entry": "004bae10",
    "body_bytes": 84,
    "padding_bytes": 12
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDG@Z",
    "entry": "004bae70",
    "body_bytes": 84,
    "padding_bytes": 12
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "entry": "004baed0",
    "body_bytes": 84,
    "padding_bytes": 12
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "entry": "004baf30",
    "body_bytes": 84,
    "padding_bytes": 12
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+   "symbol": "??0FieldClass@@QAE@PBD0@Z",
    "entry": "004baf90",
    "body_bytes": 99,
    "padding_bytes": 13
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "entry": "004bb000",
    "body_bytes": 90,
    "padding_bytes": 6
   },
   {
-   "symbol": "??1PacketField_004BAD50@@QAE@XZ",
+   "symbol": "??1FieldClass@@QAE@XZ",
    "entry": "004bb060",
    "body_bytes": 24,
    "padding_bytes": 8
   },
   {
-   "symbol": "?Host_To_Network_004BB080@PacketField_004BAD50@@QAEXXZ",
+   "symbol": "?Host_To_Network_004BB080@FieldClass@@QAEXXZ",
    "entry": "004bb080",
    "body_bytes": 108,
    "padding_bytes": 4
   },
   {
-   "symbol": "?Network_To_Host_004BB0F0@PacketField_004BAD50@@QAEXXZ",
+   "symbol": "?Network_To_Host_004BB0F0@FieldClass@@QAEXXZ",
    "entry": "004bb0f0",
    "body_bytes": 108,
    "padding_bytes": 4
@@ -89,349 +89,349 @@
  "references_in": [
   {
    "site": "00602a60",
-   "symbol": "??1PacketField_004BAD50@@QAE@XZ",
+   "symbol": "??1FieldClass@@QAE@XZ",
    "target": "004bb060",
    "function_entry": true
   },
   {
    "site": "00602aa0",
-   "symbol": "?Network_To_Host_004BB0F0@PacketField_004BAD50@@QAEXXZ",
+   "symbol": "?Network_To_Host_004BB0F0@FieldClass@@QAEXXZ",
    "target": "004bb0f0",
    "function_entry": true
   },
   {
    "site": "00602bb0",
-   "symbol": "?Host_To_Network_004BB080@PacketField_004BAD50@@QAEXXZ",
+   "symbol": "?Host_To_Network_004BB080@FieldClass@@QAEXXZ",
    "target": "004bb080",
    "function_entry": true
   },
   {
    "site": "00602bb0",
-   "symbol": "?Network_To_Host_004BB0F0@PacketField_004BAD50@@QAEXXZ",
+   "symbol": "?Network_To_Host_004BB0F0@FieldClass@@QAEXXZ",
    "target": "004bb0f0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "target": "004baed0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "target": "004badb0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "target": "004badb0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "target": "004badb0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "target": "004badb0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "target": "004badb0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+   "symbol": "??0FieldClass@@QAE@PBD0@Z",
    "target": "004baf90",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "target": "004baed0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "target": "004baed0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDD@Z",
+   "symbol": "??0FieldClass@@QAE@PBDD@Z",
    "target": "004bad50",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "target": "004baed0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "target": "004baed0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDD@Z",
+   "symbol": "??0FieldClass@@QAE@PBDD@Z",
    "target": "004bad50",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+   "symbol": "??0FieldClass@@QAE@PBD0@Z",
    "target": "004baf90",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+   "symbol": "??0FieldClass@@QAE@PBD0@Z",
    "target": "004baf90",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "target": "004badb0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "target": "004baed0",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "target": "004bb000",
    "function_entry": true
   },
   {
    "site": "00698d00",
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "target": "004baf30",
    "function_entry": true
   }

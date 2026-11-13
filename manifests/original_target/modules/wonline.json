@@ -5330,6 +5330,10 @@
    "address": "00737af0"
   },
   {
+   "symbol": "?Char_To_Wide_006fa0c0@@YIXPAGPBDH@Z",
+   "address": "006fa0c0"
+  },
+  {
    "symbol": "?Clear@WWKeyboardClass@@QAEXXZ",
    "address": "005329f0"
   },
@@ -5752,6 +5756,10 @@
   {
    "symbol": "?Narrow_Copy_00771280@@YI?AVWstring@@ABVWideString@@@Z",
    "address": "00771280"
+  },
+  {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
   },
   {
    "symbol": "?No_Observer_Slot_005c9490@@YA_NXZ",
@@ -6342,28 +6350,12 @@
    "address": "00698d00"
   },
   {
-   "symbol": "?Unknown_006FA0C0@@YIXPAGPBDH@Z",
-   "address": "006fa0c0"
-  },
-  {
-   "symbol": "?Unknown_006FA120@@YIPADPBG@Z",
-   "address": "006fa120"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
-  },
-  {
    "symbol": "?Unknown_006fa0f0@@YIXPADPBGH@Z",
    "address": "006fa0f0"
   },
   {
    "symbol": "?Unknown_007357E0@@YIXPAXH@Z",
    "address": "007357e0"
-  },
-  {
-   "symbol": "?Unknown_00735940@@YIPAXH@Z",
-   "address": "00735940"
   },
   {
    "symbol": "?Unknown_007359e0@@YIHPAUHWND__@@P6A_NXZHHH@Z",
@@ -6510,6 +6502,10 @@
    "address": "00739470"
   },
   {
+   "symbol": "?WS_Find_Dialog_00735940@@YIPAXH@Z",
+   "address": "00735940"
+  },
+  {
    "symbol": "?WWKeyboard@@3PAVWWKeyboardClass@@A",
    "address": "00832468"
   },
@@ -6528,6 +6524,10 @@
   {
    "symbol": "?Wide_To_7_Bit@@YI?AVWstring@@ABVWideString@@@Z",
    "address": "007715d0"
+  },
+  {
+   "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
+   "address": "006fa120"
   },
   {
    "symbol": "?Widen_Text_006fa0c0@@YIXPAGPBDH@Z",

@@ -1085,8 +1085,16 @@
    "address": "0066e2a0"
   },
   {
+   "symbol": "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ",
+   "address": "006f1f30"
+  },
+  {
    "symbol": "?Is_Surface_Lost@DSurface@@QAE_NXZ",
    "address": "004aaee0"
+  },
+  {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
   },
   {
    "symbol": "?String_Pixel_Width@BitFontClass@@QBEHPBGH@Z",
@@ -1107,14 +1115,6 @@
   {
    "symbol": "?Unknown_006715D0@UnknownSessionState@@QAEHH@Z",
    "address": "006715d0"
-  },
-  {
-   "symbol": "?Unknown_006F1F30@@YI?AVRect@@XZ",
-   "address": "006f1f30"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
   },
   {
    "symbol": "?Unknown_Load_Shape_00495270@@YIPBXPBDAA_N@Z",

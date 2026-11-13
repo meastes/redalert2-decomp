@@ -2083,6 +2083,10 @@
    "address": "00410180"
   },
   {
+   "symbol": "?Get_Explosion_Z_0047fcc0@@YGHUCoordStruct@@@Z",
+   "address": "0047fcc0"
+  },
+  {
    "symbol": "?Get_Height_GL@MapClass@@QAEHABUCoordStruct@@@Z",
    "address": "0055a280"
   },
@@ -2251,6 +2255,10 @@
    "address": "00434370"
   },
   {
+   "symbol": "?Set_Tactical_Position_006a66b0@Tactical@@QAEXABUCoordStruct@@@Z",
+   "address": "006a66b0"
+  },
+  {
    "symbol": "?Set_Weapon_Type@BulletClass@@QAEXPAVWeaponTypeClass@@@Z",
    "address": "00463ba0"
   },
@@ -2321,10 +2329,6 @@
   {
    "symbol": "?Unknown_0047F600@@YIXUCoordStruct@@HPAVWarheadTypeClass@@HH@Z",
    "address": "0047f600"
-  },
-  {
-   "symbol": "?Unknown_0047FCC0@@YGHUCoordStruct@@@Z",
-   "address": "0047fcc0"
   },
   {
    "symbol": "?Unknown_0049CC20@DisplayClass@@QAEXXZ",
@@ -2433,10 +2437,6 @@
   {
    "symbol": "?Unknown_006A17B0@TabClass@@QAEXXZ",
    "address": "006a17b0"
-  },
-  {
-   "symbol": "?Unknown_006A66B0@Tactical@@QAEXABUCoordStruct@@@Z",
-   "address": "006a66b0"
   },
   {
    "symbol": "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z",

@@ -40,10 +40,10 @@ class TeamTypeClass;
 // An object at 0x00839EA0 told when a unit leaves a cell (FootClass slot 52;
 // hypothesis).
 struct Point2D;
-struct UnknownTracker839EA0 {
+struct AircraftTrackerClass {
     void Unknown_004128A0(CellClass *cell, int radius); // original4128A0, thiscall/RET8
 
-    ~UnknownTracker839EA0();
+    ~AircraftTrackerClass();
     // Known spatial-vector prefix:400 bins at stride18h, then a query working list.
     // Original base-vector RTTI79A7FC is VectorClass<TechnoClass *>; the 0x2598-byte global ends at83C438. Owner name remains a hypothesis.
     DynamicVectorClass<TechnoClass *> Bins[400];
@@ -59,12 +59,12 @@ struct UnknownTracker839EA0 {
 
     void Unknown_00413310(TechnoClass *foot);    // 0x00413310
     // Drops a detached infantry, unit or aircraft (0x004131D0; Detach_This_From_All).
-    void Unknown_004131D0(AbstractClass *target);
+    void Detach_004131d0(AbstractClass *target);
     void Unknown_004131E0(FootClass *foot);    // 0x004131E0 (a unit arrives; FootClass slot 53)
     bool Unknown_004132E0(FootClass *foot);    // 0x004132E0
     void Update_00413600(TechnoClass *foot, Cell from, Cell to);    // 0x00413600 (a unit moves from one cell to another)
 };
-extern UnknownTracker839EA0 unknown_tracker_839ea0;
+extern AircraftTrackerClass unknown_tracker_839ea0;
 // An object found by cell (0x00710160 searches the list at 0x00AD074C for
 // one whose cell, +0xE0, matches; FootClass slot 77; hypothesis).
 struct UnknownCellObject710160 {

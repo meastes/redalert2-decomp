@@ -2048,6 +2048,10 @@
    "address": "005bb5d0"
   },
   {
+   "symbol": "?EditBeaconMessage_0042ec20@BeaconManagerClass@@QAEXPBGHH_N@Z",
+   "address": "0042ec20"
+  },
+  {
    "symbol": "?Enable@ToolTipManager@@QAEX_N@Z",
    "address": "006eb480"
   },
@@ -2138,6 +2142,10 @@
   {
    "symbol": "?Modem_Signoff@@YIXXZ",
    "address": "005cea90"
+  },
+  {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
   },
   {
    "symbol": "?Num_Connections@IPXManagerClass@@UAEHXZ",
@@ -2244,19 +2252,15 @@
    "address": "00a35d48"
   },
   {
-   "symbol": "?Unknown_0042E370@Unknown84E8D0@@QAEXHUCoordStruct@@H@Z",
+   "symbol": "?Unknown_0042E370@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z",
    "address": "0042e370"
   },
   {
-   "symbol": "?Unknown_0042E990@Unknown84E8D0@@QAEXHH@Z",
+   "symbol": "?Unknown_0042E990@BeaconManagerClass@@QAEXHH@Z",
    "address": "0042e990"
   },
   {
-   "symbol": "?Unknown_0042EC20@Unknown84E8D0@@QAEXPBGHH_N@Z",
-   "address": "0042ec20"
-  },
-  {
-   "symbol": "?Unknown_0042e830@@YIXPAVUnknown84E8D0@@@Z",
+   "symbol": "?Unknown_0042e830@@YIXPAVBeaconManagerClass@@@Z",
    "address": "0042e830"
   },
   {
@@ -2320,18 +2324,6 @@
    "address": "00672e70"
   },
   {
-   "symbol": "?Unknown_006FA0F0@@YIXPADPBGH@Z",
-   "address": "006fa0f0"
-  },
-  {
-   "symbol": "?Unknown_006FA120@@YIPADPBG@Z",
-   "address": "006fa120"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
-  },
-  {
    "symbol": "?Unknown_006f6780@@YIXI@Z",
    "address": "006f6780"
   },
@@ -2358,6 +2350,14 @@
   {
    "symbol": "?WWMouse@@3PAVMouse@@A",
    "address": "00839c68"
+  },
+  {
+   "symbol": "?WideToCharString_006fa0f0@@YIXPADPBGH@Z",
+   "address": "006fa0f0"
+  },
+  {
+   "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
+   "address": "006fa120"
   },
   {
    "symbol": "?Windows_Message_Handler@@YAXXZ",
@@ -2628,7 +2628,7 @@
    "address": "00a71050"
   },
   {
-   "symbol": "?unknown_object_84e8d0@@3VUnknown84E8D0@@A",
+   "symbol": "?unknown_object_84e8d0@@3VBeaconManagerClass@@A",
    "address": "0084e8d0"
   },
   {

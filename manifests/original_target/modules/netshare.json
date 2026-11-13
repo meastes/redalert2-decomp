@@ -324,7 +324,7 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "?FUN_005c8680@seed_005c8680@@YI_NH@Z",
+   "symbol": "?unknown_is_host_player_005c8680@seed_005c8680@@YI_NH@Z",
    "entry": "005c8680",
    "body_bytes": 28,
    "padding_bytes": 4
@@ -4488,7 +4488,7 @@
   },
   {
    "site": "005bbdd0",
-   "symbol": "?FUN_005c8680@seed_005c8680@@YI_NH@Z",
+   "symbol": "?unknown_is_host_player_005c8680@seed_005c8680@@YI_NH@Z",
    "target": "005c8680",
    "function_entry": true
   },
@@ -4759,6 +4759,10 @@
    "address": "005bc940"
   },
   {
+   "symbol": "?Char_To_Wide_006fa0c0@@YIXPAGPBDH@Z",
+   "address": "006fa0c0"
+  },
+  {
    "symbol": "?Close@BufferIOFileClass@@UAEXXZ",
    "address": "0042fda0"
   },
@@ -4997,6 +5001,10 @@
   {
    "symbol": "?Narrow_Copy_00771280@@YI?AVWstring@@ABVWideString@@@Z",
    "address": "00771280"
+  },
+  {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
   },
   {
    "symbol": "?Num_Send@NullModemClass@@QAEHXZ",
@@ -5243,18 +5251,6 @@
    "address": "0068b410"
   },
   {
-   "symbol": "?Unknown_006FA0C0@@YIXPAGPBDH@Z",
-   "address": "006fa0c0"
-  },
-  {
-   "symbol": "?Unknown_006FA120@@YIPADPBG@Z",
-   "address": "006fa120"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
-  },
-  {
    "symbol": "?Unknown_007357E0@@YIXPAXH@Z",
    "address": "007357e0"
   },
@@ -5297,6 +5293,10 @@
   {
    "symbol": "?Value_011c_00672a10@UnknownSessionState@@QAEHXZ",
    "address": "00672a10"
+  },
+  {
+   "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
+   "address": "006fa120"
   },
   {
    "symbol": "?Window_Rect_In_Main_Client@@YIHPAUHWND__@@PAURECT@@@Z",

@@ -2411,10 +2411,6 @@
    "address": "006d4880"
   },
   {
-   "symbol": "?FUN_006d8e80@seed_0070a240@@YIIXZ",
-   "address": "006d8e80"
-  },
-  {
    "symbol": "?Fall_From_Height@ObjectClass@@UAEXXZ",
    "address": "005d2ac0"
   },
@@ -2489,6 +2485,10 @@
   {
    "symbol": "?Get_Entry@INIClass@@QBEPBDPBDH@Z",
    "address": "0050ce00"
+  },
+  {
+   "symbol": "?Get_Explosion_Z_0047fcc0@@YGHUCoordStruct@@@Z",
+   "address": "0047fcc0"
   },
   {
    "symbol": "?Get_Height@ObjectClass@@UBEHXZ",
@@ -2641,6 +2641,10 @@
   {
    "symbol": "?Is_Human_Player@HouseClass@@QAE_NXZ",
    "address": "004f52f0"
+  },
+  {
+   "symbol": "?Is_Immobilized_006d8e80@seed_0070a240@@YIIXZ",
+   "address": "006d8e80"
   },
   {
    "symbol": "?Is_Inactive@ObjectClass@@UBE_NXZ",
@@ -2989,10 +2993,6 @@
   {
    "symbol": "?Unknown_0047F600@@YIXUCoordStruct@@HPAVWarheadTypeClass@@HH@Z",
    "address": "0047f600"
-  },
-  {
-   "symbol": "?Unknown_0047FCC0@@YGHUCoordStruct@@@Z",
-   "address": "0047fcc0"
   },
   {
    "symbol": "?Unknown_0049CB70@DisplayClass@@QAE?AUCoordStruct@@ABU2@_N@Z",

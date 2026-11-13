@@ -1332,7 +1332,7 @@ top:
                     unknown_5159b0(0, true);
                     break;
                 case 8: {
-                    new (&unknown_scenario_checkpoint_00855a90) ScenarioCheckpoint_004B5A70;
+                    new (&unknown_scenario_checkpoint_00855a90) EnvironmentClass;
                     unknown_id_source_a3d290->unknown_224c = Choose_Campaign();
                     if (unknown_id_source_a3d290->unknown_224c == -1) {
                         process = true;

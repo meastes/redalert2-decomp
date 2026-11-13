@@ -4,8 +4,8 @@
     "id": "population-2679",
     "inventory_sha256": "3af864b095381b52596821fc72a61d7cf1f3cae7e018c830daf463f66374c209",
     "gaps_sha256": "97d87df891be20df62c8c7e711b33cf7416971096437f14a139c7760ae370efc",
-    "historical_population_sha256": "05f28f873415e77b10256842f4189bdf74a8bed867d146464ef49e75729beef0",
-    "historical_acceptance_sha256": "73e8fb374b33d90c68be0ad43c4739dc1b88a12e6d62576f1012474c7dc257e2"
+    "historical_population_sha256": "5aa5f29dd96f05ebcebd8b7f301c0b698e2fefc396c76a23316f3132776692f6",
+    "historical_acceptance_sha256": "7169c19d9cda1ce360729859c44763a619e306eeca60307d1264fc430f1c6f48"
   },
   "references": {
     "?unknown_map_regions_a6fd28@@3V?$DynamicVectorClass@PAVMapRegionClass@@@@A": 10943784,
@@ -1850,7 +1850,7 @@
     "?unknown_adjacent_851a70@@3QBVCell@@B": 8723056,
     "?ID@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEHPBQBVTechnoTypeClass@@@Z": 4956304,
     "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "?Fill@ZBuffer@@QAEXG@Z": 7823712,
     "??_7?$DynamicVectorClass@PAUDDSURFACEDESC@@@@6B@": 7989092,
     "?Set_00434820@CoordStruct@@QAEAAU1@HHH@Z": 4409376,

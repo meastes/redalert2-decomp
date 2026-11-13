@@ -4,8 +4,8 @@
     "id": "population-3477",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "3f3561f8e35c58842e5541b762b739733a8a292931259ebf0274c216a562d1e1",
-    "historical_acceptance_sha256": "18a6dd938269f70af6a31fa6a46aef58fd4f83eac34fc177b73d23a153341bb0"
+    "historical_population_sha256": "263dbd14c70246a5faf4be71d199e67a5d441858b29c91f9f8c56a8e4edf9266",
+    "historical_acceptance_sha256": "17b54b613e606f2719f32a769989de14a155fd08f66f1c18c6fac892d46e4a71"
   },
   "references": {
     "?get@Leaf_401170@@QAEXXZ": 4198768,
@@ -702,7 +702,7 @@
     "?get@Leaf_5eac20@@QAEXXZ": 6204448,
     "?get@Leaf_601410@@QAEIXZ": 6296592,
     "?get@Leaf_601780@@QAEII@Z": 6297472,
-    "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z": 6302352,
+    "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z": 6302352,
     "?get@Leaf_6055a0@@QAEPAXI@Z": 6313376,
     "?get@Leaf_6055f0@@QAEPAXI@Z": 6313456,
     "?get@Leaf_605710@@QAEPAXI@Z": 6313744,

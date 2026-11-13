@@ -4,8 +4,8 @@
     "id": "population-3118",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "9759cd056cbd4c84f8d10cf572d595d96400c55c3869a6b8a43cdc6582b7bd43",
-    "historical_acceptance_sha256": "cd7b5f93065c00ca7c4df495b500e1fe57424b011acf5ae7eb24ebe6007f9dfc"
+    "historical_population_sha256": "e812fa617ebaa0831e8965dc8a0e9cf35280e31b27f0a1031bdfc1e715cb46ed",
+    "historical_acceptance_sha256": "402110b1cb69807b954d585d2fbacb4d44a3244de0b60a9bf8fc0bfe331cc421"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -2210,7 +2210,7 @@
     "?Blit@?$RLEBlitTransLucent25AlphaZReadWrite@G@@UBEXPAXPBXHHH00HH0@Z": 4769216,
     "?Length@Point2D@@QBEHXZ": 4706400,
     "?unknown_adjacent_851a70@@3QBVCell@@B": 8723056,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "?Fill@ZBuffer@@QAEXG@Z": 7823712,
     "?Set_00434820@CoordStruct@@QAEAAU1@HHH@Z": 4409376,
     "?unknown_47e2b0@Cell@@QAEXXZ": 4711088,

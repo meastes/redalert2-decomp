@@ -95,7 +95,7 @@
 // Definition of the beacon manager object (0x0084E8D0): its dynamic initializer (0x0042D960, the
 // constructor, then atexit of the exit thunk) and the exit thunk (0x0042D990, the destructor).
 
-Unknown84E8D0 unknown_object_84e8d0;
+BeaconManagerClass unknown_object_84e8d0;
 
 
 // Exit thunk (0x0042D990, _$E41) of the beacon manager object: its destructor, atexit-registered by
@@ -332,10 +332,10 @@ bool UnknownBeacon::Unknown_0042E080()
 }
 
 
-// Unknown84E8D0::Unknown84E8D0 (0x0042E0E0): no beacons, disabled, no radar blink cycle. Out of line
+// BeaconManagerClass::BeaconManagerClass (0x0042E0E0): no beacons, disabled, no radar blink cycle. Out of line
 // here; the definition of unknown_object_84e8d0 (0x0042D960) expands it.
 
-Unknown84E8D0::Unknown84E8D0()
+BeaconManagerClass::BeaconManagerClass()
 {
     for (int house = 0; house < 8; house++) {
         for (int slot = 0; slot < 3; slot++) {
@@ -347,18 +347,18 @@ Unknown84E8D0::Unknown84E8D0()
 }
 
 
-// Unknown84E8D0::~Unknown84E8D0 (0x0042E100): deletes every beacon (0x0042E150 expanded). Out of line
+// BeaconManagerClass::~BeaconManagerClass (0x0042E100): deletes every beacon (0x0042E150 expanded). Out of line
 // here; the exit thunk of unknown_object_84e8d0 (0x0042D990) expands it.
 
-Unknown84E8D0::~Unknown84E8D0()
+BeaconManagerClass::~BeaconManagerClass()
 {
     Unknown_0042E150();
 }
 
 
-// Unknown84E8D0::Unknown_0042E150 (0x0042E150): deletes every beacon and disables them.
+// BeaconManagerClass::Unknown_0042E150 (0x0042E150): deletes every beacon and disables them.
 
-void Unknown84E8D0::Unknown_0042E150()
+void BeaconManagerClass::Unknown_0042E150()
 {
     if (unknown_60) {
         for (int house = 0; house < 8; house++) {
@@ -374,7 +374,7 @@ void Unknown84E8D0::Unknown_0042E150()
 }
 
 
-void Unknown84E8D0::Unknown_0042E1A0()
+void BeaconManagerClass::Unknown_0042E1A0()
 {
     RawFileClass beacon_file("PBEACON.SHP");
     unknown_beacon_shape_84e98c = (ShapeFileStruct const *)Load_Alloc_Data(beacon_file);
@@ -405,7 +405,7 @@ void Unknown84E8D0::Unknown_0042E1A0()
 }
 
 
-void Unknown84E8D0::Unknown_0042E290(Surface *surface, Rect rect)
+void BeaconManagerClass::Unknown_0042E290(Surface *surface, Rect rect)
 {
     if (unknown_60) {
         for (int house = 0; house < 8; house++) {
@@ -422,12 +422,12 @@ void Unknown84E8D0::Unknown_0042E290(Surface *surface, Rect rect)
 }
 
 
-// Unknown84E8D0::Unknown_0042E370 (0x0042E370): places a beacon of the house at the coordinate in the
+// BeaconManagerClass::Unknown_0042E370 (0x0042E370): places a beacon of the house at the coordinate in the
 // slot (-1: the first free one; none free: nothing). The player's own placement shows the help lines,
 // plays EVA_BeaconPlaced and the placement sound and sends packet 0x20 to the other players; an
 // allied one raises a radar event (kind 11) and EVA_BeaconDetected.
 
-void Unknown84E8D0::Unknown_0042E370(int house, CoordStruct coord, int slot)
+void BeaconManagerClass::Unknown_0042E370(int house, CoordStruct coord, int slot)
 {
     if (!Unknown_0042E700(house) && slot == -1) {
         return;
@@ -493,11 +493,11 @@ void Unknown84E8D0::Unknown_0042E370(int house, CoordStruct coord, int slot)
 }
 
 
-// bool Unknown84E8D0::Unknown_0042E700(int house) (0x0042E700)
+// bool BeaconManagerClass::Unknown_0042E700(int house) (0x0042E700)
 // Whether the house still has an empty one of its three slots (DisplayClass
 // 0x0049CAC0 tests it before entering the +0x11B0 mode).
 
-bool Unknown84E8D0::Unknown_0042E700(int house)
+bool BeaconManagerClass::Unknown_0042E700(int house)
 {
     for (int i = 0; i < 3; i++) {
         if (unknown_00[house][i] == 0) {
@@ -511,7 +511,7 @@ bool Unknown84E8D0::Unknown_0042E700(int house)
 // Point2D __stdcall unknown_zero_point_0042e730() (0x0042E730)
 // Returns the point (0, 0) through the hidden result pointer and pops it (ret 4). No callers: a
 // __thiscall member returning a Point2D compiles to the same bytes, so the owner (the beacon
-// manager's neighbours 0x0042E700/0x0042E740 suggest Unknown84E8D0) and convention are hypotheses.
+// manager's neighbours 0x0042E700/0x0042E740 suggest BeaconManagerClass) and convention are hypotheses.
 
 Point2D __stdcall unknown_zero_point_0042e730()
 {
@@ -519,12 +519,12 @@ Point2D __stdcall unknown_zero_point_0042e730()
 }
 
 
-// Unknown84E8D0::Unknown_0042E740 (0x0042E740): selects the beacon within 128 of the point
+// BeaconManagerClass::Unknown_0042E740 (0x0042E740): selects the beacon within 128 of the point
 // (unselecting everything else first); 0x0042E860 is expanded.
 
-bool Unknown84E8D0::Unknown_0042E740(CoordStruct coord)
+bool BeaconManagerClass::Unknown_0042E740(CoordStruct coord)
 {
-    UnknownBeacon *beacon = Unknown_0042E860(coord);
+    UnknownBeacon *beacon = FindBeaconAt_0042e860(coord);
     if (beacon) {
         Unknown_00482BC0();
         beacon->unknown_flags |= 2;
@@ -534,11 +534,11 @@ bool Unknown84E8D0::Unknown_0042E740(CoordStruct coord)
 }
 
 
-// void __fastcall Unknown_0042e830(Unknown84E8D0 *beacons) (0x0042E830): when the beacons
+// void __fastcall Unknown_0042e830(BeaconManagerClass *beacons) (0x0042E830): when the beacons
 // are enabled (+0x60), clears the blink bit (bit 1) of every beacon in the eight houses'
 // three slots (Clear_Selected_Objects 0x00482BC0 calls it).
 
-void __fastcall Unknown_0042e830(Unknown84E8D0 *beacons)
+void __fastcall Unknown_0042e830(BeaconManagerClass *beacons)
 {
     if (beacons->unknown_60 != 0) {
         for (int house = 0; house < 8; house++) {
@@ -552,9 +552,9 @@ void __fastcall Unknown_0042e830(Unknown84E8D0 *beacons)
 }
 
 
-// Unknown84E8D0::Unknown_0042E860 (0x0042E860): the beacon within 128 of the point, else none.
+// BeaconManagerClass::FindBeaconAt_0042e860 (0x0042E860): the beacon within 128 of the point, else none.
 
-UnknownBeacon *Unknown84E8D0::Unknown_0042E860(CoordStruct coord)
+UnknownBeacon *BeaconManagerClass::FindBeaconAt_0042e860(CoordStruct coord)
 {
     if (unknown_60) {
         for (int house = 0; house < 8; house++) {
@@ -569,10 +569,10 @@ UnknownBeacon *Unknown84E8D0::Unknown_0042E860(CoordStruct coord)
 }
 
 
-// Unknown84E8D0::Unknown_0042E940 (0x0042E940): the house's beacon whose text is being edited
+// BeaconManagerClass::Unknown_0042E940 (0x0042E940): the house's beacon whose text is being edited
 // (flag 2; house -1: any house's), else none.
 
-UnknownBeacon *Unknown84E8D0::Unknown_0042E940(int house)
+UnknownBeacon *BeaconManagerClass::Unknown_0042E940(int house)
 {
     if (unknown_60) {
         for (int index = 0; index < 8; index++) {
@@ -593,11 +593,11 @@ UnknownBeacon *Unknown84E8D0::Unknown_0042E940(int house)
 }
 
 
-// Unknown84E8D0::Unknown_0042E990 (0x0042E990): removes the beacon in the house's slot (house and slot
+// BeaconManagerClass::Unknown_0042E990 (0x0042E990): removes the beacon in the house's slot (house and slot
 // -1: the edited one). Cancelling the edit of another house's beacon only clears its flags; a visible
 // beacon is erased from the radar first; the player's own removal sends packet 0x21 to the others.
 
-void Unknown84E8D0::Unknown_0042E990(int house, int slot)
+void BeaconManagerClass::Unknown_0042E990(int house, int slot)
 {
     if (unknown_60) {
         bool edited;

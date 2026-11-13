@@ -1290,6 +1290,10 @@
    "address": "007746b0"
   },
   {
+   "symbol": "?Fill_Surface_Rect_006f3a20@@YIXPAVSurface@@ABVRect@@_N@Z",
+   "address": "006f3a20"
+  },
+  {
    "symbol": "?Flag_To_Redraw@GScreenClass@@UAEXH@Z",
    "address": "004e09a0"
   },
@@ -1316,6 +1320,10 @@
   {
    "symbol": "?Get_Text@CCToolTip@@UAEPBGH@Z",
    "address": "0046e470"
+  },
+  {
+   "symbol": "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ",
+   "address": "006f1f30"
   },
   {
    "symbol": "?Hide@CCToolTip@@UAEXPAUToolTipRecord@@@Z",
@@ -1500,14 +1508,6 @@
   {
    "symbol": "?Unknown_0067D420@SidebarClass@@QAEX_N@Z",
    "address": "0067d420"
-  },
-  {
-   "symbol": "?Unknown_006F1F30@@YI?AVRect@@XZ",
-   "address": "006f1f30"
-  },
-  {
-   "symbol": "?Unknown_006F3A20@@YIXPAVSurface@@ABVRect@@_N@Z",
-   "address": "006f3a20"
   },
   {
    "symbol": "?Unknown_00735B10@@YIPAUHWND__@@XZ",

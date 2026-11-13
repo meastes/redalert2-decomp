@@ -5,7 +5,7 @@
 #include "shared/vector_class.hpp"
 #include "shared/foot.hpp"
 #include "shared/swizzle.hpp"
-long UnknownTracker839EA0::Load_00413400(IStream *stream)
+long AircraftTrackerClass::Load_00413400(IStream *stream)
 {
     for (int i=0;i<400;++i) {
         int count;

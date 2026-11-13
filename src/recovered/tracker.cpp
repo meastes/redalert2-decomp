@@ -165,7 +165,7 @@ void __fastcall Detach_This_From_All(AbstractClass *target, bool all)
         BombList.Detach(target);
         KamikazeTracker.Detach(target);
         if (rtti == 0x0F || rtti == 0x01 || rtti == 0x02) {
-            unknown_tracker_839ea0.Unknown_004131D0(target);
+            unknown_tracker_839ea0.Detach_004131d0(target);
         }
         Unknown_006F7970(target);
         if (unknown_tactical_83996c != 0) {

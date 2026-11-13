@@ -20,26 +20,26 @@ DynamicVectorClass<AlphaLightingRemapClass *> AlphaLightingRemapClass::Array;
 // atexit destructor (0x0041E360, _$E3) emitted by the draft of 0x0041E320; no source of its own.
 
 
-// UnknownAlphaTableCache_008315B8::UnknownAlphaTableCache_008315B8() (0x0041E3C0)
+// AlphaLightingRemapInitClass::AlphaLightingRemapInitClass() (0x0041E3C0)
 #include "shared/alpha_table_cache.hpp"
 
-UnknownAlphaTableCache_008315B8::UnknownAlphaTableCache_008315B8()
+AlphaLightingRemapInitClass::AlphaLightingRemapInitClass()
 {
 }
 
 
-// UnknownAlphaTableCache_008315B8::~UnknownAlphaTableCache_008315B8() (0x0041E3D0)
+// AlphaLightingRemapInitClass::~AlphaLightingRemapInitClass() (0x0041E3D0)
 
-UnknownAlphaTableCache_008315B8::~UnknownAlphaTableCache_008315B8()
+AlphaLightingRemapInitClass::~AlphaLightingRemapInitClass()
 {
 }
 
 
-// AlphaTableRows UnknownAlphaTableCache_008315B8::Get(int count) (0x0041E3E0)
+// AlphaTableRows AlphaLightingRemapInitClass::Get(int count) (0x0041E3E0)
 // Returns the shared remap table for a light level, building and registering
 // it on first use; each call takes a reference.
 
-AlphaTableRows UnknownAlphaTableCache_008315B8::Get(int count)
+AlphaTableRows AlphaLightingRemapInitClass::Get(int count)
 {
     for (int index = 0; index < AlphaLightingRemapClass::Array.Count(); index++) {
         if (AlphaLightingRemapClass::Array[index]->Level == count) {
@@ -55,11 +55,11 @@ AlphaTableRows UnknownAlphaTableCache_008315B8::Get(int count)
 }
 
 
-// void UnknownAlphaTableCache_008315B8::Release(AlphaTableRows table) (0x0041E510)
+// void AlphaLightingRemapInitClass::Release(AlphaTableRows table) (0x0041E510)
 // Drops a reference to a shared remap table; the last one unregisters and
 // frees it.
 
-void UnknownAlphaTableCache_008315B8::Release(AlphaTableRows table)
+void AlphaLightingRemapInitClass::Release(AlphaTableRows table)
 {
     if (table != 0) {
         AlphaLightingRemapClass *remap = (AlphaLightingRemapClass *)table;

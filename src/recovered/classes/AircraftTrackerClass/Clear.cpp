@@ -2,7 +2,7 @@
 #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/vector_class.hpp"
 #include "shared/foot.hpp"
-void UnknownTracker839EA0::Clear_00413540()
+void AircraftTrackerClass::Clear_00413540()
 {
     for (int i=0;i<400;++i) {
         int capacity=Bins[i].Length();

@@ -1296,12 +1296,20 @@
    "address": "00470250"
   },
   {
+   "symbol": "?Process_0069b420@VQAMovieCompanion@@QAE_NH@Z",
+   "address": "0069b420"
+  },
+  {
    "symbol": "?Read@BufferIOFileClass@@UAEJPAXJ@Z",
    "address": "0042fa80"
   },
   {
    "symbol": "?Read@CCFileClass@@UAEJPAXJ@Z",
    "address": "00469060"
+  },
+  {
+   "symbol": "?Reset_0069b4e0@VQAMovieCompanion@@QAEXXZ",
+   "address": "0069b4e0"
   },
   {
    "symbol": "?Seek@BufferIOFileClass@@UAEJJH@Z",
@@ -1346,14 +1354,6 @@
   {
    "symbol": "?Unknown_004122C0@@YAKPAUVQAHandle@@@Z",
    "address": "004122c0"
-  },
-  {
-   "symbol": "?Unknown_0069B420@VQAMovieCompanion@@QAE_NH@Z",
-   "address": "0069b420"
-  },
-  {
-   "symbol": "?Unknown_0069B4E0@VQAMovieCompanion@@QAEXXZ",
-   "address": "0069b4e0"
   },
   {
    "symbol": "?Unknown_0070B7D0@VQAClass@@QAEXXZ",

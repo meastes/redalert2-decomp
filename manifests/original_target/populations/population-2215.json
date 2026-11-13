@@ -4,8 +4,8 @@
     "id": "population-2215",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "29a032a475d9dd6c6c679d0cb6fea4aa27fecf2d94dca773145c461c3e0a200f",
-    "historical_acceptance_sha256": "0d3428a06d7071e5ac513d554e85762d6b8c61d52197534f6a2263ba3401c165",
+    "historical_population_sha256": "485f32e27e5c628833e61588edacc1837a57cd42811e2b65ca817ed5616d2e43",
+    "historical_acceptance_sha256": "bad521de9f73fa0bab8b876bb12d474d0a0de95948f223174302f63c26419ac9",
     "separate_units": true
   },
   "references": {
@@ -1833,7 +1833,7 @@
     "??_7WinModemClass@@6B@": 8058080,
     "?Length@Point2D@@QBEHXZ": 4706400,
     "?ID@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEHPBQBVTechnoTypeClass@@@Z": 4956304,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "__imp__lstrlenA@4": 7971228,
     "__imp__RegOpenKeyExA@20": 7970828,
     "__imp__RegCloseKey@4": 7970820,

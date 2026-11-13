@@ -4,8 +4,8 @@
     "id": "population-1702",
     "inventory_sha256": "cbdba1c1e8822ab3763a1590eb233ef62d03db9efe8e7e7592d01c9738bb4f8f",
     "gaps_sha256": "aeb095a67bf3a5fc7a86f4287955710cdaf7b7538ee1f0a0fb6342f073e7b074",
-    "historical_population_sha256": "4379799180a5d8505e3ac35c3bf0214f096ae650309fb81b6e983959d1427f07",
-    "historical_acceptance_sha256": "bb910d5051b9796fc418da2fda04044f5daffa9a5bbeb6af2b3353fff246a066"
+    "historical_population_sha256": "cf4ad64a9c4c11f47fac9970d3dd06adc9b14afff39961a09dfa2e6be3b6a310",
+    "historical_acceptance_sha256": "e5f36a6d5eab601522958a0cf45ff42fd53384e411f96b90e8840357a9969e27"
   },
   "references": {
     "_IID_IUnknown": 8060128,
@@ -3911,7 +3911,7 @@
     "__real@8@4007e100000000000000": 7988944,
     "?ID@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEHPBQBVTechnoTypeClass@@@Z": 4956304,
     "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "__imp__EndDialog@8": 7971772,
     "__imp__DialogBoxParamA@20": 7971780,
     "__imp__lstrlenA@4": 7971228,
@@ -4726,7 +4726,7 @@
     "__real@8@3ffedf66f2ed08ad4800": 8032816,
     "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Clear@UnknownVeinHeap@@QAEXXZ": 7416336,
     "?Draw@MSFrameAnim@@UAEXPAVSurface@@PBVRect@@@Z": 7508512,
     "?Get_Rect@MSFrameAnim@@UAE?AVRect@@XZ": 7508656,

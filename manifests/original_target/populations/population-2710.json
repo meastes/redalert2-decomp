@@ -4,8 +4,8 @@
     "id": "population-2710",
     "inventory_sha256": "f8ef961bf7b0693179d081767111dfa06d47b5f94189e7adac7bfe08391131e4",
     "gaps_sha256": "60c1bb11ecba31ce915a4ed1a6e0a4767c21e03d17d6c218d20464bfe63e241e",
-    "historical_population_sha256": "87c0d997b2e3561116e8b4d34f870561379b11de7c28ca701deccfa898431fac",
-    "historical_acceptance_sha256": "5cbfe0ea6dd0dccd036cb3e38072e91129edafe26e6365915302223f100b1c85"
+    "historical_population_sha256": "dec971a9ad512bce5c29a5e2c2a3919338b56d02e43ebb4ee42acd800a95a528",
+    "historical_acceptance_sha256": "bbb9c52a02e6dd7b92bd18cc0a1e0aea9fd649ddef013f826ffa16e20a4be80c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -2259,7 +2259,7 @@
     "__real@8@4007e100000000000000": 7988944,
     "?ID@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEHPBQBVTechnoTypeClass@@@Z": 4956304,
     "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "__imp__lstrlenA@4": 7971228,
     "__imp__RegOpenKeyExA@20": 7970828,
     "__imp__RegCloseKey@4": 7970820,
@@ -4892,7 +4892,7 @@
     "__real@8@3ffedf66f2ed08ad4800": 8032816,
     "?Set_Frame@MSOverlayAnim@@QAEXI@Z": 5953568,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Clear@UnknownVeinHeap@@QAEXXZ": 7416336,
     "?Draw@MSFrameAnim@@UAEXPAVSurface@@PBVRect@@@Z": 7508512,
     "?Get_Rect@MSFrameAnim@@UAE?AVRect@@XZ": 7508656,

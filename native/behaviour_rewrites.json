@@ -652,8 +652,8 @@
   },
   {
    "entry": "0x0042EBE0",
-   "name": "Unknown84E8D0::Unknown_0042EBE0(int)",
-   "symbol": "__ZN13Unknown84E8D016Unknown_0042EBE0Ei",
+   "name": "BeaconManagerClass::Unknown_0042EBE0(int)",
+   "symbol": "__ZN18BeaconManagerClass16Unknown_0042EBE0Ei",
    "origin_class": "unmatched (skirmish path)",
    "plan": "behaviour rewrite",
    "exact": false,
@@ -982,8 +982,8 @@
   },
   {
    "entry": "0x004131D0",
-   "name": "UnknownTracker839EA0::Unknown_004131D0(AbstractClass *)",
-   "symbol": "__ZN20UnknownTracker839EA015Unknown_004131D0EP13AbstractClass",
+   "name": "AircraftTrackerClass::Detach_004131d0(AbstractClass *)",
+   "symbol": "__ZN20AircraftTrackerClass15Unknown_004131D0EP13AbstractClass",
    "origin_class": "unmatched leaf",
    "plan": "behaviour rewrite",
    "exact": false,

@@ -12,7 +12,7 @@
 
 
 // Allocate an 8-bit Windows DIB and a BSurface over its pixel backing.
-GdiBitmapSurface_004981C0::GdiBitmapSurface_004981C0(HWND window, int width, int height, PaletteClass const &palette)
+DIB8Class::DIB8Class(HWND window, int width, int height, PaletteClass const &palette)
     : Error(false), Info(0), Bitmap(0), Bits(0), Width(width), Height(height), Origin(0), Stride(0), BackingSurface(0)
 {
     Info = (BITMAPINFO *)new unsigned char[sizeof(BITMAPINFO) + 256 * sizeof(RGBQUAD)];
@@ -59,7 +59,7 @@ GdiBitmapSurface_004981C0::GdiBitmapSurface_004981C0(HWND window, int width, int
 
 
 // Release palette storage, the DIB handle, then the BSurface object.
-GdiBitmapSurface_004981C0::~GdiBitmapSurface_004981C0()
+DIB8Class::~DIB8Class()
 {
     if (Info) delete[] (unsigned char *)Info;
     if (Bitmap) DeleteObject(Bitmap);
@@ -68,7 +68,7 @@ GdiBitmapSurface_004981C0::~GdiBitmapSurface_004981C0()
 
 
 // Fill only logical Width*Height bytes, preserving the original tight-size count.
-void GdiBitmapSurface_004981C0::Clear(unsigned char color)
+void DIB8Class::Clear(unsigned char color)
 {
     if (Bits) memset(Bits, color, (unsigned int)Height * (unsigned int)Width);
 }

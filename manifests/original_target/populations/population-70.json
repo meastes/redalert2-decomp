@@ -4,8 +4,8 @@
     "id": "population-70",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "85f7f0b03041f91a3ec5e5410dfa89df60974d351738cab518a2fc10441fb6a8",
-    "historical_acceptance_sha256": "f26f3e05461def13c96eff42ef9202beddb9f53c28e1a992b8f82fad53b545a6"
+    "historical_population_sha256": "0b8af5378bae4520eacdad3c07685f389cb25b36532769b938cf7a0c387c8f4a",
+    "historical_acceptance_sha256": "65574ee0c31e5977c9465a4bb89be2267e7dbe599867e76f36811638a4d3078d"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -315,7 +315,7 @@
     "__real@8@3ffeccccccccccccd000": 8010288,
     "___RTDynamicCast": 7879908,
     "?Get@UnknownCRCStraw@@UAEHPAXH@Z": 4801168,
-    "?Get@UnknownAlphaTableCache_008315B8@@QAEPAY0BAA@$$CBGH@Z": 4318176,
+    "?Get@AlphaLightingRemapInitClass@@QAEPAY0BAA@$$CBGH@Z": 4318176,
     "__real@8@3ff9a3d70a3d70a3d800": 8027952,
     "__real@8@4000a000000000000000": 8027960,
     "__real@4@4006ff00000000000000": 7975080,

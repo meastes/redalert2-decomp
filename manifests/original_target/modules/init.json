@@ -9573,6 +9573,10 @@
    "address": "004aa4a0"
   },
   {
+   "symbol": "??0EnvironmentClass@@QAE@XZ",
+   "address": "004b5a70"
+  },
+  {
    "symbol": "??0IPXAddressClass@@QAE@QAE0G@Z",
    "address": "00523440"
   },
@@ -9599,10 +9603,6 @@
   {
    "symbol": "??0RulesClass@@QAE@XZ",
    "address": "00640b80"
-  },
-  {
-   "symbol": "??0ScenarioCheckpoint_004B5A70@@QAE@XZ",
-   "address": "004b5a70"
   },
   {
    "symbol": "??0Tactical@@QAE@XZ",
@@ -10021,6 +10021,10 @@
    "address": "007746b0"
   },
   {
+   "symbol": "?Fill_Surface_Rect_006f3a20@@YIXPAVSurface@@ABVRect@@_N@Z",
+   "address": "006f3a20"
+  },
+  {
    "symbol": "?Find_Close@CDFileClass@@SAXXZ",
    "address": "00470470"
   },
@@ -10267,6 +10271,10 @@
   {
    "symbol": "?MultiMix@@3PAVMixFileClass@@A",
    "address": "00837498"
+  },
+  {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
   },
   {
    "symbol": "?Next_Object@DisplayClass@@QAEPAVObjectClass@@PAV2@@Z",
@@ -10521,6 +10529,10 @@
    "address": "00526ba0"
   },
   {
+   "symbol": "?Set_Tactical_Position_006a66b0@Tactical@@QAEXABUCoordStruct@@@Z",
+   "address": "006a66b0"
+  },
+  {
    "symbol": "?Set_Text_Option_006f9fb0@@YIXH@Z",
    "address": "006f9fb0"
   },
@@ -10617,7 +10629,7 @@
    "address": "00866198"
   },
   {
-   "symbol": "?Unknown_0042E150@Unknown84E8D0@@QAEXXZ",
+   "symbol": "?Unknown_0042E150@BeaconManagerClass@@QAEXXZ",
    "address": "0042e150"
   },
   {
@@ -10753,10 +10765,6 @@
    "address": "00683bf0"
   },
   {
-   "symbol": "?Unknown_006A66B0@Tactical@@QAEXABUCoordStruct@@@Z",
-   "address": "006a66b0"
-  },
-  {
    "symbol": "?Unknown_006A67D0@Tactical@@QAE?AUPoint2D@@XZ",
    "address": "006a67d0"
   },
@@ -10779,10 +10787,6 @@
   {
    "symbol": "?Unknown_006F2D00@@YIXXZ",
    "address": "006f2d00"
-  },
-  {
-   "symbol": "?Unknown_006F3A20@@YIXPAVSurface@@ABVRect@@_N@Z",
-   "address": "006f3a20"
   },
   {
    "symbol": "?Unknown_006F5940@@YAXXZ",
@@ -10867,10 +10871,6 @@
   {
    "symbol": "?Unknown_006F8A60@@YAPAVBuildingClass@@XZ",
    "address": "006f8a60"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
   },
   {
    "symbol": "?Unknown_006ecf10@@YAXXZ",
@@ -11525,7 +11525,7 @@
    "address": "00a71050"
   },
   {
-   "symbol": "?unknown_object_84e8d0@@3VUnknown84E8D0@@A",
+   "symbol": "?unknown_object_84e8d0@@3VBeaconManagerClass@@A",
    "address": "0084e8d0"
   },
   {
@@ -11637,7 +11637,7 @@
    "address": "00716f40"
   },
   {
-   "symbol": "?unknown_scenario_checkpoint_00855a90@@3VScenarioCheckpoint_004B5A70@@A",
+   "symbol": "?unknown_scenario_checkpoint_00855a90@@3VEnvironmentClass@@A",
    "address": "00855a90"
   },
   {

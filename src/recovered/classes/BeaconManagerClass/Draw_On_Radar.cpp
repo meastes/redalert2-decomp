@@ -6,7 +6,7 @@
 // @ref ?Unknown_0042DE20@UnknownBeacon@@QAEXPAVSurface@@VRect@@_N@Z=0042de20
 // @ref ?unknown_beacon_phase_84e948@@3HA=0084e948
 
-void Unknown84E8D0::Unknown_0042EED0(Surface *surface, Rect rect)
+void BeaconManagerClass::Draw_On_Radar_0042eed0(Surface *surface, Rect rect)
 {
     if (unknown_60 && Frame % unknown_7c < unknown_beacon_phase_84e948 + 1) {
         for (int house = 0; house < 8; house++) {

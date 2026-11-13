@@ -82,7 +82,7 @@
 // The tracker global and its genuine vector lifetime.
 // Full extent is independently adjacent to unknown_geometry_angle45 at83C438.
 // Clear each airborne bin and its working list, preserving capacities.
-void UnknownTracker839EA0::Clear_00413540()
+void AircraftTrackerClass::Clear_00413540()
 {
     for (int i=0;i<400;++i) {
         int capacity=Bins[i].Length();
@@ -94,11 +94,11 @@ void UnknownTracker839EA0::Clear_00413540()
     Working.Resize(capacity,0);
 }
 
-inline UnknownTracker839EA0::~UnknownTracker839EA0()
+inline AircraftTrackerClass::~AircraftTrackerClass()
 {
     Clear_00413540();
 }
-UnknownTracker839EA0 unknown_tracker_839ea0;
+AircraftTrackerClass unknown_tracker_839ea0;
 
 // Original-evidenced vector vtables, their slots, constructor and global lifetime.
 
@@ -109,7 +109,7 @@ UnknownTracker839EA0 unknown_tracker_839ea0;
 
 // Shift a bin index by an offset, clamping each axis to the 20 by 20 grid
 // (the column and row locals are clamped in place).
-int UnknownTracker839EA0::Shift_Bin_004127a0(int index,Point2D offset)
+int AircraftTrackerClass::Shift_Bin_004127a0(int index,Point2D offset)
 {
     int x=index%20;
     int y=index/20;
@@ -120,7 +120,7 @@ int UnknownTracker839EA0::Shift_Bin_004127a0(int index,Point2D offset)
 
 
 // Map a cell to one of the tracker's twenty by twenty spatial bins.
-int UnknownTracker839EA0::Region_Index_00412820(Cell cell)
+int AircraftTrackerClass::Region_Index_00412820(Cell cell)
 {
     int x=cell.X<0 ? 0 : cell.X;
     int y=cell.Y<0 ? 0 : cell.Y;
@@ -137,7 +137,7 @@ int UnknownTracker839EA0::Region_Index_00412820(Cell cell)
 // than one bin, the two bins beside the first diagonal.
 // The out-of-line Append_Bin (0x00412720) and As_Cell (0x00413770) copies are accepted in the
 // neighbouring populations; this unit's Append_Bin definition is the one Unknown_004128A0 inlines.
-void UnknownTracker839EA0::Append_Bin_00412720(int index)
+void AircraftTrackerClass::Append_Bin_00412720(int index)
 {
     int count=Bins[index].Count();
     for (int i=0;i<count;++i) Working.Add(Bins[index].Fetch(i));
@@ -145,7 +145,7 @@ void UnknownTracker839EA0::Append_Bin_00412720(int index)
 
 inline Cell Object_Cell(CellClass *cell) { return cell->Center_Coord().As_Cell(); }
 
-void UnknownTracker839EA0::Unknown_004128A0(CellClass *cell, int radius)
+void AircraftTrackerClass::Unknown_004128A0(CellClass *cell, int radius)
 {
     Cell center = Object_Cell(cell);
     int index = Region_Index_00412820(center);
@@ -252,7 +252,7 @@ void Leaf_4131d0::get(unsigned int unused_argument) { unsigned int unused_this_a
 
 
 // Register an arriving foot in its current spatial bin.
-void UnknownTracker839EA0::Unknown_004131E0(FootClass *foot)
+void AircraftTrackerClass::Unknown_004131E0(FootClass *foot)
 {
     Cell cell=foot->unknown_slot104();
     foot->unknown_slot179(cell);
@@ -261,7 +261,7 @@ void UnknownTracker839EA0::Unknown_004131E0(FootClass *foot)
 
 
 // Whether another object occupies the cell beneath this foot.
-bool UnknownTracker839EA0::Unknown_004132E0(FootClass *foot)
+bool AircraftTrackerClass::Unknown_004132E0(FootClass *foot)
 {
     void *occupant=static_cast<CellClass *>(foot->Get_Cell_Ptr())->unknown_e0;
     if (occupant && occupant!=foot) return true;
@@ -270,7 +270,7 @@ bool UnknownTracker839EA0::Unknown_004132E0(FootClass *foot)
 
 
 // Remove a departing foot from the spatial bin recorded on it.
-void UnknownTracker839EA0::Unknown_00413310(TechnoClass *foot)
+void AircraftTrackerClass::Unknown_00413310(TechnoClass *foot)
 {
     Cell cell=foot->unknown_slot178();
     foot->unknown_slot179(unknown_geometry_k);
@@ -279,7 +279,7 @@ void UnknownTracker839EA0::Unknown_00413310(TechnoClass *foot)
 
 
 // Return and remove the first airborne object selected by the tracker.
-TechnoClass *UnknownTracker839EA0::Fetch_Next_004134e0()
+TechnoClass *AircraftTrackerClass::Fetch_Next_004134e0()
 {
     if (Working.Count()==0) return 0;
     TechnoClass *object=Working[0];
@@ -289,7 +289,7 @@ TechnoClass *UnknownTracker839EA0::Fetch_Next_004134e0()
 
 
 // Serialize the airborne spatial bins; the temporary query list is not stored.
-long UnknownTracker839EA0::Save_00413590(IStream *stream)
+long AircraftTrackerClass::Save_00413590(IStream *stream)
 {
     for (int i=0;i<400;++i) {
         int count=Bins[i].Count();

@@ -536,6 +536,10 @@
    "address": "004ed2b0"
   },
   {
+   "symbol": "?FindBeaconAt_0042e860@BeaconManagerClass@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z",
+   "address": "0042e860"
+  },
+  {
    "symbol": "?Flag_To_Redraw@GScreenClass@@UAEXH@Z",
    "address": "004e09a0"
   },
@@ -744,10 +748,6 @@
    "address": "00a40338"
   },
   {
-   "symbol": "?Unknown_0042E860@Unknown84E8D0@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z",
-   "address": "0042e860"
-  },
-  {
    "symbol": "?Unknown_004F3120@HouseClass@@QBE_NXZ",
    "address": "004f3120"
   },
@@ -832,7 +832,7 @@
    "address": "004ba5b0"
   },
   {
-   "symbol": "?unknown_object_84e8d0@@3VUnknown84E8D0@@A",
+   "symbol": "?unknown_object_84e8d0@@3VBeaconManagerClass@@A",
    "address": "0084e8d0"
   },
   {

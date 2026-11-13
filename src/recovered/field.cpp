@@ -16,7 +16,7 @@ extern "C" unsigned long __stdcall htonl(unsigned long);
 extern "C" unsigned short __stdcall htons(unsigned short);
 extern "C" unsigned long __stdcall ntohl(unsigned long);
 extern "C" unsigned short __stdcall ntohs(unsigned short);
-PacketField_004BAD50::PacketField_004BAD50(char const *name,char value)
+FieldClass::FieldClass(char const *name,char value)
 {
  strncpy(Name,name,4);
  Type=1;
@@ -27,7 +27,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,char value)
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,unsigned char value)
+FieldClass::FieldClass(char const *name,unsigned char value)
 {
  strncpy(Name,name,4);
  Type=2;
@@ -38,7 +38,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,unsigned char value)
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,short value)
+FieldClass::FieldClass(char const *name,short value)
 {
  strncpy(Name,name,4);
  Type=3;
@@ -49,7 +49,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,short value)
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,unsigned short value)
+FieldClass::FieldClass(char const *name,unsigned short value)
 {
  strncpy(Name,name,4);
  Type=4;
@@ -60,7 +60,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,unsigned short value
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,int value)
+FieldClass::FieldClass(char const *name,int value)
 {
  strncpy(Name,name,4);
  Type=5;
@@ -71,7 +71,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,int value)
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,unsigned int value)
+FieldClass::FieldClass(char const *name,unsigned int value)
 {
  strncpy(Name,name,4);
  Type=6;
@@ -82,7 +82,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,unsigned int value)
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,char const *value)
+FieldClass::FieldClass(char const *name,char const *value)
 {
  strncpy(Name,name,4);
  Type=7;
@@ -93,7 +93,7 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,char const *value)
 }
 
 
-PacketField_004BAD50::PacketField_004BAD50(char const *name,void const *value,unsigned short length)
+FieldClass::FieldClass(char const *name,void const *value,unsigned short length)
 {
  strncpy(Name,name,4);
  Type=20;
@@ -104,14 +104,14 @@ PacketField_004BAD50::PacketField_004BAD50(char const *name,void const *value,un
 }
 
 
-PacketField_004BAD50::~PacketField_004BAD50()
+FieldClass::~FieldClass()
 {
  delete [] Data;
  Data=0;
 }
 
 
-void PacketField_004BAD50::Host_To_Network_004BB080()
+void FieldClass::Host_To_Network_004BB080()
 {
  switch(Type) {
  case 3:case 4:*(unsigned short *)Data=htons(*(unsigned short *)Data);break;
@@ -122,7 +122,7 @@ void PacketField_004BAD50::Host_To_Network_004BB080()
 }
 
 
-void PacketField_004BAD50::Network_To_Host_004BB0F0()
+void FieldClass::Network_To_Host_004BB0F0()
 {
  Length=ntohs(Length);
  Type=ntohs(Type);

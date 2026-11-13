@@ -4,8 +4,8 @@
     "id": "population-4089",
     "inventory_sha256": "f30072ef5da0c720ae0bc68b8e672332f2da4ff9e55733d4975c0651c73c1d77",
     "gaps_sha256": "169a6717ee167bd6a6a69784f74517aac89113aadad1e101b9a80feebe7492d8",
-    "historical_population_sha256": "8d6827a247ea4bb6f5a78cde5f12e85d06ad1eec9dcb824904e32194870f57fa",
-    "historical_acceptance_sha256": "ef43a332005f201332842fc125a9e51f57bbf30a83f8191c3ff188565f904fe0"
+    "historical_population_sha256": "1fcd04525050eaa78022d5faab91ed5c354425ae8557c1b527a49971bd09fd97",
+    "historical_acceptance_sha256": "5b69b36763388b481cd6fafa7a65b92737bedca5eb0f7cf46e3916c6dd47001b"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3527,7 +3527,7 @@
     "?get@Leaf_601410@@QAEIXZ": 6296592,
     "?target@Call_601410_0@@QAEIXZ": 7797328,
     "?target@Call_601410_1@@QAEIXZ": 7797328,
-    "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z": 6302352,
+    "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z": 6302352,
     "?Clear@?$DynamicVectorClass@PAVColorScheme@@@@UAEXXZ": 6311120,
     "?Fetch@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z": 6311200,
     "?Clear@?$DynamicVectorClass@VHSVClass@@@@UAEXXZ": 6311216,
@@ -4721,7 +4721,7 @@
     "??_7BufferIOFileClass@@6B@": 7980860,
     "??_GBufferIOFileClass@@UAEPAXI@Z": 4390384,
     "?unknown_func_426700@AnimTypeClass@@QAEXXZ": 4351744,
-    "?unknown_object_84e8d0@@3VUnknown84E8D0@@A": 8710352,
+    "?unknown_object_84e8d0@@3VBeaconManagerClass@@A": 8710352,
     "??4Buffer@@QAEAAV0@ABV0@@Z": 4424656,
     "?Free_Buildup@BuildingTypeClass@@QAEXXZ": 4581664,
     "??_GCommBufferClass@@UAEPAXI@Z": 4721376,
@@ -5051,7 +5051,7 @@
     "?Trim_Leading@Wstring@@QAEXABV1@@Z": 7791808,
     "??8BaseNodeClass@@QAE_NABV0@@Z": 4374240,
     "??OBaseNodeClass@@QAE_NABV0@@Z": 4374368,
-    "??0Unknown84E8D0@@QAE@XZ": 4382944,
+    "??0BeaconManagerClass@@QAE@XZ": 4382944,
     "?unknown_a40774@@3HA": 10749812,
     "?unknown_func_4584d0@BuildingTypeClass@@QAEXHHHH@Z": 4555984,
     "?Name_From@BulletTypeClass@@SIPBDH@Z": 4607456,
@@ -7112,7 +7112,7 @@
     "?unknown_wstring_b26944@@3VWstring@@A": 11692356,
     "?unknown_wstring_b26cb8@@3VWstring@@A": 11693240,
     "??1PacketClass@@QAE@XZ": 6302304,
-    "??1PacketField_004BAD50@@QAE@XZ": 4960352,
+    "??1FieldClass@@QAE@XZ": 4960352,
     "?Unknown_004F52B0@UnknownHouse_00610770@@QAE_NXZ": 5198512,
     "?unknown_player_a35db4@@3PAUUnknownHouse_00610770@@A": 10706356,
     "?RadarEventClass_unknown_delete_all_63c640@@YAXXZ": 6538816,
@@ -7184,7 +7184,7 @@
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
     "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
-    "?Find_Field@PacketClass@@QAEPAVPacketField_004BAD50@@PBD@Z": 6302928,
+    "?Find_Field@PacketClass@@QAEPAVFieldClass@@PBD@Z": 6302928,
     "_strncmp": 7878672,
     "?Contains_Any@WideString@@QBE_NPBG@Z": 7804224,
     "?unknown_color_scheme_index_663d90@@YIHPBDH@Z": 6700432,
@@ -7310,8 +7310,8 @@
     "?Do_MISSION_EATEN@FootClass@@UAEHXZ": 4998000,
     "?Unlimbo@TechnoClass@@UAE_NPBUCoordStruct@@H@Z": 7095824,
     "?Unknown_0051FC80@HouseClass@@QAE_NXZ": 5373056,
-    "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A": 8625824,
-    "?Unknown_004131E0@UnknownTracker839EA0@@QAEXPAVFootClass@@@Z": 4272608,
+    "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A": 8625824,
+    "?Unknown_004131E0@AircraftTrackerClass@@QAEXPAVFootClass@@@Z": 4272608,
     "?Take_Damage@FootClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z": 5005312,
     "?Take_Damage@TechnoClass@@UAEHPAHHPAVWarheadTypeClass@@PAV1@_NH@Z": 7134272,
     "?Unknown_006B9AA0@TeamClass@@QAEXPAVFootClass@@HPAVTechnoClass@@@Z": 7051936,
@@ -7330,7 +7330,7 @@
     "?unknown_6cfda0@TechnoClass@@QAEHXZ": 7142816,
     "?unknown_6cf670@TechnoClass@@QAE_NXZ": 7140976,
     "?unknown_slot176@TechnoClass@@UAEHXZ": 7143072,
-    "?Unknown_00413310@UnknownTracker839EA0@@QAEXPAVTechnoClass@@@Z": 4272912,
+    "?Unknown_00413310@AircraftTrackerClass@@QAEXPAVTechnoClass@@@Z": 4272912,
     "?Limbo@TechnoClass@@UAE_NXZ": 7095424,
     "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z": 5041040,
     "?Release_Held@?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@QAEXXZ": 5037952,
@@ -7772,7 +7772,7 @@
     "?Spring@TriggerClass@@QAE_NPAVObjectClass@@VCell@@@Z": 7264304,
     "?Get_Text@CCToolTip@@UAEPBGH@Z": 4646000,
     "?Help_Text@TabClass@@UAEPBGH@Z": 6955184,
-    "?Unknown_0042E700@Unknown84E8D0@@QAE_NH@Z": 4384512,
+    "?Unknown_0042E700@BeaconManagerClass@@QAE_NH@Z": 4384512,
     "?unknown_slot40@ObjectClass@@UAE?AUCoordStruct@@XZ": 4305472,
     "?unknown_slot42@ObjectClass@@UBE?AUCoordStruct@@XZ": 4305520,
     "?unknown_slot44@ObjectClass@@UAE?AUCoordStruct@@H@Z": 4305568,
@@ -8060,18 +8060,18 @@
     "?unknown_sin_scale_7d8048@@3MA": 8224840,
     "?unknown_cos_scale_7d804c@@3MA": 8224844,
     "?unknown_sin_table_80fde4@@3PAMA": 8453604,
-    "??0PacketField_004BAD50@@QAE@PBDD@Z": 4959568,
-    "??0PacketField_004BAD50@@QAE@PBDE@Z": 4959664,
-    "??0PacketField_004BAD50@@QAE@PBDF@Z": 4959760,
-    "??0PacketField_004BAD50@@QAE@PBDG@Z": 4959856,
-    "??0PacketField_004BAD50@@QAE@PBDH@Z": 4959952,
-    "??0PacketField_004BAD50@@QAE@PBDI@Z": 4960048,
-    "??0PacketField_004BAD50@@QAE@PBD0@Z": 4960144,
-    "??0PacketField_004BAD50@@QAE@PBDPBXG@Z": 4960256,
-    "?Host_To_Network_004BB080@PacketField_004BAD50@@QAEXXZ": 4960384,
+    "??0FieldClass@@QAE@PBDD@Z": 4959568,
+    "??0FieldClass@@QAE@PBDE@Z": 4959664,
+    "??0FieldClass@@QAE@PBDF@Z": 4959760,
+    "??0FieldClass@@QAE@PBDG@Z": 4959856,
+    "??0FieldClass@@QAE@PBDH@Z": 4959952,
+    "??0FieldClass@@QAE@PBDI@Z": 4960048,
+    "??0FieldClass@@QAE@PBD0@Z": 4960144,
+    "??0FieldClass@@QAE@PBDPBXG@Z": 4960256,
+    "?Host_To_Network_004BB080@FieldClass@@QAEXXZ": 4960384,
     "_htons@4": 7871340,
     "_htonl@4": 7871334,
-    "?Network_To_Host_004BB0F0@PacketField_004BAD50@@QAEXXZ": 4960496,
+    "?Network_To_Host_004BB0F0@FieldClass@@QAEXXZ": 4960496,
     "_ntohs@4": 7871352,
     "_ntohl@4": 7871346,
     "?Get@CacheStraw@@UAEHPAXH@Z": 4802400,
@@ -8185,7 +8185,7 @@
     "?Put@UnknownCRCPipe@@UAEHPBXH@Z": 4801040,
     "?Get@UnknownCRCStraw@@UAEHPAXH@Z": 4801168,
     "??0RGBClass@@QAE@XZ": 4889328,
-    "?Get@UnknownAlphaTableCache_008315B8@@QAEPAY0BAA@$$CBGH@Z": 4318176,
+    "?Get@AlphaLightingRemapInitClass@@QAEPAY0BAA@$$CBGH@Z": 4318176,
     "?Create_Primary@DSurface@@SIPAV1@PAPAV1@@Z": 4892256,
     "?unknown_flag_7d6294@@3_NA": 8217236,
     "?CreateSurface@@3QBDB": 8217408,
@@ -8234,7 +8234,7 @@
     "?search_compfunc@?$IndexClass@HPAVCommandClass@@@@CAHPBX0@Z": 4721664,
     "__imp__GetDC@4": 7971928,
     "__imp__ReleaseDC@8": 7971960,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "__imp__EndDialog@8": 7971772,
     "__imp__DialogBoxParamA@20": 7971780,
     "__imp__lstrlenA@4": 7971228,
@@ -8906,7 +8906,7 @@
     "?unknown_7df630@@3_NA": 8255024,
     "?Read_INI@BuildingClass@@SIXAAVCCINIClass@@@Z": 4500352,
     "?unknown_a40d39@@3_NA": 10751289,
-    "?Unknown_0042E1A0@Unknown84E8D0@@QAEXXZ": 4383136,
+    "?Unknown_0042E1A0@BeaconManagerClass@@QAEXXZ": 4383136,
     "?Unknown_0065e8c0@@YIX_N@Z": 6678720,
     "?Unknown_006ecf10@@YAXXZ": 7261968,
     "?unknown_house_a72d28@@3PAVHouseClass@@A": 10956072,
@@ -9383,7 +9383,7 @@
     "??ZStorageClass@@QAE?AV0@ABV0@@Z": 6926240,
     "??YStorageClass@@QAE?AV0@ABV0@@Z": 6926080,
     "??_GMultiplayerGameMode@@UAEPAXI@Z": 6000144,
-    "?Unknown_0042E150@Unknown84E8D0@@QAEXXZ": 4383056,
+    "?Unknown_0042E150@BeaconManagerClass@@QAEXXZ": 4383056,
     "??0TargetClass@@QAE@ABVCell@@@Z": 7034128,
     "??0TargetClass@@QAE@ABUCoordStruct@@@Z": 7034208,
     "?As_AbstractType@TargetClass@@QBEPAVAbstractTypeClass@@XZ": 7034272,
@@ -9484,9 +9484,9 @@
     "?Increase_Table_Size@?$IndexClass@HPAVFoggedObjectClass@@@@QAE_NH@Z": 4990384,
     "?unknown_flag_a3dc89@@3_NA": 10738825,
     "?Print_Box@BitTextClass@@QAE_NPAVBitFontClass@@PAVSurface@@PBGHHHHHHH@Z": 4400272,
-    "?Unknown_0042E290@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4383376,
-    "?Unknown_0042EED0@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4386512,
-    "?Is_Flashing_0042efd0@Unknown84E8D0@@QAE_NXZ": 4386768,
+    "?Unknown_0042E290@BeaconManagerClass@@QAEXPAVSurface@@VRect@@@Z": 4383376,
+    "?Draw_On_Radar_0042eed0@BeaconManagerClass@@QAEXPAVSurface@@VRect@@@Z": 4386512,
+    "?Is_Flashing_0042efd0@BeaconManagerClass@@QAE_NXZ": 4386768,
     "?Insert_After@?$DynamicVectorClass@VBaseNodeClass@@@@QAE_NABVBaseNodeClass@@H@Z": 5206640,
     "??1WDTState@@UAE@XZ": 7520976,
     "??_7WDTState@@6B@": 8057608,
@@ -10366,8 +10366,8 @@
     "?Get_PKey@INIClass@@QBE?AVPKey@@_N@Z": 5309296,
     "?Process@JumpjetLocomotionClass@@UAG_NXZ": 5436352,
     "?Stop_Moving@JumpjetLocomotionClass@@UAGXXZ": 5437792,
-    "?Update_00413600@UnknownTracker839EA0@@QAEXPAVTechnoClass@@VCell@@1@Z": 4273664,
-    "?Unknown_004132E0@UnknownTracker839EA0@@QAE_NPAVFootClass@@@Z": 4272864,
+    "?Update_00413600@AircraftTrackerClass@@QAEXPAVTechnoClass@@VCell@@1@Z": 4273664,
+    "?Unknown_004132E0@AircraftTrackerClass@@QAE_NPAVFootClass@@@Z": 4272864,
     "?Mark_All_Occupation_Bits@JumpjetLocomotionClass@@UAGXH@Z": 5444176,
     "?Head_To_Coord@JumpjetLocomotionClass@@UAG?AUCoordStruct@@XZ": 5444304,
     "?Force_Track@ShipLocomotionClass@@UAGXHUCoordStruct@@@Z": 6778000,
@@ -10506,7 +10506,7 @@
     "?Unknown_0075a920@@YI_NXZ": 7711008,
     "?unknown_a40230@@3HA": 10748464,
     "?MPlayer_Defeated_004e77f0@HouseClass@@QAEXXZ": 5142512,
-    "?Unknown_0042EBE0@Unknown84E8D0@@QAEXH@Z": 4385760,
+    "?Unknown_0042EBE0@BeaconManagerClass@@QAEXH@Z": 4385760,
     "??_GPlayerProfile@@UAEPAXI@Z": 7577744,
     "?Search_For_Node_006d9850@UnknownBuffer@@QBEPBUNodeElement@1@ABH@Z": 7182416,
     "?Compare_Nodes_006d98d0@UnknownBuffer@@SAHPBX0@Z": 7182544,
@@ -10545,7 +10545,7 @@
     "?unknown_6c6130@TechnoClass@@QAE_NHHPBVCell@@HPAPAVObjectClass@@PAHH@Z": 7102768,
     "?unknown_6c5570@TechnoClass@@QAE_NHHHPAVObjectClass@@PAHHPBUCoordStruct@@@Z": 7099760,
     "?Is_Sensed@CellClass@@QBE_NH@Z": 4702944,
-    "?Unknown_0042E860@Unknown84E8D0@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z": 4384864,
+    "?FindBeaconAt_0042e860@BeaconManagerClass@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z": 4384864,
     "?Fetch_Waypoint_Data@HouseClass@@QAE_NPAVWaypointClass@@PAHPAD@Z": 5165744,
     "?pixel_alpha@?1??Blend_Color@OwnerDraw@@YAGGGE@Z@4IA": 11712056,
     "?color_alpha@?1??Blend_Color@OwnerDraw@@YAGGGE@Z@4IA": 11712052,
@@ -10625,8 +10625,8 @@
     "?Is_Archive_Same@?$IndexClass@HPAVCommandClass@@@@ABE_NABH@Z": 5512896,
     "?Multiplayer_Debug_Print_00526d90@IPXManagerClass@@QAEXXZ": 5402000,
     "?Next_Cell@AStarClass@@SI?AVCell@@ABV2@H@Z": 4369744,
-    "?Unknown_0042E940@Unknown84E8D0@@QAEPAVUnknownBeacon@@H@Z": 4385088,
-    "?EditBeaconMessage_0042ec20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
+    "?Unknown_0042E940@BeaconManagerClass@@QAEPAVUnknownBeacon@@H@Z": 4385088,
+    "?EditBeaconMessage_0042ec20@BeaconManagerClass@@QAEXPBGHH_N@Z": 4385824,
     "?Get_Edit_Buf@MessageListClass@@QAEPAGXZ": 5985760,
     "?Cut_Corners@AStarClass@@QAEXPAUPathStruct@@PAVFootClass@@@Z": 4360928,
     "?Try_Diagonal_Shortcut@AStarClass@@QAEHPAVFootClass@@PAH1HHAAVCell@@@Z": 4361456,
@@ -10646,9 +10646,9 @@
     "?unknown_69e990@SuperClass@@QBE_NXZ": 6941072,
     "?Apply_Path_Collision_Avoidance@AStarClass@@QAEXPAVFootClass@@@Z": 4359632,
     "??0UnknownBeacon@@QAE@XZ": 4381152,
-    "??1Unknown84E8D0@@QAE@XZ": 4382976,
-    "?Unknown_0042E740@Unknown84E8D0@@QAE_NUCoordStruct@@@Z": 4384576,
-    "?Unknown_0042E990@Unknown84E8D0@@QAEXHH@Z": 4385168,
+    "??1BeaconManagerClass@@QAE@XZ": 4382976,
+    "?Unknown_0042E740@BeaconManagerClass@@QAE_NUCoordStruct@@@Z": 4384576,
+    "?Unknown_0042E990@BeaconManagerClass@@QAEXHH@Z": 4385168,
     "?Load@GraphicMenu@@SIPAV1@AAVINIClass@@ABVWstring@@@Z": 5104512,
     "??_7?$VectorClass@PAVGraphicMenuItem@@@@6B@": 8006500,
     "??0?$VectorClass@PAVGraphicMenuItem@@@@QAE@IPBQAVGraphicMenuItem@@@Z": 5108448,
@@ -10666,16 +10666,16 @@
     "?To_PC_Format@UnitTrackerClass@@QAEXXZ": 7390656,
     "?Turret_Adjust@UnitTypeClass@@QBE?AUPoint2D@@HABU2@@Z": 7383840,
     "?Shrink_Table@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAEXXZ": 6871024,
-    "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z": 4269856,
-    "?Load_00413400@UnknownTracker839EA0@@QAEJPAUIStream@@@Z": 4273152,
-    "?Fetch_Next_004134e0@UnknownTracker839EA0@@QAEPAVTechnoClass@@XZ": 4273376,
-    "?Clear_00413540@UnknownTracker839EA0@@QAEXXZ": 4273472,
-    "?Save_00413590@UnknownTracker839EA0@@QAEJPAUIStream@@@Z": 4273552,
+    "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z": 4269856,
+    "?Load_00413400@AircraftTrackerClass@@QAEJPAUIStream@@@Z": 4273152,
+    "?Fetch_Next_004134e0@AircraftTrackerClass@@QAEPAVTechnoClass@@XZ": 4273376,
+    "?Clear_00413540@AircraftTrackerClass@@QAEXXZ": 4273472,
+    "?Save_00413590@AircraftTrackerClass@@QAEJPAUIStream@@@Z": 4273552,
     "??0AlphaShapeClass@@QAE@XZ": 4320624,
     "?Update_All@AlphaShapeClass@@SAXXZ": 4321552,
     "?Remove_Entry@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAE_NABVWstring@@PAUUnknownBitmapEntry@@@Z": 6870336,
     "?Grow_Table@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAEXXZ": 6871200,
-    "?Region_Index_00412820@UnknownTracker839EA0@@QAEHVCell@@@Z": 4270112,
+    "?Region_Index_00412820@AircraftTrackerClass@@QAEHVCell@@@Z": 4270112,
     "?Load@ThemeClass@@QAEJPAUIStream@@@Z": 7242560,
     "__imp__ScreenToClient@8": 7971920,
     "?Find@ToolTipManager@@QAE_NIPAVToolTip@@@Z": 7256992,
@@ -10697,7 +10697,7 @@
     "?Delete@PhoneEdit@@QAEXXZ": 6349856,
     "?Init@PhoneEntryEdit@@QAEXXZ": 6351104,
     "?Save@PhoneEntryEdit@@QAEXXZ": 6350752,
-    "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z": 4269984,
+    "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z": 4269984,
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "?Build_Quaternion@@YI?AVQuaternion@@ABVMatrix3D@@@Z": 6433888,
     "?Get_Visual_Rect@ObjectClass@@UAE?AVRect@@XZ": 6107232,
@@ -10758,7 +10758,7 @@
     "?Unknown_00406100@UnknownAudioController@@QAIXPAUAudioEvent@@PAUAudioEventType@@@Z": 4219136,
     "?Will_Jump_Tracks@ShipLocomotionClass@@UAG_NXZ": 6793744,
     "?Will_Jump_Tracks@DriveLocomotionClass@@UAG_NXZ": 4868800,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Clear@UnknownVeinHeap@@QAEXXZ": 7416336,
     "?Create@Map@WorldDominationTour@@SI?AV?$rc_ptr@VMap@WorldDominationTour@@@@HHH@Z": 7508704,
     "??_7?$VectorClass@PAVAnimationPalette@Map@WorldDominationTour@@@@6B@": 8057436,
@@ -10780,7 +10780,7 @@
     "?Place@SuperClass@@QAEXABVCell@@_N@Z": 6936656,
     "?unknown_6ef740@TubeClass@@QBE_NABVCell@@@Z": 7272256,
     "?Add_Direction@TubeClass@@QAEXH@Z": 7272400,
-    "?Unknown_004131D0@UnknownTracker839EA0@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Detach_004131d0@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
     "?Detach@MapClass@@QAEXPAVAbstractClass@@_N@Z": 5610880,
     "?QueryInterface@TiberianSunClassFactory@@UAGJABUGUID@@PAPAX@Z": 4352784,
     "?unknown_b2ae9c@WinsockInterfaceClass@@2_NA": 11710108,
@@ -10801,7 +10801,7 @@
     "?Update_All@IonBlastClass@@SAXXZ": 5380720,
     "?AI@IonBlastClass@@QAEXXZ": 5378880,
     "?Clear_All@IonBlastClass@@SAXXZ": 5381296,
-    "?Unknown_004128A0@UnknownTracker839EA0@@QAEXPAVCellClass@@H@Z": 4270240,
+    "?Unknown_004128A0@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z": 4270240,
     "?Add@?$DynamicVectorClass@PBVCommandClass@@@@QAE_NABQBVCommandClass@@@Z": 5366624,
     "?Is_Present@?$IndexClass@HPAVCommandClass@@@@QBE_NABH@Z": 5367136,
     "?Remove_Index@?$IndexClass@HPAVCommandClass@@@@QAE_NABH@Z": 5366912,
@@ -10946,7 +10946,7 @@
     "?Add_At@?$WolArrayList@VWstring@@@@QAEDAAVWstring@@H@Z": 7764416,
     "?Grow@?$WolArrayList@VWstring@@@@QAE_NXZ": 7766816,
     "?unknown_func_4f5d30@HouseClass@@QAE_NH@Z": 5201200,
-    "?Unknown_0042E370@Unknown84E8D0@@QAEXHUCoordStruct@@H@Z": 4383600,
+    "?Unknown_0042E370@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z": 4383600,
     "?Load@Map@WorldDominationTour@@QAEXAAVINIClass@@PAVMSEngine@@H@Z": 7509264,
     "?Stop_Moving@FlyLocomotionClass@@UAGXXZ": 4966192,
     "?unknown_slot221@AircraftClass@@UAEPAVBulletClass@@PAVAbstractClass@@H@Z": 4282256,
@@ -13029,7 +13029,7 @@
         {
           "offset": 121,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009843
@@ -13037,7 +13037,7 @@
         {
           "offset": 136,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294352132
@@ -13085,7 +13085,7 @@
         {
           "offset": 192,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+          "symbol": "??0FieldClass@@QAE@PBDH@Z",
           "target": 4959952,
           "addend": 0,
           "resolved": 4293009676
@@ -13093,7 +13093,7 @@
         {
           "offset": 206,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294352062
@@ -13133,7 +13133,7 @@
         {
           "offset": 253,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009711
@@ -13149,7 +13149,7 @@
         {
           "offset": 275,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351993
@@ -13181,7 +13181,7 @@
         {
           "offset": 308,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009656
@@ -13189,7 +13189,7 @@
         {
           "offset": 322,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351946
@@ -13245,7 +13245,7 @@
         {
           "offset": 398,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+          "symbol": "??0FieldClass@@QAE@PBDE@Z",
           "target": 4959664,
           "addend": 0,
           "resolved": 4293009182
@@ -13253,7 +13253,7 @@
         {
           "offset": 412,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351856
@@ -13285,7 +13285,7 @@
         {
           "offset": 457,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+          "symbol": "??0FieldClass@@QAE@PBDE@Z",
           "target": 4959664,
           "addend": 0,
           "resolved": 4293009123
@@ -13293,7 +13293,7 @@
         {
           "offset": 471,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351797
@@ -13325,7 +13325,7 @@
         {
           "offset": 514,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009450
@@ -13333,7 +13333,7 @@
         {
           "offset": 528,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351740
@@ -13365,7 +13365,7 @@
         {
           "offset": 561,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009403
@@ -13373,7 +13373,7 @@
         {
           "offset": 575,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351693
@@ -13405,7 +13405,7 @@
         {
           "offset": 620,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+          "symbol": "??0FieldClass@@QAE@PBDE@Z",
           "target": 4959664,
           "addend": 0,
           "resolved": 4293008960
@@ -13413,7 +13413,7 @@
         {
           "offset": 634,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351634
@@ -13445,7 +13445,7 @@
         {
           "offset": 679,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+          "symbol": "??0FieldClass@@QAE@PBDE@Z",
           "target": 4959664,
           "addend": 0,
           "resolved": 4293008901
@@ -13453,7 +13453,7 @@
         {
           "offset": 693,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351575
@@ -13485,7 +13485,7 @@
         {
           "offset": 726,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009238
@@ -13493,7 +13493,7 @@
         {
           "offset": 740,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351528
@@ -13533,7 +13533,7 @@
         {
           "offset": 796,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009168
@@ -13541,7 +13541,7 @@
         {
           "offset": 810,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351458
@@ -13573,7 +13573,7 @@
         {
           "offset": 855,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+          "symbol": "??0FieldClass@@QAE@PBDE@Z",
           "target": 4959664,
           "addend": 0,
           "resolved": 4293008725
@@ -13581,7 +13581,7 @@
         {
           "offset": 869,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351399
@@ -13613,7 +13613,7 @@
         {
           "offset": 902,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009062
@@ -13621,7 +13621,7 @@
         {
           "offset": 916,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351352
@@ -13653,7 +13653,7 @@
         {
           "offset": 949,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293009015
@@ -13661,7 +13661,7 @@
         {
           "offset": 963,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351305
@@ -13693,7 +13693,7 @@
         {
           "offset": 994,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+          "symbol": "??0FieldClass@@QAE@PBD0@Z",
           "target": 4960144,
           "addend": 0,
           "resolved": 4293009066
@@ -13701,7 +13701,7 @@
         {
           "offset": 1008,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351260
@@ -13733,7 +13733,7 @@
         {
           "offset": 1041,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293008923
@@ -13741,7 +13741,7 @@
         {
           "offset": 1055,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351213
@@ -13773,7 +13773,7 @@
         {
           "offset": 1088,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293008876
@@ -13781,7 +13781,7 @@
         {
           "offset": 1102,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294351166
@@ -13869,7 +13869,7 @@
         {
           "offset": 1376,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293008588
@@ -13877,7 +13877,7 @@
         {
           "offset": 1390,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350878
@@ -13901,7 +13901,7 @@
         {
           "offset": 1421,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293008543
@@ -13909,7 +13909,7 @@
         {
           "offset": 1435,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350833
@@ -13949,7 +13949,7 @@
         {
           "offset": 1593,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+          "symbol": "??0FieldClass@@QAE@PBDH@Z",
           "target": 4959952,
           "addend": 0,
           "resolved": 4293008275
@@ -13957,7 +13957,7 @@
         {
           "offset": 1607,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350661
@@ -13997,7 +13997,7 @@
         {
           "offset": 1674,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293008290
@@ -14021,7 +14021,7 @@
         {
           "offset": 1703,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+          "symbol": "??0FieldClass@@QAE@PBDH@Z",
           "target": 4959952,
           "addend": 0,
           "resolved": 4293008165
@@ -14029,7 +14029,7 @@
         {
           "offset": 1717,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350551
@@ -14061,7 +14061,7 @@
         {
           "offset": 1758,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDD@Z",
+          "symbol": "??0FieldClass@@QAE@PBDD@Z",
           "target": 4959568,
           "addend": 0,
           "resolved": 4293007726
@@ -14069,7 +14069,7 @@
         {
           "offset": 1772,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350496
@@ -14101,7 +14101,7 @@
         {
           "offset": 1831,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+          "symbol": "??0FieldClass@@QAE@PBDH@Z",
           "target": 4959952,
           "addend": 0,
           "resolved": 4293008037
@@ -14109,7 +14109,7 @@
         {
           "offset": 1845,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350423
@@ -14141,7 +14141,7 @@
         {
           "offset": 1930,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+          "symbol": "??0FieldClass@@QAE@PBDH@Z",
           "target": 4959952,
           "addend": 0,
           "resolved": 4293007938
@@ -14149,7 +14149,7 @@
         {
           "offset": 1944,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350324
@@ -14181,7 +14181,7 @@
         {
           "offset": 1985,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDD@Z",
+          "symbol": "??0FieldClass@@QAE@PBDD@Z",
           "target": 4959568,
           "addend": 0,
           "resolved": 4293007499
@@ -14189,7 +14189,7 @@
         {
           "offset": 1999,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350269
@@ -14245,7 +14245,7 @@
         {
           "offset": 2063,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+          "symbol": "??0FieldClass@@QAE@PBD0@Z",
           "target": 4960144,
           "addend": 0,
           "resolved": 4293007997
@@ -14253,7 +14253,7 @@
         {
           "offset": 2077,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294350191
@@ -14341,7 +14341,7 @@
         {
           "offset": 2266,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293007906
@@ -14349,7 +14349,7 @@
         {
           "offset": 2280,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349988
@@ -14381,7 +14381,7 @@
         {
           "offset": 2356,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+          "symbol": "??0FieldClass@@QAE@PBD0@Z",
           "target": 4960144,
           "addend": 0,
           "resolved": 4293007704
@@ -14389,7 +14389,7 @@
         {
           "offset": 2370,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349898
@@ -14421,7 +14421,7 @@
         {
           "offset": 2409,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007555
@@ -14429,7 +14429,7 @@
         {
           "offset": 2423,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349845
@@ -14461,7 +14461,7 @@
         {
           "offset": 2462,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007502
@@ -14469,7 +14469,7 @@
         {
           "offset": 2476,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349792
@@ -14501,7 +14501,7 @@
         {
           "offset": 2515,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007449
@@ -14509,7 +14509,7 @@
         {
           "offset": 2529,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349739
@@ -14549,7 +14549,7 @@
         {
           "offset": 2582,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007382
@@ -14557,7 +14557,7 @@
         {
           "offset": 2596,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349672
@@ -14589,7 +14589,7 @@
         {
           "offset": 2637,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007327
@@ -14597,7 +14597,7 @@
         {
           "offset": 2651,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349617
@@ -14629,7 +14629,7 @@
         {
           "offset": 2718,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+          "symbol": "??0FieldClass@@QAE@PBDE@Z",
           "target": 4959664,
           "addend": 0,
           "resolved": 4293006862
@@ -14637,7 +14637,7 @@
         {
           "offset": 2732,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349536
@@ -14669,7 +14669,7 @@
         {
           "offset": 2771,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007193
@@ -14677,7 +14677,7 @@
         {
           "offset": 2785,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349483
@@ -14709,7 +14709,7 @@
         {
           "offset": 2827,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293007137
@@ -14717,7 +14717,7 @@
         {
           "offset": 2841,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349427
@@ -14749,7 +14749,7 @@
         {
           "offset": 2885,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+          "symbol": "??0FieldClass@@QAE@PBDH@Z",
           "target": 4959952,
           "addend": 0,
           "resolved": 4293006983
@@ -14757,7 +14757,7 @@
         {
           "offset": 2899,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349369
@@ -14861,7 +14861,7 @@
         {
           "offset": 3064,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293007108
@@ -14869,7 +14869,7 @@
         {
           "offset": 3078,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349190
@@ -14909,7 +14909,7 @@
         {
           "offset": 3175,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293006997
@@ -14917,7 +14917,7 @@
         {
           "offset": 3189,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294349079
@@ -14957,7 +14957,7 @@
         {
           "offset": 3286,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293006886
@@ -14965,7 +14965,7 @@
         {
           "offset": 3300,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294348968
@@ -15005,7 +15005,7 @@
         {
           "offset": 3397,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293006775
@@ -15013,7 +15013,7 @@
         {
           "offset": 3411,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294348857
@@ -15285,7 +15285,7 @@
         {
           "offset": 3892,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293006280
@@ -15293,7 +15293,7 @@
         {
           "offset": 3906,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294348362
@@ -15333,7 +15333,7 @@
         {
           "offset": 3993,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293006179
@@ -15341,7 +15341,7 @@
         {
           "offset": 4007,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294348261
@@ -15381,7 +15381,7 @@
         {
           "offset": 4094,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293006078
@@ -15389,7 +15389,7 @@
         {
           "offset": 4108,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294348160
@@ -15429,7 +15429,7 @@
         {
           "offset": 4195,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005977
@@ -15437,7 +15437,7 @@
         {
           "offset": 4209,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294348059
@@ -15541,7 +15541,7 @@
         {
           "offset": 4368,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005804
@@ -15549,7 +15549,7 @@
         {
           "offset": 4382,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347886
@@ -15589,7 +15589,7 @@
         {
           "offset": 4469,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005703
@@ -15597,7 +15597,7 @@
         {
           "offset": 4483,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347785
@@ -15637,7 +15637,7 @@
         {
           "offset": 4570,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005602
@@ -15645,7 +15645,7 @@
         {
           "offset": 4584,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347684
@@ -15685,7 +15685,7 @@
         {
           "offset": 4671,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005501
@@ -15693,7 +15693,7 @@
         {
           "offset": 4685,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347583
@@ -15749,7 +15749,7 @@
         {
           "offset": 4797,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005375
@@ -15757,7 +15757,7 @@
         {
           "offset": 4811,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347457
@@ -15813,7 +15813,7 @@
         {
           "offset": 4922,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+          "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
           "target": 4960256,
           "addend": 0,
           "resolved": 4293005250
@@ -15821,7 +15821,7 @@
         {
           "offset": 4936,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347332
@@ -15853,7 +15853,7 @@
         {
           "offset": 4979,
           "kind": 20,
-          "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+          "symbol": "??0FieldClass@@QAE@PBDI@Z",
           "target": 4960048,
           "addend": 0,
           "resolved": 4293004985
@@ -15861,7 +15861,7 @@
         {
           "offset": 4993,
           "kind": 20,
-          "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+          "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
           "target": 6302352,
           "addend": 0,
           "resolved": 4294347275
