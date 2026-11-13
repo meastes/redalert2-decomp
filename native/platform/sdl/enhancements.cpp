@@ -41,6 +41,8 @@ const std::vector<Row> &rows()
          {"off", "on"}, {"Off", "On"}, false},
         {"vsync", "Vertical sync", "Draw in step with the display to avoid tearing.",
          {"off", "on"}, {"Off", "On"}, true},
+        {"uisize", "Game interface size", "The sidebar in play, larger than the map. From the next game.",
+         {"1", "1.25", "1.5", "2"}, {"1x", "1.25x", "1.5x", "2x"}, true},
         {"scaling", "Picture scaling", "Sharp keeps pixel edges, Nearest is blocky, Smooth softens.",
          {"sharp", "nearest", "smooth"}, {"Sharp", "Nearest", "Smooth"}, true},
     };
@@ -49,7 +51,7 @@ const std::vector<Row> &rows()
 
 const std::map<std::string, std::string> &preset_values(bool enhanced)
 {
-    static const std::map<std::string, std::string> original = {{"vsync", "off"}, {"scaling", "sharp"}};
+    static const std::map<std::string, std::string> original = {{"vsync", "off"}, {"scaling", "sharp"}, {"uisize", "1"}};
     static const std::map<std::string, std::string> better = {{"vsync", "on"}, {"scaling", "smooth"}};
     return enhanced ? better : original;
 }
@@ -110,7 +112,8 @@ void load()
         }
         store_set = nullptr;
     }
-    fprintf(stderr, "enhancements: vsync %s, scaling %s\n", current["vsync"].c_str(), current["scaling"].c_str());
+    fprintf(stderr, "enhancements: vsync %s, scaling %s, interface %sx\n", current["vsync"].c_str(), current["scaling"].c_str(),
+            current["uisize"].c_str());
 }
 
 bool automatic(const Row &r) { return std::string(r.key) == "fullscreen" && ra2_host_touch(); }
@@ -207,7 +210,45 @@ void ra2_enh_accept(void)
     if (store_set)
         for (const Row &r : rows())
             if (r.preset) store_set((std::string("enh_") + r.key).c_str(), current[r.key].c_str());
-    fprintf(stderr, "enhancements: accepted vsync %s, scaling %s, fullscreen %s\n",
-            current["vsync"].c_str(), current["scaling"].c_str(), full ? "on" : "off");
+    fprintf(stderr, "enhancements: accepted vsync %s, scaling %s, interface %sx, fullscreen %s\n",
+            current["vsync"].c_str(), current["scaling"].c_str(), current["uisize"].c_str(), full ? "on" : "off");
 }
+}
+
+// ---- Game interface size (v2 part 1, C3): the sidebar larger than the map ------------
+// The game draws the sidebar on its own surface (Allocate_Surfaces' callers, the sidebar
+// layout 0x006F4C90). Natively that surface may be shorter than the screen (native
+// fixups ask ra2_enh_sidebar_height), and the host shows the sidebar column that many
+// times larger than the map (host.cpp, the split layout), so it fills the height again.
+// Map zoom is a separate value (1 here: the 800x600 floor keeps the map at the game's
+// resolution until the in-play dialogs are decoupled, part 2).
+namespace {
+constexpr double kMapZoom = 1.0;
+constexpr int kSidebarMinHeight = 360;     // three cameo rows below the radar and tabs (tried at 384: plays)
+int sidebar_for = 0, sidebar_rows = 0;     // the last screen height asked about and the answer
+}
+extern "C" int ra2_enh_sidebar_height(int screen_height)
+{
+    load();
+    double u = atof(current["uisize"].c_str());
+    double ratio = u > kMapZoom ? u / kMapZoom : 1.0;
+    int h = screen_height;
+    if (ratio > 1.0) {
+        h = (int)(screen_height / ratio + 0.5) & ~1;
+        if (h < kSidebarMinHeight) h = kSidebarMinHeight;
+        if (h > screen_height) h = screen_height;
+    }
+    if (h != sidebar_rows || screen_height != sidebar_for)
+        fprintf(stderr, "enhancements: sidebar %d of %d screen rows (interface %sx)\n", h, screen_height, current["uisize"].c_str());
+    sidebar_for = screen_height;
+    sidebar_rows = h;
+    return h;
+}
+// The host's question (host.cpp): for a picture this tall, is the sidebar column shorter
+// than the screen, and by what ratio is it shown larger? False when it fills the height.
+bool ra2_enh_sidebar_split(int picture_height, double *ratio)
+{
+    if (sidebar_for != picture_height || sidebar_rows <= 0 || sidebar_rows >= picture_height) return false;
+    *ratio = (double)picture_height / sidebar_rows;
+    return true;
 }

@@ -2835,6 +2835,41 @@
    "new": "    if (kind == 0xd5) {\n        return id == 0x5ce || id == 0x5cd || id == 0x7f80;   // NATIVE (C3): the ENHANCEMENTS button\n    }\n",
    "why": "Native addition (C3, enhancements menu; not original behaviour): the shell Options dialog 0xD5 gains an ENHANCEMENTS button (id 0x7F80, appended to the template by port/src/native_dialogs.cpp). 0x005E6860 lists, per dialog kind, the buttons that belong in the right-hand button column (moved there by 0x005E8E20 and drawn as column buttons); for 0xD5 they are Keyboard 0x5CE and Network 0x5CD. Listing 0x7F80 with them puts the new button in the next slot of the column, like the original buttons. No original id is affected.",
    "verified": false
+  },
+  {
+   "source": "src/recovered/mainopt.cpp",
+   "old": "        Rect sidebar(0, 0, unknown_int_7add80, unknown_window_839640.Height);\n",
+   "new": "        int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n        Rect sidebar(0, 0, unknown_int_7add80, Native_Sidebar_Height(unknown_window_839640.Height));\n",
+   "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar surface's height at the resolution change (Set_Display_Mode 0x005434E0).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/saveload.cpp",
+   "old": "        Rect sidebar(0, 0, unknown_int_7add80, unknown_window_839640.Height);\n",
+   "new": "        int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n        Rect sidebar(0, 0, unknown_int_7add80, Native_Sidebar_Height(unknown_window_839640.Height));\n",
+   "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar surface's height at the surfaces after a load.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/startup.cpp",
+   "old": "        Rect side_rect(0, 0, sidebar_width, screen_height);\n        int width = unknown_window_839640.Width;\n        Rect tile_rect(0, 0, width - side_rect.Width, side_rect.Height);\n        Rect composite_rect(0, 0, width - side_rect.Width, side_rect.Height);\n",
+   "new": "        int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n        Rect side_rect(0, 0, sidebar_width, Native_Sidebar_Height(screen_height));\n        int width = unknown_window_839640.Width;\n        Rect tile_rect(0, 0, width - side_rect.Width, screen_height);        // NATIVE (C3): the screen's height, not the sidebar's\n        Rect composite_rect(0, 0, width - side_rect.Width, screen_height);\n",
+   "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the surfaces at start-up; the tile and composite surfaces took the sidebar rectangle's height (the screen's in the original), so they keep the screen's height.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/unowned/Unknown_Draw_Sidebar_006f4620.cpp",
+   "old": "        Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, unknown_value_8523e4);\n",
+   "new": "        int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n        Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, Native_Sidebar_Height(unknown_value_8523e4));\n",
+   "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar art's layout (strip count, bottom pieces) for the sidebar's height when it is redrawn.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/unowned/Unknown_Init_Sidebar_Art_006f4400.cpp",
+   "old": "    Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, unknown_value_8523e4);\n",
+   "new": "    int Native_Sidebar_Height(int screen_height);   // NATIVE (C3): link/native_enhancements.cpp\n    Unknown_Layout_Sidebar_006F4C90(unknown_value_8523e0, Native_Sidebar_Height(unknown_value_8523e4));\n",
+   "why": "Native addition (C3, Game interface size, enhancements v2 part 1; not original behaviour): the sidebar surface may be shorter than the screen so the host can show the sidebar column larger than the map (host.cpp split layout). Native_Sidebar_Height (link/native_enhancements.cpp) answers the screen's own height unless the player chose an interface size above 1x, so with the defaults (and the ORIGINAL preset) nothing changes. This row: the sidebar art's layout for the sidebar's height when the art is loaded.",
+   "verified": false
   }
  ]
 }

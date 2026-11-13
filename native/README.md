@@ -648,8 +648,20 @@ size and styles and created under its id so the game's own dialog code draws it:
 one row per setting with its value and CHANGE, ORIGINAL and ENHANCED presets
 (`Preset: Custom` when mixed), a line saying what the last changed row does,
 ACCEPT and CANCEL. Rows: Fullscreen (Automatic on touch hosts), Vertical sync,
-Picture scaling (Sharp, the original look; Nearest; Smooth). Map zoom and interface
-size get rows only when their work item backs them. Every setting is off by default;
+Game interface size (1x, 1.25x, 1.5x, 2x), Picture scaling (Sharp, the original
+look; Nearest; Smooth). Map zoom gets a row only when its work item backs it (the
+800x600 floor: the in-play dialogs share the play surface).
+
+Game interface size (enhancements v2 part 1): in play, the sidebar column is shown
+larger than the map. The game's sidebar surface is made shorter than the screen
+(screen height / size, at least 360 rows: native fixups at the three sidebar surface
+allocations and the two sidebar layout calls ask `Native_Sidebar_Height`,
+`link/native_enhancements.cpp`), and the host draws the picture split: the map at its
+scale, the sidebar column's rows that many times larger, filling the height
+(`host.cpp`, `split_on`; the mouse maps per region; the Mac window is widened by the
+sidebar's extra width; on iOS the game's width gives it back). While a dialog is up in
+play the whole picture is shown as before. Applies when a game starts; zoom and
+interface size are separate values (map zoom 1 until part 2). Every setting is off by default;
 the ORIGINAL preset sets them back (fullscreen is a choice the presets leave alone).
 The settings (`platform/sdl/enhancements.cpp`) are kept in the app's own settings
 file (`enh_vsync`, `enh_scaling`), never in RA2.INI; `RA2_NATIVE_ENHANCEMENTS=
