@@ -106,13 +106,6 @@ void SessionClass::Unknown_00672F20(int index)
     for (int i = index; i < 7; ++i) unknown_3022.unknown[i] = unknown_3022.unknown[i + 1];
 }
 
-// 0x0063FB40 (accepted seed Owner_0063fb40::FUN_0063fb40): the name of connection index, null
-// past the end.
-char *OwnerTalkClass::Unknown_0063FB40(int index)
-{
-    return index < Connections.Count() ? Connections[index]->Name : 0;
-}
-
 // 0x00737B00 (accepted seed seed_00737b00::Build_By_String_00737b00): the builder's name for the CRC dump
 // header (the original's string at 0x007D8904, read from game.exe at run time).
 char *__fastcall Build_By_String_00737b00(char *buffer, int size)

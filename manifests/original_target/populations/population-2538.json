@@ -4,8 +4,8 @@
     "id": "population-2538",
     "inventory_sha256": "98030b26ee8f1317f784ab37cebc1ad601855071147aed5ce4c66aab5f0ef511",
     "gaps_sha256": "a4d387a0eb1c4f5e82fb20284f98a68df956964dd1612b3ac99806faf8674b11",
-    "historical_population_sha256": "1a487759958add05c319b8f2e4ef8187ed5a9d7d55f6add275b2982993d5bed7",
-    "historical_acceptance_sha256": "09e35568e3be983bffd42b4bd318f9437cf343f3fe2e08d880612a09f380281f"
+    "historical_population_sha256": "05aeea92064a68e6544fb27e74ad25811810c4b68140d9834a7c438de13456c2",
+    "historical_acceptance_sha256": "359489a7dc32fa179834bb2dff91bf1b7608e51dd8bce8b590df6ec10ce73600"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4060,7 +4060,7 @@
     "?FUN_006203c0@": 6423488,
     "?Get_Frame@ShapeFileStruct@@": 6423568,
     "?FUN_0062e9e0@": 6482400,
-    "?FUN_0063fb40@": 6552384,
+    "?Name_From_Index@OwnerTalkClass@@": 6552384,
     "?FUN_006592f0@": 6656752,
     "?FUN_00659320@": 6656800,
     "?Set_Scenario_Name_0065e730@ScenarioClass@@": 6678320,

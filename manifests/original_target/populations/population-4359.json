@@ -4,8 +4,8 @@
     "id": "population-4359",
     "inventory_sha256": "4356c23576f5e4315f7fb3ff7b4c46822e08be8511ca5b1eea5fd37063919827",
     "gaps_sha256": "3f5cac400ea4b813dd16b2bafefb3066a51586ff705934a2b33625bb8d597c70",
-    "historical_population_sha256": "6ae3aae1fbd027a5cfa06cb5bbfbc30db08d063c434351c8ab4b24b20d37793b",
-    "historical_acceptance_sha256": "4217ad8c5c6153d46e4bb4384059aae5c04b8a41324d970104e850fa274eeb8a"
+    "historical_population_sha256": "1ee797882f522a2e9bc771a1924b8ac1d3cf9170039ecc5b22f51ac86b560940",
+    "historical_acceptance_sha256": "d04ea8de0a76cd2e025132caf6580c35517293d958afc627b890cbfef4a96160"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5909,7 +5909,7 @@
     "?FUN_006203c0@": 6423488,
     "?Get_Frame@ShapeFileStruct@@": 6423568,
     "?FUN_0062e9e0@": 6482400,
-    "?FUN_0063fb40@": 6552384,
+    "?Name_From_Index@OwnerTalkClass@@": 6552384,
     "?FUN_006592f0@": 6656752,
     "?FUN_00783622@": 7878178,
     "?FUN_00659320@": 6656800,
@@ -11207,7 +11207,7 @@
     "?Unknown_00603C10@@YAHXZ": 6306832,
     "??_7IsometricTileClass@@6B@": 8013776,
     "??_EIsometricTileClass@@UAEPAXI@Z": 5407328,
-    "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z": 6552384,
+    "?Name_From_Index@OwnerTalkClass@@QAEPADH@Z": 6552384,
     "?Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z": 6552064,
     "?Unknown_0063FAF0@OwnerTalkClass@@QAEGPAD@Z": 6552304,
     "?Show@Selection@WorldDominationTour@@SIXABV?$rc_ptr@VCampaign@WorldDominationTour@@@@H@Z": 7536512,
