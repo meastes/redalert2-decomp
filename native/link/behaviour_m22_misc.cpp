@@ -131,12 +131,6 @@ void Cell::unknown_47e2b0()
 {
 }
 
-// 0x006A67B0: the view position (+0xD64). Recorded by unknown_53fbd0 each frame.
-Point2D Tactical::Unknown_006A67B0()
-{
-    return unknown_d64;
-}
-
 // 0x0054F240: the hash of a key (bits 12-15 or'ed into bits 0-3). MapClass::One_Time.
 int __fastcall Unknown_Hash_0054F240(unsigned const &key)
 {

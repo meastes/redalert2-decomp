@@ -4,8 +4,8 @@
     "id": "population-4198",
     "inventory_sha256": "306e112bef3fac042712256d4d3afaed4243a54693993cae9c8f97f77228dd0b",
     "gaps_sha256": "811079cfdc960679047d708a2dbb17d3567141f9e2e3120d676e4cfdc0b71d8a",
-    "historical_population_sha256": "52cb55cae6674e0e5dd24aa3acea4b83c9150ba891ecec183ef0dc1881ebc06c",
-    "historical_acceptance_sha256": "8bf7c5293870157baadcbf0098d79f22c48660de72e87c24b184a006fb646964"
+    "historical_population_sha256": "925158540a9ea727248501aa1cffbb2fca79d5fcd0a211d083acb5d5ac92a1b6",
+    "historical_acceptance_sha256": "81e4b9b0cc3d04588c549871a9f3f0bca69015a11e9c4b8a36eccc538cc7314d"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -6650,9 +6650,9 @@
     "?get@Leaf_6a20b0@@QAEII@Z": 6955184,
     "?get@Leaf_6a22d0@@QAEXXZ": 6955728,
     "?get@Leaf_6a2390@@QAEXXZ": 6955920,
-    "?get@Leaf_6a67b0@@QAEXI@Z": 6973360,
-    "?get@Leaf_6aa5a0@@QAEII@Z": 6989216,
-    "?get@Leaf_6aa5e0@@QAEII@Z": 6989280,
+    "?Get_Tactical_Position@Tactical@@QAE?AUPoint2D@@XZ": 6973360,
+    "?Start_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z": 6989216,
+    "?Modify_Rubber_Band@Tactical@@QAEXABUPoint2D@@@Z": 6989280,
     "?get@Leaf_6ac7b0@@QAEIXZ": 6997936,
     "?get@Leaf_6ac7e0@@QAEIXZ": 6997984,
     "?get@Leaf_6ac7f0@@QAEIXZ": 6998000,
