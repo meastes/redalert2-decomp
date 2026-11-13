@@ -574,8 +574,9 @@ def check(config_path, output, only=None, update=False):
             prefix = row.get('symbol')
             if prefix:
                 # A full mangling may be stale after a type re-spelling: fall back to name and scope.
-                candidates = ([f for f in functions if f.startswith(prefix)] or
-                              [f for f in functions if f.startswith(prefix.split('@@')[0] + '@@')])
+                unaccepted = [f for f in functions if f not in accepted_symbols]
+                candidates = ([f for f in unaccepted if f.startswith(prefix)] or
+                              [f for f in unaccepted if f.startswith(prefix.split('@@')[0] + '@@')])
             else:
                 candidates = [f for f in functions if f not in accepted_symbols and
                               not any(f.startswith(c) for c in claimed)]

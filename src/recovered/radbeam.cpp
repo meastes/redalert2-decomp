@@ -138,6 +138,46 @@ void RadBeam::Start_Pass()
 }
 
 
+// Not exact (RA2_NON_MATCHING): RadBeam::unknown_635c30 at 0x00635C30, best score 96.92, 2026-11-13; differs: same instruction count (130), shape 96.92: instruction choice and registers differ
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x635C30 FUN_00635c30
+// entry 0x635C30; exact-match score 100.0 (misses_index best), last lane score 96.92; plan "draft as-is"
+// origin lane: Scout993 (build/class-work/Scout993/w/c0.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1061 (native/drafts.json). Not original bytes.
+// RadBeam::unknown_635c30 (0x00635C30; type 1 twin of 0x00636130: the wave spans twice the length, at least 360 degrees)
+// The ends of step unknown_78 (Current) and the next (unknown_98): Source
+// moved by whole steps, raised by the wave (a sine over the beam's length,
+// scaled by unknown_70); the step's colour is Color scaled by
+// unknown_a8 = 0.5 + 0.5 * |wave| / Amplitude.
+#include "shared/fast_math.hpp"
+#include "shared/crt_memory.hpp"
+extern double unknown_deg_to_rad_7ee398;
+
+inline void Tint5c30(RGBClass &c, double r, double b, double g) { c.Red = (unsigned char)r; c.Green = (unsigned char)g; c.Blue = (unsigned char)b; }
+inline void Scale5c30(RGBClass &c, RGBClass const &from, double f) { double r = from.Red * f; double g = from.Green * f; double b = from.Blue * f; c.Red = (unsigned char)r; c.Green = (unsigned char)g; c.Blue = (unsigned char)b; }
+void RadBeam::unknown_635c30()
+{
+    double span = (Length < 360.0 ? 360.0 : Length) * 2.0;
+    double index = unknown_78;
+    double degrees = index / Steps * span;
+    double wave = Fast_Sin(unknown_deg_to_rad_7ee398 * degrees) * unknown_70;
+    int step = (int)index;
+    Current = Source + CoordStruct(StepDelta.X * step, StepDelta.Y * step, StepDelta.Z * step);
+    Current.Z = (int)(Current.Z + wave);
+
+    index = unknown_78 + 1;
+    degrees = index / Steps * span;
+    wave = Fast_Sin(unknown_deg_to_rad_7ee398 * degrees) * unknown_70;
+    step = (int)index;
+    unknown_98 = Source + CoordStruct(StepDelta.X * step, StepDelta.Y * step, StepDelta.Z * step);
+    unknown_98.Z = (int)(unknown_98.Z + wave);
+
+    unknown_a8 = abs((int)wave) * 0.5 / Amplitude + 0.5;
+    Scale5c30(CurrentColor, Color, unknown_a8);
+}
+#endif
+
 // bool RadBeam::unknown_635e00() (0x00635E00)
 // One frame of a type 2 beam: set up on the first frame, then (while active)
 // the wave is recomputed and every step drawn as a segment in its colour.
@@ -207,6 +247,43 @@ void RadBeam::unknown_636020()
     StepDelta = CoordStruct(x, y, z);
 }
 
+
+// Not exact (RA2_NON_MATCHING): RadBeam::unknown_636130 at 0x00636130, best score 71.90, 2026-11-13; differs: 120 instructions in the original, 122 in the draft (shape 94.21)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x636130 FUN_00636130
+// entry 0x636130; exact-match score 95.83 (misses_index best); plan "draft as-is"
+// origin lane: Scout993 (build/class-work/Scout993/w/a3.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1069 (native/drafts.json). Not original bytes.
+// Native adaptation (Scout1069): RA2_COORD_TIMES operator* spelled out; each changed line is marked NATIVE.
+// RadBeam::unknown_636130 (0x00636130)
+// The ends of step unknown_78 (Current) and the next (unknown_98): Source
+// moved by whole steps, raised by the wave (a sine over the beam's length,
+// scaled by unknown_70); the step's colour is Color scaled by
+// unknown_a8 = 0.5 + 0.5 * |wave| / Amplitude.
+extern double unknown_deg_to_rad_7ee398;
+
+inline void Scale6130(RGBClass &c, RGBClass const &from, double f) { double r = from.Red * f; double g = from.Green * f; double b = from.Blue * f; c.Red = (unsigned char)r; c.Green = (unsigned char)g; c.Blue = (unsigned char)b; }
+void RadBeam::unknown_636130()
+{
+    double index = unknown_78;
+    double degrees = index / Steps * 180.0;
+    double wave = Fast_Sin(unknown_deg_to_rad_7ee398 * degrees) * unknown_70;
+    int step = (int)index;
+    Current = Source + CoordStruct(StepDelta.X * step, StepDelta.Y * step, StepDelta.Z * step);   // NATIVE: RA2_COORD_TIMES operator* spelled out
+    Current.Z = (int)(Current.Z + wave);
+
+    index = unknown_78 + 1;
+    degrees = index / Steps * 180.0;
+    wave = Fast_Sin(unknown_deg_to_rad_7ee398 * degrees) * unknown_70;
+    step = (int)index;
+    unknown_98 = Source + CoordStruct(StepDelta.X * step, StepDelta.Y * step, StepDelta.Z * step);   // NATIVE: RA2_COORD_TIMES operator* spelled out
+    unknown_98.Z = (int)(unknown_98.Z + wave);
+
+    unknown_a8 = abs((int)wave) * 0.5 / Amplitude + 0.5;
+    Scale6130(CurrentColor, Color, unknown_a8);
+}
+#endif
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<RadBeam *>::Clear (0x006362E0; DynamicVectorClass<RadBeam *> vtable 0x007a885c slot 3).

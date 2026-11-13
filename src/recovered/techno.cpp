@@ -1064,6 +1064,129 @@ void TechnoClass::unknown_slot65(int point, int cliprect)
 }
 
 
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_slot248 at 0x006C3F00, best score 58.26, 2026-11-13; differs: 461 instructions in the original, 459 in the draft (shape 92.83)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x6C3F00 TechnoClass::unknown_slot248 (health bar)
+// entry 0x6C3F00; exact-match score 58.26 (misses_index best), this text 58.26; plan "draft as-is"
+// origin lane: Scout1059 (build/class-work/Scout1059/keep/hb2.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1098 (native/drafts.json). Not original bytes.
+// void TechnoClass::unknown_slot248(Point2D const &point, Rect const &window, bool arg3) (0x006C3F00)
+// Draws the health bar: buildings get a diagonal pip bar sized from the
+// type's lepton dimensions, others the select bracket and a pip row; then the
+// pips (slot 249) for allied or spied-on objects.
+
+void TechnoClass::unknown_slot248(Point2D const &point, Rect const &window, bool arg3)
+{
+    if (Kind_Of() == 6) {
+        Get_Height_AGL();
+        CoordStruct dim = Techno_Type_Class()->Lepton_Dimensions();
+        CoordStruct coord = dim - dim / 2;
+        coord.X = -coord.X;
+        coord.Z = dim.Z;
+        Point2D p0 = unknown_tactical_83996c->Coord_To_Pixel_Absolute(coord);
+        coord.X = -coord.X;
+        coord.Y = -coord.Y;
+        coord.X = -coord.X;
+        Point2D p1 = unknown_tactical_83996c->Coord_To_Pixel_Absolute(coord);
+        coord.Z = 0;
+        coord.Y = -coord.Y;
+        Point2D p2 = unknown_tactical_83996c->Coord_To_Pixel_Absolute(coord);
+        coord.X = -coord.X;
+        coord.Y = -coord.Y;
+        coord.X = -coord.X;
+
+        int length = (p0.Y - p1.Y) / 2;
+        int count = (int)(Health_Ratio() * length);
+        if (count <= 1) {
+            count = 1;
+        }
+        if (count >= length) {
+            count = length;
+        }
+        int frame = 1;
+        if ((char)unknown_func_5d4600()) {
+            frame = 2;
+        } else if ((char)unknown_func_5d45b0()) {
+            frame = 4;
+        }
+        int ybase = 2 - 2 * length;
+        Point2D position;
+        int index;
+        int yoff = 0;
+        int xoff = 0;
+        for (index = 0; index < count; index++) {
+            position.X = point.X + p0.X + 4 * length + 3;
+            position.Y = point.Y + p0.Y + ybase + 2;
+            position.X -= xoff;
+            position.Y -= yoff;
+            CC_Draw_Shape(unknown_surface_83995c, unknown_drawer_8323c4, (ShapeFileStruct const *)unknown_pips_shapes_a72fe4,
+                          frame, position, window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+            xoff += 4;
+            yoff -= 2;
+        }
+        yoff = -2 * count;
+        xoff = 4 * count;
+        for (index = count; index < length; index++) {
+            position.X = point.X + p0.X + 4 * length + 3;
+            position.Y = point.Y + p0.Y + ybase + 2;
+            position.X -= xoff;
+            position.Y -= yoff;
+            CC_Draw_Shape(unknown_surface_83995c, unknown_drawer_8323c4, (ShapeFileStruct const *)unknown_pips_shapes_a72fe4,
+                          0, position, window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+            xoff += 4;
+            yoff -= 2;
+        }
+        if (House->Is_Ally(unknown_player_a35db4) || (unknown_1a8 & (1 << unknown_player_a35db4->Type->House))) {
+            unknown_slot249(point + p2, point, window);
+        }
+    } else {
+        Point2D offset;
+        int length;
+        if (Kind_Of() == 15) {
+            if (unknown_77) {
+                CC_Draw_Shape(unknown_surface_83995c, unknown_drawer_8323c4, (ShapeFileStruct const *)unknown_pipbrd_shapes_a72fe0,
+                              1, point + Point2D(11, -25), window, 0xE00, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+            }
+            offset = Point2D(-5, -24);
+            length = 8;
+        } else {
+            if (unknown_77) {
+                CC_Draw_Shape(unknown_surface_83995c, unknown_drawer_8323c4, (ShapeFileStruct const *)unknown_pipbrd_shapes_a72fe0,
+                              0, point + Point2D(1, -26), window, 0xE00, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+            }
+            offset = Point2D(-15, -25);
+            length = 17;
+        }
+        int count = (int)(Health_Ratio() * length);
+        if (count <= 1) {
+            count = 1;
+        }
+        if (count >= length) {
+            count = length;
+        }
+        int frame = 15;
+        if (Health_Ratio() <= Rules->unknown_1368) {
+            frame = 16;
+        }
+        if (Health_Ratio() <= Rules->unknown_1370) {
+            frame = 17;
+        }
+        Point2D position;
+        for (int index = 0; index < count; index++) {
+            position.X = point.X + offset.X;
+            position.Y = offset.Y + point.Y;
+            position.X += 2 * index;
+            CC_Draw_Shape(unknown_surface_83995c, unknown_drawer_8323c4, (ShapeFileStruct const *)unknown_pips_shapes_a72fe4,
+                          frame, position, window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+        }
+        if (House->Is_Ally(unknown_player_a35db4) || (unknown_1a8 & (1 << unknown_player_a35db4->Type->House))) {
+            unknown_slot249(point + Point2D(-10, 10), point, window);
+        }
+    }
+}
+#endif
+
 // bool TechnoClass::Limbo() (0x006C4480, slot 52)
 // Takes an active techno off the map: slot 263 (revealing to the player for
 // RevealToAll types), clears its sight (0x0054A550 around +0x1F4), GapGenerator
@@ -3510,6 +3633,94 @@ bool TechnoClass::unknown_slot185()
     return true;
 }
 
+
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_slot186 at 0x006CD340, best score 77.51, 2026-11-13; differs: 224 instructions in the original, 225 in the draft (shape 95.32)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x6CD340 TechnoClass::unknown_slot186 (747 B)
+// entry 0x6CD340; exact-match score 81.96 (lane best), this text 81.96; plan "draft, verify"
+// origin lane: Scout753 (build/class-work/Scout753/w/keep/s0_8196.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1103 (native/drafts.json, native M10). Not original bytes.
+// bool TechnoClass::unknown_slot186() (0x006CD340, slot 186)
+// Whether the techno may deploy (or unload) where it stands.
+
+bool TechnoClass::unknown_slot186()
+{
+    Cell where = unknown_slot104();
+    CellClass *cell = &Map[where];
+    if (cell == 0 || !cell->Is_Near_Tunnel_NW()) {
+        switch (Kind_Of()) {
+        case 1:
+        {
+            if (unknown_slot201()) {
+                break;
+            }
+            if (((FootClass *)this)->unknown_574 >= 0) {
+                break;
+            }
+            UnitTypeClass *type = ((UnitClass *)this)->Type;
+            if (type->DeploysInto == 0 && type->Passengers == 0 && !type->IsSimpleDeployer) {
+                break;
+            }
+            if (type->DeploysInto != 0 && type->DeploysInto->ConstructionYard
+                && ((FootClass *)this)->unknown_580 != 0) {
+                break;
+            }
+            if (type->Passengers > 0) {
+                if (unknown_79) {
+                    break;
+                }
+                Cell center = unknown_slot104();
+                CellClass *here = &Map[center];
+                if (here != 0) {
+                    CellClass *south = &Map[center + AdjacentCell[4]];
+                    CellClass *north = &Map[center + AdjacentCell[0]];
+                    CellClass *east = &Map[center + AdjacentCell[2]];
+                    CellClass *west = &Map[center + AdjacentCell[6]];
+                    if (here->unknown_140 & 0x100) {
+                        break;
+                    }
+                    if (south != 0 && (south->unknown_140 & 0x100)) {
+                        break;
+                    }
+                    if (west != 0 && (west->unknown_140 & 0x100)) {
+                        break;
+                    }
+                    if (east != 0 && (east->unknown_140 & 0x100)) {
+                        break;
+                    }
+                    if (north != 0 && (north->unknown_140 & 0x100)) {
+                        break;
+                    }
+                }
+                if (House->unknown_134 && here->unknown_ec == 2) {
+                    break;
+                }
+                if (((CellClass *)Get_Cell_Ptr())->Cell_Building()) {
+                    break;
+                }
+                return true;
+            }
+            return true;
+        }
+        case 6:
+            return false /* NATIVE: 0x0045EC40 is Leaf_45ec40::get, which returns false (decompile) */;
+        case 15:
+            if (!((InfantryClass *)this)->unknown_5090b0()
+                || (!((InfantryClass *)this)->unknown_5090d0() && ((InfantryClass *)this)->Sequence != 0x1f)) {
+                return ((InfantryClass *)this)->unknown_5090a0();
+            }
+            break;
+        default:
+            if (!unknown_slot201() && Techno_Type_Class()->Passengers != 0) {
+                return true;
+            }
+            return false;
+        }
+    }
+    return false;
+}
+#endif
 
 // bool TechnoClass::Can_Player_Fire() (0x006CD630, slot 38)
 // Owner test and an armed weapon slot 230, unless slot 201.
@@ -6349,6 +6560,73 @@ void TechnoClass::unknown_slot263(bool arg1, bool arg2, bool arg3, HouseClass *h
     }
 }
 
+
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_slot223 at 0x006D5F40, best score 63.62, 2026-11-13; differs: 218 instructions in the original, 219 in the draft (shape 98.86)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x6D5F40 FUN_006d5f40
+// entry 0x6D5F40; exact-match score 96.38 (misses_index best), this text 64.37; plan "draft as-is"
+// origin lane: Scout767 (build/class-work/Scout767/w/keep/rk5.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1069 (native/drafts.json). Not original bytes.
+// Native adaptation (Scout1069): VECTOR3_DECLARE_WWMATH inlines spelled out; each changed line is marked NATIVE.
+// Rocking from an impact (TechnoClass slot 223, 0x006D5F40).
+// NATIVE: VECTOR3_DECLARE_WWMATH is off in the host group (vector3.hpp is already included); its two inlines are spelled out below.
+#include "shared/unknown_pair_first.hpp"
+inline Vector3 Normalize(Vector3 const &vector)
+{
+    float len=Fast_Sqrt(vector.X * vector.X + vector.Y * vector.Y + vector.Z * vector.Z);   // NATIVE: Length2()
+    if (len!=0.0) {
+        return Vector3(vector.X / len, vector.Y / len, vector.Z / len);   // NATIVE: operator/
+    }
+    return vector;
+}
+inline double Rock_Length(Vector3 const &v)
+{
+    double z = v.Z;
+    double y = v.Y;
+    double x = v.X;
+    return Fast_Sqrt(x * x + y * y + z * z);
+}
+void TechnoClass::unknown_slot223(CoordStruct const &coord, float force)
+{
+    if (Techno_Type_Class()->unknown_b0.unknown_00 && !Techno_Type_Class()->unknown_b0.unknown_00->LoadFailed) {
+        CoordStruct pos=Coord;
+        Vector3 vec1;
+        vec1.X=pos.X-coord.X;
+        vec1.Y=coord.Y-pos.Y;
+        vec1.Z=pos.Z-coord.Z;
+        Vector3 vec2=vec1;
+
+        float theta=unknown_2e0.Current().As_Radian();
+        float sangle=Fast_Sin(theta);
+        float cangle=Fast_Cos(theta);
+
+        float dist1=Rock_Length(vec1);
+
+        float scale=(0.04f-dist1*0.000025f)*force/Techno_Type_Class()->Weight;
+
+        if (fabs(dist1)>=0.00002 && scale>=0.01f) {
+            if (scale>0.05f) {
+                scale=0.05f;
+            }
+
+            vec2.Z=0.0;
+            vec1=Normalize(vec2);
+
+            dist1=vec1.X*cangle+vec1.Y*sangle;
+            vec2.X=-(vec1.Z*sangle);
+            vec2.Y=+(vec1.Z*cangle);
+            vec2.Z=(vec1.X*sangle)-(vec1.Y*cangle);
+            double dist2=Rock_Length(vec2);
+            if (fabs(dist1*cangle-dist2*sangle-vec1.X)>0.0002 || fabs(dist2*cangle+dist1*sangle-vec1.Y)>0.0002) {
+                dist2=-dist2;
+            }
+            unknown_28c=dist1*scale/2.0f;
+            unknown_288=-((float)dist2*scale);
+        }
+    }
+}
+#endif
 
 // void TechnoClass::unknown_slot237() (0x006D6230)
 // Tilt update: the pitch (+0x280) and roll (+0x284) angles follow their

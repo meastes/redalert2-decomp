@@ -1848,6 +1848,134 @@ int UnknownSessionState::Unknown_00673030(int slot)
 }
 
 
+// Not exact (RA2_NON_MATCHING): FUN_00673090 at 0x00673090, best score 83.07, 2026-11-13; differs: 538 instructions in the original, 543 in the draft (shape 97.87)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x673090 FUN_00673090 (UnknownSessionState::Allocate_Ports)
+// entry 0x673090; exact-match score 94.42 (misses_index best); this text 82.90 (codex4 r506); plan "draft, verify"
+// origin lane: Scout775 (build/class-work/Scout775/keep/ap_z1_8290_loose9238.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1257 (native/drafts.json). Not original bytes.
+// Native adaptation (Scout1257): the eight 0x24-byte name rows at +0x2DD0 (header: char[0x120]) indexed by
+// offset, the address port read as its first word; each changed line is marked NATIVE.
+#include "shared/wol_sink.hpp"
+#include "shared/wstring.hpp"
+void UnknownSessionState::Allocate_Ports_00673090()
+{
+    int bump = 1;
+    int index;
+    int other;
+    int names;
+    int slot;
+    DynamicVectorClass<NodeNameType *> order;
+    char used[8];
+
+    Debug_Printf("Allocating port numbers and local addresses\n");
+    if (Players.Count() < 2) {
+        return;
+    }
+    names = 0;
+    memset(unknown_2dd0, 0, sizeof(unknown_2dd0));
+    unknown_2fc0 = true;
+    for (index = 0; index < Players.Count(); index++) {
+        slot = Unknown_00672F90(index);
+        if (slot >= 0 && slot < 8) {
+            Players[index]->Address.Set_Port(unknown_2fa0.unknown[slot]);
+            char *name = Unknown_006FA120(Players[index]->Name);
+            Debug_Printf("Allocated port for player %s - %s\n", name, Players[index]->Address.As_String());
+        }
+    }
+
+    memset(used, 0, sizeof(used));
+    for (index = 0; index < Players.Count(); index++) {
+        int best = 0x7FFFFFFF;
+        int lowest = 0x7FFFFFFF;
+        for (other = 0; other < Players.Count(); other++) {
+            if (!used[other] && Players[other]->unknown_53 < lowest) {
+                lowest = Players[other]->unknown_53;
+                best = other;
+            }
+        }
+        if (best == 0x7FFFFFFF) {
+            break;
+        }
+        used[best] = true;
+        order.Add(Players[best]);
+        if (order.Count() == Players.Count()) {
+            break;
+        }
+    }
+
+    memset(used, 0, sizeof(used));
+    for (index = 0; index < order.Count(); index++) {
+        if (used[index]) {
+            continue;
+        }
+        IPXAddressClass address = order[index]->Address;
+        for (other = 0; other < order.Count(); other++) {
+            if (other != index && !used[other] && address.Is_Same_Node(order[other]->Address)) {
+                int first = Unknown_00672FF0(Unknown_006FA120(order[other]->Name));
+                int second = Unknown_00672FF0(Unknown_006FA120(order[index]->Name));
+                if (unknown_2fa0.unknown[first] == unknown_2fa0.unknown[second]) {
+                    order[other]->Address.Set_Port(unknown_2fa0.unknown[first] + bump++);
+                    used[other] = true;
+                    Debug_Printf("Adjusted port number to %d for player %s\n", (unsigned short)bump - 1,
+                        Unknown_006FA120(order[other]->Name));
+                } else {
+                    Debug_Printf("Two player behand the same NAT but they are using different port bases anyway\n");
+                }
+                char *name = Unknown_006FA120(order[index]->Name);
+                if (_stricmp(name, unknown_wstring_b26cb8.Get()) == 0) {
+                    strcpy(unknown_2dd0 + 0x24 * names++, Unknown_006FA120(order[other]->Name));   // NATIVE: char[8][0x24] rows (codex4 r506)
+                }
+                name = Unknown_006FA120(order[other]->Name);
+                if (_stricmp(name, unknown_wstring_b26cb8.Get()) == 0) {
+                    strcpy(unknown_2dd0 + 0x24 * names++, Unknown_006FA120(order[index]->Name));   // NATIVE: char[8][0x24] rows
+                }
+            }
+        }
+    }
+
+    if (PortNumberOverride != 0) {
+        Debug_Printf("Using %d for local port\n", PortNumberOverride);
+        Players[0]->Address.Set_Port(PortNumberOverride);
+        PlayerSlots[Unknown_00672F90(0)]->Address.Set_Port(PortNumberOverride);
+    }
+    for (index = 0; index < Players.Count(); index++) {
+        unknown_3022.unknown[index] = *(unsigned short *)Players[index]->Address.NetworkNumber;   // NATIVE: the UDP port word (the header accessor is guarded off in this unit)
+        if (unknown_3022.unknown[index] == 0) {
+            unknown_3022.unknown[index] = 1234;
+        }
+    }
+
+    IPXAddressClass local = Players[0]->Address;
+    NetNodeType node;
+    local.Get_Node(node);
+    for (index = 1; index < Players.Count(); index++) {
+        if (local.Is_Same_Node(Players[index]->Address)) {
+            Debug_Printf("%s has the same IP address as me\n", Unknown_006FA120(Players[index]->Name));
+            for (slot = 0; slot < 8; slot++) {
+                NodeNameType *entry = PlayerSlots[slot];
+                char *name = Unknown_006FA120(Players[index]->Name);
+                if (_stricmp(name, Unknown_006FA120(entry->Name)) == 0) {
+                    NetNodeType nat;
+                    unknown_293c.Addresses[slot].Get_Node(nat);
+                    Players[index]->Address.Set_Address(0, nat, *(unsigned short *)Players[index]->Address.NetworkNumber);   // NATIVE: the UDP port word
+                    name = Unknown_006FA120(Players[index]->Name);
+                    Debug_Printf("Talking to NAT player %s on IP address %s\n", name, Players[index]->Address.As_String());
+                }
+            }
+        }
+    }
+
+    if (PacketTransport) {
+        ((UDPInterfaceClass *)PacketTransport)->Close_All_Port_Sockets();   // slot 28 (was spelled unknown_slot28)
+        // behaviour fix (codex4 r506): the original calls slot 23 OpenSocket(port), not slot 15 Open_Socket.
+        ((UDPInterfaceClass *)PacketTransport)->OpenSocket(unknown_3022.unknown[0]);
+        PacketTransport->Start_Listening();
+    }
+}
+#endif
+
 // VectorClass<Wstring> scalar deleting destructor (0x006747E0)
 // Compiler generated (slot 0 of the VectorClass<Wstring> vtable 0x007A9644): destroys the vector, then frees.
 // Emitted in this unit by Free_Scenario_Descriptions' MultiMission destructor (GameModes).
