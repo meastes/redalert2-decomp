@@ -59,6 +59,10 @@
 // by HeaderStatics_diagonal_init_004cec20.cpp; no source of its own.
 
 
+class Leaf_4cedf0 { public: unsigned int get(); };
+unsigned int Leaf_4cedf0::get() { unsigned int initialization_value = (unsigned int)this; unsigned int fuse_address; unsigned int arming_start_frame; fuse_address = initialization_value; initialization_value = *(unsigned int*)(0xa40d2c); *(unsigned int*)(fuse_address) = initialization_value; initialization_value = 0; *(unsigned int*)(fuse_address + 8) = initialization_value; arming_start_frame = *(unsigned int*)(0xa40d2c); *(unsigned int*)(fuse_address + 0xc) = arming_start_frame; *(unsigned int*)(fuse_address + 0x14) = initialization_value; *(unsigned int*)(fuse_address + 0x18) = initialization_value; *(unsigned int*)(fuse_address + 0x1c) = initialization_value; *(unsigned int*)(fuse_address + 0x20) = initialization_value; *(unsigned int*)(fuse_address + 0x24) = initialization_value; return fuse_address; }
+
+
 // void UnknownBulletData::Initialize_004cee20(CoordStruct const &from, CoordStruct const &to, int arm, int max) (0x004CEE20)
 // Starts both timers (the first runs at least as long as the second), keeps the
 // target coordinate and its distance from the start.

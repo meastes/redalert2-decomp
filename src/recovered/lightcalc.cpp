@@ -68,6 +68,10 @@ void __fastcall Adjust_Tile_RGB(int &intensity, int &light, int &red, int &green
 }
 
 
+class Leaf_5383a0 { public: void get(); };
+void Leaf_5383a0::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; *(unsigned int*)(0xa6e888) = zero_value; *(unsigned int*)(0xa6e88c) = zero_value; *(unsigned int*)(0xa6e890) = zero_value; *(unsigned int*)(0xa6e894) = zero_value; }
+
+
 // void __fastcall Unknown_Quantize_Color_005385a0(int *red, int *green, int *blue) (0x005385A0)
 // Clamps three colour components to 0..1000 and drops their low bits by the detail level
 // (0x00A40B2C: 0 keeps multiples of 128, 1 of 64, 2 of 32, anything else keeps them).

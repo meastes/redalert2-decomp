@@ -77,6 +77,26 @@ DelayTimerClass::DelayTimerClass() : IsActive(false), IsToCountUp(false)
 }
 
 
+// 0x00496a10: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00496a10(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00496a10 {
+
+void  FUN_00496a10(void)
+{
+    return;
+}
+
+}  // namespace seed_00496a10
+
+
 // DelayTimerClass::Is_Count_Up_Active (0x00496A90): a timed change is running in reverse (mischa85 names.csv:
 // DelayTimerClass::Is_Count_Up_Active).
 
@@ -171,3 +191,77 @@ double DelayTimerClass::Percent_Complete() const
     }
     return 1.0;
 }
+
+
+// 0x00496c50: function not yet identified
+//
+// Body: 9 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_00496c50(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00496c50 {
+
+void __fastcall FUN_00496c50(int param_1)
+{
+    *(unsigned char *)(param_1 + 0x18) = 0;
+    *(unsigned char *)(param_1 + 0x19) = 1;
+    return;
+}
+
+}  // namespace seed_00496c50
+
+
+// 0x00496c60: function not yet identified
+//
+// Body: 9 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_00496c60(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00496c60 {
+
+void __fastcall FUN_00496c60(int param_1)
+{
+    *(unsigned char *)(param_1 + 0x18) = 0;
+    *(unsigned char *)(param_1 + 0x19) = 0;
+    return;
+}
+
+}  // namespace seed_00496c60
+
+
+// 0x00496ce0: function not yet identified
+//
+// Body: 38 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall FUN_00496ce0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00496ce0 {
+
+void __fastcall FUN_00496ce0(int param_1)
+{
+    if (*(char *)(param_1 + 0x18) != '\0') {
+        if (*(char *)(param_1 + 0x19) != '\0') {
+            *(unsigned char *)(param_1 + 0x18) = 0;
+            *(unsigned char *)(param_1 + 0x19) = 1;
+        }
+        if ((*(char *)(param_1 + 0x18) != '\0') && (*(char *)(param_1 + 0x19) == '\0')) {
+            *(unsigned char *)(param_1 + 0x18) = 0;
+            *(unsigned char *)(param_1 + 0x19) = 0;
+        }
+    }
+    return;
+}
+
+}  // namespace seed_00496ce0

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 738,
+ "compile_group": 724,
  "code": [
   {
    "symbol": "??0Wstring@@QAE@XZ",
@@ -451,6 +451,12 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?FUN_00770330@seed_00770330@@YIXPAH@Z",
+   "entry": "00770330",
+   "body_bytes": 26,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Set_Size@WideString@@QAEXH@Z",
    "entry": "00770350",
    "body_bytes": 74,
@@ -467,6 +473,24 @@
    "entry": "007703f0",
    "body_bytes": 12,
    "padding_bytes": 4
+  },
+  {
+   "symbol": "?FUN_00770400@Owner_00770400@seed_00770400@@QAEGI@Z",
+   "entry": "00770400",
+   "body_bytes": 39,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?get@Leaf_770430@@QAEIXZ",
+   "entry": "00770430",
+   "body_bytes": 12,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "?FUN_00770440@Owner_00770440@seed_00770440@@QAEGI@Z",
+   "entry": "00770440",
+   "body_bytes": 39,
+   "padding_bytes": 9
   },
   {
    "symbol": "?Get_Char@WideString@@QBEGI@Z",
@@ -637,7 +661,7 @@
    "padding_bytes": 7
   }
  ],
- "code_bytes": 15840,
+ "code_bytes": 15984,
  "data": [
   {
    "symbol": "??_C@_02MECO@?$CFd?$AA@",
@@ -651,7 +675,7 @@
    "address": "007d1598",
    "bytes": 6,
    "kind": "string",
-   "section": 196
+   "section": 204
   },
   {
    "symbol": "??_C@_02PIMC@?$AN?6?$AA@",
@@ -672,7 +696,7 @@
    "address": "008012d0",
    "bytes": 14,
    "kind": "string",
-   "section": 199
+   "section": 207
   }
  ],
  "data_ranges": [],
@@ -2645,6 +2669,12 @@
    "function_entry": true
   },
   {
+   "site": "005c3450",
+   "symbol": "?unknown_text_770430@UnknownWideText_005c3450@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
    "site": "0072a5e0",
    "symbol": "??0Wstring@@QAE@ABV0@@Z",
    "target": "0076d980",
@@ -2844,8 +2874,20 @@
   },
   {
    "site": "00600e50",
+   "symbol": "?Release@WideString@@QAEXXZ",
+   "target": "00770330",
+   "function_entry": true
+  },
+  {
+   "site": "00600e50",
    "symbol": "??4WideString@@QAEAAV0@PBG@Z",
    "target": "0076fb70",
+   "function_entry": true
+  },
+  {
+   "site": "00600f10",
+   "symbol": "?Release@WideString@@QAEXXZ",
+   "target": "00770330",
    "function_entry": true
   },
   {
@@ -2864,6 +2906,12 @@
    "site": "00600f70",
    "symbol": "??4Wstring@@QAEAAV0@PBD@Z",
    "target": "0076dbc0",
+   "function_entry": true
+  },
+  {
+   "site": "00600fd0",
+   "symbol": "?Release@WideString@@QAEXXZ",
+   "target": "00770330",
    "function_entry": true
   },
   {
@@ -2933,9 +2981,21 @@
    "function_entry": true
   },
   {
+   "site": "005b75d0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
    "site": "005b9b50",
    "symbol": "??1WideString@@QAE@XZ",
    "target": "0076fa50",
+   "function_entry": true
+  },
+  {
+   "site": "005b9be0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -6401,9 +6461,27 @@
    "function_entry": true
   },
   {
+   "site": "005b70b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "005b71e0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
    "site": "005aeda0",
    "symbol": "?Length@WideString@@QBEIXZ",
    "target": "007704a0",
+   "function_entry": true
+  },
+  {
+   "site": "005aeda0",
+   "symbol": "?unknown_char_770400@WideString@@QBEGI@Z",
+   "target": "00770400",
    "function_entry": true
   },
   {
@@ -7170,6 +7248,12 @@
   },
   {
    "site": "005c3040",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "005c3040",
    "symbol": "??1WideString@@QAE@XZ",
    "target": "0076fa50",
    "function_entry": true
@@ -7214,6 +7298,12 @@
    "site": "005ccf50",
    "symbol": "?Truncate@WideString@@QAE_NI@Z",
    "target": "00770bc0",
+   "function_entry": true
+  },
+  {
+   "site": "005ccf50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -9114,6 +9204,12 @@
   },
   {
    "site": "0075ea50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "0075ea50",
    "symbol": "??1WideString@@QAE@XZ",
    "target": "0076fa50",
    "function_entry": true
@@ -9486,6 +9582,12 @@
   },
   {
    "site": "0050edc0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "0050edc0",
    "symbol": "?Peek_Buffer@Wstring@@QBEPBDXZ",
    "target": "0076e730",
    "function_entry": true
@@ -9809,9 +9911,45 @@
    "function_entry": true
   },
   {
+   "site": "0073ca50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "0073ca50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "0073cb80",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "0073cb80",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
    "site": "0074d4d0",
    "symbol": "?Length@WideString@@QBEIXZ",
    "target": "007704a0",
+   "function_entry": true
+  },
+  {
+   "site": "0074d4d0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "0074d4d0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -10796,6 +10934,12 @@
    "site": "00744700",
    "symbol": "?Peek_Buffer@Wstring@@QBEPBDXZ",
    "target": "0076e730",
+   "function_entry": true
+  },
+  {
+   "site": "00744700",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -12426,14 +12570,8 @@
   },
   {
    "site": "007562b0",
-   "symbol": "??1WideString@@QAE@XZ",
-   "target": "0076fa50",
-   "function_entry": true
-  },
-  {
-   "site": "007562b0",
-   "symbol": "?unknown_number_text_7710c0@@YI?AVWideString@@H@Z",
-   "target": "007710c0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -12450,14 +12588,8 @@
   },
   {
    "site": "007562b0",
-   "symbol": "??1WideString@@QAE@XZ",
-   "target": "0076fa50",
-   "function_entry": true
-  },
-  {
-   "site": "007562b0",
-   "symbol": "?unknown_number_text_7710c0@@YI?AVWideString@@H@Z",
-   "target": "007710c0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -12470,12 +12602,84 @@
    "site": "007562b0",
    "symbol": "?unknown_number_text_7710c0@@YI?AVWideString@@H@Z",
    "target": "007710c0",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "??1WideString@@QAE@XZ",
+   "target": "0076fa50",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_number_text_7710c0@@YI?AVWideString@@H@Z",
+   "target": "007710c0",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "??1WideString@@QAE@XZ",
+   "target": "0076fa50",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_number_text_7710c0@@YI?AVWideString@@H@Z",
+   "target": "007710c0",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
    "site": "007562b0",
    "symbol": "??0WideString@@QAE@PBG@Z",
    "target": "0076f9c0",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "007562b0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -12824,6 +13028,12 @@
    "site": "0074c660",
    "symbol": "??1WideString@@QAE@XZ",
    "target": "0076fa50",
+   "function_entry": true
+  },
+  {
+   "site": "0074c660",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -14154,6 +14364,12 @@
   },
   {
    "site": "00753370",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "00753370",
    "symbol": "??0Wstring@@QAE@PBD@Z",
    "target": "0076d920",
    "function_entry": true
@@ -14168,6 +14384,12 @@
    "site": "00753370",
    "symbol": "??1Wstring@@QAE@XZ",
    "target": "0076d9e0",
+   "function_entry": true
+  },
+  {
+   "site": "00753370",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -14201,9 +14423,21 @@
    "function_entry": true
   },
   {
+   "site": "005c71f0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
    "site": "005ca6c0",
    "symbol": "??0WideString@@QAE@PBG@Z",
    "target": "0076f9c0",
+   "function_entry": true
+  },
+  {
+   "site": "005ca6c0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -16044,6 +16278,36 @@
   },
   {
    "site": "00739a50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "00739a50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "00739a50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "00739a50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "00739a50",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "00739a50",
    "symbol": "??1WideString@@QAE@XZ",
    "target": "0076fa50",
    "function_entry": true
@@ -16742,6 +17006,12 @@
    "site": "0074a710",
    "symbol": "??1WideString@@QAE@XZ",
    "target": "0076fa50",
+   "function_entry": true
+  },
+  {
+   "site": "0074a710",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -18420,6 +18690,12 @@
   },
   {
    "site": "005ead20",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
+   "site": "005ead20",
    "symbol": "??0WideString@@QAE@XZ",
    "target": "0076f9b0",
    "function_entry": true
@@ -18452,6 +18728,12 @@
    "site": "005ead20",
    "symbol": "?Get@WideString@@QBEPBGXZ",
    "target": "007703f0",
+   "function_entry": true
+  },
+  {
+   "site": "005ead20",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
    "function_entry": true
   },
   {
@@ -20321,6 +20603,12 @@
    "function_entry": true
   },
   {
+   "site": "006340f0",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "target": "00770430",
+   "function_entry": true
+  },
+  {
    "site": "00760c00",
    "symbol": "??0Wstring@@QAE@XZ",
    "target": "0076d910",
@@ -21047,6 +21335,18 @@
    "address": "00430da0"
   },
   {
+   "symbol": "?FUN_00781d3b@seed_00770330@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "?FUN_00783605@seed_00770400@@YAIPAF@Z",
+   "address": "00783605"
+  },
+  {
+   "symbol": "?FUN_00783605@seed_00770440@@YAIPAF@Z",
+   "address": "00783605"
+  },
+  {
    "symbol": "?Unknown_006FA0C0@@YIXPAGPBDH@Z",
    "address": "006fa0c0"
   },
@@ -21150,7 +21450,36 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00770330",
+   "bytes": 26,
+   "population": "population-66",
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00770400",
+   "bytes": 39,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00770430",
+   "bytes": 12,
+   "population": "population-4352",
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00770440",
+   "bytes": 39,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -21158,39 +21487,7 @@
    "bytes": 21,
    "population": "population-02",
    "source": "src/recovered/007701b0.cpp",
-   "cause": "held by population-02 under another option set (/O1 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "00770330",
-   "bytes": 26,
-   "population": "population-66",
-   "source": "src/recovered/00770330.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
-  },
-  {
-   "kind": "split",
-   "entry": "00770400",
-   "bytes": 39,
-   "population": "population-42",
-   "source": "src/recovered/00770400.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
-  },
-  {
-   "kind": "split",
-   "entry": "00770430",
-   "bytes": 12,
-   "population": "population-4352",
-   "source": "src/recovered/00770430.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
-  },
-  {
-   "kind": "split",
-   "entry": "00770440",
-   "bytes": 39,
-   "population": "population-3817",
-   "source": "src/recovered/00770440.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-02; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 117,
@@ -21269,22 +21566,286 @@
    "module_symbol": "?Wstring_From_Integer@@YI?AVWstring@@H@Z"
   },
   {
+   "site": "005c3450",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@UnknownWideText_005c3450@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00600e50",
+   "target": "00770330",
+   "symbol": "?Release@WideString@@QAEXXZ",
+   "module_symbol": "?FUN_00770330@seed_00770330@@YIXPAH@Z"
+  },
+  {
+   "site": "00600f10",
+   "target": "00770330",
+   "symbol": "?Release@WideString@@QAEXXZ",
+   "module_symbol": "?FUN_00770330@seed_00770330@@YIXPAH@Z"
+  },
+  {
+   "site": "00600fd0",
+   "target": "00770330",
+   "symbol": "?Release@WideString@@QAEXXZ",
+   "module_symbol": "?FUN_00770330@seed_00770330@@YIXPAH@Z"
+  },
+  {
    "site": "0073c0b0",
    "target": "00771080",
    "symbol": "?Is_ASCII@WideString@@QBE_NXZ",
    "module_symbol": "?Is_Narrow@WideString@@QBE_NXZ"
   },
   {
+   "site": "005b75d0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005b9be0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005b70b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005b71e0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005aeda0",
+   "target": "00770400",
+   "symbol": "?unknown_char_770400@WideString@@QBEGI@Z",
+   "module_symbol": "?FUN_00770400@Owner_00770400@seed_00770400@@QAEGI@Z"
+  },
+  {
+   "site": "005c3040",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005ccf50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0075ea50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0050edc0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0073ca50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0073ca50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0073cb80",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0073cb80",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0074d4d0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0074d4d0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00744700",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "007562b0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0074c660",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00753370",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00753370",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005c71f0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005ca6c0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00739a50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00739a50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00739a50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00739a50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "00739a50",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "0074a710",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005ead20",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
+   "site": "005ead20",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
+  },
+  {
    "site": "0072d560",
    "target": "0076f580",
    "symbol": "?Int_To_Wstring@@YI?AVWstring@@H@Z",
    "module_symbol": "?Wstring_From_Integer@@YI?AVWstring@@H@Z"
+  },
+  {
+   "site": "006340f0",
+   "target": "00770430",
+   "symbol": "?unknown_text_770430@WideString@@QBEPBGXZ",
+   "module_symbol": "?get@Leaf_770430@@QAEIXZ"
   }
  ],
- "stand_in_reference_count": 14,
+ "stand_in_reference_count": 58,
  "residual_split": {
-  "rows": 5,
-  "bytes": 137
+  "rows": 1,
+  "bytes": 21
  },
  "residual_flipped": {
   "rows": 0,

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 598,
+ "compile_group": 590,
  "code": [
   {
    "symbol": "??0LightConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@HHH_NPBEH@Z",
@@ -29,9 +29,15 @@
    "entry": "00538f20",
    "body_bytes": 11,
    "padding_bytes": 5
+  },
+  {
+   "symbol": "?FUN_00538f30@Owner_00538f30@seed_00538f30@@QAEPAIE@Z",
+   "entry": "00538f30",
+   "body_bytes": 36,
+   "padding_bytes": 12
   }
  ],
- "code_bytes": 1744,
+ "code_bytes": 1792,
  "data": [
   {
    "symbol": "??_7LightConvertClass@@6B@",
@@ -199,6 +205,14 @@
    "address": "00538f30"
   },
   {
+   "symbol": "?FUN_00485310@seed_00538f30@@YIXXZ",
+   "address": "00485310"
+  },
+  {
+   "symbol": "?FUN_00781d3b@seed_00538f30@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?FUN_00797440@@YAXPBVPaletteClass@@PAGHHHHPBE@Z",
    "address": "00797440"
   },
@@ -267,6 +281,10 @@
    "address": "007df868"
   },
   {
+   "symbol": "_PTR_FUN_007a55dc",
+   "address": "007a55dc"
+  },
+  {
    "symbol": "__fltused",
    "address": null
   },
@@ -286,7 +304,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00538f30",
+   "bytes": 36,
+   "population": "population-66",
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -391,14 +417,6 @@
    "population": "population-256",
    "source": "src/recovered/header_statics/00538670/HeaderStatics_l_init_00538840.cpp",
    "cause": "frozen in another population's inventory pass (population-256)"
-  },
-  {
-   "kind": "split",
-   "entry": "00538f30",
-   "bytes": 36,
-   "population": "population-66",
-   "source": "src/recovered/classes/LightConvertClass/00538f30.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
   }
  ],
  "unit_functions": 18,
@@ -406,8 +424,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 14,
-  "bytes": 392
+  "rows": 13,
+  "bytes": 356
  },
  "residual_flipped": {
   "rows": 0,

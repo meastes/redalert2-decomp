@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1012,
+ "compile_group": 950,
  "code": [
   {
    "symbol": "_$E2",
@@ -337,6 +337,12 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?get@Storage_4bfbd0@@QAEPAXIPAI@Z",
+   "entry": "004bfbd0",
+   "body_bytes": 74,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Query_From@?$UnknownComPtr@UIFlyControl@@$1?unknown_uuid_7d80a8@@3UGUID@@B@@QAEJABQAVFootClass@@@Z",
    "entry": "004bfc20",
    "body_bytes": 117,
@@ -361,7 +367,7 @@
    "padding_bytes": 0
   }
  ],
- "code_bytes": 15598,
+ "code_bytes": 15678,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1026,6 +1032,24 @@
    "symbol": "??0FlyLocomotionClass@@QAE@XZ",
    "target": "004bc110",
    "function_entry": true
+  },
+  {
+   "site": "006d6ed0",
+   "symbol": "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z",
+   "target": "004bfbd0",
+   "function_entry": true
+  },
+  {
+   "site": "00629290",
+   "symbol": "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z",
+   "target": "004bfbd0",
+   "function_entry": true
+  },
+  {
+   "site": "00685ac0",
+   "symbol": "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z",
+   "target": "004bfbd0",
+   "function_entry": true
   }
  ],
  "references_out": [
@@ -1502,6 +1526,14 @@
    "address": "0077f110"
   },
   {
+   "symbol": "_storage_4bfbd0",
+   "address": "00782017"
+  },
+  {
+   "symbol": "_table_4bfbd0",
+   "address": "0079a91c"
+  },
+  {
    "symbol": "_unknown_uuid_7d80a8",
    "address": "007d80a8"
   }
@@ -1521,7 +1553,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "004bfbd0",
+   "bytes": 74,
+   "population": "population-22",
+   "bound": "own frozen bound (population-22)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1530,14 +1570,6 @@
    "population": "population-2508",
    "source": "src/recovered/classes/UnknownFacingDir/Magnitude_At_Least_004bfb30.cpp",
    "cause": "frozen in another population's inventory pass (population-2508)"
-  },
-  {
-   "kind": "split",
-   "entry": "004bfbd0",
-   "bytes": 74,
-   "population": "population-22",
-   "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/004bfbd0.cpp",
-   "cause": "frozen in another population's inventory pass (population-22)"
   }
  ],
  "unit_functions": 62,
@@ -1555,11 +1587,30 @@
    "reason": "relocation target unbound: ??_E?$DynamicVectorClass@PAVObjectClass@@@@UAEPAXI@Z"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "006d6ed0",
+   "target": "004bfbd0",
+   "symbol": "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z",
+   "module_symbol": "?get@Storage_4bfbd0@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "00629290",
+   "target": "004bfbd0",
+   "symbol": "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z",
+   "module_symbol": "?get@Storage_4bfbd0@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "00685ac0",
+   "target": "004bfbd0",
+   "symbol": "??0?$VectorClass@PAVObjectClass@@@@QAE@IPBQAVObjectClass@@@Z",
+   "module_symbol": "?get@Storage_4bfbd0@@QAEPAXIPAI@Z"
+  }
+ ],
+ "stand_in_reference_count": 3,
  "residual_split": {
-  "rows": 2,
-  "bytes": 110
+  "rows": 1,
+  "bytes": 36
  },
  "residual_flipped": {
   "rows": 0,

@@ -98,3 +98,27 @@ int __fastcall Load_Compressed_Data_Scaled_00495520(FileClass &file, Buffer cons
 {
     return Load_Compressed_Data_004953b0(file, scratch, output, extra) / 8000;
 }
+
+
+// 0x004954d0: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_004954d0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004954d0 {
+
+unsigned int  FUN_004954d0(void)
+{
+    return 0;
+}
+
+}  // namespace seed_004954d0
+
+
+class Leaf_4955a0 { public: void get(); };
+void Leaf_4955a0::get() { *(unsigned char*)((char*)this + 0) = 0; }

@@ -371,6 +371,14 @@ void LogicClass::Remove(ObjectClass *object)
 }
 
 
+class Leaf_53d820 { public: void get(); };
+void Leaf_53d820::get() { unsigned int this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; *(unsigned int*)(0x7dfb34) = this_address; }
+
+
+class Leaf_53d830 { public: void get(); };
+void Leaf_53d830::get() { unsigned int this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; *(unsigned int*)(0x7dfb38) = this_address; }
+
+
 // VectorClass<TeamClass *> constructor (0x0053E3D0)
 // The out-of-line copy of the template constructor (shared/vector_class.hpp) that the local team
 // list of LogicClass::AI (0x0053D890) above calls; no source of its own.

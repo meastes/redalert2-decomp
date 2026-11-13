@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 665,
+ "compile_group": 653,
  "code": [
   {
    "symbol": "??0BooleanVectorClass@@QAE@IPAE@Z",
@@ -73,6 +73,12 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?get@Leaf_70f3c0@@QAEPAXI@Z",
+   "entry": "0070f3c0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "??8?$VectorClass@E@@UBE_NABV0@@Z",
    "entry": "0070f410",
    "body_bytes": 60,
@@ -103,7 +109,7 @@
    "padding_bytes": 8
   }
  ],
- "code_bytes": 1408,
+ "code_bytes": 1488,
  "data": [
   {
    "symbol": "??_7?$VectorClass@E@@6B@",
@@ -215,6 +221,18 @@
   {
    "symbol": "?Set_Bit@@YIXPAXHH@Z",
    "address": "0052ee40"
+  },
+  {
+   "symbol": "_release_buffer_70f3c0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_70f3c0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_70f3c0",
+   "address": "007ae6ec"
   }
  ],
  "route": "A",
@@ -268,25 +286,23 @@
    "bytes": 24,
    "population": "population-1622",
    "bound": "own frozen bound (population-1622)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "0070f3c0",
    "bytes": 73,
    "population": "population-12",
-   "source": "src/recovered/classes/VectorClass_unsigned_char/0070f3c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 18,
  "data_unproven": [],
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 1,
-  "bytes": 73
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

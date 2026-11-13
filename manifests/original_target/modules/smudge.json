@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 624,
+ "compile_group": 612,
  "code": [
   {
    "symbol": "_$E2",
@@ -109,6 +109,12 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?FUN_006877e0@seed_006877e0@@YGXH@Z",
+   "entry": "006877e0",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?Read_INI@SmudgeClass@@SIXAAVCCINIClass@@@Z",
    "entry": "006877f0",
    "body_bytes": 315,
@@ -163,7 +169,7 @@
    "padding_bytes": 13
   }
  ],
- "code_bytes": 1824,
+ "code_bytes": 1840,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -422,14 +428,14 @@
    "address": "007ce9bc",
    "bytes": 3,
    "kind": "string",
-   "section": 91
+   "section": 93
   },
   {
    "symbol": "??_C@_01KMAE@?0?$AA@",
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 87
+   "section": 89
   },
   {
    "symbol": "??_R0?AVSmudgeClass@@@8",
@@ -443,7 +449,7 @@
    "address": "007f4254",
    "bytes": 12,
    "kind": "string",
-   "section": 90
+   "section": 92
   }
  ],
  "data_ranges": [],
@@ -1351,17 +1357,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "006877e0",
    "bytes": 3,
    "population": "population-3817",
-   "source": "src/recovered/006877e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 28,
  "data_unproven": [
   {
@@ -1376,8 +1381,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 1,
-  "bytes": 3
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

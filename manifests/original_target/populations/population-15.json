@@ -4,8 +4,8 @@
     "id": "population-15",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "3c1f9a06d5330988faa6c36c4705de17ca2e70b4fb7ed921c2f72396184457be",
-    "historical_acceptance_sha256": "c2cc54e3b59114247fc578e7c96390f656be6d36ab9a20c6c9588d7a061c712e"
+    "historical_population_sha256": "67be8caf700c1aa84e6f3e25add07a0abb450ae8adf665fa09ffbd24b4cef833",
+    "historical_acceptance_sha256": "e6049f7a4669a35a12089e3d813c61d732d1efaefb982afb808f0f6824330239"
   },
   "references": {
     "_vtable_40bad0": 7972828,
@@ -1344,55 +1344,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
     },
     {
-      "entry": 4424304,
-      "method": "438270",
-      "symbol": "?get@Leaf_438270@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_438270@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 73,
-      "body_sha256": "11050e0c1fbc1c563adf3e2b8eb930ab4bf325655ae01cf09fc9baa20127a02b",
-      "padding_bytes": 7,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "2e639a328aaa55eca61822edeeceb8846496f48ee2abc03409c3cab41ce29f62",
-      "relocations": [
-        {
-          "offset": 8,
-          "kind": 6,
-          "symbol": "_vtable_438270",
-          "target": 7981908,
-          "addend": 0,
-          "resolved": 7981908
-        },
-        {
-          "offset": 25,
-          "kind": 20,
-          "symbol": "_release_buffer_438270",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 3447470
-        },
-        {
-          "offset": 60,
-          "kind": 20,
-          "symbol": "_release_object_438270",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 3447435
-        }
-      ],
-      "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/00438270.cpp",
-      "source_sha256": "4d48aa43e95b7151ec01aac53e7896b61c03abae5cca556182ea548fdf5845de",
-      "source_order": 744,
-      "population": "population-15",
-      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
       "entry": 4622032,
       "method": "4686d0",
       "symbol": "?get@Leaf_4686d0@@QAEPAXI@Z",
@@ -2123,55 +2074,6 @@
       "source": "src/recovered/classes/DynamicVectorClass_AcceleratorTracker/005b6960.cpp",
       "source_sha256": "afe489cf81b07cdc00e9779172c98b9de5eca76e638811c249fac5dba43e0b9c",
       "source_order": 3901,
-      "population": "population-15",
-      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 6430784,
-      "method": "622040",
-      "symbol": "?get@Leaf_622040@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_622040@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 73,
-      "body_sha256": "204cd35bcf147822e618bf78704be3b4d445ae2ea89baec48668594aa99e4bbd",
-      "padding_bytes": 7,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "fe839aa0d85098c0b728bf55a16f596ae18c8346a88eb1827eba1d64a84d4aeb",
-      "relocations": [
-        {
-          "offset": 8,
-          "kind": 6,
-          "symbol": "_vtable_622040",
-          "target": 7985748,
-          "addend": 0,
-          "resolved": 7985748
-        },
-        {
-          "offset": 25,
-          "kind": 20,
-          "symbol": "_release_buffer_622040",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 1440990
-        },
-        {
-          "offset": 60,
-          "kind": 20,
-          "symbol": "_release_object_622040",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 1440955
-        }
-      ],
-      "source": "src/recovered/classes/DynamicVectorClass_RGBClass/00622040.cpp",
-      "source_sha256": "5028c7d8bab23239bb6626e7676a0b0c362fb4b519191557ff0ce77ef11caf87",
-      "source_order": 4467,
       "population": "population-15",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"

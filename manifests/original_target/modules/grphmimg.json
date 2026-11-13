@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 759,
+ "compile_group": 745,
  "code": [
   {
    "symbol": "_$E2",
@@ -37,6 +37,12 @@
    "padding_bytes": 13
   },
   {
+   "symbol": "?FUN_004dfd10@Owner_004dfd10@seed_004dfd10@@QAEIPAH@Z",
+   "entry": "004dfd10",
+   "body_bytes": 66,
+   "padding_bytes": 14
+  },
+  {
    "symbol": "?Enabled_Changed@GraphicMenuImageItem@@UAEX_N@Z",
    "entry": "004dfd60",
    "body_bytes": 136,
@@ -61,7 +67,7 @@
    "padding_bytes": 9
   }
  ],
- "code_bytes": 1824,
+ "code_bytes": 1904,
  "data": [
   {
    "symbol": "??_R1A@?0A@A@CCFileClass@@8",
@@ -831,17 +837,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "004dfd10",
    "bytes": 66,
    "population": "population-123",
-   "source": "src/recovered/classes/GraphicMenuImageItem/004dfd10.cpp",
-   "cause": "frozen in another population's inventory pass (population-123)"
+   "bound": "own frozen bound (population-123)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 9,
  "data_unproven": [
   {
@@ -868,8 +873,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 1,
-  "bytes": 66
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

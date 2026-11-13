@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 593,
+ "compile_group": 585,
  "code": [
   {
    "symbol": "_$E2",
@@ -109,6 +109,12 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?FUN_005ac390@seed_005ac390@@YGII@Z",
+   "entry": "005ac390",
+   "body_bytes": 36,
+   "padding_bytes": 12
+  },
+  {
    "symbol": "?AssignTeamsAtStart@UnholyAlliance@@UAE_NXZ",
    "entry": "005ac3c0",
    "body_bytes": 8,
@@ -127,7 +133,7 @@
    "padding_bytes": 12
   }
  ],
- "code_bytes": 976,
+ "code_bytes": 1024,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -399,6 +405,10 @@
    "address": "005ac390"
   },
   {
+   "symbol": "?CheckStartConditions_005b73a0@seed_005ac390@@YGIH@Z",
+   "address": "005b73a0"
+  },
+  {
    "symbol": "?CreateMPTeams@MultiplayerGameMode@@UAEXPAV?$DynamicVectorClass@PAVMultiplayerTeam@@@@@Z",
    "address": "005b7720"
   },
@@ -495,6 +505,10 @@
    "address": "004ba410"
   },
   {
+   "symbol": "_DAT_00a3d2b8",
+   "address": "00a3d2b8"
+  },
+  {
    "symbol": "__CIpow",
    "address": "007821b0"
   },
@@ -520,17 +534,16 @@
    "cause": "differs when the lines of later files are gathered ahead of it"
   }
  ],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "005ac390",
    "bytes": 36,
    "population": "population-148",
-   "source": "src/recovered/classes/UnholyAlliance/005ac390.cpp",
-   "cause": "frozen in another population's inventory pass (population-148)"
+   "bound": "own frozen bound (population-148)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 20,
  "data_unproven": [
   {
@@ -541,8 +554,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 1,
-  "bytes": 36
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

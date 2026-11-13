@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 581,
+ "compile_group": 573,
  "code": [
   {
    "symbol": "_$E2",
@@ -53,9 +53,33 @@
    "entry": "004e0630",
    "body_bytes": 86,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?FUN_004e0690@seed_004e0690@@YI_NH@Z",
+   "entry": "004e0690",
+   "body_bytes": 14,
+   "padding_bytes": 2
+  },
+  {
+   "symbol": "?FUN_004e06a0@Owner_004e06a0@seed_004e06a0@@QAEPAIE@Z",
+   "entry": "004e06a0",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?get@Leaf_4e06c0@@QAEIXZ",
+   "entry": "004e06c0",
+   "body_bytes": 6,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_4e06d0@@QAEIXZ",
+   "entry": "004e06d0",
+   "body_bytes": 6,
+   "padding_bytes": 10
   }
  ],
- "code_bytes": 1120,
+ "code_bytes": 1200,
  "data": [
   {
    "symbol": "??_7GraphicMenuShortcutItem@@6B@",
@@ -545,6 +569,10 @@
    "address": "004e01a0"
   },
   {
+   "symbol": "?FUN_00781d3b@seed_004e06a0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?Get_Char@Wstring@@QBEDI@Z",
    "address": "0076e700"
   },
@@ -595,6 +623,10 @@
   {
    "symbol": "?unknown_string_83c55c@@3PADA",
    "address": "0083c55c"
+  },
+  {
+   "symbol": "_PTR_FUN_007a2c08",
+   "address": "007a2c08"
   }
  ],
  "route": "A",
@@ -610,41 +642,37 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "004e0690",
    "bytes": 14,
    "population": "population-42",
-   "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e0690.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "004e06a0",
    "bytes": 32,
    "population": "population-61",
-   "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-61)"
+   "bound": "own frozen bound (population-61)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "004e06c0",
    "bytes": 6,
    "population": "population-09",
-   "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "004e06d0",
    "bytes": 6,
    "population": "population-09",
-   "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 11,
  "data_unproven": [
   {
@@ -663,8 +691,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 4,
-  "bytes": 58
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

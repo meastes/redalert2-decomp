@@ -105,6 +105,26 @@
 // by HeaderStatics_empty_rect_init_00481650.cpp; no source of its own.
 
 
+// 0x00481840: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00481840(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00481840 {
+
+void  FUN_00481840(void)
+{
+    return;
+}
+
+}  // namespace seed_00481840
+
+
 // void __fastcall Special_Dialog_00481850() (0x00481850): runs the dialog the player asked for
 // (unknown_int_a40d48, Red Alert's SpecialDialog) until none is pending, with the game focus,
 // mouse and session timing released around it. Called from the Conquer.CPP game loop.
@@ -288,6 +308,29 @@ online:
         last_online_poll_00850e10=time(0);
     }
 }
+
+
+// 0x00482100: function not yet identified
+//
+// Body: 8 bytes (frozen inventory bound).
+// Referenced from 48 sites (computed call, data).
+// Ghidra prototype: undefined1 FUN_00482100(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00482100 {
+
+extern void  Service_Game_IO_00481fb0(void);
+
+unsigned char  FUN_00482100(void)
+{
+    Service_Game_IO_00481fb0();
+    return 0;
+}
+
+}  // namespace seed_00482100
 
 
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -749,6 +792,36 @@ LandType __fastcall Land_From_Name(char const *name)
     }
     return (LandType)-1;
 }
+
+
+// 0x00482af0: function not yet identified
+//
+// Body: 19 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined * __fastcall FUN_00482af0(uint param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00482af0 {
+
+extern "C" unsigned int DAT_007ce9b4;
+extern "C" void* PTR_s_North_0079ab50;
+
+unsigned char * __fastcall FUN_00482af0(unsigned int index)
+{
+    if (index < 5) {
+        return (unsigned char *)((&PTR_s_North_0079ab50)[index]);
+    }
+    return (unsigned char *)(&DAT_007ce9b4);
+}
+
+}  // namespace seed_00482af0
+
+
+class Leaf_482e00 { public: void get(); };
+void Leaf_482e00::get() {  }
 
 
 // char const *Name_From_Land(LandType value) -- 0x00482F00

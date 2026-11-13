@@ -10,8 +10,14 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 944,
+ "compile_group": 882,
  "code": [
+  {
+   "symbol": "?FUN_00532120@seed_00532120@@YAXXZ",
+   "entry": "00532120",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
   {
    "symbol": "??0WWKeyboardClass@@QAE@XZ",
    "entry": "00532130",
@@ -145,7 +151,7 @@
    "padding_bytes": 3
   }
  ],
- "code_bytes": 3408,
+ "code_bytes": 3424,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -1170,7 +1176,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00532120",
+   "bytes": 1,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1275,14 +1289,6 @@
    "population": "population-251",
    "source": "src/recovered/header_statics/00531f30/HeaderStatics_l_init_00532100.cpp",
    "cause": "frozen in another population's inventory pass (population-251)"
-  },
-  {
-   "kind": "split",
-   "entry": "00532120",
-   "bytes": 1,
-   "population": "population-3817",
-   "source": "src/recovered/00532120.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
   }
  ],
  "unit_functions": 37,
@@ -1290,8 +1296,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 14,
-  "bytes": 357
+  "rows": 13,
+  "bytes": 356
  },
  "residual_flipped": {
   "rows": 0,

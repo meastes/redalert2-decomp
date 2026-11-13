@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1344,
+ "compile_group": 1256,
  "code": [
   {
    "symbol": "??0Dial8Class@@QAE@IHHHHI@Z",
@@ -31,13 +31,19 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?FUN_004972d0@seed_004972d0@@YIIH@Z",
+   "entry": "004972d0",
+   "body_bytes": 7,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?Set_Direction@Dial8Class@@QAEXI@Z",
    "entry": "004972e0",
    "body_bytes": 52,
    "padding_bytes": 12
   }
  ],
- "code_bytes": 1504,
+ "code_bytes": 1520,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -100,21 +106,21 @@
    "address": "0079b608",
    "bytes": 8,
    "kind": "table",
-   "section": 54
+   "section": 56
   },
   {
    "symbol": "__real@8@c00ca2f83d7b47677800",
    "address": "0079b628",
    "bytes": 8,
    "kind": "table",
-   "section": 87
+   "section": 95
   },
   {
    "symbol": "__real@8@3fffc90fdaa22168c000",
    "address": "0079b630",
    "bytes": 8,
    "kind": "table",
-   "section": 88
+   "section": 96
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -128,84 +134,84 @@
    "address": "0079e790",
    "bytes": 140,
    "kind": "vtable",
-   "section": 74
+   "section": 82
   },
   {
    "symbol": "??_R1A@?0A@A@LinkClass@@8",
    "address": "007b4a18",
    "bytes": 24,
    "kind": "rtti",
-   "section": 64
+   "section": 72
   },
   {
    "symbol": "??_R1A@?0A@A@GadgetClass@@8",
    "address": "007b4f38",
    "bytes": 24,
    "kind": "rtti",
-   "section": 66
+   "section": 74
   },
   {
    "symbol": "??_R1A@?0A@A@ControlClass@@8",
    "address": "007b4f50",
    "bytes": 24,
    "kind": "rtti",
-   "section": 68
+   "section": 76
   },
   {
    "symbol": "??_R1A@?0A@A@Dial8Class@@8",
    "address": "007b7840",
    "bytes": 24,
    "kind": "rtti",
-   "section": 69
+   "section": 77
   },
   {
    "symbol": "??_R2Dial8Class@@8",
    "address": "007b7858",
    "bytes": 17,
    "kind": "rtti",
-   "section": 70
+   "section": 78
   },
   {
    "symbol": "??_R3Dial8Class@@8",
    "address": "007b7870",
    "bytes": 16,
    "kind": "rtti",
-   "section": 71
+   "section": 79
   },
   {
    "symbol": "??_R4Dial8Class@@6B@",
    "address": "007b7880",
    "bytes": 20,
    "kind": "rtti",
-   "section": 73
+   "section": 81
   },
   {
    "symbol": "??_R0?AVLinkClass@@@8",
    "address": "007d17a8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 63
+   "section": 71
   },
   {
    "symbol": "??_R0?AVGadgetClass@@@8",
    "address": "007d2f30",
    "bytes": 26,
    "kind": "rtti",
-   "section": 65
+   "section": 73
   },
   {
    "symbol": "??_R0?AVControlClass@@@8",
    "address": "007d2f50",
    "bytes": 27,
    "kind": "rtti",
-   "section": 67
+   "section": 75
   },
   {
    "symbol": "??_R0?AVDial8Class@@@8",
    "address": "007d5c38",
    "bytes": 25,
    "kind": "rtti",
-   "section": 72
+   "section": 80
   }
  ],
  "data_ranges": [],
@@ -580,7 +586,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "004972d0",
+   "bytes": 7,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -588,15 +602,7 @@
    "bytes": 23,
    "population": "population-09",
    "source": "src/recovered/00496d10.cpp",
-   "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "004972d0",
-   "bytes": 7,
-   "population": "population-3817",
-   "source": "src/recovered/004972d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -617,8 +623,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 3,
-  "bytes": 60
+  "rows": 2,
+  "bytes": 53
  },
  "residual_flipped": {
   "rows": 0,

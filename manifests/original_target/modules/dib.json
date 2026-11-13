@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 417,
+ "compile_group": 409,
  "code": [
   {
    "symbol": "??0GdiBitmapSurface_004981C0@@QAE@PAUHWND__@@HHABVPaletteClass@@@Z",
@@ -418,7 +418,7 @@
    "bytes": 23,
    "population": "population-09",
    "source": "src/recovered/004981a0.cpp",
-   "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 5,

@@ -310,6 +310,13 @@ void __fastcall WOL_Set_Last_Valid_Persona(Wstring const &persona)
 }
 
 
+extern "C" unsigned char data_7395b0_7af554[];
+class Call_7395b0_0 {public: unsigned int target();};
+class Call_7395b0_1 {public: unsigned int target();};
+class Leaf_7395b0 { public: unsigned int get(); };
+unsigned int Leaf_7395b0::get() { *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_7395b0_7af554; unsigned int r0 = ((Call_7395b0_0*)(((unsigned int)this) + 0xc))->target(); unsigned int r1 = ((Call_7395b0_1*)((unsigned int)this))->target(); return r1; }
+
+
 // void PlayerProfile::Save_007395d0(Wstring const &name) (0x007395D0): when the profile changed
 // (+0x08), writes it into wolinfo.ini's section of the lowercased nickname (the _Default_ section
 // for an empty name; a named profile only when the registry options allow it): Server, Locale,
@@ -391,3 +398,37 @@ void __fastcall Unknown_Persona_Stats_Text_00739a50(HWND window, bool clear)
 
 // Compiler-generated PlayerProfile scalar deleting destructor.
 // The existing accepted constructor in this population emits the vtable and implicit destructor.
+
+
+// 0x0073a0c0: function not yet identified
+//
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_0073a0c0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0073a0c0 {
+
+extern void __fastcall FUN_00639510(void);
+extern void  FUN_00781d3b(unsigned int allocation_address);
+extern "C" void* PTR_FUN_007af54c;
+
+struct Owner_0073a0c0 { unsigned int * FUN_0073a0c0(unsigned char deletion_flags); };
+
+unsigned int * Owner_0073a0c0::FUN_0073a0c0(unsigned char deletion_flags)
+{
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007af54c);
+    FUN_00639510();
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
+    }
+    return object_words;
+}
+
+}  // namespace seed_0073a0c0

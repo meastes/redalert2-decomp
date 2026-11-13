@@ -84,6 +84,57 @@
 // by HeaderStatics_diagonal_init_00698ae0.cpp; no source of its own.
 
 
+// 0x00698cd0: function not yet identified
+//
+// Body: 27 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void FUN_00698cd0(void)
+// Callees with accepted source:
+//   FUN_00698cf0 -> src/recovered/00698cf0.cpp
+//   FUN_0078298a -> src/recovered/0078298a.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00698cd0 {
+
+extern void __cdecl FUN_00698cf0(void);
+struct Callee_0069a430 { unsigned int FUN_0069a430(); };
+extern unsigned int  FUN_0078298a(unsigned int callback_address);
+extern "C" unsigned int DAT_00abd4c0;
+extern "C" unsigned int DAT_00abd4c4;
+
+void  FUN_00698cd0(void)
+{
+    DAT_00abd4c0 = ((Callee_0069a430*)(&DAT_00abd4c4))->FUN_0069a430();
+    FUN_0078298a((unsigned int)(FUN_00698cf0));
+    return;
+}
+
+}  // namespace seed_00698cd0
+
+
+// 0x00698cf0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void FUN_00698cf0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00698cf0 {
+
+void  FUN_00698cf0(void)
+{
+    return;
+}
+
+}  // namespace seed_00698cf0
+
+
 // Send_Statistics_Packet (Stats.CPP, 0x00698D00; keeps its current symbol): builds the game results packet and sends
 // it through the ladder client. `arg` selects the WDT host and SKU.
 
@@ -446,3 +497,26 @@ void Register_Game_Start_Time_0069a130()
 }
 
 // External relocations checked against original operands.
+
+
+// void unknown_restart_timer() -- 0x0069A160
+// Purpose: clears the flag at 0x00ABD52C and stores the time source
+// 0x00ABD4C4's current value (0x0069A430) less the base at 0x00ABD4C0 in
+// 0x00ABD4E0.
+// Assumptions: the globals belong to one unidentified timing object; the
+// names are hypotheses.
+
+struct UnknownTimeSource_0069a160 {
+    int Value();                            // 0x0069A430
+};
+extern UnknownTimeSource_0069a160 unknown_time_source_abd4c4;
+extern int unknown_base_abd4c0;
+extern int unknown_elapsed_abd4e0;
+extern bool unknown_flag_abd52c;
+
+void unknown_restart_timer()
+{
+    int now = unknown_time_source_abd4c4.Value();
+    unknown_flag_abd52c = false;
+    unknown_elapsed_abd4e0 = now - unknown_base_abd4c0;
+}

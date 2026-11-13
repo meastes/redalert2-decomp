@@ -16,6 +16,10 @@
 #include "shared/unknown_globals.hpp"
 
 
+class Leaf_595170 { public: void get(); };
+void Leaf_595170::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; *(unsigned int*)(0xa70ce0) = zero_value; *(unsigned int*)(0xa70ce4) = zero_value; *(unsigned int*)(0xa70ce8) = zero_value; *(unsigned int*)(0xa70cec) = zero_value; }
+
+
 // MixFileClass::MixList (0x00A70CC0), the list every constructed archive joins. Its definition
 // (last in the unit) emits the dynamic initializer 0x00595190, the atexit destructor 0x005951E0
 // (guarded by bit 0 of 0x00A70CF0, as VC6 guards static data members) and, through the emitted
@@ -318,9 +322,40 @@ bool __fastcall MixFileClass::Offset(char const *filename, void **realptr, MixFi
 }
 
 
+// 0x00595bc0: function not yet identified
+//
+// Body: 45 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall FUN_00595bc0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00595bc0 {
+
+void __fastcall FUN_00595bc0(int node_address)
+{
+    if (((node_address != 0) && (*(int *)(node_address + 4) != 0)) && (*(int *)(node_address + 8) != 0)) {
+        *(int *)(*(int *)(node_address + 8) + 4) = *(int *)(node_address + 4);
+        *(unsigned int *)(*(int *)(node_address + 4) + 8) = *(unsigned int *)(node_address + 8);
+        *(unsigned int *)(node_address + 8) = 0;
+        *(unsigned int *)(node_address + 4) = 0;
+    }
+    return;
+}
+
+}  // namespace seed_00595bc0
+
+
 // BlowStraw scalar deleting destructor (0x00595BF0)
 // Compiler generated from BlowStraw's inline virtual destructor (vtable 0x007A6460 slot 0), emitted
 // by the PKStraw local of MixFileClass's constructor (0x005952F0) above; no source of its own.
+
+
+extern "C" void __cdecl release_595c40(void*);
+class Leaf_595c40 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_595c40::get(unsigned int flags) { cleanup(); if (flags & 1) release_595c40(this); return this; }
 
 
 // MixFileClass scalar deleting destructor (0x00595C60)

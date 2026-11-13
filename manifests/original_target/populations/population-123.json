@@ -4,8 +4,8 @@
     "id": "population-123",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "a5a95ba99a70e09f0d591b7d121de9f1b6f6af98c98cd73c7baccef376594497",
-    "historical_acceptance_sha256": "bf207820de75e6a1dd938b97656346488efcffed780a42e79c824857e63acb5c"
+    "historical_population_sha256": "5574711067080fd06ab86ff2aa0eb5f680b5f7db8f72e72b459a0e8ae704a3c0",
+    "historical_acceptance_sha256": "676a849c1a49916c980311b4087ed3def0c899abba2d7bba2c2f06461b87a22f"
   },
   "references": {
     "_DAT_008325d0": 8594896,
@@ -2947,56 +2947,6 @@
     "?FUN_00716690@seed_00716690@@YI_NH@Z": 7431824
   },
   "regions": [
-    {
-      "entry": 5109600,
-      "method": "004df760",
-      "symbol": "?FUN_004df760@Owner_004df760@seed_004df760@@QAEIPAH@Z",
-      "symbol_prefix": "?FUN_004df760@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 66,
-      "body_sha256": "f3a7cb69606412ebba674979100249f880f01c74c67f8c6468a5cbc54275e328",
-      "padding_bytes": 14,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "b673d37f97937411a4d04e13f527b369009cbcc5eeeaadddf0fcb04480274929",
-      "relocations": [],
-      "source_sha256": "56fbeaadd13a35f3264e5ca0ff081742434688fe103aae7ce069af780c3b91f8",
-      "source": "src/recovered/classes/GraphicMenuAnimItem/004df760.cpp",
-      "source_order": 11039,
-      "population": "population-123",
-      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-adjusted"
-    },
-    {
-      "entry": 5111056,
-      "method": "004dfd10",
-      "symbol": "?FUN_004dfd10@Owner_004dfd10@seed_004dfd10@@QAEIPAH@Z",
-      "symbol_prefix": "?FUN_004dfd10@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 66,
-      "body_sha256": "18f826d2f6bb200e62d5461d650db46e61c3f59a9635a368855e0750f50d3000",
-      "padding_bytes": 14,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "a9f426a467f1921e500e62e0b70e143a0d71ee015e87ed7642133b60a2fad2e3",
-      "relocations": [],
-      "source_sha256": "45903eb28f48bdcb829d362c9cd05a3dc906d915ecae4428df7cbe2a5ca94754",
-      "source": "src/recovered/classes/GraphicMenuImageItem/004dfd10.cpp",
-      "source_order": 11040,
-      "population": "population-123",
-      "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-adjusted"
-    },
     {
       "entry": 5385248,
       "method": "00522c20",

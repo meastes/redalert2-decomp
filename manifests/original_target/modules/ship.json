@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 945,
+ "compile_group": 883,
  "code": [
   {
    "symbol": "_$E38",
@@ -199,6 +199,12 @@
    "padding_bytes": 11
   },
   {
+   "symbol": "?FUN_0067a680@seed_0067a680@@YAXXZ",
+   "entry": "0067a680",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "?Smooth_Turn@ShipLocomotionClass@@QAE?AUPoint2D@@ABU2@AAH@Z",
    "entry": "0067a690",
    "body_bytes": 124,
@@ -355,7 +361,7 @@
    "padding_bytes": 0
   }
  ],
- "code_bytes": 20860,
+ "code_bytes": 20876,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1293,17 +1299,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "0067a680",
    "bytes": 1,
    "population": "population-3817",
-   "source": "src/recovered/0067a680.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 67,
  "data_unproven": [
   {
@@ -1314,8 +1319,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 1,
-  "bytes": 1
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

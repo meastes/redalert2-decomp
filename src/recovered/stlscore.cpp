@@ -70,6 +70,10 @@
 // by HeaderStatics_empty_rect_init_0069a450.cpp; no source of its own.
 
 
+class Leaf_69a640 { public: void* get(); };
+void* Leaf_69a640::get() { return this; }
+
+
 // void UnknownScore_0069A640::Presentation_0069A650() (0x0069A650)
 // Loads the score art, clears the screen behind the dialog, runs the score
 // dialog 0x103 (procedure 0x0069A7D0) and clears the screen again.

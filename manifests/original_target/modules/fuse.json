@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 755,
+ "compile_group": 741,
  "code": [
   {
    "symbol": "_$E2",
@@ -85,6 +85,12 @@
    "padding_bytes": 14
   },
   {
+   "symbol": "?get@Leaf_4cedf0@@QAEIXZ",
+   "entry": "004cedf0",
+   "body_bytes": 40,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?Initialize_004cee20@UnknownBulletData@@QAEXABUCoordStruct@@0HH@Z",
    "entry": "004cee20",
    "body_bytes": 188,
@@ -97,7 +103,7 @@
    "padding_bytes": 3
   }
  ],
- "code_bytes": 848,
+ "code_bytes": 896,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -225,6 +231,12 @@
  "failures": [],
  "references_in": [
   {
+   "site": "0045f3b0",
+   "symbol": "??0UnknownBulletData@@QAE@XZ",
+   "target": "004cedf0",
+   "function_entry": true
+  },
+  {
    "site": "004616b0",
    "symbol": "?Initialize_004cee20@UnknownBulletData@@QAEXABUCoordStruct@@0HH@Z",
    "target": "004cee20",
@@ -272,17 +284,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "004cedf0",
    "bytes": 40,
    "population": "population-4352",
-   "source": "src/recovered/004cedf0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 16,
  "data_unproven": [
   {
@@ -290,11 +301,18 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "0045f3b0",
+   "target": "004cedf0",
+   "symbol": "??0UnknownBulletData@@QAE@XZ",
+   "module_symbol": "?get@Leaf_4cedf0@@QAEIXZ"
+  }
+ ],
+ "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 1,
-  "bytes": 40
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

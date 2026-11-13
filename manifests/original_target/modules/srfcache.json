@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1105,
+ "compile_group": 1017,
  "code": [
   {
    "symbol": "_$E2",
@@ -79,6 +79,12 @@
    "padding_bytes": 6
   },
   {
+   "symbol": "?FUN_0068cf80@seed_0068cf80@@YGEHHH@Z",
+   "entry": "0068cf80",
+   "body_bytes": 5,
+   "padding_bytes": 11
+  },
+  {
    "symbol": "?Remove_Entry@?$WolDictionary@VWstring@@UUnknownBitmapEntry@@@@QAE_NABVWstring@@PAUUnknownBitmapEntry@@@Z",
    "entry": "0068d540",
    "body_bytes": 684,
@@ -97,7 +103,7 @@
    "padding_bytes": 14
   }
  ],
- "code_bytes": 3952,
+ "code_bytes": 3968,
  "data": [
   {
    "symbol": "??_7Surface@@6B@",
@@ -2211,7 +2217,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0068cf80",
+   "bytes": 5,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -2220,14 +2234,6 @@
    "population": "population-2822",
    "source": "src/recovered/unowned/Unknown_Pack_Color_0068bc70.cpp",
    "cause": "frozen in another population's inventory pass (population-2822)"
-  },
-  {
-   "kind": "split",
-   "entry": "0068cf80",
-   "bytes": 5,
-   "population": "population-3817",
-   "source": "src/recovered/0068cf80.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
   }
  ],
  "unit_functions": 21,
@@ -2256,8 +2262,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 2,
-  "bytes": 117
+  "rows": 1,
+  "bytes": 112
  },
  "residual_flipped": {
   "rows": 0,

@@ -172,6 +172,26 @@ void UnknownBeacon::Unknown_0042DA20(Surface *surface, Rect rect)
 }
 
 
+// 0x0042dd50: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0042dd50(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0042dd50 {
+
+void __stdcall FUN_0042dd50(int unused_0, int unused_1, int unused_2, int unused_3, int unused_4, int unused_5, int unused_6)
+{
+    return;
+}
+
+}  // namespace seed_0042dd50
+
+
 // UnknownBeacon::Unknown_0042DD60 (0x0042DD60): takes a position other than the default one and a
 // house below 8 (then marks it placed). Out of line here; 0x0042E370 expands it.
 // The position is stored through a fresh CoordStruct built from the parameter's members: that temporary
@@ -188,6 +208,71 @@ void UnknownBeacon::Unknown_0042DD60(CoordStruct coord, int house)
         unknown_flags |= 1;
     }
 }
+
+
+// 0x0042ddb0: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall FUN_0042ddb0(int param_1,byte param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0042ddb0 {
+
+struct Owner_0042ddb0 { void FUN_0042ddb0(unsigned char param_2); };
+
+void Owner_0042ddb0::FUN_0042ddb0(unsigned char param_2)
+{
+    int param_1 = (int)this;
+    *(unsigned char *)(param_1 + 0xc) = (param_2 & 1) << 1 | *(unsigned char *)(param_1 + 0xc) & 0xfd;
+    return;
+}
+
+}  // namespace seed_0042ddb0
+
+
+// 0x0042ddd0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0042ddd0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0042ddd0 {
+
+void  FUN_0042ddd0(void)
+{
+    return;
+}
+
+}  // namespace seed_0042ddd0
+
+
+// 0x0042dde0: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_0042dde0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0042dde0 {
+
+void __fastcall FUN_0042dde0(int param_1)
+{
+    *(unsigned char *)(param_1 + 0xc) = *(unsigned char *)(param_1 + 0xc) & 0xfe;
+    return;
+}
+
+}  // namespace seed_0042dde0
 
 
 // UnknownBeacon::Unknown_0042DDF0 (0x0042DDF0): clears the text and copies at most 127 characters of the
@@ -558,3 +643,42 @@ found:
         }
     }
 }
+
+
+// 0x0042ebe0: function not yet identified
+//
+// Body: 56 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __thiscall FUN_0042ebe0(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0042ebe0 {
+
+struct Callee_0042e990 { void FUN_0042e990(int param_2, int param_3); };
+
+struct Owner_0042ebe0 { void FUN_0042ebe0(int param_2); };
+
+void Owner_0042ebe0::FUN_0042ebe0(int param_2)
+{
+    int param_1 = (int)this;
+    int iVar1;
+    int *piVar2;
+
+    if (*(int *)(param_1 + 0x60) != 0) {
+        iVar1 = (int)(0);
+        piVar2 = (int *)(param_1 + param_2 * 0xc);
+        do {
+            if (*piVar2 != 0) {
+                ((Callee_0042e990*)(param_1))->FUN_0042e990((int)(param_2), (int)(iVar1));
+            }
+            iVar1 = (int)(iVar1 + 1);
+            piVar2 = (int *)(piVar2 + 1);
+        } while (iVar1 < 3);
+    }
+    return;
+}
+
+}  // namespace seed_0042ebe0

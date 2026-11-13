@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 925,
+ "compile_group": 863,
  "code": [
   {
    "symbol": "_$E2",
@@ -103,6 +103,12 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?FUN_00412710@seed_00412710@@YIXI@Z",
+   "entry": "00412710",
+   "body_bytes": 8,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
    "entry": "004127a0",
    "body_bytes": 116,
@@ -133,6 +139,12 @@
    "padding_bytes": 4
   },
   {
+   "symbol": "?FUN_004132d0@seed_004132d0@@YAIXZ",
+   "entry": "004132d0",
+   "body_bytes": 6,
+   "padding_bytes": 10
+  },
+  {
    "symbol": "?Unknown_004132E0@UnknownTracker839EA0@@QAE_NPAVFootClass@@@Z",
    "entry": "004132e0",
    "body_bytes": 41,
@@ -157,7 +169,7 @@
    "padding_bytes": 13
   }
  ],
- "code_bytes": 4176,
+ "code_bytes": 4208,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -589,6 +601,10 @@
    "address": "0040bb70"
   },
   {
+   "symbol": "?FUN_004068f0@seed_00412710@@YAXH@Z",
+   "address": "004068f0"
+  },
+  {
    "symbol": "?Map@@3VMouseClass@@A",
    "address": "008324e0"
   },
@@ -652,17 +668,23 @@
   {
    "entry": "004131d0",
    "population": "population-4352"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "00412710",
    "bytes": 8,
    "population": "population-130",
-   "source": "src/recovered/00412710.cpp",
-   "cause": "frozen in another population's inventory pass (population-130)"
+   "bound": "own frozen bound (population-130)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
+  {
+   "entry": "004132d0",
+   "bytes": 6,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "00412720",
@@ -670,14 +692,6 @@
    "population": "population-3943",
    "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
    "cause": "held by population-3943; needs header state the unit does not have: #define RA2_AIRCRAFT_OWNER_FIRE; #define RA2_LOCOMOTION_COM_VALUE_TYPES"
-  },
-  {
-   "kind": "split",
-   "entry": "004132d0",
-   "bytes": 6,
-   "population": "population-3817",
-   "source": "src/recovered/004132d0.cpp",
-   "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
   },
   {
    "kind": "split",
@@ -701,7 +715,7 @@
    "bytes": 80,
    "population": "population-19",
    "source": "src/recovered/004137b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-19)"
+   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   }
  ],
  "unit_functions": 31,
@@ -721,8 +735,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 5,
-  "bytes": 431
+  "rows": 3,
+  "bytes": 417
  },
  "residual_flipped": {
   "rows": 1,

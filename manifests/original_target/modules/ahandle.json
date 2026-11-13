@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 972,
+ "compile_group": 910,
  "code": [
   {
    "symbol": "?Timer_Callback_Audio_Handler@@YAKPAUVQAHandle@@@Z",
@@ -461,7 +461,7 @@
    "bytes": 23,
    "population": "population-09",
    "source": "src/recovered/00411400.cpp",
-   "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 17,

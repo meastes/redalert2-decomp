@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1095,
+ "compile_group": 1007,
  "code": [
   {
    "symbol": "?Audio_Init@@YIHH@Z",
@@ -91,6 +91,18 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?FUN_00406f50@seed_00406f50@@YAXXZ",
+   "entry": "00406f50",
+   "body_bytes": 21,
+   "padding_bytes": 11
+  },
+  {
+   "symbol": "?FUN_00406f70@seed_00406f70@@YAXXZ",
+   "entry": "00406f70",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?Audio_Level_Fade_To_Full@@YIXPAUAudioLevel@@@Z",
    "entry": "00406f90",
    "body_bytes": 10,
@@ -109,13 +121,19 @@
    "padding_bytes": 11
   },
   {
+   "symbol": "?FUN_00406fc0@seed_00406fc0@@YIHH@Z",
+   "entry": "00406fc0",
+   "body_bytes": 18,
+   "padding_bytes": 14
+  },
+  {
    "symbol": "?Audio_Wait_Drain@@YIXPAUAudioLevel@@@Z",
    "entry": "00406fe0",
    "body_bytes": 68,
    "padding_bytes": 12
   }
  ],
- "code_bytes": 1280,
+ "code_bytes": 1376,
  "data": [
   {
    "symbol": "??_C@_05BDHG@audio?$AA@",
@@ -290,9 +308,21 @@
    "function_entry": true
   },
   {
+   "site": "007373a0",
+   "symbol": "?Unknown_00406F50@@YAXXZ",
+   "target": "00406f50",
+   "function_entry": true
+  },
+  {
    "site": "004cfc00",
    "symbol": "?unknown_check_406f30@@YAHXZ",
    "target": "00406f30",
+   "function_entry": true
+  },
+  {
+   "site": "00737400",
+   "symbol": "?Unknown_00406F70@@YAXXZ",
+   "target": "00406f70",
    "function_entry": true
   },
   {
@@ -494,6 +524,12 @@
    "function_entry": true
   },
   {
+   "site": "007375a0",
+   "symbol": "?Unknown_00406F50@@YAXXZ",
+   "target": "00406f50",
+   "function_entry": true
+  },
+  {
    "site": "00663fe0",
    "symbol": "?unknown_check_406f30@@YAHXZ",
    "target": "00406f30",
@@ -612,6 +648,14 @@
   {
    "symbol": "?Audio_Create_Driver@@YIPAUAudioDriver@@PAUAudioDriverInfo@@@Z",
    "address": "00402af0"
+  },
+  {
+   "symbol": "?Audio_DS_Restart_Primary_0040a870@seed_00406f70@@YAXXZ",
+   "address": "0040a870"
+  },
+  {
+   "symbol": "?Audio_DS_Stop_Primary_0040a860@seed_00406f50@@YAXXZ",
+   "address": "0040a860"
   },
   {
    "symbol": "?Audio_Default_Driver@@3PAUAudioDriverInfo@@A",
@@ -832,6 +876,14 @@
   {
    "symbol": "?unknown_00a35d78@@3Uunknown_00a35d78_type@@A",
    "address": "00a35d78"
+  },
+  {
+   "symbol": "_DAT_00831440",
+   "address": "00831440"
+  },
+  {
+   "symbol": "_DAT_00831440",
+   "address": "00831440"
   }
  ],
  "route": "A",
@@ -845,33 +897,30 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00406f50",
    "bytes": 21,
    "population": "population-39",
-   "source": "src/recovered/00406f50.cpp",
-   "cause": "frozen in another population's inventory pass (population-39)"
+   "bound": "own frozen bound (population-39)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00406f70",
    "bytes": 23,
    "population": "population-44",
-   "source": "src/recovered/00406f70.cpp",
-   "cause": "frozen in another population's inventory pass (population-44)"
+   "bound": "own frozen bound (population-44)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00406fc0",
    "bytes": 18,
    "population": "population-147",
-   "source": "src/recovered/00406fc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-147)"
+   "bound": "own frozen bound (population-147)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 22,
  "data_unproven": [],
  "stand_in_references": [
@@ -880,12 +929,30 @@
    "target": "00406f30",
    "symbol": "?FUN_00406f30@seed_005b69b0@@YAIXZ",
    "module_symbol": "?unknown_check_406f30@@YAHXZ"
+  },
+  {
+   "site": "007373a0",
+   "target": "00406f50",
+   "symbol": "?Unknown_00406F50@@YAXXZ",
+   "module_symbol": "?FUN_00406f50@seed_00406f50@@YAXXZ"
+  },
+  {
+   "site": "00737400",
+   "target": "00406f70",
+   "symbol": "?Unknown_00406F70@@YAXXZ",
+   "module_symbol": "?FUN_00406f70@seed_00406f70@@YAXXZ"
+  },
+  {
+   "site": "007375a0",
+   "target": "00406f50",
+   "symbol": "?Unknown_00406F50@@YAXXZ",
+   "module_symbol": "?FUN_00406f50@seed_00406f50@@YAXXZ"
   }
  ],
- "stand_in_reference_count": 1,
+ "stand_in_reference_count": 4,
  "residual_split": {
-  "rows": 3,
-  "bytes": 62
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

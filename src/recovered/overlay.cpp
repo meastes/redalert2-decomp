@@ -551,6 +551,11 @@ HRESULT __stdcall OverlayClass::Load(IStream *stream)
 }
 
 
+class Target_5dbce0 { public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2); };
+class Leaf_5dbce0 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_5dbce0::get(unsigned int a1, unsigned int a2, unsigned int a3) { return ((Target_5dbce0*)(a2))->target((unsigned int)(a1), (unsigned int)(a2), (unsigned int)(a3)); }
+
+
 // void OverlayClass::Editor_Draw_It(Point2D const &point, Rect const &window) (0x005DBD00)
 // Draws the overlay's image (a pixel point and a clip rectangle are passed
 // as addresses): ore uses its type's colour scheme at a fixed brightness,

@@ -10,8 +10,14 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 735,
+ "compile_group": 721,
  "code": [
+  {
+   "symbol": "?get@Leaf_50b8b0@@QAEXXZ",
+   "entry": "0050b8b0",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
   {
    "symbol": "??1INIClass@@UAE@XZ",
    "entry": "0050b8d0",
@@ -571,854 +577,854 @@
    "padding_bytes": 12
   }
  ],
- "code_bytes": 23344,
+ "code_bytes": 23376,
  "data": [
   {
    "symbol": "??_7GenericList@@6B@",
    "address": "0079aaf0",
    "bytes": 8,
    "kind": "vtable",
-   "section": 19
+   "section": 21
   },
   {
    "symbol": "??_7GenericNode@@6B@",
    "address": "0079aaf8",
    "bytes": 8,
    "kind": "vtable",
-   "section": 18
+   "section": 20
   },
   {
    "symbol": "__real@8@3ff8a3d70a3d70a3d800",
    "address": "0079c518",
    "bytes": 8,
    "kind": "table",
-   "section": 211
+   "section": 213
   },
   {
    "symbol": "??_7FileStraw@@6B@",
    "address": "0079d9a8",
    "bytes": 16,
    "kind": "vtable",
-   "section": 38
+   "section": 40
   },
   {
    "symbol": "??_7FilePipe@@6B@",
    "address": "0079d9b8",
    "bytes": 24,
    "kind": "vtable",
-   "section": 98
+   "section": 100
   },
   {
    "symbol": "??_7BufferStraw@@6B@",
    "address": "0079e9e4",
    "bytes": 16,
    "kind": "vtable",
-   "section": 136
+   "section": 138
   },
   {
    "symbol": "??_7Straw@@6B@",
    "address": "0079e9f4",
    "bytes": 16,
    "kind": "vtable",
-   "section": 78
+   "section": 80
   },
   {
    "symbol": "??_7INIClass@@6B@",
    "address": "007a2b30",
    "bytes": 8,
    "kind": "vtable",
-   "section": 20
+   "section": 22
   },
   {
    "symbol": "??_7INIEntry@INIClass@@6B@",
    "address": "007a3b98",
    "bytes": 8,
    "kind": "vtable",
-   "section": 73
+   "section": 75
   },
   {
    "symbol": "??_7INISection@INIClass@@6B@",
    "address": "007a3ba0",
    "bytes": 8,
    "kind": "vtable",
-   "section": 74
+   "section": 76
   },
   {
    "symbol": "??_7?$List@PAUINIEntry@INIClass@@@@6B@",
    "address": "007a3ba8",
    "bytes": 8,
    "kind": "vtable",
-   "section": 75
+   "section": 77
   },
   {
    "symbol": "??_7?$Node@PAUINISection@INIClass@@@@6B@",
    "address": "007a3bb0",
    "bytes": 8,
    "kind": "vtable",
-   "section": 76
+   "section": 78
   },
   {
    "symbol": "??_7CacheStraw@@6B@",
    "address": "007a3bb8",
    "bytes": 16,
    "kind": "vtable",
-   "section": 77
+   "section": 79
   },
   {
    "symbol": "??_7Base64Straw@@6B@",
    "address": "007a3bc8",
    "bytes": 16,
    "kind": "vtable",
-   "section": 135
+   "section": 137
   },
   {
    "symbol": "??_R1A@?0A@A@INIClass@@8",
    "address": "007b2c88",
    "bytes": 24,
    "kind": "rtti",
-   "section": 8
+   "section": 10
   },
   {
    "symbol": "??_R1A@?0A@A@GenericNode@@8",
    "address": "007b2cf0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 3
+   "section": 5
   },
   {
    "symbol": "??_R2GenericNode@@8",
    "address": "007b2d08",
    "bytes": 5,
    "kind": "rtti",
-   "section": 4
+   "section": 6
   },
   {
    "symbol": "??_R3GenericNode@@8",
    "address": "007b2d10",
    "bytes": 16,
    "kind": "rtti",
-   "section": 5
+   "section": 7
   },
   {
    "symbol": "??_R4GenericNode@@6B@",
    "address": "007b2d20",
    "bytes": 20,
    "kind": "rtti",
-   "section": 7
+   "section": 9
   },
   {
    "symbol": "??_R1A@?0A@A@GenericList@@8",
    "address": "007b2d38",
    "bytes": 24,
    "kind": "rtti",
-   "section": 13
+   "section": 15
   },
   {
    "symbol": "??_R2GenericList@@8",
    "address": "007b2d50",
    "bytes": 5,
    "kind": "rtti",
-   "section": 14
+   "section": 16
   },
   {
    "symbol": "??_R3GenericList@@8",
    "address": "007b2d58",
    "bytes": 16,
    "kind": "rtti",
-   "section": 15
+   "section": 17
   },
   {
    "symbol": "??_R4GenericList@@6B@",
    "address": "007b2d68",
    "bytes": 20,
    "kind": "rtti",
-   "section": 17
+   "section": 19
   },
   {
    "symbol": "??_R1A@?0A@A@Pipe@@8",
    "address": "007b4ae8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 92
+   "section": 94
   },
   {
    "symbol": "??_R1A@?0A@A@Straw@@8",
    "address": "007b4b50",
    "bytes": 24,
    "kind": "rtti",
-   "section": 32
+   "section": 34
   },
   {
    "symbol": "??_R1A@?0A@A@FileStraw@@8",
    "address": "007b4b68",
    "bytes": 24,
    "kind": "rtti",
-   "section": 33
+   "section": 35
   },
   {
    "symbol": "??_R2FileStraw@@8",
    "address": "007b4b80",
    "bytes": 9,
    "kind": "rtti",
-   "section": 34
+   "section": 36
   },
   {
    "symbol": "??_R3FileStraw@@8",
    "address": "007b4b90",
    "bytes": 16,
    "kind": "rtti",
-   "section": 35
+   "section": 37
   },
   {
    "symbol": "??_R4FileStraw@@6B@",
    "address": "007b4ba0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 37
+   "section": 39
   },
   {
    "symbol": "??_R1A@?0A@A@FilePipe@@8",
    "address": "007b4bb8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 93
+   "section": 95
   },
   {
    "symbol": "??_R2FilePipe@@8",
    "address": "007b4bd0",
    "bytes": 9,
    "kind": "rtti",
-   "section": 94
+   "section": 96
   },
   {
    "symbol": "??_R3FilePipe@@8",
    "address": "007b4be0",
    "bytes": 16,
    "kind": "rtti",
-   "section": 95
+   "section": 97
   },
   {
    "symbol": "??_R4FilePipe@@6B@",
    "address": "007b4bf0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 97
+   "section": 99
   },
   {
    "symbol": "??_R1A@?0A@A@BufferStraw@@8",
    "address": "007b7960",
    "bytes": 24,
    "kind": "rtti",
-   "section": 129
+   "section": 131
   },
   {
    "symbol": "??_R2BufferStraw@@8",
    "address": "007b7978",
    "bytes": 9,
    "kind": "rtti",
-   "section": 130
+   "section": 132
   },
   {
    "symbol": "??_R3BufferStraw@@8",
    "address": "007b7988",
    "bytes": 16,
    "kind": "rtti",
-   "section": 131
+   "section": 133
   },
   {
    "symbol": "??_R4BufferStraw@@6B@",
    "address": "007b7998",
    "bytes": 20,
    "kind": "rtti",
-   "section": 133
+   "section": 135
   },
   {
    "symbol": "??_R2Straw@@8",
    "address": "007b79ac",
    "bytes": 5,
    "kind": "rtti",
-   "section": 65
+   "section": 67
   },
   {
    "symbol": "??_R3Straw@@8",
    "address": "007b79b8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 66
+   "section": 68
   },
   {
    "symbol": "??_R4Straw@@6B@",
    "address": "007b79c8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 67
+   "section": 69
   },
   {
    "symbol": "??_R2Pipe@@8",
    "address": "007b79dc",
    "bytes": 5,
    "kind": "rtti",
-   "section": 143
+   "section": 145
   },
   {
    "symbol": "??_R3Pipe@@8",
    "address": "007b79e8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 144
+   "section": 146
   },
   {
    "symbol": "??_R4Pipe@@6B@",
    "address": "007b79f8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 145
+   "section": 147
   },
   {
    "symbol": "??_R1A@?0A@A@BufferPipe@@8",
    "address": "007b7a10",
    "bytes": 24,
    "kind": "rtti",
-   "section": 151
+   "section": 153
   },
   {
    "symbol": "??_R2BufferPipe@@8",
    "address": "007b7a28",
    "bytes": 9,
    "kind": "rtti",
-   "section": 152
+   "section": 154
   },
   {
    "symbol": "??_R3BufferPipe@@8",
    "address": "007b7a38",
    "bytes": 16,
    "kind": "rtti",
-   "section": 153
+   "section": 155
   },
   {
    "symbol": "??_R4BufferPipe@@6B@",
    "address": "007b7a48",
    "bytes": 20,
    "kind": "rtti",
-   "section": 155
+   "section": 157
   },
   {
    "symbol": "??_R2INIClass@@8",
    "address": "007ba184",
    "bytes": 5,
    "kind": "rtti",
-   "section": 9
+   "section": 11
   },
   {
    "symbol": "??_R3INIClass@@8",
    "address": "007ba190",
    "bytes": 16,
    "kind": "rtti",
-   "section": 10
+   "section": 12
   },
   {
    "symbol": "??_R4INIClass@@6B@",
    "address": "007ba1a0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 12
+   "section": 14
   },
   {
    "symbol": "??_R2?$Node@PAUINISection@INIClass@@@@8",
    "address": "007bb170",
    "bytes": 9,
    "kind": "rtti",
-   "section": 55
+   "section": 57
   },
   {
    "symbol": "??_R3?$Node@PAUINISection@INIClass@@@@8",
    "address": "007bb180",
    "bytes": 16,
    "kind": "rtti",
-   "section": 56
+   "section": 58
   },
   {
    "symbol": "??_R4?$Node@PAUINISection@INIClass@@@@6B@",
    "address": "007bb190",
    "bytes": 20,
    "kind": "rtti",
-   "section": 57
+   "section": 59
   },
   {
    "symbol": "??_R1A@?0A@A@?$Node@PAUINISection@INIClass@@@@8",
    "address": "007bb1a8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 59
+   "section": 61
   },
   {
    "symbol": "??_R1A@?0A@A@INISection@INIClass@@8",
    "address": "007bb1c0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 60
+   "section": 62
   },
   {
    "symbol": "??_R2INISection@INIClass@@8",
    "address": "007bb1d8",
    "bytes": 13,
    "kind": "rtti",
-   "section": 61
+   "section": 63
   },
   {
    "symbol": "??_R3INISection@INIClass@@8",
    "address": "007bb1e8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 62
+   "section": 64
   },
   {
    "symbol": "??_R4INISection@INIClass@@6B@",
    "address": "007bb1f8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 64
+   "section": 66
   },
   {
    "symbol": "??_R1A@?0A@A@?$List@PAUINIEntry@INIClass@@@@8",
    "address": "007bb210",
    "bytes": 24,
    "kind": "rtti",
-   "section": 50
+   "section": 52
   },
   {
    "symbol": "??_R2?$List@PAUINIEntry@INIClass@@@@8",
    "address": "007bb228",
    "bytes": 9,
    "kind": "rtti",
-   "section": 51
+   "section": 53
   },
   {
    "symbol": "??_R3?$List@PAUINIEntry@INIClass@@@@8",
    "address": "007bb238",
    "bytes": 16,
    "kind": "rtti",
-   "section": 52
+   "section": 54
   },
   {
    "symbol": "??_R4?$List@PAUINIEntry@INIClass@@@@6B@",
    "address": "007bb248",
    "bytes": 20,
    "kind": "rtti",
-   "section": 54
+   "section": 56
   },
   {
    "symbol": "??_R1A@?0A@A@?$Node@PAUINIEntry@INIClass@@@@8",
    "address": "007bb260",
    "bytes": 24,
    "kind": "rtti",
-   "section": 44
+   "section": 46
   },
   {
    "symbol": "??_R1A@?0A@A@INIEntry@INIClass@@8",
    "address": "007bb278",
    "bytes": 24,
    "kind": "rtti",
-   "section": 45
+   "section": 47
   },
   {
    "symbol": "??_R2INIEntry@INIClass@@8",
    "address": "007bb290",
    "bytes": 13,
    "kind": "rtti",
-   "section": 46
+   "section": 48
   },
   {
    "symbol": "??_R3INIEntry@INIClass@@8",
    "address": "007bb2a0",
    "bytes": 16,
    "kind": "rtti",
-   "section": 47
+   "section": 49
   },
   {
    "symbol": "??_R4INIEntry@INIClass@@6B@",
    "address": "007bb2b0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 49
+   "section": 51
   },
   {
    "symbol": "??_R1A@?0A@A@CacheStraw@@8",
    "address": "007bb2c8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 68
+   "section": 70
   },
   {
    "symbol": "??_R2CacheStraw@@8",
    "address": "007bb2e0",
    "bytes": 9,
    "kind": "rtti",
-   "section": 69
+   "section": 71
   },
   {
    "symbol": "??_R3CacheStraw@@8",
    "address": "007bb2f0",
    "bytes": 16,
    "kind": "rtti",
-   "section": 70
+   "section": 72
   },
   {
    "symbol": "??_R4CacheStraw@@6B@",
    "address": "007bb300",
    "bytes": 20,
    "kind": "rtti",
-   "section": 72
+   "section": 74
   },
   {
    "symbol": "??_R1A@?0A@A@Base64Straw@@8",
    "address": "007bb318",
    "bytes": 24,
    "kind": "rtti",
-   "section": 124
+   "section": 126
   },
   {
    "symbol": "??_R2Base64Straw@@8",
    "address": "007bb330",
    "bytes": 9,
    "kind": "rtti",
-   "section": 125
+   "section": 127
   },
   {
    "symbol": "??_R3Base64Straw@@8",
    "address": "007bb340",
    "bytes": 16,
    "kind": "rtti",
-   "section": 126
+   "section": 128
   },
   {
    "symbol": "??_R4Base64Straw@@6B@",
    "address": "007bb350",
    "bytes": 20,
    "kind": "rtti",
-   "section": 128
+   "section": 130
   },
   {
    "symbol": "??_R1A@?0A@A@Base64Pipe@@8",
    "address": "007bb368",
    "bytes": 24,
    "kind": "rtti",
-   "section": 146
+   "section": 148
   },
   {
    "symbol": "??_R2Base64Pipe@@8",
    "address": "007bb380",
    "bytes": 9,
    "kind": "rtti",
-   "section": 147
+   "section": 149
   },
   {
    "symbol": "??_R3Base64Pipe@@8",
    "address": "007bb390",
    "bytes": 16,
    "kind": "rtti",
-   "section": 148
+   "section": 150
   },
   {
    "symbol": "??_R4Base64Pipe@@6B@",
    "address": "007bb3a0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 150
+   "section": 152
   },
   {
    "symbol": "??_R0?AVINIClass@@@8",
    "address": "007cdf08",
    "bytes": 23,
    "kind": "rtti",
-   "section": 11
+   "section": 13
   },
   {
    "symbol": "??_R0?AVGenericNode@@@8",
    "address": "007cdf40",
    "bytes": 26,
    "kind": "rtti",
-   "section": 6
+   "section": 8
   },
   {
    "symbol": "??_R0?AVGenericList@@@8",
    "address": "007cdf60",
    "bytes": 26,
    "kind": "rtti",
-   "section": 16
+   "section": 18
   },
   {
    "symbol": "??_C@_02MECO@?$CFd?$AA@",
    "address": "007ce9bc",
    "bytes": 3,
    "kind": "string",
-   "section": 134
+   "section": 136
   },
   {
    "symbol": "??_C@_01KMAE@?0?$AA@",
    "address": "007ce9c0",
    "bytes": 2,
    "kind": "string",
-   "section": 231
+   "section": 233
   },
   {
    "symbol": "??_C@_08POMI@?$CFd?0?$CFd?0?$CFd?$AA@",
    "address": "007cf360",
    "bytes": 9,
    "kind": "string",
-   "section": 260
+   "section": 262
   },
   {
    "symbol": "??_C@_01KPOD@?$DN?$AA@",
    "address": "007cf3bc",
    "bytes": 2,
    "kind": "string",
-   "section": 104
+   "section": 106
   },
   {
    "symbol": "??_R0?AVPipe@@@8",
    "address": "007d1e90",
    "bytes": 19,
    "kind": "rtti",
-   "section": 91
+   "section": 93
   },
   {
    "symbol": "??_R0?AVStraw@@@8",
    "address": "007d1ec0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 31
+   "section": 33
   },
   {
    "symbol": "??_R0?AVFileStraw@@@8",
    "address": "007d1ed8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 36
+   "section": 38
   },
   {
    "symbol": "??_R0?AVFilePipe@@@8",
    "address": "007d1ef8",
    "bytes": 23,
    "kind": "rtti",
-   "section": 96
+   "section": 98
   },
   {
    "symbol": "??_C@_05BBIB@?$CFd?0?$CFd?$AA@",
    "address": "007d1f10",
    "bytes": 6,
    "kind": "string",
-   "section": 251
+   "section": 253
   },
   {
    "symbol": "??_C@_01FAJB@?$DL?$AA@",
    "address": "007d27e4",
    "bytes": 2,
    "kind": "string",
-   "section": 103
+   "section": 105
   },
   {
    "symbol": "??_C@_0P@INAO@?$CF02d?3?$CF02d?3?$CF02d?$AA@",
    "address": "007d4ef8",
    "bytes": 15,
    "kind": "string",
-   "section": 286
+   "section": 288
   },
   {
    "symbol": "??_R0?AVBufferStraw@@@8",
    "address": "007d5df8",
    "bytes": 26,
    "kind": "rtti",
-   "section": 132
+   "section": 134
   },
   {
    "symbol": "??_R0?AVBufferPipe@@@8",
    "address": "007d5e30",
    "bytes": 25,
    "kind": "rtti",
-   "section": 154
+   "section": 156
   },
   {
    "symbol": "??_C@_02PIMC@?$AN?6?$AA@",
    "address": "007d7cec",
    "bytes": 3,
    "kind": "string",
-   "section": 107
+   "section": 109
   },
   {
    "symbol": "??_R0?AV?$Node@PAUINISection@INIClass@@@@@8",
    "address": "007db350",
    "bytes": 46,
    "kind": "rtti",
-   "section": 58
+   "section": 60
   },
   {
    "symbol": "??_R0?AUINISection@INIClass@@@8",
    "address": "007db380",
    "bytes": 34,
    "kind": "rtti",
-   "section": 63
+   "section": 65
   },
   {
    "symbol": "??_R0?AV?$List@PAUINIEntry@INIClass@@@@@8",
    "address": "007db3a8",
    "bytes": 44,
    "kind": "rtti",
-   "section": 53
+   "section": 55
   },
   {
    "symbol": "??_R0?AV?$Node@PAUINIEntry@INIClass@@@@@8",
    "address": "007db3d8",
    "bytes": 44,
    "kind": "rtti",
-   "section": 43
+   "section": 45
   },
   {
    "symbol": "??_R0?AUINIEntry@INIClass@@@8",
    "address": "007db408",
    "bytes": 32,
    "kind": "rtti",
-   "section": 48
+   "section": 50
   },
   {
    "symbol": "??_R0?AVCacheStraw@@@8",
    "address": "007db428",
    "bytes": 25,
    "kind": "rtti",
-   "section": 71
+   "section": 73
   },
   {
    "symbol": "??_C@_01FIMD@?$FN?$AA@",
    "address": "007db444",
    "bytes": 2,
    "kind": "string",
-   "section": 105
+   "section": 107
   },
   {
    "symbol": "??_C@_01KHLB@?$FL?$AA@",
    "address": "007db448",
    "bytes": 2,
    "kind": "string",
-   "section": 106
+   "section": 108
   },
   {
    "symbol": "??_R0?AVBase64Straw@@@8",
    "address": "007db450",
    "bytes": 26,
    "kind": "rtti",
-   "section": 127
+   "section": 129
   },
   {
    "symbol": "??_R0?AVBase64Pipe@@@8",
    "address": "007db470",
    "bytes": 25,
    "kind": "rtti",
-   "section": 149
+   "section": 151
   },
   {
    "symbol": "??_C@_03IOFJ@?$CFXh?$AA@",
    "address": "007db48c",
    "bytes": 4,
    "kind": "string",
-   "section": 177
+   "section": 179
   },
   {
    "symbol": "??_C@_03MLNF@$?$CFX?$AA@",
    "address": "007db490",
    "bytes": 4,
    "kind": "string",
-   "section": 178
+   "section": 180
   },
   {
    "symbol": "??_C@_03FLAL@?$CFxh?$AA@",
    "address": "007db494",
    "bytes": 4,
    "kind": "string",
-   "section": 183
+   "section": 185
   },
   {
    "symbol": "??_C@_03JJDF@$?$CFx?$AA@",
    "address": "007db498",
    "bytes": 4,
    "kind": "string",
-   "section": 184
+   "section": 186
   },
   {
    "symbol": "??_C@_0M@IKDG@?$CFd?0?$CFd?0?$CFd?0?$CFd?$AA@",
    "address": "007db49c",
    "bytes": 12,
    "kind": "string",
-   "section": 193
+   "section": 195
   },
   {
    "symbol": "??_C@_07MFIN@0?00?00?00?$AA@",
    "address": "007db4a8",
    "bytes": 8,
    "kind": "string",
-   "section": 198
+   "section": 200
   },
   {
    "symbol": "??_C@_02MBFK@?$CFX?$AA@",
    "address": "007db4b0",
    "bytes": 3,
    "kind": "string",
-   "section": 203
+   "section": 205
   },
   {
    "symbol": "??_C@_02JDLK@?$CFx?$AA@",
    "address": "007db4b4",
    "bytes": 3,
    "kind": "string",
-   "section": 208
+   "section": 210
   },
   {
    "symbol": "??_C@_02JBAA@?$CFf?$AA@",
    "address": "007db4b8",
    "bytes": 3,
    "kind": "string",
-   "section": 212
+   "section": 214
   },
   {
    "symbol": "??_C@_0P@BMNN@D?3?2Ra2?2Ini?4CPP?$AA@",
    "address": "007db4bc",
    "bytes": 15,
    "kind": "string",
-   "section": 238
+   "section": 240
   },
   {
    "symbol": "??_C@_02ELCB@no?$AA@",
    "address": "007db4cc",
    "bytes": 3,
    "kind": "string",
-   "section": 243
+   "section": 245
   },
   {
    "symbol": "??_C@_03LGKI@yes?$AA@",
    "address": "007db4d0",
    "bytes": 4,
    "kind": "string",
-   "section": 244
+   "section": 246
   },
   {
    "symbol": "??_C@_08LMGJ@?$CFf?0?$CFf?0?$CFf?$AA@",
    "address": "007db4d4",
    "bytes": 9,
    "kind": "string",
-   "section": 269
+   "section": 271
   },
   {
    "symbol": "??_C@_0L@PBJO@PrivateKey?$AA@",
    "address": "007db4e0",
    "bytes": 11,
    "kind": "string",
-   "section": 278
+   "section": 280
   },
   {
    "symbol": "??_C@_09BCJE@PublicKey?$AA@",
    "address": "007db4ec",
    "bytes": 10,
    "kind": "string",
-   "section": 279
+   "section": 281
   }
  ],
  "data_ranges": [],
@@ -20202,7 +20208,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "0050b8b0",
+   "bytes": 23,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -20211,14 +20225,6 @@
    "population": "population-1888",
    "source": "src/recovered/classes/GenericList/GenericList_Constructor_00490e80.cpp",
    "cause": "frozen in another population's inventory pass (population-1888)"
-  },
-  {
-   "kind": "split",
-   "entry": "0050b8b0",
-   "bytes": 23,
-   "population": "population-09",
-   "source": "src/recovered/0050b8b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
   }
  ],
  "unit_functions": 104,
@@ -20276,8 +20282,8 @@
  ],
  "stand_in_reference_count": 6,
  "residual_split": {
-  "rows": 2,
-  "bytes": 128
+  "rows": 1,
+  "bytes": 105
  },
  "residual_flipped": {
   "rows": 0,

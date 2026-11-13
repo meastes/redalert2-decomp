@@ -290,6 +290,10 @@ void __fastcall ScriptTypeClass::Read_Scenario_INI(CCINIClass &ini, int is_globa
 }
 
 
+class Leaf_668ea0 { public: void get(); };
+void Leaf_668ea0::get() {  }
+
+
 // ScriptTypeClass *ScriptTypeClass::Find_By_ID_Or_Name(char const *name) (0x00668EB0)
 // The first script type whose ID or Name matches name (case-insensitive).
 

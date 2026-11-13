@@ -585,6 +585,11 @@ void DisplayClass::Unknown_00499970(Cell const &cell, bool set)
 }
 
 
+class Target_499a20 { public: unsigned int target(unsigned int p0, unsigned int p1); };
+class Leaf_499a20 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_499a20::get(unsigned int a1, unsigned int a2) { return ((Target_499a20*)(this))->target((unsigned int)(a1), (unsigned int)(a2)); }
+
+
 // void DisplayClass::Submit(ObjectClass *object) (0x00499A40)
 // Puts an object into the display layer it belongs to (its slot 29), after
 // taking it out of the layer it was in (+0x80, -1 when none); ground layer 2
@@ -930,6 +935,12 @@ bool DisplayClass::unknown_slot39(Cell const &cell, HouseClass *house)
 }
 
 
+class Call_49a5b0_0 {public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2);};
+class Call_49a5b0_1 {public: unsigned int target();};
+class Leaf_49a5b0 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_49a5b0::get(unsigned int a1, unsigned int a2) { unsigned int r0 = ((Call_49a5b0_0*)((unsigned int)this))->target((unsigned int)(a1), (unsigned int)(a2), (unsigned int)(0)); unsigned int r1 = ((Call_49a5b0_1*)(r0))->target(); return r1; }
+
+
 // ObjectClass *DisplayClass::Next_Object(ObjectClass *object) (0x0049A5D0)
 // The next object (by slot 24) after the given one in layers 2, 3 and 4;
 // the first one when the given object is null or last.
@@ -1213,6 +1224,10 @@ int DisplayClass::TacticalClass::Action(unsigned flags, unsigned &key)
     }
     return GadgetClass::Action(0, key);
 }
+
+
+class Leaf_49af80 { public: void get(unsigned int a1); };
+void Leaf_49af80::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
 
 
 // void DisplayClass::Mouse_Right_Release(Point2D const &xy) (0x0049AF90, slot 49)
@@ -2992,6 +3007,56 @@ void DisplayClass::Abort_Drag_Select()
 }
 
 
+// 0x0049ec40: function not yet identified
+//
+// Body: 23 bytes (frozen inventory bound).
+// Referenced from 5 sites (unconditional call).
+// Ghidra prototype: int __fastcall FUN_0049ec40(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0049ec40 {
+
+int __fastcall FUN_0049ec40(int param_1)
+{
+    int iVar1;
+
+    if ((*(char *)(param_1 + 0x1198) == '\0') || (iVar1 = *(int *)(param_1 + 0x119c), iVar1 == 0)) {
+        iVar1 = (int)(0);
+    }
+    return iVar1;
+}
+
+}  // namespace seed_0049ec40
+
+
+// 0x0049ec60: function not yet identified
+//
+// Body: 24 bytes (frozen inventory bound).
+// Referenced from 5 sites (unconditional call).
+// Ghidra prototype: void __thiscall FUN_0049ec60(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0049ec60 {
+
+struct Owner_0049ec60 { void FUN_0049ec60(int param_2); };
+
+void Owner_0049ec60::FUN_0049ec60(int param_2)
+{
+    int param_1 = (int)this;
+    *(int *)(param_1 + 0x119c) = param_2;
+    *(bool *)(param_1 + 0x1198) = param_2 != 0;
+    return;
+}
+
+}  // namespace seed_0049ec60
+
+
 // LayerClass scalar deleting destructor (0x0049EC80, slot 0)
 // Compiler generated with Layer[5]'s vtable: the implicit destructor
 // (VectorClass<ObjectClass *>'s, its Clear inlined), then operator delete.
@@ -3005,6 +3070,10 @@ void DisplayClass::Abort_Drag_Select()
 // DisplayClass::TacticalClass scalar deleting destructor (0x0049ECE0, slot 0)
 // Compiler generated with TacButton's vtable: GadgetClass's destructor, then
 // operator delete when bit 0 of the flags is set.
+
+
+class Leaf_49ed00 { public: void get(unsigned int a1); };
+void Leaf_49ed00::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
 
 
 // bool MapClass::Is_Scrolling() (0x0049ED10, slot 26)

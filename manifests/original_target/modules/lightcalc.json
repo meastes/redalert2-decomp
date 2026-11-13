@@ -10,8 +10,14 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 959,
+ "compile_group": 897,
  "code": [
+  {
+   "symbol": "?get@Leaf_5383a0@@QAEXXZ",
+   "entry": "005383a0",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
   {
    "symbol": "?Adjust_Tile_RGB@@YIXAAH0000@Z",
    "entry": "005383c0",
@@ -25,7 +31,7 @@
    "padding_bytes": 14
   }
  ],
- "code_bytes": 688,
+ "code_bytes": 720,
  "data": [
   {
    "symbol": "__real@8@3ff583126e978d4fe000",
@@ -111,17 +117,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "005383a0",
    "bytes": 23,
    "population": "population-09",
-   "source": "src/recovered/005383a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 3,
  "data_unproven": [],
  "stand_in_references": [
@@ -146,8 +151,8 @@
  ],
  "stand_in_reference_count": 3,
  "residual_split": {
-  "rows": 1,
-  "bytes": 23
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

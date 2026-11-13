@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 948,
+ "compile_group": 886,
  "code": [
   {
    "symbol": "_$E2",
@@ -119,9 +119,15 @@
    "entry": "00436ff0",
    "body_bytes": 231,
    "padding_bytes": 9
+  },
+  {
+   "symbol": "?Length@Vector3@@QBEMXZ",
+   "entry": "00437710",
+   "body_bytes": 45,
+   "padding_bytes": 3
   }
  ],
- "code_bytes": 1632,
+ "code_bytes": 1680,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -477,7 +483,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00437710",
+   "bytes": 45,
+   "population": "population-3477",
+   "bound": "own frozen bound (population-3477)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -501,14 +515,6 @@
    "bytes": 33,
    "population": "population-3477",
    "source": "src/recovered/classes/Vector3/Vector3_Add_004376e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3477)"
-  },
-  {
-   "kind": "split",
-   "entry": "00437710",
-   "bytes": 45,
-   "population": "population-3477",
-   "source": "src/recovered/classes/Vector3/Vector3_Length_00437710.cpp",
    "cause": "frozen in another population's inventory pass (population-3477)"
   }
  ],
@@ -559,8 +565,8 @@
  ],
  "stand_in_reference_count": 6,
  "residual_split": {
-  "rows": 4,
-  "bytes": 136
+  "rows": 3,
+  "bytes": 91
  },
  "residual_flipped": {
   "rows": 0,
