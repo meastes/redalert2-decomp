@@ -321,6 +321,21 @@ class AdoptOptionsTests(unittest.TestCase):
         self.assertEqual(refile_unit.options_note(OPTIONS + ['/GR'], OPTIONS),
                          "joined under the unit's options (frozen under /O2 /Ob2 /G5 /Gy /GR)")
 
+    def test_adopt_options_reaches_stand_ins_and_the_units_own_second_population(self):
+        gr = OPTIONS + ['/GR']
+        join = refile_unit.joins_under_options
+        for key in ('stand_in', 'own_population'):
+            with self.subTest(key=key):
+                self.assertTrue(join(self.O1, gr, key, adopt_options=True))
+                self.assertFalse(join(self.O1, gr, key, adopt_gr=True))      # /GR alone is not enough
+                self.assertFalse(join(self.O1, gr, key))
+        # other classes keep the /GR rule only
+        for key in ('header_state', 'template', 'option_set', 'emitted', 'frozen_bound'):
+            with self.subTest(key=key):
+                self.assertFalse(join(self.O1, gr, key, adopt_options=True))
+                self.assertTrue(join(OPTIONS, gr, key, adopt_gr=True))
+        self.assertTrue(join(OPTIONS, OPTIONS, 'header_state'))
+
     def test_other_options_excludes_the_same_set_and_the_units_gr(self):
         self.assertFalse(refile_unit.other_options(OPTIONS, OPTIONS))
         self.assertFalse(refile_unit.other_options(OPTIONS, OPTIONS + ['/GR']))

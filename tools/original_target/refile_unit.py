@@ -1807,6 +1807,17 @@ ADOPT_OPTIONS_CLASSES = ('stand_in', 'own_population')
 REF_BINDING = re.compile(r'@ref\s+([^\s=]+)=(?:0x)?([0-9a-fA-F]+)')
 
 
+def joins_under_options(row_options, unit_options, key, adopt_gr=False, adopt_options=False):
+    """True when a split row of class `key` may join a unit compiled under `unit_options`: the
+    same set; the unit's /GR only (--adopt-gr); or any other set for a stand-in or a row of the
+    unit's own second population (--adopt-options; the evidence check runs before screening)."""
+    if list(row_options) == list(unit_options):
+        return True
+    if adopt_options and key in ADOPT_OPTIONS_CLASSES:
+        return True
+    return bool(adopt_gr and apply_rename.gr_only_difference(row_options, unit_options))
+
+
 def counted_names(row, text=''):
     """The `_$E<n>`/`_$S<n>` names a row uses (symbol, prefix, relocations, references, @ref lines)."""
     names = {row.get('symbol'), row.get('symbol_prefix')}
@@ -1990,8 +2001,7 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
         # --adopt-options reaches stand-ins and the unit's own second population (DECISIONS rows
         # "Stand-ins frozen under another optimisation option" and "Own-population rows frozen under
         # another option set"); other classes keep the /GR rule
-        if row['options'] != options and not (adopt_options and key in ADOPT_OPTIONS_CLASSES) and not (
-                adopt_gr and apply_rename.gr_only_difference(row['options'], options)):
+        if not joins_under_options(row['options'], options, key, adopt_gr, adopt_options):
             refused[row['entry']] = 'another option set (%s)' % ' '.join(row['options'])
         elif counts[row['source']] > 1:
             refused[row['entry']] = 'its file holds several rows (%s)' % row['source']
