@@ -231,7 +231,7 @@ void ModemGuest::Init_Dialog_00596540()
     HWND control = GetDlgItem(Window, 0x5C1);
     if (control) {
         Send_Message(control, 0xC5, 19, 0);
-        Send_Message(control, 0x4B2, 0, (LPARAM)Unknown_006FA180(unknown_name_a3d3a0));
+        Send_Message(control, 0x4B2, 0, (LPARAM)Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
     }
     Debug_Printf("Name: %ls\n", unknown_name_a3d3a0);
     control = GetDlgItem(Window, 0x405);
@@ -360,7 +360,7 @@ void ModemGuest::Init_Dialog_00596540()
         ModemRXString[79] = 0;
     }
     if (strlen(ModemRXString)) {
-        Unknown_006FA0C0(text, ModemRXString, -1);
+        Char_To_Wide_006fa0c0(text, ModemRXString, -1);
         Show_Chat_00598510(text, -1, unknown_empty_wide_839d4c);
     }
     ModemRXString[0] = 0;
@@ -380,7 +380,7 @@ void ModemGuest::Read_Dialog_00596d50()
     HWND control = GetDlgItem(Window, 0x5C1);
     if (control) {
         SendMessageA(control, 0x4B3, 20, (LPARAM)name);
-        Unknown_006FA0F0(unknown_name_a3d3a0, name, -1);
+        WideToCharString_006fa0f0(unknown_name_a3d3a0, name, -1);
     }
     Debug_Printf("Name: %s\n", unknown_name_a3d3a0);
     control = GetDlgItem(Window, 0x405);
@@ -473,7 +473,7 @@ void ModemGuest::Read_Name_005970b0(bool keep)
         if (!keep) {
             SendMessageA(control, 0x4B2, 0, (LPARAM)name);
         }
-        Unknown_006FA0F0(unknown_name_a3d3a0, name, -1);
+        WideToCharString_006fa0f0(unknown_name_a3d3a0, name, -1);
         OptionsChanged = true;
         Changed = true;
     }
@@ -687,7 +687,7 @@ bool ModemGuest::Process_Messages_00597680()
                 return true;
             }
             unknown_session_a3d2ac = VerNum.Version_Protocol(version);
-            unsigned short *host = Unknown_006FA180(packet.Name);
+            unsigned short *host = Narrow_To_Wide_006fa180(packet.Name);
             Set_Host_00597130(host, packet.Options.Color, packet.Options.House);
             if (Receive_Options_00597e50(&packet) == true) {
                 Show_Options_00597220();
@@ -745,7 +745,7 @@ bool ModemGuest::Process_Messages_00597680()
             break;
         case 0x68: {
             Debug_Printf("Received serial message\n");
-            unsigned short *name = Unknown_006FA180(packet.Name);
+            unsigned short *name = Narrow_To_Wide_006fa180(packet.Name);
             Show_Chat_00598510(name, packet.ID, packet.Message);
             Voc_Play(Rules->IncomingMessage, 1.0f, 0x2000, 0);
             break;
@@ -900,7 +900,7 @@ void ModemGuest::Send_Chat_00598400(unsigned short const *text)
         wcscpy(packet.Message, text);
         serial_manager_00a40a28.Send_Message(&packet, sizeof(packet), 1);
         serial_manager_00a40a28.Service();
-        unsigned short *name = Unknown_006FA180(unknown_name_a3d3a0);
+        unsigned short *name = Narrow_To_Wide_006fa180(unknown_name_a3d3a0);
         Show_Chat_00598510(name, unknown_a3d3b4, text);
     }
 }
@@ -968,7 +968,7 @@ bool ModemGuest::Start_Game_005986f0(bool unknown)
     unknown_session_a3d55c = 0;
     NodeNameType *node = new NodeNameType;
     if (node) {
-        Unknown_006FA0C0(node->Name, unknown_name_a3d3a0, -1);
+        Char_To_Wide_006fa0c0(node->Name, unknown_name_a3d3a0, -1);
         node->unknown_4b = unknown_a3d3bc;
         node->unknown_53 = unknown_a3d3b4;
         node->unknown_63 = -1;

@@ -4,8 +4,8 @@
     "id": "population-2913",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f76df89330ef5ac03384fdacc98b75811167d9f4de6e60ceea417601a4f977a6",
-    "historical_acceptance_sha256": "00649c23d5d2f536033316f5cac7135cfb447ce14b70ed840b6d63f6c1b002d8",
+    "historical_population_sha256": "8db170cb1a5ee23bcdb1849c3a5d87ec4c1d45b6f535e1877f889d93019ee0c3",
+    "historical_acceptance_sha256": "6e2aa4f4427bf11e52968b599e7bed624d7cf4bb4138f189e7c96409eaf8b3a3",
     "separate_units": true
   },
   "references": {
@@ -42,7 +42,7 @@
     "__strupr": 7954916,
     "?FUN_00781f20@seed_00663c40@@YAIPAE0@Z": 7872288,
     "?FUN_00781f20@seed_00663c70@@YAIPAE0@Z": 7872288,
-    "?FUN_004015c0@seed_004015c0@@YIIPAHI@Z": 4199872,
+    "?FindSampleIndex_004015c0@seed_004015c0@@YIIPAHI@Z": 4199872,
     "?FUN_00781f20@seed_004015c0@@YAXXZ": 7872288,
     "?FUN_00782025@seed_004015c0@@YAIIIIHP6AHZZ@Z": 7872549,
     "?FUN_00781f20@seed_004067e0@@YAIPAE0@Z": 7872288,
@@ -164,10 +164,10 @@
     "__imp__HeapAlloc@12": 7971440,
     "__imp__EnumSystemLocalesA@8": 7971592,
     "__imp__SetUnhandledExceptionFilter@4": 7971132,
-    "?FUN_004015c0@": 4199872,
+    "?FindSampleIndex_004015c0@": 4199872,
     "?FUN_004067e0@": 4220896,
-    "?FUN_0040a6a0@": 4236960,
-    "?FUN_0040a6b0@": 4236976,
+    "?audioLock_0040a6a0@": 4236960,
+    "?audioUnlock_0040a6b0@": 4236976,
     "?FUN_0040d0d0@": 4247760,
     "??0CampaignScoreClass@@QAE@XZ": 4611056,
     "?FUN_00465c10@": 4611088,
@@ -179,7 +179,7 @@
     "?FUN_00482f00@": 4730624,
     "?FUN_00482f60@": 4730720,
     "?FUN_00482fc0@": 4730816,
-    "?FUN_00495770@": 4806512,
+    "?Process_DD_Result_00495770@": 4806512,
     "?FUN_0049e7d0@": 4843472,
     "??0EMPulseClass@@": 4934848,
     "?FUN_004b5f60@": 4939616,
@@ -197,7 +197,7 @@
     "?FUN_0051b370@": 5354352,
     "?FUN_0051b550@": 5354832,
     "?Audio_File_Cursor_00523360@": 5387104,
-    "?FUN_0056b9b0@": 5683632,
+    "?SubzoneTrackingStruct_Constructor_0056b9b0@": 5683632,
     "?FUN_0058b400@": 5813248,
     "?FUN_00595190@": 5853584,
     "?FUN_005a6dd0@": 5926352,
@@ -422,9 +422,9 @@
     "_unknown_previous_filter_00b2b33c": 11711292,
     "?FUN_00792a8e@": 7940750,
     "?FUN_004067e0@seed_004067e0@@YI_NIPAH@Z": 4220896,
-    "?FUN_0040a6a0@seed_0040a6a0@@YAIXZ": 4236960,
+    "?audioLock_0040a6a0@seed_0040a6a0@@YAIXZ": 4236960,
     "__imp__EnterCriticalSection": 7971292,
-    "?FUN_0040a6b0@seed_0040a6b0@@YAIXZ": 4236976,
+    "?audioUnlock_0040a6b0@seed_0040a6b0@@YAIXZ": 4236976,
     "__imp__LeaveCriticalSection": 7971296,
     "?FUN_0078298a@seed_0078298a@@YAHI@Z": 7874954,
     "?FUN_0040d0d0@seed_0040d0d0@@YAXXZ": 4247760,
@@ -462,7 +462,7 @@
     "?FUN_00482f00@seed_00482f00@@YIPADI@Z": 4730624,
     "?FUN_00482f60@seed_00482f60@@YIPADI@Z": 4730720,
     "?FUN_00482fc0@seed_00482fc0@@YIPADI@Z": 4730816,
-    "?FUN_00495770@seed_00495770@@YIXHH@Z": 4806512,
+    "?Process_DD_Result_00495770@seed_00495770@@YIXHH@Z": 4806512,
     "?FUN_007820f4@seed_00495770@@YAIHHH@Z": 7872756,
     "?FUN_007820f4@seed_0051aec0@@YAIHHH@Z": 7872756,
     "?FUN_007820f4@seed_0051b280@@YAIHHH@Z": 7872756,
@@ -548,7 +548,7 @@
     "?FUN_0051b550@seed_0051b550@@YIPAEH@Z": 5354832,
     "??_ETauntCommandClass@@UAEPAXI@Z": 5355552,
     "?Audio_File_Cursor_00523360@seed_00523360@@YIXPAI0@Z": 5387104,
-    "?FUN_0056b9b0@seed_0056b9b0@@YIPAIPAI@Z": 5683632,
+    "?SubzoneTrackingStruct_Constructor_0056b9b0@seed_0056b9b0@@YIPAIPAI@Z": 5683632,
     "_$E117": 5813248,
     "?FUN_0058b420@seed_0058b400@@YAXXZ": 5813280,
     "?FUN_0058d970@seed_0058b400@@YAXXZ": 5822832,
@@ -4699,8 +4699,8 @@
     {
       "entry": 4199872,
       "method": "004015c0",
-      "symbol": "?FUN_004015c0@seed_004015c0@@YIIPAHI@Z",
-      "symbol_prefix": "?FUN_004015c0@",
+      "symbol": "?FindSampleIndex_004015c0@seed_004015c0@@YIIPAHI@Z",
+      "symbol_prefix": "?FindSampleIndex_004015c0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -4730,8 +4730,8 @@
           "resolved": 3672654
         }
       ],
-      "source_sha256": "4b7ade2cf2e3078525e44e3ce3788c46956be32231a82ab78a298a2a034362b7",
-      "source": "src/recovered/004015c0.cpp",
+      "source_sha256": "e00e1e19ebc5ee81e79a2c3ab1fa8f247f226e22a8733d3b79f293ecb8d2cd20",
+      "source": "src/recovered/audbag/FindSampleIndex.cpp",
       "population": "population-2913",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -4741,8 +4741,8 @@
     {
       "entry": 4236960,
       "method": "0040a6a0",
-      "symbol": "?FUN_0040a6a0@seed_0040a6a0@@YAIXZ",
-      "symbol_prefix": "?FUN_0040a6a0@",
+      "symbol": "?audioLock_0040a6a0@seed_0040a6a0@@YAIXZ",
+      "symbol_prefix": "?audioLock_0040a6a0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -4772,8 +4772,8 @@
           "resolved": 7971292
         }
       ],
-      "source_sha256": "d49356337e76f8aae88a23674eaa364e399d6bb34356570781097e559e61e5a0",
-      "source": "src/recovered/0040a6a0.cpp",
+      "source_sha256": "155b322fe41260dba288748d7895c7dbec1d1a9d91560642da1f36c7f32dfd45",
+      "source": "src/recovered/drv_dsnd/audioLock.cpp",
       "population": "population-2913",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -4783,8 +4783,8 @@
     {
       "entry": 4236976,
       "method": "0040a6b0",
-      "symbol": "?FUN_0040a6b0@seed_0040a6b0@@YAIXZ",
-      "symbol_prefix": "?FUN_0040a6b0@",
+      "symbol": "?audioUnlock_0040a6b0@seed_0040a6b0@@YAIXZ",
+      "symbol_prefix": "?audioUnlock_0040a6b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -4814,8 +4814,8 @@
           "resolved": 7971296
         }
       ],
-      "source_sha256": "adf112295b8714e9d4c3e2b29b85b9a1d9591d89a6baf8e4285e2915142f42be",
-      "source": "src/recovered/0040a6b0.cpp",
+      "source_sha256": "38f66cc0c5be8efbb32e5640cebc0dcaa0320aff92000f8a49402269c2d53aa3",
+      "source": "src/recovered/drv_dsnd/audioUnlock.cpp",
       "population": "population-2913",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -4825,8 +4825,8 @@
     {
       "entry": 4806512,
       "method": "00495770",
-      "symbol": "?FUN_00495770@seed_00495770@@YIXHH@Z",
-      "symbol_prefix": "?FUN_00495770@",
+      "symbol": "?Process_DD_Result_00495770@seed_00495770@@YIXHH@Z",
+      "symbol_prefix": "?Process_DD_Result_00495770@",
       "options": [
         "/O2",
         "/Ob2",
@@ -4920,8 +4920,8 @@
           "resolved": 7971964
         }
       ],
-      "source_sha256": "db48da7399168e67da3ea39c6cadf23ea0284b13c54c727f500a6bc4752a24b9",
-      "source": "src/recovered/00495770.cpp",
+      "source_sha256": "6ca75149273ffd1c2e26c962d68f279a96f19d6a3a8c214d29adffbad9e3a7b6",
+      "source": "src/recovered/ddraw/Process_DD_Result.cpp",
       "population": "population-2913",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -5095,8 +5095,8 @@
     {
       "entry": 5683632,
       "method": "0056b9b0",
-      "symbol": "?FUN_0056b9b0@seed_0056b9b0@@YIPAIPAI@Z",
-      "symbol_prefix": "?FUN_0056b9b0@",
+      "symbol": "?SubzoneTrackingStruct_Constructor_0056b9b0@seed_0056b9b0@@YIPAIPAI@Z",
+      "symbol_prefix": "?SubzoneTrackingStruct_Constructor_0056b9b0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -5126,8 +5126,8 @@
           "resolved": 8018660
         }
       ],
-      "source_sha256": "077ecd5b52a9026d3af8dec4cd015eb057ccdf1c03efb385085bc8d3c3c2733c",
-      "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/0056b9b0.cpp",
+      "source_sha256": "20b60bbfa800d8ea4b0ebdddd77c7348c71832d17480ae2b25a9db252e8656c5",
+      "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/SubzoneTrackingStruct_Constructor.cpp",
       "population": "population-2913",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",

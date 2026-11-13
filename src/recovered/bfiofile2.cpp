@@ -160,7 +160,7 @@ int BinkClass::Frame_Time()
 void BinkClass::Set_Subtitle_Callback(int unknown)
 {
     if (Companion != 0) {
-        Companion->Unknown_0069B4F0(unknown);
+        Companion->SetCallback_0069b4f0(unknown);
     }
 }
 
@@ -276,7 +276,7 @@ bool BinkClass::Draw_Frame(Surface *surface, int x, int y)
         unknown_2d = false;
         bool special = false;
         if (Companion != 0) {
-            special = Companion->Unknown_0069B420(Handle->FrameNum * unknown_24);
+            special = Companion->Process_0069b420(Handle->FrameNum * unknown_24);
             if (special) {
                 Erase_Subtitle(surface);
             }

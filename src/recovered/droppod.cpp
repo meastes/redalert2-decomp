@@ -143,7 +143,7 @@ bool __stdcall DropPodLocomotionClass::Process()
         End_Piggyback(&locomotor.Pointer);
         if (!linked->Unlimbo(&coord, 0)) {
             Unknown_0047E2C0(coord, 100, LinkedTo, Rules->unknown_c74, true);
-            new AnimClass(Select_Damage_Anim(100, Rules->unknown_c74, 0, &coord), coord, 0, 1, 0x2600, Unknown_0047FCC0(coord));
+            new AnimClass(Select_Damage_Anim(100, Rules->unknown_c74, 0, &coord), coord, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(coord));
         } else {
             new AnimClass(Rules->DropPodPuff, coord, 0, 1, 0x600, 0);
             if (unknown_1c) {
@@ -170,7 +170,7 @@ bool __stdcall DropPodLocomotionClass::Process()
                     CoordStruct scattered = Coord_Scatter(unknown_20, 0x55, false);
                     Voc_Play_At(weapon->unknown_bc.Pick(unknown_random_839218()), coord, 0);
                     Unknown_0047E2C0(scattered, weapon->unknown_a4 * 2, LinkedTo, weapon->Warhead, true);
-                    new AnimClass(Select_Damage_Anim(weapon->unknown_a4 * 2, weapon->Warhead, 0, &scattered), scattered, 0, 1, 0x2600, Unknown_0047FCC0(scattered));
+                    new AnimClass(Select_Damage_Anim(weapon->unknown_a4 * 2, weapon->Warhead, 0, &scattered), scattered, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(scattered));
                 }
             }
         }

@@ -377,7 +377,7 @@ bool __stdcall RocketLocomotionClass::Process()
         LinkedTo->Set_Coord(coord);
         Cell cell = LinkedTo->unknown_slot104();
         if (cell != LinkedTo->unknown_458 && LinkedTo->unknown_7d) {
-            unknown_tracker_839ea0.Unknown_00413600(LinkedTo, LinkedTo->unknown_458, cell);
+            unknown_tracker_839ea0.Update_00413600(LinkedTo, LinkedTo->unknown_458, cell);
         }
         if (LinkedTo->Strength <= 0) {
             unknown_63e7d0();
@@ -417,7 +417,7 @@ void RocketLocomotionClass::unknown_63e7d0()
     CoordStruct coord = unknown_63dbe0(rocket->BodyLength);
     Cell cell = Coord_Cell(coord);
     int damage = elite ? rocket->EliteDamage : rocket->Damage;
-    new AnimClass(Select_Damage_Anim(damage, warhead, Land_Type_At(cell), &coord), coord, 0, 1, 0x2600, Unknown_0047FCC0(coord));
+    new AnimClass(Select_Damage_Anim(damage, warhead, Land_Type_At(cell), &coord), coord, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(coord));
     Unknown_0047F600(coord, damage, warhead, 0, 0);
     Unknown_0047E2C0(coord, damage, LinkedTo, warhead, true);
     LinkedTo->Delete_Me();

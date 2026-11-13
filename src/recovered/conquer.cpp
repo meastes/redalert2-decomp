@@ -346,8 +346,8 @@ extern "C" void *__cdecl memset(void *dest, int value, unsigned int count);
 
 static inline bool Same_Name(NodeNameType *a, NodeNameType *b)
 {
-    char *name = Unknown_006FA120(a->Name);
-    return _stricmp(name, Unknown_006FA120(b->Name)) == 0;
+    char *name = Wide_To_Narrow_006fa120(a->Name);
+    return _stricmp(name, Wide_To_Narrow_006fa120(b->Name)) == 0;
 }
 
 void __fastcall IPX_Call_Back()
@@ -365,14 +365,14 @@ void __fastcall IPX_Call_Back()
                 UnknownGlobalPacket packet;
                 memset(&packet, 0, 0x5b);
                 packet.Command = 0x29;
-                Unknown_006FA0F0(packet.Name, unknown_session_a3d298.Players[0]->Name, -1);
+                WideToCharString_006fa0f0(packet.Name, unknown_session_a3d298.Players[0]->Name, -1);
                 Unknown_00623280();
                 Debug_Printf("Sending NET_PORT_PROBE packets in Call_Back\n");
 
                 for (int i = 1; i < unknown_session_a3d298.Players.Count(); i++) {
                     unsigned short port = unknown_session_a3d298.unknown_3022.unknown[i];
                     if (port) {
-                        Debug_Printf("Sending to %s\n", Unknown_006FA120(unknown_session_a3d298.Players[i]->Name));
+                        Debug_Printf("Sending to %s\n", Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[i]->Name));
                         unknown_ipx_manager_a40978.Send_Global_Message(&packet, 0x5b, 0, &unknown_session_a3d298.Players[i]->Address, port, 0);
                         Windows_Message_Handler();
                         unknown_ipx_manager_a40978.Service();
@@ -380,9 +380,9 @@ void __fastcall IPX_Call_Back()
                         for (int index = 0; index < 8; index++) {
                             if (Same_Name(unknown_session_a3d298.PlayerSlots[index], unknown_session_a3d298.Players[i])) {
                                 if (TickCount.Time() - unknown_session_a3d298.unknown_2ff4[index] > 2400) {
-                                    Debug_Printf("No PORT_PROBE from %s in the last 40 seconds\n", Unknown_006FA120(unknown_session_a3d298.Players[i]->Name));
+                                    Debug_Printf("No PORT_PROBE from %s in the last 40 seconds\n", Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[i]->Name));
                                     if (unknown_session_a3d298.Players[i]->Port != port && unknown_session_a3d298.Players[i]->Port >= 0x400) {
-                                        Debug_Printf("Sending to %s on mangled port from pserver\n", Unknown_006FA120(unknown_session_a3d298.Players[i]->Name));
+                                        Debug_Printf("Sending to %s on mangled port from pserver\n", Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[i]->Name));
                                         unknown_ipx_manager_a40978.Send_Global_Message(&packet, 0x5b, 0, &unknown_session_a3d298.Players[i]->Address, unknown_session_a3d298.Players[i]->Port, 0);
                                     }
                                 }
@@ -423,7 +423,7 @@ void __fastcall IPX_Call_Back()
                         if (unknown_session_a3d298.Type == 4 && unknown_session_a3d298.ViaPacketRouter) {
                             for (int i = 0; i < unknown_ipx_manager_a40978.Num_Connections(); i++) {
                                 if (unknown_ipx_manager_a40978.Connection_ID(i) == unknown_session_a3d298.GPacket.Chat.ID) {
-                                    Debug_Printf("Got NET_IM_STILL_HERE packet from %s.\n", Unknown_006FA120(unknown_ipx_manager_a40978.Connection_Name(unknown_session_a3d298.GPacket.Chat.ID)));
+                                    Debug_Printf("Got NET_IM_STILL_HERE packet from %s.\n", Wide_To_Narrow_006fa120(unknown_ipx_manager_a40978.Connection_Name(unknown_session_a3d298.GPacket.Chat.ID)));
                                     unknown_stamp_timed_slot_00623300(i);
                                     break;
                                 }
@@ -436,7 +436,7 @@ void __fastcall IPX_Call_Back()
                     {
                         Debug_Printf("Got NET_PORT_PROBE packet from %s - port = %d\n", unknown_session_a3d298.GPacket.Name, unknown_session_a3d298.GAddress.Get_Port());
                         for (int i = 0; i < unknown_session_a3d298.Players.Count(); i++) {
-                            if (unknown_session_a3d298.Players[i]->Address.Is_Same_Node(unknown_session_a3d298.GAddress) && _stricmp(Unknown_006FA120(unknown_session_a3d298.Players[i]->Name), unknown_session_a3d298.GPacket.Name) == 0) {
+                            if (unknown_session_a3d298.Players[i]->Address.Is_Same_Node(unknown_session_a3d298.GAddress) && _stricmp(Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[i]->Name), unknown_session_a3d298.GPacket.Name) == 0) {
                                 for (int index = 0; index < 8; index++) {
                                     if (Same_Name(unknown_session_a3d298.PlayerSlots[index], unknown_session_a3d298.Players[i])) {
                                         unknown_session_a3d298.unknown_2ff4[index] = TickCount.Time();
@@ -473,7 +473,7 @@ void __fastcall IPX_Call_Back()
 
                     case 0x22:
                     {
-                        unknown_object_84e8d0.Unknown_0042EC20(unknown_session_a3d298.GPacket.BeaconText.Text, unknown_session_a3d298.GPacket.BeaconText.House, unknown_session_a3d298.GPacket.BeaconText.Slot, false);
+                        unknown_object_84e8d0.EditBeaconMessage_0042ec20(unknown_session_a3d298.GPacket.BeaconText.Text, unknown_session_a3d298.GPacket.BeaconText.House, unknown_session_a3d298.GPacket.BeaconText.Slot, false);
                         break;
                     }
 
@@ -519,7 +519,7 @@ void __fastcall IPX_Call_Back()
                         }
 
                         if (msg_ok) {
-                            wchar_t *name = Unknown_006FA180(unknown_session_a3d298.GPacket.Name);
+                            wchar_t *name = Narrow_To_Wide_006fa180(unknown_session_a3d298.GPacket.Name);
                             unknown_session_a3d298.Messages.Add_Message(name,
                                 unknown_session_a3d298.GPacket.Message.unknown_110,
                                 unknown_session_a3d298.GPacket.Message.Buf,
@@ -563,7 +563,7 @@ void __fastcall IPX_Call_Back()
                     {
                         Debug_Printf("Processing NET_PROGRESS_REPORT\n");
                         for (int i = 0; i < unknown_session_a3d298.Players.Count(); i++) {
-                            if (unknown_session_a3d298.Players[i]->Address.Is_Same_Node(unknown_session_a3d298.GAddress) && _stricmp(Unknown_006FA120(unknown_session_a3d298.Players[i]->Name), unknown_session_a3d298.GPacket.Name) == 0) {
+                            if (unknown_session_a3d298.Players[i]->Address.Is_Same_Node(unknown_session_a3d298.GAddress) && _stricmp(Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[i]->Name), unknown_session_a3d298.GPacket.Name) == 0) {
                                 ProgressScreen.Set_Progress_006201c0(i, unknown_session_a3d298.GPacket.Progress.Percent, Point2D(-1, -1));
                                 break;
                             }

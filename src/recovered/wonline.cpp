@@ -452,8 +452,8 @@ bool __fastcall Unknown_0073c070(WOL::User const *user)
 {
     if (!user) return false;
     if (user->flags & 1) return true;
-    if (Unknown_00735940(0xC2)) return true;
-    if (Unknown_00735940(0xC9)) return true;
+    if (WS_Find_Dialog_00735940(0xC2)) return true;
+    if (WS_Find_Dialog_00735940(0xC9)) return true;
     return unknown_b2a7e8 != 0;
 }
 
@@ -779,8 +779,8 @@ extern char wol_useroptions_b29ad4[512];
 Wstring __fastcall Wide_To_7_Bit(WideString const &wide);
 inline bool Same_Player_Name(unsigned short const *left,unsigned short const *right)
 {
-    char *name=Unknown_006FA120(left);
-    return _stricmp(name,Unknown_006FA120(right))==0;
+    char *name=Wide_To_Narrow_006fa120(left);
+    return _stricmp(name,Wide_To_Narrow_006fa120(right))==0;
 }
 void __fastcall Encode_Game_Options_0073ccb0(char *out)
 {
@@ -1017,8 +1017,8 @@ int __fastcall Set_Channel_Player_Options_0073d550(Wstring const &name,int count
     }
     int changed=0;
     if(found==-1) return changed;
-    HWND window=(HWND)Unknown_00735940(0xc2);
-    if(!window) window=(HWND)Unknown_00735940(0xc9);
+    HWND window=(HWND)WS_Find_Dialog_00735940(0xc2);
+    if(!window) window=(HWND)WS_Find_Dialog_00735940(0xc9);
     NodeNameType *player=unknown_player_slots_a3fa98[found];
     if(player->unknown_66e290()!=country) {
         changed=1;
@@ -1068,7 +1068,7 @@ extern char wol_channel_list_label_007fd754[],wol_connect_failed_label_007fd740[
 void __fastcall Open_Wait_Window_0074d4d0(unsigned int,WideString const &,bool);
 inline void __fastcall Close_Wonline_Wait(unsigned int flags)
 {
-    void *wait=Unknown_00735940(0xc4);
+    void *wait=WS_Find_Dialog_00735940(0xc4);
     if(wait && !(unknown_b2abe0&=~flags)) Unknown_007357E0(wait,0);
     HWND current=Unknown_00735B10();
     HWND edit=GetDlgItem(current,0x540);
@@ -1356,7 +1356,7 @@ extern wchar_t lobby_first_page_format_007fd7f4[],lobby_later_page_format_007fd7
 extern unsigned int lobby_title_column_b29acc;
 void __fastcall Refresh_Lobby_List_0073ee80()
 {
-    HWND dialog=(HWND)Unknown_00735940(0x113);
+    HWND dialog=(HWND)WS_Find_Dialog_00735940(0x113);
     if(!dialog) return;
     HWND list=GetDlgItem(dialog,0x53d);
     if(!list) return;
@@ -1539,7 +1539,7 @@ extern char game_locked_observer_image_007eb218[],game_locked_image_007eafb4[],g
 extern char game_clan_label_007fd8a4[],game_tournament_label_007fd890[],game_password_label_007fd87c[],game_ping_label_007fd864[],wol_source_file_007fd62c[];
 void __fastcall Refresh_Game_List_0073f8f0()
 {
-    HWND dialog=(HWND)Unknown_00735940(0x113);
+    HWND dialog=(HWND)WS_Find_Dialog_00735940(0x113);
     if(!dialog) return;
     HWND list=GetDlgItem(dialog,0x6ee);
     if(!list) return;
@@ -1660,10 +1660,10 @@ void __fastcall Unknown_0073FEE0(int keep_selection,bool full)
 {
     HWND lobby=Find_Lobby_Window_005c2c40();
     if(lobby) { Refresh_Slot_Settings_005ca000(lobby,full); return; }
-    if(Unknown_00735940(0x6b)) return;
-    HWND window=(HWND)Unknown_00735940(0x116);
+    if(WS_Find_Dialog_00735940(0x6b)) return;
+    HWND window=(HWND)WS_Find_Dialog_00735940(0x116);
     if(window) Unknown_00755180(window);
-    else window=(HWND)Unknown_00735940(0x113);
+    else window=(HWND)WS_Find_Dialog_00735940(0x113);
     HWND list=GetDlgItem(window,0x53e);
     if(!window || !list) return;
     LobbyNameSet selections(Hash_Wide_Name_005c2bf0);
@@ -1705,7 +1705,7 @@ void __fastcall Unknown_0073FEE0(int keep_selection,bool full)
             int row=SendDlgItemMessageA(window,0x53e,0x4cc,-1,(LPARAM)info);
             cell.Flags=1;
             cell.Secondary.Set(StringTable::Load_String("TXT_UNRANKED",0,"D:\\Ra2\\wonline.cpp",0xc18));
-            Unknown_006FA0C0(info,user.name,-1);
+            Char_To_Wide_006fa0c0(info,user.name,-1);
             cell.Text.Set(info);
             if(unknown_game_mode_a3d298==4 && unknown_a3d2a4==2) {
                 if(!(user.flags & 1)) {
@@ -1714,7 +1714,7 @@ void __fastcall Unknown_0073FEE0(int keep_selection,bool full)
                         int color;
                         int *value=0;
                         if(unknown_known_names_b294b8.Get_Pointer(team_name,&value) && value) color=*value;
-                        WideString converted_team(Unknown_006FA180(team_name.Get()));
+                        WideString converted_team(Narrow_To_Wide_006fa180(team_name.Get()));
                         cell.Text=converted_team;
                         cell.unknown_0c=player_list_colors_007e6d94[color];
                     } else cell.unknown_0c=unknown_color_7a7360;
@@ -1749,7 +1749,7 @@ void __fastcall Unknown_0073FEE0(int keep_selection,bool full)
             if(strlen(user.unknown_57)) {
                 swprintf(rank,L"[%hs]",user.unknown_57);
                 wchar_t squad_name[200];
-                Unknown_006FA0C0(squad_name,user.unknown_2e,-1);
+                Char_To_Wide_006fa0c0(squad_name,user.unknown_2e,-1);
                 cell.Secondary.Set(squad_name);
             } else if(unknown_ladder_cache_b2ac24->Get_Copy(ladder,name)) {
                 swprintf(rank,L"(%s %d)",StringTable::Load_String("TXT_RANK",0,"D:\\Ra2\\wonline.cpp",0xc84),ladder.unknown_1c);
@@ -1797,9 +1797,9 @@ void __fastcall Unknown_0073FEE0(int keep_selection,bool full)
             SendDlgItemMessageA(window,0x53e,0x4a8,((unsigned short)player_list_column_00b2a81c | ((unsigned int)(unsigned short)i << 16)),(LPARAM)&cell);
             cell.Flags=1;
             if(strlen(user.unknown_57)) {
-                Unknown_006FA0C0(info,user.unknown_2e,-1);
+                Char_To_Wide_006fa0c0(info,user.unknown_2e,-1);
                 cell.Secondary.Set(info);
-                Unknown_006FA0C0(info,user.unknown_57,-1);
+                Char_To_Wide_006fa0c0(info,user.unknown_57,-1);
             } else {
                 if(unknown_ladder_cache_b2ac24->Get_Copy(ladder,name)) {
                     swprintf(info,L"(%s %d)",StringTable::Load_String("TXT_RANK",0,"D:\\Ra2\\wonline.cpp",0xcf7),ladder.unknown_1c);
@@ -2014,9 +2014,9 @@ void __fastcall Logout_Wonline_00741ea0()
                 if(event==0 || event==9) break;
             }
         }
-        void *dialog=Unknown_00735940(0x11e);
+        void *dialog=WS_Find_Dialog_00735940(0x11e);
         if(dialog) Unknown_007357E0(dialog,0);
-        void *wait=Unknown_00735940(0xc4);
+        void *wait=WS_Find_Dialog_00735940(0xc4);
         if(wait && !(unknown_b2abe0&=~0x20)) Unknown_007357E0(wait,0);
         HWND current=Unknown_00735B10();
         HWND edit=GetDlgItem(current,0x540);
@@ -2045,7 +2045,7 @@ void Shutdown_Wonline_00742080()
         delete unknown_dialog_preview_a72ce8;
         unknown_dialog_preview_a72ce8=0;
     }
-    void *dialog=Unknown_00735940(0x11e);
+    void *dialog=WS_Find_Dialog_00735940(0x11e);
     if(dialog) Unknown_007357E0(dialog,0);
     if(wol_initialized_b2ac81) {
         Unknown_Free_Lobby_Entries_005c8950();
@@ -2578,7 +2578,7 @@ inline void __fastcall Close_Wonline_Wait(unsigned int flags);
 
 inline void Set_Wait_Dialog_Text(unsigned short const *text)
 {
-    HWND dialog = (HWND)Unknown_00735940(0xc4);
+    HWND dialog = (HWND)WS_Find_Dialog_00735940(0xc4);
     if (dialog) {
         SendDlgItemMessageA(dialog, 0x5b2, 0x4b2, 0, (LPARAM)text);
     }
@@ -2892,7 +2892,7 @@ int __fastcall Request_Channel_Join_00744700(WOL::Channel *channel,Wstring const
                 Sleep(100);
                 Unknown_0073e100();
             }
-            void *wait=Unknown_00735940(0xc4);
+            void *wait=WS_Find_Dialog_00735940(0xc4);
             if(wait && !(unknown_b2abe0&=~0x40)) Unknown_007357E0(wait,0);
             HWND current=Unknown_00735B10();
             HWND edit=GetDlgItem(current,0x540);
@@ -2929,7 +2929,7 @@ int __fastcall Join_Selected_Lobby_00744930(bool unknown)
         result=Unknown_00744700(channel,password,StringTable::Load_String("TXT_JOINLOB",0,"D:\\Ra2\\wonline.cpp",0x24d4));
         }
         if(!result) {
-            HWND dialog=(HWND)Unknown_00735940(0x113);
+            HWND dialog=(HWND)WS_Find_Dialog_00735940(0x113);
             if(dialog) SetFocus(GetDlgItem(dialog,0x540));
             Refresh_Game_List_0073f8f0();
             return choice;
@@ -3507,8 +3507,8 @@ int __fastcall Parse_Online_Command_00746240(wchar_t const *text)
     name[count]=0;
     if(wcslen(name)>0) {
     WOL::User user;
-    strcpy(user.name,Unknown_006FA120((unsigned short const *)name));
-    strcpy(online_last_name_00b29cd8,Unknown_006FA120((unsigned short const *)name));
+    strcpy(user.name,Wide_To_Narrow_006fa120((unsigned short const *)name));
+    strcpy(online_last_name_00b29cd8,Wide_To_Narrow_006fa120((unsigned short const *)name));
     unknown_chat_a72cfc->unknown_slot24(&user);
     handled=1;
     } else {
@@ -3576,7 +3576,7 @@ int __fastcall Parse_Page_Command_00746480(wchar_t const *text)
             }
             if(!recipient_is_player) {
                 if(wcslen(message)>0) {
-                    strcpy(recipient.name,Unknown_006FA120(nickname));
+                    strcpy(recipient.name,Wide_To_Narrow_006fa120(nickname));
                     unknown_chat_a72cfc->unknown_slot62(&recipient,message);
                 }
                 result=1;
@@ -3627,7 +3627,7 @@ int __fastcall Reply_To_Last_Pager_007466c0(wchar_t const *text)
         bool recipient_is_player=false;
         if(unknown_int_a3d548) {
             for(int i=0;i<unknown_players_a3fa7c.Count();++i) {
-                if(_wcsicmp(unknown_players_a3fa7c[i]->Name,Unknown_006FA180(unknown_last_pager_b2ac48))==0) {
+                if(_wcsicmp(unknown_players_a3fa7c[i]->Name,Narrow_To_Wide_006fa180(unknown_last_pager_b2ac48))==0) {
                     recipient_is_player=true;
                     break;
                 }
@@ -3866,7 +3866,7 @@ int __stdcall Wonline_Main_Dialog_007469c0(HWND window,UINT message,WPARAM wpara
                         if(!copy) return 0;
                         wchar_t *body=copy+(wcsncmp(copy,primary_command,wcslen(primary_command))==0 ? wcslen(primary_command):wcslen(alternate_command));
                         while(*body && wcsncmp(body,wol_label_7d64f4,1)==0) ++body;
-                        wcscpy(nickname,Unknown_006FA180(unknown_last_pager_b2ac48));
+                        wcscpy(nickname,Narrow_To_Wide_006fa180(unknown_last_pager_b2ac48));
                         if(wcslen(nickname)>0 && wcslen(body)>0)
                             Unknown_005C2C80(unknown_color_7a7368,wol_label_7fe9b8,unknown_wstring_b26cb8.Buffer,nickname,body);
                         else if(wcslen(nickname)>0)
@@ -4167,7 +4167,7 @@ long __stdcall Find_Page_Dialog_007485d0(HWND window,UINT message,WPARAM wparam,
                 if(unknown_int_a3d548) {
                     for(int i=0;i<unknown_players_a3fa7c.Count();++i) {
                         NodeNameType *player=unknown_players_a3fa7c[i];
-                        if(_stricmp(Unknown_006FA120(player->Name),user.name)==0) {
+                        if(_stricmp(Wide_To_Narrow_006fa120(player->Name),user.name)==0) {
                             recipient_is_player=true;
                             break;
                         }
@@ -4778,7 +4778,7 @@ wchar_t *__fastcall Player_Info_Tooltip_0074a120(wchar_t const *name)
     Wstring player_name;
     WOL::Ladder player_ladder;
     memset(&player_ladder,0,sizeof(player_ladder));
-    player_name.Set(Unknown_006FA120(name));
+    player_name.Set(Wide_To_Narrow_006fa120(name));
     player_name.To_Lower();
     bool player_found;
     WolLadderCache *cache=unknown_ladder_cache_b2ac24;
@@ -4803,7 +4803,7 @@ player_lookup_done:
     WOL::User user;
     for(int index=0;index<unknown_users_b2a728.Count;++index) {
         unknown_users_b2a728.Get_Copy(user,index);
-        if(strcmp(user.name,Unknown_006FA120(name))==0) break;
+        if(strcmp(user.name,Wide_To_Narrow_006fa120(name))==0) break;
     }
     bool has_squad=false;
     bool squad_found=false;
@@ -4826,10 +4826,10 @@ player_lookup_done:
     if(player_found) {
         if(has_squad) {
             if(squad_found) {
-                wchar_t *squad_name=Unknown_006FA180(user.unknown_2e);
+                wchar_t *squad_name=Narrow_To_Wide_006fa180(user.unknown_2e);
                 swprintf(wol_player_tooltip_b290a4,StringTable::Load_String(tooltip_label_7feb84,0,wol_source_file_007fd62c,0x36ce),StringTable::Load_String(tooltip_label_7fd814,0,wol_source_file_007fd62c,0x36ce),player_ladder.unknown_1c,squad_name,squad_ladder.unknown_1c);
             } else {
-                wchar_t *squad_name=Unknown_006FA180(user.unknown_2e);
+                wchar_t *squad_name=Narrow_To_Wide_006fa180(user.unknown_2e);
                 swprintf(wol_player_tooltip_b290a4,StringTable::Load_String(tooltip_label_7feb68,0,wol_source_file_007fd62c,0x36d2),StringTable::Load_String(tooltip_label_7fd814,0,wol_source_file_007fd62c,0x36d2),player_ladder.unknown_1c,squad_name);
             }
         } else {
@@ -4838,10 +4838,10 @@ player_lookup_done:
     } else {
         if(has_squad) {
             if(squad_found) {
-                wchar_t *squad_name=Unknown_006FA180(user.unknown_2e);
+                wchar_t *squad_name=Narrow_To_Wide_006fa180(user.unknown_2e);
                 swprintf(wol_player_tooltip_b290a4,StringTable::Load_String(tooltip_label_7feb30,0,wol_source_file_007fd62c,0x36dc),StringTable::Load_String(tooltip_label_7fd828,0,wol_source_file_007fd62c,0x36dc),squad_name,squad_ladder.unknown_1c);
             } else {
-                wchar_t *squad_name=Unknown_006FA180(user.unknown_2e);
+                wchar_t *squad_name=Narrow_To_Wide_006fa180(user.unknown_2e);
                 swprintf(wol_player_tooltip_b290a4,StringTable::Load_String(tooltip_label_7feb10,0,wol_source_file_007fd62c,0x36e0),StringTable::Load_String(tooltip_label_7fd828,0,wol_source_file_007fd62c,0x36e0),squad_name);
             }
         } else {
@@ -5137,7 +5137,7 @@ int __stdcall WOL_Game_Options_Proc_0074a710(HWND window,UINT message,WPARAM wpa
                         if(!copy) return 0;
                         wchar_t *body=copy+(wcsncmp(copy,primary_command,wcslen(primary_command))==0 ? wcslen(primary_command):wcslen(alternate_command));
                         while(*body && wcsncmp(body,guest_label_7d64f4,1)==0) ++body;
-                        wcscpy(nickname,Unknown_006FA180(guest_last_pager_b2ac48));
+                        wcscpy(nickname,Narrow_To_Wide_006fa180(guest_last_pager_b2ac48));
                         if(wcslen(body)>0 && wcslen(nickname)>0)
                             Unknown_005C2C80(guest_private_color_7a7368,guest_label_7fe9b8,unknown_wstring_b26cb8.Buffer,nickname,body);
                         else if(wcslen(nickname)>0)
@@ -5208,7 +5208,7 @@ int __stdcall WOL_Game_Options_Proc_0074a710(HWND window,UINT message,WPARAM wpa
                 char observer[10]="";
                 if(unknown_lobby_flag_7e6d90>=0) {
                     NodeNameType *node=unknown_player_slots_a3fa98[unknown_lobby_flag_7e6d90];
-                    if(Unknown_005c93a0(node) && node->Team==-1) { char *name=Unknown_006FA120(node->Name); strncpy(observer,name,10); observer[9]=0; }
+                    if(Unknown_005c93a0(node) && node->Team==-1) { char *name=Wide_To_Narrow_006fa120(node->Name); strncpy(observer,name,10); observer[9]=0; }
                 }
                 for(int u=0;u<unknown_users_b2a728.Count;++u) {
                     unknown_users_b2a728.Get(user,u);
@@ -5590,7 +5590,7 @@ int __stdcall Wonline_Guest_Dialog_0074c660(HWND window,UINT message,WPARAM wpar
                         if(!copy) return 0;
                         wchar_t *body=copy+(wcsncmp(copy,primary_command,wcslen(primary_command))==0 ? wcslen(primary_command):wcslen(alternate_command));
                         while(*body && wcsncmp(body,guest_label_7d64f4,1)==0) ++body;
-                        wcscpy(nickname,Unknown_006FA180(guest_last_pager_b2ac48));
+                        wcscpy(nickname,Narrow_To_Wide_006fa180(guest_last_pager_b2ac48));
                         if(wcslen(nickname)>0 && wcslen(body)>0)
                             Unknown_005C2C80(guest_private_color_7a7368,guest_label_7fe9b8,unknown_wstring_b26cb8.Buffer,nickname,body);
                         else if(wcslen(nickname)>0)
@@ -5840,11 +5840,11 @@ void __fastcall Users_To_Session_Players_0074d7d0(WOL::User *users)
     WOL::User user;
     for(int i=0;i<unknown_users_b2a728.Count;++i) {
         unknown_users_b2a728.Get_Copy(user,i);
-        NodeNameType *player=Unknown_Find_Lobby_Name_005c8b20(Unknown_006FA180(user.name));
+        NodeNameType *player=Unknown_Find_Lobby_Name_005c8b20(Narrow_To_Wide_006fa180(user.name));
         if(player && Unknown_005c9320(player)) player->unknown_6b=user.unknown_14;
         if(_stricmp(user.name,unknown_wstring_b26cb8.Get())) {
             if(user.flags & 1) {
-                NodeNameType *owner=Unknown_Find_Lobby_Name_005c8b20(Unknown_006FA180(user.name));
+                NodeNameType *owner=Unknown_Find_Lobby_Name_005c8b20(Narrow_To_Wide_006fa180(user.name));
                 NetNumType network;
                 NetNodeType node;
                 owner->Address.Get_Address(network,node);
@@ -5901,7 +5901,7 @@ extern bool unknown_player_checked_b28dcc[8];
 void __fastcall Mark_Player_Checked_0074dab0(int index)
 {
     if(index>=0 && index<unknown_player_count_a3fa8c) {
-        HWND dialog=(HWND)Unknown_00735940(0x12c);
+        HWND dialog=(HWND)WS_Find_Dialog_00735940(0x12c);
         if(dialog) {
             HWND control=GetDlgItem(dialog,unknown_player_controls_7fd334[index]);
             unknown_player_checked_b28dcc[index]=true;
@@ -5972,7 +5972,7 @@ long __stdcall Player_Readiness_Dialog_0074db40(HWND window,UINT message,WPARAM 
 
 void Unknown_0074dd00()
 {
-    void *dialog = Unknown_00735940(0x12C);
+    void *dialog = WS_Find_Dialog_00735940(0x12C);
     if (dialog) Unknown_007357E0(dialog, 0);
 }
 
@@ -6006,7 +6006,7 @@ void Report_Connection_Errors_0074dd50()
     if(owner) {
         int owner_index=-1;
         for(i=0;i<unknown_players_a3fa7c.Count();++i) {
-            if(!_stricmp(Unknown_006FA120(unknown_players_a3fa7c[i]->Name),owner->name)) {
+            if(!_stricmp(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name),owner->name)) {
                 owner_index=i;
                 break;
             }
@@ -6016,13 +6016,13 @@ void Report_Connection_Errors_0074dd50()
             switch(wol_connection_status_b26a2c[i]) {
             case 0:
                 reported=true;
-                Debug_Printf(connect_player_debug_007fee6c,Unknown_006FA120(unknown_players_a3fa7c[i]->Name));
+                Debug_Printf(connect_player_debug_007fee6c,Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name));
                 swprintf(message,StringTable::Load_String(connect_player_label_007fee50,0,wol_source_file_007fd62c,0x41fe),unknown_players_a3fa7c[i]->Name);
                 Unknown_005C2C80(unknown_color_7a7360,message);
                 break;
             case 1:
                 reported=true;
-                Debug_Printf(connect_remote_debug_007fee30,Unknown_006FA120(unknown_players_a3fa7c[i]->Name));
+                Debug_Printf(connect_remote_debug_007fee30,Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name));
                 swprintf(message,StringTable::Load_String(connect_remote_label_007fee18,0,wol_source_file_007fd62c,0x4208),unknown_players_a3fa7c[i]->Name);
                 Unknown_005C2C80(unknown_color_7a7360,message);
                 break;
@@ -6032,7 +6032,7 @@ void Report_Connection_Errors_0074dd50()
                     Debug_Printf(connect_proxy_debug_007fedf4);
                     Unknown_005C2C80(unknown_color_7a7360,StringTable::Load_String(connect_proxy_label_007fedd4,0,wol_source_file_007fd62c,0x4213));
                 } else {
-                    Debug_Printf(connect_peer_proxy_debug_007fed9c,Unknown_006FA120(unknown_players_a3fa7c[i]->Name));
+                    Debug_Printf(connect_peer_proxy_debug_007fed9c,Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name));
                     swprintf(message,StringTable::Load_String(connect_peer_proxy_label_007fed7c,0,wol_source_file_007fd62c,0x4216),unknown_players_a3fa7c[i]->Name);
                     Unknown_005C2C80(unknown_color_7a7360,message);
                 }
@@ -6128,8 +6128,8 @@ void __fastcall Register_Connection_State_0074e1f0(char const *sender,char const
     Debug_Printf(connection_state_debug_007fef4c,sender,receiver,state);
     int i=0;
     for(NodeNameType **slot=unknown_player_slots_a3fa98;(long)slot<(long)(unknown_player_slots_a3fa98+8);++slot,++i) {
-        if(_stricmp(Unknown_006FA120((*slot)->Name),sender)==0) sender_slot=i;
-        if(_stricmp(Unknown_006FA120((*slot)->Name),receiver)==0) receiver_slot=i;
+        if(_stricmp(Wide_To_Narrow_006fa120((*slot)->Name),sender)==0) sender_slot=i;
+        if(_stricmp(Wide_To_Narrow_006fa120((*slot)->Name),receiver)==0) receiver_slot=i;
     }
     for(i=0;i<unknown_connection_pair_count_a40054;++i) {
         if(unknown_connection_pairs_a3fc54[i][0]==sender_slot && unknown_connection_pairs_a3fc54[i][1]==receiver_slot) {
@@ -6150,7 +6150,7 @@ void __fastcall Store_Player_Port_0074e2d0(char const *name,unsigned short port)
 {
     Debug_Printf(player_port_message_7fe030,name,port);
     for(int i=0;i<8;++i) {
-        if(!_stricmp(Unknown_006FA120((wchar_t const *)unknown_player_slots_a3fa98[i]),name)) {
+        if(!_stricmp(Wide_To_Narrow_006fa120((wchar_t const *)unknown_player_slots_a3fa98[i]),name)) {
             unknown_player_ports_a40058[i]=port;
             return;
         }
@@ -6204,7 +6204,7 @@ void Retry_Requests_0074e470()
             memset(&packet, 0, sizeof(packet));
             packet.Command = 13;
             strcpy(packet.Name, unknown_wstring_b26cb8.Get());
-            char const *name = Unknown_006FA120((unsigned short const *)unknown_player_slots_a3fa98[unknown_session_a3d298.unknown_2f14[index]]);
+            char const *name = Wide_To_Narrow_006fa120((unsigned short const *)unknown_player_slots_a3fa98[unknown_session_a3d298.unknown_2f14[index]]);
             Debug_Printf(unknown_retry_format_7fefac, name);
             unknown_ipx_manager_a40978.unknown_5259a0(&packet, 0x2f, 0,
                 (wchar_t const *)unknown_player_slots_a3fa98[unknown_session_a3d298.unknown_2f14[index]]);
@@ -6239,7 +6239,7 @@ bool __fastcall Connect_Player_Pairs_0074ef80()
     if(unknown_session_a3d298.unknown_2dbc==0) return false;
     unknown_session_a3d298.Allocate_Ports_00673090();
     if(unknown_players_a3fa7c.Count()>0) {
-        HWND window=(HWND)Unknown_00735940(300);
+        HWND window=(HWND)WS_Find_Dialog_00735940(300);
         if(window) {
             HWND control=GetDlgItem(window,unknown_player_controls_7fd334[0]);
             unknown_player_checked_b28dcc[0]=true;
@@ -6253,16 +6253,16 @@ bool __fastcall Connect_Player_Pairs_0074ef80()
         int peer=-1;
         NodeNameType *first_player=unknown_player_slots_a3fa98[first];
         NodeNameType *second_player=unknown_player_slots_a3fa98[second];
-        char const *first_name=Unknown_006FA120(first_player->Name);
-        char const *second_name=Unknown_006FA120(second_player->Name);
+        char const *first_name=Wide_To_Narrow_006fa120(first_player->Name);
+        char const *second_name=Wide_To_Narrow_006fa120(second_player->Name);
         Debug_Printf(wol_pair_debug_007ff270,pair,first_name,second_name);
-        char const *name=Unknown_006FA120(unknown_player_slots_a3fa98[first]->Name);
+        char const *name=Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[first]->Name);
         if(_stricmp(name,unknown_wstring_b26cb8.Get())==0) {
             peer=second;
             pair_slot=pair*2+1;
             unknown_session_a3d298.unknown_2bbc[pair*2]=11;
         }
-        name=Unknown_006FA120(unknown_player_slots_a3fa98[second]->Name);
+        name=Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[second]->Name);
         if(_stricmp(name,unknown_wstring_b26cb8.Get())==0) {
             peer=first;
             pair_slot=pair*2;
@@ -6387,7 +6387,7 @@ void __fastcall Start_Game_Now_0074f300()
     WOL::User *owner=Unknown_0074DA60();
     if(owner) {
         for(int j=0;j<unknown_session_a3d298.Players.Count();++j) {
-            if(!_stricmp(Unknown_006FA120(unknown_session_a3d298.Players[j]->Name),owner->name)) {
+            if(!_stricmp(Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[j]->Name),owner->name)) {
                 unknown_session_a3d298.unknown_292c=unknown_session_a3d298.unknown_3022.unknown[j];
                 break;
             }
@@ -6751,7 +6751,7 @@ int __fastcall Sync_Scenario_With_Guests_00750330(bool connected)
             if(unknown_ipx_manager_a40978.Get_Global_Message(&unknown_gpacket_a3f640,&scenario_packet_length_a3f808,&unknown_address_a3f80c,&scenario_product_a3f818) && scenario_product_a3f818==0xaa03) {
                 Debug_Printf(scenario_debug_007ff8c0);
                 for(int i=1;i<unknown_session_a3d298.Players.Count();++i) {
-                    if(unknown_session_a3d298.Players[i]->Address.Is_Same_Node(unknown_address_a3f80c) && !_stricmp(Unknown_006FA120(unknown_session_a3d298.Players[i]->Name),unknown_gpacket_a3f640.Name) && !responses[i]) {
+                    if(unknown_session_a3d298.Players[i]->Address.Is_Same_Node(unknown_address_a3f80c) && !_stricmp(Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[i]->Name),unknown_gpacket_a3f640.Name) && !responses[i]) {
                         if(unknown_gpacket_a3f640.Command==16) {
                             Debug_Printf(scenario_debug_007ff89c);
                             responses[i]=unknown_gpacket_a3f640.Command;
@@ -6821,7 +6821,7 @@ int __fastcall Sync_Scenario_With_Guests_00750330(bool connected)
                 unknown_users_b2a728.Get_Copy(unknown_user_b2a658,i);
                 if(unknown_user_b2a658.flags&1) { owner=&unknown_user_b2a658; break; }
             }
-            if(owner) unknown_ipx_manager_a40978.unknown_5259a0(&packet,47,1,Unknown_006FA180(owner->name));
+            if(owner) unknown_ipx_manager_a40978.unknown_5259a0(&packet,47,1,Narrow_To_Wide_006fa180(owner->name));
             CDTimerClass<SystemTimerClass> send_timer;
             send_timer=1200;
             if(failed) send_timer=300;
@@ -6835,7 +6835,7 @@ int __fastcall Sync_Scenario_With_Guests_00750330(bool connected)
                     unknown_users_b2a728.Get_Copy(unknown_user_b2a658,i);
                     if(unknown_user_b2a658.flags&1) { owner=&unknown_user_b2a658; break; }
                 }
-                if(owner) unknown_ipx_manager_a40978.unknown_5259a0(&packet,47,1,Unknown_006FA180(owner->name));
+                if(owner) unknown_ipx_manager_a40978.unknown_5259a0(&packet,47,1,Narrow_To_Wide_006fa180(owner->name));
                 Debug_Printf(scenario_debug_007ff828);
                 CDTimerClass<SystemTimerClass> send_timer;
                 send_timer=1200;
@@ -6870,7 +6870,7 @@ int __fastcall Sync_Scenario_With_Guests_00750330(bool connected)
                         Debug_Printf(scenario_debug_007ff7d0);
                         failed=true;
                         for(int j=0;j<unknown_session_a3d298.Players.Count();++j) {
-                            if(!_stricmp(Unknown_006FA120(unknown_session_a3d298.Players[j]->Name),unknown_user_b2a658.name)) {
+                            if(!_stricmp(Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[j]->Name),unknown_user_b2a658.name)) {
                                 if(j<unknown_session_a3d298.Players.Count() && wol_connection_status_b26a2c[j]<wol_connection_limit_7fd324[j]) wol_connection_status_b26a2c[j]=3;
                                 break;
                             }
@@ -6912,7 +6912,7 @@ bool __fastcall Receive_Host_Map_Preview_00750d10()
             int length=sizeof(packet);
             unsigned short product;
             if(unknown_ipx_manager_a40978.unknown_525af0(0,&packet,&length,&address,&product,0) && packet.Command==25) {
-                void *dialog=Unknown_00735940(0xc9);
+                void *dialog=WS_Find_Dialog_00735940(0xc9);
                 if(dialog) ShowWindow(GetDlgItem((HWND)dialog,0x468),1);
                 WOL::User user;
                 unknown_users_b2a728.Get_Copy(user,0);
@@ -6980,7 +6980,7 @@ void __fastcall Poke_The_Host_00750f60()
                         break;
                     }
                 }
-                if(owner) unknown_ipx_manager_a40978.unknown_5259a0(&packet,sizeof(packet),1,Unknown_006FA180(owner->name));
+                if(owner) unknown_ipx_manager_a40978.unknown_5259a0(&packet,sizeof(packet),1,Narrow_To_Wide_006fa180(owner->name));
                 Service_Game_IO_00481fb0();
             }
         }
@@ -7079,7 +7079,7 @@ long __stdcall Wonline_Dialog_FE_00751190(HWND window,unsigned message,unsigned 
 void __fastcall Unknown_007513e0()
 {
     NodeNameType *player=new NodeNameType;
-    Unknown_006FA0C0(player->Name,"Ol Cruddy",-1);
+    Char_To_Wide_006fa0c0(player->Name,"Ol Cruddy",-1);
     player->unknown_6b=-1;
     player->unknown_4b=0;
     player->unknown_53=3;
@@ -7105,7 +7105,7 @@ void __fastcall Unknown_007513e0()
 void __fastcall Unknown_007514d0()
 {
     NodeNameType *player=new NodeNameType;
-    Unknown_006FA0C0(player->Name,"Potato",-1);
+    Char_To_Wide_006fa0c0(player->Name,"Potato",-1);
     player->unknown_6b=-1;
     player->unknown_4b=0;
     player->unknown_53=0;
@@ -7131,7 +7131,7 @@ void __fastcall Unknown_007514d0()
 void __fastcall Unknown_007515b0()
 {
     NodeNameType *player=new NodeNameType;
-    Unknown_006FA0C0(player->Name,"PotatoToo",-1);
+    Char_To_Wide_006fa0c0(player->Name,"PotatoToo",-1);
     player->unknown_6b=-1;
     player->unknown_4b=1;
     player->unknown_53=2;
@@ -7197,7 +7197,7 @@ void __fastcall Start_Test_Network_Game_007516c0()
     }
     unknown_b2ac40=2;
     Debug_Printf(test_start_debug_007fded4,unknown_session_a3d298.NumPlayers);
-    Unknown_006FA0C0(unknown_session_a3d298.MasterPlayerName,test_master_name_007ff954,-1);
+    Char_To_Wide_006fa0c0(unknown_session_a3d298.MasterPlayerName,test_master_name_007ff954,-1);
     unknown_session_a3d298.MasterPlayerID=-1;
     unknown_session_a3d298.unknown_124=0;
     unknown_a40d3c=1;
@@ -7342,7 +7342,7 @@ int __fastcall Unknown_00751c30(unsigned int flags)
 complete:
     result=0;
 cleanup:
-    void *wait=Unknown_00735940(0xc4);
+    void *wait=WS_Find_Dialog_00735940(0xc4);
     if(wait) {
         unknown_b2abe0=0;
         Unknown_007357E0(wait,0);
@@ -8520,7 +8520,7 @@ void __fastcall Unknown_00755180(HWND dialog)
                         location+=unknown_number_text_7710c0(page+1);
                     }
                     status.Text.Set(location.Get());
-                } else status.Text.Set(Unknown_006FA180(channel.channel_name));
+                } else status.Text.Set(Narrow_To_Wide_006fa180(channel.channel_name));
                 name.unknown_0c=status.unknown_0c=0xff4000;
             }
             break;
@@ -9848,7 +9848,7 @@ int __fastcall Start_Quick_Match_00759e20()
         }
     }
     End_Dialog_007357e0(dialog,0);
-    HWND download=(HWND)Unknown_00735940(0x11f);
+    HWND download=(HWND)WS_Find_Dialog_00735940(0x11f);
     if(download) End_Dialog_007357e0(download,0);
     if(unknown_b26898!=11) Set_Matchmaking_State(1,-1,0);
     Leave_Game_Channel(0x40,true);
@@ -9910,7 +9910,7 @@ extern char request_match_user_count_007ffea0[];
 bool __fastcall Unknown_0075a920()
 {
     unknown_b2997c.Release();
-    void *dialog=Unknown_00735940(0x11f);
+    void *dialog=WS_Find_Dialog_00735940(0x11f);
     if(dialog) Unknown_007357E0(dialog,0);
     unknown_b2ac40=0;
     Unknown_00514EE0();
@@ -10042,7 +10042,7 @@ void __fastcall Update_User_Slot_0075b040(WOL::User const *user)
 {
     if(user) {
         for(int i=0;i<8;++i) {
-            if(unknown_player_slots_a3fa98[i] && !strcmp(Unknown_006FA120((wchar_t const *)unknown_player_slots_a3fa98[i]),user->name)) {
+            if(unknown_player_slots_a3fa98[i] && !strcmp(Wide_To_Narrow_006fa120((wchar_t const *)unknown_player_slots_a3fa98[i]),user->name)) {
                 HWND dialog=Find_Lobby_Window_005c2c40();
                 if(dialog) Unknown_004d1060(dialog,i,-1);
                 return;
@@ -10059,7 +10059,7 @@ void Store_Slot_Pings_0075b0c0()
     for(int i=0;i<8;++i) {
         if(!unknown_player_slots_a3fa98[i] || !Unknown_005c9320(unknown_player_slots_a3fa98[i])) wol_pending_pings_b292ac[i]=-1;
         // Name is the first member; the original also passes null through the conversion.
-        char const *name=Unknown_006FA120((wchar_t const *)unknown_player_slots_a3fa98[i]);
+        char const *name=Wide_To_Narrow_006fa120((wchar_t const *)unknown_player_slots_a3fa98[i]);
         Store_User_Ping_0075b110(name,wol_pending_pings_b292ac[i]);
     }
 }
@@ -10071,7 +10071,7 @@ void __fastcall Store_User_Ping_0075b110(char const *name,int ping)
 {
     Debug_Printf(wol_store_ping_debug_007fff54,name,ping);
     for(int i=0;i<8;++i) {
-        if(unknown_player_slots_a3fa98[i] && !strcmp(Unknown_006FA120(unknown_player_slots_a3fa98[i]->Name),name)) {
+        if(unknown_player_slots_a3fa98[i] && !strcmp(Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[i]->Name),name)) {
             wol_player_pings_b292ac[i]=ping;
             HWND dialog=Find_Lobby_Window_005c2c40();
             if(dialog) {
@@ -10280,7 +10280,7 @@ void __fastcall Handle_Matchmaking_Command_0075b910(char const *text,char from_s
         return;
     }
     if(!_strnicmp(text,match_info_prefix_00800150,5)) {
-        Unknown_005C2C80(0xff8080,Unknown_006FA180(text+5));
+        Unknown_005C2C80(0xff8080,Narrow_To_Wide_006fa180(text+5));
         return;
     }
     if(!_strnicmp(text,match_pool_prefix_00800148,5)) {
@@ -10399,7 +10399,7 @@ void __fastcall Set_Player_Endpoint_0075c470(char const *name,char const *addres
         sscanf(other_text,endpoint_number_format_007db4b0,&other);
         int i=0;
         for(NodeNameType **slot=unknown_player_slots_a3fa98;(long)slot<(long)(unknown_player_slots_a3fa98+8);++slot,++i) {
-            if(_stricmp(name,Unknown_006FA120((*slot)->Name))==0) {
+            if(_stricmp(name,Wide_To_Narrow_006fa120((*slot)->Name))==0) {
                 NetNodeType node;
                 NetNumType net;
                 memset(node,0,sizeof(node));
@@ -10462,7 +10462,7 @@ void __fastcall Apply_Endpoint_Map_0075c570(char const *text)
     RandomMapGen.SeedData.NumPlayers = 4;
     strcpy(unknown_session_a3d298.ScenarioFileName_658, random_map_file_007e16e8);
     unknown_session_a3d298.ScenarioIndex = -1;
-    HWND dialog = (HWND)Unknown_00735940(0x11f);
+    HWND dialog = (HWND)WS_Find_Dialog_00735940(0x11f);
     Do_Random_Map_00577880(dialog, Unknown_0073c120);
     RandomMapGen.SeedData.Save_Or_Prompt_00578ed0(random_map_file_007e16e8);
     bool found = false;
@@ -10730,7 +10730,7 @@ HRESULT __stdcall CNetUtilEventSink::OnLadderList(HRESULT result,WOL::Ladder *li
 {
     if(result != S_OK) list=0;
     if(unknown_b2abd9) return S_OK;
-    HWND window=GetDlgItem((HWND)Unknown_00735940(0xc1),0x57f);
+    HWND window=GetDlgItem((HWND)WS_Find_Dialog_00735940(0xc1),0x57f);
     if(window && keyrung == -1 && result == S_OK) window=0;
     if(window) {
         SendMessageA(window,0x184,0,0);
@@ -10766,7 +10766,7 @@ HRESULT __stdcall CNetUtilEventSink::OnLadderList(HRESULT result,WOL::Ladder *li
             SendMessageA(window,0x4a8,((unsigned short)ladder_column_rung_b2a800 | ((unsigned int)(unsigned short)row << 16)),(LPARAM)&cell);
             cell.Flags=1;
             wchar_t wide_name[5120];
-            Unknown_006FA0C0(wide_name,entry->name,-1);
+            Char_To_Wide_006fa0c0(wide_name,entry->name,-1);
             cell.Text.Set(wide_name);
             SendMessageA(window,0x4a8,((unsigned short)ladder_column_name_b26c80 | ((unsigned int)(unsigned short)row << 16)),(LPARAM)&cell);
             swprintf(formatted,ladder_number_format_007d1598,entry->unknown_10);
@@ -10805,8 +10805,8 @@ HRESULT __stdcall CNetUtilEventSink::OnLadderList(HRESULT result,WOL::Ladder *li
             if(profile.Get()) {
                 profile->Set_Ladder_007399f0(entry);
                 profile->Save_007395d0(name);
-                HWND dialog=(HWND)Unknown_00735940(0x10e);
-                if(!dialog) dialog=(HWND)Unknown_00735940(0x114);
+                HWND dialog=(HWND)WS_Find_Dialog_00735940(0x10e);
+                if(!dialog) dialog=(HWND)WS_Find_Dialog_00735940(0x114);
                 if(dialog) profile->Populate_Dialog_00739b70(dialog,unknown_wstring_b26cb8,false);
             }
         }
@@ -10817,7 +10817,7 @@ HRESULT __stdcall CNetUtilEventSink::OnLadderList(HRESULT result,WOL::Ladder *li
         InvalidateRect(window,0,0);
     } else Unknown_0073FEE0(0,false);
     Unknown_00757380();
-    HWND buddy=(HWND)Unknown_00735940(0x116);
+    HWND buddy=(HWND)WS_Find_Dialog_00735940(0x116);
     if(buddy) Update_Buddy_Profile_007562b0(buddy);
     return S_OK;
 }
@@ -10879,13 +10879,13 @@ HRESULT __stdcall CNetUtilEventSink::OnNewNick(HRESULT result, char const *messa
         }
         bool login_dialog = true;
         bool alternate = false;
-        HWND dialog = (HWND)Unknown_00735940(0x10f);
+        HWND dialog = (HWND)WS_Find_Dialog_00735940(0x10f);
         if (!dialog) {
-            dialog = (HWND)Unknown_00735940(0x11d);
+            dialog = (HWND)WS_Find_Dialog_00735940(0x11d);
             alternate = dialog != 0;
             if (!dialog) {
                 login_dialog = false;
-                dialog = (HWND)Unknown_00735940(0x114);
+                dialog = (HWND)WS_Find_Dialog_00735940(0x114);
             }
         }
         if (dialog) {
@@ -10920,12 +10920,12 @@ HRESULT __stdcall CNetUtilEventSink::OnNewNick(HRESULT result, char const *messa
         }
     }
     if (message) {
-        Unknown_006FA0C0(error, message, -1);
+        Char_To_Wide_006fa0c0(error, message, -1);
         Popup_005c3230(error, 0, Unknown_0073c120, 0);
     } else {
         Popup_005c3230(L"Unknown Status", 0, Unknown_0073c120, 0);
     }
-    void *dialog = Unknown_00735940(0xc4);
+    void *dialog = WS_Find_Dialog_00735940(0xc4);
     if (dialog && (unknown_b2abe0 &= ~0x100u) == 0) Unknown_007357E0(dialog, 0);
     HWND window = Unknown_00735B10();
     window = GetDlgItem(window, 0x540);
@@ -10946,7 +10946,7 @@ HRESULT __stdcall CNetUtilEventSink::OnAgeCheck(HRESULT result, int years, int c
         unknown_b2ac6c = years;
         unknown_b2ac70 = consent;
     }
-    void *dialog = Unknown_00735940(0xC4);
+    void *dialog = WS_Find_Dialog_00735940(0xC4);
     if (dialog) {
         unknown_b2abe0 &= ~0x100;
         if (!unknown_b2abe0) {
@@ -10977,7 +10977,7 @@ HRESULT __stdcall CChatEventSink::OnUpdateList(HRESULT result, WOL::Update *upda
         unknown_login_state_00b2abe4 = 1;
         WOL::Update *update;
         for (update = updates; update; update = update->next) ++count;
-        void *list = Unknown_00735940(0xc4);
+        void *list = WS_Find_Dialog_00735940(0xc4);
         if (list) {
             if (!(unknown_b2abe0 &= ~0x10)) Unknown_007357E0(list, 0);
         }
@@ -11180,7 +11180,7 @@ HRESULT __stdcall CChatEventSink::OnMessageOfTheDay(HRESULT result, char const *
     char *copy = _strdup(motd);
     char *line = strtok(copy, "\n");
     while (line) {
-        Unknown_006FA0C0(buffer, line, -1);
+        Char_To_Wide_006fa0c0(buffer, line, -1);
         Unknown_005C2C80(unknown_color_7a7360, buffer);
         line = strtok(0, "\n");
     }
@@ -11192,7 +11192,7 @@ HRESULT __stdcall CChatEventSink::OnMessageOfTheDay(HRESULT result, char const *
 
 static inline void Complete_Channel_Create_Request()
 {
-    void *dialog = Unknown_00735940(0xc4);
+    void *dialog = WS_Find_Dialog_00735940(0xc4);
     if (dialog && (unknown_b2abe0 &= ~4u) == 0) Unknown_007357E0(dialog, 0);
     HWND window = Unknown_00735B10();
     window = GetDlgItem(window, 0x540);
@@ -11209,7 +11209,7 @@ HRESULT __stdcall CChatEventSink::OnChannelCreate(HRESULT result, WOL::Channel *
         return S_OK;
     } else {
         if (channel->unknown_00 == 0) {
-            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CREATED_CHAN", 0, "D:\\Ra2\\wonline.cpp", 0x121c), Unknown_006FA180(channel->name));
+            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CREATED_CHAN", 0, "D:\\Ra2\\wonline.cpp", 0x121c), Narrow_To_Wide_006fa180(channel->name));
         } else {
             memset(unknown_player_b29cf0, 0, sizeof(unknown_player_b29cf0));
             char const *name = unknown_wstring_b26cb8.Get();
@@ -11273,7 +11273,7 @@ inline bool WolChannelArray::Remove(int index)
 
 static inline void Close_Wait_Flag(unsigned int flag)
 {
-    void *dialog = Unknown_00735940(0xc4);
+    void *dialog = WS_Find_Dialog_00735940(0xc4);
     if (dialog && (unknown_b2abe0 &= ~flag) == 0) Unknown_007357E0(dialog, 0);
     HWND window = Unknown_00735B10();
     window = GetDlgItem(window, 0x540);
@@ -11298,7 +11298,7 @@ static inline NodeNameType *New_Player(WOL::User *user)
 {
     NodeNameType *node = new NodeNameType;
     memset(node, 0, sizeof(NodeNameType));
-    wcscpy(node->Name, Unknown_006FA180(user->name));
+    wcscpy(node->Name, Narrow_To_Wide_006fa180(user->name));
     node->Address = User_Address(user);
     return node;
 }
@@ -11322,7 +11322,7 @@ HRESULT __stdcall CChatEventSink::OnChannelJoin(HRESULT result, WOL::Channel *ch
     wchar_t channel_name[64];
     channel_name[0] = 0;
     if (channel) {
-        Unknown_006FA0C0(channel_name, channel->name, -1);
+        Char_To_Wide_006fa0c0(channel_name, channel->name, -1);
         if (strncmp(channel->name, lobby_prefix_7fd358, 7) == 0) {
             int number = atol(channel->name + strlen(lobby_prefix_7fd358));
             int page = number / 8;
@@ -11387,7 +11387,7 @@ HRESULT __stdcall CChatEventSink::OnChannelJoin(HRESULT result, WOL::Channel *ch
         Unknown_0073f8f0();
         Unknown_0073FEE0(0, false);
         SetEvent(unknown_b26520);
-        HWND window = (HWND)Unknown_00735940(0x113);
+        HWND window = (HWND)WS_Find_Dialog_00735940(0x113);
         if (window) {
             ShowWindow(window, 5);
             unknown_dialog_5ecf40(window, 0);
@@ -11405,7 +11405,7 @@ HRESULT __stdcall CChatEventSink::OnChannelJoin(HRESULT result, WOL::Channel *ch
             Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_JOINED_S", 0, "D:\\Ra2\\wonline.cpp", 0x12e1), channel_name);
         if (channel->unknown_00 == 0) {
             unknown_b2abec = atol(channel->name + strlen(lobby_prefix_7fd358));
-            HWND main = (HWND)Unknown_00735940(0x113);
+            HWND main = (HWND)WS_Find_Dialog_00735940(0x113);
             if (main) {
                 EnableWindow(GetDlgItem(main, 0x53d), 1);
                 bool can_join = false;
@@ -11454,7 +11454,7 @@ HRESULT __stdcall CChatEventSink::OnChannelJoin(HRESULT result, WOL::Channel *ch
                 unknown_5159b0(0, true);
                 void *guest = unknown_create_dialog_735700(ProgramInstance, 0xc9, (HWND)unknown_b263d8, (UnknownDialogProc)Wonline_Guest_Dialog_0074c660, 0);
                 unknown_show_dialog_5ff7e0(guest, 0xc9);
-                HWND main = (HWND)Unknown_00735940(0x113);
+                HWND main = (HWND)WS_Find_Dialog_00735940(0x113);
                 if (main) {
                     ShowWindow(main, 0);
                     unknown_dialog_5ecf40(main, 0);
@@ -11512,7 +11512,7 @@ HRESULT __stdcall CChatEventSink::OnChannelJoin(HRESULT result, WOL::Channel *ch
                 EnableWindow(GetDlgItem(Find_Lobby_Window_005c2c40(), 0x59f), 1);
             }
             if (unknown_b2ac58 == 0) {
-                HWND guest = (HWND)Unknown_00735940(0xc9);
+                HWND guest = (HWND)WS_Find_Dialog_00735940(0xc9);
                 Unknown_005cd030(guest, true);
             }
             Unknown_005c9700();
@@ -11624,7 +11624,7 @@ HRESULT __stdcall CChatEventSink::OnChannelJoin(HRESULT result, WOL::Channel *ch
             node->unknown_66e2d0(-2);
             node->unknown_66e300(-2);
             unknown_session_a3d298.Players.Add(node);
-            HWND guest = (HWND)Unknown_00735940(0xc9);
+            HWND guest = (HWND)WS_Find_Dialog_00735940(0xc9);
             Unknown_005cd030(guest, true);
             Unknown_005c9700();
         }
@@ -11712,7 +11712,7 @@ HRESULT __stdcall CChatEventSink::OnUserList(HRESULT result,WOL::Channel *channe
             memset(unknown_player_b29cf0+index,0,sizeof(WolPlayerData));
             strcpy(unknown_player_b29cf0[index].name,user->name);
             if (_stricmp(user->name,unknown_wstring_b26cb8.Get()) != 0) {
-                if (unknown_session_a3d298.Players.Count() == 1) wcscpy(unknown_session_a3d298.HostName_2380,Unknown_006FA180(user->name));
+                if (unknown_session_a3d298.Players.Count() == 1) wcscpy(unknown_session_a3d298.HostName_2380,Narrow_To_Wide_006fa180(user->name));
                 NodeNameType *node=new NodeNameType;
                 memset(node,0,sizeof(NodeNameType));
                 WideString wide_name=Wstring_To_Wide(user->name);
@@ -11825,7 +11825,7 @@ HRESULT __stdcall CChatEventSink::OnGameStart(HRESULT result, WOL::Channel *chan
         unknown_b2ac40 = 0;
     } else {
         if (unknown_a3d2a4 == 2 || unknown_a3d2a4 == 1) {
-            void *dialog = Unknown_00735940(0x117);
+            void *dialog = WS_Find_Dialog_00735940(0x117);
             Unknown_007357E0(dialog, 0);
         }
         unknown_b2a7fc = game_id;
@@ -11846,7 +11846,7 @@ HRESULT __stdcall CChatEventSink::OnGameStart(HRESULT result, WOL::Channel *chan
         unknown_b2ac40 = 2;
         Debug_Printf("Starting a %d player game.\n", unknown_session_a3d55c);
         WOL::User *host = Unknown_0074DA60();
-        if (host) Unknown_006FA0C0(unknown_session_a3d298.MasterPlayerName, host->name, -1);
+        if (host) Char_To_Wide_006fa0c0(unknown_session_a3d298.MasterPlayerName, host->name, -1);
         unknown_session_a3d298.MasterPlayerID = -1;
         unknown_session_a40054 = Unknown_0074e070(unknown_session_a3fc54);
     }
@@ -11872,9 +11872,9 @@ HRESULT __stdcall CChatEventSink::OnPublicMessage(HRESULT result, WOL::Channel *
                 show = false;
             } else if (user->flags & 1) {
                 show = true;
-            } else if (Unknown_00735940(0xC2)) {
+            } else if (WS_Find_Dialog_00735940(0xC2)) {
                 show = true;
-            } else if (Unknown_00735940(0xC9)) {
+            } else if (WS_Find_Dialog_00735940(0xC9)) {
                 show = true;
             } else {
                 show = unknown_b2a7e8 != 0;
@@ -11905,9 +11905,9 @@ HRESULT __stdcall CChatEventSink::OnPublicUnicodeMessage(HRESULT result, WOL::Ch
         show = false;
     } else if (user->flags & 1) {
         show = true;
-    } else if (Unknown_00735940(0xC2)) {
+    } else if (WS_Find_Dialog_00735940(0xC2)) {
         show = true;
-    } else if (Unknown_00735940(0xC9)) {
+    } else if (WS_Find_Dialog_00735940(0xC9)) {
         show = true;
     } else {
         show = (text.Is_Narrow() ? unknown_wol_display_latin_b2a7e8 : unknown_wol_display_asian_b2a804) != 0;
@@ -11945,9 +11945,9 @@ HRESULT __stdcall CChatEventSink::OnPrivateMessage(HRESULT result, WOL::User *us
                 show = false;
             } else if (user->flags & 1) {
                 show = true;
-            } else if (Unknown_00735940(0xC2)) {
+            } else if (WS_Find_Dialog_00735940(0xC2)) {
                 show = true;
-            } else if (Unknown_00735940(0xC9)) {
+            } else if (WS_Find_Dialog_00735940(0xC9)) {
                 show = true;
             } else {
                 show = unknown_b2a7e8 != 0;
@@ -11978,9 +11978,9 @@ HRESULT __stdcall CChatEventSink::OnPrivateUnicodeMessage(HRESULT result, WOL::U
         show = false;
     } else if (user->flags & 1) {
         show = true;
-    } else if (Unknown_00735940(0xC2)) {
+    } else if (WS_Find_Dialog_00735940(0xC2)) {
         show = true;
-    } else if (Unknown_00735940(0xC9)) {
+    } else if (WS_Find_Dialog_00735940(0xC9)) {
         show = true;
     } else {
         show = (text.Is_Narrow() ? unknown_wol_display_latin_b2a7e8 : unknown_wol_display_asian_b2a804) != 0;
@@ -12221,22 +12221,22 @@ HRESULT __stdcall CChatEventSink::OnFind(HRESULT result,WOL::Channel *channel)
                 lobby+=wol_find_space_7d64f4;
                 lobby+=unknown_number_text_7710c0(division+1);
             }
-            wchar_t const *user_name=Unknown_006FA180(wol_find_requested_name_b29cd8);
+            wchar_t const *user_name=Narrow_To_Wide_006fa180(wol_find_requested_name_b29cd8);
             wchar_t const *lobby_name=lobby.Get();
             swprintf(text,StringTable::Load_String(wol_user_found_label_7fe160,0,wol_source_file_007fd62c,0x1b5b),user_name,lobby_name);
         } else {
-            wchar_t const *user_name=Unknown_006FA180(wol_find_requested_name_b29cd8);
-            wchar_t const *channel_name=Unknown_006FA180(channel->name);
+            wchar_t const *user_name=Narrow_To_Wide_006fa180(wol_find_requested_name_b29cd8);
+            wchar_t const *channel_name=Narrow_To_Wide_006fa180(channel->name);
             swprintf(text,StringTable::Load_String(wol_user_found_label_7fe160,0,wol_source_file_007fd62c,0x1b5d),user_name,channel_name);
         }
     } else if(result==0x40130) {
-        swprintf(text,StringTable::Load_String(wol_user_offline_label_7fe11c,0,wol_source_file_007fd62c,0x1b64),Unknown_006FA180(wol_find_requested_name_b29cd8));
+        swprintf(text,StringTable::Load_String(wol_user_offline_label_7fe11c,0,wol_source_file_007fd62c,0x1b64),Narrow_To_Wide_006fa180(wol_find_requested_name_b29cd8));
     } else if(result==0x40131) {
-        swprintf(text,StringTable::Load_String(wol_user_nochannel_label_7fe148,0,wol_source_file_007fd62c,0x1b66),Unknown_006FA180(wol_find_requested_name_b29cd8));
+        swprintf(text,StringTable::Load_String(wol_user_nochannel_label_7fe148,0,wol_source_file_007fd62c,0x1b66),Narrow_To_Wide_006fa180(wol_find_requested_name_b29cd8));
     } else if(result==0x40132) {
-        swprintf(text,StringTable::Load_String(wol_user_disabled_label_7fe130,0,wol_source_file_007fd62c,0x1b68),Unknown_006FA180(wol_find_requested_name_b29cd8));
+        swprintf(text,StringTable::Load_String(wol_user_disabled_label_7fe130,0,wol_source_file_007fd62c,0x1b68),Narrow_To_Wide_006fa180(wol_find_requested_name_b29cd8));
     } else {
-        swprintf(text,StringTable::Load_String(wol_user_offline_label_7fe11c,0,wol_source_file_007fd62c,0x1b6a),Unknown_006FA180(wol_find_requested_name_b29cd8));
+        swprintf(text,StringTable::Load_String(wol_user_offline_label_7fe11c,0,wol_source_file_007fd62c,0x1b6a),Narrow_To_Wide_006fa180(wol_find_requested_name_b29cd8));
     }
     HWND dialog=Unknown_00735B10();
     if(dialog) {
@@ -12314,7 +12314,7 @@ HRESULT __stdcall CChatEventSink::OnNetStatus(HRESULT result)
                 Debug_Printf("NetStatus disconnect ingame\n");
             }
         } else {
-            if (Unknown_00735940(0x113)) {
+            if (WS_Find_Dialog_00735940(0x113)) {
                 Popup_005c3230(StringTable::Load_String("TXT_YOURE_DISCON", 0, "D:\\Ra2\\wonline.cpp", 0x1c1b), 0, Unknown_0073c120, 0);
             }
             unknown_b2abd8 = true;
@@ -12344,9 +12344,9 @@ HRESULT __stdcall CChatEventSink::OnPrivateAction(HRESULT result, WOL::User *use
                 show = false;
             } else if (user->flags & 1) {
                 show = true;
-            } else if (Unknown_00735940(0xC2)) {
+            } else if (WS_Find_Dialog_00735940(0xC2)) {
                 show = true;
-            } else if (Unknown_00735940(0xC9)) {
+            } else if (WS_Find_Dialog_00735940(0xC9)) {
                 show = true;
             } else {
                 show = unknown_b2a7e8 != 0;
@@ -12376,9 +12376,9 @@ HRESULT __stdcall CChatEventSink::OnPrivateUnicodeAction(HRESULT result, WOL::Us
                 show = false;
             } else if (user->flags & 1) {
                 show = true;
-            } else if (Unknown_00735940(0xC2)) {
+            } else if (WS_Find_Dialog_00735940(0xC2)) {
                 show = true;
-            } else if (Unknown_00735940(0xC9)) {
+            } else if (WS_Find_Dialog_00735940(0xC9)) {
                 show = true;
             } else {
                 show = (text.Is_Narrow() ? unknown_wol_display_latin_b2a7e8 : unknown_wol_display_asian_b2a804) != 0;
@@ -12408,9 +12408,9 @@ HRESULT __stdcall CChatEventSink::OnPublicAction(HRESULT result, WOL::Channel *c
                 show = false;
             } else if (user->flags & 1) {
                 show = true;
-            } else if (Unknown_00735940(0xC2)) {
+            } else if (WS_Find_Dialog_00735940(0xC2)) {
                 show = true;
-            } else if (Unknown_00735940(0xC9)) {
+            } else if (WS_Find_Dialog_00735940(0xC9)) {
                 show = true;
             } else {
                 show = unknown_b2a7e8 != 0;
@@ -12440,9 +12440,9 @@ HRESULT __stdcall CChatEventSink::OnPublicUnicodeAction(HRESULT result, WOL::Cha
                 show = false;
             } else if (user->flags & 1) {
                 show = true;
-            } else if (Unknown_00735940(0xC2)) {
+            } else if (WS_Find_Dialog_00735940(0xC2)) {
                 show = true;
-            } else if (Unknown_00735940(0xC9)) {
+            } else if (WS_Find_Dialog_00735940(0xC9)) {
                 show = true;
             } else {
                 show = (text.Is_Narrow() ? unknown_wol_display_latin_b2a7e8 : unknown_wol_display_asian_b2a804) != 0;
@@ -12508,9 +12508,9 @@ HRESULT __stdcall CChatEventSink::OnChannelBan(HRESULT result, char const *name,
 {
     if (!unknown_b2abd9) {
         if (banned) {
-            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CHAN_BAN", 0, "D:\\Ra2\\wonline.cpp", 0x1d61), Unknown_006FA180(name));
+            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CHAN_BAN", 0, "D:\\Ra2\\wonline.cpp", 0x1d61), Narrow_To_Wide_006fa180(name));
         } else {
-            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CHAN_UNBAN", 0, "D:\\Ra2\\wonline.cpp", 0x1d64), Unknown_006FA180(name));
+            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CHAN_UNBAN", 0, "D:\\Ra2\\wonline.cpp", 0x1d64), Narrow_To_Wide_006fa180(name));
         }
     }
     return S_OK;
@@ -12567,18 +12567,18 @@ HRESULT __stdcall CChatEventSink::OnUserKick(HRESULT result, WOL::Channel *chann
         } else {
             wchar_t buffer[1024];
             memset(buffer, 0, sizeof(buffer));
-            swprintf(buffer, StringTable::Load_String("TXT_YOURE_KICKED", 0, "D:\\Ra2\\wonline.cpp", 0x1dbb), Unknown_006FA180(name), Unknown_006FA180(kicker->name));
+            swprintf(buffer, StringTable::Load_String("TXT_YOURE_KICKED", 0, "D:\\Ra2\\wonline.cpp", 0x1dbb), Narrow_To_Wide_006fa180(name), Narrow_To_Wide_006fa180(kicker->name));
             text = buffer;
         }
         if (!unknown_b299c0) {
             Popup_005c3230(text.Get(), 0, Unknown_0073c120, 0);
             ++unknown_b2abec;
         } else {
-            HWND dialog = (HWND)Unknown_00735940(0x113);
+            HWND dialog = (HWND)WS_Find_Dialog_00735940(0x113);
             if (dialog) _DrawMessage_005c2da0(unknown_color_7a7360, text.Get(), GetDlgItem(dialog, 0x53f));
         }
     } else if (!Slots_Filled_005c9440()) {
-        Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_USER_KICKED", 0, "D:\\Ra2\\wonline.cpp", 0x1dd3), Unknown_006FA180(kicked->name), Unknown_006FA180(name), Unknown_006FA180(kicker->name));
+        Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_USER_KICKED", 0, "D:\\Ra2\\wonline.cpp", 0x1dd3), Narrow_To_Wide_006fa180(kicked->name), Narrow_To_Wide_006fa180(name), Narrow_To_Wide_006fa180(kicker->name));
     }
     Unknown_00741750(kicked);
     Unknown_0073FEE0(0, false);
@@ -12729,14 +12729,14 @@ HRESULT __stdcall CChatEventSink::OnBuddyList(HRESULT result, WOL::User *buddies
             }
         }
         Unknown_00757380();
-        void *list = Unknown_00735940(0xc4);
+        void *list = WS_Find_Dialog_00735940(0xc4);
         if (list) {
             if (!(unknown_b2abe0 &= ~0x200)) Unknown_007357E0(list, 0);
         }
         HWND current = Unknown_00735B10();
         HWND edit = GetDlgItem(current, 0x540);
         if (edit) SetFocus(edit);
-        HWND dialog = (HWND)Unknown_00735940(0x116);
+        HWND dialog = (HWND)WS_Find_Dialog_00735940(0x116);
         if (dialog) {
             Unknown_00755180(dialog);
             KillTimer(dialog, 0x704);

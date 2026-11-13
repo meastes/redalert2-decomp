@@ -52,11 +52,11 @@ void __fastcall Upload_Map_Preview_005c7ef0(MapPreviewClass *preview)
             if (house >= 0 && house < 8) {
                 unsigned int flags = unknown_session_a3d298.unknown_299c.unknown[house];
                 if (flags != 0 && !(flags & 1)) {
-                    Debug_Printf("Player %s has a NAT - no preview download possible\n", Unknown_006FA120(unknown_players_a3fa7c[i]->Name));
+                    Debug_Printf("Player %s has a NAT - no preview download possible\n", Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name));
                     direct = false;
                     break;
                 } else if (!unknown_session_a3d298.unknown_293c.Addresses[house].Is_Same_Node(unknown_players_a3fa7c[i]->Address)) {
-                    Debug_Printf("Player %s has different local and external IPs - no preview download possible\n", Unknown_006FA120(unknown_players_a3fa7c[i]->Name));
+                    Debug_Printf("Player %s has different local and external IPs - no preview download possible\n", Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name));
                     direct = false;
                     break;
                 }

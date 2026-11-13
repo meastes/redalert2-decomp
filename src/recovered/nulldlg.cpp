@@ -281,7 +281,7 @@ int __fastcall Select_Serial_Dialog()
                         if (settings->CallWaitStringIndex == 3) {
                             strcpy(DialString, settings->CallWaitString);
                         } else {
-                            Unknown_006FA0F0(DialString, unknown_session_a3d298.CallWaitStrings[settings->CallWaitStringIndex], -1);
+                            WideToCharString_006fa0f0(DialString, unknown_session_a3d298.CallWaitStrings[settings->CallWaitStringIndex], -1);
                         }
                         strcat(DialString, unknown_session_a3d298.PhoneBook[unknown_session_a3d298.CurPhoneIdx]->Number);
                         if (Dial_Modem(settings, false)) {

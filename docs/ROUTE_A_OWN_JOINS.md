@@ -165,9 +165,9 @@ body bytes.
 | startup | 00697730 | `src/recovered/classes/TClassFactory_WeaponTypeClass/CreateInstance.cpp` | class `WeaponTypeClass` | 119 |
 | subtitle | 0069bef0 | `src/recovered/subtitle/unknown_subtitle_parse_color.cpp` | class `SubTitle` | 120 |
 | subtitle | 0069bf70 | `src/recovered/subtitle/unknown_subtitle_parse_text.cpp` | class `SubTitle` | 9 |
-| tactical | 006a53f0 | `src/recovered/classes/Tactical/Tactical_unknown_6a53f0_006a53f0.cpp` | class `Tactical` | 66 |
+| tactical | 006a53f0 | `src/recovered/classes/Tactical/Set_Caption_Text.cpp` | class `Tactical` | 66 |
 | theme | 006e8150 | `src/recovered/classes/ThemeClass/unknown_theme_length.cpp` | struct `ThemeControl` | 36 |
-| theme | 006e8180 | `src/recovered/classes/ThemeClass/ThemeClass_unknown_6e8180_006e8180.cpp` | class `ThemeClass` | 21 |
+| theme | 006e8180 | `src/recovered/classes/ThemeClass/Fade_Stream.cpp` | class `ThemeClass` | 21 |
 | theme | 006e8270 | `src/recovered/classes/ThemeClass/Suspend.cpp` | class `ThemeClass` | 85 |
 | theme | 006e8310 | `src/recovered/classes/ThemeClass/Save.cpp` | class `ThemeClass` | 45 |
 | theme | 006e84e0 | `src/recovered/classes/ThemeClass/unknown_is_flagged.cpp` | struct `ThemeControl` | 44 |

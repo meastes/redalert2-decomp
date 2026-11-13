@@ -762,7 +762,7 @@ enum {
 
 static inline void Close_Reconnect_Dialog()
 {
-    void *dialog = Unknown_00735940(0xEA);
+    void *dialog = WS_Find_Dialog_00735940(0xEA);
     if (dialog) {
         if (unknown_flag_ab5ed8) {
             WWMouse->Capture_Mouse();
@@ -982,7 +982,7 @@ int __fastcall Wait_For_Players(int first_time, ConnManClass *net, int resend_de
                 Debug_Printf("Time to send IM_STILL_HERE packets\n");
                 UnknownGlobalPacket packet;
                 packet.Command = 0x27;
-                strncpy(packet.Name, Unknown_006FA120((unsigned short const *)unknown_session_a3d298.Players[0]->Name), 20);
+                strncpy(packet.Name, Wide_To_Narrow_006fa120((unsigned short const *)unknown_session_a3d298.Players[0]->Name), 20);
                 *(int *)&packet.unknown_2f[0] = unknown_player_a35db4->ArrayIndex;
                 IPXAddressClass address = unknown_forward_address_a3fbac;
                 address.Set_Port(unknown_forward_port_a3fbc4);
@@ -1375,7 +1375,7 @@ RetcodeType __fastcall Process_Receive_Packet(ConnManClass *net, char *multi_pac
                         Unknown_0062E5C0(their, player);
                         if (unknown_ipx_manager_a40978.Connection_Name(mega->ID)) {
                             Debug_Printf("Got MEGAFRAMEINFO frame update from %s. New frame = %d\n",
-                                Unknown_006FA120(unknown_ipx_manager_a40978.Connection_Name(mega->ID)), their[player].Frame);
+                                Wide_To_Narrow_006fa120(unknown_ipx_manager_a40978.Connection_Name(mega->ID)), their[player].Frame);
                         }
                         if ((unsigned)their[player].unknown_04 < mega->CommandCount) {
                             their[player].unknown_04 = mega->CommandCount;
@@ -1384,7 +1384,7 @@ RetcodeType __fastcall Process_Receive_Packet(ConnManClass *net, char *multi_pac
                     } else {
                         if (unknown_ipx_manager_a40978.Connection_Name(mega->ID)) {
                             Debug_Printf("Got useless MEGAFRAMEINFO frame update from %s. frame = %d\n",
-                                Unknown_006FA120(unknown_ipx_manager_a40978.Connection_Name(mega->ID)), their[player].Frame);
+                                Wide_To_Narrow_006fa120(unknown_ipx_manager_a40978.Connection_Name(mega->ID)), their[player].Frame);
                         }
                     }
                     if (!(mega->Flags & 1)) {
@@ -1528,10 +1528,10 @@ RetcodeType __fastcall Process_Serial_Packet(char *multi_packet_buf, int first_t
     }
 
     if (serial_packet->Command == 0x68) {
-        wchar_t *name = Unknown_006FA180(serial_packet->Name);
+        wchar_t *name = Narrow_To_Wide_006fa180(serial_packet->Name);
         if (!unknown_session_a3d298.Messages.Concat_Message(name, serial_packet->ID,
                 serial_packet->Message, Rules->MessageDelay * 900)) {
-            name = Unknown_006FA180(serial_packet->Name);
+            name = Narrow_To_Wide_006fa180(serial_packet->Name);
             unknown_session_a3d298.Messages.Add_Message(name, serial_packet->ID,
                 serial_packet->Message, serial_packet->ID, 0x4046, Rules->MessageDelay * 900, false);
             Voc_Play(Rules->IncomingMessage, 1.0f, 0x2000, 0);
@@ -1671,7 +1671,7 @@ void __fastcall Propose_Kick_Player(HWND dialog, int index)
 
     UnknownGlobalPacket packet;
     packet.Command = 0x1C;
-    strncpy(packet.Name, Unknown_006FA120(unknown_session_a3d298.Players[0]->Name), 20);
+    strncpy(packet.Name, Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[0]->Name), 20);
     packet.Kick.Proposer = unknown_session_a3d298.Players[0]->ID;
     packet.Kick.Kickee = unknown_session_a3d298.Players[index]->ID;
     for (int i = 1; i < unknown_session_a3d298.Players.Count(); i++) {
@@ -3337,7 +3337,7 @@ void __fastcall Unknown_0062CF40(int index)
             sh->Name[0] = 0;
             for (j = 0; j < unknown_players_a3fa7c.Count(); j++) {
                 if (unknown_players_a3fa7c[j]->ID == i) {
-                    strncpy(sh->Name, Unknown_006FA120(unknown_players_a3fa7c[j]->Name), sizeof(sh->Name));
+                    strncpy(sh->Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[j]->Name), sizeof(sh->Name));
                 }
             }
             if (sh->Name[0] == 0 && (_stricmp(Houses[i]->Type->ID, "Neutral") == 0 ||
@@ -4000,9 +4000,9 @@ void __fastcall Send_Port_Unreachable()
     for (i = 0; i < unknown_OwnerTalkClass_00ab6d18.Connections.Count(); i++) {
         memset(&packet, 0, 0x2F);
         packet.Command = 0x2F;
-        strcpy(packet.Name, Unknown_006FA120(unknown_session_a3d298.Players[0]->Name));
+        strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[0]->Name));
         name = unknown_OwnerTalkClass_00ab6d18.Unknown_0063FB40(i);
-        if (name && _stricmp(name, Unknown_006FA120(unknown_session_a3d298.Players[0]->Name))) {
+        if (name && _stricmp(name, Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[0]->Name))) {
             Debug_Printf("Sending NET_PORT_UNREACHABLE to %s\n", name);
             IPXAddressClass address = *unknown_OwnerTalkClass_00ab6d18.Unknown_0063FA00(name);
             unknown_ipx_manager_a40978.Send_Global_Message(&packet, 0x2F, 1, &address, unknown_OwnerTalkClass_00ab6d18.Unknown_0063FAF0(name), 0);

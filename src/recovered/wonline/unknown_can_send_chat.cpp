@@ -5,7 +5,7 @@
 // 0x00B2A804 is set.
 // Assumptions: the flags object and the two globals are unidentified; the
 // function name is a guess from the WOL chat callers' area.
-// @ref ?Unknown_00735940@@YIPAXH@Z=00735940
+// @ref ?WS_Find_Dialog_00735940@@YIPAXH@Z=00735940
 // @ref ?Is_ASCII@WideString@@QBE_NXZ=00771080
 // @ref ?unknown_b2a7e8@@3HA=00b2a7e8
 // @ref ?unknown_b2a804@@3HA=00b2a804
@@ -22,7 +22,7 @@ private:
     unsigned short *Buffer;
 };
 
-void *__fastcall Unknown_00735940(int id);  // 0x00735940 (a dialog by id)
+void *__fastcall WS_Find_Dialog_00735940(int id);  // 0x00735940 (a dialog by id)
 extern int unknown_b2a7e8;
 extern int unknown_b2a804;
 
@@ -34,10 +34,10 @@ bool __fastcall unknown_can_send_chat(UnknownFlags_0073c0b0 const *flags, WideSt
     if (flags->Bits & 1) {
         return true;
     }
-    if (Unknown_00735940(0xC2) != 0) {
+    if (WS_Find_Dialog_00735940(0xC2) != 0) {
         return true;
     }
-    if (Unknown_00735940(0xC9) != 0) {
+    if (WS_Find_Dialog_00735940(0xC9) != 0) {
         return true;
     }
     if (text.Is_ASCII()) {

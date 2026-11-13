@@ -1066,7 +1066,7 @@
    "entry": "006fa0c0",
    "bytes": 47,
    "population": "population-4394",
-   "source": "src/recovered/unowned/Unknown_006FA0C0_006fa0c0.cpp",
+   "source": "src/recovered/uicmnds2/Char_To_Wide.cpp",
    "cause": "frozen in another population's inventory pass (population-4394)"
   },
   {
@@ -1074,7 +1074,7 @@
    "entry": "006fa0f0",
    "bytes": 42,
    "population": "population-4394",
-   "source": "src/recovered/unowned/Unknown_Narrow_String_006fa0f0.cpp",
+   "source": "src/recovered/uicmnds2/WideToCharString.cpp",
    "cause": "frozen in another population's inventory pass (population-4394)"
   },
   {
@@ -1082,7 +1082,7 @@
    "entry": "006fa120",
    "bytes": 88,
    "population": "population-4394",
-   "source": "src/recovered/unowned/Unknown_Narrow_Ring_006fa120.cpp",
+   "source": "src/recovered/uicmnds2/Wide_To_Narrow.cpp",
    "cause": "frozen in another population's inventory pass (population-4394)"
   },
   {
@@ -1090,7 +1090,7 @@
    "entry": "006fa180",
    "bytes": 96,
    "population": "population-4394",
-   "source": "src/recovered/unowned/Unknown_Widen_Ring_006fa180.cpp",
+   "source": "src/recovered/uicmnds2/Narrow_To_Wide.cpp",
    "cause": "frozen in another population's inventory pass (population-4394)"
   }
  ],

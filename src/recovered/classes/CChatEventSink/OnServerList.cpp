@@ -107,7 +107,7 @@ HRESULT __stdcall CChatEventSink::OnServerList(HRESULT result, WOL::Server *serv
     else unknown_mangler_index_b2ac38 = 0;
     Debug_Printf("CurrentManglerServer = %d\n", unknown_mangler_index_b2ac38);
     wchar_t const *status = StringTable::Load_String("TXT_DETECTING_FIREWALL_SETTINGS", 0, "D:\\Ra2\\wonline.cpp", 0x10af);
-    HWND dialog = (HWND)Unknown_00735940(0xc4);
+    HWND dialog = (HWND)WS_Find_Dialog_00735940(0xc4);
     if (dialog) SendDlgItemMessageA(dialog, 0x5b2, 0x4b2, 0, (LPARAM)status);
     unknown_firewall_a71b18.Detect_And_Save_005b9e80();
     SetEvent(unknown_server_list_event_b264fc);

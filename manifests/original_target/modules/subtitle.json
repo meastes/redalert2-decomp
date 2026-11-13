@@ -703,7 +703,7 @@
    "entry": "0069b420",
    "bytes": 179,
    "population": "population-3436",
-   "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Process_0069b420.cpp",
+   "source": "src/recovered/classes/VQAMovieCompanion/Process.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(59) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
@@ -711,7 +711,7 @@
    "entry": "0069b4e0",
    "bytes": 9,
    "population": "population-3436",
-   "source": "src/recovered/0069b4e0.cpp",
+   "source": "src/recovered/subtitle/VQAMovieCompanion_Reset.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(15) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
@@ -719,7 +719,7 @@
    "entry": "0069b4f0",
    "bytes": 10,
    "population": "population-3436",
-   "source": "src/recovered/0069b4f0.cpp",
+   "source": "src/recovered/subtitle/VQAMovieCompanion_SetCallback.cpp",
    "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(24) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {

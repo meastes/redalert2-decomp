@@ -728,7 +728,7 @@ void __fastcall Send_Game_Options_005c3c60(char const *text)
     packet.NameCRC = Unknown_005bba50(unknown_host_name_a3f618);
     for (int i = 1; i < unknown_players_a3fa7c.Count(); i++) {
         NodeNameType *player = unknown_players_a3fa7c[i];
-        Debug_Printf("Sending public game options to %s\n", Unknown_006FA120(player->Name));
+        Debug_Printf("Sending public game options to %s\n", Wide_To_Narrow_006fa120(player->Name));
         unknown_ipx_manager_a40978.Send_Global_Message(&packet, sizeof(packet), 1, &player->Address, 0, 0);
         Service_Game_IO_00481fb0();
     }
@@ -759,7 +759,7 @@ void __fastcall Unknown_005c3d90(char const *name, char const *text)
     ((UnknownOptionsPacket &)unknown_gpacket_a3f640).Color = unknown_session_a3d298.Value_011c_00672a10();
     ((UnknownOptionsPacket &)unknown_gpacket_a3f640).NameCRC = Unknown_005bba50(unknown_host_name_a3f618);
     for (int i = 1; i < unknown_players_a3fa7c.Count(); i++) {
-        if (_stricmp(Unknown_006FA120(unknown_players_a3fa7c[i]->Name), name) == 0) {
+        if (_stricmp(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name), name) == 0) {
             Debug_Printf("Sending private game options to %ls\n", unknown_players_a3fa7c[i]->Name);
             unknown_ipx_manager_a40978.Send_Global_Message(&packet, sizeof(packet), 1, &unknown_players_a3fa7c[i]->Address, 0, 0);
             Service_Game_IO_00481fb0();
@@ -775,12 +775,12 @@ void __fastcall Set_Player_Map_State_005c3f00(char const *name, int state)
     if (name == 0) {
         name = unknown_name_a3d3a0;
     }
-    if (Compare_Wide_007837d3(Unknown_006FA180(name), unknown_host_name_a3f618) == 0) {
+    if (Compare_Wide_007837d3(Narrow_To_Wide_006fa180(name), unknown_host_name_a3f618) == 0) {
         state = 1;
     }
     int found = -1;
     for (int i = 0; i < unknown_players_a3fa7c.Count(); i++) {
-        if (Compare_Narrow_00781f20(Unknown_006FA120(unknown_players_a3fa7c[i]->Name), name) == 0) {
+        if (Compare_Narrow_00781f20(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name), name) == 0) {
             found = i;
             break;
         }
@@ -885,7 +885,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         switch (copy[1]) {
         case '1': {
             for (int i = 0; i < 8; i++) {
-                if (_stricmp(sender, Unknown_006FA120(unknown_player_slots_a3fa98[i]->Name)) == 0) {
+                if (_stricmp(sender, Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[i]->Name)) == 0) {
                     char receiver[64];
                     strcpy(receiver, copy + 3);
                     Register_Connection_State_0074e1f0(sender, receiver, copy[2] - '0');
@@ -924,7 +924,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
             if (unknown_lobby_flag_7e6d90 != old) {
                 Unknown_005cafd0(dialog);
                 wchar_t name[256];
-                wcscpy(name, Unknown_006FA180(copy + 2));
+                wcscpy(name, Narrow_To_Wide_006fa180(copy + 2));
                 if (name[0] != 0) {
                     NodeNameType *entry;
                     {
@@ -1045,7 +1045,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
             for (int mode = 0; mode <= MultiplayerGameMode::unknown_mode_count_5b6f80(); mode++) {
                 if (MultiplayerGameMode::unknown_find_mode_5b6fe0(mode) != 0) {
                     Debug_Printf("Setting Campaign info for Mode %d: %s\n", mode,
-                        Unknown_006FA120(MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_name_20.unknown_text_770430()));
+                        Wide_To_Narrow_006fa120(MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_name_20.unknown_text_770430()));
                     if (MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_slot18(index, list, first, second)) {
                         MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_slot19(time, unknown, scores);
                     }
@@ -1056,7 +1056,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
             for (int mode = 0; mode <= MultiplayerGameMode::unknown_mode_count_5b6f80(); mode++) {
                 if (MultiplayerGameMode::unknown_find_mode_5b6fe0(mode) != 0) {
                     Debug_Printf("Handling Campaign info for Mode %d: %s\n", mode,
-                        Unknown_006FA120(MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_name_20.unknown_text_770430()));
+                        Wide_To_Narrow_006fa120(MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_name_20.unknown_text_770430()));
                     MultiplayerGameMode::unknown_find_mode_5b6fe0(mode)->unknown_slot25(copy[1] - '0', copy + 2);
                 }
             }
@@ -1364,7 +1364,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
             int i = 8;
             if (address != 0 && unknown_game_mode_a3d298 == 4) {
                 for (i = 0; i < 8; i++) {
-                    if (_stricmp(name, Unknown_006FA120(unknown_player_slots_a3fa98[i]->Name)) == 0) {
+                    if (_stricmp(name, Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[i]->Name)) == 0) {
                         NetNumType net;
                         NetNodeType node;
                         memset(node, 0, sizeof(node));
@@ -2099,7 +2099,7 @@ void __fastcall Unknown_005c7570(HWND dialog)
                     WOL::User *host = Unknown_0074DA60();
                     sent = 0;
                     if (host != 0) {
-                        sent = unknown_ipx_manager_a40978.unknown_5259a0(&packet, 0x2F, 1, Unknown_006FA180(host->name));
+                        sent = unknown_ipx_manager_a40978.unknown_5259a0(&packet, 0x2F, 1, Narrow_To_Wide_006fa180(host->name));
                     }
                 }
                 if (sent) {
@@ -2207,7 +2207,7 @@ void __fastcall Download_Map_Preview_005c7970()
             if (host == 0) {
                 break;
             }
-            sent = unknown_ipx_manager_a40978.unknown_5259a0(&packet, sizeof(packet), 1, Unknown_006FA180(host->name));
+            sent = unknown_ipx_manager_a40978.unknown_5259a0(&packet, sizeof(packet), 1, Narrow_To_Wide_006fa180(host->name));
         }
         if (sent) {
             break;
@@ -2324,8 +2324,8 @@ void __fastcall Upload_Map_Preview_005c7ef0(MapPreviewClass *preview)
                 int house = unknown_session_a3d298.Unknown_00672F90(i);
                 if (house >= 0 && house < 8) {
                     unsigned int flags = unknown_session_a3d298.unknown_299c.unknown[house];
-                    if (flags != 0 && !(flags & 1)) { Debug_Printf("Player %s has a NAT - no preview download possible\n", Unknown_006FA120(unknown_players_a3fa7c[i]->Name)); direct = false; }
-                    else if (!unknown_session_a3d298.unknown_293c.Addresses[house].Is_Same_Node(unknown_players_a3fa7c[i]->Address)) { Debug_Printf("Player %s has different local and external IPs - no preview download possible\n", Unknown_006FA120(unknown_players_a3fa7c[i]->Name)); direct = false; }
+                    if (flags != 0 && !(flags & 1)) { Debug_Printf("Player %s has a NAT - no preview download possible\n", Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name)); direct = false; }
+                    else if (!unknown_session_a3d298.unknown_293c.Addresses[house].Is_Same_Node(unknown_players_a3fa7c[i]->Address)) { Debug_Printf("Player %s has different local and external IPs - no preview download possible\n", Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name)); direct = false; }
                     if (!direct) break;
                 }
             }
@@ -2543,7 +2543,7 @@ bool __fastcall unknown_is_host_player_005c8680(int index)
 
 bool Is_Host_005c86a0()
 {
-    wchar_t *name = Unknown_006FA180(unknown_name_a3d3a0);
+    wchar_t *name = Narrow_To_Wide_006fa180(unknown_name_a3d3a0);
     return Compare_Wide_007837d3(name, unknown_host_name_a3f618) == 0;
 }
 
@@ -2552,7 +2552,7 @@ bool Is_Host_005c86a0()
 
 int __fastcall Is_Local_Name_005c86c0(wchar_t const *name)
 {
-    return Compare_Wide_007837d3(name, Unknown_006FA180(unknown_name_a3d3a0)) == 0;
+    return Compare_Wide_007837d3(name, Narrow_To_Wide_006fa180(unknown_name_a3d3a0)) == 0;
 }
 
 
@@ -2928,7 +2928,7 @@ void __fastcall Unknown_Release_Slot_by_Name_005c9270(char const *name)
     }
     for (int i = 0; i < 8; i++) {
         NodeNameType *node = unknown_player_slots_a3fa98[i];
-        if (node != 0 && Compare_Narrow_00781f20(name, Unknown_006FA120(node->Name)) == 0) {
+        if (node != 0 && Compare_Narrow_00781f20(name, Wide_To_Narrow_006fa120(node->Name)) == 0) {
             if (unknown_player_slots_a3fa98[i]->Team == -1) {
                 unknown_player_slots_a3fa98[i] = unknown_player_a72d44;
                 return;

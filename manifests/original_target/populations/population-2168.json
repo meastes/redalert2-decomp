@@ -4,8 +4,8 @@
     "id": "population-2168",
     "inventory_sha256": "803af7b1ad242a5e8bd66e500133a6570833ba02be94899c4adccaf0504beb8c",
     "gaps_sha256": "e69fd68ed99d5e110ce61b3ef8f30017a920c23695ac4d97c020987a4e7c4d05",
-    "historical_population_sha256": "4d98a553773d8d0085f7ef84f20103b49711959e3168f9ea1d5ce07c9fce709f",
-    "historical_acceptance_sha256": "f995415edc052f45dbe65bfd8e18c82e6d45a0250d96571b61087c9558c8d45c"
+    "historical_population_sha256": "ad409751c661e28d5e1989b35672e02ee625beae65ece3dce69391a5e63a0994",
+    "historical_acceptance_sha256": "09b6d059b7a380e35b0c3197906a182a596cbfe2e5e75f78cef2a482c7cf944d"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1602,12 +1602,12 @@
     "__real@8@3ffda0d97bb4e7870000": 7999744,
     "?AI@Tactical@@UAEXXZ": 6958544,
     "?AI@ThemeClass@@QAEXXZ": 7240912,
-    "_?directions@?1??Unknown_006A8B70@Tactical@@QAEXHH@Z@4PAUPoint2D@@A": 11265392,
+    "_?directions@?1??Scroll_Map_006a8b70@Tactical@@QAEXHH@Z@4PAUPoint2D@@A": 11265392,
     "??1FoggedObjectClass@@UAE@XZ": 4984272,
     "??0Tactical@@QAE@ABVNoInitClass@@@Z": 6956736,
     "??0FoggedObjectClass@@QAE@ABUCoordStruct@@HH@Z": 4980976,
     "??0FoggedObjectClass@@QAE@ABUCoordStruct@@HI@Z": 4981680,
-    "_?directions@?1??Unknown_006AA840@Tactical@@QAEHH@Z@4PAUPoint2D@@A": 11265248,
+    "_?directions@?1??Scroll_Dir_006aa840@Tactical@@QAEHH@Z@4PAUPoint2D@@A": 11265248,
     "??0FoggedObjectClass@@QAE@PAVAnimClass@@@Z": 4983536,
     "__real@8@3ffaccccccccccccd000": 7999736,
     "__real@4@400c8000000000000000": 8055240,

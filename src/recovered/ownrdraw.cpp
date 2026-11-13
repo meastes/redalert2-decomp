@@ -170,7 +170,7 @@ WolDictionary<HWND, WNDPROC> unknown_window_table_a73400(unknown_hash_window_5de
 // registers the atexit destructor (0x005DEE00, the next draft), which inlines the destructor with each
 // record's destructor, clear() and shrink(). TibSun's ODWinData (Dictionary<HWND, WinData>).
 
-inline void UnknownNodeList_006003d0::unknown_remove_node(UnknownNode_006003d0 *node)
+inline void UnknownNodeList_006003d0::Remove_Node_00600410(UnknownNode_006003d0 *node)
 {
     UnknownNode_006003d0 *previous = 0;
     UnknownNode_006003d0 *current = Head;
@@ -199,7 +199,7 @@ inline UnknownControlRecord::~UnknownControlRecord()
 {
     Set_Wide_Text_600510(0);
     while (list_34) {
-        ((UnknownNodeList_006003d0 *)this)->unknown_remove_node(list_34);
+        ((UnknownNodeList_006003d0 *)this)->Remove_Node_00600410(list_34);
     }
     delete unknown_3c;
 }
@@ -4735,7 +4735,7 @@ extern "C" unsigned int __cdecl wcslen(unsigned short const *);
 extern "C" __declspec(dllimport) HWND __stdcall GetFocus();
 extern "C" __declspec(dllimport) HWND __stdcall GetNextDlgTabItem(HWND,HWND,BOOL);
 extern "C" __declspec(dllimport) BOOL __stdcall GetUpdateRect(HWND,RECT *,BOOL);
-void __fastcall Unknown_006FA0F0(char *,unsigned short const *,int);
+void __fastcall WideToCharString_006fa0f0(char *,unsigned short const *,int);
 namespace OwnerDraw {
 void __fastcall unknown_draw_dimmed_back_5fe490(Rect const &,HWND,int);
 void __fastcall unknown_draw_edit_text_600830(Surface *,Rect &,wchar_t const *,int,
@@ -4787,7 +4787,7 @@ LRESULT __stdcall unknown_edit_control_proc_5f1900(HWND window,UINT message,WPAR
             ((unsigned short *)lparam)[wparam-1]=0;
             return wcslen((unsigned short *)lparam);
         }
-        Unknown_006FA0F0((char *)lparam,wide,wparam);
+        WideToCharString_006fa0f0((char *)lparam,wide,wparam);
         ((char *)lparam)[wparam-1]=0;
         return strlen((char *)lparam);
     }
@@ -5215,7 +5215,7 @@ LRESULT __fastcall IME_Get_Default_Result_007380b0();
 // shared/win_stub.hpp's IME entry points (the unit includes that header further down).
 void IME_Reset();                                                                    // 0x00737D90
 BOOL __fastcall IME_Process_Message(HWND window, UINT message, WPARAM wparam, LPARAM lparam);   // 0x00737FC0
-void __fastcall Unknown_006FA0F0(char *dst, unsigned short const *src, int limit);
+void __fastcall WideToCharString_006fa0f0(char *dst, unsigned short const *src, int limit);
 void __fastcall Unknown_Rect_Shrink_006F1B30(Rect *rect, int x, int y);
 WIN32_IMPORT BOOL WINAPI GetUpdateRect(HWND, RECT *, BOOL);
 WIN32_IMPORT BOOL WINAPI IntersectRect(RECT *, RECT const *, RECT const *);
@@ -5535,7 +5535,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
             if (destination) {
                 *destination = 0;
                 if (data->text_28) {
-                    Unknown_006FA0F0(destination, data->text_28, wparam);
+                    WideToCharString_006fa0f0(destination, data->text_28, wparam);
                     if (wparam > 0) destination[wparam - 1] = 0;
                 }
             }

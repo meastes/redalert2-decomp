@@ -672,7 +672,7 @@ int RTacticalClass::Action(unsigned flags, unsigned &key)
                         cell.Y -= adjust;
                     }
                     CoordStruct center = reinterpret_cast<UnknownCellClass &>(Map[cell]).unknown_475d60();
-                    unknown_tactical_83996c->Unknown_006A66B0(center);
+                    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(center);
                     Map.Flag_To_Redraw(1);
                     if (DepthBuffer != 0) {
                         DepthBuffer->MaxValue = 0x8000;
@@ -702,7 +702,7 @@ void RadarClass::Set_Map_Dimensions(Rect const *rect, bool arg2, int arg3, bool 
 
 void RadarClass::Set_Tactical_Position(CoordStruct const &coord)
 {
-    unknown_tactical_83996c->Unknown_006A66B0(coord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
 }
 
 
@@ -1939,7 +1939,7 @@ void RadarClass::Render_Radar()
         unknown_14d8.Y = unknown_1498.Y - (unknown_14d8.Height - unknown_1498.Height) - 1;
     if (unknown_14d6) unknown_14e8 = unknown_14d8;
     if (unknown_14d5 || unknown_14e8 != unknown_14d8 || !RadarEventClass_unknown_none()
-        || unknown_1258.Count() > 0 || unknown_1220.Count() > 0 || unknown_object_84e8d0.Unknown_0042EFD0()) {
+        || unknown_1258.Count() > 0 || unknown_1220.Count() > 0 || unknown_object_84e8d0.Is_Flashing_0042efd0()) {
         if (tactical) unknown_14d5 = false;
         Plot_Radar_Background();
         bool moved = false;

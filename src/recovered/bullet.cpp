@@ -609,7 +609,7 @@ flown:
             int index = AnimTypeClass::From_Name("NUKEBALL");
             AnimTypeClass *type;
             if (index != -1 && (type = AnimTypes[index]) != 0) {
-                NextAnim = new AnimClass(type, CoordStruct(Coord), 0, 1, 0x2600, Unknown_0047FCC0(Coord));
+                NextAnim = new AnimClass(type, CoordStruct(Coord), 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(Coord));
                 SpawnNextAnim = true;
                 unknown_abstracts_ac0bf8.Add(this);
                 break;
@@ -961,7 +961,7 @@ void BulletClass::unknown_func_461de0(bool forced)
 AnimTypeClass *__fastcall Unknown_0047F4D0(int damage, WarheadTypeClass *warhead, int land, CoordStruct const &coord);
 // The height adjustment an animation at a coordinate gets (0x0047FCC0;
 // hypothesis: the AnimClass constructor's z adjustment).
-int __stdcall Unknown_0047FCC0(CoordStruct coord);
+int __stdcall Get_Explosion_Z_0047fcc0(CoordStruct coord);
 
 // A value in [a, b] from the generator at 0x00839218 (the other generator's
 // form of Random_Pick in shared/id_source.hpp: the result is a variable).
@@ -1065,10 +1065,10 @@ void BulletClass::unknown_func_462110(CoordStruct const &position)
     if (special_impact) {
         AnimTypeClass *nullify = Rules->WeaponNullifyAnim;
         if (nullify != 0)
-            new AnimClass(nullify, impact, 0, 1, 0x2600, Unknown_0047FCC0(impact));
+            new AnimClass(nullify, impact, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(impact));
     } else {
         if (animation != 0) {
-            AnimClass *created = new AnimClass(animation, impact, 0, 1, 0x2600, Unknown_0047FCC0(impact));
+            AnimClass *created = new AnimClass(animation, impact, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(impact));
             if (created == 0 && WH == Rules->unknown_c60) {
                 int house_type = -1;
                 if (Owner != 0) house_type = Owner->House->Type->House;

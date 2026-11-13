@@ -252,7 +252,7 @@ void LogicClass::AI()
 
     if (Map.Unknown_0049EC40() != 0) {
         CoordStruct coord = Map.Unknown_0049EC40()->Coord;
-        unknown_tactical_83996c->Unknown_006A66B0(coord);
+        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
     }
 }
 

@@ -1538,7 +1538,7 @@ bool TActionClass::unknown_weapon_explosion_at_waypoint(HouseClass *house, Objec
     int land = Map[coord].unknown_ec;
     AnimTypeClass *anim = Select_Damage_Anim(damage, weapon->Warhead, land, &coord);
     if (anim != 0) {
-        new AnimClass(anim, coord, 0, 1, 0x2600, Unknown_0047FCC0(coord));
+        new AnimClass(anim, coord, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(coord));
     }
     Unknown_0047F600(coord, damage, unknown_WeaponTypeClass_list_00839b90[index]->Warhead, 0, 0);
     Unknown_0047E2C0(coord, damage, 0, unknown_WeaponTypeClass_list_00839b90[index]->Warhead, 1);
@@ -1634,7 +1634,7 @@ bool TActionClass::unknown_center_on_waypoint(HouseClass *house, ObjectClass *ob
     if ((Map[waypoint].unknown_140 & 0x100) || (Map[waypoint].unknown_140 & 0x400)) {
         coord.Z += unknown_geometry_j;
     }
-    unknown_tactical_83996c->Unknown_006A66B0(coord);
+    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
     return true;
 }
 

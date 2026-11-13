@@ -41,7 +41,7 @@ extern "C" int dprintf(int fd, char const *format, ...);
 extern WolDictionary<HWND, WNDPROC> unknown_window_proc_table_a73688;   // 0x00A73688 (its initializer 0x005DE9C0)
 extern void *unknown_art_ac10c0;                                        // 0x00AC10C0 (kind-3 button shape; 0x006F1B60 loads it)
 
-void __fastcall Unknown_006FA0F0(char *out, unsigned short const *text, int size);   // 0x006FA0F0 (wide to narrow)
+void __fastcall WideToCharString_006fa0f0(char *out, unsigned short const *text, int size);   // 0x006FA0F0 (wide to narrow)
 
 void *Unknown_Get_Art_006f34c0();
 void *Unknown_Get_Art_006f45f0();
@@ -791,7 +791,7 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
                 else while (((char const *)lparam)[length]) ++length;
             }
             if (wide) {
-                Unknown_006FA0F0(narrow, (unsigned short const *)lparam, sizeof narrow);
+                WideToCharString_006fa0f0(narrow, (unsigned short const *)lparam, sizeof narrow);
             } else {
                 int n = length < (int)sizeof narrow - 1 ? length : (int)sizeof narrow - 1;
                 for (int i = 0; i < n; ++i) narrow[i] = ((char const *)lparam)[i];
@@ -1128,7 +1128,7 @@ LRESULT __stdcall unknown_new_edit_proc_5f22a0(HWND window, UINT message, WPARAM
     }
     case 0x4B5: {                                   // the text, narrow
         char *out = (char *)lparam;
-        Unknown_006FA0F0(out, text.Get(), (int)wparam);
+        WideToCharString_006fa0f0(out, text.Get(), (int)wparam);
         out[wparam - 1] = 0;
         int i = 0;
         while (out[i]) ++i;

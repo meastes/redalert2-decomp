@@ -774,14 +774,14 @@ bool MPCooperative::unknown_slot28()
     Debug_Printf("@@@@ Making Alliances\n");
     for (int i = 0; i < Houses.Count(); i++) {
         HouseClass *first = Houses[i];
-        Debug_Printf("@@@@     House1 = %s\n", Unknown_006FA120(first->UIName));
+        Debug_Printf("@@@@     House1 = %s\n", Wide_To_Narrow_006fa120(first->UIName));
         if (!first->Type->MultiplayPassive && first->unknown_134) {
             for (int j = i + 1; j < Houses.Count(); j++) {
                 HouseClass *second = Houses[j];
-                Debug_Printf("@@@@         House2 = %s\n", Unknown_006FA120(second->UIName));
+                Debug_Printf("@@@@         House2 = %s\n", Wide_To_Narrow_006fa120(second->UIName));
                 if (!second->Type->MultiplayPassive && second->unknown_134) {
-                    char *second_name = Unknown_006FA120(second->UIName);
-                    char *first_name = Unknown_006FA120(first->UIName);
+                    char *second_name = Wide_To_Narrow_006fa120(second->UIName);
+                    char *first_name = Wide_To_Narrow_006fa120(first->UIName);
                     Debug_Printf("@@@@ Making Allies of %s(%d/%d/%d) and %s(%d/%d/%d)\n",
                         first_name, first->Type->House, first->Type->Side, first->Type->Color,
                         second_name, second->Type->House, second->Type->Side, second->Type->Color);
@@ -814,7 +814,7 @@ int MPCooperative::RandomHumanCountryIndex()
             }
         }
     } while (!found);
-    Debug_Printf("@@@@ Choosing a random player house: %d(%s)\n", house, Unknown_006FA120(HouseTypes[house]->UIName));
+    Debug_Printf("@@@@ Choosing a random player house: %d(%s)\n", house, Wide_To_Narrow_006fa120(HouseTypes[house]->UIName));
     return house;
 }
 
@@ -838,7 +838,7 @@ int MPCooperative::RandomAICountryIndex()
             }
         }
     } while (!found);
-    Debug_Printf("@@@@ Choosing a random AI house: %d(%s)\n", house, Unknown_006FA120(HouseTypes[house]->UIName));
+    Debug_Printf("@@@@ Choosing a random AI house: %d(%s)\n", house, Wide_To_Narrow_006fa120(HouseTypes[house]->UIName));
     return house;
 }
 

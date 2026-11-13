@@ -2405,12 +2405,12 @@ bool HouseClass::Flag_To_Win(bool quiet)
         if (unknown_game_mode_a3d298 == 0) {
             if (Is_Player_Control()) {
                 Pause_Game_0065c3d0();
-                unknown_tactical_83996c->Unknown_006A53F0(StringTable::Load_String("TXT_SCENARIO_WON", 0, "D:\\Ra2\\House.CPP", 5304), 0);
+                unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_SCENARIO_WON", 0, "D:\\Ra2\\House.CPP", 5304), 0);
                 Speech_Play_Name("EVA_MissionAccomplished", -1, -1);
                 Map.Flag_To_Redraw(false);
             }
         } else if (Is_Player_Control()) {
-            unknown_tactical_83996c->Unknown_006A53F0(StringTable::Load_String("TXT_VICTORIOUS", 0, "D:\\Ra2\\House.CPP", 5307), 2);
+            unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_VICTORIOUS", 0, "D:\\Ra2\\House.CPP", 5307), 2);
             Speech_Play_Name("EVA_YouAreVictorious", -1, -1);
             Map.Flag_To_Redraw(false);
         }
@@ -2447,12 +2447,12 @@ bool HouseClass::Flag_To_Lose(bool quiet)
         if (unknown_game_mode_a3d298 == 0) {
             if (Is_Player_Control()) {
                 Pause_Game_0065c3d0();
-                unknown_tactical_83996c->Unknown_006A53F0(StringTable::Load_String("TXT_SCENARIO_LOST", 0, "D:\\Ra2\\House.CPP", 5359), 1);
+                unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_SCENARIO_LOST", 0, "D:\\Ra2\\House.CPP", 5359), 1);
                 Speech_Play_Name("EVA_MissionFailed", -1, -1);
                 Map.Flag_To_Redraw(false);
             }
         } else if (Is_Player_Control()) {
-            unknown_tactical_83996c->Unknown_006A53F0(StringTable::Load_String("TXT_LOST", 0, "D:\\Ra2\\House.CPP", 5362), 3);
+            unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_LOST", 0, "D:\\Ra2\\House.CPP", 5362), 3);
             if (unknown_player_a35db4 != unknown_house_a72d28) {
                 Speech_Play_Name("EVA_YouHaveLost", -1, -1);
             }

@@ -83,10 +83,10 @@ void __fastcall Download_Map_Preview_005c7970();
 // Wide-string comparison, 0 when equal (0x007837D3; the CRT's _wcsicmp).
 int Compare_Wide_007837d3(wchar_t const *first, wchar_t const *second);
 // Widens a narrow string into a rotating buffer (0x006FA180).
-wchar_t *__fastcall Unknown_006FA180(char const *text);
+wchar_t *__fastcall Narrow_To_Wide_006fa180(char const *text);
 // Converts a narrow string into wide characters (0x006FA0C0; -1: to its end; also in shared/campaign.hpp
 // and shared/wol_sink.hpp).
-void __fastcall Unknown_006FA0C0(wchar_t *buffer, char const *text, int length);
+void __fastcall Char_To_Wide_006fa0c0(wchar_t *buffer, char const *text, int length);
 // Case-insensitive comparison, 0 when equal (0x00781F20; the CRT's _stricmp).
 int Compare_Narrow_00781f20(char const *first, char const *second);
 // Frees a block (0x00781D3B; the CRT's free).

@@ -298,7 +298,7 @@ static inline void Send_Score_Packet(int command)
     UnknownScorePacket packet;
     memset(&packet, 0, sizeof(packet));
     packet.Command = command;
-    strcpy(packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+    strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
     for (int i = 1; i < unknown_players_a3fa7c.Count(); i++) {
         unknown_ipx_manager_a40978.unknown_5259a0(&packet, 0x2F, 1, unknown_players_a3fa7c[i]->Name);
         unknown_ipx_manager_a40978.Service();
@@ -494,7 +494,7 @@ static inline void Send_Continue()
     memset(&packet, 0, sizeof(packet));
     unknown_score_850504 = true;
     packet.Command = 0x26;
-    strcpy(packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+    strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
     for (int i = 1; i < unknown_players_a3fa7c.Count(); i++) {
         unknown_ipx_manager_a40978.unknown_5259a0(&packet, 0x2F, 1, unknown_players_a3fa7c[i]->Name);
         unknown_ipx_manager_a40978.Service();
@@ -574,7 +574,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> sco
             }
             if (unknown_global_packet_a3f640.Command == 0x23) {
                 for (i = 0; i < unknown_session_a3d298.ScoreCount; i++) {
-                    if (strcmp(unknown_global_packet_a3f640.Name, Unknown_006FA120(unknown_score_list_850448[i]->Name)) == 0) {
+                    if (strcmp(unknown_global_packet_a3f640.Name, Wide_To_Narrow_006fa120(unknown_score_list_850448[i]->Name)) == 0) {
                         int id = unknown_score_controls_7d1498[i][0];
                         wchar_t const *text = StringTable::Load_String("TXT_READY", 0, "D:\\Ra2\\CampScor.cpp", 582);
                         HWND item = Get_Item(window, id);
@@ -590,7 +590,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> sco
                 }
             } else if (unknown_global_packet_a3f640.Command == 0x24) {
                 for (i = 0; i < unknown_session_a3d298.ScoreCount; i++) {
-                    if (strcmp(unknown_global_packet_a3f640.Name, Unknown_006FA120(unknown_score_list_850448[i]->Name)) == 0) {
+                    if (strcmp(unknown_global_packet_a3f640.Name, Wide_To_Narrow_006fa120(unknown_score_list_850448[i]->Name)) == 0) {
                         int id = unknown_score_controls_7d1498[i][0];
                         wchar_t const *text = StringTable::Load_String("TXT_ABORTED", 0, "D:\\Ra2\\CampScor.cpp", 602);
                         HWND item = Get_Item(window, id);
@@ -600,7 +600,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> sco
                     }
                 }
                 for (i = 0; i < unknown_players_a3fa7c.Count(); i++) {
-                    if (strcmp(unknown_global_packet_a3f640.Name, Unknown_006FA120(unknown_players_a3fa7c[i]->Name)) == 0) {
+                    if (strcmp(unknown_global_packet_a3f640.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name)) == 0) {
                         delete unknown_players_a3fa7c[i];
                         unknown_players_a3fa7c.Delete(unknown_players_a3fa7c[i]);
                         break;
@@ -610,7 +610,7 @@ void CampaignScoreClass::Presentation(DynamicVectorClass<MPlayerScoreType *> sco
                 EnableWindow(Get_Item(window, 0x5C0), TRUE);
             } else if (unknown_global_packet_a3f640.Command == 0x25) {
                 for (i = 0; i < unknown_session_a3d298.ScoreCount; i++) {
-                    if (strcmp(unknown_global_packet_a3f640.Name, Unknown_006FA120(unknown_score_list_850448[i]->Name)) == 0) {
+                    if (strcmp(unknown_global_packet_a3f640.Name, Wide_To_Narrow_006fa120(unknown_score_list_850448[i]->Name)) == 0) {
                         int id = unknown_score_controls_7d1498[i][0];
                         wchar_t const *text = StringTable::Load_String("TXT_WAITING", 0, "D:\\Ra2\\CampScor.cpp", 625);
                         HWND item = Get_Item(window, id);

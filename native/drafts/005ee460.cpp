@@ -89,7 +89,7 @@ extern "C" double __cdecl floor(double);
 
 
 LRESULT __fastcall IME_Get_Default_Result_007380b0();
-void __fastcall Unknown_006FA0F0(char *dst, unsigned short const *src, int limit);
+void __fastcall WideToCharString_006fa0f0(char *dst, unsigned short const *src, int limit);
 void __fastcall Unknown_Rect_Shrink_006F1B30(Rect *rect, int x, int y);
 WIN32_IMPORT BOOL WINAPI GetUpdateRect(HWND, RECT *, BOOL);
 WIN32_IMPORT BOOL WINAPI IntersectRect(RECT *, RECT const *, RECT const *);
@@ -410,7 +410,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
             if (destination) {
                 *destination = 0;
                 if (data->text_28) {
-                    Unknown_006FA0F0(destination, data->text_28, wparam);
+                    WideToCharString_006fa0f0(destination, data->text_28, wparam);
                     if (wparam > 0) destination[wparam - 1] = 0;
                 }
             }

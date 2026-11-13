@@ -140,7 +140,7 @@ void __fastcall Unknown_005bbdd0(bool full)
         Save_List_Selection_005c5ff0(list,&selections);
         SendDlgItemMessageA(dialog,0x53e,0x184,0,0);
         if(unknown_game_index_a71e90==0) {
-            SendMessageA(users,0x4cc,0,(LPARAM)Unknown_006FA180(unknown_name_a3d3a0));
+            SendMessageA(users,0x4cc,0,(LPARAM)Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
             for(int chat=1;chat<unknown_chat_a3fa4c.Count();++chat)
                 SendMessageA(users,0x4cc,chat,(LPARAM)unknown_chat_a3fa4c[chat]);
         } else {
@@ -347,7 +347,7 @@ void __fastcall Build_Game_Options_005bc940(char *out)
         int country=entry->unknown_66e290();
         int color=entry->unknown_66e2a0();
         unsigned short const *player_name=unknown_players_a3fa7c[i]->Name;
-        sprintf(net2_useroptions_a71bdc+strlen(net2_useroptions_a71bdc),"%s,%d,%d,%x,%x,%x,",Unknown_006FA120(player_name),country,color,0,0,0);
+        sprintf(net2_useroptions_a71bdc+strlen(net2_useroptions_a71bdc),"%s,%d,%d,%x,%x,%x,",Wide_To_Narrow_006fa120(player_name),country,color,0,0,0);
     }
     net2_useroptions_a71bdc[strlen(net2_useroptions_a71bdc)-1]=':';
     strcat(net2_useroptions_a71bdc,"@:");
@@ -371,12 +371,12 @@ void __fastcall Set_Player_Value_005bcbc0(char const *name, int value)
             Unknown_005cd030(dialog, true);
         }
     }
-    if (Compare_Wide_007837d3(Unknown_006FA180(name), unknown_host_name_a3f618) == 0) {
+    if (Compare_Wide_007837d3(Narrow_To_Wide_006fa180(name), unknown_host_name_a3f618) == 0) {
         value = 1;
     }
     int found = -1;
     for (int i = 0; i < unknown_players_a3fa7c.Count(); i++) {
-        if (Compare_Narrow_00781f20(Unknown_006FA120(unknown_players_a3fa7c[i]->Name), name) == 0) {
+        if (Compare_Narrow_00781f20(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name), name) == 0) {
             found = i;
             break;
         }
@@ -399,12 +399,12 @@ int __fastcall Unknown_Find_Player_By_Name_005bcc60(char const *name)
     if (name == 0) {
         name = unknown_name_a3d3a0;
     }
-    if (Compare_Wide_007837d3(Unknown_006FA180(name), unknown_host_name_a3f618) == 0) {
+    if (Compare_Wide_007837d3(Narrow_To_Wide_006fa180(name), unknown_host_name_a3f618) == 0) {
         return 1;
     }
     int found = -1;
     for (int i = 0; i < unknown_players_a3fa7c.Count(); i++) {
-        if (Compare_Narrow_00781f20(Unknown_006FA120(unknown_players_a3fa7c[i]->Name), name) == 0) {
+        if (Compare_Narrow_00781f20(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name), name) == 0) {
             found = i;
         }
     }
@@ -424,7 +424,7 @@ int __fastcall Set_Slot_Country_Color_005bccf0(char const *name, int country, in
 {
     int slot = -1;
     for (int i = 0; i < 8; i++) {
-        char *slot_name = Unknown_006FA120(unknown_player_slots_a3fa98[i]->Name);
+        char *slot_name = Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[i]->Name);
         if (Compare_Narrow_00781f20(slot_name, name) == 0) {
             slot = i;
             break;
@@ -742,14 +742,14 @@ bool __fastcall Net_Join_Dialog_005bd070()
                 ok = false;
             }
             for (int i = 0; i < unknown_games_a3fa64.Count(); i++) {
-                if (ok && !_stricmp(Unknown_006FA120(unknown_games_a3fa64[i]->Name), unknown_name_a3d3a0)) {
+                if (ok && !_stricmp(Wide_To_Narrow_006fa120(unknown_games_a3fa64[i]->Name), unknown_name_a3d3a0)) {
                     Message_Box_005c3230(StringTable::Load_String("TXT_GAMENAME_MUSTBE_UNIQUE", 0, "D:\\Ra2\\netdlg2.cpp", 0x62D), 0, Unknown_005bbd10, false);
                     ok = false;
                     break;
                 }
             }
             if (ok) {
-                wcscpy(unknown_host_name_a3f618, Unknown_006FA180(unknown_name_a3d3a0));
+                wcscpy(unknown_host_name_a3f618, Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
                 unknown_session_a3f616 = true;
                 unknown_session_a3f614 = false;
                 unknown_session_a3d2b4 = 0;
@@ -761,7 +761,7 @@ bool __fastcall Net_Join_Dialog_005bd070()
 
                 NodeNameType *who = new NodeNameType;
                 memset(who, 0, sizeof(*who));
-                wcscpy(who->Name, Unknown_006FA180(unknown_name_a3d3a0));
+                wcscpy(who->Name, Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
                 strcpy(who->unknown_34, unknown_a71bc4);
                 who->unknown_66e2d0(unknown_session_a3d298.Value_0124_006729f0());
                 who->unknown_66e300(unknown_session_a3d298.Value_011c_00672a10());
@@ -788,7 +788,7 @@ bool __fastcall Net_Join_Dialog_005bd070()
                 unknown_join_state_a71e94 = 2;
 
                 NodeNameType *game = new NodeNameType;
-                wcscpy(game->Name, Unknown_006FA180(unknown_name_a3d3a0));
+                wcscpy(game->Name, Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
                 game->Address = unknown_address_a3f80c;
                 game->Game.IsOpen = true;
                 game->Game.LastTime = TickCount.Time();
@@ -1118,8 +1118,8 @@ long __stdcall Join_Dialog_Proc_005be6b0(HWND window, unsigned message, unsigned
                     edit = GetDlgItem(window, 0x541);
                     SendMessageA(edit, 0x4B2, 0, (LPARAM)name);
                 }
-                if (strcmp(Unknown_006FA120(name), unknown_name_a3d3a0) != 0) {
-                    strcpy(unknown_name_a3d3a0, Unknown_006FA120(name));
+                if (strcmp(Wide_To_Narrow_006fa120(name), unknown_name_a3d3a0) != 0) {
+                    strcpy(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(name));
                     Unknown_005c01d0(0, 0, 1, 0);
                     Unknown_005bbdd0(false);
                     return 0;
@@ -1197,7 +1197,7 @@ long __stdcall Join_Dialog_Proc_005be6b0(HWND window, unsigned message, unsigned
         SendDlgItemMessageA(window, 0x541, 0xC5, 16, 0);
         SendDlgItemMessageA(window, 0x541, 0x4EB, 0, (LPARAM)L",");
         SendDlgItemMessageA(window, 0x541, 0x4D1, 1, 0);
-        wchar_t *name = Unknown_006FA180(unknown_name_a3d3a0);
+        wchar_t *name = Narrow_To_Wide_006fa180(unknown_name_a3d3a0);
         HWND edit = GetDlgItem(window, 0x541);
         SendMessageA(edit, 0x4B2, 0, (LPARAM)name);
         unknown_map_name_a3d342[0] = 0;
@@ -1207,7 +1207,7 @@ long __stdcall Join_Dialog_Proc_005be6b0(HWND window, unsigned message, unsigned
         Free_Pointers_005a7480(&unknown_players_a3fa7c);
         Free_Pointers_005a7480(&unknown_chat_a3fa4c);
         NodeNameType *node = new NodeNameType;
-        wcscpy(node->Name, Unknown_006FA180(unknown_name_a3d3a0));
+        wcscpy(node->Name, Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
         node->Chat.LastTime = 0;
         node->Chat.LastChance = 0;
         node->Chat.Color = unknown_gpacket_a3f640.Chat.Color;
@@ -1249,7 +1249,7 @@ void __fastcall Send_Chat_Message_005bee20(HWND dialog, int color, int unknown)
     SendMessageA(edit, 0x4B2, 0, (LPARAM)L"");
     InvalidateRect(dialog, 0, 1);
     if (length > 2) {
-        Unknown_005C2C80(color, L"[%s] %s", Unknown_006FA180(unknown_name_a3d3a0), text);
+        Unknown_005C2C80(color, L"[%s] %s", Narrow_To_Wide_006fa180(unknown_name_a3d3a0), text);
         UnknownGlobalPacket packet;
         memset(&packet, 0, sizeof(packet));
         packet.Command = 12;
@@ -1634,13 +1634,13 @@ int __fastcall Request_To_Join_005bfc40(int game, bool unknown)
         Voc_Play(Rules->SystemError, 1.0f, 0x2000, 0);
         return 0;
     }
-    if (strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[0])) == 0
-        || strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[1])) == 0
-        || strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[2])) == 0
-        || strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[3])) == 0
-        || strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[4])) == 0
-        || strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[5])) == 0
-        || strcmp(unknown_name_a3d3a0, Unknown_006FA120(unknown_lobby_texts_a72d0c[6])) == 0
+    if (strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[0])) == 0
+        || strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[1])) == 0
+        || strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[2])) == 0
+        || strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[3])) == 0
+        || strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[4])) == 0
+        || strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[5])) == 0
+        || strcmp(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_lobby_texts_a72d0c[6])) == 0
         || Unknown_Is_Lobby_Name_005cd2f0(unknown_name_a3d3a0)) {
         Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("ERROR:NameIsReservedWord", 0, "D:\\Ra2\\netdlg2.cpp", 3453));
         Voc_Play(Rules->SystemError, 1.0f, 0x2000, 0);
@@ -1731,7 +1731,7 @@ void __fastcall Unknown_005c01d0(int gamenow, int playernow, int chatnow, int in
         player_timer = 35;
         memset(&packet, 0, sizeof(packet));
         packet.Command = 2;
-        strcpy(packet.Name, Unknown_006FA120(unknown_session_a3d298.NodeList_27cc[unknown_game_index_a71e90]->Name));
+        strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_session_a3d298.NodeList_27cc[unknown_game_index_a71e90]->Name));
         unknown_ipx_manager_a40978.Send_Global_Message(&packet, sizeof(packet), 0, 0, 0, 0);
         if (unknown_dest_net_set_a3f604) {
             unknown_ipx_manager_a40978.Send_Global_Message(&packet, sizeof(packet), 0, &unknown_dest_net_a3f608, 0, 0);
@@ -1777,14 +1777,14 @@ bool __fastcall Answer_Query_005c05f0(UnknownGlobalPacket *packet, IPXAddressCla
 {
     if (packet->Command == 0 && !unknown_session_a3f614) {
         if (wcslen(unknown_host_name_a3f618) > 0) {
-            if (!unknown_session_a3f616 || Compare_Narrow_00781f20(unknown_name_a3d3a0, Unknown_006FA120(unknown_host_name_a3f618)) == 0) {
-                if (Compare_Narrow_00781f20(unknown_name_a3d3a0, Unknown_006FA120(unknown_host_name_a3f618)) != 0 && !unknown_session_a40d04) {
+            if (!unknown_session_a3f616 || Compare_Narrow_00781f20(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_host_name_a3f618)) == 0) {
+                if (Compare_Narrow_00781f20(unknown_name_a3d3a0, Wide_To_Narrow_006fa120(unknown_host_name_a3f618)) != 0 && !unknown_session_a40d04) {
                     return true;
                 }
                 UnknownGlobalPacket answer;
                 memset(&answer, 0, sizeof(answer));
                 answer.Command = 1;
-                strcpy(answer.Name, Unknown_006FA120(unknown_host_name_a3f618));
+                strcpy(answer.Name, Wide_To_Narrow_006fa120(unknown_host_name_a3f618));
                 answer.GameInfo.IsOpen = unknown_session_a3f616;
                 unknown_ipx_manager_a40978.Send_Global_Message(&answer, sizeof(answer), 1, address, 0, 0);
             }
@@ -1792,7 +1792,7 @@ bool __fastcall Answer_Query_005c05f0(UnknownGlobalPacket *packet, IPXAddressCla
         return true;
     }
     if (packet->Command == 2) {
-        if (Compare_Narrow_00781f20(packet->Name, Unknown_006FA120(unknown_host_name_a3f618)) == 0
+        if (Compare_Narrow_00781f20(packet->Name, Wide_To_Narrow_006fa120(unknown_host_name_a3f618)) == 0
             && wcslen(unknown_host_name_a3f618) > 0 && !unknown_session_a3f614 && unknown_join_state_a71e94 >= 2) {
             UnknownGlobalPacket answer;
             memset(&answer, 0, sizeof(answer));
@@ -1811,7 +1811,7 @@ bool __fastcall Answer_Query_005c05f0(UnknownGlobalPacket *packet, IPXAddressCla
                 answer.PlayerInfo.Observer = 0;
             }
             unknown_ipx_manager_a40978.Send_Global_Message(&answer, sizeof(answer), 1, address, 0, 0);
-            if (Compare_Narrow_00781f20(packet->Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name)) == 0) {
+            if (Compare_Narrow_00781f20(packet->Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name)) == 0) {
                 Unknown_005c3810(true, true);
                 if (unknown_session_a3d29c) {
                     unknown_session_a3d29c->unknown_slot20();
@@ -1890,7 +1890,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             // NET_ANSWER_GAME
             found = 0;
             for (i = 1; i < unknown_games_a3fa64.Count(); i++) {
-                if (!_stricmp(Unknown_006FA120(unknown_games_a3fa64[i]->Name), unknown_gpacket_a3f640.Name)) {
+                if (!_stricmp(Wide_To_Narrow_006fa120(unknown_games_a3fa64[i]->Name), unknown_gpacket_a3f640.Name)) {
                     found = 1;
                     unknown_games_a3fa64[i]->Game.LastTime = TickCount.Time();
                     if (unknown_games_a3fa64[i]->Game.IsOpen != unknown_gpacket_a3f640.GameInfo.IsOpen) {
@@ -1901,10 +1901,10 @@ void __fastcall Get_Join_Responses_005c08a0()
                         }
                         if (unknown_join_state_a71e94 < 2) {
                             if (unknown_games_a3fa64[i]->Game.IsOpen) {
-                                swprintf(txt, StringTable::Load_String("TXT_S_FORMED_NEW_GAME", 0, "D:\\Ra2\\netdlg2.cpp", 0xF64), Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                                swprintf(txt, StringTable::Load_String("TXT_S_FORMED_NEW_GAME", 0, "D:\\Ra2\\netdlg2.cpp", 0xF64), Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                                 Voc_Play(Rules->GameForming, 1.0f, 0x2000, 0);
                             } else {
-                                swprintf(txt, StringTable::Load_String("TXT_GAME_NOW_IN_PROGRESS", 0, "D:\\Ra2\\netdlg2.cpp", 0xF69), Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                                swprintf(txt, StringTable::Load_String("TXT_GAME_NOW_IN_PROGRESS", 0, "D:\\Ra2\\netdlg2.cpp", 0xF69), Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                                 Voc_Play(Rules->GameClosed, 1.0f, 0x2000, 0);
                             }
                             Unknown_005C2C80(unknown_color_7a7360, txt);
@@ -1915,7 +1915,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             }
             if (found == 0) {
                 who = new NodeNameType;
-                wcscpy(who->Name, Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                wcscpy(who->Name, Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                 who->Address = unknown_address_a3f80c;
                 who->Game.IsOpen = unknown_gpacket_a3f640.GameInfo.IsOpen;
                 who->Game.LastTime = TickCount.Time();
@@ -1928,7 +1928,7 @@ void __fastcall Get_Join_Responses_005c08a0()
                     }
                 }
                 if (unknown_gpacket_a3f640.GameInfo.IsOpen && unknown_join_state_a71e94 < 2) {
-                    swprintf(txt, StringTable::Load_String("TXT_S_FORMED_NEW_GAME", 0, "D:\\Ra2\\netdlg2.cpp", 0xF92), Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                    swprintf(txt, StringTable::Load_String("TXT_S_FORMED_NEW_GAME", 0, "D:\\Ra2\\netdlg2.cpp", 0xF92), Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                     Unknown_005C2C80(unknown_color_7a7360, txt);
                     Voc_Play(Rules->GameForming, 1.0f, 0x2000, 0);
                 }
@@ -1953,7 +1953,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             if (found == 0) {
                 who = new NodeNameType;
                 memset(who, 0, sizeof(*who));
-                wcscpy(who->Name, Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                wcscpy(who->Name, Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                 strcpy(who->unknown_34, unknown_gpacket_a3f640.unknown_18);
                 who->Address = unknown_address_a3f80c;
                 who->unknown_66e2d0(unknown_gpacket_a3f640.PlayerInfo.unknown_2f);
@@ -1991,7 +1991,7 @@ void __fastcall Get_Join_Responses_005c08a0()
         } else if (unknown_gpacket_a3f640.Command == 7) {
             // NET_CONFIRM_JOIN
             if (unknown_join_state_a71e94 != 2) {
-                wcscpy(unknown_host_name_a3f618, Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                wcscpy(unknown_host_name_a3f618, Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                 unknown_session_a3d298.Set_Value_00672a30(unknown_gpacket_a3f640.PlayerInfo.unknown_2f, false);
                 unknown_session_a3d298.Set_Value_00672ae0(unknown_gpacket_a3f640.PlayerInfo.unknown_33, false);
                 unknown_join_state_a71e94 = 2;
@@ -1999,7 +1999,7 @@ void __fastcall Get_Join_Responses_005c08a0()
                 Free_Pointers_005a7480(&unknown_players_a3fa7c);
                 who = new NodeNameType;
                 memset(who, 0, sizeof(*who));
-                wcscpy(who->Name, Unknown_006FA180(unknown_name_a3d3a0));
+                wcscpy(who->Name, Narrow_To_Wide_006fa180(unknown_name_a3d3a0));
                 who->unknown_66e2d0(unknown_session_a3d298.Value_0124_006729f0());
                 who->unknown_66e300(unknown_session_a3d298.Value_011c_00672a10());
                 unknown_lobby_flag_7e6d90 = unknown_gpacket_a3f640.PlayerInfo.Observer;
@@ -2095,7 +2095,7 @@ void __fastcall Get_Join_Responses_005c08a0()
         } else if (unknown_gpacket_a3f640.Command == 0x17) {
             // NET_PUB_GAMEOPT
             for (i = 0; i < unknown_players_a3fa7c.Count(); i++) {
-                if (!_stricmp(Unknown_006FA120(unknown_players_a3fa7c[i]->Name), unknown_gpacket_a3f640.Name)) {
+                if (!_stricmp(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name), unknown_gpacket_a3f640.Name)) {
                     if (i != -1 && !unknown_lock_a71e98) {
                         Decode_Pub_Gameopt_005c3ff0(&unknown_gpacket_a3f640.unknown_2f[0], unknown_gpacket_a3f640.Name);
                     }
@@ -2106,7 +2106,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             // NET_PRIV_GAMEOPT
             char *opts = _strdup(&unknown_gpacket_a3f640.unknown_2f[1]);
             for (i = 0; i < 8; i++) {
-                char *name = Unknown_006FA120(unknown_player_slots_a3fa98[i]->Name);
+                char *name = Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[i]->Name);
                 if (!_stricmp(name, unknown_gpacket_a3f640.Name)) {
                     if (i != -1 && !unknown_lock_a71e98) {
                         char *tok = strtok(opts, ",");
@@ -2146,7 +2146,7 @@ void __fastcall Get_Join_Responses_005c08a0()
         } else if (unknown_gpacket_a3f640.Command == 10) {
             // NET_SIGN_OFF
             for (i = 1; i < unknown_games_a3fa64.Count(); i++) {
-                if (!_stricmp(Unknown_006FA120(unknown_games_a3fa64[i]->Name), unknown_gpacket_a3f640.Name) && unknown_games_a3fa64[i]->Address == unknown_address_a3f80c) {
+                if (!_stricmp(Wide_To_Narrow_006fa120(unknown_games_a3fa64[i]->Name), unknown_gpacket_a3f640.Name) && unknown_games_a3fa64[i]->Address == unknown_address_a3f80c) {
                     if (i == unknown_game_index_a71e90) {
                         Clear_Slot_Lists_005c8a70();
                         Fill_Slots_005c8a10();
@@ -2221,7 +2221,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             found = 0;
             for (i = 0; i < unknown_chat_a3fa4c.Count(); i++) {
                 if (unknown_chat_a3fa4c[i]->Address == unknown_address_a3f80c) {
-                    wcscpy(unknown_chat_a3fa4c[i]->Name, Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                    wcscpy(unknown_chat_a3fa4c[i]->Name, Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                     unknown_chat_a3fa4c[i]->Chat.LastTime = TickCount.Time();
                     unknown_chat_a3fa4c[i]->Chat.LastChance = 0;
                     unknown_chat_a3fa4c[i]->Chat.Color = unknown_gpacket_a3f640.Chat.Color;
@@ -2234,7 +2234,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             }
             if (!found) {
                 who = new NodeNameType;
-                wcscpy(who->Name, Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                wcscpy(who->Name, Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                 who->Address = unknown_address_a3f80c;
                 who->Chat.LastTime = TickCount.Time();
                 who->Chat.LastChance = 0;
@@ -2261,11 +2261,11 @@ void __fastcall Get_Join_Responses_005c08a0()
             int color = unknown_gpacket_a3f640.Message.unknown_110;
             if (unknown_join_state_a71e94 == 2) {
                 if (unknown_gpacket_a3f640.Message.unknown_114 == (int)Compute_Name_CRC(unknown_host_name_a3f618)) {
-                    Unknown_005C2C80(color, L"[%s] %s", Unknown_006FA180(unknown_gpacket_a3f640.Name), unknown_gpacket_a3f640.Message.Buf);
+                    Unknown_005C2C80(color, L"[%s] %s", Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name), unknown_gpacket_a3f640.Message.Buf);
                     Voc_Play(Rules->IncomingMessage, 1.0f, 0x2000, 0);
                 }
             } else {
-                Unknown_005C2C80(color, L"[%s] %s", Unknown_006FA180(unknown_gpacket_a3f640.Name), unknown_gpacket_a3f640.Message.Buf);
+                Unknown_005C2C80(color, L"[%s] %s", Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name), unknown_gpacket_a3f640.Message.Buf);
                 Voc_Play(Rules->IncomingMessage, 1.0f, 0x2000, 0);
             }
         } else if (unknown_gpacket_a3f640.Command == 6) {
@@ -2280,7 +2280,7 @@ void __fastcall Get_Join_Responses_005c08a0()
             found = 0;
             int resend = 0;
             for (i = 1; i < unknown_players_a3fa7c.Count(); i++) {
-                if (!_stricmp(Unknown_006FA120(unknown_players_a3fa7c[i]->Name), unknown_gpacket_a3f640.Name)) {
+                if (!_stricmp(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[i]->Name), unknown_gpacket_a3f640.Name)) {
                     if (unknown_players_a3fa7c[i]->Address != unknown_address_a3f80c) {
                         found = 1;
                     } else {
@@ -2289,7 +2289,7 @@ void __fastcall Get_Join_Responses_005c08a0()
                     break;
                 }
             }
-            if (!_stricmp(Unknown_006FA120(unknown_players_a3fa7c[0]->Name), unknown_gpacket_a3f640.Name)) {
+            if (!_stricmp(Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name), unknown_gpacket_a3f640.Name)) {
                 found = 1;
             }
             if (found) {
@@ -2363,7 +2363,7 @@ void __fastcall Get_Join_Responses_005c08a0()
                 unknown_session_a3d2ac = VerNum.Version_Protocol(version);
                 who = new NodeNameType;
                 memset(who, 0, sizeof(*who));
-                wcscpy(who->Name, Unknown_006FA180(unknown_gpacket_a3f640.Name));
+                wcscpy(who->Name, Narrow_To_Wide_006fa180(unknown_gpacket_a3f640.Name));
                 who->Address = unknown_address_a3f80c;
                 if (unknown_session_a3d298.Mode) {
                     who->unknown_66e2d0(!unknown_session_a3d298.Mode->unknown_slot7(unknown_gpacket_a3f640.Join.unknown_2f) ? unknown_session_a3d298.Mode->unknown_slot10() : unknown_gpacket_a3f640.Join.unknown_2f);
@@ -2527,7 +2527,7 @@ long __stdcall Join_Lobby_Dialog_Proc_005c2330(HWND window, unsigned message, un
                 int side = Side_Combo_Data_4d1c70(window, side_id, -1);
                 int color = Color_Combo_Data_4d2900(window, color_id, -1);
                 sprintf(text, "R%d,%d", side, color);
-                Unknown_005c3d90(Unknown_006FA120(unknown_host_name_a3f618), text);
+                Unknown_005c3d90(Wide_To_Narrow_006fa120(unknown_host_name_a3f618), text);
                 return 0;
             }
             break;

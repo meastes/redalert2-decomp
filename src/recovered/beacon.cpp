@@ -474,7 +474,7 @@ void Unknown84E8D0::Unknown_0042E370(int house, CoordStruct coord, int slot)
             Voc_Play(Rules->PlaceBeaconSound, 1.0f, 0x2000, 0);
             UnknownBeaconPacket packet;
             packet.Type = 0x20;
-            strcpy(packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+            strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
             packet.X = coord.X;
             packet.Y = coord.Y;
             packet.Z = coord.Z;
@@ -632,7 +632,7 @@ found:
                 && owner == unknown_player_a35db4->ArrayIndex && edited) {
                 UnknownBeaconPacket packet;
                 packet.Type = 0x21;
-                strcpy(packet.Name, Unknown_006FA120(unknown_players_a3fa7c[0]->Name));
+                strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_players_a3fa7c[0]->Name));
                 packet.House = (unsigned char)owner;
                 packet.Slot = (unsigned char)index;
                 for (int player = 1; player < unknown_players_a3fa7c.Count(); player++) {

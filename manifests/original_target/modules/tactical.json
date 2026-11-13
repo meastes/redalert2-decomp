@@ -5330,7 +5330,7 @@
    "entry": "006a53f0",
    "bytes": 66,
    "population": "population-3745",
-   "source": "src/recovered/classes/Tactical/Tactical_unknown_6a53f0_006a53f0.cpp",
+   "source": "src/recovered/classes/Tactical/Set_Caption_Text.cpp",
    "cause": "held by population-3745; not joined: does not compile in the unit: accepted.cpp(905) : error C2011: 'Tactical' : 'class' type redefinition"
   },
   {
@@ -5386,7 +5386,7 @@
    "entry": "006a8b70",
    "bytes": 254,
    "population": "population-2829",
-   "source": "src/recovered/classes/Tactical/Tactical_Move_View_006a8b70.cpp",
+   "source": "src/recovered/classes/Tactical/Scroll_Map.cpp",
    "cause": "held by population-2829; not joined: differs under the unit's state (Unsupported/unbound/cross-extent relocation)"
   },
   {
@@ -5402,7 +5402,7 @@
    "entry": "006aa840",
    "bytes": 284,
    "population": "population-2841",
-   "source": "src/recovered/classes/Tactical/Tactical_unknown_6aa840_006aa840.cpp",
+   "source": "src/recovered/classes/Tactical/Scroll_Dir.cpp",
    "cause": "held by population-2841; not joined: differs under the unit's state (Unsupported/unbound/cross-extent relocation)"
   },
   {

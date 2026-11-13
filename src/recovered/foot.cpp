@@ -329,7 +329,7 @@ bool FootClass::unknown_4c3000(Cell cell,int path_offset,int avoidance)
     bool found=false;
     PathStruct saved_path;
     int work_path[2000];
-    PathStruct *path=Unknown_004BB350(&cell,work_path,2000,0,path_offset,avoidance);
+    PathStruct *path=Find_Path_004bb350(&cell,work_path,2000,0,path_offset,avoidance);
     if(path && path->Cost) {
         memcpy(&saved_path,path,sizeof(saved_path));
         found=true;
