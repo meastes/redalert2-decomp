@@ -4,8 +4,8 @@
     "id": "population-2913",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "8db1616c2c9461161cfc4d67a0ee88aaca097df2f8f3f79a12a98f0fac352f5e",
-    "historical_acceptance_sha256": "4207f0855caff5b201f610f7541f02f4bbfbe5e049bbc7ee5b3eaf85376ee05a",
+    "historical_population_sha256": "f1724e00218b63e8ff9cc04973344d3819dd73b4840a5cef918dcc8f624e14c0",
+    "historical_acceptance_sha256": "adff2c22a985faef9b92b6145f48c6c8437a390fad1eb30fabc915ff9d8f9d1f",
     "separate_units": true
   },
   "references": {
@@ -7646,56 +7646,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 111453
-    },
-    {
-      "entry": 6065360,
-      "method": "005c8cd0",
-      "symbol": "?Seat_First_Player_005c8cd0@@YIXH@Z",
-      "symbol_prefix": "?Seat_First_Player_005c8cd0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 21,
-      "body_sha256": "bae39778007ab7edf4386f7490f908805f8a06f91acc68f5f18d75f100be94c9",
-      "padding_bytes": 11,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "4fddb9b9a3e325071f8c003949699ae3e98e45d55b6608263040e0f1ab8fb17a",
-      "relocations": [
-        {
-          "offset": 1,
-          "kind": 6,
-          "symbol": "?unknown_players_a3fa7c@@3V?$DynamicVectorClass@PAUNodeNameType@@@@A",
-          "target": 10746492,
-          "addend": 4,
-          "resolved": 10746496
-        },
-        {
-          "offset": 7,
-          "kind": 6,
-          "symbol": "?unknown_lobby_a3fa94@@3HA",
-          "target": 10746516,
-          "addend": 0,
-          "resolved": 10746516
-        },
-        {
-          "offset": 16,
-          "kind": 6,
-          "symbol": "?unknown_player_slots_a3fa98@@3PAPAUNodeNameType@@A",
-          "target": 10746520,
-          "addend": 0,
-          "resolved": 10746520
-        }
-      ],
-      "source_sha256": "ae8f97eeb74b0ee49953e5dbcf18d8f0a3cf6072e85a9e1ef77755e8202c6924",
-      "source": "src/recovered/netshare/Seat_First_Player.cpp",
-      "population": "population-2913",
-      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 111459
     },
     {
       "entry": 6181168,

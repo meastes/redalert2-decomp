@@ -1234,6 +1234,16 @@ void Cleanup_765e00::get() { unsigned int* pointer=items; capacity=0; if(pointer
 // VectorClass<tConnInfoStruct *>::ID_pointer (0x00766680; VectorClass<tConnInfoStruct *> vtable 0x007af964 slot 5).
 
 
+extern "C" void __cdecl release_7667a0(void*);
+class Leaf_7667a0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_7667a0::get(unsigned int flags) { cleanup(); if (flags & 1) release_7667a0(this); return this; }
+
+
+extern "C" void __cdecl release_7667c0(void*);
+class Leaf_7667c0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_7667c0::get(unsigned int flags) { cleanup(); if (flags & 1) release_7667c0(this); return this; }
+
+
 // void Reset_WOL_Globals() (0x0073E8D0): puts every Westwood Online global back to its start state (wonline.cpp,
 // the lobby names are lines 2485-2492). Called by Initialize_Wonline 0x00742390.
 // Clear_Buddy_Lists groups the two string lists: both Clear calls stay out of line (0x007661C0) one level down.

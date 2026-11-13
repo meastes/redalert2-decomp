@@ -4,8 +4,8 @@
     "id": "population-953",
     "inventory_sha256": "0aab4e61c00007d02c245ce254d63b2d8b1085bb790b94b4ec01436f407d5d41",
     "gaps_sha256": "55a0c57319162951e67c8d700212ca792960c072ec9c9cd9247a30993afe0d90",
-    "historical_population_sha256": "9d3b14423697ae80535d6f43d9cad37d7a1fa25a75a613e58ea61e3f8932710b",
-    "historical_acceptance_sha256": "2d2f5c37058b0e9bbb9eee129561a2bb11feea7e61e13cbeb9bae56507e5622c",
+    "historical_population_sha256": "d2519a849903a5190de482fc40149af5d5785a4ff0bc9cacffb970e901046249",
+    "historical_acceptance_sha256": "8f5b9393d31eadd40a9a187e3fde39a4389a4dfa4503d227c478a23c981bae79",
     "separate_units": true
   },
   "references": {
@@ -1936,49 +1936,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "Audio_Device_First_Channel",
       "source_order": 31881
-    },
-    {
-      "entry": 5740752,
-      "method": "005798d0",
-      "symbol": "?unknown_gaussian_value_005798d0@@YGNNN@Z",
-      "symbol_prefix": "?unknown_gaussian_value_005798d0@@YGNNN@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 21,
-      "body_sha256": "14a39d4a396f0ed56c789b5cffe4087a50a6b39cb7a7518a1c4db22e0ba19273",
-      "padding_bytes": 11,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "34dccf1c658f43a9debc8dcdf58a56481d5407190a597a8bb11d78c80ce25001",
-      "relocations": [
-        {
-          "offset": 1,
-          "kind": 6,
-          "symbol": "?unknown_gaussian_a6fd50@@3VUnknownGaussianSource_005798d0@@A",
-          "target": 10943824,
-          "addend": 0,
-          "resolved": 10943824
-        },
-        {
-          "offset": 6,
-          "kind": 20,
-          "symbol": "?Next@UnknownGaussianSource_005798d0@@QAENXZ",
-          "target": 5740592,
-          "addend": 0,
-          "resolved": 4294967126
-        }
-      ],
-      "source_sha256": "bcb46b8d47656a8a10add1fb383beda03a29921e1997d21586394f295e51b60d",
-      "source": "src/recovered/mapgen/unknown_gaussian_value.cpp",
-      "population": "population-953",
-      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "unknown_gaussian_value",
-      "source_order": 31886
     },
     {
       "entry": 5116592,

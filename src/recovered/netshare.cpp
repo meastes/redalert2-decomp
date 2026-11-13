@@ -2761,6 +2761,17 @@ class Leaf_5c8cc0 { public: void __fastcall get(unsigned int value); };
 void __fastcall Leaf_5c8cc0::get(unsigned int value) { unsigned int slot = (unsigned int)this; unsigned int spare; *(unsigned int*)(slot*4 + 0xa3fa98) = value; }
 
 
+// void __fastcall Seat_First_Player_005c8cd0(int slot) (0x005C8CD0)
+// The slot index becomes the session's own slot and that slot holds the first session player
+// (the host seats itself; Get_Join_Responses seats a joiner).
+
+void __fastcall Seat_First_Player_005c8cd0(int slot)
+{
+    unknown_lobby_a3fa94 = slot;
+    unknown_player_slots_a3fa98[slot] = unknown_players_a3fa7c[0];
+}
+
+
 // void __fastcall Unknown_Slot_Names_005c8cf0(wchar_t *list) (0x005C8CF0)
 // Writes the name of each of the eight slots' entries into list, each followed by a comma.
 
