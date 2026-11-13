@@ -100,7 +100,7 @@ struct SessionClass {
 #else
     char unknown_08[0x18 - 0x08];
 #endif
-            // +0x18 the first word of the 0xEC-byte options block at 0x00A3D2B0 (UnknownLobbyState in
+            // +0x18 the first word of the 0xEC-byte options block at 0x00A3D2B0 (GameOptionsType in
             // shared/lobby.hpp; its 0x00672810 clears AICount and the AI tables): the game mode index that
             // SessionOptionsClass::GameMode saves (0x005CC890).
             int GameModeIndex;

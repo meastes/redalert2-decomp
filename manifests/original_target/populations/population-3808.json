@@ -4,8 +4,8 @@
     "id": "population-3808",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "7407c8186374ee5a11ecf614d48fb7587f10738a2a19828f21b5c6ee323897f1",
-    "historical_acceptance_sha256": "3b3e29239d908a88a43daca510defe739f28746904f80722e35016644d57f2ee"
+    "historical_population_sha256": "7f51b61c40c947d776950de041f776c1a79a379352a980fd92a09d9702f1c087",
+    "historical_acceptance_sha256": "47cef6da0fa677fc3745d3e26b55f28943bb76b3ee3ada39bfe80d2f54a738cc"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -2480,7 +2480,7 @@
     "??0RadarEventClass@@QAE@W4RadarEventType@@VCell@@@Z": 6534848,
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
-    "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@TiberiumClass@@UAGJPAUIStream@@@Z": 7246176,
     "?Length@Vector3@@QBEMXZ": 4421392,
     "?AI@LogicClass@@QAEXXZ": 5494928,

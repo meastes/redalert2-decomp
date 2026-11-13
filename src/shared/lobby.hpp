@@ -33,7 +33,7 @@ extern int unknown_lobby_a3fa94;
 extern wchar_t unknown_slot_names_old_a728e4[];
 extern wchar_t unknown_slot_names_a72734[];
 // The object at 0x00A3D2B0 (session +0x18) and its member 0x00672810 (hypothesis).
-class UnknownLobbyState {
+class GameOptionsType {
 public:
     void Unknown_00672810();                    // 0x00672810
 #ifdef LOBBY_STATE_SAVELOAD
@@ -43,7 +43,7 @@ public:
     bool Load(struct IStream *stream);
 #endif
 };
-extern UnknownLobbyState unknown_lobby_state_a3d2b0;
+extern GameOptionsType unknown_lobby_state_a3d2b0;
 // Three per-slot setting tables, -1 when a slot is cleared (0x00A3D2DC, 0x00A3D2FC,
 // 0x00A3D31C; session +0x44, +0x64, +0x84: AIDifficulty, AICountry, AIColor).
 extern int unknown_lobby_a3d2dc[8];

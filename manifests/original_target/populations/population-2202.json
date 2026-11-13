@@ -4,8 +4,8 @@
     "id": "population-2202",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "89939f6257b6855092c7930255eb81406f6bd7d5788c37308f119a3dfdb6cd2c",
-    "historical_acceptance_sha256": "bc44779b9da7a893ecec6cf14bf4197707843c26b0e82f1f7ef5f503c02d4860",
+    "historical_population_sha256": "7a483ce39f7a425247d508859550741a8ba23d6b849e8c5007dff0ce2ecda619",
+    "historical_acceptance_sha256": "5e381a8c60229606558e8ae30d7aa33ca1acebeb70391fd31d88d2bf81b5aae3",
     "separate_units": true
   },
   "references": {
@@ -4263,10 +4263,10 @@
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "__real@8@3fffc90fdaa221688800": 8029792,
     "??0UnknownCoord434820@@QAE@ABVCell@@H@Z": 6417024,
-    "?Save@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760496,
+    "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
     "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
-    "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z": 6760576,
+    "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@TiberiumClass@@UAGJPAUIStream@@@Z": 7246176,
     "?Read_INI@MapPreviewClass@@QAE_NABVCCINIClass@@@Z": 6414032,
     "?Init@BounceClass@@QAEXABUCoordStruct@@NNNABUVector3@@N@Z": 4419008,
