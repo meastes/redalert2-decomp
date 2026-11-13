@@ -4,8 +4,8 @@
     "id": "population-4453",
     "inventory_sha256": "ea5762d5548bceca3d8134307b4c56eff483fecfd4ed8adbf17baedbe77ad8d0",
     "gaps_sha256": "ba4ebc621bce9d7f6bad0a6c50aeaf111d58d38e882fb0ff34bb477da0979385",
-    "historical_population_sha256": "3aa0cab6b1194bd1e72392666f168c47399e0dcd445aeaa9fd6f2d3fb3d5faa8",
-    "historical_acceptance_sha256": "446b7d059254afe3ad57a99726f3f5557e3ba0e6f355c431bcb91a1d6dbe5657"
+    "historical_population_sha256": "9573a3f26c9f31653d4c7049deddc83fae20b433c520d56e6cc7fc7e497ca516",
+    "historical_acceptance_sha256": "a3cf309eea37985f37bbdb3acf56ddb0158c9819a305aaf2b0a5ebafe8673d09"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8336,7 +8336,7 @@
     "?Unknown_006AA5A0@Tactical@@QAEXABUPoint2D@@@Z": 6989216,
     "?Unknown_006AA770@Tactical@@QAEXXZ": 6989680,
     "?Setup_Trigger_Scroll@Tactical@@QAEXABUCoordStruct@@H@Z": 6958256,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Unknown_006A2BF0@Tactical@@QAE?AUCoordStruct@@ABUPoint2D@@@Z": 6958064,
     "?Coord_To_Pixel_Absolute@Tactical@@QAE?AUPoint2D@@ABUCoordStruct@@@Z": 6956960,
     "__imp__lstrlenA@4": 7971228,
@@ -10925,7 +10925,7 @@
     "?Unknown_00547F30@MapClass@@QAE?AVCell@@ABV2@@Z": 5537584,
     "?unknown_dummy_cell_a6f9f8@@3VCellClass@@A": 10942968,
     "?Has_Cell@MapClass@@QAE_NABVCell@@@Z": 5537968,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Init_Clear@DisplayClass@@UAEXXZ": 4819936,
     "?Init_Clear@MapClass@@UAEXXZ": 5538496,
     "?Unknown_00710B50@@YAXXZ": 7408464,

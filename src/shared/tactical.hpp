@@ -156,7 +156,7 @@ public:
     // TibSun Register_Dirty_Area; the flag also refreshes the shroud; BuildingClass slot 52).
     void Register_Dirty_Area(Rect area, bool refresh_shroud);
     // Sets the view rectangle (0x006A65A0; DisplayClass slot 42).
-    void Unknown_006A65A0(Rect const &rect);
+    void Set_View_Dimensions_006a65a0(Rect const &rect);
     Point2D Unknown_006A67B0();                     // 0x006A67B0 (the view position; recorded by Main_Loop)
     void Set_Tactical_Position_006a6640(Point2D const &point);    // 0x006A6640 (sets the view position, clamped)
 

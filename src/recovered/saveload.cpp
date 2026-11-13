@@ -809,7 +809,7 @@ bool __fastcall Get_All(IStream *stream, bool save_net)
         DebugString("\t***** FAILED!\n");
         return false;
     }
-    Rect temp = Unknown_006F1F30();
+    Rect temp = Get_Title_Screen_Area_006f1f30();
     {
         Rect sidebar(0, 0, unknown_int_7add80, unknown_window_839640.Height);
         Rect tile(0, 0, temp.Width, unknown_window_839640.Height);

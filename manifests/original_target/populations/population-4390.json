@@ -4,8 +4,8 @@
     "id": "population-4390",
     "inventory_sha256": "b7a417e5dc95c31f2e97331bc7241718acf69c7a8f8f81e6e1343b9f468dc487",
     "gaps_sha256": "af1f0932614db814a5f362e1e2ce29b694665580e1a44b2f431cc6bccdc70e75",
-    "historical_population_sha256": "688dbf8b2a03513ee426c812c1e6eb53125db20337adb5de5a89c1f201f520b5",
-    "historical_acceptance_sha256": "0ace0fd1cce35a11470e600eff28b8cdd6e8b8266629ff034710ab5e36506bdd"
+    "historical_population_sha256": "ca3db32574169b2e8f81caa2d9c0fcb716953a88cc5cf38f45e21b8db4c47bf4",
+    "historical_acceptance_sha256": "46017f7d4faf798fb9f189c83a29e9611de00efd31238c70e4a36187b5ad01b3"
   },
   "references": {
     "_unknown_static_rect": 11260112,
@@ -8930,7 +8930,7 @@
     "?View@MonoClass@@QAEXXZ": 5890800,
     "?Print@MonoClass@@QAEXPBD@Z": 5891792,
     "?Draw_Line_Depth_Masked@DSurface@@UAE_NABUPoint2D@@0H_N@Z": 4918576,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Unknown_005B4C60@UnknownObjectA3DC70@@QAEXHHHHHHHHHHH@Z": 5983328,
     "?Unknown_005B5C60@UnknownObjectA3DC70@@QAEXH@Z": 5987424,
     "?Draw_Me@ShapeButtonClass@@UAEHH@Z": 6771168,

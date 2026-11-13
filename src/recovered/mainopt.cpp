@@ -508,7 +508,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
         AdjustWindowRectEx(&rect, GetWindowLongA(MainWindow, -16), GetMenu(MainWindow) != 0, GetWindowLongA(MainWindow, -20));
         MoveWindow(MainWindow, 0, 0, rect.right - rect.left, rect.bottom - rect.top, 1);
     }
-    Rect tactical = Unknown_006F1F30();
+    Rect tactical = Get_Title_Screen_Area_006f1f30();
     {
         Rect sidebar(0, 0, unknown_int_7add80, unknown_window_839640.Height);
         Rect tile(0, 0, tactical.Width, unknown_window_839640.Height);

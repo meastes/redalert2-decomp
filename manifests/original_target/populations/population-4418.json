@@ -4,8 +4,8 @@
     "id": "population-4418",
     "inventory_sha256": "a03052fc790966c1d618ec4bcb4e056a8de953e628f903008437cc6eb0dd46a3",
     "gaps_sha256": "08e88490cf94f19ffab21b058b78a99b27facc0a0edb95695b0560f4d05ac3ae",
-    "historical_population_sha256": "11978c0ae45f9f168cc997cd25e492bd7693aacb4f0f2756a20a96932685c8d2",
-    "historical_acceptance_sha256": "4847d9baddc48b6fdf151d21c464817ddb5348a4a9bb03b88e14ecccf0a0d0f2"
+    "historical_population_sha256": "cd618258ba54587add295c3a796fff1bc35e5c53d3dfa3c29604a63d58bc7420",
+    "historical_acceptance_sha256": "a138a6aff1d8d0adb0bc4725258568748b4d1debc0abad58c00e1ee17a47db95"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4266,7 +4266,7 @@
     "?Save@?$TypeList@PAVUnitTypeClass@@@@QAEXPAUIStream@@@Z": 6630896,
     "?Save@?$TypeList@PAVTerrainTypeClass@@@@QAEXPAUIStream@@@Z": 6631232,
     "?Save@?$TypeList@PAVInfantryTypeClass@@@@QAEXPAUIStream@@@Z": 6631104,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Unknown_005B4C60@UnknownObjectA3DC70@@QAEXHHHHHHHHHHH@Z": 5983328,
     "?Unknown_005B5C60@UnknownObjectA3DC70@@QAEXH@Z": 5987424,
     "?AI@SidebarClass@@UAEXAAHABUPoint2D@@@Z": 6806672,
@@ -10088,7 +10088,7 @@
     "?Unknown_00405D50@UnknownAudioController@@QAEXXZ": 4218192,
     "?Unknown_00405C10@UnknownAudioController@@QAEXXZ": 4217872,
     "?Unknown_00405FE0@UnknownAudioController@@QAEXXZ": 4218848,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Layer@DisplayClass@@2PAVLayerClass@@A": 8725880,
     "?Voc_Play@@YIPAUAudioEvent@@HMHPAUAudioEventHandle@@@Z": 7421360,
     "?Name_From@AnimTypeClass@@SIPBDH@Z": 4347424,

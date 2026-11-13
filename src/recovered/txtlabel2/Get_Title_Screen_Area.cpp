@@ -1,4 +1,4 @@
-// Rect Unknown_006F1F30() (0x006F1F30)
+// Rect Get_Title_Screen_Area_006f1f30() (0x006F1F30)
 // The tactical view rectangle: the screen window less the sidebar (0xA8 wide,
 // at the left unless the sidebar is on the left or 0x00A40D13 is set) and the
 // 0x20-pixel top bar.
@@ -11,7 +11,7 @@ extern Rect unknown_window_839640;
 extern bool unknown_flag_a40b30;
 extern bool Debug_Map;
 
-Rect __fastcall Unknown_006F1F30()
+Rect __fastcall Get_Title_Screen_Area_006f1f30()
 {
     Rect rect = unknown_window_839640;
     rect.X = 0;

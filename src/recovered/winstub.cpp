@@ -647,8 +647,8 @@ unsigned short __fastcall Char_To_Wide_00738130(unsigned int character, long)
 
 // Loads a title picture, redraws its background and draws the paletted/image surface.
 Surface *__fastcall unknown_load_pcx_60d110(FileClass *file, PaletteClass *palette, int unknown3, int unknown4);
-void __fastcall Unknown_006F3A20(Surface *surface, Rect const &window, bool draw);
-Rect __fastcall Unknown_006F1F30();
+void __fastcall Fill_Surface_Rect_006f3a20(Surface *surface, Rect const &window, bool draw);
+Rect __fastcall Get_Title_Screen_Area_006f1f30();
 extern int const title_width_threshold_007add70;
 void __fastcall Load_Title_Screen_00738190(char const *name, Surface *surface, PaletteClass *palette)
 {
@@ -659,7 +659,7 @@ void __fastcall Load_Title_Screen_00738190(char const *name, Surface *surface, P
         int height = surface->Get_Height();
         Rect background_rect(0, 0, width, height);
         BSurface *background = new BSurface(width, height, 2);
-        Unknown_006F3A20(background, background_rect, false);
+        Fill_Surface_Rect_006f3a20(background, background_rect, false);
         surface->Copy_From(*background, false, true);
         delete background;
         int x = 0;
@@ -667,7 +667,7 @@ void __fastcall Load_Title_Screen_00738190(char const *name, Surface *surface, P
         int image_width = image->Get_Width();
         int image_height = image->Get_Height();
         if (surface->Get_Width() > title_width_threshold_007add70) {
-            Rect window = Unknown_006F1F30();
+            Rect window = Get_Title_Screen_Area_006f1f30();
             x = (window.Width - image_width) / 2;
             y = (window.Height - image_height) / 2;
         }
