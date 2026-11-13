@@ -1398,8 +1398,8 @@ alignas(16) unsigned char ra2_orig_0409[16] __asm__("_rc_ptr_vtable_007af024");
 alignas(16) unsigned char ra2_orig_0410[16] __asm__("_rc_ptr_vtable_007af02c");
 // row	_VectorCursor_vtable_007af054	0x007AF054	40	ptr	VectorCursor_vtable_007af054	src/recovered/classes/TClassFactory_CStreamClass/TClassFactory_CStreamClass_Release_00691580.cpp
 alignas(16) unsigned char ra2_orig_0411[80] __asm__("_VectorCursor_vtable_007af054");
-// row	_PTR_FUN_007af118	0x007AF118	40	ptr	PTR_FUN_007af118	src/recovered/classes/TClassFactory_CStreamClass/TClassFactory_CStreamClass_Release_00691580.cpp
-alignas(16) unsigned char ra2_orig_0412[80] __asm__("_PTR_FUN_007af118");
+// row	_MapSizeGameOption_vtable_007af118	0x007AF118	40	ptr	MapSizeGameOption_vtable_007af118	src/recovered/classes/TClassFactory_CStreamClass/TClassFactory_CStreamClass_Release_00691580.cpp
+alignas(16) unsigned char ra2_orig_0412[80] __asm__("_MapSizeGameOption_vtable_007af118");
 // row	__ZN19WorldDominationTour14MapSize_LabelsE	0x007AF140	20	ptrs	WorldDominationTour::MapSize_Labels	src/recovered/header_statics/007312d0/HeaderStatics_empty_rect_init_007312d0.cpp
 alignas(16) unsigned char ra2_orig_0413[48] __asm__("__ZN19WorldDominationTour14MapSize_LabelsE");
 // row	_MSFrameAnim_vtable_007af1bc	0x007AF1BC	40	ptr	MSFrameAnim_vtable_007af1bc	src/recovered/004919b0.cpp
@@ -5804,7 +5804,7 @@ extern "C" unsigned char ra2_place_2895[] __asm__("_unknown_malformed_seen_b2ae2
 extern "C" unsigned char ra2_place_2896[] __asm__("__ZN21WinsockInterfaceClass14unknown_b2ae9cE");
 extern "C" unsigned char ra2_place_2897[] __asm__("__ZN21WinsockInterfaceClass14unknown_b2aea0E");
 extern "C" unsigned char ra2_place_2898[] __asm__("_unknown_b2af1c");
-extern "C" unsigned char ra2_place_2899[] __asm__("_DAT_00b2b33c");
+extern "C" unsigned char ra2_place_2899[] __asm__("_unknown_previous_filter_00b2b33c");
 extern "C" unsigned char ra2_place_2900[] __asm__("_unknown_kick_channel_b2b3c0");
 extern "C" unsigned char ra2_place_2901[] __asm__("_unknown_query_b2b420");
 extern "C" unsigned char ra2_place_2902[] __asm__("_unknown_cache_empty_b2b624");

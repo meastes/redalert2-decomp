@@ -4,8 +4,8 @@
     "id": "population-3086",
     "inventory_sha256": "1b0f08704985a5c887d5a3123ae136b12c4132fef2da335fa4bc52ae9cd6ddf9",
     "gaps_sha256": "dd769c12d95f36cb69acf3ce86e15d5f183ffbc16f4cc157d2377276e2ae2484",
-    "historical_population_sha256": "9461c97516c4059aa008cddf0c504370143d29b1b5a2805664f23924e3fccf2d",
-    "historical_acceptance_sha256": "557a7bffa277947d4a5396cebf4c9727be41ab19ae236ff9a6ba5be33e9e4b13"
+    "historical_population_sha256": "168f6e0430eec4df6e6774db96553410d089d26d63155cbaaec038ec541d0796",
+    "historical_acceptance_sha256": "a22620faddc0ca206b8c273ff1ac8f70cd778377195634218dc66ee292be6237"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -3093,7 +3093,7 @@
     "_DAT_00b2b25c": 11711068,
     "_DAT_00b2b26c": 11711084,
     "_DAT_00b2b270": 11711088,
-    "_DAT_00b2b33c": 11711292,
+    "_unknown_previous_filter_00b2b33c": 11711292,
     "_DAT_00b2b388": 11711368,
     "_DAT_00b2b880": 11712640,
     "_DAT_00b2b984": 11712900,
@@ -3166,7 +3166,7 @@
     "_PTR_FUN_007af0d4": 8057044,
     "_PTR_FUN_007af0e4": 8057060,
     "_PTR_FUN_007af0f8": 8057080,
-    "_PTR_FUN_007af118": 8057112,
+    "_MapSizeGameOption_vtable_007af118": 8057112,
     "_MSFrameAnim_vtable_007af1bc": 8057276,
     "_rc_ptr_vtable_007af1e4": 8057316,
     "_rc_ptr_vtable_007af27c": 8057468,

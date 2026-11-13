@@ -4,8 +4,8 @@
     "id": "population-4428",
     "inventory_sha256": "71d13e2a075dd225ad11262153dab008260799596e7a9bd5f220ffece13a5ed6",
     "gaps_sha256": "4fb94dca7d9b1ad1308b3804779160d585de0847c7b06f58458c143797360083",
-    "historical_population_sha256": "32871363c78891ee90e335f153b0133b506697fe9d399447048437e3cd7a2c6f",
-    "historical_acceptance_sha256": "b6ab6a2b0ec71dec0ba3d167ef747d43f6088922edcb5044b355a9a2dd2b886d"
+    "historical_population_sha256": "dc27127af2bf62e97e4e11d6700c10c8233e8059f048d20681c7b674acb6f137",
+    "historical_acceptance_sha256": "0ca307cab8ea6a32740a9b565f587d71a03e7881958ac0be0c0939f1a3d93391"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -13588,7 +13588,7 @@
     "_PTR_FUN_007a0d6c": 7998828,
     "?FUN_004100c0@seed_004b53d0@@YGIHHH@Z": 4260032,
     "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
-    "?FUN_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0040e1d0@@YAXI@Z": 7871803,
     "?FUN_004b57c0@Owner_004b57c0@seed_004b57c0@@QAEPAIE@Z": 4937664,
     "?FUN_00781d3b@seed_004defa0@@YAXI@Z": 7871803,
@@ -13605,7 +13605,7 @@
     "?FUN_00781d3b@seed_0069b0f0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0069b120@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_006ec220@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00728c30@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00728c30@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_0072c9d0@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00732c80@@YAXI@Z": 7871803,
     "?FUN_00781d3b@seed_00738420@@YAXI@Z": 7871803,

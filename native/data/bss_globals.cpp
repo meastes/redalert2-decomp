@@ -1542,7 +1542,7 @@ alignas(16) unsigned char ra2_bss_1188[240] __asm__("_unknown_malformed_seen_b2a
 alignas(16) unsigned char ra2_bss_1189[16] __asm__("__ZN21WinsockInterfaceClass14unknown_b2ae9cE");  // 0x00B2AE9C WinsockInterfaceClass::unknown_b2ae9c (?unknown_b2ae9c@WinsockInterfaceClass@@2_NA)
 alignas(16) unsigned char ra2_bss_1190[248] __asm__("__ZN21WinsockInterfaceClass14unknown_b2aea0E");  // 0x00B2AEA0 WinsockInterfaceClass::unknown_b2aea0 (?unknown_b2aea0@WinsockInterfaceClass@@2HA)
 alignas(16) unsigned char ra2_bss_1191[40] __asm__("_unknown_b2af1c");  // 0x00B2AF1C unknown_b2af1c (?unknown_b2af1c@@3_NA)
-alignas(16) unsigned char ra2_bss_1192[152] __asm__("_DAT_00b2b33c");  // 0x00B2B33C DAT_00b2b33c
+alignas(16) unsigned char ra2_bss_1192[152] __asm__("_unknown_previous_filter_00b2b33c");  // 0x00B2B33C unknown_previous_filter_00b2b33c
 alignas(16) unsigned char ra2_bss_1193[128] __asm__("_unknown_kick_channel_b2b3c0");  // 0x00B2B3C0 unknown_kick_channel_b2b3c0 (?unknown_kick_channel_b2b3c0@@3PADA)
 alignas(16) unsigned char ra2_bss_1194[1024] __asm__("_unknown_query_b2b420");  // 0x00B2B420 unknown_query_b2b420 (?unknown_query_b2b420@@3PADA)
 alignas(16) unsigned char ra2_bss_1195[16] __asm__("_unknown_cache_empty_b2b624");  // 0x00B2B624 unknown_cache_empty_b2b624 (?unknown_cache_empty_b2b624@@3PAXA)

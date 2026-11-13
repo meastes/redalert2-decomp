@@ -4,8 +4,8 @@
     "id": "population-89",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "cc7116421871f06453dc1c52ac8d1fce93e1fc8cd80e7da3b3ce3658539ac515",
-    "historical_acceptance_sha256": "a31a20cbc602e8a8553a1eee607546e242d4f92457b8ee91b14772e71ba2ed8f"
+    "historical_population_sha256": "26f8a3a3541dc09113c277eaa1d63b95908b889ab72657c18355533b029586ba",
+    "historical_acceptance_sha256": "a86b7310418070deba819259c0ce3faf9f20dd0219b0503127d3039c87bb9d73"
   },
   "references": {
     "?FUN_00431100@": 4395264,
@@ -59,7 +59,7 @@
     "??2@YAPAXI@Z": 7872535,
     "__waypoint_none_00ab6e88": 11234952,
     "__strncpy": 7873488,
-    "?FUN_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
     "___amsg_exit": 7887784,
     "__cell_none_0084ed10": 8711440,
     "__strdup": 7919638,
@@ -97,7 +97,7 @@
     "?operator_delete_00781d3b@seed_00726b20@@YAXI@Z": 7871803,
     "?operator_delete_00781d3b@seed_00726b40@@YAXI@Z": 7871803,
     "?operator_delete_00781d3b@seed_00726b70@@YAXI@Z": 7871803,
-    "?FUN_00781d3b@seed_00728c30@@YAXI@Z": 7871803,
+    "?operator_delete_00781d3b@seed_00728c30@@YAXI@Z": 7871803,
     "?operator_delete_00781d3b@seed_0072af00@@YAXI@Z": 7871803,
     "?operator_delete_00781d3b@seed_0072af30@@YAXI@Z": 7871803,
     "?operator_delete_00781d3b@seed_0072b0c0@@YAXI@Z": 7871803,
