@@ -4,8 +4,8 @@
     "id": "population-3534",
     "inventory_sha256": "c74d856077a2d9004eb8ba8f1ac7b7b97897ff71379672e61dc0197e11c79216",
     "gaps_sha256": "628217bd64c60d4ff822e569525753a8ce0b1e335113e479d02b3847c9af9b84",
-    "historical_population_sha256": "13cba2373e4df85a5cfa3687f02b7808526bc1d08c88e36d87f764e8bb0e68cf",
-    "historical_acceptance_sha256": "1f7dcd44398283092ba49541f6310c986efd7580d377d0a345498a5d7d6fd4db"
+    "historical_population_sha256": "aafcff736003c13309b1c780bab63bff9d8913ea87077a18cca849b383cf0a76",
+    "historical_acceptance_sha256": "db3fec5c5558651cc3b80d5623a9e1c8dcc4c1bb6c1779749ddfd6af49210a62"
   },
   "references": {
     "?unknown_shape_empty_rect_84ed88@@3VRect@@B": 8711560,
@@ -1334,7 +1334,7 @@
     "?Load@SmudgeTypeClass@@UAGJPAUIStream@@@Z": 6849296,
     "?Load@TerrainTypeClass@@UAGJPAUIStream@@@Z": 7231824,
     "?Load@SaveVersionInfo@@QAEJPAUIStorage@@@Z": 6658704,
-    "?Load@UnknownIDSource@@QAEXPAUIStream@@@Z": 6688960,
+    "?Load@ScenarioClass@@QAEXPAUIStream@@@Z": 6688960,
     "?Load@TerrainClass@@UAGJPAUIStream@@@Z": 7226736,
     "?Load@WaypointPathClass@@UAGJPAUIStream@@@Z": 7491664,
     "?ID@?$DynamicVectorClass@PAVSideClass@@@@UAEHPBQAVSideClass@@@Z": 5067200,

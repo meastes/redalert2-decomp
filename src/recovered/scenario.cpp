@@ -219,13 +219,13 @@ void  unknown_timer_atexit_0065b4e0(void)
 }  // namespace seed_0065b4e0
 
 
-// UnknownIDSource::UnknownIDSource() (0x0065B4F0)
+// ScenarioClass::ScenarioClass() (0x0065B4F0)
 // Builds the scenario: generator seeded with 0, timers stopped at zero,
 // empty loadout lists growing by 10, the defaults (Set_Defaults), the special
 // options, tech level 1, no campaign, names, briefing, waypoints, variables
 // or views.
 
-UnknownIDSource::UnknownIDSource()
+ScenarioClass::ScenarioClass()
 {
     Set_Defaults();
     unknown_22fc = false;
@@ -255,9 +255,9 @@ UnknownIDSource::UnknownIDSource()
 }
 
 
-// Not exact (RA2_NON_MATCHING): UnknownIDSource::UnknownIDSource(NoInitClass const &) at 0x0065B780, best score 64.00, 2026-11-13; differs: 45 instructions in the original, 55 in the draft (shape 90.00)
+// Not exact (RA2_NON_MATCHING): ScenarioClass::ScenarioClass(NoInitClass const &) at 0x0065B780, best score 64.00, 2026-11-13; differs: 45 instructions in the original, 55 in the draft (shape 90.00)
 #ifdef RA2_NON_MATCHING
-// UnknownIDSource::UnknownIDSource(NoInitClass const &noinit) (0x0065B780)
+// ScenarioClass::ScenarioClass(NoInitClass const &noinit) (0x0065B780)
 
 // TibSun timer.h: TTimerClass(NoInitClass const & x) : T(x) {}
 template <class T>
@@ -265,7 +265,7 @@ inline TTimerClass<T>::TTimerClass(NoInitClass const &)
 {
 }
 
-UnknownIDSource::UnknownIDSource(NoInitClass const &noinit) :
+ScenarioClass::ScenarioClass(NoInitClass const &noinit) :
     ElapsedTime(noinit),
     MissionTimer(noinit),
     MissionTimerLabel(noinit),
@@ -284,9 +284,9 @@ UnknownIDSource::UnknownIDSource(NoInitClass const &noinit) :
 }
 #endif
 
-// void UnknownIDSource::Set_Defaults() (0x0065B830)
+// void ScenarioClass::Set_Defaults() (0x0065B830)
 
-void UnknownIDSource::Set_Defaults()
+void ScenarioClass::Set_Defaults()
 {
     HomeCell = 98;
     AltHomeCell = 98;
@@ -1050,7 +1050,7 @@ void Clear_Scenario_0065d370()
     TagClass::Clear_All();
     // Expand the existing global-variable setter for the scenario reset loop.
     for (int variable = 0; variable < 50; ++variable) {
-        UnknownIDSource *scenario = unknown_id_source_a3d290;
+        ScenarioClass *scenario = unknown_id_source_a3d290;
         if (variable * sizeof(scenario->Variables[0]) < sizeof(scenario->Variables)) {
                 UnknownScenarioVariable_004B5AB0 &state = scenario->Variables[variable];
                 bool old_value = state.Value;
@@ -1637,7 +1637,7 @@ bool __fastcall Read_Scenario_INI(CCINIClass &ini, bool official)
         file.Set_Name("MISSION.INI");
         if (file.Is_Available(0)) {
             mission.Load(file, false, false);
-            UnknownIDSource *scen = unknown_id_source_a3d290;
+            ScenarioClass *scen = unknown_id_source_a3d290;
             unknown_id_source_a3d290->Name[0] = 0;
             if (mission.Is_Present(unknown_id_source_a3d290->FileName, "Name")) {
                 mission.Get_Unicode(unknown_id_source_a3d290->FileName, "Name", unknown_empty_wide_839d4c, unknown_id_source_a3d290->Name, 45);
@@ -1704,7 +1704,7 @@ bool __fastcall Read_Scenario_INI(CCINIClass &ini, bool official)
     unknown_session_a3d298.Loading_Progress_00672160(35);
     Service_Game_IO_00481fb0();
 
-    UnknownIDSource *scenario = unknown_id_source_a3d290;
+    ScenarioClass *scenario = unknown_id_source_a3d290;
     CCINIClass &rules = *unknown_ini_8396d0;
     int count = Min(rules.Entry_Count("VariableNames"), 50);
     for (int index = 0; index < count; index++) {
@@ -2313,12 +2313,12 @@ int __fastcall Unknown_00660b60(ObjectClass *object,Cell &center,int distance)
 }
 
 
-// void UnknownIDSource::Save(IStream *stream) (0x00660F60)
+// void ScenarioClass::Save(IStream *stream) (0x00660F60)
 // Writes the scenario to a saved game (called by the game save 0x006558B0):
 // the whole object, then the three allowable-unit lists, with the elapsed
 // time stopped while it is written and restarted afterwards.
 
-void UnknownIDSource::Save(IStream *stream)
+void ScenarioClass::Save(IStream *stream)
 {
     Debug_Printf("Scenario Save: ElapsedTimer = %ld\n", ElapsedTime);
     bool stopped = ElapsedTime.Started == -1;
@@ -2335,18 +2335,18 @@ void UnknownIDSource::Save(IStream *stream)
 }
 
 
-// void UnknownIDSource::Load(IStream *stream) (0x006610C0)
+// void ScenarioClass::Load(IStream *stream) (0x006610C0)
 // Reads the scenario back from a saved game (called after Clear_Scenario by
 // the game load 0x00656B85): stops the elapsed time, reads the whole object
 // and rebuilds it in place, reads the three allowable-unit lists, asks for
 // the unit type pointers to be fixed up, fetches the mission timer text again
 // and restarts the elapsed time.
 
-void UnknownIDSource::Load(IStream *stream)
+void ScenarioClass::Load(IStream *stream)
 {
     ElapsedTime.Stop();
     stream->Read(this, sizeof(*this), 0);
-    new (this) UnknownIDSource(NoInitClass());
+    new (this) ScenarioClass(NoInitClass());
     AllowableUnits.Load(stream);
     AllowableUnitMaximums.Load(stream);
     AllowableUnitCounts.Load(stream);
@@ -2363,12 +2363,12 @@ void UnknownIDSource::Load(IStream *stream)
 }
 
 
-// UnknownIDSource's variable setters (0x006612C0, 0x00661560).
+// ScenarioClass's variable setters (0x006612C0, 0x00661560).
 
 // Sets one of the 50 variables at +0x1210 (the global ones; TagClass
 // 0x006B4220 is told of a change) and returns its old value; false for an
 // index out of range.
-bool UnknownIDSource::unknown_6612c0(unsigned index, bool value)
+bool ScenarioClass::unknown_6612c0(unsigned index, bool value)
 {
     if (index < 50) {
         bool old = Variables[index].Value;
@@ -2385,7 +2385,7 @@ bool UnknownIDSource::unknown_6612c0(unsigned index, bool value)
 
 // Sets the global variable of a name (true when there is none; 0x00661310).
 
-bool UnknownIDSource::Set_Global_Variable(char const *name, bool value)
+bool ScenarioClass::Set_Global_Variable(char const *name, bool value)
 {
     int index = Find_Global_Variable(name);
     if (index != -1) {
@@ -2397,7 +2397,7 @@ bool UnknownIDSource::Set_Global_Variable(char const *name, bool value)
 
 // The value of a global variable by index (false out of range; 0x006613B0).
 
-bool UnknownIDSource::Get_Global_Variable(int index, bool *value)
+bool ScenarioClass::Get_Global_Variable(int index, bool *value)
 {
     if (index >= 0 && index < 50) {
         *value = Variables[index].Value;
@@ -2410,7 +2410,7 @@ bool UnknownIDSource::Get_Global_Variable(int index, bool *value)
 // The value of a global variable by name (false when there is none;
 // 0x006613E0).
 
-bool UnknownIDSource::Get_Global_Variable(char const *name, bool *value)
+bool ScenarioClass::Get_Global_Variable(char const *name, bool *value)
 {
     int index = Find_Global_Variable(name);
     if (index == -1) {
@@ -2422,7 +2422,7 @@ bool UnknownIDSource::Get_Global_Variable(char const *name, bool *value)
 
 // The index of the global variable of a name, or -1 (0x00661470).
 
-int UnknownIDSource::Find_Global_Variable(char const *name)
+int ScenarioClass::Find_Global_Variable(char const *name)
 {
     for (int index = 0; index < 50; index++) {
         if (strcmp(name, Variables[index].unknown_00) == 0) {
@@ -2433,13 +2433,13 @@ int UnknownIDSource::Find_Global_Variable(char const *name)
 }
 
 
-// bool UnknownIDSource::Read_Global_Variables(CCINIClass &ini) (0x006614D0)
+// bool ScenarioClass::Read_Global_Variables(CCINIClass &ini) (0x006614D0)
 // Reads the global variable names from [VariableNames] ("index=name", at most
 // 50 entries). Always true.
 
 // Westwood-style macro: each operand is evaluated where it appears.
 
-bool UnknownIDSource::Read_Global_Variables(CCINIClass &ini)
+bool ScenarioClass::Read_Global_Variables(CCINIClass &ini)
 {
     int count = Min(ini.Entry_Count("VariableNames"), 50);
     for (int index = 0; index < count; index++) {
@@ -2453,7 +2453,7 @@ bool UnknownIDSource::Read_Global_Variables(CCINIClass &ini)
 
 // Sets one of the 50 local variables at +0x1A12 (TagClass 0x006B4250 is told
 // of a change) and returns its old value; false for an index out of range.
-bool UnknownIDSource::unknown_661560(unsigned index, bool value)
+bool ScenarioClass::unknown_661560(unsigned index, bool value)
 {
     if (index < 50) {
         bool old = LocalVariables[index].Value;
@@ -2470,7 +2470,7 @@ bool UnknownIDSource::unknown_661560(unsigned index, bool value)
 
 // Sets the local variable of a name (true when there is none; 0x006615B0).
 
-bool UnknownIDSource::Set_Local_Variable(char const *name, bool value)
+bool ScenarioClass::Set_Local_Variable(char const *name, bool value)
 {
     int index = Find_Local_Variable(name);
     if (index != -1) {
@@ -2482,7 +2482,7 @@ bool UnknownIDSource::Set_Local_Variable(char const *name, bool value)
 
 // The value of a local variable by index (false out of range; 0x00661650).
 
-bool UnknownIDSource::Get_Local_Variable(int index, bool *value)
+bool ScenarioClass::Get_Local_Variable(int index, bool *value)
 {
     if (index >= 0 && index < 50) {
         *value = LocalVariables[index].Value;
@@ -2495,7 +2495,7 @@ bool UnknownIDSource::Get_Local_Variable(int index, bool *value)
 // The value of a local variable by name (false when there is none;
 // 0x00661680).
 
-bool UnknownIDSource::Get_Local_Variable(char const *name, bool *value)
+bool ScenarioClass::Get_Local_Variable(char const *name, bool *value)
 {
     int index = Find_Local_Variable(name);
     if (index == -1) {
@@ -2507,7 +2507,7 @@ bool UnknownIDSource::Get_Local_Variable(char const *name, bool *value)
 
 // The index of the local variable of a name, or -1 (0x00661710).
 
-int UnknownIDSource::Find_Local_Variable(char const *name)
+int ScenarioClass::Find_Local_Variable(char const *name)
 {
     for (int index = 0; index < 50; index++) {
         if (strcmp(name, LocalVariables[index].unknown_00) == 0) {
@@ -2518,14 +2518,14 @@ int UnknownIDSource::Find_Local_Variable(char const *name)
 }
 
 
-// bool UnknownIDSource::Read_Variables(CCINIClass &ini) (0x00661770)
+// bool ScenarioClass::Read_Variables(CCINIClass &ini) (0x00661770)
 // Clears the 50 local variable names, then reads [VariableNames] (at most
 // 50 entries, "index=name,value"): the name and, when given, the value.
 // Always true.
 
 // Westwood-style macro: each operand is evaluated where it appears.
 
-bool UnknownIDSource::Read_Variables(CCINIClass &ini)
+bool ScenarioClass::Read_Variables(CCINIClass &ini)
 {
     for (int index = 0; index < 50; index++) {
         LocalVariables[index].unknown_00[0] = 0;
@@ -2547,11 +2547,11 @@ bool UnknownIDSource::Read_Variables(CCINIClass &ini)
 }
 
 
-// bool UnknownIDSource::Write_Variables(CCINIClass &ini) (0x006618B0)
+// bool ScenarioClass::Write_Variables(CCINIClass &ini) (0x006618B0)
 // Rewrites [VariableNames]: each named local variable as "index=name,value".
 // Always true.
 
-bool UnknownIDSource::Write_Variables(CCINIClass &ini)
+bool ScenarioClass::Write_Variables(CCINIClass &ini)
 {
     ini.Clear(unknown_variable_names_section_7a9200);
     for (int index = 0; index < 50; index++) {
@@ -2627,7 +2627,7 @@ int __fastcall unknown_find_free_slot_00661960(UnknownSlotOwner_00661960 *owner)
 }
 
 
-// bool UnknownIDSource::Read_Basic(CCINIClass &ini) (0x00661980)
+// bool ScenarioClass::Read_Basic(CCINIClass &ini) (0x00661980)
 // Reads the scenario's [Basic] settings (the special options, the next
 // scenarios, the movies, the flags, the carried money capped at 1.0, the
 // loadout lists, whose limits and counts are padded to the type count), the
@@ -2641,7 +2641,7 @@ int __fastcall unknown_find_free_slot_00661960(UnknownSlotOwner_00661960 *owner)
 // Westwood-style macro: each operand is evaluated where it appears (the
 // parenthesized operands are load-bearing, VC6_MATCHING_NOTES).
 
-bool UnknownIDSource::Read_Basic(CCINIClass &ini)
+bool ScenarioClass::Read_Basic(CCINIClass &ini)
 {
     Special().Read_INI(ini);
     ini.Get_String("Basic", "NextScenario", NextScenario, NextScenario, sizeof(NextScenario));
@@ -2742,15 +2742,15 @@ bool UnknownIDSource::Read_Basic(CCINIClass &ini)
 }
 
 
-// bool UnknownIDSource::Write_Basic(CCINIClass &ini, bool skip_player) (0x006625B0)
+// bool ScenarioClass::Write_Basic(CCINIClass &ini, bool skip_player) (0x006625B0)
 // Writes the scenario's [Basic] settings (the player, the movies, the carried
 // money and the home cells only when not skip_player), its local variables
 // ([VariableNames], "name,value" by index), the par times ([Ranking]) and the
 // lighting levels ([Lighting], stored in hundredths or thousandths); always
-// true. UnknownIDSource is the scenario object (ScenarioClass in TS).
+// true. ScenarioClass is the scenario object (ScenarioClass in TS).
 // The unit's header statics (0x00663DF0-0x00663FD1) come from these two.
 
-bool UnknownIDSource::Write_Basic(CCINIClass &ini, bool skip_player)
+bool ScenarioClass::Write_Basic(CCINIClass &ini, bool skip_player)
 {
     ini.Clear(unknown_basic_section_7a9204);
     ini.Clear(unknown_basic_section_7a9204, "CivEvac");
@@ -2878,14 +2878,14 @@ int __fastcall CPU_Scaled_Delay_00662d60(int delay)
 
 
 // The next object ID (0x00663170).
-long UnknownIDSource::Next_ID()
+long ScenarioClass::Next_ID()
 {
     return ++UniqueID;
 }
 
 
 // The cell of a waypoint (0x00663180).
-Cell UnknownIDSource::Get_Waypoint_Location(int waypoint) const
+Cell ScenarioClass::Get_Waypoint_Location(int waypoint) const
 {
     return Waypoints[waypoint];
 }
@@ -2899,7 +2899,7 @@ unsigned int Leaf_6631a0::get(unsigned int a1) { return ((Target_6631a0*)(0x8324
 // The centre of a waypoint's cell, raised by the bridge height on a bridge
 // cell (0x006631C0).
 
-CoordStruct UnknownIDSource::Waypoint_Coord(int waypoint) const
+CoordStruct ScenarioClass::Waypoint_Coord(int waypoint) const
 {
     CellClass &cell = Map[Waypoints[waypoint]];
     CoordStruct coord = cell.Center_Coord();
@@ -2911,7 +2911,7 @@ CoordStruct UnknownIDSource::Waypoint_Coord(int waypoint) const
 
 
 // Whether a waypoint is in range and set (0x00663240).
-bool UnknownIDSource::Unknown_00663240(int waypoint) const
+bool ScenarioClass::Unknown_00663240(int waypoint) const
 {
     if (waypoint < 101 && waypoint >= 0 && Waypoints[waypoint] != unknown_geometry_k) {
         return true;
@@ -2923,7 +2923,7 @@ bool UnknownIDSource::Unknown_00663240(int waypoint) const
 // Reads [Waypoints] ("index=x+y*1000"; missing entries are the empty cell)
 // and marks the cells of the set waypoints (0x00663280).
 
-void UnknownIDSource::Read_Waypoints(CCINIClass &ini)
+void ScenarioClass::Read_Waypoints(CCINIClass &ini)
 {
     for (int index = 0; index < 101; index++) {
         char buffer[20];
@@ -2943,7 +2943,7 @@ void UnknownIDSource::Read_Waypoints(CCINIClass &ini)
 
 // Rewrites [Waypoints] from the set waypoints (0x00663350).
 
-void UnknownIDSource::Write_Waypoints(CCINIClass &ini)
+void ScenarioClass::Write_Waypoints(CCINIClass &ini)
 {
     ini.Clear(unknown_waypoints_section_7a9218);
     for (int index = 0; index < 101; index++) {
@@ -3016,7 +3016,7 @@ void Owner_00663420::Get_Waypoint_CellClass_00663420(int index)
 // The name of the first waypoint that is not set ("" when all are;
 // 0x00663440).
 
-char const *UnknownIDSource::Free_Waypoint_Name() const
+char const *ScenarioClass::Free_Waypoint_Name() const
 {
     for (int index = 0; index < 101; index++) {
         if (!Unknown_00663240(index)) {

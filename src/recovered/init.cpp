@@ -183,7 +183,7 @@ int __fastcall Init_Game()
 {
     Debug_Printf("Init Game\n");
 
-    unknown_id_source_a3d290 = new UnknownIDSource;
+    unknown_id_source_a3d290 = new ScenarioClass;
     if (unknown_id_source_a3d290 == 0) {
         Debug_Printf("Failed to instantiate Scenario!\n");
         return -1;

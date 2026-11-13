@@ -106,7 +106,7 @@ extern "C" void __cdecl qsort(void *base, unsigned int count, unsigned int width
 extern "C" char *__cdecl strchr(char const *string, int character);                           // 0x00784130
 extern "C" int __cdecl _stricmp(char const *left, char const *right);                          // 0x00781F20
 int __cdecl Unknown_isspace_00784aa8(short character);                                         // 0x00784AA8
-extern UnknownSessionState unknown_session_a3d298;
+extern SessionClass unknown_session_a3d298;
 extern MapSeedClass unknown_map_seed_a6fd68;
 
 

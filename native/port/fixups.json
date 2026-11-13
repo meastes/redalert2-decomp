@@ -285,7 +285,7 @@
    "source": "src/shared/pcx_cache.hpp",
    "old": "#ifdef PCX_CACHE_DECLARE_DRAWS",
    "new": "#if 1 // native: PCX_CACHE_DECLARE_DRAWS (declaration only; draft 0x68CCE0 defines it)",
-   "why": "The declaration of UnknownBitmapWriter::Draw_0068cce0 is guarded so the exact build's fragile units see no extra member; natively a declaration changes no code, and the launch-path draft 0x0068CCE0 (owner-draw scroll bar/trackbar/button callers) needs it.",
+   "why": "The declaration of SurfaceCacheClass::Draw_0068cce0 is guarded so the exact build's fragile units see no extra member; natively a declaration changes no code, and the launch-path draft 0x0068CCE0 (owner-draw scroll bar/trackbar/button callers) needs it.",
    "verified": true
   },
   {
@@ -396,29 +396,29 @@
   {
    "source": "src/recovered/scenario.cpp",
    "old": "inline void __fastcall Clear_All_Waypoints_00663220(int scenario)",
-   "new": "inline void __fastcall Clear_All_Waypoints_00663220(UnknownIDSource *scenario)",
-   "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
+   "new": "inline void __fastcall Clear_All_Waypoints_00663220(ScenarioClass *scenario)",
+   "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes ScenarioClass::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/scenario.cpp",
    "old": "(unsigned int *)(scenario + 0x632);",
    "new": "(unsigned int *)scenario->Waypoints;   // NATIVE",
-   "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
+   "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes ScenarioClass::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/scenario.cpp",
    "old": "Clear_All_Waypoints_00663220((int)unknown_id_source_a3d290);",
    "new": "Clear_All_Waypoints_00663220(unknown_id_source_a3d290);   // NATIVE",
-   "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
+   "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes ScenarioClass::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/shared/pcx_cache.hpp",
    "old": "#ifdef PCX_CACHE_DECLARE_IMAGES",
    "new": "#if 1 // NATIVE: PCX_CACHE_DECLARE_IMAGES in every unit",
-   "why": "UnknownBitmapWriter's Images dictionary (+0x00, sizeof 0x38; constructor 0x0068BD50) is declared only where PCX_CACHE_DECLARE_IMAGES is defined (label numbering of 0x0073FEE0 in the exact build). The unit defining unknown_bitmap_writer_a76378 (0x005DE850) does not define it, so natively the global got 1 byte of storage and the constructor wrote its 0x38-byte dictionary over the neighbouring ownrdraw globals (ASan global-buffer-overflow at static init, Scout1083). The original object is the full dictionary; every native unit sees it.",
+   "why": "SurfaceCacheClass's Images dictionary (+0x00, sizeof 0x38; constructor 0x0068BD50) is declared only where PCX_CACHE_DECLARE_IMAGES is defined (label numbering of 0x0073FEE0 in the exact build). The unit defining unknown_bitmap_writer_a76378 (0x005DE850) does not define it, so natively the global got 1 byte of storage and the constructor wrote its 0x38-byte dictionary over the neighbouring ownrdraw globals (ASan global-buffer-overflow at static init, Scout1083). The original object is the full dictionary; every native unit sees it.",
    "verified": true
   },
   {
@@ -1500,15 +1500,15 @@
   {
    "source": "src/recovered/mapgen.cpp",
    "old": "namespace seed_00663220 { void __fastcall Clear_All_Waypoints_00663220(int address); }",
-   "new": "namespace seed_00663220 {   // NATIVE: Clear_All_Waypoints written over the real member\nextern \"C\" unsigned int _waypoint_none_00ab6e88;\ninline void __fastcall Clear_All_Waypoints_00663220(UnknownIDSource *scenario)\n{\n    unsigned int *waypoint = (unsigned int *)scenario->Waypoints;\n    for (int remaining = 101; remaining != 0; --remaining) *waypoint++ = _waypoint_none_00ab6e88;\n}\n}",
-   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/scenario/Clear_All_Waypoints.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
+   "new": "namespace seed_00663220 {   // NATIVE: Clear_All_Waypoints written over the real member\nextern \"C\" unsigned int _waypoint_none_00ab6e88;\ninline void __fastcall Clear_All_Waypoints_00663220(ScenarioClass *scenario)\n{\n    unsigned int *waypoint = (unsigned int *)scenario->Waypoints;\n    for (int remaining = 101; remaining != 0; --remaining) *waypoint++ = _waypoint_none_00ab6e88;\n}\n}",
+   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/scenario/Clear_All_Waypoints.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes ScenarioClass::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
    "old": "seed_00663220::Clear_All_Waypoints_00663220(reinterpret_cast<int>(unknown_id_source_a3d290));",
    "new": "seed_00663220::Clear_All_Waypoints_00663220(unknown_id_source_a3d290);   // NATIVE",
-   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/scenario/Clear_All_Waypoints.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
+   "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/scenario/Clear_All_Waypoints.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes ScenarioClass::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {

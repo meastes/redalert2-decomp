@@ -6,7 +6,7 @@
 // bool __fastcall Wait_For_Players_0065c520() (0x0065C520)
 // @ref ??_C@_0CN@LDAF@Carrier?5Detect?5is?5false?4?5Abortin@=007f1f3c
 // @ref ??_C@_0DI@OCKB@Player?5?$CFs?5failed?5to?5make?5it?5into@=007f1f04
-// @ref ?Am_I_Master@UnknownSessionState@@QAE_NPAVHouseClass@@@Z=0066f150
+// @ref ?Am_I_Master@SessionClass@@QAE_NPAVHouseClass@@@Z=0066f150
 // @ref ?Average_Progress@ProgressScreenClass@@QAENXZ=0061f8c0
 // @ref ?Destroy_Connection_005bb5d0@@YIXHH@Z=005bb5d0
 // @ref __real@8@3ffeffbe76c8b4395800=007a9220

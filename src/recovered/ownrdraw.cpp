@@ -82,7 +82,7 @@
 // destructor (the next draft), which jumps to the destructor (0x68BE30).
 #include "shared/pcx_cache.hpp"
 
-UnknownBitmapWriter unknown_bitmap_writer_a76378;
+SurfaceCacheClass unknown_bitmap_writer_a76378;
 
 
 // atexit destructor (0x005DE870, _$E) of unknown_bitmap_writer_a76378: emitted by the definition in

@@ -1518,7 +1518,7 @@
   },
   {
    "entry": "0x0065B780",
-   "name": "UnknownIDSource::UnknownIDSource(NoInitClass const &)",
+   "name": "ScenarioClass::ScenarioClass(NoInitClass const &)",
    "origin_class": "unmatched",
    "plan": "behaviour rewrite",
    "exact": false,
@@ -1598,7 +1598,7 @@
   },
   {
    "entry": "0x006631A0",
-   "name": "UnknownIDSource::unknown_6631a0 (the cell of a waypoint)",
+   "name": "ScenarioClass::unknown_6631a0 (the cell of a waypoint)",
    "origin_class": "unmatched",
    "plan": "behaviour rewrite",
    "exact": false,
@@ -2338,7 +2338,7 @@
   },
   {
    "entry": "0x00672140",
-   "name": "UnknownSessionState::Unknown_00672140",
+   "name": "SessionClass::Unknown_00672140",
    "origin_class": "unmatched",
    "plan": "behaviour rewrite",
    "exact": false,
@@ -2348,7 +2348,7 @@
   },
   {
    "entry": "0x006715C0",
-   "name": "UnknownSessionState::Trap_Object_006715c0",
+   "name": "SessionClass::Trap_Object_006715c0",
    "origin_class": "unmatched",
    "plan": "behaviour rewrite",
    "exact": false,
@@ -2458,7 +2458,7 @@
   },
   {
    "entry": "0x00663400",
-   "name": "UnknownIDSource::Set_Waypoint_Location",
+   "name": "ScenarioClass::Set_Waypoint_Location",
    "origin_class": "unmatched",
    "plan": "behaviour rewrite",
    "exact": false,
@@ -2974,7 +2974,7 @@
   },
   {
    "entry": "0x006729F0",
-   "name": "UnknownSessionState::Value_0124_006729f0",
+   "name": "SessionClass::Value_0124_006729f0",
    "symbol": "",
    "origin_class": "unrecovered",
    "plan": "behaviour rewrite",
@@ -2985,7 +2985,7 @@
   },
   {
    "entry": "0x00672A10",
-   "name": "UnknownSessionState::Value_011c_00672a10",
+   "name": "SessionClass::Value_011c_00672a10",
    "symbol": "",
    "origin_class": "unrecovered",
    "plan": "behaviour rewrite",
@@ -3084,7 +3084,7 @@
   },
   {
    "entry": "0x00672F20",
-   "name": "UnknownSessionState::Unknown_00672F20",
+   "name": "SessionClass::Unknown_00672F20",
    "symbol": "",
    "origin_class": "accepted seed under a scaffold name",
    "plan": "behaviour rewrite",

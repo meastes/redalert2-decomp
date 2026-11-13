@@ -40,7 +40,7 @@ void __fastcall Unit_Unknown_Shake_00482e00(int)
 // names, the four name functions are unrecovered). From the pass-6a
 // decompiles: the style (+0x04: 1 load, 2 save, 3 delete) and the
 // description (+0x0C: the save's, by default the scenario's name
-// UnknownIDSource +0x940) are set, then Dialog 0x0053B770 runs; the names are
+// ScenarioClass +0x940) are set, then Dialog 0x0053B770 runs; the names are
 // the string table's labels (0x0053C970..0x0053C9D0).
 #include "shared/map_seed.hpp"
 #include "shared/id_source.hpp"

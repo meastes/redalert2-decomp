@@ -4,8 +4,8 @@
     "id": "population-2784",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "a2d1e3334dce95219452e9671c19e534c708a750944677b9cf8f88b3dc69d755",
-    "historical_acceptance_sha256": "e8936c13f2ebd35247d87fb950128821b6db235c0d463fe53a20d07662677ecd"
+    "historical_population_sha256": "6faf47f89206995d7d9e0e7890b7e90376e04bf7582503607f6e7563aa68e800",
+    "historical_acceptance_sha256": "a515eb7cf818076bf7ba24ff01c37e5fd5e0542de1a917a4d5631aa0cb9d75aa"
   },
   "references": {
     "?target@Call_402190_0@@QAEIXZ": 4198400,
@@ -995,7 +995,7 @@
     "?Load@SaveVersionInfo@@QAEJPAUIStorage@@@Z": 6658704,
     "__real@8@bfffc90fdaa22168c000": 8032208,
     "__real@8@40048000000000000000": 8051888,
-    "?Load@UnknownIDSource@@QAEXPAUIStream@@@Z": 6688960,
+    "?Load@ScenarioClass@@QAEXPAUIStream@@@Z": 6688960,
     "?Load@TerrainClass@@UAGJPAUIStream@@@Z": 7226736,
     "__real@8@400fc350000000000000": 8048696,
     "?Load@WaypointPathClass@@UAGJPAUIStream@@@Z": 7491664,

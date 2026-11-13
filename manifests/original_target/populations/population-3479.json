@@ -4,8 +4,8 @@
     "id": "population-3479",
     "inventory_sha256": "77a448df21360e20e42a6fcc24dfef47525ec671c5d78ea1996f597fc33430f8",
     "gaps_sha256": "3d709b33ffd7880c68b9bf7fe0b8bae3e28003065de7050d5d6bf7d1ed88c7ca",
-    "historical_population_sha256": "e720598a7f5b17a40e413dc61da5e6cd130c0524dfeee148d2b41caf53ffa2c2",
-    "historical_acceptance_sha256": "7e4bfdb11fa00ad4973378b3686f4a4a8a9599c670cef23eaad3448a99d7cf37"
+    "historical_population_sha256": "eb4d4d19dec325e919f58fad76eea8cf4221b71e084d8f4ff8c0e0171a21c9b3",
+    "historical_acceptance_sha256": "b125fe8176bf011d385314a89c4ac1a8429b7bd025ac91da2b5c1607245ba53c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1586,7 +1586,7 @@
     "?Get_Savefile_Info@@YI_NPBDAAVSaveVersionInfo@@@Z": 6651808,
     "?Load@SaveVersionInfo@@QAEJPAUIStorage@@@Z": 6658704,
     "?Init@ProgressScreenClass@@QAEXNDPAUHWND__@@@Z": 6417792,
-    "?Load@UnknownIDSource@@QAEXPAUIStream@@@Z": 6688960,
+    "?Load@ScenarioClass@@QAEXPAUIStream@@@Z": 6688960,
     "?Draw_It@ProgressScreenClass@@QAEXUPoint2D@@@Z": 6422608,
     "__imp__RegQueryInfoKeyA@48": 7970816,
     "__imp__RegEnumKeyExA@32": 7970844,
@@ -1840,7 +1840,7 @@
     "?Load@GraphicMenu@@SIPAV1@AAVINIClass@@ABVWstring@@@Z": 5104512,
     "?Set@RGBClass@@QAEAAV1@ABV1@M@Z": 6540784,
     "??9Cell@@QBE_NABV0@@Z": 5823312,
-    "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
+    "_?entry@?1??Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
     "_?name@?1??Theme_File_Name@ThemeClass@@QAEPBDH@Z@4PADA": 11274328,
     "?Load@ThemeClass@@QAEJPAUIStream@@@Z": 7242560,
     "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,

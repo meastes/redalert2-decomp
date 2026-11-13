@@ -209,7 +209,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
 // @ref ?Unknown_005c9320@@YI_NPAUNodeNameType@@@Z=005c9320
 // @ref ?Unknown_005c9700@@YAXXZ=005c9700
 // @ref ?Unknown_005cd030@@YIXPAUHWND__@@_N@Z=005cd030
-// @ref ?Unknown_00672F20@UnknownSessionState@@QAEXH@Z=00672f20
+// @ref ?Unknown_00672F20@SessionClass@@QAEXH@Z=00672f20
 // @ref ?Char_To_Wide_006fa0c0@@YIXPAGPBDH@Z=006fa0c0
 // @ref ?Wide_To_Narrow_006fa120@@YIPADPBG@Z=006fa120
 // @ref ?Unknown_00735B10@@YIPAUHWND__@@XZ=00735b10
@@ -242,7 +242,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
 // @ref ?unknown_player_b29cf0@@3PAUWolPlayerData@@A=00b29cf0
 // @ref ?unknown_player_slots_a3fa98@@3PAPAUNodeNameType@@A=00a3fa98
 // @ref ?unknown_players_a3fa7c@@3V?$DynamicVectorClass@PAUNodeNameType@@@@A=00a3fa7c
-// @ref ?unknown_session_a3d298@@3UUnknownSessionState@@A=00a3d298
+// @ref ?unknown_session_a3d298@@3USessionClass@@A=00a3d298
 // @ref ?unknown_session_a3d29c@@3PAVUnknownSessionA3D29C@@A=00a3d29c
 // @ref ?unknown_users_b2a728@@3VWolUserArray@@A=00b2a728
 // @ref ?unknown_wstring_b26cb8@@3VWstring@@A=00b26cb8

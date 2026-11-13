@@ -1215,13 +1215,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN19UnknownBitmapWriter13Draw_0068cf90ERK4RectP7SurfaceS4_S4_Phiii",
-   "name": "UnknownBitmapWriter::Draw_0068cf90(Rect const&, Surface*, Surface*, Surface*, unsigned char*, int, int, int)",
+   "symbol": "__ZN17SurfaceCacheClass13Draw_0068cf90ERK4RectP7SurfaceS4_S4_Phiii",
+   "name": "SurfaceCacheClass::Draw_0068cf90(Rect const&, Surface*, Surface*, Surface*, unsigned char*, int, int, int)",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN19UnknownBitmapWriter17CacheBMP_0068c040EPKcPvii",
-   "name": "UnknownBitmapWriter::CacheBMP_0068c040(char const*, void*, int, int)",
+   "symbol": "__ZN17SurfaceCacheClass17CacheBMP_0068c040EPKcPvii",
+   "name": "SurfaceCacheClass::CacheBMP_0068c040(char const*, void*, int, int)",
    "cls": "cxx-function"
   },
   {

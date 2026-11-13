@@ -4,7 +4,7 @@
 // Recovered source text by our lanes/workers; never exact-match credit. Tracked by
 // Scout1061 (native/drafts.json). Not original bytes.
 // @ref ?unknown_session_a3d298@@3VUnknownSessionState@@A=00a3d298
-// @ref ?Unknown_00672F10@UnknownSessionState@@QAEEXZ=00672f10
+// @ref ?Unknown_00672F10@SessionClass@@QAEEXZ=00672f10
 // @ref ?unknown_7add6c@OwnerDraw@@3HA=007add6c
 // @ref ?unknown_7add78@OwnerDraw@@3HA=007add78
 // @ref ?unknown_8523e0@@3HA=008523e0

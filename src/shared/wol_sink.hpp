@@ -1016,7 +1016,7 @@ bool __fastcall Unknown_0075a920();
 extern "C" wchar_t *__cdecl wcscpy(wchar_t *destination, wchar_t const *source);
 extern "C" unsigned long __stdcall ntohl(unsigned long value);
 
-// The PCX image cache (UnknownBitmapWriter, 0x00A76378): shared/pcx_cache.hpp.
+// The PCX image cache (SurfaceCacheClass, 0x00A76378): shared/pcx_cache.hpp.
 extern WOL::Channel unknown_pending_channel_b26a60;
 extern int unknown_connection_result_b2ac10;
 extern bool unknown_b2abd8;

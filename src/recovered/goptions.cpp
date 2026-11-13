@@ -77,7 +77,7 @@
 
 // void Unknown_004DD7D0() (0x004DD7D0): the in-game options menu (Red Alert's GameOptionsClass::Process).
 
-void __fastcall Unknown_0063B090(UnknownIDSource *scenario);    // 0x0063B090
+void __fastcall Unknown_0063B090(ScenarioClass *scenario);    // 0x0063B090
 
 void Unknown_004DD7D0()
 {

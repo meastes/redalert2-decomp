@@ -16772,7 +16772,7 @@
     "entry": "0065e730",
     "bytes": 43,
     "population": "population-42",
-    "source": "src/recovered/classes/UnknownIDSource/Set_Scenario_Name.cpp",
+    "source": "src/recovered/classes/ScenarioClass/Set_Scenario_Name.cpp",
     "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
@@ -16780,7 +16780,7 @@
     "entry": "00662e00",
     "bytes": 872,
     "population": "population-2782",
-    "source": "src/recovered/classes/UnknownIDSource/Compute_CRC.cpp",
+    "source": "src/recovered/classes/ScenarioClass/Compute_CRC.cpp",
     "cause": "frozen in another population's inventory pass (population-2782)"
    },
    {
