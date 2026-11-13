@@ -4,8 +4,8 @@
     "id": "population-4363",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "c3901274cc2322cdf7cab1c3b844ff090a634c16f3e892722aef2a09fcc89ce0",
-    "historical_acceptance_sha256": "f31b4d1a9acd659a23d3f40dd455132de298f0be83f385248158a9ad29aadb10"
+    "historical_population_sha256": "11a5f57927cf78c6524ab3d6881d1c46b76f8a1d3a6c5434985e53fc58f2b3de",
+    "historical_acceptance_sha256": "35a9b315b464309887653f9f146ddcf9ed028949638dfa68dd668b4eb771b0ca"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -7499,7 +7499,7 @@
     "?Set_Date_Time@RAMFileClass@@UAE_NK@Z": 6522432,
     "?Set_Date_Time@RawFileClass@@UAE_NK@Z": 6525680,
     "?Set_Decrement@LineTrail@@QAEXH@Z": 5477648,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "?Set_Digest@MultiMission@@QAEXPBD@Z": 6758480,
     "?Set_Dumbass@VeterancyClass@@QAEX_N@Z": 7419104,
     "?Set_Edit_Focus@MessageListClass@@QAEXXZ": 5985248,
@@ -9540,7 +9540,6 @@
     "?unknown_session_a40054@@3HA": 10747988,
     "?unknown_session_difficulty_a3d2d8@@3HA": 10736344,
     "?unknown_session_fog_a3d33f@@3_NA": 10736447,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
     "?unknown_shift_852fb8@@3HA": 8728504,
     "?unknown_shift_852fbc@@3HA": 8728508,
     "?unknown_shift_852fc0@@3HA": 8728512,

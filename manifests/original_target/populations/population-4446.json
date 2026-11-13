@@ -4,8 +4,8 @@
     "id": "population-4446",
     "inventory_sha256": "5e20ec39298e280d4924dd5aa169c20bcd6929450c094e046d7c53020a73912b",
     "gaps_sha256": "5b85277ac6c6ea5a02570a128783f681b43dee3356c8cf81d51e87847c283d10",
-    "historical_population_sha256": "c1061f3bcad24199126acee9be55b8c0f78bd4862361df7f93f50e744d917d17",
-    "historical_acceptance_sha256": "3618b0e7d305dd34d2e6a114432047ab97abeaea7d060a32cae1675792ba26b0"
+    "historical_population_sha256": "683eb479b68297a761930d329e8e79eac2684368e2fb038e4b1a0e6b46011e3f",
+    "historical_acceptance_sha256": "69a067c315175572f24efe3e5865703129a1fbf2a73f95513f96cf4fb70b0485"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12261,7 +12261,7 @@
     "?Map_Character@MonoClass@@QBEDD@Z": 5892448,
     "__imp__GetVersion@0": 7971464,
     "__imp__GetVersion": 7971464,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "?Unknown_00671F00@MultiMission@@QAE_NH@Z": 6758144,
     "?Unknown_00671F90@MultiMission@@QAEHXZ": 6758288,
     "?Unknown_006720C0@MultiMission@@QAE_NXZ": 6758592,
@@ -12269,7 +12269,6 @@
     "?Set_Filename@MultiMission@@QAEXPBD@Z": 6758384,
     "?Set_Digest@MultiMission@@QAEXPBD@Z": 6758480,
     "?Set_Official@MultiMission@@QAEX_N@Z": 6758576,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
     "?Get_Next@LinkClass@@UBEPAV1@XZ": 5476384,
     "??_7TextLabelClass@@6B@": 8051916,
     "??_GTextLabelClass@@UAEPAXI@Z": 7280624,

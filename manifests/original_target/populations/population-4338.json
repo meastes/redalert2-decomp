@@ -4,8 +4,8 @@
     "id": "population-4338",
     "inventory_sha256": "fa287561134d029ebc5a267c4f3deebdeff573c0f000549b10db41d1864eaae7",
     "gaps_sha256": "bd81d327a8f43f18b0d1d6b327bd664cccff8364330dfaa2fd052e0fff4091de",
-    "historical_population_sha256": "a6eb1b4cdb3f0af8fecca40622b280643a79d73f4023ac4a38840dcdb95cc56a",
-    "historical_acceptance_sha256": "a3da0ee508b4bf395cdf83f22366a846133c46c32504144e10a8ca420f314c2d"
+    "historical_population_sha256": "8abb0701f294e2cce600b7a57172ec864f055470820e27162b1310ca1d60cb09",
+    "historical_acceptance_sha256": "88223a4d085fc5aeb0798d11b8beb63fd7f82323ded562db644bf3c544932b17"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9745,7 +9745,7 @@
     "?Send_Ready_005974f0@ModemGuest@@QAEXXZ": 5862640,
     "?unknown_combo_selected_data_005c99d0@@YIHPAUHWND__@@HH@Z": 6068688,
     "?unknown_text_770430@UnknownWideText_005c3450@@QBEPBGXZ": 7799856,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "?unknown_call_73fee0_default@@YAXXZ": 7607024,
     "?DialogStackCount@@3HA": 11689440,
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
@@ -10051,7 +10051,6 @@
     "?unknown_lobby_map_name_a72a68@@3PAGA": 10955368,
     "?Unknown_005bbd10@@YA_NXZ": 6012176,
     "?Unknown_0059c880@@YA_NXZ": 5884032,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
     "__imp__BinkDDSurfaceType@4": 7972252,
     "?Phone_Dialog_Proc@@YGHPAUHWND__@@IIJ@Z": 6347248,
     "?Build_Phone_Listbox@PhoneEdit@@QAEXXZ": 6348352,

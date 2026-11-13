@@ -2480,7 +2480,7 @@ int __fastcall Make_Random_Map_005c84e0()
         unknown_multi_missions_a3d8d8.Add(mission);
         delete crc;
     } else {
-        unknown_multi_missions_a3d8d8[index]->Set_Description_00671FA0(RandomMapGen.SeedData.DescriptionBuffer);
+        unknown_multi_missions_a3d8d8[index]->Set_Description(RandomMapGen.SeedData.DescriptionBuffer);
     }
     return index;
 }
