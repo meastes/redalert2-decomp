@@ -5,6 +5,61 @@
 // stay in their own files.
 
 
+// 0x005ab5a0: function not yet identified
+//
+// Owner: MultiplayerSiege, stores the MultiplayerSiege vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 52 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 * __thiscall FUN_005ab5a0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5,undefined4 param_6,undefined4 param_7)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005ab5a0 {
+
+struct Callee_005b6cd0 { void FUN_005b6cd0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned char param_6, unsigned int param_7); };
+extern "C" void* PTR_FUN_007a6b8c;
+
+struct Owner_005ab5a0 { unsigned int * FUN_005ab5a0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7); };
+
+unsigned int * Owner_005ab5a0::FUN_005ab5a0(unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    ((Callee_005b6cd0*)(param_1))->FUN_005b6cd0((unsigned int)(param_2), (unsigned int)(param_3), (unsigned int)(param_4), (unsigned int)(param_5), (unsigned char)(param_6), (unsigned int)(param_7));
+    *param_1 = (unsigned int)(&PTR_FUN_007a6b8c);
+    return param_1;
+}
+
+}  // namespace seed_005ab5a0
+
+
+// 0x005ab5e0: function not yet identified
+//
+// Owner: MultiplayerSiege, stores the MultiplayerSiege vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 11 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_005ab5e0(undefined4 *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005ab5e0 {
+
+extern void __fastcall FUN_005b6e20(void);
+extern "C" void* PTR_FUN_007a6b8c;
+
+void __fastcall FUN_005ab5e0(unsigned int *param_1)
+{
+    *param_1 = (unsigned int)(&PTR_FUN_007a6b8c);
+    FUN_005b6e20();
+    return;
+}
+
+}  // namespace seed_005ab5e0
+
+
 // bool MultiplayerSiege::AssignTeams() -- 0x005AB5F0 (the MultiplayerSiege unit)
 // Slot 4: after the base step (0x005B7350) the first player defends (team
 // 1); the loop over the rest assigns team 2 to the second entry only (as
@@ -81,6 +136,10 @@ bool MultiplayerSiege::AssignTeamsAtStart()
 {
     return MultiplayerGameMode::AssignTeamsAtStart();
 }
+
+
+class Leaf_5ab750 { public: bool get(); };
+bool Leaf_5ab750::get() { return false; }
 
 
 // bool MultiplayerSiege::UnfixAlliances() -- 0x005AB760
@@ -189,3 +248,38 @@ bool MultiplayerSiege::SpawnBaseUnits(HouseClass *house, int *money)
     }
     return false;
 }
+
+
+// 0x005abba0: function not yet identified
+//
+// Owner: MultiplayerSiege, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_005abba0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005abba0 {
+
+extern void __fastcall FUN_005b6e20(void);
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007a6b8c;
+
+struct Owner_005abba0 { unsigned int * FUN_005abba0(unsigned char param_2); };
+
+unsigned int * Owner_005abba0::FUN_005abba0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007a6b8c);
+    FUN_005b6e20();
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_005abba0

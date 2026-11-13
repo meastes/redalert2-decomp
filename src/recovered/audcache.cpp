@@ -37,6 +37,26 @@ done:
 }
 
 
+// 0x00401fb0: function not yet identified
+//
+// Body: 4 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall FUN_00401fb0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00401fb0 {
+
+unsigned int __fastcall FUN_00401fb0(int object_address)
+{
+    return *(unsigned int *)(object_address + 0xc);
+}
+
+}  // namespace seed_00401fb0
+
+
 // void __fastcall Audio_Bank_Destroy(AudioBank *bank) -- 0x00401B00
 // Purpose: destroys every entry of the bank (0x00401FC0, expanded inline),
 // then its pools and the bank.
@@ -72,6 +92,32 @@ AudioBankEntry *__fastcall Audio_Bank_Find(AudioBank *bank, int id)
     }
     return 0;
 }
+
+
+// 0x00401be0: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_00401be0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00401be0 {
+
+void __fastcall FUN_00401be0(int bank_address)
+{
+    unsigned int *entry_words;
+
+    for (entry_words = *(unsigned int **)(bank_address + 0xc); entry_words != (unsigned int *)(bank_address + 0xc);
+            entry_words = (unsigned int *)*entry_words) {
+        entry_words[6] = 0;
+    }
+    return;
+}
+
+}  // namespace seed_00401be0
 
 
 // AudioBankEntry *Audio_Bank_Load(AudioBank *bank, int id) (0x00401C00)
@@ -197,4 +243,32 @@ void __fastcall Audio_Bank_Entry_Destroy(AudioBankEntry *entry)
     }
     entry->Source.Finish();
     Audio_Pool_Free(entry->Owner->Entries, entry);
+}
+
+
+// 0x00402020: function not yet identified
+//
+// Body: 4 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall FUN_00402020(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00402020 {
+
+unsigned int __fastcall FUN_00402020(int object_address)
+{
+    return *(unsigned int *)(object_address + 0x14);
+}
+
+}  // namespace seed_00402020
+
+
+// AudioSource *AudioBankEntry::Get_Source() (0x00402030): the entry's sound (+0x1C).
+
+AudioSource *__fastcall AudioBankEntry::Get_Source()
+{
+    return &Source;
 }

@@ -1246,6 +1246,34 @@ void WideString::Copy_Padded(unsigned short *buffer, unsigned size) const
 }
 
 
+// 0x00770330: function not yet identified
+//
+// Body: 26 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_00770330(int *param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00770330 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+
+void __fastcall FUN_00770330(int *param_1)
+{
+    if (*param_1 != 0) {
+        FUN_00781d3b((unsigned int)(*param_1));
+    }
+    *param_1 = 0;
+    return;
+}
+
+}  // namespace seed_00770330
+
+
 // unsigned short const *WideString::Get() const (0x007703F0)
 // The text, or an empty string when null.
 
@@ -1253,6 +1281,76 @@ unsigned short const *WideString::Get() const
 {
     return Buffer != 0 ? Buffer : (unsigned short const *)L"";
 }
+
+
+// 0x00770400: function not yet identified
+//
+// Body: 39 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined2 __thiscall FUN_00770400(int *param_1,uint param_2)
+// Callees with accepted source:
+//   FUN_00783605 -> src/recovered/00783605.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00770400 {
+
+extern unsigned int  FUN_00783605(short *param_1);
+
+struct Owner_00770400 { unsigned short FUN_00770400(unsigned int param_2); };
+
+unsigned short Owner_00770400::FUN_00770400(unsigned int param_2)
+{
+    int * param_1 = (int *)this;
+    unsigned int uVar1;
+
+    uVar1 = (unsigned int)(FUN_00783605((short *)(*param_1)));
+    if (param_2 < uVar1) {
+        return *(unsigned short *)(*param_1 + param_2 * 2);
+    }
+    return 0;
+}
+
+}  // namespace seed_00770400
+
+
+class Leaf_770430 { public: unsigned int get(); };
+unsigned int Leaf_770430::get() { unsigned int ecx=(unsigned int)this, eax=0, edx=0; unsigned char al=0; eax = *(unsigned int*)(ecx); if ((eax & eax) != 0) goto L77043b; eax = 0x839d4c; L77043b:; return eax; }
+
+
+// 0x00770440: function not yet identified
+//
+// Body: 39 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined2 __thiscall FUN_00770440(int *param_1,uint param_2)
+// Callees with accepted source:
+//   FUN_00783605 -> src/recovered/00783605.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00770440 {
+
+extern unsigned int  FUN_00783605(short *param_1);
+
+struct Owner_00770440 { unsigned short FUN_00770440(unsigned int param_2); };
+
+unsigned short Owner_00770440::FUN_00770440(unsigned int param_2)
+{
+    int * param_1 = (int *)this;
+    unsigned int uVar1;
+
+    uVar1 = (unsigned int)(FUN_00783605((short *)(*param_1)));
+    if (param_2 < uVar1) {
+        return *(unsigned short *)(*param_1 + param_2 * 2);
+    }
+    return 0;
+}
+
+}  // namespace seed_00770440
 
 
 // unsigned short WideString::Get_Char(unsigned index) const (0x00770470):

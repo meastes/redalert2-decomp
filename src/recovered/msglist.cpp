@@ -411,6 +411,36 @@ void MessageListClass::Remove_Edit()
 }
 
 
+class Leaf_5b55e0 { public: unsigned int Get_Edit_Buf_005b55e0(); };
+unsigned int Leaf_5b55e0::Get_Edit_Buf_005b55e0() { unsigned int message_list_address = (unsigned int)this; unsigned int buffer_value; unsigned int unused_value; buffer_value = *(unsigned int*)(message_list_address + 0x2b4); buffer_value = message_list_address + buffer_value*2 + 0x28; return buffer_value; }
+
+
+// 0x005b55f0: function not yet identified
+//
+// Body: 20 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall FUN_005b55f0(int param_1,undefined4 param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005b55f0 {
+
+struct Owner_005b55f0 { void Set_Edit_Color_005b55f0(unsigned int color); };
+
+void Owner_005b55f0::Set_Edit_Color_005b55f0(unsigned int color)
+{
+    int message_list_address = (int)this;
+    if (*(char *)(message_list_address + 0x19) != '\0') {
+        *(unsigned int *)(*(int *)(message_list_address + 0x24) + 0x34) = color;
+    }
+    return;
+}
+
+}  // namespace seed_005b55f0
+
+
 // int MessageListClass::Update_Messages() (0x005B5610)
 // Drops every message whose time has come (freeing its text slot), and when any went restacks the rest from the top.
 

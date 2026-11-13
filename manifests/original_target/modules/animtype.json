@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 761,
+ "compile_group": 747,
  "code": [
   {
    "symbol": "??0AnimTypeClass@@QAE@ABVNoInitClass@@@Z",
@@ -109,6 +109,12 @@
    "padding_bytes": 15
   },
   {
+   "symbol": "?FUN_00426760@seed_00426760@@YAIXZ",
+   "entry": "00426760",
+   "body_bytes": 4,
+   "padding_bytes": 12
+  },
+  {
    "symbol": "?Kind_Of@AnimTypeClass@@UBEHXZ",
    "entry": "00426770",
    "body_bytes": 6,
@@ -145,7 +151,7 @@
    "padding_bytes": 1
   }
  ],
- "code_bytes": 5952,
+ "code_bytes": 5968,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -2698,17 +2704,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00426760",
    "bytes": 4,
    "population": "population-42",
-   "source": "src/recovered/classes/ObjectTypeClass/00426760.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 24,
  "data_unproven": [
   {
@@ -2730,8 +2735,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 1,
-  "bytes": 4
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

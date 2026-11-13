@@ -10,8 +10,14 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 840,
+ "compile_group": 826,
  "code": [
+  {
+   "symbol": "?FUN_004ff1f0@seed_004ff1f0@@YA_NXZ",
+   "entry": "004ff1f0",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
   {
    "symbol": "?Read_004ff200@WolRegistryOptions@@QAE_NXZ",
    "entry": "004ff200",
@@ -43,21 +49,21 @@
    "padding_bytes": 0
   }
  ],
- "code_bytes": 592,
+ "code_bytes": 608,
  "data": [
   {
    "symbol": "??_C@_07BFAH@Options?$AA@",
    "address": "007dae94",
    "bytes": 8,
    "kind": "string",
-   "section": 3
+   "section": 5
   },
   {
    "symbol": "??_C@_0BK@MEEM@SOFTWARE?2Westwood?2WOLAPI?2?$AA@",
    "address": "007dae9c",
    "bytes": 26,
    "kind": "string",
-   "section": 4
+   "section": 6
   }
  ],
  "data_ranges": [],
@@ -334,6 +340,10 @@
  ],
  "references_out": [
   {
+   "symbol": "?FUN_004ff1e0@seed_004ff1f0@@YAIXZ",
+   "address": "004ff1e0"
+  },
+  {
    "symbol": "__imp__RegCloseKey@4",
    "address": "0079a004"
   },
@@ -365,7 +375,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "004ff1f0",
+   "bytes": 11,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -413,15 +431,7 @@
    "bytes": 2,
    "population": "population-42",
    "source": "src/recovered/004ff1e0.cpp",
-   "cause": "held by population-42 under another option set (/O1 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "004ff1f0",
-   "bytes": 11,
-   "population": "population-3817",
-   "source": "src/recovered/004ff1f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "cause": "held by population-42; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 12,
@@ -429,8 +439,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 7,
-  "bytes": 612
+  "rows": 6,
+  "bytes": 601
  },
  "residual_flipped": {
   "rows": 0,

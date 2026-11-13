@@ -88,6 +88,26 @@ class Leaf_40d110 { public: unsigned int get(unsigned int unused_argument); };
 unsigned int Leaf_40d110::get(unsigned int unused_argument) { unsigned int unused_this_address = (unsigned int)this; unsigned int return_value; unsigned int unused_value; return_value = 1; return return_value; }
 
 
+// 0x0040d130: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 5 sites (data).
+// Ghidra prototype: void FUN_0040d130(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0040d130 {
+
+void  FUN_0040d130(void)
+{
+    return;
+}
+
+}  // namespace seed_0040d130
+
+
 // ScrollClass::Init_IO (0x0040D140)
 // Inline virtual (forwards to the base class) emitted with the ScrollClass vtable.
 // No source of its own: emitted by this unit (population-2484).

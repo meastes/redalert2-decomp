@@ -4,8 +4,8 @@
     "id": "population-4363",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "b27320ef64a275eb5ed39c8dd03ddf192de68dc845d43aedc5d6ab42b6af3b23",
-    "historical_acceptance_sha256": "e026e9716de80e5014828020767575308f1d1efbc815b601a1efed0aff3e1c35"
+    "historical_population_sha256": "f95ab99778194fc46f2707fb3a46ef33174535ece8eb94038f5fd6e10e7bca24",
+    "historical_acceptance_sha256": "78f21062afc67b4f458f2d38b263e1b21c26adc67d5a260277aaf913c0242694"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -9940,7 +9940,39 @@
     "??_R0?AVTabClass@@@8": 8181536,
     "??_R0?AVVoxelAnimClass@@@8": 8360976,
     "??_R0?AVWinModemClass@@@8": 8374768,
-    "__ramp_corners": 8339828
+    "__ramp_corners": 8339828,
+    "??_7LayerClass@@6B@": 7989352,
+    "??_ELayerClass@@UAEPAXI@Z": 4844672,
+    "??_GLayerClass@@UAEPAXI@Z": 4844672,
+    "?Audio_Event_Handle_Event_00406140@": 4219200,
+    "?Audio_Event_Handle_Event_00406140@seed_00406140@@YIHPAH@Z": 4219200,
+    "?Audio_Event_Handle_Set_00406100@": 4219136,
+    "?Audio_Event_Handle_Set_00406100@seed_00406100@@YIXPAHHH@Z": 4219136,
+    "?Audio_Event_Set_Flag_8_004052f0@": 4215536,
+    "?Audio_Event_Set_Flag_8_004052f0@seed_004052f0@@YIXH@Z": 4215536,
+    "?Audio_Event_Type_Flags_00405140@": 4215104,
+    "?Audio_Event_Type_Flags_00405140@seed_00405140@@YIIH@Z": 4215104,
+    "?Audio_Event_Type_Loops_Forever_00406660@": 4220512,
+    "?Audio_Event_Type_Loops_Forever_00406660@seed_00406660@@YIIH@Z": 4220512,
+    "?Audio_Event_Type_Range_00405110@": 4215056,
+    "?Audio_Event_Type_Range_00405110@seed_00405110@@YIIH@Z": 4215056,
+    "?FUN_004010a0@": 4198560,
+    "?FUN_004010a0@seed_004010a0@@YIIPAE@Z": 4198560,
+    "?FUN_004026a0@": 4204192,
+    "?FUN_004026b0@": 4204208,
+    "?FUN_00403810@": 4208656,
+    "?FUN_00403810@seed_00403810@@YIXH@Z": 4208656,
+    "?FUN_00406610@": 4220432,
+    "?FUN_00406620@": 4220448,
+    "?FUN_00406f30@": 4222768,
+    "?FUN_004070a0@": 4223136,
+    "?FUN_004070d0@": 4223184,
+    "?FUN_004092d0@": 4231888,
+    "?FUN_0040caf0@": 4246256,
+    "?FUN_0040caf0@seed_0040caf0@@YIXPAH@Z": 4246256,
+    "?FUN_0040e180@": 4252032,
+    "?FUN_0040e180@Owner_0040e180@seed_0040e180@@QAEXH@Z": 4252032,
+    "_DAT_00831438": 8590392
   },
   "regions": [
     {
@@ -9961,13 +9993,39 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "67d56dcc4f1a1ab0a5444538ae2fd7e92bf624666ed30b8e47045dd80342877b",
       "relocations": [],
-      "source_sha256": "26bd89dda6b9d83cee8d999e112e7df4dba14847040dc24a5d7e59d804d0017b",
+      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230568
+    },
+    {
+      "entry": 4198560,
+      "method": "004010a0",
+      "symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z",
+      "symbol_prefix": "?FUN_004010a0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 27,
+      "body_sha256": "504e60fe2e05c4b3dea001dd9e76904baddb8ee700a0deaeacdc2004885db726",
+      "padding_bytes": 5,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "9e3caba04fadce59f9617045caaebde1de54c40ab42f40211472165ce76b46c2",
+      "relocations": [],
+      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source": "src/recovered/audattr.cpp",
+      "source_order": 243424,
+      "population": "population-4363",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 4198800,
@@ -9987,7 +10045,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "4ed140027b041aec27cdb24c36e90c2d851051097c34983ae537e4be2790b339",
       "relocations": [],
-      "source_sha256": "26bd89dda6b9d83cee8d999e112e7df4dba14847040dc24a5d7e59d804d0017b",
+      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -10038,7 +10096,7 @@
           "resolved": 24663
         }
       ],
-      "source_sha256": "26bd89dda6b9d83cee8d999e112e7df4dba14847040dc24a5d7e59d804d0017b",
+      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -10121,7 +10179,7 @@
           "resolved": 24587
         }
       ],
-      "source_sha256": "26bd89dda6b9d83cee8d999e112e7df4dba14847040dc24a5d7e59d804d0017b",
+      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -10212,7 +10270,7 @@
           "resolved": 24460
         }
       ],
-      "source_sha256": "26bd89dda6b9d83cee8d999e112e7df4dba14847040dc24a5d7e59d804d0017b",
+      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",

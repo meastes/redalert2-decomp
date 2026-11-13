@@ -10,8 +10,20 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 592,
+ "compile_group": 584,
  "code": [
+  {
+   "symbol": "?FUN_005ab5a0@Owner_005ab5a0@seed_005ab5a0@@QAEPAIIIIIII@Z",
+   "entry": "005ab5a0",
+   "body_bytes": 52,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?FUN_005ab5e0@seed_005ab5e0@@YIXPAI@Z",
+   "entry": "005ab5e0",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
   {
    "symbol": "?AssignTeams@MultiplayerSiege@@UAE_NXZ",
    "entry": "005ab5f0",
@@ -29,6 +41,12 @@
    "entry": "005ab740",
    "body_bytes": 5,
    "padding_bytes": 11
+  },
+  {
+   "symbol": "?get@Leaf_5ab750@@QAE_NXZ",
+   "entry": "005ab750",
+   "body_bytes": 3,
+   "padding_bytes": 13
   },
   {
    "symbol": "?UnfixAlliances@MultiplayerSiege@@UAE_NXZ",
@@ -53,9 +71,15 @@
    "entry": "005aba80",
    "body_bytes": 278,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?FUN_005abba0@Owner_005abba0@seed_005abba0@@QAEPAIE@Z",
+   "entry": "005abba0",
+   "body_bytes": 36,
+   "padding_bytes": 12
   }
  ],
- "code_bytes": 1440,
+ "code_bytes": 1584,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -118,7 +142,7 @@
    "address": "0079c5dc",
    "bytes": 32,
    "kind": "vtable",
-   "section": 60
+   "section": 66
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -132,84 +156,84 @@
    "address": "007b3d18",
    "bytes": 24,
    "kind": "rtti",
-   "section": 53
+   "section": 59
   },
   {
    "symbol": "??_R2?$VectorClass@VCell@@@@8",
    "address": "007b3d7c",
    "bytes": 5,
    "kind": "rtti",
-   "section": 54
+   "section": 60
   },
   {
    "symbol": "??_R3?$VectorClass@VCell@@@@8",
    "address": "007b3d88",
    "bytes": 16,
    "kind": "rtti",
-   "section": 55
+   "section": 61
   },
   {
    "symbol": "??_R4?$VectorClass@VCell@@@@6B@",
    "address": "007b3d98",
    "bytes": 20,
    "kind": "rtti",
-   "section": 57
+   "section": 63
   },
   {
    "symbol": "??_R0?AV?$VectorClass@VCell@@@@@8",
    "address": "007cf2e8",
    "bytes": 36,
    "kind": "rtti",
-   "section": 56
+   "section": 62
   },
   {
    "symbol": "??_C@_0P@HPML@MP?3NoAttackers?$AA@",
    "address": "007e5670",
    "bytes": 15,
    "kind": "string",
-   "section": 42
+   "section": 46
   },
   {
    "symbol": "??_C@_0BD@JCEM@MP?3OnlyOneBeseiged?$AA@",
    "address": "007e5680",
    "bytes": 19,
    "kind": "string",
-   "section": 43
+   "section": 47
   },
   {
    "symbol": "??_C@_0P@KHFM@MP?3IllegalTeam?$AA@",
    "address": "007e5694",
    "bytes": 15,
    "kind": "string",
-   "section": 44
+   "section": 48
   },
   {
    "symbol": "??_C@_0O@MIIP@MP?3NoDefender?$AA@",
    "address": "007e56a4",
    "bytes": 14,
    "kind": "string",
-   "section": 45
+   "section": 49
   },
   {
    "symbol": "??_C@_0BD@IPKL@D?3?2Ra2?2MPSiege?4cpp?$AA@",
    "address": "007e56b4",
    "bytes": 19,
    "kind": "string",
-   "section": 46
+   "section": 50
   },
   {
    "symbol": "??_C@_0DH@JIL@Assigning?5Starting?5Points?5for?5At@",
    "address": "007e56c8",
    "bytes": 55,
    "kind": "string",
-   "section": 58
+   "section": 64
   },
   {
    "symbol": "??_C@_0DH@KIP@Assigning?5Starting?5Points?5for?5De@",
    "address": "007e5700",
    "bytes": 55,
    "kind": "string",
-   "section": 59
+   "section": 65
   }
  ],
  "data_ranges": [],
@@ -350,7 +374,14 @@
   }
  ],
  "failures": [],
- "references_in": [],
+ "references_in": [
+  {
+   "site": "005b90e0",
+   "symbol": "??0MultiplayerSiege@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z",
+   "target": "005ab5a0",
+   "function_entry": true
+  }
+ ],
  "references_out": [
   {
    "symbol": "??0BuildingClass@@QAE@PAVBuildingTypeClass@@PAVHouseClass@@@Z",
@@ -405,6 +436,22 @@
    "address": "004068f0"
   },
   {
+   "symbol": "?FUN_005b6cd0@Callee_005b6cd0@seed_005ab5a0@@QAEXIIIIEI@Z",
+   "address": "005b6cd0"
+  },
+  {
+   "symbol": "?FUN_005b6e20@seed_005ab5e0@@YIXXZ",
+   "address": "005b6e20"
+  },
+  {
+   "symbol": "?FUN_005b6e20@seed_005abba0@@YIXXZ",
+   "address": "005b6e20"
+  },
+  {
+   "symbol": "?FUN_00781d3b@seed_005abba0@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A",
    "address": "00a32298"
   },
@@ -453,6 +500,18 @@
    "address": "004ba410"
   },
   {
+   "symbol": "_PTR_FUN_007a6b8c",
+   "address": "007a6b8c"
+  },
+  {
+   "symbol": "_PTR_FUN_007a6b8c",
+   "address": "007a6b8c"
+  },
+  {
+   "symbol": "_PTR_FUN_007a6b8c",
+   "address": "007a6b8c"
+  },
+  {
    "symbol": "__CIpow",
    "address": "007821b0"
   },
@@ -494,41 +553,37 @@
    "cause": "differs when the lines of later files are gathered ahead of it"
   }
  ],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "005ab5a0",
    "bytes": 52,
    "population": "population-124",
-   "source": "src/recovered/classes/MultiplayerSiege/005ab5a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-124)"
+   "bound": "own frozen bound (population-124)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "005ab5e0",
    "bytes": 11,
    "population": "population-2913",
-   "source": "src/recovered/classes/MultiplayerSiege/005ab5e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2913)"
+   "bound": "own frozen bound (population-2913)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "005ab750",
    "bytes": 3,
    "population": "population-09",
-   "source": "src/recovered/classes/MultiplayerSiege/005ab750.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "005abba0",
    "bytes": 36,
    "population": "population-66",
-   "source": "src/recovered/classes/MultiplayerSiege/005abba0.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 11,
  "data_unproven": [
   {
@@ -536,11 +591,18 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "005b90e0",
+   "target": "005ab5a0",
+   "symbol": "??0MultiplayerSiege@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z",
+   "module_symbol": "?FUN_005ab5a0@Owner_005ab5a0@seed_005ab5a0@@QAEPAIIIIIII@Z"
+  }
+ ],
+ "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 4,
-  "bytes": 102
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

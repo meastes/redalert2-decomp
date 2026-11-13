@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1029,
+ "compile_group": 967,
  "code": [
   {
    "symbol": "?Init@AudioLevelSet@@QAIXXZ",
@@ -23,6 +23,12 @@
    "entry": "00401080",
    "body_bytes": 25,
    "padding_bytes": 7
+  },
+  {
+   "symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z",
+   "entry": "004010a0",
+   "body_bytes": 27,
+   "padding_bytes": 5
   },
   {
    "symbol": "?Audio_Level_Set_Combine@@YIXPAUAudioLevelSet@@0@Z",
@@ -43,7 +49,7 @@
    "padding_bytes": 3
   }
  ],
- "code_bytes": 400,
+ "code_bytes": 432,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -323,8 +329,50 @@
   },
   {
    "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
    "symbol": "?Update@AudioLevelSet@@QAEXXZ",
    "target": "00401080",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
+   "function_entry": true
+  },
+  {
+   "site": "00402f60",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "target": "004010a0",
    "function_entry": true
   },
   {
@@ -493,18 +541,16 @@
   {
    "entry": "00401170",
    "population": "population-4352"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "004010a0",
    "bytes": 27,
    "population": "population-40",
-   "source": "src/recovered/004010a0.cpp",
-   "cause": "held by population-40; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+   "bound": "own frozen bound (population-40)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 6,
  "data_unproven": [],
  "stand_in_references": [
@@ -582,6 +628,48 @@
   },
   {
    "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
+   "target": "004010a0",
+   "symbol": "?Changed@AudioLevelSet@@QAEHXZ",
+   "module_symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z"
+  },
+  {
+   "site": "00402f60",
    "target": "00401170",
    "symbol": "?Clear_Changed@AudioLevelSet@@QAEXXZ",
    "module_symbol": "?get@Leaf_401170@@QAEXXZ"
@@ -641,10 +729,10 @@
    "module_symbol": "?get@Leaf_401170@@QAEXXZ"
   }
  ],
- "stand_in_reference_count": 22,
+ "stand_in_reference_count": 29,
  "residual_split": {
-  "rows": 1,
-  "bytes": 27
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

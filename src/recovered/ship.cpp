@@ -1550,6 +1550,26 @@ bool ShipLocomotionClass::Start_Of_Move(bool &stop_processing, bool retry, bool 
 }
 
 
+// 0x0067a680: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0067a680(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0067a680 {
+
+void  FUN_0067a680(void)
+{
+    return;
+}
+
+}  // namespace seed_0067a680
+
+
 // Point2D ShipLocomotionClass::Smooth_Turn(Point2D const &offset, int &facing) (0x0067A690)
 // A track point and facing turned by the current track's flags (swap,
 // mirror X, mirror Y), the point placed relative to the head-to coordinate

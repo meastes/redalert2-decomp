@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 149,
+ "compile_group": 143,
  "code": [
   {
    "symbol": "?Audio_Source_Create@@YIPAUAudioSource@@H@Z",
@@ -41,6 +41,12 @@
    "entry": "00408440",
    "body_bytes": 8,
    "padding_bytes": 8
+  },
+  {
+   "symbol": "?get@Leaf_408450@@QAEXXZ",
+   "entry": "00408450",
+   "body_bytes": 1,
+   "padding_bytes": 15
   },
   {
    "symbol": "?Bytes_For_Time@AudioFormat@@QAEH_J@Z",
@@ -79,7 +85,7 @@
    "padding_bytes": 8
   }
  ],
- "code_bytes": 416,
+ "code_bytes": 432,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -118,9 +124,21 @@
    "function_entry": true
   },
   {
+   "site": "004019e0",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
+   "function_entry": true
+  },
+  {
    "site": "00401b00",
    "symbol": "?Detach@AudioSourceInfo@@QAEXXZ",
    "target": "00408520",
+   "function_entry": true
+  },
+  {
+   "site": "00401b00",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
    "function_entry": true
   },
   {
@@ -130,9 +148,21 @@
    "function_entry": true
   },
   {
+   "site": "00401ef0",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
+   "function_entry": true
+  },
+  {
    "site": "00401fc0",
    "symbol": "?Detach@AudioSourceInfo@@QAEXXZ",
    "target": "00408520",
+   "function_entry": true
+  },
+  {
+   "site": "00401fc0",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
    "function_entry": true
   },
   {
@@ -203,6 +233,12 @@
   },
   {
    "site": "00401c00",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
    "symbol": "?Audio_Source_Reset@@YIXPAUAudioSource@@@Z",
    "target": "00408400",
    "function_entry": true
@@ -221,6 +257,12 @@
   },
   {
    "site": "00401c00",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
    "symbol": "?Init@AudioSourceInfo@@QAIXPAXH@Z",
    "target": "00408500",
    "function_entry": true
@@ -235,6 +277,12 @@
    "site": "00401c00",
    "symbol": "?Detach@AudioSourceInfo@@QAEXXZ",
    "target": "00408520",
+   "function_entry": true
+  },
+  {
+   "site": "00401c00",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "target": "00408450",
    "function_entry": true
   },
   {
@@ -309,24 +357,66 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00408450",
    "bytes": 1,
    "population": "population-4352",
-   "source": "src/recovered/00408450.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 12,
  "data_unproven": [],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "004019e0",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  },
+  {
+   "site": "00401b00",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  },
+  {
+   "site": "00401ef0",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  },
+  {
+   "site": "00401fc0",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  },
+  {
+   "site": "00401c00",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  },
+  {
+   "site": "00401c00",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  },
+  {
+   "site": "00401c00",
+   "target": "00408450",
+   "symbol": "?Finish@AudioSource@@QAEXXZ",
+   "module_symbol": "?get@Leaf_408450@@QAEXXZ"
+  }
+ ],
+ "stand_in_reference_count": 7,
  "residual_split": {
-  "rows": 1,
-  "bytes": 1
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

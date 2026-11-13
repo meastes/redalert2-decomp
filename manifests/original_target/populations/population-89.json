@@ -4,8 +4,8 @@
     "id": "population-89",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f276a062217851da6972d0475431c793451631c39ca9c960585d551da2037c3f",
-    "historical_acceptance_sha256": "30125cdd1e35d1f6e00cae07bab3b92c8d6fef7dfd78b6513777e2ef4ec3348f"
+    "historical_population_sha256": "cc7116421871f06453dc1c52ac8d1fce93e1fc8cd80e7da3b3ce3658539ac515",
+    "historical_acceptance_sha256": "a31a20cbc602e8a8553a1eee607546e242d4f92457b8ee91b14772e71ba2ed8f"
   },
   "references": {
     "?FUN_00431100@": 4395264,
@@ -416,56 +416,6 @@
     "??_EMSShapeAnim@@UAEPAXI@Z": 5962944
   },
   "regions": [
-    {
-      "entry": 5952528,
-      "method": "005ad410",
-      "symbol": "?FUN_005ad410@seed_005ad410@@YIXPAI@Z",
-      "symbol_prefix": "?FUN_005ad410@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 51,
-      "body_sha256": "b9dc31d16f192734aa7bbed1ea15a56692f247a2f365a78ef02c247e71ce1ebf",
-      "padding_bytes": 13,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "6f8fcc2bbbc9990afe60ae2259fd61001a7b67746f1462738032219922014d10",
-      "relocations": [
-        {
-          "offset": 8,
-          "kind": 6,
-          "symbol": "_PTR_FUN_007a6d64",
-          "target": 8023396,
-          "addend": 0,
-          "resolved": 8023396
-        },
-        {
-          "offset": 25,
-          "kind": 20,
-          "symbol": "?FUN_00781d3b@seed_005ad410@@YAXI@Z",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 1919246
-        },
-        {
-          "offset": 45,
-          "kind": 6,
-          "symbol": "_PTR_FUN_007a6d3c",
-          "target": 8023356,
-          "addend": 0,
-          "resolved": 8023356
-        }
-      ],
-      "source_sha256": "3bffa7ba89ce985e11dcabae444a3012fc558423446e5fbd511bdb73d4e78293",
-      "source": "src/recovered/classes/MSShapeAnim/005ad410.cpp",
-      "source_order": 10510,
-      "population": "population-89",
-      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written"
-    },
     {
       "entry": 6435312,
       "method": "006231f0",

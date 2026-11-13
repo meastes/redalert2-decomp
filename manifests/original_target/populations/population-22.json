@@ -4,8 +4,8 @@
     "id": "population-22",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "03d4280bb33569884fae9e414acc4d527c18ae7b5c4b646a50bb055997ba3dc8",
-    "historical_acceptance_sha256": "2ff994f93f294638a38a792a4532d3c040870c819c727924849b87050af7cad8"
+    "historical_population_sha256": "a0b8729c2e623daa16028b85f866a59983337e502a24a50fddb3d8d323fd9e24",
+    "historical_acceptance_sha256": "47d7df7d968f609cb436d17021b4fa381ee3ebcbe975c431880d43d06ba15ddb"
   },
   "references": {
     "_table_42b510": 7980284,
@@ -2304,47 +2304,6 @@
     "??_E?$VectorClass@VWstring@@@@UAEPAXI@Z": 6768608
   },
   "regions": [
-    {
-      "entry": 4979664,
-      "method": "4bfbd0",
-      "symbol": "?get@Storage_4bfbd0@@QAEPAXIPAI@Z",
-      "symbol_prefix": "?get@Storage_4bfbd0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 74,
-      "body_sha256": "1beff6a798fb46e20a2f727ed0df99dafcade6cbf258171040ad695ba2dc846e",
-      "padding_bytes": 6,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "7fa58187df5e66dc7c481fcc60ce30a266620745107fb90494e5fcdbae6d8fe1",
-      "relocations": [
-        {
-          "offset": 26,
-          "kind": 6,
-          "symbol": "_table_4bfbd0",
-          "target": 7973148,
-          "addend": 0,
-          "resolved": 7973148
-        },
-        {
-          "offset": 54,
-          "kind": 20,
-          "symbol": "_storage_4bfbd0",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2892813
-        }
-      ],
-      "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/004bfbd0.cpp",
-      "source_sha256": "3a3d9d5030b9bb6fd618f28c0df9b1652078a4fdf46f54a2f48a8d543feee7ae",
-      "source_order": 1670,
-      "population": "population-22",
-      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
     {
       "entry": 5223952,
       "method": "4fb610",

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 750,
+ "compile_group": 736,
  "code": [
   {
    "symbol": "_$E2",
@@ -91,13 +91,19 @@
    "padding_bytes": 14
   },
   {
+   "symbol": "?get@Leaf_69a640@@QAEPAXXZ",
+   "entry": "0069a640",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?Presentation_0069A650@UnknownScore_0069A640@@QAEXXZ",
    "entry": "0069a650",
    "body_bytes": 148,
    "padding_bytes": 12
   }
  ],
- "code_bytes": 656,
+ "code_bytes": 672,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -167,28 +173,28 @@
    "address": "007d1598",
    "bytes": 6,
    "kind": "string",
-   "section": 43
+   "section": 45
   },
   {
    "symbol": "??_C@_05DDDB@SCORE?$AA@",
    "address": "007e5648",
    "bytes": 6,
    "kind": "string",
-   "section": 42
+   "section": 44
   },
   {
    "symbol": "??_C@_1BO@ECFI@?$AA?$CF?$AA0?$AA2?$AAd?$AA?3?$AA?$CF?$AA0?$AA2?$AAd?$AA?3?$AA?$CF?$AA0?$AA2?$AAd?$AA?$AA@",
    "address": "007f62a8",
    "bytes": 30,
    "kind": "string",
-   "section": 45
+   "section": 47
   },
   {
    "symbol": "??_C@_0BE@OIMO@D?3?2Ra2?2stlscore?4cpp?$AA@",
    "address": "007f62c8",
    "bytes": 20,
    "kind": "string",
-   "section": 44
+   "section": 46
   }
  ],
  "data_ranges": [],
@@ -276,6 +282,12 @@
  ],
  "failures": [],
  "references_in": [
+  {
+   "site": "0065d7f0",
+   "symbol": "??0UnknownScore_0069A640@@QAE@XZ",
+   "target": "0069a640",
+   "function_entry": true
+  },
   {
    "site": "0065d7f0",
    "symbol": "?Presentation_0069A650@UnknownScore_0069A640@@QAEXXZ",
@@ -451,16 +463,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "0069a640",
    "bytes": 3,
    "population": "population-4352",
-   "source": "src/recovered/0069a640.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
-  },
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "0069a6f0",
@@ -485,11 +497,18 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "0065d7f0",
+   "target": "0069a640",
+   "symbol": "??0UnknownScore_0069A640@@QAE@XZ",
+   "module_symbol": "?get@Leaf_69a640@@QAEPAXXZ"
+  }
+ ],
+ "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 3,
-  "bytes": 203
+  "rows": 2,
+  "bytes": 200
  },
  "residual_flipped": {
   "rows": 0,

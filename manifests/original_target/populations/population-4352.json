@@ -4,8 +4,8 @@
     "id": "population-4352",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "04d36338335bdd7e43e23bfbef070ac0785ff73d83cba2e18e0315fd2eb8d76f",
-    "historical_population_sha256": "616ca744d49e6384c38b64a89dfe28058d5da849bc40dc168e184735420197da",
-    "historical_acceptance_sha256": "7cf4e19313f272e3eac97f4c035eac2986bb79f95c37fb5675805f16692524ce",
+    "historical_population_sha256": "65091721c4223ad8dd6ba0dc741290351b144ebeaa45a2b42d61e9aff576b589",
+    "historical_acceptance_sha256": "399d7be031bb87157ac8ceea7612075fb5bb937e257738049fea2fcdfe1726fe",
     "separate_units": true
   },
   "references": {
@@ -9643,31 +9643,6 @@
       "source_order": 230584
     },
     {
-      "entry": 4228176,
-      "method": "00408450",
-      "symbol": "?get@Leaf_408450@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_408450@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 1,
-      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "padding_bytes": 15,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
-      "relocations": [],
-      "source_sha256": "f41c89c777681a554b5e564eddd7a488eb85e61b5d6cae1fdfad70cd97ab3af4",
-      "source": "src/recovered/00408450.cpp",
-      "population": "population-4352",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230585
-    },
-    {
       "entry": 4248016,
       "method": "0040d1d0",
       "symbol": "?get@Leaf_40d1d0@@QAEXXZ",
@@ -9691,81 +9666,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230587
-    },
-    {
-      "entry": 4335248,
-      "method": "00422690",
-      "symbol": "?get@Leaf_422690@@QAEXI@Z",
-      "symbol_prefix": "?get@Leaf_422690@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 13,
-      "body_sha256": "22eadc2ac7f84a35cd6965c7f72eb0e07bbce18e1fea3adc6300e0fc85e04a5d",
-      "padding_bytes": 3,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "39c31bfe489ebcffc6064f15b175ff9b36b2fad150c5a7bab2290a5ecf07e5ed",
-      "relocations": [],
-      "source_sha256": "4299b73e4d5841e1f683da0a51c6726d21d8b78f42c5abfcbf51b839662c58d5",
-      "source": "src/recovered/00422690.cpp",
-      "population": "population-4352",
-      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230591
-    },
-    {
-      "entry": 4341600,
-      "method": "00423f60",
-      "symbol": "?get@Leaf_423f60@@QAEII@Z",
-      "symbol_prefix": "?get@Leaf_423f60@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 5,
-      "body_sha256": "e58773679e693e79ccf3a079b2d7c66b6103cf65bb691bf2e5991ab2eaa2769d",
-      "padding_bytes": 11,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "8982bbd85277eda73c1ddb286f45d3587f237b29c19ae0b01c18cc79cb0b1dfa",
-      "relocations": [],
-      "source_sha256": "5a5aa37f77d2301b1bc4bf2980b98b779f17cd42c42564da9361eb53faf9461e",
-      "source": "src/recovered/00423f60.cpp",
-      "population": "population-4352",
-      "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230592
-    },
-    {
-      "entry": 4415472,
-      "method": "00435ff0",
-      "symbol": "?get@Leaf_435ff0@@QAEIXZ",
-      "symbol_prefix": "?get@Leaf_435ff0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 4,
-      "body_sha256": "c8cc0b90c656bd6a43ec1c5684c1a494142d2fce4803153d9b1a0944cad7e281",
-      "padding_bytes": 12,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "cddc6ef2c7b4e08c4c25f4fd190a1ab160fe57a2f87c2e2a07aba0a8180233d8",
-      "relocations": [],
-      "source_sha256": "b1f9c1d95475d4ba1c595a3f2d1723c5848e9b9b5efcd3d8c1a5e0ff67404323",
-      "source": "src/recovered/00435ff0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230594
     },
     {
       "entry": 4706064,
@@ -9793,56 +9693,6 @@
       "source_order": 230605
     },
     {
-      "entry": 4711088,
-      "method": "0047e2b0",
-      "symbol": "?get@Leaf_47e2b0@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_47e2b0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 1,
-      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "padding_bytes": 15,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
-      "relocations": [],
-      "source_sha256": "c39b707bf06300827ef7fbe820fc9e0a502acaf793f286e7cbe7e4877df07df4",
-      "source": "src/recovered/0047e2b0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230607
-    },
-    {
-      "entry": 4730368,
-      "method": "00482e00",
-      "symbol": "?get@Leaf_482e00@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_482e00@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 1,
-      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "padding_bytes": 15,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
-      "relocations": [],
-      "source_sha256": "eac0dadbb1251d254d62282edd4b4fb6baa6f86661bdecf403e645cc842ec83d",
-      "source": "src/recovered/00482e00.cpp",
-      "population": "population-4352",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230608
-    },
-    {
       "entry": 4806032,
       "method": "00495590",
       "symbol": "?Init_Language_Resources_00495590@@YI_N_N@Z",
@@ -9866,140 +9716,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230609
-    },
-    {
-      "entry": 4829056,
-      "method": "0049af80",
-      "symbol": "?get@Leaf_49af80@@QAEXI@Z",
-      "symbol_prefix": "?get@Leaf_49af80@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 3,
-      "body_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
-      "padding_bytes": 13,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
-      "relocations": [],
-      "source_sha256": "2a1808bd16f33acaf18df2dd5afdfe9d611b78d1f49058ba368df91e0f9a01cc",
-      "source": "src/recovered/classes/DisplayClass/0049af80.cpp",
-      "population": "population-4352",
-      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230611
-    },
-    {
-      "entry": 4872064,
-      "method": "004a5780",
-      "symbol": "?get@Leaf_4a5780@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_4a5780@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "59846c5771fc6df6287ee8e57160904932ca35730943dcc274c9b82cf8242247",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "15d5ecaa8dcea2d44dc4e92a5824ddd912cd73dd41ff85950f9ee1d160ea4838",
-      "relocations": [
-        {
-          "offset": 4,
-          "kind": 20,
-          "symbol": "?cleanup@Leaf_4a5780@@QAEXXZ",
-          "target": 4926048,
-          "addend": 0,
-          "resolved": 53976
-        },
-        {
-          "offset": 17,
-          "kind": 20,
-          "symbol": "_release_4a5780",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 2999718
-        }
-      ],
-      "source_sha256": "f8c07734552f3d586c2cb0517f6cd9ee8b7f56d9905d6e5c40b00f3b0c317bcf",
-      "source": "src/recovered/classes/EditClass/004a5780.cpp",
-      "population": "population-4352",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230612
-    },
-    {
-      "entry": 4872096,
-      "method": "004a57a0",
-      "symbol": "?get@Leaf_4a57a0@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_4a57a0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "aecde75387414ed7d3f4b4d9b89f314c1466132c228285d293d1314f1804ffa3",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "c53d0f8fe5b888c043cdde73fd1038ef9f0f1e7fc1f427d7d1249cc12d9d6888",
-      "relocations": [
-        {
-          "offset": 4,
-          "kind": 20,
-          "symbol": "??1ShapeButtonClass@@UAE@XZ",
-          "target": 6770928,
-          "addend": 0,
-          "resolved": 1898824
-        },
-        {
-          "offset": 17,
-          "kind": 20,
-          "symbol": "??3@YAXPAX@Z",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 2999686
-        }
-      ],
-      "source_sha256": "f675c4518f8f07f03dea14a05dc39f980470f0d9c717ba5f00de04c81d697b6f",
-      "source": "src/recovered/classes/ShapeButtonClass/004a57a0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230613
-    },
-    {
-      "entry": 5041648,
-      "method": "004cedf0",
-      "symbol": "?get@Leaf_4cedf0@@QAEIXZ",
-      "symbol_prefix": "?get@Leaf_4cedf0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 40,
-      "body_sha256": "0cfd68a2b83e41d231a3d537c8f3589c15e0974354cfbaa2850b6af1464d8aea",
-      "padding_bytes": 8,
-      "full_extent_bytes": 48,
-      "full_extent_sha256": "a743ee072eb9f112e67fb077f270bc5e13e37c6decbc14062850bcff1d9797fe",
-      "relocations": [],
-      "source_sha256": "def151724d59657d45cf4d56b8dfd9ad84b0440116374d727bb55e8bf761f969",
-      "source": "src/recovered/004cedf0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230623
     },
     {
       "entry": 5154800,
@@ -10027,48 +9743,6 @@
       "source_order": 230627
     },
     {
-      "entry": 5238528,
-      "method": "004fef00",
-      "symbol": "?get@Leaf_4fef00@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_4fef00@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "317be06c82f51b4d927c6237f3942dd2dbf259c9e6fd8f415091b5be893068c6",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "ad700e6224dabc3f3bad81176623157161c6fc887061c201fd44b1046f7cac30",
-      "relocations": [
-        {
-          "offset": 4,
-          "kind": 20,
-          "symbol": "?cleanup@Leaf_4fef00@@QAEXXZ",
-          "target": 5492720,
-          "addend": 0,
-          "resolved": 254184
-        },
-        {
-          "offset": 17,
-          "kind": 20,
-          "symbol": "_release_4fef00",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 2633254
-        }
-      ],
-      "source_sha256": "ac2044996ca48ea58f0fe2970af0475866b0da8355ec12cb08fefc810ceda92f",
-      "source": "src/recovered/classes/LocomotionClass/004fef00.cpp",
-      "population": "population-4352",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230630
-    },
-    {
       "entry": 5385856,
       "method": "00522e80",
       "symbol": "?get@Leaf_522e80@@QAEIXZ",
@@ -10092,56 +9766,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230636
-    },
-    {
-      "entry": 5494816,
-      "method": "0053d820",
-      "symbol": "?get@Leaf_53d820@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_53d820@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 7,
-      "body_sha256": "566f71bc690769640cacb6732007daa3ec1b9bfa25ae232160d5b9bc65955a60",
-      "padding_bytes": 9,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "bac43194431e696ab98ee8858bef3af92aef70930b9fefb7c9d06fc21e7b5c9f",
-      "relocations": [],
-      "source_sha256": "551d56f97022664d1baf6e227224d6a552aa626adeea5dd95067329f81818ccb",
-      "source": "src/recovered/0053d820.cpp",
-      "population": "population-4352",
-      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230639
-    },
-    {
-      "entry": 5494832,
-      "method": "0053d830",
-      "symbol": "?get@Leaf_53d830@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_53d830@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 7,
-      "body_sha256": "57950a60d7f36ef638212c44afd015c47965193a17639b44e3e1559dccf626fc",
-      "padding_bytes": 9,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "aa0951c2ca4861d6847db31268a3eec589b9c8fe5770efb855a1923fe39197b7",
-      "relocations": [],
-      "source_sha256": "e83342f285d495e57365bde0d3800326b9dd341f70c43b78c2e1dce8c63ff704",
-      "source": "src/recovered/0053d830.cpp",
-      "population": "population-4352",
-      "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230640
     },
     {
       "entry": 5823056,
@@ -10186,90 +9810,6 @@
       "source_order": 230642
     },
     {
-      "entry": 5856320,
-      "method": "00595c40",
-      "symbol": "?get@Leaf_595c40@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_595c40@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "44fd572d62fb2b29d906e675d1c8dd96f7e07544e3a66afd5dcf3b6274057a0f",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "13792586a32e172463473f4c61a0f84eecb0920de8be1a89b1081be217cf474d",
-      "relocations": [
-        {
-          "offset": 4,
-          "kind": 20,
-          "symbol": "?cleanup@Leaf_595c40@@QAEXXZ",
-          "target": 4412912,
-          "addend": 0,
-          "resolved": 4293523880
-        },
-        {
-          "offset": 17,
-          "kind": 20,
-          "symbol": "_release_595c40",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 2015462
-        }
-      ],
-      "source_sha256": "2596e3fcb529fae450dee93b1eeff5464e8a04dec67e92ab7acedb19b3a22b1a",
-      "source": "src/recovered/00595c40.cpp",
-      "population": "population-4352",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230643
-    },
-    {
-      "entry": 5884800,
-      "method": "0059cb80",
-      "symbol": "?get@Leaf_59cb80@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_59cb80@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "fe0f99188de63eeb25271d924a27d11a32b8853c70192b3b507ca6722a904d4e",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "6b7be15946fb4d5126461cf649edfde2b7e64895ebca00702f3b82db181e6ba2",
-      "relocations": [
-        {
-          "offset": 4,
-          "kind": 20,
-          "symbol": "?cleanup@Leaf_59cb80@@QAEXXZ",
-          "target": 6411328,
-          "addend": 0,
-          "resolved": 526520
-        },
-        {
-          "offset": 17,
-          "kind": 20,
-          "symbol": "_release_59cb80",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 1986982
-        }
-      ],
-      "source_sha256": "ddeea83475c7357fef4a3e2297eb873c29da19e695b7dcfd9dfe27a788ee4d34",
-      "source": "src/recovered/0059cb80.cpp",
-      "population": "population-4352",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230644
-    },
-    {
       "entry": 5888592,
       "method": "0059da50",
       "symbol": "?Mono_Page_0059da50@@YIPAVMonoClass@@H@Z",
@@ -10302,56 +9842,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230645
-    },
-    {
-      "entry": 5953552,
-      "method": "005ad810",
-      "symbol": "?get@Leaf_5ad810@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_5ad810@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 8,
-      "body_sha256": "31fddf4136f2029aa562bc7ab0769de9f4a8d309753f4ccfe6ecd762c69859b8",
-      "padding_bytes": 8,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "8b87c78d19c5593cdc5b0920142e26eb8cb39a8c99cf097f5537a0b65312d084",
-      "relocations": [],
-      "source_sha256": "9647c91b17414cc52e861d6f7c50a588ee7cc5d8e58ef6813a94782f21e37aff",
-      "source": "src/recovered/005ad810.cpp",
-      "population": "population-4352",
-      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230647
-    },
-    {
-      "entry": 5985760,
-      "method": "005b55e0",
-      "symbol": "?Get_Edit_Buf_005b55e0@Leaf_5b55e0@@QAEIXZ",
-      "symbol_prefix": "?Get_Edit_Buf_005b55e0@Leaf_5b55e0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 11,
-      "body_sha256": "618a7ebe37a06366bc74d357c40a99a495c9d36fb2d9f7038a3640578fa92033",
-      "padding_bytes": 5,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "1434c6337bdee6db5e3c86f3cfff22ed4e85768efa03b70f729bd4481366809c",
-      "relocations": [],
-      "source_sha256": "fb9191ce3ffaffb17423b2f36d76c7f3a5d5ad93990f77284841a6751a0cdd0f",
-      "source": "src/recovered/005b55e0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230648
     },
     {
       "entry": 6004336,
@@ -10429,31 +9919,6 @@
       "source_order": 230653
     },
     {
-      "entry": 6721184,
-      "method": "00668ea0",
-      "symbol": "?get@Leaf_668ea0@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_668ea0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 1,
-      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "padding_bytes": 15,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
-      "relocations": [],
-      "source_sha256": "83cb45f4c442abee712f98aeaf86d79dcaecb2ba7582d010940b87cb353d31fb",
-      "source": "src/recovered/00668ea0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230660
-    },
-    {
       "entry": 6758288,
       "method": "00671f90",
       "symbol": "?Unknown_00671F90@MultiMission@@QAEHXZ",
@@ -10505,31 +9970,6 @@
       "source_order": 230665
     },
     {
-      "entry": 6923840,
-      "method": "0069a640",
-      "symbol": "?get@Leaf_69a640@@QAEPAXXZ",
-      "symbol_prefix": "?get@Leaf_69a640@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 3,
-      "body_sha256": "58367ffa2a0179375018fa0f5c26da24391e42ebe0ed8fdda35a21fc7bdc396f",
-      "padding_bytes": 13,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "29f4ac27c274a9f1c52a282cbe6f8a57ec6e073cc0936fc0a2cbac85290fbfd4",
-      "relocations": [],
-      "source_sha256": "279b53d72bcea1a7c523c49e172231027fe8fe53f8d814ebb64537d33f55775e",
-      "source": "src/recovered/0069a640.cpp",
-      "population": "population-4352",
-      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230745
-    },
-    {
       "entry": 6926528,
       "method": "0069b0c0",
       "symbol": "?get@Leaf_69b0c0@@QAEIXZ",
@@ -10553,31 +9993,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230746
-    },
-    {
-      "entry": 6936192,
-      "method": "0069d680",
-      "symbol": "?get@Leaf_69d680@@QAEXXZ",
-      "symbol_prefix": "?get@Leaf_69d680@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 1,
-      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "padding_bytes": 15,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
-      "relocations": [],
-      "source_sha256": "6b430e5bdae59fafe100acc5ea8aee18d5be2418f44756d4adf277327df1bcd3",
-      "source": "src/recovered/0069d680.cpp",
-      "population": "population-4352",
-      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230747
     },
     {
       "entry": 7434304,
@@ -10612,123 +10027,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230766
-    },
-    {
-      "entry": 7521184,
-      "method": "0072c3a0",
-      "symbol": "?get@Leaf_72c3a0@@QAEEXZ",
-      "symbol_prefix": "?get@Leaf_72c3a0@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 4,
-      "body_sha256": "22f30aee0bb810601c21971bdf99678fe5c5e99d1a9857b16d4954a66161f321",
-      "padding_bytes": 12,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "da3bdc4d281f22ff749e852dd855cc51ebcea7e02488339d489fe07fa82219a0",
-      "relocations": [],
-      "source_sha256": "f734a48d4ebcba0116c29283ca31fb19101943304ee79d05d13e6ada4b7f9310",
-      "source": "src/recovered/0072c3a0.cpp",
-      "population": "population-4352",
-      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230767
-    },
-    {
-      "entry": 7522816,
-      "method": "0072ca00",
-      "symbol": "?get@Leaf_72ca00@@QAEPAXI@Z",
-      "symbol_prefix": "?get@Leaf_72ca00@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "aa10672bd4adb004377ae05bb58cdcf484461853badb3de4b05f70d5f31d1943",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "edf39eeaa9442df1933268dbedb67b9ce3ac4cbe0375fd90da260d32c0b0593c",
-      "relocations": [
-        {
-          "offset": 4,
-          "kind": 20,
-          "symbol": "?cleanup@Leaf_72ca00@@QAEXXZ",
-          "target": 7520976,
-          "addend": 0,
-          "resolved": 4294965448
-        },
-        {
-          "offset": 17,
-          "kind": 20,
-          "symbol": "_release_72ca00",
-          "target": 7871803,
-          "addend": 0,
-          "resolved": 348966
-        }
-      ],
-      "source_sha256": "e8b5c9c777df492b0fca22674801d9f37a83c80fa293d129c675d8de7ed9893d",
-      "source": "src/recovered/classes/WDTState/0072ca00.cpp",
-      "population": "population-4352",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230768
-    },
-    {
-      "entry": 7559952,
-      "method": "00735b10",
-      "symbol": "?get@Leaf_735b10@@QAEIXZ",
-      "symbol_prefix": "?get@Leaf_735b10@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 6,
-      "body_sha256": "45ec254b9ddfab42162fbc76c1e42c57952209c9fb2700c7281921fc608f013a",
-      "padding_bytes": 10,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "2e5df3a653d6c7df38df72fec2ef301ebad6c59b089524f8c8d50e1b2d9d5249",
-      "relocations": [],
-      "source_sha256": "c1b2a442cccf4ae710acb33bf89fe6ca0248736c6952b0e330a4b8a5404ebfbc",
-      "source": "src/recovered/00735b10.cpp",
-      "population": "population-4352",
-      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230774
-    },
-    {
-      "entry": 7559968,
-      "method": "00735b20",
-      "symbol": "?get@Leaf_735b20@@QAEIXZ",
-      "symbol_prefix": "?get@Leaf_735b20@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 6,
-      "body_sha256": "dece5482c5b85aa1ce111fff109ae450cdc9f034e7d881ea8e72d06f6008d06c",
-      "padding_bytes": 10,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "83e934f3c3addcf4ddb5b120558f74bee1af3b2c08ef231556dc870f9ecd2f8b",
-      "relocations": [],
-      "source_sha256": "a454a5824be7dc98d23031ef73d7a4386f865b8243fdd4c43ab581e933e0a128",
-      "source": "src/recovered/00735b20.cpp",
-      "population": "population-4352",
-      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230775
     },
     {
       "entry": 7568112,
@@ -10956,31 +10254,6 @@
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 230783
-    },
-    {
-      "entry": 7799856,
-      "method": "00770430",
-      "symbol": "?get@Leaf_770430@@QAEIXZ",
-      "symbol_prefix": "?get@Leaf_770430@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 12,
-      "body_sha256": "adec544ca0a93ebba742f4d6fb52b67a7b5060a7b1812d5c99dccc1228d32a29",
-      "padding_bytes": 4,
-      "full_extent_bytes": 16,
-      "full_extent_sha256": "e122e551bf37ef7da62282f9936e39d0ad2a73553e9420fca9e9fdd8283fe61c",
-      "relocations": [],
-      "source_sha256": "e8f28264c91e54dbaa3384b49e315d2b330dd11b42ba252a977bdaa49555af80",
-      "source": "src/recovered/00770430.cpp",
-      "population": "population-4352",
-      "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "source_order": 230785
     },
     {
       "entry": 7944566,

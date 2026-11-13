@@ -782,6 +782,10 @@ void AnimClass::unknown_func_422680(AbstractClass *value)
 }
 
 
+class Leaf_422690 { public: void get(unsigned int a1); };
+void Leaf_422690::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0x160) = eax; }
+
+
 // int AnimClass::In_Which_Layer() const (0x004226A0)
 // The layer: 2 when attached to an object, else the type's Layer (3 without
 // a type).
@@ -1383,6 +1387,22 @@ void __fastcall Unknown_00423C70()
 }
 
 
+class Leaf_423d10 { public: bool get(); };
+bool Leaf_423d10::get() { return false; }
+
+
+class Leaf_423d20 { public: unsigned int get(unsigned int a1, unsigned int a2); };
+unsigned int Leaf_423d20::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+
+
+class Leaf_423d30 { public: bool get(); };
+bool Leaf_423d30::get() { return false; }
+
+
+class Leaf_423d40 { public: unsigned int get(); };
+unsigned int Leaf_423d40::get() { return 0x7cecb0; }
+
+
 // bool ObjectClass::unknown_slot47() (0x00423D90): slot 47 (+0xBC); the base answer is true
 // (CellClass::Occupy_Down 0x00473B30 asks it before moving a placed object to the cell's coordinate).
 // Its body sits in this unit, after AnimClass's members (the original's copy may be an inline of
@@ -1393,6 +1413,75 @@ bool ObjectClass::unknown_slot47()
 {
     return true;
 }
+
+
+class Leaf_423da0 { public: bool get(); };
+bool Leaf_423da0::get() { return false; }
+
+
+// 0x00423db0: function not yet identified
+//
+// Owner: ObjectClass, virtual slot 49 (vtable +0xc4) (from RTTI/vtables).
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 15 sites (data).
+// Ghidra prototype: undefined1 FUN_00423db0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00423db0 {
+
+unsigned char __stdcall FUN_00423db0(int unused_0)
+{
+    return 0;
+}
+
+}  // namespace seed_00423db0
+
+
+class Leaf_423dc0 { public: void get(unsigned int a1, unsigned int a2); };
+void Leaf_423dc0::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_423dd0 { public: void get(unsigned int a1, unsigned int a2); };
+void Leaf_423dd0::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_423de0 { public: void get(unsigned int a1); };
+void Leaf_423de0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_423df0 { public: void get(unsigned int a1); };
+void Leaf_423df0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_423e00 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5); };
+unsigned int Leaf_423e00::get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+
+
+class Leaf_423e10 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5); };
+unsigned int Leaf_423e10::get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+
+
+class Leaf_423e20 { public: bool get(); };
+bool Leaf_423e20::get() { return false; }
+
+
+class Leaf_423e30 { public: bool get(); };
+bool Leaf_423e30::get() { return false; }
+
+
+class Leaf_423e40 { public: bool get(); };
+bool Leaf_423e40::get() { return false; }
+
+
+class Leaf_423e50 { public: unsigned char get(); };
+unsigned char Leaf_423e50::get() { return 1; }
+
+
+class Leaf_423e60 { public: int get(); };
+int Leaf_423e60::get() { return 0; }
 
 
 // int AnimClass::Size_Of() const (0x00423E70): inline in shared/anim.hpp, emitted with the unit's vtable; no source of its own.
@@ -1418,3 +1507,7 @@ UnknownFacingDir::UnknownFacingDir(CoordStruct const &from,CoordStruct const &to
     *this=UnknownFacingDir((unsigned short)(int)((Fast_Atan2(double(from.Y)-to.Y,
         double(to.X)-from.X)-unknown_facing_origin_79b630)*unknown_facing_scale_79b628));
 }
+
+
+class Leaf_423f60 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_423f60::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; return eax; }

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 726,
+ "compile_group": 712,
  "code": [
   {
    "symbol": "?Draw_Me@CheckBoxClass@@UAEHH@Z",
@@ -86,7 +86,7 @@
    "bytes": 23,
    "population": "population-09",
    "source": "src/recovered/0047d130.cpp",
-   "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 4,

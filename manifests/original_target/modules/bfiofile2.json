@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 702,
+ "compile_group": 688,
  "code": [
   {
    "symbol": "??0BinkClass@@QAE@PBD@Z",
@@ -133,13 +133,19 @@
    "padding_bytes": 6
   },
   {
+   "symbol": "?FUN_00430ba0@seed_00430ba0@@YIHH@Z",
+   "entry": "00430ba0",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
+  {
    "symbol": "?Update_Focus@BinkClass@@QAEXXZ",
    "entry": "00430bb0",
    "body_bytes": 368,
    "padding_bytes": 0
   }
  ],
- "code_bytes": 3744,
+ "code_bytes": 3760,
  "data": [
   {
    "symbol": "__real@4@400e8000000000000000",
@@ -547,16 +553,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00430ba0",
    "bytes": 11,
    "population": "population-3817",
-   "source": "src/recovered/00430ba0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "00430d20",
@@ -624,8 +630,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 8,
-  "bytes": 747
+  "rows": 7,
+  "bytes": 736
  },
  "residual_flipped": {
   "rows": 0,

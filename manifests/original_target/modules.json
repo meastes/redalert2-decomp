@@ -2208,33 +2208,30 @@
     "cause": "differs when the lines of later files are gathered ahead of it"
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "006fe5f0",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/006fe5f0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "006fe600",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/006fe600.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0070a240",
     "bytes": 27,
     "population": "population-42",
-    "source": "src/recovered/0070a240.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 126
  },
  "init": {
@@ -9233,17 +9230,15 @@
     "bytes": 36,
     "population": "population-4442",
     "bound": "own frozen bound (population-4442)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "0045ecf0",
     "bytes": 3,
     "population": "population-67",
-    "source": "src/recovered/0045ecf0.cpp",
-    "cause": "frozen in another population's inventory pass (population-67)"
-   },
+    "bound": "own frozen bound (population-67)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "0045ed50",
@@ -16478,88 +16473,184 @@
     "lines": 30
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004146b0",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/004146b0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b2d0",
     "bytes": 5,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/0041b2d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b2e0",
     "bytes": 5,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/0041b2e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b2f0",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/0041b2f0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b300",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/0041b300.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b310",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/0041b310.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b360",
     "bytes": 3,
     "population": "population-130",
-    "source": "src/recovered/0041b360.cpp",
-    "cause": "frozen in another population's inventory pass (population-130)"
+    "bound": "own frozen bound (population-130)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b380",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/0041b380.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b3d0",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/0041b3d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0041b3e0",
     "bytes": 1,
     "population": "population-09",
-    "source": "src/recovered/0041b3e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "0041b400",
+    "bytes": 1,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b410",
+    "bytes": 7,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b430",
+    "bytes": 8,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b440",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b450",
+    "bytes": 14,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b460",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b470",
+    "bytes": 7,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b480",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b4f0",
+    "bytes": 1,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b500",
+    "bytes": 1,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b510",
+    "bytes": 1,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b520",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b530",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b540",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0041b560",
+    "bytes": 13,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "0041b3f0",
@@ -16567,126 +16658,6 @@
     "population": "population-42",
     "source": "src/recovered/0041b3f0.cpp",
     "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b400",
-    "bytes": 1,
-    "population": "population-09",
-    "source": "src/recovered/0041b400.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b410",
-    "bytes": 7,
-    "population": "population-09",
-    "source": "src/recovered/classes/TechnoClass/0041b410.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b430",
-    "bytes": 8,
-    "population": "population-09",
-    "source": "src/recovered/0041b430.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b440",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/0041b440.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b450",
-    "bytes": 14,
-    "population": "population-42",
-    "source": "src/recovered/0041b450.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b460",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/0041b460.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b470",
-    "bytes": 7,
-    "population": "population-09",
-    "source": "src/recovered/classes/FootClass/0041b470.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b480",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/0041b480.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b4f0",
-    "bytes": 1,
-    "population": "population-09",
-    "source": "src/recovered/0041b4f0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b500",
-    "bytes": 1,
-    "population": "population-09",
-    "source": "src/recovered/0041b500.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b510",
-    "bytes": 1,
-    "population": "population-09",
-    "source": "src/recovered/0041b510.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b520",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/0041b520.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b530",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/0041b530.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b540",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/0041b540.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "0041b560",
-    "bytes": 13,
-    "population": "population-09",
-    "source": "src/recovered/0041b560.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
     "kind": "split",
@@ -16849,17 +16820,16 @@
     "lines": 39
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0059cb80",
     "bytes": 30,
     "population": "population-4352",
-    "source": "src/recovered/0059cb80.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 56
  },
  "anim": {
@@ -16883,48 +16853,142 @@
     "lines": 34
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00422690",
     "bytes": 13,
     "population": "population-4352",
-    "source": "src/recovered/00422690.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00423d10",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423d10.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00423d20",
     "bytes": 5,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423d20.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00423d30",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423d30.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00423d40",
     "bytes": 6,
     "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423d40.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "00423da0",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423db0",
+    "bytes": 5,
+    "population": "population-67",
+    "bound": "own frozen bound (population-67)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423dc0",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423dd0",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423de0",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423df0",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e00",
+    "bytes": 5,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e10",
+    "bytes": 5,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e20",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e30",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e40",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e50",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423e60",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00423f60",
+    "bytes": 5,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00423d50",
@@ -16932,118 +16996,6 @@
     "population": "population-4236",
     "source": "src/recovered/classes/ObjectClass/ObjectClass_unknown_slot43_00423d50.cpp",
     "cause": "frozen in another population's inventory pass (population-4236)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423da0",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423da0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423db0",
-    "bytes": 5,
-    "population": "population-67",
-    "source": "src/recovered/classes/ObjectClass/00423db0.cpp",
-    "cause": "frozen in another population's inventory pass (population-67)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423dc0",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423dc0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423dd0",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423dd0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423de0",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423de0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423df0",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423df0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e00",
-    "bytes": 5,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e00.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e10",
-    "bytes": 5,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e10.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e20",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e20.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e30",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e30.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e40",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e40.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e50",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e50.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423e60",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/ObjectClass/00423e60.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "00423f60",
-    "bytes": 5,
-    "population": "population-4352",
-    "source": "src/recovered/00423f60.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
    }
   ],
   "unit_functions": 78
@@ -17298,7 +17250,15 @@
     "lines": 28
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004bfbd0",
+    "bytes": 74,
+    "population": "population-22",
+    "bound": "own frozen bound (population-22)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -17307,14 +17267,6 @@
     "population": "population-2508",
     "source": "src/recovered/classes/UnknownFacingDir/Magnitude_At_Least_004bfb30.cpp",
     "cause": "frozen in another population's inventory pass (population-2508)"
-   },
-   {
-    "kind": "split",
-    "entry": "004bfbd0",
-    "bytes": 74,
-    "population": "population-22",
-    "source": "src/recovered/classes/VectorClass_ObjectClass_ptr/004bfbd0.cpp",
-    "cause": "frozen in another population's inventory pass (population-22)"
    }
   ],
   "unit_functions": 62
@@ -17333,7 +17285,36 @@
     "lines": 3
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00770330",
+    "bytes": 26,
+    "population": "population-66",
+    "bound": "own frozen bound (population-66)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00770400",
+    "bytes": 39,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00770430",
+    "bytes": 12,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00770440",
+    "bytes": 39,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -17341,39 +17322,7 @@
     "bytes": 21,
     "population": "population-02",
     "source": "src/recovered/007701b0.cpp",
-    "cause": "held by population-02 under another option set (/O1 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "split",
-    "entry": "00770330",
-    "bytes": 26,
-    "population": "population-66",
-    "source": "src/recovered/00770330.cpp",
-    "cause": "frozen in another population's inventory pass (population-66)"
-   },
-   {
-    "kind": "split",
-    "entry": "00770400",
-    "bytes": 39,
-    "population": "population-42",
-    "source": "src/recovered/00770400.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "00770430",
-    "bytes": 12,
-    "population": "population-4352",
-    "source": "src/recovered/00770430.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
-    "entry": "00770440",
-    "bytes": 39,
-    "population": "population-3817",
-    "source": "src/recovered/00770440.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "cause": "held by population-02; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 117
@@ -17646,49 +17595,44 @@
     "lines": 7
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "005ad410",
     "bytes": 51,
     "population": "population-89",
-    "source": "src/recovered/classes/MSShapeAnim/005ad410.cpp",
-    "cause": "frozen in another population's inventory pass (population-89)"
+    "bound": "own frozen bound (population-89)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005ad810",
     "bytes": 8,
     "population": "population-4352",
-    "source": "src/recovered/005ad810.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005ad820",
     "bytes": 17,
     "population": "population-09",
-    "source": "src/recovered/005ad820.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005ad8c0",
     "bytes": 22,
     "population": "population-42",
-    "source": "src/recovered/classes/MSOverlayAnim/005ad8c0.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005af430",
     "bytes": 17,
     "population": "population-3817",
-    "source": "src/recovered/005af430.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 82
  },
  "netshare": {
@@ -18102,7 +18046,15 @@
     "lines": 37
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "005bbd10",
+    "bytes": 13,
+    "population": "population-67",
+    "bound": "own frozen bound (population-67)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -18207,14 +18159,6 @@
     "population": "population-291",
     "source": "src/recovered/header_statics/005bbb20/HeaderStatics_l_init_005bbcf0.cpp",
     "cause": "frozen in another population's inventory pass (population-291)"
-   },
-   {
-    "kind": "split",
-    "entry": "005bbd10",
-    "bytes": 13,
-    "population": "population-67",
-    "source": "src/recovered/005bbd10.cpp",
-    "cause": "frozen in another population's inventory pass (population-67)"
    },
    {
     "kind": "split",
@@ -19208,7 +19152,15 @@
     "lines": 12
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "0050b8b0",
+    "bytes": 23,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -19217,14 +19169,6 @@
     "population": "population-1888",
     "source": "src/recovered/classes/GenericList/GenericList_Constructor_00490e80.cpp",
     "cause": "frozen in another population's inventory pass (population-1888)"
-   },
-   {
-    "kind": "split",
-    "entry": "0050b8b0",
-    "bytes": 23,
-    "population": "population-09",
-    "source": "src/recovered/0050b8b0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
    }
   ],
   "unit_functions": 104
@@ -19250,32 +19194,51 @@
     "lines": 59
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00499a20",
     "bytes": 18,
     "population": "population-18",
-    "source": "src/recovered/classes/DisplayClass/00499a20.cpp",
-    "cause": "frozen in another population's inventory pass (population-18)"
+    "bound": "own frozen bound (population-18)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0049a5b0",
     "bytes": 27,
     "population": "population-02",
-    "source": "src/recovered/0049a5b0.cpp",
-    "cause": "frozen in another population's inventory pass (population-02)"
+    "bound": "own frozen bound (population-02)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0049af80",
     "bytes": 3,
     "population": "population-4352",
-    "source": "src/recovered/classes/DisplayClass/0049af80.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "0049ec40",
+    "bytes": 23,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0049ec60",
+    "bytes": 24,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0049ed00",
+    "bytes": 3,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "0049e7f0",
@@ -19283,30 +19246,6 @@
     "population": "population-3817",
     "source": "src/recovered/0049e7f0.cpp",
     "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
-    "entry": "0049ec40",
-    "bytes": 23,
-    "population": "population-42",
-    "source": "src/recovered/0049ec40.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "0049ec60",
-    "bytes": 24,
-    "population": "population-42",
-    "source": "src/recovered/0049ec60.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "0049ed00",
-    "bytes": 3,
-    "population": "population-09",
-    "source": "src/recovered/classes/GScreenClass/0049ed00.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
     "kind": "split",
@@ -19362,25 +19301,23 @@
     "lines": 36
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004a4730",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/004a4730.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004a4d20",
     "bytes": 28,
     "population": "population-42",
-    "source": "src/recovered/004a4d20.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 84
  },
  "ship": {
@@ -19399,17 +19336,16 @@
     "lines": 24
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0067a680",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/0067a680.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 67
  },
  "techtype": {
@@ -19697,17 +19633,16 @@
     "lines": 96
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00658040",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/00658040.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 64
  },
  "score": {
@@ -20695,7 +20630,36 @@
     "lines": 10
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "007329d0",
+    "bytes": 1,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "007329e0",
+    "bytes": 1,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00732c30",
+    "bytes": 32,
+    "population": "population-2913",
+    "bound": "own frozen bound (population-2913)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00732c80",
+    "bytes": 36,
+    "population": "population-66",
+    "bound": "own frozen bound (population-66)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -20707,43 +20671,11 @@
    },
    {
     "kind": "split",
-    "entry": "007329d0",
-    "bytes": 1,
-    "population": "population-3817",
-    "source": "src/recovered/007329d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
-    "entry": "007329e0",
-    "bytes": 1,
-    "population": "population-3817",
-    "source": "src/recovered/007329e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
-    "entry": "00732c30",
-    "bytes": 32,
-    "population": "population-2913",
-    "source": "src/recovered/classes/DynamicVectorClass_unsigned_int/00732c30.cpp",
-    "cause": "frozen in another population's inventory pass (population-2913)"
-   },
-   {
-    "kind": "split",
     "entry": "00732c50",
     "bytes": 45,
     "population": "population-4442",
     "source": "src/recovered/classes/VectorClass_unsigned_int/VectorClass_unsigned_int_destructor_00732c50.cpp",
     "cause": "frozen in another population's inventory pass (population-4442)"
-   },
-   {
-    "kind": "split",
-    "entry": "00732c80",
-    "bytes": 36,
-    "population": "population-66",
-    "source": "src/recovered/classes/WorldDominationTour__Voices__Anim/00732c80.cpp",
-    "cause": "frozen in another population's inventory pass (population-66)"
    }
   ],
   "unit_functions": 56
@@ -22171,17 +22103,16 @@
     "lines": 9
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00426760",
     "bytes": 4,
     "population": "population-42",
-    "source": "src/recovered/classes/ObjectTypeClass/00426760.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 24
  },
  "wolpersonainformation": {
@@ -22198,7 +22129,22 @@
     "lines": 9
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "007395b0",
+    "bytes": 26,
+    "population": "population-02",
+    "bound": "own frozen bound (population-02)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0073a0c0",
+    "bytes": 36,
+    "population": "population-66",
+    "bound": "own frozen bound (population-66)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -22215,14 +22161,6 @@
     "population": "population-2258",
     "source": "src/recovered/unowned/unknown_wstring_b26418_atexit_destructor_00738660.cpp",
     "cause": "frozen in another population's inventory pass (population-2258)"
-   },
-   {
-    "kind": "split",
-    "entry": "007395b0",
-    "bytes": 26,
-    "population": "population-02",
-    "source": "src/recovered/classes/PlayerProfile/007395b0.cpp",
-    "cause": "frozen in another population's inventory pass (population-02)"
    },
    {
     "kind": "split",
@@ -22263,14 +22201,6 @@
     "population": "population-42",
     "source": "src/recovered/classes/PlayerProfile/PlayerProfile_Set_Ladder_007399f0.cpp",
     "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "0073a0c0",
-    "bytes": 36,
-    "population": "population-66",
-    "source": "src/recovered/0073a0c0.cpp",
-    "cause": "frozen in another population's inventory pass (population-66)"
    },
    {
     "kind": "split",
@@ -22583,7 +22513,15 @@
    "RA2_COORD_FROM_CELL_INLINE"
   ],
   "include_blocks": [],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004fef00",
+    "bytes": 30,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -22592,14 +22530,6 @@
     "population": "population-2508",
     "source": "src/recovered/004bfb60.cpp",
     "cause": "frozen in another population's inventory pass (population-2508)"
-   },
-   {
-    "kind": "split",
-    "entry": "004fef00",
-    "bytes": 30,
-    "population": "population-4352",
-    "source": "src/recovered/classes/LocomotionClass/004fef00.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
    },
    {
     "kind": "split",
@@ -24259,33 +24189,37 @@
     "bytes": 49,
     "population": "population-2685",
     "bound": "own frozen bound (population-2685)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "0069cfb0",
     "bytes": 10,
     "population": "population-42",
-    "source": "src/recovered/0069cfb0.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0069d680",
     "bytes": 1,
     "population": "population-4352",
-    "source": "src/recovered/0069d680.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0069e980",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/0069e980.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "0069ed30",
+    "bytes": 13,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "0069ecf0",
@@ -24301,14 +24235,6 @@
     "population": "population-3353",
     "source": "src/recovered/unowned/unknown_add_ref_member_0069ed20.cpp",
     "cause": "frozen in another population's inventory pass (population-3353)"
-   },
-   {
-    "kind": "split",
-    "entry": "0069ed30",
-    "bytes": 13,
-    "population": "population-42",
-    "source": "src/recovered/0069ed30.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
     "kind": "split",
@@ -25773,6 +25699,20 @@
     "bytes": 108,
     "population": "population-2697",
     "bound": "own frozen bound (population-2697)"
+   },
+   {
+    "entry": "006c0780",
+    "bytes": 1,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "006c07f0",
+    "bytes": 54,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
   "residuals": [
@@ -25826,27 +25766,11 @@
    },
    {
     "kind": "split",
-    "entry": "006c0780",
-    "bytes": 1,
-    "population": "population-3817",
-    "source": "src/recovered/006c0780.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
     "entry": "006c0790",
     "bytes": 87,
     "population": "population-2685",
     "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Add_006c0790.cpp",
     "cause": "frozen in another population's inventory pass (population-2685)"
-   },
-   {
-    "kind": "split",
-    "entry": "006c07f0",
-    "bytes": 54,
-    "population": "population-42",
-    "source": "src/recovered/006c07f0.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
    },
    {
     "kind": "split",
@@ -25896,17 +25820,16 @@
     "lines": 23
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00465f20",
     "bytes": 40,
     "population": "population-4244",
-    "source": "src/recovered/unowned/unknown_compare_descending_60_00465f20.cpp",
-    "cause": "frozen in another population's inventory pass (population-4244)"
+    "bound": "own frozen bound (population-4244)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 44
  },
  "nulldlg": {
@@ -25983,16 +25906,16 @@
     "lines": 39
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0047e2b0",
     "bytes": 1,
     "population": "population-4352",
-    "source": "src/recovered/0047e2b0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "0047fcc0",
@@ -26573,7 +26496,14 @@
     "lines": 8
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "006a1860",
+    "bytes": 29,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -26581,7 +26511,7 @@
     "bytes": 15,
     "population": "population-02",
     "source": "src/recovered/006a17b0.cpp",
-    "cause": "held by population-02 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-02; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    },
    {
     "kind": "split",
@@ -26598,14 +26528,6 @@
     "population": "population-3046",
     "source": "src/recovered/unowned/unknown_free_buttons_006a1820.cpp",
     "cause": "frozen in another population's inventory pass (population-3046)"
-   },
-   {
-    "kind": "split",
-    "entry": "006a1860",
-    "bytes": 29,
-    "population": "population-3817",
-    "source": "src/recovered/006a1860.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
    }
   ],
   "unit_functions": 60
@@ -26933,33 +26855,30 @@
     "lines": 23
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00698cd0",
     "bytes": 27,
     "population": "population-124",
-    "source": "src/recovered/00698cd0.cpp",
-    "cause": "frozen in another population's inventory pass (population-124)"
+    "bound": "own frozen bound (population-124)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00698cf0",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/00698cf0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0069a160",
     "bytes": 31,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_restart_timer_0069a160.cpp",
-    "cause": "frozen in another population's inventory pass (population-3353)"
+    "bound": "own frozen bound (population-3353)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 21
  },
  "matrix3d": {
@@ -27700,49 +27619,44 @@
     "lines": 32
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0042dd50",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/0042dd50.cpp",
-    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0042ddb0",
     "bytes": 22,
     "population": "population-3817",
-    "source": "src/recovered/0042ddb0.cpp",
-    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0042ddd0",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/0042ddd0.cpp",
-    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0042dde0",
     "bytes": 5,
     "population": "population-3817",
-    "source": "src/recovered/0042dde0.cpp",
-    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0042ebe0",
     "bytes": 56,
     "population": "population-124",
-    "source": "src/recovered/0042ebe0.cpp",
-    "cause": "held by population-124; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "bound": "own frozen bound (population-124)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 39
  },
  "auddev": {
@@ -28062,7 +27976,22 @@
     "lines": 19
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "005b55e0",
+    "bytes": 11,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "005b55f0",
+    "bytes": 20,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -28170,27 +28099,11 @@
    },
    {
     "kind": "split",
-    "entry": "005b55e0",
-    "bytes": 11,
-    "population": "population-4352",
-    "source": "src/recovered/005b55e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
-    "entry": "005b55f0",
-    "bytes": 20,
-    "population": "population-3817",
-    "source": "src/recovered/005b55f0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
     "entry": "005b5d80",
     "bytes": 57,
     "population": "population-3733",
     "source": "src/recovered/unowned/UnknownLayoutList_Layout_005b5d80.cpp",
-    "cause": "frozen in another population's inventory pass (population-3733)"
+    "cause": "held by population-3733; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    }
   ],
   "unit_functions": 34
@@ -28589,7 +28502,56 @@
     "lines": 12
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "0072bea0",
+    "bytes": 11,
+    "population": "population-2913",
+    "bound": "own frozen bound (population-2913)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0072c390",
+    "bytes": 9,
+    "population": "population-4391",
+    "bound": "own frozen bound (population-4391)"
+   },
+   {
+    "entry": "0072c3a0",
+    "bytes": 4,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0072c9d0",
+    "bytes": 36,
+    "population": "population-66",
+    "bound": "own frozen bound (population-66)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0072ca00",
+    "bytes": 30,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0072caa0",
+    "bytes": 32,
+    "population": "population-02",
+    "bound": "own frozen bound (population-02)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "0072cf70",
+    "bytes": 18,
+    "population": "population-02",
+    "bound": "own frozen bound (population-02)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -28697,46 +28659,6 @@
    },
    {
     "kind": "split",
-    "entry": "0072bea0",
-    "bytes": 11,
-    "population": "population-2913",
-    "source": "src/recovered/classes/WDTTerritory/0072bea0.cpp",
-    "cause": "frozen in another population's inventory pass (population-2913)"
-   },
-   {
-    "kind": "split",
-    "entry": "0072c390",
-    "bytes": 9,
-    "population": "population-4391",
-    "source": "src/recovered/unowned/unknown_has_44_0072c390.cpp",
-    "cause": "frozen in another population's inventory pass (population-4391)"
-   },
-   {
-    "kind": "split",
-    "entry": "0072c3a0",
-    "bytes": 4,
-    "population": "population-4352",
-    "source": "src/recovered/0072c3a0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
-    "entry": "0072c9d0",
-    "bytes": 36,
-    "population": "population-66",
-    "source": "src/recovered/classes/WDTTerritory/0072c9d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-66)"
-   },
-   {
-    "kind": "split",
-    "entry": "0072ca00",
-    "bytes": 30,
-    "population": "population-4352",
-    "source": "src/recovered/classes/WDTState/0072ca00.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
     "entry": "0072ca20",
     "bytes": 43,
     "population": "population-2187",
@@ -28758,14 +28680,6 @@
     "population": "population-2187",
     "source": "src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/VectorClass_rc_ptr_WDTTerritory_Fetch_0072ca70.cpp",
     "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
-   },
-   {
-    "kind": "split",
-    "entry": "0072caa0",
-    "bytes": 32,
-    "population": "population-02",
-    "source": "src/recovered/0072caa0.cpp",
-    "cause": "frozen in another population's inventory pass (population-02)"
    },
    {
     "kind": "split",
@@ -28830,14 +28744,6 @@
     "population": "population-2187",
     "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_ID_object_0072cea0.cpp",
     "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
-   },
-   {
-    "kind": "split",
-    "entry": "0072cf70",
-    "bytes": 18,
-    "population": "population-02",
-    "source": "src/recovered/0072cf70.cpp",
-    "cause": "frozen in another population's inventory pass (population-02)"
    }
   ],
   "unit_functions": 41
@@ -29077,17 +28983,16 @@
     "lines": 25
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "005dbce0",
     "bytes": 23,
     "population": "population-18",
-    "source": "src/recovered/classes/OverlayClass/005dbce0.cpp",
-    "cause": "frozen in another population's inventory pass (population-18)"
+    "bound": "own frozen bound (population-18)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 35
  },
  "spawnmanager": {
@@ -29432,16 +29337,37 @@
     "lines": 45
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00481840",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/00481840.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "00482100",
+    "bytes": 8,
+    "population": "population-42",
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00482af0",
+    "bytes": 19,
+    "population": "population-2913",
+    "bound": "own frozen bound (population-2913)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00482e00",
+    "bytes": 1,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "kept",
     "entry": "00481bf0",
@@ -29449,30 +29375,6 @@
     "population": "population-4456",
     "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
     "cause": "evidenced inline assembly: the row keeps its per-file attribution"
-   },
-   {
-    "kind": "split",
-    "entry": "00482100",
-    "bytes": 8,
-    "population": "population-42",
-    "source": "src/recovered/00482100.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
-   },
-   {
-    "kind": "split",
-    "entry": "00482af0",
-    "bytes": 19,
-    "population": "population-2913",
-    "source": "src/recovered/00482af0.cpp",
-    "cause": "frozen in another population's inventory pass (population-2913)"
-   },
-   {
-    "kind": "split",
-    "entry": "00482e00",
-    "bytes": 1,
-    "population": "population-4352",
-    "source": "src/recovered/00482e00.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
    }
   ],
   "unit_functions": 41
@@ -31130,17 +31032,23 @@
    {
     "entry": "004131d0",
     "population": "population-4352"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "00412710",
     "bytes": 8,
     "population": "population-130",
-    "source": "src/recovered/00412710.cpp",
-    "cause": "frozen in another population's inventory pass (population-130)"
+    "bound": "own frozen bound (population-130)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "004132d0",
+    "bytes": 6,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00412720",
@@ -31148,14 +31056,6 @@
     "population": "population-3943",
     "source": "src/recovered/classes/UnknownTracker839EA0/UnknownTracker839EA0_Append_Bin_00412720.cpp",
     "cause": "held by population-3943; needs header state the unit does not have: #define RA2_AIRCRAFT_OWNER_FIRE; #define RA2_LOCOMOTION_COM_VALUE_TYPES"
-   },
-   {
-    "kind": "split",
-    "entry": "004132d0",
-    "bytes": 6,
-    "population": "population-3817",
-    "source": "src/recovered/004132d0.cpp",
-    "cause": "held by population-3817; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
    },
    {
     "kind": "split",
@@ -31179,7 +31079,7 @@
     "bytes": 80,
     "population": "population-19",
     "source": "src/recovered/004137b0.cpp",
-    "cause": "frozen in another population's inventory pass (population-19)"
+    "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
    }
   ],
   "unit_functions": 31
@@ -31512,16 +31412,16 @@
     "lines": 7
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00430ba0",
     "bytes": 11,
     "population": "population-3817",
-    "source": "src/recovered/00430ba0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00430d20",
@@ -32255,7 +32155,15 @@
     "lines": 12
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00622040",
+    "bytes": 73,
+    "population": "population-15",
+    "bound": "own frozen bound (population-15)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -32264,14 +32172,6 @@
     "population": "population-36",
     "source": "src/recovered/containers/ConstructArrayStorageExtension_00621fa0.cpp",
     "cause": "frozen in another population's inventory pass (population-36)"
-   },
-   {
-    "kind": "split",
-    "entry": "00622040",
-    "bytes": 73,
-    "population": "population-15",
-    "source": "src/recovered/classes/DynamicVectorClass_RGBClass/00622040.cpp",
-    "cause": "frozen in another population's inventory pass (population-15)"
    }
   ],
   "unit_functions": 34
@@ -32375,24 +32275,51 @@
    }
   ],
   "in_place_through": "004369f0",
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00435fb0",
     "bytes": 49,
     "population": "population-1691",
-    "source": "src/recovered/unowned/Unknown435FB0Owner_unknown_435fb0_00435fb0.cpp",
-    "cause": "frozen in another population's inventory pass (population-1691)"
+    "bound": "own frozen bound (population-1691)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00435ff0",
     "bytes": 4,
     "population": "population-4352",
-    "source": "src/recovered/00435ff0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "004361d0",
+    "bytes": 23,
+    "population": "population-18",
+    "bound": "own frozen bound (population-18)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00436460",
+    "bytes": 1,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "004369d0",
+    "bytes": 6,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "004369e0",
+    "bytes": 6,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00436100",
@@ -32400,38 +32327,6 @@
     "population": "population-4429",
     "source": "src/recovered/classes/BombClass/00436100.cpp",
     "cause": "frozen in another population's inventory pass (population-4429)"
-   },
-   {
-    "kind": "split",
-    "entry": "004361d0",
-    "bytes": 23,
-    "population": "population-18",
-    "source": "src/recovered/classes/BombClass/004361d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-18)"
-   },
-   {
-    "kind": "split",
-    "entry": "00436460",
-    "bytes": 1,
-    "population": "population-3817",
-    "source": "src/recovered/00436460.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
-    "entry": "004369d0",
-    "bytes": 6,
-    "population": "population-09",
-    "source": "src/recovered/classes/BombClass/004369d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
-   {
-    "kind": "split",
-    "entry": "004369e0",
-    "bytes": 6,
-    "population": "population-09",
-    "source": "src/recovered/classes/BombClass/004369e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
    },
    {
     "kind": "split",
@@ -32590,7 +32485,15 @@
     "lines": 13
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "0068cf80",
+    "bytes": 5,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -32599,14 +32502,6 @@
     "population": "population-2822",
     "source": "src/recovered/unowned/Unknown_Pack_Color_0068bc70.cpp",
     "cause": "frozen in another population's inventory pass (population-2822)"
-   },
-   {
-    "kind": "split",
-    "entry": "0068cf80",
-    "bytes": 5,
-    "population": "population-3817",
-    "source": "src/recovered/0068cf80.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
    }
   ],
   "unit_functions": 21
@@ -32633,7 +32528,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00411400.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 17
@@ -32786,7 +32681,15 @@
     "lines": 7
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00736ea0",
+    "bytes": 1,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -32794,7 +32697,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00736210.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    },
    {
     "kind": "split",
@@ -32827,14 +32730,6 @@
     "population": "population-2837",
     "source": "src/recovered/unowned/unknown_clamp_rect_to_screen_00736d80.cpp",
     "cause": "frozen in another population's inventory pass (population-2837)"
-   },
-   {
-    "kind": "split",
-    "entry": "00736ea0",
-    "bytes": 1,
-    "population": "population-3817",
-    "source": "src/recovered/00736ea0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
     "kind": "split",
@@ -33281,7 +33176,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00434920.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    },
    {
     "kind": "split",
@@ -33331,17 +33226,16 @@
     "lines": 2
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00408450",
     "bytes": 1,
     "population": "population-4352",
-    "source": "src/recovered/00408450.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 12
  },
  "jshell": {
@@ -33429,7 +33323,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/0047d130.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 4
@@ -33470,18 +33364,16 @@
    {
     "entry": "00401170",
     "population": "population-4352"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "004010a0",
     "bytes": 27,
     "population": "population-40",
-    "source": "src/recovered/004010a0.cpp",
-    "cause": "held by population-40; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "bound": "own frozen bound (population-40)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 6
  },
  "audlists": {
@@ -33498,25 +33390,23 @@
     "lines": 1
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004073c0",
     "bytes": 17,
     "population": "population-3817",
-    "source": "src/recovered/004073c0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004073e0",
     "bytes": 19,
     "population": "population-3817",
-    "source": "src/recovered/004073e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 17
  },
  "intro": {
@@ -33713,6 +33603,12 @@
    {
     "entry": "0040d140",
     "population": "population-2666"
+   },
+   {
+    "entry": "0040d130",
+    "bytes": 1,
+    "population": "population-67",
+    "bound": "own frozen bound (population-67)"
    }
   ],
   "residuals": [
@@ -33738,15 +33634,7 @@
     "bytes": 3,
     "population": "population-09",
     "source": "src/recovered/classes/DisplayClass/0040d120.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "split",
-    "entry": "0040d130",
-    "bytes": 1,
-    "population": "population-67",
-    "source": "src/recovered/0040d130.cpp",
-    "cause": "held by population-67; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 22
@@ -33809,7 +33697,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/004981a0.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 5
@@ -34012,7 +33900,15 @@
     "lines": 23
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00532120",
+    "bytes": 1,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -34117,14 +34013,6 @@
     "population": "population-251",
     "source": "src/recovered/header_statics/00531f30/HeaderStatics_l_init_00532100.cpp",
     "cause": "frozen in another population's inventory pass (population-251)"
-   },
-   {
-    "kind": "split",
-    "entry": "00532120",
-    "bytes": 1,
-    "population": "population-3817",
-    "source": "src/recovered/00532120.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
    }
   ],
   "unit_functions": 37
@@ -34484,25 +34372,23 @@
     "lines": 46
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0053d820",
     "bytes": 7,
     "population": "population-4352",
-    "source": "src/recovered/0053d820.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0053d830",
     "bytes": 7,
     "population": "population-4352",
-    "source": "src/recovered/0053d830.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 25
  },
  "multiplayerteam": {
@@ -34708,17 +34594,16 @@
     "lines": 1
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "005383a0",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/005383a0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 3
  },
  "stlscore": {
@@ -34738,16 +34623,16 @@
     "lines": 9
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0069a640",
     "bytes": 3,
     "population": "population-4352",
-    "source": "src/recovered/0069a640.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "0069a6f0",
@@ -34817,25 +34702,23 @@
     "lines": 18
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00639960",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/00639960.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0063a680",
     "bytes": 5,
     "population": "population-3817",
-    "source": "src/recovered/0063a680.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 5
  },
  "droppod": {
@@ -35032,17 +34915,16 @@
     "lines": 3
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00668ea0",
     "bytes": 1,
     "population": "population-4352",
-    "source": "src/recovered/00668ea0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 47
  },
  "animfile": {
@@ -35059,7 +34941,15 @@
     "lines": 2
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00424060",
+    "bytes": 6,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -35067,15 +34957,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00423f70.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "split",
-    "entry": "00424060",
-    "bytes": 6,
-    "population": "population-3817",
-    "source": "src/recovered/00424060.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 22
@@ -35094,16 +34976,27 @@
     "lines": 9
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00595170",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00595170.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)"
    },
+   {
+    "entry": "00595bc0",
+    "bytes": 45,
+    "population": "population-41",
+    "bound": "own frozen bound (population-41)"
+   },
+   {
+    "entry": "00595c40",
+    "bytes": 30,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "005956c0",
@@ -35111,22 +35004,6 @@
     "population": "population-1665",
     "source": "src/recovered/classes/MixFileClass_CCFileClass/MixFileClass_Retrieve_005956c0.cpp",
     "cause": "frozen in another population's inventory pass (population-1665)"
-   },
-   {
-    "kind": "split",
-    "entry": "00595bc0",
-    "bytes": 45,
-    "population": "population-41",
-    "source": "src/recovered/00595bc0.cpp",
-    "cause": "frozen in another population's inventory pass (population-41)"
-   },
-   {
-    "kind": "split",
-    "entry": "00595c40",
-    "bytes": 30,
-    "population": "population-4352",
-    "source": "src/recovered/00595c40.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
    }
   ],
   "unit_functions": 21
@@ -35287,17 +35164,16 @@
     "lines": 3
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004cedf0",
     "bytes": 40,
     "population": "population-4352",
-    "source": "src/recovered/004cedf0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 16
  },
  "textbtn": {
@@ -35353,17 +35229,16 @@
     "lines": 3
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00426b00",
     "bytes": 11,
     "population": "population-09",
-    "source": "src/recovered/classes/ApplicationClass/00426b00.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 14
  },
  "wdtprops": {
@@ -35398,16 +35273,23 @@
     "lines": 7
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004954d0",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/004954d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "004955a0",
+    "bytes": 4,
+    "population": "population-09",
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00495550",
@@ -35423,14 +35305,6 @@
     "population": "population-4352",
     "source": "src/recovered/unowned/Init_Language_Resources_00495590.cpp",
     "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
-    "entry": "004955a0",
-    "bytes": 4,
-    "population": "population-09",
-    "source": "src/recovered/004955a0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
    }
   ],
   "unit_functions": 10
@@ -35453,17 +35327,16 @@
    }
   ],
   "in_place_through": "005ac3d0",
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "005ac390",
     "bytes": 36,
     "population": "population-148",
-    "source": "src/recovered/classes/UnholyAlliance/005ac390.cpp",
-    "cause": "frozen in another population's inventory pass (population-148)"
+    "bound": "own frozen bound (population-148)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 20
  },
  "msgbox": {
@@ -35552,7 +35425,15 @@
     "lines": 15
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004de1e0",
+    "bytes": 26,
+    "population": "population-02",
+    "bound": "own frozen bound (population-02)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -35561,14 +35442,6 @@
     "population": "population-2792",
     "source": "src/recovered/unowned/GameOptions_Run_Dialog_004ddf20.cpp",
     "cause": "frozen in another population's inventory pass (population-2792)"
-   },
-   {
-    "kind": "split",
-    "entry": "004de1e0",
-    "bytes": 26,
-    "population": "population-02",
-    "source": "src/recovered/004de1e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-02)"
    },
    {
     "kind": "split",
@@ -35613,16 +35486,37 @@
     "lines": 4
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00735670",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00735670.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
+   {
+    "entry": "00735b10",
+    "bytes": 6,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00735b20",
+    "bytes": 6,
+    "population": "population-4352",
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00735b30",
+    "bytes": 6,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00735690",
@@ -35657,30 +35551,6 @@
    },
    {
     "kind": "split",
-    "entry": "00735b10",
-    "bytes": 6,
-    "population": "population-4352",
-    "source": "src/recovered/00735b10.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
-    "entry": "00735b20",
-    "bytes": 6,
-    "population": "population-4352",
-    "source": "src/recovered/00735b20.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
-   },
-   {
-    "kind": "split",
-    "entry": "00735b30",
-    "bytes": 6,
-    "population": "population-3817",
-    "source": "src/recovered/00735b30.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
     "entry": "00735d70",
     "bytes": 29,
     "population": "population-08",
@@ -35706,16 +35576,15 @@
     "lines": 5
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00432270",
     "bytes": 23,
     "population": "population-09",
-    "source": "src/recovered/00432270.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
-   },
+    "bound": "own frozen bound (population-09)"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00432d70",
@@ -35894,7 +35763,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00698740.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 10
@@ -36039,18 +35908,16 @@
    {
     "entry": "0069ae70",
     "population": "population-4391"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "0069aea0",
     "bytes": 96,
     "population": "population-1642",
-    "source": "src/recovered/unowned/unknown_add4_0069aea0.cpp",
-    "cause": "frozen in another population's inventory pass (population-1642)"
+    "bound": "own frozen bound (population-1642)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 24
  },
  "missile": {
@@ -36166,18 +36033,16 @@
     "bytes": 27,
     "population": "population-4442",
     "bound": "own frozen bound (population-4442)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "00438270",
     "bytes": 73,
     "population": "population-15",
-    "source": "src/recovered/classes/VectorClass_NeuronClass_ptr/00438270.cpp",
-    "cause": "frozen in another population's inventory pass (population-15)"
+    "bound": "own frozen bound (population-15)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 36
  },
  "radbeam": {
@@ -36546,41 +36411,37 @@
     "lines": 5
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00496a10",
     "bytes": 1,
     "population": "population-3817",
-    "source": "src/recovered/00496a10.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00496c50",
     "bytes": 9,
     "population": "population-3817",
-    "source": "src/recovered/00496c50.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00496c60",
     "bytes": 9,
     "population": "population-3817",
-    "source": "src/recovered/00496c60.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00496ce0",
     "bytes": 38,
     "population": "population-42",
-    "source": "src/recovered/00496ce0.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 28
  },
  "mpscore": {
@@ -36804,7 +36665,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00480b00.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 18
@@ -36831,42 +36692,37 @@
     "bytes": 108,
     "population": "population-1806",
     "bound": "own frozen bound (population-1806)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "004a5550",
     "bytes": 4,
     "population": "population-09",
-    "source": "src/recovered/classes/EditClass/004a5550.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004a5780",
     "bytes": 30,
     "population": "population-4352",
-    "source": "src/recovered/classes/EditClass/004a5780.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004a57a0",
     "bytes": 30,
     "population": "population-4352",
-    "source": "src/recovered/classes/ShapeButtonClass/004a57a0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4352)"
+    "bound": "own frozen bound (population-4352)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004a57c0",
     "bytes": 30,
     "population": "population-4471",
-    "source": "src/recovered/classes/ToggleClass/004a57c0.cpp",
-    "cause": "frozen in another population's inventory pass (population-4471)"
+    "bound": "own frozen bound (population-4471)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 32
  },
  "modemreg": {
@@ -36997,41 +36853,37 @@
     "lines": 4
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004e0690",
     "bytes": 14,
     "population": "population-42",
-    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e0690.cpp",
-    "cause": "frozen in another population's inventory pass (population-42)"
+    "bound": "own frozen bound (population-42)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004e06a0",
     "bytes": 32,
     "population": "population-61",
-    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06a0.cpp",
-    "cause": "frozen in another population's inventory pass (population-61)"
+    "bound": "own frozen bound (population-61)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004e06c0",
     "bytes": 6,
     "population": "population-09",
-    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06c0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "004e06d0",
     "bytes": 6,
     "population": "population-09",
-    "source": "src/recovered/classes/VectorCursor_unsigned_int_DynamicVectorClass_unsigned_int/004e06d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 11
  },
  "sprite": {
@@ -37109,7 +36961,15 @@
     "lines": 2
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004df760",
+    "bytes": 66,
+    "population": "population-123",
+    "bound": "own frozen bound (population-123)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -37118,14 +36978,6 @@
     "population": "population-3595",
     "source": "src/recovered/classes/GraphicMenuAnimItem/GraphicMenuAnimItem_GraphicMenuAnimItem_004df5f0.cpp",
     "cause": "frozen in another population's inventory pass (population-3595)"
-   },
-   {
-    "kind": "split",
-    "entry": "004df760",
-    "bytes": 66,
-    "population": "population-123",
-    "source": "src/recovered/classes/GraphicMenuAnimItem/004df760.cpp",
-    "cause": "frozen in another population's inventory pass (population-123)"
    }
   ],
   "unit_functions": 6
@@ -37144,41 +36996,37 @@
     "lines": 11
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "0058fcf0",
     "bytes": 5,
     "population": "population-3817",
-    "source": "src/recovered/0058fcf0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0058fd70",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/0058fd70.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0058fd80",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/0058fd80.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "0058fd90",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/MSEngine/0058fd90.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 28
  },
  "trigger": {
@@ -37370,7 +37218,15 @@
     "lines": 2
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004ff1f0",
+    "bytes": 11,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -37418,15 +37274,7 @@
     "bytes": 2,
     "population": "population-42",
     "source": "src/recovered/004ff1e0.cpp",
-    "cause": "held by population-42 under another option set (/O1 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "split",
-    "entry": "004ff1f0",
-    "bytes": 11,
-    "population": "population-3817",
-    "source": "src/recovered/004ff1f0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "cause": "held by population-42; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    }
   ],
   "unit_functions": 12
@@ -37483,33 +37331,30 @@
     "lines": 5
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00406f50",
     "bytes": 21,
     "population": "population-39",
-    "source": "src/recovered/00406f50.cpp",
-    "cause": "frozen in another population's inventory pass (population-39)"
+    "bound": "own frozen bound (population-39)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00406f70",
     "bytes": 23,
     "population": "population-44",
-    "source": "src/recovered/00406f70.cpp",
-    "cause": "frozen in another population's inventory pass (population-44)"
+    "bound": "own frozen bound (population-44)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00406fc0",
     "bytes": 18,
     "population": "population-147",
-    "source": "src/recovered/00406fc0.cpp",
-    "cause": "frozen in another population's inventory pass (population-147)"
+    "bound": "own frozen bound (population-147)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 22
  },
  "wolpersonainformation2": {
@@ -37622,18 +37467,16 @@
     "bytes": 24,
     "population": "population-1622",
     "bound": "own frozen bound (population-1622)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "0070f3c0",
     "bytes": 73,
     "population": "population-12",
-    "source": "src/recovered/classes/VectorClass_unsigned_char/0070f3c0.cpp",
-    "cause": "frozen in another population's inventory pass (population-12)"
+    "bound": "own frozen bound (population-12)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 18
  },
  "link2": {
@@ -38427,41 +38270,37 @@
    }
   ],
   "in_place_through": "005aba80",
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "005ab5a0",
     "bytes": 52,
     "population": "population-124",
-    "source": "src/recovered/classes/MultiplayerSiege/005ab5a0.cpp",
-    "cause": "frozen in another population's inventory pass (population-124)"
+    "bound": "own frozen bound (population-124)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005ab5e0",
     "bytes": 11,
     "population": "population-2913",
-    "source": "src/recovered/classes/MultiplayerSiege/005ab5e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-2913)"
+    "bound": "own frozen bound (population-2913)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005ab750",
     "bytes": 3,
     "population": "population-09",
-    "source": "src/recovered/classes/MultiplayerSiege/005ab750.cpp",
-    "cause": "frozen in another population's inventory pass (population-09)"
+    "bound": "own frozen bound (population-09)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "005abba0",
     "bytes": 36,
     "population": "population-66",
-    "source": "src/recovered/classes/MultiplayerSiege/005abba0.cpp",
-    "cause": "frozen in another population's inventory pass (population-66)"
+    "bound": "own frozen bound (population-66)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 11
  },
  "lightcon": {
@@ -38478,7 +38317,15 @@
     "lines": 3
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00538f30",
+    "bytes": 36,
+    "population": "population-66",
+    "bound": "own frozen bound (population-66)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -38583,14 +38430,6 @@
     "population": "population-256",
     "source": "src/recovered/header_statics/00538670/HeaderStatics_l_init_00538840.cpp",
     "cause": "frozen in another population's inventory pass (population-256)"
-   },
-   {
-    "kind": "split",
-    "entry": "00538f30",
-    "bytes": 36,
-    "population": "population-66",
-    "source": "src/recovered/classes/LightConvertClass/00538f30.cpp",
-    "cause": "frozen in another population's inventory pass (population-66)"
    }
   ],
   "unit_functions": 18
@@ -38825,7 +38664,22 @@
    }
   ],
   "in_place_through": "006639f0",
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00663c40",
+    "bytes": 34,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "00663c70",
+    "bytes": 35,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -38834,22 +38688,6 @@
     "population": "population-1647",
     "source": "src/recovered/classes/ColorScheme/ColorScheme_destructor_00663bb0.cpp",
     "cause": "frozen in another population's inventory pass (population-1647)"
-   },
-   {
-    "kind": "split",
-    "entry": "00663c40",
-    "bytes": 34,
-    "population": "population-3817",
-    "source": "src/recovered/00663c40.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
-   },
-   {
-    "kind": "split",
-    "entry": "00663c70",
-    "bytes": 35,
-    "population": "population-3817",
-    "source": "src/recovered/00663c70.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
    },
    {
     "kind": "split",
@@ -38984,17 +38822,16 @@
     "lines": 4
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "004dfd10",
     "bytes": 66,
     "population": "population-123",
-    "source": "src/recovered/classes/GraphicMenuImageItem/004dfd10.cpp",
-    "cause": "frozen in another population's inventory pass (population-123)"
+    "bound": "own frozen bound (population-123)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 9
  },
  "netdlg": {
@@ -39047,41 +38884,37 @@
     "lines": 2
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00401be0",
     "bytes": 22,
     "population": "population-3817",
-    "source": "src/recovered/00401be0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00401fb0",
     "bytes": 4,
     "population": "population-3817",
-    "source": "src/recovered/00401fb0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00402020",
     "bytes": 4,
     "population": "population-3817",
-    "source": "src/recovered/00402020.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00402030",
     "bytes": 4,
     "population": "population-4362",
-    "source": "src/recovered/unowned/AudioBankEntry_Get_Source_00402030.cpp",
-    "cause": "frozen in another population's inventory pass (population-4362)"
+    "bound": "own frozen bound (population-4362)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 12
  },
  "writepcx": {
@@ -39139,7 +38972,15 @@
     "lines": 4
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "004972d0",
+    "bytes": 7,
+    "population": "population-3817",
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -39147,15 +38988,7 @@
     "bytes": 23,
     "population": "population-09",
     "source": "src/recovered/00496d10.cpp",
-    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
-   },
-   {
-    "kind": "split",
-    "entry": "004972d0",
-    "bytes": 7,
-    "population": "population-3817",
-    "source": "src/recovered/004972d0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
    },
    {
     "kind": "split",
@@ -39370,7 +39203,15 @@
     "lines": 11
    }
   ],
-  "joined": [],
+  "joined": [
+   {
+    "entry": "00437710",
+    "bytes": 45,
+    "population": "population-3477",
+    "bound": "own frozen bound (population-3477)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   }
+  ],
   "residuals": [
    {
     "kind": "split",
@@ -39394,14 +39235,6 @@
     "bytes": 33,
     "population": "population-3477",
     "source": "src/recovered/classes/Vector3/Vector3_Add_004376e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3477)"
-   },
-   {
-    "kind": "split",
-    "entry": "00437710",
-    "bytes": 45,
-    "population": "population-3477",
-    "source": "src/recovered/classes/Vector3/Vector3_Length_00437710.cpp",
     "cause": "frozen in another population's inventory pass (population-3477)"
    }
   ],
@@ -39559,25 +39392,23 @@
     "lines": 3
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "00728970",
     "bytes": 5,
     "population": "population-3817",
-    "source": "src/recovered/00728970.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    },
    {
-    "kind": "split",
     "entry": "00728b70",
     "bytes": 30,
     "population": "population-3353",
-    "source": "src/recovered/unowned/unknown_table_lookup_00728b70.cpp",
-    "cause": "frozen in another population's inventory pass (population-3353)"
+    "bound": "own frozen bound (population-3353)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 30
  },
  "smudge": {
@@ -39594,17 +39425,16 @@
     "lines": 4
    }
   ],
-  "joined": [],
-  "residuals": [
+  "joined": [
    {
-    "kind": "split",
     "entry": "006877e0",
     "bytes": 3,
     "population": "population-3817",
-    "source": "src/recovered/006877e0.cpp",
-    "cause": "frozen in another population's inventory pass (population-3817)"
+    "bound": "own frozen bound (population-3817)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
+  "residuals": [],
   "unit_functions": 28
  },
  "campaign": {

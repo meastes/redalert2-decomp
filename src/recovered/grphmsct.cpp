@@ -156,3 +156,65 @@ bool GraphicMenuShortcutItem::Is_Input_Key(int key)
 // GraphicMenuShortcutItem scalar deleting destructor (0x004E0630, ??_G):
 // emitted with the vtable by the destructor's definition; the destructor is
 // expanded inline.
+
+
+// 0x004e0690: function not yet identified
+//
+// Owner: VectorCursor<unsigned int, DynamicVectorClass<unsigned int>>, virtual slot 1 (vtable +0x4) (from RTTI/vtables).
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 4 sites (computed call, data).
+// Ghidra prototype: bool __fastcall FUN_004e0690(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004e0690 {
+
+bool __fastcall FUN_004e0690(int param_1)
+{
+    return *(unsigned int *)(param_1 + 8) < *(unsigned int *)(*(int *)(param_1 + 4) + 0x10);
+}
+
+}  // namespace seed_004e0690
+
+
+// 0x004e06a0: function not yet identified
+//
+// Owner: VectorCursor<unsigned int, DynamicVectorClass<unsigned int>>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_004e06a0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004e06a0 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007a2c08;
+
+struct Owner_004e06a0 { unsigned int * FUN_004e06a0(unsigned char param_2); };
+
+unsigned int * Owner_004e06a0::FUN_004e06a0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007a2c08);
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_004e06a0
+
+
+class Leaf_4e06c0 { public: unsigned int get(); };
+unsigned int Leaf_4e06c0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; *(unsigned int*)(eax + 8) = (*(unsigned int*)(eax + 8)) + 1; return eax; }
+
+
+class Leaf_4e06d0 { public: unsigned int get(); };
+unsigned int Leaf_4e06d0::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; *(unsigned int*)(eax + 8) = (*(unsigned int*)(eax + 8)) - 1; return eax; }

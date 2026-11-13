@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1353,
+ "compile_group": 1265,
  "code": [
   {
    "symbol": "_$E2",
@@ -91,6 +91,12 @@
    "padding_bytes": 14
   },
   {
+   "symbol": "?FUN_00481840@seed_00481840@@YAXXZ",
+   "entry": "00481840",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "?Special_Dialog_00481850@@YIXXZ",
    "entry": "00481850",
    "body_bytes": 920,
@@ -109,6 +115,12 @@
    "padding_bytes": 13
   },
   {
+   "symbol": "?FUN_00482100@seed_00482100@@YAEXZ",
+   "entry": "00482100",
+   "body_bytes": 8,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?IPX_Call_Back@@YIXXZ",
    "entry": "00482110",
    "body_bytes": 2438,
@@ -125,6 +137,12 @@
    "entry": "00482ab0",
    "body_bytes": 57,
    "padding_bytes": 7
+  },
+  {
+   "symbol": "?FUN_00482af0@seed_00482af0@@YIPAEI@Z",
+   "entry": "00482af0",
+   "body_bytes": 19,
+   "padding_bytes": 13
   },
   {
    "symbol": "?Theater_From_Name@@YI?AW4TheaterType@@PBD@Z",
@@ -167,6 +185,12 @@
    "entry": "00482de0",
    "body_bytes": 28,
    "padding_bytes": 4
+  },
+  {
+   "symbol": "?get@Leaf_482e00@@QAEXXZ",
+   "entry": "00482e00",
+   "body_bytes": 1,
+   "padding_bytes": 15
   },
   {
    "symbol": "?Copy_Cell_List_00482e10@@YIXPBVCell@@HPAV1@@Z",
@@ -223,7 +247,7 @@
    "padding_bytes": 1
   }
  ],
- "code_bytes": 6128,
+ "code_bytes": 6208,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -286,7 +310,7 @@
    "address": "0079b608",
    "bytes": 8,
    "kind": "table",
-   "section": 48
+   "section": 52
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -307,119 +331,119 @@
    "address": "007d3340",
    "bytes": 14,
    "kind": "string",
-   "section": 41
+   "section": 43
   },
   {
    "symbol": "??_C@_0BD@GDCE@D?3?2Ra2?2Conquer?4CPP?$AA@",
    "address": "007d3350",
    "bytes": 19,
    "kind": "string",
-   "section": 42
+   "section": 44
   },
   {
    "symbol": "??_C@_0CG@BCOF@Game?5loop?5finished?4?5Average?5FPS?5@",
    "address": "007d3364",
    "bytes": 38,
    "kind": "string",
-   "section": 97
+   "section": 105
   },
   {
    "symbol": "??_C@_0BP@GKNM@ExceptionReturnAddress?5?$DN?5?$CF08X?6?$AA@",
    "address": "007d338c",
    "bytes": 31,
    "kind": "string",
-   "section": 98
+   "section": 106
   },
   {
    "symbol": "??_C@_0BN@KIAN@ExceptionReturnStack?5?$DN?5?$CF08X?6?$AA@",
    "address": "007d33ac",
    "bytes": 29,
    "kind": "string",
-   "section": 99
+   "section": 107
   },
   {
    "symbol": "??_C@_0BA@GICH@TXT_SHORT_TITLE?$AA@",
    "address": "007d33cc",
    "bytes": 16,
    "kind": "string",
-   "section": 100
+   "section": 108
   },
   {
    "symbol": "??_C@_0BE@PFBP@TXT_INITGAME_FAILED?$AA@",
    "address": "007d33dc",
    "bytes": 20,
    "kind": "string",
-   "section": 101
+   "section": 109
   },
   {
    "symbol": "??_C@_0CA@JKCI@Processing?5NET_PROGRESS_REPORT?6?$AA@",
    "address": "007d33f0",
    "bytes": 32,
    "kind": "string",
-   "section": 47
+   "section": 51
   },
   {
    "symbol": "??_C@_0CK@BLDP@Got?5NET_PORT_UNREACHABLE?5message@",
    "address": "007d3410",
    "bytes": 42,
    "kind": "string",
-   "section": 49
+   "section": 53
   },
   {
    "symbol": "??_C@_0DD@OKDA@Adjusting?5port?5number?5for?5player@",
    "address": "007d343c",
    "bytes": 51,
    "kind": "string",
-   "section": 50
+   "section": 54
   },
   {
    "symbol": "??_C@_0CK@EONK@Strange?5port?5number?5in?5PORT_PROB@",
    "address": "007d3470",
    "bytes": 42,
    "kind": "string",
-   "section": 51
+   "section": 55
   },
   {
    "symbol": "??_C@_0CP@OFJP@Got?5NET_PORT_PROBE?5packet?5from?5?$CF@",
    "address": "007d349c",
    "bytes": 47,
    "kind": "string",
-   "section": 52
+   "section": 56
   },
   {
    "symbol": "??_C@_0CH@FHLG@Got?5NET_IM_STILL_HERE?5packet?5fro@",
    "address": "007d34cc",
    "bytes": 39,
    "kind": "string",
-   "section": 53
+   "section": 57
   },
   {
    "symbol": "??_C@_0CM@NEF@Sending?5to?5?$CFs?5on?5mangled?5port?5fr@",
    "address": "007d34f4",
    "bytes": 44,
    "kind": "string",
-   "section": 54
+   "section": 58
   },
   {
    "symbol": "??_C@_0CO@ILD@No?5PORT_PROBE?5from?5?$CFs?5in?5the?5las@",
    "address": "007d3520",
    "bytes": 46,
    "kind": "string",
-   "section": 55
+   "section": 59
   },
   {
    "symbol": "??_C@_0P@PHPO@Sending?5to?5?$CFs?6?$AA@",
    "address": "007d3550",
    "bytes": 15,
    "kind": "string",
-   "section": 56
+   "section": 60
   },
   {
    "symbol": "??_C@_0CN@LJHO@Sending?5NET_PORT_PROBE?5packets?5i@",
    "address": "007d3560",
    "bytes": 45,
    "kind": "string",
-   "section": 57
+   "section": 61
   }
  ],
  "data_ranges": [],
@@ -613,12 +637,6 @@
    "site": "0046c4f0",
    "symbol": "?target@Call_46c4f0_0@@QAEIXZ",
    "target": "00482fc0",
-   "function_entry": true
-  },
-  {
-   "site": "00482100",
-   "symbol": "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ",
-   "target": "00481fb0",
    "function_entry": true
   },
   {
@@ -1414,6 +1432,18 @@
    "function_entry": true
   },
   {
+   "site": "00577490",
+   "symbol": "?Default_Map_Generation_Callback_00482100@@YA_NXZ",
+   "target": "00482100",
+   "function_entry": true
+  },
+  {
+   "site": "006fd3a0",
+   "symbol": "?Unit_Unknown_Shake_00482e00@@YIXH@Z",
+   "target": "00482e00",
+   "function_entry": true
+  },
+  {
    "site": "004e6950",
    "symbol": "?Unknown_00482C00@@YIPAVTechnoTypeClass@@HH@Z",
    "target": "00482c00",
@@ -1495,6 +1525,18 @@
    "site": "00519e70",
    "symbol": "?unknown_481fb0@@YAXXZ",
    "target": "00481fb0",
+   "function_entry": true
+  },
+  {
+   "site": "005c84e0",
+   "symbol": "?Default_Map_Generation_Callback_00482100@@YA_NXZ",
+   "target": "00482100",
+   "function_entry": true
+  },
+  {
+   "site": "0043e270",
+   "symbol": "?get@Leaf_482e00@@QAEXXZ",
+   "target": "00482e00",
    "function_entry": true
   },
   {
@@ -2166,6 +2208,10 @@
    "address": "005d0660"
   },
   {
+   "symbol": "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ",
+   "address": "00481fb0"
+  },
+  {
    "symbol": "?Set_Port@IPXAddressClass@@QAEXG@Z",
    "address": "00523960"
   },
@@ -2626,6 +2672,14 @@
    "address": "00a6ebc8"
   },
   {
+   "symbol": "_DAT_007ce9b4",
+   "address": "007ce9b4"
+  },
+  {
+   "symbol": "_PTR_s_North_0079ab50",
+   "address": "0079ab50"
+  },
+  {
    "symbol": "__CIpow",
    "address": "007821b0"
   },
@@ -2719,16 +2773,37 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00481840",
    "bytes": 1,
    "population": "population-3817",
-   "source": "src/recovered/00481840.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
+  {
+   "entry": "00482100",
+   "bytes": 8,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00482af0",
+   "bytes": 19,
+   "population": "population-2913",
+   "bound": "own frozen bound (population-2913)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00482e00",
+   "bytes": 1,
+   "population": "population-4352",
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "kept",
    "entry": "00481bf0",
@@ -2736,30 +2811,6 @@
    "population": "population-4456",
    "source": "src/recovered/unowned/Main_Game_00481bf0.cpp",
    "cause": "evidenced inline assembly: the row keeps its per-file attribution"
-  },
-  {
-   "kind": "split",
-   "entry": "00482100",
-   "bytes": 8,
-   "population": "population-42",
-   "source": "src/recovered/00482100.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
-  },
-  {
-   "kind": "split",
-   "entry": "00482af0",
-   "bytes": 19,
-   "population": "population-2913",
-   "source": "src/recovered/00482af0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2913)"
-  },
-  {
-   "kind": "split",
-   "entry": "00482e00",
-   "bytes": 1,
-   "population": "population-4352",
-   "source": "src/recovered/00482e00.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
   }
  ],
  "unit_functions": 41,
@@ -2781,12 +2832,6 @@
    "target": "00482fc0",
    "symbol": "?target@Call_46c4f0_0@@QAEIXZ",
    "module_symbol": "?Name_From_Layer@@YIPBDW4LayerType@@@Z"
-  },
-  {
-   "site": "00482100",
-   "target": "00481fb0",
-   "symbol": "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ",
-   "module_symbol": "?Service_Game_IO_00481fb0@@YIXXZ"
   },
   {
    "site": "005bbd10",
@@ -2969,6 +3014,18 @@
    "module_symbol": "?Service_Game_IO_00481fb0@@YIXXZ"
   },
   {
+   "site": "00577490",
+   "target": "00482100",
+   "symbol": "?Default_Map_Generation_Callback_00482100@@YA_NXZ",
+   "module_symbol": "?FUN_00482100@seed_00482100@@YAEXZ"
+  },
+  {
+   "site": "006fd3a0",
+   "target": "00482e00",
+   "symbol": "?Unit_Unknown_Shake_00482e00@@YIXH@Z",
+   "module_symbol": "?get@Leaf_482e00@@QAEXXZ"
+  },
+  {
    "site": "004e6950",
    "target": "00482c00",
    "symbol": "?Unknown_00482C00@@YIPAVTechnoTypeClass@@HH@Z",
@@ -2997,6 +3054,12 @@
    "target": "00481fb0",
    "symbol": "?unknown_481fb0@@YAXXZ",
    "module_symbol": "?Service_Game_IO_00481fb0@@YIXXZ"
+  },
+  {
+   "site": "005c84e0",
+   "target": "00482100",
+   "symbol": "?Default_Map_Generation_Callback_00482100@@YA_NXZ",
+   "module_symbol": "?FUN_00482100@seed_00482100@@YAEXZ"
   },
   {
    "site": "0053fbd0",
@@ -3143,10 +3206,10 @@
    "module_symbol": "?Service_Game_IO_00481fb0@@YIXXZ"
   }
  ],
- "stand_in_reference_count": 62,
+ "stand_in_reference_count": 64,
  "residual_split": {
-  "rows": 4,
-  "bytes": 29
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

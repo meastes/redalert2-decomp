@@ -77,6 +77,34 @@ WDTTerritory::WDTTerritory()
 }
 
 
+// 0x0072bea0: function not yet identified
+//
+// Owner: WDTTerritory, stores the WDTTerritory vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 11 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_0072bea0(undefined4 *param_1)
+// Callees with accepted source:
+//   FUN_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072bea0 {
+
+extern void __fastcall FUN_00639710(void);
+extern "C" void* PTR_FUN_007af2d8;
+
+void __fastcall FUN_0072bea0(unsigned int *param_1)
+{
+    *param_1 = (unsigned int)(&PTR_FUN_007af2d8);
+    FUN_00639710();
+    return;
+}
+
+}  // namespace seed_0072bea0
+
+
 // rc_ptr<WDTState> __fastcall WDTState::Create(unsigned char *data) (0x0072BEB0): a new state
 // read from the WOL state block, counted.
 
@@ -221,6 +249,26 @@ WDTState::~WDTState()
 }
 
 
+// bool UnknownOwner_0072C390::unknown_has_44() const -- 0x0072C390
+// Purpose: whether the word at +0x44 is set.
+// Assumptions: owner unidentified.
+
+struct UnknownOwner_0072c390 {
+    char unknown_00[0x44];
+    int unknown_44;                         // +0x44
+    bool unknown_has_44() const;
+};
+
+bool UnknownOwner_0072c390::unknown_has_44() const
+{
+    return unknown_44 != 0 ? true : false;
+}
+
+
+class Leaf_72c3a0 { public: unsigned char get(); };
+unsigned char Leaf_72c3a0::get() { return *(unsigned char*)((char*)this + 0x48); }
+
+
 // bool WDTState::unknown_72c3b0(void *data, int length) (0x0072C3B0): the HSVC field of the WOL
 // state packet, four 2-bit values per byte (low bits first): one byte table of unknown_20 values
 // per conflict in unknown_44 (ConflictCount rows), each row starting on a fresh byte. Fails when
@@ -348,6 +396,54 @@ bool WDTState::unknown_72c490(void *data, int length)
 }
 
 
+// 0x0072c9d0: function not yet identified
+//
+// Owner: WDTTerritory, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 36 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_0072c9d0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0072c9d0 {
+
+extern void __fastcall FUN_00639710(void);
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007af2d8;
+
+struct Owner_0072c9d0 { unsigned int * FUN_0072c9d0(unsigned char param_2); };
+
+unsigned int * Owner_0072c9d0::FUN_0072c9d0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_007af2d8);
+    FUN_00639710();
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_0072c9d0
+
+
+extern "C" void __cdecl release_72ca00(void*);
+class Leaf_72ca00 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_72ca00::get(unsigned int flags) { cleanup(); if (flags & 1) release_72ca00(this); return this; }
+
+
+class Call_72caa0_0 {public: unsigned int target();};
+extern "C" unsigned char data_72caa0_7a452c[];
+class Call_72caa0_1 {public: unsigned int target(unsigned int p0);};
+class Leaf_72caa0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_72caa0::get(unsigned int a1) { unsigned int r0 = ((Call_72caa0_0*)((unsigned int)this))->target(); *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_72caa0_7a452c; unsigned int r1 = ((Call_72caa0_1*)((unsigned int)this))->target((unsigned int)(a1)); return (unsigned int)this; }
+
+
 // VectorClass<rc_ptr<WDTTerritory>> scalar deleting destructor (0x0072CED0; vtable 0x007AF2E8 slot 0):
 // compiler generated with the unit's VectorClass<rc_ptr<WDTTerritory>> (shared/vector_class.hpp); no source of its own.
 
@@ -355,3 +451,9 @@ bool WDTState::unknown_72c490(void *data, int length)
 // DynamicVectorClass<rc_ptr<WDTTerritory>> scalar deleting destructor (0x0072CF20; vtable 0x007AF318 slot 0):
 // compiler generated with the unit's DynamicVectorClass<rc_ptr<WDTTerritory>> (WDTState's constructors,
 // shared/vector_class.hpp); no source of its own.
+
+
+class Call_72cf70_0 {public: unsigned int target();};
+extern "C" unsigned char data_72cf70_7a452c[];
+class Leaf_72cf70 { public: unsigned int get(); };
+unsigned int Leaf_72cf70::get() { unsigned int r0 = ((Call_72cf70_0*)((unsigned int)this))->target(); *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_72cf70_7a452c; return (unsigned int)this; }

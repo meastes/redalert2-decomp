@@ -310,6 +310,40 @@ MSOverlayAnim::MSOverlayAnim(Wstring const &filename, int x, int y, ConvertClass
 }
 
 
+// 0x005ad410: function not yet identified
+//
+// Owner: MSShapeAnim, stores the MSShapeAnim vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 51 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_005ad410(undefined4 *param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005ad410 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_007a6d3c;
+extern "C" void* PTR_FUN_007a6d64;
+
+void __fastcall FUN_005ad410(unsigned int *param_1)
+{
+    *param_1 = (unsigned int)(&PTR_FUN_007a6d64);
+    if ((param_1[7] != 0) && (*(char *)(param_1 + 0xf) != '\0')) {
+        FUN_00781d3b((unsigned int)(param_1[7]));
+        param_1[7] = 0;
+        *(unsigned char *)(param_1 + 0xf) = 0;
+    }
+    *param_1 = (unsigned int)(&PTR_FUN_007a6d3c);
+    return;
+}
+
+}  // namespace seed_005ad410
+
+
 // bool MSOverlayAnim::Advance(Surface *surface, Rect *dirty) (0x005AD450, slot 4)
 // While the fade level is below 4, every unknown_24 ticks redraws the current
 // frame at the next fade level over the restored background and the other
@@ -381,6 +415,14 @@ void MSOverlayAnim::Draw(Surface *surface, Rect const *clip)
 }
 
 
+class Leaf_5ad810 { public: void get(); };
+void Leaf_5ad810::get() { *(unsigned int*)((char*)this + 0x40) = 0; }
+
+
+class Leaf_5ad820 { public: void get(unsigned int a1); };
+void Leaf_5ad820::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0x40) = 0; *(unsigned int*)(ecx + 0x28) = eax; }
+
+
 // void MSOverlayAnim::Restore(int unknown1) (0x005AD840, slot 8)
 // Draws the current frame into the background surface at its fade level
 // (while active).
@@ -393,6 +435,30 @@ void MSOverlayAnim::Restore(int unknown1)
                       unknown_fade_flags_7e57f0[level] | Flags, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
     }
 }
+
+
+// 0x005ad8c0: function not yet identified
+//
+// Owner: MSOverlayAnim, virtual slot 7 (vtable +0x1c) (from RTTI/vtables).
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 __fastcall FUN_005ad8c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005ad8c0 {
+
+unsigned int __fastcall FUN_005ad8c0(int param_1)
+{
+    if ((*(char *)(param_1 + 0xc) != '\0') && (*(unsigned int *)(param_1 + 0x40) < 4)) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_005ad8c0
 
 
 // MSBinkAnim::MSBinkAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSAnim *> *anims, Rect const &rect, bool unknown_38) (0x005AD8E0)
@@ -1067,6 +1133,32 @@ Rect MSPrintAnim::Get_Rect()
 {
     return TextRect;
 }
+
+
+// 0x005af430: function not yet identified
+//
+// Body: 17 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall FUN_005af430(int param_1,char param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005af430 {
+
+struct Owner_005af430 { void FUN_005af430(char param_2); };
+
+void Owner_005af430::FUN_005af430(char param_2)
+{
+    int param_1 = (int)this;
+    if (param_2 != *(char *)(param_1 + 0x48)) {
+        *(char *)(param_1 + 0x48) = param_2;
+    }
+    return;
+}
+
+}  // namespace seed_005af430
 
 
 // bool MSPrintAnim::Has_Finished() (0x005AF450, slot 7): finished (as slot 4 sees it) and unknown_48 set

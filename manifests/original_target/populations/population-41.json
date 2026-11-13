@@ -4,8 +4,8 @@
     "id": "population-41",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "a48d3b890f14371b1d3a581667e10008f1f0a700bba6a4bbc98d6ec7bb033ec2",
-    "historical_acceptance_sha256": "e9b380a4f4609531884a68e985ab4e850fd511ede3e18dddebc8b11aca242bfe"
+    "historical_population_sha256": "07d9ab444f9c9dd97b01e051b14ec1acc291d97c91e498ee9be69a452bd5f31a",
+    "historical_acceptance_sha256": "f5a80a7687ac41d5daa429ed33aa7508ecce045a511bd5d194109c7e9adedcdc"
   },
   "references": {
     "_DAT_00a40b2c": 10750764,
@@ -335,31 +335,6 @@
       "source_order": 6864,
       "population": "population-41",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written"
-    },
-    {
-      "entry": 5856192,
-      "method": "00595bc0",
-      "symbol": "?FUN_00595bc0@seed_00595bc0@@YIXH@Z",
-      "symbol_prefix": "?FUN_00595bc0@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 45,
-      "body_sha256": "e201806177a796cd741aedcdf055bd84020f9fc2dc69a30c389f01448bc96b7a",
-      "padding_bytes": 3,
-      "full_extent_bytes": 48,
-      "full_extent_sha256": "088e69393b53fc217f4fa65bd00bbea730e4582f4820ff3d2d44ed501f853f36",
-      "relocations": [],
-      "source_sha256": "08bb950fe94582d5ef922872010b9258f47b875233aa45f040e945ef3c0f0a81",
-      "source": "src/recovered/00595bc0.cpp",
-      "source_order": 6865,
-      "population": "population-41",
-      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written"
     },

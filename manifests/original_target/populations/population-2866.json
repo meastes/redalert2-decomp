@@ -4,8 +4,8 @@
     "id": "population-2866",
     "inventory_sha256": "3e023908585ae49fd0823fa0637c7f10d66e70506eb195ae5c54d0a2a8c6fd4d",
     "gaps_sha256": "e06d6cd3c70398d230f749dedf798914ae69ac15d3be098590cddf9d16b79266",
-    "historical_population_sha256": "4b2fb7c0a65ec2f69a2d83837808ce7c2adf27593df751581be8858128ccf596",
-    "historical_acceptance_sha256": "62213cde13d4c87bdbd49929b5cdfc07c3a9184aca47b32eea61dc6a0f6ddcd1"
+    "historical_population_sha256": "7c72e320f459ad686568fb5cc9cad9986053a34d6848a840d8976ea983c29e2f",
+    "historical_acceptance_sha256": "b24c41b8ca832621ada01d12319ac634a5fb73aaa9de5dec730dc000dbaa7fe7"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10507,7 +10507,50 @@
     "??_R0?AVWeaponTypeClass@@@8": 8374128,
     "??_R0?AVWinModemClass@@@8": 8374768,
     "??_R0?AVPlayerProfile@@@8": 8376904,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?FUN_005b6e20@seed_005abba0@@YIXXZ": 5991968,
+    "?FUN_00781d3b@seed_005abba0@@YAXI@Z": 7871803,
+    "_PTR_FUN_007a6b8c": 8022924,
+    "?FUN_005b6e20@seed_005ab5e0@@YIXXZ": 5991968,
+    "?FUN_005b6cd0@Callee_005b6cd0@seed_005ab5a0@@QAEXIIIIEI@Z": 5991632,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?FUN_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_0040e1d0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_004b57c0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_004defa0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_004e06a0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00538f30@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_005a22d0@@YAXI@Z": 7871803,
+    "?FUN_005b6e20@seed_005a7500@@YIXXZ": 5991968,
+    "?FUN_00781d3b@seed_005a7500@@YAXI@Z": 7871803,
+    "?FUN_005abba0@Owner_005abba0@seed_005abba0@@QAEPAIE@Z": 5946272,
+    "?FUN_00781d3b@seed_005abec0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_005abef0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_005b8ec0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00652810@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00668390@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_0069b0f0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_0069b120@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_006ec220@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00728c30@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_0072c9d0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00732c80@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00738420@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_0073a0c0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00770330@@YAXI@Z": 7871803,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?FUN_00781d3b@seed_005ad410@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_006231f0@@YAXI@Z": 7871803,
+    "?FUN_005b6e20@seed_005a74f0@@YIXXZ": 5991968,
+    "?FUN_005ab5e0@seed_005ab5e0@@YIXPAI@Z": 5944800,
+    "?FUN_005ab5a0@Owner_005ab5a0@seed_005ab5a0@@QAEPAIIIIIII@Z": 5944736,
+    "?FUN_00781d3b@seed_004ba060@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00537d40@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_005b9000@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_00637fb0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_006532b0@@YAXI@Z": 7871803,
+    "?FUN_00781d3b@seed_005d5f40@@YAXI@Z": 7871803,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -11259,6 +11302,172 @@
       "source_order": 109731
     },
     {
+      "entry": 5945168,
+      "method": "5ab750",
+      "symbol": "?get@Leaf_5ab750@@QAE_NXZ",
+      "symbol_prefix": "?get@Leaf_5ab750@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 3,
+      "body_sha256": "01cb47d078b4841b8408ec4fe278efa83115c6f6e101972987507d2b2b57dcf0",
+      "padding_bytes": 13,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "1c93847ee0f29c8102c08f41566abe2ae27a71ab314eec709e90e3a28353e543",
+      "relocations": [],
+      "source": "src/recovered/mpsiege.cpp",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
+      "source_order": 243331,
+      "population": "population-2866",
+      "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-09"
+    },
+    {
+      "entry": 5946272,
+      "method": "005abba0",
+      "symbol": "?FUN_005abba0@Owner_005abba0@seed_005abba0@@QAEPAIE@Z",
+      "symbol_prefix": "?FUN_005abba0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 36,
+      "body_sha256": "418c7ccda8f50e1c755874fed059a714debf36dcd1916dd832095bfeef0687a2",
+      "padding_bytes": 12,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "b33138102e566d763d69e92666c0fb66cb2169a9395497b32ec2fee9589e4d6a",
+      "relocations": [
+        {
+          "offset": 5,
+          "kind": 6,
+          "symbol": "_PTR_FUN_007a6b8c",
+          "target": 8022924,
+          "addend": 0,
+          "resolved": 8022924
+        },
+        {
+          "offset": 10,
+          "kind": 20,
+          "symbol": "?FUN_005b6e20@seed_005abba0@@YIXXZ",
+          "target": 5991968,
+          "addend": 0,
+          "resolved": 45682
+        },
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "?FUN_00781d3b@seed_005abba0@@YAXI@Z",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 1925504
+        }
+      ],
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
+      "source": "src/recovered/mpsiege.cpp",
+      "source_order": 243332,
+      "population": "population-2866",
+      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "bound_population": "population-66"
+    },
+    {
+      "entry": 5944800,
+      "method": "005ab5e0",
+      "symbol": "?FUN_005ab5e0@seed_005ab5e0@@YIXPAI@Z",
+      "symbol_prefix": "?FUN_005ab5e0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 11,
+      "body_sha256": "7988481fdd58d2d93b64a75b84f9d8c6589990915b25feea554d6363b0dc404f",
+      "padding_bytes": 5,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "0580e158530c91dd05e8f1c6dd773c9f445285ef024f4d64b23ad1672ea3eeb7",
+      "relocations": [
+        {
+          "offset": 2,
+          "kind": 6,
+          "symbol": "_PTR_FUN_007a6b8c",
+          "target": 8022924,
+          "addend": 0,
+          "resolved": 8022924
+        },
+        {
+          "offset": 7,
+          "kind": 20,
+          "symbol": "?FUN_005b6e20@seed_005ab5e0@@YIXXZ",
+          "target": 5991968,
+          "addend": 0,
+          "resolved": 47157
+        }
+      ],
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
+      "source": "src/recovered/mpsiege.cpp",
+      "population": "population-2866",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 111455,
+      "bound_population": "population-2913"
+    },
+    {
+      "entry": 5944736,
+      "method": "005ab5a0",
+      "symbol": "?FUN_005ab5a0@Owner_005ab5a0@seed_005ab5a0@@QAEPAIIIIIII@Z",
+      "symbol_prefix": "?FUN_005ab5a0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 52,
+      "body_sha256": "9af2c3aa39d819e67e4476568d9cca4def8db8774f1a42458c2c099f25ba05fc",
+      "padding_bytes": 12,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "a1f1502301e1b65d2c442cb0318003a99a9d67bafe5c2a809dfc35e0befa0a3e",
+      "relocations": [
+        {
+          "offset": 36,
+          "kind": 20,
+          "symbol": "?FUN_005b6cd0@Callee_005b6cd0@seed_005ab5a0@@QAEXIIIIEI@Z",
+          "target": 5991632,
+          "addend": 0,
+          "resolved": 46856
+        },
+        {
+          "offset": 42,
+          "kind": 6,
+          "symbol": "_PTR_FUN_007a6b8c",
+          "target": 8022924,
+          "addend": 0,
+          "resolved": 8022924
+        }
+      ],
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
+      "source": "src/recovered/mpsiege.cpp",
+      "source_order": 243333,
+      "population": "population-2866",
+      "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "bound_population": "population-124"
+    },
+    {
       "entry": 5944816,
       "method": "005ab5f0",
       "symbol": "?AssignTeams@MultiplayerSiege@@UAE_NXZ",
@@ -11325,7 +11534,7 @@
           "resolved": 10746508
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -11504,7 +11713,7 @@
           "resolved": 1852496
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -11539,7 +11748,7 @@
           "resolved": 48267
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -11574,7 +11783,7 @@
           "resolved": 49339
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -11649,7 +11858,7 @@
           "resolved": 1065
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -11748,7 +11957,7 @@
           "resolved": 741353
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -11927,7 +12136,7 @@
           "resolved": 1926119
         }
       ],
-      "source_sha256": "df784311782cc957507125f3640ba342e77da8e1b1638a72afd0169f5776aa5b",
+      "source_sha256": "0ed1e9051af8143bb11726fd217ffdad5ef004a568d6484cc628aced12d8e5cc",
       "source": "src/recovered/mpsiege.cpp",
       "population": "population-2866",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",

@@ -25,6 +25,26 @@
 #include "shared/house_adjacent.hpp"
 
 
+// 0x00639960: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 FUN_00639960(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00639960 {
+
+unsigned char  FUN_00639960(void)
+{
+    return 0;
+}
+
+}  // namespace seed_00639960
+
+
 // bool __fastcall Do_Reinforcements(TeamTypeClass *teamtype, int wp) -- 0x00639970 (TS reinf.cpp)
 // Creates the team type's group and brings it in at its waypoint (or wp): infantry next to a
 // building or transport pop out of it, droppod teams arrive by paradrop plane, others through
@@ -461,3 +481,23 @@ bool __fastcall Create_Reinforcement(TeamTypeClass *teamtype, FootClass *object,
 
     return okvoice;
 }
+
+
+// 0x0063a680: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 FUN_0063a680(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0063a680 {
+
+unsigned char __stdcall FUN_0063a680(int unused_0, int unused_1, int unused_2)
+{
+    return 0;
+}
+
+}  // namespace seed_0063a680

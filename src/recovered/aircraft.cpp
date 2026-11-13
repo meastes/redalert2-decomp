@@ -335,6 +335,26 @@ void AircraftClass::unknown_slot67(Point2D const &point, Rect const &window)
 }
 
 
+// 0x004146b0: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_004146b0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004146b0 {
+
+void __stdcall FUN_004146b0(int unused_0, int unused_1)
+{
+    return;
+}
+
+}  // namespace seed_004146b0
+
+
 // int AircraftClass::Do_MISSION_HUNT() (0x004146C0, slot 132)
 // Out of ammunition: leave the team, slot 261 (0, 1) and wait the mission's
 // delay (+0x10 minutes of 900 frames) plus 0-2 frames. Otherwise look for
@@ -3066,9 +3086,53 @@ Cell ObjectClass::unknown_slot104() const
 }
 
 
+class Leaf_41b2d0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_41b2d0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+
+
+class Leaf_41b2e0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_41b2e0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0; return eax; }
+
+
+class Leaf_41b2f0 { public: void get(unsigned int a1); };
+void Leaf_41b2f0::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_41b300 { public: bool get(); };
+bool Leaf_41b300::get() { return false; }
+
+
+class Leaf_41b310 { public: void get(unsigned int a1); };
+void Leaf_41b310::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+// 0x0041b360: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 5 sites (data).
+// Ghidra prototype: undefined1 FUN_0041b360(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0041b360 {
+
+unsigned char  FUN_0041b360(void)
+{
+    return 0;
+}
+
+}  // namespace seed_0041b360
+
+
 // TechnoClass::unknown_slot159 (0x0041B370, TechnoClass slot 159): the inline
 // member defined in shared/techno.hpp, emitted in this unit with the vtables
 // that reference it; no source of its own.
+
+
+class Leaf_41b380 { public: bool get(); };
+bool Leaf_41b380::get() { return false; }
 
 
 // TechnoClass::unknown_slot203 (0x0041B390, TechnoClass slot 203): the inline
@@ -3076,9 +3140,65 @@ Cell ObjectClass::unknown_slot104() const
 // that reference it; no source of its own.
 
 
+class Leaf_41b3d0 { public: bool get(); };
+bool Leaf_41b3d0::get() { return false; }
+
+
+class Leaf_41b3e0 { public: void get(); };
+void Leaf_41b3e0::get() {  }
+
+
+class Leaf_41b400 { public: void get(); };
+void Leaf_41b400::get() {  }
+
+
+class Leaf_41b410 { public: unsigned char get(); };
+unsigned char Leaf_41b410::get() { return *(unsigned char*)((char*)this + 0x170); }
+
+
 // TechnoClass::unknown_slot49 (0x0041B420, TechnoClass slot 49): the inline
 // member defined in shared/techno.hpp, emitted in this unit with the vtables
 // that reference it; no source of its own.
+
+
+class Leaf_41b430 { public: void get(); };
+void Leaf_41b430::get() { *(unsigned char*)((char*)this + 0x170) = 0; }
+
+
+class Leaf_41b440 { public: bool get(); };
+bool Leaf_41b440::get() { return false; }
+
+
+// 0x0041b450: function not yet identified
+//
+// Body: 14 bytes (frozen inventory bound).
+// Referenced from 4 sites (data).
+// Ghidra prototype: bool __fastcall FUN_0041b450(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0041b450 {
+
+bool __fastcall FUN_0041b450(int param_1)
+{
+    return *(int *)(param_1 + 0x4c4) != 0;
+}
+
+}  // namespace seed_0041b450
+
+
+class Leaf_41b460 { public: bool get(); };
+bool Leaf_41b460::get() { return false; }
+
+
+class Leaf_41b470 { public: unsigned char get(); };
+unsigned char Leaf_41b470::get() { return *(unsigned char*)((char*)this + 0x5a0); }
+
+
+class Leaf_41b480 { public: bool get(); };
+bool Leaf_41b480::get() { return false; }
 
 
 // FootClass::unknown_slot293 (0x0041B490, FootClass slot 293): the inline
@@ -3086,9 +3206,37 @@ Cell ObjectClass::unknown_slot104() const
 // that reference it; no source of its own.
 
 
+class Leaf_41b4f0 { public: void get(); };
+void Leaf_41b4f0::get() {  }
+
+
+class Leaf_41b500 { public: void get(); };
+void Leaf_41b500::get() {  }
+
+
+class Leaf_41b510 { public: void get(); };
+void Leaf_41b510::get() {  }
+
+
+class Leaf_41b520 { public: void get(unsigned int a1); };
+void Leaf_41b520::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_41b530 { public: void get(unsigned int a1, unsigned int a2); };
+void Leaf_41b530::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
+class Leaf_41b540 { public: void get(unsigned int a1); };
+void Leaf_41b540::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }
+
+
 // FootClass::unknown_slot178 (0x0041B550, FootClass slot 178): the inline
 // member defined in shared/foot.hpp, emitted in this unit with the vtables
 // that reference it; no source of its own.
+
+
+class Leaf_41b560 { public: void get(unsigned int a1); };
+void Leaf_41b560::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0x458) = eax; }
 
 
 // int AircraftClass::Size_Of() const (0x0041B570, slot 12): inline in shared/aircraft.hpp, emitted with the aircraft's vtable; no source of its own.

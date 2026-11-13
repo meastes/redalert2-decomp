@@ -1464,6 +1464,46 @@ void UnitClass::unknown_slot93(int reason)
 }
 
 
+// 0x006fe5f0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_006fe5f0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006fe5f0 {
+
+void  FUN_006fe5f0(void)
+{
+    return;
+}
+
+}  // namespace seed_006fe5f0
+
+
+// 0x006fe600: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_006fe600(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006fe600 {
+
+void  FUN_006fe600(void)
+{
+    return;
+}
+
+}  // namespace seed_006fe600
+
+
 // bool UnitClass::Render(Rect *bounds, bool arg2, bool arg3) (0x006FF350, slot 63)
 // Not drawn while +0x370 is set and the first contact is a building in or
 // queued for mission 16 and the state at +0x2A8 is busy; otherwise the
@@ -5065,6 +5105,38 @@ wchar_t const *UnitClass::unknown_slot35()
     }
     return Type->UIName;
 }
+
+
+// 0x0070a240: function not yet identified
+//
+// Body: 27 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 __fastcall FUN_0070a240(int param_1)
+// Callees with accepted source:
+//   FUN_006d8e80 -> src/recovered/006d8e80.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0070a240 {
+
+extern unsigned int __fastcall FUN_006d8e80(void);
+
+unsigned int __fastcall FUN_0070a240(int object_address)
+{
+    char result_byte;
+
+    if (*(int *)(object_address + 0x5c0) == -1) {
+        result_byte = (char)(FUN_006d8e80());
+        if (result_byte == '\0') {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+}  // namespace seed_0070a240
 
 
 // bool UnitClass::unknown_slot274() (0x0070A260, slot 274)

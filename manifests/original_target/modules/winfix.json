@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1106,
+ "compile_group": 1018,
  "code": [
   {
    "symbol": "?unknown_begin_drag_736230@@YI_NPAUHWND__@@0PAUNMTREEVIEWA@@@Z",
@@ -97,6 +97,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?FUN_00736ea0@seed_00736ea0@@YAXXZ",
+   "entry": "00736ea0",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "?Version_Name@WindowsVersionInfo@@QAEPADXZ",
    "entry": "00736f40",
    "body_bytes": 275,
@@ -121,154 +127,154 @@
    "padding_bytes": 5
   }
  ],
- "code_bytes": 3456,
+ "code_bytes": 3472,
  "data": [
   {
    "symbol": "__real@8@3ffe8000000000000000",
    "address": "0079a728",
    "bytes": 8,
    "kind": "table",
-   "section": 44
+   "section": 50
   },
   {
    "symbol": "??_7?$rc_ptr@VWDTTerritory@@@@6B@",
    "address": "007a4528",
    "bytes": 8,
    "kind": "vtable",
-   "section": 109
+   "section": 117
   },
   {
    "symbol": "??_R1A@?0A@A@rc_ptr_base@@8",
    "address": "007bc618",
    "bytes": 24,
    "kind": "rtti",
-   "section": 103
+   "section": 111
   },
   {
    "symbol": "??_R1A@?0A@A@?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc630",
    "bytes": 24,
    "kind": "rtti",
-   "section": 104
+   "section": 112
   },
   {
    "symbol": "??_R2?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc648",
    "bytes": 9,
    "kind": "rtti",
-   "section": 105
+   "section": 113
   },
   {
    "symbol": "??_R3?$rc_ptr@VWDTTerritory@@@@8",
    "address": "007bc658",
    "bytes": 16,
    "kind": "rtti",
-   "section": 106
+   "section": 114
   },
   {
    "symbol": "??_R4?$rc_ptr@VWDTTerritory@@@@6B@",
    "address": "007bc668",
    "bytes": 20,
    "kind": "rtti",
-   "section": 108
+   "section": 116
   },
   {
    "symbol": "??_R0?AVrc_ptr_base@@@8",
    "address": "007ddac8",
    "bytes": 26,
    "kind": "rtti",
-   "section": 102
+   "section": 110
   },
   {
    "symbol": "??_R0?AV?$rc_ptr@VWDTTerritory@@@@@8",
    "address": "007ddae8",
    "bytes": 39,
    "kind": "rtti",
-   "section": 107
+   "section": 115
   },
   {
    "symbol": "??_C@_08EIKH@ComboBox?$AA@",
    "address": "007e8dd4",
    "bytes": 9,
    "kind": "string",
-   "section": 37
+   "section": 43
   },
   {
    "symbol": "??_C@_0M@OMON@Windows?595?5?$AA@",
    "address": "007fd050",
    "bytes": 12,
    "kind": "string",
-   "section": 85
+   "section": 93
   },
   {
    "symbol": "??_C@_0M@BFLJ@Windows?598?5?$AA@",
    "address": "007fd05c",
    "bytes": 12,
    "kind": "string",
-   "section": 84
+   "section": 92
   },
   {
    "symbol": "??_C@_0O@NCJI@Windows?5NT?54?5?$AA@",
    "address": "007fd068",
    "bytes": 14,
    "kind": "string",
-   "section": 82
+   "section": 90
   },
   {
    "symbol": "??_C@_0O@MEDC@Windows?5NT?55?5?$AA@",
    "address": "007fd078",
    "bytes": 14,
    "kind": "string",
-   "section": 83
+   "section": 91
   },
   {
    "symbol": "??_C@_07FMM@SUN?4HLP?$AA@",
    "address": "007fd094",
    "bytes": 8,
    "kind": "string",
-   "section": 63
+   "section": 69
   },
   {
    "symbol": "??_C@_04GHME@LV?$CFd?$AA@",
    "address": "007fd09c",
    "bytes": 5,
    "kind": "string",
-   "section": 66
+   "section": 72
   },
   {
    "symbol": "??_C@_0O@NFAI@SysListView32?$AA@",
    "address": "007fd0a4",
    "bytes": 14,
    "kind": "string",
-   "section": 67
+   "section": 73
   },
   {
    "symbol": "??_C@_04BIHF@TV?$CFd?$AA@",
    "address": "007fd0b4",
    "bytes": 5,
    "kind": "string",
-   "section": 68
+   "section": 74
   },
   {
    "symbol": "??_C@_0O@NCOE@SysTreeView32?$AA@",
    "address": "007fd0bc",
    "bytes": 14,
    "kind": "string",
-   "section": 69
+   "section": 75
   },
   {
    "symbol": "??_C@_01PCJP@Y?$AA@",
    "address": "007fd0cc",
    "bytes": 2,
    "kind": "string",
-   "section": 72
+   "section": 78
   },
   {
    "symbol": "??_C@_01FIAI@X?$AA@",
    "address": "007fd0d0",
    "bytes": 2,
    "kind": "string",
-   "section": 73
+   "section": 79
   }
  ],
  "data_ranges": [],
@@ -729,6 +735,10 @@
    "address": "00b25f28"
   },
   {
+   "symbol": "_DAT_00b25ddc",
+   "address": "00b25ddc"
+  },
+  {
    "symbol": "__fltused",
    "address": null
   },
@@ -956,7 +966,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00736ea0",
+   "bytes": 1,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -964,7 +982,7 @@
    "bytes": 23,
    "population": "population-09",
    "source": "src/recovered/00736210.cpp",
-   "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -997,14 +1015,6 @@
    "population": "population-2837",
    "source": "src/recovered/unowned/unknown_clamp_rect_to_screen_00736d80.cpp",
    "cause": "frozen in another population's inventory pass (population-2837)"
-  },
-  {
-   "kind": "split",
-   "entry": "00736ea0",
-   "bytes": 1,
-   "population": "population-3817",
-   "source": "src/recovered/00736ea0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
   },
   {
    "kind": "split",
@@ -1111,8 +1121,8 @@
  ],
  "stand_in_reference_count": 15,
  "residual_split": {
-  "rows": 7,
-  "bytes": 488
+  "rows": 6,
+  "bytes": 487
  },
  "residual_flipped": {
   "rows": 0,

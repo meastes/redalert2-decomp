@@ -114,13 +114,19 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?FUN_0040d130@seed_0040d130@@YAXXZ",
+   "entry": "0040d130",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "?Init_IO@ScrollClass@@UAEXXZ",
    "entry": "0040d140",
    "body_bytes": 5,
    "padding_bytes": 11
   }
  ],
- "code_bytes": 656,
+ "code_bytes": 672,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -183,7 +189,7 @@
    "address": "0079a76c",
    "bytes": 28,
    "kind": "vtable",
-   "section": 83
+   "section": 85
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -211,7 +217,7 @@
    "address": "007a8824",
    "bytes": 28,
    "kind": "vtable",
-   "section": 68
+   "section": 70
   }
  ],
  "data_ranges": [],
@@ -298,7 +304,32 @@
   }
  ],
  "failures": [],
- "references_in": [],
+ "references_in": [
+  {
+   "site": "006824a0",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "target": "0040d130",
+   "function_entry": true
+  },
+  {
+   "site": "0066ac60",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "target": "0040d130",
+   "function_entry": true
+  },
+  {
+   "site": "0059ff90",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "target": "0040d130",
+   "function_entry": true
+  },
+  {
+   "site": "0040d160",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "target": "0040d130",
+   "function_entry": true
+  }
+ ],
  "references_out": [
   {
    "symbol": "??0MouseClass@@QAE@XZ",
@@ -590,6 +621,12 @@
   {
    "entry": "0040d140",
    "population": "population-2666"
+  },
+  {
+   "entry": "0040d130",
+   "bytes": 1,
+   "population": "population-67",
+   "bound": "own frozen bound (population-67)"
   }
  ],
  "residuals": [
@@ -615,15 +652,7 @@
    "bytes": 3,
    "population": "population-09",
    "source": "src/recovered/classes/DisplayClass/0040d120.cpp",
-   "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "0040d130",
-   "bytes": 1,
-   "population": "population-67",
-   "source": "src/recovered/0040d130.cpp",
-   "cause": "held by population-67; needs header state the unit does not have: #include \"shared/ghidra_types.hpp\""
+   "cause": "held by population-09; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   }
  ],
  "unit_functions": 22,
@@ -633,11 +662,36 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [],
- "stand_in_reference_count": 0,
+ "stand_in_references": [
+  {
+   "site": "006824a0",
+   "target": "0040d130",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "module_symbol": "?FUN_0040d130@seed_0040d130@@YAXXZ"
+  },
+  {
+   "site": "0066ac60",
+   "target": "0040d130",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "module_symbol": "?FUN_0040d130@seed_0040d130@@YAXXZ"
+  },
+  {
+   "site": "0059ff90",
+   "target": "0040d130",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "module_symbol": "?FUN_0040d130@seed_0040d130@@YAXXZ"
+  },
+  {
+   "site": "0040d160",
+   "target": "0040d130",
+   "symbol": "??1UnknownBuildable30@@QAE@XZ",
+   "module_symbol": "?FUN_0040d130@seed_0040d130@@YAXXZ"
+  }
+ ],
+ "stand_in_reference_count": 4,
  "residual_split": {
-  "rows": 3,
-  "bytes": 26
+  "rows": 2,
+  "bytes": 25
  },
  "residual_flipped": {
   "rows": 1,

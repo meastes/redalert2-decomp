@@ -10,8 +10,14 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1364,
+ "compile_group": 1275,
  "code": [
+  {
+   "symbol": "?get@Leaf_426b00@@QAEXXZ",
+   "entry": "00426b00",
+   "body_bytes": 11,
+   "padding_bytes": 5
+  },
   {
    "symbol": "?QueryInterface@TiberianSunClassFactory@@UAGJABUGUID@@PAPAX@Z",
    "entry": "00426b10",
@@ -91,7 +97,7 @@
    "padding_bytes": 9
   }
  ],
- "code_bytes": 864,
+ "code_bytes": 880,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -161,14 +167,14 @@
    "address": "007cf098",
    "bytes": 26,
    "kind": "string",
-   "section": 52
+   "section": 54
   },
   {
    "symbol": "??_C@_17KLCK@?$AAS?$AAu?$AAn?$AA?$AA@",
    "address": "007cf0b4",
    "bytes": 8,
    "kind": "string",
-   "section": 55
+   "section": 57
   }
  ],
  "data_ranges": [],
@@ -344,17 +350,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00426b00",
    "bytes": 11,
    "population": "population-09",
-   "source": "src/recovered/classes/ApplicationClass/00426b00.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 14,
  "data_unproven": [
   {
@@ -372,8 +377,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 1,
-  "bytes": 11
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

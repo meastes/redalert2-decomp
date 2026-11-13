@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 510,
+ "compile_group": 502,
  "code": [
   {
    "symbol": "_$E2",
@@ -191,9 +191,15 @@
    "entry": "00621e80",
    "body_bytes": 280,
    "padding_bytes": 8
+  },
+  {
+   "symbol": "?get@Leaf_622040@@QAEPAXI@Z",
+   "entry": "00622040",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 4176,
+ "code_bytes": 4256,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -298,7 +304,7 @@
    "address": "007a8600",
    "bytes": 32,
    "kind": "vtable",
-   "section": 186
+   "section": 188
   },
   {
    "symbol": "??_R1M@?0A@A@INoticeSource@@8",
@@ -488,21 +494,21 @@
    "address": "007c0250",
    "bytes": 9,
    "kind": "rtti",
-   "section": 183
+   "section": 185
   },
   {
    "symbol": "??_R3?$DynamicVectorClass@VRGBClass@@@@8",
    "address": "007c0260",
    "bytes": 16,
    "kind": "rtti",
-   "section": 184
+   "section": 186
   },
   {
    "symbol": "??_R4?$DynamicVectorClass@VRGBClass@@@@6B@",
    "address": "007c0270",
    "bytes": 20,
    "kind": "rtti",
-   "section": 185
+   "section": 187
   },
   {
    "symbol": "??_R0?AVINoticeSink@@@8",
@@ -1687,6 +1693,18 @@
   {
    "symbol": "__stricmp",
    "address": "00781f20"
+  },
+  {
+   "symbol": "_release_buffer_622040",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_622040",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_622040",
+   "address": "0079da54"
   }
  ],
  "route": "A",
@@ -1709,7 +1727,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00622040",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "split",
@@ -1718,14 +1744,6 @@
    "population": "population-36",
    "source": "src/recovered/containers/ConstructArrayStorageExtension_00621fa0.cpp",
    "cause": "frozen in another population's inventory pass (population-36)"
-  },
-  {
-   "kind": "split",
-   "entry": "00622040",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/DynamicVectorClass_RGBClass/00622040.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
   }
  ],
  "unit_functions": 34,
@@ -1749,8 +1767,8 @@
  ],
  "stand_in_reference_count": 1,
  "residual_split": {
-  "rows": 2,
-  "bytes": 221
+  "rows": 1,
+  "bytes": 148
  },
  "residual_flipped": {
   "rows": 0,

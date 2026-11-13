@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 937,
+ "compile_group": 875,
  "code": [
   {
    "symbol": "??0XSurface@@QAE@HH@Z",
@@ -157,6 +157,12 @@
    "padding_bytes": 6
   },
   {
+   "symbol": "?get@Leaf_5dbce0@@QAEIIII@Z",
+   "entry": "005dbce0",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
+  {
    "symbol": "?Editor_Draw_It@OverlayClass@@UAEXABUPoint2D@@ABVRect@@@Z",
    "entry": "005dbd00",
    "body_bytes": 838,
@@ -211,7 +217,7 @@
    "padding_bytes": 13
   }
  ],
- "code_bytes": 7456,
+ "code_bytes": 7488,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -295,14 +301,14 @@
    "address": "007a59b4",
    "bytes": 32,
    "kind": "vtable",
-   "section": 207
+   "section": 209
   },
   {
    "symbol": "??_7?$DynamicVectorClass@PAVCellClass@@@@6B@",
    "address": "007a5ef8",
    "bytes": 32,
    "kind": "vtable",
-   "section": 208
+   "section": 210
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -596,56 +602,56 @@
    "address": "007bd400",
    "bytes": 24,
    "kind": "rtti",
-   "section": 201
+   "section": 204
   },
   {
    "symbol": "??_R2?$VectorClass@PAVCellClass@@@@8",
    "address": "007bd418",
    "bytes": 5,
    "kind": "rtti",
-   "section": 197
+   "section": 205
   },
   {
    "symbol": "??_R3?$VectorClass@PAVCellClass@@@@8",
    "address": "007bd420",
    "bytes": 16,
    "kind": "rtti",
-   "section": 198
+   "section": 206
   },
   {
    "symbol": "??_R4?$VectorClass@PAVCellClass@@@@6B@",
    "address": "007bd430",
    "bytes": 20,
    "kind": "rtti",
-   "section": 199
+   "section": 208
   },
   {
    "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@PAVCellClass@@@@8",
    "address": "007bd9d0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 202
+   "section": 199
   },
   {
    "symbol": "??_R2?$DynamicVectorClass@PAVCellClass@@@@8",
    "address": "007bd9e8",
    "bytes": 9,
    "kind": "rtti",
-   "section": 203
+   "section": 200
   },
   {
    "symbol": "??_R3?$DynamicVectorClass@PAVCellClass@@@@8",
    "address": "007bd9f8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 204
+   "section": 201
   },
   {
    "symbol": "??_R4?$DynamicVectorClass@PAVCellClass@@@@6B@",
    "address": "007bda08",
    "bytes": 20,
    "kind": "rtti",
-   "section": 206
+   "section": 203
   },
   {
    "symbol": "??_R4OverlayClass@@6BINoticeSource@@@",
@@ -806,14 +812,14 @@
    "address": "007e0610",
    "bytes": 43,
    "kind": "rtti",
-   "section": 200
+   "section": 207
   },
   {
    "symbol": "??_R0?AV?$DynamicVectorClass@PAVCellClass@@@@@8",
    "address": "007e1ac8",
    "bytes": 50,
    "kind": "rtti",
-   "section": 205
+   "section": 202
   },
   {
    "symbol": "_?_type_to_direction@?EA@??Mark@OverlayClass@@UAE_NH@Z@4PAHA",
@@ -848,7 +854,7 @@
    "address": "007e8b60",
    "bytes": 32,
    "kind": "string",
-   "section": 192
+   "section": 194
   }
  ],
  "data_ranges": [],
@@ -2315,6 +2321,10 @@
    "address": "005d4500"
   },
   {
+   "symbol": "?target@Target_5dbce0@@QAEIIII@Z",
+   "address": "004100c0"
+  },
+  {
    "symbol": "?unknown_OverlayClass_list_00a40c00@@3V?$DynamicVectorClass@PAVOverlayClass@@@@A",
    "address": "00a40c00"
   },
@@ -2573,17 +2583,16 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "005dbce0",
    "bytes": 23,
    "population": "population-18",
-   "source": "src/recovered/classes/OverlayClass/005dbce0.cpp",
-   "cause": "frozen in another population's inventory pass (population-18)"
+   "bound": "own frozen bound (population-18)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 35,
  "data_unproven": [
   {
@@ -2614,8 +2623,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 1,
-  "bytes": 23
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

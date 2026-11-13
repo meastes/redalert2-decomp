@@ -9,8 +9,14 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 981,
+ "compile_group": 919,
  "code": [
+  {
+   "symbol": "?get@Leaf_432270@@QAEXXZ",
+   "entry": "00432270",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
   {
    "symbol": "??0BitTextClass@@QAE@XZ",
    "entry": "00432290",
@@ -90,21 +96,21 @@
    "padding_bytes": 1
   }
  ],
- "code_bytes": 2848,
+ "code_bytes": 2880,
  "data": [
   {
    "symbol": "??_7BitTextClass@@6B@",
    "address": "0079c790",
    "bytes": 4,
    "kind": "vtable",
-   "section": 4
+   "section": 6
   },
   {
    "symbol": "??_C@_08KPFM@GAME?4FNT?$AA@",
    "address": "007cf540",
    "bytes": 9,
    "kind": "string",
-   "section": 3
+   "section": 5
   }
  ],
  "data_ranges": [],
@@ -302,16 +308,15 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00432270",
    "bytes": 23,
    "population": "population-09",
-   "source": "src/recovered/00432270.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
+   "bound": "own frozen bound (population-09)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "00432d70",
@@ -351,8 +356,8 @@
  ],
  "stand_in_reference_count": 4,
  "residual_split": {
-  "rows": 2,
-  "bytes": 48
+  "rows": 1,
+  "bytes": 25
  },
  "residual_flipped": {
   "rows": 0,

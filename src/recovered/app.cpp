@@ -10,6 +10,10 @@
 #include "shared/swizzle.hpp"
 
 
+class Leaf_426b00 { public: void get(); };
+void Leaf_426b00::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int unused_result; unsigned int unused_value; *(unsigned int*)(0x84c7dc) = 0x79c3e4; }
+
+
 // HRESULT __stdcall TiberianSunClassFactory::QueryInterface(GUID const &iid, void **object) -- 0x00426B10
 // IUnknown slot 0: answers IClassFactory and IUnknown with the factory itself (AddRef).
 

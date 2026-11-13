@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 103,
+ "compile_group": 97,
  "code": [
   {
    "symbol": "?Audio_List_Init@@YIXPAUAudioListNode@@@Z",
@@ -95,9 +95,21 @@
    "entry": "004073b0",
    "body_bytes": 15,
    "padding_bytes": 1
+  },
+  {
+   "symbol": "?FUN_004073c0@seed_004073c0@@YIPAHPAH@Z",
+   "entry": "004073c0",
+   "body_bytes": 17,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?FUN_004073e0@seed_004073e0@@YIHH@Z",
+   "entry": "004073e0",
+   "body_bytes": 19,
+   "padding_bytes": 13
   }
  ],
- "code_bytes": 464,
+ "code_bytes": 528,
  "data": [],
  "data_ranges": [],
  "data_bytes_proven": 0,
@@ -1516,25 +1528,23 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "004073c0",
    "bytes": 17,
    "population": "population-3817",
-   "source": "src/recovered/004073c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "004073e0",
    "bytes": 19,
    "population": "population-3817",
-   "source": "src/recovered/004073e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 17,
  "data_unproven": [],
  "stand_in_references": [
@@ -1559,8 +1569,8 @@
  ],
  "stand_in_reference_count": 3,
  "residual_split": {
-  "rows": 2,
-  "bytes": 36
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

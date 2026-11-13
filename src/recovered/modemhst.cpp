@@ -1531,3 +1531,8 @@ void ModemHost::Send_Preview_0059c8b0()
     Debug_Printf("Calling Send_Remote_File to send the preview\n");
     Send_Remote_File_0066bb20("Preview.bin", 1, 0, 0);
 }
+
+
+extern "C" void __cdecl release_59cb80(void*);
+class Leaf_59cb80 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_59cb80::get(unsigned int flags) { cleanup(); if (flags & 1) release_59cb80(this); return this; }

@@ -4,8 +4,8 @@
     "id": "population-3806",
     "inventory_sha256": "d2a043b267365d8cdade028a4f3a8a1c4388d3521812b702696b327caa594f60",
     "gaps_sha256": "484223bb8d71073075f0d59db97319946bbd591209729e825e264c5cb146060c",
-    "historical_population_sha256": "47636a0a206a993ce8114335560f468f150434b4f809adf440a5b40cb1d1335d",
-    "historical_acceptance_sha256": "6318d5d3448adf0b0d56c7f345d095c6aca60c5e7928916b177d8e931d667040"
+    "historical_population_sha256": "8f0d94228ef8a16555d46a681d0699eacb6cb3e58b433c6094990c59f27d8408",
+    "historical_acceptance_sha256": "4a14cee5b8ff7bd6ffdf7e4a7ce083f9b437a6128147e7ace8673c389d35819f"
   },
   "references": {
     "__imp__RegOpenKeyExA@20": 7970828,
@@ -6861,9 +6861,51 @@
     "??_R0?AVCChatEventSink@@@8": 8378944,
     "??_R0?AVWonlineStringDialogControl@@@8": 8382576,
     "??_R0?AVCDownloadEventSink@@@8": 8389648,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?FUN_004ff1e0@seed_004ff1f0@@YAIXZ": 5239264,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?FUN_004ff1e0@seed_004ff1e0@@YAXXZ": 5239264,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?FUN_004ff1f0@seed_004ff1f0@@YA_NXZ": 5239280,
+    "__ramp_corners": 8339828
   },
   "regions": [
+    {
+      "entry": 5239280,
+      "method": "004ff1f0",
+      "symbol": "?FUN_004ff1f0@seed_004ff1f0@@YA_NXZ",
+      "symbol_prefix": "?FUN_004ff1f0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 11,
+      "body_sha256": "fd05bf4243165a3a0c2d325cc6a3bf8d34b3aafb70d5f8a51e2d5238e58ec89e",
+      "padding_bytes": 5,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "5e20cd44b3f1c07163a39d75b4da6dc6907be04a066ac0e9f0b5b3d273dbd097",
+      "relocations": [
+        {
+          "offset": 1,
+          "kind": 20,
+          "symbol": "?FUN_004ff1e0@seed_004ff1f0@@YAIXZ",
+          "target": 5239264,
+          "addend": 0,
+          "resolved": 4294967275
+        }
+      ],
+      "source_sha256": "fed9117e7e9c24db1ccf0b7a3287ee366ab285e7c74b8f136fc28770a927bd84",
+      "source": "src/recovered/hsv.cpp",
+      "population": "population-3806",
+      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 170039,
+      "bound_population": "population-3817"
+    },
     {
       "entry": 5239296,
       "method": "004ff200",
@@ -6923,7 +6965,7 @@
           "resolved": 7970820
         }
       ],
-      "source_sha256": "95d8b4a5fb76de5aa3d4518b4ad0442735a1ec3eae018ccec93785c215e315a0",
+      "source_sha256": "fed9117e7e9c24db1ccf0b7a3287ee366ab285e7c74b8f136fc28770a927bd84",
       "source": "src/recovered/hsv.cpp",
       "population": "population-3806",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6949,7 +6991,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "8cf7fbaaa9c5196a0c868acbaa33f05d57981d4fb2c56f3967d9d17e78f2f073",
       "relocations": [],
-      "source_sha256": "95d8b4a5fb76de5aa3d4518b4ad0442735a1ec3eae018ccec93785c215e315a0",
+      "source_sha256": "fed9117e7e9c24db1ccf0b7a3287ee366ab285e7c74b8f136fc28770a927bd84",
       "source": "src/recovered/hsv.cpp",
       "population": "population-3806",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -7056,7 +7098,7 @@
           "resolved": 7970820
         }
       ],
-      "source_sha256": "95d8b4a5fb76de5aa3d4518b4ad0442735a1ec3eae018ccec93785c215e315a0",
+      "source_sha256": "fed9117e7e9c24db1ccf0b7a3287ee366ab285e7c74b8f136fc28770a927bd84",
       "source": "src/recovered/hsv.cpp",
       "population": "population-3806",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -7082,7 +7124,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c63f8b03ed94e94816990d6c0fd76554c834c93d5832af40c38dec1441bd421b",
       "relocations": [],
-      "source_sha256": "95d8b4a5fb76de5aa3d4518b4ad0442735a1ec3eae018ccec93785c215e315a0",
+      "source_sha256": "fed9117e7e9c24db1ccf0b7a3287ee366ab285e7c74b8f136fc28770a927bd84",
       "source": "src/recovered/hsv.cpp",
       "population": "population-3806",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -7108,7 +7150,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "79ae6550d1c00f96d25e2021b320c12ab860cb1927280a993e339d650fa99030",
       "relocations": [],
-      "source_sha256": "95d8b4a5fb76de5aa3d4518b4ad0442735a1ec3eae018ccec93785c215e315a0",
+      "source_sha256": "fed9117e7e9c24db1ccf0b7a3287ee366ab285e7c74b8f136fc28770a927bd84",
       "source": "src/recovered/hsv.cpp",
       "population": "population-3806",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",

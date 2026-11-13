@@ -199,6 +199,26 @@ WideString FlagGameOption::Describe(rc_ptr<WDTTerritory> const &territory, WideS
 }
 
 
+// 0x00728970: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_00728970(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00728970 {
+
+unsigned int __stdcall FUN_00728970(int unused_0)
+{
+    return 0;
+}
+
+}  // namespace seed_00728970
+
+
 // WideString WorldDominationTour::PlayerCountGameOption::Describe(rc_ptr<WDTTerritory> const &territory, WideString const &prefix) const (0x00728980)
 // The CSF text WDT:FourPlayerOnly or WDT:TwoPlayerOnly by the territory's
 // PlayerCount, after prefix and ", " when prefix is not empty.
@@ -250,6 +270,28 @@ WideString MapSizeGameOption::Describe(rc_ptr<WDTTerritory> const &territory, Wi
         StringTable::Load_String(MapSize_Labels[territory.Get()->unknown_13], 0, "D:\\Ra2\\WDTGameOptions.cpp", 131));
 }
 
+}
+
+
+// int __stdcall unknown_table_lookup(UnknownOuter_00728b70 *object) -- 0x00728B70
+// Purpose: an entry of the 4-column table at 0x007FBB78, indexed by the
+// bytes at +0x12 (row) and +0x13 (column) of the record at object +0x04.
+// Assumptions: owner, record and table meaning unknown.
+
+struct UnknownRecord_00728b70 {
+    char unknown_00[0x12];
+    unsigned char Row;                      // +0x12
+    unsigned char Column;                   // +0x13
+};
+struct UnknownOuter_00728b70 {
+    int unknown_00;
+    UnknownRecord_00728b70 *Record;         // +0x04
+};
+extern int unknown_table_7fbb78[][4];
+
+int __stdcall unknown_table_lookup(UnknownOuter_00728b70 *object)
+{
+    return unknown_table_7fbb78[object->Record->Row][object->Record->Column];
 }
 
 

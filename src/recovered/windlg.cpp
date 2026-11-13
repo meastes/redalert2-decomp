@@ -11,6 +11,10 @@
 #include "shared/crt_math.hpp"
 
 
+class Leaf_735670 { public: void get(); };
+void Leaf_735670::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; *(unsigned int*)(0xb25db8) = zero_value; *(unsigned int*)(0xb25dbc) = zero_value; *(unsigned int*)(0xb25dc0) = zero_value; *(unsigned int*)(0xb25dc4) = zero_value; }
+
+
 // void *__fastcall unknown_create_dialog_735700(void *instance, int id, HWND parent,
 //     UnknownDialogProc procedure, long arg) (0x00735700)
 
@@ -159,6 +163,36 @@ int __fastcall Dialog_Loop_007359e0(HWND dialog, bool (*callback)(), int unused,
     }
     return unknown_dialog_result_b25ddc;
 }
+
+
+class Leaf_735b10 { public: unsigned int get(); };
+unsigned int Leaf_735b10::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int global_value; unsigned int unused_value; global_value = *(unsigned int*)(0xb25dd4); return global_value; }
+
+
+class Leaf_735b20 { public: unsigned int get(); };
+unsigned int Leaf_735b20::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int global_value; unsigned int unused_value; global_value = *(unsigned int*)(0xb25dd8); return global_value; }
+
+
+// 0x00735b30: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_00735b30(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00735b30 {
+
+extern "C" unsigned int DAT_00b25ddc;
+
+unsigned int  FUN_00735b30(void)
+{
+    return DAT_00b25ddc;
+}
+
+}  // namespace seed_00735b30
 
 
 // BOOL __stdcall unknown_null_dialog_proc_735b40(HWND dialog, UINT message, WPARAM wparam, LPARAM lparam) (0x00735B40)

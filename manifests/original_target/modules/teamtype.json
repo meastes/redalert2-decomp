@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 754,
+ "compile_group": 740,
  "code": [
   {
    "symbol": "_$E2",
@@ -283,6 +283,18 @@
    "padding_bytes": 14
   },
   {
+   "symbol": "?FUN_006c0780@seed_006c0780@@YAXXZ",
+   "entry": "006c0780",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?ID_006c07f0@Owner_006c07f0@seed_006c07f0@@QAEHPAH@Z",
+   "entry": "006c07f0",
+   "body_bytes": 54,
+   "padding_bytes": 10
+  },
+  {
    "symbol": "??_G?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEPAXI@Z",
    "entry": "006c08d0",
    "body_bytes": 84,
@@ -295,7 +307,7 @@
    "padding_bytes": 4
   }
  ],
- "code_bytes": 7824,
+ "code_bytes": 7904,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -372,7 +384,7 @@
    "address": "007a2fe8",
    "bytes": 32,
    "kind": "vtable",
-   "section": 254
+   "section": 258
   },
   {
    "symbol": "_unknown_geometry_sixty",
@@ -547,21 +559,21 @@
    "address": "007baa78",
    "bytes": 9,
    "kind": "rtti",
-   "section": 251
+   "section": 255
   },
   {
    "symbol": "??_R3?$DynamicVectorClass@PBVTeamTypeClass@@@@8",
    "address": "007baa88",
    "bytes": 16,
    "kind": "rtti",
-   "section": 252
+   "section": 256
   },
   {
    "symbol": "??_R4?$DynamicVectorClass@PBVTeamTypeClass@@@@6B@",
    "address": "007baa98",
    "bytes": 20,
    "kind": "rtti",
-   "section": 253
+   "section": 257
   },
   {
    "symbol": "??_R4TeamTypeClass@@6BINoticeSource@@@",
@@ -1810,6 +1822,12 @@
    "function_entry": true
   },
   {
+   "site": "006c0660",
+   "symbol": "??1?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAE@XZ",
+   "target": "006c0780",
+   "function_entry": true
+  },
+  {
    "site": "004f3630",
    "symbol": "?unknown_func_6c0010@TeamTypeClass@@QAE_NPAVFootClass@@PAVHouseClass@@@Z",
    "target": "006c0010",
@@ -2285,6 +2303,20 @@
    "bytes": 108,
    "population": "population-2697",
    "bound": "own frozen bound (population-2697)"
+  },
+  {
+   "entry": "006c0780",
+   "bytes": 1,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "006c07f0",
+   "bytes": 54,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
  "residuals": [
@@ -2338,27 +2370,11 @@
   },
   {
    "kind": "split",
-   "entry": "006c0780",
-   "bytes": 1,
-   "population": "population-3817",
-   "source": "src/recovered/006c0780.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
    "entry": "006c0790",
    "bytes": 87,
    "population": "population-2685",
    "source": "src/recovered/classes/DynamicVectorClass_AITriggerTypeDistribution/DynamicVectorClass_AITriggerTypeDistribution_Add_006c0790.cpp",
    "cause": "frozen in another population's inventory pass (population-2685)"
-  },
-  {
-   "kind": "split",
-   "entry": "006c07f0",
-   "bytes": 54,
-   "population": "population-42",
-   "source": "src/recovered/006c07f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
   },
   {
    "kind": "split",
@@ -2414,12 +2430,18 @@
    "target": "006bfa90",
    "symbol": "?Unknown_006BFA90@TeamTypeClass@@QBE?AVCell@@XZ",
    "module_symbol": "?Waypoint_Location@TeamTypeClass@@QBE?AVCell@@XZ"
+  },
+  {
+   "site": "006c0660",
+   "target": "006c0780",
+   "symbol": "??1?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@QAE@XZ",
+   "module_symbol": "?FUN_006c0780@seed_006c0780@@YAXXZ"
   }
  ],
- "stand_in_reference_count": 3,
+ "stand_in_reference_count": 4,
  "residual_split": {
-  "rows": 12,
-  "bytes": 1002
+  "rows": 10,
+  "bytes": 947
  },
  "residual_flipped": {
   "rows": 0,

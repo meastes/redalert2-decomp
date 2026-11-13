@@ -1344,6 +1344,26 @@ bool __fastcall Get_Savefile_Info(char const *filename, SaveVersionInfo &info)
 }
 
 
+// 0x00658040: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00658040(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00658040 {
+
+void  FUN_00658040(void)
+{
+    return;
+}
+
+}  // namespace seed_00658040
+
+
 // void UnknownComPtr<IStorage>::Release_Held() (0x00658050)
 // comip's _Release, emitted out of line by Save_Game 0x006554A0 and Load_Game 0x00656890
 // (shared/com_ptr.hpp).

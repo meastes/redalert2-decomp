@@ -161,6 +161,46 @@ void BombClass::Unknown_00435D30()
 }
 
 
+// Unknown435FB0Owner::unknown_435fb0() (0x00435FB0)
+// Detaches the target at +0x2C (clearing two of its fields), then resets the owner and its +0x3C sub-object.
+struct Unknown435FB0Target {
+    char unknown_pad[0x38];
+    int unknown_38;
+    char unknown_pad2[0x2c];
+    char unknown_68;
+};
+struct Unknown435FB0Sub { void unknown_405fe0(); };
+struct Unknown435FB0Owner {
+    void unknown_435fb0();
+    char unknown_pad0[0x24];
+    int unknown_24;
+    int unknown_28;
+    Unknown435FB0Target *unknown_2c;
+    char unknown_pad1[0xc];
+    Unknown435FB0Sub unknown_3c;
+    char unknown_pad2[0x14];
+    int unknown_54;
+    char unknown_58;
+};
+void Unknown435FB0Owner::unknown_435fb0()
+{
+    if (unknown_2c != 0) {
+        unknown_2c->unknown_38 = 0;
+        unknown_2c->unknown_68 = 0;
+    }
+    unknown_58 = 1;
+    unknown_24 = 0;
+    unknown_2c = 0;
+    unknown_28 = 0;
+    unknown_3c.unknown_405fe0();
+    unknown_54 = 0;
+}
+
+
+class Leaf_435ff0 { public: unsigned int get(); };
+unsigned int Leaf_435ff0::get() { return *(unsigned int*)((char*)this + 0x30); }
+
+
 // int BombClass::Unknown_00436000() const (0x00436000): the frame of the
 // bomb's flickering icon: two per sixth of IvanTimedDelay since it was
 // planted, plus one in the second half of each IvanIconFlickerRate period,
@@ -294,6 +334,31 @@ void BombListClass::Unknown_004361F0()
 }
 
 // External references checked against complete original body operands.
+
+
+class Target_4361d0 { public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2); };
+class Leaf_4361d0 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_4361d0::get(unsigned int a1, unsigned int a2, unsigned int a3) { return ((Target_4361d0*)(a2))->target((unsigned int)(a1), (unsigned int)(a2), (unsigned int)(a3)); }
+
+
+// 0x00436460: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00436460(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00436460 {
+
+void  FUN_00436460(void)
+{
+    return;
+}
+
+}  // namespace seed_00436460
 
 
 // void BombListClass::Add_Bomb(TechnoClass *owner, ObjectClass *target) (0x00436470):
@@ -435,6 +500,14 @@ HRESULT BombListClass::Load(IStream *stream)
 }
 
 // External references checked against complete original body operands.
+
+
+class Leaf_4369d0 { public: unsigned int get(); };
+unsigned int Leaf_4369d0::get() { return 0x5c; }
+
+
+class Leaf_4369e0 { public: unsigned int get(); };
+unsigned int Leaf_4369e0::get() { return 0x44; }
 
 
 // BombClass scalar deleting destructor (0x004369F0): compiler generated (the destructor expanded inline); no source of its own.

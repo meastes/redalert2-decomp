@@ -4,8 +4,8 @@
     "id": "population-3353",
     "inventory_sha256": "53ebe2c7616532f7152f650f3d518a892bf4a883ba00b4166abeac9f94f0fbd6",
     "gaps_sha256": "4e582a9109c45a1716db32b83dc3092d2f0dc5ed80df02a4a97f53dbbfed92d0",
-    "historical_population_sha256": "a0cb0b927808b6e83cfbae84992e975b300aec1415c70abda837698e24e94687",
-    "historical_acceptance_sha256": "deadccdd3740064ce36b33c28620d342449c0a539abfdcb33b8bb63d0d699daf",
+    "historical_population_sha256": "56e5039c92a3c60047f38479a194200d78604b45ec3b42dfd6414b12bd2cfb82",
+    "historical_acceptance_sha256": "116afdc05121f20441049e6a0885a091d50fcde3fd66c5dc9128d11fe6a8640d",
     "separate_units": true
   },
   "references": {
@@ -7469,73 +7469,6 @@
       "source_order": 145794
     },
     {
-      "entry": 6922592,
-      "method": "0069a160",
-      "symbol": "?unknown_restart_timer@@YAXXZ",
-      "symbol_prefix": "?unknown_restart_timer@@YAXXZ",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 31,
-      "body_sha256": "f3c2627d26d28cea7cca59425caa93be81f0e117ed32e22c8119afdc064da5df",
-      "padding_bytes": 1,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "230d54eac2f1f471e90312b88f5eafe990a7b4abc05270c87ab1ed706fbc8bab",
-      "relocations": [
-        {
-          "offset": 1,
-          "kind": 6,
-          "symbol": "?unknown_time_source_abd4c4@@3UUnknownTimeSource_0069a160@@A",
-          "target": 11261124,
-          "addend": 0,
-          "resolved": 11261124
-        },
-        {
-          "offset": 6,
-          "kind": 20,
-          "symbol": "?Value@UnknownTimeSource_0069a160@@QAEHXZ",
-          "target": 6923312,
-          "addend": 0,
-          "resolved": 710
-        },
-        {
-          "offset": 12,
-          "kind": 6,
-          "symbol": "?unknown_base_abd4c0@@3HA",
-          "target": 11261120,
-          "addend": 0,
-          "resolved": 11261120
-        },
-        {
-          "offset": 18,
-          "kind": 6,
-          "symbol": "?unknown_flag_abd52c@@3_NA",
-          "target": 11261228,
-          "addend": 0,
-          "resolved": 11261228
-        },
-        {
-          "offset": 26,
-          "kind": 6,
-          "symbol": "?unknown_elapsed_abd4e0@@3HA",
-          "target": 11261152,
-          "addend": 0,
-          "resolved": 11261152
-        }
-      ],
-      "source_sha256": "bbf7c6a81a0083ceece952972f84cf5ecbfe9d2c06e4e179d069219a487a7d4c",
-      "source": "src/recovered/unowned/unknown_restart_timer_0069a160.cpp",
-      "population": "population-3353",
-      "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "unknown_restart_timer_0069a160",
-      "source_order": 145795
-    },
-    {
       "entry": 6929760,
       "method": "0069bd60",
       "symbol": "?unknown_parse_timecode@@YIIPBG@Z",
@@ -7813,41 +7746,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "unknown_dispatch_006f6490",
       "source_order": 145803
-    },
-    {
-      "entry": 7506800,
-      "method": "00728b70",
-      "symbol": "?unknown_table_lookup@@YGHPAUUnknownOuter_00728b70@@@Z",
-      "symbol_prefix": "?unknown_table_lookup@@YGHPAUUnknownOuter_00728b70@@@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 30,
-      "body_sha256": "351fed36eda6feea4d781b2cf80bdcceb51e2a41915a79cfe2607b5854ea6bc0",
-      "padding_bytes": 2,
-      "full_extent_bytes": 32,
-      "full_extent_sha256": "9caaa7191f04627aab87c8c6b79a144a8a82b21d3d72ab82dc65f3b8d6824926",
-      "relocations": [
-        {
-          "offset": 23,
-          "kind": 6,
-          "symbol": "?unknown_table_7fbb78@@3PAY03HA",
-          "target": 8371064,
-          "addend": 0,
-          "resolved": 8371064
-        }
-      ],
-      "source_sha256": "52d8d55ab5db4f3d8916928b1600a2db9f0717f2f871a7eb559d181ebb4cafd2",
-      "source": "src/recovered/unowned/unknown_table_lookup_00728b70.cpp",
-      "population": "population-3353",
-      "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "unknown_table_lookup_00728b70",
-      "source_order": 145805
     },
     {
       "entry": 7545008,
