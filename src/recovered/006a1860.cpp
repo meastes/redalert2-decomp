@@ -4,24 +4,21 @@
 // Referenced from 0 sites.
 // Ghidra prototype: void __fastcall FUN_006a1860(int param_1,undefined4 param_2,undefined4 param_3)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_006a1860 {
 
-extern "C" undefined4 DAT_008323cc;
+extern "C" unsigned int DAT_008323cc;
 
-void __fastcall FUN_006a1860(int param_1, undefined4 param_2, undefined4 param_3)
+void __fastcall FUN_006a1860(int param_1, unsigned int param_2, unsigned int param_3)
 {
-    *(undefined4 *)(param_1 + 0x24) = param_2;
-    *(undefined4 *)(param_1 + 0x50) = DAT_008323cc;
-    *(undefined4 *)(param_1 + 0x20) = param_3;
-    *(undefined1 *)(param_1 + 0x2d) = 0;
-    *(undefined4 *)(param_1 + 0x30) = 0;
+    *(unsigned int *)(param_1 + 0x24) = param_2;
+    *(unsigned int *)(param_1 + 0x50) = DAT_008323cc;
+    *(unsigned int *)(param_1 + 0x20) = param_3;
+    *(unsigned char *)(param_1 + 0x2d) = 0;
+    *(unsigned int *)(param_1 + 0x30) = 0;
     return;
 }
 

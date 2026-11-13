@@ -6,18 +6,15 @@
 // Callees with accepted source:
 //   FUN_004068f0 -> src/recovered/004068f0.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00412710 {
 
 extern void  FUN_004068f0(int);
 
-void __fastcall FUN_00412710(undefined4 param_1)
+void __fastcall FUN_00412710(unsigned int param_1)
 {
     FUN_004068f0((int)(param_1));
     return;

@@ -6,18 +6,16 @@
 // Callees with accepted source:
 //   FUN_00735b10 -> src/recovered/00735b10.cpp
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
+#include "shared/win32_types.hpp"
 
 namespace seed_005c2940 {
 
-extern undefined4  FUN_00735b10(void);
-extern "C" __declspec(dllimport) undefined4 __stdcall GetDlgItem(int, int);  // @ref __imp__GetDlgItem@8=0079a49c
-extern "C" __declspec(dllimport) undefined4 __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
+extern unsigned int  FUN_00735b10(void);
+extern "C" __declspec(dllimport) unsigned int __stdcall GetDlgItem(int, int);  // @ref __imp__GetDlgItem@8=0079a49c
+extern "C" __declspec(dllimport) unsigned int __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
 
 void  FUN_005c2940(void)
 {

@@ -4,8 +4,8 @@
     "id": "population-148",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "5a71434c5d094160657d57e1caabbea984152076ee55f2b315617d012150d06d",
-    "historical_acceptance_sha256": "23e489034338bbd90c26684094850e0429930ad45c08b62908092597cedb4e59"
+    "historical_population_sha256": "d125fd9192e6c1615abd2a3b40c7551e500dfa46fff68b46cafacfc2ed131637",
+    "historical_acceptance_sha256": "c032b2d9ad69179ac89c126a8dfb626160dd0a0ab8b5ecc4e8a6453fa2e36c67"
   },
   "references": {
     "_DAT_008504a8": 8717480,
@@ -359,7 +359,30 @@
     "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
     "?x@?1???A?$IndexClass@JPAVAbstractClass@@@@QBEABQAVAbstractClass@@ABJ@Z@4PAV2@A": 11712040,
     "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,
-    "_?buffer@?1??Version_Name@@YIPBDXZ@4PADA": 8361752
+    "_?buffer@?1??Version_Name@@YIPBDXZ@4PADA": 8361752,
+    "?Owner@TechnoClass@@UBEHXZ": 7107616,
+    "?Owner@AbstractClass@@UBEHXZ": 4260400,
+    "??1MultiplayerGameMode@@UAE@XZ": 5991968,
+    "??_GUnholyAlliance@@UAEPAXI@Z": 5948688,
+    "??_7UnholyAlliance@@6B@": 8023172,
+    "??1UnholyAlliance@@UAE@XZ": 5948272,
+    "??0MultiplayerGameMode@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5991632,
+    "??0UnholyAlliance@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5948208,
+    "?FUN_005ac390@seed_005ac390@@YGII@Z": 5948304,
+    "?FUN_005b73a0@seed_005ac390@@YGIH@Z": 5993376,
+    "??_7MultiplayerGameMode@@6B@": 8024504,
+    "??_GMultiplayerGameMode@@UAEPAXI@Z": 6000144,
+    "__ramp_corners": 8339828,
+    "??_EUnholyAlliance@@UAEPAXI@Z": 5948688,
+    "??_EMultiplayerGameMode@@UAEPAXI@Z": 6000144,
+    "?FUN_00781f20@seed_006720c0@@YAIPAE0@Z": 7872288,
+    "?FUN_00781f20@seed_00672140@@YAIPAE0@Z": 7872288,
+    "?FUN_00781f20@seed_00663c40@@YAIPAE0@Z": 7872288,
+    "?FUN_00781f20@seed_00663c70@@YAIPAE0@Z": 7872288,
+    "?FUN_00781f20@seed_004015c0@@YAXXZ": 7872288,
+    "?FUN_006f9f80@seed_006f9f80@@YAHXZ": 7315328,
+    "?FUN_00781f20@seed_006f9f80@@YAIPAE0@Z": 7872288,
+    "?FUN_00716720@seed_00716720@@YIPADH@Z": 7431968
   },
   "regions": [
     {
@@ -644,13 +667,13 @@
           "resolved": 45053
         }
       ],
-      "source_sha256": "b2a16daebb4fd9da52d5b5905e3d3f83fe9a75fb3d6126f31a00b892d708fdc3",
+      "source_sha256": "015d7d2adfd86575f4928d8c7518abf9bfe97cdac834d0831657f9f150302403",
       "source": "src/recovered/classes/UnholyAlliance/005ac390.cpp",
       "source_order": 11622,
       "population": "population-148",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "ghidra-seed-sweep"
+      "source_quality_family": "hand-written"
     },
     {
       "entry": 6156160,
@@ -794,7 +817,7 @@
           "resolved": 556925
         }
       ],
-      "source_sha256": "edfd2bb9b02c4d9e707dd039d96766ac3ef78a1e8ac8028df34958f99dd7de6d",
+      "source_sha256": "517fdc37cce7444357594957f57b5d9a3f515a3837b0d4e62abf860a633e50be",
       "source": "src/recovered/006f9f80.cpp",
       "source_order": 11638,
       "population": "population-148",
@@ -844,7 +867,7 @@
           "resolved": 8183500
         }
       ],
-      "source_sha256": "f01a58bb340ba2cb91426a66f5278da747b0e819f15bb6ce5d04cdaad5ab4ba8",
+      "source_sha256": "594649027f3aa84135494f852133fe521e261133ce0d632cc2ff824af277cb07",
       "source": "src/recovered/00716720.cpp",
       "source_order": 11639,
       "population": "population-148",

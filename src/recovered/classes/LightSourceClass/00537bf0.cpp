@@ -5,18 +5,15 @@
 // Referenced from 1 site (data).
 // Ghidra prototype: int FUN_00537bf0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 //
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
+// Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
 //
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
 
 namespace seed_00537bf0 {
 
-extern undefined4 __stdcall FUN_004100c0(int, int, int);
+extern unsigned int __stdcall FUN_004100c0(int, int, int);
 
-int __stdcall FUN_00537bf0(undefined4 param_1, undefined4 param_2, undefined4 param_3)
+int __stdcall FUN_00537bf0(unsigned int param_1, unsigned int param_2, unsigned int param_3)
 {
     int iVar1;
 
