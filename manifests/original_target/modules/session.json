@@ -4648,6 +4648,10 @@
    "address": "00406dc0"
   },
   {
+   "symbol": "?Char_To_Wide_006fa0c0@@YIXPAGPBDH@Z",
+   "address": "006fa0c0"
+  },
+  {
    "symbol": "?Check@WWKeyboardClass@@QAEGXZ",
    "address": "005322d0"
   },
@@ -5032,6 +5036,10 @@
    "address": "008324e0"
   },
   {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
+  },
+  {
    "symbol": "?Num_Send@NullModemClass@@QAEHXZ",
    "address": "005d08a0"
   },
@@ -5288,22 +5296,6 @@
    "address": "0063f510"
   },
   {
-   "symbol": "?Unknown_006FA0C0@@YIXPAGPBDH@Z",
-   "address": "006fa0c0"
-  },
-  {
-   "symbol": "?Unknown_006FA0F0@@YIXPADPBGH@Z",
-   "address": "006fa0f0"
-  },
-  {
-   "symbol": "?Unknown_006FA120@@YIPADPBG@Z",
-   "address": "006fa120"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
-  },
-  {
    "symbol": "?Unknown_00714410@@YAXXZ",
    "address": "00714410"
   },
@@ -5318,6 +5310,14 @@
   {
    "symbol": "?WWMouse@@3PAVMouse@@A",
    "address": "00839c68"
+  },
+  {
+   "symbol": "?WideToCharString_006fa0f0@@YIXPADPBGH@Z",
+   "address": "006fa0f0"
+  },
+  {
+   "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
+   "address": "006fa120"
   },
   {
    "symbol": "?Write@BufferIOFileClass@@UAEJPBXJ@Z",

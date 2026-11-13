@@ -5,7 +5,7 @@
 #include "shared/cd_timer.hpp"
 // @ref ?unknown_beacon_phase_84e948@@3HA=0084e948
 
-bool Unknown84E8D0::Is_Flashing_0042efd0()
+bool BeaconManagerClass::Is_Flashing_0042efd0()
 {
     if (unknown_60) {
         bool found = false;

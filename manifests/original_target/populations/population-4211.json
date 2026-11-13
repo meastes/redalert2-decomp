@@ -4,8 +4,8 @@
     "id": "population-4211",
     "inventory_sha256": "fe970da001e43523123f03668e6bb5ea9abb78b21256fe3ce72e9e64441a0d85",
     "gaps_sha256": "7600b20147626694d6fdc06f7ed691aec979bf195382ac6904b114cca204b468",
-    "historical_population_sha256": "b88dbb72b36e34759f1738a081ccec757490ea8898fbccd4b6a6abf425b9d92c",
-    "historical_acceptance_sha256": "e196bf8cb2f4539a59bdf9d299eae573e35b2a29f28ea0b9c498bdd9aee328dc"
+    "historical_population_sha256": "d63d420b705cbcb6e95688371829079d911f434ac7c78efa8ab11dc7a894cb0f",
+    "historical_acceptance_sha256": "b8c0d37296a473b788740c05a6dc4b35f57e70bf7bd6e6761c150329205e7888"
   },
   "references": {
     "?primeTable@@3QBGB": 8272180,
@@ -365,7 +365,7 @@
     "?Get@CounterClass@@QAEHH@Z": 4791568,
     "?Get@WolUserArray@@QBE_NAAUUser@WOL@@H@Z": 7757856,
     "?Get@UnknownCRCStraw@@UAEHPAXH@Z": 4801168,
-    "?Get@UnknownAlphaTableCache_008315B8@@QAEPAY0BAA@$$CBGH@Z": 4318176,
+    "?Get@AlphaLightingRemapInitClass@@QAEPAY0BAA@$$CBGH@Z": 4318176,
     "?Get@BufferStraw@@UAEHPAXH@Z": 7813184,
     "?Get@?$TypeListReader@VBuildingTypeClass@@@@SI?AV?$TypeList@PAVBuildingTypeClass@@@@AAVCCINIClass@@PBD1ABV2@@Z": 6634448,
     "?Get@?$TypeListReader@VInfantryTypeClass@@@@SI?AV?$TypeList@PAVInfantryTypeClass@@@@AAVCCINIClass@@PBD1ABV2@@Z": 6635152,
@@ -699,7 +699,7 @@
     "?Clear@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEXXZ": 5039712,
     "?Clear@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEXXZ": 5040064,
     "?Clear@CounterClass@@UAEXXZ": 4791664,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "?Fill@ZBuffer@@QAEXG@Z": 7823712,
     "?Clear@?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEXXZ": 5205600,
     "?Clear@?$VectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEXXZ": 5210640,

@@ -1349,6 +1349,10 @@
    "address": "00651290"
   },
   {
+   "symbol": "?Detach_004131d0@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z",
+   "address": "004131d0"
+  },
+  {
    "symbol": "?KamikazeTracker@@3VKamikazeTrackerClass@@A",
    "address": "00a6e428"
   },
@@ -1363,10 +1367,6 @@
   {
    "symbol": "?Rules@@3PAVRulesClass@@A",
    "address": "00839848"
-  },
-  {
-   "symbol": "?Unknown_004131D0@UnknownTracker839EA0@@QAEXPAVAbstractClass@@@Z",
-   "address": "004131d0"
   },
   {
    "symbol": "?Unknown_00498F10@DisplayClass@@QAEXPBVCell@@@Z",
@@ -1397,7 +1397,7 @@
    "address": "0083996c"
   },
   {
-   "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+   "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
    "address": "00839ea0"
   },
   {

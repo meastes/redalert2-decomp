@@ -140,7 +140,7 @@ int ScrollClass::What_Action(Cell const &cell, ObjectClass *object, bool arg3)
                     && (techno == 0 || !techno->unknown_32c)) {
                 action = 7;
             }
-            if (unknown_object_84e8d0.Unknown_0042E860(CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, Map[cell].unknown_11b * unknown_geometry_g))) {
+            if (unknown_object_84e8d0.FindBeaconAt_0042e860(CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, Map[cell].unknown_11b * unknown_geometry_g))) {
                 action = 0x3D;
             }
         }

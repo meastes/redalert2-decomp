@@ -4,8 +4,8 @@
     "id": "population-3839",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "d2a87f094775ce673dbff8cdd178c9edc21d93a8efb15475676f8b06f13fa7f4",
-    "historical_acceptance_sha256": "af306b145126bc04641267f034c2280812499a9be490d5726a2f988c3fe56794"
+    "historical_population_sha256": "3e4e9856a565ec7db744f40b2270f688ae53f7dcefac8bd1795da0e7d4e1e0c4",
+    "historical_acceptance_sha256": "e8371886c0256b923a30ebf801095717692030a9e9fb77e1b15b03ae4fc940de"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1535,7 +1535,7 @@
     "___RTtypeid": 7879685,
     "?Adjacent_Coord_With_Height@@YI?AUCoordStruct@@ABU1@H@Z": 4790400,
     "?Draw_It@IonBlastClass@@QAEXXZ": 5381344,
-    "?Unknown_004128A0@UnknownTracker839EA0@@QAEXPAVCellClass@@H@Z": 4270240,
+    "?Unknown_004128A0@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z": 4270240,
     "_?empty@?1??Version_Name@@YIPBDXZ@4_NA": 8362264,
     "__iob": 8580240,
     "__real@8@bff8a3d70a3d70a3d800": 8055152,
@@ -1582,11 +1582,11 @@
     "??_G?$VectorClass@PAVTechnoClass@@@@UAEPAXI@Z": 4242288,
     "?Clear@?$DynamicVectorClass@PAVTechnoClass@@@@UAEXXZ": 4240816,
     "?Clear@?$VectorClass@PAVTechnoClass@@@@UAEXXZ": 4241760,
-    "?Clear_00413540@UnknownTracker839EA0@@QAEXXZ": 4273472,
+    "?Clear_00413540@AircraftTrackerClass@@QAEXXZ": 4273472,
     "?Fetch@?$VectorClass@PAVTechnoClass@@@@UBEPAVTechnoClass@@H@Z": 4240896,
-    "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A": 8625824,
+    "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A": 8625824,
     "_$E44": 4269648,
-    "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z": 4269856,
+    "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z": 4269856,
     "_$E2": 4269024,
     "_$E5": 4269072,
     "_$E8": 4269104,
@@ -1601,13 +1601,13 @@
     "_$E35": 4269456,
     "_$E38": 4269488,
     "_$E46": 4269520,
-    "?Shift_Bin_004127a0@UnknownTracker839EA0@@": 4269984,
-    "?Region_Index_00412820@UnknownTracker839EA0@@": 4270112,
-    "?Unknown_004128A0@UnknownTracker839EA0@@": 4270240,
-    "?Unknown_004131E0@UnknownTracker839EA0@@": 4272608,
-    "?Unknown_004132E0@UnknownTracker839EA0@@": 4272864,
-    "?Unknown_00413310@UnknownTracker839EA0@@": 4272912,
-    "?Update_00413600@UnknownTracker839EA0@@": 4273664,
+    "?Shift_Bin_004127a0@AircraftTrackerClass@@": 4269984,
+    "?Region_Index_00412820@AircraftTrackerClass@@": 4270112,
+    "?Unknown_004128A0@AircraftTrackerClass@@": 4270240,
+    "?Unknown_004131E0@AircraftTrackerClass@@": 4272608,
+    "?Unknown_004132E0@AircraftTrackerClass@@": 4272864,
+    "?Unknown_00413310@AircraftTrackerClass@@": 4272912,
+    "?Update_00413600@AircraftTrackerClass@@": 4273664,
     "?ID@?$DynamicVectorClass@UHSVClass@@@@UAEHPBUHSVClass@@@Z": 6311264,
     "?ID@?$VectorClass@UHSVClass@@@@UAEHPBUHSVClass@@@Z": 6312992,
     "__DAT_00a40c88": 10751112,
@@ -3192,7 +3192,7 @@
     "?get@Leaf_601780@@QAEII@Z": 6297472,
     "?target@Call_601780_0@@QAEII@Z": 7797264,
     "?target@Call_601780_1@@QAEII@Z": 7797264,
-    "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z": 6302352,
+    "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z": 6302352,
     "?Clear@?$DynamicVectorClass@PAVColorScheme@@@@UAEXXZ": 6311120,
     "?Fetch@?$VectorClass@PAVColorScheme@@@@UBEPAVColorScheme@@H@Z": 6311200,
     "?Clear@?$DynamicVectorClass@UHSVClass@@@@UAEXXZ": 6311216,
@@ -4182,7 +4182,7 @@
     "??0RawFileClass@@QAE@PBD@Z": 6523712,
     "??_GFileClass@@UAEPAXI@Z": 6522576,
     "??_GRawFileClass@@UAEPAXI@Z": 6526032,
-    "?unknown_object_84e8d0@@3VUnknown84E8D0@@A": 8710352,
+    "?unknown_object_84e8d0@@3VBeaconManagerClass@@A": 8710352,
     "??4Buffer@@QAEAAV0@ABV0@@Z": 4424656,
     "?First@CDFileClass@@2PAUCDSearchDrive@@A": 8718488,
     "?Open@CDFileClass@@UAEHPBDH@Z": 4653648,
@@ -4472,7 +4472,7 @@
     "??AWstring@@QBEDI@Z": 7792448,
     "??RWstring@@QBEDI@Z": 7792496,
     "?Trim_Leading@Wstring@@QAEXABV1@@Z": 7791808,
-    "??0Unknown84E8D0@@QAE@XZ": 4382944,
+    "??0BeaconManagerClass@@QAE@XZ": 4382944,
     "?Reset@Benchmark@@QAEXXZ": 4387056,
     "?Value@Benchmark@@QBEKXZ": 4387296,
     "?unknown_a40774@@3HA": 10749812,
@@ -6255,7 +6255,7 @@
     "?Do_MISSION_EATEN@FootClass@@UAEHXZ": 4998000,
     "?Unlimbo@TechnoClass@@UAE_NPBUCoordStruct@@H@Z": 7095824,
     "?Unknown_0051FC80@HouseClass@@QAE_NXZ": 5373056,
-    "?Unknown_004131E0@UnknownTracker839EA0@@QAEXPAVFootClass@@@Z": 4272608,
+    "?Unknown_004131E0@AircraftTrackerClass@@QAEXPAVFootClass@@@Z": 4272608,
     "?Take_Damage@FootClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z": 5005312,
     "?Take_Damage@TechnoClass@@UAEHPAHHPAVWarheadTypeClass@@PAV1@_NH@Z": 7134272,
     "?Unknown_006B9AA0@TeamClass@@QAEXPAVFootClass@@HPAVTechnoClass@@@Z": 7051936,
@@ -6274,7 +6274,7 @@
     "?unknown_6cfda0@TechnoClass@@QAEHXZ": 7142816,
     "?unknown_6cf670@TechnoClass@@QAE_NXZ": 7140976,
     "?unknown_slot176@TechnoClass@@UAEHXZ": 7143072,
-    "?Unknown_00413310@UnknownTracker839EA0@@QAEXPAVTechnoClass@@@Z": 4272912,
+    "?Unknown_00413310@AircraftTrackerClass@@QAEXPAVTechnoClass@@@Z": 4272912,
     "?Limbo@TechnoClass@@UAE_NXZ": 7095424,
     "?Release_Held@?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@QAEXXZ": 5037952,
     "?unknown_slot292@FootClass@@UAE_NXZ": 5022384,
@@ -6658,7 +6658,7 @@
     "?Spring@TriggerClass@@QAE_NPAVObjectClass@@VCell@@@Z": 7264304,
     "?Get_Text@CCToolTip@@UAEPBGH@Z": 4646000,
     "?Help_Text@TabClass@@UAEPBGH@Z": 6955184,
-    "?Unknown_0042E700@Unknown84E8D0@@QAE_NH@Z": 4384512,
+    "?Unknown_0042E700@BeaconManagerClass@@QAE_NH@Z": 4384512,
     "?Unknown_0049CC20@DisplayClass@@QAEXXZ": 4836384,
     "?Unknown_0049E110@DisplayClass@@QAEX_N0@Z": 4841744,
     "?unknown_slot40@ObjectClass@@UAE?AUCoordStruct@@XZ": 4305472,
@@ -6908,7 +6908,7 @@
     "?Put@UnknownCRCPipe@@UAEHPBXH@Z": 4801040,
     "?Get@UnknownCRCStraw@@UAEHPAXH@Z": 4801168,
     "??0RGBClass@@QAE@XZ": 4889328,
-    "?Get@UnknownAlphaTableCache_008315B8@@QAEPAY0BAA@$$CBGH@Z": 4318176,
+    "?Get@AlphaLightingRemapInitClass@@QAEPAY0BAA@$$CBGH@Z": 4318176,
     "??0ParticleSystemTypeClass@@QAE@ABVNoInitClass@@@Z": 6424448,
     "??1ParticleSystemTypeClass@@UAE@XZ": 6424496,
     "?Index_Or_Make@ParticleSystemTypeClass@@SIHPBD@Z": 6425488,
@@ -6929,7 +6929,7 @@
     "?From_Integer@VeterancyClass@@QAEXH@Z": 7419280,
     "?Service_Game_IO_00481fb0@@YIXXZ": 4726704,
     "?search_compfunc@?$IndexClass@HPAVCommandClass@@@@CAHPBX0@Z": 4721664,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "__imp__EndDialog@8": 7971772,
     "__imp__DialogBoxParamA@20": 7971780,
     "__imp__lstrlenA@4": 7971228,
@@ -7485,7 +7485,7 @@
     "?unknown_7df630@@3_NA": 8255024,
     "?Read_INI@BuildingClass@@SIXAAVCCINIClass@@@Z": 4500352,
     "?unknown_a40d39@@3_NA": 10751289,
-    "?Unknown_0042E1A0@Unknown84E8D0@@QAEXXZ": 4383136,
+    "?Unknown_0042E1A0@BeaconManagerClass@@QAEXXZ": 4383136,
     "?Unknown_0065e8c0@@YIX_N@Z": 6678720,
     "?Unknown_006ecf10@@YAXXZ": 7261968,
     "?unknown_house_a72d28@@3PAVHouseClass@@A": 10956072,
@@ -7896,7 +7896,7 @@
     "??ZStorageClass@@QAE?AV0@ABV0@@Z": 6926240,
     "??YStorageClass@@QAE?AV0@ABV0@@Z": 6926080,
     "??_GMultiplayerGameMode@@UAEPAXI@Z": 6000144,
-    "?Unknown_0042E150@Unknown84E8D0@@QAEXXZ": 4383056,
+    "?Unknown_0042E150@BeaconManagerClass@@QAEXXZ": 4383056,
     "??0TargetClass@@QAE@ABVCell@@@Z": 7034128,
     "??0TargetClass@@QAE@ABUCoordStruct@@@Z": 7034208,
     "?As_Techno@TargetClass@@QBEPAVTechnoClass@@XZ": 7035152,
@@ -7941,9 +7941,9 @@
     "?Adjust@HSVClass@@QAEXHABV1@@Z": 5238640,
     "?Increase_Table_Size@?$IndexClass@HPAVFoggedObjectClass@@@@QAE_NH@Z": 4990384,
     "?Print_Box@BitTextClass@@QAE_NPAVBitFontClass@@PAVSurface@@PBGHHHHHHH@Z": 4400272,
-    "?Unknown_0042E290@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4383376,
-    "?Unknown_0042EED0@Unknown84E8D0@@QAEXPAVSurface@@VRect@@@Z": 4386512,
-    "?Is_Flashing_0042efd0@Unknown84E8D0@@QAE_NXZ": 4386768,
+    "?Unknown_0042E290@BeaconManagerClass@@QAEXPAVSurface@@VRect@@@Z": 4383376,
+    "?Draw_On_Radar_0042eed0@BeaconManagerClass@@QAEXPAVSurface@@VRect@@@Z": 4386512,
+    "?Is_Flashing_0042efd0@BeaconManagerClass@@QAE_NXZ": 4386768,
     "?Insert_After@?$DynamicVectorClass@VBaseNodeClass@@@@QAE_NABVBaseNodeClass@@H@Z": 5206640,
     "?Draw_Point@FlyLocomotionClass@@UAG?AUPoint2D@@XZ": 4976560,
     "?Release_Held@?$UnknownComPtr@UUnknownFlyInterface@@$1?unknown_uuid_7d80a8@@3UGUID@@B@@QAEXXZ": 4979648,
@@ -8388,8 +8388,8 @@
     "?Get_PKey@INIClass@@QBE?AVPKey@@_N@Z": 5309296,
     "?Process@JumpjetLocomotionClass@@UAG_NXZ": 5436352,
     "?Stop_Moving@JumpjetLocomotionClass@@UAGXXZ": 5437792,
-    "?Update_00413600@UnknownTracker839EA0@@QAEXPAVTechnoClass@@VCell@@1@Z": 4273664,
-    "?Unknown_004132E0@UnknownTracker839EA0@@QAE_NPAVFootClass@@@Z": 4272864,
+    "?Update_00413600@AircraftTrackerClass@@QAEXPAVTechnoClass@@VCell@@1@Z": 4273664,
+    "?Unknown_004132E0@AircraftTrackerClass@@QAE_NPAVFootClass@@@Z": 4272864,
     "?Mark_All_Occupation_Bits@JumpjetLocomotionClass@@UAGXH@Z": 5444176,
     "?Head_To_Coord@JumpjetLocomotionClass@@UAG?AUCoordStruct@@XZ": 5444304,
     "?Force_Track@ShipLocomotionClass@@UAGXHUCoordStruct@@@Z": 6778000,
@@ -8491,7 +8491,7 @@
     "?unknown_slot93@UnitClass@@UAEXH@Z": 7333392,
     "?Unknown_00473E80@UnknownCellClass@@QAEPAVFootClass@@_N@Z": 4669056,
     "?MPlayer_Defeated_004e77f0@HouseClass@@QAEXXZ": 5142512,
-    "?Unknown_0042EBE0@Unknown84E8D0@@QAEXH@Z": 4385760,
+    "?Unknown_0042EBE0@BeaconManagerClass@@QAEXH@Z": 4385760,
     "??_GPlayerProfile@@UAEPAXI@Z": 7577744,
     "?Search_For_Node_006d9850@UnknownBuffer@@QBEPBUNodeElement@1@ABH@Z": 7182416,
     "?Compare_Nodes_006d98d0@UnknownBuffer@@SAHPBX0@Z": 7182544,
@@ -8523,7 +8523,7 @@
     "?unknown_6c6130@TechnoClass@@QAE_NHHPBVCell@@HPAPAVObjectClass@@PAHH@Z": 7102768,
     "?unknown_6c5570@TechnoClass@@QAE_NHHHPAVObjectClass@@PAHHPBUCoordStruct@@@Z": 7099760,
     "?Is_Sensed@CellClass@@QBE_NH@Z": 4702944,
-    "?Unknown_0042E860@Unknown84E8D0@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z": 4384864,
+    "?FindBeaconAt_0042e860@BeaconManagerClass@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z": 4384864,
     "?Fetch_Waypoint_Data@HouseClass@@QAE_NPAVWaypointClass@@PAHPAD@Z": 5165744,
     "?Fetch@?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@UBE?AU?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@H@Z": 6507536,
     "?unknown_6cc020@TechnoClass@@QAEXXZ": 7127072,
@@ -8567,8 +8567,8 @@
     "?Search_For_Node@?$IndexClass@HPAVCommandClass@@@@ABEPBUNodeElement@1@ABH@Z": 5512928,
     "?Is_Archive_Same@?$IndexClass@HPAVCommandClass@@@@ABE_NABH@Z": 5512896,
     "?Next_Cell@AStarClass@@SI?AVCell@@ABV2@H@Z": 4369744,
-    "?Unknown_0042E940@Unknown84E8D0@@QAEPAVUnknownBeacon@@H@Z": 4385088,
-    "?EditBeaconMessage_0042ec20@Unknown84E8D0@@QAEXPBGHH_N@Z": 4385824,
+    "?Unknown_0042E940@BeaconManagerClass@@QAEPAVUnknownBeacon@@H@Z": 4385088,
+    "?EditBeaconMessage_0042ec20@BeaconManagerClass@@QAEXPBGHH_N@Z": 4385824,
     "?Cut_Corners@AStarClass@@QAEXPAUPathStruct@@PAVFootClass@@@Z": 4360928,
     "?Try_Diagonal_Shortcut@AStarClass@@QAEHPAVFootClass@@PAH1HHAAVCell@@@Z": 4361456,
     "??_GWstring@@QAEPAXI@Z": 7759808,
@@ -8579,9 +8579,9 @@
     "?Is_Powered@SuperClass@@QBE_NXZ": 6936416,
     "?Apply_Path_Collision_Avoidance@AStarClass@@QAEXPAVFootClass@@@Z": 4359632,
     "??0UnknownBeacon@@QAE@XZ": 4381152,
-    "??1Unknown84E8D0@@QAE@XZ": 4382976,
-    "?Unknown_0042E740@Unknown84E8D0@@QAE_NUCoordStruct@@@Z": 4384576,
-    "?Unknown_0042E990@Unknown84E8D0@@QAEXHH@Z": 4385168,
+    "??1BeaconManagerClass@@QAE@XZ": 4382976,
+    "?Unknown_0042E740@BeaconManagerClass@@QAE_NUCoordStruct@@@Z": 4384576,
+    "?Unknown_0042E990@BeaconManagerClass@@QAEXHH@Z": 4385168,
     "?Step@Benchmark@@QAEKXZ": 4387232,
     "?Load@GraphicMenu@@SIPAV1@AAVINIClass@@ABVWstring@@@Z": 5104512,
     "?Value@?$CDTimerClass@VSystemTimerClass@@@@QBEJXZ": 5104128,
@@ -8593,9 +8593,9 @@
     "??_GParasiteClass@@UAEPAXI@Z": 6323696,
     "?Add@?$DynamicVectorClass@PAVCellClass@@@@QAE_NABQAVCellClass@@@Z": 7489328,
     "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
-    "?Load_00413400@UnknownTracker839EA0@@QAEJPAUIStream@@@Z": 4273152,
-    "?Fetch_Next_004134e0@UnknownTracker839EA0@@QAEPAVTechnoClass@@XZ": 4273376,
-    "?Save_00413590@UnknownTracker839EA0@@QAEJPAUIStream@@@Z": 4273552,
+    "?Load_00413400@AircraftTrackerClass@@QAEJPAUIStream@@@Z": 4273152,
+    "?Fetch_Next_004134e0@AircraftTrackerClass@@QAEPAVTechnoClass@@XZ": 4273376,
+    "?Save_00413590@AircraftTrackerClass@@QAEJPAUIStream@@@Z": 4273552,
     "??0AlphaShapeClass@@QAE@XZ": 4320624,
     "?Update_All@AlphaShapeClass@@SAXXZ": 4321552,
     "__imp__GetTickCount": 7971020,
@@ -9052,7 +9052,7 @@
     "?Is_Tile_Water@CellClass@@QBE_NXZ": 4694640,
     "??_7MechLocomotionClass@@6B@": 8020340,
     "??_EMechLocomotionClass@@UAEPAXI@Z": 5845776,
-    "?Region_Index_00412820@UnknownTracker839EA0@@QAEHVCell@@@Z": 4270112,
+    "?Region_Index_00412820@AircraftTrackerClass@@QAEHVCell@@@Z": 4270112,
     "?Load@ThemeClass@@QAEJPAUIStream@@@Z": 7242560,
     "?Find@ToolTipManager@@QAE_NIPAVToolTip@@@Z": 7256992,
     "?Find@ToolTipManager@@QAEPAVToolTip@@PBUPOINT@@@Z": 7257360,
@@ -9855,7 +9855,7 @@
     "?Axis_To_Quat@@YI?AVQuaternion@@ABUVector3@@M@Z": 6433200,
     "??0UnitTrackerClass@@QAE@XZ": 7390272,
     "?Dial@PhoneEdit@@QAE_NXZ": 6347904,
-    "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z": 4269984,
+    "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z": 4269984,
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "?Get_Visual_Rect@ObjectClass@@UAE?AVRect@@XZ": 6107232,
     "?unknown_slot280@BuildingClass@@UAE?AVCell@@PAVTechnoClass@@@Z": 4498432,
@@ -9911,7 +9911,7 @@
     "?Unknown_00406100@UnknownAudioController@@QAIXPAUAudioEvent@@PAUAudioEventType@@@Z": 4219136,
     "?Will_Jump_Tracks@ShipLocomotionClass@@UAG_NXZ": 6793744,
     "?Will_Jump_Tracks@DriveLocomotionClass@@UAG_NXZ": 4868800,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Clear@UnknownVeinHeap@@QAEXXZ": 7416336,
     "?Create@Map@WorldDominationTour@@SI?AV?$rc_ptr@VMap@WorldDominationTour@@@@HHH@Z": 7508704,
     "?Create@WDTTerritory@@SI?AV?$rc_ptr@VWDTTerritory@@@@XZ": 7519680,
@@ -9921,7 +9921,7 @@
     "?Place@SuperClass@@QAEXABVCell@@_N@Z": 6936656,
     "?unknown_6ef740@TubeClass@@QBE_NABVCell@@@Z": 7272256,
     "?Add_Direction@TubeClass@@QAEXH@Z": 7272400,
-    "?Unknown_004131D0@UnknownTracker839EA0@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Detach_004131d0@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
     "?Detach@MapClass@@QAEXPAVAbstractClass@@_N@Z": 5610880,
     "?QueryInterface@TiberianSunClassFactory@@UAGJABUGUID@@PAPAX@Z": 4352784,
     "?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z": 5668128,
@@ -11334,7 +11334,7 @@
     "_?sounds@?4??Initialize_WDT_Sounds_00752210@@YIXXZ@4PAVWstring@@A": 11704272,
     "?Unknown_00552570@MapClass@@QAEXABVCell@@@Z": 5580144,
     "?unknown_func_4f5d30@HouseClass@@QAE_NH@Z": 5201200,
-    "?Unknown_0042E370@Unknown84E8D0@@QAEXHUCoordStruct@@H@Z": 4383600,
+    "?Unknown_0042E370@BeaconManagerClass@@QAEXHUCoordStruct@@H@Z": 4383600,
     "?Load@Map@WorldDominationTour@@QAEXAAVINIClass@@PAVMSEngine@@H@Z": 7509264,
     "?Destroy_Train_Bridge_Connections_00553570@MapClass@@QAEXABVCell@@@Z": 5584240,
     "?Destroy_Train_Bridge_Span_00553000@MapClass@@QAE_NABVCell@@W4FacingType@@PAVRect@@@Z": 5582848,
@@ -11819,7 +11819,7 @@
     "?AnimTypes@@3V?$TypeList@PAVAnimTypeClass@@@@A": 8806880,
     "?Anim_From_Name@@YIHPBD@Z": 4328656,
     "?Anims@@3V?$DynamicVectorClass@PAVAnimClass@@@@A": 10750304,
-    "?Append_Bin_00412720@UnknownTracker839EA0@@": 4269856,
+    "?Append_Bin_00412720@AircraftTrackerClass@@": 4269856,
     "?Array@LaserDrawClass@@2V?$DynamicVectorClass@PAVLaserDrawClass@@@@A": 10938008,
     "?Array@RadBeam@@2V?$DynamicVectorClass@PAVRadBeam@@@@A": 11232480,
     "?As_Infantry@TargetClass@@QBEPAVInfantryClass@@XZ": 7037648,
@@ -11843,7 +11843,7 @@
     "?Clear@?$DynamicVectorClass@PAVIConnectionPoint@@@@UAEXXZ": 4796704,
     "?Clear@?$VectorClass@PAVIConnectionPoint@@@@UAEXXZ": 4797744,
     "?Clear@UnknownTable_70c540@@QAEXXZ": 7390528,
-    "?Clear_00413540@UnknownTracker839EA0@@": 4273472,
+    "?Clear_00413540@AircraftTrackerClass@@": 4273472,
     "?Clear_Search_Drives@CDFileClass@@SIXXZ": 4653312,
     "?Clear_Waypoints@WaypointPathClass@@QAEXXZ": 7491520,
     "?Commence@AircraftClass@@": 4304832,
@@ -11883,7 +11883,7 @@
     "?Exit_Object@AircraftClass@@": 4281280,
     "?Factories@@3V?$DynamicVectorClass@PAVFactoryClass@@@@A": 10706576,
     "?Fetch@?$VectorClass@PAVIConnectionPoint@@@@UBEPAVIConnectionPoint@@H@Z": 4796784,
-    "?Fetch_Next_004134e0@UnknownTracker839EA0@@": 4273376,
+    "?Fetch_Next_004134e0@AircraftTrackerClass@@": 4273376,
     "?Fill_Movie_List@OptionsClass@@QAEXPAUHWND__@@@Z": 6136944,
     "?FindHandle@CDFileClass@@2PAXA": 8202196,
     "?Find_Close@CDFileClass@@SAXXZ": 4654192,
@@ -11959,7 +11959,7 @@
     "?Landing_Altitude@AircraftClass@@UAGHXZ": 4304368,
     "?Landing_Direction@AircraftClass@@": 4304560,
     "?LastCDDrive@CDFileClass@@2HA": 8718496,
-    "?Load_00413400@UnknownTracker839EA0@@": 4273152,
+    "?Load_00413400@AircraftTrackerClass@@": 4273152,
     "?Load_00738880@PlayerProfile@@SI?AV?$rc_ptr@VPlayerProfile@@@@ABVWstring@@@Z": 7571584,
     "?Load_Alloc_Data@@YIPAXAAVFileClass@@@Z": 4805168,
     "?Loading_Progress_00672160@UnknownSessionState@@QAEXH@Z": 6758752,
@@ -12007,7 +12007,7 @@
     "?Resize@?$VectorClass@PAVIConnectionPoint@@@@UAE_NHPBQAVIConnectionPoint@@@Z": 4797568,
     "?RevealFogShroud@DisplayClass@@UAE_NABVCell@@HH@Z": 4825024,
     "?RevealFogShroud@RadarClass@@UAE_NABVCell@@HH@Z": 6487200,
-    "?Save_00413590@UnknownTracker839EA0@@": 4273552,
+    "?Save_00413590@AircraftTrackerClass@@": 4273552,
     "?Save_007395d0@PlayerProfile@@QAEXABVWstring@@@Z": 7574992,
     "?Save_Settings@OptionsClass@@QAEXXZ": 6132144,
     "?Scatter@AircraftClass@@": 4299984,
@@ -12760,14 +12760,14 @@
     "??0MultiplayerTeam@@QAE@ABVWideString@@H@Z": 6003488,
     "??0NeuronClass@@QAE@XZ": 4421904,
     "??0PacketClass@@QAE@PAD@Z": 6302368,
-    "??0PacketField_004BAD50@@QAE@PBD0@Z": 4960144,
-    "??0PacketField_004BAD50@@QAE@PBDD@Z": 4959568,
-    "??0PacketField_004BAD50@@QAE@PBDE@Z": 4959664,
-    "??0PacketField_004BAD50@@QAE@PBDF@Z": 4959760,
-    "??0PacketField_004BAD50@@QAE@PBDG@Z": 4959856,
-    "??0PacketField_004BAD50@@QAE@PBDH@Z": 4959952,
-    "??0PacketField_004BAD50@@QAE@PBDI@Z": 4960048,
-    "??0PacketField_004BAD50@@QAE@PBDPBXG@Z": 4960256,
+    "??0FieldClass@@QAE@PBD0@Z": 4960144,
+    "??0FieldClass@@QAE@PBDD@Z": 4959568,
+    "??0FieldClass@@QAE@PBDE@Z": 4959664,
+    "??0FieldClass@@QAE@PBDF@Z": 4959760,
+    "??0FieldClass@@QAE@PBDG@Z": 4959856,
+    "??0FieldClass@@QAE@PBDH@Z": 4959952,
+    "??0FieldClass@@QAE@PBDI@Z": 4960048,
+    "??0FieldClass@@QAE@PBDPBXG@Z": 4960256,
     "??0RocketLocomotionClass@@QAE@XZ": 6544064,
     "??0ShipLocomotionClass@@QAE@XZ": 6772224,
     "??0SimpleDialogControl@OwnerDraw@@QAE@XZ": 6295744,
@@ -12798,7 +12798,7 @@
     "??1MultiplayerTeam@@UAE@XZ": 6003536,
     "??1NeuronClass@@UAE@XZ": 4422144,
     "??1PacketClass@@QAE@XZ": 6302304,
-    "??1PacketField_004BAD50@@QAE@XZ": 4960352,
+    "??1FieldClass@@QAE@XZ": 4960352,
     "??1RocketLocomotionClass@@UAE@XZ": 6544176,
     "??1ShipLocomotionClass@@UAE@XZ": 6772384,
     "??1SimpleWonlineDialogControl@@UAE@XZ": 7585824,
@@ -13098,7 +13098,7 @@
     "?Grow_Vector@?$WolArrayList@UUnknownListEntry_602480@@@@QAE_NXZ": 6302160,
     "?Has_Edit_Focus@MessageListClass@@QAE_NXZ": 5985264,
     "?Hash_Name_005c2ba0@@YIIABVWstring@@@Z": 6040480,
-    "?Host_To_Network_004BB080@PacketField_004BAD50@@QAEXXZ": 4960384,
+    "?Host_To_Network_004BB080@FieldClass@@QAEXXZ": 4960384,
     "?IMEComposing@@3HA": 11690996,
     "?IMECompositionLength@@3HA": 11690988,
     "?IMECompositionString@@3PAGA": 11690408,
@@ -13219,7 +13219,7 @@
     "?Mono_Window_Show_Requested@@YAXXZ": 5888368,
     "?Mono_Window_Shutdown@@YAXXZ": 5888256,
     "?Narrow_Copy_00771280@@YI?AVWstring@@ABVWideString@@@Z": 7803520,
-    "?Network_To_Host_004BB0F0@PacketField_004BAD50@@QAEXXZ": 4960496,
+    "?Network_To_Host_004BB0F0@FieldClass@@QAEXXZ": 4960496,
     "?OnAgeCheck@CNetUtilEventSink@@UAGJJHH@Z": 7724720,
     "?OnBuddyList@CChatEventSink@@UAGJJPAUUser@WOL@@@Z": 7755440,
     "?OnChannelBan@CChatEventSink@@UAGJJPBDH@Z": 7751472,
@@ -15083,7 +15083,7 @@
           "resolved": 8625776
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -15134,7 +15134,7 @@
           "resolved": 8635472
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15185,7 +15185,7 @@
           "resolved": 8635456
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15236,7 +15236,7 @@
           "resolved": 8635448
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15287,7 +15287,7 @@
           "resolved": 8625784
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15338,7 +15338,7 @@
           "resolved": 8625744
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15421,7 +15421,7 @@
           "resolved": 8635480
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -15480,7 +15480,7 @@
           "resolved": 8625792
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -15539,7 +15539,7 @@
           "resolved": 8625816
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -15598,7 +15598,7 @@
           "resolved": 8635464
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -15641,7 +15641,7 @@
           "resolved": 8625770
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -15692,7 +15692,7 @@
           "resolved": 8625808
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -15751,7 +15751,7 @@
           "resolved": 8625764
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -15777,7 +15777,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15803,7 +15803,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7d7670145773439c0b166806cd483b988254fa9047f2e919d01163b4e6e285e4",
       "relocations": [],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -15838,7 +15838,7 @@
           "resolved": 4294918618
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "source_order": 243344,
       "population": "population-3839",
@@ -15850,8 +15850,8 @@
     {
       "entry": 4273376,
       "method": "004134e0",
-      "symbol": "?Fetch_Next_004134e0@UnknownTracker839EA0@@QAEPAVTechnoClass@@XZ",
-      "symbol_prefix": "?Fetch_Next_004134e0@UnknownTracker839EA0@@",
+      "symbol": "?Fetch_Next_004134e0@AircraftTrackerClass@@QAEPAVTechnoClass@@XZ",
+      "symbol_prefix": "?Fetch_Next_004134e0@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -15865,7 +15865,7 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "51487f3fe60462daf8095b527ec83a531b36e2eaad912d6c4520d6c36fd7191d",
       "relocations": [],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -15876,8 +15876,8 @@
     {
       "entry": 4273552,
       "method": "00413590",
-      "symbol": "?Save_00413590@UnknownTracker839EA0@@QAEJPAUIStream@@@Z",
-      "symbol_prefix": "?Save_00413590@UnknownTracker839EA0@@",
+      "symbol": "?Save_00413590@AircraftTrackerClass@@QAEJPAUIStream@@@Z",
+      "symbol_prefix": "?Save_00413590@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -15891,7 +15891,7 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "27e385c1821b9f5cbbc29cd216993f3215481032e75ceff04ed905231970698c",
       "relocations": [],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15902,8 +15902,8 @@
     {
       "entry": 4270112,
       "method": "00412820",
-      "symbol": "?Region_Index_00412820@UnknownTracker839EA0@@QAEHVCell@@@Z",
-      "symbol_prefix": "?Region_Index_00412820@UnknownTracker839EA0@@",
+      "symbol": "?Region_Index_00412820@AircraftTrackerClass@@QAEHVCell@@@Z",
+      "symbol_prefix": "?Region_Index_00412820@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -15934,7 +15934,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15945,8 +15945,8 @@
     {
       "entry": 4272608,
       "method": "004131e0",
-      "symbol": "?Unknown_004131E0@UnknownTracker839EA0@@QAEXPAVFootClass@@@Z",
-      "symbol_prefix": "?Unknown_004131E0@UnknownTracker839EA0@@",
+      "symbol": "?Unknown_004131E0@AircraftTrackerClass@@QAEXPAVFootClass@@@Z",
+      "symbol_prefix": "?Unknown_004131E0@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -15977,7 +15977,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -15988,8 +15988,8 @@
     {
       "entry": 4272864,
       "method": "004132e0",
-      "symbol": "?Unknown_004132E0@UnknownTracker839EA0@@QAE_NPAVFootClass@@@Z",
-      "symbol_prefix": "?Unknown_004132E0@UnknownTracker839EA0@@",
+      "symbol": "?Unknown_004132E0@AircraftTrackerClass@@QAE_NPAVFootClass@@@Z",
+      "symbol_prefix": "?Unknown_004132E0@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -16003,7 +16003,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "f69e2177da12da359fcaa35c3a26e3c5bc65cfb10a092ce6006bc0aef8ff1f0d",
       "relocations": [],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -16014,8 +16014,8 @@
     {
       "entry": 4272912,
       "method": "00413310",
-      "symbol": "?Unknown_00413310@UnknownTracker839EA0@@QAEXPAVTechnoClass@@@Z",
-      "symbol_prefix": "?Unknown_00413310@UnknownTracker839EA0@@",
+      "symbol": "?Unknown_00413310@AircraftTrackerClass@@QAEXPAVTechnoClass@@@Z",
+      "symbol_prefix": "?Unknown_00413310@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -16054,7 +16054,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -16065,8 +16065,8 @@
     {
       "entry": 4273664,
       "method": "00413600",
-      "symbol": "?Update_00413600@UnknownTracker839EA0@@QAEXPAVTechnoClass@@VCell@@1@Z",
-      "symbol_prefix": "?Update_00413600@UnknownTracker839EA0@@",
+      "symbol": "?Update_00413600@AircraftTrackerClass@@QAEXPAVTechnoClass@@VCell@@1@Z",
+      "symbol_prefix": "?Update_00413600@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -16097,8 +16097,8 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "b013726354cd5c724042b988ea50a7aa10ef4c975023b5e5861ed73caf20e6b8",
-      "source": "src/recovered/classes/UnknownTracker839EA0/Update.cpp",
+      "source_sha256": "6edff60ebb8bb7cacc6012336559f3433dd36efeb878d62176d0f509d85d451e",
+      "source": "src/recovered/classes/AircraftTrackerClass/Update.cpp",
       "population": "population-3839",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -16127,7 +16127,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 0,
           "resolved": 8625824
@@ -16159,7 +16159,7 @@
         {
           "offset": 53,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16167,7 +16167,7 @@
         {
           "offset": 59,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9608,
           "resolved": 8635432
@@ -16175,7 +16175,7 @@
         {
           "offset": 65,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9612,
           "resolved": 8635436
@@ -16183,7 +16183,7 @@
         {
           "offset": 72,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9613,
           "resolved": 8635437
@@ -16191,7 +16191,7 @@
         {
           "offset": 78,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16207,7 +16207,7 @@
         {
           "offset": 88,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9620,
           "resolved": 8635444
@@ -16215,7 +16215,7 @@
         {
           "offset": 98,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9616,
           "resolved": 8635440
@@ -16229,7 +16229,7 @@
           "resolved": 3605327
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -16258,7 +16258,7 @@
         {
           "offset": 5,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 0,
           "resolved": 8625824
@@ -16266,7 +16266,7 @@
         {
           "offset": 42,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16274,7 +16274,7 @@
         {
           "offset": 48,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9608,
           "resolved": 8635432
@@ -16282,7 +16282,7 @@
         {
           "offset": 53,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16290,7 +16290,7 @@
         {
           "offset": 62,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16298,7 +16298,7 @@
         {
           "offset": 69,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16306,7 +16306,7 @@
         {
           "offset": 77,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16322,7 +16322,7 @@
         {
           "offset": 90,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16330,7 +16330,7 @@
         {
           "offset": 98,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9613,
           "resolved": 8635437
@@ -16346,7 +16346,7 @@
         {
           "offset": 115,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16354,7 +16354,7 @@
         {
           "offset": 121,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9613,
           "resolved": 8635437
@@ -16362,7 +16362,7 @@
         {
           "offset": 127,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9608,
           "resolved": 8635432
@@ -16370,7 +16370,7 @@
         {
           "offset": 132,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16384,7 +16384,7 @@
           "resolved": 3601990
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -16395,8 +16395,8 @@
     {
       "entry": 4269984,
       "method": "004127a0",
-      "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
-      "symbol_prefix": "?Shift_Bin_004127a0@UnknownTracker839EA0@@",
+      "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
+      "symbol_prefix": "?Shift_Bin_004127a0@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -16410,7 +16410,7 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "be0a0045e7744bd1a5f645f404b7f3ed8e7a02484916941c6502f0fbb1530bad",
       "relocations": [],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -16421,8 +16421,8 @@
     {
       "entry": 4270240,
       "method": "004128a0",
-      "symbol": "?Unknown_004128A0@UnknownTracker839EA0@@QAEXPAVCellClass@@H@Z",
-      "symbol_prefix": "?Unknown_004128A0@UnknownTracker839EA0@@",
+      "symbol": "?Unknown_004128A0@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z",
+      "symbol_prefix": "?Unknown_004128A0@AircraftTrackerClass@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -16583,7 +16583,7 @@
         {
           "offset": 1844,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294965192
@@ -16599,7 +16599,7 @@
         {
           "offset": 1955,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294965081
@@ -16607,7 +16607,7 @@
         {
           "offset": 1965,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964943
@@ -16615,7 +16615,7 @@
         {
           "offset": 2006,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294965030
@@ -16623,7 +16623,7 @@
         {
           "offset": 2014,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964894
@@ -16631,7 +16631,7 @@
         {
           "offset": 2032,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294965004
@@ -16639,7 +16639,7 @@
         {
           "offset": 2040,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964868
@@ -16647,7 +16647,7 @@
         {
           "offset": 2096,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294964940
@@ -16655,7 +16655,7 @@
         {
           "offset": 2106,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964802
@@ -16663,7 +16663,7 @@
         {
           "offset": 2143,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294964893
@@ -16671,7 +16671,7 @@
         {
           "offset": 2151,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964757
@@ -16679,7 +16679,7 @@
         {
           "offset": 2171,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294964865
@@ -16687,7 +16687,7 @@
         {
           "offset": 2179,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964729
@@ -16695,7 +16695,7 @@
         {
           "offset": 2238,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294964798
@@ -16703,7 +16703,7 @@
         {
           "offset": 2248,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964660
@@ -16711,7 +16711,7 @@
         {
           "offset": 2287,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294964749
@@ -16719,7 +16719,7 @@
         {
           "offset": 2295,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964613
@@ -16727,7 +16727,7 @@
         {
           "offset": 2315,
           "kind": 20,
-          "symbol": "?Shift_Bin_004127a0@UnknownTracker839EA0@@QAEHHUPoint2D@@@Z",
+          "symbol": "?Shift_Bin_004127a0@AircraftTrackerClass@@QAEHHUPoint2D@@@Z",
           "target": 4269984,
           "addend": 0,
           "resolved": 4294964721
@@ -16735,13 +16735,13 @@
         {
           "offset": 2323,
           "kind": 20,
-          "symbol": "?Append_Bin_00412720@UnknownTracker839EA0@@QAEXH@Z",
+          "symbol": "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z",
           "target": 4269856,
           "addend": 0,
           "resolved": 4294964585
         }
       ],
-      "source_sha256": "88ac4e2c031809722ea94436070cf04deae04ee582950558676f72b8891b8815",
+      "source_sha256": "3a01385dcad4947be3239a530a1c82d9365411b33222998497a9e77894dff2d7",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",

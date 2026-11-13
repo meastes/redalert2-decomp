@@ -35,8 +35,8 @@ void FootClass::unknown_4cd9b0()
     unknown_494 = 0;
 }
 
-// 0x004131D0 UnknownTracker839EA0 (seed leaf Leaf_4131d0::get: `ret 4`, an
+// 0x004131D0 AircraftTrackerClass (seed leaf Leaf_4131d0::get: `ret 4`, an
 // empty body): a detached object needs nothing here.
-void UnknownTracker839EA0::Unknown_004131D0(AbstractClass *target)
+void AircraftTrackerClass::Detach_004131d0(AbstractClass *target)
 {
 }

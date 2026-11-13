@@ -4,8 +4,8 @@
     "id": "population-1648",
     "inventory_sha256": "23dd071b6d36944599e3a6fa9db74160810e1b9d35c547615f8e684496d0ad1a",
     "gaps_sha256": "124924948b5aa736ae3044ec9c9208fe68d3a95b5396b111dbe13f52c244f716",
-    "historical_population_sha256": "c9576d90a9b2b40d45084a07482d848f37667f20368f7845cdd1000fe435665a",
-    "historical_acceptance_sha256": "ac39af00629531704002ab9b9aae3f04a7cad1fc2ebd445c729c0ac065af881e",
+    "historical_population_sha256": "8cdc3ae482d7e955d301ea416b4ff603a2c3e0ca972b751507d672f3e2e0ebbc",
+    "historical_acceptance_sha256": "f15f0c677a479fb40dee590b145188f11eda8fad58351b0e1357391fecf989bd",
     "separate_units": true
   },
   "references": {
@@ -2753,7 +2753,7 @@
     "__real@8@4007e100000000000000": 7988944,
     "?ID@?$DynamicVectorClass@PBVTechnoTypeClass@@@@UAEHPBQBVTechnoTypeClass@@@Z": 4956304,
     "?x@?1???A?$IndexClass@HPAVCommandClass@@@@QBEABQAVCommandClass@@ABH@Z@4PAV2@A": 11712060,
-    "?Clear@GdiBitmapSurface_004981C0@@QAEXE@Z": 4817824,
+    "?Clear@DIB8Class@@QAEXE@Z": 4817824,
     "__imp__EndDialog@8": 7971772,
     "__imp__DialogBoxParamA@20": 7971780,
     "__imp__lstrlenA@4": 7971228,
@@ -3381,7 +3381,7 @@
     "__real@8@3ffabea2f16e1be26000": 8032824,
     "__real@8@3ffedf66f2ed08ad4800": 8032816,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "??0?$DynamicVectorClass@PBVTeamTypeClass@@@@QAE@IPBQBVTeamTypeClass@@@Z": 7078880,
     "??_7?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@6B@": 8047232,
     "??_G?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEPAXI@Z": 7080144,

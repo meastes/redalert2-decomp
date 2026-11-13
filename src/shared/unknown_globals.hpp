@@ -349,15 +349,15 @@ void __cdecl Reset_Light_Converts_00529720();
 void RadarEventClass_unknown_delete_all_63c640();
 // The object at 0x0084E8D0 (moved from shared/display.hpp).
 class UnknownBeacon;
-class Unknown84E8D0 {
+class BeaconManagerClass {
 public:
-    UnknownBeacon *Unknown_0042E860(CoordStruct coord);  // 0x0042E860 (the beacon within 128 of the point)
+    UnknownBeacon *FindBeaconAt_0042e860(CoordStruct coord);  // 0x0042E860 (the beacon within 128 of the point)
     bool Unknown_0042E740(CoordStruct coord);            // 0x0042E740 (selects the beacon within 128 of the point)
-    Unknown84E8D0();                                        // 0x0042D960 (the static initializer; inline)
-    ~Unknown84E8D0();                                       // 0x0042D990 (the atexit destructor; inline)
+    BeaconManagerClass();                                        // 0x0042D960 (the static initializer; inline)
+    ~BeaconManagerClass();                                       // 0x0042D990 (the atexit destructor; inline)
     void Unknown_0042E370(int house, CoordStruct coord, int slot);   // 0x0042E370 (places a beacon; slot -1: the first free one)
     void Unknown_0042E290(Surface *surface, Rect rect);     // 0x0042E290 (draws the allied beacons)
-    void Unknown_0042EED0(Surface *surface, Rect rect);     // 0x0042EED0 (draws the allied beacons during the blink phase)
+    void Draw_On_Radar_0042eed0(Surface *surface, Rect rect);     // 0x0042EED0 (draws the allied beacons during the blink phase)
     bool Is_Flashing_0042efd0();                               // 0x0042EFD0 (an allied beacon is shown and the blink phase is on)
     void Unknown_0042E150();                    // 0x0042E150 (frees the per-house blocks; last call of 0x00519960)
     void Unknown_0042E1A0();                    // 0x0042E1A0 (Read_Scenario_INI)
@@ -386,7 +386,7 @@ public:
     int unknown_7c;                 // +0x7C the radar beacon's blink cycle (frames << 2)
     CoordStruct unknown_80;         // +0x80 the position a new beacon starts at
 };
-extern Unknown84E8D0 unknown_object_84e8d0;
+extern BeaconManagerClass unknown_object_84e8d0;
 // Read_Scenario_INI's settings and helpers (0x0065EB40; meanings mostly not recovered).
 extern int unknown_difficulty_a40b1c;           // 0x00A40B1C the campaign difficulty (the scenario's Difficulty)
 extern int unknown_session_difficulty_a3d2d8;   // 0x00A3D2D8 (session +0x40) the multiplayer difficulty

@@ -13,14 +13,14 @@
 
 // PacketClass::~PacketClass() (0x00602A60): deletes every field.
 // Packet.cpp (0x00602A60-0x00602FD0; Tiberian Sun packet.cpp bodies). The field type is
-// shared/packet_field.hpp's PacketField_004BAD50; Find_Field and five Get_Field overloads are declared for
+// shared/packet_field.hpp's FieldClass; Find_Field and five Get_Field overloads are declared for
 // this unit only (RA2_PACKET_UNIT).
 
 PacketClass::~PacketClass()
 {
-    PacketField_004BAD50 *node = Head;
+    FieldClass *node = Head;
     while (node != 0) {
-        PacketField_004BAD50 *next = node->Next;
+        FieldClass *next = node->Next;
         delete node;
         node = next;
     }
@@ -29,7 +29,7 @@ PacketClass::~PacketClass()
 
 // void PacketClass::Add_Field(PacketField *field) (0x00602A90): pushes the field on the list head.
 
-void PacketClass::Add_Field(PacketField_004BAD50 *field)
+void PacketClass::Add_Field(FieldClass *field)
 {
     field->Next = Head;
     Head = field;
@@ -50,7 +50,7 @@ PacketClass::PacketClass(char *curbuf)
 
     int remaining_size = Size - 4;
     while (remaining_size > 0) {
-        PacketField_004BAD50 *field = (PacketField_004BAD50 *)operator new(sizeof(PacketField_004BAD50));
+        FieldClass *field = (FieldClass *)operator new(sizeof(FieldClass));
         memcpy(field, curbuf, 8);
         curbuf += 8;
         remaining_size -= 8;
@@ -75,7 +75,7 @@ PacketClass::PacketClass(char *curbuf)
 
 char *PacketClass::Create_Comms_Packet(int &size)
 {
-    PacketField_004BAD50 *current;
+    FieldClass *current;
     size = 4;
     for (current = Head; current; current = current->Next) {
         size += (unsigned short)8;
@@ -111,9 +111,9 @@ char *PacketClass::Create_Comms_Packet(int &size)
 // PacketField *PacketClass::Find_Field(char const *id) (0x00602CD0; was UnknownChunkList_602cd0::Find): the first field whose four-character ID matches.
 extern "C" int __cdecl strncmp(char const *left, char const *right, unsigned int count);
 
-PacketField_004BAD50 *PacketClass::Find_Field(char const *id)
+FieldClass *PacketClass::Find_Field(char const *id)
 {
-    for (PacketField_004BAD50 *current = Head; current; current = current->Next) {
+    for (FieldClass *current = Head; current; current = current->Next) {
         if (strncmp(id, current->Name, 4) == 0) {
             return current;
         }
@@ -126,7 +126,7 @@ PacketField_004BAD50 *PacketClass::Find_Field(char const *id)
 
 bool PacketClass::Get_Field(char const *id, char &data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         data = *((char *)field->Data);
     }
@@ -138,7 +138,7 @@ bool PacketClass::Get_Field(char const *id, char &data)
 
 bool PacketClass::Get_Field(char const *id, unsigned char &data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         data = *((unsigned char *)field->Data);
     }
@@ -150,7 +150,7 @@ bool PacketClass::Get_Field(char const *id, unsigned char &data)
 
 bool PacketClass::Get_Field(char const *id, short &data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         data = *((short *)field->Data);
     }
@@ -162,7 +162,7 @@ bool PacketClass::Get_Field(char const *id, short &data)
 
 bool PacketClass::Get_Field(char const *id, unsigned short &data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         data = *((unsigned short *)field->Data);
     }
@@ -174,7 +174,7 @@ bool PacketClass::Get_Field(char const *id, unsigned short &data)
 
 bool PacketClass::Get_Field(char const *id, int &data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         data = *((int *)field->Data);
     }
@@ -186,7 +186,7 @@ bool PacketClass::Get_Field(char const *id, int &data)
 
 bool PacketClass::Get_Field(char const *id, char *data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         strcpy(data, (char *)field->Data);
     }
@@ -198,7 +198,7 @@ bool PacketClass::Get_Field(char const *id, char *data)
 
 bool PacketClass::Get_Field(char const *id, unsigned int &data)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         data = *((unsigned int *)field->Data);
     }
@@ -210,7 +210,7 @@ bool PacketClass::Get_Field(char const *id, unsigned int &data)
 
 bool PacketClass::Get_Field(char const *id, void *data, int &length)
 {
-    PacketField_004BAD50 *field = Find_Field(id);
+    FieldClass *field = Find_Field(id);
     if (field) {
         memcpy(data, field->Data, field->Length < length ? field->Length : length);
         length = (int)field->Length;

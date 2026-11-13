@@ -4,8 +4,8 @@
     "id": "population-4254",
     "inventory_sha256": "1ebffc2c814d7ef813e0d7c51045fe24c764704ea42c63561520cacdcfd212ad",
     "gaps_sha256": "561f58093119eec138f632f7d9d2d1f86796b9888926fca8e63a58218408e8f7",
-    "historical_population_sha256": "2e0649794a0c3193aad821da07c9670d7c182b6e1426afb3a6e15844a8f73270",
-    "historical_acceptance_sha256": "c5ce1ba2f0b01ec23c299678510eff23fb6e2b3658df560addfd50130ed9861b"
+    "historical_population_sha256": "d981426fbc79dc0051f06fa59c30bb8ad5a107fa502c2aa68ae5e890b0023fe2",
+    "historical_acceptance_sha256": "5a65f646665e27c30a134dde824f35bb5549d15bf37ab23438bc804ede677d8c"
   },
   "references": {
     "?get@Leaf_401170@@QAEXXZ": 4198768,
@@ -1573,7 +1573,7 @@
     "?get@Leaf_51f100@@QAEXXZ": 5370112,
     "?get@Storage_53e3d0@@QAEPAXIPAI@Z": 5497808,
     "?Clear_005b9e70@FirewallSettings@@QAEXXZ": 6004336,
-    "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z": 6302352,
+    "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z": 6302352,
     "?get@Leaf_61d430@@QAEIXZ": 6411312,
     "?get@Append_658070@@QAEEPBI@Z": 6652016,
     "?get@Leaf_675380@@QAEIII@Z": 6771584,

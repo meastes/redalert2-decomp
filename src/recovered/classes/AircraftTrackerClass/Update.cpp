@@ -2,7 +2,7 @@
 #include "shared/map_view.hpp"
 
 // Move a foot between bins only when the spatial-bin indices change.
-void UnknownTracker839EA0::Update_00413600(TechnoClass *foot,Cell from,Cell to)
+void AircraftTrackerClass::Update_00413600(TechnoClass *foot,Cell from,Cell to)
 {
     foot->unknown_slot179(to);
     int old_index=Region_Index_00412820(from);

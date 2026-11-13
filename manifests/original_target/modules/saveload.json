@@ -145,7 +145,7 @@
    "padding_bytes": 7
   },
   {
-   "symbol": "?FUN_00658040@seed_00658040@@YAXXZ",
+   "symbol": "?unknown_empty_00658040@seed_00658040@@YAXXZ",
    "entry": "00658040",
    "body_bytes": 1,
    "padding_bytes": 15
@@ -734,7 +734,7 @@
    "address": "005319e0"
   },
   {
-   "symbol": "?Clear_00413540@UnknownTracker839EA0@@QAEXXZ",
+   "symbol": "?Clear_00413540@AircraftTrackerClass@@QAEXXZ",
    "address": "00413540"
   },
   {
@@ -784,6 +784,10 @@
   {
    "symbol": "?Get_Game_Type@SaveVersionInfo@@QBEHXZ",
    "address": "00659520"
+  },
+  {
+   "symbol": "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ",
+   "address": "006f1f30"
   },
   {
    "symbol": "?Ground@@3PAUGroundType@@A",
@@ -866,7 +870,7 @@
    "address": "00672880"
   },
   {
-   "symbol": "?Load_00413400@UnknownTracker839EA0@@QAEJPAUIStream@@@Z",
+   "symbol": "?Load_00413400@AircraftTrackerClass@@QAEJPAUIStream@@@Z",
    "address": "00413400"
   },
   {
@@ -922,7 +926,7 @@
    "address": "0063c310"
   },
   {
-   "symbol": "?Read_004B5C50@ScenarioCheckpoint_004B5A70@@QAEXPAUIStream@@@Z",
+   "symbol": "?Read_004B5C50@EnvironmentClass@@QAEXPAUIStream@@@Z",
    "address": "004b5c50"
   },
   {
@@ -978,7 +982,7 @@
    "address": "00672830"
   },
   {
-   "symbol": "?Save_00413590@UnknownTracker839EA0@@QAEJPAUIStream@@@Z",
+   "symbol": "?Save_00413590@AircraftTrackerClass@@QAEJPAUIStream@@@Z",
    "address": "00413590"
   },
   {
@@ -1126,10 +1130,6 @@
    "address": "0051a330"
   },
   {
-   "symbol": "?Unknown_006F1F30@@YI?AVRect@@XZ",
-   "address": "006f1f30"
-  },
-  {
    "symbol": "?Unknown_Free_Art_Set_006F30F0@@YIXXZ",
    "address": "006f30f0"
   },
@@ -1150,7 +1150,7 @@
    "address": "00a40be8"
   },
   {
-   "symbol": "?Write_004B5C70@ScenarioCheckpoint_004B5A70@@QAEXPAUIStream@@@Z",
+   "symbol": "?Write_004B5C70@EnvironmentClass@@QAEXPAUIStream@@@Z",
    "address": "004b5c70"
   },
   {
@@ -1290,7 +1290,7 @@
    "address": "007f1b18"
   },
   {
-   "symbol": "?unknown_scenario_checkpoint_00855a90@@3VScenarioCheckpoint_004B5A70@@A",
+   "symbol": "?unknown_scenario_checkpoint_00855a90@@3VEnvironmentClass@@A",
    "address": "00855a90"
   },
   {
@@ -1322,7 +1322,7 @@
    "address": "00866238"
   },
   {
-   "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+   "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
    "address": "00839ea0"
   },
   {

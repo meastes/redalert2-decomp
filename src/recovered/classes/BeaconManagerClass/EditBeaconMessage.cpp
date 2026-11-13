@@ -1,4 +1,4 @@
-// Unknown84E8D0::EditBeaconMessage_0042ec20 (0x0042EC20): sets the text of the beacon in the house's slot (house
+// BeaconManagerClass::EditBeaconMessage_0042ec20 (0x0042EC20): sets the text of the beacon in the house's slot (house
 // and slot -1: the edited one). The player's own final text goes to the other players as packet 0x22;
 // another visible house's beacon raises a radar event (kind 11).
 #include "shared/beacon.hpp"
@@ -13,7 +13,7 @@
 // @ref ??_C@_0BL@HAJF@Sending?5beacon?5text?5to?5?$CFs?6?$AA@=007cf4bc
 // @ref ?unknown_string_83c55c@@3PADA=0083c55c
 
-void Unknown84E8D0::EditBeaconMessage_0042ec20(unsigned short const *text, int house, int slot, bool done)
+void BeaconManagerClass::EditBeaconMessage_0042ec20(unsigned short const *text, int house, int slot, bool done)
 {
     bool edited;
     UnknownBeacon *beacon;

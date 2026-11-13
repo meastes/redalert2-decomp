@@ -1393,7 +1393,7 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "?FUN_006d8e80@seed_006d8e80@@YI_NH@Z",
+   "symbol": "?Is_Immobilized_006d8e80@seed_006d8e80@@YI_NH@Z",
    "entry": "006d8e80",
    "body_bytes": 14,
    "padding_bytes": 2
@@ -2025,63 +2025,63 @@
    "address": "007b3278",
    "bytes": 9,
    "kind": "rtti",
-   "section": 444
+   "section": 436
   },
   {
    "symbol": "??_R3XSurface@@8",
    "address": "007b3288",
    "bytes": 16,
    "kind": "rtti",
-   "section": 445
+   "section": 437
   },
   {
    "symbol": "??_R4XSurface@@6B@",
    "address": "007b3298",
    "bytes": 20,
    "kind": "rtti",
-   "section": 447
+   "section": 438
   },
   {
    "symbol": "??_R1A@?0A@A@Surface@@8",
    "address": "007b32b0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 442
+   "section": 440
   },
   {
    "symbol": "??_R1A@?0A@A@XSurface@@8",
    "address": "007b32c8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 443
+   "section": 442
   },
   {
    "symbol": "??_R1A@?0A@A@BSurface@@8",
    "address": "007b32e0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 436
+   "section": 443
   },
   {
    "symbol": "??_R2BSurface@@8",
    "address": "007b32f8",
    "bytes": 13,
    "kind": "rtti",
-   "section": 437
+   "section": 444
   },
   {
    "symbol": "??_R3BSurface@@8",
    "address": "007b3308",
    "bytes": 16,
    "kind": "rtti",
-   "section": 438
+   "section": 445
   },
   {
    "symbol": "??_R4BSurface@@6B@",
    "address": "007b3318",
    "bytes": 20,
    "kind": "rtti",
-   "section": 440
+   "section": 447
   },
   {
    "symbol": "??_R2Surface@@8",
@@ -2544,21 +2544,21 @@
    "address": "007ce2b0",
    "bytes": 22,
    "kind": "rtti",
-   "section": 441
+   "section": 439
   },
   {
    "symbol": "??_R0?AVXSurface@@@8",
    "address": "007ce2c8",
    "bytes": 23,
    "kind": "rtti",
-   "section": 446
+   "section": 441
   },
   {
    "symbol": "??_R0?AVBSurface@@@8",
    "address": "007ce2e0",
    "bytes": 23,
    "kind": "rtti",
-   "section": 439
+   "section": 446
   },
   {
    "symbol": "??_R0?AVStageClass@@@8",
@@ -3706,7 +3706,7 @@
   },
   {
    "site": "0070a240",
-   "symbol": "?FUN_006d8e80@seed_0070a240@@YIIXZ",
+   "symbol": "?Is_Immobilized_006d8e80@seed_0070a240@@YIIXZ",
    "target": "006d8e80",
    "function_entry": true
   },
@@ -6483,16 +6483,16 @@
    "address": "005d4e70"
   },
   {
+   "symbol": "?End_Count_00496ce0@seed_00496ce0@@YIXH@Z",
+   "address": "00496ce0"
+  },
+  {
    "symbol": "?Exit_Object@ObjectClass@@UAEHPAVTechnoClass@@@Z",
    "address": "005d2c70"
   },
   {
    "symbol": "?Exit_Object@TechnoClass@@UAEHPAV1@@Z",
    "address": null
-  },
-  {
-   "symbol": "?FUN_00496ce0@seed_00496ce0@@YIXH@Z",
-   "address": "00496ce0"
   },
   {
    "symbol": "?Fall_From_Height@ObjectClass@@UAEXXZ",
@@ -6527,7 +6527,7 @@
    "address": "0040ffc0"
   },
   {
-   "symbol": "?Fetch_Next_004134e0@UnknownTracker839EA0@@QAEPAVTechnoClass@@XZ",
+   "symbol": "?Fetch_Next_004134e0@AircraftTrackerClass@@QAEPAVTechnoClass@@XZ",
    "address": "004134e0"
   },
   {
@@ -7239,7 +7239,7 @@
    "address": "00406070"
   },
   {
-   "symbol": "?Unknown_004128A0@UnknownTracker839EA0@@QAEXPAVCellClass@@H@Z",
+   "symbol": "?Unknown_004128A0@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z",
    "address": "004128a0"
   },
   {
@@ -8091,7 +8091,7 @@
    "address": "00ac0178"
   },
   {
-   "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+   "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
    "address": "00839ea0"
   },
   {
@@ -8127,7 +8127,7 @@
    "address": "008502a8"
   },
   {
-   "symbol": "_DAT_00839848",
+   "symbol": "_Rule_00839848",
    "address": "00839848"
   },
   {
@@ -8395,8 +8395,8 @@
   {
    "site": "0070a240",
    "target": "006d8e80",
-   "symbol": "?FUN_006d8e80@seed_0070a240@@YIIXZ",
-   "module_symbol": "?FUN_006d8e80@seed_006d8e80@@YI_NH@Z"
+   "symbol": "?Is_Immobilized_006d8e80@seed_0070a240@@YIIXZ",
+   "module_symbol": "?Is_Immobilized_006d8e80@seed_006d8e80@@YI_NH@Z"
   },
   {
    "site": "00422f50",

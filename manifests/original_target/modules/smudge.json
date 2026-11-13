@@ -109,7 +109,7 @@
    "padding_bytes": 8
   },
   {
-   "symbol": "?FUN_006877e0@seed_006877e0@@YGXH@Z",
+   "symbol": "?Disown_006877e0@seed_006877e0@@YGXH@Z",
    "entry": "006877e0",
    "body_bytes": 3,
    "padding_bytes": 13
@@ -358,7 +358,8 @@
    "address": "007c1640",
    "bytes": 16,
    "kind": "rtti",
-   "section": 62
+   "section": 62,
+   "known_difference": "hierarchy ambiguous bit"
   },
   {
    "symbol": "??_R4SmudgeClass@@6BIPersistStream@@@",
@@ -616,7 +617,8 @@
    "symbol": "??_R3SmudgeClass@@8",
    "address": "007c1640",
    "bytes": 16,
-   "kind": "rtti"
+   "kind": "rtti",
+   "known_difference": "hierarchy ambiguous bit"
   },
   {
    "symbol": "??_R4SmudgeClass@@6BIPersistStream@@@",

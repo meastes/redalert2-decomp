@@ -103,37 +103,37 @@
    "padding_bytes": 15
   },
   {
-   "symbol": "??0ScenarioCheckpoint_004B5A70@@QAE@XZ",
+   "symbol": "??0EnvironmentClass@@QAE@XZ",
    "entry": "004b5a70",
    "body_bytes": 37,
    "padding_bytes": 11
   },
   {
-   "symbol": "??1ScenarioCheckpoint_004B5A70@@QAE@XZ",
+   "symbol": "??1EnvironmentClass@@QAE@XZ",
    "entry": "004b5aa0",
    "body_bytes": 1,
    "padding_bytes": 15
   },
   {
-   "symbol": "?Capture_004B5AB0@ScenarioCheckpoint_004B5A70@@QAEXXZ",
+   "symbol": "?Capture_004B5AB0@EnvironmentClass@@QAEXXZ",
    "entry": "004b5ab0",
    "body_bytes": 130,
    "padding_bytes": 14
   },
   {
-   "symbol": "?Restore_004B5B40@ScenarioCheckpoint_004B5A70@@QAEXXZ",
+   "symbol": "?Restore_004B5B40@EnvironmentClass@@QAEXXZ",
    "entry": "004b5b40",
    "body_bytes": 265,
    "padding_bytes": 7
   },
   {
-   "symbol": "?Read_004B5C50@ScenarioCheckpoint_004B5A70@@QAEXPAUIStream@@@Z",
+   "symbol": "?Read_004B5C50@EnvironmentClass@@QAEXPAUIStream@@@Z",
    "entry": "004b5c50",
    "body_bytes": 18,
    "padding_bytes": 14
   },
   {
-   "symbol": "?Write_004B5C70@ScenarioCheckpoint_004B5A70@@QAEXPAUIStream@@@Z",
+   "symbol": "?Write_004B5C70@EnvironmentClass@@QAEXPAUIStream@@@Z",
    "entry": "004b5c70",
    "body_bytes": 18,
    "padding_bytes": 14
@@ -268,43 +268,43 @@
  "references_in": [
   {
    "site": "0065e440",
-   "symbol": "?Restore_004B5B40@ScenarioCheckpoint_004B5A70@@QAEXXZ",
+   "symbol": "?Restore_004B5B40@EnvironmentClass@@QAEXXZ",
    "target": "004b5b40",
    "function_entry": true
   },
   {
    "site": "0065d7f0",
-   "symbol": "?Capture_004B5AB0@ScenarioCheckpoint_004B5A70@@QAEXXZ",
+   "symbol": "?Capture_004B5AB0@EnvironmentClass@@QAEXXZ",
    "target": "004b5ab0",
    "function_entry": true
   },
   {
    "site": "0065d7f0",
-   "symbol": "?Restore_004B5B40@ScenarioCheckpoint_004B5A70@@QAEXXZ",
+   "symbol": "?Restore_004B5B40@EnvironmentClass@@QAEXXZ",
    "target": "004b5b40",
    "function_entry": true
   },
   {
    "site": "0065dec0",
-   "symbol": "?Restore_004B5B40@ScenarioCheckpoint_004B5A70@@QAEXXZ",
+   "symbol": "?Restore_004B5B40@EnvironmentClass@@QAEXXZ",
    "target": "004b5b40",
    "function_entry": true
   },
   {
    "site": "006558b0",
-   "symbol": "?Write_004B5C70@ScenarioCheckpoint_004B5A70@@QAEXPAUIStream@@@Z",
+   "symbol": "?Write_004B5C70@EnvironmentClass@@QAEXPAUIStream@@@Z",
    "target": "004b5c70",
    "function_entry": true
   },
   {
    "site": "00656b80",
-   "symbol": "?Read_004B5C50@ScenarioCheckpoint_004B5A70@@QAEXPAUIStream@@@Z",
+   "symbol": "?Read_004B5C50@EnvironmentClass@@QAEXPAUIStream@@@Z",
    "target": "004b5c50",
    "function_entry": true
   },
   {
    "site": "005135f0",
-   "symbol": "??0ScenarioCheckpoint_004B5A70@@QAE@XZ",
+   "symbol": "??0EnvironmentClass@@QAE@XZ",
    "target": "004b5a70",
    "function_entry": true
   }

@@ -493,13 +493,13 @@
    "padding_bytes": 8
   },
   {
-   "symbol": "?FUN_00479c90@seed_00479c90@@YGXH@Z",
+   "symbol": "?Inc_Drawer_Ref_Count_00479c90@seed_00479c90@@YGXH@Z",
    "entry": "00479c90",
    "body_bytes": 13,
    "padding_bytes": 3
   },
   {
-   "symbol": "?FUN_00479ca0@seed_00479ca0@@YGXH@Z",
+   "symbol": "?Dec_Drawer_Ref_Count_00479ca0@seed_00479ca0@@YGXH@Z",
    "entry": "00479ca0",
    "body_bytes": 22,
    "padding_bytes": 10
@@ -523,7 +523,7 @@
    "padding_bytes": 5
   },
   {
-   "symbol": "?FUN_0047a120@seed_0047a120@@YGEH@Z",
+   "symbol": "?Can_Enter_Tunnel_0047a120@seed_0047a120@@YGEH@Z",
    "entry": "0047a120",
    "body_bytes": 5,
    "padding_bytes": 11
@@ -787,13 +787,13 @@
    "padding_bytes": 5
   },
   {
-   "symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z",
+   "symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z",
    "entry": "0047c2e0",
    "body_bytes": 17,
    "padding_bytes": 15
   },
   {
-   "symbol": "?FUN_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z",
+   "symbol": "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z",
    "entry": "0047c300",
    "body_bytes": 20,
    "padding_bytes": 12
@@ -853,7 +853,7 @@
    "padding_bytes": 13
   },
   {
-   "symbol": "?FUN_0047c900@seed_0047c900@@YIXH@Z",
+   "symbol": "?Unshroud_0047c900@seed_0047c900@@YIXH@Z",
    "entry": "0047c900",
    "body_bytes": 39,
    "padding_bytes": 9
@@ -913,7 +913,7 @@
    "padding_bytes": 9
   },
   {
-   "symbol": "?FUN_0047cea0@Owner_0047cea0@seed_0047cea0@@QAEXN@Z",
+   "symbol": "?RadLevel_Increase_0047cea0@Owner_0047cea0@seed_0047cea0@@QAEXN@Z",
    "entry": "0047cea0",
    "body_bytes": 19,
    "padding_bytes": 13
@@ -8503,6 +8503,10 @@
    "address": "0054fab0"
   },
   {
+   "symbol": "?Get_Explosion_Z_0047fcc0@@YGHUCoordStruct@@@Z",
+   "address": "0047fcc0"
+  },
+  {
    "symbol": "?Get_Height_GL@MapClass@@QAEHABUCoordStruct@@@Z",
    "address": "0055a280"
   },
@@ -8741,10 +8745,6 @@
   {
    "symbol": "?Unknown_0047F600@@YIXUCoordStruct@@HPAVWarheadTypeClass@@HH@Z",
    "address": "0047f600"
-  },
-  {
-   "symbol": "?Unknown_0047FCC0@@YGHUCoordStruct@@@Z",
-   "address": "0047fcc0"
   },
   {
    "symbol": "?Unknown_004EF6F0@HouseClass@@QAEPAVUnitTypeClass@@ABV?$TypeList@PAVUnitTypeClass@@@@@Z",
@@ -9243,7 +9243,7 @@
    "address": "007d2b90"
   },
   {
-   "symbol": "_DAT_00a40958",
+   "symbol": "_GameActive_00a40958",
    "address": "00a40958"
   },
   {
@@ -9518,13 +9518,13 @@
    "site": "006d7c00",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "006d7c40",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "006373b0",
@@ -9560,7 +9560,7 @@
    "site": "006d8ce0",
    "target": "0047c300",
    "symbol": "?unknown_47c300@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
+   "module_symbol": "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
   },
   {
    "site": "006d95a0",
@@ -9578,7 +9578,7 @@
    "site": "0044f600",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "0049ad90",
@@ -9608,13 +9608,13 @@
    "site": "007041f0",
    "target": "0047a120",
    "symbol": "?unknown_47a120@CellClass@@QBE_NPAVTechnoClass@@@Z",
-   "module_symbol": "?FUN_0047a120@seed_0047a120@@YGEH@Z"
+   "module_symbol": "?Can_Enter_Tunnel_0047a120@seed_0047a120@@YGEH@Z"
   },
   {
    "site": "00709d50",
    "target": "0047c300",
    "symbol": "?unknown_47c300@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
+   "module_symbol": "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
   },
   {
    "site": "004c41e0",
@@ -9638,7 +9638,7 @@
    "site": "004c8460",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "004cb8f0",
@@ -9692,7 +9692,7 @@
    "site": "004cd250",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "004cd250",
@@ -9710,7 +9710,7 @@
    "site": "004cd650",
    "target": "0047c300",
    "symbol": "?unknown_47c300@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
+   "module_symbol": "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
   },
   {
    "site": "00509f20",
@@ -9812,7 +9812,7 @@
    "site": "00509390",
    "target": "0047c300",
    "symbol": "?unknown_47c300@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
+   "module_symbol": "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z"
   },
   {
    "site": "006c4480",
@@ -9824,7 +9824,7 @@
    "site": "006d2d10",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "004226d0",
@@ -9926,7 +9926,7 @@
    "site": "00506650",
    "target": "0047a120",
    "symbol": "?unknown_47a120@CellClass@@QBE_NPAVTechnoClass@@@Z",
-   "module_symbol": "?FUN_0047a120@seed_0047a120@@YGEH@Z"
+   "module_symbol": "?Can_Enter_Tunnel_0047a120@seed_0047a120@@YGEH@Z"
   },
   {
    "site": "0049cb70",
@@ -10016,7 +10016,7 @@
    "site": "006c2990",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "004193d0",
@@ -10028,13 +10028,13 @@
    "site": "006cf3c0",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "006cf3c0",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "00637c10",
@@ -10160,7 +10160,7 @@
    "site": "00549c50",
    "target": "0047c900",
    "symbol": "?unknown_47c900@CellClass@@QAEXXZ",
-   "module_symbol": "?FUN_0047c900@seed_0047c900@@YIXH@Z"
+   "module_symbol": "?Unshroud_0047c900@seed_0047c900@@YIXH@Z"
   },
   {
    "site": "006fe610",
@@ -10214,13 +10214,13 @@
    "site": "00669960",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "00669960",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "00631600",
@@ -10232,7 +10232,7 @@
    "site": "0049e610",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "004cbb40",
@@ -10640,13 +10640,13 @@
    "site": "00669650",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "00669650",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "0055cef0",
@@ -10760,7 +10760,7 @@
    "site": "006aa990",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "005852c0",
@@ -10772,13 +10772,13 @@
    "site": "006c9260",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "006c2c40",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@CellClass@@QBE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "006ca340",
@@ -10808,7 +10808,7 @@
    "site": "00637a80",
    "target": "0047cea0",
    "symbol": "?Unknown_0047CEA0@RadSiteCell@@QAEXN@Z",
-   "module_symbol": "?FUN_0047cea0@Owner_0047cea0@seed_0047cea0@@QAEXN@Z"
+   "module_symbol": "?RadLevel_Increase_0047cea0@Owner_0047cea0@seed_0047cea0@@QAEXN@Z"
   },
   {
    "site": "00637dc0",
@@ -10820,7 +10820,7 @@
    "site": "006c89c0",
    "target": "0047c2e0",
    "symbol": "?Is_Sensed@UnknownCellClass@@QAE_NH@Z",
-   "module_symbol": "?FUN_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
+   "module_symbol": "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z"
   },
   {
    "site": "0062fe30",

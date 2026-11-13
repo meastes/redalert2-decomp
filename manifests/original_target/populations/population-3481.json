@@ -4,8 +4,8 @@
     "id": "population-3481",
     "inventory_sha256": "0600d5ee4cab616d8ea4ec10c69d42dbd5e2f0d693a0e436778f4b72821978ac",
     "gaps_sha256": "8fd8088775b8a77af707d0e93ad75c825d5770f5ac4466288b9ce992b4a57792",
-    "historical_population_sha256": "9606e7869298e86b45e95da5597227c374467f3af10ac162e8efc7756d0eb469",
-    "historical_acceptance_sha256": "f098ba8c8d3db79876ccbbd295bdd0688a26dbbc91776ff9b611f13b3b580a74"
+    "historical_population_sha256": "d4ad43402658e7a3f9ca8859e2c74ceab4af14ba01876f727aa8de15eddb4d6f",
+    "historical_acceptance_sha256": "99b7b5fab29b3df1cea6f4ac1e0f1808fefd8a3e569fdba679e6b773c125ebba"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -1922,7 +1922,7 @@
     "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
     "?Unknown_00406100@UnknownAudioController@@QAIXPAUAudioEvent@@PAUAudioEventType@@@Z": 4219136,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Format@AudioTimeSpan@@QAIXPAD@Z": 4209088,
     "__strrev": 7958640,
     "__real@8@3ffec90fdaa22168c000": 7981696,

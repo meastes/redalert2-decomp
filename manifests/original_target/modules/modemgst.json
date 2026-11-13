@@ -1536,6 +1536,10 @@
    "address": "0061d460"
   },
   {
+   "symbol": "?Char_To_Wide_006fa0c0@@YIXPAGPBDH@Z",
+   "address": "006fa0c0"
+  },
+  {
    "symbol": "?Clip_Version@VersionClass@@QAEIII@Z",
    "address": "00713170"
   },
@@ -1624,6 +1628,10 @@
    "address": "00a72e10"
   },
   {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
+  },
+  {
    "symbol": "?Num_Send@NullModemClass@@QAEHXZ",
    "address": "005d08a0"
   },
@@ -1696,18 +1704,6 @@
    "address": "0068b410"
   },
   {
-   "symbol": "?Unknown_006FA0C0@@YIXPAGPBDH@Z",
-   "address": "006fa0c0"
-  },
-  {
-   "symbol": "?Unknown_006FA0F0@@YIXPADPBGH@Z",
-   "address": "006fa0f0"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
-  },
-  {
    "symbol": "?Unknown_00737af0@@YAHXZ",
    "address": "00737af0"
   },
@@ -1722,6 +1718,10 @@
   {
    "symbol": "?Voc_Play@@YIPAUAudioEvent@@HMHPAUAudioEventHandle@@@Z",
    "address": "00713db0"
+  },
+  {
+   "symbol": "?WideToCharString_006fa0f0@@YIXPADPBGH@Z",
+   "address": "006fa0f0"
   },
   {
    "symbol": "?Write_MultiPlayer_Settings@UnknownSessionState@@QAEXXZ",

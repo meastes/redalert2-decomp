@@ -21,7 +21,7 @@
 // drafts of this plan are emitted by these includes.
 
 extern int Frame;
-ScenarioCheckpoint_004B5A70 unknown_scenario_checkpoint_00855a90;
+EnvironmentClass unknown_scenario_checkpoint_00855a90;
 
 
 // Dynamic initializer (0x004B5860, _$E) of b from the header(s) included
@@ -78,16 +78,16 @@ ScenarioCheckpoint_004B5A70 unknown_scenario_checkpoint_00855a90;
 // Emitted by the checkpoint file-global object in the first static draft.
 
 
-ScenarioCheckpoint_004B5A70::ScenarioCheckpoint_004B5A70() : Credits(0),TimerRemaining(0),Difficulty(1),unknown_40(0)
+EnvironmentClass::EnvironmentClass() : Credits(0),TimerRemaining(0),Difficulty(1),unknown_40(0)
 {
  memset(Variables,0,sizeof(Variables));
 }
 
 
-ScenarioCheckpoint_004B5A70::~ScenarioCheckpoint_004B5A70() {}
+EnvironmentClass::~EnvironmentClass() {}
 
 
-void ScenarioCheckpoint_004B5A70::Capture_004B5AB0()
+void EnvironmentClass::Capture_004B5AB0()
 {
  for(int i=0;i<50;++i) Variables[i]=unknown_id_source_a3d290->Variables[i].Value;
  Credits=unknown_player_a35db4->Available_Money();
@@ -97,13 +97,13 @@ void ScenarioCheckpoint_004B5A70::Capture_004B5AB0()
 }
 
 
-// void ScenarioCheckpoint_004B5A70::Restore_004B5B40() (0x004B5B40)
+// void EnvironmentClass::Restore_004B5B40() (0x004B5B40)
 // Puts a captured checkpoint back: the 50 local variables, the credits scaled by the
 // scenario's carry-over factor (capped by its carry-over cap unless -1) as a refund that
 // is also added to +0x124, the difficulty, and with TimerInherit a positive remaining
 // time restarts the mission timer; then the +0x2304 word.
 
-void ScenarioCheckpoint_004B5A70::Restore_004B5B40()
+void EnvironmentClass::Restore_004B5B40()
 {
     for (int i = 0; i < 50; ++i) {
         unknown_id_source_a3d290->unknown_6612c0(i, Variables[i]);
@@ -127,13 +127,13 @@ void ScenarioCheckpoint_004B5A70::Restore_004B5B40()
 }
 
 
-void ScenarioCheckpoint_004B5A70::Read_004B5C50(IStream *stream)
+void EnvironmentClass::Read_004B5C50(IStream *stream)
 {
     stream->Read(this,sizeof(*this),0);
 }
 
 
-void ScenarioCheckpoint_004B5A70::Write_004B5C70(IStream *stream)
+void EnvironmentClass::Write_004B5C70(IStream *stream)
 {
     stream->Write(this,sizeof(*this),0);
 }

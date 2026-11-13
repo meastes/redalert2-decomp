@@ -865,27 +865,27 @@
  ],
  "references_out": [
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBD0@Z",
+   "symbol": "??0FieldClass@@QAE@PBD0@Z",
    "address": "004baf90"
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDD@Z",
+   "symbol": "??0FieldClass@@QAE@PBDD@Z",
    "address": "004bad50"
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDE@Z",
+   "symbol": "??0FieldClass@@QAE@PBDE@Z",
    "address": "004badb0"
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDH@Z",
+   "symbol": "??0FieldClass@@QAE@PBDH@Z",
    "address": "004baed0"
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDI@Z",
+   "symbol": "??0FieldClass@@QAE@PBDI@Z",
    "address": "004baf30"
   },
   {
-   "symbol": "??0PacketField_004BAD50@@QAE@PBDPBXG@Z",
+   "symbol": "??0FieldClass@@QAE@PBDPBXG@Z",
    "address": "004bb000"
   },
   {
@@ -917,7 +917,7 @@
    "address": "00639450"
   },
   {
-   "symbol": "?Add_Field@PacketClass@@QAEXPAVPacketField_004BAD50@@@Z",
+   "symbol": "?Add_Field@PacketClass@@QAEXPAVFieldClass@@@Z",
    "address": "00602a90"
   },
   {

@@ -640,12 +640,12 @@ int __fastcall Facing_From_Key_00482b50(unsigned int key)
 
 
 // Existing shared/display.hpp receiver type, incomplete here: no new owner class.
-class Unknown84E8D0;
-extern Unknown84E8D0 unknown_object_84e8d0;
+class BeaconManagerClass;
+extern BeaconManagerClass unknown_object_84e8d0;
 // Observed one-DWORD ECX argument, no stack arguments; original source form unknown.
 void __fastcall Unknown_006f6780(unsigned int value);
 // Observed one-pointer ECX receiver, no stack arguments; member/free source form unknown.
-void __fastcall Unknown_0042e830(Unknown84E8D0 *receiver);
+void __fastcall Unknown_0042e830(BeaconManagerClass *receiver);
 void __cdecl Clear_Selected_Objects_00482bc0()
 {
     while (unknown_objects_a40c60.Count()!=0)

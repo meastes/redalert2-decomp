@@ -1430,10 +1430,6 @@
    "address": "005c9870"
   },
   {
-   "symbol": "?FUN_005c8680@seed_005c8680@@YI_NH@Z",
-   "address": "005c8680"
-  },
-  {
    "symbol": "?Fancy_Text_Printf@@YA?AUPoint2D@@PBGPAVSurface@@PBVRect@@PAU1@PAVColorScheme@@IIZZ",
    "address": "00497b40"
   },
@@ -1560,6 +1556,10 @@
   {
    "symbol": "?Min_Version@VersionClass@@QAEIXZ",
    "address": "007131b0"
+  },
+  {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
   },
   {
    "symbol": "?No_Observer_Slot_005c9490@@YA_NXZ",
@@ -1802,14 +1802,6 @@
    "address": "00672bb0"
   },
   {
-   "symbol": "?Unknown_006FA120@@YIPADPBG@Z",
-   "address": "006fa120"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
-  },
-  {
    "symbol": "?Unknown_00735B10@@YIPAUHWND__@@XZ",
    "address": "00735b10"
   },
@@ -1892,6 +1884,10 @@
   {
    "symbol": "?Wide_To_7_Bit@@YI?AVWstring@@ABVWideString@@@Z",
    "address": "007715d0"
+  },
+  {
+   "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
+   "address": "006fa120"
   },
   {
    "symbol": "?Write_MultiPlayer_Settings@UnknownSessionState@@QAEXXZ",
@@ -2124,6 +2120,10 @@
   {
    "symbol": "?unknown_ipx_manager_a40978@@3VIPXManagerClass@@A",
    "address": "00a40978"
+  },
+  {
+   "symbol": "?unknown_is_host_player_005c8680@seed_005c8680@@YI_NH@Z",
+   "address": "005c8680"
   },
   {
    "symbol": "?unknown_join_list_7e699c@@3_NA",

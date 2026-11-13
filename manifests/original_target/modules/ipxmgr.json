@@ -2918,6 +2918,10 @@
    "address": "00480a70"
   },
   {
+   "symbol": "?Narrow_To_Wide_006fa180@@YIPAGPBD@Z",
+   "address": "006fa180"
+  },
+  {
    "symbol": "?PacketTransport@@3PAVWinsockInterfaceClass@@A",
    "address": "00839c50"
   },
@@ -2950,12 +2954,8 @@
    "address": "00523cf0"
   },
   {
-   "symbol": "?Unknown_006FA0F0@@YIXPADPBGH@Z",
+   "symbol": "?WideToCharString_006fa0f0@@YIXPADPBGH@Z",
    "address": "006fa0f0"
-  },
-  {
-   "symbol": "?Unknown_006FA180@@YIPAGPBD@Z",
-   "address": "006fa180"
   },
   {
    "symbol": "?player_statistics_00a3d584@@3PAUUnknownNetworkPlayerStatistics@@A",

@@ -1075,14 +1075,6 @@
    "address": "004689f0"
   },
   {
-   "symbol": "?FUN_0044d320@seed_0044d320@@YIXH@Z",
-   "address": "0044d320"
-  },
-  {
-   "symbol": "?FUN_0044d380@seed_0044d380@@YIXH@Z",
-   "address": "0044d380"
-  },
-  {
    "symbol": "?Fetch_Heap_ID@AbstractClass@@UBEHXZ",
    "address": "00410250"
   },
@@ -1225,6 +1217,14 @@
   {
    "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
    "address": "004ba410"
+  },
+  {
+   "symbol": "?unknown_temporal_freeze_0044d320@seed_0044d320@@YIXH@Z",
+   "address": "0044d320"
+  },
+  {
+   "symbol": "?unknown_temporal_thaw_0044d380@seed_0044d380@@YIXH@Z",
+   "address": "0044d380"
   },
   {
    "symbol": "_CLSID_TemporalClass",

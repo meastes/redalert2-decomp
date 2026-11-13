@@ -1970,7 +1970,7 @@ void RadarClass::Render_Radar()
         for (edge = unknown_1258.Count() - 1; edge >= 0; --edge) Plot_Radar_Pixel(unknown_1258[edge]);
         unknown_1258.Clear();
         RadarEventClass::Draw_Events();
-        unknown_object_84e8d0.Unknown_0042EED0(unknown_1218, unknown_1218->Get_Rect());
+        unknown_object_84e8d0.Draw_On_Radar_0042eed0(unknown_1218, unknown_1218->Get_Rect());
         if (tactical) {
             if (unknown_14d6) {
                 unknown_1208 = unknown_1498;

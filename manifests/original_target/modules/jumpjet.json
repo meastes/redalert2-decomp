@@ -792,20 +792,16 @@
    "address": "0053d490"
   },
   {
-   "symbol": "?Unknown_004131E0@UnknownTracker839EA0@@QAEXPAVFootClass@@@Z",
+   "symbol": "?Unknown_004131E0@AircraftTrackerClass@@QAEXPAVFootClass@@@Z",
    "address": "004131e0"
   },
   {
-   "symbol": "?Unknown_004132E0@UnknownTracker839EA0@@QAE_NPAVFootClass@@@Z",
+   "symbol": "?Unknown_004132E0@AircraftTrackerClass@@QAE_NPAVFootClass@@@Z",
    "address": "004132e0"
   },
   {
-   "symbol": "?Unknown_00413310@UnknownTracker839EA0@@QAEXPAVTechnoClass@@@Z",
+   "symbol": "?Unknown_00413310@AircraftTrackerClass@@QAEXPAVTechnoClass@@@Z",
    "address": "00413310"
-  },
-  {
-   "symbol": "?Unknown_00413600@UnknownTracker839EA0@@QAEXPAVTechnoClass@@VCell@@1@Z",
-   "address": "00413600"
   },
   {
    "symbol": "?Unknown_004763D0@@YIHABUCoordStruct@@@Z",
@@ -826,6 +822,10 @@
   {
    "symbol": "?Unlimbo@LocomotionClass@@UAGXXZ",
    "address": "0053d520"
+  },
+  {
+   "symbol": "?Update_00413600@AircraftTrackerClass@@QAEXPAVTechnoClass@@VCell@@1@Z",
+   "address": "00413600"
   },
   {
    "symbol": "?Visual_Character@LocomotionClass@@UAGH_N@Z",
@@ -900,7 +900,7 @@
    "address": "004ba410"
   },
   {
-   "symbol": "?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A",
+   "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
    "address": "00839ea0"
   },
   {

@@ -4,8 +4,8 @@
     "id": "population-3650",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "04d36338335bdd7e43e23bfbef070ac0785ff73d83cba2e18e0315fd2eb8d76f",
-    "historical_population_sha256": "01ced7e58611f6da1f6fd2d573e1bedfb2777348bbd487edcbf01c6a5d2167f5",
-    "historical_acceptance_sha256": "c5a7eb2726b893b405b725e50bf62c13e5c6cf4c73b6751674dc8ec29fac7ec7"
+    "historical_population_sha256": "c8c773327215ba7cc79c988f6243822f35e6c77d8e0e6ec538302a85ab0de97b",
+    "historical_acceptance_sha256": "9a8d69a10a39aafa356dde2ed8d85be89ea3273ed4f5a11d5679d0073e8aca83"
   },
   "references": {
     "_qsort": 7871814,
@@ -1679,7 +1679,7 @@
     "?Restart@MSOverlayAnim@@QAEXXZ": 5953552,
     "?Dialog@LoadOptionsClass@@QAE_NXZ": 5486448,
     "?Unknown_00406100@UnknownAudioController@@QAIXPAUAudioEvent@@PAUAudioEventType@@@Z": 4219136,
-    "?Release@UnknownAlphaTableCache_008315B8@@QAEXPAY0BAA@$$CBG@Z": 4318480,
+    "?Release@AlphaLightingRemapInitClass@@QAEXPAY0BAA@$$CBG@Z": 4318480,
     "?Create@Map@WorldDominationTour@@SI?AV?$rc_ptr@VMap@WorldDominationTour@@@@HHH@Z": 7508704,
     "?Format@AudioTimeSpan@@QAIXPAD@Z": 4209088,
     "?Create@WDTTerritory@@SI?AV?$rc_ptr@VWDTTerritory@@@@XZ": 7519680,

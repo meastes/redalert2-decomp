@@ -2006,6 +2006,10 @@
    "address": "00839848"
   },
   {
+   "symbol": "?Set_Tactical_Position_006a66b0@Tactical@@QAEXABUCoordStruct@@@Z",
+   "address": "006a66b0"
+  },
+  {
    "symbol": "?Technos@@3V?$DynamicVectorClass@PAVTechnoClass@@@@A",
    "address": "00a40c20"
   },
@@ -2036,10 +2040,6 @@
   {
    "symbol": "?Unknown_0049E3B0@DisplayClass@@QAEXXZ",
    "address": "0049e3b0"
-  },
-  {
-   "symbol": "?Unknown_006A66B0@Tactical@@QAEXABUCoordStruct@@@Z",
-   "address": "006a66b0"
   },
   {
    "symbol": "?Unknown_006AAD40@UnknownSelection@@QAEXXZ",
@@ -2214,10 +2214,6 @@
    "address": "00ac1340"
   },
   {
-   "symbol": "_DAT_008324e0",
-   "address": "008324e0"
-  },
-  {
    "symbol": "_DAT_00a35db4",
    "address": "00a35db4"
   },
@@ -2236,6 +2232,10 @@
   {
    "symbol": "_DAT_00ac1338",
    "address": "00ac1338"
+  },
+  {
+   "symbol": "_Map_008324e0",
+   "address": "008324e0"
   },
   {
    "symbol": "__CIpow",

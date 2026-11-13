@@ -9123,10 +9123,6 @@
    "address": "006f3930"
   },
   {
-   "symbol": "?Unknown_006FA0F0@@YIXPADPBGH@Z",
-   "address": "006fa0f0"
-  },
-  {
    "symbol": "?Unknown_6F3A60@@YIXPAVSurface@@ABVRect@@@Z",
    "address": "006f3a60"
   },
@@ -9213,6 +9209,10 @@
   {
    "symbol": "?WideString_dtor_0076fa50@seed_00601430@@YIXXZ",
    "address": "0076fa50"
+  },
+  {
+   "symbol": "?WideToCharString_006fa0f0@@YIXPADPBGH@Z",
+   "address": "006fa0f0"
   },
   {
    "symbol": "?Wide_Copy_00783689@seed_00600510@@YAXPAF0@Z",

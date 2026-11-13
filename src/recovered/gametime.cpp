@@ -9,28 +9,28 @@
 #include "shared/win32_api.hpp"
 
 
-// The global UnknownTimeStamp_004d0040 at 0x00866074; its dynamic
+// The global GameTimeClass at 0x00866074; its dynamic
 // initializer 0x004D0030 is the constructor 0x004D0040 expanded inline.
 
-UnknownTimeStamp_004d0040 unknown_time_stamp_866074;
+GameTimeClass unknown_time_stamp_866074;
 
 
-// UnknownTimeStamp_004d0040::UnknownTimeStamp_004d0040() -- 0x004D0040
+// GameTimeClass::GameTimeClass() -- 0x004D0040
 // Purpose: records the current system time (timeGetTime) at +0x00. No
 // direct callers (the out-of-line copy of the constructor the global
 // 0x00866074's initializer expands). Owner not identified.
 
-UnknownTimeStamp_004d0040::UnknownTimeStamp_004d0040()
+GameTimeClass::GameTimeClass()
 {
     Time = timeGetTime();
 }
 
 
-// int UnknownTimeStamp_004d0040::unknown_elapsed_004d0050() const -- 0x004D0050
+// int GameTimeClass::unknown_elapsed_004d0050() const -- 0x004D0050
 // Purpose: milliseconds since the recorded time (+0x00), computed across a
 // timeGetTime wrap (one less when the clock has wrapped). No direct callers.
 
-int UnknownTimeStamp_004d0040::unknown_elapsed_004d0050() const
+int GameTimeClass::unknown_elapsed_004d0050() const
 {
     unsigned long now = timeGetTime();
     if (now <= Time) {

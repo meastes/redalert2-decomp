@@ -10,7 +10,7 @@
 #define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #include "shared/vector_class.hpp"
 #include "shared/foot.hpp"
-void UnknownTracker839EA0::Append_Bin_00412720(int index)
+void AircraftTrackerClass::Append_Bin_00412720(int index)
 {
     int count=Bins[index].Count();
     for (int i=0;i<count;++i) Working.Add(Bins[index].Fetch(i));
