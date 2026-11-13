@@ -94,6 +94,25 @@ Procedures the original changed (`Iso_Blit_Asm1`: two `add` operands;
 `Detect_MMX_Availability`; the four `Draw_Voxel_*_Normals_ASM` RA2 dropped) and
 RA2-only code in the MMX block are listed under `misses` and stay scaffold.
 
+### Generated data modules and data-only bindings
+
+`manifests/original_target/generated_data.json` lists data modules a tracked generator
+writes at build time (no original bytes in the repository): `tools/original_target/
+generate_fastmath.py` computes the fastmath tables with integer and exact rational
+arithmetic (x87 semantics, round-toward-zero stores; one flagged constant). `generated_data.py`
+writes the MASM source under the build folder, assembles it with the pinned MASM, and
+requires one initialised data section whose public symbols the accepted references all bind
+to one base equal to the declared range start, the section length equal to the range and
+its bytes equal to the original; it then replaces the scaffold's copy of the range and the
+integration receipt lists it (`generated_data_modules`, `generated_data_bytes`).
+
+A source may declare `data_bound_by` (`{symbol: "layout" | "elimination"}` with
+`data_bound_by_note`, on every row; canonical validates) for data symbols no code names.
+`data_bindings.py` binds them only under docs/DECISIONS.md "Data-only symbols bound by
+section layout / bss by elimination" (enclosed section with a reference-bound symbol inside
+and independent items at both edges; or the single free hole of the unit's bss); the strict
+audit and module_ledger use the same function and the audit result lists `data_bound_by`.
+
 ## Commands and acceptance
 
 ```sh
