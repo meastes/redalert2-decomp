@@ -4,8 +4,8 @@
     "id": "population-3576",
     "inventory_sha256": "47bb6bbe706ea652d639f8edcffc2fe974772eb8a739b8c45d07582f3b3d6b97",
     "gaps_sha256": "faf9cedd33307dc7710bf5f4d49554b6a4e74cc3ba53b969eba2ab54de9067a3",
-    "historical_population_sha256": "adfc07138f7e9edb9efc3616b340d60fa266a4cafa93b6f036f8fe845bf17581",
-    "historical_acceptance_sha256": "879cd615d6aa83779185138ea64abc955791d448f718764178b880598a36682a"
+    "historical_population_sha256": "9a3c61010e04ec1b86df8adfbc1b8d8b2db96a62cc5f10b2959b9f9901e56828",
+    "historical_acceptance_sha256": "9da31e8da8b5ba2499f960667a77658d5e8d3211dc9859267abbe4cb81dc4020"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4662,7 +4662,7 @@
     "?unknown_select_color@@YIXH@Z": 7292320,
     "?unknown_create_dialog_735700@@YIPAXPAXHPAUHWND__@@P6GJ1IIJ@ZJ@Z": 7558912,
     "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z": 6289376,
-    "?Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
+    "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
     "?Unknown_005cbdb0@@YI_NPAUHWND__@@H_N1@Z": 6077872,
     "?Set_Char@WideString@@QAE_NGI@Z": 7801168,
     "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
@@ -8963,7 +8963,7 @@
     "__imp__StringFromGUID2@12": 7972308,
     "__imp__LoadTypeLib@8": 7971672,
     "?CreateInstance@IUnknownPtr@@QAEJABUGUID@@PAUIUnknown@@K@Z": 6886480,
-    "?Unknown_0063F070@OwnerTalkClass@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Get_UnknownHex_469f10@CCINIClass@@QBE?AUUnknownHexValue@@PBD0H@Z": 4628240,
     "?Put_UnknownHex_469f30@CCINIClass@@QAE_NPBD0H@Z": 4628272,
     "?Create@CarryoverClass@@QBE_NXZ": 4623696,

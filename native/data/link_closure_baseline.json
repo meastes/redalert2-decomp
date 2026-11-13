@@ -1,12 +1,12 @@
 {
  "about": "Undefined symbols of the Mac ra2-native link closure (RA2_NATIVE_SUBSYSTEM=all, drafts and link closure on, WIN64_PARAMS on) that tests/link_closure_baseline.py allows. Names only (no bytes). Regenerate with tests/link_closure_baseline.py --build <dir> --write when the set shrinks.",
- "total": 290,
+ "total": 289,
  "by_class": {
   "c-address": 25,
   "c-data": 1,
   "c-function": 4,
   "cxx-data": 3,
-  "cxx-function": 257
+  "cxx-function": 256
  },
  "symbols": [
   {
@@ -47,6 +47,11 @@
   {
    "symbol": "__Z16Unknown_0074e5e0iii",
    "name": "Unknown_0074e5e0(int, int, int)",
+   "cls": "cxx-function"
+  },
+  {
+   "symbol": "__Z19On_WM_HELP_00736880l",
+   "name": "On_WM_HELP_00736880(long)",
    "cls": "cxx-function"
   },
   {
@@ -102,16 +107,6 @@
   {
    "symbol": "__Z26Get_New_WDT_State_00769510v",
    "name": "Get_New_WDT_State_00769510()",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__Z26unknown_dialog_help_736880l",
-   "name": "unknown_dialog_help_736880(long)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__Z30unknown_build_user_text_737b00Pci",
-   "name": "unknown_build_user_text_737b00(char*, int)",
    "cls": "cxx-function"
   },
   {

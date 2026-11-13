@@ -22,9 +22,9 @@ int __fastcall Set_Slot_Country_Color_005bccf0(char const *name, int country, in
     if (slot == -1) {
         return 0;
     }
-    HWND dialog = Find_Dialog_00735940(0xBC);
+    HWND dialog = WS_Find_Dialog_00735940(0xBC);
     if (dialog == 0) {
-        dialog = Find_Dialog_00735940(0xBD);
+        dialog = WS_Find_Dialog_00735940(0xBD);
     }
     NodeNameType *entry = unknown_player_slots_a3fa98[slot];
     if (entry->unknown_66e290() != country) {

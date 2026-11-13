@@ -52,7 +52,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
         memset(unknown_player_b29cf0,0,sizeof(unknown_player_b29cf0));
         unknown_users_b2a728.Count=0;
         unknown_b2ac58=0;
-        HWND wait=Find_Dialog_00735940(0xc4);
+        HWND wait=WS_Find_Dialog_00735940(0xc4);
         if (wait) {
             unknown_b2abe0 &= ~0x40;
             if (unknown_b2abe0 == 0) End_Dialog_007357e0(wait,0);
@@ -64,12 +64,12 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
         ++unknown_counter_a3fabc;
         unknown_session_a3d298.ScenarioFileLength_87c=0;
         unknown_session_a3d298.ScenarioDigest_85a[0]=0;
-        HWND main=Find_Dialog_00735940(0x113);
+        HWND main=WS_Find_Dialog_00735940(0x113);
         if (main && unknown_b2abd9) {
             ShowWindow(main,0);
             unknown_dialog_5ecf40(main,1);
         }
-        HWND guest=Find_Dialog_00735940(0xc9);
+        HWND guest=WS_Find_Dialog_00735940(0xc9);
         if (guest) {
             End_Dialog_007357e0(guest,2);
             ShowWindow(guest,0);
@@ -89,7 +89,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
                 wol_lan_leave_b2abf0=1;
             }
         }
-        HWND game=Find_Dialog_00735940(0xc2);
+        HWND game=WS_Find_Dialog_00735940(0xc2);
         if (game) {
             End_Dialog_007357e0(game,2);
             ShowWindow(game,0);
@@ -143,7 +143,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
                         EnableWindow(GetDlgItem(Find_Lobby_Window_005c2c40(),0x59f),1);
                     }
                     if (!unknown_b2ac58) {
-                        HWND dialog=Find_Dialog_00735940(0xc9);
+                        HWND dialog=WS_Find_Dialog_00735940(0xc9);
                         Unknown_005cd030(dialog,true);
                     }
                     Unknown_005c9700();
@@ -195,7 +195,7 @@ void __fastcall Handle_User_Leave_00741750(WOL::User *user)
 // @ref ?Current_Dialog_Id_00735b20@@YAHXZ=00735b20
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0
 // @ref ?End_Dialog_007357e0@@YI_NPAUHWND__@@H@Z=007357e0
-// @ref ?Find_Dialog_00735940@@YIPAUHWND__@@H@Z=00735940
+// @ref ?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z=00735940
 // @ref ?Find_Lobby_Window_005c2c40@@YAPAUHWND__@@XZ=005c2c40
 // @ref ?Get@Wstring@@QBEPBDXZ=0076e6f0
 // @ref ?Join_Selected_Lobby_00744930@@YIH_N@Z=00744930

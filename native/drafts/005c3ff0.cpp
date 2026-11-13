@@ -118,7 +118,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
             return false;
         case '3':
             if (!Local_User_Is_Channel_Owner_0074d960()) {
-                HWND dialog = Find_Dialog_00735940(0xC9);
+                HWND dialog = WS_Find_Dialog_00735940(0xC9);
                 HWND preview = GetDlgItem(dialog, 0x3F2);
                 if (preview != 0) {
                     ShowWindow(preview, SW_SHOWNORMAL);
@@ -136,8 +136,8 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         return false;
     }
     if (copy[0] == 'O') {
-        HWND dialog = Find_Dialog_00735940(0xC9);
-        if (dialog != 0 || (dialog = Find_Dialog_00735940(0xBD)) != 0) {
+        HWND dialog = WS_Find_Dialog_00735940(0xC9);
+        if (dialog != 0 || (dialog = WS_Find_Dialog_00735940(0xBD)) != 0) {
             int old = unknown_lobby_flag_7e6d90;
             unknown_lobby_flag_7e6d90 = copy[1] == '8' ? -1 : copy[1] - '0';
             if (unknown_lobby_flag_7e6d90 != old) {
@@ -286,7 +286,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
     if (copy[0] == 'L') {
         WideString names = Wstring_To_Wide(Wstring(text + 1));
         Set_Slot_Names_005c8dd0(names.Get());
-        HWND dialog = Find_Dialog_00735940(0xC9);
+        HWND dialog = WS_Find_Dialog_00735940(0xC9);
         if (dialog != 0) {
             int slot = Find_First_Player_Slot_005c8c70();
             if (slot == -1) {
@@ -326,7 +326,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         return false;
     }
     if (copy[0] == 'G') {
-        if (Find_Dialog_00735940(0xC9) != 0) {
+        if (WS_Find_Dialog_00735940(0xC9) != 0) {
             unknown_lobby_flag_a3fab8 = true;
             if (unknown_chat_a72cfc != 0) {
                 Unknown_0075c980();
@@ -339,7 +339,7 @@ bool __fastcall Decode_Pub_Gameopt_005c3ff0(char const *text, char const *sender
         return false;
     }
     if (copy[0] == 'K') {
-        if (Find_Dialog_00735940(0xC2) != 0 || Find_Dialog_00735940(0xBC) != 0) {
+        if (WS_Find_Dialog_00735940(0xC2) != 0 || WS_Find_Dialog_00735940(0xBC) != 0) {
             int state;
             switch (copy[1]) {
             case '1':

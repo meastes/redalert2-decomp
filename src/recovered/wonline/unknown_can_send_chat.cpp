@@ -5,7 +5,7 @@
 // 0x00B2A804 is set.
 // Assumptions: the flags object and the two globals are unidentified; the
 // function name is a guess from the WOL chat callers' area.
-// @ref ?WS_Find_Dialog_00735940@@YIPAXH@Z=00735940
+// @ref ?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z=00735940
 // @ref ?Is_ASCII@WideString@@QBE_NXZ=00771080
 // @ref ?unknown_b2a7e8@@3HA=00b2a7e8
 // @ref ?unknown_b2a804@@3HA=00b2a804
@@ -22,7 +22,7 @@ private:
     unsigned short *Buffer;
 };
 
-void *__fastcall WS_Find_Dialog_00735940(int id);  // 0x00735940 (a dialog by id)
+struct HWND__ *__fastcall WS_Find_Dialog_00735940(int id);  // 0x00735940 (a dialog by id)
 extern int unknown_b2a7e8;
 extern int unknown_b2a804;
 

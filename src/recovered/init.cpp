@@ -733,7 +733,7 @@ have_rules:
 // int __stdcall Unknown_00513080(HWND, UINT, WPARAM, LPARAM) -- 0x00513080
 
 
-void __fastcall unknown_dialog_help_736880(LPARAM lparam);            // 0x00736880 WM_HELP
+void __fastcall On_WM_HELP_00736880(LPARAM lparam);            // 0x00736880 WM_HELP
 void __fastcall unknown_dialog_context_menu_7368a0(WPARAM wparam);    // 0x007368A0 WM_CONTEXTMENU
 void __fastcall unknown_dialog_init_737060(HWND window);              // 0x00737060
 
@@ -747,7 +747,7 @@ int __stdcall Unknown_00513080(HWND window, UINT message, WPARAM wparam, LPARAM 
         unknown_dialog_context_menu_7368a0(wparam);
         return 0;
     case 0x53:
-        unknown_dialog_help_736880(lparam);
+        On_WM_HELP_00736880(lparam);
         return 0;
     case 0x110:
         {
@@ -1890,7 +1890,7 @@ bool __fastcall Unknown_00514EE0()
     unknown_ini_839740.Put_Int("MultiPlayer", "PortBase", unknown_session_a3d298.PortBase);
     unknown_ini_839740.Put_Int("MultiPlayer", "PortPool", unknown_a71b28);
     unknown_ini_839740.Save(file, false);
-    unknown_OwnerTalkClass_00ab6d18.Unknown_0063F070();
+    unknown_OwnerTalkClass_00ab6d18.Reset_0063f070();
     unknown_session_a3f616 = true;
     return result;
 }
@@ -2586,7 +2586,7 @@ bool __fastcall Load_Recording_Values(CCFileClass &file)
 
 
 char *__fastcall unknown_build_machine_text_737ad0(char *buffer, int size);                   // 0x00737AD0
-char *__fastcall unknown_build_user_text_737b00(char *buffer, int size);                      // 0x00737B00
+char *__fastcall Build_By_String_00737b00(char *buffer, int size);                      // 0x00737B00
 void __fastcall unknown_clear_text_4955a0(char *text);                                        // 0x004955A0
 extern char unknown_cpu_text_8015a5[];
 
@@ -2616,7 +2616,7 @@ int __stdcall Unknown_00516C40(HWND window, UINT message, WPARAM wparam, LPARAM 
             time[0] = 0;
             Build_Time_Text(time, sizeof(time));
             sprintf(buffer, "Release Build: %s by %s - %s", unknown_build_machine_text_737ad0(machine, sizeof(machine)),
-                unknown_build_user_text_737b00(user, sizeof(user)), time);
+                Build_By_String_00737b00(user, sizeof(user)), time);
             SendMessageA(item, 0x4C8, 0, (LPARAM)buffer);
             int family = 5;
             unsigned char mmx = 0;

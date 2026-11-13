@@ -5478,10 +5478,6 @@
    "address": "004d16d0"
   },
   {
-   "symbol": "?Find_Dialog_00735940@@YIPAUHWND__@@H@Z",
-   "address": "00735940"
-  },
-  {
    "symbol": "?Find_Lobby_Window_005c2c40@@YAPAUHWND__@@XZ",
    "address": "005c2c40"
   },
@@ -6350,10 +6346,6 @@
    "address": "00698d00"
   },
   {
-   "symbol": "?Unknown_006fa0f0@@YIXPADPBGH@Z",
-   "address": "006fa0f0"
-  },
-  {
    "symbol": "?Unknown_007357E0@@YIXPAXH@Z",
    "address": "007357e0"
   },
@@ -6502,7 +6494,7 @@
    "address": "00739470"
   },
   {
-   "symbol": "?WS_Find_Dialog_00735940@@YIPAXH@Z",
+   "symbol": "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z",
    "address": "00735940"
   },
   {
@@ -6522,16 +6514,16 @@
    "address": "005e5f20"
   },
   {
+   "symbol": "?WideToCharString_006fa0f0@@YIXPADPBGH@Z",
+   "address": "006fa0f0"
+  },
+  {
    "symbol": "?Wide_To_7_Bit@@YI?AVWstring@@ABVWideString@@@Z",
    "address": "007715d0"
   },
   {
    "symbol": "?Wide_To_Narrow_006fa120@@YIPADPBG@Z",
    "address": "006fa120"
-  },
-  {
-   "symbol": "?Widen_Text_006fa0c0@@YIXPAGPBDH@Z",
-   "address": "006fa0c0"
   },
   {
    "symbol": "?Wonline_Dialog_00755070@@YGJPAUHWND__@@IIJ@Z",

@@ -4,8 +4,8 @@
     "id": "population-4089",
     "inventory_sha256": "f30072ef5da0c720ae0bc68b8e672332f2da4ff9e55733d4975c0651c73c1d77",
     "gaps_sha256": "169a6717ee167bd6a6a69784f74517aac89113aadad1e101b9a80feebe7492d8",
-    "historical_population_sha256": "1fcd04525050eaa78022d5faab91ed5c354425ae8557c1b527a49971bd09fd97",
-    "historical_acceptance_sha256": "5b69b36763388b481cd6fafa7a65b92737bedca5eb0f7cf46e3916c6dd47001b"
+    "historical_population_sha256": "ccb0e136863d13b92cca33581f02d3713ab530f3f59ba73957094af81468b586",
+    "historical_acceptance_sha256": "b3dc9b955a06e1a5c1b7db48187c30cbd7bab9a1336a24eb411fa9a0ee67b15f"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6196,7 +6196,7 @@
     "?unknown_b2ac0c@@3HA": 11709452,
     "?unknown_b2ac6c@@3HA": 11709548,
     "?unknown_b2ac70@@3HA": 11709552,
-    "?WS_Find_Dialog_00735940@@YIPAXH@Z": 7559488,
+    "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
     "?unknown_b2abe0@@3IA": 11709408,
     "?Unknown_007357E0@@YIXPAXH@Z": 7559136,
     "?Unknown_00735B10@@YIPAUHWND__@@XZ": 7559952,
@@ -7152,7 +7152,6 @@
     "?Set_Server_00739920@PlayerProfile@@QAEXABVWstring@@@Z": 7575840,
     "?unknown_create_dialog_735700@@YIPAXPAXHPAUHWND__@@P6GJ1IIJ@ZJ@Z": 7558912,
     "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z": 6289376,
-    "?Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
     "?Unknown_005cbdb0@@YI_NPAUHWND__@@H_N1@Z": 6077872,
     "?Get@WolServerArray@@QAE_NAAPAUServer@WOL@@H@Z": 7757408,
     "?Set_Char@WideString@@QAE_NGI@Z": 7801168,
@@ -10255,7 +10254,7 @@
     "?unknown_known_names_b294b8@@3VWolChannelNameSet@@A": 11703480,
     "??_7?$VectorClass@PAUThemeControl@@@@6B@": 8006340,
     "??0WindowsVersionInfo@@QAE@XZ": 7564976,
-    "?Unknown_0063F070@OwnerTalkClass@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?unknown_5e5150@OwnerDraw@@YIXPAUHWND__@@_N@Z": 6181200,
     "?unknown_5e5fc0@OwnerDraw@@YI_NPAUHWND__@@@Z": 6184896,
     "?unknown_5e4780@OwnerDraw@@YGHPAUHWND__@@J@Z": 6178688,

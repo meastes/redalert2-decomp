@@ -919,7 +919,7 @@ void __fastcall Parse_Channel_Info_0073d070(char *text, int *first, int *second,
 
 
 // Complete original 0073D150,661 body bytes and11 alignment bytes.
-HWND __fastcall Find_Dialog_00735940(int id);
+HWND __fastcall WS_Find_Dialog_00735940(int id);
 void __fastcall Unknown_0073FEE0(int unknown, bool update);
 extern int unknown_b2ac2c, unknown_b2ab88;
 extern long unknown_b2a8a4;
@@ -928,7 +928,7 @@ void __fastcall Unknown_0073d150(Wstring const &name, int value)
 {
     Wstring nick(name.Length() > 0 ? name : unknown_wstring_b26cb8);
     if (nick == unknown_wstring_b26cb8 && value == 0) {
-        HWND dialog = Find_Dialog_00735940(0xc9);
+        HWND dialog = WS_Find_Dialog_00735940(0xc9);
         Unknown_005cd030(dialog, true);
     }
     WOL::User *user = 0;
@@ -2778,7 +2778,7 @@ extern "C" unsigned __cdecl wcslen(wchar_t const *);
 extern "C" wchar_t *__cdecl _wcsdup(wchar_t const *);
 extern "C" long __cdecl atol(char const *);
 rc_ptr<WDTState> const &Get_New_WDT_State_00769510();
-void __fastcall Widen_Text_006fa0c0(wchar_t *,char const *,int);
+void __fastcall Char_To_Wide_006fa0c0(wchar_t *,char const *,int);
 extern PKey lobby_fast_key_00839010;
 extern wchar_t *lobby_territory_name_00b28cc8;
 extern char lobby_prefix_007fd358[],wdt_mix_007fe6dc[],wdt_map_ini_007fc34c[],wdt_territory_format_007fe6cc[];
@@ -2807,7 +2807,7 @@ int __fastcall Pick_Lobby_00744090(bool require_room)
         else
             ini.Get_String(wdt_europe_007fe6b4,entry,fallback,section,sizeof(section));
         ini.Get_String(section,wdt_name_key_007ce2a4,wdt_default_name_007fe6a8,name,sizeof(name));
-        Widen_Text_006fa0c0(territory,name,-1);
+        Char_To_Wide_006fa0c0(territory,name,-1);
         lobby_territory_name_00b28cc8=_wcsdup(territory);
         delete archive;
     }
@@ -5729,7 +5729,7 @@ long __stdcall Wonline_Wait_Dialog_0074d5e0(HWND window,unsigned message,unsigne
 extern bool connection_wait_callback_0073c120();
 void __fastcall Open_Wait_Window_0074d4d0(unsigned int events,WideString const &message,bool block)
 {
-    HWND dialog=Find_Dialog_00735940(0xc4);
+    HWND dialog=WS_Find_Dialog_00735940(0xc4);
     if(dialog) {
         unknown_b2abe0 |= events;
         if(message.Length()>0) {
@@ -6359,7 +6359,7 @@ void __fastcall Start_Game_Now_0074f300()
     if(transfer) {
         Debug_Printf(start_text_007ff3a0);
         if(transfer==2) Message_Box_005c3230(StringTable::Load_String(start_text_007ec57c,0,start_text_007fd62c,0x474b),0,Unknown_0073c120,false);
-        HWND wait=Find_Dialog_00735940(300);
+        HWND wait=WS_Find_Dialog_00735940(300);
         if(wait) End_Dialog_007357e0(wait,0);
         unknown_b2ac40=0;
         if(unknown_a3d2a4==2 || unknown_a3d2a4==1) {
@@ -6393,7 +6393,7 @@ void __fastcall Start_Game_Now_0074f300()
             }
         }
     }
-    HWND wait=Find_Dialog_00735940(300);
+    HWND wait=WS_Find_Dialog_00735940(300);
     if(wait) End_Dialog_007357e0(wait,0);
     if(unknown_session_a3d298.Type!=4 || unknown_a3d2a4!=2) unknown_session_a3d298.unknown_124=0;
     unknown_session_a3d298.unknown_2cc=5;
@@ -6715,7 +6715,7 @@ extern int scenario_packet_length_a3f808;
 extern unsigned short scenario_product_a3f818;
 extern int wol_connection_status_b26a2c[];
 extern int wol_connection_limit_7fd324[];
-void __fastcall Unknown_006fa0f0(char *,wchar_t const *,int);
+void __fastcall WideToCharString_006fa0f0(char *,wchar_t const *,int);
 extern char scenario_debug_007e6b38[];
 extern char scenario_debug_007ff8c0[];
 extern char scenario_debug_007ff89c[];
@@ -6802,7 +6802,7 @@ int __fastcall Sync_Scenario_With_Guests_00750330(bool connected)
             failed=true;
             if(!result) result=1;
         }
-        Unknown_006fa0f0(packet.Name,unknown_session_a3d298.Players[0]->Name,-1);
+        WideToCharString_006fa0f0(packet.Name,unknown_session_a3d298.Players[0]->Name,-1);
         for(int k=1;k<unknown_session_a3d298.Players.Count();++k) {
             CDTimerClass<SystemTimerClass> send_timer(600);
             if(failed) send_timer=CDTimerClass<SystemTimerClass>(300);
@@ -6815,7 +6815,7 @@ int __fastcall Sync_Scenario_With_Guests_00750330(bool connected)
             memset(&packet,0,sizeof(packet));
             packet.Command=19;
             if(failed) packet.Command=42;
-            Unknown_006fa0f0(packet.Name,unknown_session_a3d298.Players[0]->Name,-1);
+            WideToCharString_006fa0f0(packet.Name,unknown_session_a3d298.Players[0]->Name,-1);
             owner=0;
             for(int i=0;i<unknown_users_b2a728.Count;++i) {
                 unknown_users_b2a728.Get_Copy(unknown_user_b2a658,i);
@@ -6945,7 +6945,7 @@ bool __fastcall Receive_Host_Map_Preview_00750d10()
 
 
 extern char wol_host_address_debug_7ff904[];
-void __fastcall Unknown_006fa0f0(char *destination,wchar_t const *source,int count);
+void __fastcall WideToCharString_006fa0f0(char *destination,wchar_t const *source,int count);
 void __fastcall Poke_The_Host_00750f60()
 {
     if(unknown_game_mode_a3d298!=4) {
@@ -6971,7 +6971,7 @@ void __fastcall Poke_The_Host_00750f60()
                 UnknownGlobalPacket packet;
                 memset(&packet,0,sizeof(packet));
                 packet.Command=13;
-                Unknown_006fa0f0(packet.Name,unknown_players_a3fa7c[0]->Name,-1);
+                WideToCharString_006fa0f0(packet.Name,unknown_players_a3fa7c[0]->Name,-1);
                 owner=0;
                 for(int i=0;i<unknown_users_b2a728.Count;++i) {
                     unknown_users_b2a728.Get_Copy(unknown_user_b2a658,i);
@@ -11742,7 +11742,7 @@ HRESULT __stdcall CChatEventSink::OnUserList(HRESULT result,WOL::Channel *channe
             if (unknown_channel_b299c0.unknown_00 != 0) {
                 unknown_a72d08=1;
                 if (!unknown_b2ac58) {
-                    HWND window=Find_Dialog_00735940(0xc9);
+                    HWND window=WS_Find_Dialog_00735940(0xc9);
                     Unknown_005cd030(window,true);
                 }
                 Unknown_005c9700();
@@ -12190,7 +12190,7 @@ HRESULT __stdcall CChatEventSink::OnFind(HRESULT result,WOL::Channel *channel)
         if(unknown_wstring_b26944.Length()>0) {
             unknown_names_b29848.Add(unknown_wstring_b26944,status);
             unknown_wstring_b26944.Release();
-            HWND dialog=Find_Dialog_00735940(0x116);
+            HWND dialog=WS_Find_Dialog_00735940(0x116);
             if(dialog) Unknown_00755180(dialog);
         }
         if(unknown_wstring_b26944.Length()>0) {
