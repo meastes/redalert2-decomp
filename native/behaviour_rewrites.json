@@ -1847,16 +1847,6 @@
    "notes": "Scout1161 M20 play-stability sweep trap"
   },
   {
-   "entry": "0x0049EC60",
-   "name": "DisplayClass::Unknown_0049EC60",
-   "origin_class": "unmatched",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m20_wdt.cpp",
-   "source": "pass-6a decompile 0049ec60",
-   "notes": "Scout1161 M20 play-stability sweep trap"
-  },
-  {
    "entry": "0x00542590",
    "name": "Main_Options_Proc",
    "origin_class": "unmatched",
