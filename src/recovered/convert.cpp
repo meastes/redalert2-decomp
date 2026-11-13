@@ -4756,6 +4756,34 @@ void BlitTransLucent25ZReadWrite<unsigned short>::BlitBackward(void *target, voi
 }
 
 
+// BlitPlainXlatAlpha<unsigned short>::BlitBackward (0x00487E90): defined inline in shared/plain_xlat_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransXlatAlpha<unsigned short>::BlitBackward (0x00487F70): defined inline in shared/trans_xlat_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransZRemapXlatAlpha<unsigned short>::BlitBackward (0x00488060): defined inline in shared/trans_remap_xlat_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent75Alpha<unsigned short>::BlitBackward (0x00488160): defined inline in shared/trans_lucent_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent50Alpha<unsigned short>::BlitBackward (0x00488250): defined inline in shared/trans_lucent_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent25Alpha<unsigned short>::BlitBackward (0x00488350): defined inline in shared/trans_lucent_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransXlatWriteAlpha<unsigned short>::BlitBackward (0x004883F0): defined inline in shared/xlat_alpha_blitter.hpp;
+// emitted with the class's vtable.
+
+
 // BlitTransXlatMultWriteAlpha<unsigned short>::BlitBackward (0x00488490): the backward entry forwards through the virtual forward
 // slot, with zero as the last argument.
 template <>
@@ -4796,37 +4824,60 @@ void BlitTranslucent50ZeroAlpha<unsigned short>::BlitBackward(void *target, void
 }
 
 
-// 0x0048c790: function not yet identified
-//
-// Owner: BlitTransXlat<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 32 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048c790(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// BlitTransXlatAlphaZRead<unsigned short>::BlitBackward (0x00488950): defined inline in shared/trans_xlat_alpha_read_blitter.hpp;
+// emitted with the class's vtable.
 
-namespace seed_0048c790 {
 
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" void* Blitter_vtable_0079e52c;
+// BlitTransZRemapXlatAlphaZRead<unsigned short>::BlitBackward (0x00488A80): defined inline in shared/trans_xlat_alpha_read_blitter.hpp;
+// emitted with the class's vtable.
 
-struct Owner_0048c790 { unsigned int * scalar_deleting_destructor_0048c790(unsigned char flags); };
 
-unsigned int * Owner_0048c790::scalar_deleting_destructor_0048c790(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
+// BlitTransLucent75AlphaZRead<unsigned short>::BlitBackward (0x00488BC0): defined inline in shared/trans_xlat_alpha_read_blitter.hpp;
+// emitted with the class's vtable.
 
-}  // namespace seed_0048c790
+
+// BlitTransLucent50AlphaZRead<unsigned short>::BlitBackward (0x00488CF0): defined inline in shared/trans_xlat_alpha_read_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent25AlphaZRead<unsigned short>::BlitBackward (0x00488E30): defined inline in shared/trans_xlat_alpha_read_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent75AlphaZReadWarp<unsigned short>::BlitBackward (0x00488F70): defined inline in shared/trans_lucent_alpha_warp_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent50AlphaZReadWarp<unsigned short>::BlitBackward (0x004890B0): defined inline in shared/trans_lucent_alpha_warp_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent25AlphaZReadWarp<unsigned short>::BlitBackward (0x004891F0): defined inline in shared/trans_lucent_alpha_warp_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransXlatAlphaZReadWrite<unsigned short>::BlitBackward (0x00489310): defined inline in shared/trans_xlat_alpha_depth_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransZRemapXlatAlphaZReadWrite<unsigned short>::BlitBackward (0x00489420): defined inline in shared/trans_remap_xlat_alpha_depth_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent75AlphaZReadWrite<unsigned short>::BlitBackward (0x00489560): defined inline in shared/trans_lucent_alpha_depth_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent50AlphaZReadWrite<unsigned short>::BlitBackward (0x004896A0): defined inline in shared/trans_lucent_alpha_depth_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransLucent25AlphaZReadWrite<unsigned short>::BlitBackward (0x004897E0): defined inline in shared/trans_lucent_alpha_depth_blitter.hpp;
+// emitted with the class's vtable.
+
+
+// BlitTransXlat<unsigned short>'s scalar deleting destructor (0x0048C790): compiler-generated from the class's
+// inline virtual destructor (shared/basic_xlat_blitters.hpp), emitted with its vtable.
 
 
 // 0x0048c7b0: function not yet identified
@@ -4895,1513 +4946,160 @@ unsigned int * Owner_0048c890::scalar_deleting_destructor_0048c890(unsigned char
 }  // namespace seed_0048c890
 
 
-// 0x0048ccf0: function not yet identified
-//
-// Owner: BlitPlainXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048ccf0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048ccf0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitPlainXlatAlpha_unsigned_short_vtable_0079e2bc;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048ccf0 { unsigned int * scalar_deleting_destructor_0048ccf0(unsigned char flags); };
-
-unsigned int * Owner_0048ccf0::scalar_deleting_destructor_0048ccf0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitPlainXlatAlpha_unsigned_short_vtable_0079e2bc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048ccf0
-
-
-// 0x0048cd30: function not yet identified
-//
-// Owner: BlitTransXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cd30(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cd30 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cd30 { unsigned int * scalar_deleting_destructor_0048cd30(unsigned char flags); };
-
-unsigned int * Owner_0048cd30::scalar_deleting_destructor_0048cd30(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cd30
-
-
-// 0x0048cd70: function not yet identified
-//
-// Owner: BlitTransZRemapXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cd70(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cd70 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e29c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cd70 { unsigned int * scalar_deleting_destructor_0048cd70(unsigned char flags); };
-
-unsigned int * Owner_0048cd70::scalar_deleting_destructor_0048cd70(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e29c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
-    self[3] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cd70
-
-
-// 0x0048cdb0: function not yet identified
-//
-// Owner: BlitTransLucent75Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cdb0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cdb0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent75Alpha_unsigned_short_vtable_0079e28c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cdb0 { unsigned int * scalar_deleting_destructor_0048cdb0(unsigned char flags); };
-
-unsigned int * Owner_0048cdb0::scalar_deleting_destructor_0048cdb0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent75Alpha_unsigned_short_vtable_0079e28c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cdb0
-
-
-// 0x0048cdf0: function not yet identified
-//
-// Owner: BlitTransLucent50Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cdf0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cdf0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent50Alpha_unsigned_short_vtable_0079e27c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cdf0 { unsigned int * scalar_deleting_destructor_0048cdf0(unsigned char flags); };
-
-unsigned int * Owner_0048cdf0::scalar_deleting_destructor_0048cdf0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent50Alpha_unsigned_short_vtable_0079e27c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cdf0
-
-
-// 0x0048ce30: function not yet identified
-//
-// Owner: BlitTransLucent25Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048ce30(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048ce30 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent25Alpha_unsigned_short_vtable_0079e26c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048ce30 { unsigned int * scalar_deleting_destructor_0048ce30(unsigned char flags); };
-
-unsigned int * Owner_0048ce30::scalar_deleting_destructor_0048ce30(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent25Alpha_unsigned_short_vtable_0079e26c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048ce30
-
-
-// 0x0048ce70: function not yet identified
-//
-// Owner: BlitTransXlatWriteAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 32 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048ce70(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048ce70 {
-
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048ce70 { unsigned int * scalar_deleting_destructor_0048ce70(unsigned char flags); };
-
-unsigned int * Owner_0048ce70::scalar_deleting_destructor_0048ce70(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048ce70
-
-
-// 0x0048cf10: function not yet identified
-//
-// Owner: BlitTransXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cf10(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cf10 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransXlatAlphaZRead_unsigned_short_vtable_0079e20c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cf10 { unsigned int * scalar_deleting_destructor_0048cf10(unsigned char flags); };
-
-unsigned int * Owner_0048cf10::scalar_deleting_destructor_0048cf10(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransXlatAlphaZRead_unsigned_short_vtable_0079e20c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cf10
-
-
-// 0x0048cf50: function not yet identified
-//
-// Owner: BlitTransZRemapXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cf50(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cf50 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079e1fc;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cf50 { unsigned int * scalar_deleting_destructor_0048cf50(unsigned char flags); };
-
-unsigned int * Owner_0048cf50::scalar_deleting_destructor_0048cf50(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079e1fc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
-    self[3] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cf50
-
-
-// 0x0048cf90: function not yet identified
-//
-// Owner: BlitTransLucent75AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cf90(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cf90 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent75AlphaZRead_unsigned_short_vtable_0079e1ec;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cf90 { unsigned int * scalar_deleting_destructor_0048cf90(unsigned char flags); };
-
-unsigned int * Owner_0048cf90::scalar_deleting_destructor_0048cf90(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent75AlphaZRead_unsigned_short_vtable_0079e1ec);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cf90
-
-
-// 0x0048cfd0: function not yet identified
-//
-// Owner: BlitTransLucent50AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cfd0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048cfd0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent50AlphaZRead_unsigned_short_vtable_0079e1dc;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048cfd0 { unsigned int * scalar_deleting_destructor_0048cfd0(unsigned char flags); };
-
-unsigned int * Owner_0048cfd0::scalar_deleting_destructor_0048cfd0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent50AlphaZRead_unsigned_short_vtable_0079e1dc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048cfd0
-
-
-// 0x0048d010: function not yet identified
-//
-// Owner: BlitTransLucent25AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d010(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d010 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent25AlphaZRead_unsigned_short_vtable_0079e1cc;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d010 { unsigned int * scalar_deleting_destructor_0048d010(unsigned char flags); };
-
-unsigned int * Owner_0048d010::scalar_deleting_destructor_0048d010(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent25AlphaZRead_unsigned_short_vtable_0079e1cc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d010
-
-
-// 0x0048d050: function not yet identified
-//
-// Owner: BlitTransLucent75AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d050(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d050 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079e1bc;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d050 { unsigned int * scalar_deleting_destructor_0048d050(unsigned char flags); };
-
-unsigned int * Owner_0048d050::scalar_deleting_destructor_0048d050(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079e1bc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d050
-
-
-// 0x0048d090: function not yet identified
-//
-// Owner: BlitTransLucent50AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d090(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d090 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079e1ac;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d090 { unsigned int * scalar_deleting_destructor_0048d090(unsigned char flags); };
-
-unsigned int * Owner_0048d090::scalar_deleting_destructor_0048d090(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079e1ac);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d090
-
-
-// 0x0048d0d0: function not yet identified
-//
-// Owner: BlitTransLucent25AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d0d0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d0d0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079e19c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d0d0 { unsigned int * scalar_deleting_destructor_0048d0d0(unsigned char flags); };
-
-unsigned int * Owner_0048d0d0::scalar_deleting_destructor_0048d0d0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079e19c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d0d0
-
-
-// 0x0048d110: function not yet identified
-//
-// Owner: BlitTransXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d110(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d110 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079e18c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d110 { unsigned int * scalar_deleting_destructor_0048d110(unsigned char flags); };
-
-unsigned int * Owner_0048d110::scalar_deleting_destructor_0048d110(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079e18c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d110
-
-
-// 0x0048d150: function not yet identified
-//
-// Owner: BlitTransZRemapXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d150(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d150 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079e17c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d150 { unsigned int * scalar_deleting_destructor_0048d150(unsigned char flags); };
-
-unsigned int * Owner_0048d150::scalar_deleting_destructor_0048d150(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079e17c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
-    self[3] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d150
-
-
-// 0x0048d190: function not yet identified
-//
-// Owner: BlitTransLucent75AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d190(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d190 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079e16c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d190 { unsigned int * scalar_deleting_destructor_0048d190(unsigned char flags); };
-
-unsigned int * Owner_0048d190::scalar_deleting_destructor_0048d190(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079e16c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d190
-
-
-// 0x0048d1d0: function not yet identified
-//
-// Owner: BlitTransLucent50AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d1d0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d1d0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079e15c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d1d0 { unsigned int * scalar_deleting_destructor_0048d1d0(unsigned char flags); };
-
-unsigned int * Owner_0048d1d0::scalar_deleting_destructor_0048d1d0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079e15c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d1d0
-
-
-// 0x0048d210: function not yet identified
-//
-// Owner: BlitTransLucent25AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d210(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d210 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* BlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079e14c;
-extern "C" void* Blitter_vtable_0079e52c;
-
-struct Owner_0048d210 { unsigned int * scalar_deleting_destructor_0048d210(unsigned char flags); };
-
-unsigned int * Owner_0048d210::scalar_deleting_destructor_0048d210(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&BlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079e14c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&Blitter_vtable_0079e52c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d210
-
-
-// 0x0048d250: function not yet identified
-//
-// Owner: RLEBlitTransXlat<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 32 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d250(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d250 {
-
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d250 { unsigned int * scalar_deleting_destructor_0048d250(unsigned char flags); };
-
-unsigned int * Owner_0048d250::scalar_deleting_destructor_0048d250(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d250
-
-
-// 0x0048d4f0: function not yet identified
-//
-// Owner: RLEBlitTransXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d4f0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d4f0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransXlatAlpha_unsigned_short_vtable_0079e044;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d4f0 { unsigned int * scalar_deleting_destructor_0048d4f0(unsigned char flags); };
-
-unsigned int * Owner_0048d4f0::scalar_deleting_destructor_0048d4f0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransXlatAlpha_unsigned_short_vtable_0079e044);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d4f0
-
-
-// 0x0048d530: function not yet identified
-//
-// Owner: RLEBlitTransZRemapXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d530(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d530 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e038;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d530 { unsigned int * scalar_deleting_destructor_0048d530(unsigned char flags); };
-
-unsigned int * Owner_0048d530::scalar_deleting_destructor_0048d530(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e038);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
-    self[3] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d530
-
-
-// 0x0048d570: function not yet identified
-//
-// Owner: RLEBlitTransLucent75Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d570(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d570 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent75Alpha_unsigned_short_vtable_0079e02c;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d570 { unsigned int * scalar_deleting_destructor_0048d570(unsigned char flags); };
-
-unsigned int * Owner_0048d570::scalar_deleting_destructor_0048d570(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent75Alpha_unsigned_short_vtable_0079e02c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d570
-
-
-// 0x0048d5b0: function not yet identified
-//
-// Owner: RLEBlitTransLucent50Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d5b0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d5b0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent50Alpha_unsigned_short_vtable_0079e020;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d5b0 { unsigned int * scalar_deleting_destructor_0048d5b0(unsigned char flags); };
-
-unsigned int * Owner_0048d5b0::scalar_deleting_destructor_0048d5b0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent50Alpha_unsigned_short_vtable_0079e020);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d5b0
-
-
-// 0x0048d5f0: function not yet identified
-//
-// Owner: RLEBlitTransLucent25Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d5f0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d5f0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent25Alpha_unsigned_short_vtable_0079e014;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d5f0 { unsigned int * scalar_deleting_destructor_0048d5f0(unsigned char flags); };
-
-unsigned int * Owner_0048d5f0::scalar_deleting_destructor_0048d5f0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent25Alpha_unsigned_short_vtable_0079e014);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d5f0
-
-
-// 0x0048d630: function not yet identified
-//
-// Owner: RLEBlitTransXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d630(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d630 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransXlatAlphaZRead_unsigned_short_vtable_0079e008;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d630 { unsigned int * scalar_deleting_destructor_0048d630(unsigned char flags); };
-
-unsigned int * Owner_0048d630::scalar_deleting_destructor_0048d630(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransXlatAlphaZRead_unsigned_short_vtable_0079e008);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d630
-
-
-// 0x0048d670: function not yet identified
-//
-// Owner: RLEBlitTransZRemapXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d670(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d670 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079dffc;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d670 { unsigned int * scalar_deleting_destructor_0048d670(unsigned char flags); };
-
-unsigned int * Owner_0048d670::scalar_deleting_destructor_0048d670(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079dffc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
-    self[3] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d670
-
-
-// 0x0048d6b0: function not yet identified
-//
-// Owner: RLEBlitTransLucent75AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d6b0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d6b0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent75AlphaZRead_unsigned_short_vtable_0079dff0;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d6b0 { unsigned int * scalar_deleting_destructor_0048d6b0(unsigned char flags); };
-
-unsigned int * Owner_0048d6b0::scalar_deleting_destructor_0048d6b0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent75AlphaZRead_unsigned_short_vtable_0079dff0);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d6b0
-
-
-// 0x0048d6f0: function not yet identified
-//
-// Owner: RLEBlitTransLucent50AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d6f0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d6f0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent50AlphaZRead_unsigned_short_vtable_0079dfe4;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d6f0 { unsigned int * scalar_deleting_destructor_0048d6f0(unsigned char flags); };
-
-unsigned int * Owner_0048d6f0::scalar_deleting_destructor_0048d6f0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent50AlphaZRead_unsigned_short_vtable_0079dfe4);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d6f0
-
-
-// 0x0048d730: function not yet identified
-//
-// Owner: RLEBlitTransLucent25AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d730(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d730 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent25AlphaZRead_unsigned_short_vtable_0079dfd8;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d730 { unsigned int * scalar_deleting_destructor_0048d730(unsigned char flags); };
-
-unsigned int * Owner_0048d730::scalar_deleting_destructor_0048d730(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent25AlphaZRead_unsigned_short_vtable_0079dfd8);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d730
-
-
-// 0x0048d770: function not yet identified
-//
-// Owner: RLEBlitTransLucent75AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d770(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d770 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079dfcc;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d770 { unsigned int * scalar_deleting_destructor_0048d770(unsigned char flags); };
-
-unsigned int * Owner_0048d770::scalar_deleting_destructor_0048d770(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079dfcc);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d770
-
-
-// 0x0048d7b0: function not yet identified
-//
-// Owner: RLEBlitTransLucent50AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d7b0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d7b0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079dfc0;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d7b0 { unsigned int * scalar_deleting_destructor_0048d7b0(unsigned char flags); };
-
-unsigned int * Owner_0048d7b0::scalar_deleting_destructor_0048d7b0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079dfc0);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d7b0
-
-
-// 0x0048d7f0: function not yet identified
-//
-// Owner: RLEBlitTransLucent25AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d7f0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d7f0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079dfb4;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d7f0 { unsigned int * scalar_deleting_destructor_0048d7f0(unsigned char flags); };
-
-unsigned int * Owner_0048d7f0::scalar_deleting_destructor_0048d7f0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079dfb4);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d7f0
-
-
-// 0x0048d830: function not yet identified
-//
-// Owner: RLEBlitTransXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d830(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d830 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079dfa8;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d830 { unsigned int * scalar_deleting_destructor_0048d830(unsigned char flags); };
-
-unsigned int * Owner_0048d830::scalar_deleting_destructor_0048d830(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079dfa8);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d830
-
-
-// 0x0048d870: function not yet identified
-//
-// Owner: RLEBlitTransZRemapXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d870(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d870 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079df9c;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d870 { unsigned int * scalar_deleting_destructor_0048d870(unsigned char flags); };
-
-unsigned int * Owner_0048d870::scalar_deleting_destructor_0048d870(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079df9c);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
-    self[3] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d870
-
-
-// 0x0048d8b0: function not yet identified
-//
-// Owner: RLEBlitTransLucent75AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d8b0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d8b0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079df90;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d8b0 { unsigned int * scalar_deleting_destructor_0048d8b0(unsigned char flags); };
-
-unsigned int * Owner_0048d8b0::scalar_deleting_destructor_0048d8b0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079df90);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d8b0
-
-
-// 0x0048d8f0: function not yet identified
-//
-// Owner: RLEBlitTransLucent50AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d8f0(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d8f0 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079df84;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d8f0 { unsigned int * scalar_deleting_destructor_0048d8f0(unsigned char flags); };
-
-unsigned int * Owner_0048d8f0::scalar_deleting_destructor_0048d8f0(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079df84);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d8f0
-
-
-// 0x0048d930: function not yet identified
-//
-// Owner: RLEBlitTransLucent25AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
-// Body: 59 bytes (frozen inventory bound).
-// Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d930(undefined4 *param_1,byte param_2)
-// Callees with accepted source:
-//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
-
-namespace seed_0048d930 {
-
-struct Callee_0041e510 { void Deinit_0041e510(int); };
-extern void  operator_delete_00781d3b(unsigned int);
-extern "C" unsigned int AlphaLightingRemapInit_008315b8;
-extern "C" void* RLEBlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079df78;
-extern "C" void* RLEBlitter_vtable_0079e53c;
-
-struct Owner_0048d930 { unsigned int * scalar_deleting_destructor_0048d930(unsigned char flags); };
-
-unsigned int * Owner_0048d930::scalar_deleting_destructor_0048d930(unsigned char flags)
-{
-    unsigned int * self = (unsigned int *)this;
-    *self = (unsigned int)(&RLEBlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079df78);
-    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
-    self[2] = 0;
-    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
-    if ((flags & 1) != 0) {
-        operator_delete_00781d3b((unsigned int)(self));
-    }
-    return self;
-}
-
-}  // namespace seed_0048d930
+// BlitPlainXlatAlpha<unsigned short>'s scalar deleting destructor (0x0048CCF0): compiler-generated from the class's
+// inline virtual destructor (shared/plain_xlat_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransXlatAlpha<unsigned short>'s scalar deleting destructor (0x0048CD30): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransZRemapXlatAlpha<unsigned short>'s scalar deleting destructor (0x0048CD70): compiler-generated from the class's
+// inline virtual destructor (shared/trans_remap_xlat_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent75Alpha<unsigned short>'s scalar deleting destructor (0x0048CDB0): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent50Alpha<unsigned short>'s scalar deleting destructor (0x0048CDF0): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent25Alpha<unsigned short>'s scalar deleting destructor (0x0048CE30): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransXlatWriteAlpha<unsigned short>'s scalar deleting destructor (0x0048CE70): compiler-generated from the class's
+// inline virtual destructor (shared/xlat_alpha_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransXlatAlphaZRead<unsigned short>'s scalar deleting destructor (0x0048CF10): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_read_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransZRemapXlatAlphaZRead<unsigned short>'s scalar deleting destructor (0x0048CF50): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_read_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent75AlphaZRead<unsigned short>'s scalar deleting destructor (0x0048CF90): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_read_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent50AlphaZRead<unsigned short>'s scalar deleting destructor (0x0048CFD0): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_read_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent25AlphaZRead<unsigned short>'s scalar deleting destructor (0x0048D010): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_read_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent75AlphaZReadWarp<unsigned short>'s scalar deleting destructor (0x0048D050): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_warp_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent50AlphaZReadWarp<unsigned short>'s scalar deleting destructor (0x0048D090): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_warp_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent25AlphaZReadWarp<unsigned short>'s scalar deleting destructor (0x0048D0D0): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_warp_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransXlatAlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D110): compiler-generated from the class's
+// inline virtual destructor (shared/trans_xlat_alpha_depth_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransZRemapXlatAlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D150): compiler-generated from the class's
+// inline virtual destructor (shared/trans_remap_xlat_alpha_depth_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent75AlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D190): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_depth_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent50AlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D1D0): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_depth_blitter.hpp), emitted with its vtable.
+
+
+// BlitTransLucent25AlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D210): compiler-generated from the class's
+// inline virtual destructor (shared/trans_lucent_alpha_depth_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransXlat<unsigned short>'s scalar deleting destructor (0x0048D250): compiler-generated from the class's
+// inline virtual destructor (shared/rle_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransXlatAlpha<unsigned short>'s scalar deleting destructor (0x0048D4F0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransZRemapXlatAlpha<unsigned short>'s scalar deleting destructor (0x0048D530): compiler-generated from the class's
+// inline virtual destructor (shared/rle_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent75Alpha<unsigned short>'s scalar deleting destructor (0x0048D570): compiler-generated from the class's
+// inline virtual destructor (shared/rle_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent50Alpha<unsigned short>'s scalar deleting destructor (0x0048D5B0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent25Alpha<unsigned short>'s scalar deleting destructor (0x0048D5F0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_blitter.hpp), emitted with its vtable.
+
+
+// RLEBlitTransXlatAlphaZRead<unsigned short>'s scalar deleting destructor (0x0048D630): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransZRemapXlatAlphaZRead<unsigned short>'s scalar deleting destructor (0x0048D670): compiler-generated from the class's
+// inline virtual destructor (shared/rle_active_alpha_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent75AlphaZRead<unsigned short>'s scalar deleting destructor (0x0048D6B0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent50AlphaZRead<unsigned short>'s scalar deleting destructor (0x0048D6F0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent25AlphaZRead<unsigned short>'s scalar deleting destructor (0x0048D730): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent75AlphaZReadWarp<unsigned short>'s scalar deleting destructor (0x0048D770): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent50AlphaZReadWarp<unsigned short>'s scalar deleting destructor (0x0048D7B0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent25AlphaZReadWarp<unsigned short>'s scalar deleting destructor (0x0048D7F0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransXlatAlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D830): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransZRemapXlatAlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D870): compiler-generated from the class's
+// inline virtual destructor (shared/rle_active_alpha_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent75AlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D8B0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent50AlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D8F0): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
+
+
+// RLEBlitTransLucent25AlphaZReadWrite<unsigned short>'s scalar deleting destructor (0x0048D930): compiler-generated from the class's
+// inline virtual destructor (shared/rle_alpha_blend_depth.hpp), emitted with its vtable.
 
 
 // BlitTransXlat<unsigned short>::BlitBackward (0x00486210): the backward entry forwards through the virtual forward
