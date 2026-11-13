@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "e2a3d38bede1ab36b386e5a308a8eeae4f3d6313e003dde74cfe40fc5a43ce4e",
-    "historical_acceptance_sha256": "d8e83a6af16fc3e75f9f1c6281da9e7110b919a3af729cd609233e2a957de33f"
+    "historical_population_sha256": "e116fd6898a0bca310735c88ff16b0afdaec9f37d07d177fa2cccf0b5ab3a713",
+    "historical_acceptance_sha256": "0ad2cd9811d228c916a36345e0b6e6c017845303ac2b753d10f4ee55e3b6b48c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -13873,7 +13873,7 @@
     "?Sum@CounterClass@@QBEHXZ": 4791696,
     "?unknown_compare_descending_60_00465f20@@YAHPBX0@Z": 4611872,
     "?unknown_compare_descending_60_005aae10@@YAHPBX0@Z": 5942800,
-    "?unknown_frame_extent_0052dfa0@UnknownImageOwner_0052dfa0@@QAEHH@Z": 5431200,
+    "?Get_Y_Offset@IsometricTileTypeClass@@QAEHH@Z": 5431200,
     "?Audio_Queue_Partner@@YIPAUAudioQueue@@PAU1@@Z": 4231776,
     "?unknown_release_and_delete_00402170@@YIXPAUUnknownComHolder_00402170@@@Z": 4202864,
     "?unknown_send_byte_message_005e1fb0@@YIXPAUHWND__@@E@Z": 6168496,
@@ -13929,7 +13929,7 @@
     "??_C@_04ONPB@Hey?$CB?$AA@": 8215664,
     "?unknown_combo_selected_data_005c99d0@@YIHPAUHWND__@@HH@Z": 6068688,
     "?unknown_load_alloc_data_00495550@@YIPAXAAVFileClass@@@Z": 4805968,
-    "?unknown_frame_table_value_00529300@UnknownImageOwner_00529300@@QAEHH@Z": 5411584,
+    "?Land_Type@IsometricTileTypeClass@@QAEHH@Z": 5411584,
     "?unknown_table_7de4ec@@3PAHA": 8250604,
     "?unknown_set_dialog_wide_text_005c3450@@YIXPAUHWND__@@PAUUnknownTextOwner_005c3450@@@Z": 6042704,
     "?unknown_text_770430@UnknownWideText_005c3450@@QBEPBGXZ": 7799856,
@@ -22852,7 +22852,6 @@
     "?unknown_tileset_a52f04@@3HA": 10825476,
     "?unknown_tileset_a6cb78@@3HA": 10931064,
     "?Kill_Illegal_Occupiers@CellClass@@QAEXXZ": 4705296,
-    "?Land_Type@IsometricTileTypeClass@@QAEHH@Z": 5411584,
     "?Debug_Draw_Occupier_Links@Tactical@@QAEXXZ": 6993936,
     "?Draw_Objects@Tactical@@QAEX_N@Z": 6984688,
     "?Missing_Glyph@BitFontClass@@QAEPAXPAG@Z": 4398928,

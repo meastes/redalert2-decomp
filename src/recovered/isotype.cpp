@@ -157,57 +157,18 @@ IsometricTileTypeClass::~IsometricTileTypeClass()
 }
 
 
-// int UnknownImageOwner_00529300::unknown_frame_table_value(int frame) -- 0x00529300
-// Purpose: asks the object (virtual slot 39, +0x9C: the image data) for the
-// frame record of `frame` modulo the frame count and returns the entry of
-// the int table at 0x007DE4EC selected by the record's signed byte at
-// +0x29; 0 without image or record. No direct callers. Owner and record
-// types not identified (same image shape as 0x0052DFA0).
+// int IsometricTileTypeClass::Land_Type(int tile) -- 0x00529300
+// The land type of sub tile `tile` (TibSun Land_Type): the image's cell record for the tile,
+// its index modulo the image's cell count, selects an entry of the land table at 0x007DE4EC
+// by the record's signed byte at +0x29; 0 without image or record.
 
 extern int unknown_table_7de4ec[];
 
-struct UnknownFrame_00529300 {
-    int unknown_00;
-    int unknown_04;
-    int unknown_08[4];
-    int unknown_18;
-    int unknown_1c[2];
-    unsigned char unknown_flags_24;
-    char unknown_25[4];
-    signed char unknown_29;
-};
-
-struct UnknownImage_00529300 {
-    int unknown_count_a;
-    int unknown_count_b;
-    int unknown_08[2];
-    UnknownFrame_00529300 *frames[1];    // +0x10
-};
-
-class UnknownImageOwner_00529300 {
-public:
-    virtual void unknown_slot00(); virtual void unknown_slot01(); virtual void unknown_slot02();
-    virtual void unknown_slot03(); virtual void unknown_slot04(); virtual void unknown_slot05();
-    virtual void unknown_slot06(); virtual void unknown_slot07(); virtual void unknown_slot08();
-    virtual void unknown_slot09(); virtual void unknown_slot10(); virtual void unknown_slot11();
-    virtual void unknown_slot12(); virtual void unknown_slot13(); virtual void unknown_slot14();
-    virtual void unknown_slot15(); virtual void unknown_slot16(); virtual void unknown_slot17();
-    virtual void unknown_slot18(); virtual void unknown_slot19(); virtual void unknown_slot20();
-    virtual void unknown_slot21(); virtual void unknown_slot22(); virtual void unknown_slot23();
-    virtual void unknown_slot24(); virtual void unknown_slot25(); virtual void unknown_slot26();
-    virtual void unknown_slot27(); virtual void unknown_slot28(); virtual void unknown_slot29();
-    virtual void unknown_slot30(); virtual void unknown_slot31(); virtual void unknown_slot32();
-    virtual void unknown_slot33(); virtual void unknown_slot34(); virtual void unknown_slot35();
-    virtual void unknown_slot36(); virtual void unknown_slot37(); virtual void unknown_slot38();
-    virtual UnknownImage_00529300 *unknown_image_slot39();    // +0x9C
-    int unknown_frame_table_value_00529300(int frame);
-};
-
-int UnknownImageOwner_00529300::unknown_frame_table_value_00529300(int frame)
+int IsometricTileTypeClass::Land_Type(int tile)
 {
-    UnknownImage_00529300 *image = unknown_image_slot39();
+    IsoTileImageStruct const *image = (IsoTileImageStruct const *)Get_Image_Data();
     if (image != 0) {
-        UnknownFrame_00529300 *record = image->frames[frame % (image->unknown_count_b * image->unknown_count_a)];
+        IsoTileCellStruct const *record = (IsoTileCellStruct const *)image->Tiles[tile % (image->unknown_00[1] * image->unknown_00[0])];
         if (record != 0) {
             return unknown_table_7de4ec[record->unknown_29];
         }
@@ -2185,53 +2146,16 @@ void __fastcall FUN_0052df40(int param_1, int param_2, int *param_3, int *param_
 }  // namespace seed_0052df40
 
 
-// int UnknownImageOwner_0052dfa0::unknown_frame_extent(int frame) -- 0x0052DFA0
-// Purpose: asks the object (virtual slot 39, +0x9C) for its image data and
-// returns entry +0x18 minus entry +0x04 of the given frame record when the
-// frame exists and its flag bit 0 (+0x24) is set; 0 otherwise. No direct
-// callers (alignment-bounded entry). Owner and record types not identified.
-struct UnknownFrame_0052dfa0 {
-    int unknown_00;
-    int unknown_04;
-    int unknown_08[4];
-    int unknown_18;
-    int unknown_1c[2];
-    unsigned char unknown_flags_24;
-};
-
-struct UnknownImage_0052dfa0 {
-    int unknown_count_a;
-    int unknown_count_b;
-    int unknown_08[2];
-    UnknownFrame_0052dfa0 *frames[1];    // +0x10
-};
-
-class UnknownImageOwner_0052dfa0 {
-public:
-    virtual void unknown_slot00(); virtual void unknown_slot01(); virtual void unknown_slot02();
-    virtual void unknown_slot03(); virtual void unknown_slot04(); virtual void unknown_slot05();
-    virtual void unknown_slot06(); virtual void unknown_slot07(); virtual void unknown_slot08();
-    virtual void unknown_slot09(); virtual void unknown_slot10(); virtual void unknown_slot11();
-    virtual void unknown_slot12(); virtual void unknown_slot13(); virtual void unknown_slot14();
-    virtual void unknown_slot15(); virtual void unknown_slot16(); virtual void unknown_slot17();
-    virtual void unknown_slot18(); virtual void unknown_slot19(); virtual void unknown_slot20();
-    virtual void unknown_slot21(); virtual void unknown_slot22(); virtual void unknown_slot23();
-    virtual void unknown_slot24(); virtual void unknown_slot25(); virtual void unknown_slot26();
-    virtual void unknown_slot27(); virtual void unknown_slot28(); virtual void unknown_slot29();
-    virtual void unknown_slot30(); virtual void unknown_slot31(); virtual void unknown_slot32();
-    virtual void unknown_slot33(); virtual void unknown_slot34(); virtual void unknown_slot35();
-    virtual void unknown_slot36(); virtual void unknown_slot37(); virtual void unknown_slot38();
-    virtual UnknownImage_0052dfa0 *unknown_image_slot39();    // +0x9C
-    int unknown_frame_extent_0052dfa0(int frame);
-};
-
-int UnknownImageOwner_0052dfa0::unknown_frame_extent_0052dfa0(int frame)
+// int IsometricTileTypeClass::Get_Y_Offset(int tile) -- 0x0052DFA0
+// How far the tile's extra (cliff) image starts below the tile itself: ExtraY - Y of the
+// cell record when the record has extra data; 0 otherwise (TibSun Get_Y_Offset).
+int IsometricTileTypeClass::Get_Y_Offset(int tile)
 {
-    UnknownImage_0052dfa0 *image = unknown_image_slot39();
-    if (image != 0 && frame < image->unknown_count_b * image->unknown_count_a) {
-        UnknownFrame_0052dfa0 *record = image->frames[frame];
-        if (record != 0 && (record->unknown_flags_24 & 1) != 0) {
-            return record->unknown_18 - record->unknown_04;
+    IsoTileImageStruct const *image = (IsoTileImageStruct const *)Get_Image_Data();
+    if (image != 0 && tile < image->unknown_00[1] * image->unknown_00[0]) {
+        IsoTileCellStruct const *record = (IsoTileCellStruct const *)image->Tiles[tile];
+        if (record != 0 && record->IsHasExtraData) {
+            return record->ExtraY - record->Y;
         }
     }
     return 0;
