@@ -37,6 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from coff import Coff
 import catalog_io
+from verify_manifest import hierarchy_bit_only
 
 MODULES = REPOSITORY / 'manifests/original_target/modules.json'
 MAPS = REPOSITORY / 'manifests/original_target/modules'
@@ -115,12 +116,17 @@ def prove_data(coff, bindings, original, module_code):
         if unbound is not None:
             failures.append(dict(section=index, symbol=first, reason='relocation target unbound: ' + unbound))
             continue
+        known = False
         try:
             same = bytes(data) == original(base, len(data))
+            if not same and hierarchy_bit_only(first, bytes(data), original(base, len(data))):
+                same = known = True     # DECISIONS "Class hierarchy descriptor ambiguous bit"
         except ValueError:
             same = False
         record = dict(address=base, bytes=len(data), names=[n for _, n in names], kind=section_kind([first]),
                       section=index, locator=bool(locator), align=section_alignment(section['flags']))
+        if known:
+            record['known_difference'] = 'hierarchy ambiguous bit'
         (copies if same else failures).append(record if same else dict(record, reason='bytes differ from the original'))
     return copies, failures
 
@@ -164,6 +170,10 @@ def coverage(copies, ranges, original):
         inside.extend(rows)
     outside = [c for c in copies if id(c) not in used]
     return results, outside
+
+
+def known_field(copy):
+    return {'known_difference': copy['known_difference']} if copy.get('known_difference') else {}
 
 
 def module_rows(catalog, source):
@@ -218,10 +228,12 @@ def ledger(build_dir, catalog, original, modules):
                        padding_bytes=r['padding_bytes']) for r in rows],
             code_bytes=sum(r['full_extent_bytes'] for r in rows),
             data=[dict(symbol=c['names'][0], address='%08x' % c['address'], bytes=c['bytes'],
-                       kind=c['kind'], section=c['section']) for c in sorted(copies, key=lambda c: c['address'])],
+                       kind=c['kind'], section=c['section'], **known_field(c))
+                  for c in sorted(copies, key=lambda c: c['address'])],
             data_ranges=ranges, data_bytes_proven=sum(r['proven_bytes'] for r in ranges),
             data_complete=all(r['complete'] for r in ranges),
-            kept_elsewhere=[dict(symbol=c['names'][0], address='%08x' % c['address'], bytes=c['bytes'], kind=c['kind'])
+            kept_elsewhere=[dict(symbol=c['names'][0], address='%08x' % c['address'], bytes=c['bytes'], kind=c['kind'],
+                                 **known_field(c))
                             for c in sorted(outside, key=lambda c: c['address'])],
             failures=failures,
             references_in=references_into(catalog, rows, item['ranges']),

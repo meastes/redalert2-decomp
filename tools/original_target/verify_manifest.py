@@ -40,6 +40,16 @@ def extent_difference(actual, expected, va):
         va, first, len(actual), len(expected), actual[first:first + 8].hex(), expected[first:first + 8].hex())
 
 
+def hierarchy_bit_only(name, emitted, original):
+    """True when a class hierarchy descriptor (??_R3) differs from the original only in bit 4
+    (0x4, "ambiguous") of its attributes word at offset 4."""
+    if not name.startswith('??_R3') or len(emitted) != len(original) or len(emitted) < 8:
+        return False
+    if emitted[:4] != original[:4] or emitted[8:] != original[8:]:
+        return False
+    return (struct.unpack_from('<I', emitted, 4)[0] ^ struct.unpack_from('<I', original, 4)[0]) == 4
+
+
 def longest_prefix_binding(references, name):
     """The address a symbol-prefix binding gives `name`, or None.
 
@@ -568,6 +578,12 @@ class Audit:
             same = bytes(data) == self.original(address, len(data))
         except ValueError:
             return False
+        if not same and hierarchy_bit_only(names[0], bytes(data), self.original(address, len(data))):
+            # docs/DECISIONS.md "Class hierarchy descriptor ambiguous bit": VC6 SP3 writes bit 4 of
+            # a ??_R3 attributes word from uninitialised memory; that one bit keeps the
+            # original's value, recorded per structure (rtti_known_differences), never credited.
+            self.__dict__.setdefault('rtti_known_differences', {})[names[0]] = '%08x' % (address + start)
+            same = True
         if not same and names[0].startswith('??_7'):
             self.record_vtable_mismatch(names[0], address, start, bytes(data), section, coff)
         if same and (names[0] in rtti or vtable is not None):
@@ -1086,6 +1102,8 @@ class Audit:
                     compiler_generated_kept_elsewhere=sorted(set(getattr(self, 'kept_elsewhere_omitted', []))),
                     **({'rtti_original_copies': {n: '%08x' % a for n, a in sorted(self.rtti_original_copies.items())}}
                        if getattr(self, 'rtti_original_copies', None) else {}),
+                    **({'rtti_known_differences': dict(sorted(self.rtti_known_differences.items()))}
+                       if getattr(self, 'rtti_known_differences', None) else {}),
                     **({'data_original_copies': {n: '%08x' % a for n, a in sorted(self.data_original_copies.items())}}
                        if getattr(self, 'data_original_copies', None) else {}))
 

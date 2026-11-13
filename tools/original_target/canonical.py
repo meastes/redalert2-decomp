@@ -849,7 +849,8 @@ class CanonicalAudit(Audit):
 
 
 # Audit state that rows add to and that the report or later steps read.
-RECORDED = ('discarded_outputs', 'rtti_original_copies', 'data_original_copies', 'kept_elsewhere_omitted')
+RECORDED = ('discarded_outputs', 'rtti_original_copies', 'data_original_copies', 'rtti_known_differences',
+            'kept_elsewhere_omitted')
 _WORKER = None
 
 
@@ -906,7 +907,7 @@ def _audit_group(task):
     audit, path = _WORKER
     index, start, length, rows = task
     log = []
-    for name in RECORDED[:3]:
+    for name in RECORDED[:4]:
         setattr(audit, name, _Recorder(name, log, audit))
     audit.kept_elsewhere_omitted = _RecordedList('kept_elsewhere_omitted', log, audit)
     if not isinstance(audit.blobs, _LoggedBlobs):
