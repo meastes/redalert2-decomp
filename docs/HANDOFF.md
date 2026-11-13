@@ -29,6 +29,12 @@ Earlier owner periods are in [history/](history/).
 - Windows: codex1 transliteration then the 30 placeholder redefinitions (ROUTE_A_OWN_JOINS.md); codex4 native Windows exe smoke test (drop/native-win-508a6b96f), then native re-checks. Re-key coordination paths only with rename_files.py rekey-text --scope assignments --scope status.
 - Known flakes under load: native-enhancements-frames (ORIGINAL frame 0, dialog area) and native-census timeout; both pass alone. Hand to the native lane.
 
+## NAMING_RESIDUALS (placeholder views kept; owner ruling 2026-11-13: merge into the existing class only when no accepted row flips, no re-roll)
+
+- Coord (CoordStruct::As_Cell 0x00413770; placeholder Div256PairSource_00413770, coordinates/): the member's declaration and its inline body share the RA2_COORD_AS_CELL switch in coord.hpp, so a row file cannot define the out-of-line copy without redefining the inline one or a stand-in CoordStruct. Belongs with the unit that emits the copy (a Route A join), or with a coord.hpp split of declaration and body.
+- FoggedObjectClass (Get_Cell 0x004C2040, slot 24; placeholder Div256PairSource_004c2040): defining it under fogged_object.hpp in its population (population-37, shared with 0x00413770) emits header static initialisers (.CRT$XCU, $S30/$S33/$S36): both rows of the population are refused.
+- BaseClass (Get_Node(Cell const &) 0x0042C350; placeholder Unknown42C350Table in base/Unknown42C350Table_Find.cpp): the TibSun body matches, but the new overload in base.hpp flips queue.cpp 0x0062A360 (8 bytes).
+
 ## Owner state (2026-11-04 01:30Z): start here
 
 - **Numbers.** 80.68% matched .text (see STATUS.md), up from 67.38% at the account switch below. The queue is empty; [STATUS.md](STATUS.md) has current figures.
