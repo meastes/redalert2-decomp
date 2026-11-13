@@ -1,4 +1,4 @@
-// void UnknownIDSource::Compute_CRC(WWCRCEngine &crc) const (0x00662E00)
+// void ScenarioClass::Compute_CRC(WWCRCEngine &crc) const (0x00662E00)
 // Adds the scenario's name, movies, timers and lighting settings to a CRC.
 // @ref ??RWWCRCEngine@@QAEXPBD@Z=00493f90
 // @ref ??RWWCRCEngine@@QAEXJ@Z=00493f30
@@ -8,7 +8,7 @@
 #include "shared/id_source.hpp"
 #include "shared/wwcrc_engine.hpp"
 
-void UnknownIDSource::Compute_CRC(WWCRCEngine &crc) const
+void ScenarioClass::Compute_CRC(WWCRCEngine &crc) const
 {
     crc(UIName);
     crc((long)IntroMovie);

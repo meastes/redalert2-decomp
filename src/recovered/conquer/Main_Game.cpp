@@ -31,9 +31,9 @@
 // @ref ??_C@_0CG@BCOF@Game?5loop?5finished?4?5Average?5FPS?5@=007d3364
 // @ref ?Register_Game_Start_Time@@YIXXZ=0069a130
 // @ref ?Modem_Signoff@@YIXXZ=005cea90
-// @ref ?Write_Chat_Settings_00670730@@YIXPAUUnknownSessionState@@@Z=00670730
-// @ref ?Unknown_00672DE0@UnknownSessionState@@QAEXXZ=00672de0
-// @ref ?Unknown_00672E70@UnknownSessionState@@QAEXXZ=00672e70
+// @ref ?Write_Chat_Settings_00670730@@YIXPAUSessionClass@@@Z=00670730
+// @ref ?Unknown_00672DE0@SessionClass@@QAEXXZ=00672de0
+// @ref ?Unknown_00672E70@SessionClass@@QAEXXZ=00672e70
 // @ref ?Write_Multiplayer_Statistics_00482fe0@@YAXXZ=00482fe0
 // @ref ?Special_Dialog_00481850@@YIXXZ=00481850
 // @ref ?ExceptionReturnStack@@3KA=00865c14
@@ -73,7 +73,7 @@ bool __fastcall Select_Game(bool fade);                 // 0x005135F0
 void __fastcall Register_Game_Start_Time();             // 0x0069A130 (internet games)
 void __fastcall Modem_Signoff();                        // 0x005CEA90
 // Saves the session's chat settings (0x00670730; ra2-decomp Session.Write_Chat_Settings).
-void __fastcall Write_Chat_Settings_00670730(UnknownSessionState *session);
+void __fastcall Write_Chat_Settings_00670730(SessionClass *session);
 void __fastcall Special_Dialog_00481850();
 void __cdecl Write_Multiplayer_Statistics_00482fe0();
 extern int unknown_abd530;                              // 0x00ABD530 (cleared with unknown_flag_abd500)

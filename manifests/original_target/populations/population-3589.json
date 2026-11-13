@@ -4,8 +4,8 @@
     "id": "population-3589",
     "inventory_sha256": "8ae1eadee87c5b7513f0d709fa1f041162f19a3d56d283f71628fae3b5aa5a23",
     "gaps_sha256": "b999e2569efedc66d1aefc934ee57fab62e77cd0cf84d8d23c334635397c6b00",
-    "historical_population_sha256": "2bf1c764b8b1b3dd1537db6d6294546f9dac435102b0c92f0c76b61572ad7659",
-    "historical_acceptance_sha256": "eaa339de8e05ad9f4bca8247119b9483a221ab81619d92dacd2119209750b920"
+    "historical_population_sha256": "116b5578a6992b316fe4b35fb0c2089aaf9aabe21d739739f64c81b2a6457ec8",
+    "historical_acceptance_sha256": "eef27e8a4024c404e1ccc5e9c0c088817afbf8f46877cc271bb064149eaa38f5"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1727,8 +1727,8 @@
     "?Save@SaveVersionInfo@@QAEJPAUIStorage@@@Z": 6657328,
     "__real@8@bfffc90fdaa22168c000": 8032208,
     "__real@8@40048000000000000000": 8051888,
-    "?Save@UnknownIDSource@@QAEXPAUIStream@@@Z": 6688608,
-    "?Load@UnknownIDSource@@QAEXPAUIStream@@@Z": 6688960,
+    "?Save@ScenarioClass@@QAEXPAUIStream@@@Z": 6688608,
+    "?Load@ScenarioClass@@QAEXPAUIStream@@@Z": 6688960,
     "?Load@TerrainClass@@UAGJPAUIStream@@@Z": 7226736,
     "__real@8@400fc350000000000000": 8048696,
     "?Load@WaypointPathClass@@UAGJPAUIStream@@@Z": 7491664,
@@ -2229,7 +2229,7 @@
     "??1RadarEventClass@@QAE@XZ": 6535232,
     "?Draw@RadarEventClass@@QAEXXZ": 6536080,
     "??0Surface@@QAE@HH@Z": 4844944,
-    "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
+    "_?entry@?1??Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
     "??0RadarEventClass@@QAE@W4RadarEventType@@VCell@@@Z": 6534848,
     "?Create_Reinforcement@@YI_NPAVTeamTypeClass@@PAVFootClass@@ABVCell@@_N@Z": 6529104,
     "?Save@MouseClass@@QAEJPAUIStream@@@Z": 5897344,

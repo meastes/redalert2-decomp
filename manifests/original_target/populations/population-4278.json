@@ -4,8 +4,8 @@
     "id": "population-4278",
     "inventory_sha256": "b14f354f3ab2987bdc2b5bacd114727adefa95c1a74e454834527aa96ccdd139",
     "gaps_sha256": "b52c5c6d93a84937fb0505e4eeaa4b1c7e5e7805e564753170680df2d4d493c5",
-    "historical_population_sha256": "cc45187344fae716b44e34b9c0213fbd0fc10393902a231968c93f0661e40af2",
-    "historical_acceptance_sha256": "1e435e9144b80949437d191482c1b965729a6e739e68bf0f74d31d247531e0ea"
+    "historical_population_sha256": "a35ffbf63d3a4ba38325d55f75f00d78730f66bda92d24ad000358f683428897",
+    "historical_acceptance_sha256": "969d3d650ffffdb3077abfd28923f12a12e36064424b9574ba11564839f0e206"
   },
   "references": {
     "??_7?$VectorClass@V?$rc_ptr@VWDTTerritory@@@@@@6B@": 8057576,
@@ -2269,7 +2269,7 @@
     "?Clear@BombListClass@@QAEXXZ": 4417296,
     "__real@8@3feea7c5ac471b478800": 7980320,
     "__real@8@3ff7a3d70a3d70a3d800": 7983472,
-    "??0UnknownIDSource@@QAE@XZ": 6665456,
+    "??0ScenarioClass@@QAE@XZ": 6665456,
     "__real@8@401f8000000000000000": 7986704,
     "__real@8@3feb8637bd05af6c6800": 8027424,
     "_?list@?1??Occupy_List@IsometricTileTypeClass@@UBEPBVCell@@H@Z@4PAUUnknownStaticCell@@A": 10824836,
@@ -2277,7 +2277,7 @@
     "__real@8@bfffc90fdaa22168c000": 8032208,
     "__real@8@40048000000000000000": 8051888,
     "?Release@LocomotionClass@@W3AGKXZ": 4979904,
-    "??0UnknownIDSource@@QAE@ABVNoInitClass@@@Z": 6666112,
+    "??0ScenarioClass@@QAE@ABVNoInitClass@@@Z": 6666112,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "__real@8@400fc350000000000000": 8048696,
     "?Delete@?$DynamicVectorClass@PAVPlanningNodeClass@@@@QAE_NABQAVPlanningNodeClass@@@Z": 6402960,
@@ -2392,7 +2392,7 @@
     "??_7?$VectorClass@PBVTeamTypeClass@@@@6B@": 8007396,
     "__real@4@c004f000000000000000": 8029820,
     "__wcsdup": 7958579,
-    "?One_Time@UnknownSessionState@@QAEXXZ": 6745520,
+    "?One_Time@SessionClass@@QAEXXZ": 6745520,
     "?Delete@?$DynamicVectorClass@PAUNodeNameType@@@@QAE_NH@Z": 6039920,
     "??C?$rc_ptr@VTerritory@WorldDominationTour@@@@QBEPAVTerritory@WorldDominationTour@@XZ": 7537440,
     "??_7?$rc_ptr@VMap@WorldDominationTour@@@@6B@": 8057316,

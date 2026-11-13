@@ -144,7 +144,7 @@ unsigned int __fastcall unknown_hash_key_5de970(unsigned int const &key)
 
 // --- Menu path (Scout1083) ----------------------------------------------------
 
-// 0x0068CA20 UnknownBitmapWriter::Load_Image_0068ca20 (pcx_cache.hpp; the row's
+// 0x0068CA20 SurfaceCacheClass::Load_Image_0068ca20 (pcx_cache.hpp; the row's
 // leaf src/recovered/0068ca20.cpp forwards (name, 1, 1) to 0x0068C600).
 #define PCX_CACHE_DECLARE_LOADS 1
 #include "shared/pcx_cache.hpp"

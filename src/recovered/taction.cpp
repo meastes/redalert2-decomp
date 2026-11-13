@@ -821,7 +821,7 @@ inline TextPrintType operator|(TextPrintType left, TextPrintType right)
 bool TActionClass::unknown_show_text(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
     char const *text = Get_Text();
-    UnknownIDSource *scenario = unknown_id_source_a3d290;
+    ScenarioClass *scenario = unknown_id_source_a3d290;
     int color_scheme = scenario->unknown_2239 ? 2 : 1;
     int color = unknown_session_a3d298.Unknown_006715D0(color_scheme);
     if (text != 0) {
@@ -903,7 +903,7 @@ bool TActionClass::unknown_map_49cc20(HouseClass *house, ObjectClass *object, Tr
 
 
 // bool TActionClass::unknown_set_local_variable(...) (0x006B0630)
-// Sets local variable Data.Value (UnknownIDSource::unknown_6612c0); always true.
+// Sets local variable Data.Value (ScenarioClass::unknown_6612c0); always true.
 
 bool TActionClass::unknown_set_local_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
@@ -913,7 +913,7 @@ bool TActionClass::unknown_set_local_variable(HouseClass *house, ObjectClass *ob
 
 
 // bool TActionClass::unknown_clear_local_variable(...) (0x006B0650)
-// Clears local variable Data.Value (UnknownIDSource::unknown_6612c0); always true.
+// Clears local variable Data.Value (ScenarioClass::unknown_6612c0); always true.
 
 bool TActionClass::unknown_clear_local_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
@@ -1811,7 +1811,7 @@ bool TActionClass::unknown_63b5b0_at_waypoint(HouseClass *house, ObjectClass *ob
 
 
 // bool TActionClass::unknown_set_global_variable(...) (0x006B2000)
-// Sets global variable Data.Value (UnknownIDSource::unknown_661560); always true.
+// Sets global variable Data.Value (ScenarioClass::unknown_661560); always true.
 
 bool TActionClass::unknown_set_global_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
@@ -1821,7 +1821,7 @@ bool TActionClass::unknown_set_global_variable(HouseClass *house, ObjectClass *o
 
 
 // bool TActionClass::unknown_clear_global_variable(...) (0x006B2020)
-// Clears global variable Data.Value (UnknownIDSource::unknown_661560); always true.
+// Clears global variable Data.Value (ScenarioClass::unknown_661560); always true.
 
 bool TActionClass::unknown_clear_global_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
@@ -2354,7 +2354,7 @@ int __fastcall TActionClass::Action_Flags(int type)
 
 
 // CoordStruct TActionClass::unknown_6b2e80() const (0x006B2E80)
-// The coordinate of the waypoint Data.Value (UnknownIDSource 0x006631C0).
+// The coordinate of the waypoint Data.Value (ScenarioClass 0x006631C0).
 
 CoordStruct TActionClass::unknown_6b2e80() const
 {

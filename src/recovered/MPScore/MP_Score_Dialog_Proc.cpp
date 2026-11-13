@@ -101,9 +101,9 @@ int __stdcall MP_Score_Dialog_Proc_005AAE40(HWND window, UINT message, WPARAM wp
 // @ref ?To_RGB@HSVClass@@QBE?AVRGBClass@@XZ=004ff050
 // @ref ?unknown_a3f58c@@3HA=00a3f58c
 // @ref ?unknown_b2a7fc@@3HA=00b2a7fc
-// @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
+// @ref ?unknown_id_source_a3d290@@3PAVScenarioClass@@A=00a3d290
 // @ref ?unknown_mp_score_controls_7e5518@@3PAY04HA=007e5518
-// @ref ?unknown_session_a3d298@@3UUnknownSessionState@@A=00a3d298
+// @ref ?unknown_session_a3d298@@3USessionClass@@A=00a3d298
 // @ref __imp__GetDlgItem@8=0079a49c
 // @ref __imp__GetWindowLongA@8=0079a48c
 // @ref __imp__SendMessageA@16=0079a4a0

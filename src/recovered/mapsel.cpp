@@ -77,7 +77,7 @@ extern char const unknown_mapselect_failure_7e1bc0[];
 extern char const unknown_txt_ok_7db8f4[];
 extern unsigned short const unknown_blank_caption_7d64f4[];
 extern char const unknown_mapselect_format_7e1b98[];
-char const *__fastcall Map_Selection_0058f510(UnknownIDSource *scenario)
+char const *__fastcall Map_Selection_0058f510(ScenarioClass *scenario)
 {
     if(!MapSelect().Presentation_0058f900(scenario)) {
         WWMessageBox(unknown_blank_caption_7d64f4).Process(
@@ -94,7 +94,7 @@ extern char const unknown_mapselect_file_7e1bd4[];
 extern char const unknown_mapselect_failure_7e1bc0[];
 extern char const unknown_txt_ok_7db8f4[];
 extern unsigned short const unknown_blank_caption_7d64f4[];
-char const *__fastcall Map_Select_Advance_0058f620(UnknownIDSource *scenario,char const *name)
+char const *__fastcall Map_Select_Advance_0058f620(ScenarioClass *scenario,char const *name)
 {
     if(!MapSelect().Advance_Progression_0058f720(scenario,name)) {
         WWMessageBox(unknown_blank_caption_7d64f4).Process(
@@ -111,7 +111,7 @@ extern char const unknown_mapselect_side_7e1c30[];
 extern char const unknown_mapselect_invalid_choices_7e1c04[];
 extern char const unknown_mapselect_invalid_stage_7e1be8[];
 extern char const unknown_mapselect_empty_83c55c[];
-bool MapSelect::Advance_Progression_0058f720(UnknownIDSource *scenario,Wstring const &name)
+bool MapSelect::Advance_Progression_0058f720(ScenarioClass *scenario,Wstring const &name)
 {
     if(!scenario || name==(char const *)0)return false;
     SideClass *side=Sides[HouseTypes[scenario->unknown_11fc]->Side];
@@ -161,7 +161,7 @@ extern char unknown_map_select_a6ebd0;
 extern char const unknown_map_select_stage_7e1c78[];
 extern char const unknown_map_select_theme_7e1c70[];
 extern char const unknown_map_select_selected_7e1c60[];
-bool MapSelect::Presentation_0058f900(UnknownIDSource *scenario)
+bool MapSelect::Presentation_0058f900(ScenarioClass *scenario)
 {
     if(!Init_0058fa20(scenario))return false;
     unknown_map_select_a6ebd0=0;
@@ -198,7 +198,7 @@ extern char const unknown_mapselect_side_7e1c30[];
 extern char const unknown_mapselect_invalid_choices_7e1c04[];
 extern char const unknown_mapselect_invalid_stage_7e1be8[];
 extern char const unknown_mapselect_invalid_font_7e1c90[];
-bool MapSelect::Init_0058fa20(UnknownIDSource *scenario)
+bool MapSelect::Init_0058fa20(ScenarioClass *scenario)
 {
     AnimDrawer=0;
     OverlayDrawer=0;

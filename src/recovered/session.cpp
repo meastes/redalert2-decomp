@@ -238,7 +238,7 @@ UnknownGameOptions::UnknownGameOptions() :
 // Copyright 2026 ra2-decomp contributors
 // Copyright 2025 Electronic Arts Inc.; 2026 OpenTS contributors
 // Derived from Electronic Arts source code; EA's GPL Section 7 terms apply (COPYING.md).
-// UnknownSessionState::UnknownSessionState() (0x0066E380; RA2 SessionClass::SessionClass)
+// SessionClass::SessionClass() (0x0066E380; RA2 SessionClass::SessionClass)
 // Statement order from ra2-decomp SessionClass::SessionClass (YR 0x006970A0, src/session.cpp):
 // MaxPlayers, NumPlayers, FrameSendRate, MaxAhead = FrameSendRate * 3, MaxMaxAhead = MaxAhead,
 // LastMessage[0], WWChat, ModemService and TrapTarget.Invalidate(); TrapTarget is a TargetClass
@@ -384,7 +384,7 @@ DynamicVectorClass<unsigned short const *>::DynamicVectorClass(unsigned size, un
 extern "C" int session_ctor_trace_b26cbc[2048];
 extern "C" int session_ctor_trace_b291a4[64];
 extern "C" char const session_empty[];
-UnknownSessionState::UnknownSessionState() : Mode(0)
+SessionClass::SessionClass() : Mode(0)
 {
  Type=0; unknown_14=2; ScenarioIndex=0; unknown_bases_20=true; unknown_24=0;
  unknown_28=false; unknown_crates_29=false; unknown_ghosts_35=false; UnitCount=0;
@@ -428,13 +428,13 @@ UnknownSessionState::UnknownSessionState() : Mode(0)
 // The DynamicVectorClass vtables this constructor emits: their slots (read from the original vtables).
 
 
-// SessionClass (the session object at 0x00A3D298, shared/unknown_globals.hpp UnknownSessionState).
+// SessionClass (the session object at 0x00A3D298, shared/unknown_globals.hpp SessionClass).
 
 // The call-waiting labels (0x007F3214: TXT_CWAIT_STAR70 and three more).
 extern char const *unknown_call_wait_labels_7f3214[4];
 extern "C" unsigned short *__cdecl _wcsdup(unsigned short const *string);
 
-void UnknownSessionState::Unknown_0066EAA0()
+void SessionClass::Unknown_0066EAA0()
 {
     for (int i = 0; i < 4; i++) {
         CallWaitStrings.Add(_wcsdup(StringTable::Load_String(unknown_call_wait_labels_7f3214[i], 0,
@@ -445,7 +445,7 @@ void UnknownSessionState::Unknown_0066EAA0()
 
 extern "C" void __cdecl free(void *block);
 
-UnknownSessionState::~UnknownSessionState()
+SessionClass::~SessionClass()
 {
     while (InitStrings.Count()) {
         delete [] InitStrings[0];
@@ -458,7 +458,7 @@ UnknownSessionState::~UnknownSessionState()
 }
 
 
-void UnknownSessionState::One_Time()
+void SessionClass::One_Time()
 {
     Read_Scenario_Descriptions();
     UniqueID = Compute_Unique_ID();
@@ -466,7 +466,7 @@ void UnknownSessionState::One_Time()
 }
 
 
-int UnknownSessionState::Create_Connections()
+int SessionClass::Create_Connections()
 {
     NetNumType net;
     NetNodeType node;
@@ -544,7 +544,7 @@ int UnknownSessionState::Create_Connections()
 }
 
 
-bool UnknownSessionState::Am_I_Master(HouseClass *house)
+bool SessionClass::Am_I_Master(HouseClass *house)
 {
     if (house == 0) {
         house = unknown_player_a35db4;
@@ -609,7 +609,7 @@ extern int unknown_port_pool_a71b28;
 
 // Red Alert's SessionClass::Read_MultiPlayer_Settings: reads the player and serial settings,
 // the init strings, the phone book and the SyncBug settings from RA2.INI.
-void UnknownSessionState::Read_MultiPlayer_Settings()
+void SessionClass::Read_MultiPlayer_Settings()
 {
     char *tokenptr;
     PhoneEntryClass *phone;
@@ -855,7 +855,7 @@ void UnknownSessionState::Read_MultiPlayer_Settings()
 }
 
 
-bool UnknownSessionState::Log_To_File(_iobuf *out)
+bool SessionClass::Log_To_File(_iobuf *out)
 {
     int i;
     int j;
@@ -946,7 +946,7 @@ extern char const *unknown_dial_methods_7f320c[2];
 
 // Red Alert's SessionClass::Write_MultiPlayer_Settings: saves the player and serial
 // settings, the init strings and the phone book to RA2.INI.
-void UnknownSessionState::Write_MultiPlayer_Settings()
+void SessionClass::Write_MultiPlayer_Settings()
 {
     RawFileClass file("RA2.INI");
 
@@ -1161,7 +1161,7 @@ inline void MultiMission::Set_Description_00671FA0(unsigned short const *text)
     wcscpy(Description, StringTable::Load_String(session_no_description, 0, session_source_file, 2826));
 }
 
-void UnknownSessionState::Read_Scenario_Descriptions()
+void SessionClass::Read_Scenario_Descriptions()
 {
     INIClass ini;
     char name_buffer[64];
@@ -1289,7 +1289,7 @@ void UnknownSessionState::Read_Scenario_Descriptions()
 // Red Alert's Free_Scenario_Descriptions: deletes the maps, the init strings and the phone book entries.
 // Deleting a MultiMission expands its destructor (GameModes, then DiskIDs); the VectorClass<Wstring> and
 // VectorClass<DiskID> vtables and their slots are emitted here.
-void UnknownSessionState::Free_Scenario_Descriptions()
+void SessionClass::Free_Scenario_Descriptions()
 {
     int i;
 
@@ -1313,7 +1313,7 @@ void UnknownSessionState::Free_Scenario_Descriptions()
 // The colour scheme of each player colour (0x007F3224, 9 entries).
 extern char const unknown_color_schemes_7f3224[9];
 
-int UnknownSessionState::Unknown_006715D0(int color)
+int SessionClass::Unknown_006715D0(int color)
 {
     if (color == -2) {
         color = 8;
@@ -1328,7 +1328,7 @@ int UnknownSessionState::Unknown_006715D0(int color)
 unsigned int Query_Free_Disk_Kilobytes_00482c80();
 extern "C" char *__cdecl getenv(char const *name);
 
-unsigned long UnknownSessionState::Compute_Unique_ID()
+unsigned long SessionClass::Compute_Unique_ID()
 {
     unsigned long id = timeGetTime();
     unsigned long free = Query_Free_Disk_Kilobytes_00482c80();
@@ -1521,7 +1521,7 @@ bool MultiMission::Unknown_006720E0(Wstring &mode)
 // Reports the local loading progress: the progress screen's own bar (half of it while unknown_223b is set), then,
 // with other players, a 0x0F global packet (IPX; guaranteed to each player once at 99.95%) or a 0x6C serial packet,
 // waiting up to 240 ticks while more than five packets are queued.
-void UnknownSessionState::Loading_Progress_00672160(int percent)
+void SessionClass::Loading_Progress_00672160(int percent)
 {
     if (Debug_Map) {
         return;
@@ -1594,7 +1594,7 @@ inline DynamicVectorClass<HouseClass *>::DynamicVectorClass(unsigned size, House
 }
 
 // Makes each squad's members allies of one another (game mode 4, after the load wait of 0x0065C7D0).
-void UnknownSessionState::Unknown_00672440()
+void SessionClass::Unknown_00672440()
 {
     unknown_638 = false;
     if (Type != 4) {
@@ -1656,7 +1656,7 @@ void UnknownSessionState::Unknown_00672440()
 
 // Whether a session player's colour or one of the eight computer colours equals color; -2 (random) never is
 // (expanded into 0x00672980).
-bool UnknownSessionState::Unknown_006728D0(int color)
+bool SessionClass::Unknown_006728D0(int color)
 {
     if (color != -2) {
         int i;
@@ -1684,7 +1684,7 @@ unsigned int Leaf_672a10::get() { unsigned int session_address=(unsigned int)thi
 
 
 // A random HouseTypes index of a country that is Multiplay and not MultiplayPassive (expanded into 0x00672A30).
-int UnknownSessionState::Unknown_00672940()
+int SessionClass::Unknown_00672940()
 {
     int last = HouseTypes.Count() - 1;
     int index;
@@ -1697,7 +1697,7 @@ int UnknownSessionState::Unknown_00672940()
 
 // Draws random colours (0-7) from the scenario's generator until one is not in use and returns it (expanded
 // into 0x00672AE0).
-int UnknownSessionState::Unknown_00672980()
+int SessionClass::Unknown_00672980()
 {
     int color;
     do {
@@ -1709,7 +1709,7 @@ int UnknownSessionState::Unknown_00672980()
 
 // Sets the player's country (+0x134/+0x138; -2: random, a Multiplay country when update is set, else 0) and
 // copies it to +0x124/+0x128.
-void UnknownSessionState::Set_Value_00672a30(int value, bool update)
+void SessionClass::Set_Value_00672a30(int value, bool update)
 {
     if (value == -2) {
         if (update) {
@@ -1729,7 +1729,7 @@ void UnknownSessionState::Set_Value_00672a30(int value, bool update)
 
 // Sets the player's colour (+0x12C/+0x130; -2: random, an unused colour when update is set, else 0) and
 // copies it to +0x11C/+0x120.
-void UnknownSessionState::Set_Value_00672ae0(int value, bool update)
+void SessionClass::Set_Value_00672ae0(int value, bool update)
 {
     if (value == -2) {
         if (update) {
@@ -1862,7 +1862,7 @@ void __fastcall FUN_00672810(int object_address)
 
 // Resolves the random countries and colours (see the declaration); 0x00672940 and 0x00672980 are expanded on the
 // global session.
-void UnknownSessionState::Unknown_00672BB0()
+void SessionClass::Unknown_00672BB0()
 {
     int count = unknown_players_a3fa7c.Count();
     int i;
@@ -1908,7 +1908,7 @@ void UnknownSessionState::Unknown_00672BB0()
 
 
 // Pauses for a dialog once (+0x3080 records it); see the declaration.
-void UnknownSessionState::Unknown_00672DE0()
+void SessionClass::Unknown_00672DE0()
 {
     if (!unknown_3080 && unknown_flag_a40958) {
         unknown_3080 = true;
@@ -1931,7 +1931,7 @@ void UnknownSessionState::Unknown_00672DE0()
 
 
 // Undoes 0x00672DE0.
-void UnknownSessionState::Unknown_00672E70()
+void SessionClass::Unknown_00672E70()
 {
     if (unknown_3080) {
         unknown_3080 = false;
@@ -1959,7 +1959,7 @@ void UnknownSessionState::Unknown_00672E70()
 
 
 // The unknown_3022 value of the session player with this ID; 0 when none has it.
-unsigned short UnknownSessionState::Unknown_00672F50(int id)
+unsigned short SessionClass::Unknown_00672F50(int id)
 {
     for (int index = 0; index < unknown_players_a3fa7c.Count(); index++) {
         if (unknown_players_a3fa7c[index]->ID == id) {
@@ -1971,7 +1971,7 @@ unsigned short UnknownSessionState::Unknown_00672F50(int id)
 
 
 // The lobby slot whose name equals this session player's name; 0 when none.
-int UnknownSessionState::Unknown_00672F90(int player)
+int SessionClass::Unknown_00672F90(int player)
 {
     for (int slot = 0; slot < 8; slot++) {
         NodeNameType *entry = unknown_player_slots_a3fa98[slot];
@@ -1985,7 +1985,7 @@ int UnknownSessionState::Unknown_00672F90(int player)
 
 
 // The lobby slot whose name equals the text; 0 when none.
-int UnknownSessionState::Unknown_00672FF0(char const *name)
+int SessionClass::Unknown_00672FF0(char const *name)
 {
     for (int slot = 0; slot < 8; slot++) {
         if (_stricmp(name, Wide_To_Narrow_006fa120(unknown_player_slots_a3fa98[slot]->Name)) == 0) {
@@ -1997,7 +1997,7 @@ int UnknownSessionState::Unknown_00672FF0(char const *name)
 
 
 // The session player whose name equals this lobby slot's name; 0 when none.
-int UnknownSessionState::Unknown_00673030(int slot)
+int SessionClass::Unknown_00673030(int slot)
 {
     for (int index = 0; index < unknown_players_a3fa7c.Count(); index++) {
         NodeNameType *entry = unknown_player_slots_a3fa98[slot];
@@ -2012,7 +2012,7 @@ int UnknownSessionState::Unknown_00673030(int slot)
 
 // Not exact (RA2_NON_MATCHING): FUN_00673090 at 0x00673090, best score 83.07, 2026-11-13; differs: 538 instructions in the original, 543 in the draft (shape 97.87)
 #ifdef RA2_NON_MATCHING
-// NON-EXACT DRAFT 0x673090 FUN_00673090 (UnknownSessionState::Allocate_Ports)
+// NON-EXACT DRAFT 0x673090 FUN_00673090 (SessionClass::Allocate_Ports)
 // entry 0x673090; exact-match score 94.42 (misses_index best); this text 82.90 (codex4 r506); plan "draft, verify"
 // origin lane: Scout775 (build/class-work/Scout775/keep/ap_z1_8290_loose9238.cpp)
 // Recovered source text by our lanes/workers; never exact-match credit. Tracked by
@@ -2021,7 +2021,7 @@ int UnknownSessionState::Unknown_00673030(int slot)
 // offset, the address port read as its first word; each changed line is marked NATIVE.
 #include "shared/wol_sink.hpp"
 #include "shared/wstring.hpp"
-void UnknownSessionState::Allocate_Ports_00673090()
+void SessionClass::Allocate_Ports_00673090()
 {
     int bump = 1;
     int index;

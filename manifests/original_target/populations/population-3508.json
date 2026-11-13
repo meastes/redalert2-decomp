@@ -4,8 +4,8 @@
     "id": "population-3508",
     "inventory_sha256": "8677572ed066686b8c033dc3c1bb676c744297637c12b771b1e7899115f1fbf7",
     "gaps_sha256": "3c91339d64002cda4ca820f14fc7e762eeb2c64ec795ab8870c6bb6be7e2a6e8",
-    "historical_population_sha256": "32765d3e80578b6bdbd5d90f9712176df4fec6edafb9a465500e8c6ebd8d4c45",
-    "historical_acceptance_sha256": "ff1566f3aee701d9b58b5e487175c1b17a223f6df749b2d096d157861b7fe633"
+    "historical_population_sha256": "fb299ddbb2986e51372450fe4bbab50c620cffd04d21eed1548558c633954fd7",
+    "historical_acceptance_sha256": "3205949ddd6039ab83f54d26ba3eb3928b65ca3775f5ca22ccab9b7089268fbb"
   },
   "references": {
     "_unknown_static_rect": 11260096,
@@ -534,7 +534,7 @@
     "_?pattern@?1??unknown_6cc020@TechnoClass@@QAEXXZ@4PA_NA": 8352020,
     "?Reset@BooleanVectorClass@@QAEXXZ": 7402240,
     "?Reset@VoxelDrawSystem@@YAXXZ": 7434704,
-    "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
+    "_?entry@?1??Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
     "?Reset@AudioTimeSpan@@QAEXXZ": 4208672,
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "??_EBSurface@@UAEPAXI@Z": 4264912,

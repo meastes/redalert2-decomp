@@ -4,14 +4,14 @@
 
 // 0x006729F0: the session player's country (+0x124), -2 (random) while +0x128 holds -2
 // (inventory/decompiled/006729f0.c; Net_Join_Dialog 0x005BD070 seats the host with it).
-int UnknownSessionState::Value_0124_006729f0()
+int SessionClass::Value_0124_006729f0()
 {
     return unknown_128 != -2 ? unknown_124 : -2;
 }
 
 // 0x00672A10: the session player's colour (+0x11C), -2 (random) while +0x120 holds -2
 // (inventory/decompiled/00672a10.c).
-int UnknownSessionState::Value_011c_00672a10()
+int SessionClass::Value_011c_00672a10()
 {
     return unknown_120 != -2 ? unknown_11c : -2;
 }
@@ -110,7 +110,7 @@ unsigned short *Native_Session_Player_Name(int index)
 
 // 0x00672F20 (accepted seed Owner_00672f20::FUN_00672f20): removes entry index of the eight
 // words at +0x3022, moving the later ones down (Destroy_Connection).
-void UnknownSessionState::Unknown_00672F20(int index)
+void SessionClass::Unknown_00672F20(int index)
 {
     for (int i = index; i < 7; ++i) unknown_3022.unknown[i] = unknown_3022.unknown[i + 1];
 }

@@ -35,7 +35,7 @@
 // @ref ??_C@_0M@CNHP@Preview?4bin?$AA@=007e2720
 // @ref ?Create_Paletted_Preview@MapPreviewClass@@QAEPAGHPAH@Z=0061e490
 // @ref ?Send_Remote_File_0066bb20@@YI_NPBDHHH@Z=0066bb20
-// @ref ?Unknown_00672F90@UnknownSessionState@@QAEHH@Z=00672f90
+// @ref ?Unknown_00672F90@SessionClass@@QAEHH@Z=00672f90
 
 void __fastcall Upload_Map_Preview_005c7ef0(MapPreviewClass *preview)
 {

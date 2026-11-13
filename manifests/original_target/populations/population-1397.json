@@ -4,8 +4,8 @@
     "id": "population-1397",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "606295a6a606c3ed602826e8bef1d09ad122fdf010818e63e2070505e7aa439a",
-    "historical_acceptance_sha256": "661fa7812c41751daca4420713452fd3b8fd39ddd08b4874736bcc62ae2399f0"
+    "historical_population_sha256": "2b87bb9f0ed5813096f6227166071ed03259c107059bbf56d6e3b49ea2700abc",
+    "historical_acceptance_sha256": "49809de559f92c7707bbb6be8b6301f8fa13f1a9845103637ba210538da70558"
   },
   "references": {
     "?DepthBuffer@@": 8625260,
@@ -1127,7 +1127,7 @@
     "?Set@RGBClass@@QAEAAV1@ABV1@M@Z": 6540784,
     "__real@8@3ffbaaaaaaaaaaaaa800": 8016520,
     "??9Cell@@QBE_NABV0@@Z": 5823312,
-    "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
+    "_?entry@?1??Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
     "__real@8@3fe2c0000000c0000000": 8019920,
     "_?name@?1??Theme_File_Name@ThemeClass@@QAEPBDH@Z@4PADA": 11274328,
     "?x@?1???AToolTipIndex@@QBEABQAVToolTip@@ABI@Z@4PAV2@A": 11712032,

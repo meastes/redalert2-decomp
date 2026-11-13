@@ -967,7 +967,7 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
 #include "shared/lobby.hpp"
 #include "shared/crt_memory.hpp"
 
-// Template copies the unit emits (UnknownIDSource's lists; radar.hpp's and map.hpp's list members),
+// Template copies the unit emits (ScenarioClass's lists; radar.hpp's and map.hpp's list members),
 // bound to the kept copies.
 
 

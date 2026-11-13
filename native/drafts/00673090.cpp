@@ -1,4 +1,4 @@
-// NON-EXACT DRAFT 0x673090 FUN_00673090 (UnknownSessionState::Allocate_Ports)
+// NON-EXACT DRAFT 0x673090 FUN_00673090 (SessionClass::Allocate_Ports)
 // entry 0x673090; exact-match score 94.42 (misses_index best); this text 82.90 (codex4 r506); plan "draft, verify"
 // origin lane: Scout775 (build/class-work/Scout775/keep/ap_z1_8290_loose9238.cpp)
 // Recovered source text by our lanes/workers; never exact-match credit. Tracked by
@@ -14,7 +14,7 @@
 #include "shared/wol_sink.hpp"
 #include "shared/wstring.hpp"
 #include "shared/udp_interface.hpp"
-void UnknownSessionState::Allocate_Ports_00673090()
+void SessionClass::Allocate_Ports_00673090()
 {
     int bump = 1;
     int index;

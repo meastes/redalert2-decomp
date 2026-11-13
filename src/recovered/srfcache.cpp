@@ -47,11 +47,11 @@ void __fastcall unknown_brighten_palette_68bce0(unsigned char *palette)
 }
 
 
-// UnknownBitmapWriter::UnknownBitmapWriter() (0x0068BD50): an empty image dictionary hashed by name.
+// SurfaceCacheClass::SurfaceCacheClass() (0x0068BD50): an empty image dictionary hashed by name.
 
 static unsigned int __fastcall Hash_Image_Name_0068bde0(Wstring const &name);
 
-UnknownBitmapWriter::UnknownBitmapWriter() : Images(Hash_Image_Name_0068bde0)
+SurfaceCacheClass::SurfaceCacheClass() : Images(Hash_Image_Name_0068bde0)
 {
 }
 
@@ -71,9 +71,9 @@ static unsigned int __fastcall Hash_Image_Name_0068bde0(Wstring const &name)
 }
 
 
-// UnknownBitmapWriter::~UnknownBitmapWriter() (0x0068BE30): deletes every cached image, then the dictionary.
+// SurfaceCacheClass::~SurfaceCacheClass() (0x0068BE30): deletes every cached image, then the dictionary.
 
-UnknownBitmapWriter::~UnknownBitmapWriter()
+SurfaceCacheClass::~SurfaceCacheClass()
 {
     Wstring name;
     UnknownBitmapEntry entry;
@@ -83,9 +83,9 @@ UnknownBitmapWriter::~UnknownBitmapWriter()
 }
 
 
-// Not exact (RA2_NON_MATCHING): UnknownBitmapWriter::CacheBMP_0068c040 at 0x0068C040, best score 7.97, 2026-11-13; differs: 29 instructions in the original, 473 in the draft (shape 11.55)
+// Not exact (RA2_NON_MATCHING): SurfaceCacheClass::CacheBMP_0068c040 at 0x0068C040, best score 7.97, 2026-11-13; differs: 29 instructions in the original, 473 in the draft (shape 11.55)
 #ifdef RA2_NON_MATCHING
-// bool UnknownBitmapWriter::CacheBMP_0068c040(char const *name, void *bitmap, int bitmap_bytes, int format) (0x0068C040)
+// bool SurfaceCacheClass::CacheBMP_0068c040(char const *name, void *bitmap, int bitmap_bytes, int format) (0x0068C040)
 // Caches the in-memory .bmp image bitmap (8-bit, bottom-up rows) under the lower-case name, replacing (and
 // deleting) an image already cached under it. format 2 converts the pixels to the screen pixel format through
 // the bitmap's colour table; otherwise each byte is widened to 16 bits, and format 1 also keeps the colour
@@ -105,7 +105,7 @@ struct BitmapFileHeader {
 
 void Lz_Touch(void *);
 
-bool UnknownBitmapWriter::CacheBMP_0068c040(char const *name, void *bitmap, int bitmap_bytes, int format)
+bool SurfaceCacheClass::CacheBMP_0068c040(char const *name, void *bitmap, int bitmap_bytes, int format)
 {
     UnknownBitmapEntry entry;
     unsigned char *bits = (unsigned char *)bitmap;
@@ -189,14 +189,14 @@ bool UnknownBitmapWriter::CacheBMP_0068c040(char const *name, void *bitmap, int 
 }
 #endif
 
-// bool UnknownBitmapWriter::Load_Image_0068c600(char const *name, int arg2, int arg3) (0x0068C600)
+// bool SurfaceCacheClass::Load_Image_0068c600(char const *name, int arg2, int arg3) (0x0068C600)
 // Reads the .pcx file name into the cache under its lower-case name, replacing (and deleting) an image
 // already cached under it. arg2 2 converts the image to a 16-bit surface through the screen pixel format;
 // arg2 1 keeps the 8-bit image with its palette, and with arg3 set replaces each pixel by its palette
 // colour's red value. False when the file cannot be read.
 // The unit's shape helpers fall back to its one static rectangle (0x0068BC50), like AnimType.cpp.
 
-bool UnknownBitmapWriter::Load_Image_0068c600(char const *name, int arg2, int arg3)
+bool SurfaceCacheClass::Load_Image_0068c600(char const *name, int arg2, int arg3)
 {
     int index;
     PaletteClass palette;
@@ -246,20 +246,20 @@ bool UnknownBitmapWriter::Load_Image_0068c600(char const *name, int arg2, int ar
 }
 
 
-// void UnknownBitmapWriter::Load_Image_0068ca20(char const *name) (0x0068CA20)
+// void SurfaceCacheClass::Load_Image_0068ca20(char const *name) (0x0068CA20)
 // Loads a .pcx file into the cache keeping its palette, each pixel replaced by
 // its palette colour's red value (Load_Image_0068c600(name, 1, 1)).
 
-void UnknownBitmapWriter::Load_Image_0068ca20(char const *name)
+void SurfaceCacheClass::Load_Image_0068ca20(char const *name)
 {
     Load_Image_0068c600(name, 1, 1);
 }
 
 
-// Surface *UnknownBitmapWriter::Get_Image_0068ca40(char const *name, int arg2) (0x0068CA40)
+// Surface *SurfaceCacheClass::Get_Image_0068ca40(char const *name, int arg2) (0x0068CA40)
 // The cached image of name (0 when it is not loaded); arg2, when not 0, receives its 768-byte palette.
 
-Surface *UnknownBitmapWriter::Get_Image_0068ca40(char const *name, int arg2)
+Surface *SurfaceCacheClass::Get_Image_0068ca40(char const *name, int arg2)
 {
     Wstring key(name);
     static UnknownBitmapEntry entry;
@@ -274,7 +274,7 @@ Surface *UnknownBitmapWriter::Get_Image_0068ca40(char const *name, int arg2)
 // UnknownBitmapEntry destructor is empty), emitted by the Get_Image_0068ca40 draft.
 
 
-// void UnknownBitmapWriter::Unload_Image_0068cb30(char const *name) (0x0068CB30)
+// void SurfaceCacheClass::Unload_Image_0068cb30(char const *name) (0x0068CB30)
 // Removes the cached image of name, if any, and deletes its surface (no caller found: name hypothesis).
 
 // Takes one image out of the dictionary and deletes its surface.
@@ -287,17 +287,17 @@ inline void Remove_Image(WolDictionary<Wstring, UnknownBitmapEntry> &images, Wst
     }
 }
 
-void UnknownBitmapWriter::Unload_Image_0068cb30(char const *name)
+void SurfaceCacheClass::Unload_Image_0068cb30(char const *name)
 {
     Wstring key(name);
     Remove_Image(Images, key);
 }
 
 
-// bool UnknownBitmapWriter::Draw_0068ce80(Rect const &, Surface *, Surface *, int) (0x0068CE80):
+// bool SurfaceCacheClass::Draw_0068ce80(Rect const &, Surface *, Surface *, int) (0x0068CE80):
 // copies image into rect of destination, skipping the transparent pixel.
 
-bool UnknownBitmapWriter::Draw_0068ce80(Rect const &rect, Surface *destination, Surface *image, int transparent)
+bool SurfaceCacheClass::Draw_0068ce80(Rect const &rect, Surface *destination, Surface *image, int transparent)
 {
     unsigned short *target = (unsigned short *)destination->Lock();
     if (target == 0) {
@@ -357,7 +357,7 @@ template bool WolDictionary<Wstring, UnknownBitmapEntry>::Remove_Entry(Wstring c
 
 
 // WolDictionary<Wstring, UnknownBitmapEntry>::Shrink_Table() (0x0068D7F0): the out-of-line instance of
-// shared/wol_dictionary.hpp's template member, emitted by this unit (~UnknownBitmapWriter calls it).
+// shared/wol_dictionary.hpp's template member, emitted by this unit (~SurfaceCacheClass calls it).
 
 
 // WolDictionary<Wstring, UnknownBitmapEntry>::Grow_Table (0x0068D8A0): the image dictionary's template
@@ -366,13 +366,13 @@ template bool WolDictionary<Wstring, UnknownBitmapEntry>::Remove_Entry(Wstring c
 
 template void WolDictionary<Wstring, UnknownBitmapEntry>::Grow_Table();
 
-// Not exact (RA2_NON_MATCHING): UnknownBitmapWriter::Draw_0068cce0 at 0x0068CCE0, best score 99.37, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+// Not exact (RA2_NON_MATCHING): SurfaceCacheClass::Draw_0068cce0 at 0x0068CCE0, best score 99.37, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
 #ifdef RA2_NON_MATCHING
-// bool UnknownBitmapWriter::Draw_0068cce0(Rect const &, Surface *, Surface *, int, int) (0x0068CCE0):
+// bool SurfaceCacheClass::Draw_0068cce0(Rect const &, Surface *, Surface *, int, int) (0x0068CCE0):
 // tiles the 16-bit image over rect of destination, centred when the image is the larger, from the
 // source offset.
 
-bool UnknownBitmapWriter::Draw_0068cce0(Rect const &rect, Surface *destination, Surface *image, int source_x, int source_y)
+bool SurfaceCacheClass::Draw_0068cce0(Rect const &rect, Surface *destination, Surface *image, int source_x, int source_y)
 {
     unsigned short *target = (unsigned short *)destination->Lock();
     if (target == 0) {

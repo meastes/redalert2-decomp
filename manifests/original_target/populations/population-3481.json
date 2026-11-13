@@ -4,8 +4,8 @@
     "id": "population-3481",
     "inventory_sha256": "0600d5ee4cab616d8ea4ec10c69d42dbd5e2f0d693a0e436778f4b72821978ac",
     "gaps_sha256": "8fd8088775b8a77af707d0e93ad75c825d5770f5ac4466288b9ce992b4a57792",
-    "historical_population_sha256": "d4ad43402658e7a3f9ca8859e2c74ceab4af14ba01876f727aa8de15eddb4d6f",
-    "historical_acceptance_sha256": "99b7b5fab29b3df1cea6f4ac1e0f1808fefd8a3e569fdba679e6b773c125ebba"
+    "historical_population_sha256": "b25c0224461285e07f2ac1a0bac6393f1e45422f089cef53c59f9c76c3ad017c",
+    "historical_acceptance_sha256": "669c3a844d92a74e39dab5719fb9b3aa871ed73bd0e460c658e1fe1d2c57e876"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -1470,7 +1470,7 @@
     "??HCoordStruct@@QBE?AU0@ABU0@@Z": 6941936,
     "?Set@RGBClass@@QAEAAV1@ABV1@M@Z": 6540784,
     "__real@8@3ffbaaaaaaaaaaaaa800": 8016520,
-    "_?entry@?1??Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
+    "_?entry@?1??Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z@4UUnknownBitmapEntry@@A": 11260136,
     "__real@8@3fe2c0000000c0000000": 8019920,
     "_?name@?1??Theme_File_Name@ThemeClass@@QAEPBDH@Z@4PADA": 11274328,
     "__imp__ScreenToClient@8": 7971920,

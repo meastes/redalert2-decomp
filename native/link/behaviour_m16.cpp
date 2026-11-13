@@ -53,7 +53,7 @@ int TechnoClass::unknown_slot177()
 #include "shared/id_source.hpp"
 #include "shared/map.hpp"
 #include "shared/map_view.hpp"
-CellClass *UnknownIDSource::unknown_6631a0(int waypoint)
+CellClass *ScenarioClass::unknown_6631a0(int waypoint)
 {
     return &Map[Waypoints[waypoint]];
 }

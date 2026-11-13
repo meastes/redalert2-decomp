@@ -139,8 +139,8 @@ extern bool unknown_flag_007d88e0;      // 0x007D88E0 set when the dialog may op
 extern bool unknown_flag_00866250;      // 0x00866250 set by the game options dialog's result 5
 void Unknown_004DD7D0();                                        // 0x004DD7D0 (a dialog)
 void __fastcall Unknown_00634A00(MouseClass *map);              // 0x00634A00 (a dialog)
-void __fastcall Unknown_0063B090(UnknownIDSource *scenario);    // 0x0063B090
-void __fastcall Unknown_00672DE0(UnknownSessionState *session); // 0x00672DE0
+void __fastcall Unknown_0063B090(ScenarioClass *scenario);    // 0x0063B090
+void __fastcall Unknown_00672DE0(SessionClass *session); // 0x00672DE0
 void Unknown_0073C230();                                        // 0x0073C230 (a dialog)
 // An OK/Cancel message box (MPLayer.CPP); nonzero on OK (0x005A7430).
 int __fastcall OK_Cancel_Message_005A7430(wchar_t const *message);
