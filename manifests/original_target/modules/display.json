@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1036,
+ "compile_group": 1026,
  "code": [
   {
    "symbol": "_$E2",
@@ -817,63 +817,63 @@
    "address": "007b3278",
    "bytes": 9,
    "kind": "rtti",
-   "section": 256
+   "section": 249
   },
   {
    "symbol": "??_R3XSurface@@8",
    "address": "007b3288",
    "bytes": 16,
    "kind": "rtti",
-   "section": 257
+   "section": 250
   },
   {
    "symbol": "??_R4XSurface@@6B@",
    "address": "007b3298",
    "bytes": 20,
    "kind": "rtti",
-   "section": 259
+   "section": 252
   },
   {
    "symbol": "??_R1A@?0A@A@Surface@@8",
    "address": "007b32b0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 254
+   "section": 247
   },
   {
    "symbol": "??_R1A@?0A@A@XSurface@@8",
    "address": "007b32c8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 255
+   "section": 248
   },
   {
    "symbol": "??_R1A@?0A@A@BSurface@@8",
    "address": "007b32e0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 243
+   "section": 238
   },
   {
    "symbol": "??_R2BSurface@@8",
    "address": "007b32f8",
    "bytes": 13,
    "kind": "rtti",
-   "section": 244
+   "section": 239
   },
   {
    "symbol": "??_R3BSurface@@8",
    "address": "007b3308",
    "bytes": 16,
    "kind": "rtti",
-   "section": 245
+   "section": 240
   },
   {
    "symbol": "??_R4BSurface@@6B@",
    "address": "007b3318",
    "bytes": 20,
    "kind": "rtti",
-   "section": 247
+   "section": 242
   },
   {
    "symbol": "??_R2Surface@@8",
@@ -964,14 +964,14 @@
    "address": "007b4ae8",
    "bytes": 24,
    "kind": "rtti",
-   "section": 321
+   "section": 320
   },
   {
    "symbol": "??_R1A@?0A@A@Straw@@8",
    "address": "007b4b50",
    "bytes": 24,
    "kind": "rtti",
-   "section": 248
+   "section": 254
   },
   {
    "symbol": "??_R2?$DynamicVectorClass@PAVObjectClass@@@@8",
@@ -1076,98 +1076,98 @@
    "address": "007b7960",
    "bytes": 24,
    "kind": "rtti",
-   "section": 238
+   "section": 255
   },
   {
    "symbol": "??_R2BufferStraw@@8",
    "address": "007b7978",
    "bytes": 9,
    "kind": "rtti",
-   "section": 239
+   "section": 256
   },
   {
    "symbol": "??_R3BufferStraw@@8",
    "address": "007b7988",
    "bytes": 16,
    "kind": "rtti",
-   "section": 240
+   "section": 257
   },
   {
    "symbol": "??_R4BufferStraw@@6B@",
    "address": "007b7998",
    "bytes": 20,
    "kind": "rtti",
-   "section": 242
+   "section": 259
   },
   {
    "symbol": "??_R2Straw@@8",
    "address": "007b79ac",
    "bytes": 5,
    "kind": "rtti",
-   "section": 249
+   "section": 243
   },
   {
    "symbol": "??_R3Straw@@8",
    "address": "007b79b8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 250
+   "section": 244
   },
   {
    "symbol": "??_R4Straw@@6B@",
    "address": "007b79c8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 252
+   "section": 245
   },
   {
    "symbol": "??_R2Pipe@@8",
    "address": "007b79dc",
    "bytes": 5,
    "kind": "rtti",
-   "section": 322
+   "section": 316
   },
   {
    "symbol": "??_R3Pipe@@8",
    "address": "007b79e8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 323
+   "section": 317
   },
   {
    "symbol": "??_R4Pipe@@6B@",
    "address": "007b79f8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 325
+   "section": 318
   },
   {
    "symbol": "??_R1A@?0A@A@BufferPipe@@8",
    "address": "007b7a10",
    "bytes": 24,
    "kind": "rtti",
-   "section": 316
+   "section": 321
   },
   {
    "symbol": "??_R2BufferPipe@@8",
    "address": "007b7a28",
    "bytes": 9,
    "kind": "rtti",
-   "section": 317
+   "section": 322
   },
   {
    "symbol": "??_R3BufferPipe@@8",
    "address": "007b7a38",
    "bytes": 16,
    "kind": "rtti",
-   "section": 318
+   "section": 323
   },
   {
    "symbol": "??_R4BufferPipe@@6B@",
    "address": "007b7a48",
    "bytes": 20,
    "kind": "rtti",
-   "section": 320
+   "section": 325
   },
   {
    "symbol": "??_R0?AV?$VectorClass@USubzoneConnectionStruct@@@@@8",
@@ -1237,21 +1237,21 @@
    "address": "007ce2b0",
    "bytes": 22,
    "kind": "rtti",
-   "section": 253
+   "section": 246
   },
   {
    "symbol": "??_R0?AVXSurface@@@8",
    "address": "007ce2c8",
    "bytes": 23,
    "kind": "rtti",
-   "section": 258
+   "section": 251
   },
   {
    "symbol": "??_R0?AVBSurface@@@8",
    "address": "007ce2e0",
    "bytes": 23,
    "kind": "rtti",
-   "section": 246
+   "section": 241
   },
   {
    "symbol": "??_C@_02MECO@?$CFd?$AA@",
@@ -1321,14 +1321,14 @@
    "address": "007d1e90",
    "bytes": 19,
    "kind": "rtti",
-   "section": 324
+   "section": 319
   },
   {
    "symbol": "??_R0?AVStraw@@@8",
    "address": "007d1ec0",
    "bytes": 20,
    "kind": "rtti",
-   "section": 251
+   "section": 253
   },
   {
    "symbol": "??_R0?AVGadgetClass@@@8",
@@ -1468,7 +1468,7 @@
    "address": "007d5df8",
    "bytes": 26,
    "kind": "rtti",
-   "section": 241
+   "section": 258
   },
   {
    "symbol": "??_C@_09OOBE@LocalSize?$AA@",
@@ -1496,7 +1496,7 @@
    "address": "007d5e30",
    "bytes": 25,
    "kind": "rtti",
-   "section": 319
+   "section": 324
   },
   {
    "symbol": "??_C@_0L@NALF@TXT_SHADOW?$AA@",
@@ -3785,7 +3785,7 @@
    "address": "0050d0f0"
   },
   {
-   "symbol": "?Get_Waypoint_Location@UnknownIDSource@@QBE?AVCell@@H@Z",
+   "symbol": "?Get_Waypoint_Location@ScenarioClass@@QBE?AVCell@@H@Z",
    "address": "00663180"
   },
   {
@@ -3901,7 +3901,7 @@
    "address": "006f9ec0"
   },
   {
-   "symbol": "?Loading_Progress_00672160@UnknownSessionState@@QAEXH@Z",
+   "symbol": "?Loading_Progress_00672160@SessionClass@@QAEXH@Z",
    "address": "00672160"
   },
   {
@@ -3985,7 +3985,7 @@
    "address": "004e08f0"
   },
   {
-   "symbol": "?Read_Waypoints@UnknownIDSource@@QAEXAAVCCINIClass@@@Z",
+   "symbol": "?Read_Waypoints@ScenarioClass@@QAEXAAVCCINIClass@@@Z",
    "address": "00663280"
   },
   {
@@ -4077,7 +4077,7 @@
    "address": "006a65a0"
   },
   {
-   "symbol": "?Set_Waypoint_Location@UnknownIDSource@@QAEXHVCell@@@Z",
+   "symbol": "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z",
    "address": "00663400"
   },
   {
@@ -4221,7 +4221,7 @@
    "address": "00630840"
   },
   {
-   "symbol": "?Unknown_00663240@UnknownIDSource@@QBE_NH@Z",
+   "symbol": "?Unknown_00663240@ScenarioClass@@QBE_NH@Z",
    "address": "00663240"
   },
   {
@@ -4293,7 +4293,7 @@
    "address": "00458930"
   },
   {
-   "symbol": "?Write_Waypoints@UnknownIDSource@@QAEXAAVCCINIClass@@@Z",
+   "symbol": "?Write_Waypoints@ScenarioClass@@QAEXAAVCCINIClass@@@Z",
    "address": "00663350"
   },
   {
@@ -4381,7 +4381,7 @@
    "address": "00852948"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -4441,7 +4441,7 @@
    "address": "00839630"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

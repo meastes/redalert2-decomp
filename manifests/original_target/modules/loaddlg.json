@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1048,
+ "compile_group": 1038,
  "code": [
   {
    "symbol": "_$E2",
@@ -1233,11 +1233,11 @@
    "address": "00656890"
   },
   {
-   "symbol": "?Unknown_00672E70@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Unknown_00672E70@SessionClass@@QAEXXZ",
    "address": "00672e70"
   },
   {
-   "symbol": "?Unknown_00672F10@UnknownSessionState@@QAEEXZ",
+   "symbol": "?Unknown_00672F10@SessionClass@@QAEEXZ",
    "address": "00672f10"
   },
   {
@@ -1321,7 +1321,7 @@
    "address": "00a3d298"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -1345,7 +1345,7 @@
    "address": "007f1b18"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

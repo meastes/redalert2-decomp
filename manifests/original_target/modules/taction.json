@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 912,
+ "compile_group": 905,
  "code": [
   {
    "symbol": "_$E2",
@@ -2091,7 +2091,7 @@
    "address": "0055a280"
   },
   {
-   "symbol": "?Get_Waypoint_Location@UnknownIDSource@@QBE?AVCell@@H@Z",
+   "symbol": "?Get_Waypoint_Location@ScenarioClass@@QBE?AVCell@@H@Z",
    "address": "00663180"
   },
   {
@@ -2407,11 +2407,11 @@
    "address": "0065c1f0"
   },
   {
-   "symbol": "?Unknown_00663240@UnknownIDSource@@QBE_NH@Z",
+   "symbol": "?Unknown_00663240@ScenarioClass@@QBE_NH@Z",
    "address": "00663240"
   },
   {
-   "symbol": "?Unknown_006715D0@UnknownSessionState@@QAEHH@Z",
+   "symbol": "?Unknown_006715D0@SessionClass@@QAEHH@Z",
    "address": "006715d0"
   },
   {
@@ -2475,7 +2475,7 @@
    "address": "007249f0"
   },
   {
-   "symbol": "?Waypoint_Coord@UnknownIDSource@@QBE?AUCoordStruct@@H@Z",
+   "symbol": "?Waypoint_Coord@ScenarioClass@@QBE?AUCoordStruct@@H@Z",
    "address": "006631c0"
   },
   {
@@ -2507,11 +2507,11 @@
    "address": "00452f50"
   },
   {
-   "symbol": "?unknown_6612c0@UnknownIDSource@@QAE_NI_N@Z",
+   "symbol": "?unknown_6612c0@ScenarioClass@@QAE_NI_N@Z",
    "address": "006612c0"
   },
   {
-   "symbol": "?unknown_661560@UnknownIDSource@@QAE_NI_N@Z",
+   "symbol": "?unknown_661560@ScenarioClass@@QAE_NI_N@Z",
    "address": "00661560"
   },
   {
@@ -2567,7 +2567,7 @@
    "address": "006c0110"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -2599,7 +2599,7 @@
    "address": "007a5908"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

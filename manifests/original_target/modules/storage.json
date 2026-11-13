@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 674,
+ "compile_group": 668,
  "code": [
   {
    "symbol": "_$E2",
@@ -109,13 +109,13 @@
    "padding_bytes": 6
   },
   {
-   "symbol": "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z",
+   "symbol": "?Add_Amount@StorageClass@@QAEMMH@Z",
    "entry": "0069ae50",
    "body_bytes": 17,
    "padding_bytes": 15
   },
   {
-   "symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z",
+   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
    "entry": "0069ae70",
    "body_bytes": 47,
    "padding_bytes": 1
@@ -732,75 +732,8 @@
    "reason": "no original address bound"
   }
  ],
- "stand_in_references": [
-  {
-   "site": "004e51f0",
-   "target": "0069ae50",
-   "symbol": "?Add_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z"
-  },
-  {
-   "site": "007013a0",
-   "target": "0069ae50",
-   "symbol": "?Add_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z"
-  },
-  {
-   "site": "007013a0",
-   "target": "0069ae50",
-   "symbol": "?Add_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z"
-  },
-  {
-   "site": "004ed440",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  },
-  {
-   "site": "004e5280",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  },
-  {
-   "site": "004e5280",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  },
-  {
-   "site": "0043e270",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  },
-  {
-   "site": "0043e270",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  },
-  {
-   "site": "00639da0",
-   "target": "0069ae50",
-   "symbol": "?Add_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z"
-  },
-  {
-   "site": "00445b30",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  },
-  {
-   "site": "00701580",
-   "target": "0069ae70",
-   "symbol": "?Remove_Amount@StorageClass@@QAEMMH@Z",
-   "module_symbol": "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z"
-  }
- ],
- "stand_in_reference_count": 11,
+ "stand_in_references": [],
+ "stand_in_reference_count": 0,
  "residual_split": {
   "rows": 0,
   "bytes": 0

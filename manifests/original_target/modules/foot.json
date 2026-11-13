@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 904,
+ "compile_group": 897,
  "code": [
   {
    "symbol": "_$E2",
@@ -263,6 +263,12 @@
    "entry": "004c7220",
    "body_bytes": 2194,
    "padding_bytes": 14
+  },
+  {
+   "symbol": "?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z",
+   "entry": "004c7ac0",
+   "body_bytes": 56,
+   "padding_bytes": 8
   },
   {
    "symbol": "?Restore_Mission@FootClass@@UAE_NXZ",
@@ -1051,7 +1057,7 @@
    "padding_bytes": 15
   }
  ],
- "code_bytes": 49120,
+ "code_bytes": 49184,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1149,21 +1155,21 @@
    "address": "0079c280",
    "bytes": 8,
    "kind": "table",
-   "section": 380
+   "section": 382
   },
   {
    "symbol": "__real@8@3ffbccccccccccccd000",
    "address": "0079c570",
    "bytes": 8,
    "kind": "table",
-   "section": 378
+   "section": 380
   },
   {
    "symbol": "__real@8@3fffc000000000000000",
    "address": "0079d568",
    "bytes": 8,
    "kind": "table",
-   "section": 349
+   "section": 351
   },
   {
    "symbol": "__real@8@3ffec000000000000000",
@@ -1247,21 +1253,21 @@
    "address": "007a17d0",
    "bytes": 32,
    "kind": "vtable",
-   "section": 333
+   "section": 335
   },
   {
    "symbol": "__real@8@3ffc9999999999999800",
    "address": "007a17f0",
    "bytes": 8,
    "kind": "table",
-   "section": 379
+   "section": 381
   },
   {
    "symbol": "??_7?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@",
    "address": "007a17f8",
    "bytes": 32,
    "kind": "vtable",
-   "section": 504
+   "section": 506
   },
   {
    "symbol": "??_R1M@?0A@A@INoticeSource@@8",
@@ -1527,56 +1533,56 @@
    "address": "007b8688",
    "bytes": 24,
    "kind": "rtti",
-   "section": 328
+   "section": 330
   },
   {
    "symbol": "??_R2?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86a0",
    "bytes": 5,
    "kind": "rtti",
-   "section": 329
+   "section": 331
   },
   {
    "symbol": "??_R3?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86a8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 330
+   "section": 332
   },
   {
    "symbol": "??_R4?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@",
    "address": "007b86b8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 332
+   "section": 334
   },
   {
    "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86d0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 499
+   "section": 501
   },
   {
    "symbol": "??_R2?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86e8",
    "bytes": 9,
    "kind": "rtti",
-   "section": 500
+   "section": 502
   },
   {
    "symbol": "??_R3?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86f8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 501
+   "section": 503
   },
   {
    "symbol": "??_R4?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@",
    "address": "007b8708",
    "bytes": 20,
    "kind": "rtti",
-   "section": 503
+   "section": 505
   },
   {
    "symbol": "??_R0?AVINoticeSink@@@8",
@@ -1681,7 +1687,7 @@
    "address": "007cf9c4",
    "bytes": 13,
    "kind": "string",
-   "section": 240
+   "section": 242
   },
   {
    "symbol": "??_R0?AV?$VectorClass@PAVFootClass@@@@@8",
@@ -1716,21 +1722,21 @@
    "address": "007d82c0",
    "bytes": 13,
    "kind": "string",
-   "section": 225
+   "section": 227
   },
   {
    "symbol": "??_R0?AV?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@@8",
    "address": "007d82d0",
    "bytes": 108,
    "kind": "rtti",
-   "section": 331
+   "section": 333
   },
   {
    "symbol": "??_R0?AV?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@@8",
    "address": "007d8340",
    "bytes": 115,
    "kind": "rtti",
-   "section": 502
+   "section": 504
   }
  ],
  "data_ranges": [],
@@ -2404,6 +2410,12 @@
    "site": "0041b050",
    "symbol": "?In_Air@FootClass@@UBE_NXZ",
    "target": "004cce70",
+   "function_entry": true
+  },
+  {
+   "site": "0041b1a0",
+   "symbol": "?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z",
+   "target": "004c7ac0",
    "function_entry": true
   },
   {
@@ -4035,8 +4047,8 @@
    "address": "00a32338"
   },
   {
-   "symbol": "?Override_Mission@FootClass@@UAEXHPAVAbstractClass@@0@Z",
-   "address": "004c7ac0"
+   "symbol": "?Override_Mission@TechnoClass@@UAEXHPAVAbstractClass@@0@Z",
+   "address": "006cd840"
   },
   {
    "symbol": "?Owner@TechnoClass@@UBEHXZ",
@@ -4511,7 +4523,7 @@
    "address": "00a3d298"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -5683,17 +5695,16 @@
    "population": "population-22",
    "bound": "own frozen bound (population-22)",
    "options": "joined under the unit's /GR (frozen without it)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "004c7ac0",
    "bytes": 56,
    "population": "population-02",
-   "source": "src/recovered/classes/FootClass/004c7ac0.cpp",
-   "cause": "held by population-02; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
-  },
+   "bound": "own frozen bound (population-02)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "004cdf10",
@@ -6104,8 +6115,8 @@
  ],
  "stand_in_reference_count": 45,
  "residual_split": {
-  "rows": 16,
-  "bytes": 1263
+  "rows": 15,
+  "bytes": 1207
  },
  "residual_flipped": {
   "rows": 0,

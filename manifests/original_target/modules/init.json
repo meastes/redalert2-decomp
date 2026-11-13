@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1034,
+ "compile_group": 1024,
  "code": [
   {
    "symbol": "_$E2",
@@ -9605,16 +9605,16 @@
    "address": "00640b80"
   },
   {
+   "symbol": "??0ScenarioClass@@QAE@XZ",
+   "address": "0065b4f0"
+  },
+  {
    "symbol": "??0Tactical@@QAE@XZ",
    "address": "006a24b0"
   },
   {
    "symbol": "??0UDPInterfaceClass@@QAE@XZ",
    "address": "0076c050"
-  },
-  {
-   "symbol": "??0UnknownIDSource@@QAE@XZ",
-   "address": "0065b4f0"
   },
   {
    "symbol": "??0UnknownPairSecond@@QAE@PAVFileClass@@@Z",
@@ -9873,7 +9873,7 @@
    "address": "00639200"
   },
   {
-   "symbol": "?Create_Connections@UnknownSessionState@@QAEHXZ",
+   "symbol": "?Create_Connections@SessionClass@@QAEHXZ",
    "address": "0066ee50"
   },
   {
@@ -10237,7 +10237,7 @@
    "address": "006f9ec0"
   },
   {
-   "symbol": "?Loading_Progress_00672160@UnknownSessionState@@QAEXH@Z",
+   "symbol": "?Loading_Progress_00672160@SessionClass@@QAEXH@Z",
    "address": "00672160"
   },
   {
@@ -10309,12 +10309,12 @@
    "address": "005d8910"
   },
   {
-   "symbol": "?One_Time@UnitTypeClass@@SAXXZ",
-   "address": "0070a900"
+   "symbol": "?One_Time@SessionClass@@QAEXXZ",
+   "address": "0066edb0"
   },
   {
-   "symbol": "?One_Time@UnknownSessionState@@QAEXXZ",
-   "address": "0066edb0"
+   "symbol": "?One_Time@UnitTypeClass@@SAXXZ",
+   "address": "0070a900"
   },
   {
    "symbol": "?Open@CCFileClass@@UAEHH@Z",
@@ -10761,7 +10761,7 @@
    "address": "00663b40"
   },
   {
-   "symbol": "?Unknown_0066F3A0@@YIXPAUUnknownSessionState@@@Z",
+   "symbol": "?Unknown_0066F3A0@@YIXPAUSessionClass@@@Z",
    "address": "0066f3a0"
   },
   {
@@ -11437,7 +11437,7 @@
    "address": "00a41680"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -11645,7 +11645,7 @@
    "address": "006f45a0"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

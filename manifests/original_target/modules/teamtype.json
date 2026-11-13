@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 740,
+ "compile_group": 734,
  "code": [
   {
    "symbol": "_$E2",
@@ -2032,7 +2032,7 @@
    "address": "0050e9a0"
   },
   {
-   "symbol": "?Get_Waypoint_Location@UnknownIDSource@@QBE?AVCell@@H@Z",
+   "symbol": "?Get_Waypoint_Location@ScenarioClass@@QBE?AVCell@@H@Z",
    "address": "00663180"
   },
   {
@@ -2184,7 +2184,7 @@
    "address": "00a3d298"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1054,
+ "compile_group": 1044,
  "code": [
   {
    "symbol": "_$E2",
@@ -1363,13 +1363,13 @@
    "padding_bytes": 4
   },
   {
-   "symbol": "?unknown_6d8b90@UnknownTechnoBlock@@QAEXXZ",
+   "symbol": "?unknown_6d8b90@RecoilData@@QAEXXZ",
    "entry": "006d8b90",
    "body_bytes": 44,
    "padding_bytes": 4
   },
   {
-   "symbol": "?unknown_6d8bc0@UnknownTechnoBlock@@QAEXXZ",
+   "symbol": "?unknown_6d8bc0@RecoilData@@QAEXXZ",
    "entry": "006d8bc0",
    "body_bytes": 104,
    "padding_bytes": 8
@@ -3700,7 +3700,7 @@
   },
   {
    "site": "004c7ac0",
-   "symbol": "?target@Call_4c7ac0_0@@QAEIIII@Z",
+   "symbol": "?Override_Mission@TechnoClass@@UAEXHPAVAbstractClass@@0@Z",
    "target": "006cd840",
    "function_entry": true
   },
@@ -7667,7 +7667,7 @@
    "address": "00a3d298"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -8387,12 +8387,6 @@
  ],
  "stand_in_references": [
   {
-   "site": "004c7ac0",
-   "target": "006cd840",
-   "symbol": "?target@Call_4c7ac0_0@@QAEIIII@Z",
-   "module_symbol": "?Override_Mission@TechnoClass@@UAEXHPAVAbstractClass@@0@Z"
-  },
-  {
    "site": "0070a240",
    "target": "006d8e80",
    "symbol": "?Is_Immobilized_006d8e80@seed_0070a240@@YIIXZ",
@@ -8453,7 +8447,7 @@
    "module_symbol": "?Unknown_006D7C80@@YIXPAVAbstractClass@@@Z"
   }
  ],
- "stand_in_reference_count": 11,
+ "stand_in_reference_count": 10,
  "residual_split": {
   "rows": 5,
   "bytes": 206
