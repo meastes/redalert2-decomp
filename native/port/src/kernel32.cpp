@@ -584,7 +584,13 @@ BOOL FileTimeToLocalFileTime(const FILETIME *in, FILETIME *out)
     time_t now = time(nullptr);
     struct tm tm;
     localtime_r(&now, &tm);
-    int64_t v = (int64_t)ft64(in) + (int64_t)tm.tm_gmtoff * 10000000ll;
+#if defined(_WIN32)
+    // The Windows build (no tm_gmtoff): the local time read back as UTC, less now.
+    int64_t gmtoff = (int64_t)_mkgmtime(&tm) - (int64_t)now;
+#else
+    int64_t gmtoff = tm.tm_gmtoff;
+#endif
+    int64_t v = (int64_t)ft64(in) + gmtoff * 10000000ll;
     out->dwLowDateTime = (DWORD)v;
     out->dwHighDateTime = (DWORD)((uint64_t)v >> 32);
     return 1;
