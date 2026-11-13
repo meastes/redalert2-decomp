@@ -2,7 +2,7 @@
 //
 // Body: 58 bytes (frozen inventory bound).
 // Referenced from 2 sites (unconditional call).
-// Ghidra prototype: undefined4 __thiscall FUN_0061a8e0(int *param_1,int *param_2)
+// Ghidra prototype: undefined4 __thiscall unknown_rect_contains_0061a8e0(int *param_1,int *param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -12,13 +12,13 @@
 
 namespace seed_0061a8e0 {
 
-struct Owner_0061a8e0 { unsigned int FUN_0061a8e0(int *param_2); };
+struct Owner_0061a8e0 { unsigned int unknown_rect_contains_0061a8e0(int *point); };
 
-unsigned int Owner_0061a8e0::FUN_0061a8e0(int *param_2)
+unsigned int Owner_0061a8e0::unknown_rect_contains_0061a8e0(int *point)
 {
-    int * param_1 = (int *)this;
-    if ((*param_2 >= *param_1) && (*param_2 < param_1[2] + *param_1)) {
-        if ((param_2[1] >= param_1[1]) && (param_2[1] < param_1[3] + param_1[1])) {
+    int * rect = (int *)this;
+    if ((*point >= *rect) && (*point < rect[2] + *rect)) {
+        if ((point[1] >= rect[1]) && (point[1] < rect[3] + rect[1])) {
             return 1;
         }
     }

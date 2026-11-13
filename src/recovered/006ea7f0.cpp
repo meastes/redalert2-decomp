@@ -2,9 +2,9 @@
 //
 // Body: 135 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void __fastcall FUN_006ea7f0(int param_1)
+// Ghidra prototype: void __fastcall Clear_Growth_006ea7f0(int param_1)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -12,39 +12,39 @@
 
 namespace seed_006ea7f0 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void  operator_delete_00781d3b(unsigned int);
 
-void __fastcall FUN_006ea7f0(int param_1)
+void __fastcall Clear_Growth_006ea7f0(int self)
 {
-    int *piVar1;
-    int iVar2;
+    int *queue;
+    int slot;
 
-    piVar1 = (int *)(*(int **)(param_1 + 0x110));
-    if (piVar1 != (int *)0x0) {
-        iVar2 = (int)(0);
-        if (*piVar1 >= 0) {
+    queue = (int *)(*(int **)(self + 0x110));
+    if (queue != (int *)0x0) {
+        slot = (int)(0);
+        if (*queue >= 0) {
             do {
-                iVar2 = (int)(iVar2 + 1);
-                *(unsigned int *)(piVar1[2] + -4 + iVar2 * 4) = 0;
-            } while (iVar2 <= *piVar1);
+                slot = (int)(slot + 1);
+                *(unsigned int *)(queue[2] + -4 + slot * 4) = 0;
+            } while (slot <= *queue);
         }
-        *piVar1 = 0;
-        iVar2 = (int)(*(int *)(param_1 + 0x110));
-        if (iVar2 != 0) {
-            FUN_00781d3b((unsigned int)(*(unsigned int *)(iVar2 + 8)));
-            FUN_00781d3b((unsigned int)(iVar2));
+        *queue = 0;
+        slot = (int)(*(int *)(self + 0x110));
+        if (slot != 0) {
+            operator_delete_00781d3b((unsigned int)(*(unsigned int *)(slot + 8)));
+            operator_delete_00781d3b((unsigned int)(slot));
         }
-        *(unsigned int *)(param_1 + 0x110) = 0;
+        *(unsigned int *)(self + 0x110) = 0;
     }
-    if (*(int *)(param_1 + 0x118) != 0) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0x118)));
-        *(unsigned int *)(param_1 + 0x118) = 0;
+    if (*(int *)(self + 0x118) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0x118)));
+        *(unsigned int *)(self + 0x118) = 0;
     }
-    if (*(int *)(param_1 + 0x114) != 0) {
-        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 0x114)));
-        *(unsigned int *)(param_1 + 0x114) = 0;
+    if (*(int *)(self + 0x114) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0x114)));
+        *(unsigned int *)(self + 0x114) = 0;
     }
-    *(unsigned int *)(param_1 + 0x10c) = 0;
+    *(unsigned int *)(self + 0x10c) = 0;
     return;
 }
 

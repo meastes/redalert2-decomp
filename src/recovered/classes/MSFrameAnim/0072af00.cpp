@@ -3,10 +3,10 @@
 // Owner: MSFrameAnim, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
 // Body: 36 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: undefined4 * __thiscall FUN_0072af00(undefined4 *param_1,byte param_2)
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0072af00(undefined4 *param_1,byte param_2)
 // Callees with accepted source:
-//   FUN_005ac690 -> src/recovered/classes/MSAnim/005ac690.cpp
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   MSAnim_dtor_005ac690 -> src/recovered/classes/MSAnim/005ac690.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -14,21 +14,21 @@
 
 namespace seed_0072af00 {
 
-extern void __fastcall FUN_005ac690(void);
-extern void  FUN_00781d3b(unsigned int param_1);
-extern "C" void* PTR_FUN_007af1bc;
+extern void __fastcall MSAnim_dtor_005ac690(void);
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* MSFrameAnim_vtable_007af1bc;
 
-struct Owner_0072af00 { unsigned int * FUN_0072af00(unsigned char param_2); };
+struct Owner_0072af00 { unsigned int * scalar_deleting_destructor_0072af00(unsigned char flags); };
 
-unsigned int * Owner_0072af00::FUN_0072af00(unsigned char param_2)
+unsigned int * Owner_0072af00::scalar_deleting_destructor_0072af00(unsigned char flags)
 {
-    unsigned int * param_1 = (unsigned int *)this;
-    *param_1 = (unsigned int)(&PTR_FUN_007af1bc);
-    FUN_005ac690();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&MSFrameAnim_vtable_007af1bc);
+    MSAnim_dtor_005ac690();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
     }
-    return param_1;
+    return self;
 }
 
 }  // namespace seed_0072af00

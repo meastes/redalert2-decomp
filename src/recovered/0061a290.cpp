@@ -2,9 +2,9 @@
 //
 // Body: 22 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 __fastcall FUN_0061a290(int *param_1)
+// Ghidra prototype: undefined4 __fastcall unknown_kind_b_value_0061a290(int *param_1)
 // Callees with accepted source:
-//   FUN_006f6760 -> src/recovered/006f6760.cpp
+//   unknown_006f6760 -> src/recovered/006f6760.cpp
 //
 // Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
 // rename and retype as the purpose becomes known.
@@ -15,17 +15,17 @@
 
 namespace seed_0061a290 {
 
-extern undefined4  FUN_006f6760(void);
+extern undefined4  unknown_006f6760(void);
 
-undefined4 __fastcall FUN_0061a290(int *param_1)
+undefined4 __fastcall unknown_kind_b_value_0061a290(int *object)
 {
-    int iVar1;
-    undefined4 uVar2;
+    int kind;
+    undefined4 result;
 
-    iVar1 = (int)((**(code **)(*param_1 + 0x16c))());
-    if (iVar1 == 0xb) {
-        uVar2 = (undefined4)(FUN_006f6760());
-        return uVar2;
+    kind = (int)((**(code **)(*object + 0x16c))());
+    if (kind == 0xb) {
+        result = (undefined4)(unknown_006f6760());
+        return result;
     }
     return 0xffffffff;
 }

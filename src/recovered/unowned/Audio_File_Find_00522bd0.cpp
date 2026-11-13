@@ -5,15 +5,15 @@
 
 int __fastcall Audio_File_Find(int id)
 {
-    if (DAT_00a522b0 != 0) {
-        HWND__ **slots = DAT_00a522b4;
-        if (id == DAT_00a522d8) {
-            return DAT_00a522dc;
+    if (audio_file_ready_00a522b0 != 0) {
+        HWND__ **slots = audio_file_windows_00a522b4;
+        if (id == audio_file_found_id_00a522d8) {
+            return audio_file_found_index_00a522dc;
         }
-        for (int i = 0; i < DAT_00a521dc; i++) {
+        for (int i = 0; i < audio_file_window_slots_00a521dc; i++) {
             if ((int)slots[i] == id) {
-                DAT_00a522d8 = id;
-                DAT_00a522dc = i;
+                audio_file_found_id_00a522d8 = id;
+                audio_file_found_index_00a522dc = i;
                 return i;
             }
         }

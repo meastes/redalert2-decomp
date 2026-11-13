@@ -106,9 +106,11 @@ RULES = [
     # replacement (8adb4c64c) the declaration and the casts may spell the builtin
     # `unsigned int` instead of `undefined4`; both spellings are the same seed free
     # (C3: 74 scalar deleting destructors had become link-closure traps).
-    (re.compile(r'\bextern\s+void\s+FUN_00781d3b\s*\(\s*(?:undefined4|unsigned\s+int)\s+param_1\s*\)\s*;'),
-     r'static inline void FUN_00781d3b(intptr_t block) { ra2port_seed_free(block); }   /* NATIVE: pointer-sized free 0x00781D3B */'),
-    (re.compile(r'\bFUN_00781d3b\(\s*\(\s*(?:undefined4|unsigned\s+int)\s*\)'), r'FUN_00781d3b((intptr_t)'),
+    # The parameter's name is optional and the seed may spell the free by its
+    # evidenced name operator_delete_00781d3b (lane N drops placeholder names).
+    (re.compile(r'\bextern\s+void\s+(FUN_00781d3b|operator_delete_00781d3b)\s*\(\s*(?:undefined4|unsigned\s+int)(?:\s+\w+)?\s*\)\s*;'),
+     r'static inline void \1(intptr_t block) { ra2port_seed_free(block); }   /* NATIVE: pointer-sized free 0x00781D3B */'),
+    (re.compile(r'\b(FUN_00781d3b|operator_delete_00781d3b)\(\s*\(\s*(?:undefined4|unsigned\s+int)\s*\)'), r'\1((intptr_t)'),
     # The dialog stack walk 0x007359B0/0x00735970 (pointer-sized natively:
     # port/fixups.json) is called as `(HWND)unknown_previous_key((int)dialog)`;
     # the HWND goes in at full width (Scout1187, M23).
@@ -384,7 +386,7 @@ def fix_crt_sizes(text):
                                                                  'RA2_SIZE_T', m.group(2)) + ')', text)
 
 
-SEED_FREE_LEFT = re.compile(r'\bextern\s+void\s+FUN_00781d3b\s*\([^)]*\)\s*;|\bFUN_00781d3b\(\s*\(\s*(?!intptr_t\b)[A-Za-z_][\w ]*\)')
+SEED_FREE_LEFT = re.compile(r'\bextern\s+void\s+(?:FUN_00781d3b|operator_delete_00781d3b)\s*\([^)]*\)\s*;|\b(?:FUN_00781d3b|operator_delete_00781d3b)\(\s*\(\s*(?!intptr_t\b)[A-Za-z_][\w ]*\)')
 
 
 def port(text):

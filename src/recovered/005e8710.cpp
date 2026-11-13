@@ -2,7 +2,7 @@
 //
 // Body: 15 bytes (frozen inventory bound).
 // Referenced from 4 sites (unconditional call).
-// Ghidra prototype: void __fastcall FUN_005e8710(HWND param_1)
+// Ghidra prototype: void __fastcall unknown_enum_children_005e8710(HWND param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -11,12 +11,12 @@
 
 namespace seed_005e8710 {
 
-extern void __cdecl FUN_005e86d0(void);
+extern void __cdecl unknown_enum_proc_005e86d0(void);
 extern "C" __declspec(dllimport) unsigned int __stdcall EnumChildWindows(int, int, int);  // @ref __imp__EnumChildWindows@12=0079a4dc
 
-void __fastcall FUN_005e8710(HWND param_1)
+void __fastcall unknown_enum_children_005e8710(HWND window)
 {
-    EnumChildWindows((int)(param_1), (int)(FUN_005e86d0), (int)(0));
+    EnumChildWindows((int)(window), (int)(unknown_enum_proc_005e86d0), (int)(0));
     return;
 }
 

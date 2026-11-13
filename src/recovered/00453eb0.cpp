@@ -2,7 +2,7 @@
 //
 // Body: 28 bytes (frozen inventory bound).
 // Referenced from 17 sites (unconditional call).
-// Ghidra prototype: int __fastcall FUN_00453eb0(int *param_1)
+// Ghidra prototype: int __fastcall CDTimer_Value_00453eb0(int *param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -12,20 +12,20 @@ namespace seed_00453eb0 {
 
 extern "C" unsigned int DAT_00a40d2c;
 
-int __fastcall FUN_00453eb0(int *param_1)
+int __fastcall CDTimer_Value_00453eb0(int *timer)
 {
-    int iVar1;
-    int iVar2;
+    int remaining;
+    int elapsed;
 
-    iVar1 = (int)(param_1[2]);
-    if (*param_1 != -1) {
-        iVar2 = (int)(DAT_00a40d2c - *param_1);
-        if (iVar2 < iVar1) {
-            return iVar1 - iVar2;
+    remaining = (int)(timer[2]);
+    if (*timer != -1) {
+        elapsed = (int)(DAT_00a40d2c - *timer);
+        if (elapsed < remaining) {
+            return remaining - elapsed;
         }
-        iVar1 = (int)(0);
+        remaining = (int)(0);
     }
-    return iVar1;
+    return remaining;
 }
 
 }  // namespace seed_00453eb0

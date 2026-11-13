@@ -10,12 +10,12 @@
 
 namespace seed_0056dac0 {
 
-extern "C" unsigned int DAT_0084e804;
-extern "C" unsigned int DAT_00a70a24;
+extern "C" unsigned int MapCellStride_0084e804;
+extern "C" unsigned int map_generation_cells_00a70a24;
 
-bool __fastcall FUN_0056dac0(short *param_1)
+bool __fastcall FUN_0056dac0(short *position)
 {
-    return *(char *)((param_1[1] * DAT_0084e804 + (int)*param_1) * 0x50 + 0x45 + DAT_00a70a24) == '\0'
+    return *(char *)((position[1] * MapCellStride_0084e804 + (int)*position) * 0x50 + 0x45 + map_generation_cells_00a70a24) == '\0'
     ;
 }
 

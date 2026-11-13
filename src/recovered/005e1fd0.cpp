@@ -2,7 +2,7 @@
 //
 // Body: 22 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void __fastcall FUN_005e1fd0(HWND param_1,unsigned char param_2)
+// Ghidra prototype: void __fastcall unknown_send_4e6_005e1fd0(HWND param_1,unsigned char param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -14,10 +14,10 @@ namespace seed_005e1fd0 {
 
 extern "C" __declspec(dllimport) unsigned int __stdcall SendMessageA(int, int, int, int);  // @ref __imp__SendMessageA@16=0079a4a0
 
-void __fastcall FUN_005e1fd0(HWND param_1, unsigned char param_2)
+void __fastcall unknown_send_4e6_005e1fd0(HWND window, unsigned char flag)
 {
                                         /* WARNING: Subroutine does not return */
-    SendMessageA((int)(param_1), (int)(0x4e6), (int)(0), (int)(param_2 & 0xff));
+    SendMessageA((int)(window), (int)(0x4e6), (int)(0), (int)(flag & 0xff));
 }
 
 }  // namespace seed_005e1fd0

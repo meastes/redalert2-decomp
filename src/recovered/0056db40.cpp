@@ -2,7 +2,7 @@
 //
 // Body: 33 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void __fastcall FUN_0056db40(short *param_1)
+// Ghidra prototype: void __fastcall Clear_Generation_Cell_Flag_0056db40(short *param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,12 +10,12 @@
 
 namespace seed_0056db40 {
 
-extern "C" unsigned int DAT_0084e804;
-extern "C" unsigned int DAT_00a70a24;
+extern "C" unsigned int MapCellStride_0084e804;
+extern "C" unsigned int map_generation_cells_00a70a24;
 
-void __fastcall FUN_0056db40(short *param_1)
+void __fastcall Clear_Generation_Cell_Flag_0056db40(short *position)
 {
-    *(unsigned char *)((param_1[1] * DAT_0084e804 + (int)*param_1) * 0x50 + 0x45 + DAT_00a70a24) = 0;
+    *(unsigned char *)((position[1] * MapCellStride_0084e804 + (int)*position) * 0x50 + 0x45 + map_generation_cells_00a70a24) = 0;
     return;
 }
 

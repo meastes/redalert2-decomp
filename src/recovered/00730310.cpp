@@ -2,7 +2,7 @@
 //
 // Body: 11 bytes (frozen inventory bound).
 // Referenced from 5 sites (unconditional call).
-// Ghidra prototype: void __fastcall FUN_00730310(undefined4 *param_1)
+// Ghidra prototype: void __fastcall rc_ptr_dtor_00730310(undefined4 *param_1)
 //
 // Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
 // rename and retype as the purpose becomes known.
@@ -13,13 +13,13 @@
 
 namespace seed_00730310 {
 
-extern void __fastcall FUN_00639510(void);
-extern "C" void* PTR_FUN_007af27c;
+extern void __fastcall rc_ptr_base_dtor_00639510(void);
+extern "C" void* rc_ptr_vtable_007af27c;
 
-void __fastcall FUN_00730310(undefined4 *param_1)
+void __fastcall rc_ptr_dtor_00730310(undefined4 *self)
 {
-    *param_1 = (undefined4)(&PTR_FUN_007af27c);
-    FUN_00639510();
+    *self = (undefined4)(&rc_ptr_vtable_007af27c);
+    rc_ptr_base_dtor_00639510();
     return;
 }
 

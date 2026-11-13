@@ -1191,7 +1191,7 @@ void HouseClass::AI()
             MPlayer_Defeated_004e77f0();
         }
     }
-LAB_004e4b72:;
+defeat_checked:;
     if (Frame%8==0) {
         for (int tag_index=unknown_38.Count()-1;tag_index>=0;--tag_index) {
             unknown_38[tag_index]->Spring(8,0,unknown_cell_a40f10,false,0);
@@ -1243,14 +1243,14 @@ LAB_004e4b72:;
             }
             Map.Unknown_0067E1C0();
             }
-LAB_004e4e75:;
+update_super_weapons:;
             Update_Present_Super_Weapons();
             Enable_Available_Super_Weapons_004f4db0();
         }
     }
     else if (unknown_144 != false) {
         unknown_144 = false;
-        goto LAB_004e4e75;
+        goto update_super_weapons;
     }
     if (unknown_18c && unknown_1c8.Value()==0) unknown_18c=false;
     if (this==unknown_player_a35db4 && unknown_192) {

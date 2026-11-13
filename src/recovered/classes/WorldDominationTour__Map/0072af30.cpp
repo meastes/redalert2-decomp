@@ -3,9 +3,9 @@
 // Owner: WorldDominationTour::Map, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
 // Body: 30 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: undefined4 __thiscall FUN_0072af30(undefined4 param_1,byte param_2)
+// Ghidra prototype: undefined4 __thiscall scalar_deleting_destructor_0072af30(undefined4 param_1,byte param_2)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -13,19 +13,19 @@
 
 namespace seed_0072af30 {
 
-extern void __fastcall FUN_007293f0(void);
-extern void  FUN_00781d3b(unsigned int param_1);
+extern void __fastcall Map_dtor_007293f0(void);
+extern void  operator_delete_00781d3b(unsigned int);
 
-struct Owner_0072af30 { unsigned int FUN_0072af30(unsigned char param_2); };
+struct Owner_0072af30 { unsigned int scalar_deleting_destructor_0072af30(unsigned char flags); };
 
-unsigned int Owner_0072af30::FUN_0072af30(unsigned char param_2)
+unsigned int Owner_0072af30::scalar_deleting_destructor_0072af30(unsigned char flags)
 {
-    unsigned int param_1 = (unsigned int)this;
-    FUN_007293f0();
-    if ((param_2 & 1) != 0) {
-        FUN_00781d3b((unsigned int)(param_1));
+    unsigned int self = (unsigned int)this;
+    Map_dtor_007293f0();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
     }
-    return param_1;
+    return self;
 }
 
 }  // namespace seed_0072af30

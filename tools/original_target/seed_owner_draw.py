@@ -165,7 +165,7 @@ extern WolDictionary<HWND, WNDPROC> unknown_window_proc_table_a73688;
 // Pinned VC98 SDK WINDEF.H: DECLARE_HANDLE(HFONT).
 typedef struct HFONT__ *HFONT;
 extern "C" int __cdecl wcscmp(wchar_t const *,wchar_t const *);
-namespace seed_005de980 { int __fastcall FUN_005de980(int *); }
+namespace seed_005de980 { int __fastcall unknown_product_005de980(int *); }
 namespace OwnerDraw {
 WideString __fastcall unknown_5e2160(HWND window,int a);
 WideString __fastcall unknown_5e21c0(HWND window,HWND item,int x,int y);
@@ -209,7 +209,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
     BOOL allow_proc = 1;
 	int anim_state = 0;
 
-	static WolDictionary<UnknownPairKey, bool> ctrlmessages((unsigned int (__fastcall *)(UnknownPairKey const &))seed_005de980::FUN_005de980);
+	static WolDictionary<UnknownPairKey, bool> ctrlmessages((unsigned int (__fastcall *)(UnknownPairKey const &))seed_005de980::unknown_product_005de980);
 
 	UnknownPairKey key;
 	key.unknown_04 = (int)window;

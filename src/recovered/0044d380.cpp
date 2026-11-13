@@ -10,25 +10,25 @@
 
 namespace seed_0044d380 {
 
-void __fastcall FUN_0044d380(int param_1)
+void __fastcall FUN_0044d380(int self)
 {
-    int iVar1;
-    int iVar2;
-    int *piVar3;
+    int anim;
+    int offset;
+    int *slot;
 
-    *(unsigned char *)(param_1 + 0x530) = 1;
-    iVar2 = (int)(0);
-    piVar3 = (int *)(param_1 + 0x454);
+    *(unsigned char *)(self + 0x530) = 1;
+    offset = (int)(0);
+    slot = (int *)(self + 0x454);
     do {
-        if ((*(char *)(*(int *)(param_1 + 0x418) + 0xd14 + iVar2) != '\0') &&
-              (iVar1 = *piVar3, iVar1 != 0)) {
-            *(unsigned char *)(iVar1 + 0x102) = 0;
-            *(unsigned char *)(iVar1 + 0x103) = 1;
-            *(unsigned char *)(iVar1 + 0x101) = 0;
+        if ((*(char *)(*(int *)(self + 0x418) + 0xd14 + offset) != '\0') &&
+              (anim = *slot, anim != 0)) {
+            *(unsigned char *)(anim + 0x102) = 0;
+            *(unsigned char *)(anim + 0x103) = 1;
+            *(unsigned char *)(anim + 0x101) = 0;
         }
-        iVar2 = (int)(iVar2 + 0x44);
-        piVar3 = (int *)(piVar3 + 1);
-    } while (iVar2 < 0x4c8);
+        offset = (int)(offset + 0x44);
+        slot = (int *)(slot + 1);
+    } while (offset < 0x4c8);
     return;
 }
 

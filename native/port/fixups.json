@@ -395,8 +395,8 @@
   },
   {
    "source": "src/recovered/scenario.cpp",
-   "old": "inline void __fastcall FUN_00663220(int scenario)",
-   "new": "inline void __fastcall FUN_00663220(UnknownIDSource *scenario)",
+   "old": "inline void __fastcall Clear_All_Waypoints_00663220(int scenario)",
+   "new": "inline void __fastcall Clear_All_Waypoints_00663220(UnknownIDSource *scenario)",
    "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
@@ -409,8 +409,8 @@
   },
   {
    "source": "src/recovered/scenario.cpp",
-   "old": "FUN_00663220((int)unknown_id_source_a3d290);",
-   "new": "FUN_00663220(unknown_id_source_a3d290);   // NATIVE",
+   "old": "Clear_All_Waypoints_00663220((int)unknown_id_source_a3d290);",
+   "new": "Clear_All_Waypoints_00663220(unknown_id_source_a3d290);   // NATIVE",
    "why": "Clear_All_Waypoints (0x00663220, expanded) takes the scenario pointer as a 32-bit int and writes 101 cells at +0x632. Natively the pointer is 64-bit (the int cast truncates it) and the layout differs; the native view passes the pointer and writes UnknownIDSource::Waypoints (+0x632, id_source.hpp). Same meaning; the exact build is unchanged.",
    "verified": false
   },
@@ -1555,15 +1555,15 @@
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "namespace seed_00663220 { void __fastcall FUN_00663220(int address); }",
-   "new": "namespace seed_00663220 {   // NATIVE: Clear_All_Waypoints written over the real member\nextern \"C\" unsigned int _DAT_00ab6e88;\ninline void __fastcall FUN_00663220(UnknownIDSource *scenario)\n{\n    unsigned int *waypoint = (unsigned int *)scenario->Waypoints;\n    for (int remaining = 101; remaining != 0; --remaining) *waypoint++ = _DAT_00ab6e88;\n}\n}",
+   "old": "namespace seed_00663220 { void __fastcall Clear_All_Waypoints_00663220(int address); }",
+   "new": "namespace seed_00663220 {   // NATIVE: Clear_All_Waypoints written over the real member\nextern \"C\" unsigned int _waypoint_none_00ab6e88;\ninline void __fastcall Clear_All_Waypoints_00663220(UnknownIDSource *scenario)\n{\n    unsigned int *waypoint = (unsigned int *)scenario->Waypoints;\n    for (int remaining = 101; remaining != 0; --remaining) *waypoint++ = _waypoint_none_00ab6e88;\n}\n}",
    "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/00663220.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "seed_00663220::FUN_00663220(reinterpret_cast<int>(unknown_id_source_a3d290));",
-   "new": "seed_00663220::FUN_00663220(unknown_id_source_a3d290);   // NATIVE",
+   "old": "seed_00663220::Clear_All_Waypoints_00663220(reinterpret_cast<int>(unknown_id_source_a3d290));",
+   "new": "seed_00663220::Clear_All_Waypoints_00663220(unknown_id_source_a3d290);   // NATIVE",
    "why": "Init_Map (0x0057AE00) calls Clear_All_Waypoints (0x00663220, the seed in src/recovered/00663220.cpp) with the scenario pointer cast to a 32-bit int; the seed writes 101 cells at +0x632. Natively the cast truncates the pointer (the skirmish Random Map's Generate Map faulted, Scout1208 M27) and the layout differs. As Clear_Scenario's fixups: a native inline that takes the pointer and writes UnknownIDSource::Waypoints with the empty cell (0x00AB6E88). Same meaning; the exact build is unchanged.",
    "verified": false
   },
@@ -1583,21 +1583,21 @@
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&position))->",
+   "old": "reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&position))->",
    "new": "Get_Cell_Data_0056dba0(position).",
    "why": "The generator's cell-record lookup 0x0056DBA0 is spelled here as a seed returning the record's address as a 32-bit int (X + Y * side records of 0x50 bytes from 0x00A70A24). Natively the int truncates the pointer and the record size differs (the skirmish Random Map's Generate Map faulted in Init_Start_Points, Scout1208 M27). Natively each call is Get_Cell_Data_0056dba0 (native/link/behaviour_m27_mapcells.cpp: unknown_map_cells_a70a24[X + Y * side]), the same record. The exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&seed))->",
+   "old": "reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&seed))->",
    "new": "Get_Cell_Data_0056dba0(seed).",
    "why": "The generator's cell-record lookup 0x0056DBA0 is spelled here as a seed returning the record's address as a 32-bit int (X + Y * side records of 0x50 bytes from 0x00A70A24). Natively the int truncates the pointer and the record size differs (the skirmish Random Map's Generate Map faulted in Init_Start_Points, Scout1208 M27). Natively each call is Get_Cell_Data_0056dba0 (native/link/behaviour_m27_mapcells.cpp: unknown_map_cells_a70a24[X + Y * side]), the same record. The exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&adjacent))->",
+   "old": "reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&adjacent))->",
    "new": "Get_Cell_Data_0056dba0(adjacent).",
    "why": "The generator's cell-record lookup 0x0056DBA0 is spelled here as a seed returning the record's address as a 32-bit int (X + Y * side records of 0x50 bytes from 0x00A70A24). Natively the int truncates the pointer and the record size differs (the skirmish Random Map's Generate Map faulted in Init_Start_Points, Scout1208 M27). Natively each call is Get_Cell_Data_0056dba0 (native/link/behaviour_m27_mapcells.cpp: unknown_map_cells_a70a24[X + Y * side]), the same record. The exact build is unchanged.",
    "verified": false
@@ -1611,21 +1611,21 @@
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "namespace seed_0056dba0 { int __fastcall FUN_0056dba0(short *position); }",
+   "old": "namespace seed_0056dba0 { int __fastcall Get_Generation_Cell_0056dba0(short *position); }",
    "new": "// NATIVE: the cell-record lookup is Get_Cell_Data_0056dba0 (declared after the includes)",
    "why": "The generator's cell-record lookup 0x0056DBA0 is spelled here as a seed returning the record's address as a 32-bit int (X + Y * side records of 0x50 bytes from 0x00A70A24). Natively the int truncates the pointer and the record size differs (the skirmish Random Map's Generate Map faulted in Init_Start_Points, Scout1208 M27). Natively each call is Get_Cell_Data_0056dba0 (native/link/behaviour_m27_mapcells.cpp: unknown_map_cells_a70a24[X + Y * side]), the same record. The exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "(*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&position)))",
+   "old": "(*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&position)))",
    "new": "Get_Cell_Data_0056dba0(position)",
    "why": "The generator's cell-record lookup 0x0056DBA0 is spelled here as a seed returning the record's address as a 32-bit int (X + Y * side records of 0x50 bytes from 0x00A70A24). Natively the int truncates the pointer and the record size differs (the skirmish Random Map's Generate Map faulted in Init_Start_Points, Scout1208 M27). Natively each call is Get_Cell_Data_0056dba0 (native/link/behaviour_m27_mapcells.cpp: unknown_map_cells_a70a24[X + Y * side]), the same record. The exact build is unchanged.",
    "verified": false
   },
   {
    "source": "src/recovered/mapgen.cpp",
-   "old": "(*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&next)))",
+   "old": "(*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&next)))",
    "new": "Get_Cell_Data_0056dba0(next)",
    "why": "The generator's cell-record lookup 0x0056DBA0 is spelled here as a seed returning the record's address as a 32-bit int (X + Y * side records of 0x50 bytes from 0x00A70A24). Natively the int truncates the pointer and the record size differs (the skirmish Random Map's Generate Map faulted in Init_Start_Points, Scout1208 M27). Natively each call is Get_Cell_Data_0056dba0 (native/link/behaviour_m27_mapcells.cpp: unknown_map_cells_a70a24[X + Y * side]), the same record. The exact build is unchanged.",
    "verified": false
@@ -1884,8 +1884,8 @@
   },
   {
    "source": "src/recovered/005c8680.cpp",
-   "old": "(unsigned short *)(*(unsigned int *)(DAT_00a3fa80 + param_1 * 4))",
-   "new": "Native_Session_Player_Name(param_1)",
+   "old": "(unsigned short *)(*(unsigned int *)(unknown_lobby_players_00a3fa80 + index * 4))",
+   "new": "Native_Session_Player_Name(index)",
    "why": "0x005C8680 (is session player param_1 the host: its name against the host name at 0x00A3F618) reads Session.Players' vector pointer (0x00A3FA80) and its element as 32-bit integers; natively they are 64-bit pointers in unknown_players_a3fa7c, so the read is cut (the LAN lobby's player list, Net2_Display_Users 0x005BBDD0, calls it for every player). The element's name comes from the session list itself (native helper in native/link/behaviour_r9_lan.cpp). Scout1209 r9.",
    "verified": true
   },

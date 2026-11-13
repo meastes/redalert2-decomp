@@ -2,7 +2,7 @@
 //
 // Body: 26 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: int __fastcall FUN_00661940(int param_1)
+// Ghidra prototype: int __fastcall Used_Local_Count_00661940(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,23 +10,23 @@
 
 namespace seed_00661940 {
 
-int __fastcall FUN_00661940(int param_1)
+int __fastcall Used_Local_Count_00661940(int scenario)
 {
-    int iVar1;
-    char *pcVar2;
-    int iVar3;
+    int count;
+    char *name;
+    int remaining;
 
-    iVar1 = (int)(0);
-    pcVar2 = (char *)(param_1 + 0x1a12);
-    iVar3 = (int)(0x32);
+    count = (int)(0);
+    name = (char *)(scenario + 0x1a12);
+    remaining = (int)(0x32);
     do {
-        if (*pcVar2 != '\0') {
-            iVar1 = (int)(iVar1 + 1);
+        if (*name != '\0') {
+            count = (int)(count + 1);
         }
-        pcVar2 = (char *)(pcVar2 + 0x29);
-        iVar3 = (int)(iVar3 + -1);
-    } while (iVar3 != 0);
-    return iVar1;
+        name = (char *)(name + 0x29);
+        remaining = (int)(remaining + -1);
+    } while (remaining != 0);
+    return count;
 }
 
 }  // namespace seed_00661940

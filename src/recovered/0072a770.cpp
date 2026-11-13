@@ -2,7 +2,7 @@
 //
 // Body: 59 bytes (frozen inventory bound).
 // Referenced from 3 sites (unconditional call).
-// Ghidra prototype: undefined4 __thiscall FUN_0072a770(int param_1,int *param_2)
+// Ghidra prototype: undefined4 __thiscall Is_Inside_0072a770(int param_1,int *param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -12,15 +12,15 @@
 
 namespace seed_0072a770 {
 
-struct Owner_0072a770 { unsigned int FUN_0072a770(int *param_2); };
+struct Owner_0072a770 { unsigned int Is_Inside_0072a770(int *point); };
 
-unsigned int Owner_0072a770::FUN_0072a770(int *param_2)
+unsigned int Owner_0072a770::Is_Inside_0072a770(int *point)
 {
-    int param_1 = (int)this;
-    if ((*param_2 >= *(int *)(param_1 + 0x54)) &&
-          (*param_2 < *(int *)(param_1 + 0x5c) + *(int *)(param_1 + 0x54))) {
-        if ((param_2[1] >= *(int *)(param_1 + 0x58)) &&
-              (param_2[1] < *(int *)(param_1 + 0x60) + *(int *)(param_1 + 0x58))) {
+    int self = (int)this;
+    if ((*point >= *(int *)(self + 0x54)) &&
+          (*point < *(int *)(self + 0x5c) + *(int *)(self + 0x54))) {
+        if ((point[1] >= *(int *)(self + 0x58)) &&
+              (point[1] < *(int *)(self + 0x60) + *(int *)(self + 0x58))) {
             return 1;
         }
     }

@@ -113,9 +113,9 @@ _ColorSchemes	32	ColorSchemes	DynamicVectorClass<ColorScheme*>
 _CryptRandom	288	CryptRandom	RandomStraw
 _CurrentObjects	32	CurrentObjects	DynamicVectorClass<ObjectClass*>
 _DAT_008559f0	4	DAT_008559f0	Cell
-_DAT_00a521d0	12	DAT_00a521d0	AudioFileRecordHeader
-_DAT_00a52200	88	DAT_00a52200	AudioTimeSpan
-_DAT_00a52280	40	DAT_00a52280	CRITICAL_SECTION
+_audio_file_next_header_00a521d0	12	audio_file_next_header_00a521d0	AudioFileRecordHeader
+_unknown_audio_file_timer_00a52200	88	unknown_audio_file_timer_00a52200	AudioTimeSpan
+_audio_file_lock_00a52280	40	audio_file_lock_00a52280	CRITICAL_SECTION
 _Damage_Fire_Offset_End_0084ed30	8	Damage_Fire_Offset_End_0084ed30	Point2D
 _Factories	32	Factories	DynamicVectorClass<FactoryClass*>
 _FastKey	516	FastKey	PKey

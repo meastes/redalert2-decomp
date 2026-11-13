@@ -2,9 +2,9 @@
 //
 // Body: 29 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void __fastcall FUN_00769620(undefined4 param_1)
+// Ghidra prototype: void __fastcall unknown_set_block_00b2ad60_00769620(undefined4 param_1)
 // Callees with accepted source:
-//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -12,15 +12,15 @@
 
 namespace seed_00769620 {
 
-extern void  FUN_00781d3b(unsigned int param_1);
-extern "C" unsigned int DAT_00b2ad60;
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad60;
 
-void __fastcall FUN_00769620(unsigned int param_1)
+void __fastcall unknown_set_block_00b2ad60_00769620(unsigned int block)
 {
-    if (DAT_00b2ad60 != 0) {
-        FUN_00781d3b((unsigned int)(DAT_00b2ad60));
+    if (unknown_wdt_block_00b2ad60 != 0) {
+        operator_delete_00781d3b((unsigned int)(unknown_wdt_block_00b2ad60));
     }
-    DAT_00b2ad60 = param_1;
+    unknown_wdt_block_00b2ad60 = block;
     return;
 }
 

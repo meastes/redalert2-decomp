@@ -2,7 +2,7 @@
 //
 // Body: 54 bytes (frozen inventory bound).
 // Referenced from 2 sites (unconditional call).
-// Ghidra prototype: void __thiscall FUN_004eec70(int param_1,int param_2)
+// Ghidra prototype: void __thiscall Mark_Scouted_004eec70(int param_1,int param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,21 +10,21 @@
 
 namespace seed_004eec70 {
 
-struct Owner_004eec70 { void FUN_004eec70(int param_2); };
+struct Owner_004eec70 { void Mark_Scouted_004eec70(int id); };
 
-void Owner_004eec70::FUN_004eec70(int param_2)
+void Owner_004eec70::Mark_Scouted_004eec70(int id)
 {
-    int param_1 = (int)this;
-    int iVar1;
+    int self = (int)this;
+    int index;
 
-    iVar1 = (int)(0);
-    if (0 < *(int *)(param_1 + 0x551c)) {
+    index = (int)(0);
+    if (0 < *(int *)(self + 0x551c)) {
         do {
-            if (*(int *)(*(int *)(param_1 + 0x5510) + iVar1 * 8) == param_2) {
-                *(unsigned char *)(*(int *)(param_1 + 0x5510) + iVar1 * 8 + 4) = 1;
+            if (*(int *)(*(int *)(self + 0x5510) + index * 8) == id) {
+                *(unsigned char *)(*(int *)(self + 0x5510) + index * 8 + 4) = 1;
             }
-            iVar1 = (int)(iVar1 + 1);
-        } while (iVar1 < *(int *)(param_1 + 0x551c));
+            index = (int)(index + 1);
+        } while (index < *(int *)(self + 0x551c));
     }
     return;
 }

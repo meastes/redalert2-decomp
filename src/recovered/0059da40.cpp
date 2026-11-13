@@ -2,7 +2,7 @@
 //
 // Body: 6 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 FUN_0059da40(void)
+// Ghidra prototype: undefined4 Mono_Viewed_Page_0059da40(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,11 +10,11 @@
 
 namespace seed_0059da40 {
 
-extern "C" unsigned int DAT_00a70f0c;
+extern "C" unsigned int mono_viewed_00a70f0c;
 
-unsigned int  FUN_0059da40(void)
+unsigned int  Mono_Viewed_Page_0059da40(void)
 {
-    return DAT_00a70f0c;
+    return mono_viewed_00a70f0c;
 }
 
 }  // namespace seed_0059da40

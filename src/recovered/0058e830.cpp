@@ -3,7 +3,7 @@
 // Owner: DynamicVectorClass<TRect<int>>, virtual slot 4 (vtable +0x10) (from RTTI/vtables).
 // Body: 74 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: int __thiscall FUN_0058e830(int param_1,int *param_2)
+// Ghidra prototype: int __thiscall ID_0058e830(int param_1,int *param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -11,25 +11,25 @@
 
 namespace seed_0058e830 {
 
-struct Owner_0058e830 { int FUN_0058e830(int *param_2); };
+struct Owner_0058e830 { int ID_0058e830(int *rect); };
 
-int Owner_0058e830::FUN_0058e830(int *param_2)
+int Owner_0058e830::ID_0058e830(int *rect)
 {
-    int param_1 = (int)this;
-    int iVar1;
-    int *piVar2;
+    int self = (int)this;
+    int index;
+    int *item;
 
-    iVar1 = (int)(0);
-    if (0 < *(int *)(param_1 + 0x10)) {
-        piVar2 = (int *)(*(int **)(param_1 + 4));
+    index = (int)(0);
+    if (0 < *(int *)(self + 0x10)) {
+        item = (int *)(*(int **)(self + 4));
         do {
-            if ((((*piVar2 == *param_2) && (piVar2[1] == param_2[1])) && (piVar2[2] == param_2[2])) &&
-                  (piVar2[3] == param_2[3])) {
-                return iVar1;
+            if ((((*item == *rect) && (item[1] == rect[1])) && (item[2] == rect[2])) &&
+                  (item[3] == rect[3])) {
+                return index;
             }
-            iVar1 = (int)(iVar1 + 1);
-            piVar2 = (int *)(piVar2 + 4);
-        } while (iVar1 < *(int *)(param_1 + 0x10));
+            index = (int)(index + 1);
+            item = (int *)(item + 4);
+        } while (index < *(int *)(self + 0x10));
     }
     return -1;
 }

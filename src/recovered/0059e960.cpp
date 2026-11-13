@@ -2,7 +2,7 @@
 //
 // Body: 101 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: char FUN_0059e960(char param_1)
+// Ghidra prototype: char Map_Character_0059e960(char param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,28 +10,28 @@
 
 namespace seed_0059e960 {
 
-char __stdcall FUN_0059e960(char param_1)
+char __stdcall Map_Character_0059e960(char character)
 {
-    if (param_1 == '\n') {
+    if (character == '\n') {
         return ' ';
     }
-    if (param_1 == -0x4d) {
+    if (character == -0x4d) {
         return '|';
     }
-    if (param_1 == -0x3c) {
+    if (character == -0x3c) {
         return '-';
     }
-    if (param_1 == -0x33) {
+    if (character == -0x33) {
         return '=';
     }
-    if (((((param_1 == -0x26) || (param_1 == -0x3e)) || (param_1 == -0x41)) ||
-            ((((param_1 == -0x3a || (param_1 == -0x3d)) ||
-                ((param_1 == -0x2f || ((param_1 == -0x3b || (param_1 == -0x28)))))) || (param_1 == -0x4b))))
-          || ((((param_1 == -0x40 || (param_1 == -0x3f)) || (param_1 == -0x27)) ||
-                  ((param_1 == -0x2b || (param_1 == -0x4c)))))) {
-        param_1 = (char)('+');
+    if (((((character == -0x26) || (character == -0x3e)) || (character == -0x41)) ||
+            ((((character == -0x3a || (character == -0x3d)) ||
+                ((character == -0x2f || ((character == -0x3b || (character == -0x28)))))) || (character == -0x4b))))
+          || ((((character == -0x40 || (character == -0x3f)) || (character == -0x27)) ||
+                  ((character == -0x2b || (character == -0x4c)))))) {
+        character = (char)('+');
     }
-    return param_1;
+    return character;
 }
 
 }  // namespace seed_0059e960

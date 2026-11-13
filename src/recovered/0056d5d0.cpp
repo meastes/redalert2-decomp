@@ -2,7 +2,7 @@
 //
 // Body: 24 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 __fastcall FUN_0056d5d0(int param_1)
+// Ghidra prototype: undefined4 __fastcall unknown_is_kind_1_3_4_0056d5d0(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,9 +10,9 @@
 
 namespace seed_0056d5d0 {
 
-unsigned int __fastcall FUN_0056d5d0(int param_1)
+unsigned int __fastcall unknown_is_kind_1_3_4_0056d5d0(int kind)
 {
-    if (((param_1 != 1) && (param_1 != 3)) && (param_1 != 4)) {
+    if (((kind != 1) && (kind != 3)) && (kind != 4)) {
         return 0;
     }
     return 1;

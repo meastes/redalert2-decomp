@@ -3,7 +3,7 @@
 // Owner: ATL::CComObject<CChatEventSink>, virtual slot 1 (vtable +0x4) (from RTTI/vtables).
 // Body: 17 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: void FUN_00765b20(int param_1)
+// Ghidra prototype: void AddRef_00765b20(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -14,9 +14,9 @@ namespace seed_00765b20 {
 
 extern "C" __declspec(dllimport) unsigned int __stdcall InterlockedIncrement(int);  // @ref __imp__InterlockedIncrement@4=0079a1bc
 
-void __stdcall FUN_00765b20(int param_1)
+void __stdcall AddRef_00765b20(int self)
 {
-    InterlockedIncrement((int)((LONG *)(param_1 + 4)));
+    InterlockedIncrement((int)((LONG *)(self + 4)));
     return;
 }
 

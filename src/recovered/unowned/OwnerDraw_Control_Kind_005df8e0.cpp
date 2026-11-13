@@ -7,7 +7,7 @@
 #include "shared/owner_draw_dialog_control.hpp"
 
 namespace seed_005df660 {
-unsigned char __fastcall FUN_005df660(int param_1);   // 0x005DF660
+unsigned char __fastcall unknown_kind_test_005df660(int);   // 0x005DF660
 }
 
 int __fastcall OwnerDraw_Control_Kind_005df8e0(unsigned int key, HWND window)
@@ -162,7 +162,7 @@ int __fastcall OwnerDraw_Control_Kind_005df8e0(unsigned int key, HWND window)
                       ((((id != 0x6b7 && (id != 0x6ba)) &&
                           ((id != 0x70a && ((id != 0x70b && (id != 0x70c)))))) && (id != 0x70d)))) &&
                     ((((id != 0x70e && (id != 0x70f)) && (id != 0x710)) && (id != 0x711)))))))) &&
-              ((seed_005df660::FUN_005df660(kind) != 0 && id == 0x695))) {
+              ((seed_005df660::unknown_kind_test_005df660(kind) != 0 && id == 0x695))) {
             return (3);
         }
     }

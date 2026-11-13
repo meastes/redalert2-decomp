@@ -2955,7 +2955,7 @@ extern int const unknown_height_min_7a5ba4[7], unknown_height_max_7a5bc0[7];
 extern float const unknown_waterfall_probability_7a5b68;
 extern DynamicVectorClass<MapRegionClass *> unknown_map_regions_a6fd28;
 // Existing scenario waypoint-clear operation; canonical provider identity/ABI retained.
-namespace seed_00663220 { void __fastcall FUN_00663220(int address); }
+namespace seed_00663220 { void __fastcall Clear_All_Waypoints_00663220(int address); }
 void __stdcall Report_Generation_Progress_0057be50(int progress);
 void __fastcall Delete_All_Objects_00519960();
 void Clear_Tiberium_Spread_006e9670();
@@ -3079,7 +3079,7 @@ void MapGeneratorClass::Init_Map(int fullInit)
         Report_Generation_Progress_0057be50(20);
         if(unknown_map_generation_callback_7e09c4)unknown_map_generation_callback_7e09c4();
         // The canonical legacy provider takes the scenario address as a 32-bit ECX argument.
-        seed_00663220::FUN_00663220(reinterpret_cast<int>(unknown_id_source_a3d290));
+        seed_00663220::Clear_All_Waypoints_00663220(reinterpret_cast<int>(unknown_id_source_a3d290));
         Cell center(Map.MapSize.Width/2+Map.MapSize.Height/2+1,Map.MapSize.Width/2+Map.MapSize.Height/2);
         unknown_id_source_a3d290->Set_Waypoint_Location(99,center);
         unknown_id_source_a3d290->Set_Waypoint_Location(98,unknown_id_source_a3d290->Get_Waypoint_Location(99));
@@ -5270,7 +5270,7 @@ bool MapGeneratorClass::Expand_All_High_Ground()
 void __fastcall Set_Grid_Visit_Byte_0056db10(Cell const &position);
 bool __fastcall Generation_Cell_In_Bounds_0058da10(Cell const &position);
 namespace seed_0056dba0 {
-int __fastcall FUN_0056dba0(short *position)
+int __fastcall Get_Generation_Cell_0056dba0(short *position)
 {
     unsigned index=(unsigned)(int)position[1]*(unsigned)unknown_map_cell_side_84e804+(unsigned)(int)position[0];
     return (int)((unsigned)unknown_map_cells_a70a24+index*sizeof(UnknownMapGenerationCell));
@@ -5287,7 +5287,7 @@ bool MapGeneratorClass::Init_Start_Points()
             Map.Reset_Iterator();
             for(CellClass *cell=Map.Iterate();cell;cell=Map.Iterate()) {
                 Cell position=cell->MapCoords;
-                reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&position))->unknown_3c=0;
+                reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&position))->unknown_3c=0;
             }
             int visited=0;
             int patch=++player;
@@ -5295,7 +5295,7 @@ bool MapGeneratorClass::Init_Start_Points()
             int nodeCount=1;
             nodes[0].Position=seed;
             nodes[0].Key=0.0f;
-            reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&seed))->unknown_3c=patch;
+            reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&seed))->unknown_3c=patch;
             heap->Insert(&nodes[0]);
             UnknownVeinNode *node=heap->Remove_Min();
             while(node) {
@@ -5305,14 +5305,14 @@ bool MapGeneratorClass::Init_Start_Points()
                 UnknownVeinNode *next=&nodes[nodeCount];
                 for(;facing<8;++facing) {
                     Cell adjacent=CellClass::Adjacent_Cell(node->Position,facing);
-                    if(Generation_Cell_In_Bounds_0058da10(adjacent) && reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&adjacent))->unknown_3c==0) {
+                    if(Generation_Cell_In_Bounds_0058da10(adjacent) && reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&adjacent))->unknown_3c==0) {
                         if(Map[adjacent].unknown_47b590()) {
                             next->Position=adjacent;
                             int dx=(int)adjacent.X-(int)seed.X;
                             int dy=(int)adjacent.Y-(int)seed.Y;
                             int squared=(int)((unsigned)dy*(unsigned)dy+(unsigned)dx*(unsigned)dx);
                             next->Key=Fast_Sqrt((double)squared);
-                            reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&adjacent))->unknown_3c=patch;
+                            reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&adjacent))->unknown_3c=patch;
                             ++nodeCount;
                             heap->Insert(next++);
                         }
@@ -5893,7 +5893,7 @@ void MapGeneratorClass::Generate_Vegetation()
 }
 
 
-namespace seed_0056dba0 { int __fastcall FUN_0056dba0(short *position); }
+namespace seed_0056dba0 { int __fastcall Get_Generation_Cell_0056dba0(short *position); }
 bool __fastcall Generation_Cell_In_Bounds_0058da10(Cell const &position);
 double __stdcall Randomized_Cell_Distance_005862c0(Cell const &,Cell const &);
 extern char const unknown_forest_tree_format_7e1b54[];
@@ -5911,7 +5911,7 @@ int MapGeneratorClass::Place_Forest(CellClass *origin,int count,double density)
     nodes[0].Position=Cell(origin->MapCoords);
     seedScore=0.0f;
     Cell position=Cell(origin->MapCoords);
-    (*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&position))).unknown_45[2]=1;
+    (*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&position))).unknown_45[2]=1;
     heap->Insert(nodes);
     UnknownVeinNode *current=heap->Remove_Min();
     int planted=0;
@@ -5931,7 +5931,7 @@ int MapGeneratorClass::Place_Forest(CellClass *origin,int count,double density)
         for(;facing<8;++facing) {
             Cell next=current->Position + AdjacentCell[facing & 7];
             if(Generation_Cell_In_Bounds_0058da10(next)) {
-                UnknownMapGenerationCell &data=(*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::FUN_0056dba0((short *)&next)));
+                UnknownMapGenerationCell &data=(*reinterpret_cast<UnknownMapGenerationCell *>(seed_0056dba0::Get_Generation_Cell_0056dba0((short *)&next)));
                 if(!data.unknown_45[2] && !data.unknown_45[0] && used<capacity) {
                     nextNode->Position=next;
                     Cell originPosition=Cell(origin->MapCoords);

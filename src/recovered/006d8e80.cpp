@@ -10,9 +10,9 @@
 
 namespace seed_006d8e80 {
 
-bool __fastcall FUN_006d8e80(int param_1)
+bool __fastcall FUN_006d8e80(int self)
 {
-    return 0 < *(int *)(param_1 + 0x3fc);
+    return 0 < *(int *)(self + 0x3fc);
 }
 
 }  // namespace seed_006d8e80

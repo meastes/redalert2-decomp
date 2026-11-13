@@ -2,7 +2,7 @@
 //
 // Body: 149 bytes (frozen inventory bound).
 // Referenced from 3 sites (unconditional call).
-// Ghidra prototype: undefined4 __fastcall FUN_005e0da0(int param_1)
+// Ghidra prototype: undefined4 __fastcall Is_Listed_Kind_005e0da0(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,14 +10,14 @@
 
 namespace seed_005e0da0 {
 
-unsigned int __fastcall FUN_005e0da0(int param_1)
+unsigned int __fastcall Is_Listed_Kind_005e0da0(int kind)
 {
-    if (((((((param_1 != 0x125) && (param_1 != 0xe7)) && (param_1 != 0x116)) &&
-                ((param_1 != 0xc2 && (param_1 != 0xc9)))) &&
-              ((param_1 != 0x11d && ((param_1 != 0x11c && (param_1 != 0x114)))))) && (param_1 != 700)) &&
-          ((((param_1 != 0x113 && (param_1 != 0x109)) && (param_1 != 0x10f)) &&
-            (((param_1 != 0x117 && (param_1 != 0xe6)) &&
-              ((param_1 != 0xf3 && ((param_1 != 0xf4 && (param_1 != 0x10e)))))))))) {
+    if (((((((kind != 0x125) && (kind != 0xe7)) && (kind != 0x116)) &&
+                ((kind != 0xc2 && (kind != 0xc9)))) &&
+              ((kind != 0x11d && ((kind != 0x11c && (kind != 0x114)))))) && (kind != 700)) &&
+          ((((kind != 0x113 && (kind != 0x109)) && (kind != 0x10f)) &&
+            (((kind != 0x117 && (kind != 0xe6)) &&
+              ((kind != 0xf3 && ((kind != 0xf4 && (kind != 0x10e)))))))))) {
         return 0;
     }
     return 1;

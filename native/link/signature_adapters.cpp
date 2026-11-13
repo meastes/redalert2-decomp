@@ -30,13 +30,13 @@ extern "C" int ra2_adapter_0003(void * a0) { ra2_adapter_target_0003(a0); return
 extern "C" void ra2_adapter_target_0004(void *, unsigned short) __asm__("__ZN7ZBuffer4FillEt");
 extern "C" void ra2_adapter_0004(void * a0, int a1) __asm__("__ZN13Unknown8315B416Unknown_00411050Ei");
 extern "C" void ra2_adapter_0004(void * a0, int a1) { ra2_adapter_target_0004(a0, (unsigned short)(unsigned int)(int)a1); }
-// 0x004314B0 seed_004316b0::Callee_004314b0::FUN_004314b0(unsigned short*, int*, int*, int) -> BitFontClass::Get_Text_Area(unsigned short const*, int*, int*, int) [return width]
+// 0x004314B0 seed_004316b0::Callee_004314b0::Get_Text_Area_004314b0(unsigned short*, int*, int*, int) -> BitFontClass::Get_Text_Area(unsigned short const*, int*, int*, int) [return width]
 extern "C" bool ra2_adapter_target_0005(void *, void *, void *, void *, int) __asm__("__ZN12BitFontClass13Get_Text_AreaEPKtPiS2_i");
-extern "C" int ra2_adapter_0005(void * a0, void * a1, void * a2, void * a3, int a4) __asm__("__ZN13seed_004316b015Callee_004314b012FUN_004314b0EPtPiS2_i");
+extern "C" int ra2_adapter_0005(void * a0, void * a1, void * a2, void * a3, int a4) __asm__("__ZN13seed_004316b015Callee_004314b022Get_Text_Area_004314b0EPtPiS2_i");
 extern "C" int ra2_adapter_0005(void * a0, void * a1, void * a2, void * a3, int a4) { return (int)(unsigned int)(int)ra2_adapter_target_0005(a0, a1, a2, a3, a4); }
-// 0x004314B0 seed_00431860::Callee_004314b0::FUN_004314b0(unsigned short*, int*, int*, int) -> BitFontClass::Get_Text_Area(unsigned short const*, int*, int*, int) [return width]
+// 0x004314B0 seed_00431860::Callee_004314b0::Get_Text_Area_004314b0(unsigned short*, int*, int*, int) -> BitFontClass::Get_Text_Area(unsigned short const*, int*, int*, int) [return width]
 extern "C" bool ra2_adapter_target_0006(void *, void *, void *, void *, int) __asm__("__ZN12BitFontClass13Get_Text_AreaEPKtPiS2_i");
-extern "C" int ra2_adapter_0006(void * a0, void * a1, void * a2, void * a3, int a4) __asm__("__ZN13seed_0043186015Callee_004314b012FUN_004314b0EPtPiS2_i");
+extern "C" int ra2_adapter_0006(void * a0, void * a1, void * a2, void * a3, int a4) __asm__("__ZN13seed_0043186015Callee_004314b022Get_Text_Area_004314b0EPtPiS2_i");
 extern "C" int ra2_adapter_0006(void * a0, void * a1, void * a2, void * a3, int a4) { return (int)(unsigned int)(int)ra2_adapter_target_0006(a0, a1, a2, a3, a4); }
 // 0x00475960 UnknownBuildingCell52::Unknown_00475960(int) -> CellClass::Wall_Update(bool) [width]
 extern "C" void ra2_adapter_target_0007(void *, bool) __asm__("__ZN9CellClass11Wall_UpdateEb");

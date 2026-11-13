@@ -2,7 +2,7 @@
 //
 // Body: 47 bytes (frozen inventory bound).
 // Referenced from 5 sites (unconditional call).
-// Ghidra prototype: undefined4 __fastcall FUN_005def80(HWND param_1,uint param_2)
+// Ghidra prototype: undefined4 __fastcall unknown_focus_next_tab_item_005def80(HWND param_1,uint param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -16,14 +16,14 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNextDlgTabItem(int, i
 extern "C" __declspec(dllimport) unsigned int __stdcall GetParent(int);  // @ref __imp__GetParent@4=0079a500
 extern "C" __declspec(dllimport) unsigned int __stdcall SetFocus(int);  // @ref __imp__SetFocus@4=0079a38c
 
-bool __fastcall FUN_005def80(void * param_1, unsigned int param_2)
+bool __fastcall unknown_focus_next_tab_item_005def80(void * window, unsigned int previous)
 {
-    void * pHVar1;
+    void * item;
 
-    pHVar1 = (void *)(GetParent((int)(param_1)));
-    pHVar1 = (void *)(GetNextDlgTabItem((int)(pHVar1), (int)(param_1), (int)(param_2 & 0xff)));
-    if (pHVar1 != param_1) {
-        SetFocus((int)(pHVar1));
+    item = (void *)(GetParent((int)(window)));
+    item = (void *)(GetNextDlgTabItem((int)(item), (int)(window), (int)(previous & 0xff)));
+    if (item != window) {
+        SetFocus((int)(item));
         return 1;
     }
     return 0;

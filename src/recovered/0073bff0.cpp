@@ -2,7 +2,7 @@
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: void FUN_0073bff0(void)
+// Ghidra prototype: void unknown_timer_atexit_0073bff0(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -10,7 +10,7 @@
 
 namespace seed_0073bff0 {
 
-void  FUN_0073bff0(void)
+void  unknown_timer_atexit_0073bff0(void)
 {
     return;
 }

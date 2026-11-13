@@ -914,13 +914,13 @@ void __fastcall Delete_All_Objects_00519960();
 void RadarEventClass_unknown_reset_cells();
 // Existing accepted operation 00663220, expanded here as allowed for a caller in another population.
 namespace seed_00663220 {
-extern "C" unsigned int _DAT_00ab6e88;
-inline void __fastcall FUN_00663220(int scenario)
+extern "C" unsigned int _waypoint_none_00ab6e88;
+inline void __fastcall Clear_All_Waypoints_00663220(int scenario)
 {
     unsigned int *waypoint = (unsigned int *)(scenario + 0x632);
     int remaining = 101;
     do {
-        *waypoint = _DAT_00ab6e88;
+        *waypoint = _waypoint_none_00ab6e88;
         ++waypoint;
         --remaining;
     } while (remaining != 0);
@@ -930,8 +930,8 @@ inline void __fastcall FUN_00663220(int scenario)
 // The name remains the existing shared/layer.hpp contract; no new wrapper or ABI alias.
 inline void LayerClass::unknown_slot8() { Clear(); }
 
-namespace seed_006e9670 { void FUN_006e9670(); }
-namespace seed_006ea130 { void FUN_006ea130(); }
+namespace seed_006e9670 { void Deinit_Tiberium_Spread_System_006e9670(); }
+namespace seed_006ea130 { void Deinit_Tiberium_Growth_System_006ea130(); }
 void Unknown_00714410();
 void Unknown_00613E50();
 void Unknown_0051FBB0();
@@ -1007,8 +1007,8 @@ void Clear_Scenario_0065d370()
     Init_Storm_0051F2F0();
     EMPulseClass::Delete_All_004B4DC0();
     VeinholeMonsterClass::Reset();
-    seed_006e9670::FUN_006e9670();
-    seed_006ea130::FUN_006ea130();
+    seed_006e9670::Deinit_Tiberium_Spread_System_006e9670();
+    seed_006ea130::Deinit_Tiberium_Growth_System_006ea130();
     unknown_bomb_list_8322e0.Clear();
     KamikazeTracker.Clear();
     unknown_tracker_839ea0.Clear_00413540();
@@ -1022,7 +1022,7 @@ void Clear_Scenario_0065d370()
     CurrentObjects.Clear();
     Debug_Printf("Scen->Clear_All_Waypoints()\n");
     // The existing accepted seed takes the scenario pointer in ECX as a 32-bit integer.
-    seed_00663220::FUN_00663220((int)unknown_id_source_a3d290);
+    seed_00663220::Clear_All_Waypoints_00663220((int)unknown_id_source_a3d290);
     Debug_Printf("Init_Campaigns()\n");
     Read_Battle_Files();
     if (unknown_gas_cloud_system_a40d20 != 0) {
