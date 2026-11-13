@@ -618,6 +618,9 @@ public:
     int unknown_6cfb60();                                       // 0x006CFB60 (times ZFudgeTunnel)
     int unknown_6cfda0();                                       // 0x006CFDA0 (times ZFudgeCliff)
     int unknown_6c4a70(ObjectClass *other);                     // 0x006C4A70
+#ifdef RA2_NON_MATCHING
+    double unknown_6c5270(Cell const &cell);                    // 0x006C5270 (non-exact draft; caller 0x006C5570)
+#endif
     int unknown_6c48f0(ObjectClass *other);                     // 0x006C48F0
     void unknown_6d9080(Point2D const &center, void const *unused); // 0x006D9080, RET8; unused pointee type unknown
     bool unknown_6cf670();                                      // 0x006CF670 (ZFudgeBridge applies)
