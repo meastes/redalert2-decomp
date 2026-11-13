@@ -1803,6 +1803,7 @@ def dead_view_files(cache={}):
 UNIT_COUNTED = re.compile(r'^_\$([ES])(\d+)$')
 UNIT_COUNTED_TOKEN = re.compile(r'_\$[ES](\d+)')
 PLACEHOLDER_OFFSET = 100000
+ADOPT_OPTIONS_CLASSES = ('stand_in', 'own_population')
 REF_BINDING = re.compile(r'@ref\s+([^\s=]+)=(?:0x)?([0-9a-fA-F]+)')
 
 
@@ -1986,8 +1987,10 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
             continue
         text = read(row['source'])
         own = own_lines(text, state)
-        # --adopt-options reaches stand-ins only (the ruling's scope); other classes keep the /GR rule
-        if row['options'] != options and not (adopt_options and key == 'stand_in') and not (
+        # --adopt-options reaches stand-ins and the unit's own second population (DECISIONS rows
+        # "Stand-ins frozen under another optimisation option" and "Own-population rows frozen under
+        # another option set"); other classes keep the /GR rule
+        if row['options'] != options and not (adopt_options and key in ADOPT_OPTIONS_CLASSES) and not (
                 adopt_gr and apply_rename.gr_only_difference(row['options'], options)):
             refused[row['entry']] = 'another option set (%s)' % ' '.join(row['options'])
         elif counts[row['source']] > 1:
