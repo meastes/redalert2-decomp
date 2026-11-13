@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 620,
+ "compile_group": 614,
  "code": [
   {
    "symbol": "_$E2",
@@ -2067,7 +2067,7 @@
    "address": "004d2080"
   },
   {
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "address": "0068ca40"
   },
   {
@@ -2083,7 +2083,7 @@
    "address": "005e1f30"
   },
   {
-   "symbol": "?unknown_bitmap_writer_a76378@@3VUnknownBitmapWriter@@A",
+   "symbol": "?unknown_bitmap_writer_a76378@@3VSurfaceCacheClass@@A",
    "address": "00a76378"
   },
   {
@@ -2127,7 +2127,7 @@
    "address": "00a3fa98"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

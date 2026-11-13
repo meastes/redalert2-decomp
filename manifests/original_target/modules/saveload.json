@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 702,
+ "compile_group": 696,
  "code": [
   {
    "symbol": "_$E2",
@@ -746,7 +746,7 @@
    "address": "00634030"
   },
   {
-   "symbol": "?Compute_CRC@UnknownIDSource@@QBEXAAVWWCRCEngine@@@Z",
+   "symbol": "?Compute_CRC@ScenarioClass@@QBEXAAVWWCRCEngine@@@Z",
    "address": "00662e00"
   },
   {
@@ -838,6 +838,10 @@
    "address": "00436860"
   },
   {
+   "symbol": "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z",
+   "address": "00672880"
+  },
+  {
    "symbol": "?Load@KamikazeTrackerClass@@QAEJPAUIStream@@@Z",
    "address": "00531aa0"
   },
@@ -858,16 +862,12 @@
    "address": "00659a90"
   },
   {
-   "symbol": "?Load@ThemeClass@@QAEJPAUIStream@@@Z",
-   "address": "006e8340"
-  },
-  {
-   "symbol": "?Load@UnknownIDSource@@QAEXPAUIStream@@@Z",
+   "symbol": "?Load@ScenarioClass@@QAEXPAUIStream@@@Z",
    "address": "006610c0"
   },
   {
-   "symbol": "?Load@UnknownLobbyState@@QAE_NPAUIStream@@@Z",
-   "address": "00672880"
+   "symbol": "?Load@ThemeClass@@QAEJPAUIStream@@@Z",
+   "address": "006e8340"
   },
   {
    "symbol": "?Load_00413400@AircraftTrackerClass@@QAEJPAUIStream@@@Z",
@@ -950,6 +950,10 @@
    "address": "004367c0"
   },
   {
+   "symbol": "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z",
+   "address": "00672830"
+  },
+  {
    "symbol": "?Save@KamikazeTrackerClass@@QAEJPAUIStream@@@Z",
    "address": "00531a40"
   },
@@ -970,16 +974,12 @@
    "address": "00659530"
   },
   {
-   "symbol": "?Save@ThemeClass@@QAEJPAUIStream@@@Z",
-   "address": "006e8310"
-  },
-  {
-   "symbol": "?Save@UnknownIDSource@@QAEXPAUIStream@@@Z",
+   "symbol": "?Save@ScenarioClass@@QAEXPAUIStream@@@Z",
    "address": "00660f60"
   },
   {
-   "symbol": "?Save@UnknownLobbyState@@QAE_NPAUIStream@@@Z",
-   "address": "00672830"
+   "symbol": "?Save@ThemeClass@@QAEJPAUIStream@@@Z",
+   "address": "006e8310"
   },
   {
    "symbol": "?Save_00413590@AircraftTrackerClass@@QAEJPAUIStream@@@Z",
@@ -1258,7 +1258,7 @@
    "address": "00a40d20"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -1266,7 +1266,7 @@
    "address": "007add80"
   },
   {
-   "symbol": "?unknown_lobby_state_a3d2b0@@3VUnknownLobbyState@@A",
+   "symbol": "?unknown_lobby_state_a3d2b0@@3VGameOptionsType@@A",
    "address": "00a3d2b0"
   },
   {

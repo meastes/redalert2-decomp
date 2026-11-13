@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 871,
+ "compile_group": 864,
  "code": [
   {
    "symbol": "_$E2",
@@ -1065,7 +1065,7 @@
    "address": "004d1120"
   },
   {
-   "symbol": "?Draw_0068ce80@UnknownBitmapWriter@@QAE_NABVRect@@PAVSurface@@1H@Z",
+   "symbol": "?Draw_0068ce80@SurfaceCacheClass@@QAE_NABVRect@@PAVSurface@@1H@Z",
    "address": "0068ce80"
   },
   {
@@ -1113,7 +1113,7 @@
    "address": "005feb60"
   },
   {
-   "symbol": "?Unknown_006715D0@UnknownSessionState@@QAEHH@Z",
+   "symbol": "?Unknown_006715D0@SessionClass@@QAEHH@Z",
    "address": "006715d0"
   },
   {
@@ -1133,7 +1133,7 @@
    "address": "0066e290"
   },
   {
-   "symbol": "?unknown_bitmap_writer_a76378@@3VUnknownBitmapWriter@@A",
+   "symbol": "?unknown_bitmap_writer_a76378@@3VSurfaceCacheClass@@A",
    "address": "00a76378"
   },
   {
@@ -1161,7 +1161,7 @@
    "address": "00a3fa7c"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

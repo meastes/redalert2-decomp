@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 915,
+ "compile_group": 908,
  "code": [
   {
    "symbol": "??0MessageListClass@@QAE@XZ",
@@ -1482,7 +1482,7 @@
    "address": "00525ab0"
   },
   {
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "address": "0068ca40"
   },
   {
@@ -1674,11 +1674,11 @@
    "address": "005253a0"
   },
   {
-   "symbol": "?Set_Value_00672a30@UnknownSessionState@@QAEXH_N@Z",
+   "symbol": "?Set_Value_00672a30@SessionClass@@QAEXH_N@Z",
    "address": "00672a30"
   },
   {
-   "symbol": "?Set_Value_00672ae0@UnknownSessionState@@QAEXH_N@Z",
+   "symbol": "?Set_Value_00672ae0@SessionClass@@QAEXH_N@Z",
    "address": "00672ae0"
   },
   {
@@ -1786,15 +1786,15 @@
    "address": "006525f0"
   },
   {
-   "symbol": "?Unknown_00672140@UnknownSessionState@@QAE_NXZ",
+   "symbol": "?Unknown_00672140@SessionClass@@QAE_NXZ",
    "address": "00672140"
   },
   {
-   "symbol": "?Unknown_006728D0@UnknownSessionState@@QAE_NH@Z",
+   "symbol": "?Unknown_006728D0@SessionClass@@QAE_NH@Z",
    "address": "006728d0"
   },
   {
-   "symbol": "?Unknown_00672BB0@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Unknown_00672BB0@SessionClass@@QAEXXZ",
    "address": "00672bb0"
   },
   {
@@ -1846,11 +1846,11 @@
    "address": "005c8cf0"
   },
   {
-   "symbol": "?Value_011c_00672a10@UnknownSessionState@@QAEHXZ",
+   "symbol": "?Value_011c_00672a10@SessionClass@@QAEHXZ",
    "address": "00672a10"
   },
   {
-   "symbol": "?Value_0124_006729f0@UnknownSessionState@@QAEHXZ",
+   "symbol": "?Value_0124_006729f0@SessionClass@@QAEHXZ",
    "address": "006729f0"
   },
   {
@@ -1890,7 +1890,7 @@
    "address": "006fa120"
   },
   {
-   "symbol": "?Write_MultiPlayer_Settings@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Write_MultiPlayer_Settings@SessionClass@@QAEXXZ",
    "address": "00670380"
   },
   {
@@ -2006,7 +2006,7 @@
    "address": "00652710"
   },
   {
-   "symbol": "?unknown_bitmap_writer_a76378@@3VUnknownBitmapWriter@@A",
+   "symbol": "?unknown_bitmap_writer_a76378@@3VSurfaceCacheClass@@A",
    "address": "00a76378"
   },
   {
@@ -2106,7 +2106,7 @@
    "address": "00a3f618"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -2190,7 +2190,7 @@
    "address": "007359b0"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

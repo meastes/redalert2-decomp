@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1017,
+ "compile_group": 1007,
  "code": [
   {
    "symbol": "_$E2",
@@ -25,7 +25,7 @@
    "padding_bytes": 11
   },
   {
-   "symbol": "??0UnknownBitmapWriter@@QAE@XZ",
+   "symbol": "??0SurfaceCacheClass@@QAE@XZ",
    "entry": "0068bd50",
    "body_bytes": 137,
    "padding_bytes": 7
@@ -37,25 +37,25 @@
    "padding_bytes": 12
   },
   {
-   "symbol": "??1UnknownBitmapWriter@@QAE@XZ",
+   "symbol": "??1SurfaceCacheClass@@QAE@XZ",
    "entry": "0068be30",
    "body_bytes": 526,
    "padding_bytes": 2
   },
   {
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "entry": "0068c600",
    "body_bytes": 1046,
    "padding_bytes": 10
   },
   {
-   "symbol": "?Load_Image_0068ca20@UnknownBitmapWriter@@QAEXPBD@Z",
+   "symbol": "?Load_Image_0068ca20@SurfaceCacheClass@@QAEXPBD@Z",
    "entry": "0068ca20",
    "body_bytes": 17,
    "padding_bytes": 15
   },
   {
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "entry": "0068ca40",
    "body_bytes": 213,
    "padding_bytes": 11
@@ -67,13 +67,13 @@
    "padding_bytes": 15
   },
   {
-   "symbol": "?Unload_Image_0068cb30@UnknownBitmapWriter@@QAEXPBD@Z",
+   "symbol": "?Unload_Image_0068cb30@SurfaceCacheClass@@QAEXPBD@Z",
    "entry": "0068cb30",
    "body_bytes": 423,
    "padding_bytes": 9
   },
   {
-   "symbol": "?Draw_0068ce80@UnknownBitmapWriter@@QAE_NABVRect@@PAVSurface@@1H@Z",
+   "symbol": "?Draw_0068ce80@SurfaceCacheClass@@QAE_NABVRect@@PAVSurface@@1H@Z",
    "entry": "0068ce80",
    "body_bytes": 250,
    "padding_bytes": 6
@@ -531,139 +531,139 @@
  "references_in": [
   {
    "site": "0061fab0",
-   "symbol": "?Draw_0068ce80@UnknownBitmapWriter@@QAE_NABVRect@@PAVSurface@@1H@Z",
+   "symbol": "?Draw_0068ce80@SurfaceCacheClass@@QAE_NABVRect@@PAVSurface@@1H@Z",
    "target": "0068ce80",
    "function_entry": true
   },
   {
    "site": "005de850",
-   "symbol": "??0UnknownBitmapWriter@@QAE@XZ",
+   "symbol": "??0SurfaceCacheClass@@QAE@XZ",
    "target": "0068bd50",
    "function_entry": true
   },
   {
    "site": "005de870",
-   "symbol": "??1UnknownBitmapWriter@@QAE@XZ",
+   "symbol": "??1SurfaceCacheClass@@QAE@XZ",
    "target": "0068be30",
    "function_entry": true
   },
   {
    "site": "004d0fb0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d0fb0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d0fb0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1060",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "004d1120",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005c9ec0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005cd3f0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005ca000",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fed10",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fed10",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
@@ -675,1201 +675,1201 @@
   },
   {
    "site": "0073f8f0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073f8f0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073f8f0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073f8f0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073f8f0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fd960",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752950",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00752cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0074c660",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0074c660",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0073fee0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068ca20@UnknownBitmapWriter@@QAEXPBD@Z",
+   "symbol": "?Load_Image_0068ca20@SurfaceCacheClass@@QAEXPBD@Z",
    "target": "0068ca20",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "005fc8a0",
-   "symbol": "?Load_Image_0068c600@UnknownBitmapWriter@@QAE_NPBDHH@Z",
+   "symbol": "?Load_Image_0068c600@SurfaceCacheClass@@QAE_NPBDHH@Z",
    "target": "0068c600",
    "function_entry": true
   },
   {
    "site": "0061fc20",
-   "symbol": "?Draw_0068ce80@UnknownBitmapWriter@@QAE_NABVRect@@PAVSurface@@1H@Z",
+   "symbol": "?Draw_0068ce80@SurfaceCacheClass@@QAE_NABVRect@@PAVSurface@@1H@Z",
    "target": "0068ce80",
    "function_entry": true
   },
   {
    "site": "005f3cf0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005f42d0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005f42d0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005f42d0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0074a710",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "0074a710",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00755180",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00755180",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00755180",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00755180",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00755180",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fee70",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "007469c0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "007469c0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "007469c0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "007469c0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00758750",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "00758750",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005bbdd0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005bbdd0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fb270",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fb270",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fb270",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005fb270",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005f9fb0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005f9fb0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   },
   {
    "site": "005f9fb0",
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "target": "0068ca40",
    "function_entry": true
   }

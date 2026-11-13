@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 878,
+ "compile_group": 871,
  "code": [
   {
    "symbol": "_$E2",
@@ -1857,7 +1857,7 @@
    "address": "008399b0"
   },
   {
-   "symbol": "?Trap_Object_006715c0@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Trap_Object_006715c0@SessionClass@@QAEXXZ",
    "address": "006715c0"
   },
   {
@@ -1901,15 +1901,15 @@
    "address": "0065e590"
   },
   {
-   "symbol": "?Unknown_006715D0@UnknownSessionState@@QAEHH@Z",
+   "symbol": "?Unknown_006715D0@SessionClass@@QAEHH@Z",
    "address": "006715d0"
   },
   {
-   "symbol": "?Unknown_00672DE0@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Unknown_00672DE0@SessionClass@@QAEXXZ",
    "address": "00672de0"
   },
   {
-   "symbol": "?Unknown_00672E70@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Unknown_00672E70@SessionClass@@QAEXXZ",
    "address": "00672e70"
   },
   {
@@ -2141,7 +2141,7 @@
    "address": "00832380"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -2249,7 +2249,7 @@
    "address": "007dfb70"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

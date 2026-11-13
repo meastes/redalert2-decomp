@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 776,
+ "compile_group": 770,
  "code": [
   {
    "symbol": "?Search_Registry_Key@@YIPAUHKEY__@@PAU1@PBD1@Z",
@@ -2490,7 +2490,7 @@
    "address": "00638e80"
   },
   {
-   "symbol": "?Write_MultiPlayer_Settings@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Write_MultiPlayer_Settings@SessionClass@@QAEXXZ",
    "address": "00670380"
   },
   {
@@ -2586,7 +2586,7 @@
    "address": "007d88d8"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -2626,7 +2626,7 @@
    "address": "00839218"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

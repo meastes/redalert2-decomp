@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 934,
+ "compile_group": 927,
  "code": [
   {
    "symbol": "_$E2",
@@ -396,6 +396,12 @@
    "padding_bytes": 8
   },
   {
+   "symbol": "?Seat_First_Player_005c8cd0@@YIXH@Z",
+   "entry": "005c8cd0",
+   "body_bytes": 21,
+   "padding_bytes": 11
+  },
+  {
    "symbol": "?Unknown_Slot_Names_005c8cf0@@YIXPAG@Z",
    "entry": "005c8cf0",
    "body_bytes": 214,
@@ -678,13 +684,13 @@
    "padding_bytes": 8
   },
   {
-   "symbol": "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z",
+   "symbol": "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z",
    "entry": "005cc890",
    "body_bytes": 409,
    "padding_bytes": 7
   },
   {
-   "symbol": "?Load_Lobby_Options_005cca30@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z",
+   "symbol": "?Load_Lobby_Options_005cca30@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z",
    "entry": "005cca30",
    "body_bytes": 1297,
    "padding_bytes": 15
@@ -780,7 +786,7 @@
    "padding_bytes": 6
   }
  ],
- "code_bytes": 30192,
+ "code_bytes": 30224,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -941,14 +947,14 @@
    "address": "007d9cb0",
    "bytes": 12,
    "kind": "string",
-   "section": 340
+   "section": 342
   },
   {
    "symbol": "??_C@_07IBND@RA2?4INI?$AA@",
    "address": "007db8b8",
    "bytes": 8,
    "kind": "string",
-   "section": 335
+   "section": 337
   },
   {
    "symbol": "??_C@_06DN@TXT_OK?$AA@",
@@ -969,7 +975,7 @@
    "address": "007dbce4",
    "bytes": 12,
    "kind": "string",
-   "section": 333
+   "section": 335
   },
   {
    "symbol": "??_C@_0M@EOLM@RandMap?4img?$AA@",
@@ -1060,7 +1066,7 @@
    "address": "007e5c64",
    "bytes": 4,
    "kind": "string",
-   "section": 210
+   "section": 212
   },
   {
    "symbol": "??_C@_0O@DPOL@GUI?3HostNoMap?$AA@",
@@ -1109,7 +1115,7 @@
    "address": "007e6ed4",
    "bytes": 4,
    "kind": "string",
-   "section": 275
+   "section": 277
   },
   {
    "symbol": "??_C@_0BD@MOPA@GUI?3EjectAIPlayers?$AA@",
@@ -1221,112 +1227,112 @@
    "address": "007e72f8",
    "bytes": 48,
    "kind": "string",
-   "section": 237
+   "section": 239
   },
   {
    "symbol": "??_C@_0BA@HBDP@STT?3PlayerHuman?$AA@",
    "address": "007e7328",
    "bytes": 16,
    "kind": "string",
-   "section": 252
+   "section": 254
   },
   {
    "symbol": "??_C@_0BH@HBKA@STT?3PlayerOpenObserver?$AA@",
    "address": "007e7338",
    "bytes": 23,
    "kind": "string",
-   "section": 253
+   "section": 255
   },
   {
    "symbol": "??_C@_0BD@PLEH@STT?3PlayerGeniusAI?$AA@",
    "address": "007e7350",
    "bytes": 19,
    "kind": "string",
-   "section": 254
+   "section": 256
   },
   {
    "symbol": "??_C@_0BC@LDDH@STT?3PlayerSmartAI?$AA@",
    "address": "007e7364",
    "bytes": 18,
    "kind": "string",
-   "section": 255
+   "section": 257
   },
   {
    "symbol": "??_C@_0BB@FAHH@STT?3PlayerDumbAI?$AA@",
    "address": "007e7378",
    "bytes": 17,
    "kind": "string",
-   "section": 256
+   "section": 258
   },
   {
    "symbol": "??_C@_0BB@KLPO@STT?3PlayerClosed?$AA@",
    "address": "007e738c",
    "bytes": 17,
    "kind": "string",
-   "section": 257
+   "section": 259
   },
   {
    "symbol": "??_C@_0P@IBDI@STT?3PlayerOpen?$AA@",
    "address": "007e73a0",
    "bytes": 15,
    "kind": "string",
-   "section": 258
+   "section": 260
   },
   {
    "symbol": "??_C@_05MFEC@O?$CFd?$CFs?$AA@",
    "address": "007e73b0",
    "bytes": 6,
    "kind": "string",
-   "section": 306
+   "section": 308
   },
   {
    "symbol": "??_C@_0BM@HEHH@Sending?5observer?5slot?5of?57?6?$AA@",
    "address": "007e73b8",
    "bytes": 28,
    "kind": "string",
-   "section": 307
+   "section": 309
   },
   {
    "symbol": "??_C@_15MLJJ@?$AA?6?$AA?$AN?$AA?$AA@",
    "address": "007e7404",
    "bytes": 6,
    "kind": "string",
-   "section": 320
+   "section": 322
   },
   {
    "symbol": "??_C@_0N@IHEM@ObserverMode?$AA@",
    "address": "007e740c",
    "bytes": 13,
    "kind": "string",
-   "section": 334
+   "section": 336
   },
   {
    "symbol": "??_C@_0N@LIDG@GUI?3JoinGame?$AA@",
    "address": "007e741c",
    "bytes": 13,
    "kind": "string",
-   "section": 338
+   "section": 340
   },
   {
    "symbol": "??_C@_08GBFD@GUI?3Join?$AA@",
    "address": "007e742c",
    "bytes": 9,
    "kind": "string",
-   "section": 339
+   "section": 341
   },
   {
    "symbol": "??_C@_0L@HFKB@wolnob?4pcx?$AA@",
    "address": "007e7438",
    "bytes": 11,
    "kind": "string",
-   "section": 341
+   "section": 343
   },
   {
    "symbol": "??_C@_09JNIK@wolob?4pcx?$AA@",
    "address": "007e7444",
    "bytes": 10,
    "kind": "string",
-   "section": 342
+   "section": 344
   }
  ],
  "data_ranges": [],
@@ -3294,6 +3300,12 @@
   },
   {
    "site": "005bd070",
+   "symbol": "?Seat_First_Player_005c8cd0@@YIXH@Z",
+   "target": "005c8cd0",
+   "function_entry": true
+  },
+  {
+   "site": "005bd070",
    "symbol": "?Unknown_005C2C80@@YAXHPBGZZ",
    "target": "005c2c80",
    "function_entry": true
@@ -3476,6 +3488,12 @@
    "site": "005c08a0",
    "symbol": "?Unknown_Reset_Slots_005c8a90@@YAXXZ",
    "target": "005c8a90",
+   "function_entry": true
+  },
+  {
+   "site": "005c08a0",
+   "symbol": "?Seat_First_Player_005c8cd0@@YIXH@Z",
+   "target": "005c8cd0",
    "function_entry": true
   },
   {
@@ -3762,7 +3780,7 @@
   },
   {
    "site": "0074a710",
-   "symbol": "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z",
+   "symbol": "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z",
    "target": "005cc890",
    "function_entry": true
   },
@@ -3792,7 +3810,7 @@
   },
   {
    "site": "0074a710",
-   "symbol": "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z",
+   "symbol": "?Save_Lobby_Options_005cc890@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z",
    "target": "005cc890",
    "function_entry": true
   },
@@ -4050,7 +4068,7 @@
   },
   {
    "site": "0074a710",
-   "symbol": "?Unknown_005cca30@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z",
+   "symbol": "?Unknown_005cca30@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z",
    "target": "005cca30",
    "function_entry": true
   },
@@ -4370,6 +4388,12 @@
    "site": "007459a0",
    "symbol": "?Unknown_005cd540@@YIXPAUHWND__@@@Z",
    "target": "005cd540",
+   "function_entry": true
+  },
+  {
+   "site": "007459a0",
+   "symbol": "?Seat_First_Player_005c8cd0@@YIXH@Z",
+   "target": "005c8cd0",
    "function_entry": true
   },
   {
@@ -4923,7 +4947,7 @@
    "address": "0069b050"
   },
   {
-   "symbol": "?Get_Image_0068ca40@UnknownBitmapWriter@@QAEPAVSurface@@PBDH@Z",
+   "symbol": "?Get_Image_0068ca40@SurfaceCacheClass@@QAEPAVSurface@@PBDH@Z",
    "address": "0068ca40"
   },
   {
@@ -5127,11 +5151,11 @@
    "address": "005253a0"
   },
   {
-   "symbol": "?Set_Value_00672a30@UnknownSessionState@@QAEXH_N@Z",
+   "symbol": "?Set_Value_00672a30@SessionClass@@QAEXH_N@Z",
    "address": "00672a30"
   },
   {
-   "symbol": "?Set_Value_00672ae0@UnknownSessionState@@QAEXH_N@Z",
+   "symbol": "?Set_Value_00672ae0@SessionClass@@QAEXH_N@Z",
    "address": "00672ae0"
   },
   {
@@ -5235,11 +5259,11 @@
    "address": "006720c0"
   },
   {
-   "symbol": "?Unknown_00672140@UnknownSessionState@@QAE_NXZ",
+   "symbol": "?Unknown_00672140@SessionClass@@QAE_NXZ",
    "address": "00672140"
   },
   {
-   "symbol": "?Unknown_00672810@UnknownLobbyState@@QAEXXZ",
+   "symbol": "?Unknown_00672810@GameOptionsType@@QAEXXZ",
    "address": "00672810"
   },
   {
@@ -5287,7 +5311,7 @@
    "address": "0075ca00"
   },
   {
-   "symbol": "?Value_011c_00672a10@UnknownSessionState@@QAEHXZ",
+   "symbol": "?Value_011c_00672a10@SessionClass@@QAEHXZ",
    "address": "00672a10"
   },
   {
@@ -5391,7 +5415,7 @@
    "address": "00b263d8"
   },
   {
-   "symbol": "?unknown_bitmap_writer_a76378@@3VUnknownBitmapWriter@@A",
+   "symbol": "?unknown_bitmap_writer_a76378@@3VSurfaceCacheClass@@A",
    "address": "00a76378"
   },
   {
@@ -5487,7 +5511,7 @@
    "address": "007e6dc0"
   },
   {
-   "symbol": "?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A",
+   "symbol": "?unknown_id_source_a3d290@@3PAVScenarioClass@@A",
    "address": "00a3d290"
   },
   {
@@ -5551,7 +5575,7 @@
    "address": "007e6de8"
   },
   {
-   "symbol": "?unknown_lobby_state_a3d2b0@@3VUnknownLobbyState@@A",
+   "symbol": "?unknown_lobby_state_a3d2b0@@3VGameOptionsType@@A",
    "address": "00a3d2b0"
   },
   {
@@ -5675,7 +5699,7 @@
    "address": "007e6dcc"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {
@@ -6164,6 +6188,12 @@
    "bytes": 74,
    "population": "population-22",
    "bound": "own frozen bound (population-22)"
+  },
+  {
+   "entry": "005c8cd0",
+   "bytes": 21,
+   "population": "population-2913",
+   "bound": "own frozen bound (population-2913)"
   }
  ],
  "residuals": [
@@ -6201,19 +6231,11 @@
   },
   {
    "kind": "split",
-   "entry": "005c8cd0",
-   "bytes": 21,
-   "population": "population-2913",
-   "source": "src/recovered/netshare/Seat_First_Player.cpp",
-   "cause": "held by population-2913; not joined: a declaration in its file conflicts with another declaration of the same name in the unit (the native build refuses it)"
-  },
-  {
-   "kind": "split",
    "entry": "005c99d0",
    "bytes": 62,
    "population": "population-3772",
    "source": "src/recovered/netshare/unknown_combo_selected_data.cpp",
-   "cause": "frozen in another population's inventory pass (population-3772)"
+   "cause": "held by population-3772; not joined: frozen in another population's inventory pass (population-3772)"
   },
   {
    "kind": "split",
@@ -6579,8 +6601,8 @@
   {
    "site": "0074a710",
    "target": "005cca30",
-   "symbol": "?Unknown_005cca30@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z",
-   "module_symbol": "?Load_Lobby_Options_005cca30@@YIXPAUHWND__@@PAUUnknownGameOptions@@@Z"
+   "symbol": "?Unknown_005cca30@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z",
+   "module_symbol": "?Load_Lobby_Options_005cca30@@YIXPAUHWND__@@PAUSessionOptionsClass@@@Z"
   },
   {
    "site": "0074a710",
@@ -6609,8 +6631,8 @@
  ],
  "stand_in_reference_count": 49,
  "residual_split": {
-  "rows": 17,
-  "bytes": 1707
+  "rows": 16,
+  "bytes": 1686
  },
  "residual_flipped": {
   "rows": 0,

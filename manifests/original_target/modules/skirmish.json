@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 869,
+ "compile_group": 862,
  "code": [
   {
    "symbol": "_$E2",
@@ -685,11 +685,11 @@
    "address": "004d1a90"
   },
   {
-   "symbol": "?Set_Value_00672a30@UnknownSessionState@@QAEXH_N@Z",
+   "symbol": "?Set_Value_00672a30@SessionClass@@QAEXH_N@Z",
    "address": "00672a30"
   },
   {
-   "symbol": "?Set_Value_00672ae0@UnknownSessionState@@QAEXH_N@Z",
+   "symbol": "?Set_Value_00672ae0@SessionClass@@QAEXH_N@Z",
    "address": "00672ae0"
   },
   {
@@ -741,11 +741,11 @@
    "address": "006720c0"
   },
   {
-   "symbol": "?Unknown_00672810@UnknownLobbyState@@QAEXXZ",
+   "symbol": "?Unknown_00672810@GameOptionsType@@QAEXXZ",
    "address": "00672810"
   },
   {
-   "symbol": "?Unknown_00672BB0@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Unknown_00672BB0@SessionClass@@QAEXXZ",
    "address": "00672bb0"
   },
   {
@@ -753,7 +753,7 @@
    "address": "006fa0f0"
   },
   {
-   "symbol": "?Write_MultiPlayer_Settings@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Write_MultiPlayer_Settings@SessionClass@@QAEXXZ",
    "address": "00670380"
   },
   {
@@ -817,7 +817,7 @@
    "address": "008396d0"
   },
   {
-   "symbol": "?unknown_lobby_state_a3d2b0@@3VUnknownLobbyState@@A",
+   "symbol": "?unknown_lobby_state_a3d2b0@@3VGameOptionsType@@A",
    "address": "00a3d2b0"
   },
   {
@@ -853,7 +853,7 @@
    "address": "00a3fa7c"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

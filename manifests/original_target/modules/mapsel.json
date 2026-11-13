@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 647,
+ "compile_group": 641,
  "code": [
   {
    "symbol": "_$E22",
@@ -91,31 +91,31 @@
    "padding_bytes": 14
   },
   {
-   "symbol": "?Map_Selection_0058f510@@YIPBDPAVUnknownIDSource@@@Z",
+   "symbol": "?Map_Selection_0058f510@@YIPBDPAVScenarioClass@@@Z",
    "entry": "0058f510",
    "body_bytes": 268,
    "padding_bytes": 4
   },
   {
-   "symbol": "?Map_Select_Advance_0058f620@@YIPBDPAVUnknownIDSource@@PBD@Z",
+   "symbol": "?Map_Select_Advance_0058f620@@YIPBDPAVScenarioClass@@PBD@Z",
    "entry": "0058f620",
    "body_bytes": 247,
    "padding_bytes": 9
   },
   {
-   "symbol": "?Advance_Progression_0058f720@MapSelect@@QAE_NPAVUnknownIDSource@@ABVWstring@@@Z",
+   "symbol": "?Advance_Progression_0058f720@MapSelect@@QAE_NPAVScenarioClass@@ABVWstring@@@Z",
    "entry": "0058f720",
    "body_bytes": 472,
    "padding_bytes": 8
   },
   {
-   "symbol": "?Presentation_0058f900@MapSelect@@QAE_NPAVUnknownIDSource@@@Z",
+   "symbol": "?Presentation_0058f900@MapSelect@@QAE_NPAVScenarioClass@@@Z",
    "entry": "0058f900",
    "body_bytes": 283,
    "padding_bytes": 5
   },
   {
-   "symbol": "?Init_0058fa20@MapSelect@@QAE_NPAVUnknownIDSource@@@Z",
+   "symbol": "?Init_0058fa20@MapSelect@@QAE_NPAVScenarioClass@@@Z",
    "entry": "0058fa20",
    "body_bytes": 564,
    "padding_bytes": 12
@@ -642,19 +642,19 @@
  "references_in": [
   {
    "site": "0065d7f0",
-   "symbol": "?Unknown_0058F620@@YIXPAVUnknownIDSource@@PBD@Z",
+   "symbol": "?Unknown_0058F620@@YIXPAVScenarioClass@@PBD@Z",
    "target": "0058f620",
    "function_entry": true
   },
   {
    "site": "0065d7f0",
-   "symbol": "?Unknown_0058F620@@YIXPAVUnknownIDSource@@PBD@Z",
+   "symbol": "?Unknown_0058F620@@YIXPAVScenarioClass@@PBD@Z",
    "target": "0058f620",
    "function_entry": true
   },
   {
    "site": "0065d7f0",
-   "symbol": "?Unknown_0058F510@@YIXPAVUnknownIDSource@@@Z",
+   "symbol": "?Unknown_0058F510@@YIXPAVScenarioClass@@@Z",
    "target": "0058f510",
    "function_entry": true
   }
@@ -861,7 +861,7 @@
    "address": "00630840"
   },
   {
-   "symbol": "?Set_Scenario_Name_0065e730@UnknownIDSource@@QAEXPBD@Z",
+   "symbol": "?Set_Scenario_Name_0065e730@ScenarioClass@@QAEXPBD@Z",
    "address": "0065e730"
   },
   {
@@ -1086,20 +1086,20 @@
   {
    "site": "0065d7f0",
    "target": "0058f620",
-   "symbol": "?Unknown_0058F620@@YIXPAVUnknownIDSource@@PBD@Z",
-   "module_symbol": "?Map_Select_Advance_0058f620@@YIPBDPAVUnknownIDSource@@PBD@Z"
+   "symbol": "?Unknown_0058F620@@YIXPAVScenarioClass@@PBD@Z",
+   "module_symbol": "?Map_Select_Advance_0058f620@@YIPBDPAVScenarioClass@@PBD@Z"
   },
   {
    "site": "0065d7f0",
    "target": "0058f620",
-   "symbol": "?Unknown_0058F620@@YIXPAVUnknownIDSource@@PBD@Z",
-   "module_symbol": "?Map_Select_Advance_0058f620@@YIPBDPAVUnknownIDSource@@PBD@Z"
+   "symbol": "?Unknown_0058F620@@YIXPAVScenarioClass@@PBD@Z",
+   "module_symbol": "?Map_Select_Advance_0058f620@@YIPBDPAVScenarioClass@@PBD@Z"
   },
   {
    "site": "0065d7f0",
    "target": "0058f510",
-   "symbol": "?Unknown_0058F510@@YIXPAVUnknownIDSource@@@Z",
-   "module_symbol": "?Map_Selection_0058f510@@YIPBDPAVUnknownIDSource@@@Z"
+   "symbol": "?Unknown_0058F510@@YIXPAVScenarioClass@@@Z",
+   "module_symbol": "?Map_Selection_0058f510@@YIPBDPAVScenarioClass@@@Z"
   }
  ],
  "stand_in_reference_count": 3,

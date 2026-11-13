@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 750,
+ "compile_group": 744,
  "code": [
   {
    "symbol": "?Dialog@PhoneEdit@@QAE_NXZ",
@@ -393,7 +393,7 @@
    "address": "007708f0"
   },
   {
-   "symbol": "?Write_MultiPlayer_Settings@UnknownSessionState@@QAEXXZ",
+   "symbol": "?Write_MultiPlayer_Settings@SessionClass@@QAEXXZ",
    "address": "00670380"
   },
   {
@@ -433,7 +433,7 @@
    "address": "004ba5b0"
   },
   {
-   "symbol": "?unknown_session_a3d298@@3UUnknownSessionState@@A",
+   "symbol": "?unknown_session_a3d298@@3USessionClass@@A",
    "address": "00a3d298"
   },
   {

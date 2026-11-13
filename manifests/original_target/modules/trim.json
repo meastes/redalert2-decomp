@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 770,
+ "compile_group": 764,
  "code": [
   {
    "symbol": "?strtrim@@YIPADPAD@Z",
@@ -221,8 +221,7 @@
    "address": "007c4638",
    "bytes": 16,
    "kind": "rtti",
-   "section": 62,
-   "known_difference": "hierarchy ambiguous bit"
+   "section": 62
   },
   {
    "symbol": "??_R4TriggerTypeClass@@6BIPersistStream@@@",
@@ -500,8 +499,7 @@
    "symbol": "??_R3TriggerTypeClass@@8",
    "address": "007c4638",
    "bytes": 16,
-   "kind": "rtti",
-   "known_difference": "hierarchy ambiguous bit"
+   "kind": "rtti"
   },
   {
    "symbol": "??_R4TriggerTypeClass@@6BIPersistStream@@@",
