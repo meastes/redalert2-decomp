@@ -146,8 +146,8 @@ void Native_Enhancements_Button_Text(HWND options)
 }
 
 // The sidebar surface's height for a screen this tall (Game interface size, C3): the
-// screen's own height unless the interface is larger than the map (the host then shows
-// the sidebar column that much larger). Called by native fixups at the sidebar surface
+// screen's own height unless the interface size is above 1x (the host then shows the
+// sidebar column that much larger; Map zoom, C4, is a separate scale: link/native_map_zoom.cpp). Called by native fixups at the sidebar surface
 // allocations (Allocate_Surfaces' callers) and the sidebar layout's callers (0x006F4C90).
 extern "C" __attribute__((weak)) int ra2_enh_sidebar_height(int screen_height) { return screen_height; }
 int Native_Sidebar_Height(int screen_height)

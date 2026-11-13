@@ -19,6 +19,7 @@
 namespace ra2port { void set_key_state(int vk, bool down); }
 void ra2_enhancements_start();   // platform/sdl/enhancements.cpp
 bool ra2_enh_sidebar_split(int picture_height, double *ratio);   // platform/sdl/enhancements.cpp
+bool ra2_enh_map_zoomed(int picture_width, int picture_height, int view[4], int full[4]);   // platform/sdl/enhancements.cpp
 // A scripted point "@ID..." as game pixels (port/src/run_progress.cpp asks the
 // skirmish harness); 0 when it has no answer.
 extern "C" int ra2port_resolve_point(const char *spec, int *x, int *y);
@@ -98,6 +99,17 @@ constexpr int kSidebarWidth = 168;
 bool split_on = false;            // drawn and mapped split now (in play, no dialog up)
 bool split_fitted = false;        // the window was sized for the split picture
 double split_ratio = 1.0, split_scale = 1.0;
+// The zoom layout (Map zoom above 1x, platform/sdl/enhancements.cpp; C4): in play the game's view
+// rectangle (zoom_view, game pixels) is smaller than the tactical area it stands for (zoom_full),
+// and is shown over that whole area, map_zoom times larger; the command bar below it and the
+// sidebar column keep their own scales. Off with a dialog up, a movie playing or a scenario starting.
+bool zoom_on = false;
+int zoom_view[4] = {0, 0, 0, 0}, zoom_full[4] = {0, 0, 0, 0};
+double map_zoom = 1.0;
+// The picture's regions while split or zoomed (each a rectangle of game pixels shown at a
+// rectangle of window points); none: the whole picture at one scale.
+struct Region { double sx, sy, sw, sh; double dx, dy, dw, dh; };
+std::vector<Region> regions;
 bool layout_dirty = true;
 
 // The touch controls (Scout1248): on where the screen is touched (iOS), or with
@@ -282,42 +294,73 @@ void update_layout()
     // than the screen. Dialogs in play draw over the whole picture, which is then shown whole.
     split_ratio = 1.0;
     split_on = !ra2port_menu_shown() && ra2_enh_sidebar_split(pic_h, &split_ratio);
+    // Zoom (Map zoom): in play, no dialog up, no movie playing, the view smaller than the
+    // tactical area. The picture keeps its size and base scale; only the view is shown larger.
+    zoom_on = !ra2port_menu_shown() && !ra2port::movie_playing() && ra2_enh_map_zoomed(pic_w, pic_h, zoom_view, zoom_full);
+    map_zoom = zoom_on ? (double)zoom_full[2] / zoom_view[2] : 1.0;
     double pw = split_on ? pic_w - kSidebarWidth + kSidebarWidth * split_ratio : pic_w;
     double scale = SDL_min(usable.w / pw, usable.h / pic_h);
     split_scale = scale;
     picture = hostos::Rect{usable.x + (usable.w - pw * scale) / 2, usable.y + (usable.h - pic_h * scale) / 2, pw * scale, pic_h * scale};
+    regions.clear();
+    if (split_on || zoom_on) {
+        double map_w = pic_w - kSidebarWidth;
+        auto add = [](double sx, double sy, double sw, double sh, double dx, double dy, double dw, double dh) {
+            if (sw > 0 && sh > 0 && dw > 0 && dh > 0) regions.push_back(Region{sx, sy, sw, sh, dx, dy, dw, dh});
+        };
+        double px = picture.x, py = picture.y;
+        if (zoom_on) {
+            // The view over the tactical area; the rest of the map side (the command bar
+            // below the tactical area, any part right of it) at the base scale.
+            double fx = zoom_full[0], fy = zoom_full[1], fw = zoom_full[2], fh = zoom_full[3];
+            add(zoom_view[0], zoom_view[1], zoom_view[2], zoom_view[3], px + fx * scale, py + fy * scale, fw * scale, fh * scale);
+            add(0, fy + fh, map_w, pic_h - fy - fh, px, py + (fy + fh) * scale, map_w * scale, (pic_h - fy - fh) * scale);
+            add(fx + fw, fy, map_w - fx - fw, fh, px + (fx + fw) * scale, py + fy * scale, (map_w - fx - fw) * scale, fh * scale);
+            add(0, 0, map_w, fy, px, py, map_w * scale, fy * scale);
+        } else {
+            add(0, 0, map_w, pic_h, px, py, map_w * scale, pic_h * scale);
+        }
+        add(map_w, 0, kSidebarWidth, pic_h / split_ratio, px + map_w * scale, py, kSidebarWidth * split_ratio * scale, pic_h * scale);
+    }
 }
-// The sidebar column's left edge in window points (split layout).
-double split_edge() { return picture.x + (pic_w - kSidebarWidth) * split_scale; }
+// Window points to game pixels and back through the regions (split or zoom layout); a point
+// outside every region (a letterbox bar) is taken at the nearest region's edge.
+bool region_to_game(float wx, float wy, float *gx, float *gy)
+{
+    if (regions.empty()) return false;
+    const Region *best = nullptr;
+    double best_d = 0;
+    for (const Region &r : regions) {
+        double cx = SDL_clamp((double)wx, r.dx, r.dx + r.dw), cy = SDL_clamp((double)wy, r.dy, r.dy + r.dh);
+        double d = (cx - wx) * (cx - wx) + (cy - wy) * (cy - wy);
+        bool inside = wx >= r.dx && wx < r.dx + r.dw && wy >= r.dy && wy < r.dy + r.dh;
+        if (inside) { best = &r; break; }
+        if (!best || d < best_d) { best = &r; best_d = d; }
+    }
+    *gx = (float)(best->sx + (wx - best->dx) * best->sw / best->dw);
+    *gy = (float)(best->sy + (wy - best->dy) * best->sh / best->dh);
+    return true;
+}
+bool region_to_window(float gx, float gy, float *wx, float *wy)
+{
+    if (regions.empty()) return false;
+    const Region *best = nullptr;
+    for (const Region &r : regions)
+        if (gx >= r.sx && gx < r.sx + r.sw && gy >= r.sy && gy < r.sy + r.sh) { best = &r; break; }
+    if (!best) return false;
+    *wx = (float)(best->dx + (gx - best->sx) * best->dw / best->sw);
+    *wy = (float)(best->dy + (gy - best->sy) * best->dh / best->sh);
+    return true;
+}
 void window_to_game(float wx, float wy, float *gx, float *gy)
 {
-    if (split_on && wx >= split_edge()) {
-        double s = split_scale * split_ratio;
-        *gx = (float)(pic_w - kSidebarWidth + (wx - split_edge()) / s);
-        *gy = (float)((wy - picture.y) / s);
-        return;
-    }
-    if (split_on) {
-        *gx = (float)((wx - picture.x) / split_scale);
-        *gy = (float)((wy - picture.y) / split_scale);
-        return;
-    }
+    if (region_to_game(wx, wy, gx, gy)) return;
     *gx = picture.w > 0 ? (float)((wx - picture.x) * pic_w / picture.w) : wx;
     *gy = picture.h > 0 ? (float)((wy - picture.y) * pic_h / picture.h) : wy;
 }
 void game_to_window(float gx, float gy, float *wx, float *wy)
 {
-    if (split_on && gx >= pic_w - kSidebarWidth) {
-        double s = split_scale * split_ratio;
-        *wx = (float)(split_edge() + (gx - (pic_w - kSidebarWidth)) * s);
-        *wy = (float)(picture.y + gy * s);
-        return;
-    }
-    if (split_on) {
-        *wx = (float)(picture.x + gx * split_scale);
-        *wy = (float)(picture.y + gy * split_scale);
-        return;
-    }
+    if (region_to_window(gx, gy, wx, wy)) return;
     *wx = (float)(picture.x + gx * picture.w / pic_w);
     *wy = (float)(picture.y + gy * picture.h / pic_h);
 }
@@ -977,8 +1020,9 @@ void pump_events()
                 if (pan_last_ms && SDL_GetTicks() - pan_last_ms > 250) pan_dx = pan_dy = pan_wheel = 0;
                 pointer_x = wx;
                 pointer_y = wy;
-                pan_dx += e.wheel.x * 10.0f;
-                pan_dy -= e.wheel.y * 10.0f;
+                // The map follows the fingers: zoomed, each game pixel is map_zoom times larger.
+                pan_dx += e.wheel.x * 10.0f / (float)map_zoom;
+                pan_dy -= e.wheel.y * 10.0f / (float)map_zoom;
                 pan_last_ms = SDL_GetTicks();
                 break;
             }
@@ -1136,6 +1180,11 @@ void present_now(const void *pixels, int width, int height, int pitch)
             layout_dirty = true;
         }
         if ((possible && !ra2port_menu_shown()) != split_on) layout_dirty = true;
+        // The zoom layout follows the game too: a game starting or loading, a dialog, a movie.
+        int view[4], full[4];
+        bool zoom = !ra2port_menu_shown() && !ra2port::movie_playing() && ra2_enh_map_zoomed(pic_w, pic_h, view, full);
+        if (zoom != zoom_on || (zoom && (memcmp(view, zoom_view, sizeof view) || memcmp(full, zoom_full, sizeof full))))
+            layout_dirty = true;
     }
     if (layout_dirty) update_layout();
     if (pixels) SDL_UpdateTexture(texture, nullptr, pixels, pitch);
@@ -1143,17 +1192,14 @@ void present_now(const void *pixels, int width, int height, int pitch)
     SDL_RenderClear(renderer);
     float density = pixel_density();
     SDL_FRect dst = {(float)(picture.x * density), (float)(picture.y * density), (float)(picture.w * density), (float)(picture.h * density)};
-    if (texture && split_on) {
-        // The map at split_scale; the sidebar column's rows that its surface holds at
-        // split_ratio times that, filling the height.
-        float map_w = (float)(pic_w - kSidebarWidth);
-        float side_h = (float)(pic_h / split_ratio);
-        SDL_FRect map_src = {0, 0, map_w, (float)pic_h};
-        SDL_FRect map_dst = {dst.x, dst.y, (float)(map_w * split_scale * density), dst.h};
-        SDL_FRect side_src = {map_w, 0, (float)kSidebarWidth, side_h};
-        SDL_FRect side_dst = {(float)(split_edge() * density), dst.y, (float)(kSidebarWidth * split_ratio * split_scale * density), dst.h};
-        SDL_RenderTexture(renderer, texture, &map_src, &map_dst);
-        SDL_RenderTexture(renderer, texture, &side_src, &side_dst);
+    if (texture && !regions.empty()) {
+        // Split or zoomed: each region of the picture at its own scale (the map view larger
+        // with the zoom, the sidebar column's rows that its surface holds filling the height).
+        for (const Region &r : regions) {
+            SDL_FRect src = {(float)r.sx, (float)r.sy, (float)r.sw, (float)r.sh};
+            SDL_FRect to = {(float)(r.dx * density), (float)(r.dy * density), (float)(r.dw * density), (float)(r.dh * density)};
+            SDL_RenderTexture(renderer, texture, &src, &to);
+        }
     } else if (texture) {
         SDL_RenderTexture(renderer, texture, nullptr, &dst);
     }

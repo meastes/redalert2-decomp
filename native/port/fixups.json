@@ -2877,6 +2877,146 @@
    "new": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n            int Native_Tooltip_Y(int region_x, int x, int width, int y, int screen_right);   // NATIVE (C3): link/native_enhancements.cpp\n            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n",
    "why": "Native addition (C3, Game interface size; not original behaviour): CCToolTip::Show 0x0046DFC0 places a tip for a region (a sidebar cameo or button) beside it, at the region's y. With the interface larger than the map the sidebar column is shown that many times larger than the map (host.cpp split layout), so a sidebar tip drawn on the map side of the boundary sat at the sidebar's y on the map's scale, too high. Native_Tooltip_Y scales that y by the sidebar's ratio for a sidebar region whose tip lands on the map side; at interface 1x (the default and ORIGINAL) it returns y unchanged.",
    "verified": false
+  },
+  {
+   "source": "src/recovered/display.cpp",
+   "old": "    unknown_rect_839630 = rect;\n    if (unknown_tactical_83996c != 0) {\n",
+   "new": "    Rect Native_Map_View(Rect const &rect);   // NATIVE (C4): link/native_map_zoom.cpp\n    unknown_rect_839630 = Native_Map_View(rect);\n    if (unknown_tactical_83996c != 0) {\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): the map in play may be shown larger than the interface. The game's screen keeps its size; only the tactical view rectangle is made smaller (link/native_map_zoom.cpp) and the host shows it over the whole tactical area, larger (host.cpp zoom layout). At map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Set_View_Dimensions 0x00498C80 keeps the view rectangle Native_Map_View answers (the tactical rectangle divided by the game's zoom, at its corner; the rectangle itself at 1x).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/scenario.cpp",
+   "old": "    unknown_id_source_a3d290->unknown_224c = campaign;\n    Debug_Printf(\"\\n----- Starting scnenario: %s -----\\n\", name);\n",
+   "new": "    unknown_id_source_a3d290->unknown_224c = campaign;\n    void Native_Map_Zoom_Leave();   // NATIVE (C4): link/native_map_zoom.cpp\n    Native_Map_Zoom_Leave();\n    Debug_Printf(\"\\n----- Starting scnenario: %s -----\\n\", name);\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): the map in play may be shown larger than the interface. The game's screen keeps its size; only the tactical view rectangle is made smaller (link/native_map_zoom.cpp) and the host shows it over the whole tactical area, larger (host.cpp zoom layout). At map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Start_Scenario 0x0065BC70 tells the host a scenario is starting, so its loading screen and movies are shown whole until the game's first frame.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/scenario.cpp",
+   "old": "    Toggle_Display_Mode_0065c480(true);\n    unknown_id_source_a3d290->ElapsedTime.Start();\n",
+   "new": "    Toggle_Display_Mode_0065c480(true);\n    void Native_Map_Zoom_Start();   // NATIVE (C4): link/native_map_zoom.cpp\n    Native_Map_Zoom_Start();\n    unknown_id_source_a3d290->ElapsedTime.Start();\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): the map in play may be shown larger than the interface. The game's screen keeps its size; only the tactical view rectangle is made smaller (link/native_map_zoom.cpp) and the host shows it over the whole tactical area, larger (host.cpp zoom layout). At map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: the end of Start_Scenario 0x0065BC70 (after its display mode toggle): the game takes the zoom set now and the view is made for it (Set_View_Dimensions with the tactical rectangle) when it differs from the last.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/saveload.cpp",
+   "old": "    Map.unknown_slot42(temp);\n    unknown_scenario_checkpoint_00855a90.Read_004B5C50(stream);\n",
+   "new": "    void Native_Map_Zoom_Load();   // NATIVE (C4): link/native_map_zoom.cpp\n    Native_Map_Zoom_Load();\n    Map.unknown_slot42(temp);\n    unknown_scenario_checkpoint_00855a90.Read_004B5C50(stream);\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): the map in play may be shown larger than the interface. The game's screen keeps its size; only the tactical view rectangle is made smaller (link/native_map_zoom.cpp) and the host shows it over the whole tactical area, larger (host.cpp zoom layout). At map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Get_All 0x00656B80 (a load) takes the zoom set now before its Set_View_Dimensions call, and the loading screen is shown whole until the first frame.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/sidebar.cpp",
+   "old": "#include \"shared/sidebar.hpp\"\n",
+   "new": "#include \"shared/sidebar.hpp\"\nint Native_Sidebar_X(int view_right);   // NATIVE (C4): link/native_map_zoom.cpp\nint Native_Sidebar_Bottom(int view_bottom);   // NATIVE (C4): link/native_map_zoom.cpp\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: the declaration for the sidebar unit's sites below.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/sidebar.cpp",
+   "old": "    int x = unknown_flag_a40b30 ? unknown_int_839630 + unknown_int_839638 : 0;\n",
+   "new": "    int x = unknown_flag_a40b30 ? Native_Sidebar_X(unknown_int_839630 + unknown_int_839638) : 0;\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: SidebarClass::Unknown_0067BA60 places the sidebar and its control columns.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/sidebar.cpp",
+   "old": "(unknown_flag_a40b30 ? unknown_int_839638 : 0)",
+   "new": "(unknown_flag_a40b30 ? Native_Sidebar_X(unknown_int_839638) : 0)",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: SidebarClass::Unknown_0067D420's five copies of the sidebar surface to the screen.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/sidebar.cpp",
+   "old": "        unknown_rect_839620.X = unknown_int_839638 + unknown_int_839630;\n",
+   "new": "        unknown_rect_839620.X = Native_Sidebar_X(unknown_int_839638 + unknown_int_839630);\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Reposition_Sidebar 0x006819A0's sidebar rectangle.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/sidebar.cpp",
+   "old": "        Background.Set_Position(unknown_rect_839630.X + unknown_rect_839630.Width, top);\n",
+   "new": "        Background.Set_Position(Native_Sidebar_X(unknown_rect_839630.X + unknown_rect_839630.Width), top);\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Reposition_Sidebar 0x006819A0's background gadget.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wwmouse.cpp",
+   "old": "#include \"shared/wwmouse.hpp\"\n",
+   "new": "#include \"shared/wwmouse.hpp\"\nint Native_Sidebar_X(int view_right);   // NATIVE (C4): link/native_map_zoom.cpp\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: the declaration for the site below.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/wwmouse.cpp",
+   "old": "        xoffset = unknown_flag_a40b30 ? -unknown_int_839638 : 0;\n",
+   "new": "        xoffset = unknown_flag_a40b30 ? -Native_Sidebar_X(unknown_int_839638) : 0;\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: WWMouseClass::Draw_Mouse 0x00772410 draws the cursor on the sidebar surface at the sidebar's offset.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/radar.cpp",
+   "old": "#include \"shared/radar.hpp\"\n",
+   "new": "#include \"shared/radar.hpp\"\nint Native_Sidebar_X(int view_right);   // NATIVE (C4): link/native_map_zoom.cpp\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: the declaration for the radar unit's sites below.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/radar.cpp",
+   "old": "    int offset = unknown_flag_a40b30 ? unknown_int_839638 : 0;\n",
+   "new": "    int offset = unknown_flag_a40b30 ? Native_Sidebar_X(unknown_int_839638) : 0;\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: RadarClass::AI 0x0062FCC0 and RadarClass::Reposition_Sidebar 0x006306D0 (the radar's screen offset).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/radar.cpp",
+   "old": "    x -= unknown_flag_a40b30 ? unknown_int_839638 : 0;\n",
+   "new": "    x -= unknown_flag_a40b30 ? Native_Sidebar_X(unknown_int_839638) : 0;\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: RTacticalClass::Action 0x0062FE30 takes the mouse into the radar's coordinates.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/tab.cpp",
+   "old": "#include \"shared/tab.hpp\"\n",
+   "new": "#include \"shared/tab.hpp\"\nint Native_Sidebar_X(int view_right);   // NATIVE (C4): link/native_map_zoom.cpp\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: the declaration for the site below.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/tab.cpp",
+   "old": "    Rect rect(unknown_rect_ac11fc->X, unknown_rect_ac11fc->Y, unknown_int_839638, unknown_int_7add84 - 2);\n",
+   "new": "    Rect rect(unknown_rect_ac11fc->X, unknown_rect_ac11fc->Y, Native_Sidebar_X(unknown_int_839638), unknown_int_7add84 - 2);\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: TabClass::AI 0x006A0F30's command bar area (the normal mouse over the bar).",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/cctooltip.cpp",
+   "old": "#include \"shared/tool_tip.hpp\"\n",
+   "new": "#include \"shared/tool_tip.hpp\"\nint Native_Sidebar_X(int view_right);   // NATIVE (C4): link/native_map_zoom.cpp\nvoid Native_Tooltip_Zoom(bool map_side, int *x, int *y, int width, int height);   // NATIVE (C4): link/native_map_zoom.cpp\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: the declarations for the tooltip unit's sites below.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/cctooltip.cpp",
+   "old": "unknown_rect_839630.X + unknown_rect_839630.Width",
+   "new": "Native_Sidebar_X(unknown_rect_839630.X + unknown_rect_839630.Width)",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: CCToolTip::Show 0x0046DFC0, Hide 0x0046E1D0 and the tip drawing 0x0046E250 take the sidebar's x as the boundary between the map side and the sidebar.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/cctooltip.cpp",
+   "old": "            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n    }\n    return true;\n",
+   "new": "            record->unknown_04 = Native_Tooltip_Y(region.X, record->unknown_00, record->unknown_08, record->unknown_04, area->X + area->Width);\n        }\n        Native_Tooltip_Zoom(area == &unknown_rect_839630, &record->unknown_00, &record->unknown_04, record->unknown_08, record->unknown_0c);\n    }\n    return true;\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: CCToolTip::Show 0x0046DFC0 places a tip for the map side in screen pixels (a command bar button's above the bar, a sidebar button's left of the sidebar); with the view zoomed such a tip lies outside the view, so Native_Tooltip_Zoom moves it into the view at the same place on screen. Unchanged at 1x.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/sidebar.cpp",
+   "old": "    unknown_int_83962c = unknown_int_839634 + unknown_int_83963c + unknown_int_7add84 - 0x9E;\n",
+   "new": "    unknown_int_83962c = Native_Sidebar_Bottom(unknown_int_839634 + unknown_int_83963c) + unknown_int_7add84 - 0x9E;\n",
+   "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar keeps its height. SidebarClass::Unknown_0067B910 takes the view's bottom edge (0x00839634 + 0x0083963C) as the command bar's top; Native_Sidebar_Bottom answers the tactical rectangle's bottom while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. Found by the played check: after a load while zoomed the sidebar was laid out for the view's height.",
+   "verified": false
   }
  ]
 }

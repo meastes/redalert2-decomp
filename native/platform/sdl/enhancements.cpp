@@ -43,6 +43,8 @@ const std::vector<Row> &rows()
          {"off", "on"}, {"Off", "On"}, true},
         {"uisize", "Game interface size", "The sidebar in play, larger than the map. From the next game.",
          {"1", "1.25", "1.5", "2"}, {"1x", "1.25x", "1.5x", "2x"}, true},
+        {"mapzoom", "Map zoom", "The map in play shown larger. From the next game.",
+         {"1", "1.25", "1.5", "2"}, {"1x", "1.25x", "1.5x", "2x"}, true},
         {"scaling", "Picture scaling", "Sharp keeps pixel edges, Nearest is blocky, Smooth softens.",
          {"sharp", "nearest", "smooth"}, {"Sharp", "Nearest", "Smooth"}, true},
     };
@@ -51,7 +53,7 @@ const std::vector<Row> &rows()
 
 const std::map<std::string, std::string> &preset_values(bool enhanced)
 {
-    static const std::map<std::string, std::string> original = {{"vsync", "off"}, {"scaling", "sharp"}, {"uisize", "1"}};
+    static const std::map<std::string, std::string> original = {{"vsync", "off"}, {"scaling", "sharp"}, {"uisize", "1"}, {"mapzoom", "1"}};
     static const std::map<std::string, std::string> better = {{"vsync", "on"}, {"scaling", "smooth"}};
     return enhanced ? better : original;
 }
@@ -112,8 +114,8 @@ void load()
         }
         store_set = nullptr;
     }
-    fprintf(stderr, "enhancements: vsync %s, scaling %s, interface %sx\n", current["vsync"].c_str(), current["scaling"].c_str(),
-            current["uisize"].c_str());
+    fprintf(stderr, "enhancements: vsync %s, scaling %s, interface %sx, map zoom %sx\n", current["vsync"].c_str(),
+            current["scaling"].c_str(), current["uisize"].c_str(), current["mapzoom"].c_str());
 }
 
 bool automatic(const Row &r) { return std::string(r.key) == "fullscreen" && ra2_host_touch(); }
@@ -210,8 +212,9 @@ void ra2_enh_accept(void)
     if (store_set)
         for (const Row &r : rows())
             if (r.preset) store_set((std::string("enh_") + r.key).c_str(), current[r.key].c_str());
-    fprintf(stderr, "enhancements: accepted vsync %s, scaling %s, interface %sx, fullscreen %s\n",
-            current["vsync"].c_str(), current["scaling"].c_str(), current["uisize"].c_str(), full ? "on" : "off");
+    fprintf(stderr, "enhancements: accepted vsync %s, scaling %s, interface %sx, map zoom %sx, fullscreen %s\n",
+            current["vsync"].c_str(), current["scaling"].c_str(), current["uisize"].c_str(), current["mapzoom"].c_str(),
+            full ? "on" : "off");
 }
 }
 
@@ -219,19 +222,17 @@ void ra2_enh_accept(void)
 // The game draws the sidebar on its own surface (Allocate_Surfaces' callers, the sidebar
 // layout 0x006F4C90). Natively that surface may be shorter than the screen (native
 // fixups ask ra2_enh_sidebar_height), and the host shows the sidebar column that many
-// times larger than the map (host.cpp, the split layout), so it fills the height again.
-// Map zoom is a separate value (1 here: the 800x600 floor keeps the map at the game's
-// resolution until the in-play dialogs are decoupled, part 2).
+// times larger than the picture's base scale (host.cpp, the split layout), so it fills the
+// height again. The map's own scale is the separate Map zoom below (v2 part 2): the two
+// are independent, each relative to the picture's base scale.
 namespace {
-constexpr double kMapZoom = 1.0;
 constexpr int kSidebarMinHeight = 360;     // three cameo rows below the radar and tabs (tried at 384: plays)
 int sidebar_for = 0, sidebar_rows = 0;     // the last screen height asked about and the answer
 }
 extern "C" int ra2_enh_sidebar_height(int screen_height)
 {
     load();
-    double u = atof(current["uisize"].c_str());
-    double ratio = u > kMapZoom ? u / kMapZoom : 1.0;
+    double ratio = atof(current["uisize"].c_str());
     int h = screen_height;
     if (ratio > 1.0) {
         h = (int)(screen_height / ratio + 0.5) & ~1;
@@ -255,5 +256,50 @@ bool ra2_enh_sidebar_split(int picture_height, double *ratio)
 {
     if (sidebar_for != picture_height || sidebar_rows <= 0 || sidebar_rows >= picture_height) return false;
     *ratio = (double)picture_height / sidebar_rows;
+    return true;
+}
+
+// ---- Map zoom (v2 part 2, C4): the map larger than the interface ------------------------
+// The game's screen keeps its size (so every dialog, the menus and the sidebar work as in
+// the original); only the tactical view is made smaller: Set_View_Dimensions 0x00498C80
+// (native fixup) keeps the view rectangle divided by the zoom (link/native_enhancements.cpp
+// Native_Map_View), and the host shows that smaller view over the whole map area, the zoom
+// times larger (host.cpp, the zoom layout). The zoom a game uses is taken when it starts
+// (Start_Scenario, a load); with 1x nothing changes.
+namespace {
+int view_rect[4] = {0, 0, 0, 0}, full_rect[4] = {0, 0, 0, 0};   // the view and the tactical rectangle it stands for
+bool in_play = false;          // a game frame ran since the last scenario start or load
+}
+// The zoom for the game that starts now (the setting; 1 without one).
+extern "C" double ra2_enh_map_zoom(void)
+{
+    load();
+    double z = atof(current["mapzoom"].c_str());
+    return z >= 1.0 && z <= 4.0 ? z : 1.0;
+}
+// The game's view rectangle as Set_View_Dimensions keeps it, and the tactical rectangle it
+// was asked for (equal at 1x).
+extern "C" void ra2_enh_map_view(int x, int y, int w, int h, int full_x, int full_y, int full_w, int full_h)
+{
+    int v[4] = {x, y, w, h}, f[4] = {full_x, full_y, full_w, full_h};
+    if (memcmp(v, view_rect, sizeof v) || memcmp(f, full_rect, sizeof f))
+        fprintf(stderr, "enhancements: map view %dx%d at %d,%d for %dx%d (map zoom %.2fx)\n", w, h, x, y, full_w, full_h,
+                w > 0 ? (double)full_w / w : 1.0);
+    memcpy(view_rect, v, sizeof v);
+    memcpy(full_rect, f, sizeof f);
+}
+// In play (a game frame ran) or not (a scenario starting or loading: its loading screen
+// and movies are shown whole).
+extern "C" void ra2_enh_in_play(int on) { in_play = on != 0; }
+// The host's question: is the map shown zoomed now, for a picture this size? view and full
+// get the two rectangles (game pixels).
+bool ra2_enh_map_zoomed(int picture_width, int picture_height, int view[4], int full[4])
+{
+    if (!in_play || view_rect[2] <= 0 || view_rect[3] <= 0) return false;
+    if (view_rect[2] >= full_rect[2] && view_rect[3] >= full_rect[3]) return false;
+    if (full_rect[0] < 0 || full_rect[1] < 0 || full_rect[0] + full_rect[2] > picture_width || full_rect[1] + full_rect[3] > picture_height)
+        return false;
+    memcpy(view, view_rect, sizeof view_rect);
+    memcpy(full, full_rect, sizeof full_rect);
     return true;
 }
