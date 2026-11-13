@@ -1382,7 +1382,7 @@
    "entry": "006031b0",
    "bytes": 69,
    "population": "population-3716",
-   "source": "src/recovered/classes/PaletteClass/PaletteClass_Closest_Color_006031b0.cpp",
+   "source": "src/recovered/classes/PaletteClass/Closest_Color.cpp",
    "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(45) : error C2628: 'SchemeNode' followed by 'int' is illegal (did you forget a ';'?)"
   },
   {

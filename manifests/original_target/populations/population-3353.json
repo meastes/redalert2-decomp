@@ -4,8 +4,8 @@
     "id": "population-3353",
     "inventory_sha256": "53ebe2c7616532f7152f650f3d518a892bf4a883ba00b4166abeac9f94f0fbd6",
     "gaps_sha256": "4e582a9109c45a1716db32b83dc3092d2f0dc5ed80df02a4a97f53dbbfed92d0",
-    "historical_population_sha256": "56e5039c92a3c60047f38479a194200d78604b45ec3b42dfd6414b12bd2cfb82",
-    "historical_acceptance_sha256": "116afdc05121f20441049e6a0885a091d50fcde3fd66c5dc9128d11fe6a8640d",
+    "historical_population_sha256": "dd607fd08ac49af4f23de0e7f5da3f06e8fb8f877db28661f554cc1313c843dd",
+    "historical_acceptance_sha256": "fba2e75e73e1d567bac14c849d008887169fa3bc8a55d1dd18d225ccab2f5133",
     "separate_units": true
   },
   "references": {
@@ -6879,7 +6879,27 @@
     "??_7WaveClass@@6B@": 8056016,
     "??_EWinModemClass@@UAEPAXI@Z": 7558672,
     "??_ETaskForceClass@@UAEPAXI@Z": 7041456,
-    "??_EWaveClass@@UAEPAXI@Z": 7489024
+    "??_EWaveClass@@UAEPAXI@Z": 7489024,
+    "?Pause@BinkClass@@QAEX_N@Z": 4391936,
+    "?Value@ObjectClass@@UAEHXZ": 6106400,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Resume@Anim@Voices@WorldDominationTour@@UAEXXZ": 7547808,
+    "?Value@TechnoClass@@UAEHXZ": 7156048,
+    "?Update@ZBuffer@@QAEXVRect@@@Z": 7823808,
+    "?Update@ABuffer@@QAEXVRect@@@Z": 4264112,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580,
+    "??RSystemTimerClass@@QBEJXZ": 6923312,
+    "?Pause@Anim@Voices@WorldDominationTour@@UAEXXZ": 7547728,
+    "??0ScoreTimeClass@@QAE@HHPBXHHPAVConvertClass@@@Z": 6717248,
+    "?Stop@?$CDTimerClass@VFrameTimerClass@@@@QAEXXZ": 7025344,
+    "?Stop@HoverLocomotionClass@@QAEXXZ": 5233232,
+    "?Start@?$CDTimerClass@VFrameTimerClass@@@@QAEXXZ": 6942000,
+    "__ramp_corners": 8339828,
+    "?OnPublicGameOptions@CChatEventSink@@UAGJJPAUChannel@WOL@@PAUUser@3@PBD@Z": 7739536,
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Suspend@SuperClass@@QAE_N_N@Z": 6933600
   },
   "regions": [
     {
@@ -7434,12 +7454,12 @@
         }
       ],
       "source_sha256": "b9616cf3ce4c44955906ada2f090bc124bcbde2270af77705bcbe3df8c302b18",
-      "source": "src/recovered/classes/ScoreAnimClass/ScoreAnimClass_Resume_00668350.cpp",
+      "source": "src/recovered/classes/ScoreAnimClass/Resume.cpp",
       "population": "population-3353",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ScoreAnimClass_Resume_00668350",
+      "semantic_name": "Resume",
       "source_order": 145791
     },
     {
@@ -7460,12 +7480,12 @@
       "full_extent_sha256": "2d8680bfffcf74534c3ad8b2508de5c0eaf9cd2fbe557725e7d4d6e4d2abbbf1",
       "relocations": [],
       "source_sha256": "7c33221c53b3ebec56689d3ce3e657ccb6366a9f7bdd4b86d9cd3b95e12dd53c",
-      "source": "src/recovered/classes/IUnknownPtr/IUnknownPtr_destructor_006983e0.cpp",
+      "source": "src/recovered/classes/IUnknownPtr/Destructor.cpp",
       "population": "population-3353",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "IUnknownPtr_destructor_006983e0",
+      "semantic_name": "Destructor",
       "source_order": 145794
     },
     {
@@ -7629,12 +7649,12 @@
       "full_extent_sha256": "73cc47b52e91e0a13bf77ce53f19922738f49b36708f92d6ce73cb6d068b94d7",
       "relocations": [],
       "source_sha256": "cdee7e31c2437b0227e0deafe5f0ec5e31f94b8f5776cd5932c8856a3dc37dd8",
-      "source": "src/recovered/classes/ThemeClass/ThemeClass_Save_006e8310.cpp",
+      "source": "src/recovered/classes/ThemeClass/Save.cpp",
       "population": "population-3353",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "ThemeClass_Save_006e8310",
+      "semantic_name": "Save",
       "source_order": 145801
     },
     {

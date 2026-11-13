@@ -20765,7 +20765,7 @@
    "entry": "0056adb0",
    "bytes": 42,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/DynamicVectorClass_SubzoneConnectionHash_Clear_0056adb0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20773,7 +20773,7 @@
    "entry": "0056ade0",
    "bytes": 36,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/DynamicVectorClass_SubzoneConnectionHash_ID_pointer_0056ade0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionHash/ID.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20781,7 +20781,7 @@
    "entry": "0056aee0",
    "bytes": 144,
    "population": "population-3288",
-   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/DynamicVectorClass_SubzoneConnectionStruct_constructor_0056aee0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SubzoneConnectionStruct/Constructor.cpp",
    "cause": "held by population-3288; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20789,7 +20789,7 @@
    "entry": "0056b330",
    "bytes": 298,
    "population": "population-2629",
-   "source": "src/recovered/classes/DynamicVectorClass/DynamicVectorClass_ZoneConnection_Resize_0056b330.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass/Resize.cpp",
    "cause": "held by population-2629; not joined: its population changes when it leaves"
   },
   {
@@ -20861,7 +20861,7 @@
    "entry": "0056be10",
    "bytes": 176,
    "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_PassabilityType/DynamicVectorClass_PassabilityType_Resize_0056be10.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_PassabilityType/Resize.cpp",
    "cause": "held by population-2685; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -20877,7 +20877,7 @@
    "entry": "0056c410",
    "bytes": 163,
    "population": "population-2666",
-   "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_uint/DynamicVectorClass_HashObject_uint_uint_vector_deleting_destructor_0056c410.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_uint/Vector_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2666)"
   },
   {
@@ -20885,7 +20885,7 @@
    "entry": "0056c620",
    "bytes": 163,
    "population": "population-2666",
-   "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct/DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct_vector_deleting_destructor_0056c620.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct/Vector_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2666)"
   },
   {
@@ -20917,7 +20917,7 @@
    "entry": "0056ce50",
    "bytes": 148,
    "population": "population-2666",
-   "source": "src/recovered/classes/VectorClass_HashObject_uint_SubzoneConnectionStruct/VectorClass_HashObject_uint_SubzoneConnectionStruct_constructor_0056ce50.cpp",
+   "source": "src/recovered/classes/VectorClass_HashObject_uint_SubzoneConnectionStruct/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2666)"
   }
  ],

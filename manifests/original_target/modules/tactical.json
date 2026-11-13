@@ -5322,7 +5322,7 @@
    "entry": "006a2dd0",
    "bytes": 586,
    "population": "population-2804",
-   "source": "src/recovered/classes/Tactical/Tactical_AI_006a2dd0.cpp",
+   "source": "src/recovered/classes/Tactical/AI.cpp",
    "cause": "frozen in another population's inventory pass (population-2804)"
   },
   {
@@ -5378,7 +5378,7 @@
    "entry": "006a7110",
    "bytes": 28,
    "population": "population-2332",
-   "source": "src/recovered/classes/Tactical/Tactical_Get_Cell_Ramp_006a7110.cpp",
+   "source": "src/recovered/classes/Tactical/Get_Cell_Ramp.cpp",
    "cause": "frozen in another population's inventory pass (population-2332)"
   },
   {

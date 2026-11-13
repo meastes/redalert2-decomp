@@ -4346,7 +4346,7 @@
    "entry": "0052e730",
    "bytes": 42,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr_Clear_0052e730.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -4362,7 +4362,7 @@
    "entry": "0052e780",
    "bytes": 13,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_IsometricTileTypeClass__TileInsertType_ptr/VectorClass_IsometricTileTypeClass__TileInsertType_ptr_Fetch_0052e780.cpp",
+   "source": "src/recovered/classes/VectorClass_IsometricTileTypeClass__TileInsertType_ptr/Fetch.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -4386,7 +4386,7 @@
    "entry": "0052eae0",
    "bytes": 39,
    "population": "population-1597",
-   "source": "src/recovered/classes/VectorClass_IsometricTileTypeClass__TileInsertType_ptr/VectorClass_IsometricTileTypeClass__TileInsertType_ptr_Clear_0052eae0.cpp",
+   "source": "src/recovered/classes/VectorClass_IsometricTileTypeClass__TileInsertType_ptr/Clear.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -4410,7 +4410,7 @@
    "entry": "0052eb70",
    "bytes": 176,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr_Resize_0052eb70.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_IsometricTileTypeClass__TileInsertType_ptr/Resize.cpp",
    "cause": "held by population-1597; not joined: not emitted by the unit's own use of its lists"
   },
   {

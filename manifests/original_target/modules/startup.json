@@ -14897,7 +14897,7 @@
    "entry": "00691eb0",
    "bytes": 117,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_Tactical/TClassFactory_Tactical_CreateInstance_00691eb0.cpp",
+   "source": "src/recovered/classes/TClassFactory_Tactical/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(1609) : error C2011: 'Tactical' : 'class' type redefinition"
   },
   {
@@ -14905,7 +14905,7 @@
    "entry": "006933b0",
    "bytes": 114,
    "population": "population-3787",
-   "source": "src/recovered/classes/TClassFactory_BombClass/TClassFactory_BombClass_CreateInstance_006933b0.cpp",
+   "source": "src/recovered/classes/TClassFactory_BombClass/CreateInstance.cpp",
    "cause": "held by population-3787; not joined: does not compile in the unit: accepted.cpp(2101) : error C2011: 'BombClass' : 'class' type redefinition"
   },
   {
@@ -14913,7 +14913,7 @@
    "entry": "006936b0",
    "bytes": 114,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_TEventClass/TClassFactory_TEventClass_CreateInstance_006936b0.cpp",
+   "source": "src/recovered/classes/TClassFactory_TEventClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2176) : error C2011: 'TEventClass' : 'class' type redefinition"
   },
   {
@@ -14921,7 +14921,7 @@
    "entry": "00693b30",
    "bytes": 114,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_TActionClass/TClassFactory_TActionClass_CreateInstance_00693b30.cpp",
+   "source": "src/recovered/classes/TClassFactory_TActionClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2287) : error C2011: 'TActionClass' : 'class' type redefinition"
   },
   {
@@ -14929,7 +14929,7 @@
    "entry": "00693cb0",
    "bytes": 116,
    "population": "population-3787",
-   "source": "src/recovered/classes/TClassFactory_TriggerClass/TClassFactory_TriggerClass_CreateInstance_00693cb0.cpp",
+   "source": "src/recovered/classes/TClassFactory_TriggerClass/CreateInstance.cpp",
    "cause": "held by population-3787; not joined: does not compile in the unit: accepted.cpp(2325) : error C2011: 'TriggerClass' : 'class' type redefinition"
   },
   {
@@ -14937,7 +14937,7 @@
    "entry": "00693e30",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_TriggerTypeClass/TClassFactory_TriggerTypeClass_CreateInstance_00693e30.cpp",
+   "source": "src/recovered/classes/TClassFactory_TriggerTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2367) : error C2011: 'TriggerTypeClass' : 'class' type redefinition"
   },
   {
@@ -14945,7 +14945,7 @@
    "entry": "006942b0",
    "bytes": 116,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_TagClass/TClassFactory_TagClass_CreateInstance_006942b0.cpp",
+   "source": "src/recovered/classes/TClassFactory_TagClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2481) : error C2011: 'TagClass' : 'class' type redefinition"
   },
   {
@@ -14953,7 +14953,7 @@
    "entry": "00694430",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_TagTypeClass/TClassFactory_TagTypeClass_CreateInstance_00694430.cpp",
+   "source": "src/recovered/classes/TClassFactory_TagTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2514) : error C2011: 'TagTypeClass' : 'class' type redefinition"
   },
   {
@@ -14961,7 +14961,7 @@
    "entry": "00694a30",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_UnitTypeClass/TClassFactory_UnitTypeClass_CreateInstance_00694a30.cpp",
+   "source": "src/recovered/classes/TClassFactory_UnitTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2662) : error C2011: 'UnitTypeClass' : 'class' type redefinition"
   },
   {
@@ -14969,7 +14969,7 @@
    "entry": "00694bb0",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_BuildingTypeClass/TClassFactory_BuildingTypeClass_CreateInstance_00694bb0.cpp",
+   "source": "src/recovered/classes/TClassFactory_BuildingTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2695) : error C2011: 'BuildingTypeClass' : 'class' type redefinition"
   },
   {
@@ -14977,7 +14977,7 @@
    "entry": "00695030",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_BulletTypeClass/TClassFactory_BulletTypeClass_CreateInstance_00695030.cpp",
+   "source": "src/recovered/classes/TClassFactory_BulletTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2794) : error C2011: 'BulletTypeClass' : 'class' type redefinition"
   },
   {
@@ -14985,7 +14985,7 @@
    "entry": "00695630",
    "bytes": 121,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_UnitClass/TClassFactory_UnitClass_CreateInstance_00695630.cpp",
+   "source": "src/recovered/classes/TClassFactory_UnitClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(2940) : error C2011: 'UnitClass' : 'class' type redefinition"
   },
   {
@@ -14993,7 +14993,7 @@
    "entry": "00695f30",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_HouseTypeClass/TClassFactory_HouseTypeClass_CreateInstance_00695f30.cpp",
+   "source": "src/recovered/classes/TClassFactory_HouseTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(3157) : error C2011: 'HouseTypeClass' : 'class' type redefinition"
   },
   {
@@ -15001,7 +15001,7 @@
    "entry": "006960b0",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_HouseClass/TClassFactory_HouseClass_CreateInstance_006960b0.cpp",
+   "source": "src/recovered/classes/TClassFactory_HouseClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(3191) : error C2011: 'HouseClass' : 'class' type redefinition"
   },
   {
@@ -15009,7 +15009,7 @@
    "entry": "006975b0",
    "bytes": 119,
    "population": "population-3787",
-   "source": "src/recovered/classes/TClassFactory_WarheadTypeClass/TClassFactory_WarheadTypeClass_CreateInstance_006975b0.cpp",
+   "source": "src/recovered/classes/TClassFactory_WarheadTypeClass/CreateInstance.cpp",
    "cause": "held by population-3787; not joined: does not compile in the unit: accepted.cpp(3692) : error C2011: 'WarheadTypeClass' : 'class' type redefinition"
   },
   {
@@ -15017,7 +15017,7 @@
    "entry": "00697730",
    "bytes": 119,
    "population": "population-27",
-   "source": "src/recovered/classes/TClassFactory_WeaponTypeClass/TClassFactory_WeaponTypeClass_CreateInstance_00697730.cpp",
+   "source": "src/recovered/classes/TClassFactory_WeaponTypeClass/CreateInstance.cpp",
    "cause": "held by population-27; not joined: does not compile in the unit: accepted.cpp(3734) : error C2011: 'WeaponTypeClass' : 'class' type redefinition"
   },
   {
@@ -15025,7 +15025,7 @@
    "entry": "006983e0",
    "bytes": 13,
    "population": "population-3353",
-   "source": "src/recovered/classes/IUnknownPtr/IUnknownPtr_destructor_006983e0.cpp",
+   "source": "src/recovered/classes/IUnknownPtr/Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3353)"
   }
  ],

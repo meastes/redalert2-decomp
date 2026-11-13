@@ -2388,7 +2388,7 @@
    "entry": "006c0260",
    "bytes": 6,
    "population": "population-3586",
-   "source": "src/recovered/classes/TeamTypeClass/TeamTypeClass_Size_Of_006c0260.cpp",
+   "source": "src/recovered/classes/TeamTypeClass/Size_Of.cpp",
    "cause": "frozen in another population's inventory pass (population-3586)"
   },
   {
@@ -2468,7 +2468,7 @@
    "entry": "006f8a80",
    "bytes": 93,
    "population": "population-2638",
-   "source": "src/recovered/classes/DynamicVectorClass_TechnoClass_ptr/DynamicVectorClass_TechnoClass_ptr_sized_constructor_006f8a80.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_TechnoClass_ptr/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2638)"
   },
   {
@@ -2476,7 +2476,7 @@
    "entry": "006f8ae0",
    "bytes": 93,
    "population": "population-2638",
-   "source": "src/recovered/classes/DynamicVectorClass_char_const_ptr/DynamicVectorClass_char_const_ptr_sized_constructor_006f8ae0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_char_const_ptr/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2638)"
   },
   {

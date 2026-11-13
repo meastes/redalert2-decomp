@@ -4,8 +4,8 @@
     "id": "population-2704",
     "inventory_sha256": "f16c7c47dcbbacbc90ddca69d2ac7644c8c14a1a75c20182ac97aae659d03dc5",
     "gaps_sha256": "e035fb5d699b2bf6605336a9e1c33698dc5dd5a23622e7c60f887e9d50bdbc4d",
-    "historical_population_sha256": "e2114ae0e450f71f40dbde904889d72ac97cade88bee9d8687ef48ea697272b1",
-    "historical_acceptance_sha256": "035e7e1db488fd50511e782c7d3d8d6d5813b3e446ede56c0e40cf61f3c64308"
+    "historical_population_sha256": "3322808b24e621c30a5276f0be63b55ac892cbce664300bf8ae8cd55c6e49831",
+    "historical_acceptance_sha256": "74d65659b65cec66cd73eb4b74556073e256e01dce98e950d7af2fd622e79ed8"
   },
   "references": {
     "?unknown_hotkeys_832380@@3V?$IndexClass@HPAVCommandClass@@@@A": 8594304,
@@ -6687,7 +6687,8 @@
     "??_E?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEPAXI@Z": 5040944,
     "??_E?$DynamicVectorClass@V?$DistributionObject@PAVAITriggerTypeClass@@@?$DiscreteDistributionClass@VAITriggerTypeClass@@@@@@UAEPAXI@Z": 7080144,
     "??_E?$DynamicVectorClass@V?$rc_ptr@VWDTTerritory@@@@@@UAEPAXI@Z": 7524128,
-    "??_E?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z": 5212320
+    "??_E?$DynamicVectorClass@V?$DistributionObject@PAVBuildingTypeClass@@@?$DiscreteDistributionClass@VBuildingTypeClass@@@@@@UAEPAXI@Z": 5212320,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -6925,12 +6926,12 @@
         }
       ],
       "source_sha256": "c14687a09693591ac91626a26683462c8eeec3936ea94366f5cffe86602a0576",
-      "source": "src/recovered/classes/VectorClass_CommandClass_ptr/VectorClass_CommandClass_const_ptr_scalar_deleting_destructor_0040c020.cpp",
+      "source": "src/recovered/classes/VectorClass_CommandClass_ptr/Scalar_Deleting_Destructor.cpp",
       "population": "population-2704",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_CommandClass_const_ptr_scalar_deleting_destructor_0040c020",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 104966
     },
     {
@@ -6977,12 +6978,12 @@
         }
       ],
       "source_sha256": "53cfe617134b14f4563736a1b6057fce85524fdb834f71d0d0d91161dab78fd6",
-      "source": "src/recovered/classes/DynamicVectorClass_CommandClass_ptr/DynamicVectorClass_CommandClass_const_ptr_scalar_deleting_destructor_0040c070.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_CommandClass_ptr/Scalar_Deleting_Destructor.cpp",
       "population": "population-2704",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_CommandClass_const_ptr_scalar_deleting_destructor_0040c070",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 104967
     },
     {

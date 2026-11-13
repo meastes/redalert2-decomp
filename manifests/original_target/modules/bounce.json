@@ -498,7 +498,7 @@
    "entry": "00437690",
    "bytes": 25,
    "population": "population-3477",
-   "source": "src/recovered/classes/Vector3/Vector3_Set_00437690.cpp",
+   "source": "src/recovered/classes/Vector3/Set.cpp",
    "cause": "frozen in another population's inventory pass (population-3477)"
   },
   {
@@ -506,7 +506,7 @@
    "entry": "004376b0",
    "bytes": 33,
    "population": "population-3477",
-   "source": "src/recovered/classes/Vector3/Vector3_Scale_004376b0.cpp",
+   "source": "src/recovered/classes/Vector3/Scale.cpp",
    "cause": "frozen in another population's inventory pass (population-3477)"
   },
   {
@@ -514,7 +514,7 @@
    "entry": "004376e0",
    "bytes": 33,
    "population": "population-3477",
-   "source": "src/recovered/classes/Vector3/Vector3_Add_004376e0.cpp",
+   "source": "src/recovered/classes/Vector3/Add.cpp",
    "cause": "frozen in another population's inventory pass (population-3477)"
   }
  ],

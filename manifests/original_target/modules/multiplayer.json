@@ -3411,7 +3411,7 @@
    "entry": "005b8fa0",
    "bytes": 42,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/DynamicVectorClass_MultiplayerTeam_ptr_Clear_005b8fa0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
@@ -3483,7 +3483,7 @@
    "entry": "005b9360",
    "bytes": 176,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/DynamicVectorClass_MultiplayerTeam_ptr_Resize_005b9360.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
@@ -3539,7 +3539,7 @@
    "entry": "005b9620",
    "bytes": 176,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerGameMode_ptr/DynamicVectorClass_MultiplayerGameMode_ptr_Resize_005b9620.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerGameMode_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1597)"
   },
   {
@@ -3547,7 +3547,7 @@
    "entry": "005b96d0",
    "bytes": 38,
    "population": "population-1597",
-   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerGameMode_ptr/DynamicVectorClass_MultiplayerGameMode_ptr_ID_object_005b96d0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_MultiplayerGameMode_ptr/ID.cpp",
    "cause": "frozen in another population's inventory pass (population-1597)"
   }
  ],

@@ -2245,7 +2245,7 @@
    "entry": "004a9b50",
    "bytes": 13,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_Fetch_004a9b50.cpp",
+   "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/Fetch.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2261,7 +2261,7 @@
    "entry": "004a9bb0",
    "bytes": 13,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_Fetch_004a9bb0.cpp",
+   "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/Fetch.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2277,7 +2277,7 @@
    "entry": "004a9c00",
    "bytes": 174,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_Resize_004a9c00.cpp",
+   "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2285,7 +2285,7 @@
    "entry": "004a9cb0",
    "bytes": 39,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/VectorClass_ButtonFadeEffect_ptr_Clear_004a9cb0.cpp",
+   "source": "src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2309,7 +2309,7 @@
    "entry": "004a9d40",
    "bytes": 176,
    "population": "population-1707",
-   "source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/DynamicVectorClass_CrossDissolveEffect_ptr_Resize_004a9d40.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_CrossDissolveEffect_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1707)"
   },
   {
@@ -2333,7 +2333,7 @@
    "entry": "004a9e60",
    "bytes": 174,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_Resize_004a9e60.cpp",
+   "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2341,7 +2341,7 @@
    "entry": "004a9f10",
    "bytes": 39,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/VectorClass_CrossDissolveEffect_ptr_Clear_004a9f10.cpp",
+   "source": "src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -2365,7 +2365,7 @@
    "entry": "004a9fa0",
    "bytes": 176,
    "population": "population-1708",
-   "source": "src/recovered/classes/DynamicVectorClass_ButtonFadeEffect_ptr/DynamicVectorClass_ButtonFadeEffect_ptr_Resize_004a9fa0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_ButtonFadeEffect_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1708)"
   },
   {

@@ -3362,7 +3362,7 @@
    "entry": "005a2800",
    "bytes": 350,
    "population": "population-2860",
-   "source": "src/recovered/classes/MPCooperative/Map_Player_Count_005a2800.cpp",
+   "source": "src/recovered/classes/MPCooperative/Map_Player_Count.cpp",
    "cause": "frozen in another population's inventory pass (population-2860)"
   },
   {
@@ -3370,7 +3370,7 @@
    "entry": "005a2b50",
    "bytes": 381,
    "population": "population-2846",
-   "source": "src/recovered/classes/MPCooperative/MPCooperative_destructor_005a2b50.cpp",
+   "source": "src/recovered/classes/MPCooperative/Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2846)"
   },
   {
@@ -3378,7 +3378,7 @@
    "entry": "005a32e0",
    "bytes": 53,
    "population": "population-2855",
-   "source": "src/recovered/classes/MPCooperative/MPCooperative_CheckStartConditions_005a32e0.cpp",
+   "source": "src/recovered/classes/MPCooperative/CheckStartConditions.cpp",
    "cause": "frozen in another population's inventory pass (population-2855)"
   },
   {
@@ -3386,7 +3386,7 @@
    "entry": "005a46a0",
    "bytes": 5,
    "population": "population-2855",
-   "source": "src/recovered/classes/MPCooperative/MPCooperative_unknown_slot29_005a46a0.cpp",
+   "source": "src/recovered/classes/MPCooperative/unknown_slot29.cpp",
    "cause": "frozen in another population's inventory pass (population-2855)"
   },
   {

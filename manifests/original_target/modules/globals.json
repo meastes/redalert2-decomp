@@ -5566,7 +5566,7 @@
    "entry": "004d4950",
    "bytes": 8,
    "population": "population-3698",
-   "source": "src/recovered/classes/TiberianSunClassFactory/TiberianSunClassFactory_AddRef_004d4950.cpp",
+   "source": "src/recovered/classes/TiberianSunClassFactory/AddRef.cpp",
    "cause": "frozen in another population's inventory pass (population-3698)"
   },
   {
@@ -5574,7 +5574,7 @@
    "entry": "004d4960",
    "bytes": 8,
    "population": "population-3698",
-   "source": "src/recovered/classes/TiberianSunClassFactory/TiberianSunClassFactory_Release_004d4960.cpp",
+   "source": "src/recovered/classes/TiberianSunClassFactory/Release.cpp",
    "cause": "frozen in another population's inventory pass (population-3698)"
   },
   {
@@ -5582,7 +5582,7 @@
    "entry": "004d4970",
    "bytes": 5,
    "population": "population-3698",
-   "source": "src/recovered/classes/TiberianSunClassFactory/TiberianSunClassFactory_LockServer_004d4970.cpp",
+   "source": "src/recovered/classes/TiberianSunClassFactory/LockServer.cpp",
    "cause": "frozen in another population's inventory pass (population-3698)"
   },
   {
@@ -5614,7 +5614,7 @@
    "entry": "004d51c0",
    "bytes": 27,
    "population": "population-3698",
-   "source": "src/recovered/classes/DynamicVectorClass_SideClass_ptr/DynamicVectorClass_SideClass_ptr_ID_pointer_004d51c0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SideClass_ptr/ID.cpp",
    "cause": "frozen in another population's inventory pass (population-3698)"
   },
   {

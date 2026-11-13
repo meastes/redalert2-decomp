@@ -1117,7 +1117,7 @@
    "entry": "0072ca20",
    "bytes": 43,
    "population": "population-2187",
-   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_Clear_0072ca20.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/Clear.cpp",
    "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
@@ -1189,7 +1189,7 @@
    "entry": "0072cd80",
    "bytes": 285,
    "population": "population-2187",
-   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/DynamicVectorClass_rc_ptr_WDTTerritory_Resize_0072cd80.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/Resize.cpp",
    "cause": "held by population-2187; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {

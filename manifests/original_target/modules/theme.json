@@ -1874,7 +1874,7 @@
    "entry": "006e8150",
    "bytes": 36,
    "population": "population-4391",
-   "source": "src/recovered/classes/ThemeClass/ThemeClass_unknown_theme_length_006e8150.cpp",
+   "source": "src/recovered/classes/ThemeClass/unknown_theme_length.cpp",
    "cause": "held by population-4391; not joined: does not compile in the unit: accepted.cpp(463) : error C2011: 'ThemeControl' : 'struct' type redefinition"
   },
   {
@@ -1890,7 +1890,7 @@
    "entry": "006e8270",
    "bytes": 85,
    "population": "population-2214",
-   "source": "src/recovered/classes/ThemeClass/ThemeClass_Suspend_006e8270.cpp",
+   "source": "src/recovered/classes/ThemeClass/Suspend.cpp",
    "cause": "held by population-2214; not joined: does not compile in the unit: accepted.cpp(566) : error C2011: 'ThemeClass' : 'class' type redefinition"
   },
   {
@@ -1898,7 +1898,7 @@
    "entry": "006e8310",
    "bytes": 45,
    "population": "population-3353",
-   "source": "src/recovered/classes/ThemeClass/ThemeClass_Save_006e8310.cpp",
+   "source": "src/recovered/classes/ThemeClass/Save.cpp",
    "cause": "held by population-3353; not joined: does not compile in the unit: accepted.cpp(343) : error C2011: 'ThemeClass' : 'class' type redefinition"
   },
   {
@@ -1906,7 +1906,7 @@
    "entry": "006e84e0",
    "bytes": 44,
    "population": "population-3046",
-   "source": "src/recovered/classes/ThemeClass/ThemeClass_unknown_is_flagged_006e84e0.cpp",
+   "source": "src/recovered/classes/ThemeClass/unknown_is_flagged.cpp",
    "cause": "held by population-3046; not joined: does not compile in the unit: accepted.cpp(688) : error C2011: 'ThemeControl' : 'struct' type redefinition"
   },
   {
@@ -1914,7 +1914,7 @@
    "entry": "006e85b0",
    "bytes": 42,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ThemeControl_ptr/DynamicVectorClass_ThemeControl_ptr_Clear_006e85b0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_ThemeControl_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {
@@ -1930,7 +1930,7 @@
    "entry": "006e8600",
    "bytes": 176,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_ThemeControl_ptr/DynamicVectorClass_ThemeControl_ptr_Resize_006e8600.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_ThemeControl_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1622)"
   },
   {

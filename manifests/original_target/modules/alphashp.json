@@ -1117,7 +1117,7 @@
    "entry": "0041fa90",
    "bytes": 42,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_Clear_0041fa90.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/Clear.cpp",
    "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
@@ -1133,7 +1133,7 @@
    "entry": "0041fae0",
    "bytes": 13,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Fetch_0041fae0.cpp",
+   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/Fetch.cpp",
    "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
@@ -1149,7 +1149,7 @@
    "entry": "0041fb30",
    "bytes": 174,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Resize_0041fb30.cpp",
+   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/Resize.cpp",
    "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
@@ -1157,7 +1157,7 @@
    "entry": "0041fbe0",
    "bytes": 39,
    "population": "population-4442",
-   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/VectorClass_AlphaShapeClass_ptr_Clear_0041fbe0.cpp",
+   "source": "src/recovered/classes/VectorClass_AlphaShapeClass_ptr/Clear.cpp",
    "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {
@@ -1181,7 +1181,7 @@
    "entry": "0041fc70",
    "bytes": 176,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/DynamicVectorClass_AlphaShapeClass_ptr_Resize_0041fc70.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_AlphaShapeClass_ptr/Resize.cpp",
    "cause": "held by population-4442; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {

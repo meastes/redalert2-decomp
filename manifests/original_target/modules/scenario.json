@@ -5645,7 +5645,7 @@
    "entry": "0065e730",
    "bytes": 43,
    "population": "population-42",
-   "source": "src/recovered/classes/UnknownIDSource/Set_Scenario_Name_0065e730.cpp",
+   "source": "src/recovered/classes/UnknownIDSource/Set_Scenario_Name.cpp",
    "cause": "frozen in another population's inventory pass (population-42)"
   },
   {
@@ -5653,7 +5653,7 @@
    "entry": "00662e00",
    "bytes": 872,
    "population": "population-2782",
-   "source": "src/recovered/classes/UnknownIDSource/UnknownIDSource_Compute_CRC_00662e00.cpp",
+   "source": "src/recovered/classes/UnknownIDSource/Compute_CRC.cpp",
    "cause": "frozen in another population's inventory pass (population-2782)"
   },
   {
@@ -5661,7 +5661,7 @@
    "entry": "00663220",
    "bytes": 26,
    "population": "population-42",
-   "source": "src/recovered/00663220.cpp",
+   "source": "src/recovered/scenario/Clear_All_Waypoints.cpp",
    "cause": "held by population-42; not joined: does not compile in the unit: accepted.cpp(2899) : error C2084: function 'void __fastcall __fastcall seed_00663220::Clear_All_Waypoints_00663220(int)' already has a body"
   },
   {

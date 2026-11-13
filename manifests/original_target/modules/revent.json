@@ -786,7 +786,7 @@
    "entry": "0063c070",
    "bytes": 11,
    "population": "population-4391",
-   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_none_0063c070.cpp",
+   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_none.cpp",
    "cause": "frozen in another population's inventory pass (population-4391)"
   },
   {
@@ -794,7 +794,7 @@
    "entry": "0063c310",
    "bytes": 106,
    "population": "population-1648",
-   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_save_all_0063c310.cpp",
+   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_save_all.cpp",
    "cause": "frozen in another population's inventory pass (population-1648)"
   },
   {
@@ -810,7 +810,7 @@
    "entry": "0063c790",
    "bytes": 33,
    "population": "population-3357",
-   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_reset_cells_0063c790.cpp",
+   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_unknown_reset_cells.cpp",
    "cause": "frozen in another population's inventory pass (population-3357)"
   },
   {
@@ -818,7 +818,7 @@
    "entry": "0063c7c0",
    "bytes": 42,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Clear_0063c7c0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/Clear.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -882,7 +882,7 @@
    "entry": "0063c9a0",
    "bytes": 176,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Resize_0063c9a0.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/Resize.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -890,7 +890,7 @@
    "entry": "0063ca50",
    "bytes": 49,
    "population": "population-2685",
-   "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/DynamicVectorClass_RadarEventClass_ptr_Delete_index_0063ca50.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_RadarEventClass_ptr/Delete.cpp",
    "cause": "held by population-2685; not joined: the unit without member switches fails the strict audit (Unsupported allocatable data section .rdata #49 in agent-ac27a113)"
   },
   {

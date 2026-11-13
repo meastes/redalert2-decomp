@@ -1321,7 +1321,7 @@
    "entry": "004b4cc0",
    "bytes": 58,
    "population": "population-2913",
-   "source": "src/recovered/classes/EMPulseClass/EMPulseClass_constructor_004b4cc0.cpp",
+   "source": "src/recovered/classes/EMPulseClass/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-2913)"
   },
   {
@@ -1345,7 +1345,7 @@
    "entry": "004b5550",
    "bytes": 174,
    "population": "population-1706",
-   "source": "src/recovered/classes/VectorClass_EMPulseClass_ptr/VectorClass_EMPulseClass_ptr_Resize_004b5550.cpp",
+   "source": "src/recovered/classes/VectorClass_EMPulseClass_ptr/Resize.cpp",
    "cause": "held by population-1706; not joined: needs header state the unit does not have: #define VECTOR_DECLARATIONS_ONLY"
   },
   {
@@ -1369,7 +1369,7 @@
    "entry": "004b5690",
    "bytes": 176,
    "population": "population-1706",
-   "source": "src/recovered/classes/DynamicVectorClass_EMPulseClass_ptr/DynamicVectorClass_EMPulseClass_ptr_Resize_004b5690.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_EMPulseClass_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-1706)"
   },
   {

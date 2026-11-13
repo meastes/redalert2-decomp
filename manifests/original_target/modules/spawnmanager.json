@@ -1662,7 +1662,7 @@
    "entry": "0068aa20",
    "bytes": 42,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_Clear_0068aa20.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/Clear.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {
@@ -1726,7 +1726,7 @@
    "entry": "0068ac60",
    "bytes": 176,
    "population": "population-1622",
-   "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/DynamicVectorClass_SpawnControl_ptr_Resize_0068ac60.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/Resize.cpp",
    "cause": "held by population-1622; not joined: not emitted by the unit's own use of its lists"
   },
   {

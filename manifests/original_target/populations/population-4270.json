@@ -4,8 +4,8 @@
     "id": "population-4270",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "7e3addbd08e536a6b2bb189c208a8af19f7dfcaa6bd90b57d325c851c647389f",
-    "historical_acceptance_sha256": "e4abb1b8f4377141c08963410805874c9432e383c51cabe35597059afa640a50"
+    "historical_population_sha256": "e14e960257648de8f04ca6557ab89f5a51722e59937982333de63c3a2995285b",
+    "historical_acceptance_sha256": "e51123425554d39d06f502d48402e51deeef84c8173e69333ff63d377ffc9ff8"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12114,12 +12114,12 @@
         }
       ],
       "source_sha256": "ba7847a7838807d7df7183e6beb5e7552064468b5a22825cc46f7c6828e28bb4",
-      "source": "src/recovered/classes/MouseClass/MouseClass_scalar_deleting_destructor_0040d160.cpp",
+      "source": "src/recovered/classes/MouseClass/Scalar_Deleting_Destructor.cpp",
       "population": "population-4270",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "MouseClass_scalar_deleting_destructor_0040d160",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 221601
     }
   ]

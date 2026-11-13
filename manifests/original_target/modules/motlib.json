@@ -1071,7 +1071,7 @@
    "entry": "0059da40",
    "bytes": 6,
    "population": "population-3817",
-   "source": "src/recovered/0059da40.cpp",
+   "source": "src/recovered/motlib/Mono_Viewed_Page.cpp",
    "cause": "held by population-3817; not joined: the unit does not compile with it (accepted.cpp(213) : error C2084: function 'unsigned int __cdecl seed_0059da40::Mono_Viewed_Page_0059da40(void)' already has a body)"
   },
   {
@@ -1079,7 +1079,7 @@
    "entry": "0059da50",
    "bytes": 8,
    "population": "population-4352",
-   "source": "src/recovered/classes/MonoClass/Mono_Page_0059da50.cpp",
+   "source": "src/recovered/classes/MonoClass/Mono_Page.cpp",
    "cause": "frozen in another population's inventory pass (population-4352)"
   },
   {

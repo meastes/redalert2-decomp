@@ -1569,7 +1569,7 @@
    "entry": "0048e210",
    "bytes": 335,
    "population": "population-3596",
-   "source": "src/recovered/classes/CoopCampaignClass/Collect_Coop_Player_Score_0048e210.cpp",
+   "source": "src/recovered/classes/CoopCampaignClass/Collect_Coop_Player_Score.cpp",
    "cause": "frozen in another population's inventory pass (population-3596)"
   },
   {
@@ -1593,7 +1593,7 @@
    "entry": "00491060",
    "bytes": 42,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_char_ptr/DynamicVectorClass_char_ptr_Clear_00491060.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_char_ptr/Clear.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {
@@ -1617,7 +1617,7 @@
    "entry": "004910c0",
    "bytes": 19,
    "population": "population-1888",
-   "source": "src/recovered/classes/IndexClass_int_INISection_ptr/Index_INISection_Constructor_004910c0.cpp",
+   "source": "src/recovered/classes/IndexClass_int_INISection_ptr/Constructor.cpp",
    "cause": "frozen in another population's inventory pass (population-1888)"
   },
   {
@@ -1665,7 +1665,7 @@
    "entry": "00491260",
    "bytes": 176,
    "population": "population-4442",
-   "source": "src/recovered/classes/DynamicVectorClass_char_ptr/DynamicVectorClass_char_ptr_Resize_00491260.cpp",
+   "source": "src/recovered/classes/DynamicVectorClass_char_ptr/Resize.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
   },
   {

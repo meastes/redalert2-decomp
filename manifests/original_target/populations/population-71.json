@@ -4,8 +4,8 @@
     "id": "population-71",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "3f90a5a0653c8a92b3de03190bbeb5d9ae875f9d619c9b9db181cdcf3ba1dbd6",
-    "historical_acceptance_sha256": "81c3f0a51fe2b3ea062e0a61e9075bccb0f3d460952d28590e66687e3286c6e0"
+    "historical_population_sha256": "43c81e8864933bc1190a871ee85c8a7c5aaf987cb89ca952a1d566711cd566e1",
+    "historical_acceptance_sha256": "2bfb9ae5c99c00b3926cb22a119f5f92c8c985f588df6bae211d0ea93105f9e1"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -757,7 +757,8 @@
     "??_R0?AVPipe@@@8": 8199824,
     "??_R0?AVFilePipe@@@8": 8199928,
     "??_R0?AVMixFileClass@@@8": 8265192,
-    "??_R0?AVWinModemClass@@@8": 8374768
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -796,12 +797,12 @@
         }
       ],
       "source_sha256": "dbfd7f2f0708ba51d329632e1ba16d1d49324a96cb2f07cabd4b558d7c37293e",
-      "source": "src/recovered/classes/FilePipe/FilePipe_scalar_deleting_destructor_0046cbd0.cpp",
+      "source": "src/recovered/classes/FilePipe/Scalar_Deleting_Destructor.cpp",
       "population": "population-71",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "FilePipe_scalar_deleting_destructor_0046cbd0",
+      "semantic_name": "Scalar_Deleting_Destructor",
       "source_order": 8090
     },
     {

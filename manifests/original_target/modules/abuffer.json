@@ -582,7 +582,7 @@
    "entry": "00411270",
    "bytes": 5,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_Can_Lock_00411270.cpp",
+   "source": "src/recovered/classes/Surface/Can_Lock.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -590,7 +590,7 @@
    "entry": "00411280",
    "bytes": 5,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_Unknown_Slot26_00411280.cpp",
+   "source": "src/recovered/classes/Surface/Unknown_Slot26.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -598,7 +598,7 @@
    "entry": "00411290",
    "bytes": 36,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_Get_Rect_00411290.cpp",
+   "source": "src/recovered/classes/Surface/Get_Rect.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -606,7 +606,7 @@
    "entry": "004112c0",
    "bytes": 4,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_Get_Width_004112c0.cpp",
+   "source": "src/recovered/classes/Surface/Get_Width.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -614,7 +614,7 @@
    "entry": "004112d0",
    "bytes": 4,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_Get_Height_004112d0.cpp",
+   "source": "src/recovered/classes/Surface/Get_Height.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -662,7 +662,7 @@
    "entry": "00411340",
    "bytes": 3,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_Is_Direct_Draw_00411340.cpp",
+   "source": "src/recovered/classes/Surface/Is_Direct_Draw.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -670,7 +670,7 @@
    "entry": "00411350",
    "bytes": 32,
    "population": "population-3516",
-   "source": "src/recovered/classes/Surface/Surface_scalar_deleting_destructor_00411350.cpp",
+   "source": "src/recovered/classes/Surface/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -678,7 +678,7 @@
    "entry": "00411370",
    "bytes": 49,
    "population": "population-3516",
-   "source": "src/recovered/classes/BSurface/BSurface_Lock_00411370.cpp",
+   "source": "src/recovered/classes/BSurface/Lock.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -686,7 +686,7 @@
    "entry": "004113b0",
    "bytes": 4,
    "population": "population-3516",
-   "source": "src/recovered/classes/BSurface/BSurface_Bytes_Per_Pixel_004113b0.cpp",
+   "source": "src/recovered/classes/BSurface/Bytes_Per_Pixel.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -694,7 +694,7 @@
    "entry": "004113c0",
    "bytes": 14,
    "population": "population-3516",
-   "source": "src/recovered/classes/BSurface/BSurface_Stride_004113c0.cpp",
+   "source": "src/recovered/classes/BSurface/Stride.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   },
   {
@@ -702,7 +702,7 @@
    "entry": "004113d0",
    "bytes": 40,
    "population": "population-3516",
-   "source": "src/recovered/classes/BSurface/BSurface_scalar_deleting_destructor_004113d0.cpp",
+   "source": "src/recovered/classes/BSurface/Scalar_Deleting_Destructor.cpp",
    "cause": "frozen in another population's inventory pass (population-3516)"
   }
  ],

@@ -4,8 +4,8 @@
     "id": "population-2666",
     "inventory_sha256": "457c223bbe3017670b62056b16b03ea6fdb4b79228becdd97c39b3a0a46ed65e",
     "gaps_sha256": "505127c4cdd739d9f6d1f1e87fd84ffa851f605ec57e351578df12c163260985",
-    "historical_population_sha256": "ffd2fdf744c640ffb9031d0e1d8f6725412311aceb435606d96c961d64623cc2",
-    "historical_acceptance_sha256": "af0a792b50b50501cd83be2fe437dd3e99df451a8d561e99e0f88ee310beac37"
+    "historical_population_sha256": "06d6f13f4ea45d4f5b0f388b64683e43d68246628e4f0aa789b4d0ccdba11e83",
+    "historical_acceptance_sha256": "f6d505ed0517c951c1d66f4a4eaedae71a1782f1f34012a245b4a0bded5545dd"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10886,7 +10886,8 @@
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
     "__real@8@bff6b6db6db6db6db800": 8026880,
     "??_E?$VectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718512,
-    "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592
+    "??_E?$DynamicVectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718592,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -13316,12 +13317,12 @@
         }
       ],
       "source_sha256": "745d72a7320b486fd0f05b1e54e1aa7d4dfc8b443fc8a8d8efa847190496fb66",
-      "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_uint/DynamicVectorClass_HashObject_uint_uint_vector_deleting_destructor_0056c410.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_uint/Vector_Deleting_Destructor.cpp",
       "population": "population-2666",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_HashObject_uint_uint_vector_deleting_destructor_0056c410",
+      "semantic_name": "Vector_Deleting_Destructor",
       "source_order": 103626
     },
     {
@@ -13391,12 +13392,12 @@
         }
       ],
       "source_sha256": "ff088b93a1a116e1b138a7dbee41a054021fb276269ca802a8c82db18a9c0900",
-      "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct/DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct_vector_deleting_destructor_0056c620.cpp",
+      "source": "src/recovered/classes/DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct/Vector_Deleting_Destructor.cpp",
       "population": "population-2666",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "DynamicVectorClass_HashObject_uint_SubzoneConnectionStruct_vector_deleting_destructor_0056c620",
+      "semantic_name": "Vector_Deleting_Destructor",
       "source_order": 103627
     },
     {
@@ -13434,12 +13435,12 @@
         }
       ],
       "source_sha256": "8a305f1d065250717be974c46e0c971153577630007696ed18b0c374f4b88298",
-      "source": "src/recovered/classes/VectorClass_HashObject_uint_SubzoneConnectionStruct/VectorClass_HashObject_uint_SubzoneConnectionStruct_constructor_0056ce50.cpp",
+      "source": "src/recovered/classes/VectorClass_HashObject_uint_SubzoneConnectionStruct/Constructor.cpp",
       "population": "population-2666",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VectorClass_HashObject_uint_SubzoneConnectionStruct_constructor_0056ce50",
+      "semantic_name": "Constructor",
       "source_order": 103628
     }
   ]
