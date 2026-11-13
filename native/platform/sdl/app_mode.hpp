@@ -596,12 +596,18 @@ void set_ini_resolution(std::string const &write_dir, std::string const &data_di
     FILE *f = fopen(path.c_str(), "r");
     if (!f) f = fopen((data_dir + "/ra2.ini").c_str(), "r");
     if (f) {
-        char line[1024];
-        while (fgets(line, sizeof line, f)) {
-            size_t n = strlen(line);
-            while (n && (line[n - 1] == '\n' || line[n - 1] == '\r')) line[--n] = 0;
+        char chunk[1024];
+        std::string line;
+        auto finish_line = [&]() {
+            while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.pop_back();
             lines.push_back(line);
+            line.clear();
+        };
+        while (fgets(chunk, sizeof chunk, f)) {
+            line += chunk;
+            if (!line.empty() && line.back() == '\n') finish_line();
         }
+        if (!line.empty()) finish_line();
         fclose(f);
     }
     std::string width = "ScreenWidth=" + std::to_string(w), height = "ScreenHeight=" + std::to_string(h);
@@ -630,8 +636,11 @@ void set_ini_resolution(std::string const &write_dir, std::string const &data_di
     if (FILE *o = fopen(tmp.c_str(), "w")) {
         for (std::string const &line : out) fprintf(o, "%s\r\n", line.c_str());
         fclose(o);
-        rename(tmp.c_str(), path.c_str());
-        fprintf(stderr, "app: in-game resolution %dx%d (RA2.INI [Video])\n", w, h);
+        if (rename(tmp.c_str(), path.c_str()) == 0) {
+            fprintf(stderr, "app: in-game resolution %dx%d (RA2.INI [Video])\n", w, h);
+        } else {
+            fprintf(stderr, "app: could not replace %s: %s\n", path.c_str(), strerror(errno));
+        }
     }
 }
 
