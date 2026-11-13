@@ -159,6 +159,23 @@ int main(int argc, char **argv)
             if (w.key) expect(get(w.key) == w.saved_changed, (std::string("saved ") + w.key).c_str(), get(w.key));
         expect(fullscreen, "ACCEPT turned fullscreen on");
         expect(picture_scaling == 1 && vsync == 1, "changed settings applied at ACCEPT");
+        // The next game in this same process (codex4 R700): what a new game's start asks
+        // (link/native_enhancements.cpp Native_Sidebar_New_Game, native_map_zoom.cpp) answers
+        // the accepted interface size and map zoom, without a restart; and back at 1x.
+        expect(ra2_enh_sidebar_height(768) == 614, "same process: next game's interface size",
+               std::to_string(ra2_enh_sidebar_height(768)));
+        expect(ra2_enh_map_zoom() == 1.25, "same process: next game's map zoom");
+        ra2_enh_begin();
+        for (const char *label : {"Game interface size", "Map zoom"})
+            for (int k = 0; k < 3; ++k) ra2_enh_change(row_of(label));     // 1.25x -> 1.5x -> 2x -> 1x
+        ra2_enh_accept();
+        expect(ra2_enh_sidebar_height(768) == 768 && ra2_enh_map_zoom() == 1.0, "same process: back to 1x",
+               std::to_string(ra2_enh_sidebar_height(768)));
+        ra2_enh_begin();
+        ra2_enh_change(row_of("Game interface size"));
+        ra2_enh_change(row_of("Map zoom"));
+        ra2_enh_accept();
+        expect(ra2_enh_sidebar_height(768) == 614 && ra2_enh_map_zoom() == 1.25, "same process: 1.25x again");
         // main.cpp keeps the window's fullscreen state in the same file at exit.
         set("fullscreen", fullscreen ? "1" : "0");
     } else {

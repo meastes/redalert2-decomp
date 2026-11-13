@@ -103,10 +103,13 @@ void Native_Map_Zoom_Load()
 }
 
 // A scenario starts (Start_Scenario, native fixup at its top): the loading screen and the
-// movies are shown whole until the game's first frame.
+// movies are shown whole until the game's first frame; a changed interface size gets its
+// sidebar surface (Native_Sidebar_New_Game).
+void Native_Sidebar_New_Game();     // link/native_enhancements.cpp (Game interface size, C7)
 void Native_Map_Zoom_Leave()
 {
     ra2_enh_in_play(0);
+    Native_Sidebar_New_Game();
 }
 
 // The scenario has started (the end of Start_Scenario, after its display mode toggle): the

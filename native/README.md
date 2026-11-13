@@ -666,7 +666,11 @@ allocations and the two sidebar layout calls ask `Native_Sidebar_Height`,
 scale, the sidebar column's rows that many times larger, filling the height
 (`host.cpp`, `split_on`; the mouse maps per region; the Mac window is widened by the
 sidebar's extra width; on iOS the game's width gives it back). While a dialog is up in
-play the whole picture is shown as before. Applies when a game starts.
+play the whole picture is shown as before. Applies when a game starts: a new game in the
+same process makes its sidebar surface again when the size changed since the surface was
+made (`Native_Sidebar_New_Game`, at the top of Start_Scenario 0x0065BC70, as a load's
+Get_All does; C7, codex4 R700); ctest `native-enhancements-newgame` changes the size on the
+page and starts a skirmish through the menus.
 
 Map zoom (enhancements v2 part 2, C4; the Outpost 2 port's independent map and interface
 scales): in play the map is shown that many times larger, the sidebar and the command bar
