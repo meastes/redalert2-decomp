@@ -129,9 +129,11 @@ the strings batch (43 literals, 1,581 B) and /GR for 354 of 675 populations:
 
 14 class hierarchy descriptors carry the original's ambiguous bit (docs/DECISIONS.md "Class
 hierarchy descriptor ambiguous bit") and count without their attributes word. Initialised
-globals still prove only per whole unit block (one `.data` section per object): about 354 KB
-of per-unit `.data` blocks, 98 KB of them proven, about 256 KB to author (fastmath 117 KB,
-smartdeform 26 KB, wonline 13 KB, then units under 8 KB).
+globals still prove only per whole unit block (one `.data` section per object). The first
+sizing (about 354 KB of per-unit blocks, "about 256 KB to author") ran each unit's span to its
+next owned item and so swallowed other objects' data; the corrected census is in the lane AG
+section below (318.5 KB of unit blocks, of which 155.7 KB is the fastmath generated module and
+about 50 KB is left to author).
 
 ### Type findings that keep populations without /GR
 
@@ -162,53 +164,62 @@ smartdeform 26 KB, wonline 13 KB, then units under 8 KB).
 - **house:** an extra `DynamicVectorClass<TeamTypeClass const *>` vtable.
 - **globals, txtlabel2:** code rows differ under /GR.
 - **ipxconn:** option set `/Gr` (no recorded `/Gr` + `/GR` set).
-## Authored-globals pilot (lane AG, 2026-11-13; review's bounded pilot)
+## Authored-globals pilot (lane AG, 2026-11-13)
 
 Rule: author only definitions whose type is evidenced (accepted use site, TibSun/Renegade/YR
 twin, constructor); credit a block only when the unit's whole .data section proves at the
-original addresses. Result: 0 bytes credited in about 3.5 lane-hours; nothing landed.
+original addresses (docs/DECISIONS.md "Data-only symbols bound by section layout / bss by
+elimination", "fastmath tables as a generated data module").
 
-- **Unit blocks are smaller than the census spans.** A unit's raw .data is its object's one
-  non-COMDAT `.data` section (definition order) followed by its COMDATs (literals, type
-  descriptors) in emission order (smartdeform, smudge). The census spans run to the next
-  single-unit item and swallow other objects: smartdeform's "26 KB" is 508 B
-  (0x7F4034-0x7F4230); the four undo ints at 0x8286E0 are TibSun's `extern "C"`
-  DeformPointXAdd/YAdd/Width/Height, defined in the ripple assembly module, followed by
-  other late-linked objects' tables.
-- **smartdeform (508 B): screen-complete, parked.** TibSun smartdeform.cpp `_ramp_corners0..20`
-  and `_ramp_corners[21]` (values equal the original; full height 30) give a `.data` section
-  laid out exactly as the original (arrays 1-20, then the table) beside the two proven type
-  descriptors; all 38 rows stay exact. `_ramp_corners0` is all zero and lands in `.bss`
-  (0xABCE9C), like the original. The strict audit refuses the object ("Unsupported
-  allocatable data section"): the arrays are referenced only from the table and
-  `_ramp_corners0` only from data, so nothing binds them. Binding the arrays by the section
-  layout of the code-bound table, and `_ramp_corners0` by bss elimination (every other bss
-  item of the unit is bound; the one 16-byte hole at 0xABCE9C-0xABCEAC fits it; our .bss
-  order differs from the original's, so layout cannot place it), would complete the block.
-  That is an acceptance-model question for the review. Draft: build/ag (lane worktree).
-- **wonline: not completable.** Its `.data` section (0x7FD2D8-0x7FD538, 608 B) holds about
-  150 B typed by use, about 45 B of int arrays whose extent no use fixes, and about 410 B
-  untyped, mostly a 12 x 32-byte TCP state-name table ("CLOSED" ... "DELETE_TCB") that
-  nothing in the image references. The COMDAT region after it (to 0x8004BC, about 12 KB)
-  holds literals that 130 split residual rows (CChatEventSink, CNetUtilEventSink,
-  CDownloadEventSink, Handle_User_Leave, WOL settings) use from other populations, so the
-  wonline object cannot tile it until those rows join.
-- **fastmath: tables are formulas, not C++ data.** The 155,712 B at 0x801DC4-0x827E04 are the
-  five tables of TibSun's fastmathtab.asm (an assembly data module: sin 10,244, asin 4,100,
-  tan 4,100, atan 4,098, sqrt 16,386 dwords, zero-padded). Under x87 round-toward-zero to
-  float every computed entry is reproduced bit for bit: sin(i*pi/4096) 10,241/10,241, asin(i/
-  2048-1) 4,097/4,097, tan(i*pi/2048) 4,097/4,097, atan by float-accumulated steps 4,097/
-  4,097, sqrt mantissas (Graphics Gems, i<<10 with exponents 127/128) 16,384/16,384. The six
-  entries at multiples of pi/2 need the x87 fsin/fptan reduction by its 66-bit pi (modelled
-  exactly). One 4-byte constant, the atan step (atan_tab[4097] = 0x3CC7FE84, about
-  99.997/4096), is not derived yet (TibSun's pi/size/pi*tan_tab[1017] does not give it).
-  Round to nearest matches only about half the entries. A generator run at build time could
-  produce the module without original bytes in the repository; whether to do that (or land
-  the literal table) is the user's call.
-- **What the rest is** (unproven raw .data, 294,670 B, by first referencer of each item):
-  fastmath tables 157 KB; strings with an accepted use 24.8 KB; strings referenced only by
-  residual code or data 13.8 KB; unreferenced strings and type-descriptor names 15.5 KB; type
-  descriptors 2.7 KB; other items typed by an accepted use 7.4 KB; items referenced only by
-  residual code or data 47.1 KB; unreferenced 26.3 KB. So of the census's ~256 KB to author,
-  about 156 KB is the fastmath module, about 35 KB has an evidenced type (literal or accepted
-  use or RTTI), and about 65-90 KB is untyped today.
+- **Unit blocks.** A unit's raw .data is its object's one non-COMDAT `.data` section
+  (definition order) followed by its COMDATs (literals, type descriptors) in emission order
+  (smartdeform, smudge). The first census ran spans to the next single-unit item and
+  swallowed other objects: smartdeform's "26 KB" is 508 B (0x7F4034-0x7F4230); the four
+  undo ints at 0x8286E0 are TibSun's `extern "C"` DeformPointXAdd/YAdd/Width/Height of the
+  ripple assembly module, followed by other late-linked objects' tables.
+- **smartdeform: 508 B proven (landed).** TibSun smartdeform.cpp `_ramp_corners0..20` and
+  `_ramp_corners[21]` (values equal the original; full height 30). The arrays are bound by
+  the enclosed layout of their section (slider's BTN-PLUS.SHP literal below, the
+  VectorClass<UndoInfoStruct> type descriptor above, the code-bound table inside), the
+  all-zero `_ramp_corners0` by bss elimination (0xABCE9C-0xABCEAC, the only free hole of the
+  unit's bss); flags `data_bound_by` (tools/original_target/data_bindings.py).
+- **wonline: open.** Blocker: its `.data` section (0x7FD2D8-0x7FD538, 608 B) holds a 12 x
+  32-byte TCP state-name table ("CLOSED" ... "DELETE_TCB", 384 B) that nothing in the image
+  references and no twin has, besides about 150 B typed by use and about 45 B of int arrays
+  whose extent no use fixes. Its COMDAT region (to 0x8004BC, about 12 KB) also holds literals
+  of 130 split residual rows (CChatEventSink, CNetUtilEventSink, CDownloadEventSink,
+  Handle_User_Leave, WOL settings) that compile in other populations.
+- **fastmath: 155,712 B as a generated data module.** The five tables of TibSun
+  fastmathtab.asm (sin 10,244, asin 4,100, tan 4,100, atan 4,098, sqrt 16,386 dwords) at
+  0x801DC4-0x827E04, generated by tools/original_target/generate_fastmath.py with integer
+  and exact rational arithmetic: x87 transcendental results rounded to nearest at the 64-bit
+  extended mantissa (fsin/fptan reduce by the x87's 66-bit pi, so sin(pi) is not zero and
+  sin(pi/2) is exactly 1), then chopped to float (the game's control word); square roots
+  chop directly; atan steps accumulate in float. Every entry is reproduced; the atan step
+  `ATAN_STEP_BITS` = 0x3CC7FE84 is a flagged constant (derivation unknown; TibSun's
+  pi/size/pi * tan_tab[1017] and RA2's Remap_Atan_Table tan_tab[1017]/4096 give other
+  values). build.py writes the module under the build folder, assembles it with the pinned
+  MASM, proves the one .data section as a whole block (all seven decorated names bound by
+  accepted references to one base) and places it over the scaffold
+  (manifests/original_target/generated_data.json).
+- **Corrected census** (raw .data 0x7C9000-0x831000, 425,984 B; item starts from Ghidra,
+  accepted relocations, proven copies and every pointer in the image; a unit's run ends at
+  the end of its last owned item):
+
+  | | Bytes |
+  | --- | ---: |
+  | Unit blocks (271 units) | 318,533 |
+  | of which proven before this lane | 112,927 |
+  | of which the fastmath generated module | 155,712 |
+  | of which typed, not yet proven: strings with an accepted use / other items with an accepted use / type descriptors | 20,719 / 6,609 / 986 |
+  | of which untyped: strings with no accepted use / items referenced only by residual code or data / unreferenced | 11,885 / 6,877 / 2,818 |
+  | Outside any single-unit block (shared or unowned items) | 107,451 |
+  | of which proven | 18,791 |
+  | of which typed (strings with an accepted use / other items / type descriptors) | 4,051 / 740 / 1,711 |
+  | of which untyped (strings with no accepted use / referenced only by residual code or data / unreferenced) | 17,452 / 39,874 / 24,832 |
+
+  So the first sizing's "about 256 KB to author" is: 155.7 KB fastmath (generated, now
+  proven), about 28.3 KB typed and about 21.6 KB untyped inside unit blocks, and about
+  88.7 KB of unproven items no single unit owns (6.5 KB typed, 82.2 KB untyped). 100 blocks
+  hold no untyped byte (161.4 KB: fastmath plus 5.7 KB in 99 small blocks, 1.5 KB of that unproven). Authoring globals stops here
+  (review session's call).
