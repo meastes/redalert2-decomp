@@ -622,13 +622,13 @@
   },
   {
    "entry": "0x0047C2E0",
-   "name": "CellClass::Is_Sensed(int) const / UnknownCellClass::Is_Sensed(int)",
-   "symbol": "__ZNK9CellClass9Is_SensedEi",
+   "name": "UnknownCellClass::Is_Sensed(int)",
+   "symbol": "__ZN16UnknownCellClass9Is_SensedEi",
    "origin_class": "unmatched (skirmish path)",
    "plan": "behaviour rewrite",
    "exact": false,
    "file": "native/link/behaviour_map_dimensions.cpp",
-   "source": "seed src/recovered/0047c2e0.cpp; cell_class.hpp +0x7C; TibSun Is_Sensed"
+   "source": "forwarder: techno.hpp's cell view onto the recovered CellClass::Is_Sensed (cell.cpp)"
   },
   {
    "entry": "0x0041B440",

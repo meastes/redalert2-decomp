@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "b27cebe292ef30440b0623945206c3df68aa66d8d6ce9c8f25adcc2f195a780e",
-    "historical_acceptance_sha256": "48b8c32970bb88bb93b894900eb99040509599a4106b38fa4a560e0353b360c9"
+    "historical_population_sha256": "4c6afa637dcf6dc51fd749b3079e3c7bc4ecc368b6246c918288028e1408d3e0",
+    "historical_acceptance_sha256": "7afef31509cf5ec094a5713ea880c21c8c4ca90f8ad2b90cfa5be730a642c72b"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -7582,7 +7582,7 @@
     "?FUN_0046d8b0@Owner_0046d8b0@seed_0046d8b0@@QAEHPAD@Z": 4642992,
     "?ID@?$VectorClass@URGBClass@@@@UAEHPBURGBClass@@@Z": 4643072,
     "?FUN_0046da30@Owner_0046da30@seed_0046da30@@QAEHPAD@Z": 4643376,
-    "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z": 4702944,
+    "?Is_Sensed@CellClass@@QBE_NH@Z": 4702944,
     "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z": 4702976,
     "?Unshroud_0047c900@seed_0047c900@@YIXH@Z": 4704512,
     "?RadLevel_Increase_0047cea0@Owner_0047cea0@seed_0047cea0@@QAEXN@Z": 4705952,
@@ -22101,7 +22101,6 @@
     "?Binary_Search@@YIPAUNodeElement@UnknownBuffer@@PAU12@HABU12@@Z": 7182592,
     "?unknown_6c6130@TechnoClass@@QAE_NHHPBVCell@@HPAPAVObjectClass@@PAHH@Z": 7102768,
     "?unknown_6c5570@TechnoClass@@QAE_NHHHPAVObjectClass@@PAHHPBUCoordStruct@@@Z": 7099760,
-    "?Is_Sensed@CellClass@@QBE_NH@Z": 4702944,
     "?FindBeaconAt_0042e860@BeaconManagerClass@@QAEPAVUnknownBeacon@@UCoordStruct@@@Z": 4384864,
     "?Fetch_Waypoint_Data@HouseClass@@QAE_NPAVWaypointClass@@PAHPAD@Z": 5165744,
     "?Fetch@?$VectorClass@U?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@@@UBE?AU?$HashObject@URadarTrackingStruct@@PAVTechnoClass@@@@H@Z": 6507536,

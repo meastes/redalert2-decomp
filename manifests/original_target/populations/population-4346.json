@@ -4,8 +4,8 @@
     "id": "population-4346",
     "inventory_sha256": "d5abe83cc977baf2bcfea63778dd86e12814a595c7a64093fb487559cd4a3bc0",
     "gaps_sha256": "f0375cf45016fbed8bf963a71a56dfbcaf36d03603db8d6c58c8e4637dc7cc54",
-    "historical_population_sha256": "7844a3e0cd8f4a773bfbcccba7423feb078a8990432dcdd69a464c774aa66e52",
-    "historical_acceptance_sha256": "0dc44f14ccc22ebbad2d8ec00f5818484e52a08be972b3e7c62dffc9de049c23"
+    "historical_population_sha256": "0ad864ad70a8ccdf6fba0eb16ee5e172f74a370efdb17ec28c8b3b6c482abdc1",
+    "historical_acceptance_sha256": "988c1ac7f35fcdb386766f771a9deef779a08a69e65d1808345e7ec0cf951baf"
   },
   "references": {
     "??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z": 4379616,
@@ -16401,7 +16401,6 @@
     "?End_0046cb80@seed_0046cb80@@YIXPAH@Z": 4639616,
     "?FUN_0046d8b0@Owner_0046d8b0@seed_0046d8b0@@QAEHPAD@Z": 4642992,
     "?FUN_0046da30@Owner_0046da30@seed_0046da30@@QAEHPAD@Z": 4643376,
-    "?Is_Sensed_0047c2e0@Owner_0047c2e0@seed_0047c2e0@@QAE_NH@Z": 4702944,
     "?Is_Disguise_Sensed_0047c300@Owner_0047c300@seed_0047c300@@QAE_NH@Z": 4702976,
     "?Unshroud_0047c900@seed_0047c900@@YIXH@Z": 4704512,
     "?RadLevel_Increase_0047cea0@Owner_0047cea0@seed_0047cea0@@QAEXN@Z": 4705952,
@@ -26882,7 +26881,7 @@
     "?End_0046cb80@": 4639616,
     "?FUN_0046d8b0@": 4642992,
     "?FUN_0046da30@": 4643376,
-    "?Is_Sensed_0047c2e0@": 4702944,
+    "?Is_Sensed@CellClass@@": 4702944,
     "?Is_Disguise_Sensed_0047c300@": 4702976,
     "?Unshroud_0047c900@": 4704512,
     "?RadLevel_Increase_0047cea0@": 4705952,
