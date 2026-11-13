@@ -3023,17 +3023,6 @@
    "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
   },
   {
-   "entry": "0x0063FB40",
-   "name": "OwnerTalkClass::Unknown_0063FB40",
-   "symbol": "",
-   "origin_class": "accepted seed under a scaffold name",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_r9_lan.cpp",
-   "source": "src/recovered/0063fb40.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
-  },
-  {
    "entry": "0x00737B00",
    "name": "Build_By_String_00737b00",
    "symbol": "",

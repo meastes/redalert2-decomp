@@ -4064,7 +4064,7 @@ void __fastcall Send_Port_Unreachable()
         memset(&packet, 0, 0x2F);
         packet.Command = 0x2F;
         strcpy(packet.Name, Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[0]->Name));
-        name = unknown_OwnerTalkClass_00ab6d18.Unknown_0063FB40(i);
+        name = unknown_OwnerTalkClass_00ab6d18.Name_From_Index(i);
         if (name && _stricmp(name, Wide_To_Narrow_006fa120(unknown_session_a3d298.Players[0]->Name))) {
             Debug_Printf("Sending NET_PORT_UNREACHABLE to %s\n", name);
             IPXAddressClass address = *unknown_OwnerTalkClass_00ab6d18.Unknown_0063FA00(name);

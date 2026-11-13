@@ -4,8 +4,8 @@
     "id": "population-4346",
     "inventory_sha256": "d5abe83cc977baf2bcfea63778dd86e12814a595c7a64093fb487559cd4a3bc0",
     "gaps_sha256": "f0375cf45016fbed8bf963a71a56dfbcaf36d03603db8d6c58c8e4637dc7cc54",
-    "historical_population_sha256": "2a3df1d1fd89f735007f6a5c7b62a6e87949d9c27f8e5dcdb8f5e82f7fd8ad98",
-    "historical_acceptance_sha256": "8e295cf2260e29258d3808f9ac7d10c3717ea6dc1e07fff6ef8f9a2e6f8c1faf"
+    "historical_population_sha256": "a7eceadb518d6deeb7cf2c322a5fbe713a2ac51b4a9fa8ebdeb0cd3f0a3360f4",
+    "historical_acceptance_sha256": "08d58afb2f54569b34f3eb64af333c15735fa06580990316f8a896a088920deb"
   },
   "references": {
     "??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z": 4379616,
@@ -16513,7 +16513,7 @@
     "_planning_active_00a767a4": 10971044,
     "?FUN_006159e0@Owner_006159e0@seed_006159e0@@QAEEID@Z": 6380000,
     "?FUN_0062e9e0@seed_0062e9e0@@YIHPAH@Z": 6482400,
-    "?FUN_0063fb40@Owner_0063fb40@seed_0063fb40@@QAEHH@Z": 6552384,
+    "?Name_From_Index@OwnerTalkClass@@QAEPADH@Z": 6552384,
     "?Set_Scenario_Description@SaveVersionInfo@@QAEXPBG@Z": 6656752,
     "?Set_Player_House@SaveVersionInfo@@QAEXPBG@Z": 6656800,
     "?Clear_All_Waypoints_00663220@seed_00663220@@YIXH@Z": 6697504,
@@ -24186,7 +24186,6 @@
     "?Unknown_0059DA00@@YAXXZ": 5888512,
     "?unknown_flag_a3d8d2@@3_NA": 10737874,
     "??_C@_0CG@MOKF@Sending?5NET_PORT_UNREACHABLE?5pac@": 8314940,
-    "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z": 6552384,
     "??_C@_0CE@HGJM@Sending?5NET_PORT_UNREACHABLE?5to?5@": 8314904,
     "?Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z": 6552064,
     "?Unknown_0063FAF0@OwnerTalkClass@@QAEGPAD@Z": 6552304,
@@ -26973,7 +26972,7 @@
     "?FUN_006203c0@": 6423488,
     "?Get_Frame@ShapeFileStruct@@": 6423568,
     "?FUN_0062e9e0@": 6482400,
-    "?FUN_0063fb40@": 6552384,
+    "?Name_From_Index@OwnerTalkClass@@": 6552384,
     "?FUN_006592f0@": 6656752,
     "?FUN_00659320@": 6656800,
     "?Set_Scenario_Name_0065e730@ScenarioClass@@": 6678320,
