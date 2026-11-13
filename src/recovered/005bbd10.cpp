@@ -10,13 +10,13 @@
 
 namespace seed_005bbd10 {
 
-extern void  FUN_00481fb0(void);
-extern void  FUN_005c08a0(void);
+extern void  Service_Game_IO_00481fb0(void);
+extern void  Get_Join_Responses_005c08a0(void);
 
 unsigned char  FUN_005bbd10(void)
 {
-    FUN_00481fb0();
-    FUN_005c08a0();
+    Service_Game_IO_00481fb0();
+    Get_Join_Responses_005c08a0();
     return 0;
 }
 
