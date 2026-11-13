@@ -4,8 +4,8 @@
     "id": "population-4226",
     "inventory_sha256": "609eefbc72cedcf8216e2e96de705f972e69a1b22ec4d3fe4826dbdf784c6592",
     "gaps_sha256": "21065825b61fc51d4f655181781b6b5c6978c6d523359e7cc982058d092003ba",
-    "historical_population_sha256": "5a3149fb6fb202470b834c3f251edfc7d729eba43c43264fd493ffdbd2bccee3",
-    "historical_acceptance_sha256": "9fd1577b306162ad8a79da3f6fb72c15c9ccd4623bd09d8baa72ea34c8a8cdeb"
+    "historical_population_sha256": "f1c3652c5206510ac676d29ceea7fc78e81a9e5b3ae0787e987d552f17ff8533",
+    "historical_acceptance_sha256": "c48150560411819bf0030643b267c6327606eba24c1b64646d7d155f6b869a79"
   },
   "references": {
     "_unknown_static_rect": 11504128,
@@ -5540,7 +5540,7 @@
     "?FUN_00728670@": 7505520,
     "?FUN_00639710@": 6526736,
     "?FUN_00728c30@": 7506992,
-    "_PTR_FUN_007af118": 8057112,
+    "_MapSizeGameOption_vtable_007af118": 8057112,
     "?FUN_005ac690@": 5949072,
     "?scalar_deleting_destructor_0072af00@": 7515904,
     "_MSFrameAnim_vtable_007af1bc": 8057276,
