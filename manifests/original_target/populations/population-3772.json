@@ -4,8 +4,8 @@
     "id": "population-3772",
     "inventory_sha256": "7027007fc497e35b8ea7db7f028d112cc67b1a2cd185151697be95118fff65f2",
     "gaps_sha256": "d18e52d3777afc02df6c7124a8190ae7f44e7390783121c7b155d5c23192fd63",
-    "historical_population_sha256": "4590dba4b42602e11ca91843a4f3174a7038c40bf3b0118eb95775ddca8538fb",
-    "historical_acceptance_sha256": "8f1f887b1d7848d58402ba73233736e2a5b7da006d6577f1105d53d9131feb17",
+    "historical_population_sha256": "e175dd0ca12df8c4bb277f47c04dfc4099df321e23832808d289e9a8bc34d9ab",
+    "historical_acceptance_sha256": "b675b5f2ccf221033a3f5bd37ee5695568b35e9782888798656e140b5f1c33b8",
     "separate_units": true
   },
   "references": {
@@ -5255,41 +5255,6 @@
       "source_order": 167218
     },
     {
-      "entry": 5189920,
-      "method": "004f3120",
-      "symbol": "?unknown_slot_ready_004f3120@@YI_NPBUUnknownSlotOwner_004f3120@@@Z",
-      "symbol_prefix": "?unknown_slot_ready_004f3120@@YI_NPBUUnknownSlotOwner_004f3120@@@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 61,
-      "body_sha256": "5e6f126ce9fd0bdc41163a9e6710d1169f0cedcfd0a20cc6dc857e1f5888552f",
-      "padding_bytes": 3,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "971f098339304d00732541f2d315ac00a7ebb234f32e13a351279c6f98f0c5a8",
-      "relocations": [
-        {
-          "offset": 24,
-          "kind": 6,
-          "symbol": "?Rules@@3PAVRulesClass@@A",
-          "target": 8624200,
-          "addend": 0,
-          "resolved": 8624200
-        }
-      ],
-      "source_sha256": "979839ef1702f92b9d0e9c1aada74208a8ca55394ce6e5deb5c7cf3562c93fa1",
-      "source": "src/recovered/unowned/unknown_slot_ready_004f3120.cpp",
-      "population": "population-3772",
-      "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "unknown_slot_ready_004f3120",
-      "source_order": 167215
-    },
-    {
       "entry": 4818704,
       "method": "00498710",
       "symbol": "?unknown_ask_insert_disk_00498710@@YG_NH@Z",
@@ -5417,41 +5382,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "unknown_load_alloc_data_00495550",
       "source_order": 167213
-    },
-    {
-      "entry": 5411584,
-      "method": "00529300",
-      "symbol": "?unknown_frame_table_value_00529300@UnknownImageOwner_00529300@@QAEHH@Z",
-      "symbol_prefix": "?unknown_frame_table_value_00529300@UnknownImageOwner_00529300@@QAEHH@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 56,
-      "body_sha256": "32e7c4e416d47f5b80ee243b1174283abcee7c23de90e2ae8131e0f92705916b",
-      "padding_bytes": 8,
-      "full_extent_bytes": 64,
-      "full_extent_sha256": "e129f9142b4bd63e4d1ebdec7b31d0ba5ca1802127c02a2559dfac3b3ecc62cb",
-      "relocations": [
-        {
-          "offset": 44,
-          "kind": 6,
-          "symbol": "?unknown_table_7de4ec@@3PAHA",
-          "target": 8250604,
-          "addend": 0,
-          "resolved": 8250604
-        }
-      ],
-      "source_sha256": "e276f89c78772774b6f5962979ae1da742a43d78854315d9bee4558a4ba292d6",
-      "source": "src/recovered/unowned/unknown_frame_table_value_00529300.cpp",
-      "population": "population-3772",
-      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "unknown_frame_table_value_00529300",
-      "source_order": 167216
     },
     {
       "entry": 4818768,

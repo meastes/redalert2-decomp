@@ -937,6 +937,30 @@ VectorCursor<MSSfxEntry *, DynamicVectorClass<MSSfxEntry *> >::VectorCursor(
 }
 
 
+extern "C" void __cdecl release_730290(void*);
+class Leaf_730290 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_730290::get(unsigned int flags) { cleanup(); if (flags & 1) release_730290(this); return this; }
+
+
+class Leaf_7302d0 { public: unsigned int get(); };
+unsigned int Leaf_7302d0::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = *(unsigned int*)(self + 4); return result; }
+
+
+class Call_7302e0_0 {public: unsigned int target();};
+extern "C" unsigned char data_7302e0_7af27c[];
+class Call_7302e0_1 {public: unsigned int target(unsigned int p0);};
+class Leaf_7302e0 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_7302e0::get(unsigned int a1) { unsigned int r0 = ((Call_7302e0_0*)((unsigned int)this))->target(); *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_7302e0_7af27c; unsigned int r1 = ((Call_7302e0_1*)((unsigned int)this))->target((unsigned int)(*(unsigned int*)((a1) + 4))); return (unsigned int)this; }
+
+
+class Leaf_730320 { public: unsigned int get(); };
+unsigned int Leaf_730320::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = *(unsigned int*)(self + 4); return result; }
+
+
+class Leaf_730330 { public: unsigned int get(); };
+unsigned int Leaf_730330::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = *(unsigned int*)(self + 4); return result; }
+
+
 // VectorCursor<rc_ptr<WorldDominationTour::Territory>, DynamicVectorClass<...>>::VectorCursor(V &, unsigned)
 // (0x00730370): the out-of-line copy of the inline constructor (shared/vector_cursor.hpp) that this
 // unit's territory walks call (Selection destructor 0x0072D990); no source of its own.
@@ -945,3 +969,37 @@ VectorCursor<MSSfxEntry *, DynamicVectorClass<MSSfxEntry *> >::VectorCursor(
 // VectorCursor<MSSfxEntry*,DynamicVectorClass<MSSfxEntry*> > deleting destructor007303B0.
 // Naturally emitted by the real sound-cursor uses in Selection::Play_Sound and its callers.
 // No handwritten compiler-helper implementation.
+
+
+class Leaf_730410 { public: unsigned int get(); };
+unsigned int Leaf_730410::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = self; *(unsigned int*)(result + 8) = (*(unsigned int*)(result + 8)) + 1; return result; }
+
+
+class Leaf_730420 { public: unsigned int get(); };
+unsigned int Leaf_730420::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = self; *(unsigned int*)(result + 8) = (*(unsigned int*)(result + 8)) - 1; return result; }
+
+
+class Leaf_730430 { public: unsigned int get(); };
+unsigned int Leaf_730430::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = self; *(unsigned int*)(result + 8) = (*(unsigned int*)(result + 8)) + 1; return result; }
+
+
+class Leaf_730440 { public: unsigned int get(); };
+unsigned int Leaf_730440::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = self; *(unsigned int*)(result + 8) = (*(unsigned int*)(result + 8)) - 1; return result; }
+
+
+class Leaf_730450 { public: unsigned int get(); };
+unsigned int Leaf_730450::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = self; *(unsigned int*)(result + 8) = (*(unsigned int*)(result + 8)) + 1; return result; }
+
+
+class Leaf_730460 { public: unsigned int get(); };
+unsigned int Leaf_730460::get() { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = self; *(unsigned int*)(result + 8) = (*(unsigned int*)(result + 8)) - 1; return result; }
+
+
+extern "C" unsigned char table_730470[]; extern "C" void* __cdecl storage_730470(unsigned int);
+class Storage_730470 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_730470::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_730470; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_730470(requested << 2); owns=1; } return this; }
+
+
+extern "C" unsigned char table_7304c0[]; extern "C" void* __cdecl storage_7304c0(unsigned int);
+class Storage_7304c0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_7304c0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_7304c0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_7304c0(requested << 2); owns=1; } return this; }

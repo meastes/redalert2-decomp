@@ -537,3 +537,165 @@ int __fastcall Read_Text_File_006f9790()
 }
 #endif
 
+
+// void Unknown_006F9D90() (0x006F9D90)
+// Frees the string manager's data (hypothesis: the text manager of 0x006F9EC0): the chunk
+// list at 0x00AD0458, the two pointer tables (0x00AD0444, 0x00AD0448) of
+// 0x00AD043C entries with their entries, the table 0x00AD0440 and the chunk
+// list at 0x00AD0454; the counter 0x00AD044C resets.
+
+struct UnknownTextChunk {
+    UnknownTextChunk *Next;
+};
+extern UnknownTextChunk *unknown_chunks_ad0458;
+extern void **unknown_table_ad0444;
+extern void **unknown_table_ad0448;
+extern void *unknown_index_ad0440;
+extern UnknownTextChunk *unknown_chunks_ad0454;
+extern int unknown_count_ad043c;
+extern int unknown_total_ad044c;
+
+void Unknown_006F9D90()
+{
+    while (unknown_chunks_ad0458) {
+        UnknownTextChunk *chunk = unknown_chunks_ad0458;
+        unknown_chunks_ad0458 = chunk->Next;
+        delete chunk;
+    }
+    unknown_chunks_ad0458 = 0;
+    if (unknown_table_ad0444) {
+        for (int index = 0; index < unknown_count_ad043c; index++) {
+            if (unknown_table_ad0444[index]) {
+                delete unknown_table_ad0444[index];
+            }
+        }
+        delete unknown_table_ad0444;
+        unknown_table_ad0444 = 0;
+    }
+    if (unknown_table_ad0448) {
+        for (int index = 0; index < unknown_count_ad043c; index++) {
+            if (unknown_table_ad0448[index]) {
+                delete unknown_table_ad0448[index];
+            }
+        }
+        delete unknown_table_ad0448;
+        unknown_table_ad0448 = 0;
+    }
+    if (unknown_index_ad0440) {
+        delete unknown_index_ad0440;
+        unknown_index_ad0440 = 0;
+    }
+    UnknownTextChunk *chunk = unknown_chunks_ad0454;
+    while (chunk) {
+        UnknownTextChunk *next = chunk->Next;
+        delete chunk;
+        chunk = next;
+    }
+    unknown_chunks_ad0454 = 0;
+    unknown_total_ad044c = 0;
+}
+
+
+// 0x006f9f80: function not yet identified
+//
+// Body: 44 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool FUN_006f9f80(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_006f9f80 {
+
+extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern "C" unsigned int DAT_007f8da0;
+extern "C" unsigned int DAT_007f8e34;
+
+int  FUN_006f9f80(void)
+{
+    int iVar1;
+
+    iVar1 = (int)(*(int *)(DAT_007f8da0 * 0x10 + 0x7f8cfc));
+    if (iVar1 == 0) {
+        return true;
+    }
+    iVar1 = (int)(FUN_00781f20((unsigned char *)(iVar1), (unsigned char *)(&DAT_007f8e34)));
+    return iVar1 == 0;
+}
+
+}  // namespace seed_006f9f80
+
+
+// void __fastcall Set_Text_Option_006f9fb0(int value) -- 0x006F9FB0
+// Purpose: when the text option at 0x00AD0450 differs from value, frees the text
+// tables (0x006F9D90), stores value and has the object at 0x00AD0434 run 0x006F8E30.
+// Parse_Command_Line sets it from the -jabber switch with the value in ecx.
+// Assumptions: the option's meaning and the observer class are unidentified.
+
+struct UnknownObserver_006f9fb0 {
+    void unknown_6f8e30();                  // 0x006F8E30
+};
+extern UnknownObserver_006f9fb0 *unknown_observer_ad0434;
+
+extern int unknown_text_option_ad0450;       // 0x00AD0450
+void Unknown_006F9D90();                    // 0x006F9D90 frees the text tables
+
+void __fastcall Set_Text_Option_006f9fb0(int value)
+{
+    if (unknown_text_option_ad0450 != value) {
+        Unknown_006F9D90();
+        unknown_text_option_ad0450 = value;
+        unknown_observer_ad0434->unknown_6f8e30();
+    }
+}
+
+
+// 0x006fa010: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_006fa010(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006fa010 {
+
+extern "C" unsigned int DAT_00ad0450;
+
+unsigned int  FUN_006fa010(void)
+{
+    return DAT_00ad0450;
+}
+
+}  // namespace seed_006fa010
+
+
+// 0x006fa020: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 FUN_006fa020(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006fa020 {
+
+extern "C" unsigned int DAT_007f8ce8;
+
+unsigned int  FUN_006fa020(void)
+{
+    return DAT_007f8ce8;
+}
+
+}  // namespace seed_006fa020
+
+
+class Leaf_6fa030 { public: unsigned int get(); };
+unsigned int Leaf_6fa030::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xad044c); return eax; }

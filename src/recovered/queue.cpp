@@ -3826,6 +3826,71 @@ void __fastcall Unknown_0062DBA0(int index, EventClass *event)
 }
 
 
+// 0x0062e520: function not yet identified
+//
+// Body: 129 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_0062e520(byte *param_1)
+// Callees with accepted source:
+//   FUN_004068f0 -> src/recovered/004068f0.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0062e520 {
+
+extern void  FUN_004068f0(int);
+extern void  FUN_004068f0(int, int);
+extern "C" unsigned int DAT_00a3d560;
+extern "C" unsigned int DAT_00a3d564;
+extern "C" unsigned int DAT_00a40d2c;
+extern "C" void* PTR_s_EMPTY_007d65cc;
+extern "C" char s_FrameSendRate__d_007ecf8c[];
+extern "C" char s_Frame___d_007ecfcc[];
+extern "C" char s_Frame__d_007ecfa0[];
+extern "C" char s_ID___d_007ecfbc[];
+extern "C" char s_MaxAhead__d_007ecfac[];
+extern "C" char s_Packet_received_too_late__007ed018[];
+extern "C" char s_Type___s_007ecfdc[];
+extern "C" char s___________Event_data_____________007ecfec[];
+
+void __fastcall FUN_0062e520(unsigned char *param_1)
+{
+    FUN_004068f0((int)(s_Packet_received_too_late__007ed018));
+    FUN_004068f0((int)(s___________Event_data_____________007ecfec));
+    FUN_004068f0((int)(s_Type___s_007ecfdc), (int)((&PTR_s_EMPTY_007d65cc)[*param_1]));
+    FUN_004068f0((int)(s_Frame___d_007ecfcc), (int)(*(unsigned int *)(param_1 + 3)));
+    FUN_004068f0((int)(s_ID___d_007ecfbc), (int)((int)(char)param_1[2]));
+    FUN_004068f0((int)(s_MaxAhead__d_007ecfac), (int)(DAT_00a3d560));
+    FUN_004068f0((int)(s_Frame__d_007ecfa0), (int)(DAT_00a40d2c));
+    FUN_004068f0((int)(s_FrameSendRate__d_007ecf8c), (int)(DAT_00a3d564));
+    return;
+}
+
+}  // namespace seed_0062e520
+
+
+// 0x0062e5b0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0062e5b0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0062e5b0 {
+
+void  FUN_0062e5b0(void)
+{
+    return;
+}
+
+}  // namespace seed_0062e5b0
+
+
 // void __fastcall Unknown_0062E5C0(UnknownFrameTiming *their, int index) (0x0062E5C0): a player's frames behind.
 
 void __fastcall Unknown_0062E5C0(UnknownFrameTiming *their, int index)
@@ -3976,3 +4041,28 @@ template<> bool IndexClass<int,ObjectClass *>::Increase_Table_Size(int amount)
     }
     return false;
 }
+
+
+// 0x0062ead0: function not yet identified
+//
+// Body: 34 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: int FUN_0062ead0(int *param_1,int *param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_0062ead0 {
+
+int  FUN_0062ead0(int *param_1, int *param_2)
+{
+    if (*param_1 == *param_2) {
+        return 0;
+    }
+    return ((*param_1 >= *param_2) - 1 & 0xfffffffe) + 1;
+}
+
+}  // namespace seed_0062ead0

@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1341,
+ "compile_group": 1093,
  "code": [
   {
    "symbol": "?Audio_Timer_Init@@YAXXZ",
@@ -258,12 +258,28 @@
  ],
  "references_out": [
   {
+   "symbol": "??2@YAPAXI@Z",
+   "address": "00782017"
+  },
+  {
    "symbol": "??3@YAXPAX@Z",
    "address": "00781d3b"
   },
   {
    "symbol": "?Audio_Channel_Detach@@YIXPAUAudioChannel@@@Z",
    "address": "004028b0"
+  },
+  {
+   "symbol": "?Audio_Channel_Finished@@YIHPAUAudioChannel@@@Z",
+   "address": "004023f0"
+  },
+  {
+   "symbol": "?Audio_Channel_Next_Piece@@YIHPAUAudioChannel@@@Z",
+   "address": "004022c0"
+  },
+  {
+   "symbol": "?Audio_Channel_Source_Ended@@YIHPAUAudioChannel@@@Z",
+   "address": "00402330"
   },
   {
    "symbol": "?Audio_Channel_Update_Settings@@YIXPAUAudioChannel@@@Z",
@@ -278,8 +294,16 @@
    "address": "004072f0"
   },
   {
+   "symbol": "?Audio_List_Init_Node@@YIXPAUAudioListNode@@@Z",
+   "address": "00407200"
+  },
+  {
    "symbol": "?Audio_List_Next@@YIPAUAudioListNode@@PAU1@@Z",
    "address": "00407310"
+  },
+  {
+   "symbol": "?Audio_Master_Levels@@3PAUAudioLevelSet@@A",
+   "address": "00830b50"
   },
   {
    "symbol": "?Audio_System_Clock@@YA_JXZ",
@@ -298,8 +322,16 @@
    "address": "00408440"
   },
   {
+   "symbol": "?Init@AudioLevelSet@@QAIXXZ",
+   "address": "00401000"
+  },
+  {
    "symbol": "?Update@AudioLevelSet@@QAEXXZ",
    "address": "00401080"
+  },
+  {
+   "symbol": "?target@Call_402190_0@@QAEIXZ",
+   "address": "00401000"
   },
   {
    "symbol": "__alldiv",
@@ -312,6 +344,22 @@
   {
    "symbol": "__imp__QueryPerformanceFrequency@4",
    "address": "0079a1cc"
+  },
+  {
+   "symbol": "_data_402190_4022c0",
+   "address": "004022c0"
+  },
+  {
+   "symbol": "_data_402190_402330",
+   "address": "00402330"
+  },
+  {
+   "symbol": "_data_402190_4023f0",
+   "address": "004023f0"
+  },
+  {
+   "symbol": "_global_402190_830b50",
+   "address": "00830b50"
   }
  ],
  "route": "A",

@@ -803,6 +803,66 @@ int __stdcall Unknown_00513200(HWND window, UINT message, WPARAM wparam, LPARAM 
 }
 
 
+// 0x00513260: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00513260(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00513260 {
+
+void  FUN_00513260(void)
+{
+    return;
+}
+
+}  // namespace seed_00513260
+
+
+// 0x00513270: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00513270(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00513270 {
+
+void  FUN_00513270(void)
+{
+    return;
+}
+
+}  // namespace seed_00513270
+
+
+// 0x00513280: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00513280(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00513280 {
+
+void  FUN_00513280(void)
+{
+    return;
+}
+
+}  // namespace seed_00513280
+
+
 // int __stdcall Unknown_00513290(HWND, UINT, WPARAM, LPARAM) -- 0x00513290
 #include "shared/map_seed.hpp"
 
@@ -2769,6 +2829,30 @@ void __fastcall Unknown_00517370(bool force)
 }
 
 
+class Leaf_5173a0 { public: void get(); };
+void Leaf_5173a0::get() {  }
+
+
+// 0x005173b0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_005173b0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005173b0 {
+
+void  FUN_005173b0(void)
+{
+    return;
+}
+
+}  // namespace seed_005173b0
+
+
 // void unknown_init_commands_5173c0() -- 0x005173C0
 // Body 0x005173C0-0x0051923F (7807 bytes, linear sweep to the ret, padding to 0x00519240; no jump tables).
 // The 46 first Adds expand inline; the rest call DynamicVectorClass<CommandClass const *>::Add
@@ -3527,6 +3611,31 @@ ObjectClass *__fastcall Unknown_0051A690(Cell const *cell, ObjectClass *object)
     }
     return best;
 }
+
+
+// 0x0051a870: function not yet identified
+//
+// Body: 16 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0051a870(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0051a870 {
+
+struct Callee_006e8510 { unsigned int From_Name_006e8510(char *theme_name); };
+extern "C" unsigned int DAT_00a35d78;
+extern "C" char s_INTRO_007dbc90[];
+
+void  FUN_0051a870(void)
+{
+    ((Callee_006e8510*)(&DAT_00a35d78))->From_Name_006e8510((char *)(s_INTRO_007dbc90));
+    return;
+}
+
+}  // namespace seed_0051a870
 
 
 // int __fastcall Get_Performance_Profile() -- 0x0051A880
@@ -6860,6 +6969,11 @@ void DeleteCommandClass::Execute(int key) const
 // the vtable by the constructor in this unit; the destructor (implicit) expands inline.
 
 
+extern "C" void __cdecl release_51e0a0(void*);
+class Cleanup_51e0a0 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_51e0a0::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_51e0a0(pointer); items=0; } owns=0; count=0; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<CCINIClass *>::Fetch (0x0051E0F0; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 6).
 // VectorClass<CCINIClass *>::operator equal (0x0051E100; VectorClass<CCINIClass *> vtable 0x007a3c04 slot 1).
@@ -6889,6 +7003,21 @@ template bool IndexClass<int, CommandClass *>::Remove_Index(int const &id);
 // Layout and behaviour: shared/ini_class.hpp.
 
 template bool IndexClass<int, CommandClass *>::Is_Present(int const &id) const;
+
+
+extern "C" unsigned char vtable_51e670[]; extern "C" void __cdecl release_buffer_51e670(void*); extern "C" void __cdecl release_object_51e670(void*);
+class Leaf_51e670 { public: void* get(unsigned int flags); };
+void* Leaf_51e670::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_51e670; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_51e670((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_51e670(this); return this; }
+
+
+extern "C" unsigned char vtable_51e6c0[]; extern "C" void __cdecl release_buffer_51e6c0(void*); extern "C" void __cdecl release_object_51e6c0(void*);
+class Leaf_51e6c0 { public: void* get(unsigned int flags); };
+void* Leaf_51e6c0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_51e6c0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_51e6c0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_51e6c0(this); return this; }
+
+
+extern "C" unsigned char table_51e710[]; extern "C" void* __cdecl storage_51e710(unsigned int);
+class Storage_51e710 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_51e710::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_51e710; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_51e710(requested << 2); owns=1; } return this; }
 
 
 // IndexClass<int, CommandClass *>::Increase_Table_Size (0x0051E760): the hotkey table's

@@ -4,8 +4,8 @@
     "id": "population-3650",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "04d36338335bdd7e43e23bfbef070ac0785ff73d83cba2e18e0315fd2eb8d76f",
-    "historical_population_sha256": "6e62e62a384153f4482ff37fdd54f129e9106d6c75722cd2e8d02fbbcc3fcccb",
-    "historical_acceptance_sha256": "82be4d608016f00c3d498abe2b4b3a1ad95fadde933f76070adceb3f4796e4d8"
+    "historical_population_sha256": "01ced7e58611f6da1f6fd2d573e1bedfb2777348bbd487edcbf01c6a5d2167f5",
+    "historical_acceptance_sha256": "c5a7eb2726b893b405b725e50bf62c13e5c6cf4c73b6751674dc8ec29fac7ec7"
   },
   "references": {
     "_qsort": 7871814,
@@ -2082,9 +2082,132 @@
     "??_R0?AVMixFileClass@@@8": 8265192,
     "??_R0?AVMSPCXAnim@@@8": 8280312,
     "??_R0?AVVoxelAnimClass@@@8": 8360976,
-    "??_R0?AVWinModemClass@@@8": 8374768
+    "??_R0?AVWinModemClass@@@8": 8374768,
+    "_s_Invalid_007cc958": 8178008,
+    "?FUN_004011b0@seed_004011b0@@YIHPAHH@Z": 4198832,
+    "?FUN_00401600@seed_00401600@@YIPADPAHH@Z": 4199936,
+    "?FUN_00401620@seed_00401620@@YIIPAHH@Z": 4199968,
+    "?FUN_004016b0@seed_004016b0@@YIXPAHHH@Z": 4200112,
+    "__ramp_corners": 8339828
   },
   "regions": [
+    {
+      "entry": 4198832,
+      "method": "004011b0",
+      "symbol": "?FUN_004011b0@seed_004011b0@@YIHPAHH@Z",
+      "symbol_prefix": "?FUN_004011b0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 9,
+      "body_sha256": "adaa22d79370e92f5bce521c07797b2122fb98541516400a25a54771b7fc4aa0",
+      "padding_bytes": 7,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "512610b9c61375aab00a537a3faf4620dc0de588533055584bab6e2c8ce508a1",
+      "relocations": [],
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
+      "source": "src/recovered/audbag.cpp",
+      "population": "population-3650",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 169980,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 4199936,
+      "method": "00401600",
+      "symbol": "?FUN_00401600@seed_00401600@@YIPADPAHH@Z",
+      "symbol_prefix": "?FUN_00401600@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 24,
+      "body_sha256": "56291089f865493a10c685222f76c741b6102b63f248096b8a54612e3f6574fd",
+      "padding_bytes": 8,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "2bf6c4fdae7aa053ec8d398398417ba840d869046dc64d4b70923f6d7ef4d31b",
+      "relocations": [
+        {
+          "offset": 19,
+          "kind": 6,
+          "symbol": "_s_Invalid_007cc958",
+          "target": 8178008,
+          "addend": 0,
+          "resolved": 8178008
+        }
+      ],
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
+      "source": "src/recovered/audbag.cpp",
+      "population": "population-3650",
+      "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 169981,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 4199968,
+      "method": "00401620",
+      "symbol": "?FUN_00401620@seed_00401620@@YIIPAHH@Z",
+      "symbol_prefix": "?FUN_00401620@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 22,
+      "body_sha256": "5e9fca462a94965be73178c966c8a7846b974d06393ce851f8e92f741dc299a6",
+      "padding_bytes": 10,
+      "full_extent_bytes": 32,
+      "full_extent_sha256": "501046846d7005da102be967ba89429ea266cc0d9e7c7c4fd90d1f3ebf703612",
+      "relocations": [],
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
+      "source": "src/recovered/audbag.cpp",
+      "population": "population-3650",
+      "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 169982,
+      "bound_population": "population-3817"
+    },
+    {
+      "entry": 4200112,
+      "method": "004016b0",
+      "symbol": "?FUN_004016b0@seed_004016b0@@YIXPAHHH@Z",
+      "symbol_prefix": "?FUN_004016b0@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 60,
+      "body_sha256": "f252e8d56d28d4e6ae71f983bcc7666eb813d8bbc66c4fa99caab89a6bc74009",
+      "padding_bytes": 4,
+      "full_extent_bytes": 64,
+      "full_extent_sha256": "494773b1f62a074f03e9e3a479e963eb1ec067ed97f44efa7e18a5eee4f87d07",
+      "relocations": [],
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
+      "source": "src/recovered/audbag.cpp",
+      "population": "population-3650",
+      "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 169983,
+      "bound_population": "population-3817"
+    },
     {
       "entry": 4198848,
       "method": "004011c0",
@@ -2344,7 +2467,7 @@
           "resolved": 187876
         }
       ],
-      "source_sha256": "b7f9750c9909906e8e76462dc835ee45ca90313c1389c3178d6282bbf8b38c9d",
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
       "source": "src/recovered/audbag.cpp",
       "population": "population-3650",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -2387,7 +2510,7 @@
           "resolved": 3671939
         }
       ],
-      "source_sha256": "b7f9750c9909906e8e76462dc835ee45ca90313c1389c3178d6282bbf8b38c9d",
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
       "source": "src/recovered/audbag.cpp",
       "population": "population-3650",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -2413,7 +2536,7 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "3c56971b8244dda1705024aa59161ed0016bca7e931238542b83c3985a698393",
       "relocations": [],
-      "source_sha256": "b7f9750c9909906e8e76462dc835ee45ca90313c1389c3178d6282bbf8b38c9d",
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
       "source": "src/recovered/audbag.cpp",
       "population": "population-3650",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -2439,7 +2562,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "15c7ec3d3db8e5cf6848baf5a21f864373655cf4275a9cfd8f45ba3da1e1353d",
       "relocations": [],
-      "source_sha256": "b7f9750c9909906e8e76462dc835ee45ca90313c1389c3178d6282bbf8b38c9d",
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
       "source": "src/recovered/audbag.cpp",
       "population": "population-3650",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -2506,7 +2629,7 @@
           "resolved": 27892
         }
       ],
-      "source_sha256": "b7f9750c9909906e8e76462dc835ee45ca90313c1389c3178d6282bbf8b38c9d",
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
       "source": "src/recovered/audbag.cpp",
       "population": "population-3650",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -2532,7 +2655,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "63276846a98836a3b4fc1fc3dcc51c08a0299ba55047426a3b376a875995c387",
       "relocations": [],
-      "source_sha256": "b7f9750c9909906e8e76462dc835ee45ca90313c1389c3178d6282bbf8b38c9d",
+      "source_sha256": "ab5426521862fad893a6ad5dd6adca868805af8d06a76ad32066787f817fae59",
       "source": "src/recovered/audbag.cpp",
       "population": "population-3650",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",

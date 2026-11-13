@@ -170,6 +170,26 @@ Wstring const &__fastcall Faction_Code(int faction)
 // emitted by the Faction_Code draft; no source of its own.
 
 
+// 0x00769730: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 unknown_return_true_00769730(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769730 {
+
+unsigned char  unknown_return_true_00769730(void)
+{
+    return 1;
+}
+
+}  // namespace seed_00769730
+
+
 // WorldDominationTour::FactionSelectDialogControl::~FactionSelectDialogControl() -- 0x00768800
 // Deletes the three faction images; the deleting destructor 0x00769740 inlines it.
 
@@ -501,6 +521,126 @@ int __fastcall WDT_Setup_Game_00768e90(bool first_time)
 }
 
 
+// 0x00769390: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_init_block_00b2ad60_00769390(void)
+// Callees with accepted source:
+//   unknown_free_block_00b2ad60_007693b0 -> src/recovered/007693b0.cpp
+//   atexit_0078298a -> src/recovered/0078298a.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769390 {
+
+extern void __cdecl unknown_free_block_00b2ad60_007693b0(void);
+extern unsigned int  atexit_0078298a(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad60;
+
+void  unknown_init_block_00b2ad60_00769390(void)
+{
+    unknown_wdt_block_00b2ad60 = 0;
+    atexit_0078298a((unsigned int)(unknown_free_block_00b2ad60_007693b0));
+    return;
+}
+
+}  // namespace seed_00769390
+
+
+// 0x007693b0: function not yet identified
+//
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_free_block_00b2ad60_007693b0(void)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_007693b0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad60;
+
+void  unknown_free_block_00b2ad60_007693b0(void)
+{
+    if (unknown_wdt_block_00b2ad60 != 0) {
+        operator_delete_00781d3b((unsigned int)(unknown_wdt_block_00b2ad60));
+        unknown_wdt_block_00b2ad60 = 0;
+    }
+    return;
+}
+
+}  // namespace seed_007693b0
+
+
+// 0x007693d0: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_init_block_00b2ad70_007693d0(void)
+// Callees with accepted source:
+//   unknown_free_block_00b2ad70_007693f0 -> src/recovered/007693f0.cpp
+//   atexit_0078298a -> src/recovered/0078298a.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_007693d0 {
+
+extern void __cdecl unknown_free_block_00b2ad70_007693f0(void);
+extern unsigned int  atexit_0078298a(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad70;
+
+void  unknown_init_block_00b2ad70_007693d0(void)
+{
+    unknown_wdt_block_00b2ad70 = 0;
+    atexit_0078298a((unsigned int)(unknown_free_block_00b2ad70_007693f0));
+    return;
+}
+
+}  // namespace seed_007693d0
+
+
+// 0x007693f0: function not yet identified
+//
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_free_block_00b2ad70_007693f0(void)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_007693f0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad70;
+
+void  unknown_free_block_00b2ad70_007693f0(void)
+{
+    if (unknown_wdt_block_00b2ad70 != 0) {
+        operator_delete_00781d3b((unsigned int)(unknown_wdt_block_00b2ad70));
+        unknown_wdt_block_00b2ad70 = 0;
+    }
+    return;
+}
+
+}  // namespace seed_007693f0
+
+
+class Leaf_769510 { public: unsigned int get(); };
+unsigned int Leaf_769510::get() { return 0xb2ad68; }
+
+
 // void __fastcall WDT_Store_Current_00769520(rc_ptr<WDTState> const &state) (0x00769520): keeps the
 // current cycle's tour state from the WOL callback and builds the player's campaign from it (TibSun
 // WDT_Start_New_Campaign).
@@ -514,6 +654,28 @@ void __fastcall WDT_Store_Current_00769520(rc_ptr<WDTState> const &state)
     WDT_Current_Campaign_b2ad78 = WorldDominationTour::Campaign::Create(unknown_wstring_b26cb8,
         WorldDominationTour::CampaignProperties::Create(state));
 }
+
+
+// 0x00769590: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined * WDT_Previous_State_00769590(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769590 {
+
+extern "C" unsigned int WDT_Previous_State_00b2ad80;
+
+unsigned char *  WDT_Previous_State_00769590(void)
+{
+    return (unsigned char *)(&WDT_Previous_State_00b2ad80);
+}
+
+}  // namespace seed_00769590
 
 
 // void __fastcall WDT_Store_Previous_007695a0(rc_ptr<WDTState> const &state) (0x007695A0): keeps the
@@ -537,6 +699,108 @@ rc_ptr<WorldDominationTour::Campaign> const &__fastcall Current_WDT_Campaign_007
 {
     return current_campaign_00b2ad78;
 }
+
+
+// 0x00769610: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 unknown_get_block_00b2ad60_00769610(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769610 {
+
+extern "C" unsigned int unknown_wdt_block_00b2ad60;
+
+unsigned int  unknown_get_block_00b2ad60_00769610(void)
+{
+    return unknown_wdt_block_00b2ad60;
+}
+
+}  // namespace seed_00769610
+
+
+// 0x00769620: function not yet identified
+//
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_block_00b2ad60_00769620(undefined4 param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769620 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad60;
+
+void __fastcall unknown_set_block_00b2ad60_00769620(unsigned int block)
+{
+    if (unknown_wdt_block_00b2ad60 != 0) {
+        operator_delete_00781d3b((unsigned int)(unknown_wdt_block_00b2ad60));
+    }
+    unknown_wdt_block_00b2ad60 = block;
+    return;
+}
+
+}  // namespace seed_00769620
+
+
+// 0x00769640: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 unknown_get_block_00b2ad70_00769640(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769640 {
+
+extern "C" unsigned int unknown_wdt_block_00b2ad70;
+
+unsigned int  unknown_get_block_00b2ad70_00769640(void)
+{
+    return unknown_wdt_block_00b2ad70;
+}
+
+}  // namespace seed_00769640
+
+
+// 0x00769650: function not yet identified
+//
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_block_00b2ad70_00769650(undefined4 param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00769650 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int unknown_wdt_block_00b2ad70;
+
+void __fastcall unknown_set_block_00b2ad70_00769650(unsigned int block)
+{
+    if (unknown_wdt_block_00b2ad70 != 0) {
+        operator_delete_00781d3b((unsigned int)(unknown_wdt_block_00b2ad70));
+    }
+    unknown_wdt_block_00b2ad70 = block;
+    return;
+}
+
+}  // namespace seed_00769650
 
 
 // rc_ptr<Campaign> const &__fastcall Previous_WDT_Campaign_00769680() (0x00769680): the campaign the

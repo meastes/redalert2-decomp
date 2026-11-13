@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1161,
+ "compile_group": 977,
  "code": [
   {
    "symbol": "?Send_Slot_Names_005bbd20@@YAXXZ",
@@ -953,7 +953,7 @@
  "references_in": [
   {
    "site": "005bbd10",
-   "symbol": "?FUN_005c08a0@seed_005bbd10@@YAXXZ",
+   "symbol": "?Get_Join_Responses_005c08a0@seed_005bbd10@@YAXXZ",
    "target": "005c08a0",
    "function_entry": true
   },
@@ -2286,7 +2286,7 @@
   {
    "site": "005bbd10",
    "target": "005c08a0",
-   "symbol": "?FUN_005c08a0@seed_005bbd10@@YAXXZ",
+   "symbol": "?Get_Join_Responses_005c08a0@seed_005bbd10@@YAXXZ",
    "module_symbol": "?Get_Join_Responses_005c08a0@@YIXXZ"
   },
   {

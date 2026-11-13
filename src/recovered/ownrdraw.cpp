@@ -7434,6 +7434,112 @@ bool __fastcall unknown_control_test_601260(HWND window)
 }
 
 
+// 0x00600510: function not yet identified
+//
+// Body: 75 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: void __thiscall Set_Wide_Text_00600510(int param_1,short *param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//   Wide_Length_00783605 -> src/recovered/00783605.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00600510 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern unsigned int  Wide_Length_00783605(short *);
+extern void  Wide_Copy_00783689(short *, short *);
+extern "C" unsigned int __cdecl operator_new(...);  // @ref _operator_new=00782017
+
+struct Owner_00600510 { void Set_Wide_Text_00600510(short *text); };
+
+void Owner_00600510::Set_Wide_Text_00600510(short *text)
+{
+    int self = (int)this;
+    int length;
+    void *copy;
+
+    if (*(int *)(self + 0x28) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0x28)));
+        *(unsigned int *)(self + 0x28) = 0;
+    }
+    if ((text != (short *)0x0) && (*text != 0)) {
+        length = (int)(Wide_Length_00783605((short *)(text)));
+        copy = (void *)(operator_new(length * 2 + 2));
+        *(void **)(self + 0x28) = copy;
+        Wide_Copy_00783689((short *)(copy), (short *)(text));
+    }
+    return;
+}
+
+}  // namespace seed_00600510
+
+
+// 0x00601040: function not yet identified
+//
+// Owner: OwnerDraw::DialogControl, stores the OwnerDraw::DialogControl vtable (constructor or destructor) (from RTTI/vtables).
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall DialogControl_dtor_00601040(undefined4 *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00601040 {
+
+extern "C" void* DialogControl_vtable_007a7b28;
+
+void __fastcall DialogControl_dtor_00601040(unsigned int *self)
+{
+    *self = (unsigned int)(&DialogControl_vtable_007a7b28);
+    return;
+}
+
+}  // namespace seed_00601040
+
+
+class Call_601410_0 {public: unsigned int target();};
+class Call_601410_1 {public: unsigned int target();};
+class Leaf_601410 { public: unsigned int get(); };
+unsigned int Leaf_601410::get() { unsigned int r0 = ((Call_601410_0*)(((unsigned int)this) + 8))->target(); unsigned int r1 = ((Call_601410_1*)(((unsigned int)this) + 4))->target(); return r1; }
+
+
+// 0x00601430: function not yet identified
+//
+// Body: 30 bytes (frozen inventory bound).
+// Referenced from 4 sites (unconditional call).
+// Ghidra prototype: undefined4 __thiscall scalar_deleting_destructor_00601430(undefined4 param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00601430 {
+
+extern void __fastcall WideString_dtor_0076fa50(void);
+extern void  operator_delete_00781d3b(unsigned int);
+
+struct Owner_00601430 { unsigned int scalar_deleting_destructor_00601430(unsigned char flags); };
+
+unsigned int Owner_00601430::scalar_deleting_destructor_00601430(unsigned char flags)
+{
+    unsigned int self = (unsigned int)this;
+    WideString_dtor_0076fa50();
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_00601430
+
+
 // void WolArrayList<UnknownListEntry_6017c0>::Clear_Vector() (0x00601490): wlib clear() out of line for the
 // 24-byte element list (destroys each element's two WideStrings, then empties the list).
 

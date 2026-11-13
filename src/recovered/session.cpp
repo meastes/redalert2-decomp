@@ -76,6 +76,26 @@
 #include "shared/vox_speech.hpp"
 
 
+// 0x0066ee40: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0066ee40(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0066ee40 {
+
+void  FUN_0066ee40(void)
+{
+    return;
+}
+
+}  // namespace seed_0066ee40
+
+
 // Session unit profile: the constructor 0x0066E380 sees the ctor-only fields; Cell compares as the YR twin's
 // member operators (Read_MultiPlayer_Settings 0x0066F3A0 with the TargetClass TrapTarget).
 // Header-static dynamic initializers of the unit at 0x0066E0A0: the shape_file.hpp empty rect and the
@@ -990,6 +1010,35 @@ void UnknownSessionState::Write_MultiPlayer_Settings()
 }
 
 
+// void UnknownOptions_00670730::unknown_save_chat_options() -- 0x00670730
+// Purpose: writes the WOL/LAN taunt and scroll-text switches (+0x1E89,
+// +0x1E88, +0x1F71, +0x1F70) to [MultiPlayer] of the INI object at
+// 0x00839740 and saves it to RA2.INI.
+// Assumptions: the owner (a large options/session object) and the INI
+// object's name are unidentified.
+
+
+struct UnknownOptions_00670730 {
+    char unknown_0000[0x1E88];
+    bool LANTaunts;                         // +0x1E88
+    bool WOLTaunts;                         // +0x1E89
+    char unknown_1e8a[0x1F70 - 0x1E8A];
+    bool LANScrollText;                     // +0x1F70
+    bool WOLScrollText;                     // +0x1F71
+    void unknown_save_chat_options();
+};
+
+void UnknownOptions_00670730::unknown_save_chat_options()
+{
+    RawFileClass file("RA2.INI");
+    unknown_ini_839740.Put_Bool("MultiPlayer", "WOLTaunts", WOLTaunts);
+    unknown_ini_839740.Put_Bool("MultiPlayer", "LANTaunts", LANTaunts);
+    unknown_ini_839740.Put_Bool("MultiPlayer", "WOLScrollText", WOLScrollText);
+    unknown_ini_839740.Put_Bool("MultiPlayer", "LANScrollText", LANScrollText);
+    unknown_ini_839740.Save(file, false);
+}
+
+
 // Reads a map file's [Basic] section (players, game modes, name, official flag) from the
 // first part of the file and its [Digest] from the last part (0x006707D0; Read_Scenario_Descriptions).
 void __fastcall Read_Map_Header_006707d0(char const *filename, unsigned short *description, char *digest, char *modes,
@@ -1626,6 +1675,14 @@ bool UnknownSessionState::Unknown_006728D0(int color)
 }
 
 
+class Leaf_6729f0 { public: unsigned int get(); };
+unsigned int Leaf_6729f0::get() { unsigned int ecx=(unsigned int)this, eax=0, edx=0; unsigned char al=0; edx = *(unsigned int*)(ecx + 0x128); eax = 0xfffffffe; if (edx == eax) goto L672a05; eax = *(unsigned int*)(ecx + 0x124); L672a05:; return eax; }
+
+
+class Leaf_672a10 { public: unsigned int get(); };
+unsigned int Leaf_672a10::get() { unsigned int ecx=(unsigned int)this, eax=0, edx=0; unsigned char al=0; edx = *(unsigned int*)(ecx + 0x120); eax = 0xfffffffe; if (edx == eax) goto L672a25; eax = *(unsigned int*)(ecx + 0x11c); L672a25:; return eax; }
+
+
 // A random HouseTypes index of a country that is Multiplay and not MultiplayPassive (expanded into 0x00672A30).
 int UnknownSessionState::Unknown_00672940()
 {
@@ -1688,6 +1745,119 @@ void UnknownSessionState::Set_Value_00672ae0(int value, bool update)
     unknown_11c = unknown_12c;
     unknown_120 = unknown_130;
 }
+
+
+class Leaf_6715c0 { public: void get(); };
+void Leaf_6715c0::get() {  }
+
+
+// void UnknownDescribed_00671FA0::unknown_set_description(wchar_t const *text) -- 0x00671FA0
+// Purpose: copies a description (at most 43 characters) into the wide
+// buffer at +0x00, or the "MSG:NoDescription" string when there is none.
+// Assumptions: a Session.cpp record (the string table call passes
+// "D:\Ra2\Session.CPP", line 2826); owner unidentified.
+
+extern "C" wchar_t *__cdecl wcsncpy(wchar_t *dest, wchar_t const *source, unsigned int count);
+extern "C" wchar_t *__cdecl wcscpy(wchar_t *dest, wchar_t const *source);
+
+struct UnknownDescribed_00671fa0 {
+    wchar_t Description[44];                // +0x00
+    void unknown_set_description(wchar_t const *text);
+};
+
+void UnknownDescribed_00671fa0::unknown_set_description(wchar_t const *text)
+{
+    if (text != 0) {
+        wcsncpy(Description, text, 44);
+        Description[43] = 0;
+        return;
+    }
+    wcscpy(Description, StringTable::Load_String("MSG:NoDescription", 0, "D:\\Ra2\\Session.CPP", 2826));
+}
+
+
+// 0x006720c0: function not yet identified
+//
+// Body: 23 bytes (frozen inventory bound).
+// Referenced from 7 sites (unconditional call).
+// Ghidra prototype: bool __fastcall FUN_006720c0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006720c0 {
+
+extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern "C" char s_RandMap_Sed_007e16e8[];
+
+bool __fastcall FUN_006720c0(int param_1)
+{
+    int iVar1;
+
+    iVar1 = (int)(FUN_00781f20((unsigned char *)(param_1 + 0x58), (unsigned char *)(s_RandMap_Sed_007e16e8)));
+    return iVar1 == 0;
+}
+
+}  // namespace seed_006720c0
+
+
+// 0x00672140: function not yet identified
+//
+// Body: 26 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: bool __fastcall FUN_00672140(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00672140 {
+
+extern unsigned int  FUN_00781f20(unsigned char *param_1, unsigned char *param_2);
+extern "C" char s_RandMap_Sed_007e16e8[];
+
+bool __fastcall FUN_00672140(int param_1)
+{
+    int iVar1;
+
+    iVar1 = (int)(FUN_00781f20((unsigned char *)(param_1 + 0x658), (unsigned char *)(s_RandMap_Sed_007e16e8)));
+    return iVar1 == 0;
+}
+
+}  // namespace seed_00672140
+
+
+// 0x00672810: function not yet identified
+//
+// Body: 30 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: void __fastcall FUN_00672810(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00672810 {
+
+void __fastcall FUN_00672810(int param_1)
+{
+    unsigned int *puVar1;
+    int iVar2;
+
+    *(unsigned int *)(param_1 + 0x24) = 0;
+    puVar1 = (unsigned int *)(param_1 + 0x6c);
+    iVar2 = (int)(8);
+    do {
+        puVar1[-8] = 0xffffffff;
+        *puVar1 = 0xffffffff;
+        puVar1 = (unsigned int *)(puVar1 + 1);
+        iVar2 = (int)(iVar2 + -1);
+    } while (iVar2 != 0);
+    return;
+}
+
+}  // namespace seed_00672810
 
 
 // Resolves the random countries and colours (see the declaration); 0x00672940 and 0x00672980 are expanded on the
@@ -1968,6 +2138,69 @@ void UnknownSessionState::Allocate_Ports_00673090()
 }
 #endif
 
+// 0x00672f20: function not yet identified
+//
+// Body: 39 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __thiscall FUN_00672f20(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00672f20 {
+
+struct Owner_00672f20 { void FUN_00672f20(int param_2); };
+
+void Owner_00672f20::FUN_00672f20(int param_2)
+{
+    int param_1 = (int)this;
+    unsigned short *puVar1;
+
+    if (param_2 < 7) {
+        puVar1 = (unsigned short *)(param_1 + 0x3022 + param_2 * 2);
+        param_2 = (int)(7 - param_2);
+        do {
+            *puVar1 = puVar1[1];
+            puVar1 = (unsigned short *)(puVar1 + 1);
+            param_2 = (int)(param_2 + -1);
+        } while (param_2 != 0);
+    }
+    return;
+}
+
+}  // namespace seed_00672f20
+
+
+class Leaf_673820 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_673820::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(ecx + 4); ecx = a1; eax = *(unsigned int*)(eax + ecx*4); return eax; }
+
+
+extern "C" void __cdecl release_6738d0(void*);
+class Cleanup_6738d0 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_6738d0::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_6738d0(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" void __cdecl release_673930(void*);
+class Cleanup_673930 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_673930::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_673930(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" void __cdecl release_673990(void*);
+class Cleanup_673990 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_673990::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_673990(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" unsigned char vtable_6739f0[]; extern "C" void __cdecl release_buffer_6739f0(void*); extern "C" void __cdecl release_object_6739f0(void*);
+class Leaf_6739f0 { public: void* get(unsigned int flags); };
+void* Leaf_6739f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6739f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6739f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6739f0(this); return this; }
+
+
+extern "C" unsigned char vtable_674790[]; extern "C" void __cdecl release_buffer_674790(void*); extern "C" void __cdecl release_object_674790(void*);
+class Leaf_674790 { public: void* get(unsigned int flags); };
+void* Leaf_674790::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_674790; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_674790((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_674790(this); return this; }
+
+
 // VectorClass<Wstring> scalar deleting destructor (0x006747E0)
 // Compiler generated (slot 0 of the VectorClass<Wstring> vtable 0x007A9644): destroys the vector, then frees.
 // Emitted in this unit by Free_Scenario_Descriptions' MultiMission destructor (GameModes).
@@ -1976,6 +2209,36 @@ void UnknownSessionState::Allocate_Ports_00673090()
 // DynamicVectorClass<Wstring> scalar deleting destructor (0x00674850)
 // Compiler generated (slot 0 of the DynamicVectorClass<Wstring> vtable 0x007A9664): same bytes as VectorClass<Wstring>'s (0x006747E0).
 // Emitted in this unit by MultiMission's constructor (GameModes).
+
+
+extern "C" unsigned char vtable_6748c0[]; extern "C" void __cdecl release_buffer_6748c0(void*); extern "C" void __cdecl release_object_6748c0(void*);
+class Leaf_6748c0 { public: void* get(unsigned int flags); };
+void* Leaf_6748c0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6748c0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6748c0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6748c0(this); return this; }
+
+
+extern "C" unsigned char vtable_674910[]; extern "C" void __cdecl release_buffer_674910(void*); extern "C" void __cdecl release_object_674910(void*);
+class Leaf_674910 { public: void* get(unsigned int flags); };
+void* Leaf_674910::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_674910; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_674910((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_674910(this); return this; }
+
+
+extern "C" unsigned char vtable_674960[]; extern "C" void __cdecl release_buffer_674960(void*); extern "C" void __cdecl release_object_674960(void*);
+class Leaf_674960 { public: void* get(unsigned int flags); };
+void* Leaf_674960::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_674960; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_674960((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_674960(this); return this; }
+
+
+extern "C" unsigned char vtable_6749b0[]; extern "C" void __cdecl release_buffer_6749b0(void*); extern "C" void __cdecl release_object_6749b0(void*);
+class Leaf_6749b0 { public: void* get(unsigned int flags); };
+void* Leaf_6749b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6749b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6749b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6749b0(this); return this; }
+
+
+extern "C" unsigned char vtable_674a00[]; extern "C" void __cdecl release_buffer_674a00(void*); extern "C" void __cdecl release_object_674a00(void*);
+class Leaf_674a00 { public: void* get(unsigned int flags); };
+void* Leaf_674a00::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_674a00; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_674a00((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_674a00(this); return this; }
+
+
+extern "C" unsigned char vtable_674a50[]; extern "C" void __cdecl release_buffer_674a50(void*); extern "C" void __cdecl release_object_674a50(void*);
+class Leaf_674a50 { public: void* get(unsigned int flags); };
+void* Leaf_674a50::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_674a50; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_674a50((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_674a50(this); return this; }
 
 
 // VectorClass<Wstring>::VectorClass(unsigned size, Wstring const *array) (0x00674AF0): the out-of-line copy MultiMission's
@@ -1993,3 +2256,8 @@ VectorClass<Wstring>::VectorClass(unsigned size, Wstring const *array)
         }
     }
 }
+
+
+extern "C" unsigned char table_674ba0[]; extern "C" void* __cdecl storage_674ba0(unsigned int);
+class Storage_674ba0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_674ba0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_674ba0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_674ba0(requested << 2); owns=1; } return this; }

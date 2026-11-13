@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1149,
+ "compile_group": 965,
  "code": [
   {
    "symbol": "_$E2",
@@ -991,7 +991,7 @@
    "bytes": 73,
    "population": "population-15",
    "source": "src/recovered/classes/VectorClass_UndoInfoStruct/00687330.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-15; not joined: the unit's rows carry a data_bound_by declaration (it would have to cover the row)"
   },
   {
    "kind": "split",
@@ -999,7 +999,7 @@
    "bytes": 73,
    "population": "population-12",
    "source": "src/recovered/classes/DynamicVectorClass_UndoInfoStruct/00687380.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
+   "cause": "held by population-12; not joined: the unit's rows carry a data_bound_by declaration (it would have to cover the row)"
   }
  ],
  "unit_functions": 44,

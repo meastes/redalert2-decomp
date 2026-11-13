@@ -676,3 +676,28 @@ int SpawnManagerClass::Kind_Of() const
 // VectorClass<SpawnManagerClass *>::ID_pointer (0x0068AEA0; VectorClass<SpawnManagerClass *> vtable 0x007ab87c slot 5).
 // DynamicVectorClass<SpawnManagerClass *>::Resize (0x0068AEC0; DynamicVectorClass<SpawnManagerClass *> vtable 0x007ab85c slot 2).
 // DynamicVectorClass<SpawnManagerClass *>::ID_object (0x0068AF70; DynamicVectorClass<SpawnManagerClass *> vtable 0x007ab85c slot 4).
+
+
+extern "C" unsigned char vtable_68afa0[]; extern "C" void __cdecl release_buffer_68afa0(void*); extern "C" void __cdecl release_object_68afa0(void*);
+class Leaf_68afa0 { public: void* get(unsigned int flags); };
+void* Leaf_68afa0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_68afa0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_68afa0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_68afa0(this); return this; }
+
+
+extern "C" unsigned char vtable_68aff0[]; extern "C" void __cdecl release_buffer_68aff0(void*); extern "C" void __cdecl release_object_68aff0(void*);
+class Leaf_68aff0 { public: void* get(unsigned int flags); };
+void* Leaf_68aff0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_68aff0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_68aff0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_68aff0(this); return this; }
+
+
+extern "C" unsigned char vtable_68b040[]; extern "C" void __cdecl release_buffer_68b040(void*); extern "C" void __cdecl release_object_68b040(void*);
+class Leaf_68b040 { public: void* get(unsigned int flags); };
+void* Leaf_68b040::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_68b040; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_68b040((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_68b040(this); return this; }
+
+
+extern "C" unsigned char vtable_68b090[]; extern "C" void __cdecl release_buffer_68b090(void*); extern "C" void __cdecl release_object_68b090(void*);
+class Leaf_68b090 { public: void* get(unsigned int flags); };
+void* Leaf_68b090::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_68b090; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_68b090((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_68b090(this); return this; }
+
+
+extern "C" unsigned char table_68b0e0[]; extern "C" void* __cdecl storage_68b0e0(unsigned int);
+class Storage_68b0e0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_68b0e0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_68b0e0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_68b0e0(requested << 2); owns=1; } return this; }

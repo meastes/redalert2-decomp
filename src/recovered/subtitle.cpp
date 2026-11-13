@@ -199,6 +199,27 @@ unsigned short *SubTitleParser::Get_Next_Line()
 }
 
 
+// void __fastcall unknown_set_timecode(unsigned short const *text, UnknownTimed_0069be40 *target) -- 0x0069BE40
+// Purpose: stores the time parsed from a "H:M:S:F" string
+// (unknown_parse_timecode, 0x0069BD60) in target +0x04 unless it is 0.
+// Assumptions: owner of +0x04 unidentified.
+
+unsigned __fastcall unknown_parse_timecode(unsigned short const *text);
+
+struct UnknownTimed_0069be40 {
+    int unknown_00;
+    unsigned Time;                          // +0x04
+};
+
+void __fastcall unknown_set_timecode(unsigned short const *text, UnknownTimed_0069be40 *target)
+{
+    unsigned time = unknown_parse_timecode(text);
+    if (time > 0) {
+        target->Time = time;
+    }
+}
+
+
 // void __fastcall unknown_subtitle_parse_position(unsigned short *value, SubTitle *subtitle) (0x0069BE60):
 // the "Position" handler: "[line:]alignment" with the alignment one of Left, Right, Center (default).
 struct SubTitleAlignmentName {
@@ -262,11 +283,21 @@ bool __fastcall Read_Line(Straw &input, unsigned short *buffer, int count)
 }
 
 
+extern "C" unsigned char vtable_69c180[]; extern "C" void __cdecl release_buffer_69c180(void*); extern "C" void __cdecl release_object_69c180(void*);
+class Leaf_69c180 { public: void* get(unsigned int flags); };
+void* Leaf_69c180::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_69c180; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_69c180((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_69c180(this); return this; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<SubTitle *>::Resize (0x0069C1D0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 2).
 // VectorClass<SubTitle *>::Clear (0x0069C280; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 3).
 // VectorClass<SubTitle *>::ID_object (0x0069C2B0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 4).
 // VectorClass<SubTitle *>::ID_pointer (0x0069C2F0; VectorClass<SubTitle *> vtable 0x007ac1b4 slot 5).
+
+
+extern "C" unsigned char vtable_69c310[]; extern "C" void __cdecl release_buffer_69c310(void*); extern "C" void __cdecl release_object_69c310(void*);
+class Leaf_69c310 { public: void* get(unsigned int flags); };
+void* Leaf_69c310::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_69c310; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_69c310((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_69c310(this); return this; }
 
 
 // VectorClass<SubTitle *>::VectorClass(unsigned size, SubTitle * const *array) (0x0069C360): this unit's copy,

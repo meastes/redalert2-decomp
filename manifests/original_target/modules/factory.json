@@ -9,7 +9,7 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1595,
+ "compile_group": 1345,
  "code": [
   {
    "symbol": "_$E2",
@@ -108,6 +108,18 @@
    "padding_bytes": 6
   },
   {
+   "symbol": "?get@Leaf_4b9420@@QAEEXZ",
+   "entry": "004b9420",
+   "body_bytes": 4,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?FUN_004b9430@seed_004b9430@@YIEH@Z",
+   "entry": "004b9430",
+   "body_bytes": 8,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?unknown_4b9440@FactoryClass@@QAE_NPAVTechnoTypeClass@@PAVHouseClass@@E@Z",
    "entry": "004b9440",
    "body_bytes": 405,
@@ -144,6 +156,12 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?get@Leaf_4b98f0@@QAEIXZ",
+   "entry": "004b98f0",
+   "body_bytes": 4,
+   "padding_bytes": 12
+  },
+  {
    "symbol": "?Is_Complete_004B9900@FactoryClass@@QBE_NXZ",
    "entry": "004b9900",
    "body_bytes": 37,
@@ -152,6 +170,12 @@
   {
    "symbol": "?Get_Object@FactoryClass@@QBEPAVTechnoClass@@XZ",
    "entry": "004b9930",
+   "body_bytes": 4,
+   "padding_bytes": 12
+  },
+  {
+   "symbol": "?get@Leaf_4b9940@@QAEIXZ",
+   "entry": "004b9940",
    "body_bytes": 4,
    "padding_bytes": 12
   },
@@ -246,6 +270,12 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?Clear_004ba060@seed_004ba060@@YIXH@Z",
+   "entry": "004ba060",
+   "body_bytes": 42,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Fetch@?$VectorClass@PAVTechnoTypeClass@@@@UBEPAVTechnoTypeClass@@H@Z",
    "entry": "004ba0b0",
    "body_bytes": 13,
@@ -292,9 +322,27 @@
    "entry": "004ba2f0",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_4ba320@@QAEPAXI@Z",
+   "entry": "004ba320",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_4ba370@@QAEPAXI@Z",
+   "entry": "004ba370",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Storage_4ba3c0@@QAEPAXIPAI@Z",
+   "entry": "004ba3c0",
+   "body_bytes": 74,
+   "padding_bytes": 6
   }
  ],
- "code_bytes": 5088,
+ "code_bytes": 5440,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -480,6 +528,12 @@
    "function_entry": true
   },
   {
+   "site": "0067f7c0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "target": "004b98f0",
+   "function_entry": true
+  },
+  {
    "site": "006817d0",
    "symbol": "?Get_Object@UnknownFactory@@QAEPAVObjectClass@@XZ",
    "target": "004b9930",
@@ -555,6 +609,24 @@
    "site": "004e64f0",
    "symbol": "?Start_Next_Queued_004B9D70@FactoryClass@@QAEXXZ",
    "target": "004b9d70",
+   "function_entry": true
+  },
+  {
+   "site": "004e9c90",
+   "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z",
+   "target": "004ba3c0",
+   "function_entry": true
+  },
+  {
+   "site": "004ea1b0",
+   "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z",
+   "target": "004ba3c0",
+   "function_entry": true
+  },
+  {
+   "site": "004ea4d0",
+   "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z",
+   "target": "004ba3c0",
    "function_entry": true
   },
   {
@@ -781,6 +853,12 @@
   },
   {
    "site": "0067f050",
+   "symbol": "?Unknown_004B9430@UnknownFactory@@QAE_NXZ",
+   "target": "004b9430",
+   "function_entry": true
+  },
+  {
+   "site": "0067f050",
    "symbol": "?Unknown_004B9900@UnknownFactory@@QAE_NXZ",
    "target": "004b9900",
    "function_entry": true
@@ -789,6 +867,12 @@
    "site": "0067f050",
    "symbol": "?Get_Object@UnknownFactory@@QAEPAVObjectClass@@XZ",
    "target": "004b9930",
+   "function_entry": true
+  },
+  {
+   "site": "0067f050",
+   "symbol": "?Unknown_004B9420@UnknownFactory@@QAE_NXZ",
+   "target": "004b9420",
    "function_entry": true
   },
   {
@@ -883,6 +967,18 @@
   },
   {
    "site": "006809f0",
+   "symbol": "?Unknown_004B9940@UnknownFactory@@QAEHXZ",
+   "target": "004b9940",
+   "function_entry": true
+  },
+  {
+   "site": "006809f0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "target": "004b98f0",
+   "function_entry": true
+  },
+  {
+   "site": "006809f0",
    "symbol": "?Unknown_004B9780@UnknownFactory@@QAEHXZ",
    "target": "004b9780",
    "function_entry": true
@@ -891,6 +987,24 @@
    "site": "0067f800",
    "symbol": "?Unknown_004B9900@UnknownFactory@@QAE_NXZ",
    "target": "004b9900",
+   "function_entry": true
+  },
+  {
+   "site": "0067f800",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "target": "004b98f0",
+   "function_entry": true
+  },
+  {
+   "site": "0067f800",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "target": "004b98f0",
+   "function_entry": true
+  },
+  {
+   "site": "0067f800",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "target": "004b98f0",
    "function_entry": true
   },
   {
@@ -970,6 +1084,10 @@
   {
    "symbol": "?Debug_Printf@@YAXPBDZZ",
    "address": "004068f0"
+  },
+  {
+   "symbol": "?FUN_00781d3b@seed_004ba060@@YAXI@Z",
+   "address": "00781d3b"
   },
   {
    "symbol": "?Factories@@3V?$DynamicVectorClass@PAVFactoryClass@@@@A",
@@ -1190,6 +1308,38 @@
   {
    "symbol": "_factory_message_007d8038",
    "address": "007d8038"
+  },
+  {
+   "symbol": "_release_buffer_4ba320",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_4ba370",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_4ba320",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_4ba370",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_storage_4ba3c0",
+   "address": "00782017"
+  },
+  {
+   "symbol": "_table_4ba3c0",
+   "address": "007a0f64"
+  },
+  {
+   "symbol": "_vtable_4ba320",
+   "address": "007a0f64"
+  },
+  {
+   "symbol": "_vtable_4ba370",
+   "address": "007a0f64"
   }
  ],
  "route": "A",
@@ -1260,49 +1410,57 @@
    "bytes": 38,
    "population": "population-4442",
    "bound": "own frozen bound (population-4442)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "004b9420",
    "bytes": 4,
    "population": "population-4352",
-   "source": "src/recovered/004b9420.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "bound": "own frozen bound (population-4352)"
   },
   {
-   "kind": "split",
    "entry": "004b9430",
    "bytes": 8,
    "population": "population-42",
-   "source": "src/recovered/004b9430.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
+   "bound": "own frozen bound (population-42)"
   },
   {
-   "kind": "split",
    "entry": "004b98f0",
    "bytes": 4,
    "population": "population-4352",
-   "source": "src/recovered/004b98f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "bound": "own frozen bound (population-4352)"
   },
   {
-   "kind": "split",
    "entry": "004b9940",
    "bytes": 4,
    "population": "population-4352",
-   "source": "src/recovered/004b9940.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
+   "bound": "own frozen bound (population-4352)"
   },
   {
-   "kind": "split",
    "entry": "004ba060",
    "bytes": 42,
    "population": "population-130",
-   "source": "src/recovered/classes/DynamicVectorClass_TechnoTypeClass_ptr/004ba060.cpp",
-   "cause": "frozen in another population's inventory pass (population-130)"
+   "bound": "own frozen bound (population-130)"
   },
+  {
+   "entry": "004ba320",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)"
+  },
+  {
+   "entry": "004ba370",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)"
+  },
+  {
+   "entry": "004ba3c0",
+   "bytes": 74,
+   "population": "population-22",
+   "bound": "own frozen bound (population-22)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "004ba090",
@@ -1310,30 +1468,6 @@
    "population": "population-1920",
    "source": "src/recovered/classes/DynamicVectorClass_TechnoTypeClass_const_ptr/DynamicVectorClass_TechnoTypeClass_const_ptr_ID_pointer_004ba090.cpp",
    "cause": "held by population-1920; not joined: not emitted by the unit's own use of its lists"
-  },
-  {
-   "kind": "split",
-   "entry": "004ba320",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_TechnoTypeClass_ptr/004ba320.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "004ba370",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/DynamicVectorClass_TechnoTypeClass_ptr/004ba370.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "004ba3c0",
-   "bytes": 74,
-   "population": "population-22",
-   "source": "src/recovered/classes/VectorClass_TechnoTypeClass_ptr/004ba3c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-22)"
   }
  ],
  "unit_functions": 58,
@@ -1352,6 +1486,12 @@
   }
  ],
  "stand_in_references": [
+  {
+   "site": "0067f7c0",
+   "target": "004b98f0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "module_symbol": "?get@Leaf_4b98f0@@QAEIXZ"
+  },
   {
    "site": "006817d0",
    "target": "004b9930",
@@ -1389,6 +1529,24 @@
    "module_symbol": "?Get_Object@FactoryClass@@QBEPAVTechnoClass@@XZ"
   },
   {
+   "site": "004e9c90",
+   "target": "004ba3c0",
+   "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z",
+   "module_symbol": "?get@Storage_4ba3c0@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "004ea1b0",
+   "target": "004ba3c0",
+   "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z",
+   "module_symbol": "?get@Storage_4ba3c0@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "004ea4d0",
+   "target": "004ba3c0",
+   "symbol": "??0?$VectorClass@PAVTechnoTypeClass@@@@QAE@IPBQAVTechnoTypeClass@@@Z",
+   "module_symbol": "?get@Storage_4ba3c0@@QAEPAXIPAI@Z"
+  },
+  {
    "site": "0044a080",
    "target": "004b9930",
    "symbol": "?Get_Object@UnknownBuildingFactory@@QAEPAVTechnoClass@@XZ",
@@ -1438,6 +1596,12 @@
   },
   {
    "site": "0067f050",
+   "target": "004b9430",
+   "symbol": "?Unknown_004B9430@UnknownFactory@@QAE_NXZ",
+   "module_symbol": "?FUN_004b9430@seed_004b9430@@YIEH@Z"
+  },
+  {
+   "site": "0067f050",
    "target": "004b9900",
    "symbol": "?Unknown_004B9900@UnknownFactory@@QAE_NXZ",
    "module_symbol": "?Is_Complete_004B9900@FactoryClass@@QBE_NXZ"
@@ -1447,6 +1611,12 @@
    "target": "004b9930",
    "symbol": "?Get_Object@UnknownFactory@@QAEPAVObjectClass@@XZ",
    "module_symbol": "?Get_Object@FactoryClass@@QBEPAVTechnoClass@@XZ"
+  },
+  {
+   "site": "0067f050",
+   "target": "004b9420",
+   "symbol": "?Unknown_004B9420@UnknownFactory@@QAE_NXZ",
+   "module_symbol": "?get@Leaf_4b9420@@QAEEXZ"
   },
   {
    "site": "0043a380",
@@ -1468,6 +1638,18 @@
   },
   {
    "site": "006809f0",
+   "target": "004b9940",
+   "symbol": "?Unknown_004B9940@UnknownFactory@@QAEHXZ",
+   "module_symbol": "?get@Leaf_4b9940@@QAEIXZ"
+  },
+  {
+   "site": "006809f0",
+   "target": "004b98f0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "module_symbol": "?get@Leaf_4b98f0@@QAEIXZ"
+  },
+  {
+   "site": "006809f0",
    "target": "004b9780",
    "symbol": "?Unknown_004B9780@UnknownFactory@@QAEHXZ",
    "module_symbol": "?Production_Rate_004B9780@FactoryClass@@QBEHXZ"
@@ -1477,12 +1659,30 @@
    "target": "004b9900",
    "symbol": "?Unknown_004B9900@UnknownFactory@@QAE_NXZ",
    "module_symbol": "?Is_Complete_004B9900@FactoryClass@@QBE_NXZ"
+  },
+  {
+   "site": "0067f800",
+   "target": "004b98f0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "module_symbol": "?get@Leaf_4b98f0@@QAEIXZ"
+  },
+  {
+   "site": "0067f800",
+   "target": "004b98f0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "module_symbol": "?get@Leaf_4b98f0@@QAEIXZ"
+  },
+  {
+   "site": "0067f800",
+   "target": "004b98f0",
+   "symbol": "?Unknown_004B98F0@UnknownFactory@@QAEHXZ",
+   "module_symbol": "?get@Leaf_4b98f0@@QAEIXZ"
   }
  ],
- "stand_in_reference_count": 21,
+ "stand_in_reference_count": 32,
  "residual_split": {
-  "rows": 9,
-  "bytes": 309
+  "rows": 1,
+  "bytes": 27
  },
  "residual_flipped": {
   "rows": 0,

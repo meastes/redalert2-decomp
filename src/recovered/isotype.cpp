@@ -157,6 +157,65 @@ IsometricTileTypeClass::~IsometricTileTypeClass()
 }
 
 
+// int UnknownImageOwner_00529300::unknown_frame_table_value(int frame) -- 0x00529300
+// Purpose: asks the object (virtual slot 39, +0x9C: the image data) for the
+// frame record of `frame` modulo the frame count and returns the entry of
+// the int table at 0x007DE4EC selected by the record's signed byte at
+// +0x29; 0 without image or record. No direct callers. Owner and record
+// types not identified (same image shape as 0x0052DFA0).
+
+extern int unknown_table_7de4ec[];
+
+struct UnknownFrame_00529300 {
+    int unknown_00;
+    int unknown_04;
+    int unknown_08[4];
+    int unknown_18;
+    int unknown_1c[2];
+    unsigned char unknown_flags_24;
+    char unknown_25[4];
+    signed char unknown_29;
+};
+
+struct UnknownImage_00529300 {
+    int unknown_count_a;
+    int unknown_count_b;
+    int unknown_08[2];
+    UnknownFrame_00529300 *frames[1];    // +0x10
+};
+
+class UnknownImageOwner_00529300 {
+public:
+    virtual void unknown_slot00(); virtual void unknown_slot01(); virtual void unknown_slot02();
+    virtual void unknown_slot03(); virtual void unknown_slot04(); virtual void unknown_slot05();
+    virtual void unknown_slot06(); virtual void unknown_slot07(); virtual void unknown_slot08();
+    virtual void unknown_slot09(); virtual void unknown_slot10(); virtual void unknown_slot11();
+    virtual void unknown_slot12(); virtual void unknown_slot13(); virtual void unknown_slot14();
+    virtual void unknown_slot15(); virtual void unknown_slot16(); virtual void unknown_slot17();
+    virtual void unknown_slot18(); virtual void unknown_slot19(); virtual void unknown_slot20();
+    virtual void unknown_slot21(); virtual void unknown_slot22(); virtual void unknown_slot23();
+    virtual void unknown_slot24(); virtual void unknown_slot25(); virtual void unknown_slot26();
+    virtual void unknown_slot27(); virtual void unknown_slot28(); virtual void unknown_slot29();
+    virtual void unknown_slot30(); virtual void unknown_slot31(); virtual void unknown_slot32();
+    virtual void unknown_slot33(); virtual void unknown_slot34(); virtual void unknown_slot35();
+    virtual void unknown_slot36(); virtual void unknown_slot37(); virtual void unknown_slot38();
+    virtual UnknownImage_00529300 *unknown_image_slot39();    // +0x9C
+    int unknown_frame_table_value_00529300(int frame);
+};
+
+int UnknownImageOwner_00529300::unknown_frame_table_value_00529300(int frame)
+{
+    UnknownImage_00529300 *image = unknown_image_slot39();
+    if (image != 0) {
+        UnknownFrame_00529300 *record = image->frames[frame % (image->unknown_count_b * image->unknown_count_a)];
+        if (record != 0) {
+            return unknown_table_7de4ec[record->unknown_29];
+        }
+    }
+    return 0;
+}
+
+
 // bool IsometricTileTypeClass::Is_Tile_Index_Valid(int tile, bool load) (0x00529340)
 
 bool IsometricTileTypeClass::Is_Tile_Index_Valid(int tile, bool load)
@@ -1299,6 +1358,83 @@ bool IsometricTileTypeClass::Get_Tile_Image(int tile, unsigned char **buffer, in
 }
 
 
+// 0x0052df40: function not yet identified
+//
+// Body: 90 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall FUN_0052df40(int param_1,int param_2,int *param_3,int *param_4)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0052df40 {
+
+void __fastcall FUN_0052df40(int param_1, int param_2, int *param_3, int *param_4)
+{
+    *param_3 = (param_1 * 0x3c) / 2;
+    *param_4 = (param_1 * 0x1e) / 2;
+    *param_3 = *param_3 + (param_2 * -0x3c) / 2;
+    *param_4 = *param_4 + (param_2 * 0x1e) / 2;
+    return;
+}
+
+}  // namespace seed_0052df40
+
+
+// int UnknownImageOwner_0052dfa0::unknown_frame_extent(int frame) -- 0x0052DFA0
+// Purpose: asks the object (virtual slot 39, +0x9C) for its image data and
+// returns entry +0x18 minus entry +0x04 of the given frame record when the
+// frame exists and its flag bit 0 (+0x24) is set; 0 otherwise. No direct
+// callers (alignment-bounded entry). Owner and record types not identified.
+struct UnknownFrame_0052dfa0 {
+    int unknown_00;
+    int unknown_04;
+    int unknown_08[4];
+    int unknown_18;
+    int unknown_1c[2];
+    unsigned char unknown_flags_24;
+};
+
+struct UnknownImage_0052dfa0 {
+    int unknown_count_a;
+    int unknown_count_b;
+    int unknown_08[2];
+    UnknownFrame_0052dfa0 *frames[1];    // +0x10
+};
+
+class UnknownImageOwner_0052dfa0 {
+public:
+    virtual void unknown_slot00(); virtual void unknown_slot01(); virtual void unknown_slot02();
+    virtual void unknown_slot03(); virtual void unknown_slot04(); virtual void unknown_slot05();
+    virtual void unknown_slot06(); virtual void unknown_slot07(); virtual void unknown_slot08();
+    virtual void unknown_slot09(); virtual void unknown_slot10(); virtual void unknown_slot11();
+    virtual void unknown_slot12(); virtual void unknown_slot13(); virtual void unknown_slot14();
+    virtual void unknown_slot15(); virtual void unknown_slot16(); virtual void unknown_slot17();
+    virtual void unknown_slot18(); virtual void unknown_slot19(); virtual void unknown_slot20();
+    virtual void unknown_slot21(); virtual void unknown_slot22(); virtual void unknown_slot23();
+    virtual void unknown_slot24(); virtual void unknown_slot25(); virtual void unknown_slot26();
+    virtual void unknown_slot27(); virtual void unknown_slot28(); virtual void unknown_slot29();
+    virtual void unknown_slot30(); virtual void unknown_slot31(); virtual void unknown_slot32();
+    virtual void unknown_slot33(); virtual void unknown_slot34(); virtual void unknown_slot35();
+    virtual void unknown_slot36(); virtual void unknown_slot37(); virtual void unknown_slot38();
+    virtual UnknownImage_0052dfa0 *unknown_image_slot39();    // +0x9C
+    int unknown_frame_extent_0052dfa0(int frame);
+};
+
+int UnknownImageOwner_0052dfa0::unknown_frame_extent_0052dfa0(int frame)
+{
+    UnknownImage_0052dfa0 *image = unknown_image_slot39();
+    if (image != 0 && frame < image->unknown_count_b * image->unknown_count_a) {
+        UnknownFrame_0052dfa0 *record = image->frames[frame];
+        if (record != 0 && (record->unknown_flags_24 & 1) != 0) {
+            return record->unknown_18 - record->unknown_04;
+        }
+    }
+    return 0;
+}
+
+
 // bool IsometricTileTypeClass::Create_And_Place(Cell const &cell, HouseClass *house) const (0x0052DFE0, slot 32)
 // Places a tile of this type at the cell (ObjectTypeClass slot 32: create
 // the object there); true when one was made.
@@ -1328,6 +1464,37 @@ ObjectClass *IsometricTileTypeClass::Create_One_Of(HouseClass *house) const
     }
     return new IsometricTileClass(ArrayIndex, unknown_cell_a52eac);
 }
+
+
+// 0x0052e070: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_0052e070(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0052e070 {
+
+extern "C" unsigned int DAT_00a52eb0;
+extern "C" unsigned int DAT_00a52eb4;
+extern "C" unsigned int DAT_00a52eb8;
+extern "C" unsigned int DAT_00a52ebc;
+extern "C" unsigned int DAT_00a6e38c;
+
+void  FUN_0052e070(void)
+{
+    DAT_00a6e38c = 0;
+    DAT_00a52eb0 = 0;
+    DAT_00a52eb4 = 0;
+    DAT_00a52eb8 = 0;
+    DAT_00a52ebc = 0;
+    return;
+}
+
+}  // namespace seed_0052e070
 
 
 // CoordStruct IsometricTileTypeClass::Coord_Fixup(CoordStruct const &coord) const (0x0052E090, slot 27)
@@ -1533,6 +1700,37 @@ int IsometricTileTypeClass::Fetch_Heap_ID() const
 }
 
 
+extern "C" void __cdecl release_52e6b0(void*);
+class Leaf_52e6b0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_52e6b0::get(unsigned int flags) { cleanup(); if (flags & 1) release_52e6b0(this); return this; }
+
+
+// 0x0052e700: function not yet identified
+//
+// Body: 27 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: uint __thiscall FUN_0052e700(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0052e700 {
+
+struct Owner_0052e700 { unsigned int FUN_0052e700(int param_2); };
+
+unsigned int Owner_0052e700::FUN_0052e700(int param_2)
+{
+    int param_1 = (int)this;
+    if (*(char *)(param_1 + 0xc) == '\0') {
+        return 0;
+    }
+    return (unsigned int)(param_2 - *(int *)(param_1 + 4)) >> 2;
+}
+
+}  // namespace seed_0052e700
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<unsigned short *>::Clear (0x0052E6D0; DynamicVectorClass<unsigned short *> vtable 0x007a524c slot 3).
 // VectorClass<unsigned short *>::Fetch(int) const (slot 6 of the DynamicVectorClass<unsigned short *> vtable 0x007A524C) (0x0052E720).
@@ -1543,6 +1741,26 @@ int IsometricTileTypeClass::Fetch_Heap_ID() const
 // VectorClass<unsigned short *>::ID_pointer (0x0052E8F0; VectorClass<unsigned short *> vtable 0x007a526c slot 5).
 // DynamicVectorClass<unsigned short *>::Resize (0x0052E910; DynamicVectorClass<unsigned short *> vtable 0x007a524c slot 2).
 // DynamicVectorClass<unsigned short *>::ID_object (0x0052E9C0; DynamicVectorClass<unsigned short *> vtable 0x007a524c slot 4).
+
+
+extern "C" unsigned char vtable_52ec50[]; extern "C" void __cdecl release_buffer_52ec50(void*); extern "C" void __cdecl release_object_52ec50(void*);
+class Leaf_52ec50 { public: void* get(unsigned int flags); };
+void* Leaf_52ec50::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_52ec50; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_52ec50((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_52ec50(this); return this; }
+
+
+extern "C" unsigned char vtable_52eca0[]; extern "C" void __cdecl release_buffer_52eca0(void*); extern "C" void __cdecl release_object_52eca0(void*);
+class Leaf_52eca0 { public: void* get(unsigned int flags); };
+void* Leaf_52eca0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_52eca0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_52eca0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_52eca0(this); return this; }
+
+
+extern "C" unsigned char vtable_52ecf0[]; extern "C" void __cdecl release_buffer_52ecf0(void*); extern "C" void __cdecl release_object_52ecf0(void*);
+class Leaf_52ecf0 { public: void* get(unsigned int flags); };
+void* Leaf_52ecf0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_52ecf0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_52ecf0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_52ecf0(this); return this; }
+
+
+extern "C" unsigned char vtable_52ed40[]; extern "C" void __cdecl release_buffer_52ed40(void*); extern "C" void __cdecl release_object_52ed40(void*);
+class Leaf_52ed40 { public: void* get(unsigned int flags); };
+void* Leaf_52ed40::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_52ed40; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_52ed40((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_52ed40(this); return this; }
 
 
 // VectorClass<unsigned short *>::VectorClass(unsigned, unsigned short * const *) (0x0052ED90): the

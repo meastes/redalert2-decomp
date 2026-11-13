@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1193,
+ "compile_group": 1009,
  "code": [
   {
    "symbol": "_$E2",
@@ -157,6 +157,12 @@
    "padding_bytes": 4
   },
   {
+   "symbol": "?FUN_00534340@seed_00534340@@YAXXZ",
+   "entry": "00534340",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "?Clear@?$DynamicVectorClass@PAVLaserDrawClass@@@@UAEXXZ",
    "entry": "00534350",
    "body_bytes": 42,
@@ -215,9 +221,21 @@
    "entry": "005345e0",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_534610@@QAEPAXI@Z",
+   "entry": "00534610",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_534660@@QAEPAXI@Z",
+   "entry": "00534660",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 6016,
+ "code_bytes": 6192,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -670,6 +688,30 @@
   {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_release_buffer_534610",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_534660",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_534610",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_534660",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_534610",
+   "address": "007a5434"
+  },
+  {
+   "symbol": "_vtable_534660",
+   "address": "007a5434"
   }
  ],
  "route": "A",
@@ -778,34 +820,30 @@
    "bytes": 38,
    "population": "population-1597",
    "bound": "own frozen bound (population-1597)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "00534340",
    "bytes": 1,
    "population": "population-130",
-   "source": "src/recovered/00534340.cpp",
-   "cause": "frozen in another population's inventory pass (population-130)"
+   "bound": "own frozen bound (population-130)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00534610",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_LaserDrawClass_ptr/00534610.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "00534660",
    "bytes": 73,
    "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_LaserDrawClass_ptr/00534660.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 38,
  "data_unproven": [
   {
@@ -816,8 +854,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 3,
-  "bytes": 147
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

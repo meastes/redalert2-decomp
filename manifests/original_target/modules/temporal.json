@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 799,
+ "compile_group": 736,
  "code": [
   {
    "symbol": "_$E2",
@@ -175,9 +175,27 @@
    "padding_bytes": 6
   },
   {
+   "symbol": "?FUN_006e25f0@seed_006e25f0@@YIXH@Z",
+   "entry": "006e25f0",
+   "body_bytes": 28,
+   "padding_bytes": 4
+  },
+  {
+   "symbol": "?FUN_006e2670@seed_006e2670@@YAXXZ",
+   "entry": "006e2670",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
    "symbol": "?Let_Go@TemporalClass@@QAEXXZ",
    "entry": "006e2680",
    "body_bytes": 98,
+   "padding_bytes": 14
+  },
+  {
+   "symbol": "?FUN_006e26f0@seed_006e26f0@@YIXH@Z",
+   "entry": "006e26f0",
+   "body_bytes": 18,
    "padding_bytes": 14
   },
   {
@@ -275,9 +293,21 @@
    "entry": "006e2d40",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_6e2d70@@QAEPAXI@Z",
+   "entry": "006e2d70",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_6e2dc0@@QAEPAXI@Z",
+   "entry": "006e2dc0",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 4160,
+ "code_bytes": 4400,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -620,7 +650,7 @@
    "address": "007f819c",
    "bytes": 24,
    "kind": "string",
-   "section": 117
+   "section": 123
   }
  ],
  "data_ranges": [],
@@ -1215,6 +1245,30 @@
   {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_release_buffer_6e2d70",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_6e2dc0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6e2d70",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6e2dc0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_6e2d70",
+   "address": "007ad2d4"
+  },
+  {
+   "symbol": "_vtable_6e2dc0",
+   "address": "007ad2d4"
   }
  ],
  "route": "A",
@@ -1310,17 +1364,44 @@
    "bytes": 38,
    "population": "population-1622",
    "bound": "own frozen bound (population-1622)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "006e25f0",
    "bytes": 28,
    "population": "population-3817",
-   "source": "src/recovered/006e25f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
+  {
+   "entry": "006e2670",
+   "bytes": 1,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "006e26f0",
+   "bytes": 18,
+   "population": "population-3817",
+   "bound": "own frozen bound (population-3817)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "006e2d70",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "006e2dc0",
+   "bytes": 73,
+   "population": "population-12",
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "kept",
    "entry": "006e2610",
@@ -1328,38 +1409,6 @@
    "population": "population-3536",
    "source": "src/recovered/classes/TemporalClass/TemporalClass_Release_Target_State_006e2610.cpp",
    "cause": "native fixup cannot be re-keyed unambiguously: its seed_0044d380 declaration line recurs in Let_Go_Of_Target (0x006E2500) of the same unit, and each carries its own native fixup"
-  },
-  {
-   "kind": "split",
-   "entry": "006e2670",
-   "bytes": 1,
-   "population": "population-3817",
-   "source": "src/recovered/006e2670.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
-   "entry": "006e26f0",
-   "bytes": 18,
-   "population": "population-3817",
-   "source": "src/recovered/006e26f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
-  {
-   "kind": "split",
-   "entry": "006e2d70",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_TemporalClass_ptr/006e2d70.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "006e2dc0",
-   "bytes": 73,
-   "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_TemporalClass_ptr/006e2dc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
   }
  ],
  "unit_functions": 52,
@@ -1415,8 +1464,8 @@
  ],
  "stand_in_reference_count": 7,
  "residual_split": {
-  "rows": 5,
-  "bytes": 193
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,

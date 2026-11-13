@@ -296,3 +296,13 @@ void RadBeam::unknown_636130()
 // VectorClass<RadBeam *>::ID_pointer (0x006364A0; VectorClass<RadBeam *> vtable 0x007a887c slot 5).
 // DynamicVectorClass<RadBeam *>::Resize (0x006364C0).
 // DynamicVectorClass<RadBeam *>::ID_object (0x00636570; DynamicVectorClass<RadBeam *> vtable 0x007a885c slot 4).
+
+
+extern "C" unsigned char vtable_6365a0[]; extern "C" void __cdecl release_buffer_6365a0(void*); extern "C" void __cdecl release_object_6365a0(void*);
+class Leaf_6365a0 { public: void* get(unsigned int flags); };
+void* Leaf_6365a0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6365a0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6365a0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6365a0(this); return this; }
+
+
+extern "C" unsigned char vtable_6365f0[]; extern "C" void __cdecl release_buffer_6365f0(void*); extern "C" void __cdecl release_object_6365f0(void*);
+class Leaf_6365f0 { public: void* get(unsigned int flags); };
+void* Leaf_6365f0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6365f0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6365f0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6365f0(this); return this; }

@@ -423,6 +423,42 @@ void __fastcall FactoryClass::Update_Rates(HouseClass *owner) {
 }
 
 
+class Leaf_4b9420 { public: unsigned char get(); };
+unsigned char Leaf_4b9420::get() { return *(unsigned char*)((char*)this + 0x58); }
+
+
+// 0x004b9430: function not yet identified
+//
+// Body: 8 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined1 __fastcall FUN_004b9430(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004b9430 {
+
+unsigned char __fastcall FUN_004b9430(int object_address)
+{
+    unsigned char previous_value;
+
+    previous_value = (unsigned char)(*(unsigned char *)(object_address + 0x59));
+    *(unsigned char *)(object_address + 0x59) = 0;
+    return previous_value;
+}
+
+}  // namespace seed_004b9430
+
+
+class Leaf_4b98f0 { public: unsigned int get(); };
+unsigned int Leaf_4b98f0::get() { return *(unsigned int*)((char*)this + 0x24); }
+
+
+class Leaf_4b9940 { public: unsigned int get(); };
+unsigned int Leaf_4b9940::get() { return *(unsigned int*)((char*)this + 0x64); }
+
+
 // int FactoryClass::Kind_Of() const (0x004B9F20, slot 11): RTTI_FACTORY (0x0C).
 
 int FactoryClass::Kind_Of() const
@@ -442,6 +478,38 @@ int FactoryClass::Size_Of() const
 // Compiler-generated scalar deleting destructor emitted with FactoryClass destructor.
 
 
+// 0x004ba060: function not yet identified
+//
+// Owner: DynamicVectorClass<TechnoTypeClass *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
+// Body: 42 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void __fastcall FUN_004ba060(int param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004ba060 {
+
+extern void  FUN_00781d3b(unsigned int allocation_address);
+
+void __fastcall Clear_004ba060(int vector_address)
+{
+    *(unsigned int *)(vector_address + 0x10) = 0;
+    if ((*(int *)(vector_address + 4) != 0) && (*(char *)(vector_address + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(vector_address + 4)));
+        *(unsigned int *)(vector_address + 4) = 0;
+    }
+    *(unsigned char *)(vector_address + 0xd) = 0;
+    *(unsigned int *)(vector_address + 8) = 0;
+    return;
+}
+
+}  // namespace seed_004ba060
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<TechnoTypeClass *>::Fetch (0x004BA0B0; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 6).
 // VectorClass<TechnoTypeClass *>::operator equal (0x004BA0C0; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 1).
@@ -451,3 +519,18 @@ int FactoryClass::Size_Of() const
 // VectorClass<TechnoTypeClass *>::ID_pointer (0x004BA220; VectorClass<TechnoTypeClass *> vtable 0x007a0f64 slot 5).
 // DynamicVectorClass<TechnoTypeClass *>::Resize (0x004BA240; DynamicVectorClass<TechnoTypeClass *> vtable 0x007a0f44 slot 2).
 // DynamicVectorClass<TechnoTypeClass *>::ID_object (0x004BA2F0; DynamicVectorClass<TechnoTypeClass *> vtable 0x007a0f44 slot 4).
+
+
+extern "C" unsigned char vtable_4ba320[]; extern "C" void __cdecl release_buffer_4ba320(void*); extern "C" void __cdecl release_object_4ba320(void*);
+class Leaf_4ba320 { public: void* get(unsigned int flags); };
+void* Leaf_4ba320::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4ba320; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4ba320((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4ba320(this); return this; }
+
+
+extern "C" unsigned char vtable_4ba370[]; extern "C" void __cdecl release_buffer_4ba370(void*); extern "C" void __cdecl release_object_4ba370(void*);
+class Leaf_4ba370 { public: void* get(unsigned int flags); };
+void* Leaf_4ba370::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4ba370; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4ba370((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4ba370(this); return this; }
+
+
+extern "C" unsigned char table_4ba3c0[]; extern "C" void* __cdecl storage_4ba3c0(unsigned int);
+class Storage_4ba3c0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4ba3c0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4ba3c0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4ba3c0(requested << 2); owns=1; } return this; }

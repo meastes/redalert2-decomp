@@ -9,8 +9,14 @@
   "/G5",
   "/Gy"
  ],
- "compile_group": 1346,
+ "compile_group": 1098,
  "code": [
+  {
+   "symbol": "?get@Leaf_431020@@QAEXXZ",
+   "entry": "00431020",
+   "body_bytes": 23,
+   "padding_bytes": 9
+  },
   {
    "symbol": "??0BitFontClass@@QAE@PBD@Z",
    "entry": "00431040",
@@ -42,10 +48,34 @@
    "padding_bytes": 14
   },
   {
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "entry": "00431430",
+   "body_bytes": 16,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Set_Shadow_Color@BitFontClass@@QAEGG@Z",
+   "entry": "00431440",
+   "body_bytes": 16,
+   "padding_bytes": 0
+  },
+  {
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "entry": "00431450",
+   "body_bytes": 13,
+   "padding_bytes": 3
+  },
+  {
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "entry": "00431460",
    "body_bytes": 51,
    "padding_bytes": 13
+  },
+  {
+   "symbol": "?Set_Bold_004314a0@Owner_004314a0@seed_004314a0@@QAEEE@Z",
+   "entry": "004314a0",
+   "body_bytes": 13,
+   "padding_bytes": 3
   },
   {
    "symbol": "?Get_Text_Area@BitFontClass@@QAE_NPBGPAH1H@Z",
@@ -60,10 +90,28 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?Bold_String_Pixel_Width_004316b0@Owner_004316b0@seed_004316b0@@QAEIII@Z",
+   "entry": "004316b0",
+   "body_bytes": 88,
+   "padding_bytes": 8
+  },
+  {
    "symbol": "?Chars_In_Width@BitFontClass@@QBEHPBGHHH@Z",
    "entry": "00431710",
    "body_bytes": 331,
    "padding_bytes": 5
+  },
+  {
+   "symbol": "?Bold_Text_Dimensions_00431860@Owner_00431860@seed_00431860@@QAEXIIII@Z",
+   "entry": "00431860",
+   "body_bytes": 86,
+   "padding_bytes": 10
+  },
+  {
+   "symbol": "?Set_Tab_Width_004318c0@Owner_004318c0@seed_004318c0@@QAEII@Z",
+   "entry": "004318c0",
+   "body_bytes": 13,
+   "padding_bytes": 3
   },
   {
    "symbol": "?Set_Tab_Origin@BitFontClass@@QAEXH@Z",
@@ -144,14 +192,14 @@
    "padding_bytes": 14
   }
  ],
- "code_bytes": 4304,
+ "code_bytes": 4608,
  "data": [
   {
    "symbol": "??_7BitFontClass@@6B@",
    "address": "0079c788",
    "bytes": 4,
    "kind": "vtable",
-   "section": 3
+   "section": 5
   }
  ],
  "data_ranges": [],
@@ -167,30 +215,6 @@
  ],
  "failures": [],
  "references_in": [
-  {
-   "site": "004316b0",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
-   "target": "004314b0",
-   "function_entry": true
-  },
-  {
-   "site": "004316b0",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
-   "target": "004314b0",
-   "function_entry": true
-  },
-  {
-   "site": "00431860",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
-   "target": "004314b0",
-   "function_entry": true
-  },
-  {
-   "site": "00431860",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
-   "target": "004314b0",
-   "function_entry": true
-  },
   {
    "site": "006e7240",
    "symbol": "?String_Pixel_Width@BitFontClass@@QBEHPBGH@Z",
@@ -271,8 +295,20 @@
   },
   {
    "site": "00497830",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "00497830",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "00497830",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -475,8 +511,20 @@
   },
   {
    "site": "0042da20",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "0042da20",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "0042da20",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -504,6 +552,12 @@
    "function_entry": true
   },
   {
+   "site": "0072d990",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
+   "function_entry": true
+  },
+  {
    "site": "00536c70",
    "symbol": "?Get_Text_Area@BitFontClass@@QAE_NPBGPAH1H@Z",
    "target": "004314b0",
@@ -523,14 +577,38 @@
   },
   {
    "site": "006a5460",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "006a5460",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "006a5460",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
+   "function_entry": true
+  },
+  {
+   "site": "00682140",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
    "function_entry": true
   },
   {
    "site": "00682140",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "00682140",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -564,9 +642,27 @@
    "function_entry": true
   },
   {
+   "site": "00432b00",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
+   "function_entry": true
+  },
+  {
+   "site": "00432b00",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
+   "function_entry": true
+  },
+  {
    "site": "00432bb0",
    "symbol": "?Set_Tab_Origin@BitFontClass@@QAEXH@Z",
    "target": "004318d0",
+   "function_entry": true
+  },
+  {
+   "site": "0069b500",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -649,8 +745,20 @@
   },
   {
    "site": "005fdf40",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "005fdf40",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "005fdf40",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -661,8 +769,20 @@
   },
   {
    "site": "005fe020",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "005fe020",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "005fe020",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -673,8 +793,20 @@
   },
   {
    "site": "005fe1b0",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "005fe1b0",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
+   "function_entry": true
+  },
+  {
+   "site": "005fe1b0",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -709,11 +841,23 @@
   },
   {
    "site": "0046e250",
+   "symbol": "?Set_Clipping@BitFontClass@@QAEEE@Z",
+   "target": "00431450",
+   "function_entry": true
+  },
+  {
+   "site": "0046e250",
    "symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z",
    "target": "00431460",
    "function_entry": true
   },
   {
+   "site": "0046e250",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
+   "function_entry": true
+  },
+  {
    "site": "005ead20",
    "symbol": "?String_Pixel_Width@BitFontClass@@QBEHPBGH@Z",
    "target": "00431690",
@@ -723,6 +867,12 @@
    "site": "005ead20",
    "symbol": "?String_Pixel_Width@BitFontClass@@QBEHPBGH@Z",
    "target": "00431690",
+   "function_entry": true
+  },
+  {
+   "site": "0072d560",
+   "symbol": "?Set_Color@BitFontClass@@QAEGG@Z",
+   "target": "00431430",
    "function_entry": true
   },
   {
@@ -810,6 +960,14 @@
    "address": "0063cf20"
   },
   {
+   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
+   "address": "004314b0"
+  },
+  {
+   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
+   "address": "004314b0"
+  },
+  {
    "symbol": "?unknown_rgb_ab6849@@3VRGBClass@@A",
    "address": "00ab6849"
   },
@@ -863,72 +1021,57 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "00431020",
    "bytes": 23,
    "population": "population-09",
-   "source": "src/recovered/00431020.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
+   "bound": "own frozen bound (population-09)"
   },
   {
-   "kind": "split",
    "entry": "00431430",
    "bytes": 16,
    "population": "population-3771",
-   "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Color_00431430.cpp",
-   "cause": "frozen in another population's inventory pass (population-3771)"
+   "bound": "own frozen bound (population-3771)"
   },
   {
-   "kind": "split",
    "entry": "00431440",
    "bytes": 16,
    "population": "population-3771",
-   "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Shadow_Color_00431440.cpp",
-   "cause": "frozen in another population's inventory pass (population-3771)"
+   "bound": "own frozen bound (population-3771)"
   },
   {
-   "kind": "split",
    "entry": "00431450",
    "bytes": 13,
    "population": "population-3771",
-   "source": "src/recovered/classes/BitFontClass/BitFontClass_Set_Clipping_00431450.cpp",
-   "cause": "frozen in another population's inventory pass (population-3771)"
+   "bound": "own frozen bound (population-3771)"
   },
   {
-   "kind": "split",
    "entry": "004314a0",
    "bytes": 13,
    "population": "population-3817",
-   "source": "src/recovered/004314a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
+   "bound": "own frozen bound (population-3817)"
   },
   {
-   "kind": "split",
    "entry": "004316b0",
    "bytes": 88,
    "population": "population-124",
-   "source": "src/recovered/004316b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-124)"
+   "bound": "own frozen bound (population-124)"
   },
   {
-   "kind": "split",
    "entry": "00431860",
    "bytes": 86,
    "population": "population-124",
-   "source": "src/recovered/00431860.cpp",
-   "cause": "frozen in another population's inventory pass (population-124)"
+   "bound": "own frozen bound (population-124)"
   },
   {
-   "kind": "split",
    "entry": "004318c0",
    "bytes": 13,
    "population": "population-3817",
-   "source": "src/recovered/004318c0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3817)"
-  },
+   "bound": "own frozen bound (population-3817)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "004321b0",
@@ -942,30 +1085,6 @@
  "data_unproven": [],
  "stand_in_references": [
   {
-   "site": "004316b0",
-   "target": "004314b0",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
-   "module_symbol": "?Get_Text_Area@BitFontClass@@QAE_NPBGPAH1H@Z"
-  },
-  {
-   "site": "004316b0",
-   "target": "004314b0",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_004316b0@@QAEIPAGPAH1H@Z",
-   "module_symbol": "?Get_Text_Area@BitFontClass@@QAE_NPBGPAH1H@Z"
-  },
-  {
-   "site": "00431860",
-   "target": "004314b0",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
-   "module_symbol": "?Get_Text_Area@BitFontClass@@QAE_NPBGPAH1H@Z"
-  },
-  {
-   "site": "00431860",
-   "target": "004314b0",
-   "symbol": "?Get_Text_Area_004314b0@Callee_004314b0@seed_00431860@@QAEIPAGPAH1H@Z",
-   "module_symbol": "?Get_Text_Area@BitFontClass@@QAE_NPBGPAH1H@Z"
-  },
-  {
    "site": "005ae560",
    "target": "00431460",
    "symbol": "?Set_Clip_431460@unknown_bit_font_84e9e8@@QAEXPBURECT@@@Z",
@@ -978,10 +1097,10 @@
    "module_symbol": "?Set_Clip_Box@BitFontClass@@QAEXPBUtagRECT@@@Z"
   }
  ],
- "stand_in_reference_count": 6,
+ "stand_in_reference_count": 2,
  "residual_split": {
-  "rows": 9,
-  "bytes": 342
+  "rows": 1,
+  "bytes": 74
  },
  "residual_flipped": {
   "rows": 0,

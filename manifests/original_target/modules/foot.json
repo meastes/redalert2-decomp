@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1150,
+ "compile_group": 966,
  "code": [
   {
    "symbol": "_$E2",
@@ -457,6 +457,12 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?get@Leaf_4c9bc0@@QAEXII@Z",
+   "entry": "004c9bc0",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?Limbo@FootClass@@UAE_NXZ",
    "entry": "004c9bd0",
    "body_bytes": 310,
@@ -703,6 +709,18 @@
    "padding_bytes": 14
   },
   {
+   "symbol": "?get@Leaf_4cd060@@QAEXI@Z",
+   "entry": "004cd060",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "?get@Leaf_4cd070@@QAEXI@Z",
+   "entry": "004cd070",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?unknown_slot202@FootClass@@UAE_NXZ",
    "entry": "004cd080",
    "body_bytes": 53,
@@ -757,10 +775,40 @@
    "padding_bytes": 15
   },
   {
+   "symbol": "?get@Leaf_4cd9b0@@QAEXXZ",
+   "entry": "004cd9b0",
+   "body_bytes": 15,
+   "padding_bytes": 1
+  },
+  {
    "symbol": "?unknown_slot268@FootClass@@UAEHPBUUnknownSlot268Arg@@@Z",
    "entry": "004cd9c0",
    "body_bytes": 188,
    "padding_bytes": 4
+  },
+  {
+   "symbol": "?FUN_004cda80@seed_004cda80@@YIXH@Z",
+   "entry": "004cda80",
+   "body_bytes": 31,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "?FUN_004cdaa0@seed_004cdaa0@@YI_NH@Z",
+   "entry": "004cdaa0",
+   "body_bytes": 15,
+   "padding_bytes": 1
+  },
+  {
+   "symbol": "?get@Leaf_4cdab0@@QAEEXZ",
+   "entry": "004cdab0",
+   "body_bytes": 7,
+   "padding_bytes": 9
+  },
+  {
+   "symbol": "?get@Leaf_4cdac0@@QAEIXZ",
+   "entry": "004cdac0",
+   "body_bytes": 7,
+   "padding_bytes": 9
   },
   {
    "symbol": "?unknown_slot273@FootClass@@UAE?AUCoordStruct@@XZ",
@@ -773,6 +821,12 @@
    "entry": "004cdb60",
    "body_bytes": 107,
    "padding_bytes": 5
+  },
+  {
+   "symbol": "?FUN_004cdbd0@seed_004cdbd0@@YI_NH@Z",
+   "entry": "004cdbd0",
+   "body_bytes": 15,
+   "padding_bytes": 1
   },
   {
    "symbol": "?unknown_slot277@FootClass@@UAE_NXZ",
@@ -793,10 +847,28 @@
    "padding_bytes": 9
   },
   {
+   "symbol": "?get@Leaf_4cddd0@@QAEHXZ",
+   "entry": "004cddd0",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
+   "symbol": "?get@Leaf_4cdde0@@QAEEXZ",
+   "entry": "004cdde0",
+   "body_bytes": 3,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?unknown_slot162@TechnoClass@@UAE?AUUnknownFacingDir@@XZ",
    "entry": "004cddf0",
    "body_bytes": 29,
    "padding_bytes": 3
+  },
+  {
+   "symbol": "?get@Leaf_4cde10@@QAEPAXI@Z",
+   "entry": "004cde10",
+   "body_bytes": 30,
+   "padding_bytes": 2
   },
   {
    "symbol": "?Clear@?$DynamicVectorClass@PAVAbstractClass@@@@UAEXXZ",
@@ -817,6 +889,12 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?FUN_004cde90@seed_004cde90@@YIHPAH@Z",
+   "entry": "004cde90",
+   "body_bytes": 22,
+   "padding_bytes": 10
+  },
+  {
    "symbol": "?Clear@?$DynamicVectorClass@PAVFootClass@@@@UAEXXZ",
    "entry": "004cdeb0",
    "body_bytes": 42,
@@ -835,10 +913,22 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?get@Leaf_4cdf30@@QAEPAXI@Z",
+   "entry": "004cdf30",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "?Release_Held@?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@QAEXXZ",
    "entry": "004cdf80",
    "body_bytes": 13,
    "padding_bytes": 3
+  },
+  {
+   "symbol": "?get@Leaf_4cdf90@@QAEPAXI@Z",
+   "entry": "004cdf90",
+   "body_bytes": 73,
+   "padding_bytes": 7
   },
   {
    "symbol": "??8?$VectorClass@PAVAbstractClass@@@@UBE_NABV0@@Z",
@@ -931,13 +1021,37 @@
    "padding_bytes": 3
   },
   {
+   "symbol": "?FUN_004ce940@seed_004ce940@@YAXXZ",
+   "entry": "004ce940",
+   "body_bytes": 1,
+   "padding_bytes": 15
+  },
+  {
+   "symbol": "?get@Leaf_4ce9f0@@QAEPAXI@Z",
+   "entry": "004ce9f0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_4cea40@@QAEPAXI@Z",
+   "entry": "004cea40",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Storage_4ceb90@@QAEPAXIPAI@Z",
+   "entry": "004ceb90",
+   "body_bytes": 74,
+   "padding_bytes": 6
+  },
+  {
    "symbol": "?Delete@?$DynamicVectorClass@PAVFootClass@@@@QAE_NH@Z",
    "entry": "004cebe0",
    "body_bytes": 49,
    "padding_bytes": 15
   }
  ],
- "code_bytes": 48448,
+ "code_bytes": 49120,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1035,21 +1149,21 @@
    "address": "0079c280",
    "bytes": 8,
    "kind": "table",
-   "section": 374
+   "section": 380
   },
   {
    "symbol": "__real@8@3ffbccccccccccccd000",
    "address": "0079c570",
    "bytes": 8,
    "kind": "table",
-   "section": 372
+   "section": 378
   },
   {
    "symbol": "__real@8@3fffc000000000000000",
    "address": "0079d568",
    "bytes": 8,
    "kind": "table",
-   "section": 347
+   "section": 349
   },
   {
    "symbol": "__real@8@3ffec000000000000000",
@@ -1133,21 +1247,21 @@
    "address": "007a17d0",
    "bytes": 32,
    "kind": "vtable",
-   "section": 331
+   "section": 333
   },
   {
    "symbol": "__real@8@3ffc9999999999999800",
    "address": "007a17f0",
    "bytes": 8,
    "kind": "table",
-   "section": 373
+   "section": 379
   },
   {
    "symbol": "??_7?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@",
    "address": "007a17f8",
    "bytes": 32,
    "kind": "vtable",
-   "section": 466
+   "section": 504
   },
   {
    "symbol": "??_R1M@?0A@A@INoticeSource@@8",
@@ -1413,56 +1527,56 @@
    "address": "007b8688",
    "bytes": 24,
    "kind": "rtti",
-   "section": 326
+   "section": 328
   },
   {
    "symbol": "??_R2?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86a0",
    "bytes": 5,
    "kind": "rtti",
-   "section": 327
+   "section": 329
   },
   {
    "symbol": "??_R3?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86a8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 328
+   "section": 330
   },
   {
    "symbol": "??_R4?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@",
    "address": "007b86b8",
    "bytes": 20,
    "kind": "rtti",
-   "section": 330
+   "section": 332
   },
   {
    "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86d0",
    "bytes": 24,
    "kind": "rtti",
-   "section": 461
+   "section": 499
   },
   {
    "symbol": "??_R2?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86e8",
    "bytes": 9,
    "kind": "rtti",
-   "section": 462
+   "section": 500
   },
   {
    "symbol": "??_R3?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@8",
    "address": "007b86f8",
    "bytes": 16,
    "kind": "rtti",
-   "section": 463
+   "section": 501
   },
   {
    "symbol": "??_R4?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@6B@",
    "address": "007b8708",
    "bytes": 20,
    "kind": "rtti",
-   "section": 465
+   "section": 503
   },
   {
    "symbol": "??_R0?AVINoticeSink@@@8",
@@ -1609,14 +1723,14 @@
    "address": "007d82d0",
    "bytes": 108,
    "kind": "rtti",
-   "section": 329
+   "section": 331
   },
   {
    "symbol": "??_R0?AV?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@@8",
    "address": "007d8340",
    "bytes": 115,
    "kind": "rtti",
-   "section": 464
+   "section": 502
   }
  ],
  "data_ranges": [],
@@ -2221,12 +2335,6 @@
    "function_entry": true
   },
   {
-   "site": "004cde10",
-   "symbol": "?cleanup@Leaf_4cde10@@QAEXXZ",
-   "target": "004c2cb0",
-   "function_entry": true
-  },
-  {
    "site": "00508710",
    "symbol": "?Save@FootClass@@UAGJPAUIStream@@H@Z",
    "target": "004c9fe0",
@@ -2557,6 +2665,18 @@
    "function_entry": true
   },
   {
+   "site": "006f0630",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006f0c50",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
    "site": "006c20b0",
    "symbol": "?Clear@?$VectorClass@PAVAbstractClass@@@@UAEXXZ",
    "target": "004ce0d0",
@@ -2593,6 +2713,12 @@
    "function_entry": true
   },
   {
+   "site": "00509590",
+   "symbol": "?Unknown_004CD9B0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
    "site": "006fd630",
    "symbol": "?unknown_slot261@FootClass@@UAE_N_N0@Z",
    "target": "004c6f10",
@@ -2626,6 +2752,12 @@
    "site": "005089d0",
    "symbol": "?unknown_slot288@FootClass@@UAEXXZ",
    "target": "004ca880",
+   "function_entry": true
+  },
+  {
+   "site": "00507530",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
    "function_entry": true
   },
   {
@@ -2743,6 +2875,12 @@
    "function_entry": true
   },
   {
+   "site": "00709890",
+   "symbol": "?Unknown_004CD9B0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
    "site": "00519960",
    "symbol": "?Clear@?$VectorClass@PAVAbstractClass@@@@UAEXXZ",
    "target": "004ce0d0",
@@ -2791,6 +2929,18 @@
    "function_entry": true
   },
   {
+   "site": "0067a7a0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a4850",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
    "site": "004296f0",
    "symbol": "?unknown_4cafb0@FootClass@@QBENXZ",
    "target": "004cafb0",
@@ -2809,9 +2959,27 @@
    "function_entry": true
   },
   {
+   "site": "004f65a0",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "target": "004ceb90",
+   "function_entry": true
+  },
+  {
+   "site": "006fe610",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "target": "004cde90",
+   "function_entry": true
+  },
+  {
    "site": "006fe610",
    "symbol": "?unknown_slot93@FootClass@@UAEXH@Z",
    "target": "004c7220",
+   "function_entry": true
+  },
+  {
+   "site": "006fe610",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
    "function_entry": true
   },
   {
@@ -2875,6 +3043,12 @@
    "function_entry": true
   },
   {
+   "site": "00500550",
+   "symbol": "?unknown_slot67@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+   "target": "004c9bc0",
+   "function_entry": true
+  },
+  {
    "site": "006d3400",
    "symbol": "?unknown_4c82a0@FootClass@@QAEHPAVAbstractClass@@@Z",
    "target": "004c82a0",
@@ -2884,12 +3058,24 @@
    "site": "006d3400",
    "symbol": "?unknown_4c82a0@FootClass@@QAEHPAVAbstractClass@@@Z",
    "target": "004c82a0",
+   "function_entry": true
+  },
+  {
+   "site": "00447260",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
    "function_entry": true
   },
   {
    "site": "00429b60",
    "symbol": "?unknown_4cafb0@FootClass@@QBENXZ",
    "target": "004cafb0",
+   "function_entry": true
+  },
+  {
+   "site": "006f0000",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
    "function_entry": true
   },
   {
@@ -2911,6 +3097,54 @@
    "function_entry": true
   },
   {
+   "site": "004141c0",
+   "symbol": "?unknown_slot67@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+   "target": "004c9bc0",
+   "function_entry": true
+  },
+  {
+   "site": "006765b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006765b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a05f0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a05f0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006d4400",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "target": "004ceb90",
+   "function_entry": true
+  },
+  {
+   "site": "00676f60",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a1000",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
    "site": "006785c0",
    "symbol": "?unknown_4c3000@FootClass@@QAE_NVCell@@HH@Z",
    "target": "004c3000",
@@ -2924,6 +3158,30 @@
   },
   {
    "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
    "symbol": "?unknown_4c3000@FootClass@@QAE_NVCell@@HH@Z",
    "target": "004c3000",
    "function_entry": true
@@ -2932,6 +3190,24 @@
    "site": "006785c0",
    "symbol": "?unknown_4c3000@FootClass@@QAE_NVCell@@HH@Z",
    "target": "004c3000",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "006785c0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
    "function_entry": true
   },
   {
@@ -2948,6 +3224,30 @@
   },
   {
    "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
    "symbol": "?unknown_4c3000@FootClass@@QAE_NVCell@@HH@Z",
    "target": "004c3000",
    "function_entry": true
@@ -2956,6 +3256,24 @@
    "site": "004a2670",
    "symbol": "?unknown_4c3000@FootClass@@QAE_NVCell@@HH@Z",
    "target": "004c3000",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "004a2670",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
    "function_entry": true
   },
   {
@@ -2996,6 +3314,12 @@
   },
   {
    "site": "007025a0",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "target": "004cde90",
+   "function_entry": true
+  },
+  {
+   "site": "007025a0",
    "symbol": "?unknown_4cb830@FootClass@@QAE_NH_N@Z",
    "target": "004cb830",
    "function_entry": true
@@ -3025,9 +3349,57 @@
    "function_entry": true
   },
   {
+   "site": "007025a0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "00700e70",
+   "symbol": "?unknown_slot67@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+   "target": "004c9bc0",
+   "function_entry": true
+  },
+  {
    "site": "00428cf0",
    "symbol": "?unknown_4cafb0@FootClass@@QBENXZ",
    "target": "004cafb0",
+   "function_entry": true
+  },
+  {
+   "site": "006c1f10",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "target": "004ceb90",
+   "function_entry": true
+  },
+  {
+   "site": "006c1f10",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "target": "004ceb90",
+   "function_entry": true
+  },
+  {
+   "site": "007053f0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "target": "004cd9b0",
+   "function_entry": true
+  },
+  {
+   "site": "007053f0",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "target": "004cde90",
+   "function_entry": true
+  },
+  {
+   "site": "007053f0",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "target": "004cde90",
+   "function_entry": true
+  },
+  {
+   "site": "007053f0",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "target": "004cde90",
    "function_entry": true
   },
   {
@@ -3389,6 +3761,10 @@
   {
    "symbol": "?Exit_Object@TechnoClass@@UAEHPAV1@@Z",
    "address": "006d4880"
+  },
+  {
+   "symbol": "?FUN_00795940@seed_004cde90@@YGXI@Z",
+   "address": "00795940"
   },
   {
    "symbol": "?Fall_From_Height@ObjectClass@@UAEXXZ",
@@ -4005,6 +4381,10 @@
   {
    "symbol": "?_com_issue_error@@YGXJ@Z",
    "address": "00795940"
+  },
+  {
+   "symbol": "?cleanup@Leaf_4cde10@@QAEXXZ",
+   "address": "004c2cb0"
   },
   {
    "symbol": "?unknown_47c300@UnknownCellClass@@QAE_NH@Z",
@@ -4843,6 +5223,50 @@
    "address": "0078298a"
   },
   {
+   "symbol": "_release_4cde10",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_4cdf30",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_4cdf90",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_4ce9f0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_4cea40",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_4cdf30",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_4cdf90",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_4ce9f0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_4cea40",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_storage_4ceb90",
+   "address": "00782017"
+  },
+  {
+   "symbol": "_table_4ceb90",
+   "address": "007a179c"
+  },
+  {
    "symbol": "_unknown_uuid_ILocomotion_7ce600",
    "address": "007ce600"
   },
@@ -4861,6 +5285,22 @@
   {
    "symbol": "_unknown_uuid_IUnknown_7ce610",
    "address": "007ce610"
+  },
+  {
+   "symbol": "_vtable_4cdf30",
+   "address": "007a179c"
+  },
+  {
+   "symbol": "_vtable_4cdf90",
+   "address": "007a179c"
+  },
+  {
+   "symbol": "_vtable_4ce9f0",
+   "address": "007a1254"
+  },
+  {
+   "symbol": "_vtable_4cea40",
+   "address": "007a1254"
   }
  ],
  "route": "A",
@@ -5110,6 +5550,139 @@
    "bytes": 285,
    "population": "population-2187",
    "bound": "own frozen bound (population-2187)"
+  },
+  {
+   "entry": "004c9bc0",
+   "bytes": 3,
+   "population": "population-4352",
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cd060",
+   "bytes": 3,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cd070",
+   "bytes": 3,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cd9b0",
+   "bytes": 15,
+   "population": "population-4352",
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cda80",
+   "bytes": 31,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdaa0",
+   "bytes": 15,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdab0",
+   "bytes": 7,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdac0",
+   "bytes": 7,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdbd0",
+   "bytes": 15,
+   "population": "population-42",
+   "bound": "own frozen bound (population-42)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cddd0",
+   "bytes": 3,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdde0",
+   "bytes": 3,
+   "population": "population-09",
+   "bound": "own frozen bound (population-09)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cde10",
+   "bytes": 30,
+   "population": "population-4352",
+   "bound": "own frozen bound (population-4352)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cde90",
+   "bytes": 22,
+   "population": "population-45",
+   "bound": "own frozen bound (population-45)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdf30",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cdf90",
+   "bytes": 73,
+   "population": "population-12",
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004ce940",
+   "bytes": 1,
+   "population": "population-67",
+   "bound": "own frozen bound (population-67)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004ce9f0",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004cea40",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "004ceb90",
+   "bytes": 74,
+   "population": "population-22",
+   "bound": "own frozen bound (population-22)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
  "residuals": [
@@ -5119,111 +5692,7 @@
    "bytes": 56,
    "population": "population-02",
    "source": "src/recovered/classes/FootClass/004c7ac0.cpp",
-   "cause": "frozen in another population's inventory pass (population-02)"
-  },
-  {
-   "kind": "split",
-   "entry": "004c9bc0",
-   "bytes": 3,
-   "population": "population-4352",
-   "source": "src/recovered/classes/FootClass/004c9bc0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cd060",
-   "bytes": 3,
-   "population": "population-09",
-   "source": "src/recovered/004cd060.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cd070",
-   "bytes": 3,
-   "population": "population-09",
-   "source": "src/recovered/004cd070.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cd9b0",
-   "bytes": 15,
-   "population": "population-4352",
-   "source": "src/recovered/004cd9b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cda80",
-   "bytes": 31,
-   "population": "population-42",
-   "source": "src/recovered/004cda80.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cdaa0",
-   "bytes": 15,
-   "population": "population-42",
-   "source": "src/recovered/004cdaa0.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cdab0",
-   "bytes": 7,
-   "population": "population-09",
-   "source": "src/recovered/004cdab0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cdac0",
-   "bytes": 7,
-   "population": "population-09",
-   "source": "src/recovered/004cdac0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cdbd0",
-   "bytes": 15,
-   "population": "population-42",
-   "source": "src/recovered/004cdbd0.cpp",
-   "cause": "frozen in another population's inventory pass (population-42)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cddd0",
-   "bytes": 3,
-   "population": "population-09",
-   "source": "src/recovered/classes/ObjectClass/004cddd0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cdde0",
-   "bytes": 3,
-   "population": "population-09",
-   "source": "src/recovered/classes/MissionClass/004cdde0.cpp",
-   "cause": "frozen in another population's inventory pass (population-09)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cde10",
-   "bytes": 30,
-   "population": "population-4352",
-   "source": "src/recovered/classes/FootClass/004cde10.cpp",
-   "cause": "frozen in another population's inventory pass (population-4352)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cde90",
-   "bytes": 22,
-   "population": "population-45",
-   "source": "src/recovered/004cde90.cpp",
-   "cause": "frozen in another population's inventory pass (population-45)"
+   "cause": "held by population-02; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -5235,27 +5704,11 @@
   },
   {
    "kind": "split",
-   "entry": "004cdf30",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/DynamicVectorClass_AbstractClass_ptr/004cdf30.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cdf90",
-   "bytes": 73,
-   "population": "population-12",
-   "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/004cdf90.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
-  },
-  {
-   "kind": "split",
    "entry": "004ce210",
    "bytes": 80,
    "population": "population-19",
    "source": "src/recovered/004ce210.cpp",
-   "cause": "frozen in another population's inventory pass (population-19)"
+   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   },
   {
    "kind": "split",
@@ -5323,14 +5776,6 @@
   },
   {
    "kind": "split",
-   "entry": "004ce940",
-   "bytes": 1,
-   "population": "population-67",
-   "source": "src/recovered/004ce940.cpp",
-   "cause": "frozen in another population's inventory pass (population-67)"
-  },
-  {
-   "kind": "split",
    "entry": "004ce950",
    "bytes": 87,
    "population": "population-1683",
@@ -5344,22 +5789,6 @@
    "population": "population-4442",
    "source": "src/recovered/classes/DynamicVectorClass_CellDistribution/DynamicVectorClass_CellDistribution_ID_object_004ce9b0.cpp",
    "cause": "frozen in another population's inventory pass (population-4442)"
-  },
-  {
-   "kind": "split",
-   "entry": "004ce9f0",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_FootClass_ptr/004ce9f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "004cea40",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/DynamicVectorClass_FootClass_ptr/004cea40.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
   },
   {
    "kind": "split",
@@ -5384,14 +5813,6 @@
    "population": "population-3307",
    "source": "src/recovered/classes/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/DynamicVectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr_scalar_deleting_destructor_004ceb30.cpp",
    "cause": "frozen in another population's inventory pass (population-3307)"
-  },
-  {
-   "kind": "split",
-   "entry": "004ceb90",
-   "bytes": 74,
-   "population": "population-22",
-   "source": "src/recovered/classes/VectorClass_AbstractClass_ptr/004ceb90.cpp",
-   "cause": "frozen in another population's inventory pass (population-22)"
   }
  ],
  "unit_functions": 191,
@@ -5411,22 +5832,280 @@
  ],
  "stand_in_references": [
   {
-   "site": "004cde10",
-   "target": "004c2cb0",
-   "symbol": "?cleanup@Leaf_4cde10@@QAEXXZ",
-   "module_symbol": "??1FootClass@@UAE@XZ"
-  },
-  {
    "site": "00508f30",
    "target": "004c4c30",
    "symbol": "?unknown_4c4c30@FootClass@@QAEXXZ",
    "module_symbol": "?unknown_slot304@FootClass@@UAEXXZ"
+  },
+  {
+   "site": "006f0630",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006f0c50",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "00509590",
+   "target": "004cd9b0",
+   "symbol": "?Unknown_004CD9B0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "00507530",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "00709890",
+   "target": "004cd9b0",
+   "symbol": "?Unknown_004CD9B0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "0067a7a0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a4850",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004f65a0",
+   "target": "004ceb90",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "module_symbol": "?get@Storage_4ceb90@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "006fe610",
+   "target": "004cde90",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "module_symbol": "?FUN_004cde90@seed_004cde90@@YIHPAH@Z"
+  },
+  {
+   "site": "006fe610",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "00500550",
+   "target": "004c9bc0",
+   "symbol": "?unknown_slot67@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+   "module_symbol": "?get@Leaf_4c9bc0@@QAEXII@Z"
+  },
+  {
+   "site": "00447260",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006f0000",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004141c0",
+   "target": "004c9bc0",
+   "symbol": "?unknown_slot67@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+   "module_symbol": "?get@Leaf_4c9bc0@@QAEXII@Z"
+  },
+  {
+   "site": "006765b0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006765b0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a05f0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a05f0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006d4400",
+   "target": "004ceb90",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "module_symbol": "?get@Storage_4ceb90@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "00676f60",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a1000",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "006785c0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "004a2670",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "007025a0",
+   "target": "004cde90",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "module_symbol": "?FUN_004cde90@seed_004cde90@@YIHPAH@Z"
+  },
+  {
+   "site": "007025a0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "00700e70",
+   "target": "004c9bc0",
+   "symbol": "?unknown_slot67@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z",
+   "module_symbol": "?get@Leaf_4c9bc0@@QAEXII@Z"
+  },
+  {
+   "site": "006c1f10",
+   "target": "004ceb90",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "module_symbol": "?get@Storage_4ceb90@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "006c1f10",
+   "target": "004ceb90",
+   "symbol": "??0?$VectorClass@PAVAbstractClass@@@@QAE@IPBQAVAbstractClass@@@Z",
+   "module_symbol": "?get@Storage_4ceb90@@QAEPAXIPAI@Z"
+  },
+  {
+   "site": "007053f0",
+   "target": "004cd9b0",
+   "symbol": "?unknown_4cd9b0@FootClass@@QAEXXZ",
+   "module_symbol": "?get@Leaf_4cd9b0@@QAEXXZ"
+  },
+  {
+   "site": "007053f0",
+   "target": "004cde90",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "module_symbol": "?FUN_004cde90@seed_004cde90@@YIHPAH@Z"
+  },
+  {
+   "site": "007053f0",
+   "target": "004cde90",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "module_symbol": "?FUN_004cde90@seed_004cde90@@YIHPAH@Z"
+  },
+  {
+   "site": "007053f0",
+   "target": "004cde90",
+   "symbol": "?Unit_Checked_Locomotor_004cde90@@YIPAUILocomotion@@ABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z",
+   "module_symbol": "?FUN_004cde90@seed_004cde90@@YIHPAH@Z"
   }
  ],
- "stand_in_reference_count": 2,
+ "stand_in_reference_count": 45,
  "residual_split": {
-  "rows": 35,
-  "bytes": 1787
+  "rows": 16,
+  "bytes": 1263
  },
  "residual_flipped": {
   "rows": 0,

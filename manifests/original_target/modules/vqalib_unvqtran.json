@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1169,
+ "compile_group": 985,
  "code": [
   {
    "symbol": "?UnVQ2_C0_4x4_KEY@@YAXPAE00KKK@Z",
@@ -90,7 +90,7 @@
    "bytes": 1101,
    "population": "population-4047",
    "source": "src/recovered/VQA32/unvq_UnVQ2_C0_4x4_TRANS_0077d940.cpp",
-   "cause": "frozen in another population's inventory pass (population-4047)"
+   "cause": "held by population-4047; not joined: differs under the unit's state (689 bytes differ)"
   }
  ],
  "unit_functions": 6,

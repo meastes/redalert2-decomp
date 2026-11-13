@@ -106,3 +106,88 @@ CCINIClass unknown_ini_839740;  // 0x00839740
 
 // atexit destructor (0x0040E150, _$E) of unknown_ini_839740: emitted by the definition in
 // ArtINI_init_0040de40.cpp; no source of its own.
+
+
+class Leaf_40e160 { public: unsigned int get(); };
+unsigned int Leaf_40e160::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = ecx; ecx = 0; *(unsigned int*)(eax + 4) = ecx; *(unsigned int*)(eax + 8) = ecx; *(unsigned int*)(eax) = 0x79aafc; return eax; }
+
+
+// 0x0040e180: function not yet identified
+//
+// Body: 75 bytes (frozen inventory bound).
+// Referenced from 25 sites (unconditional call).
+// Ghidra prototype: void __thiscall FUN_0040e180(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0040e180 {
+
+struct Owner_0040e180 { void FUN_0040e180(int param_2); };
+
+void Owner_0040e180::FUN_0040e180(int param_2)
+{
+    int param_1 = (int)this;
+    unsigned int uVar1;
+
+    if (((param_2 != 0) && (*(int *)(param_2 + 4) != 0)) && (*(int *)(param_2 + 8) != 0)) {
+        *(int *)(*(int *)(param_2 + 8) + 4) = *(int *)(param_2 + 4);
+        *(unsigned int *)(*(int *)(param_2 + 4) + 8) = *(unsigned int *)(param_2 + 8);
+        *(unsigned int *)(param_2 + 8) = 0;
+        *(unsigned int *)(param_2 + 4) = 0;
+    }
+    uVar1 = (unsigned int)(*(unsigned int *)(param_1 + 4));
+    *(int *)(param_2 + 8) = param_1;
+    *(unsigned int *)(param_2 + 4) = uVar1;
+    if (*(int *)(param_1 + 4) != 0) {
+        *(int *)(*(int *)(param_1 + 4) + 8) = param_2;
+    }
+    *(int *)(param_1 + 4) = param_2;
+    return;
+}
+
+}  // namespace seed_0040e180
+
+
+// 0x0040e1d0: function not yet identified
+//
+// Body: 69 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_0040e1d0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0040e1d0 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+extern "C" void* PTR_FUN_0079aafc;
+
+struct Owner_0040e1d0 { unsigned int * FUN_0040e1d0(unsigned char param_2); };
+
+unsigned int * Owner_0040e1d0::FUN_0040e1d0(unsigned char param_2)
+{
+    unsigned int * param_1 = (unsigned int *)this;
+    *param_1 = (unsigned int)(&PTR_FUN_0079aafc);
+    if (((param_1 != (unsigned int *)0x0) && (param_1[1] != 0)) && (param_1[2] != 0)) {
+        *(unsigned int *)(param_1[2] + 4) = param_1[1];
+        *(unsigned int *)(param_1[1] + 8) = param_1[2];
+        param_1[2] = 0;
+        param_1[1] = 0;
+    }
+    if ((param_2 & 1) != 0) {
+        FUN_00781d3b((unsigned int)(param_1));
+    }
+    return param_1;
+}
+
+}  // namespace seed_0040e1d0
+
+
+extern "C" void __cdecl release_40e2e0(void*);
+class Leaf_40e2e0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_40e2e0::get(unsigned int flags) { cleanup(); if (flags & 1) release_40e2e0(this); return this; }

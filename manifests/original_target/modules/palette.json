@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1157,
+ "compile_group": 973,
  "code": [
   {
    "symbol": "??0SchemeNode@@QAE@PBDPAV?$DynamicVectorClass@PAVColorScheme@@@@@Z",
@@ -265,6 +265,18 @@
    "padding_bytes": 13
   },
   {
+   "symbol": "?get@Leaf_6055a0@@QAEPAXI@Z",
+   "entry": "006055a0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_6055f0@@QAEPAXI@Z",
+   "entry": "006055f0",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "??_E?$DynamicVectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z",
    "entry": "00605640",
    "body_bytes": 163,
@@ -361,6 +373,12 @@
    "padding_bytes": 10
   },
   {
+   "symbol": "?get@Leaf_605d80@@QAEIII@Z",
+   "entry": "00605d80",
+   "body_bytes": 31,
+   "padding_bytes": 1
+  },
+  {
    "symbol": "??_G?$VectorClass@U?$HashObject@VHashString@@PAVSchemeNode@@@@@@UAEPAXI@Z",
    "entry": "00605e30",
    "body_bytes": 73,
@@ -373,7 +391,7 @@
    "padding_bytes": 3
   }
  ],
- "code_bytes": 9968,
+ "code_bytes": 10160,
  "data": [
   {
    "symbol": "??_7?$DynamicVectorClass@VHSVClass@@@@6B@",
@@ -401,7 +419,7 @@
    "address": "007a7bf4",
    "bytes": 32,
    "kind": "vtable",
-   "section": 160
+   "section": 166
   },
   {
    "symbol": "??_R1A@?0A@A@?$VectorClass@PAD@@8",
@@ -443,21 +461,21 @@
    "address": "007b73e4",
    "bytes": 5,
    "kind": "rtti",
-   "section": 185
+   "section": 191
   },
   {
    "symbol": "??_R3?$VectorClass@PAD@@8",
    "address": "007b73f0",
    "bytes": 16,
    "kind": "rtti",
-   "section": 186
+   "section": 192
   },
   {
    "symbol": "??_R4?$VectorClass@PAD@@6B@",
    "address": "007b7400",
    "bytes": 20,
    "kind": "rtti",
-   "section": 187
+   "section": 193
   },
   {
    "symbol": "??_R1A@?0A@A@?$VectorClass@VHSVClass@@@@8",
@@ -611,21 +629,21 @@
    "address": "007bf914",
    "bytes": 5,
    "kind": "rtti",
-   "section": 157
+   "section": 163
   },
   {
    "symbol": "??_R3?$VectorClass@VHSVClass@@@@8",
    "address": "007bf920",
    "bytes": 16,
    "kind": "rtti",
-   "section": 158
+   "section": 164
   },
   {
    "symbol": "??_R4?$VectorClass@VHSVClass@@@@6B@",
    "address": "007bf930",
    "bytes": 20,
    "kind": "rtti",
-   "section": 159
+   "section": 165
   },
   {
    "symbol": "??_R0?AV?$VectorClass@PAD@@@8",
@@ -1150,6 +1168,10 @@
    "address": "0079ab68"
   },
   {
+   "symbol": "?target@Call_605d80_0@@QAEII@Z",
+   "address": "004e1180"
+  },
+  {
    "symbol": "?unknown_palette_837e10@@3VPaletteClass@@A",
    "address": "00837e10"
   },
@@ -1160,6 +1182,30 @@
   {
    "symbol": "__strupr",
    "address": "007961e4"
+  },
+  {
+   "symbol": "_release_buffer_6055a0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_6055f0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6055a0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6055f0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_6055a0",
+   "address": "007a7bb8"
+  },
+  {
+   "symbol": "_vtable_6055f0",
+   "address": "007a7bb8"
   }
  ],
  "route": "A",
@@ -1243,6 +1289,27 @@
    "bytes": 107,
    "population": "population-3294",
    "bound": "own frozen bound (population-3294)"
+  },
+  {
+   "entry": "006055a0",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "006055f0",
+   "bytes": 73,
+   "population": "population-12",
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00605d80",
+   "bytes": 31,
+   "population": "population-03",
+   "bound": "own frozen bound (population-03)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
  "residuals": [
@@ -1260,7 +1327,7 @@
    "bytes": 48,
    "population": "population-3716",
    "source": "src/recovered/classes/PaletteClass/PaletteClass_constructor_00603020.cpp",
-   "cause": "frozen in another population's inventory pass (population-3716)"
+   "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(31) : error C2838: illegal qualified name in member declaration"
   },
   {
    "kind": "split",
@@ -1268,7 +1335,7 @@
    "bytes": 36,
    "population": "population-3716",
    "source": "src/recovered/classes/PaletteClass/PaletteClass_operator_equal_00603050.cpp",
-   "cause": "frozen in another population's inventory pass (population-3716)"
+   "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(30) : error C2039: '==' : is not a member of 'PaletteClass'"
   },
   {
    "kind": "split",
@@ -1276,7 +1343,7 @@
    "bytes": 26,
    "population": "population-3716",
    "source": "src/recovered/classes/PaletteClass/PaletteClass_operator_assign_00603080.cpp",
-   "cause": "frozen in another population's inventory pass (population-3716)"
+   "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(40) : error C2838: illegal qualified name in member declaration"
   },
   {
    "kind": "split",
@@ -1292,7 +1359,7 @@
    "bytes": 65,
    "population": "population-3716",
    "source": "src/recovered/classes/PaletteClass/PaletteClass_Adjust_006030d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3716)"
+   "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(50) : error C2628: 'SchemeNode' followed by 'void' is illegal (did you forget a ';'?)"
   },
   {
    "kind": "split",
@@ -1308,7 +1375,7 @@
    "bytes": 75,
    "population": "population-3716",
    "source": "src/recovered/classes/PaletteClass/PaletteClass_Partial_Adjust_00603160.cpp",
-   "cause": "frozen in another population's inventory pass (population-3716)"
+   "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(33) : error C2838: illegal qualified name in member declaration"
   },
   {
    "kind": "split",
@@ -1316,7 +1383,7 @@
    "bytes": 69,
    "population": "population-3716",
    "source": "src/recovered/classes/PaletteClass/PaletteClass_Closest_Color_006031b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3716)"
+   "cause": "held by population-3716; not joined: does not compile in the unit: accepted.cpp(45) : error C2628: 'SchemeNode' followed by 'int' is illegal (did you forget a ';'?)"
   },
   {
    "kind": "split",
@@ -1325,30 +1392,6 @@
    "population": "population-36",
    "source": "src/recovered/containers/ConstructArrayStorageExtension_006051f0.cpp",
    "cause": "frozen in another population's inventory pass (population-36)"
-  },
-  {
-   "kind": "split",
-   "entry": "006055a0",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_ColorScheme_ptr/006055a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
-  },
-  {
-   "kind": "split",
-   "entry": "006055f0",
-   "bytes": 73,
-   "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_ColorScheme_ptr/006055f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
-  },
-  {
-   "kind": "split",
-   "entry": "00605d80",
-   "bytes": 31,
-   "population": "population-03",
-   "source": "src/recovered/00605d80.cpp",
-   "cause": "frozen in another population's inventory pass (population-03)"
   },
   {
    "kind": "split",
@@ -1381,8 +1424,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 14,
-  "bytes": 943
+  "rows": 11,
+  "bytes": 766
  },
  "residual_flipped": {
   "rows": 0,

@@ -4,8 +4,8 @@
     "id": "population-2854",
     "inventory_sha256": "f78333c7cfd86911f0f0d857e2cdfa5caee4ad9fdd949b9d69b7767f25a031a5",
     "gaps_sha256": "34fc2dd60a38a16663859f31a7bfe84a7596fb537c2d0c263970e70605657b4b",
-    "historical_population_sha256": "35818ee3c76ff84b73274a5893153a04ccdd405f84f8d15a524be9ebd3ab91fd",
-    "historical_acceptance_sha256": "98ccec27f53c7d245a522ba3a769ed9e78675fa1c2f7d771538c7344d9f196cc"
+    "historical_population_sha256": "9ac91d95360dc16b80976fb0dd000eab3f259cae7f772e2f427ad49aa898fb5d",
+    "historical_acceptance_sha256": "090e41ec0c5fdf391b5da69e0e6cd112ec3a302ef04527fd9fe3120cd06f7705"
   },
   "references": {
     "??_V@YAXPAX@Z": 7871803,
@@ -7934,9 +7934,165 @@
     "??_R0?AVWDTState@@@8": 8372688,
     "??_R0?AVWinModemClass@@@8": 8374768,
     "??_R0?AVPlayerProfile@@@8": 8376904,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "_release_buffer_491340": 7871803,
+    "_release_object_491340": 7871803,
+    "_vtable_491340": 7988604,
+    "_release_buffer_491390": 7871803,
+    "_release_object_491390": 7871803,
+    "_vtable_491390": 7988604,
+    "_storage_4913e0": 7872535,
+    "_table_4913e0": 7988604,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "__ramp_corners": 8339828
   },
   "regions": [
+    {
+      "entry": 4789056,
+      "method": "491340",
+      "symbol": "?get@Leaf_491340@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_491340@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "670f20c6b8994c8cdce643cb71bb00f86d402b1cde50060ce9912519c7f34937",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "d182fefa511346c46a5920946a3522333ed6024ddec26bee2517e502f66a1a27",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_491340",
+          "target": 7988604,
+          "addend": 0,
+          "resolved": 7988604
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_491340",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3082718
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_491340",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3082683
+        }
+      ],
+      "source": "src/recovered/coopcamp.cpp",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
+      "source_order": 243168,
+      "population": "population-2854",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4789136,
+      "method": "491390",
+      "symbol": "?get@Leaf_491390@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_491390@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "5cf78eddb4c8d97dcc2307c0ad65cbe99818a12c8212c976f0b49d65954dedd0",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "bc444a5ab09508da38e7000febd361f6e0b8035be7c831c31cfb66b92011eddc",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_491390",
+          "target": 7988604,
+          "addend": 0,
+          "resolved": 7988604
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_491390",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3082638
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_491390",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 3082603
+        }
+      ],
+      "source": "src/recovered/coopcamp.cpp",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
+      "source_order": 243169,
+      "population": "population-2854",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4789216,
+      "method": "4913e0",
+      "symbol": "?get@Storage_4913e0@@QAEPAXIPAI@Z",
+      "symbol_prefix": "?get@Storage_4913e0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 74,
+      "body_sha256": "7752b590481c953d54b9832b004021d04be8f359b401618b8c67a29d299a5d48",
+      "padding_bytes": 6,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "bb0b59e3680d615d5d4a906401200777de2a751eb681755dce4e2d8992dac936",
+      "relocations": [
+        {
+          "offset": 26,
+          "kind": 6,
+          "symbol": "_table_4913e0",
+          "target": 7988604,
+          "addend": 0,
+          "resolved": 7988604
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "_storage_4913e0",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 3083261
+        }
+      ],
+      "source": "src/recovered/coopcamp.cpp",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
+      "source_order": 243170,
+      "population": "population-2854",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-16"
+    },
     {
       "entry": 4776272,
       "method": "0048e150",
@@ -7972,7 +8128,7 @@
           "resolved": 3095475
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -7998,7 +8154,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "8f80daf1d0cf709be0dd005b8c07e867fc77f664f1c7c92dec671fbb2ad12d62",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -8024,7 +8180,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "c442ec128ec7d56719a199df9e217bae407db6f9c4bc1ca82969b46ceb1f932e",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -8050,7 +8206,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "57e4653c0e6895308fb526ce5a2c1d378fa1b657f1dd05968ceb8e98edcb8723",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -8076,7 +8232,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "7bbae94c1550b7a4a6127d24e8bc2bfca49bb15bc6c8782db0a2e289e02d58b1",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -8102,7 +8258,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "88cd9461d822856e3267d826f261db78852ef6891e85c88f7dca70278ee3d322",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -8128,7 +8284,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "5a9774be17d1ad510e0e850a8e8eda732d12621447c35aead857a6550f77c5dd",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -8154,7 +8310,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "cc754ad1e591edd09a7f29be43c3ffcb35ff1d94a43f8ab1910878a18181bb2c",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -8180,7 +8336,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "07ab3c6535210f5176015bbbbc3793877f054f6fd32d530dbfdeb79de9a73861",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -8223,7 +8379,7 @@
           "resolved": 8721776
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -8249,7 +8405,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "e2edae307e812e9cc1f0f89c387884ac829fdf13762471b60656f882283f9421",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -8292,7 +8448,7 @@
           "resolved": 2539594
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -8335,7 +8491,7 @@
           "resolved": 2539341
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -8530,7 +8686,7 @@
           "resolved": 4294410852
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -8845,7 +9001,7 @@
           "resolved": 4294576196
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -9512,7 +9668,7 @@
           "resolved": 4294574882
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -10203,7 +10359,7 @@
           "resolved": 3090372
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -10334,7 +10490,7 @@
           "resolved": 3089953
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -10360,7 +10516,7 @@
       "full_extent_bytes": 160,
       "full_extent_sha256": "c20de3612b0abb328ba8e53c533ec86e814018f9c6464ab0a9eeecfe25a1eae7",
       "relocations": [],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -10491,7 +10647,7 @@
           "resolved": 3088910
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -10806,7 +10962,7 @@
           "resolved": 4294571245
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11073,7 +11229,7 @@
           "resolved": 4294403170
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11428,7 +11584,7 @@
           "resolved": 4294570517
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -11503,7 +11659,7 @@
           "resolved": 2537855
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -11602,7 +11758,7 @@
           "resolved": 8720752
         }
       ],
-      "source_sha256": "f972af972cd90d649493eb202311524fcd68d18c88a1c4d7a5589c28f3ac58b0",
+      "source_sha256": "66e0d5c56a0a5a8a30c4774258175099733f65ae5d1d5757b9af3e8cd66418ad",
       "source": "src/recovered/coopcamp.cpp",
       "population": "population-2854",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",

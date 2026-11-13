@@ -643,6 +643,34 @@ int __fastcall VoxClass::Find_Index(char const *name)
 }
 
 
+// 0x00716690: function not yet identified
+//
+// Body: 33 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: bool __fastcall FUN_00716690(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_00716690 {
+
+extern "C" unsigned int DAT_00ad0934;
+extern "C" int DAT_00ad0940;
+
+bool __fastcall FUN_00716690(int param_1)
+{
+    if ((param_1 >= 0) && (param_1 < DAT_00ad0940)) {
+        return *(int *)(*(int *)(DAT_00ad0934 + param_1 * 4) + 0x48) == 2;
+    }
+    return true;
+}
+
+}  // namespace seed_00716690
+
+
 // VoxClass *VoxClass::Find(char const *name) (0x007166C0): the VoxClass of a
 // name; 0 for a null name, "<none>" or no match.
 
@@ -659,6 +687,35 @@ VoxClass *__fastcall VoxClass::Find(char const *name)
 }
 
 
+// 0x00716720: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: char * __fastcall FUN_00716720(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_00716720 {
+
+extern "C" unsigned int DAT_00ad0934;
+extern "C" int DAT_00ad0940;
+extern "C" char s__none__007cdecc[];
+
+char * __fastcall FUN_00716720(int param_1)
+{
+    if ((param_1 != -1) && (param_1 < DAT_00ad0940)) {
+        return *(char **)(DAT_00ad0934 + param_1 * 4);
+    }
+    return s__none__007cdecc;
+}
+
+}  // namespace seed_00716720
+
+
 // int VoxClass::Index_Of(VoxClass *vox) (0x00716740): the index of a VoxClass
 // in the unit's list, -1 for none.
 
@@ -670,6 +727,26 @@ int __fastcall VoxClass::Index_Of(VoxClass *vox)
         }
     }
     return -1;
+}
+
+
+// void *UnknownOwner_00716770::unknown_select() -- 0x00716770
+// Purpose: the member at +0x35 normally, the one at +0x2C while the flag
+// at 0x00AD0958 is set.
+// Assumptions: owner and members unidentified (sound area).
+
+extern int unknown_flag_ad0958;
+
+struct UnknownOwner_00716770 {
+    char unknown_00[0x2C];
+    char unknown_2c[0x35 - 0x2C];           // +0x2C
+    char unknown_35[1];                     // +0x35
+    void *unknown_select();
+};
+
+void *UnknownOwner_00716770::unknown_select()
+{
+    return unknown_flag_ad0958 == 0 ? unknown_35 : unknown_2c;
 }
 
 
@@ -756,6 +833,10 @@ void Taunt_Unblock()
 }
 
 
+class Leaf_716940 { public: void get(); };
+void Leaf_716940::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(0xad0878); eax = (eax) + 1; *(unsigned int*)(0xad0878) = eax; }
+
+
 // void Unknown_00716950() (0x00716950): counts the speech block down, not
 // below 0.
 
@@ -792,6 +873,30 @@ void Speech_Reset()
 }
 
 
+// void unknown_tick_sound() -- 0x007169F0
+// Purpose: runs 0x00407F20 on the object at 0x00AD095C when there is one,
+// then counts 0x00AD08C8 down to 0.
+// Assumptions: sound area; names are hypotheses.
+
+struct UnknownSound_007169f0 {
+    void unknown_call_407f20();             // 0x00407F20
+};
+extern UnknownSound_007169f0 *unknown_object_ad095c;
+extern volatile int unknown_countdown_ad08c8;
+
+void unknown_tick_sound()
+{
+    if (unknown_object_ad095c != 0) {
+        unknown_object_ad095c->unknown_call_407f20();
+    }
+    if (unknown_countdown_ad08c8 != 0) {
+        if (--unknown_countdown_ad08c8 < 0) {
+            unknown_countdown_ad08c8 = 0;
+        }
+    }
+}
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<VoxClass *>::Clear (0x00716A20; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 3).
 // DynamicVectorClass<VoxClass *>::ID_pointer (0x00716A50; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 5).
@@ -803,3 +908,13 @@ void Speech_Reset()
 // VectorClass<VoxClass *>::ID_pointer (0x00716BE0; VectorClass<VoxClass *> vtable 0x007aea04 slot 5).
 // DynamicVectorClass<VoxClass *>::Resize (0x00716C00; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 2).
 // DynamicVectorClass<VoxClass *>::ID_object (0x00716CB0; DynamicVectorClass<VoxClass *> vtable 0x007ae9e4 slot 4).
+
+
+extern "C" unsigned char vtable_716ce0[]; extern "C" void __cdecl release_buffer_716ce0(void*); extern "C" void __cdecl release_object_716ce0(void*);
+class Leaf_716ce0 { public: void* get(unsigned int flags); };
+void* Leaf_716ce0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_716ce0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_716ce0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_716ce0(this); return this; }
+
+
+extern "C" unsigned char vtable_716d30[]; extern "C" void __cdecl release_buffer_716d30(void*); extern "C" void __cdecl release_object_716d30(void*);
+class Leaf_716d30 { public: void* get(unsigned int flags); };
+void* Leaf_716d30::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_716d30; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_716d30((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_716d30(this); return this; }

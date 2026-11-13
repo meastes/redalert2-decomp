@@ -330,6 +330,11 @@ void __fastcall LightSourceClass::Unknown_00537830(int time, bool force)
 }
 
 
+class Target_537b50 { public: unsigned int target(unsigned int p0); };
+class Leaf_537b50 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_537b50::get(unsigned int a1) { return ((Target_537b50*)(this))->target((unsigned int)(a1)); }
+
+
 // HRESULT LightSourceClass::GetClassID(GUID *clsid) (0x00537B60, slot 3)
 
 HRESULT __stdcall LightSourceClass::GetClassID(GUID *clsid)
@@ -356,6 +361,43 @@ HRESULT __stdcall LightSourceClass::Load(IStream *stream)
 }
 
 
+// 0x00537bf0: function not yet identified
+//
+// Owner: LightSourceClass, virtual slot 6 (vtable +0x18) (from RTTI/vtables).
+// Body: 29 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: int FUN_00537bf0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00537bf0 {
+
+extern unsigned int __stdcall FUN_004100c0(int, int, int);
+
+int __stdcall FUN_00537bf0(unsigned int param_1, unsigned int param_2, unsigned int param_3)
+{
+    int iVar1;
+
+    iVar1 = (int)(FUN_004100c0((int)(param_1), (int)(param_2), (int)(param_3)));
+    if (iVar1 >= 0) {
+        iVar1 = (int)(0);
+    }
+    return iVar1;
+}
+
+}  // namespace seed_00537bf0
+
+
+class Leaf_537c10 { public: unsigned int get(); };
+unsigned int Leaf_537c10::get() { return 0x4c; }
+
+
+class Leaf_537c20 { public: unsigned int get(); };
+unsigned int Leaf_537c20::get() { return 0x36; }
+
+
 // LightSourceClass scalar deleting destructor (0x00537C30): compiler generated (the destructor expanded inline); no source of its own.
 
 
@@ -363,6 +405,38 @@ HRESULT __stdcall LightSourceClass::Load(IStream *stream)
 // DynamicVectorClass<LightSourceClass *>::Clear (0x00537CE0; DynamicVectorClass<LightSourceClass *> vtable 0x007a54b4 slot 3).
 // DynamicVectorClass<LightSourceClass *>::ID_pointer (0x00537D10; DynamicVectorClass<LightSourceClass *> vtable 0x007a54b4 slot 5).
 // VectorClass<LightSourceClass *>::Fetch (0x00537D30; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 6).
+
+
+// 0x00537d40: function not yet identified
+//
+// Owner: DynamicVectorClass<LightSourceClass::PendingCellClass *>, virtual slot 3 (vtable +0xc) (from RTTI/vtables).
+// Body: 42 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void __fastcall FUN_00537d40(int param_1)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00537d40 {
+
+extern void  FUN_00781d3b(unsigned int param_1);
+
+void __fastcall FUN_00537d40(int param_1)
+{
+    *(unsigned int *)(param_1 + 0x10) = 0;
+    if ((*(int *)(param_1 + 4) != 0) && (*(char *)(param_1 + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(*(int *)(param_1 + 4)));
+        *(unsigned int *)(param_1 + 4) = 0;
+    }
+    *(unsigned char *)(param_1 + 0xd) = 0;
+    *(unsigned int *)(param_1 + 8) = 0;
+    return;
+}
+
+}  // namespace seed_00537d40
 
 
 // DynamicVectorClass<LightSourceClass::PendingCellClass *>::ID(PendingCellClass * const *) (0x00537D70)
@@ -386,3 +460,23 @@ HRESULT __stdcall LightSourceClass::Load(IStream *stream)
 // VectorClass<LightSourceClass::PendingCellClass *>::ID_pointer (0x00538160; VectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a5514 slot 5).
 // DynamicVectorClass<LightSourceClass::PendingCellClass *>::Resize (0x00538180; DynamicVectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a54f4 slot 2).
 // DynamicVectorClass<LightSourceClass::PendingCellClass *>::ID_object (0x00538230; DynamicVectorClass<LightSourceClass::PendingCellClass *> vtable 0x007a54f4 slot 4).
+
+
+extern "C" unsigned char vtable_538260[]; extern "C" void __cdecl release_buffer_538260(void*); extern "C" void __cdecl release_object_538260(void*);
+class Leaf_538260 { public: void* get(unsigned int flags); };
+void* Leaf_538260::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_538260; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_538260((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_538260(this); return this; }
+
+
+extern "C" unsigned char vtable_5382b0[]; extern "C" void __cdecl release_buffer_5382b0(void*); extern "C" void __cdecl release_object_5382b0(void*);
+class Leaf_5382b0 { public: void* get(unsigned int flags); };
+void* Leaf_5382b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5382b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5382b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5382b0(this); return this; }
+
+
+extern "C" unsigned char vtable_538300[]; extern "C" void __cdecl release_buffer_538300(void*); extern "C" void __cdecl release_object_538300(void*);
+class Leaf_538300 { public: void* get(unsigned int flags); };
+void* Leaf_538300::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_538300; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_538300((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_538300(this); return this; }
+
+
+extern "C" unsigned char vtable_538350[]; extern "C" void __cdecl release_buffer_538350(void*); extern "C" void __cdecl release_object_538350(void*);
+class Leaf_538350 { public: void* get(unsigned int flags); };
+void* Leaf_538350::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_538350; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_538350((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_538350(this); return this; }

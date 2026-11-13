@@ -116,6 +116,32 @@ void __fastcall Mono_View_Page(int page)
 }
 
 
+// 0x0059da20: function not yet identified
+//
+// Body: 27 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 Mono_Window_Is_Active_0059da20(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059da20 {
+
+extern "C" char mono_requested_00a70f09;
+extern "C" char mono_enabled_00a70f0a;
+
+unsigned int  Mono_Window_Is_Active_0059da20(void)
+{
+    if ((mono_enabled_00a70f0a == '\0') && (mono_requested_00a70f09 == '\0')) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_0059da20
+
+
 // void Mono_Clear_All_Pages() (0x0059DAD0)
 
 void Mono_Clear_All_Pages()
@@ -330,6 +356,93 @@ void MonoClass::Clear()
 }
 
 
+// 0x0059e220: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void unknown_empty_0059e220(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e220 {
+
+void  unknown_empty_0059e220(void)
+{
+    return;
+}
+
+}  // namespace seed_0059e220
+
+
+// 0x0059e230: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_get_2718_0059e230(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e230 {
+
+unsigned int __fastcall unknown_get_2718_0059e230(int self)
+{
+    return *(unsigned int *)(self + 0x2718);
+}
+
+}  // namespace seed_0059e230
+
+
+// 0x0059e260: function not yet identified
+//
+// Body: 43 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall unknown_set_2724_0059e260(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5 )
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e260 {
+
+struct Owner_0059e260 { void unknown_set_2724_0059e260(unsigned int a, unsigned int b, unsigned int c, unsigned int d); };
+
+void Owner_0059e260::unknown_set_2724_0059e260(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+{
+    int self = (int)this;
+    *(unsigned int *)(self + 0x2724) = a;
+    *(unsigned int *)(self + 0x2728) = b;
+    *(unsigned int *)(self + 0x272c) = c;
+    *(unsigned int *)(self + 0x2730) = d;
+    return;
+}
+
+}  // namespace seed_0059e260
+
+
+// 0x0059e2e0: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 __fastcall unknown_get_2734_0059e2e0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e2e0 {
+
+unsigned char __fastcall unknown_get_2734_0059e2e0(int self)
+{
+    return *(unsigned char *)(self + 0x2734);
+}
+
+}  // namespace seed_0059e2e0
+
+
 // void MonoClass::View() (0x0059E2F0)
 // Shows this window: a window that was not on display is cleared first.
 
@@ -343,6 +456,34 @@ void MonoClass::View()
         Refresh(0, 0, 80, 25);
     }
 }
+
+
+// 0x0059e370: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall Set_Default_Attribute_0059e370(int param_1,undefined4 param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e370 {
+
+extern "C" char mono_enabled_00a70f0a;
+
+struct Owner_0059e370 { void Set_Default_Attribute_0059e370(unsigned int attrib); };
+
+void Owner_0059e370::Set_Default_Attribute_0059e370(unsigned int attrib)
+{
+    int self = (int)this;
+    if (mono_enabled_00a70f0a != '\0') {
+        *(unsigned int *)(self + 10000) = attrib;
+    }
+    return;
+}
+
+}  // namespace seed_0059e370
 
 
 // void MonoClass::Fill_Attrib(int x, int y, int width, int height, int attribute) (0x0059E390)
@@ -513,6 +654,84 @@ void MonoClass::Text_Print(char const *text, int x, int y, int attribute)
 }
 
 
+// 0x0059e8e0: function not yet identified
+//
+// Body: 114 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall Text_Print_0059e8e0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5 )
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e8e0 {
+
+struct Callee_0059e6d0 { void Print_0059e6d0(char *); };
+extern unsigned int  sprintf_007820f4(int, int, int);
+extern "C" unsigned int text_print_format_007e2af0;
+extern "C" char mono_enabled_00a70f0a;
+
+struct Owner_0059e8e0 { void Text_Print_0059e8e0(unsigned int text, unsigned int x, unsigned int y, unsigned int attrib); };
+
+void Owner_0059e8e0::Text_Print_0059e8e0(unsigned int text, unsigned int x, unsigned int y, unsigned int attrib)
+{
+    int self = (int)this;
+    unsigned char buffer [1024];
+
+    if (mono_enabled_00a70f0a != '\0') {
+        *(unsigned int *)(self + 0x271c) = x;
+        *(unsigned int *)(self + 0x2720) = y;
+        if (mono_enabled_00a70f0a != '\0') {
+            *(unsigned int *)(self + 10000) = attrib;
+        }
+        sprintf_007820f4((int)(buffer), (int)(&text_print_format_007e2af0), (int)(text));
+        ((Callee_0059e6d0*)(self))->Print_0059e6d0((char *)(buffer));
+    }
+    return;
+}
+
+}  // namespace seed_0059e8e0
+
+
+// 0x0059e960: function not yet identified
+//
+// Body: 101 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: char Map_Character_0059e960(char param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059e960 {
+
+char __stdcall Map_Character_0059e960(char character)
+{
+    if (character == '\n') {
+        return ' ';
+    }
+    if (character == -0x4d) {
+        return '|';
+    }
+    if (character == -0x3c) {
+        return '-';
+    }
+    if (character == -0x33) {
+        return '=';
+    }
+    if (((((character == -0x26) || (character == -0x3e)) || (character == -0x41)) ||
+            ((((character == -0x3a || (character == -0x3d)) ||
+                ((character == -0x2f || ((character == -0x3b || (character == -0x28)))))) || (character == -0x4b))))
+          || ((((character == -0x40 || (character == -0x3f)) || (character == -0x27)) ||
+                  ((character == -0x2b || (character == -0x4c)))))) {
+        character = (char)('+');
+    }
+    return character;
+}
+
+}  // namespace seed_0059e960
+
+
 // void MonoClass::Draw_Character(HDC dc, int x, int y) (0x0059E9D0)
 // Draws one cell, switching the device context's colours when its attribute
 // differs from the last one drawn (attribute 1 is inverse video).
@@ -558,3 +777,59 @@ void MonoClass::Refresh(int x, int y, int width, int height)
         }
     }
 }
+
+
+// 0x0059eba0: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 18 sites (unconditional call).
+// Ghidra prototype: void __fastcall MotionLibrary_dtor_0059eba0(int param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059eba0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+
+void __fastcall MotionLibrary_dtor_0059eba0(int self)
+{
+    if (*(int *)(self + 0xc) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0xc)));
+    }
+    *(unsigned int *)(self + 0xc) = 0;
+    return;
+}
+
+}  // namespace seed_0059eba0
+
+
+// 0x0059edc0: function not yet identified
+//
+// Body: 28 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall Clear_0059edc0(int param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0059edc0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+
+void __fastcall Clear_0059edc0(int self)
+{
+    if (*(int *)(self + 0xc) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0xc)));
+    }
+    *(unsigned int *)(self + 0xc) = 0;
+    return;
+}
+
+}  // namespace seed_0059edc0

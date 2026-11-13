@@ -450,6 +450,11 @@ int BaseClass::unknown_42cb70(BaseNodeClass *node)
 }
 
 
+extern "C" unsigned char vtable_42d160[]; extern "C" void __cdecl release_buffer_42d160(void*); extern "C" void __cdecl release_object_42d160(void*);
+class Leaf_42d160 { public: void* get(unsigned int flags); };
+void* Leaf_42d160::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42d160; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42d160((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42d160(this); return this; }
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<BaseNodeClass>::Clear (0x0042CB90; DynamicVectorClass<BaseNodeClass> vtable 0x0079c5c0 slot 3).
 // The element type is left incomplete: Clear does not depend on it.
@@ -489,3 +494,18 @@ int BaseClass::unknown_42cb70(BaseNodeClass *node)
 // VectorClass<BaseNodeClass>::ID_pointer (0x0042D320; VectorClass<BaseNodeClass> vtable 0x0079c600 slot 5).
 // BaseNodeClass is a size-only stand-in (16 bytes, from the ID(T const *) divisor);
 // its real fields are not recovered.
+
+
+extern "C" unsigned char vtable_42d340[]; extern "C" void __cdecl release_buffer_42d340(void*); extern "C" void __cdecl release_object_42d340(void*);
+class Leaf_42d340 { public: void* get(unsigned int flags); };
+void* Leaf_42d340::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42d340; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42d340((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42d340(this); return this; }
+
+
+extern "C" unsigned char vtable_42d390[]; extern "C" void __cdecl release_buffer_42d390(void*); extern "C" void __cdecl release_object_42d390(void*);
+class Leaf_42d390 { public: void* get(unsigned int flags); };
+void* Leaf_42d390::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42d390; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42d390((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42d390(this); return this; }
+
+
+extern "C" unsigned char vtable_42d3e0[]; extern "C" void __cdecl release_buffer_42d3e0(void*); extern "C" void __cdecl release_object_42d3e0(void*);
+class Leaf_42d3e0 { public: void* get(unsigned int flags); };
+void* Leaf_42d3e0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_42d3e0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_42d3e0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_42d3e0(this); return this; }

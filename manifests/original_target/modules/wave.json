@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1181,
+ "compile_group": 997,
  "code": [
   {
    "symbol": "_$E2",
@@ -275,9 +275,15 @@
    "entry": "00724600",
    "body_bytes": 208,
    "padding_bytes": 0
+  },
+  {
+   "symbol": "?initialize@WordStorage_007246d0@@QAEPAV1@IPAI@Z",
+   "entry": "007246d0",
+   "body_bytes": 93,
+   "padding_bytes": 3
   }
  ],
- "code_bytes": 10416,
+ "code_bytes": 10512,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1781,8 +1787,20 @@
    "address": "0077f110"
   },
   {
+   "symbol": "_allocate_storage_007246d0",
+   "address": "00782017"
+  },
+  {
    "symbol": "_atexit",
    "address": "0078298a"
+  },
+  {
+   "symbol": "_base_dispatch_007246d0",
+   "address": "007a59b8"
+  },
+  {
+   "symbol": "_derived_dispatch_007246d0",
+   "address": "007a5efc"
   }
  ],
  "route": "A",
@@ -1800,23 +1818,23 @@
   }
  ],
  "held_rows": [],
- "joined": [],
- "residuals": [
+ "joined": [
   {
-   "kind": "split",
    "entry": "007246d0",
    "bytes": 93,
    "population": "population-28",
-   "source": "src/recovered/classes/DynamicVectorClass_CellClass_ptr/007246d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-28)"
-  },
+   "bound": "own frozen bound (population-28)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
+ "residuals": [
   {
    "kind": "split",
    "entry": "00724730",
    "bytes": 80,
    "population": "population-19",
    "source": "src/recovered/00724730.cpp",
-   "cause": "frozen in another population's inventory pass (population-19)"
+   "cause": "held by population-19; not joined: its file holds a vtable view classed dead, which the native check (vtable_views.py) reads per object"
   }
  ],
  "unit_functions": 50,
@@ -1850,8 +1868,8 @@
  ],
  "stand_in_reference_count": 2,
  "residual_split": {
-  "rows": 2,
-  "bytes": 173
+  "rows": 1,
+  "bytes": 80
  },
  "residual_flipped": {
   "rows": 0,

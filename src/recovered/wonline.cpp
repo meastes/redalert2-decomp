@@ -306,6 +306,92 @@ void Destroy_Wonline_Strings_0073bd40()
 }
 
 
+class Leaf_73bc80 { public: void get(); };
+void Leaf_73bc80::get() { unsigned int scratch = (unsigned int)this; unsigned int value; unsigned int spare; value = *(unsigned int*)(0x7fd30c); scratch = *(unsigned int*)(0x7fd308); value = (value) - (scratch); value = (value) - (4); *(unsigned int*)(0xb29460) = value; }
+
+
+class Leaf_73bca0 { public: void get(); };
+void Leaf_73bca0::get() { unsigned int scratch = (unsigned int)this; unsigned int value; unsigned int spare; value = *(unsigned int*)(0x7fd31c); scratch = *(unsigned int*)(0x7fd318); value = (value) - (scratch); value = (value) - (4); *(unsigned int*)(0xb26cb4) = value; }
+
+
+// 0x0073bdb0: function not yet identified
+//
+// Body: 24 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined4 unknown_mode_1_or_2_0073bdb0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0073bdb0 {
+
+extern "C" unsigned int unknown_mode_00a3d2a4;
+
+unsigned int  unknown_mode_1_or_2_0073bdb0(void)
+{
+    if ((unknown_mode_00a3d2a4 != 2) && (unknown_mode_00a3d2a4 != 1)) {
+        return 0;
+    }
+    return 1;
+}
+
+}  // namespace seed_0073bdb0
+
+
+// 0x0073bfc0: function not yet identified
+//
+// Body: 37 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_timer_init_0073bfc0(void)
+// Callees with accepted source:
+//   unknown_timer_atexit_0073bff0 -> src/recovered/0073bff0.cpp
+//   atexit_0078298a -> src/recovered/0078298a.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0073bfc0 {
+
+struct Callee_0069a430 { unsigned int SystemTimer_Value_0069a430(); };
+extern void __cdecl unknown_timer_atexit_0073bff0(void);
+extern unsigned int  atexit_0078298a(unsigned int);
+extern "C" unsigned int unknown_timer_start_00b292e8;
+extern "C" unsigned int unknown_system_timer_00b292ec;
+extern "C" unsigned int unknown_timer_accum_00b292f0;
+
+void  unknown_timer_init_0073bfc0(void)
+{
+    unknown_timer_start_00b292e8 = ((Callee_0069a430*)(&unknown_system_timer_00b292ec))->SystemTimer_Value_0069a430();
+    unknown_timer_accum_00b292f0 = 0;
+    atexit_0078298a((unsigned int)(unknown_timer_atexit_0073bff0));
+    return;
+}
+
+}  // namespace seed_0073bfc0
+
+
+// 0x0073bff0: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void unknown_timer_atexit_0073bff0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0073bff0 {
+
+void  unknown_timer_atexit_0073bff0(void)
+{
+    return;
+}
+
+}  // namespace seed_0073bff0
+
+
 // SimpleWonlineDialogControl::SimpleWonlineDialogControl() (0x0073C000)
 
 SimpleWonlineDialogControl::SimpleWonlineDialogControl()
@@ -327,6 +413,34 @@ bool SimpleWonlineDialogControl::unknown_slot4()
 {
     return Unknown_0073e100();
 }
+
+
+// 0x0073c040: function not yet identified
+//
+// Body: 34 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_spaces_to_underscores_0073c040(undefined4 param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0073c040 {
+
+extern unsigned int  strchr_00784130(unsigned int *, char);
+
+void __fastcall unknown_spaces_to_underscores_0073c040(unsigned int text)
+{
+    unsigned char *space;
+
+    for (space = (unsigned char *)strchr_00784130((unsigned int *)(text), (char)(0x20)); space != (unsigned char *)0x0;
+            space = (unsigned char *)strchr_00784130((unsigned int *)(space), (char)(0x20))) {
+        *space = 0x5f;
+    }
+    return;
+}
+
+}  // namespace seed_0073c040
 
 
 // bool __fastcall Unknown_0073c070(WOL::User const *user) (0x0073C070)
@@ -781,6 +895,92 @@ void __fastcall Format_User_Options_0073cff0(char *text)
 }
 
 
+// void __fastcall Parse_Channel_Info_0073d070(char *text, int *first, int *second, int *third, int *fourth, int *fifth, Wstring *rest) (0x0073D070)
+// Splits a comma list: five numbers (0 for a missing token) and the next token as the text slot.
+
+extern "C" long __cdecl atol(char const *text);
+
+void __fastcall Parse_Channel_Info_0073d070(char *text, int *first, int *second,
+                                                             int *third, int *fourth, int *fifth,
+                                                             Wstring *rest)
+{
+    char *token = strtok(text, ",");
+    *first = token != 0 ? atol(token) : 0;
+    token = strtok(0, ",");
+    *second = token != 0 ? atol(token) : 0;
+    token = strtok(0, ",");
+    *third = token != 0 ? atol(token) : 0;
+    token = strtok(0, ",");
+    *fourth = token != 0 ? atol(token) : 0;
+    token = strtok(0, ",");
+    *fifth = token != 0 ? atol(token) : 0;
+    *rest = strtok(0, ",");
+}
+
+
+// Complete original 0073D150,661 body bytes and11 alignment bytes.
+HWND __fastcall Find_Dialog_00735940(int id);
+void __fastcall Unknown_0073FEE0(int unknown, bool update);
+extern int unknown_b2ac2c, unknown_b2ab88;
+extern long unknown_b2a8a4;
+
+void __fastcall Unknown_0073d150(Wstring const &name, int value)
+{
+    Wstring nick(name.Length() > 0 ? name : unknown_wstring_b26cb8);
+    if (nick == unknown_wstring_b26cb8 && value == 0) {
+        HWND dialog = Find_Dialog_00735940(0xc9);
+        Unknown_005cd030(dialog, true);
+    }
+    WOL::User *user = 0;
+    for (int index = 0; index < unknown_users_b2a728.Count; ++index) {
+        unknown_users_b2a728.Get(user, index);
+        if (_stricmp(nick.Peek_Buffer(), user->name) == 0) {
+            if (index != -1) {
+                unknown_player_b29cf0[index].unknown_20 = value;
+                Unknown_0073FEE0(0, false);
+            }
+            break;
+        }
+    }
+    bool local = unknown_b2ac58 == 1;
+    Wstring lower = nick.As_Lower();
+    int player_index;
+    for (player_index = 0; player_index < unknown_players_a3fa7c.Count(); ++player_index) {
+        Wstring player = Narrow_Copy_00771280(unknown_players_a3fa7c[player_index]->Name);
+        if (player.As_Lower() == lower) break;
+    }
+    if (player_index >= unknown_players_a3fa7c.Count()) return;
+    unknown_players_a3fa7c[player_index]->unknown_67 = value;
+    if (local && Is_Online_Session() && !unknown_b2ac04 && player_index == 1 && unknown_users_b2a728.Count == 2) {
+        WOL::User *node;
+        WOL::User *head = 0;
+        WOL::User copy;
+        memset(&copy, 0, sizeof(copy));
+        for (int user_index = 0; user_index < unknown_users_b2a728.Count; ++user_index) {
+            unknown_users_b2a728.Get_Copy(copy, user_index);
+            node = new WOL::User;
+            *node = copy;
+            node->next = head;
+            head = node;
+        }
+        unknown_b2ac2c = 0;
+        unknown_b26898 = 9;
+        unknown_b2ab88 = 90;
+        unknown_b2a8a4 = time(0);
+        unknown_chat_a72cfc->RequestGameStart(head);
+        unknown_b2ac04 = true;
+        node = head;
+        while (node) {
+            head = node->next;
+            delete node;
+            node = head;
+        }
+    }
+    Unknown_0073FEE0(0, false);
+
+}
+
+
 // int __fastcall Unknown_0073d3f0(Wstring const &name) (0x0073D3F0)
 // The session player number of a WOL nickname (empty: the local nickname): 1 for the host, else +0x67 of the
 // session player entry with that name (case-insensitive), -1 when there is none.
@@ -980,6 +1180,49 @@ bool __fastcall Request_Game_Channel_List_0073df10(unsigned char autoping,bool w
     if(wait) return Get_Channel_List_0073d8f0();
     return true;
 }
+
+
+namespace ATL {
+template<> unsigned long __stdcall CComObject<CChatEventSink>::Release()
+{
+    unsigned long count = InterlockedDecrement(&m_dwRef);
+    if (count == 0) delete this;
+    return count;
+}
+}
+
+
+namespace ATL {
+extern InterfaceMapEntry const CChatEventSinkInterfaceMap[]; // @ref ?CChatEventSinkInterfaceMap@ATL@@=007af760
+template<> HRESULT __stdcall CComObject<CChatEventSink>::QueryInterface(GUID const &iid, void **object)
+{
+    return InternalQueryInterface(this, CChatEventSinkInterfaceMap, iid, object);
+}
+}
+
+
+namespace ATL {
+template<> unsigned long __stdcall CComObject<CNetUtilEventSink>::Release()
+{
+    unsigned long count = InterlockedDecrement(&m_dwRef);
+    if (count == 0) delete this;
+    return count;
+}
+}
+
+
+namespace ATL {
+extern InterfaceMapEntry const CNetUtilEventSinkInterfaceMap[]; // @ref ?CNetUtilEventSinkInterfaceMap@ATL@@=007af720
+template<> HRESULT __stdcall CComObject<CNetUtilEventSink>::QueryInterface(GUID const &iid, void **object)
+{
+    return InternalQueryInterface(this, CNetUtilEventSinkInterfaceMap, iid, object);
+}
+}
+
+
+extern "C" void __cdecl release_765e00(void*);
+class Cleanup_765e00 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_765e00::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_765e00(pointer); items=0; } owns=0; count=0; }
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -5556,6 +5799,35 @@ long __stdcall Wonline_Wait_Dialog_0074d5e0(HWND window,unsigned message,unsigne
 }
 
 
+// int __fastcall Unknown_0074A5D0(int id) (0x0074A5D0)
+// The index of one of the eight consecutive ids 0x754..0x75B, else -1.
+int __fastcall Unknown_0074A5D0(int id)
+{
+    if (id == 0x754) {
+        return 0;
+    }
+    if (id == 0x755) {
+        return 1;
+    }
+    if (id == 0x756) {
+        return 2;
+    }
+    if (id == 0x757) {
+        return 3;
+    }
+    if (id == 0x758) {
+        return 4;
+    }
+    if (id == 0x759) {
+        return 5;
+    }
+    if (id == 0x75A) {
+        return 6;
+    }
+    return id == 0x75B ? 7 : -1;
+}
+
+
 // void __fastcall Close_Wonline_Wait(unsigned int flags) (0x0074D780): the unit's inline definition lives in
 // Get_Channel_List_0073d8f0.cpp; Host_Game_007459a0 refuses it one inline level down, which emits this body.
 
@@ -7249,6 +7521,57 @@ void Deinitialize_WDT_Sounds_00752730()
     unknown_strings_b29000.Clear();
     unknown_wdt_sounds_initialized_b2ac28=false;
 }
+
+
+// 0x0074dd20: function not yet identified
+//
+// Body: 35 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall unknown_set_connection_status_0074dd20(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_0074dd20 {
+
+extern "C" unsigned int wol_connection_limit_007fd324;
+extern "C" int player_count_00a3fa8c;
+extern "C" unsigned int wol_connection_status_00b26a2c;
+
+void __fastcall unknown_set_connection_status_0074dd20(int index, int status)
+{
+    if (index < player_count_00a3fa8c) {
+        if ((int)(&wol_connection_status_00b26a2c)[index] < (int)(&wol_connection_limit_007fd324)[index]) {
+            (&wol_connection_status_00b26a2c)[index] = status;
+        }
+    }
+    return;
+}
+
+}  // namespace seed_0074dd20
+
+
+// 0x00751120: function not yet identified
+//
+// Body: 1 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void unknown_empty_00751120(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00751120 {
+
+void  unknown_empty_00751120(void)
+{
+    return;
+}
+
+}  // namespace seed_00751120
 
 
 // RA2 retains destruction of the by-value sound category, with no playback work.
@@ -10500,6 +10823,148 @@ HRESULT __stdcall CNetUtilEventSink::OnLadderList(HRESULT result,WOL::Ladder *li
 }
 
 
+HRESULT __stdcall CNetUtilEventSink::OnWDTState(HRESULT result, unsigned char *data, int length)
+{
+    if (result >= 0 && length > 0) {
+        rc_ptr<WDTState> state = WDTState::Create(data);
+        if (state.Get() && state->Is_Valid()) {
+            if (state->Is_Previous_Cycle()) {
+                Debug_Printf("OnWDTState: Previous cycle data received\n");
+                WDT_Store_Previous_007695a0(state);
+                SetEvent(unknown_b26524);
+            } else {
+                Debug_Printf("OnWDTState: Current cycle data received\n");
+                unknown_b292dc = time(0) + state->unknown_28;
+                WDT_Store_Current_00769520(state);
+                SetEvent(unknown_b26524);
+            }
+        } else {
+            Debug_Printf("OnWDTState: NACK received from server\n");
+            SetEvent(unknown_b26524);
+        }
+        return S_OK;
+    }
+    SetEvent(unknown_b2650c);
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CNetUtilEventSink::OnGameresSent(HRESULT result) (0x0075D300, slot 5)
+// In game mode 4 with online state 2, a pending game-results flag
+// (0x00B2A7EC) is set to 1 and 0x00698D00 is told.
+
+HRESULT __stdcall CNetUtilEventSink::OnGameresSent(HRESULT result)
+{
+    if (unknown_game_mode_a3d298 == 4 && unknown_a3d2a4 == 2 && unknown_b2a7ec) {
+        unknown_b2a7ec = 1;
+        Unknown_00698D00(1);
+    }
+    return S_OK;
+}
+
+
+HRESULT __stdcall CNetUtilEventSink::OnNewNick(HRESULT result, char const *message, char const *nick, char const *password)
+{
+    wchar_t error[5120];
+    Debug_Printf("OnNewNick\n");
+    unknown_newnick_result_b2ac08 = result;
+    if (result == S_OK) {
+        rc_ptr<PlayerProfile> profile = PlayerProfile::Load_00738880(nick);
+        int nick_slot = 0;
+        WolRegistryOptions options;
+        options.Read_004ff200();
+        if (options.unknown_004ff2c0()) {
+            nick_slot = Save_Nickname_00745320(nick, password, true, profile->Unknown_Value_10());
+            unknown_session_a3d298.Write_MultiPlayer_Settings();
+        }
+        bool login_dialog = true;
+        bool alternate = false;
+        HWND dialog = (HWND)Unknown_00735940(0x10f);
+        if (!dialog) {
+            dialog = (HWND)Unknown_00735940(0x11d);
+            alternate = dialog != 0;
+            if (!dialog) {
+                login_dialog = false;
+                dialog = (HWND)Unknown_00735940(0x114);
+            }
+        }
+        if (dialog) {
+            HWND list = GetDlgItem(dialog, 0x628);
+            if (alternate) {
+                SendMessageA(list, 0x4b4, 0, (LPARAM)nick);
+            } else {
+                int index = SendMessageA(list, 0x4bc, 0, (LPARAM)nick);
+                SendMessageA(list, 0x151, index, nick_slot);
+                SendMessageA(list, 0x14e, index, 0);
+            }
+            if (login_dialog) {
+                unknown_wstring_b26cb8 = nick;
+                unknown_password_b2a63c = password;
+                HWND edit = GetDlgItem(dialog, 0x72c);
+                SendMessageA(edit, 0x4b4, 0, (LPARAM)unknown_password_b2a63c.Peek_Buffer());
+                unknown_7fd374 = true;
+                EnableWindow(GetDlgItem(dialog, 0x539), true);
+                if (!alternate) {
+                    EnableWindow(GetDlgItem(dialog, 0x72d), false);
+                    SendMessageA(GetDlgItem(dialog, 0x72d), 0xf1, 1, 0);
+                }
+            } else {
+                SendMessageA(GetDlgItem(dialog, 0x6ff), 0xf1, 0, 0);
+                EnableWindow(GetDlgItem(dialog, 0x6ff), true);
+            }
+            if (!alternate) {
+                EnableWindow(GetDlgItem(dialog, 0x6eb), true);
+                Wstring nickname(nick);
+                profile->Populate_Dialog_00739b70(dialog, nickname, true);
+            }
+        }
+    }
+    if (message) {
+        Unknown_006FA0C0(error, message, -1);
+        Popup_005c3230(error, 0, Unknown_0073c120, 0);
+    } else {
+        Popup_005c3230(L"Unknown Status", 0, Unknown_0073c120, 0);
+    }
+    void *dialog = Unknown_00735940(0xc4);
+    if (dialog && (unknown_b2abe0 &= ~0x100u) == 0) Unknown_007357E0(dialog, 0);
+    HWND window = Unknown_00735B10();
+    window = GetDlgItem(window, 0x540);
+    if (window) SetFocus(window);
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CNetUtilEventSink::OnAgeCheck(HRESULT result, int years, int consent) (0x0075DEB0, slot 7)
+// Records the age-check answer, clears its pending bit (closing dialog 0xC4
+// when nothing else is pending) and focuses control 0x540.
+
+HRESULT __stdcall CNetUtilEventSink::OnAgeCheck(HRESULT result, int years, int consent)
+{
+    Debug_Printf("OnAgeCheck\n");
+    unknown_b2ac0c = result;
+    if (result == S_OK) {
+        unknown_b2ac6c = years;
+        unknown_b2ac70 = consent;
+    }
+    void *dialog = Unknown_00735940(0xC4);
+    if (dialog) {
+        unknown_b2abe0 &= ~0x100;
+        if (!unknown_b2abe0) {
+            Unknown_007357E0(dialog, 0);
+        }
+    }
+    HWND dialog_window = Unknown_00735B10();
+    HWND window = GetDlgItem(dialog_window, 0x540);
+    if (window) {
+        SetFocus(window);
+    }
+    return S_OK;
+}
+
+
+CChatEventSink::CChatEventSink() {}
+
+
 // HRESULT __stdcall CChatEventSink::OnUpdateList(HRESULT result, WOL::Update *updates) (0x0075EA50, slot 4)
 // Offers the required patches; on acceptance downloads each one (showing "x of y" in the download
 // dialog), then asks for a restart and signals unknown_b26518. Without patches, on refusal or on a
@@ -10588,6 +11053,198 @@ HRESULT __stdcall CChatEventSink::OnSquadInfo(HRESULT result, unsigned long id, 
         unknown_ladder_client_a72d00->Request(unknown_ladder_address_b29018, unknown_ladder_port_b2a8ac, squad->abbreviation, 0x802100, -1, 0, 0);
     }
     if (unknown_query_count_b2abf4 == 0) Unknown_0073FEE0(0, false);
+    return S_OK;
+}
+
+
+// int __stdcall unknown_callback_741750(int arg1, int result, UnknownTarget_0075eeb0 *target) -- 0x0075EEB0
+// Purpose: a callback: when result is not negative, runs 0x00741750 on
+// target; returns 0. arg1 is unused.
+// Assumptions: the target class is unidentified (WOL area).
+
+struct UnknownTarget_0075eeb0 {
+    void unknown_call_741750();             // 0x00741750
+};
+
+int __stdcall unknown_callback_741750(int arg1, int result, UnknownTarget_0075eeb0 *target)
+{
+    if (result >= 0) {
+        target->unknown_call_741750();
+    }
+    return 0;
+}
+
+
+// HRESULT __stdcall CChatEventSink::OnServerError(HRESULT result, char const *message) (0x0075EED0, slot 5)
+// Unless 0x00B2ABD9 is set, shows "TXT_SERVER_ERROR: <message>" in the chat.
+
+HRESULT __stdcall CChatEventSink::OnServerError(HRESULT result, char const *message)
+{
+    if (!unknown_b2abd9) {
+        wchar_t buffer[512];
+        swprintf(buffer, L"%s : %hs", StringTable::Load_String("TXT_SERVER_ERROR", 0, "D:\\Ra2\\wonline.cpp", 4456), message);
+        Unknown_005C2C80(-1, buffer);
+    }
+    return S_OK;
+}
+
+
+extern "C" long __cdecl atol(char const *text);
+extern "C" int __cdecl sprintf(char *buffer, char const *format, ...);
+HRESULT __stdcall CChatEventSink::OnConnection(HRESULT result, char const *motd)
+{
+    unknown_connection_result_b2ac10 = result;
+    if (result < 0) unknown_b2abd8 = true;
+    switch (result) {
+    case (HRESULT)0x80040064:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_LOGIN_USED", 0, "D:\\Ra2\\wonline.cpp", 0x11ba));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040065:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_BADPASS", 0, "D:\\Ra2\\wonline.cpp", 0x11bf));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040072:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_BANNED", 0, "D:\\Ra2\\wonline.cpp", 0x11c4));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040074:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_DISABLED", 0, "D:\\Ra2\\wonline.cpp", 0x11ca));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040075:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_BANNED", 0, "D:\\Ra2\\wonline.cpp", 0x11cf));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040076:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_SERIALDUP", 0, "D:\\Ra2\\wonline.cpp", 0x11d4));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040077:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_SERIALUNKNOWN", 0, "D:\\Ra2\\wonline.cpp", 0x11d9));
+        SetEvent(unknown_b264f8);
+        break;
+    case (HRESULT)0x80040078:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_SKUSERIALMISMATCH", 0, "D:\\Ra2\\wonline.cpp", 0x11de));
+        SetEvent(unknown_b264f8);
+        break;
+    default:
+        wcscpy(unknown_connection_error_b2a8ec, StringTable::Load_String("TXT_CANT_CONNECT", 0, "D:\\Ra2\\wonline.cpp", 0x11e4));
+        SetEvent(unknown_b264f8);
+        break;
+    case S_OK:
+        if (!unknown_icons_b2acc4) {
+            char const *types;
+            unknown_chat_a72cfc->Game_Types(&types);
+            char *copy = new char[strlen(types) + 32];
+            strcpy(copy, types);
+            strcat(copy, ",-1,0,18");
+            char *token = strtok(copy, ",");
+            while (token) {
+                long id = atol(token);
+                char const *game_name, *url;
+                unsigned char *bitmap;
+                int bitmap_bytes;
+                unknown_chat_a72cfc->GetGametypeInfo(id, unknown_icon_format_7fd304, &bitmap, &bitmap_bytes, &game_name, &url);
+                char file[64];
+                sprintf(file, "gt%d.bmp", id);
+                unknown_bitmap_writer_a76378.CacheBMP_0068c040(file, bitmap, bitmap_bytes, 2);
+                token = strtok(0, ",");
+            }
+            delete [] copy;
+            unknown_icons_b2acc4 = 1;
+        }
+        if (unknown_7fd2fc) unknown_motd_b26954 = motd;
+        else unknown_motd_b26954.Release();
+        unknown_b2abda = false;
+        unknown_b2abe8 = 0;
+        memset(&unknown_channel_b299c0, 0, sizeof(unknown_channel_b299c0));
+        memset(&unknown_pending_channel_b26a60, 0, sizeof(unknown_pending_channel_b26a60));
+        SetEvent(unknown_b26500);
+        Find_Local_Address_0074fcb0(&unknown_address_a3fbc8);
+        break;
+    }
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CChatEventSink::OnMessageOfTheDay(HRESULT result, char const *motd) (0x0075F290, slot 7)
+// Shows the message of the day line by line, then an empty line.
+
+HRESULT __stdcall CChatEventSink::OnMessageOfTheDay(HRESULT result, char const *motd)
+{
+    wchar_t buffer[1024];
+    if (result < 0) {
+        return S_OK;
+    }
+    char *copy = _strdup(motd);
+    char *line = strtok(copy, "\n");
+    while (line) {
+        Unknown_006FA0C0(buffer, line, -1);
+        Unknown_005C2C80(unknown_color_7a7360, buffer);
+        line = strtok(0, "\n");
+    }
+    free(copy);
+    Unknown_005C2C80(unknown_color_7a7360, L"\n");
+    return S_OK;
+}
+
+
+static inline void Complete_Channel_Create_Request()
+{
+    void *dialog = Unknown_00735940(0xc4);
+    if (dialog && (unknown_b2abe0 &= ~4u) == 0) Unknown_007357E0(dialog, 0);
+    HWND window = Unknown_00735B10();
+    window = GetDlgItem(window, 0x540);
+    if (window) SetFocus(window);
+}
+HRESULT __stdcall CChatEventSink::OnChannelCreate(HRESULT result, WOL::Channel *channel)
+{
+    char user_options[80];
+    if (result < 0) {
+        Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CHANCREATE_FAILED", 0, "D:\\Ra2\\wonline.cpp", 0x1212));
+        unknown_b2ac58 = 0;
+        unknown_channel_b299c0.name[0] = 0;
+        Complete_Channel_Create_Request();
+        return S_OK;
+    } else {
+        if (channel->unknown_00 == 0) {
+            Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CREATED_CHAN", 0, "D:\\Ra2\\wonline.cpp", 0x121c), Unknown_006FA180(channel->name));
+        } else {
+            memset(unknown_player_b29cf0, 0, sizeof(unknown_player_b29cf0));
+            char const *name = unknown_wstring_b26cb8.Get();
+            strcpy(unknown_player_b29cf0[0].name, name);
+            unknown_player_b29cf0[0].unknown_18 = unknown_a3d3bc;
+            unknown_player_b29cf0[0].unknown_1c = 0;
+            unknown_player_b29cf0[0].unknown_14 = unknown_a3d3b4;
+            unknown_player_b29cf0[0].unknown_20 = 1;
+        }
+        unknown_channel_b299c0 = *channel;
+        unknown_b2ac58 = 1;
+        ++unknown_b2abe8;
+        Debug_Printf("Created channel\n");
+        if (unknown_chat_a72cfc && channel->unknown_00 != 0) {
+            memset(user_options, 0, sizeof(user_options));
+            Format_User_Options_0073cff0(user_options);
+            user_options[40] = 0;
+            unknown_chat_a72cfc->unknown_slot42(user_options);
+        }
+        Complete_Channel_Create_Request();
+    }
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CChatEventSink::OnChannelLeave(HRESULT result, WOL::Channel *channel, WOL::User *user) (0x00760BD0, slot 11)
+// Logs failures; otherwise passes the leaving user to 0x00741750.
+
+HRESULT __stdcall CChatEventSink::OnChannelLeave(HRESULT result, WOL::Channel *channel, WOL::User *user)
+{
+    if (result < 0) {
+        Debug_Printf("OnChannelLeave with error!\n");
+        return S_OK;
+    }
+    Unknown_00741750(user);
     return S_OK;
 }
 
@@ -10792,6 +11449,44 @@ HRESULT __stdcall CChatEventSink::OnGameStart(HRESULT result, WOL::Channel *chan
         if (host) Unknown_006FA0C0(unknown_session_a3d298.MasterPlayerName, host->name, -1);
         unknown_session_a3d298.MasterPlayerID = -1;
         unknown_session_a40054 = Unknown_0074e070(unknown_session_a3fc54);
+    }
+    return S_OK;
+}
+
+
+HRESULT __stdcall CChatEventSink::OnPublicMessage(HRESULT result, WOL::Channel *channel, WOL::User *user, char const *message)
+{
+    if (!unknown_b2abd9 && result >= 0) {
+        if (Is_Online_Session()) {
+            if (user->flags & 1) {
+                Unknown_0075B910(message, false);
+                return S_OK;
+            }
+            return S_OK;
+        }
+        bool show;
+        {
+            // Unused copy of the text (hypothesis: left over from a removed check).
+            Wstring copy(message);
+            if (!user) {
+                show = false;
+            } else if (user->flags & 1) {
+                show = true;
+            } else if (Unknown_00735940(0xC2)) {
+                show = true;
+            } else if (Unknown_00735940(0xC9)) {
+                show = true;
+            } else {
+                show = unknown_b2a7e8 != 0;
+            }
+        }
+        if (!show) return S_OK;
+        WideString text = Wstring_To_Wide(message);
+        int color = unknown_color_7a7364;
+        if (user->flags & 1) color = unknown_color_7a7374;
+        if (_stricmp(unknown_name_a3d3a0, user->name)) {
+            Unknown_005C2C80(color, L"[%hs] : %s", user->name, text.Get());
+        }
     }
     return S_OK;
 }
@@ -11164,6 +11859,34 @@ HRESULT __stdcall CChatEventSink::OnFind(HRESULT result,WOL::Channel *channel)
 }
 
 
+// 0x00763ab0: function not yet identified
+//
+// Body: 47 bytes (frozen inventory bound).
+// Referenced from 2 sites (data).
+// Ghidra prototype: undefined4 unknown_print_message_00763ab0(undefined4 param_1,int param_2,undefined4 param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00763ab0 {
+
+extern void  Print_Chat_Line_005c2c80(int, int, int);
+extern "C" unsigned int unknown_color_007a7360;
+extern "C" char g_PlayingNetGame_00b2abd9;
+extern "C" unsigned short u______hs_007fe1c8[];
+
+unsigned int __stdcall unknown_print_message_00763ab0(unsigned int sink, int code, unsigned int text)
+{
+    if ((g_PlayingNetGame_00b2abd9 == '\0') && (code >= 0)) {
+        Print_Chat_Line_005c2c80((int)(unknown_color_007a7360), (int)(u______hs_007fe1c8), (int)(text));
+    }
+    return 0;
+}
+
+}  // namespace seed_00763ab0
+
+
 // HRESULT __stdcall CChatEventSink::OnNetStatus(HRESULT result) (0x00763AE0, slot 19)
 // While disconnecting, records the status and signals; on a lost connection reports it (in game
 // as a message, otherwise in a popup) and clears the current and pending channels.
@@ -11207,6 +11930,39 @@ HRESULT __stdcall CChatEventSink::OnNetStatus(HRESULT result)
 }
 
 
+// HRESULT __stdcall CChatEventSink::OnPrivateAction(HRESULT result, WOL::User *user, char const *action) (0x00764360, slot 13)
+// Shows "<nick> <action>" for a visible action from another user.
+
+HRESULT __stdcall CChatEventSink::OnPrivateAction(HRESULT result, WOL::User *user, char const *action)
+{
+    if (!unknown_b2abd9 && result >= 0) {
+        bool show;
+        {
+            // Unused copy of the text (hypothesis: left over from a removed check).
+            Wstring copy(action);
+            if (!user) {
+                show = false;
+            } else if (user->flags & 1) {
+                show = true;
+            } else if (Unknown_00735940(0xC2)) {
+                show = true;
+            } else if (Unknown_00735940(0xC9)) {
+                show = true;
+            } else {
+                show = unknown_b2a7e8 != 0;
+            }
+        }
+        if (show) {
+            WideString text = Wstring_To_Wide(action);
+            if (_stricmp(unknown_name_a3d3a0, user->name)) {
+                Unknown_005C2C80(unknown_color_7a736c, L"%hs %s", user->name, text.Get());
+            }
+        }
+    }
+    return S_OK;
+}
+
+
 // HRESULT __stdcall CChatEventSink::OnPrivateUnicodeAction(HRESULT result, WOL::User *user, unsigned short const *action) (0x00764440, slot 42)
 // Shows "<nick> <action>" for a visible wide-text action from another user.
 
@@ -11231,6 +11987,39 @@ HRESULT __stdcall CChatEventSink::OnPrivateUnicodeAction(HRESULT result, WOL::Us
         if (show) {
             if (_stricmp(unknown_name_a3d3a0, user->name)) {
                 Unknown_005C2C80(unknown_color_7a736c, L"%hs %s", user->name, action);
+            }
+        }
+    }
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CChatEventSink::OnPublicAction(HRESULT result, WOL::Channel *channel, WOL::User *user, char const *action) (0x00764500, slot 14)
+// Shows "<nick> <action>" for a visible action from another user.
+
+HRESULT __stdcall CChatEventSink::OnPublicAction(HRESULT result, WOL::Channel *channel, WOL::User *user, char const *action)
+{
+    if (!unknown_b2abd9 && result >= 0) {
+        bool show;
+        {
+            // Unused copy of the text (hypothesis: left over from a removed check).
+            Wstring copy(action);
+            if (!user) {
+                show = false;
+            } else if (user->flags & 1) {
+                show = true;
+            } else if (Unknown_00735940(0xC2)) {
+                show = true;
+            } else if (Unknown_00735940(0xC9)) {
+                show = true;
+            } else {
+                show = unknown_b2a7e8 != 0;
+            }
+        }
+        if (show) {
+            WideString text = Wstring_To_Wide(action);
+            if (_stricmp(unknown_name_a3d3a0, user->name)) {
+                Unknown_005C2C80(unknown_color_7a7370, L"%hs %s", user->name, text.Get());
             }
         }
     }
@@ -11267,6 +12056,35 @@ HRESULT __stdcall CChatEventSink::OnPublicUnicodeAction(HRESULT result, WOL::Cha
     }
     return S_OK;
 }
+
+
+// HRESULT __stdcall CChatEventSink::OnChannelTopic(HRESULT result, WOL::Channel *channel, char const *topic) (0x007646A0, slot 12)
+// Ignored.
+
+HRESULT __stdcall CChatEventSink::OnChannelTopic(HRESULT result, WOL::Channel *channel, char const *topic)
+{
+    return S_OK;
+}
+
+
+// 0x007646b0: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 2 sites (data).
+// Ghidra prototype: undefined4 unknown_return_zero_007646b0(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_007646b0 {
+
+unsigned int __stdcall unknown_return_zero_007646b0(int unused_0, int unused_1, int unused_2)
+{
+    return 0;
+}
+
+}  // namespace seed_007646b0
 
 
 // HRESULT __stdcall CChatEventSink::OnServerBannedYou(HRESULT result, long banned_till) (0x007646C0, slot 29)
@@ -11547,6 +12365,14 @@ HRESULT __stdcall CChatEventSink::OnSetLocalIP(HRESULT result,char const *messag
 }
 
 
+class Leaf_765930 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_765930::get(unsigned int a1, unsigned int a2, unsigned int a3) { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = 0; return result; }
+
+
+class Leaf_765940 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
+unsigned int Leaf_765940::get(unsigned int a1, unsigned int a2, unsigned int a3) { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = 0; return result; }
+
+
 // HRESULT __stdcall AtlModuleTerm(_ATL_MODULE *pM) (0x00765990)
 // ATL: releases the class factories, calls each ObjectMain(false), runs the term functions and destroys the heaps.
 
@@ -11647,6 +12473,16 @@ bool WolChannelNameSet::Add_00766070(Wstring const &key, int const &value)
 // Reset_WOL_Globals_0073e8d0 refuses `delete old` in WolChannelDictionary::Clear_00766400, which emits this body.
 
 
+extern "C" unsigned char vtable_766800[]; extern "C" void __cdecl release_buffer_766800(void*); extern "C" void __cdecl release_object_766800(void*);
+class Leaf_766800 { public: void* get(unsigned int flags); };
+void* Leaf_766800::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_766800; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_766800((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_766800(this); return this; }
+
+
+extern "C" unsigned char vtable_766850[]; extern "C" void __cdecl release_buffer_766850(void*); extern "C" void __cdecl release_object_766850(void*);
+class Leaf_766850 { public: void* get(unsigned int flags); };
+void* Leaf_766850::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_766850; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_766850((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_766850(this); return this; }
+
+
 // ATL::CComObject<CDownloadEventSink>::CComObject(void *) (0x007668A0), the inline constructor in
 // shared/wol_sink.hpp. Emitted by the refused new in Startup_Chat_00741300's CreateInstance; no source of its own.
 
@@ -11669,9 +12505,258 @@ HRESULT __stdcall CDownloadEventSink::OnStatusUpdate(int status)
 }
 
 
+// HRESULT __stdcall CDownloadEventSink::OnEnd() (0x007668D0, slot 3)
+// Tells the current dialog the download finished (message 0x5F4).
+
+HRESULT __stdcall CDownloadEventSink::OnEnd()
+{
+    SendMessageA(Unknown_00735B10(), 0x5F4, 0, 0);
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CDownloadEventSink::OnError(int error) (0x007668F0, slot 4)
+// Tells the current dialog the download failed (message 0x5F5, the error).
+
+HRESULT __stdcall CDownloadEventSink::OnError(int error)
+{
+    SendMessageA(Unknown_00735B10(), 0x5F5, 0, error);
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CDownloadEventSink::OnProgressUpdate(int bytes_read, int total_size, int time_taken, int time_left) (0x00766910, slot 5)
+// Moves the progress bar (control 0x5C6) and, at most once a second,
+// shows the byte counts (and the time left when known) in control 0x5C8.
+
+HRESULT __stdcall CDownloadEventSink::OnProgressUpdate(int bytes_read, int total_size, int time_taken, int time_left)
+{
+    wchar_t text[200];
+    text[0] = 0;
+    SendDlgItemMessageA(Unknown_00735B10(), 0x5C6, 0x402, (unsigned)(bytes_read * 100) / (unsigned)total_size, 0);
+    if (time_left > 0) {
+        swprintf(text, StringTable::Load_String("TXT_BYTES_W_TIME", 0, "D:\\Ra2\\wonline.cpp", 3981), bytes_read, total_size, time_left);
+    } else {
+        swprintf(text, StringTable::Load_String("TXT_BYTES_WO_TIME", 0, "D:\\Ra2\\wonline.cpp", 3986), bytes_read, total_size);
+    }
+    if (time(0) - unknown_b2acc8) {
+        HWND window = GetDlgItem(Unknown_00735B10(), 0x5C8);
+        SendMessageA(window, 0x4B2, 0, (LPARAM)text);
+        unknown_b2acc8 = time(0);
+    }
+    return S_OK;
+}
+
+
+// HRESULT __stdcall CDownloadEventSink::OnQueryResume() (0x00766AA0, slot 6)
+// Always S_OK.
+
+HRESULT __stdcall CDownloadEventSink::OnQueryResume()
+{
+    return S_OK;
+}
+
+
+namespace ATL {
+template<> unsigned long __stdcall CComObject<CDownloadEventSink>::Release()
+{
+    unsigned long count = InterlockedDecrement(&m_dwRef);
+    if (count == 0) delete this;
+    return count;
+}
+}
+
+
+namespace ATL {
+extern InterfaceMapEntry const CDownloadEventSinkInterfaceMap[]; // @ref ?CDownloadEventSinkInterfaceMap@ATL@@=007af708
+template<> HRESULT __stdcall CComObject<CDownloadEventSink>::QueryInterface(GUID const &iid, void **object)
+{
+    return InternalQueryInterface(this, CDownloadEventSinkInterfaceMap, iid, object);
+}
+}
+
+
+bool WolChannelArray::Shrink_00766dc0()
+{
+    if (Count * 3 > Capacity) return false;
+    int capacity = Capacity / 2;
+    if (capacity < 10) capacity = 10;
+    if (capacity >= Capacity) return false;
+    WOL::Channel *items = (WOL::Channel *)operator new(capacity * sizeof(WOL::Channel));
+    if (Items) memcpy(items, Items, Count * sizeof(WOL::Channel));
+    operator delete(Items);
+    Items = items;
+    Capacity = capacity;
+    return true;
+}
+
+
+bool WolIntArray::Insert_00766f90(int const &value, int index)
+{
+    if (index > Count) index = Count;
+    if (index >= Capacity) Grow();
+    Grow();
+    if (index < Count) memmove(Items + index + 1, Items + index, (Count - index) * sizeof(int));
+    new (Items + index) int(value);
+    ++Count;
+    return true;
+}
+
+
+void WolLadderCache::Grow_007674b0()
+{
+    if (ResizeLocked != true) {
+        int old_count = BucketCount;
+        Node **old_buckets = Buckets;
+        BucketCount *= 2;
+        ++Bits;
+        Buckets = new Node *[BucketCount];
+        memset(Buckets, 0, BucketCount * sizeof(Node *));
+        if (old_count > 0) {
+            Node **bucket = old_buckets;
+            int remaining = old_count;
+            do {
+                Node *node = *bucket;
+                while (node) {
+                    unsigned int hash = Hash(node->Key);
+                    unsigned int index = ((1u << Bits) - 1) & hash;
+                    Node *head = Buckets[index];
+                    Buckets[index] = node;
+                    Node *next = node->Next;
+                    node->Next = head;
+                    node = next;
+                }
+                ++bucket;
+            } while (--remaining);
+        }
+        delete [] old_buckets;
+    }
+}
+
+
+bool WolChannelNameSet::Remove_007675e0(Wstring const &key, int *old_value)
+{
+    if (Count == 0) return false;
+    float load = (float)(Count - 1);
+    load /= (float)BucketCount;
+    unsigned int bucket = Key_Hash(key);
+    Node *head = Buckets[bucket];
+    Node *previous = head;
+    if (!head) return false;
+    if (head->Key == key) {
+        *old_value = head->Value;
+        Node *removed = Buckets[bucket];
+        Node *next = removed->Next;
+        delete removed;
+        Buckets[bucket] = next;
+        --Count;
+        if (load <= ShrinkLimit) Shrink_Table();
+        return true;
+    }
+    Node *node = head->Next;
+    bool removed = false;
+    while (node) {
+        if (node->Key == key) {
+            *old_value = node->Value;
+            previous->Next = node->Next;
+            --Count;
+            delete node;
+            removed = true;
+            break;
+        }
+        previous = node;
+        node = node->Next;
+    }
+    if (load <= ShrinkLimit) Shrink_Table();
+    return removed;
+}
+
+
+void WolChannelNameSet::Grow_00767900()
+{
+    Grow_Table();
+}
+
+
 // void WolDictionary<Wstring,unsigned int>::Shrink_Table() (0x00767C20): the wlib template in shared/wol_dictionary.hpp;
 // Reset_Buddy_State_00757720 refuses it inside Clear_007662f0, which emits this body. Older rows call it by address.
 
 
+bool WolChannelDictionary::Remove_00767d60(Wstring const &key, WOL::Channel *old_value)
+{
+    if (Count == 0) return false;
+    float load = (float)(Count - 1);
+    load /= (float)BucketCount;
+    unsigned int bucket = Key_Hash(key);
+    Node *head = Buckets[bucket];
+    Node *previous = head;
+    if (!head) return false;
+    if (head->Key == key) {
+        *old_value = head->Value;
+        Node *removed = Buckets[bucket];
+        Node *next = removed->Next;
+        delete removed;
+        Buckets[bucket] = next;
+        --Count;
+        if (load <= ShrinkLimit) Shrink_Table();
+        return true;
+    }
+    Node *node = head->Next;
+    bool removed = false;
+    while (node) {
+        if (node->Key == key) {
+            *old_value = node->Value;
+            previous->Next = node->Next;
+            --Count;
+            delete node;
+            removed = true;
+            break;
+        }
+        previous = node;
+        node = node->Next;
+    }
+    if (load <= ShrinkLimit) Shrink_Table();
+    return removed;
+}
+
+
 // void WolDictionary<Wstring,WOL::Channel>::Shrink_Table() (0x00768010): the wlib template in shared/wol_dictionary.hpp;
 // Reset_Buddy_State_00757720 refuses it inside Clear_00766400, which emits this body. Older rows call it by address.
+
+
+extern "C" unsigned char table_7680c0[]; extern "C" void* __cdecl storage_7680c0(unsigned int);
+class Storage_7680c0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_7680c0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_7680c0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_7680c0(requested << 2); owns=1; } return this; }
+
+
+bool WolServerArray::Grow_00768110()
+{
+    if (Count < Capacity) return false;
+    int capacity = Count * 2;
+    if (capacity < 10) capacity = 10;
+    WOL::Server *items = (WOL::Server *)operator new(capacity * sizeof(WOL::Server));
+    memset(items, 0, capacity * sizeof(WOL::Server));
+    if (Items) memcpy(items, Items, Count * sizeof(WOL::Server));
+    operator delete(Items);
+    Items = items;
+    Capacity = capacity;
+    return true;
+}
+
+
+bool WolIntArray::Remove_007681a0(int index)
+{
+    if (Count == 0) return false;
+    if (index < 0) index = 0;
+    if (index >= Count) index = Count - 1;
+    memmove(Items + index, Items + index + 1, (Count - (index + 1)) * sizeof(int));
+    --Count;
+    Shrink();
+    return true;
+}
+
+
+bool WolIntArray::Grow_00768290()
+{
+    return Grow();
+}

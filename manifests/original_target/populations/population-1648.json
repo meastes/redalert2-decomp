@@ -4,8 +4,8 @@
     "id": "population-1648",
     "inventory_sha256": "23dd071b6d36944599e3a6fa9db74160810e1b9d35c547615f8e684496d0ad1a",
     "gaps_sha256": "124924948b5aa736ae3044ec9c9208fe68d3a95b5396b111dbe13f52c244f716",
-    "historical_population_sha256": "506324f92b8c2c1f6e5a504b8fd7eac8e8a6028eaed746909918c772e3aa65d8",
-    "historical_acceptance_sha256": "48e8db6785a956e938a873fc0380dc4c18e93a2d6399ac23076fc12eab52ccaa",
+    "historical_population_sha256": "6a05be586a35a7732d4e9c7667c327d74dfa1389247e10a88d3ba31440afaa7c",
+    "historical_acceptance_sha256": "fb60bd4a01bb41711c977e2ecebc2ecee34038a26feeeefc26e71eae5c9e46be",
     "separate_units": true
   },
   "references": {
@@ -2498,105 +2498,6 @@
       "source_quality_family": "hand-written",
       "semantic_name": "UnknownToggle_Set_Unknown_74_0072a6d0",
       "source_order": 55673
-    },
-    {
-      "entry": 7434048,
-      "method": "00716f40",
-      "symbol": "?unknown_run_716f40@@YIHPAX@Z",
-      "symbol_prefix": "?unknown_run_716f40@@YIHPAX@Z",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 91,
-      "body_sha256": "48c6f2763bdbca117fc771936a79f1c5dd930b410c5a6c5caf5d7683f02428b2",
-      "padding_bytes": 5,
-      "full_extent_bytes": 96,
-      "full_extent_sha256": "b66f8081cadaf2cdcccb784997ae8678bfbb12e16165475ce8f4e473c7185368",
-      "relocations": [
-        {
-          "offset": 7,
-          "kind": 6,
-          "symbol": "?unknown_buffer_af4608@@3PADA",
-          "target": 11486728,
-          "addend": 0,
-          "resolved": 11486728
-        },
-        {
-          "offset": 12,
-          "kind": 6,
-          "symbol": "?unknown_buffer_ae3008@@3PADA",
-          "target": 11415560,
-          "addend": 0,
-          "resolved": 11415560
-        },
-        {
-          "offset": 21,
-          "kind": 20,
-          "symbol": "??0UnknownWorker_716f40@@QAE@PAX0@Z",
-          "target": 7453952,
-          "addend": 0,
-          "resolved": 19879
-        },
-        {
-          "offset": 31,
-          "kind": 20,
-          "symbol": "?Run@UnknownWorker_716f40@@QAEHPAX@Z",
-          "target": 7454176,
-          "addend": 0,
-          "resolved": 20093
-        },
-        {
-          "offset": 50,
-          "kind": 6,
-          "symbol": "?unknown_ae3004@@3HA",
-          "target": 11415556,
-          "addend": 0,
-          "resolved": 11415556
-        },
-        {
-          "offset": 60,
-          "kind": 6,
-          "symbol": "?unknown_af660c@@3HA",
-          "target": 11494924,
-          "addend": 0,
-          "resolved": 11494924
-        },
-        {
-          "offset": 70,
-          "kind": 6,
-          "symbol": "?unknown_ae2fe8@@3HA",
-          "target": 11415528,
-          "addend": 0,
-          "resolved": 11415528
-        },
-        {
-          "offset": 75,
-          "kind": 6,
-          "symbol": "?unknown_af6608@@3HA",
-          "target": 11494920,
-          "addend": 0,
-          "resolved": 11494920
-        },
-        {
-          "offset": 80,
-          "kind": 20,
-          "symbol": "??1UnknownWorker_716f40@@QAE@XZ",
-          "target": 7454064,
-          "addend": 0,
-          "resolved": 19932
-        }
-      ],
-      "source_sha256": "ddf7ee8ecabd8ca5efe4786f9e60fc70702ac7e25574d0d7cb2f7d35e0bcef7e",
-      "source": "src/recovered/unowned/unknown_run_716f40_00716f40.cpp",
-      "population": "population-1648",
-      "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
-      "source_quality_family": "hand-written",
-      "semantic_name": "unknown_run_716f40_00716f40",
-      "source_order": 55674
     }
   ]
 }

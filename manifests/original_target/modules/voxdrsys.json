@@ -10,8 +10,14 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 909,
+ "compile_group": 841,
  "code": [
+  {
+   "symbol": "?unknown_run_716f40@@YIHPAX@Z",
+   "entry": "00716f40",
+   "body_bytes": 91,
+   "padding_bytes": 5
+  },
   {
    "symbol": "?Convert_Voxel_Colors@VoxelDrawSystem@@YIXHHHHHH@Z",
    "entry": "00716fc0",
@@ -73,6 +79,12 @@
    "padding_bytes": 15
   },
   {
+   "symbol": "?Unknown_Clear_Table_Region_00717B10@@YIXHHIH@Z",
+   "entry": "00717b10",
+   "body_bytes": 115,
+   "padding_bytes": 13
+  },
+  {
    "symbol": "?Clear_Buffer@VoxelDrawSystem@@YIXAAVRect@@@Z",
    "entry": "00717b90",
    "body_bytes": 123,
@@ -91,14 +103,14 @@
    "padding_bytes": 9
   }
  ],
- "code_bytes": 3120,
+ "code_bytes": 3344,
  "data": [
   {
    "symbol": "__real@4@3ffe8000000000000000",
    "address": "0079dd80",
    "bytes": 4,
    "kind": "table",
-   "section": 19
+   "section": 21
   },
   {
    "symbol": "_?_need_buffer_init@?1??Reset@VoxelDrawSystem@@YAXXZ@4HA",
@@ -149,6 +161,12 @@
    "site": "00463a00",
    "symbol": "?Voxel_Render_Bounds_007178e0@@YI?AUBulletVoxelBounds@@XZ",
    "target": "007178e0",
+   "function_entry": true
+  },
+  {
+   "site": "005116a0",
+   "symbol": "?unknown_run_716f40@@YIHPAX@Z",
+   "target": "00716f40",
    "function_entry": true
   },
   {
@@ -238,6 +256,14 @@
  ],
  "references_out": [
   {
+   "symbol": "??0UnknownWorker_716f40@@QAE@PAX0@Z",
+   "address": "0071bd00"
+  },
+  {
+   "symbol": "??1UnknownWorker_716f40@@QAE@XZ",
+   "address": "0071bd70"
+  },
+  {
    "symbol": "??D@YI?AUVector3@@ABVMatrix3D@@ABU0@@Z",
    "address": "00591380"
   },
@@ -262,6 +288,26 @@
    "address": "00590cd0"
   },
   {
+   "symbol": "?Run@UnknownWorker_716f40@@QAEHPAX@Z",
+   "address": "0071bde0"
+  },
+  {
+   "symbol": "?unknown_ae2fe8@@3HA",
+   "address": "00ae2fe8"
+  },
+  {
+   "symbol": "?unknown_ae3004@@3HA",
+   "address": "00ae3004"
+  },
+  {
+   "symbol": "?unknown_af6608@@3HA",
+   "address": "00af6608"
+  },
+  {
+   "symbol": "?unknown_af660c@@3HA",
+   "address": "00af660c"
+  },
+  {
    "symbol": "?unknown_af6610@@3HA",
    "address": "00af6610"
   },
@@ -274,8 +320,16 @@
    "address": "00ae0a70"
   },
   {
+   "symbol": "?unknown_buffer_ae3008@@3PADA",
+   "address": "00ae3008"
+  },
+  {
    "symbol": "?unknown_buffer_ae3408@@3PAEA",
    "address": "00ae3408"
+  },
+  {
+   "symbol": "?unknown_buffer_af4608@@3PADA",
+   "address": "00af4608"
   },
   {
    "symbol": "?unknown_normal_lookup_71ba20@@YIXABUVector3@@H@Z",
@@ -296,6 +350,10 @@
   {
    "symbol": "?unknown_rect_ae2ff0@@3VRect@@A",
    "address": "00ae2ff0"
+  },
+  {
+   "symbol": "?unknown_table_ae3408@@3PAEA",
+   "address": "00ae3408"
   },
   {
    "symbol": "?unknown_voxel16_colors_ae0a7c@@3PAGA",
@@ -339,7 +397,22 @@
   }
  ],
  "held_rows": [],
- "joined": [],
+ "joined": [
+  {
+   "entry": "00716f40",
+   "bytes": 91,
+   "population": "population-1648",
+   "bound": "own frozen bound (population-1648)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "00717b10",
+   "bytes": 115,
+   "population": "population-2823",
+   "bound": "own frozen bound (population-2823)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  }
+ ],
  "residuals": [
   {
    "kind": "flipped",
@@ -431,14 +504,6 @@
   },
   {
    "kind": "split",
-   "entry": "00716f40",
-   "bytes": 91,
-   "population": "population-1648",
-   "source": "src/recovered/unowned/unknown_run_716f40_00716f40.cpp",
-   "cause": "frozen in another population's inventory pass (population-1648)"
-  },
-  {
-   "kind": "split",
    "entry": "00716fa0",
    "bytes": 17,
    "population": "population-2332",
@@ -452,14 +517,6 @@
    "population": "population-4352",
    "source": "src/recovered/00717040.cpp",
    "cause": "held by population-4352; needs header state the unit does not have: #include \"shared/surface.hpp\""
-  },
-  {
-   "kind": "split",
-   "entry": "00717b10",
-   "bytes": 115,
-   "population": "population-2823",
-   "source": "src/recovered/unowned/Unknown_Clear_Table_Region_00717b10.cpp",
-   "cause": "held by population-2823; the join would leave that population without rows"
   },
   {
    "kind": "split",
@@ -556,8 +613,8 @@
  ],
  "stand_in_reference_count": 12,
  "residual_split": {
-  "rows": 10,
-  "bytes": 544
+  "rows": 8,
+  "bytes": 338
  },
  "residual_flipped": {
   "rows": 7,

@@ -407,3 +407,57 @@ VideoModeSize *__fastcall Get_Display_Mode_Sizes_004962a0(DWORD minimumWidth,DWO
     }
     return 0;
 }
+
+
+class Leaf_4955b0 { public: void get(); };
+void Leaf_4955b0::get() { unsigned int unused_this_address = (unsigned int)this; unsigned int zero_value; unsigned int unused_value; zero_value = 0; *(unsigned int*)(0x851cb8) = zero_value; *(unsigned int*)(0x851cbc) = zero_value; *(unsigned int*)(0x851cc0) = zero_value; *(unsigned int*)(0x851cc4) = zero_value; }
+
+
+void PaletteClass::Set()
+{
+    if (this != &unknown_palette_00851cc8)
+        memmove(&unknown_palette_00851cc8, this, sizeof(PaletteClass));
+    IDirectDrawSurface *surface;
+    if (DirectDrawObject && (surface = unknown_palette_surface_008523d8)) {
+        unsigned char const *color = (unsigned char const *)Palette;
+        for (int i = 0; i < 256; ++i) {
+            int red = *color++;
+            int green = *color++;
+            int blue = *color++;
+            unknown_palette_entries_00851fcc[i].peRed = (unsigned char)red;
+            unknown_palette_entries_00851fcc[i].peGreen = (unsigned char)green;
+            unknown_palette_entries_00851fcc[i].peBlue = (unsigned char)blue;
+        }
+        if (unknown_palette_00851fc8) {
+            if (!unknown_palette_attached_008523d4) {
+                surface->SetPalette(unknown_palette_00851fc8);
+                unknown_palette_attached_008523d4 = true;
+            }
+            unknown_palette_00851fc8->SetEntries(0, 0, 256, unknown_palette_entries_00851fcc);
+        }
+    }
+}
+
+
+class Leaf_496460 { public: void get(); };
+void Leaf_496460::get() {  }
+
+
+extern "C" void __cdecl release_496470(void*);
+class Cleanup_496470 { unsigned char pad0[4]; unsigned int* items; int count; unsigned char pad12[1]; unsigned char owns; unsigned char pad14[2]; int capacity; public: void get(); };
+void Cleanup_496470::get() { unsigned int* pointer=items; capacity=0; if(pointer && owns) { release_496470(pointer); items=0; } owns=0; count=0; }
+
+
+extern "C" unsigned char vtable_496730[]; extern "C" void __cdecl release_buffer_496730(void*); extern "C" void __cdecl release_object_496730(void*);
+class Leaf_496730 { public: void* get(unsigned int flags); };
+void* Leaf_496730::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_496730; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_496730((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_496730(this); return this; }
+
+
+extern "C" unsigned char vtable_496780[]; extern "C" void __cdecl release_buffer_496780(void*); extern "C" void __cdecl release_object_496780(void*);
+class Leaf_496780 { public: void* get(unsigned int flags); };
+void* Leaf_496780::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_496780; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_496780((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_496780(this); return this; }
+
+
+extern "C" unsigned char table_4967d0[]; extern "C" void* __cdecl storage_4967d0(unsigned int);
+class Storage_4967d0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_4967d0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_4967d0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_4967d0(requested << 2); owns=1; } return this; }

@@ -4,8 +4,8 @@
     "id": "population-4307",
     "inventory_sha256": "907352a1804d9c8f0cd2bc4e3d5f387a158a3041d8ebd7ae1631df42c764bf49",
     "gaps_sha256": "95ba998a63428c12a8821d5960dec54d41caa78da777bc7e0f16e2856c739749",
-    "historical_population_sha256": "09331181b0181a9c1780067ccb9f0385f446de4eccdc4f06c2b4505838bc9e16",
-    "historical_acceptance_sha256": "db611d11f79df92163fcc8cfd430c1d85b94dcf170bf0152ca50815796476e1e"
+    "historical_population_sha256": "5bd57ca0e68915b7d1e0d0ea94112097bff272fdbbe8b2f2e6091c088fd2c265",
+    "historical_acceptance_sha256": "1fed6e88bade269bae304193712e36bfc6dc90696be391d7f365f5e84f9ec53c"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11237,7 +11237,31 @@
     "??_R0?AVCCToolTip@@@8": 8376664,
     "??_R0?AVPlayerProfile@@@8": 8376904,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "_release_4a9b00": 7871803,
+    "_release_4a9b60": 7871803,
+    "_release_buffer_4aa080": 7871803,
+    "_release_object_4aa080": 7871803,
+    "_vtable_4aa080": 7985684,
+    "_release_buffer_4aa0d0": 7871803,
+    "_release_object_4aa0d0": 7871803,
+    "_vtable_4aa0d0": 7998224,
+    "_release_buffer_4aa120": 7871803,
+    "_release_object_4aa120": 7871803,
+    "_vtable_4aa120": 7998224,
+    "_release_buffer_4aa170": 7871803,
+    "_release_object_4aa170": 7871803,
+    "_vtable_4aa170": 7998256,
+    "_release_buffer_4aa1c0": 7871803,
+    "_release_object_4aa1c0": 7871803,
+    "_vtable_4aa1c0": 7998256,
+    "_storage_4aa210": 7872535,
+    "_table_4aa210": 7998224,
+    "_storage_4aa260": 7872535,
+    "_table_4aa260": 7998256,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "__ramp_corners": 8339828
   },
   "regions": [
     {
@@ -11299,7 +11323,7 @@
           "resolved": 8727200
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -11350,7 +11374,7 @@
           "resolved": 8727304
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11401,7 +11425,7 @@
           "resolved": 8727288
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11452,7 +11476,7 @@
           "resolved": 8727280
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11503,7 +11527,7 @@
           "resolved": 8727208
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11554,7 +11578,7 @@
           "resolved": 8727136
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11637,7 +11661,7 @@
           "resolved": 8727312
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11696,7 +11720,7 @@
           "resolved": 8727216
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11755,7 +11779,7 @@
           "resolved": 8727272
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -11814,7 +11838,7 @@
           "resolved": 8727296
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -11857,7 +11881,7 @@
           "resolved": 8727194
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -11908,7 +11932,7 @@
           "resolved": 8727264
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -11967,13 +11991,451 @@
           "resolved": 8727188
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
       "source_order": 225387
+    },
+    {
+      "entry": 4876592,
+      "method": "004a6930",
+      "symbol": "?get@Leaf_4a6930@@QAEXXZ",
+      "symbol_prefix": "?get@Leaf_4a6930@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 1,
+      "body_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "padding_bytes": 15,
+      "full_extent_bytes": 16,
+      "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
+      "relocations": [],
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source": "src/recovered/dropship.cpp",
+      "population": "population-4307",
+      "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "source_quality_family": "hand-written",
+      "source_order": 230614,
+      "bound_population": "population-4352"
+    },
+    {
+      "entry": 4889344,
+      "method": "4a9b00",
+      "symbol": "?get@Cleanup_4a9b00@@QAEXXZ",
+      "symbol_prefix": "?get@Cleanup_4a9b00@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 42,
+      "body_sha256": "e6697b232645752883edd2b97180ab16adbf354c73559367772a97fcce70bed1",
+      "padding_bytes": 6,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "84d62a81410a8fa20dbff59d077e23a32f78d850c8d82d030674ad74a9a5e356",
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "_release_4a9b00",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2982432
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242923,
+      "population": "population-4307",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-10"
+    },
+    {
+      "entry": 4889440,
+      "method": "4a9b60",
+      "symbol": "?get@Cleanup_4a9b60@@QAEXXZ",
+      "symbol_prefix": "?get@Cleanup_4a9b60@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 42,
+      "body_sha256": "ce08fc2ea835e6e3fe5570c70d111c715fc1799c19eba4fab511ad8d3714b115",
+      "padding_bytes": 6,
+      "full_extent_bytes": 48,
+      "full_extent_sha256": "b034ef445bde563172d2dfd0c85767da26878874c8482f0ffdfb42ed68d6bb65",
+      "relocations": [
+        {
+          "offset": 23,
+          "kind": 20,
+          "symbol": "_release_4a9b60",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2982336
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242924,
+      "population": "population-4307",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-10"
+    },
+    {
+      "entry": 4890752,
+      "method": "4aa080",
+      "symbol": "?get@Leaf_4aa080@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_4aa080@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "c78305b8b028abe99fefaee4c14588f6a07d060ffc231f72c050156af6217bda",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "7eaa00bee420482c8d51f0cb7561df9376cbed256f179de8faba8e88a985c55a",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_4aa080",
+          "target": 7985684,
+          "addend": 0,
+          "resolved": 7985684
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_4aa080",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2981022
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_4aa080",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980987
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242925,
+      "population": "population-4307",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4890832,
+      "method": "4aa0d0",
+      "symbol": "?get@Leaf_4aa0d0@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_4aa0d0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "4b3f9a2aeca7d5a64150f0e63a613fc2c5a2826d7172aab6e23e9fee62ab617c",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "529628f93d6574561269a156e7efe607b18da4fb7f3769ae7bf0f663d95d6842",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_4aa0d0",
+          "target": 7998224,
+          "addend": 0,
+          "resolved": 7998224
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_4aa0d0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980942
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_4aa0d0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980907
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242926,
+      "population": "population-4307",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4890912,
+      "method": "4aa120",
+      "symbol": "?get@Leaf_4aa120@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_4aa120@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "bc30b28d4ff027c347022618c55fc340d7ce13a2cbda51f730df790f555eae8d",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "200b606ee893fc3aac7ad3426b30d0720d20fe916f47f584c6cb44747732fcf6",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_4aa120",
+          "target": 7998224,
+          "addend": 0,
+          "resolved": 7998224
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_4aa120",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980862
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_4aa120",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980827
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242927,
+      "population": "population-4307",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4890992,
+      "method": "4aa170",
+      "symbol": "?get@Leaf_4aa170@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_4aa170@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "6ebf0f6e94fa0c2f3152f6cae42fcb7cd6d30e2705d44dc47c4b0785a9723353",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "0cf1479c5f44e87d4b6e4bee945c3755a9f0bf5b86c511775af078f0ffe2728f",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_4aa170",
+          "target": 7998256,
+          "addend": 0,
+          "resolved": 7998256
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_4aa170",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980782
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_4aa170",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980747
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242928,
+      "population": "population-4307",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4891072,
+      "method": "4aa1c0",
+      "symbol": "?get@Leaf_4aa1c0@@QAEPAXI@Z",
+      "symbol_prefix": "?get@Leaf_4aa1c0@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 73,
+      "body_sha256": "0c241dfe481dd1dd271b4d6377a02302bffe2e2973ac3bb6c933a272886a6e09",
+      "padding_bytes": 7,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "a6caff34e87c2f8147c009b77cdbe27c6229ebee677975415166ea89cd34bb1c",
+      "relocations": [
+        {
+          "offset": 8,
+          "kind": 6,
+          "symbol": "_vtable_4aa1c0",
+          "target": 7998256,
+          "addend": 0,
+          "resolved": 7998256
+        },
+        {
+          "offset": 25,
+          "kind": 20,
+          "symbol": "_release_buffer_4aa1c0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980702
+        },
+        {
+          "offset": 60,
+          "kind": 20,
+          "symbol": "_release_object_4aa1c0",
+          "target": 7871803,
+          "addend": 0,
+          "resolved": 2980667
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242929,
+      "population": "population-4307",
+      "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-15"
+    },
+    {
+      "entry": 4891152,
+      "method": "4aa210",
+      "symbol": "?get@Storage_4aa210@@QAEPAXIPAI@Z",
+      "symbol_prefix": "?get@Storage_4aa210@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 74,
+      "body_sha256": "135062bbfc97e2b2ea3551de2f5800586aedb3fcfc241562dbbf8ad3d2aa459f",
+      "padding_bytes": 6,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "74affd1947823699220a9a065f06b33db860ff2768e9ca51b011c1250e832d4b",
+      "relocations": [
+        {
+          "offset": 26,
+          "kind": 6,
+          "symbol": "_table_4aa210",
+          "target": 7998224,
+          "addend": 0,
+          "resolved": 7998224
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "_storage_4aa210",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2981325
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242930,
+      "population": "population-4307",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-22"
+    },
+    {
+      "entry": 4891232,
+      "method": "4aa260",
+      "symbol": "?get@Storage_4aa260@@QAEPAXIPAI@Z",
+      "symbol_prefix": "?get@Storage_4aa260@@",
+      "options": [
+        "/O2",
+        "/Ob2",
+        "/G5",
+        "/Gy",
+        "/GR"
+      ],
+      "body_bytes": 74,
+      "body_sha256": "23d7de6c14e3461d1467fceb1c57eade443f66a9d6382508e852c067a1efa159",
+      "padding_bytes": 6,
+      "full_extent_bytes": 80,
+      "full_extent_sha256": "d36e1314e23cd47efa3e29aca7b1c301e6db8d39cfe8dec9fb1409ef88b888fc",
+      "relocations": [
+        {
+          "offset": 26,
+          "kind": 6,
+          "symbol": "_table_4aa260",
+          "target": 7998256,
+          "addend": 0,
+          "resolved": 7998256
+        },
+        {
+          "offset": 54,
+          "kind": 20,
+          "symbol": "_storage_4aa260",
+          "target": 7872535,
+          "addend": 0,
+          "resolved": 2981245
+        }
+      ],
+      "source": "src/recovered/dropship.cpp",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
+      "source_order": 242931,
+      "population": "population-4307",
+      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
+      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
+      "bound_population": "population-16"
     },
     {
       "entry": 4877072,
@@ -12010,7 +12472,7 @@
           "resolved": 2068468
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -12036,7 +12498,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "74e1372d0be72a00203ed135a6aecc84edb5532aa5116ba19c13b30520d22f21",
       "relocations": [],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -12071,7 +12533,7 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -12106,7 +12568,7 @@
           "resolved": 4294967063
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -12301,7 +12763,7 @@
           "resolved": 4294894507
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -12336,7 +12798,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -12379,7 +12841,7 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -12414,7 +12876,7 @@
           "resolved": 10736272
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -12737,7 +13199,7 @@
           "resolved": 4294893669
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -14844,7 +15306,7 @@
           "resolved": 4294466971
         }
       ],
-      "source_sha256": "25650f3d93cc3a2403b06b9832874c2e825eed5dc63cc6614493a1327e398db2",
+      "source_sha256": "5f4fcb268fc9e94b6d1aec6604384eb31ba839639d8ba0d9967b2c6967eaf763",
       "source": "src/recovered/dropship.cpp",
       "population": "population-4307",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",

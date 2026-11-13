@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1142,
+ "compile_group": 958,
  "code": [
   {
    "symbol": "_$E2",
@@ -241,6 +241,12 @@
    "padding_bytes": 0
   },
   {
+   "symbol": "?FUN_00668390@Owner_00668390@seed_00668390@@QAEPAIE@Z",
+   "entry": "00668390",
+   "body_bytes": 32,
+   "padding_bytes": 0
+  },
+  {
    "symbol": "??_GScorePrintClass@@UAEPAXI@Z",
    "entry": "006683b0",
    "body_bytes": 32,
@@ -253,7 +259,7 @@
    "padding_bytes": 0
   }
  ],
- "code_bytes": 16048,
+ "code_bytes": 16080,
  "data": [
   {
    "symbol": "??_7CDFileClass@@6B@",
@@ -1492,6 +1498,10 @@
    "address": "00638b30"
   },
   {
+   "symbol": "?FUN_00781d3b@seed_00668390@@YAXI@Z",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "?From_Name@ThemeClass@@QBEHPBD@Z",
    "address": "006e8510"
   },
@@ -1768,6 +1778,10 @@
    "address": "00839958"
   },
   {
+   "symbol": "_PTR_FUN_007a928c",
+   "address": "007a928c"
+  },
+  {
    "symbol": "__CIpow",
    "address": "007821b0"
   },
@@ -1844,6 +1858,13 @@
    "bytes": 80,
    "population": "population-3299",
    "bound": "own frozen bound (population-3299)"
+  },
+  {
+   "entry": "00668390",
+   "bytes": 32,
+   "population": "population-66",
+   "bound": "own frozen bound (population-66)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
  "residuals": [
@@ -1853,7 +1874,7 @@
    "bytes": 43,
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreFontClass/ScoreFontClass_default_constructor_00667840.cpp",
-   "cause": "frozen in another population's inventory pass (population-3086)"
+   "cause": "held by population-3086; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
    "kind": "split",
@@ -1861,7 +1882,7 @@
    "bytes": 61,
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreFontClass/ScoreFontClass_constructor_00667870.cpp",
-   "cause": "frozen in another population's inventory pass (population-3086)"
+   "cause": "held by population-3086; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
    "kind": "split",
@@ -1869,7 +1890,7 @@
    "bytes": 76,
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreFontClass/ScoreFontClass_destructor_006678b0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3086)"
+   "cause": "held by population-3086; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
    "kind": "split",
@@ -1893,7 +1914,7 @@
    "bytes": 185,
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreFontClass/ScoreFontClass_Char_Pixel_Width_00667aa0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3086)"
+   "cause": "held by population-3086; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
    "kind": "split",
@@ -1901,7 +1922,7 @@
    "bytes": 257,
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreFontClass/ScoreFontClass_Print_Char_00667b60.cpp",
-   "cause": "frozen in another population's inventory pass (population-3086)"
+   "cause": "held by population-3086; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
    "kind": "split",
@@ -1909,7 +1930,7 @@
    "bytes": 336,
    "population": "population-3086",
    "source": "src/recovered/classes/ScoreFontClass/ScoreFontClass_Print_00667c70.cpp",
-   "cause": "frozen in another population's inventory pass (population-3086)"
+   "cause": "held by population-3086; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
   },
   {
    "kind": "split",
@@ -1953,14 +1974,6 @@
   },
   {
    "kind": "split",
-   "entry": "00668390",
-   "bytes": 32,
-   "population": "population-66",
-   "source": "src/recovered/classes/ScoreTimeClass/00668390.cpp",
-   "cause": "frozen in another population's inventory pass (population-66)"
-  },
-  {
-   "kind": "split",
    "entry": "006683d0",
    "bytes": 96,
    "population": "population-3086",
@@ -1998,8 +2011,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 17,
-  "bytes": 2135
+  "rows": 16,
+  "bytes": 2103
  },
  "residual_flipped": {
   "rows": 0,

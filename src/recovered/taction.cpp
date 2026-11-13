@@ -2518,6 +2518,37 @@ template<> FixedString<32> FixedString<32>::operator=(FixedString<32> const &oth
 }
 
 
+// 0x006b3200: function not yet identified
+//
+// Body: 41 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: char * __thiscall FUN_006b3200(char *param_1,char *param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006b3200 {
+
+extern "C" unsigned int __cdecl _strncpy(...);  // @ref __strncpy=007823d0
+
+struct Owner_006b3200 { char * FUN_006b3200(char *source_text); };
+
+char * Owner_006b3200::FUN_006b3200(char *source_text)
+{
+    char * destination = (char *)this;
+    if (source_text == (char *)0x0) {
+        *destination = '\0';
+        return destination;
+    }
+    _strncpy(destination,source_text,0x1f);
+    destination[0x1f] = '\0';
+    return destination;
+}
+
+}  // namespace seed_006b3200
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<TActionClass *>::Clear (0x006B3260; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 3).
 // DynamicVectorClass<TActionClass *>::ID_pointer (0x006B3290; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 5).
@@ -2529,3 +2560,13 @@ template<> FixedString<32> FixedString<32>::operator=(FixedString<32> const &oth
 // VectorClass<TActionClass *>::ID_pointer (0x006B3460; VectorClass<TActionClass *> vtable 0x007ac610 slot 5).
 // DynamicVectorClass<TActionClass *>::Resize (0x006B3480; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 2).
 // DynamicVectorClass<TActionClass *>::ID_object (0x006B3530; DynamicVectorClass<TActionClass *> vtable 0x007ac5f0 slot 4).
+
+
+extern "C" unsigned char vtable_6b3560[]; extern "C" void __cdecl release_buffer_6b3560(void*); extern "C" void __cdecl release_object_6b3560(void*);
+class Leaf_6b3560 { public: void* get(unsigned int flags); };
+void* Leaf_6b3560::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6b3560; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6b3560((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6b3560(this); return this; }
+
+
+extern "C" unsigned char vtable_6b35b0[]; extern "C" void __cdecl release_buffer_6b35b0(void*); extern "C" void __cdecl release_object_6b35b0(void*);
+class Leaf_6b35b0 { public: void* get(unsigned int flags); };
+void* Leaf_6b35b0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6b35b0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6b35b0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6b35b0(this); return this; }

@@ -793,3 +793,47 @@ void __fastcall Movie_Handle_Blit()
 // VectorClass<char const *>::ID_pointer (0x005A2180; VectorClass<char const *> vtable 0x007a6604 slot 5).
 // DynamicVectorClass<char const *>::Resize (0x005A21A0; DynamicVectorClass<char const *> vtable 0x007a65e4 slot 2).
 // DynamicVectorClass<char const *>::ID_object (0x005A2250; DynamicVectorClass<char const *> vtable 0x007a65e4 slot 4).
+
+
+extern "C" unsigned char vtable_5a2280[]; extern "C" void __cdecl release_buffer_5a2280(void*); extern "C" void __cdecl release_object_5a2280(void*);
+class Leaf_5a2280 { public: void* get(unsigned int flags); };
+void* Leaf_5a2280::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_5a2280; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_5a2280((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_5a2280(this); return this; }
+
+
+// 0x005a22d0: function not yet identified
+//
+// Owner: DynamicVectorClass<char *>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 73 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall FUN_005a22d0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   FUN_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005a22d0 {
+
+extern void  FUN_00781d3b(unsigned int allocation_address);
+extern "C" void* PTR_FUN_007a6604;
+
+struct Owner_005a22d0 { unsigned int * FUN_005a22d0(unsigned char deletion_flags); };
+
+unsigned int * Owner_005a22d0::FUN_005a22d0(unsigned char deletion_flags)
+{
+    unsigned int * object_words = (unsigned int *)this;
+    *object_words = (unsigned int)(&PTR_FUN_007a6604);
+    if ((object_words[1] != 0) && (*(char *)((int)object_words + 0xd) != '\0')) {
+        FUN_00781d3b((unsigned int)(object_words[1]));
+        object_words[1] = 0;
+    }
+    *(unsigned char *)((int)object_words + 0xd) = 0;
+    object_words[2] = 0;
+    if ((deletion_flags & 1) != 0) {
+        FUN_00781d3b((unsigned int)(object_words));
+    }
+    return object_words;
+}
+
+}  // namespace seed_005a22d0

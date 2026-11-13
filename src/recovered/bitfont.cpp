@@ -23,6 +23,10 @@
 #include "shared/surface.hpp"
 
 
+class Leaf_431020 { public: void get(); };
+void Leaf_431020::get() { unsigned int self = (unsigned int)this; unsigned int zero; unsigned int spare; zero = 0; *(unsigned int*)(0x84e9c0) = zero; *(unsigned int*)(0x84e9c4) = zero; *(unsigned int*)(0x84e9c8) = zero; *(unsigned int*)(0x84e9cc) = zero; }
+
+
 // Missing_Glyph 0x00431F50 is declared for this unit (Draw_Char 0x004318E0 expands it).
 // BitFontClass::BitFontClass(char const *filename) (0x00431040)
 // Starts from the defaults, then takes the font file's glyph data and
@@ -205,6 +209,43 @@ bool BitFontClass::Load_Font(char const *filename)
 }
 
 
+// unsigned short BitFontClass::Set_Color(unsigned short color) (0x00431430)
+// Sets the packed text colour and returns the previous one. Re-plan of the
+// accepted FontDrawState::ExchangeFontColor_00431430 (population-32) under
+// the class text_print.hpp names.
+
+unsigned short BitFontClass::Set_Color(unsigned short color)
+{
+    unsigned short previous = Color;
+    Color = color;
+    return previous;
+}
+
+
+// unsigned short BitFontClass::Set_Shadow_Color(unsigned short value) (0x00431440)
+// Stores value in the word after the text colour (+0x26) and returns the colour (+0x24). Unreferenced and
+// without an inventory row (between Set_Color 0x00431430 and Set_Clipping 0x00431450).
+
+unsigned short BitFontClass::Set_Shadow_Color(unsigned short value)
+{
+    unknown_26 = value;
+    return Color;
+}
+
+
+// unsigned char BitFontClass::Set_Clipping(unsigned char clip) (0x00431450)
+// Sets the raw clipping flag (not normalized to a truth value) and returns
+// the previous one. Re-plan of the accepted
+// FontDrawState::ExchangeFontClippingFlag_00431450 (population-32).
+
+unsigned char BitFontClass::Set_Clipping(unsigned char clip)
+{
+    unsigned char previous = Clipping;
+    Clipping = clip;
+    return previous;
+}
+
+
 // void BitFontClass::Set_Clip_Box(tagRECT const *box) (0x00431460)
 // Copies the clip box, or clears it without one.
 
@@ -222,6 +263,33 @@ void BitFontClass::Set_Clip_Box(tagRECT const *box)
     ClipBox.top = 0;
     ClipBox.left = 0;
 }
+
+
+// 0x004314a0: function not yet identified
+//
+// Body: 13 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined1 __thiscall Set_Bold_004314a0(int param_1,undefined1 param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004314a0 {
+
+struct Owner_004314a0 { unsigned char Set_Bold_004314a0(unsigned char bold); };
+
+unsigned char Owner_004314a0::Set_Bold_004314a0(unsigned char bold)
+{
+    int self = (int)this;
+    unsigned char previous;
+
+    previous = (unsigned char)(*(unsigned char *)(self + 0x40));
+    *(unsigned char *)(self + 0x40) = bold;
+    return previous;
+}
+
+}  // namespace seed_004314a0
 
 
 // bool BitFontClass::Get_Text_Area(wchar_t const *text, int *width, int *height, int max_width) (0x004314B0)
@@ -327,6 +395,38 @@ int BitFontClass::String_Pixel_Width(wchar_t const *string, int arg2) const
 }
 
 
+// 0x004316b0: function not yet identified
+//
+// Body: 88 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __thiscall Bold_String_Pixel_Width_004316b0(int param_1,undefined4 param_2,undefined4 param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004316b0 {
+
+struct Callee_004314b0 { unsigned int Get_Text_Area_004314b0(unsigned short *, int *, int *, int); };
+
+struct Owner_004316b0 { unsigned int Bold_String_Pixel_Width_004316b0(unsigned int text, unsigned int width); };
+
+unsigned int Owner_004316b0::Bold_String_Pixel_Width_004316b0(unsigned int text, unsigned int width)
+{
+    int self = (int)this;
+    if (*(char *)(self + 0x40) != '\0') {
+        *(unsigned int *)(self + 0x2c) = 2;
+        ((Callee_004314b0*)(self))->Get_Text_Area_004314b0((unsigned short *)(text), (int *)(&width), (int *)(0), (int)(width));
+        *(unsigned int *)(self + 0x2c) = 1;
+        return width;
+    }
+    ((Callee_004314b0*)(self))->Get_Text_Area_004314b0((unsigned short *)(text), (int *)(&width), (int *)(0), (int)(width));
+    return width;
+}
+
+}  // namespace seed_004316b0
+
+
 // BitFontClass::Chars_In_Width (0x00431710): how many characters of string fit in width pixels (tabs
 // to the tab width; CR/LF take no room), at most count (0: no limit); with wrap, a line break ends the
 // run and a cut inside a word moves back to the word's start (unless the word fills the run).
@@ -382,6 +482,65 @@ int BitFontClass::Chars_In_Width(wchar_t const *string, int width, int count, in
     }
     return chars;
 }
+
+
+// 0x00431860: function not yet identified
+//
+// Body: 86 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __thiscall Bold_Text_Dimensions_00431860(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5 )
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00431860 {
+
+struct Callee_004314b0 { unsigned int Get_Text_Area_004314b0(unsigned short *, int *, int *, int); };
+
+struct Owner_00431860 { void Bold_Text_Dimensions_00431860(unsigned int text, unsigned int width, unsigned int height, unsigned int limit); };
+
+void Owner_00431860::Bold_Text_Dimensions_00431860(unsigned int text, unsigned int width, unsigned int height, unsigned int limit)
+{
+    int self = (int)this;
+    if (*(char *)(self + 0x40) != '\0') {
+        *(unsigned int *)(self + 0x2c) = 2;
+        ((Callee_004314b0*)(self))->Get_Text_Area_004314b0((unsigned short *)(text), (int *)(width), (int *)(height), (int)(limit));
+        *(unsigned int *)(self + 0x2c) = 1;
+        return;
+    }
+    ((Callee_004314b0*)(self))->Get_Text_Area_004314b0((unsigned short *)(text), (int *)(width), (int *)(height), (int)(limit));
+    return;
+}
+
+}  // namespace seed_00431860
+
+
+// 0x004318c0: function not yet identified
+//
+// Body: 13 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __thiscall Set_Tab_Width_004318c0(int param_1,undefined4 param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004318c0 {
+
+struct Owner_004318c0 { unsigned int Set_Tab_Width_004318c0(unsigned int width); };
+
+unsigned int Owner_004318c0::Set_Tab_Width_004318c0(unsigned int width)
+{
+    int self = (int)this;
+    unsigned int previous;
+
+    previous = (unsigned int)(*(unsigned int *)(self + 0x28));
+    *(unsigned int *)(self + 0x28) = width;
+    return previous;
+}
+
+}  // namespace seed_004318c0
 
 
 // void BitFontClass::Set_Tab_Origin(int value) (0x004318D0)

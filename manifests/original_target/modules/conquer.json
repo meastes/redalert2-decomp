@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 1603,
+ "compile_group": 1353,
  "code": [
   {
    "symbol": "_$E2",
@@ -617,13 +617,13 @@
   },
   {
    "site": "00482100",
-   "symbol": "?FUN_00481fb0@seed_00482100@@YAXXZ",
+   "symbol": "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ",
    "target": "00481fb0",
    "function_entry": true
   },
   {
    "site": "005bbd10",
-   "symbol": "?FUN_00481fb0@seed_005bbd10@@YAXXZ",
+   "symbol": "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ",
    "target": "00481fb0",
    "function_entry": true
   },
@@ -2785,13 +2785,13 @@
   {
    "site": "00482100",
    "target": "00481fb0",
-   "symbol": "?FUN_00481fb0@seed_00482100@@YAXXZ",
+   "symbol": "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ",
    "module_symbol": "?Service_Game_IO_00481fb0@@YIXXZ"
   },
   {
    "site": "005bbd10",
    "target": "00481fb0",
-   "symbol": "?FUN_00481fb0@seed_005bbd10@@YAXXZ",
+   "symbol": "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ",
    "module_symbol": "?Service_Game_IO_00481fb0@@YIXXZ"
   },
   {

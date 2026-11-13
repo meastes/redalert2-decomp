@@ -687,6 +687,31 @@ void Audio_Events_Free_Stopped()
 }
 
 
+// 0x00405110: function not yet identified
+//
+// Body: 16 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Type_Range_00405110(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00405110 {
+
+extern "C" unsigned int Audio_Events_Ready_00830fb8;
+
+unsigned int __fastcall Audio_Event_Type_Range_00405110(int type)
+{
+    if (Audio_Events_Ready_00830fb8 == 0) {
+        return 0;
+    }
+    return *(unsigned int *)(type + 0x50);
+}
+
+}  // namespace seed_00405110
+
+
 // float __fastcall Audio_Event_Type_Get_Rate(AudioEventType *type) -- 0x00405120
 // Purpose: returns the type's rate setting (0 while the event system is off).
 
@@ -697,6 +722,31 @@ float __fastcall Audio_Event_Type_Get_Rate(AudioEventType *type)
     }
     return type->unknown_54;
 }
+
+
+// 0x00405140: function not yet identified
+//
+// Body: 16 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Type_Flags_00405140(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00405140 {
+
+extern "C" unsigned int Audio_Events_Ready_00830fb8;
+
+unsigned int __fastcall Audio_Event_Type_Flags_00405140(int type)
+{
+    if (Audio_Events_Ready_00830fb8 == 0) {
+        return 0;
+    }
+    return *(unsigned int *)(type + 0x14);
+}
+
+}  // namespace seed_00405140
 
 
 // char *__fastcall Audio_Event_Type_Name(AudioEventType *type) -- 0x00405150
@@ -769,6 +819,27 @@ AudioEvent *__fastcall Audio_Event_Create(AudioEventType *type)
     }
     return event;
 }
+
+
+// 0x004052f0: function not yet identified
+//
+// Body: 9 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall Audio_Event_Set_Flag_8_004052f0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_004052f0 {
+
+void __fastcall Audio_Event_Set_Flag_8_004052f0(int event)
+{
+    *(unsigned int *)(event + 0x18) = *(unsigned int *)(event + 0x18) | 8;
+    return;
+}
+
+}  // namespace seed_004052f0
 
 
 // void __fastcall Audio_Event_Stop(AudioEvent *event) -- 0x00405300
@@ -995,6 +1066,27 @@ again:
 }
 
 
+// 0x00405a00: function not yet identified
+//
+// Body: 16 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Channel_End_00405a00(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00405a00 {
+
+unsigned int __fastcall Audio_Event_Channel_End_00405a00(int event)
+{
+    *(unsigned int *)(*(int *)(event + 0xc0) + 0x1c) = 4;
+    return 0;
+}
+
+}  // namespace seed_00405a00
+
+
 // int __fastcall Audio_Event_Channel_Done(AudioChannel *channel) -- 0x00405A10
 // Purpose: channel callback when a sample has finished: clears the playing
 // flag and, unless the event is already done, either starts the next sample
@@ -1179,6 +1271,99 @@ void __fastcall Audio_Event_Handle_Finish_Loop(AudioEventHandle *handle)
 }
 
 
+// 0x00406100: function not yet identified
+//
+// Body: 52 bytes (frozen inventory bound).
+// Referenced from 8 sites (unconditional call).
+// Ghidra prototype: void __fastcall Audio_Event_Handle_Set_00406100(int *param_1,int param_2,int param_3)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406100 {
+
+extern "C" unsigned int Audio_Event_Bag_00830fac;
+
+void __fastcall Audio_Event_Handle_Set_00406100(int *handle, int event, int type)
+{
+    if ((unsigned int *)handle[3] == &Audio_Event_Bag_00830fac) {
+        *handle = event;
+        handle[2] = type;
+        if (event != 0) {
+            handle[1] = *(int *)(event + 0x138);
+            if (type == 0) {
+                handle[2] = *(int *)(event + 0x24);
+            }
+            *(int **)(event + 0x278) = handle;
+        }
+    }
+    return;
+}
+
+}  // namespace seed_00406100
+
+
+// 0x00406140: function not yet identified
+//
+// Body: 57 bytes (frozen inventory bound).
+// Referenced from 9 sites (unconditional call).
+// Ghidra prototype: int __fastcall Audio_Event_Handle_Event_00406140(int *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406140 {
+
+extern "C" unsigned int Audio_Event_Bag_00830fac;
+extern "C" unsigned int Audio_Events_Ready_00830fb8;
+
+int __fastcall Audio_Event_Handle_Event_00406140(int *handle)
+{
+    int event;
+
+    if ((Audio_Events_Ready_00830fb8 != 0) && ((unsigned int *)handle[3] == &Audio_Event_Bag_00830fac)) {
+        event = (int)(*handle);
+        if ((event != 0) &&
+              ((handle[2] != *(int *)(event + 0x24) || (handle[1] != *(int *)(event + 0x138))))) {
+            event = (int)(0);
+            *handle = 0;
+        }
+        return event;
+    }
+    return 0;
+}
+
+}  // namespace seed_00406140
+
+
+// 0x00406180: function not yet identified
+//
+// Body: 25 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Handle_Type_00406180(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406180 {
+
+extern "C" unsigned int Audio_Event_Bag_00830fac;
+extern "C" unsigned int Audio_Events_Ready_00830fb8;
+
+unsigned int __fastcall Audio_Event_Handle_Type_00406180(int handle)
+{
+    if ((Audio_Events_Ready_00830fb8 != 0) && (*(unsigned int **)(handle + 0xc) == &Audio_Event_Bag_00830fac)) {
+        return *(unsigned int *)(handle + 8);
+    }
+    return 0;
+}
+
+}  // namespace seed_00406180
+
+
 // void __fastcall Audio_Event_Jump_Volume(AudioEvent *event, int volume) -- 0x004061A0
 // Purpose: sets the event's volume (0..0x4000, scaled by its type's volume) at
 // once instead of ramping to it.
@@ -1273,6 +1458,64 @@ void __fastcall Audio_Event_Set_Level_Rates(AudioEvent *event, __int64 period)
     event->Levels.Frequency.Set_Rate(period, 0x4000);
     event->Levels.Pan.Set_Rate(period, 0x4000);
 }
+
+
+class Leaf_406320 { public: unsigned int get(); };
+unsigned int Leaf_406320::get() { return *(unsigned int*)((char*)this + 0x24); }
+
+
+// 0x00406330: function not yet identified
+//
+// Body: 25 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Loops_Forever_00406330(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406330 {
+
+unsigned int __fastcall Audio_Event_Loops_Forever_00406330(int event)
+{
+    if (((*(unsigned char *)(*(int *)(event + 0x24) + 0x10) & 1) != 0) &&
+          (*(int *)(*(int *)(event + 0x24) + 0x4c) == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_00406330
+
+
+// 0x00406350: function not yet identified
+//
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: char * __fastcall Audio_Event_Name_00406350(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406350 {
+
+extern "C" unsigned int Audio_Events_Ready_00830fb8;
+extern "C" char s_no_events_007cccd4[];
+extern "C" char s_unknown_007ccce0[];
+
+char * __fastcall Audio_Event_Name_00406350(int event)
+{
+    if (Audio_Events_Ready_00830fb8 == 0) {
+        return s_no_events_007cccd4;
+    }
+    if (*(int *)(event + 0x24) == 0) {
+        return s_unknown_007ccce0;
+    }
+    return (char *)(*(int *)(event + 0x24) + 0x6c);
+}
+
+}  // namespace seed_00406350
 
 
 // AudioEventType *__fastcall Audio_Event_Type_Lookup(char const *name) -- 0x00406370
@@ -1511,6 +1754,32 @@ void __fastcall Audio_Event_Type_Set_Loop(AudioEventType *type, int count)
 }
 
 
+// 0x00406660: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: undefined4 __fastcall Audio_Event_Type_Loops_Forever_00406660(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406660 {
+
+unsigned int __fastcall Audio_Event_Type_Loops_Forever_00406660(int type)
+{
+    unsigned int result;
+
+    result = (unsigned int)(1);
+    if (((*(unsigned char *)(type + 0x10) & 1) == 0) || (*(int *)(type + 0x4c) != 0)) {
+        result = (unsigned int)(0);
+    }
+    return result;
+}
+
+}  // namespace seed_00406660
+
+
 // void __fastcall Audio_Event_Play_Named(char const *name, int volume) -- 0x00406680
 // Purpose: starts an event of the type with this name and sets its volume
 // (volume is in 1/256ths of full).
@@ -1539,6 +1808,74 @@ void __fastcall Audio_Event_Play_Named(char const *name, int volume)
         }
     }
 }
+
+
+// 0x00406740: function not yet identified
+//
+// Body: 11 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void Audio_Disable_00406740(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406740 {
+
+extern "C" unsigned int Audio_Enabled_007ccbd8;
+
+void  Audio_Disable_00406740(void)
+{
+    Audio_Enabled_007ccbd8 = 0;
+    return;
+}
+
+}  // namespace seed_00406740
+
+
+// 0x00406750: function not yet identified
+//
+// Body: 11 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void Audio_Enable_00406750(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406750 {
+
+extern "C" unsigned int Audio_Enabled_007ccbd8;
+
+void  Audio_Enable_00406750(void)
+{
+    Audio_Enabled_007ccbd8 = 1;
+    return;
+}
+
+}  // namespace seed_00406750
+
+
+// 0x00406760: function not yet identified
+//
+// Body: 6 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 Audio_Is_Enabled_00406760(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00406760 {
+
+extern "C" unsigned int Audio_Enabled_007ccbd8;
+
+unsigned int  Audio_Is_Enabled_00406760(void)
+{
+    return Audio_Enabled_007ccbd8;
+}
+
+}  // namespace seed_00406760
 
 
 // void __fastcall Audio_Report_Usage(void (__fastcall *report)(char *text)) -- 0x00406770
@@ -1633,3 +1970,7 @@ int __fastcall Audio_Event_Apply_Keyword(unsigned int *flags, char const *name)
     }
     return entry->Name != 0;
 }
+
+
+class Leaf_4068f0 { public: void get(); };
+void Leaf_4068f0::get() {  }

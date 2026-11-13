@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 773,
+ "compile_group": 710,
  "code": [
   {
    "symbol": "??0SubTitleParser@@QAE@AAVStraw@@@Z",
@@ -53,6 +53,12 @@
    "entry": "0069bcb0",
    "body_bytes": 172,
    "padding_bytes": 4
+  },
+  {
+   "symbol": "?unknown_set_timecode@@YIXPBGPAUUnknownTimed_0069be40@@@Z",
+   "entry": "0069be40",
+   "body_bytes": 17,
+   "padding_bytes": 15
   },
   {
    "symbol": "?unknown_subtitle_parse_position@@YIXPAGPAVSubTitle@@@Z",
@@ -103,6 +109,12 @@
    "padding_bytes": 6
   },
   {
+   "symbol": "?get@Leaf_69c180@@QAEPAXI@Z",
+   "entry": "0069c180",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "?Resize@?$VectorClass@PAVSubTitle@@@@UAE_NHPBQAVSubTitle@@@Z",
    "entry": "0069c1d0",
    "body_bytes": 174,
@@ -127,13 +139,19 @@
    "padding_bytes": 5
   },
   {
+   "symbol": "?get@Leaf_69c310@@QAEPAXI@Z",
+   "entry": "0069c310",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
    "symbol": "??0?$VectorClass@PAVSubTitle@@@@QAE@IPBQAVSubTitle@@@Z",
    "entry": "0069c360",
    "body_bytes": 74,
    "padding_bytes": 6
   }
  ],
- "code_bytes": 2816,
+ "code_bytes": 3008,
  "data": [
   {
    "symbol": "??_7?$DynamicVectorClass@PAVSubTitle@@@@6B@",
@@ -147,7 +165,7 @@
    "address": "007ac1b0",
    "bytes": 32,
    "kind": "vtable",
-   "section": 54
+   "section": 60
   },
   {
    "symbol": "??_R1A@?0A@A@?$VectorClass@PAVSubTitle@@@@8",
@@ -189,21 +207,21 @@
    "address": "007c316c",
    "bytes": 5,
    "kind": "rtti",
-   "section": 51
+   "section": 57
   },
   {
    "symbol": "??_R3?$VectorClass@PAVSubTitle@@@@8",
    "address": "007c3178",
    "bytes": 16,
    "kind": "rtti",
-   "section": 52
+   "section": 58
   },
   {
    "symbol": "??_R4?$VectorClass@PAVSubTitle@@@@6B@",
    "address": "007c3188",
    "bytes": 20,
    "kind": "rtti",
-   "section": 53
+   "section": 59
   },
   {
    "symbol": "??_C@_0CO@CFJA@Error?3?5Subtitle?5control?5file?5is?5@",
@@ -475,6 +493,10 @@
    "address": "004068f0"
   },
   {
+   "symbol": "?unknown_parse_timecode@@YIIPBG@Z",
+   "address": "0069bd60"
+  },
+  {
    "symbol": "?unknown_subtitle_alignments_7f6320@@3PAUSubTitleAlignmentName@@A",
    "address": "007f6320"
   },
@@ -497,6 +519,30 @@
   {
    "symbol": "_mbstowcs",
    "address": "007853ac"
+  },
+  {
+   "symbol": "_release_buffer_69c180",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_69c310",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_69c180",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_69c310",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_vtable_69c180",
+   "address": "007ac1b4"
+  },
+  {
+   "symbol": "_vtable_69c310",
+   "address": "007ac1b4"
   },
   {
    "symbol": "_wcschr",
@@ -588,6 +634,27 @@
    "bytes": 27,
    "population": "population-1622",
    "bound": "own frozen bound (population-1622)"
+  },
+  {
+   "entry": "0069be40",
+   "bytes": 17,
+   "population": "population-3353",
+   "bound": "own frozen bound (population-3353)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0069c180",
+   "bytes": 73,
+   "population": "population-12",
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
+  },
+  {
+   "entry": "0069c310",
+   "bytes": 73,
+   "population": "population-15",
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
  "residuals": [
@@ -605,7 +672,7 @@
    "bytes": 236,
    "population": "population-3436",
    "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Create_0069b190.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(16) : error C2143: syntax error : missing ';' before '*'"
   },
   {
    "kind": "split",
@@ -613,7 +680,7 @@
    "bytes": 31,
    "population": "population-3436",
    "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_constructor_0069b280.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(15) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -621,7 +688,7 @@
    "bytes": 83,
    "population": "population-3436",
    "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_destructor_0069b2a0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(22) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -629,7 +696,7 @@
    "bytes": 286,
    "population": "population-3436",
    "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Load_Sub_Titles_0069b300.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(39) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -637,7 +704,7 @@
    "bytes": 179,
    "population": "population-3436",
    "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Process_0069b420.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(59) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -645,7 +712,7 @@
    "bytes": 9,
    "population": "population-3436",
    "source": "src/recovered/0069b4e0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(15) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -653,7 +720,7 @@
    "bytes": 10,
    "population": "population-3436",
    "source": "src/recovered/0069b4f0.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(24) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -661,7 +728,7 @@
    "bytes": 378,
    "population": "population-3436",
    "source": "src/recovered/classes/VQAMovieCompanion/VQAMovieCompanion_Draw_Sub_Title_0069b500.cpp",
-   "cause": "frozen in another population's inventory pass (population-3436)"
+   "cause": "held by population-3436; not joined: does not compile in the unit: accepted.cpp(32) : error C2653: 'VQAMovieCompanion' : is not a class or namespace name"
   },
   {
    "kind": "split",
@@ -677,15 +744,7 @@
    "bytes": 12,
    "population": "population-41",
    "source": "src/recovered/0069be30.cpp",
-   "cause": "held by population-41 under another option set (/O1 /Ob2 /G5 /Gy)"
-  },
-  {
-   "kind": "split",
-   "entry": "0069be40",
-   "bytes": 17,
-   "population": "population-3353",
-   "source": "src/recovered/unowned/unknown_set_timecode_0069be40.cpp",
-   "cause": "frozen in another population's inventory pass (population-3353)"
+   "cause": "held by population-41; not joined: another option set (/O1 /Ob2 /G5 /Gy)"
   },
   {
    "kind": "split",
@@ -693,7 +752,7 @@
    "bytes": 120,
    "population": "population-2717",
    "source": "src/recovered/unowned/unknown_subtitle_parse_color_0069bef0.cpp",
-   "cause": "frozen in another population's inventory pass (population-2717)"
+   "cause": "held by population-2717; not joined: does not compile in the unit: accepted.cpp(306) : error C2011: 'SubTitle' : 'class' type redefinition"
   },
   {
    "kind": "split",
@@ -701,23 +760,7 @@
    "bytes": 9,
    "population": "population-2717",
    "source": "src/recovered/unowned/unknown_subtitle_parse_text_0069bf70.cpp",
-   "cause": "frozen in another population's inventory pass (population-2717)"
-  },
-  {
-   "kind": "split",
-   "entry": "0069c180",
-   "bytes": 73,
-   "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_SubTitle_ptr/0069c180.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
-  },
-  {
-   "kind": "split",
-   "entry": "0069c310",
-   "bytes": 73,
-   "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_SubTitle_ptr/0069c310.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "cause": "held by population-2717; not joined: does not compile in the unit: accepted.cpp(338) : error C2011: 'SubTitle' : 'class' type redefinition"
   }
  ],
  "unit_functions": 38,
@@ -725,8 +768,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 16,
-  "bytes": 1735
+  "rows": 13,
+  "bytes": 1572
  },
  "residual_flipped": {
   "rows": 0,

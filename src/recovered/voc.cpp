@@ -670,6 +670,48 @@ HRESULT __fastcall Voc_Static_Save(IStream *stream)
 }
 
 
+// 0x00714a60: function not yet identified
+//
+// Body: 10 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: bool __fastcall FUN_00714a60(int *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00714a60 {
+
+bool __fastcall FUN_00714a60(int *value_pointer)
+{
+    return *value_pointer != 0;
+}
+
+}  // namespace seed_00714a60
+
+
+// char const *UnknownVocRef_00714A70::unknown_name() const -- 0x00714A70
+// Purpose: the name of the referenced sound (0x00405150), "Invalid Voc"
+// when there is none.
+// Assumptions: the referenced class (+0x00) is unidentified.
+
+struct UnknownVoc_00714a70 {
+    char const *unknown_name_405150() const;    // 0x00405150
+};
+struct UnknownVocRef_00714a70 {
+    UnknownVoc_00714a70 *Voc;               // +0x00
+    char const *unknown_name() const;
+};
+
+char const *UnknownVocRef_00714a70::unknown_name() const
+{
+    if (Voc != 0) {
+        return Voc->unknown_name_405150();
+    }
+    return "Invalid Voc";
+}
+
+
 // long Voc_Static_Load(IStream *stream) (0x00714B80): drops every static sound,
 // stops the audio, then adds back each saved one whose VocClass loops forever
 // (name hypothesis).
@@ -725,3 +767,13 @@ void __fastcall Voc_Handle_Set(AudioEventHandle *handle, int voc)
 // VectorClass<VocClass *>::ID_pointer (0x00714EF0; VectorClass<VocClass *> vtable 0x007ae9ac slot 5).
 // DynamicVectorClass<VocClass *>::Resize (0x00714F10; DynamicVectorClass<VocClass *> vtable 0x007ae98c slot 2).
 // DynamicVectorClass<VocClass *>::ID_object (0x00714FC0; DynamicVectorClass<VocClass *> vtable 0x007ae98c slot 4).
+
+
+extern "C" unsigned char vtable_714ff0[]; extern "C" void __cdecl release_buffer_714ff0(void*); extern "C" void __cdecl release_object_714ff0(void*);
+class Leaf_714ff0 { public: void* get(unsigned int flags); };
+void* Leaf_714ff0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_714ff0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_714ff0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_714ff0(this); return this; }
+
+
+extern "C" unsigned char vtable_715040[]; extern "C" void __cdecl release_buffer_715040(void*); extern "C" void __cdecl release_object_715040(void*);
+class Leaf_715040 { public: void* get(unsigned int flags); };
+void* Leaf_715040::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_715040; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_715040((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_715040(this); return this; }

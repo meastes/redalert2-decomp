@@ -1118,6 +1118,4982 @@ void BlitTranslucentWriteAlpha<unsigned short>::BlitForward(void *target, void c
 // Emitted naturally by its new expression in ConvertClass_Initialize_Blitters_00483b00.cpp.
 
 
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitPlainXlat<unsigned char>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            *(unsigned char *)target = Palette[color];
+            target = (unsigned char *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitTransXlat<unsigned char>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *(unsigned char *)target = Palette[color];
+            }
+            target = (unsigned char *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitTransZRemapXlat<unsigned char>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    unsigned char const *remap = *RemapTable;
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *(unsigned char *)target = Palette[remap[color]];
+            }
+            target = (unsigned char *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Translate or darken the destination where the source is nonzero.
+template <>
+void BlitTransRemapDest<unsigned char>::BlitForward(void *target, void const *source, int length,
+                              int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) *(unsigned char *)target = Palette[*(unsigned char *)target];
+            target = (unsigned char *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitTransRemapXlat<unsigned char>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *(unsigned char *)target = Palette[RemapTable[color]];
+            }
+            target = (unsigned char *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransXlat<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned char *dest = (unsigned char *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        dest += pixels_to_skip;
+        length -= pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest++ = Palette[color];
+            length--;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransZRemapXlat<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    unsigned char const *remap = *RemapTable;
+    int pixels_to_skip = skip;
+    unsigned char *dest = (unsigned char *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        dest += pixels_to_skip;
+        length -= pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest++ = Palette[remap[color]];
+            length--;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransRemapDest<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned char *dest = (unsigned char *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        dest += pixels_to_skip;
+        length -= pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest = Palette[*dest];
+            length--;
+            ++dest;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransRemapXlat<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned char *dest = (unsigned char *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        dest += pixels_to_skip;
+        length -= pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest++ = Palette[RemapTable[color]];
+            length--;
+        }
+    }
+}
+
+
+// Decode visible RLE pixels after a signed adjustment/depth test; no depth write.
+template <>
+void RLEBlitTransXlatZRead<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    unsigned char *output=(unsigned char *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            depth_ptr += color;
+            delta += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned char *)output = Palette[color];
+                ++output;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Snapshot the shared remap once, then translate visible RLE pixels after a depth test.
+// Opaque reads consume one signed adjustment byte; zero runs advance all three cursors.
+template <>
+void RLEBlitTransZRemapXlatZRead<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned char *output=(unsigned char *)target;
+    unsigned char const *remap=*RemapTable;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned char *)output = Palette[remap[color]];
+                ++output;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Decode visible RLE pixels after a signed adjustment/depth test; no depth write.
+template <>
+void RLEBlitTransRemapDestZRead<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    unsigned char *output=(unsigned char *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned char previous=*output;
+                --length;
+                *output++=Palette[previous];
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Decode visible RLE pixels after a signed adjustment/depth test; no depth write.
+template <>
+void RLEBlitTransRemapXlatZRead<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    unsigned char *output=(unsigned char *)target;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned char *)output = Palette[RemapTable[color]];
+                ++output;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and write depth after the pixel store. The depth cursor wraps in its ring.
+template <>
+void RLEBlitTransXlatZReadWrite<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned char *dest = (unsigned char *)target;
+    char const *delta = (char const *)adjustments;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            Write_Depth_Checked_Pixel(dest, depth_ptr, delta, depth, color, length);
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Snapshot the shared remap once, then translate visible RLE pixels after a depth test.
+// Opaque writes consume two signed adjustment bytes; zero runs consume one per skipped pixel.
+template <>
+void RLEBlitTransZRemapXlatZReadWrite<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned char *output=(unsigned char *)target;
+    unsigned char const *remap=*RemapTable;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr) {
+                *output++ = Palette[remap[color]];
+                *depth_ptr++=(unsigned short)(depth-*delta++);
+                --length;
+            } else {
+                ++delta;
+                output=(unsigned char *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Snapshot the shared remap once, then translate visible RLE pixels after a depth test.
+// Opaque writes consume two signed adjustment bytes; zero runs consume one per skipped pixel.
+template <>
+void RLEBlitTransRemapDestZReadWrite<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned char *output=(unsigned char *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr) {
+                *output = Palette[*output];
+                *depth_ptr++=(unsigned short)(depth-*delta++);
+                --length; ++output;
+            } else {
+                ++delta;
+                output=(unsigned char *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Translate depth-tested RLE pixels and store depth after each successful pixel store.
+// Left clipping does not advance adjustments; transparent runs advance all three cursors.
+template <>
+void RLEBlitTransRemapXlatZReadWrite<unsigned char>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char *output=(unsigned char *)target;
+    char const *delta = (char const *)adjustment;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned char *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned char *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                *output++ = Palette[RemapTable[color]];
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+            } else {
+                ++delta;
+                output=(unsigned char *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitPlainXlat<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            *(unsigned short *)target = Palette[color];
+            target = (unsigned short *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitTransZRemapXlat<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    unsigned char const *remap = *RemapTable;
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *(unsigned short *)target = Palette[remap[color]];
+            }
+            target = (unsigned short *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Translate or darken the destination where the source is nonzero.
+template <>
+void BlitTransDarken<unsigned short>::BlitForward(void *target, void const *source, int length,
+                              int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) *(unsigned short *)target = (*(unsigned short *)target >> 1) & ChannelMask;
+            target = (unsigned short *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitTransLucent75<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *(unsigned short *)target = (unsigned short)((Palette[color] >> 2 & ChannelMask) + (*(unsigned short *)target >> 2 & ChannelMask) * 3);
+            }
+            target = (unsigned short *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Byte-output translation; class naming hypothesis documented in the shared header.
+template <>
+void BlitTransLucent25<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int, void *, void *, int, int) const
+{
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *(unsigned short *)target = (unsigned short)((Palette[color] >> 2 & ChannelMask) * 3 + (*(unsigned short *)target >> 2 & ChannelMask));
+            }
+            target = (unsigned short *)target + 1;
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitPlainXlatZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                *(unsigned short *)target = Palette[color];
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransXlatZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = Palette[color];
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransZRemapXlatZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *remap = *RemapTable;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = Palette[remap[color]];
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransDarkenZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = (*(unsigned short *)target >> 1) & ChannelMask;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent75ZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 2) & ChannelMask) + ((*(unsigned short *)target >> 2) & ChannelMask) * 3;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent50ZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 1) & ChannelMask) + ((*(unsigned short *)target >> 1) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Backward entry forwards through the virtual forward slot, with zero as the last argument.
+template <>
+void BlitTransLucent50ZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                         int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent25ZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 2) & ChannelMask) * 3 + ((*(unsigned short *)target >> 2) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent75ZReadWarp<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int warp_offset) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 2) & ChannelMask) + ((((unsigned short *)target)[warp_offset] >> 2) & ChannelMask) * 3;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent50ZReadWarp<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int warp_offset) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 1) & ChannelMask) + ((((unsigned short *)target)[warp_offset] >> 1) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent25ZReadWarp<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int warp_offset) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 2) & ChannelMask) * 3 + ((((unsigned short *)target)[warp_offset] >> 2) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitPlainXlatZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr) {
+                unsigned char color = *(unsigned char const *)source;
+                *(unsigned short *)target = Palette[color];
+                *depth_ptr = (unsigned char)depth;
+            }
+            ++depth_ptr;
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransXlatZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = Palette[color];
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            ++depth_ptr;
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransZRemapXlatZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *remap = *RemapTable;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = Palette[remap[color]];
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            ++depth_ptr;
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// 0x00487ae0: function not yet identified
+//
+// Body: 109 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: void __thiscall BlitForward_00487ae0(int param_1,ushort *param_2,char *param_3,int param_4,int param_5,ushort *param_6)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_00487ae0 {
+
+extern "C" unsigned int DepthBuffer_00839c6c;
+
+struct Owner_00487ae0 { void BlitForward_00487ae0(unsigned short *dest, char *source, int length, int z_min, unsigned short *z_buff, int a_buff, int alpha_level, int warp_offset); };
+
+void Owner_00487ae0::BlitForward_00487ae0(unsigned short *dest, char *source, int length, int z_min, unsigned short *z_buff, int a_buff, int alpha_level, int warp_offset)
+{
+    int self = (int)this;
+    unsigned short *z_ptr;
+    int depth_buffer;
+
+    z_ptr = (unsigned short *)(z_buff);
+    if (0 < length) {
+        z_buff = (unsigned short *)length;
+        depth_buffer = (int)(DepthBuffer_00839c6c);
+        do {
+            if ((z_min < (int)(unsigned int)*z_ptr) && (*source != '\0')) {
+                *dest = *dest >> 1 & *(unsigned short *)(self + 4);
+                *z_ptr = (unsigned short)z_min;
+                depth_buffer = (int)(DepthBuffer_00839c6c);
+            }
+            z_ptr = (unsigned short *)(z_ptr + 1);
+            source = (char *)(source + 1);
+            dest = (unsigned short *)(dest + 1);
+            if (z_ptr >= *(unsigned short **)(depth_buffer + 0x1c)) {
+                z_ptr = (unsigned short *)((int)z_ptr - *(int *)(depth_buffer + 0x20));
+            }
+            z_buff = (unsigned short *)((int)z_buff + -1);
+        } while (z_buff != (unsigned short *)0x0);
+    }
+    return;
+}
+
+}  // namespace seed_00487ae0
+
+
+// Depth test before accessing the source byte; wrap the supplied depth scanline.
+template <>
+void BlitTransLucent50ZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                      int depth, void *depth_buffer, void *, int, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    *(unsigned short *)target = ((Palette[color] >> 1) & ChannelMask) + ((*(unsigned short *)target >> 1) & ChannelMask);
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            ++depth_ptr;
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Translate every source index through the palette and the selected alpha lookup row.
+template <>
+void BlitPlainXlatAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                   int, void *, void *buffer, int level, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        unsigned char const *input = (unsigned char const *)source;
+        unsigned short *dest = (unsigned short *)target;
+        int count = length;
+        do {
+            unsigned char color = *input++;
+            unsigned int value = *alpha++;
+            *dest++ = Palette[table[value] | color];
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Translate nonzero source indices through the selected alpha row and palette.
+template <>
+void BlitTransXlatAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int, void *, void *buffer, int level, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        unsigned short *dest = (unsigned short *)target;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                unsigned int translated = table[*alpha];
+                *dest = Palette[translated | color];
+            }
+            alpha++;
+            dest++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Translate nonzero source indices through the selected alpha row and palette.
+template <>
+void BlitTransZRemapXlatAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int, void *, void *buffer, int level, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    unsigned char const *remap = *Remap;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        unsigned short *dest = (unsigned short *)target;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                unsigned int translated = table[*alpha];
+                *dest = Palette[translated | remap[color]];
+            }
+            alpha++;
+            dest++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Translate opaque indices through the alpha row and blend one quarter source, three quarters destination.
+template <>
+void BlitTransLucent75Alpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int, void *, void *buffer, int level, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        unsigned short *dest = (unsigned short *)target;
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                unsigned int translated = table[*alpha];
+                *dest = ((Palette[translated | color] >> 2) & ChannelMask) + ((*dest >> 2) & ChannelMask) * 3;
+            }
+            alpha++;
+            dest++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Translate opaque indices through the alpha row and blend equal source and destination halves.
+template <>
+void BlitTransLucent50Alpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int, void *, void *buffer, int level, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        unsigned short *dest = (unsigned short *)target;
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                unsigned int translated = table[*alpha];
+                *dest = ((Palette[translated | color] >> 1) & ChannelMask) + ((*dest >> 1) & ChannelMask);
+            }
+            alpha++;
+            dest++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Translate opaque indices through the alpha row and blend three quarters source, one quarter destination.
+template <>
+void BlitTransLucent25Alpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int, void *, void *buffer, int level, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        unsigned short *dest = (unsigned short *)target;
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                unsigned int translated = table[*alpha];
+                *dest = ((Palette[translated | color] >> 2) & ChannelMask) * 3 + ((*dest >> 2) & ChannelMask);
+            }
+            alpha++;
+            dest++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Store clamped source-index-plus-level values for nonzero pixels, wrapping the buffer ring.
+template <>
+void BlitTransXlatWriteAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                         int level, void *, void *buffer, int, int) const
+{
+    unsigned short *dest = (unsigned short *)buffer;
+    if (length > 0) {
+        int count = length;
+        int base = level;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *dest = (unsigned short)(color + base >= 255 ? 255 : color + base);
+            }
+            dest++;
+            dest = AlphaBuffer->Wrap_Pointer(dest);
+        } while (--count);
+    }
+}
+
+
+// Store clamped source-index-plus-level values for nonzero pixels, wrapping the buffer ring.
+template <>
+void BlitTransXlatMultWriteAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                         int level, void *, void *buffer, int scale, int) const
+{
+    unsigned short *dest = (unsigned short *)buffer;
+    if (length > 0) {
+        int count = length;
+        int base = level;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color) {
+                *dest = (unsigned short)(color * scale + base >= 255 ? 255 : color * scale + base);
+            }
+            dest++;
+            dest = AlphaBuffer->Wrap_Pointer(dest);
+        } while (--count);
+    }
+}
+
+
+// Half-blend a nonzero source pixel only when its alpha value satisfies the mask condition.
+template <>
+void BlitTranslucent50NonzeroAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                       int, void *, void *buffer, int, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color && *alpha != 0) {
+                *(unsigned short *)target = ((Palette[color] >> 1) & ChannelMask)
+                                           + ((*(unsigned short *)target >> 1) & ChannelMask);
+            }
+            ++alpha;
+            target = (unsigned short *)target + 1;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Half-blend a nonzero source pixel only when its alpha value satisfies the mask condition.
+template <>
+void BlitTranslucent50ZeroAlpha<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                       int, void *, void *buffer, int, int) const
+{
+    unsigned short *alpha = (unsigned short *)buffer;
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned char color = *(unsigned char const *)source;
+            source = (unsigned char const *)source + 1;
+            if (color && *alpha == 0) {
+                *(unsigned short *)target = ((Palette[color] >> 1) & ChannelMask)
+                                           + ((*(unsigned short *)target >> 1) & ChannelMask);
+            }
+            ++alpha;
+            target = (unsigned short *)target + 1;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransXlatAlphaZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = Palette[translated | color];
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransZRemapXlatAlphaZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    unsigned char const *remap = *Remap;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = Palette[translated | remap[color]];
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent75AlphaZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 2) & ChannelMask) + ((*(unsigned short *)target >> 2) & ChannelMask) * 3;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent50AlphaZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 1) & ChannelMask) + ((*(unsigned short *)target >> 1) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent25AlphaZRead<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 2) & ChannelMask) * 3 + ((*(unsigned short *)target >> 2) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent75AlphaZReadWarp<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int warp_offset) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 2) & ChannelMask) + ((((unsigned short *)target)[warp_offset] >> 2) & ChannelMask) * 3;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent50AlphaZReadWarp<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int warp_offset) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 1) & ChannelMask) + ((((unsigned short *)target)[warp_offset] >> 1) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent25AlphaZReadWarp<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int warp_offset) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            if (depth < *depth_ptr++) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 2) & ChannelMask) * 3 + ((((unsigned short *)target)[warp_offset] >> 2) & ChannelMask);
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransXlatAlphaZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        unsigned short *dest = (unsigned short *)target;
+        do {
+            unsigned short value = *depth_ptr;
+            if (depth < value) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *dest = Palette[translated | color];
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            dest++;
+            depth_ptr++;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransZRemapXlatAlphaZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    unsigned char const *remap = *Remap;
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned short value = *depth_ptr;
+            if (depth < value) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = Palette[translated | remap[color]];
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr++;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent75AlphaZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned short value = *depth_ptr;
+            if (depth < value) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 2) & ChannelMask) + ((*(unsigned short *)target >> 2) & ChannelMask) * 3;
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr++;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent50AlphaZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned short value = *depth_ptr;
+            if (depth < value) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 1) & ChannelMask) + ((*(unsigned short *)target >> 1) & ChannelMask);
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr++;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Depth-test each source pixel before reading its index and translating through the alpha row.
+template <>
+void BlitTransLucent25AlphaZReadWrite<unsigned short>::BlitForward(void *target, void const *source, int length,
+                                                        int depth, void *depth_buffer, void *buffer, int level, int) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (length > 0) {
+        int count = length;
+        do {
+            unsigned short value = *depth_ptr;
+            if (depth < value) {
+                unsigned char color = *(unsigned char const *)source;
+                if (color) {
+                    unsigned int translated = table[*alpha];
+                    *(unsigned short *)target = ((Palette[translated | color] >> 2) & ChannelMask) * 3 + ((*(unsigned short *)target >> 2) & ChannelMask);
+                    *depth_ptr = (unsigned short)depth;
+                }
+            }
+            source = (unsigned char const *)source + 1;
+            target = (unsigned short *)target + 1;
+            depth_ptr++;
+            depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+            alpha++;
+            alpha = AlphaBuffer->Wrap_Pointer(alpha);
+        } while (--count);
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransXlat<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        length -= pixels_to_skip;
+        dest += pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest++ = Palette[color];
+            length--;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransZRemapXlat<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned char const *remap = *RemapTable;
+    if (pixels_to_skip > 0) {
+        pixels_to_skip = Skip_RLE_Pixels(input, pixels_to_skip);
+        pixels_to_skip = -pixels_to_skip;
+        dest += pixels_to_skip;
+        length -= pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest++ = Palette[remap[color]];
+            length--;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransDarken<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        length -= pixels_to_skip;
+        dest += pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest = ((*dest >> 1) & ChannelMask);
+            length--;
+            ++dest;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransLucent75<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        length -= pixels_to_skip;
+        dest += pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest = ((Palette[color] >> 2) & ChannelMask) + ((*dest >> 2) & ChannelMask) * 3;
+            ++dest;
+            length--;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransLucent50<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        dest += pixels_to_skip;
+        length -= pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest = ((Palette[color] >> 1) & ChannelMask) + ((*dest >> 1) & ChannelMask);
+            length--;
+            ++dest;
+        }
+    }
+}
+
+
+// Skip the clipped left portion of an RLE row, then translate its visible nonzero pixels.
+template <>
+void RLEBlitTransLucent25<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                          int, void *, void *, int, int, void *) const
+{
+    int pixels_to_skip = skip;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (pixels_to_skip > 0) {
+        do {
+            if (*input++ == 0) {
+                pixels_to_skip -= *input++;
+            } else {
+                pixels_to_skip--;
+            }
+        } while (pixels_to_skip > 0);
+        pixels_to_skip = -pixels_to_skip;
+        length -= pixels_to_skip;
+        dest += pixels_to_skip;
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+        } else {
+            *dest = ((Palette[color] >> 2) & ChannelMask) * 3 + ((*dest >> 2) & ChannelMask);
+            ++dest;
+            length--;
+        }
+    }
+}
+
+
+// Decode visible RLE pixels after a signed adjustment/depth test; no depth write.
+template <>
+void RLEBlitTransXlatZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    unsigned short *output=(unsigned short *)target;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            depth_ptr += color;
+            delta += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = Palette[color];
+                ++output;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Snapshot the shared remap once, then translate visible RLE pixels after a depth test.
+// Opaque reads consume one signed adjustment byte; zero runs advance all three cursors.
+template <>
+void RLEBlitTransZRemapXlatZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *output=(unsigned short *)target;
+    unsigned char const *remap=*RemapTable;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = Palette[remap[color]];
+                ++output;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Darken packed channels of visible RLE pixels after a signed adjustment/depth test.
+template <>
+void RLEBlitTransDarkenZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = ((*(unsigned short *)output >> 1) & ChannelMask);
+                --length;
+                ++output;
+            } else {
+                --length; ++output;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment and depth; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent75ZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[color] >> 2) & ChannelMask) + ((previous >> 2) & ChannelMask) * 3;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment and depth; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent50ZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = ((Palette[color] >> 1) & ChannelMask) + ((*(unsigned short *)output >> 1) & ChannelMask);
+                --length;
+                ++output;
+            } else {
+                --length; ++output;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment and depth; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent25ZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[color] >> 2) & ChannelMask) * 3 + ((previous >> 2) & ChannelMask);
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment and depth; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent75ZReadWarp<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int warp_offset, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=output[warp_offset];
+                *output++ = ((Palette[color] >> 2) & ChannelMask) + ((previous >> 2) & ChannelMask) * 3;
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment and depth; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent50ZReadWarp<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int warp_offset, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = ((Palette[color] >> 1) & ChannelMask) + ((((unsigned short *)output)[warp_offset] >> 1) & ChannelMask);
+                --length;
+                ++output;
+            } else {
+                --length; ++output;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment and depth; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent25ZReadWarp<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int warp_offset, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=output[warp_offset];
+                *output++ = ((Palette[color] >> 2) & ChannelMask) * 3 + ((previous >> 2) & ChannelMask);
+                --length;
+            } else {
+                ++output; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and write depth after the pixel store. The depth cursor wraps in its ring.
+template <>
+void RLEBlitTransXlatZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    char const *delta = (char const *)adjustments;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            Write_Depth_Checked_Pixel(dest, depth_ptr, delta, depth, color, length);
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Snapshot the shared remap once, then translate visible RLE pixels after a depth test.
+// Opaque writes consume two signed adjustment bytes; zero runs consume one per skipped pixel.
+template <>
+void RLEBlitTransZRemapXlatZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *output=(unsigned short *)target;
+    unsigned char const *remap=*RemapTable;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr) {
+                *output++ = Palette[remap[color]];
+                *depth_ptr++=(unsigned short)(depth-*delta++);
+                --length;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and write depth after the pixel store. The depth cursor wraps in its ring.
+template <>
+void RLEBlitTransDarkenZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    char const *delta = (char const *)adjustments;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            Write_Depth_Checked_Pixel(dest, depth_ptr, delta, depth, color, length);
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Quarter-channel blend, depth test and successful depth write.
+// Left clipping and transparent runs do not advance adjustments; zero runs advance only output and length.
+template <>
+void RLEBlitTransLucent75ZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[color] >> 2) & ChannelMask) + ((previous >> 2) & ChannelMask) * 3;
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Half-blend depth-tested RLE pixels and write depth after each successful pixel store.
+// Left clipping does not advance adjustments; transparent runs advance all three cursors.
+template <>
+void RLEBlitTransLucent50ZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+            delta += color;
+            depth_ptr += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                *(unsigned short *)output = ((Palette[color] >> 1) & ChannelMask) + ((*(unsigned short *)output >> 1) & ChannelMask);
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+                output=(unsigned short *)output+1;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// Quarter-channel blend, depth test and successful depth write.
+// Left clipping and transparent runs do not advance adjustments; zero runs advance only output and length.
+template <>
+void RLEBlitTransLucent25ZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *, int, int, void *adjustment) const
+{
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *output=(unsigned short *)target;
+    char const *delta = (char const *)adjustment;
+    unsigned char const *input = (unsigned char const *)source;
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output = (unsigned short *)output + color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[color] >> 2) & ChannelMask) * 3 + ((previous >> 2) & ChannelMask);
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+    }
+}
+
+
+// RLE transparent translation with a selected alpha lookup row and a wrapping buffer.
+template <>
+void RLEBlitTransXlatAlpha<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                int, void *, void *buffer, int level, int, void *) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        do {
+            if (*input++ == 0) skip -= *input++;
+            else skip--;
+        } while (skip > 0);
+        skip = -skip;
+        length -= skip;
+        alpha = (unsigned short *)buffer + skip;
+        dest += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            alpha += color;
+        } else {
+            unsigned int translated = table[*alpha];
+            *dest++ = Palette[translated | color];
+            length--;
+            alpha++;
+        }
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// RLE transparent translation with a selected alpha lookup row and a wrapping buffer.
+template <>
+void RLEBlitTransZRemapXlatAlpha<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                int, void *, void *buffer, int level, int, void *) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned char const *remap = *RemapTable;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        length -= skip;
+        alpha = (unsigned short *)buffer + skip;
+        dest += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            alpha += color;
+        } else {
+            unsigned int translated = table[*alpha];
+            *dest++ = Palette[translated | remap[color]];
+            length--;
+            alpha++;
+        }
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// RLE transparent translation with a selected alpha lookup row and a wrapping buffer.
+template <>
+void RLEBlitTransLucent75Alpha<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                int, void *, void *buffer, int level, int, void *) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        do {
+            if (*input++ == 0) skip -= *input++;
+            else skip--;
+        } while (skip > 0);
+        skip = -skip;
+        length -= skip;
+        alpha = (unsigned short *)buffer + skip;
+        dest += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            alpha += color;
+        } else {
+            unsigned int translated = table[*alpha];
+            *dest = ((Palette[translated | color] >> 2) & ChannelMask) + ((*dest >> 2) & ChannelMask) * 3;
+            dest++;
+            length--;
+            alpha++;
+        }
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// RLE transparent translation with a selected alpha lookup row and a wrapping buffer.
+template <>
+void RLEBlitTransLucent50Alpha<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                int, void *, void *buffer, int level, int, void *) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        do {
+            if (*input++ == 0) skip -= *input++;
+            else skip--;
+        } while (skip > 0);
+        skip = -skip;
+        length -= skip;
+        alpha = (unsigned short *)buffer + skip;
+        dest += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            alpha += color;
+        } else {
+            unsigned int translated = table[*alpha];
+            *dest = ((Palette[translated | color] >> 1) & ChannelMask) + ((*dest >> 1) & ChannelMask);
+            dest++;
+            length--;
+            alpha++;
+        }
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// RLE transparent translation with a selected alpha lookup row and a wrapping buffer.
+template <>
+void RLEBlitTransLucent25Alpha<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                int, void *, void *buffer, int level, int, void *) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (row * 261) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        do {
+            if (*input++ == 0) skip -= *input++;
+            else skip--;
+        } while (skip > 0);
+        skip = -skip;
+        length -= skip;
+        alpha = (unsigned short *)buffer + skip;
+        dest += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            alpha += color;
+        } else {
+            unsigned int translated = table[*alpha];
+            *dest = ((Palette[translated | color] >> 2) & ChannelMask) * 3 + ((*dest >> 2) & ChannelMask);
+            dest++;
+            length--;
+            alpha++;
+        }
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and translate it through the alpha row. Both auxiliary pointers wrap in their rings.
+template <>
+void RLEBlitTransXlatAlphaZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustments;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (int)((unsigned int)row * 261u) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned int translated = table[*alpha];
+                *dest++ = Palette[translated | color];
+                --length;
+            } else {
+                ++dest; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and translate it through the alpha row. Both auxiliary pointers wrap in their rings.
+template <>
+void RLEBlitTransZRemapXlatAlphaZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustments;
+    unsigned char const *remap=*RemapTable;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned short *alpha = (unsigned short *)buffer;
+    int row = level > 0 ? level : 0;
+    row = (int)((unsigned int)row * 261u) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned int translated = table[*alpha];
+                *dest++ = Palette[translated | remap[color]];
+                --length;
+            } else {
+                ++dest; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent75AlphaZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int, void *adjustment) const
+{
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *alpha=(unsigned short *)buffer;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[table[*alpha] | color] >> 2) & ChannelMask) + ((previous >> 2) & ChannelMask) * 3;
+                --length;
+            } else {
+                ++output; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent50AlphaZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *alpha=(unsigned short *)buffer;
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = ((Palette[table[*alpha] | color] >> 1) & ChannelMask) + ((*(unsigned short *)output >> 1) & ChannelMask);
+                --length;
+                ++output;
+            } else {
+                --length; ++output;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent25AlphaZRead<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int, void *adjustment) const
+{
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *alpha=(unsigned short *)buffer;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[table[*alpha] | color] >> 2) & ChannelMask) * 3 + ((previous >> 2) & ChannelMask);
+                --length;
+            } else {
+                ++output; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment, depth and alpha; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent75AlphaZReadWarp<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int warp_offset, void *adjustment) const
+{
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *alpha=(unsigned short *)buffer;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            delta += color;
+            depth_ptr += color;
+            output += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=output[warp_offset];
+                *output++ = ((Palette[table[*alpha] | color] >> 2) & ChannelMask) + ((previous >> 2) & ChannelMask) * 3;
+                --length;
+            } else {
+                ++output; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent50AlphaZReadWarp<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int warp_offset, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *alpha=(unsigned short *)buffer;
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                *(unsigned short *)output = ((Palette[table[*alpha] | color] >> 1) & ChannelMask) + ((((unsigned short *)output)[warp_offset] >> 1) & ChannelMask);
+                --length;
+                ++output;
+            } else {
+                --length; ++output;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend packed RLE pixels after a signed adjustment/depth test; no depth writes.
+// Zero runs advance output, adjustment, depth and alpha; left clipping leaves adjustment unchanged.
+template <>
+void RLEBlitTransLucent25AlphaZReadWarp<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int warp_offset, void *adjustment) const
+{
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *alpha=(unsigned short *)buffer;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            delta += color;
+            depth_ptr += color;
+            output += color;
+            alpha += color;
+        } else {
+            if (depth - *delta++ < *depth_ptr++) {
+                unsigned short previous=output[warp_offset];
+                *output++ = ((previous >> 2) & ChannelMask) + ((Palette[table[*alpha] | color] >> 2) & ChannelMask) * 3;
+                --length;
+            } else {
+                ++output; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and translate it through the alpha row. Both auxiliary pointers wrap in their rings.
+template <>
+void RLEBlitTransXlatAlphaZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *alpha = (unsigned short *)buffer;
+    char const *delta = (char const *)adjustments;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    int row = level > 0 ? level : 0;
+    row = (int)((unsigned int)row * 261u) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                unsigned int translated = table[*alpha];
+                *dest++ = Palette[translated | color];
+                *depth_ptr++ = (unsigned short)(depth - *delta);
+                ++delta; --length;
+            } else {
+                ++delta; ++dest; ++depth_ptr; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Decode an RLE row, depth-test each opaque pixel with its signed adjustment,
+// and translate it through the alpha row. Both auxiliary pointers wrap in their rings.
+template <>
+void RLEBlitTransZRemapXlatAlphaZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                                                    int depth, void *depth_buffer, void *buffer, int level, int, void *adjustments) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned char const *remap=*RemapTable;
+    unsigned short *dest = (unsigned short *)target;
+    unsigned short *alpha = (unsigned short *)buffer;
+    char const *delta = (char const *)adjustments;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    int row = level > 0 ? level : 0;
+    row = (int)((unsigned int)row * 261u) >> 11;
+    if (row > 254) row = 254;
+    unsigned short const *table = AlphaTable[row];
+    if (skip > 0) {
+        skip=Skip_RLE_Pixels(input,skip);
+        skip = -skip;
+        dest += skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        length -= skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha += skip;
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            dest += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                unsigned int translated = table[*alpha];
+                *dest++ = Palette[translated | remap[color]];
+                *depth_ptr++ = (unsigned short)(depth - *delta);
+                ++delta; --length;
+            } else {
+                ++delta; ++dest; ++depth_ptr; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha = AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent75AlphaZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int, void *adjustment) const
+{
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *alpha=(unsigned short *)buffer;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                unsigned short previous=*output;
+                *output++ = ((Palette[table[*alpha] | color] >> 2) & ChannelMask) + ((previous >> 2) & ChannelMask) * 3;
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent50AlphaZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int, void *adjustment) const
+{
+    unsigned char const *input = (unsigned char const *)source;
+    unsigned short *alpha=(unsigned short *)buffer;
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    char const *delta = (char const *)adjustment;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                *(unsigned short *)output = ((Palette[table[*alpha] | color] >> 1) & ChannelMask) + ((*(unsigned short *)output >> 1) & ChannelMask);
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+                output=(unsigned short *)output+1;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// Blend alpha-translated RLE pixels after a signed adjustment/depth test.
+// Zero runs advance output, adjustments, depth and alpha; left clipping leaves adjustments unchanged.
+template <>
+void RLEBlitTransLucent25AlphaZReadWrite<unsigned short>::Blit(void *target, void const *source, int length, int skip,
+                      int depth, void *depth_buffer, void *buffer, int level, int, void *adjustment) const
+{
+    unsigned short *output=(unsigned short *)target;
+    unsigned short *depth_ptr = (unsigned short *)depth_buffer;
+    unsigned char const *input = (unsigned char const *)source;
+    char const *delta = (char const *)adjustment;
+    unsigned short *alpha=(unsigned short *)buffer;
+    int row=level>0?level:0;
+    row=(int)((unsigned int)row*261u)>>11;
+    if(row>254)row=254;
+    unsigned short const *table=AlphaTable[row];
+    if (skip > 0) {
+        skip = Skip_RLE_Pixels(input, skip);
+        skip = -skip;
+        output = (unsigned short *)output + skip;
+        length -= skip;
+        depth_ptr = (unsigned short *)depth_buffer + skip;
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=(unsigned short *)buffer+skip;
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+    while (length > 0) {
+        unsigned char color = *input++;
+        if (color == 0) {
+            color = *input++;
+            length -= color;
+            output += color;
+            delta += color;
+            depth_ptr += color;
+            alpha += color;
+        } else {
+            if (depth - *delta < *depth_ptr) {
+                unsigned short previous=*output;
+                *output++ = ((previous >> 2) & ChannelMask) + ((Palette[table[*alpha] | color] >> 2) & ChannelMask) * 3;
+                *depth_ptr++=(unsigned short)(depth-*delta);
+                ++delta; --length;
+            } else {
+                ++delta;
+                output=(unsigned short *)output+1;
+                ++depth_ptr; --length;
+            }
+            ++alpha;
+        }
+        depth_ptr = DepthBuffer->Wrap_Pointer(depth_ptr);
+        alpha=AlphaBuffer->Wrap_Pointer(alpha);
+    }
+}
+
+
+// 0x0048c790: function not yet identified
+//
+// Owner: BlitTransXlat<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048c790(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048c790 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048c790 { unsigned int * scalar_deleting_destructor_0048c790(unsigned char flags); };
+
+unsigned int * Owner_0048c790::scalar_deleting_destructor_0048c790(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048c790
+
+
+// 0x0048c7b0: function not yet identified
+//
+// Owner: Blitter, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048c7b0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048c7b0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048c7b0 { unsigned int * scalar_deleting_destructor_0048c7b0(unsigned char flags); };
+
+unsigned int * Owner_0048c7b0::scalar_deleting_destructor_0048c7b0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048c7b0
+
+
+// 0x0048c890: function not yet identified
+//
+// Owner: RLEBlitter, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048c890(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048c890 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048c890 { unsigned int * scalar_deleting_destructor_0048c890(unsigned char flags); };
+
+unsigned int * Owner_0048c890::scalar_deleting_destructor_0048c890(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048c890
+
+
+// 0x0048ccf0: function not yet identified
+//
+// Owner: BlitPlainXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048ccf0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048ccf0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitPlainXlatAlpha_unsigned_short_vtable_0079e2bc;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048ccf0 { unsigned int * scalar_deleting_destructor_0048ccf0(unsigned char flags); };
+
+unsigned int * Owner_0048ccf0::scalar_deleting_destructor_0048ccf0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitPlainXlatAlpha_unsigned_short_vtable_0079e2bc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048ccf0
+
+
+// 0x0048cd30: function not yet identified
+//
+// Owner: BlitTransXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cd30(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cd30 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cd30 { unsigned int * scalar_deleting_destructor_0048cd30(unsigned char flags); };
+
+unsigned int * Owner_0048cd30::scalar_deleting_destructor_0048cd30(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransXlatAlpha_unsigned_short_vtable_0079e2ac);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cd30
+
+
+// 0x0048cd70: function not yet identified
+//
+// Owner: BlitTransZRemapXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cd70(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cd70 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e29c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cd70 { unsigned int * scalar_deleting_destructor_0048cd70(unsigned char flags); };
+
+unsigned int * Owner_0048cd70::scalar_deleting_destructor_0048cd70(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e29c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
+    self[3] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cd70
+
+
+// 0x0048cdb0: function not yet identified
+//
+// Owner: BlitTransLucent75Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cdb0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cdb0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent75Alpha_unsigned_short_vtable_0079e28c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cdb0 { unsigned int * scalar_deleting_destructor_0048cdb0(unsigned char flags); };
+
+unsigned int * Owner_0048cdb0::scalar_deleting_destructor_0048cdb0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent75Alpha_unsigned_short_vtable_0079e28c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cdb0
+
+
+// 0x0048cdf0: function not yet identified
+//
+// Owner: BlitTransLucent50Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cdf0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cdf0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent50Alpha_unsigned_short_vtable_0079e27c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cdf0 { unsigned int * scalar_deleting_destructor_0048cdf0(unsigned char flags); };
+
+unsigned int * Owner_0048cdf0::scalar_deleting_destructor_0048cdf0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent50Alpha_unsigned_short_vtable_0079e27c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cdf0
+
+
+// 0x0048ce30: function not yet identified
+//
+// Owner: BlitTransLucent25Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048ce30(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048ce30 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent25Alpha_unsigned_short_vtable_0079e26c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048ce30 { unsigned int * scalar_deleting_destructor_0048ce30(unsigned char flags); };
+
+unsigned int * Owner_0048ce30::scalar_deleting_destructor_0048ce30(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent25Alpha_unsigned_short_vtable_0079e26c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048ce30
+
+
+// 0x0048ce70: function not yet identified
+//
+// Owner: BlitTransXlatWriteAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048ce70(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048ce70 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048ce70 { unsigned int * scalar_deleting_destructor_0048ce70(unsigned char flags); };
+
+unsigned int * Owner_0048ce70::scalar_deleting_destructor_0048ce70(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048ce70
+
+
+// 0x0048cf10: function not yet identified
+//
+// Owner: BlitTransXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cf10(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cf10 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransXlatAlphaZRead_unsigned_short_vtable_0079e20c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cf10 { unsigned int * scalar_deleting_destructor_0048cf10(unsigned char flags); };
+
+unsigned int * Owner_0048cf10::scalar_deleting_destructor_0048cf10(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransXlatAlphaZRead_unsigned_short_vtable_0079e20c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cf10
+
+
+// 0x0048cf50: function not yet identified
+//
+// Owner: BlitTransZRemapXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cf50(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cf50 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079e1fc;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cf50 { unsigned int * scalar_deleting_destructor_0048cf50(unsigned char flags); };
+
+unsigned int * Owner_0048cf50::scalar_deleting_destructor_0048cf50(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079e1fc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
+    self[3] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cf50
+
+
+// 0x0048cf90: function not yet identified
+//
+// Owner: BlitTransLucent75AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cf90(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cf90 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent75AlphaZRead_unsigned_short_vtable_0079e1ec;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cf90 { unsigned int * scalar_deleting_destructor_0048cf90(unsigned char flags); };
+
+unsigned int * Owner_0048cf90::scalar_deleting_destructor_0048cf90(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent75AlphaZRead_unsigned_short_vtable_0079e1ec);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cf90
+
+
+// 0x0048cfd0: function not yet identified
+//
+// Owner: BlitTransLucent50AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048cfd0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048cfd0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent50AlphaZRead_unsigned_short_vtable_0079e1dc;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048cfd0 { unsigned int * scalar_deleting_destructor_0048cfd0(unsigned char flags); };
+
+unsigned int * Owner_0048cfd0::scalar_deleting_destructor_0048cfd0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent50AlphaZRead_unsigned_short_vtable_0079e1dc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048cfd0
+
+
+// 0x0048d010: function not yet identified
+//
+// Owner: BlitTransLucent25AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d010(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d010 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent25AlphaZRead_unsigned_short_vtable_0079e1cc;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d010 { unsigned int * scalar_deleting_destructor_0048d010(unsigned char flags); };
+
+unsigned int * Owner_0048d010::scalar_deleting_destructor_0048d010(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent25AlphaZRead_unsigned_short_vtable_0079e1cc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d010
+
+
+// 0x0048d050: function not yet identified
+//
+// Owner: BlitTransLucent75AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d050(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d050 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079e1bc;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d050 { unsigned int * scalar_deleting_destructor_0048d050(unsigned char flags); };
+
+unsigned int * Owner_0048d050::scalar_deleting_destructor_0048d050(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079e1bc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d050
+
+
+// 0x0048d090: function not yet identified
+//
+// Owner: BlitTransLucent50AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d090(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d090 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079e1ac;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d090 { unsigned int * scalar_deleting_destructor_0048d090(unsigned char flags); };
+
+unsigned int * Owner_0048d090::scalar_deleting_destructor_0048d090(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079e1ac);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d090
+
+
+// 0x0048d0d0: function not yet identified
+//
+// Owner: BlitTransLucent25AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d0d0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d0d0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079e19c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d0d0 { unsigned int * scalar_deleting_destructor_0048d0d0(unsigned char flags); };
+
+unsigned int * Owner_0048d0d0::scalar_deleting_destructor_0048d0d0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079e19c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d0d0
+
+
+// 0x0048d110: function not yet identified
+//
+// Owner: BlitTransXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d110(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d110 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079e18c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d110 { unsigned int * scalar_deleting_destructor_0048d110(unsigned char flags); };
+
+unsigned int * Owner_0048d110::scalar_deleting_destructor_0048d110(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079e18c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d110
+
+
+// 0x0048d150: function not yet identified
+//
+// Owner: BlitTransZRemapXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d150(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d150 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079e17c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d150 { unsigned int * scalar_deleting_destructor_0048d150(unsigned char flags); };
+
+unsigned int * Owner_0048d150::scalar_deleting_destructor_0048d150(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079e17c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
+    self[3] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d150
+
+
+// 0x0048d190: function not yet identified
+//
+// Owner: BlitTransLucent75AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d190(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d190 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079e16c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d190 { unsigned int * scalar_deleting_destructor_0048d190(unsigned char flags); };
+
+unsigned int * Owner_0048d190::scalar_deleting_destructor_0048d190(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079e16c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d190
+
+
+// 0x0048d1d0: function not yet identified
+//
+// Owner: BlitTransLucent50AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d1d0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d1d0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079e15c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d1d0 { unsigned int * scalar_deleting_destructor_0048d1d0(unsigned char flags); };
+
+unsigned int * Owner_0048d1d0::scalar_deleting_destructor_0048d1d0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079e15c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d1d0
+
+
+// 0x0048d210: function not yet identified
+//
+// Owner: BlitTransLucent25AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d210(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d210 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* BlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079e14c;
+extern "C" void* Blitter_vtable_0079e52c;
+
+struct Owner_0048d210 { unsigned int * scalar_deleting_destructor_0048d210(unsigned char flags); };
+
+unsigned int * Owner_0048d210::scalar_deleting_destructor_0048d210(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&BlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079e14c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&Blitter_vtable_0079e52c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d210
+
+
+// 0x0048d250: function not yet identified
+//
+// Owner: RLEBlitTransXlat<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 32 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d250(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d250 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d250 { unsigned int * scalar_deleting_destructor_0048d250(unsigned char flags); };
+
+unsigned int * Owner_0048d250::scalar_deleting_destructor_0048d250(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d250
+
+
+// 0x0048d4f0: function not yet identified
+//
+// Owner: RLEBlitTransXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d4f0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d4f0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransXlatAlpha_unsigned_short_vtable_0079e044;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d4f0 { unsigned int * scalar_deleting_destructor_0048d4f0(unsigned char flags); };
+
+unsigned int * Owner_0048d4f0::scalar_deleting_destructor_0048d4f0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransXlatAlpha_unsigned_short_vtable_0079e044);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d4f0
+
+
+// 0x0048d530: function not yet identified
+//
+// Owner: RLEBlitTransZRemapXlatAlpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d530(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d530 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e038;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d530 { unsigned int * scalar_deleting_destructor_0048d530(unsigned char flags); };
+
+unsigned int * Owner_0048d530::scalar_deleting_destructor_0048d530(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransZRemapXlatAlpha_unsigned_short_vtable_0079e038);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
+    self[3] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d530
+
+
+// 0x0048d570: function not yet identified
+//
+// Owner: RLEBlitTransLucent75Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d570(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d570 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent75Alpha_unsigned_short_vtable_0079e02c;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d570 { unsigned int * scalar_deleting_destructor_0048d570(unsigned char flags); };
+
+unsigned int * Owner_0048d570::scalar_deleting_destructor_0048d570(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent75Alpha_unsigned_short_vtable_0079e02c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d570
+
+
+// 0x0048d5b0: function not yet identified
+//
+// Owner: RLEBlitTransLucent50Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d5b0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d5b0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent50Alpha_unsigned_short_vtable_0079e020;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d5b0 { unsigned int * scalar_deleting_destructor_0048d5b0(unsigned char flags); };
+
+unsigned int * Owner_0048d5b0::scalar_deleting_destructor_0048d5b0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent50Alpha_unsigned_short_vtable_0079e020);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d5b0
+
+
+// 0x0048d5f0: function not yet identified
+//
+// Owner: RLEBlitTransLucent25Alpha<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d5f0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d5f0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent25Alpha_unsigned_short_vtable_0079e014;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d5f0 { unsigned int * scalar_deleting_destructor_0048d5f0(unsigned char flags); };
+
+unsigned int * Owner_0048d5f0::scalar_deleting_destructor_0048d5f0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent25Alpha_unsigned_short_vtable_0079e014);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d5f0
+
+
+// 0x0048d630: function not yet identified
+//
+// Owner: RLEBlitTransXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d630(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d630 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransXlatAlphaZRead_unsigned_short_vtable_0079e008;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d630 { unsigned int * scalar_deleting_destructor_0048d630(unsigned char flags); };
+
+unsigned int * Owner_0048d630::scalar_deleting_destructor_0048d630(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransXlatAlphaZRead_unsigned_short_vtable_0079e008);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d630
+
+
+// 0x0048d670: function not yet identified
+//
+// Owner: RLEBlitTransZRemapXlatAlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d670(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d670 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079dffc;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d670 { unsigned int * scalar_deleting_destructor_0048d670(unsigned char flags); };
+
+unsigned int * Owner_0048d670::scalar_deleting_destructor_0048d670(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransZRemapXlatAlphaZRead_unsigned_short_vtable_0079dffc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
+    self[3] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d670
+
+
+// 0x0048d6b0: function not yet identified
+//
+// Owner: RLEBlitTransLucent75AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d6b0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d6b0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent75AlphaZRead_unsigned_short_vtable_0079dff0;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d6b0 { unsigned int * scalar_deleting_destructor_0048d6b0(unsigned char flags); };
+
+unsigned int * Owner_0048d6b0::scalar_deleting_destructor_0048d6b0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent75AlphaZRead_unsigned_short_vtable_0079dff0);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d6b0
+
+
+// 0x0048d6f0: function not yet identified
+//
+// Owner: RLEBlitTransLucent50AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d6f0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d6f0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent50AlphaZRead_unsigned_short_vtable_0079dfe4;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d6f0 { unsigned int * scalar_deleting_destructor_0048d6f0(unsigned char flags); };
+
+unsigned int * Owner_0048d6f0::scalar_deleting_destructor_0048d6f0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent50AlphaZRead_unsigned_short_vtable_0079dfe4);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d6f0
+
+
+// 0x0048d730: function not yet identified
+//
+// Owner: RLEBlitTransLucent25AlphaZRead<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d730(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d730 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent25AlphaZRead_unsigned_short_vtable_0079dfd8;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d730 { unsigned int * scalar_deleting_destructor_0048d730(unsigned char flags); };
+
+unsigned int * Owner_0048d730::scalar_deleting_destructor_0048d730(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent25AlphaZRead_unsigned_short_vtable_0079dfd8);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d730
+
+
+// 0x0048d770: function not yet identified
+//
+// Owner: RLEBlitTransLucent75AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d770(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d770 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079dfcc;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d770 { unsigned int * scalar_deleting_destructor_0048d770(unsigned char flags); };
+
+unsigned int * Owner_0048d770::scalar_deleting_destructor_0048d770(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent75AlphaZReadWarp_unsigned_short_vtable_0079dfcc);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d770
+
+
+// 0x0048d7b0: function not yet identified
+//
+// Owner: RLEBlitTransLucent50AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d7b0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d7b0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079dfc0;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d7b0 { unsigned int * scalar_deleting_destructor_0048d7b0(unsigned char flags); };
+
+unsigned int * Owner_0048d7b0::scalar_deleting_destructor_0048d7b0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent50AlphaZReadWarp_unsigned_short_vtable_0079dfc0);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d7b0
+
+
+// 0x0048d7f0: function not yet identified
+//
+// Owner: RLEBlitTransLucent25AlphaZReadWarp<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d7f0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d7f0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079dfb4;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d7f0 { unsigned int * scalar_deleting_destructor_0048d7f0(unsigned char flags); };
+
+unsigned int * Owner_0048d7f0::scalar_deleting_destructor_0048d7f0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent25AlphaZReadWarp_unsigned_short_vtable_0079dfb4);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d7f0
+
+
+// 0x0048d830: function not yet identified
+//
+// Owner: RLEBlitTransXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d830(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d830 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079dfa8;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d830 { unsigned int * scalar_deleting_destructor_0048d830(unsigned char flags); };
+
+unsigned int * Owner_0048d830::scalar_deleting_destructor_0048d830(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransXlatAlphaZReadWrite_unsigned_short_vtable_0079dfa8);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d830
+
+
+// 0x0048d870: function not yet identified
+//
+// Owner: RLEBlitTransZRemapXlatAlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d870(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d870 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079df9c;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d870 { unsigned int * scalar_deleting_destructor_0048d870(unsigned char flags); };
+
+unsigned int * Owner_0048d870::scalar_deleting_destructor_0048d870(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short_vtable_0079df9c);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[3]));
+    self[3] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d870
+
+
+// 0x0048d8b0: function not yet identified
+//
+// Owner: RLEBlitTransLucent75AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d8b0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d8b0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079df90;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d8b0 { unsigned int * scalar_deleting_destructor_0048d8b0(unsigned char flags); };
+
+unsigned int * Owner_0048d8b0::scalar_deleting_destructor_0048d8b0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent75AlphaZReadWrite_unsigned_short_vtable_0079df90);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d8b0
+
+
+// 0x0048d8f0: function not yet identified
+//
+// Owner: RLEBlitTransLucent50AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d8f0(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d8f0 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079df84;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d8f0 { unsigned int * scalar_deleting_destructor_0048d8f0(unsigned char flags); };
+
+unsigned int * Owner_0048d8f0::scalar_deleting_destructor_0048d8f0(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent50AlphaZReadWrite_unsigned_short_vtable_0079df84);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d8f0
+
+
+// 0x0048d930: function not yet identified
+//
+// Owner: RLEBlitTransLucent25AlphaZReadWrite<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
+// Body: 59 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: undefined4 * __thiscall scalar_deleting_destructor_0048d930(undefined4 *param_1,byte param_2)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0048d930 {
+
+struct Callee_0041e510 { void Deinit_0041e510(int); };
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int AlphaLightingRemapInit_008315b8;
+extern "C" void* RLEBlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079df78;
+extern "C" void* RLEBlitter_vtable_0079e53c;
+
+struct Owner_0048d930 { unsigned int * scalar_deleting_destructor_0048d930(unsigned char flags); };
+
+unsigned int * Owner_0048d930::scalar_deleting_destructor_0048d930(unsigned char flags)
+{
+    unsigned int * self = (unsigned int *)this;
+    *self = (unsigned int)(&RLEBlitTransLucent25AlphaZReadWrite_unsigned_short_vtable_0079df78);
+    ((Callee_0041e510*)(&AlphaLightingRemapInit_008315b8))->Deinit_0041e510((int)(self[2]));
+    self[2] = 0;
+    *self = (unsigned int)(&RLEBlitter_vtable_0079e53c);
+    if ((flags & 1) != 0) {
+        operator_delete_00781d3b((unsigned int)(self));
+    }
+    return self;
+}
+
+}  // namespace seed_0048d930
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<ConvertClass *>::Clear (0x00486240; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 3).
 // DynamicVectorClass<ConvertClass *>::ID_pointer (0x00486270; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 5).
@@ -1129,3 +6105,13 @@ void BlitTranslucentWriteAlpha<unsigned short>::BlitForward(void *target, void c
 // VectorClass<ConvertClass *>::ID_pointer (0x0048DAD0; VectorClass<ConvertClass *> vtable 0x0079df50 slot 5).
 // DynamicVectorClass<ConvertClass *>::Resize (0x0048DAF0; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 2).
 // DynamicVectorClass<ConvertClass *>::ID_object (0x0048DBA0; DynamicVectorClass<ConvertClass *> vtable 0x0079df30 slot 4).
+
+
+extern "C" unsigned char vtable_48dbd0[]; extern "C" void __cdecl release_buffer_48dbd0(void*); extern "C" void __cdecl release_object_48dbd0(void*);
+class Leaf_48dbd0 { public: void* get(unsigned int flags); };
+void* Leaf_48dbd0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_48dbd0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_48dbd0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_48dbd0(this); return this; }
+
+
+extern "C" unsigned char vtable_48dc20[]; extern "C" void __cdecl release_buffer_48dc20(void*); extern "C" void __cdecl release_object_48dc20(void*);
+class Leaf_48dc20 { public: void* get(unsigned int flags); };
+void* Leaf_48dc20::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_48dc20; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_48dc20((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_48dc20(this); return this; }

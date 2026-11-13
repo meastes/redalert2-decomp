@@ -387,6 +387,32 @@ unsigned short OwnerTalkClass::Unknown_0063FAF0(char *name)
 }
 
 
+// 0x0063fb40: function not yet identified
+//
+// Body: 26 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: int __thiscall FUN_0063fb40(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0063fb40 {
+
+struct Owner_0063fb40 { int FUN_0063fb40(int index); };
+
+int Owner_0063fb40::FUN_0063fb40(int index)
+{
+    int object_address = (int)this;
+    if (index < *(int *)(object_address + 0x10)) {
+        return *(int *)(*(int *)(object_address + 4) + index * 4) + 1;
+    }
+    return 0;
+}
+
+}  // namespace seed_0063fb40
+
+
 // 0x0063FB60: a player's port.
 void OwnerTalkClass::Unknown_0063FB60(int id, unsigned short port)
 {
@@ -488,3 +514,13 @@ void OwnerTalkClass::Unknown_0063FEB0(unsigned char flag)
         unknown_ipx_manager_a40978.unknown_525b50(&packet, sizeof(packet), true);
     }
 }
+
+
+extern "C" unsigned char vtable_6401d0[]; extern "C" void __cdecl release_buffer_6401d0(void*); extern "C" void __cdecl release_object_6401d0(void*);
+class Leaf_6401d0 { public: void* get(unsigned int flags); };
+void* Leaf_6401d0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6401d0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6401d0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6401d0(this); return this; }
+
+
+extern "C" unsigned char vtable_640220[]; extern "C" void __cdecl release_buffer_640220(void*); extern "C" void __cdecl release_object_640220(void*);
+class Leaf_640220 { public: void* get(unsigned int flags); };
+void* Leaf_640220::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_640220; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_640220((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_640220(this); return this; }

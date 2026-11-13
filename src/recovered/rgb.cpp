@@ -13,6 +13,14 @@
 #define MAX(a,b) (((b) > (a)) ? (b) : (a))
 
 
+RGBClass::RGBClass(RGBClass const &from, RGBClass const &to, float ratio)
+{
+    Red = (unsigned char)MAX(MIN(from.Red * (1.0f - ratio) + to.Red * ratio, 255.0f), 0.0f);
+    Green = (unsigned char)MAX(MIN(from.Green * (1.0f - ratio) + to.Green * ratio, 255.0f), 0.0f);
+    Blue = (unsigned char)MAX(MIN(from.Blue * (1.0f - ratio) + to.Blue * ratio, 255.0f), 0.0f);
+}
+
+
 // RGBClass &RGBClass::Set(RGBClass const &color, float factor) -- 0x0063CDF0 (TS rgb.cpp)
 // This colour as color scaled by factor, each channel clamped to 0..255.
 
@@ -22,6 +30,36 @@ RGBClass &RGBClass::Set(RGBClass const &color, float factor)
     Green = (unsigned char)MAX(MIN(color.Green * factor, 255.0f), 0.0f);
     Blue = (unsigned char)MAX(MIN(color.Blue * factor, 255.0f), 0.0f);
     return *this;
+}
+
+
+// void RGBClass::Adjust(int ratio, RGBClass const &target) (0x0063CF20)
+// Moves each channel toward target's by (ratio & 0xFF)/256 (Westwood's
+// RGBClass::Adjust). Re-plan of the accepted
+// RgbTriplet::BlendRgbTowardTarget_0063cf20 (population-32) under its class
+// name; the channels are read and written in the original's order.
+
+void RGBClass::Adjust(int ratio, RGBClass const &target)
+{
+    int weight = ratio & 0xFF;
+    Red = (unsigned char)(Red + ((int)target.Red - (int)Red) * weight / 256);
+    Green = (unsigned char)(Green + ((int)target.Green - (int)Green) * weight / 256);
+    Blue = (unsigned char)(Blue + ((int)target.Blue - (int)Blue) * weight / 256);
+}
+
+
+// int RGBClass::Difference(RGBClass const &other) const (0x0063CFB0)
+// The weighted distance 2|dRed| + 4|dGreen| + 3|dBlue|.
+
+int RGBClass::Difference(RGBClass const &other) const
+{
+    int red = (int)Red - (int)other.Red;
+    if (red < 0) red = -red;
+    int green = (int)Green - (int)other.Green;
+    if (green < 0) green = -green;
+    int blue = (int)Blue - (int)other.Blue;
+    if (blue < 0) blue = -blue;
+    return blue * 3 + (red + green * 2) * 2;
 }
 
 

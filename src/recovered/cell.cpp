@@ -3566,6 +3566,52 @@ int CellClass::Bounce_Direction(CoordStruct const &xorigin) const
 }
 
 
+// 0x00479c90: function not yet identified
+//
+// Body: 13 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00479c90(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00479c90 {
+
+void __stdcall FUN_00479c90(int param_1)
+{
+    *(int *)(param_1 + 0x194) = *(int *)(param_1 + 0x194) + 1;
+    return;
+}
+
+}  // namespace seed_00479c90
+
+
+// 0x00479ca0: function not yet identified
+//
+// Body: 22 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void FUN_00479ca0(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_00479ca0 {
+
+extern "C" char DAT_00a40958;
+
+void __stdcall FUN_00479ca0(int param_1)
+{
+    if (DAT_00a40958 != '\0') {
+        *(int *)(param_1 + 0x194) = *(int *)(param_1 + 0x194) + -1;
+    }
+    return;
+}
+
+}  // namespace seed_00479ca0
+
+
 // bool CellClass::Has_Tunnel() const (0x00479CC0): Westwood's Has_Tunnel. A tube runs through
 // the cell (a valid index into the tube list) and its land is LAND_TUNNEL (10). The named land
 // local is the original's /Ob2 size: it keeps the last two Is_Near_Tunnel_NW sites out of line.
@@ -3653,6 +3699,26 @@ bool CellClass::Is_Near_Tunnel_ES()
 
     return false;
 }
+
+
+// 0x0047a120: function not yet identified
+//
+// Body: 5 bytes (frozen inventory bound).
+// Referenced from 2 sites (unconditional call).
+// Ghidra prototype: undefined1 FUN_0047a120(void)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0047a120 {
+
+unsigned char __stdcall FUN_0047a120(int unused_0)
+{
+    return 1;
+}
+
+}  // namespace seed_0047a120
 
 
 // void CellClass::Force_New_Slope_For_Occupiers() (0x0047A160): takes up to ten occupants,
@@ -4479,6 +4545,52 @@ bool CellClass::Is_House_Bit(int house) const
 }
 
 
+// 0x0047c2e0: function not yet identified
+//
+// Body: 17 bytes (frozen inventory bound).
+// Referenced from 19 sites (unconditional call).
+// Ghidra prototype: bool __thiscall FUN_0047c2e0(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0047c2e0 {
+
+struct Owner_0047c2e0 { bool FUN_0047c2e0(int param_2); };
+
+bool Owner_0047c2e0::FUN_0047c2e0(int param_2)
+{
+    int param_1 = (int)this;
+    return 0 < *(short *)(param_1 + 0x7c + param_2 * 2);
+}
+
+}  // namespace seed_0047c2e0
+
+
+// 0x0047c300: function not yet identified
+//
+// Body: 20 bytes (frozen inventory bound).
+// Referenced from 4 sites (unconditional call).
+// Ghidra prototype: bool __thiscall FUN_0047c300(int param_1,int param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0047c300 {
+
+struct Owner_0047c300 { bool FUN_0047c300(int param_2); };
+
+bool Owner_0047c300::FUN_0047c300(int param_2)
+{
+    int param_1 = (int)this;
+    return 0 < *(short *)(param_1 + 0xac + param_2 * 2);
+}
+
+}  // namespace seed_0047c300
+
+
 // void CellClass::Set_House_Bit(int house) (0x0047C320).
 
 void CellClass::Set_House_Bit(int house)
@@ -4493,6 +4605,22 @@ void CellClass::Clear_House_Bit(int house)
 {
     unknown_78 &= ~(1 << house);
 }
+
+
+class Leaf_47c360 { public: void get(unsigned int a1); };
+void Leaf_47c360::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0x7c) = (*(unsigned short*)(ecx + eax*2 + 0x7c)) + 1; }
+
+
+class Leaf_47c370 { public: void get(unsigned int a1); };
+void Leaf_47c370::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0x7c) = (*(unsigned short*)(ecx + eax*2 + 0x7c)) - 1; }
+
+
+class Leaf_47c380 { public: void get(unsigned int a1); };
+void Leaf_47c380::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0xac) = (*(unsigned short*)(ecx + eax*2 + 0xac)) + 1; }
+
+
+class Leaf_47c390 { public: void get(unsigned int a1); };
+void Leaf_47c390::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0xac) = (*(unsigned short*)(ecx + eax*2 + 0xac)) - 1; }
 
 
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -4574,6 +4702,30 @@ void CellClass::unknown_47c8a0()
         unknown_140 |= 0x20;
     }
 }
+
+
+// 0x0047c900: function not yet identified
+//
+// Body: 39 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __fastcall FUN_0047c900(int param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0047c900 {
+
+void __fastcall FUN_0047c900(int param_1)
+{
+    *(unsigned int *)(param_1 + 300) = *(unsigned int *)(param_1 + 300) | 0x18;
+    if (0 < *(int *)(param_1 + 0x130)) {
+        *(unsigned int *)(param_1 + 0x140) = *(unsigned int *)(param_1 + 0x140) | 0x20;
+    }
+    return;
+}
+
+}  // namespace seed_0047c900
 
 
 // void CellClass::On_Bridge_Collapse() (0x0047C930): TibSun's On_Bridge_Collapse:
@@ -4713,6 +4865,14 @@ bool CellClass::Can_Build_Here() const
 }
 
 
+class Leaf_47ce30 { public: void get(unsigned int a1); };
+void Leaf_47ce30::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0xf8) = eax; }
+
+
+class Leaf_47ce40 { public: unsigned int get(); };
+unsigned int Leaf_47ce40::get() { return *(unsigned int*)((char*)this + 0xf8); }
+
+
 // int CellClass::unknown_47ce50() const (0x0047CE50): whether +0xF0 is above
 // 1.0.
 
@@ -4733,6 +4893,30 @@ int CellClass::unknown_47ce70() const
 {
     return Min(unknown_f0, Rules->RadLevelMax);
 }
+
+
+// 0x0047cea0: function not yet identified
+//
+// Body: 19 bytes (frozen inventory bound).
+// Referenced from 1 site (unconditional call).
+// Ghidra prototype: void __thiscall FUN_0047cea0(int param_1,double param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_0047cea0 {
+
+struct Owner_0047cea0 { void FUN_0047cea0(double param_2); };
+
+void Owner_0047cea0::FUN_0047cea0(double param_2)
+{
+    int param_1 = (int)this;
+    *(double *)(param_1 + 0xf0) = param_2 + *(double *)(param_1 + 0xf0);
+    return;
+}
+
+}  // namespace seed_0047cea0
 
 
 // void CellClass::Reduce_f0(double amount) (0x0047CEC0): subtracts amount
@@ -4760,6 +4944,23 @@ bool CellClass::Set_unknown_e0(void *value)
     unknown_e0 = value;
     return true;
 }
+
+
+class Leaf_47cf70 { public: unsigned int get(unsigned int a1); };
+unsigned int Leaf_47cf70::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0xb; return eax; }
+
+
+class Leaf_47cf80 { public: unsigned int get(); };
+unsigned int Leaf_47cf80::get() { return 0xb; }
+
+
+class Leaf_47cf90 { public: unsigned int get(); };
+unsigned int Leaf_47cf90::get() { return 0x148; }
+
+
+extern "C" void __cdecl release_47cfa0(void*);
+class Leaf_47cfa0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_47cfa0::get(unsigned int flags) { cleanup(); if (flags & 1) release_47cfa0(this); return this; }
 
 
 // Cell __fastcall CellClass::Adjacent_Cell(Cell const &cell, int facing)
@@ -4790,3 +4991,13 @@ RectPoint2D RectPoint2D::operator-(RectPoint2D const &point) const
 {
     return RectPoint2D(X - point.X, Y - point.Y);
 }
+
+
+extern "C" unsigned char vtable_47d090[]; extern "C" void __cdecl release_buffer_47d090(void*); extern "C" void __cdecl release_object_47d090(void*);
+class Leaf_47d090 { public: void* get(unsigned int flags); };
+void* Leaf_47d090::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_47d090; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_47d090((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_47d090(this); return this; }
+
+
+extern "C" unsigned char table_47d0e0[]; extern "C" void* __cdecl storage_47d0e0(unsigned int);
+class Storage_47d0e0 { unsigned int table_word; unsigned int* items; unsigned int count; unsigned char valid; unsigned char owns; public: void* get(unsigned int requested,unsigned int* buffer); };
+void* Storage_47d0e0::get(unsigned int requested,unsigned int* buffer) { items=0; count=requested; valid=1; owns=0; table_word=(unsigned int)table_47d0e0; if(requested) { if(buffer) { items=buffer; return this; } items=(unsigned int*)storage_47d0e0(requested << 2); owns=1; } return this; }

@@ -262,6 +262,36 @@ HRESULT __stdcall TiberiumClass::Load(IStream *stream)
 }
 
 
+// 0x006e9380: function not yet identified
+//
+// Owner: TiberiumClass, virtual slot 7 (vtable +0x1c) (from RTTI/vtables).
+// Body: 47 bytes (frozen inventory bound).
+// Referenced from 1 site (data).
+// Ghidra prototype: int GetSizeMax_006e9380(int param_1,int *param_2)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006e9380 {
+
+extern unsigned int __stdcall AbstractClass_GetSizeMax_00410180(int *, int *);
+
+int __stdcall GetSizeMax_006e9380(int self, int *size)
+{
+    int result;
+
+    result = (int)(AbstractClass_GetSizeMax_00410180((int *)(self), (int *)(size)));
+    if (result >= 0) {
+        *size = *size + *(int *)(self + 0xd4) * 4 + 4;
+        result = (int)(0);
+    }
+    return result;
+}
+
+}  // namespace seed_006e9380
+
+
 // TiberiumClass::Save (0x006E93B0)
 
 HRESULT __stdcall TiberiumClass::Save(IStream *stream, BOOL clear_dirty)
@@ -336,6 +366,72 @@ void TiberiumClass::Init_Spread()
         tiberium->Rebuild_Spread();
     }
 }
+
+
+// 0x006e9670: function not yet identified
+//
+// Body: 172 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call).
+// Ghidra prototype: void Deinit_Tiberium_Spread_System_006e9670(void)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_006e9670 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int Tiberiums_Vector_00ac0b34;
+extern "C" int Tiberiums_ActiveCount_00ac0b40;
+
+void  Deinit_Tiberium_Spread_System_006e9670(void)
+{
+    int tiberium;
+    int *queue;
+    int slot;
+    int index;
+
+    index = (int)(0);
+    if (0 < Tiberiums_ActiveCount_00ac0b40) {
+        do {
+            tiberium = (int)(*(int *)(Tiberiums_Vector_00ac0b34 + index * 4));
+            queue = (int *)(*(int **)(tiberium + 0xf4));
+            if (queue != (int *)0x0) {
+                slot = (int)(0);
+                if (*queue >= 0) {
+                    do {
+                        slot = (int)(slot + 1);
+                        *(unsigned int *)(queue[2] + -4 + slot * 4) = 0;
+                    } while (slot <= *queue);
+                }
+                *queue = 0;
+                slot = (int)(*(int *)(tiberium + 0xf4));
+                if (slot != 0) {
+                    operator_delete_00781d3b((unsigned int)(*(unsigned int *)(slot + 8)));
+                    operator_delete_00781d3b((unsigned int)(slot));
+                }
+                *(unsigned int *)(tiberium + 0xf4) = 0;
+            }
+            if (*(int *)(tiberium + 0xfc) != 0) {
+                operator_delete_00781d3b((unsigned int)(*(int *)(tiberium + 0xfc)));
+                *(unsigned int *)(tiberium + 0xfc) = 0;
+            }
+            if (*(int *)(tiberium + 0xf8) != 0) {
+                operator_delete_00781d3b((unsigned int)(*(int *)(tiberium + 0xf8)));
+                *(unsigned int *)(tiberium + 0xf8) = 0;
+            }
+            *(unsigned int *)(tiberium + 0xf0) = 0;
+            index = (int)(index + 1);
+        } while (index < Tiberiums_ActiveCount_00ac0b40);
+    }
+    return;
+}
+
+}  // namespace seed_006e9670
 
 
 // void TiberiumClass::Process_Spread() (0x006E9720)
@@ -437,6 +533,59 @@ void TiberiumClass::Rebuild_Spread()
 }
 
 
+// 0x006e9d00: function not yet identified
+//
+// Body: 135 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall Clear_Spread_006e9d00(int param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006e9d00 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+
+void __fastcall Clear_Spread_006e9d00(int self)
+{
+    int *queue;
+    int slot;
+
+    queue = (int *)(*(int **)(self + 0xf4));
+    if (queue != (int *)0x0) {
+        slot = (int)(0);
+        if (*queue >= 0) {
+            do {
+                slot = (int)(slot + 1);
+                *(unsigned int *)(queue[2] + -4 + slot * 4) = 0;
+            } while (slot <= *queue);
+        }
+        *queue = 0;
+        slot = (int)(*(int *)(self + 0xf4));
+        if (slot != 0) {
+            operator_delete_00781d3b((unsigned int)(*(unsigned int *)(slot + 8)));
+            operator_delete_00781d3b((unsigned int)(slot));
+        }
+        *(unsigned int *)(self + 0xf4) = 0;
+    }
+    if (*(int *)(self + 0xfc) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0xfc)));
+        *(unsigned int *)(self + 0xfc) = 0;
+    }
+    if (*(int *)(self + 0xf8) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0xf8)));
+        *(unsigned int *)(self + 0xf8) = 0;
+    }
+    *(unsigned int *)(self + 0xf0) = 0;
+    return;
+}
+
+}  // namespace seed_006e9d00
+
+
 // void __fastcall TiberiumClass::Clear_Spread_Cell(Cell const &cell) (0x006E9D90)
 // Marks the cell as no longer queued for spread in every tiberium type.
 
@@ -515,6 +664,72 @@ void TiberiumClass::Init_Growth()
         tiberium->Rebuild_Growth();
     }
 }
+
+
+// 0x006ea130: function not yet identified
+//
+// Body: 172 bytes (frozen inventory bound).
+// Referenced from 3 sites (unconditional call, unconditional jump).
+// Ghidra prototype: void Deinit_Tiberium_Growth_System_006ea130(void)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to
+// match the original; edit freely, this file is no longer regenerated.
+
+namespace seed_006ea130 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+extern "C" unsigned int Tiberiums_Vector_00ac0b34;
+extern "C" int Tiberiums_ActiveCount_00ac0b40;
+
+void  Deinit_Tiberium_Growth_System_006ea130(void)
+{
+    int tiberium;
+    int *queue;
+    int slot;
+    int index;
+
+    index = (int)(0);
+    if (0 < Tiberiums_ActiveCount_00ac0b40) {
+        do {
+            tiberium = (int)(*(int *)(Tiberiums_Vector_00ac0b34 + index * 4));
+            queue = (int *)(*(int **)(tiberium + 0x110));
+            if (queue != (int *)0x0) {
+                slot = (int)(0);
+                if (*queue >= 0) {
+                    do {
+                        slot = (int)(slot + 1);
+                        *(unsigned int *)(queue[2] + -4 + slot * 4) = 0;
+                    } while (slot <= *queue);
+                }
+                *queue = 0;
+                slot = (int)(*(int *)(tiberium + 0x110));
+                if (slot != 0) {
+                    operator_delete_00781d3b((unsigned int)(*(unsigned int *)(slot + 8)));
+                    operator_delete_00781d3b((unsigned int)(slot));
+                }
+                *(unsigned int *)(tiberium + 0x110) = 0;
+            }
+            if (*(int *)(tiberium + 0x118) != 0) {
+                operator_delete_00781d3b((unsigned int)(*(int *)(tiberium + 0x118)));
+                *(unsigned int *)(tiberium + 0x118) = 0;
+            }
+            if (*(int *)(tiberium + 0x114) != 0) {
+                operator_delete_00781d3b((unsigned int)(*(int *)(tiberium + 0x114)));
+                *(unsigned int *)(tiberium + 0x114) = 0;
+            }
+            *(unsigned int *)(tiberium + 0x10c) = 0;
+            index = (int)(index + 1);
+        } while (index < Tiberiums_ActiveCount_00ac0b40);
+    }
+    return;
+}
+
+}  // namespace seed_006ea130
 
 
 // void TiberiumClass::Process_Growth() (0x006EA1E0)
@@ -611,6 +826,59 @@ void TiberiumClass::Rebuild_Growth()
 }
 
 
+// 0x006ea7f0: function not yet identified
+//
+// Body: 135 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: void __fastcall Clear_Growth_006ea7f0(int param_1)
+// Callees with accepted source:
+//   operator_delete_00781d3b -> src/recovered/00781d3b.cpp
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_006ea7f0 {
+
+extern void  operator_delete_00781d3b(unsigned int);
+
+void __fastcall Clear_Growth_006ea7f0(int self)
+{
+    int *queue;
+    int slot;
+
+    queue = (int *)(*(int **)(self + 0x110));
+    if (queue != (int *)0x0) {
+        slot = (int)(0);
+        if (*queue >= 0) {
+            do {
+                slot = (int)(slot + 1);
+                *(unsigned int *)(queue[2] + -4 + slot * 4) = 0;
+            } while (slot <= *queue);
+        }
+        *queue = 0;
+        slot = (int)(*(int *)(self + 0x110));
+        if (slot != 0) {
+            operator_delete_00781d3b((unsigned int)(*(unsigned int *)(slot + 8)));
+            operator_delete_00781d3b((unsigned int)(slot));
+        }
+        *(unsigned int *)(self + 0x110) = 0;
+    }
+    if (*(int *)(self + 0x118) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0x118)));
+        *(unsigned int *)(self + 0x118) = 0;
+    }
+    if (*(int *)(self + 0x114) != 0) {
+        operator_delete_00781d3b((unsigned int)(*(int *)(self + 0x114)));
+        *(unsigned int *)(self + 0x114) = 0;
+    }
+    *(unsigned int *)(self + 0x10c) = 0;
+    return;
+}
+
+}  // namespace seed_006ea7f0
+
+
 // void TiberiumClass::Add_Growth_Cell(Cell const &cell) (0x006EA880)
 // Queues a cell whose ore is below its last stage, at the current frame plus a random 0-49
 // (rebuilding the queue first when its table is nearly full).
@@ -630,6 +898,10 @@ void TiberiumClass::Add_Growth_Cell(Cell const &cell)
 }
 
 
+class Leaf_6ea9b0 { public: void get(); };
+void Leaf_6ea9b0::get() {  }
+
+
 // int TiberiumClass::Size_Of() const (0x006EA9C0)
 // The class size, 0x128 bytes.
 
@@ -637,6 +909,19 @@ int TiberiumClass::Size_Of() const
 {
     return sizeof(TiberiumClass);
 }
+
+
+class Leaf_6ea9d0 { public: unsigned int get(); };
+unsigned int Leaf_6ea9d0::get() { return 0x2e; }
+
+
+class Leaf_6ea9e0 { public: unsigned int get(); };
+unsigned int Leaf_6ea9e0::get() { return *(unsigned int*)((char*)this + 0x98); }
+
+
+extern "C" void __cdecl release_6ea9f0(void*);
+class Leaf_6ea9f0 { public: void cleanup();void* get(unsigned int flags); };
+void* Leaf_6ea9f0::get(unsigned int flags) { cleanup(); if (flags & 1) release_6ea9f0(this); return this; }
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
@@ -650,3 +935,13 @@ int TiberiumClass::Size_Of() const
 // VectorClass<TiberiumClass *>::ID_pointer (0x006EABD0; VectorClass<TiberiumClass *> vtable 0x007ad864 slot 5).
 // DynamicVectorClass<TiberiumClass *>::Resize (0x006EABF0; DynamicVectorClass<TiberiumClass *> vtable 0x007ad844 slot 2).
 // DynamicVectorClass<TiberiumClass *>::ID_object (0x006EACA0; DynamicVectorClass<TiberiumClass *> vtable 0x007ad844 slot 4).
+
+
+extern "C" unsigned char vtable_6eacd0[]; extern "C" void __cdecl release_buffer_6eacd0(void*); extern "C" void __cdecl release_object_6eacd0(void*);
+class Leaf_6eacd0 { public: void* get(unsigned int flags); };
+void* Leaf_6eacd0::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6eacd0; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6eacd0((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6eacd0(this); return this; }
+
+
+extern "C" unsigned char vtable_6ead20[]; extern "C" void __cdecl release_buffer_6ead20(void*); extern "C" void __cdecl release_object_6ead20(void*);
+class Leaf_6ead20 { public: void* get(unsigned int flags); };
+void* Leaf_6ead20::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_6ead20; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_6ead20((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_6ead20(this); return this; }

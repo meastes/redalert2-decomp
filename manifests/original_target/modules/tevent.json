@@ -10,7 +10,7 @@
   "/Gy",
   "/GR"
  ],
- "compile_group": 906,
+ "compile_group": 838,
  "code": [
   {
    "symbol": "_$E2",
@@ -269,9 +269,21 @@
    "entry": "006e7150",
    "body_bytes": 38,
    "padding_bytes": 10
+  },
+  {
+   "symbol": "?get@Leaf_6e7180@@QAEPAXI@Z",
+   "entry": "006e7180",
+   "body_bytes": 73,
+   "padding_bytes": 7
+  },
+  {
+   "symbol": "?get@Leaf_6e71d0@@QAEPAXI@Z",
+   "entry": "006e71d0",
+   "body_bytes": 73,
+   "padding_bytes": 7
   }
  ],
- "code_bytes": 5648,
+ "code_bytes": 5808,
  "data": [
   {
    "symbol": "__real@8@40008000000000000000",
@@ -1227,8 +1239,32 @@
    "address": "00782dfd"
   },
   {
+   "symbol": "_release_buffer_6e7180",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_buffer_6e71d0",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6e7180",
+   "address": "00781d3b"
+  },
+  {
+   "symbol": "_release_object_6e71d0",
+   "address": "00781d3b"
+  },
+  {
    "symbol": "_strtok",
    "address": "00782ec2"
+  },
+  {
+   "symbol": "_vtable_6e7180",
+   "address": "007ad6b4"
+  },
+  {
+   "symbol": "_vtable_6e71d0",
+   "address": "007ad6b4"
   }
  ],
  "route": "A",
@@ -1324,26 +1360,23 @@
    "bytes": 38,
    "population": "population-1622",
    "bound": "own frozen bound (population-1622)"
-  }
- ],
- "residuals": [
+  },
   {
-   "kind": "split",
    "entry": "006e7180",
    "bytes": 73,
    "population": "population-15",
-   "source": "src/recovered/classes/VectorClass_TEventClass_ptr/006e7180.cpp",
-   "cause": "frozen in another population's inventory pass (population-15)"
+   "bound": "own frozen bound (population-15)",
+   "options": "joined under the unit's /GR (frozen without it)"
   },
   {
-   "kind": "split",
    "entry": "006e71d0",
    "bytes": 73,
    "population": "population-12",
-   "source": "src/recovered/classes/DynamicVectorClass_TEventClass_ptr/006e71d0.cpp",
-   "cause": "frozen in another population's inventory pass (population-12)"
+   "bound": "own frozen bound (population-12)",
+   "options": "joined under the unit's /GR (frozen without it)"
   }
  ],
+ "residuals": [],
  "unit_functions": 50,
  "data_unproven": [
   {
@@ -1354,8 +1387,8 @@
  "stand_in_references": [],
  "stand_in_reference_count": 0,
  "residual_split": {
-  "rows": 2,
-  "bytes": 146
+  "rows": 0,
+  "bytes": 0
  },
  "residual_flipped": {
   "rows": 0,
