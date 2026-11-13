@@ -1,12 +1,12 @@
 {
  "about": "Undefined symbols of the Mac ra2-native link closure (RA2_NATIVE_SUBSYSTEM=all, drafts and link closure on, WIN64_PARAMS on) that tests/link_closure_baseline.py allows. Names only (no bytes). Regenerate with tests/link_closure_baseline.py --build <dir> --write when the set shrinks.",
- "total": 289,
+ "total": 251,
  "by_class": {
   "c-address": 25,
   "c-data": 1,
   "c-function": 4,
   "cxx-data": 3,
-  "cxx-function": 256
+  "cxx-function": 218
  },
  "symbols": [
   {
@@ -310,11 +310,6 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_4c7ac0_06targetEjjj",
-   "name": "Call_4c7ac0_0::target(unsigned int, unsigned int, unsigned int)",
-   "cls": "cxx-function"
-  },
-  {
    "symbol": "__ZN13Call_4de1e0_06targetEv",
    "name": "Call_4de1e0_0::target()",
    "cls": "cxx-function"
@@ -497,191 +492,6 @@
   {
    "symbol": "__ZN13seed_0041271012FUN_004068f0Ei",
    "name": "seed_00412710::FUN_004068f0(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048ccf015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048ccf0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cd3015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cd30::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cd7015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cd70::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cdb015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cdb0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cdf015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cdf0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048ce3015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048ce30::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cf1015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cf10::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cf5015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cf50::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cf9015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cf90::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048cfd015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048cfd0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d01015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d010::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d05015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d050::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d09015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d090::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d0d015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d0d0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d11015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d110::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d15015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d150::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d19015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d190::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d1d015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d1d0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d21015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d210::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d4f015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d4f0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d53015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d530::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d57015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d570::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d5b015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d5b0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d5f015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d5f0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d63015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d630::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d67015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d670::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d6b015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d6b0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d6f015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d6f0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d73015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d730::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d77015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d770::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d7b015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d7b0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d7f015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d7f0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d83015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d830::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d87015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d870::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d8b015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d8b0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d8f015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d8f0::Callee_0041e510::Deinit_0041e510(int)",
-   "cls": "cxx-function"
-  },
-  {
-   "symbol": "__ZN13seed_0048d93015Callee_0041e51015Deinit_0041e510Ei",
-   "name": "seed_0048d930::Callee_0041e510::Deinit_0041e510(int)",
    "cls": "cxx-function"
   },
   {
@@ -1210,11 +1020,6 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN19GraphicMenuAnimItem8ContainsERK7Point2D",
-   "name": "GraphicMenuAnimItem::Contains(Point2D const&)",
-   "cls": "cxx-function"
-  },
-  {
    "symbol": "__ZN17SurfaceCacheClass13Draw_0068cf90ERK4RectP7SurfaceS4_S4_Phiii",
    "name": "SurfaceCacheClass::Draw_0068cf90(Rect const&, Surface*, Surface*, Surface*, unsigned char*, int, int, int)",
    "cls": "cxx-function"
@@ -1222,6 +1027,11 @@
   {
    "symbol": "__ZN17SurfaceCacheClass17CacheBMP_0068c040EPKcPvii",
    "name": "SurfaceCacheClass::CacheBMP_0068c040(char const*, void*, int, int)",
+   "cls": "cxx-function"
+  },
+  {
+   "symbol": "__ZN19GraphicMenuAnimItem8ContainsERK7Point2D",
+   "name": "GraphicMenuAnimItem::Contains(Point2D const&)",
    "cls": "cxx-function"
   },
   {
