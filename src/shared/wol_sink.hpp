@@ -488,6 +488,9 @@ public:
     }
     bool Grow_When_Full(); // capacity operation expanded inside original Insert
     bool Shrink_00766dc0();
+#ifdef RA2_NON_MATCHING
+    bool Remove(int index);     // wlib ArrayList::remove (non-exact draft 0x0075F530 expands it)
+#endif
 };
 class WolIntArray {
 public:

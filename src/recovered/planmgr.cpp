@@ -3530,9 +3530,6 @@ void __fastcall Planning_Refuse_Command(int kind)
 }
 
 
-// bool __stdcall Planning_Left_Up_00617680(Point2D point) (0x00617680)
-// The left button came up: over the remembered node it ends the drag; over a node of the
-// selected paths it is taken; otherwise the remembered node is dropped.
 // The game screen as this unit sees it (the full screen headers, shared/mouse_class.hpp
 // and shared/map_view.hpp, change the unit's declaration and initializer counts).
 struct MouseShapeHeader {
@@ -3547,6 +3544,43 @@ public:
     static MouseShapeHeader const *MouseShapes;
 };
 extern MouseClass Map;                          // 0x008324E0
+
+// Not exact (RA2_NON_MATCHING): Planning_Left_Down at 0x00617340, best score 38.59, 2026-11-13; differs: 234 instructions in the original, 248 in the draft (shape 64.32)
+#ifdef RA2_NON_MATCHING
+// bool __stdcall Planning_Left_Down_00617340(Point2D point) (0x00617340)
+
+bool __stdcall Planning_Left_Down_00617340(Point2D point)
+{
+    if (!Planning_Is_Active()) {
+        return false;
+    }
+    PlanningNodeClass *remembered = Planning_Get_a766f8();
+    PlanningNodeClass *node = Planning_Node_At(point.X, point.Y);
+    if (node != 0 && node != remembered) {
+        Map.Set_Default_Mouse(0, true);
+        Planning_Set_a766f8(node);
+    } else {
+        PlanningNodeClass *picked = Planning_Pick_Node(point.X, point.Y);
+        if (picked != 0) {
+            if (Planning_Selection_Node_State(picked) != -1) {
+                Planning_Refuse("MSG:PlanningModeInvalidNode");
+                return true;
+            }
+        } else {
+            int kind = Planning_Selection_Kind();
+            if (kind != -1) {
+                Planning_Refuse_Selection(kind);
+                return true;
+            }
+        }
+    }
+    return remembered != 0 || node != 0;
+}
+#endif
+
+// bool __stdcall Planning_Left_Up_00617680(Point2D point) (0x00617680)
+// The left button came up: over the remembered node it ends the drag; over a node of the
+// selected paths it is taken; otherwise the remembered node is dropped.
 
 void Planning_Unknown_617af0();
 

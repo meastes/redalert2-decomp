@@ -182,7 +182,7 @@ double BounceClass::Get_Remaining_Motion() const
     return point.Length();
 }
 
-// Not exact (RA2_NON_MATCHING): BounceClass::AI at 0x004370E0, best score 99.77, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+// Not exact (RA2_NON_MATCHING): BounceClass::AI at 0x004370E0, best score 84.57, 2026-11-13; differs: the out-of-line Vector3::Length (0x00437710, joined into this unit by lane F on 2026-11-13) is inlined here; the original calls it (99.77 before the join)
 #ifdef RA2_NON_MATCHING
 #include "shared/building_class.hpp"
 #include "shared/tactical.hpp"

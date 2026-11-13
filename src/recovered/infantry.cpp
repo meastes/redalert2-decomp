@@ -9,6 +9,19 @@
 #define RA2_SHIP_MOVE_TO_VALUE  // ILocomotion::Move_To takes the COM coordinate (shared/ilocomotion.hpp): JumpJet_To_Walk 0x508AB0
 #define RA2_INFANTRY_COMIP_PERSIST  // comip levels of UnknownPersistPtr (shared/infantry.hpp)
 #define RA2_CELL_FROM_COORD_AS_CELL  // the unit converts through CoordStruct::As_Cell (shared/coord.hpp)
+// Not exact (RA2_NON_MATCHING) prelude: header switches the drafts below need (guard-on compile only)
+#ifdef RA2_NON_MATCHING
+#define RA2_COORD_TPOINT3D
+#define RA2_COORD_CELL_BASE_INIT
+#define RA2_COORD_FROM_CELL_INLINE
+#define RA2_TPOINT3D_PLUS_POINT2D
+#define RA2_COORD_LENGTH
+#define RA2_BUILDING_LIGHT_DISTANCE
+#define RA2_COORD_COM_VALUE
+#define RA2_TPOINT3D_DIFFERENCE
+#define RA2_MAP_CLOSE_OBJECT
+#endif
+
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
 #include "shared/building.hpp"
@@ -1062,6 +1075,121 @@ int InfantryClass::Can_Enter_Cell(CellClass *cell,int direction,int height,CellC
     return result;
 }
 
+
+// Not exact (RA2_NON_MATCHING): InfantryClass::unknown_5025c0 at 0x005025C0, best score 45.42, 2026-11-13; differs: 560 instructions in the original, 554 in the draft (shape 87.07)
+#ifdef RA2_NON_MATCHING
+// Advances underground Infantry through a tube and releases it at the exit (0x005025C0).
+#include "shared/selection_coord.hpp"
+double __cdecl unknown_sin_4ba480(double angle);
+double __cdecl unknown_cos_4ba4d0(double angle);
+// Already accepted kept copies; full73-byte bodies and7NOP padding independently rechecked in r363. Zero new credit.
+
+extern CoordStruct unknown_coord_a410f8;   // 0x00A410F8
+extern double const unknown_tube_angle_scale_79b620;
+extern double const unknown_tube_diagonal_7a3a20;
+extern double const unknown_tube_width_79a700;
+
+// The coordinate moved distance leptons toward direction (inline, defined further down in this unit).
+inline CoordStruct Move_Coord(CoordStruct const &start, UnknownFacingDir const &direction, int distance);
+// A coordinate moved by a planar offset (TibSun point.h TPoint3D + TPoint2D).
+inline CoordStruct operator+(CoordStruct const &coord, TPoint2D<int> const &offset)
+{
+    return CoordStruct(coord.X + offset.X, coord.Y + offset.Y, coord.Z);
+}
+
+// TibSun InfantryClass::Tunnel_AI: walks the soldier along its tube and sets it down at the exit.
+void InfantryClass::unknown_5025c0()
+{
+    bool finished = unknown_TubeClass_list_008661c8[unknown_574]->Directions[unknown_575] == -1;
+    if (!finished) {
+        int distance = Distance(unknown_45c);
+        TubeClass *tube = unknown_TubeClass_list_008661c8[unknown_574];
+        UnknownFacingDir facing;
+        UnknownFacingDir direction = facing.Direction(Center_Coord(), unknown_45c);
+        int speed = Type->Speed;
+        int height_step;
+        {
+            Cell tube_cell = tube->ExitCell;
+            CoordStruct exit_coord(tube_cell);
+            tube_cell = tube->EnterCell;
+            CoordStruct enter_coord(tube_cell);
+            height_step = tube->unknown_1c0;
+            height_step = (Map.Get_Height_GL(exit_coord) - Map.Get_Height_GL(enter_coord)) / height_step;
+        }
+        if (distance <= speed) {
+            unknown_575++;
+            int tube_dir = tube->Directions[unknown_575];
+            finished = tube_dir == -1;
+            Set_Coord(unknown_45c);
+            if (!finished) {
+                CoordStruct coord = Adjacent_Cell(unknown_45c, tube->Directions[unknown_575]);
+                unknown_45c = unknown_45c + (reinterpret_cast<TPoint2D<int> const &>(Map[coord].unknown_475d60()) - reinterpret_cast<TPoint2D<int> const &>(Map[unknown_45c].unknown_475d60()));
+                unknown_45c.Z += height_step;
+                UnknownFacingDir dir = UnknownFacingDir().Direction(Center_Coord(), unknown_45c);
+                CoordStruct new_coord = Move_Coord(Object_Coord(this), dir, speed - distance);
+                double divisor;
+                if (tube_dir % 2) {
+                    divisor = unknown_tube_diagonal_7a3a20;
+                } else {
+                    divisor = unknown_tube_width_79a700;
+                }
+                new_coord.Z += (speed - distance) / divisor * height_step;
+                Set_Coord(new_coord);
+                return;
+            }
+        } else {
+            int tube_dir = tube->Directions[unknown_575];
+            CoordStruct new_coord = Move_Coord(Object_Coord(this), direction, speed);
+            double divisor;
+            if (tube_dir % 2) {
+                divisor = unknown_tube_diagonal_7a3a20;
+            } else {
+                divisor = unknown_tube_width_79a700;
+            }
+            new_coord.Z += speed / divisor * height_step;
+            Set_Coord(new_coord);
+            return;
+        }
+    }
+    if (finished) {
+        CellClass *cell = &Map[Object_Coord(this)];
+        ObjectClass *occupier = cell->OccupierPtr;
+        // Existing slot101 uses a 32-bit int placeholder for its cell pointer.
+        if (Can_Enter_Cell(cell, -1, 0, 0, 1)) {
+            DynamicVectorClass<ObjectClass *> objects;
+            for (; occupier != 0; occupier = occupier->unknown_30) {
+                objects.Add(occupier);
+            }
+            for (int i = 0; i < objects.Count(); ++i) {
+                ObjectClass *object = objects[i];
+                if (object->Kind_Of() == 1 || object->Kind_Of() == 15) {
+                    FootClass *unit = static_cast<FootClass *>(object);
+                    if (!unit->Locomotor.Checked()->Is_Moving()) {
+                        unit->Scatter(CoordStruct(0, 0, 0), true, true);
+                    }
+                }
+            }
+            unknown_slot306(0.0);
+        } else {
+            CoordStruct spot = reinterpret_cast<UnknownCellClass *>(cell)->Unknown_004764B0(Object_Coord(this), 0, false);
+            spot.Z = Map.Get_Height_GL(spot);
+            Set_Coord(spot);
+            Locomotor.Checked()->Force_Immediate_Destination(unknown_coord_a410f8);
+            Locomotor.Checked()->Stop_Movement_Animation();
+            Mark(1);
+            Set_Occupy_Bit(Object_Coord(this));
+            if (unknown_494 == cell) {
+                Scatter(CoordStruct(0, 0, 0), true, true);
+            } else {
+                unknown_slot306(1.0);
+            }
+            unknown_574 = -1;
+            unknown_57b = true;
+            unknown_slot93(2);
+        }
+    }
+}
+#endif
 
 // int InfantryClass::unknown_slot218(AbstractClass *target, int weapon, bool check_range) (0x00503A60, slot 218)
 // Fire check: 6 during sequences 11-15, 20, 21 and 34-36; when 0x006C16F0

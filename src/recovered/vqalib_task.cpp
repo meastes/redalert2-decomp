@@ -1018,3 +1018,50 @@ long __fastcall VQA_LargestLoop(VQAHandleP *vqap, long streamsize)
     }
     return largest;
 }
+
+// Not exact (RA2_NON_MATCHING): VQA_Reset at 0x0077C7D0, best score 66.67, 2026-11-13; differs: 36 instructions in the original, 39 in the draft (shape 77.33)
+#ifdef RA2_NON_MATCHING
+// void __fastcall VQA_Unknown_0077C7D0(VQAHandle *vqa) -- 0x0077C7D0
+// Purpose: VQA_Reset (TS): clears the playback counters, loop state, timing
+// and audio block positions, and the loop cache window (VQA_ResetCache,
+// defined after it in the unit and expanded inline here).
+
+void __fastcall VQA_Unknown_0077C7D0(VQAHandle *vqa)
+{
+    VQAHandleP *vqap;
+    VQAAudio *audio;
+    VQAHeader *header;
+
+    vqap = (VQAHandleP *)vqa;
+    audio = &vqap->Audio;
+    header = &vqap->Header;
+
+    int stop = header->Frames - 1;
+    vqap->LoadedFrames = 0;
+    vqap->DrawnFrames = 0;
+    vqap->StopFrame = stop;
+    vqap->LoopEndFrameMode2 = stop;
+    vqap->LoopEndFrame2 = stop;
+    unsigned long audio_flags = audio->Flags & ~(VQAAUDF_ISREPEATING | VQAAUDF_ISENDOFFILE | VQAAUDF_ISDONE | VQAAUDF_ISSTARVED);
+    vqap->StartTime = 0;
+    audio->Flags = audio_flags;
+    vqap->EndTime = 0;
+    vqap->Flags = 0;
+    vqap->LoopIterations = 0;
+    vqap->LoopID = -1;
+    vqap->LoopStartFrame0 = -1;
+    vqap->LoopEndFrameJump = -1;
+    vqap->LoopIterationsJump = -1;
+    vqap->LoopStartFrame1 = -1;
+    vqap->LoopEndFrameNormal = -1;
+    vqap->LoopStartFrame2 = -1;
+    vqap->LastCallbackCount = -1;
+    vqap->MaxCallbackDelta = 0;
+    audio->Block1 = 0;
+    audio->Block2 = -1;
+    audio->BufferPosition = 0;
+    vqap->RepeatedBuffers = 0;
+    VQA_ResetCache(vqap);
+}
+#endif
+

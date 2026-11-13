@@ -255,6 +255,35 @@ UnknownIDSource::UnknownIDSource()
 }
 
 
+// Not exact (RA2_NON_MATCHING): UnknownIDSource::UnknownIDSource(NoInitClass const &) at 0x0065B780, best score 64.00, 2026-11-13; differs: 45 instructions in the original, 55 in the draft (shape 90.00)
+#ifdef RA2_NON_MATCHING
+// UnknownIDSource::UnknownIDSource(NoInitClass const &noinit) (0x0065B780)
+
+// TibSun timer.h: TTimerClass(NoInitClass const & x) : T(x) {}
+template <class T>
+inline TTimerClass<T>::TTimerClass(NoInitClass const &)
+{
+}
+
+UnknownIDSource::UnknownIDSource(NoInitClass const &noinit) :
+    ElapsedTime(noinit),
+    MissionTimer(noinit),
+    MissionTimerLabel(noinit),
+    unknown_7f8(noinit),
+    unknown_804(noinit),
+    unknown_810(noinit),
+    unknown_81c(noinit),
+    unknown_828(noinit),
+    unknown_2240(noinit)
+{
+    if (MissionTimerLabel[0] != 0) {
+        MissionTimerText = StringTable::Load_String(MissionTimerLabel, 0, "D:\\Ra2\\Scenario.CPP", 340);
+    } else {
+        MissionTimerText = unknown_empty_wide_839d4c;
+    }
+}
+#endif
+
 // void UnknownIDSource::Set_Defaults() (0x0065B830)
 
 void UnknownIDSource::Set_Defaults()
