@@ -4,8 +4,8 @@
     "id": "population-3245",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "62f1018e3c7d1fb6539446d2eb70eb9c5f6b309624a52a22d3f449c637f6ee14",
-    "historical_acceptance_sha256": "13f4a70b90f2e21654319647e06676d414c448f96b748df710e1dc9e1cb16aac"
+    "historical_population_sha256": "58618ddf95e00fe45c373d54849b981ed81214fa4efad90ff310f7a363da74d2",
+    "historical_acceptance_sha256": "422626f764b49ab31383430c2f509970d2bb764bb7707d6f7c18402426db59b3"
   },
   "references": {
     "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z": 4239472,
@@ -2233,9 +2233,9 @@
     "?get@Storage_6549b0@@QAEPAXIPAI@Z": 6638000,
     "?get@Storage_654a00@@QAEPAXIPAI@Z": 6638080,
     "?get@Append_658070@@QAEEPBI@Z": 6652016,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?target@Target_6631a0@@QAEII@Z": 5537904,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?Compute_CRC@ScriptClass@@UBEXAAVWWCRCEngine@@@Z": 6719568,
     "?GetClassID@ScriptClass@@UAGJPAUGUID@@@Z": 6719840,
@@ -7877,7 +7877,6 @@
     "?Get_Object@UnknownBuildingFactory@@QAEPAVTechnoClass@@XZ": 4954416,
     "?unknown_6612c0@ScenarioClass@@QAE_NI_N@Z": 6689472,
     "?unknown_661560@ScenarioClass@@QAE_NI_N@Z": 6690144,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?Cell_Object@CellClass@@QAEPAVObjectClass@@ABUPoint2D@@_N@Z": 4659248,
     "?unknown_rect_ab6468@@3VRect@@A": 11232360,
     "?unknown_rect_ab6338@@3VRect@@A": 11232056,
@@ -7935,7 +7934,6 @@
     "?Unknown_0049DB60@DisplayClass@@QAEHPAXH@Z": 4840288,
     "?Unknown_00663240@ScenarioClass@@QBE_NH@Z": 6697536,
     "?Unknown_0049DCD0@DisplayClass@@QAEXPAX@Z": 4840656,
-    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "??0HashString@@QAE@ABV0@@Z": 5116288,
     "??4HashString@@QAEAAV0@ABV0@@Z": 5116352,
     "??1WaypointPathClass@@UAE@XZ": 7490720,

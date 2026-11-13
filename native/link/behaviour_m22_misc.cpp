@@ -153,15 +153,9 @@ void LayerClass::unknown_slot9()
 {
 }
 
-// 0x00663400: stores a waypoint's cell (+0x632).
-void ScenarioClass::Set_Waypoint_Location(int waypoint, Cell cell)
-{
-    Waypoints[waypoint] = cell;
-}
 
 // 0x004C2040: the cell the fogged object stands on (its coordinate / 256, signed).
 Cell FoggedObjectClass::Get_Cell() const
 {
     return unknown_coord_cell(Coord);
 }
-

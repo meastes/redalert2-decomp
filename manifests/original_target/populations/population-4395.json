@@ -4,8 +4,8 @@
     "id": "population-4395",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "62e39eab5742abe0faa5e3cadc5c4f8174a1f7d5a0856bf3128ffedf18af22a8",
-    "historical_acceptance_sha256": "2ebcf2359572d3b6b6c2729795706e7d48f5f4d631f288d9c97f5bbd6bf2683d"
+    "historical_population_sha256": "dedbff48dfd2b1f2d4b2b41e0f6137a88b83728b04f0ebddc1cec87cb379ec8f",
+    "historical_acceptance_sha256": "9acfe5001700021ab2d30a4a4814be4a8c50b56b3fec721e3f0a4db4bf5083a6"
   },
   "references": {
     "?get@Leaf_401170@@QAEXXZ": 4198768,
@@ -1788,9 +1788,9 @@
     "?Add@?$DynamicVectorClass@PAVSuperClass@@@@QAE_NABQAVSuperClass@@@Z": 6652016,
     "_IID_IPersistStream": 8060112,
     "__imp__OleSaveToStream@8": 7972328,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?target@Target_6631a0@@QAEII@Z": 5537904,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?Compute_CRC@ScriptClass@@UBEXAAVWWCRCEngine@@@Z": 6719568,
     "?GetClassID@ScriptClass@@UAGJPAUGUID@@@Z": 6719840,
@@ -6798,7 +6798,6 @@
     "?Unknown_005A07F0@@YIXHHHHH@Z": 5900272,
     "?Unknown_0055D990@MapClass@@QAEXABVCell@@@Z": 5626256,
     "?Setup_Trigger_Scroll@Tactical@@QAEXABUCoordStruct@@H@Z": 6958256,
-    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?unknown_rect_ab6468@@3VRect@@A": 11232360,
     "?unknown_rect_ab6338@@3VRect@@A": 11232056,
     "?unknown_session_a3d29c@@3PAVUnknownSessionA3D29C@@A": 10736284,
@@ -6898,7 +6897,6 @@
     "?Unknown_0049DB60@DisplayClass@@QAEHPAXH@Z": 4840288,
     "?Unknown_00663240@ScenarioClass@@QBE_NH@Z": 6697536,
     "?Unknown_0049DCD0@DisplayClass@@QAEXPAX@Z": 4840656,
-    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?View@MonoClass@@QAEXXZ": 5890800,
     "?Scroll@MonoClass@@QAEXH@Z": 5891088,
     "?Print@MonoClass@@QAEXPBD@Z": 5891792,

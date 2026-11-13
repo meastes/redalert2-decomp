@@ -4,8 +4,8 @@
     "id": "population-2841",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "4bd9cc798fdb3e9c795c7e024020e70738016bc2d1928405310ae54c8752fe47",
-    "historical_acceptance_sha256": "a83e4a8ceceb6e2dfacd805daf96151c728a57d8cb0b33ffae708a64b20e1ec6"
+    "historical_population_sha256": "2ad2a4e70629c214ea32df04475dd2785261f07924f20596560563efa329d4af",
+    "historical_acceptance_sha256": "350b936f40ffd03bc46a28e9d7c7d151daf162f0da2848ff25234b2b621582ec"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -2547,9 +2547,9 @@
     "?get@Storage_6549b0@@QAEPAXIPAI@Z": 6638000,
     "?get@Storage_654a00@@QAEPAXIPAI@Z": 6638080,
     "?get@Append_658070@@QAEEPBI@Z": 6652016,
-    "?get@Leaf_6631a0@@QAEII@Z": 6697376,
+    "?unknown_6631a0@ScenarioClass@@QAEPAVCellClass@@H@Z": 6697376,
     "?target@Target_6631a0@@QAEII@Z": 5537904,
-    "?get@Leaf_663400@@QAEXII@Z": 6697984,
+    "?Set_Waypoint_Location@ScenarioClass@@QAEXHVCell@@@Z": 6697984,
     "?Add@?$DynamicVectorClass@PAVTechnoTypeClass@@@@QAE_NABQAVTechnoTypeClass@@@Z": 6698304,
     "?Compute_CRC@ScriptClass@@UBEXAAVWWCRCEngine@@@Z": 6719568,
     "?GetClassID@ScriptClass@@UAGJPAUGUID@@@Z": 6719840,

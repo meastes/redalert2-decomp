@@ -2891,9 +2891,11 @@ Cell ScenarioClass::Get_Waypoint_Location(int waypoint) const
 }
 
 
-class Target_6631a0 { public: unsigned int target(unsigned int p0); };
-class Leaf_6631a0 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_6631a0::get(unsigned int a1) { return ((Target_6631a0*)(0x8324e0))->target((unsigned int)((unsigned int)(this) + (unsigned int)(a1)*4 + 0x632)); }
+// The map cell of a waypoint (0x006631A0).
+CellClass *ScenarioClass::unknown_6631a0(int waypoint)
+{
+    return &Map[Waypoints[waypoint]];
+}
 
 
 // The centre of a waypoint's cell, raised by the bridge height on a bridge
@@ -2982,8 +2984,11 @@ void Owner_006633e0::Clear_Waypoint_006633e0(int index)
 }  // namespace seed_006633e0
 
 
-class Leaf_663400 { public: void get(unsigned int a1, unsigned int a2); };
-void Leaf_663400::get(unsigned int a1, unsigned int a2) { unsigned int self = (unsigned int)this; unsigned int cell; unsigned int index; index = a1; cell = a2; *(unsigned int*)(self + index*4 + 0x632) = cell; }
+// Places a waypoint (0x00663400).
+void ScenarioClass::Set_Waypoint_Location(int waypoint, Cell cell)
+{
+    Waypoints[waypoint] = cell;
+}
 
 
 // 0x00663420: function not yet identified
