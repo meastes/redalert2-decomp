@@ -275,6 +275,34 @@ if(RA2_NATIVE_SDL)
           MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.ra2native.RA2"
           MACOSX_BUNDLE_BUNDLE_VERSION "${RA2_IOS_BUILD}"
           MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
+        # The home-screen icon (lane I): make_icon.py's plain-shape placeholder drawn full
+        # bleed (iOS masks it), at the sizes Info.plist's CFBundleIcons names, copied into
+        # the bundle's root after each link (build-ios.command signs afterwards).
+        set(ra2_ios_icon_dir "${CMAKE_CURRENT_BINARY_DIR}/ios/icons")
+        set(ra2_ios_icons AppIcon60x60@2x.png:120 AppIcon60x60@3x.png:180
+            AppIcon76x76@2x~ipad.png:152 AppIcon83.5x83.5@2x~ipad.png:167)
+        set(ra2_ios_icon_commands)
+        set(ra2_ios_icon_files)
+        foreach(icon IN LISTS ra2_ios_icons)
+          string(REPLACE ":" ";" icon "${icon}")
+          list(GET icon 0 icon_name)
+          list(GET icon 1 icon_size)
+          list(APPEND ra2_ios_icon_commands COMMAND sips -z ${icon_size} ${icon_size}
+               "${ra2_ios_icon_dir}/icon.png" --out "${ra2_ios_icon_dir}/${icon_name}")
+          list(APPEND ra2_ios_icon_files "${ra2_ios_icon_dir}/${icon_name}")
+        endforeach()
+        add_custom_command(OUTPUT ${ra2_ios_icon_files}
+          COMMAND "${CMAKE_COMMAND}" -E make_directory "${ra2_ios_icon_dir}"
+          COMMAND "${Python3_EXECUTABLE}" -I "${CMAKE_CURRENT_SOURCE_DIR}/packaging/make_icon.py"
+                  --full-bleed "${ra2_ios_icon_dir}/icon.png"
+          ${ra2_ios_icon_commands}
+          DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/packaging/make_icon.py"
+          COMMENT "iOS app icon" VERBATIM)
+        add_custom_target(ra2-ios-icons DEPENDS ${ra2_ios_icon_files})
+        add_dependencies(ra2-native ra2-ios-icons)
+        add_custom_command(TARGET ra2-native POST_BUILD
+          COMMAND "${CMAKE_COMMAND}" -E copy ${ra2_ios_icon_files} "$<TARGET_BUNDLE_DIR:ra2-native>"
+          VERBATIM)
       endif()
       # 8. Native census (Scout1209): the game to 600 skirmish frames with all
       #    harness orders; any trap, fault or unrecovered call fails it (the
