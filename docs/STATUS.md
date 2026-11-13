@@ -33,6 +33,9 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Original .text scaffold bytes | 246,597 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 675 |
+| Compile path (build environment, with the pinned VC6 SP3 8447 compiler; docs/ORIGINAL_TARGET_BUILD.md "Fixed compile folder") | `<drive>:\private\tmp\ra2c\XXXXXXXX\gNNNN\accepted.cpp; /I <drive>:\private\tmp\ra2c\XXXXXXXX\src; TMP <drive>:\private\tmp\ra2c\XXXXXXXX\tmp-N` |
+| Populations under /GR (docs/DECISIONS.md "/GR per population") | 1 of 675 |
+| Non-code bytes proven at their original addresses (module maps, deduplicated by address; not .text credit) | 142,508 of 711,662 file-backed (20.0%); RTTI 658, vtables 33,716, strings 91,730; 0 class hierarchy descriptor(s) differ from the original only in the ambiguous bit (known difference; the attributes word is not counted) |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -2881,6 +2884,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `78f7eecf2` | 2026-11-12 20:11 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `0db5c6866` | 2026-11-12 20:26 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `5a6c27faa` | 2026-11-12 20:35 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `0ca549bbf` | 2026-11-12 21:01 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 
 <!-- /generated:status -->
 
