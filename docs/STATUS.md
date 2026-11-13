@@ -21,7 +21,7 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Route A units (one source per original translation unit under its own header state, refile_unit.py; part of the Module form line) | 376 unit(s): 14,653 functions, 3,125,602 code bytes; residual rows in their own files: **split 1,473 rows, 125,490 bytes** (held by another frozen population; the known ceiling of what joining can still move), **flipped 15 rows, 1,367 bytes** (not exact when moved), kept by rule 13 rows, 4,078 bytes; 686 per-unit switches kept; 6,076 stand-in references from other units. Split rows by cause (read from each row's file and its holding population, no compile): template members 336 rows, 29,341 bytes (the file sets a container implementation switch such as VECTOR_IMPLEMENT_* or instantiates a template); needs another unit's header state 340 rows, 37,916 bytes (another switch, another include or ghidra_types.hpp); stand-ins 196 rows, 18,281 bytes (placeholder-form rows); emitted by another source 353 rows, 13,558 bytes (comment-only files: an inline constructor, dynamic initialiser or compiler-generated destructor another source emits; moves only with its emitter); held by a population that compiles each source alone 90 rows, 7,194 bytes (the holding population compiles each source alone); other option set 87 rows, 9,032 bytes (compiled under another option set than the unit's group); the unit's own second population 47 rows, 9,104 bytes (every row of the holding population is this unit's: a second compile group a join would empty); no bound in the unit's frozen pass 24 rows, 1,064 bytes (a mixed population; the unit's frozen inventory pass gives no equal bound); not yet classified 0 rows, 0 bytes (nothing in the text or the holding population decides). |
 | Rows bound by their own frozen population (joined into a unit's translation unit; bound, gap padding and provenance from `bound_population`'s pass) | 2,770 rows, 181,020 bytes, 129 donor populations |
 | Rows joined under the unit's /GR (frozen without /GR; every RTTI structure the unit emits still proven at its original address; manifest note "joined under the unit's /GR") | 874 rows, 57,063 bytes, 139 units |
-| Address-named source files remaining (collision / seed name; rename_files.py) | 1,816 files: collision 250, seed name 1,545, not yet renamed 0, other 21 (no unit or folder spelling, not one accepted row) |
+| Address-named source files remaining (collision / seed name; rename_files.py) | 1,816 files: collision 250, seed name 1,535, not yet renamed 2, other 29 (no unit or folder spelling, not one accepted row) |
 | Files depending on VECTOR_DECLARATIONS_ONLY (container members left undefined; per file, no bytes counted) | 4 (Constructor.cpp, Resize.cpp, gamedlg.cpp, ownrdraw.cpp) |
 | Data bound by enclosed section layout (flag data_bound_by: layout; the split into declarations is a hypothesis) | 20 symbols in 1 source(s); 404 bytes in the proven sections that hold them |
 | Data bound by bss elimination (flag data_bound_by: elimination; earns nothing by itself) | 1 symbols in 1 source(s) |
@@ -31,10 +31,10 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Handwritten assembly reproduced from adopted TibSun .asm sources (manifests/original_target/assembly.json; own ledger) | 16,999 in 51 procedures |
 | Handwritten blitter/codec assembly bytes (9 owner-ruled ranges plus evidenced inline asm; own ledger) | 23,156 (0.61% of .text) |
 | In-scope matched C/C++ bytes (of .text minus CRT, handwritten assembly and in-scope padding) | 3,271,465 of 3,515,691 (93.05%) |
-| In-scope functions matched (game code below 0x781000, handwritten ranges and known false rows excluded) | 17,887 of 17,987 (99.44%) |
-| Partial-match average (unmatched functions at best recorded score, 0 if none, sized by inventory bounds; 93 of 100 scored) | 98.92% by bytes, 99.85% per function |
-| In-scope functions with source (exact or draft: accepted rows plus non-exact drafts in source) | 17,962 of 17,987 (99.86%) |
-| Non-exact drafts in source (#ifdef RA2_NON_MATCHING, manifests/original_target/non_exact.json; never compiled by the exact build; no .text credit) | 80 functions, 133,292 bytes, mean score 70.86 |
+| In-scope functions matched (game code below 0x781000, handwritten ranges and known false rows excluded) | 17,887 of 17,984 (99.46%) |
+| Partial-match average (unmatched functions at best recorded score, 0 if none, sized by inventory bounds; 93 of 97 scored) | 98.92% by bytes, 99.87% per function |
+| In-scope functions with source (exact or draft: accepted rows plus non-exact drafts in source) | 17,981 of 17,984 (99.98%) |
+| Non-exact drafts in source (#ifdef RA2_NON_MATCHING, manifests/original_target/non_exact.json; never compiled by the exact build; no .text credit) | 99 functions, 182,656 bytes, mean score 68.03 |
 | Original .text scaffold bytes | 246,597 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 622 |
@@ -2906,6 +2906,10 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `c25851952` | 2026-11-13 03:27 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `356056bd5` | 2026-11-13 04:05 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 | `035c06c00` | 2026-11-13 04:30 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `7d390138e` | 2026-11-13 04:46 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `fbf96dab9` | 2026-11-13 05:07 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `7f8def052` | 2026-11-13 05:10 -0600 | 17,905 | 3,271,575 | +0 | 0 |
+| `38741fc2c` | 2026-11-13 05:16 -0600 | 17,905 | 3,271,575 | +0 | 0 |
 
 <!-- /generated:status -->
 
