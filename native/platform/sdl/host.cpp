@@ -17,6 +17,7 @@
 #include "touch.hpp"
 
 namespace ra2port { void set_key_state(int vk, bool down); }
+void ra2_enhancements_start();   // platform/sdl/enhancements.cpp
 // A scripted point "@ID..." as game pixels (port/src/run_progress.cpp asks the
 // skirmish harness); 0 when it has no answer.
 extern "C" int ra2port_resolve_point(const char *spec, int *x, int *y);
@@ -57,6 +58,11 @@ constexpr Uint64 kFocusSettleMs = 150;
 SDL_Renderer *renderer = nullptr;
 SDL_Texture *texture = nullptr;
 int tex_w = 0, tex_h = 0;
+// Enhancements (platform/sdl/enhancements.cpp; native additions, off by default): how the
+// game picture is scaled to the window (the original look: SDL_SCALEMODE_PIXELART, sharp
+// pixels at any scale) and whether presents wait for the display (off: the game paces itself).
+SDL_ScaleMode picture_scale_mode = SDL_SCALEMODE_PIXELART;
+bool picture_vsync = false;
 
 // Mac app options (main.cpp, ra2_sdl_host_options): start in fullscreen; ask
 // before quitting a game; what to save before a quit ends the process.
@@ -194,6 +200,13 @@ void fit_window(int width, int height)
 {
     if (!window || is_fullscreen()) return;
     int w = width, h = height;
+    // RA2_NATIVE_WINDOW_ZOOM=<factor> (tests): the window that many times the picture, so
+    // the picture is scaled (tests/enhancements_frames.py compares the scaling modes).
+    static const double zoom = getenv("RA2_NATIVE_WINDOW_ZOOM") ? atof(getenv("RA2_NATIVE_WINDOW_ZOOM")) : 0.0;
+    if (zoom > 0) {
+        w = (int)(w * zoom);
+        h = (int)(h * zoom);
+    }
     SDL_Rect usable;
     SDL_DisplayID display = SDL_GetDisplayForWindow(window);
     if (display && SDL_GetDisplayUsableBounds(display, &usable) && usable.w > 0 && usable.h > 0) {
@@ -310,6 +323,7 @@ void *create_window(const char *title, int width, int height)
         if (window) SDL_SetWindowTitle(window, title);
         else window = SDL_CreateWindow(title, width, height, SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_RESIZABLE);
         renderer = window ? SDL_CreateRenderer(window, nullptr) : nullptr;
+        if (renderer) ra2_enhancements_start();     // the saved enhancement settings (off by default)
         if (window) {
             SDL_SetWindowMinimumSize(window, 320, 240);
             fit_window(width, height);
@@ -1062,8 +1076,9 @@ void present_now(const void *pixels, int width, int height, int pitch)
         fit_window(width, height);
         update_layout();
         texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGB565, SDL_TEXTUREACCESS_STREAMING, width, height);
-        // Sharp pixels at any scale (Retina 2x, fullscreen's fractional fit).
-        if (texture) SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_PIXELART);
+        // Sharp pixels at any scale (Retina 2x, fullscreen's fractional fit), unless the
+        // Picture scaling enhancement chose another mode.
+        if (texture) SDL_SetTextureScaleMode(texture, picture_scale_mode);
         tex_w = width;
         tex_h = height;
     }
@@ -1580,6 +1595,25 @@ void audio_interruption(bool on)
     update_pause();
 }
 }  // namespace
+
+// The enhancements' display settings (platform/sdl/enhancements.cpp applies them).
+// Picture scaling: 0 sharp (SDL_SCALEMODE_PIXELART, the original look), 1 nearest, 2 smooth.
+void ra2_host_set_picture_scaling(int mode)
+{
+    picture_scale_mode = mode == 1 ? SDL_SCALEMODE_NEAREST : mode == 2 ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_PIXELART;
+    if (texture) SDL_SetTextureScaleMode(texture, picture_scale_mode);
+    redraw();
+}
+void ra2_host_set_vsync(bool on)
+{
+    if (picture_vsync == on) return;
+    picture_vsync = on;
+    if (renderer) SDL_SetRenderVSync(renderer, on ? 1 : 0);
+}
+void ra2_host_set_fullscreen(bool on) { set_fullscreen(on); }
+bool ra2_host_is_fullscreen() { return is_fullscreen(); }
+// A touch host (iOS): fullscreen is decided by the display (the Fullscreen row shows Automatic).
+bool ra2_host_touch() { return touch_ui || SDL_HasScreenKeyboardSupport(); }
 
 void ra2_install_sdl_host()
 {

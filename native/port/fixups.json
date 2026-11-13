@@ -2828,6 +2828,13 @@
    "new": "struct Unknown42C350Table {\n    Unknown42C350Record *Find(Cell const &cell) const;\n#if defined(__LP64__)   // NATIVE (C3): BaseClass's arm64 layout (vtable 8, Nodes at +0x08: Vector +0x10, ActiveCount +0x20)\n    char unknown_pad0[0x10];\n    Unknown42C350Record *Data;   // +0x10\n    char unknown_pad1[8];\n    int Count;                      // +0x20\n#else\n    char unknown_pad0[8];\n    Unknown42C350Record *Data;   // +0x08\n    char unknown_pad1[8];\n    int Count;                      // +0x14\n#endif\n};\n",
    "why": "Native only (C3; NativeFix2 listed Count as unproven). 0x0042C350 lives in the Base module (manifests/original_target/modules/base.json) and its view matches BaseClass exactly on VC6: vtable +0x00, Nodes (DynamicVectorClass<BaseNodeClass>) at +0x04, so Nodes.Vector +0x08, ActiveCount +0x14, 16-byte BaseNodeClass records with the cell at +0x04 (TibSun base.cpp BaseClass::Get_Node(Cell)). Natively (clang arm64, the build's dialect flags, measured on shared/base.hpp) Nodes is at +0x08, Vector +0x10, ActiveCount +0x20 and BaseNodeClass is still 16 bytes; the padded view read Data at +0x08 and Count at +0x18, both wrong. Nothing reaches it today: game.exe has no call, jump or pointer to 0x0042C350 and no src/ or native/ source calls it. The padding now follows the real arm64 layout so a future caller reads the right fields. The i686 branch keeps the VC6 text.",
    "verified": false
+  },
+  {
+   "source": "src/recovered/unowned/OwnerDraw_Control_Test_005e6860.cpp",
+   "old": "    if (kind == 0xd5) {\n        return id == 0x5ce || id == 0x5cd;\n    }\n",
+   "new": "    if (kind == 0xd5) {\n        return id == 0x5ce || id == 0x5cd || id == 0x7f80;   // NATIVE (C3): the ENHANCEMENTS button\n    }\n",
+   "why": "Native addition (C3, enhancements menu; not original behaviour): the shell Options dialog 0xD5 gains an ENHANCEMENTS button (id 0x7F80, appended to the template by port/src/native_dialogs.cpp). 0x005E6860 lists, per dialog kind, the buttons that belong in the right-hand button column (moved there by 0x005E8E20 and drawn as column buttons); for 0xD5 they are Keyboard 0x5CE and Network 0x5CD. Listing 0x7F80 with them puts the new button in the next slot of the column, like the original buttons. No original id is affected.",
+   "verified": false
   }
  ]
 }

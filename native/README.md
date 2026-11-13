@@ -637,6 +637,28 @@ same address (`unknown_bridge_height_ad057c`) right after the header-statics
 row's own initialisers (native_units.py `header_static_copies`, Scout1103).
 Other class-typed globals and pointers to pointers are not loaded (`--report`).
 
+### Enhancements menu (C3)
+
+Native additions, not in the original (docs/HANDOFF.md "ENHANCEMENTS MENU MODEL";
+the Outpost 2 port's model). The shell Options dialog gains an ENHANCEMENTS button
+in its button column (`port/src/native_dialogs.cpp` appends it to template 0xD5;
+`port/fixups.json` lists id 0x7F80 as a column button of 0xD5); it opens the
+Enhancements page (`link/native_enhancements.cpp`), built in the Options dialog's
+size and styles and created under its id so the game's own dialog code draws it:
+one row per setting with its value and CHANGE, ORIGINAL and ENHANCED presets
+(`Preset: Custom` when mixed), a line saying what the last changed row does,
+ACCEPT and CANCEL. Rows: Fullscreen (Automatic on touch hosts), Vertical sync,
+Picture scaling (Sharp, the original look; Nearest; Smooth). Map zoom and interface
+size get rows only when their work item backs them. Every setting is off by default;
+the ORIGINAL preset sets them back (fullscreen is a choice the presets leave alone).
+The settings (`platform/sdl/enhancements.cpp`) are kept in the app's own settings
+file (`enh_vsync`, `enh_scaling`), never in RA2.INI; `RA2_NATIVE_ENHANCEMENTS=
+"preset=enhanced"` or `"vsync=on,scaling=smooth"` sets them for one run (tests).
+ctest `native-enhancements-frames` (`tests/enhancements_frames.py`) runs the main
+menu with the window at 0.75x the picture (`RA2_NATIVE_WINDOW_ZOOM`) and proves the
+ORIGINAL preset's frames byte-identical to the defaults outside the menu's animated
+pixels, and the ENHANCED preset's different.
+
 ## Layers
 
 1. **Native view** (`tools/native_units.py`, run at configure time). Reads the

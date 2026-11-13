@@ -188,7 +188,7 @@ if(RA2_NATIVE_SDL)
   if(SDL3_FOUND)
     # The host's platform services (platform/sdl/host_os.hpp): host_apple.mm on
     # macOS and iOS, the host's only file with Apple-only calls (Scout1247).
-    set(ra2_host_sources platform/sdl/main.cpp platform/sdl/host.cpp platform/sdl/touch.cpp)
+    set(ra2_host_sources platform/sdl/main.cpp platform/sdl/host.cpp platform/sdl/touch.cpp platform/sdl/enhancements.cpp)
     set(ra2_host_frameworks "")
     set(ra2_closure_frameworks "")
     if(APPLE)
@@ -334,6 +334,15 @@ if(RA2_NATIVE_SDL)
         set_tests_properties(native-link-closure PROPERTIES SKIP_RETURN_CODE 77)
         add_test(NAME native-link-closure-selftest COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/link_closure_baseline.py"
                  --self-test)
+      endif()
+      # 11. Enhancements (C3): the ORIGINAL preset draws the default frames byte for byte
+      #     outside the menu's animated pixels, and the ENHANCED preset does not (the check
+      #     sees the scaling). Needs the installed game, as native-census.
+      if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+        add_test(NAME native-enhancements-frames COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/enhancements_frames.py"
+                 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/enhancements-frames")
+        set_tests_properties(native-enhancements-frames PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
       endif()
     else()
       add_executable(ra2-native platform/sdl/main.cpp)
