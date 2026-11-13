@@ -1056,7 +1056,7 @@ void ModemHost::Select_Random_Map_0059b2c0()
             unknown_session_a3d298.Scenarios.Add(mission);
         } else {
             unknown_session_a3d298.Scenarios[index]->Set_Digest(crc);
-            unknown_session_a3d298.Scenarios[index]->Set_Description_00671FA0(RandomMapGen.SeedData.DescriptionBuffer);
+            unknown_session_a3d298.Scenarios[index]->Set_Description(RandomMapGen.SeedData.DescriptionBuffer);
         }
         delete crc;
         if (Select_Scenario_005c7c30(index) == true) {

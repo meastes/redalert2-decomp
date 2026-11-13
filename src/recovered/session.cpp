@@ -1151,7 +1151,8 @@ extern "C" char const session_official[];
 extern "C" char const session_no_description[];
 extern "C" char const session_source_file[];
 
-inline void MultiMission::Set_Description_00671FA0(unsigned short const *text)
+// Copies a description (at most 43 characters; null: MSG:NoDescription) into Description (0x00671FA0).
+void MultiMission::Set_Description(unsigned short const *text)
 {
     if (text != 0) {
         wcsncpy(Description, text, 44);
@@ -1246,7 +1247,7 @@ void SessionClass::Read_Scenario_Descriptions()
                                         int &used_count = used;
                                         ++used_count;
                                         wcsncat(description, player_text, 44 - used);
-                                        mission->Set_Description_00671FA0(description);
+                                        mission->Set_Description(description);
                                         Scenarios.Add(mission);
                                     }
                                 }
@@ -1749,31 +1750,6 @@ void SessionClass::Set_Value_00672ae0(int value, bool update)
 
 class Leaf_6715c0 { public: void get(); };
 void Leaf_6715c0::get() {  }
-
-
-// void UnknownDescribed_00671FA0::unknown_set_description(wchar_t const *text) -- 0x00671FA0
-// Purpose: copies a description (at most 43 characters) into the wide
-// buffer at +0x00, or the "MSG:NoDescription" string when there is none.
-// Assumptions: a Session.cpp record (the string table call passes
-// "D:\Ra2\Session.CPP", line 2826); owner unidentified.
-
-extern "C" wchar_t *__cdecl wcsncpy(wchar_t *dest, wchar_t const *source, unsigned int count);
-extern "C" wchar_t *__cdecl wcscpy(wchar_t *dest, wchar_t const *source);
-
-struct UnknownDescribed_00671fa0 {
-    wchar_t Description[44];                // +0x00
-    void unknown_set_description(wchar_t const *text);
-};
-
-void UnknownDescribed_00671fa0::unknown_set_description(wchar_t const *text)
-{
-    if (text != 0) {
-        wcsncpy(Description, text, 44);
-        Description[43] = 0;
-        return;
-    }
-    wcscpy(Description, StringTable::Load_String("MSG:NoDescription", 0, "D:\\Ra2\\Session.CPP", 2826));
-}
 
 
 // 0x006720c0: function not yet identified

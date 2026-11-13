@@ -4,8 +4,8 @@
     "id": "population-3353",
     "inventory_sha256": "53ebe2c7616532f7152f650f3d518a892bf4a883ba00b4166abeac9f94f0fbd6",
     "gaps_sha256": "4e582a9109c45a1716db32b83dc3092d2f0dc5ed80df02a4a97f53dbbfed92d0",
-    "historical_population_sha256": "1dac18c619c134ab8c7674dab66e1fa308ce0cae192e1bca031e9aa6d2c66af0",
-    "historical_acceptance_sha256": "724e0372ac84cb4ce07565abe586af8fec0c9347b5b42ed7b66bdc32d34d15e4",
+    "historical_population_sha256": "691ae7d005dfa9441e1d21a013facb56556dbc17b3e72053b9fc73d173837ee0",
+    "historical_acceptance_sha256": "8df077f9dff0984ad7c595d5760b1d9be11e108f8687a1a8e8bf37aabd23b5f2",
     "separate_units": true
   },
   "references": {
@@ -945,7 +945,7 @@
     "?unknown_find_or_make_palette@@YIHPBDABVHSVClass@@PAX2H@Z": 6700192,
     "?Resume@ScoreAnimClass@@UAEXXZ": 6718288,
     "?unknown_save_chat_options@UnknownOptions_00670730@@QAEXXZ": 6752048,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "??1IUnknownPtr@@QAE@XZ": 6915040,
     "?unknown_restart_timer@@YAXXZ": 6922592,
     "?Add_Amount@StorageClass@@QAEMMH@Z": 6925904,

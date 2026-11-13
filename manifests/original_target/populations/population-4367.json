@@ -4,8 +4,8 @@
     "id": "population-4367",
     "inventory_sha256": "a45d5b50339e4743f2581a15f92520288f287f2ac61c9894dee5b43f3d35292a",
     "gaps_sha256": "160301d818f638f5b8e556c147d49a4071d07302391bdf2d6464a5a403b70bfe",
-    "historical_population_sha256": "346bc55d7aced8863eaefe52f9be0177b3d356ec083abcfe71f36d88ac31bcbc",
-    "historical_acceptance_sha256": "7e8534dad6159c61b47a4bb7893973664792b1bca010fa5f96e5cd584ee8a788"
+    "historical_population_sha256": "e98fbf390be55277d416583d4a86c839257b8ee0432b6214eeb7548c78c8fbca",
+    "historical_acceptance_sha256": "b83114ac2748d2f6ed24d3dfe34a35e3feb3f864d5b3d3f7a166f9a625f37bd8"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -9717,7 +9717,7 @@
     "?Map_Character@MonoClass@@QBEDD@Z": 5892448,
     "__imp__GetVersion@0": 7971464,
     "__imp__GetVersion": 7971464,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "?Get@?$WolArrayList@VWstring@@@@QAE_NAAVWstring@@H@Z": 7758528,
     "?Pick@Voices@WorldDominationTour@@QBE_NHHAAVWstring@@@Z": 7543744,
     "?Pick@Voices@WorldDominationTour@@SI_NHABV?$DynamicVectorClass@I@@AAVWstring@@@Z": 7544416,
@@ -9731,7 +9731,6 @@
     "?Set_Digest@MultiMission@@QAEXPBD@Z": 6758480,
     "?Set_Official@MultiMission@@QAEX_N@Z": 6758576,
     "?Remove@?$WolArrayList@VWstring@@@@QAE_NH@Z": 7758320,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
     "__imp__bind": 7972212,
     "?Get_Next@LinkClass@@UBEPAV1@XZ": 5476384,
     "??_7TextLabelClass@@6B@": 8051916,

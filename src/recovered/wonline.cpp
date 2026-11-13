@@ -10489,7 +10489,7 @@ void __fastcall Apply_Endpoint_Map_0075c570(char const *text)
             RandomMapGen.SeedData.DescriptionBuffer, digest, true, 0, 2, 4));
     } else {
         unknown_session_a3d298.Scenarios[index]->Set_Digest(digest);
-        unknown_session_a3d298.Scenarios[index]->Set_Description_00671FA0(RandomMapGen.SeedData.DescriptionBuffer);
+        unknown_session_a3d298.Scenarios[index]->Set_Description(RandomMapGen.SeedData.DescriptionBuffer);
     }
     delete digest;
     if (Select_Scenario_005c7c30(index) == true) unknown_session_a3d298.ScenarioIndex = index;

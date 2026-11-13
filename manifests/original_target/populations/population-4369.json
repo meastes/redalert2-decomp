@@ -4,8 +4,8 @@
     "id": "population-4369",
     "inventory_sha256": "02e2e7d6a9667dfb0d2cd8bcd84eaf305cf499e34f5896da9c6c956b26ac5f16",
     "gaps_sha256": "671d73875583eb5b7cbd22694f5aaa4955581fbcc6dfafae7b739061c73bd2c8",
-    "historical_population_sha256": "52815ed8bb5dfed48ccd81ec2407e18988a65fb4c6b3989a8aaab33ecac4c195",
-    "historical_acceptance_sha256": "c42ec6b7a1ed8a00f6332e0f61427cf1ab1f588e45af7c46d17f3a37c3f34672"
+    "historical_population_sha256": "5fd3a7711472b7718cdfc27ca10e3fb2360a1b4118463fa78a21adc36aea9eef",
+    "historical_acceptance_sha256": "a13c2aaa69ccbb3c07c6da6b682fa90fd462227f08478cff4e04847f720f67bb"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -9380,7 +9380,7 @@
     "?Is_Present@?$IndexClass@HPAUINIEntry@INIClass@@@@QBE_NABH@Z": 5311952,
     "?Process@MechLocomotionClass@@UAG_NXZ": 5838912,
     "?Process@WalkLocomotionClass@@UAG_NXZ": 7462896,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "?Get@?$WolArrayList@VWstring@@@@QAE_NAAVWstring@@H@Z": 7758528,
     "?Pick@Voices@WorldDominationTour@@QBE_NHHAAVWstring@@@Z": 7543744,
     "?Pick@Voices@WorldDominationTour@@SI_NHABV?$DynamicVectorClass@I@@AAVWstring@@@Z": 7544416,
@@ -9401,7 +9401,6 @@
     "?Process@DropPodLocomotionClass@@UAG_NXZ": 4872960,
     "?Set_Official@MultiMission@@QAEX_N@Z": 6758576,
     "?Remove@?$WolArrayList@VWstring@@@@QAE_NH@Z": 7758320,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
     "?Process@TunnelLocomotionClass@@UAG_NXZ": 7274496,
     "?Process@TeleportLocomotionClass@@UAG_NXZ": 7212560,
     "?Process@RocketLocomotionClass@@UAG_NXZ": 6545040,

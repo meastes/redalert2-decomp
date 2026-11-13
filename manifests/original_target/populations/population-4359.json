@@ -4,8 +4,8 @@
     "id": "population-4359",
     "inventory_sha256": "4356c23576f5e4315f7fb3ff7b4c46822e08be8511ca5b1eea5fd37063919827",
     "gaps_sha256": "3f5cac400ea4b813dd16b2bafefb3066a51586ff705934a2b33625bb8d597c70",
-    "historical_population_sha256": "1ee797882f522a2e9bc771a1924b8ac1d3cf9170039ecc5b22f51ac86b560940",
-    "historical_acceptance_sha256": "d04ea8de0a76cd2e025132caf6580c35517293d958afc627b890cbfef4a96160"
+    "historical_population_sha256": "819d153db8a6d4ee509e816b21e24e28025f03ffc4beb09391a4e4d2a3a780db",
+    "historical_acceptance_sha256": "e4e3657177d8556b4327c2e3376a01829d0f03c2987fa811ac03d0549a0a3c04"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11793,8 +11793,7 @@
     "?Compute_CRC@IsometricTileTypeClass@@UBEXAAVWWCRCEngine@@@Z": 5431472,
     "?Detach@LogicClass@@UAEXPBVAbstractClass@@_N@Z": 5497104,
     "??RSystemTimerClass@@QBEJXZ": 6923312,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "??1CCFileClass@@UAE@XZ": 5352736,
     "?Play@BinkMovieHandle@@UAEXXZ": 5905088,
     "?Play@MSSfxEntry@@QAEXXZ": 5969616,

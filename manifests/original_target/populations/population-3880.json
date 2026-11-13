@@ -4,8 +4,8 @@
     "id": "population-3880",
     "inventory_sha256": "f76ecb6524d00fc7dad17a76698b2b7883e62f8ad53a5af50b4999d80f78bcd6",
     "gaps_sha256": "65abb042d3265e6e1469d6f8e8f15b39872b21c2a71d1de2bdc59eddc2cca64c",
-    "historical_population_sha256": "f3f34a10e90567b88e68da1ea2e3133eb182e8ef10162faa6af280e7a0a46b16",
-    "historical_acceptance_sha256": "ece63ec3569486d533403934ac547076034751868ff28a0e4252d39b4f6fae98"
+    "historical_population_sha256": "b8ce43b5c26a4e5438f5cabba3dac0da1cf993ec59f3834e3db0b9ccfcf6fcc6",
+    "historical_acceptance_sha256": "6e5953418b4e3d6e423888655642fca63cc75154c069d4006eb12d850122a7b8"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10961,7 +10961,7 @@
     "_?unknown_list@?1??Occupy_List@ObjectTypeClass@@UBEPBVCell@@H@Z@4QBUUnknownStaticCell@@B": 10956720,
     "_?unknown_list@?1??Occupy_List@AircraftTypeClass@@UBEPBVCell@@H@Z@4QBUUnknownStaticCell@@B": 8635688,
     "_?unknown_list@?1??Occupy_List@InfantryTypeClass@@UBEPBVCell@@H@Z@4QBUUnknownStaticCell@@B": 10752380,
-    "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
+    "?Set_Description@MultiMission@@QAEXPBG@Z": 6758304,
     "?unknown_call_73fee0_default@@YAXXZ": 7607024,
     "?unknown_create_dialog_735700@@YIPAXPAXHPAUHWND__@@P6GJ1IIJ@ZJ@Z": 7558912,
     "?unknown_show_dialog_5ff7e0@@YIXPAXH@Z": 6289376,
@@ -11189,7 +11189,6 @@
     "?unknown_lobby_map_name_a72a68@@3PAGA": 10955368,
     "?Unknown_005bbd10@@YA_NXZ": 6012176,
     "?Unknown_0059c880@@YA_NXZ": 5884032,
-    "?Set_Description_00671FA0@MultiMission@@QAEXPBG@Z": 6758304,
     "?unknown_ini_5b7840@MultiplayerGameMode@@QAEPAVCCINIClass@@XZ": 5994560,
     "??0VersionClass@@QAE@XZ": 7416608,
     "?Version_Number@VersionClass@@QAEIXZ": 7416656,

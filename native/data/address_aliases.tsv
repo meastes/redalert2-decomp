@@ -288,7 +288,6 @@ __Z16Unknown_0065C310v	__Z22Release_Pause_0065c310v	0x0065C310	function	same add
 __ZN12NodeNameType18Get_Color_0066e2a0Ev	__ZN12NodeNameType14unknown_66e2a0Ev	0x0066E2A0	function	same address, IR signature i32 (ptr)
 __Z16Unknown_0066F3A0P12SessionClass	__ZN12SessionClass25Read_MultiPlayer_SettingsEv	0x0066F3A0	function	same address, IR signature void (ptr)
 __Z28Write_Chat_Settings_00670730P12SessionClass	__ZN23UnknownOptions_0067073025unknown_save_chat_optionsEv	0x00670730	function	same address, IR signature void (ptr)
-__ZN12MultiMission24Set_Description_00671FA0EPKt	__ZN25UnknownDescribed_00671fa023unknown_set_descriptionEPKt	0x00671FA0	function	same address, IR signature void (ptr, ptr)
 __ZN15GameOptionsType4SaveEP7IStream	__ZN19UnknownBlock_a3d2b04SaveEP7IStream	0x00672830	function	same address, IR signature zeroext i1 (ptr, ptr)
 __ZN15GameOptionsType4LoadEP7IStream	__ZN19UnknownBlock_a3d2b04LoadEP7IStream	0x00672880	function	same address, IR signature zeroext i1 (ptr, ptr)
 __Z16Unknown_00672DE0P12SessionClass	__ZN12SessionClass16Unknown_00672DE0Ev	0x00672DE0	function	same address, IR signature void (ptr)
