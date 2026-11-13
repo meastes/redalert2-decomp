@@ -150,3 +150,13 @@ Switches set by residual rows but kept by **no** unit (the per-file template mem
 `VECTOR_IMPLEMENT_DYNAMIC_NOINIT_CONSTRUCTOR` 4 / 168 B; `VECTOR_IMPLEMENT_DYNAMIC_INSERT_AFTER_INDEX` 1 / 97 B.
 The 221 single-unit switches explain 220 split rows / 8,990 B between them.
 Full per-switch unit and row lists: `build/routeA/residuals.json` (`switches`).
+
+## 4. Type findings under /GR (data as source, lane D)
+
+Classes whose RTTI the original names differently from our source; the population stays
+without /GR until the type is fixed (docs/DECISIONS.md "/GR per population").
+
+| Class | Finding | Evidence | Fix tried | Blocked by | Ruling |
+| --- | --- | --- | --- | --- | --- |
+| FactoryClass::Queue (house, factory, team) | element type is `TechnoTypeClass const *`, ours `TechnoTypeClass *` | RTTI at vtables 0x007A0F44/0x007A0F64 (type descriptors 0x007D7EB8/0x007D7EF0); TibSun factory.h `DynamicVectorClass<const TechnoTypeClass *> QueuedObjects` | `shared/factory_class_decl.hpp` Queue const; house.cpp `needed` lists and locals, factory.cpp two locals, `TeamClass::unknown_func_6bd870` const; 18 renames (factory copies 0x004BA060-0x004BA3CF, both vtables, constructor 0x004BA3C0, the team function); TechnoTypes (0x00A40AB8, vtable 0x0079DA14/0x007A0B9C) and ccini's copies stay non-const (their RTTI is non-const) | four declaration-count-fragile rows flip: house AI_Build_Defense 0x004F1190 (4 B), sidebar 0x006809F0 (4 B) and 0x006819A0 (2 B), queue Print_CRCs 0x0062A360 (4 B); factory, team, building, logic, init, saveload stay exact | owner 2026-11-13: park house /GR; re-roll the four rows under the corrected header at the end phase |
+| DynamicVectorClass<TeamTypeClass const *> (house) | house emits a vtable the original does not hold | no original RTTI for it (??_R2/R3/R4 unbound) | not attempted | | parked with house |
