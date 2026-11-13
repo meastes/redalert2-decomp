@@ -134,6 +134,15 @@ class ValidateTests(unittest.TestCase):
                      'src/shared/foo.hpp': '#ifdef RA2_NON_MATCHING\nvoid g() { _emit 0x90 }\n#endif\n'}, [row()])
         self.assertTrue(any('foo.hpp' in p for p in tree.problems()))
 
+    def test_shared_header_guard_holds_function_declarations_only(self):
+        ok = ('class Foo {\n    int a;\n#ifdef RA2_NON_MATCHING\n    // a draft member\n'
+              '    int Bar(struct Cell *cell, int const &n) const;\n    void Baz();\n#endif\n};\n')
+        self.assertEqual(non_exact.header_block_problems(ok, 2, 6), [])
+        for body in ('    int extra;', '    virtual void Bar();', '    void Bar() { }', '    typedef int T;',
+                     '    enum { A };', '    int table[4];'):
+            text = 'class Foo {\n#ifdef RA2_NON_MATCHING\n%s\n#endif\n};\n' % body
+            self.assertTrue(non_exact.header_block_problems(text, 1, 3), body)
+
     def test_draft_only_file(self):
         own = 'src/recovered/own.cpp'
         text = MARK + '\n#ifdef RA2_NON_MATCHING\nint Foo::Bar() { return 3; }\n#endif\n'

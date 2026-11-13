@@ -9279,6 +9279,372 @@ void MapClass::Reset_All_Subzones()
 }
 
 
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_00563D80 at 0x00563D80, best score 76.89, 2026-11-13; differs: 402 instructions in the original, 407 in the draft (shape 93.94)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x563D80 MapClass::Reset_Subzone (Reset_Subzone)
+// entry 0x563D80; exact-match score 76.89 (misses_index best); plan "draft, verify"
+// origin lane: Scout660 (build/class-work/Scout664/w/keep/a6_7689.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1089 (native/drafts.json). Not original bytes.
+// Native adaptation (Scout1089): 0x00A6FC34 under its HEAD name; 0x00564290 declared by a native map.hpp fixup. Changed lines marked NATIVE.
+// MapClass::Reset_Subzone: TibSun Reset_Subzone; rebuilds one level of the subzone graph.
+extern int unknown_zone_a6fc34;   // NATIVE: the same global as the accepted Zone_Span 0x0054F250 names it
+#define unknown_last_adjacent_zone_a6fc34 unknown_zone_a6fc34   // NATIVE
+
+inline unsigned short Packed_Low(unsigned int packed)
+{
+    return (unsigned short)packed;
+}
+
+inline unsigned short Packed_High(unsigned int packed)
+{
+    return (unsigned short)(packed >> 16);
+}
+
+inline int Threat_Region(int x, int y)
+{
+    return (short)x / 4 + 130 * ((short)y / 4) + 131;
+}
+
+inline void Set_Connection(SubzoneConnectionStruct &connection, int id, bool costly)
+{
+    connection.unknown_00 = id;
+    connection.unknown_04 = costly;
+}
+
+void MapClass::Reset_Subzone(int level)
+{
+    CellSubzoneStruct *subend = (CellSubzoneStruct *)CellSubzones + CellZoneCount;
+    HashTableClass<unsigned int, SubzoneConnectionStruct> *set = unknown_7c[level];
+    DynamicVectorClass<SubzoneTrackingStruct> *track = &SubzoneTracking[level];
+    for (int bucket = 0; bucket < set->BucketCount; ++bucket) set->Buckets[bucket].Clear();
+    CellSubzoneStruct *subptr = (CellSubzoneStruct *)CellSubzones;
+    UnknownMapElem4 *zoneptr = CellZones;
+    if (subptr < subend) {
+        do {
+            subptr->SubzoneID[level] = 0;
+            subptr->ZoneID = zoneptr->unknown_02;
+            subptr->Height = zoneptr->unknown_01;
+            ++subptr;
+            ++zoneptr;
+        } while (subptr < subend);
+    }
+    int entry_count = 1;
+    track->Add(SubzoneTrackingStruct());
+    (*track)[0].unknown_18 = 0;
+    (*track)[0].unknown_1c = 7;
+    subptr = (CellSubzoneStruct *)CellSubzones;
+    zoneptr = CellZones;
+    UnknownMapElem4 *zonerow = zoneptr;
+    int width = 1 << (level + 1);
+    int regionmask = width - 1;
+    int rowwidth = Map.MapSize.Width + Map.MapSize.Height + 1;
+    int x = 0;
+    int rowx = 0;
+    int y = 0;
+    Rect bounds(0, 0, width, width);
+    while (subptr < subend) {
+        int passability = zoneptr->unknown_00;
+        int parent;
+        if (level + 1 < 3) parent = subptr->SubzoneID[level + 1];
+        else parent = 0;
+        if (passability == 7 || subptr->SubzoneID[level] != 0) {
+            ++subptr;
+            ++zoneptr;
+            ++x;
+            rowx = x;
+            zonerow = zoneptr;
+        } else {
+            Cell cell;
+            cell.Y = (short)y;
+            unknown_last_adjacent_zone_a6fc34 = 0;
+            cell.X = (short)x;
+            int count = Unknown_00564290(subptr, level, entry_count, bounds, cell);
+            track->Add(SubzoneTrackingStruct());
+            SubzoneTrackingStruct *added = &(*track)[(unsigned short)entry_count];
+            added->unknown_18 = (short)parent;
+            added->unknown_1c = passability;
+            added->Connections.Set_Growth_Step(16);
+            added->unknown_20 = Threat_Region(x, y);
+            zonerow += count;
+            zoneptr = zonerow;
+            ++entry_count;
+            subptr += count;
+            rowx += count;
+            x = rowx;
+        }
+        if (x == rowwidth) {
+            x = 0;
+            ++y;
+            rowx = 0;
+            bounds.X = 0;
+            bounds.Y = y - (regionmask & y);
+        } else if ((x & regionmask) == 0) bounds.X = x;
+    }
+    unknown_70[level] = (unsigned short)entry_count;
+    Unknown_00564B20(level);
+    for (int bucket_index = 0; bucket_index < 256; ++bucket_index) {
+        if (set->Buckets[bucket_index].Count() > 0) {
+            HashObject<unsigned int, SubzoneConnectionStruct> *object = &set->Buckets[bucket_index][0];
+            for (int left = set->Buckets[bucket_index].Count(); left > 0; --left) {
+                unsigned packed = (unsigned)object->Value.unknown_00;
+                unsigned short low = Packed_Low(packed);
+                unsigned short high = Packed_High(packed);
+                bool costly = object->Value.unknown_04;
+                SubzoneConnectionStruct forward;
+                Set_Connection(forward, high, costly);
+                (*track)[low].Connections.Add(forward);
+                SubzoneConnectionStruct backward;
+                Set_Connection(backward, low, costly);
+                (*track)[high].Connections.Add(backward);
+                ++object;
+            }
+        }
+    }
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): FUN_00564290 at 0x00564290, best score 42.47, 2026-11-13; differs: 688 instructions in the original, 687 in the draft (shape 92.36)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x564290 MapClass::Unknown_00564290 (Subzone_Span)
+// entry 0x564290; exact-match score 42.47 (misses_index best); plan "draft, verify"
+// origin lane: Scout660 (build/class-work/Scout664/w/keep/b_4247.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1089 (native/drafts.json). Not original bytes.
+// Low exact score; the shape follows TibSun map.cpp Subzone_Span.
+// MapClass::Unknown_00564290: TibSun Subzone_Span, grows one subzone from a seed cell (0x00564290).
+
+inline int Span_Pack32(int zone1, int zone2)
+{
+    return (zone1 << 16) | zone2;
+}
+
+inline int Span_Pack8(int zone1, int zone2)
+{
+    return ((zone1 & 15) << 4) | (zone2 & 15);
+}
+
+int MapClass::Unknown_00564290(CellSubzoneStruct *seed, int level, unsigned int id, Rect const &bounds, Cell const &cell)
+{
+    int zone = seed->ZoneID;
+    CellSubzoneStruct *begin = seed;
+    CellSubzoneStruct *end = seed;
+    HashObject<unsigned int, SubzoneConnectionStruct> entry;
+    int x = cell.X;
+    int y = cell.Y;
+    int xmin = bounds.X;
+    int ymin = bounds.Y;
+    int last_adjacent = -1;
+    int begin_x = x;
+    int xmax = bounds.Width + bounds.X - 1;
+    int end_x = x;
+    int ymax = bounds.Height + bounds.Y - 1;
+    HashTableClass<unsigned int, SubzoneConnectionStruct> *table = unknown_7c[level];
+    int prev_height = seed->Height;
+
+    while (true) {
+        if (x < xmin) {
+            break;
+        }
+        if (abs(begin->Height - prev_height) >= 2) {
+            break;
+        }
+        begin->SubzoneID[level] = (short)id;
+        prev_height = begin->Height;
+        int prev_zone = begin[-1].ZoneID;
+        begin--;
+        x--;
+        if (prev_zone != zone) {
+            break;
+        }
+    }
+
+    begin_x = x;
+    int adjacent = begin->SubzoneID[level];
+    if (adjacent > 0 && abs(begin->Height - prev_height) < 2 && adjacent != last_adjacent) {
+        Cell probe;
+        probe = Cell(x, y);
+        if (Unknown_0055A660(probe, true)) {
+            probe = Cell(x + 1, y);
+            if (Unknown_0055A660(probe, true)) {
+                int packed_pair = Span_Pack32(adjacent, (unsigned short)id);
+                entry.Value.unknown_04 = false;
+                entry.Key = entry.Value.unknown_00 = packed_pair;
+                table->Add_Object(Span_Pack8(adjacent, (unsigned short)id), entry);
+                last_adjacent = adjacent;
+            }
+        }
+    }
+
+    prev_height = seed->Height;
+    while (end->ZoneID == zone) {
+        if (end_x > xmax) {
+            break;
+        }
+        if (abs(end->Height - prev_height) >= 2) {
+            break;
+        }
+        end->SubzoneID[level] = (short)id;
+        prev_height = end->Height;
+        end++;
+        end_x++;
+    }
+
+    adjacent = end->SubzoneID[level];
+    if (adjacent > 0 && abs(end->Height - prev_height) < 2 && adjacent != last_adjacent) {
+        Cell probe;
+        probe.X = (short)end_x;
+        probe.Y = (short)y;
+        if (Unknown_0055A660(probe, true)) {
+            probe = Cell(end_x - 1, y);
+            if (Unknown_0055A660(probe, true)) {
+                int packed_pair = Span_Pack32(adjacent, (unsigned short)id);
+                entry.Value.unknown_04 = false;
+                entry.Key = entry.Value.unknown_00 = packed_pair;
+                table->Add_Object(Span_Pack8(adjacent, (unsigned short)id), entry);
+                last_adjacent = adjacent;
+            }
+        }
+    }
+
+    int skip = end - seed - 1;
+    int stride = MapSize.Width + MapSize.Height + 1;
+
+    CellSubzoneStruct *above = &begin[-stride];
+    CellSubzoneStruct *below = &begin[stride];
+    x = begin_x;
+
+    Cell span_cell;
+    span_cell.X = 0;
+    span_cell.Y = 0;
+
+    while (x <= end_x) {
+        int shadow_subzone = above->SubzoneID[level];
+        CellSubzoneStruct *span_ptr;
+        if (x == begin_x) {
+            Cell left;
+            left.Y = (short)y;
+            left.X = (short)(x + 1);
+            span_cell = left;
+            span_ptr = &above[stride + 1];
+        } else if (x < end_x) {
+            Cell middle;
+            middle.X = (short)x;
+            middle.Y = (short)y;
+            span_cell = middle;
+            span_ptr = &above[stride];
+        } else {
+            Cell right;
+            right.X = (short)(x - 1);
+            right.Y = (short)y;
+            span_cell = right;
+            span_ptr = &above[stride - 1];
+        }
+
+        if (shadow_subzone != 0 || y <= ymin || x < xmin || x > xmax) {
+            if (shadow_subzone != (unsigned short)id && shadow_subzone != last_adjacent) {
+                if (shadow_subzone != 0) {
+                    if (abs(span_ptr->Height - above->Height) < 2 && Unknown_0055A660(span_cell, true)) {
+                        Cell shadow_cell;
+                        shadow_cell.Y = (short)(y - 1);
+                        shadow_cell.X = (short)x;
+                        if (Unknown_0055A660(shadow_cell, true)) {
+                            int packed_pair = Span_Pack32(shadow_subzone, (unsigned short)id);
+                            if (x < xmin) {
+                                entry.Value.unknown_04 = true;
+                            } else {
+                                entry.Value.unknown_04 = false;
+                                if (x > xmax) {
+                                    entry.Value.unknown_04 = true;
+                                }
+                            }
+                            entry.Key = entry.Value.unknown_00 = packed_pair;
+                            table->Add_Object(Span_Pack8(shadow_subzone, (unsigned short)id), entry);
+                            last_adjacent = shadow_subzone;
+                        }
+                    }
+                }
+            }
+            above++;
+            x++;
+        } else if (above->ZoneID == zone) {
+            if (abs(span_ptr->Height - above->Height) < 2) {
+                Cell shadow_cell;
+                shadow_cell.X = (short)x;
+                shadow_cell.Y = (short)(y - 1);
+                Unknown_00564290(above, level, id, bounds, shadow_cell);
+                continue;
+            }
+            above++;
+            x++;
+        } else {
+            above++;
+            x++;
+        }
+    }
+
+    x = begin_x;
+    while (x <= end_x) {
+        int shadow_subzone = below->SubzoneID[level];
+        CellSubzoneStruct *span_ptr;
+        if (x == begin_x) {
+            Cell left;
+            left.X = (short)(x + 1);
+            left.Y = (short)y;
+            span_cell = left;
+            span_ptr = &below[-stride + 1];
+        } else if (x < end_x) {
+            Cell middle;
+            middle.X = (short)x;
+            middle.Y = (short)y;
+            span_cell = middle;
+            span_ptr = &below[-stride];
+        } else {
+            Cell right;
+            span_ptr = &below[-stride - 1];
+            right.X = (short)(x - 1);
+            right.Y = (short)y;
+            span_cell = right;
+        }
+
+        if (shadow_subzone != 0 || y >= ymax || x < xmin || x > xmax) {
+            if (shadow_subzone != (unsigned short)id && shadow_subzone != last_adjacent) {
+                if (shadow_subzone != 0) {
+                    if (abs(below->Height - span_ptr->Height) < 2 && Unknown_0055A660(span_cell, true)) {
+                        Cell shadow_cell;
+                        shadow_cell.X = (short)x;
+                        shadow_cell.Y = (short)(y + 1);
+                        if (Unknown_0055A660(shadow_cell, true)) {
+                            int packed_pair = Span_Pack32(shadow_subzone, (unsigned short)id);
+                            if (x < xmin) {
+                                entry.Value.unknown_04 = true;
+                            } else {
+                                entry.Value.unknown_04 = false;
+                                if (x > xmax) {
+                                    entry.Value.unknown_04 = true;
+                                }
+                            }
+                            entry.Key = entry.Value.unknown_00 = packed_pair;
+                            table->Add_Object(Span_Pack8(shadow_subzone, (unsigned short)id), entry);
+                            last_adjacent = shadow_subzone;
+                        }
+                    }
+                }
+            }
+            below++;
+            x++;
+        } else if (below->ZoneID == zone && abs(below->Height - span_ptr->Height) < 2) {
+            Unknown_00564290(below, level, id, bounds, Cell(x, y + 1));
+        } else {
+            below++;
+            x++;
+        }
+    }
+
+    return skip;
+}
+#endif
+
 // void MapClass::Unknown_00564B20(int arg) (0x00564B20)
 // Runs 0x00564B60 with arg on every zone connection whose +0x08 is set.
 
@@ -9921,6 +10287,151 @@ void MapClass::Unknown_00566F90(ZoneConnectionClass *connection)
     }
 }
 
+
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_00566340 at 0x00566340, best score 64.37, 2026-11-13; differs: 709 instructions in the original, 711 in the draft (shape 98.45)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x566340 MapClass::Unknown_00566340 (rebuild the subzone graph around a changed cell)
+// entry 0x566340; exact-match score 64.37 (misses_index best; shape 98.45, calls equal); plan "draft, verify"
+// origin lane: Scout664 (build/class-work/Scout664/w/keep/c_6437.cpp, overlay w/h2; Scout662 c_5141 before it)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1111 (native/drafts.json). Not original bytes. Native adaptation (Scout1111): compiled
+// against HEAD's headers (one population macro added, marked NATIVE); reached when the computer player's
+// building or wall marks an overlay (OverlayClass::Mark -> CellClass 0x00475960).
+// Rebuild the subzone graph around one changed map cell, original00566340.
+#define RA2_MAP_COLLAPSE_CLIFF   // NATIVE: MapClass::Fine_Subzone (shared/map.hpp; Scout664's overlay had it unconditionally)
+
+
+
+
+
+inline int Cell_Passability(MapClass *map, Cell const &cell)
+{
+    return map->CellZones[map->Get_Cell_Zone_Index(cell)].unknown_00;
+}
+
+void MapClass::Unknown_00566340(Cell const &cell)
+{
+    if (Unknown_0055A660(cell, true)) {
+        int y;
+        int x;
+        Cell trycell;
+        for (int level = 2; level >= 0; --level) {
+            Rect bounds;
+            bounds.Width = 1 << (level + 1);
+            bounds.Height = bounds.Width;
+            int cx = cell.X;
+            int cy = cell.Y;
+            bounds.X = cx - cx % bounds.Width;
+            bounds.Y = cy - cy % bounds.Height;
+            DynamicVectorClass<unsigned short> collected;
+            HashTableClass<unsigned int, SubzoneConnectionStruct> *set = unknown_7c[level];
+            for (int bucket = 0; bucket < set->BucketCount; ++bucket) set->Buckets[bucket].Clear();
+            DynamicVectorClass<SubzoneTrackingStruct> *track = &SubzoneTracking[level];
+            for (y = bounds.Y; y < bounds.Y + bounds.Height; ++y) {
+                for (x = bounds.X; x < bounds.Width + bounds.X; ++x) {
+                    CellSubzoneStruct *subptr = (CellSubzoneStruct *)&Fine_Subzone(Cell(x, y));
+                    unsigned short subid = (unsigned short)subptr->SubzoneID[level];
+                    if (subid != 0) {
+                        int found;
+                        for (found = collected.Count() - 1; found >= 0; --found) {
+                            if (collected[found] == subid) break;
+                        }
+                        if (found == -1) collected.Add(subid);
+                    }
+                    subptr->SubzoneID[level] = 0;
+                    subptr->ZoneID = Unknown_0054FA60(Cell(x, y));
+                }
+            }
+            for (int index = collected.Count() - 1; index >= 0; --index) {
+                unsigned short id = collected[index];
+                SubzoneTrackingStruct *entry = &SubzoneTracking[level][id];
+                for (int connection = entry->Connections.Count() - 1; connection >= 0; --connection) {
+                    SubzoneTrackingStruct *neighbor = &SubzoneTracking[level][entry->Connections[connection].unknown_00];
+                    for (int reverse = neighbor->Connections.Count() - 1; reverse >= 0; --reverse) {
+                        if (neighbor->Connections[reverse].unknown_00 == id) {
+                            neighbor->Connections.Delete(reverse);
+                            break;
+                        }
+                    }
+                }
+                entry->Connections.Clear();
+            }
+            int entry_count = unknown_70[level];
+            for (y = bounds.Y; y < bounds.Y + bounds.Height; ++y) {
+                for (x = bounds.X; x < bounds.Width + bounds.X; ++x) {
+                    if (Unknown_0055A660(Cell(x, y), true)) {
+                        CellSubzoneStruct *subptr = (CellSubzoneStruct *)&Fine_Subzone(Cell(x, y));
+                        int passability = Cell_Passability(this, Cell(x, y));
+                        if (passability != 7 && subptr->SubzoneID[level] == 0) {
+                            trycell.Y = (short)y;
+                            trycell.X = (short)x;
+                            Unknown_00564290(subptr, level, entry_count, bounds, trycell);
+                            track->Add(SubzoneTrackingStruct());
+                            SubzoneTrackingStruct *added = &(*track)[entry_count];
+                            int parent = 0;
+                            if (level != 2) parent = subptr->SubzoneID[level + 1];
+                            added->unknown_18 = (short)parent;
+                            added->unknown_1c = passability;
+                            added->Connections.Set_Growth_Step(16);
+                            added->unknown_20 = Threat_Region(x, y);
+                            ++entry_count;
+                            if (entry_count == 0) {
+                                Reset_All_Subzones();
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+            unknown_70[level] = entry_count;
+            for (int connection_index = ZoneConnections.Count() - 1; connection_index >= 0; --connection_index) {
+                ZoneConnectionClass &connection = ZoneConnections[connection_index];
+                if ((connection.From.X >= bounds.X && connection.From.X < bounds.Width + bounds.X &&
+                     connection.From.Y >= bounds.Y && connection.From.Y < bounds.Y + bounds.Height) ||
+                    (connection.To.X >= bounds.X && connection.To.X < bounds.Width + bounds.X &&
+                     connection.To.Y >= bounds.Y && connection.To.Y < bounds.Y + bounds.Height)) {
+                    if (connection.unknown_08) Unknown_00564B60(&connection, level);
+                }
+            }
+            for (int bucket_index = 0; bucket_index < 256; ++bucket_index) {
+                if (set->Buckets[bucket_index].Count() > 0) {
+                    HashObject<unsigned int, SubzoneConnectionStruct> *object = &set->Buckets[bucket_index][0];
+                    for (int remaining = set->Buckets[bucket_index].Count(); remaining > 0; --remaining) {
+                        unsigned int packed = (unsigned int)object->Value.unknown_00;
+                        unsigned short first = Packed_Low(packed);
+                        unsigned short second = Packed_High(packed);
+                        bool cross_block = object->Value.unknown_04;
+                        SubzoneConnectionStruct forward;
+                        forward.unknown_00 = second;
+                        forward.unknown_04 = cross_block;
+                        (*track)[first].Connections.Add(forward);
+                        SubzoneConnectionStruct reverse;
+                        reverse.unknown_00 = first;
+                        reverse.unknown_04 = cross_block;
+                        (*track)[second].Connections.Add(reverse);
+                        ++object;
+                    }
+                }
+            }
+        }
+        int base_x = cell.X - cell.X % 8;
+        int base_y = cell.Y - cell.Y % 8;
+        for (y = base_y; y < base_y + 8; ++y) {
+            for (x = base_x; x < base_x + 8; ++x) {
+                trycell.X = (short)x;
+                trycell.Y = (short)y;
+                if (Unknown_0055A660(trycell, true)) {
+                    CellSubzoneStruct *subptr = (CellSubzoneStruct *)&Fine_Subzone(Cell(x, y));
+                    for (int parent_level = 0; parent_level < 2; ++parent_level) {
+                        SubzoneTracking[parent_level][subptr->SubzoneID[parent_level]].unknown_18 = subptr->SubzoneID[parent_level + 1];
+                    }
+                }
+            }
+        }
+        Search.Reset();
+    }
+}
+#endif
 
 // void MapClass::Unknown_00567380() (0x00567380)
 // Gives every wall overlay cell an owner (TibSun Initialize_Wall_Ownership):

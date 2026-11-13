@@ -131,6 +131,25 @@ def block_problems(text, first, last):
     return found
 
 
+FUNCTION_DECLARATION = re.compile(r'^(?!.*\bvirtual\b)(?!\s*(?:typedef|friend|using|class|struct|union|enum)\b)'
+                                  r'[\w\s\*&:<>,~]+\([^;{}]*\)\s*(?:const\s*)?;$')
+
+
+def header_block_problems(text, first, last):
+    """A guarded block in a shared header holds only non-virtual function declarations (a guarded data
+    member, virtual function, type or definition would change a class layout or the code under the guard)."""
+    body = mask('\n'.join(text.split('\n')[first + 1:last]))
+    statements = [' '.join(s.split()) + ';' for s in body.split(';')[:-1]]
+    rest = body.split(';')[-1].strip()
+    found = []
+    if rest or '{' in body or '}' in body:
+        found.append('%s block in a shared header holds more than declarations' % GUARD)
+    for s in statements:
+        if not FUNCTION_DECLARATION.match(s.strip()):
+            found.append('%s block in a shared header: not a non-virtual function declaration: %s' % (GUARD, s.strip()[:80]))
+    return found
+
+
 def load_manifest(repository=REPOSITORY):
     path = Path(repository) / MANIFEST
     if not path.exists():
@@ -203,6 +222,7 @@ def validate(repository, catalog, read=None):
         problems += ['%s:%d: %s' % (path, n + 1, p) for n, p in form]
         for first, last in blocks:
             problems += ['%s:%d: %s' % (path, first + 1, p) for p in block_problems(text, first, last)]
+            problems += ['%s:%d: %s' % (path, first + 1, p) for p in header_block_problems(text, first, last)]
     for path in files:
         if not (repository / path).exists():
             problems.append('draft source missing: %s' % path); continue

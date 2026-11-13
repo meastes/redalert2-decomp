@@ -1600,6 +1600,234 @@ bool TechnoClass::unknown_6c6130(int method,int mask,Cell const *cell,int range,
 }
 
 
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_6c5270 at 0x006C5270, best score 96.38, 2026-11-13; differs: same instruction count (221), shape 97.74: instruction choice and registers differ
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x6C5270 FUN_006c5270
+// entry 0x6C5270; exact-match score 96.38 (misses_index best); plan "draft as-is"
+// origin lane: Scout898 (build/class-work/Scout898/w/am0.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1069 (native/drafts.json). Not original bytes.
+// double TechnoClass::unknown_6c5270(Cell const &cell) (0x006C5270)
+// A fire-suppression factor (hypothesis): 1.0 unless the slot 230 weapon has
+// +0x11E set; then halved for each building of an allied house on the square
+// rings of radius 1 up to Rules FireSupress cells (in leptons / 256) around
+// the cell, cells outside the map skipped.
+
+double TechnoClass::unknown_6c5270(Cell const &cell)
+{
+    WeaponStruct *weapon = unknown_slot230();
+    if (weapon == 0 || weapon->WeaponType == 0 || !weapon->WeaponType->unknown_11e) {
+        return 1.0;
+    }
+    double factor = 1.0;
+    int range = Rules->FireSupress / 256;
+    for (int radius = 1; radius < range; radius++) {
+        for (int x = -radius; x <= radius; x++) {
+            Cell spot;
+            if (cell.X + x >= Map.unknown_120 && cell.X + x < Map.unknown_120 + Map.unknown_128) {
+                if (cell.Y - radius >= Map.unknown_124) {
+                    spot = cell + Cell(x, -radius);
+                    BuildingClass *building = ((UnknownCellClass *)&Map[spot])->Unknown_004717B0();
+                    if (building != 0 && House->Is_Ally(building)) {
+                        factor *= 0.5;
+                    }
+                }
+                if (cell.Y + radius < Map.unknown_124 + Map.unknown_12c) {
+                    spot = cell + Cell(x, radius);
+                    BuildingClass *building = ((UnknownCellClass *)&Map[spot])->Unknown_004717B0();
+                    if (building != 0 && House->Is_Ally(building)) {
+                        factor *= 0.5;
+                    }
+                }
+            }
+        }
+        for (int y = -radius + 1; y < radius; y++) {
+            Cell spot;
+            if (cell.Y + y >= Map.unknown_124 && cell.Y + y < Map.unknown_124 + Map.unknown_12c) {
+                if (cell.X - radius >= Map.unknown_120) {
+                    spot = cell + Cell(-radius, y);
+                    BuildingClass *building = ((UnknownCellClass *)&Map[spot])->Unknown_004717B0();
+                    if (building != 0 && House->Is_Ally(building)) {
+                        factor *= 0.5;
+                    }
+                }
+                if (cell.X + radius < Map.unknown_120 + Map.unknown_128) {
+                    spot = cell + Cell(radius, y);
+                    BuildingClass *building = ((UnknownCellClass *)&Map[spot])->Unknown_004717B0();
+                    if (building != 0 && House->Is_Ally(building)) {
+                        factor *= 0.5;
+                    }
+                }
+            }
+        }
+    }
+    return factor;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_6c5570 at 0x006C5570, best score 91.70, 2026-11-13; differs: 920 instructions in the original, 923 in the draft (shape 99.84)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x6C5570 FUN_006c5570
+// entry 0x6C5570; exact-match score 91.81 (misses_index best), this text 91.7; plan "draft, verify"
+// origin lane: Scout668 (build/class-work/Scout668/w/keep/eo_9170.cpp)
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by
+// Scout1069 (native/drafts.json). Not original bytes.
+// TechnoClass::unknown_6c5570 (TibSun Evaluate_Object).
+#include "shared/building.hpp"
+static inline int Coord_Size(CoordStruct const &c)
+{
+    double y=c.Y;
+    return (int)Fast_Sqrt((double)c.X*(double)c.X+y*y+(double)c.Z*(double)c.Z);
+}
+bool TechnoClass::unknown_6c5570(int method,int mask,int range,ObjectClass *object,int *value,int zone,CoordStruct const *coord)
+{
+    TechnoClass *tech=static_cast<TechnoClass *>(object);
+    bool engineer=unknown_slot193();
+    int which=unknown_slot174(object);
+    WeaponTypeClass *weapon=unknown_slot231(which)->WeaponType;
+    if(!(method&0x18200) && unknown_slot217(object,which)==5) return false;
+    if(object->unknown_70<=0 && Techno_Type_Class()->VHPScan==2) return false;
+    if(weapon && weapon->Warhead) {
+        if((int)(weapon->Warhead->Verses[object->Techno_Type_Class()->unknown_9c]*100.0)==1) return false;
+    }
+    if(object==0 || object->unknown_76 || object->Strength==0) return false;
+    if(tech->unknown_1b8==2) {
+        if(!Map[object->Center_Coord()].Is_Sensed(House->ArrayIndex) && House!=tech->House) return false;
+    }
+    if(!tech->unknown_32d) return false;
+    if(tech->Control()->unknown_04) return false;
+    if(object->Get_Height_AGL()<-20) return false;
+    CoordStruct objectcoord=object->Center_Coord();
+    if(zone!=-1 && Map.Zone(Coord_Cell(objectcoord),Techno_Type_Class()->MovementZone,object->unknown_79)!=zone) return false;
+    if((Kind_Of()!=15 || !static_cast<InfantryClass *>(this)->unknown_5c0) && !Techno_Type_Class()->AttackFriendlies && House->Is_Ally(tech)) {
+        if(unknown_6c16f0(-1)>=0 && !engineer) return false;
+        if(object->Health_Ratio()==Rules->unknown_1360) return false;
+        if(object->Kind_Of()==2 && Kind_Of()==1) {
+            if(object->Get_Height_AGL()>0) return false;
+            if(Map[object->Center_Coord()].Cell_Building()) return false;
+        } else if(Kind_Of()==1 && !object->unknown_slot31()) return false;
+    }
+    if(unknown_id_source_a3d290->unknown_000&0x800) {
+        ObjectTypeClass *type=object->Class_Of();
+        for(int i=0;i<Rules->unknown_9ec.Count();i++) {
+            if(Rules->unknown_9ec[i]==type) return false;
+        }
+    }
+    int dist;
+    if(object->In_Air()) {
+        double x=object->Center_Coord().X-Center_Coord().X;
+        double y=object->Center_Coord().Y-Center_Coord().Y;
+        dist=(int)Fast_Sqrt(y*y+x*x);
+        if(range>0 && dist>range) return false;
+    } else {
+        dist=Coord_Size(Center_Coord()-object->Center_Coord());
+        if(range>0 && dist>range) return false;
+    }
+    if(range==0) {
+        if(!unknown_slot163()) {
+            if(dist>Techno_Type_Class()->GuardRange.Value) return false;
+        } else {
+            if(!unknown_slot212(object,which)) return false;
+        }
+    }
+    if(House->Is_Player_Control() && !tech->unknown_372 && !tech->unknown_373 && unknown_game_mode_a3d298==0 && object->Kind_Of()!=2) return false;
+    if(object->Kind_Of()==6 && static_cast<BuildingClass *>(object)->Type->InvisibleInGame) return false;
+    int otype=object->Kind_Of();
+    if(!((1<<otype)&mask) && (!(mask&2) || !object->unknown_slot31())) return false;
+    TechnoTypeClass *tclass=object->Techno_Type_Class();
+    if(!tclass->unknown_201) return false;
+    if(unknown_game_mode_a3d298!=0 && tech->House->Type->MultiplayPassive) {
+        if(House->Is_Human_Player() || object->Kind_Of()!=6 || Kind_Of()!=15) return false;
+        InfantryClass *inf=static_cast<InfantryClass *>(this);
+        bool defense=false;
+        if(inf->Team && inf->Team->Class->IsBaseDefense) defense=true;
+        bool capture;
+        if(!static_cast<BuildingClass *>(object)->Type->NeedsEngineer || !inf->Type->Engineer || tech->House==House) capture=false; else capture=true;
+        bool occupy;
+        if(!inf->Type->Occupier || !static_cast<BuildingClass *>(object)->Unknown_00452EB0(this)) occupy=false; else occupy=true;
+        if(unknown_game_mode_a3d298==0 || defense || (!capture && !occupy)) return false;
+    }
+    if(tclass->unknown_202 && (object->Kind_Of()!=6 || tech->House->Type->MultiplayPassive)) {
+        if(House->Is_Human_Player() || object->Kind_Of()!=6 || Kind_Of()!=15) return false;
+        InfantryClass *inf=static_cast<InfantryClass *>(this);
+        bool defense=false;
+        if(inf->Team && inf->Team->Class->IsBaseDefense) defense=true;
+        bool capture;
+        if(!static_cast<BuildingClass *>(object)->Type->NeedsEngineer || !inf->Type->Engineer || tech->House==House) capture=false; else capture=true;
+        bool occupy;
+        if(!inf->Type->Occupier || !static_cast<BuildingClass *>(object)->Unknown_00452EB0(this)) occupy=false; else occupy=true;
+        if(unknown_game_mode_a3d298==0 || defense || (!capture && !occupy)) return false;
+    }
+    if(tclass->IsTrain && Kind_Of()==15 && static_cast<InfantryClass *>(this)->Type->VehicleThief) return false;
+    if(object->unknown_slot49(House) && !Techno_Type_Class()->DetectDisguise) {
+        if(!tech->unknown_184.Value()) return false;
+        if(House->Is_Human_Player()) return false;
+        int roll=unknown_id_source_a3d290->Random()(0,99);
+        if(roll>Rules->DisabledDisguiseDetectionPercent[House->unknown_c8]) return false;
+    }
+    if(method&0x100) {
+        object->Owning_House();
+        return false;
+    }
+    if((method&0x200) && (otype!=6 || !static_cast<BuildingTypeClass *>(tclass)->Capturable)) return false;
+    bool foot=false;
+    if(this) foot=AbstractFlags.IsFoot;
+    if((!foot || !static_cast<FootClass *>(this)->Team) && House->Is_Human_Player() && !object->unknown_slot31() && otype==6) {
+        WeaponStruct *armed=tech->unknown_slot230();
+        if((!armed || !armed->WeaponType || !object->Techno_Type_Class()->ThreatPosed) && !engineer) return false;
+    }
+    if(engineer) {
+        if(object->Kind_Of()!=6) return false;
+        if(House->Is_Ally(tech->House)) {
+            if(object->Health_Ratio()>Rules->unknown_1370) return false;
+            if(!static_cast<BuildingClass *>(object)->Type->Cost_Of(House)) return false;
+        }
+    }
+    if((method&0x40) && !tclass->Storage) return false;
+    CellClass *here=&Map[Position_Coord_004f3f40()];
+    CellClass *there=&Map[object->Position_Coord_004f3f40()];
+    if((here->unknown_140&0x100) && (there->unknown_140&0x100) && unknown_79!=object->unknown_79) return false;
+    *value=(int)unknown_6d7550(object,*coord);
+    if(Techno_Type_Class()->VHPScan==1) {
+        if(object->unknown_70<=0) *value=*value/2;
+        else if(object->unknown_70<=object->Techno_Type_Class()->MaxStrength/2) *value=*value*2;
+    }
+    if(House->unknown_190 && House->unknown_54f0!=-1 && tech->House!=Houses[House->unknown_54f0]) *value=1;
+    BuildingTypeClass *btype=static_cast<BuildingTypeClass *>(tclass);
+    if((method&0x800) && otype==6) {
+        if(btype->Power>0) *value=btype->Power*1000+*value;
+        else *value=0;
+    }
+    if(method&0x8000) {
+        if(otype!=6 || btype->MaxNumberOccupants<=0) return false;
+        *value+=btype->MaxNumberOccupants*1000;
+    }
+    if(method&0x10000) {
+        if(otype!=6 || !btype->NeedsEngineer) return false;
+        *value+=1000;
+    }
+    if((method&0x1000) && otype==6 && btype->Factory==0) *value=0;
+    if(method&0x2000) {
+        WeaponStruct *w=unknown_slot230();
+        bool keep=false;
+        if(w && w->WeaponType && otype==6) {
+            BuildingClass *b=object->Kind_Of()==6?static_cast<BuildingClass *>(object):0;
+            // behaviour fix (codex4 r505): a building that cannot be occupied keeps its score.
+            if(!b->Type->CanBeOccupied || b->unknown_4532f0()!=0) keep=true;
+        }
+        if(!keep) *value=0;
+    }
+    double areamod=unknown_6c5270(Coord_Cell(object->Center_Coord()));
+    if(areamod!=1.0) *value=(int)(areamod*(double)*value);
+    if(*value!=0) {
+        *value=*value<1?1:*value;
+        return true;
+    }
+    *value=0;
+    return false;
+}
+#endif
+
 // int TechnoClass::unknown_6c6350(Cell const *cell) (0x006C6350)
 // How much a computer-owned techno wants to shoot the wall in cell
 // (TechnoClass slot 219): 0 for a human owner, a difficulty without

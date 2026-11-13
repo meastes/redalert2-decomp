@@ -520,6 +520,62 @@
    "draft_origin": "build/class-work/Scout1217/dlb/n2.cpp"
   },
   {
+   "entry": "00563D80",
+   "name": "MapClass::Unknown_00563D80",
+   "bytes": 1287,
+   "source": "src/recovered/map.cpp",
+   "anchor": "00543FE0",
+   "symbol": "?Reset_Subzone@MapClass@@QAEXH@Z",
+   "references": {
+    "?unknown_last_adjacent_zone_a6fc34@@3IA": "00A6FC34",
+    "?Unknown_00564290@MapClass@@QAEHPAUCellSubzoneStruct@@HIABVRect@@ABVCell@@@Z": "00564290"
+   },
+   "non_exact": {
+    "score": 76.89,
+    "date": "2026-11-13",
+    "differs": "402 instructions in the original, 407 in the draft (shape 93.94)"
+   },
+   "draft_origin": "native/drafts/00563d80.cpp (native tree copy; lane origin build/class-work/Scout664/w/keep/a6_7689.cpp)"
+  },
+  {
+   "entry": "00564290",
+   "name": "FUN_00564290",
+   "bytes": 2181,
+   "source": "src/recovered/map.cpp",
+   "anchor": "00543FE0",
+   "symbol": "?Unknown_00564290@MapClass@@QAEHPAUCellSubzoneStruct@@HIABVRect@@ABVCell@@@Z",
+   "references": {
+    "?Unknown_00564290@MapClass@@QAEHPAUCellSubzoneStruct@@HIABVRect@@ABVCell@@@Z": "00564290"
+   },
+   "non_exact": {
+    "score": 42.47,
+    "date": "2026-11-13",
+    "differs": "688 instructions in the original, 687 in the draft (shape 92.36)"
+   },
+   "draft_origin": "native/drafts/00564290.cpp (native tree copy; lane origin build/class-work/Scout664/w/keep/b_4247.cpp)"
+  },
+  {
+   "entry": "00566340",
+   "name": "MapClass::Unknown_00566340",
+   "bytes": 2281,
+   "source": "src/recovered/map.cpp",
+   "anchor": "00543FE0",
+   "symbol": "?Unknown_00566340@MapClass@@QAEXABVCell@@@Z",
+   "references": {
+    "?Unknown_00564290@MapClass@@QAEHPAUCellSubzoneStruct@@HIABVRect@@ABVCell@@@Z": "00564290",
+    "?Reset@AStarClass@@QAEXXZ": "00429A90",
+    "?Search@@3UUnknownPathEstimator@@A": "008315C8",
+    "??_7?$VectorClass@G@@6B@": "0079C534",
+    "??_7?$DynamicVectorClass@G@@6B@": "0079C554"
+   },
+   "non_exact": {
+    "score": 64.37,
+    "date": "2026-11-13",
+    "differs": "709 instructions in the original, 711 in the draft (shape 98.45)"
+   },
+   "draft_origin": "native/drafts/00566340.cpp (native tree copy; lane origin build/class-work/Scout664/w/keep/c_6437.cpp)"
+  },
+  {
    "entry": "005689D0",
    "name": "MapClass::Closest_Edge_Cell",
    "bytes": 292,
@@ -1245,6 +1301,42 @@
    "draft_origin": "build/class-work/Scout1227/w/bw0.cpp"
   },
   {
+   "entry": "006A45A0",
+   "name": "Tactical::Render",
+   "bytes": 3288,
+   "source": "src/recovered/tactical.cpp",
+   "anchor": "006A20E0",
+   "symbol": "?Render@Tactical@@QAEXPAVSurface@@_NH@Z",
+   "references": {
+    "?unknown_rect_839630@@3VRect@@A": "00839630",
+    "?DirtyAreas@TacticalLists@@2V?$DynamicVectorClass@UDirtyAreaStruct@@@@A": "00ABE5B0",
+    "??_C@_0BC@KAME@MSG?3BlackoutTimer?$AA@": "007F6A70",
+    "??_C@_0BE@LNLL@D?3?2Ra2?2Tactical?4CPP?$AA@": "007F6A84",
+    "?Unknown_004386F0@@YI_NPAVTechnoClass@@@Z": "004386F0",
+    "?Unknown_004CAB90@@YIXPAVTechnoClass@@@Z": "004CAB90",
+    "?Unknown_00521FB0@@YAXXZ": "00521FB0",
+    "?Unknown_005334D0@@YAXXZ": "005334D0",
+    "?Unknown_00617EF0@@YAXXZ": "00617EF0",
+    "?Unknown_00618090@@YAXXZ": "00618090",
+    "?Unknown_006354E0@@YAXXZ": "006354E0",
+    "?Draw_Pixel_Effects@Tactical@@QAEXABVRect@@0@Z": "006A7E80",
+    "?Draw_Timer@@YIXHPAVColorScheme@@HPB_WPA_KPA_N@Z": "006A5280",
+    "?Draw_Objects@Tactical@@QAEX_N@Z": "006A93F0",
+    "?Contains_Selectable_Buildings@Tactical@@QAE_NVRect@@@Z": "006AA180",
+    "?Add_Buildings_To_Selectable@Tactical@@QAEXVRect@@@Z": "006AA300",
+    "?Draw_Radial_Indicators@Tactical@@QAEXXZ": "006AC420",
+    "?unknown_scrolled_off_screen_abfd6c@@3_NA": "00ABFD6C",
+    "?Planning_Active@@YA_NXZ": "00614840",
+    "?ColorSchemes@@3V?$DynamicVectorClass@PAVColorScheme@@@@A": "00AB6EF8"
+   },
+   "non_exact": {
+    "score": 54.57,
+    "date": "2026-11-13",
+    "differs": "904 instructions in the original, 903 in the draft (shape 94.30)"
+   },
+   "draft_origin": "native/drafts/006a45a0.cpp (native tree copy; lane origin build/class-work/Scout958/w/keep/render_b3_5645.cpp)"
+  },
+  {
    "entry": "006AC420",
    "name": "Tactical::Draw_Radial_Indicators",
    "bytes": 893,
@@ -1264,7 +1356,7 @@
     "_$E93": "006AC7A0"
    },
    "non_exact": {
-    "score": 78.52,
+    "score": 77.41,
     "date": "2026-11-13",
     "differs": "269 instructions in the original, 271 in the draft (shape 94.44)"
    },
@@ -1284,6 +1376,41 @@
     "differs": "461 instructions in the original, 459 in the draft (shape 92.83)"
    },
    "draft_origin": "native/drafts/006c3f00.cpp (native tree copy; lane origin build/class-work/Scout1059/keep/hb2.cpp)"
+  },
+  {
+   "entry": "006C5270",
+   "name": "TechnoClass::unknown_6c5270",
+   "bytes": 761,
+   "source": "src/recovered/techno.cpp",
+   "anchor": "006C0A50",
+   "symbol": "?unknown_6c5270@TechnoClass@@QAENABVCell@@@Z",
+   "references": {
+    "?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ": "004717B0",
+    "?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z": "004E5580",
+    "__real@8@3fff8000000000000000": "0079A708",
+    "__real@8@3ffe8000000000000000": "0079A728"
+   },
+   "non_exact": {
+    "score": 96.38,
+    "date": "2026-11-13",
+    "differs": "same instruction count (221), shape 97.74: instruction choice and registers differ"
+   },
+   "draft_origin": "native/drafts/006c5270.cpp (native tree copy; lane origin build/class-work/Scout898/w/am0.cpp)"
+  },
+  {
+   "entry": "006C5570",
+   "name": "TechnoClass::unknown_6c5570",
+   "bytes": 2998,
+   "source": "src/recovered/techno.cpp",
+   "anchor": "006C0A50",
+   "symbol": "?unknown_6c5570@TechnoClass@@QAE_NHHHPAVObjectClass@@PAHHPBUCoordStruct@@@Z",
+   "references": {},
+   "non_exact": {
+    "score": 91.7,
+    "date": "2026-11-13",
+    "differs": "920 instructions in the original, 923 in the draft (shape 99.84)"
+   },
+   "draft_origin": "native/drafts/006c5570.cpp (native tree copy; lane origin build/class-work/Scout668/w/keep/eo_9170.cpp)"
   },
   {
    "entry": "006C9DF0",

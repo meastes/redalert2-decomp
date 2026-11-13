@@ -185,6 +185,9 @@ public:
     // Draws the iso tiles inside an area (0x006A7BA0), those of one cell (0x006A8560) and the tile shadows
     // inside an area (0x006A8240) (TibSun Tactical::Draw_Tiles / Draw_Tile_Shadows).
     void Draw_Tiles(Rect const &area, Rect const &cliprect);
+#ifdef RA2_NON_MATCHING
+    void Draw_Pixel_Effects(Rect const &area, Rect const &cliprect);   // 0x006A7E80 (non-exact draft; caller Render 0x006A45A0)
+#endif
     void Draw_Tiles(Cell const &cell, Rect const &cliprect);
     void Draw_Tile_Shadows(Rect const &area, Rect const &cliprect);
 #ifdef RA2_TACTICAL_OCCUPATION_FLAGS
