@@ -4,8 +4,8 @@
     "id": "population-4226",
     "inventory_sha256": "609eefbc72cedcf8216e2e96de705f972e69a1b22ec4d3fe4826dbdf784c6592",
     "gaps_sha256": "21065825b61fc51d4f655181781b6b5c6978c6d523359e7cc982058d092003ba",
-    "historical_population_sha256": "59448a7b7a59387c2705dbc389b62c274b18deb7d745a8cbc93c3ffcd202812f",
-    "historical_acceptance_sha256": "83a643eceef3e6f79cf7e277bf9eea45306c1ba9e47e24d8ff8fd9fc761b721f"
+    "historical_population_sha256": "3bd436d4744ba415b07055681ec399b52bddb82682a41c1471abb28e6908759c",
+    "historical_acceptance_sha256": "4926ad2b7183edaaec86526b1f419cbdb820529ddea71fac0829f2549d9c9989"
   },
   "references": {
     "_unknown_static_rect": 11504128,
@@ -2335,7 +2335,7 @@
     "?unknown_set_description@UnknownDescribed_00671fa0@@QAEXPBG@Z": 6758304,
     "??1IUnknownPtr@@QAE@XZ": 6915040,
     "?unknown_restart_timer@@YAXXZ": 6922592,
-    "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z": 6925904,
+    "?Add_Amount@StorageClass@@QAEMMH@Z": 6925904,
     "?unknown_set_timecode@@YIXPBGPAUUnknownTimed_0069be40@@@Z": 6929984,
     "?unknown_add_ref@UnknownComHolder_0069ed20@@QAEXXZ": 6941984,
     "?Lepton_To_Map_Pixel@Tactical@@QAEXHHAAH0@Z": 6973728,

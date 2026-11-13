@@ -104,37 +104,24 @@ float StorageClass::Get_Amount(int type) const
 }
 
 
-// float UnknownFloats_0069AE50::unknown_add(float value, int index) -- 0x0069AE50
-// Purpose: adds value to element `index` of the float array at +0x00 and
-// returns the new element.
-// Assumptions: owner unidentified.
+// float StorageClass::Add_Amount(float amount, int type) -- 0x0069AE50
+// Purpose: adds amount to the amount of one type and returns the new amount.
 
-struct UnknownFloats_0069ae50 {
-    float Values[1];                        // +0x00
-    float unknown_add(float value, int index);
-};
-
-float UnknownFloats_0069ae50::unknown_add(float value, int index)
+float StorageClass::Add_Amount(float amount, int type)
 {
-    return Values[index] += value;
+    return Amounts[type] += amount;
 }
 
 
-// float UnknownFloats_0069AE70::unknown_take(float value, int index) -- 0x0069AE70
-// Purpose: takes up to value from element `index` of the float array at
-// +0x00 (never below what is there) and returns the amount taken.
-// Assumptions: owner unidentified (the same array as 0x0069AE50).
+// float StorageClass::Remove_Amount(float amount, int type) -- 0x0069AE70
+// Purpose: removes up to amount from the amount of one type (never below what
+// is there) and returns the amount removed.
 
-struct UnknownFloats_0069ae70 {
-    float Values[1];                        // +0x00
-    float unknown_take(float value, int index);
-};
-
-float UnknownFloats_0069ae70::unknown_take(float value, int index)
+float StorageClass::Remove_Amount(float amount, int type)
 {
-    float amount = Values[index] < value ? Values[index] : value;
-    Values[index] -= amount;
-    return amount;
+    float removed = Amounts[type] < amount ? Amounts[type] : amount;
+    Amounts[type] -= removed;
+    return removed;
 }
 
 

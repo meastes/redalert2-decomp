@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "50e7777ebf9305051ab241952d286d477ac43f2a0a0b7e4fc1491325c071b419",
-    "historical_acceptance_sha256": "c91bc15b73458d457b6d370a76df74377d1deef4b921ed1ac9518c73084c2d91"
+    "historical_population_sha256": "5275b6d5fde38469ec61f6cb7a92dd2af67f2ccdf4cff846a62111d6856b1fb0",
+    "historical_acceptance_sha256": "3ad5370b592f15d6af8a3bd5dd76a8b9eab4914479db29c3e70125ae13829592"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -14004,7 +14004,6 @@
     "?unknown_base_abd4c0@@3HA": 11261120,
     "?unknown_flag_abd52c@@3_NA": 11261228,
     "?unknown_elapsed_abd4e0@@3HA": 11261152,
-    "?unknown_add@UnknownFloats_0069ae50@@QAEMMH@Z": 6925904,
     "?unknown_parse_timecode@@YIIPBG@Z": 6929760,
     "?unknown_set_timecode@@YIXPBGPAUUnknownTimed_0069be40@@@Z": 6929984,
     "?unknown_add_ref@UnknownComHolder_0069ed20@@QAEXXZ": 6941984,
@@ -14111,7 +14110,7 @@
     "?RadarEventClass_unknown_none@@YA_NXZ": 6537328,
     "?Top_Level_Exception_Filter_0068e270@@YIHPAU_EXCEPTION_POINTERS@@@Z": 6873712,
     "?unknown_call_4b87f0@@YIXPAXPAUUnknownLink_0068e270@@@Z": 4950000,
-    "?unknown_take@UnknownFloats_0069ae70@@QAEMMH@Z": 6925936,
+    "?Remove_Amount@StorageClass@@QAEMMH@Z": 6925936,
     "?unknown_theme_length@ThemeClass@@QBEHI@Z": 7242064,
     "?unknown_select_color@@YIXH@Z": 7292320,
     "?unknown_color_ac0fe8@@3UUnknownColor_006f45a0@@A": 11276264,
@@ -20751,7 +20750,6 @@
     "?Increment@UnknownHouseCounter@@QAEXH@Z": 4791376,
     "?Decrement@UnknownHouseCounter@@QAEXH@Z": 4791472,
     "?First_Used_Slot@StorageClass@@QBEHXZ": 6926304,
-    "?Remove_Amount@StorageClass@@QAEMMH@Z": 6925936,
     "??ZStorageClass@@QAE?AV0@ABV0@@Z": 6926240,
     "??YStorageClass@@QAE?AV0@ABV0@@Z": 6926080,
     "??_7?$DynamicVectorClass@PAVMultiplayerTeam@@@@6B@": 8024688,
