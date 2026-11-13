@@ -249,3 +249,31 @@ Left (3 dead-view rows):
   another call form); two candidate instantiations (`TechnoClass *`, `char const *`).
 
 Stand-ins after batch 2: 101 rows / 13,033 B.
+
+## Lane S1 batch 3 and the final stand-in residual (base 60c170b16)
+
+- The link-closure baseline was re-recorded (289 -> 251 undefined, 38 symbols gone, none added).
+  Each removed symbol was declared only inside a removed seed view: 37 are
+  `seed_0048xxxx::Callee_0041e510::Deinit_0041e510`, the placeholder callee of the blitters'
+  seed destructors. The 38th is `Call_4c7ac0_0::target`, the FootClass::Override_Mission view.
+- Three stand-ins duplicated a definition their unit already holds, with the same symbol: motlib
+  0x0059DA40, mapgen 0x0056DAC0 and 0x0056DBA0 (79 B). The unit's compile reproduces each of them,
+  so they join on their own frozen bound and the duplicate file goes. This was lane F's C2084 cause.
+  I probed every other remaining stand-in against its unit compiled unchanged; none is emitted.
+
+Stand-ins left (98 rows / 12,954 B). No existing ruling reaches these:
+
+| Cause | Rows | Bytes | Rows / note |
+| --- | ---: | ---: | --- |
+| C2011 placeholder redefinitions (codex1's list) | 30 | 2,830 | not touched |
+| Another option set (/O1 /Ob2 ...) | 23 | 448 | only a /GR difference is approved for joining |
+| Another option set (/O2 /Ob2 /G5 /Gy ..., not the unit's) | 13 | 1,211 | same |
+| Flips unit rows when joined | 11 | 1,003 | mapgen 0056D5D0/D620/D640/D660/DB40/DBC0/E9D0, 005794D0 (flip 00589AC0/00587CF0); ownrdraw 005DEF80, 005DF660, 005E0DA0 (flip 005E5150/005FB270) |
+| Does not compile in the unit | 7 | 6,923 | ownrdraw 005DEFB0, 005DF8E0, 005E0010, 005E0760 (the stand-in index's `Find`; the unit's `WolDictionary` needs a body change); scenario 00663220 (the unit's copy is `inline`, no out-of-line copy is emitted); uicmnds 006F6490 (`UNKNOWN_BEACONS_DECLARE_MEMBERS`); uicmnds2 006F9FE0 (the observer placeholder struct is defined in the unit) |
+| Frozen in another population's inventory pass | 6 | 117 | wdtsel 00730310-007303F0 |
+| Dead vtable view | 3 | 240 | mapgen 0058EFF0, netshare 005CD880, uicmnds 006F8B40 (see batch 2) |
+| Differs under the unit's state | 3 | 36 | ownrdraw 005EAC10/005EAC20 (placed inside the unit's `namespace OwnerDraw` block), techno 006D98D0 |
+| The unit's rows carry `data_bound_by` | 2 | 146 | smartdeform 00687330, 00687380 |
+
+Not counted above: ownrdraw 0x005EAD00 (29 B), on its real declaration since batch 1, now
+classes as unclassified; it flips 0x005FB270.
