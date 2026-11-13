@@ -244,6 +244,11 @@ extern "C" int ra2_enh_sidebar_height(int screen_height)
     sidebar_rows = h;
     return h;
 }
+// How many times larger than the map the sidebar column is shown now (1 at interface 1x).
+extern "C" double ra2_enh_sidebar_scale(void)
+{
+    return sidebar_rows > 0 && sidebar_rows < sidebar_for ? (double)sidebar_for / sidebar_rows : 1.0;
+}
 // The host's question (host.cpp): for a picture this tall, is the sidebar column shorter
 // than the screen, and by what ratio is it shown larger? False when it fills the height.
 bool ra2_enh_sidebar_split(int picture_height, double *ratio)
