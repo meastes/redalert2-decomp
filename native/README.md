@@ -648,9 +648,8 @@ size and styles and created under its id so the game's own dialog code draws it:
 one row per setting with its value and CHANGE, ORIGINAL and ENHANCED presets
 (`Preset: Custom` when mixed), a line saying what the last changed row does,
 ACCEPT and CANCEL. Rows: Fullscreen (Automatic on touch hosts), Vertical sync,
-Game interface size (1x, 1.25x, 1.5x, 2x), Picture scaling (Sharp, the original
-look; Nearest; Smooth). Map zoom gets a row only when its work item backs it (the
-800x600 floor: the in-play dialogs share the play surface).
+Game interface size (1x, 1.25x, 1.5x, 2x), Map zoom (1x, 1.25x, 1.5x, 2x), Picture
+scaling (Sharp, the original look; Nearest; Smooth).
 
 Game interface size (enhancements v2 part 1): in play, the sidebar column is shown
 larger than the map. The game's sidebar surface is made shorter than the screen
@@ -660,11 +659,31 @@ allocations and the two sidebar layout calls ask `Native_Sidebar_Height`,
 scale, the sidebar column's rows that many times larger, filling the height
 (`host.cpp`, `split_on`; the mouse maps per region; the Mac window is widened by the
 sidebar's extra width; on iOS the game's width gives it back). While a dialog is up in
-play the whole picture is shown as before. Applies when a game starts; zoom and
-interface size are separate values (map zoom 1 until part 2). Every setting is off by default;
+play the whole picture is shown as before. Applies when a game starts.
+
+Map zoom (enhancements v2 part 2, C4; the Outpost 2 port's independent map and interface
+scales): in play the map is shown that many times larger, the sidebar and the command bar
+keep their own scales. The game's screen keeps its size, so the menus and every in-play
+dialog (Options, Diplomacy, save and load, the score screen) lay out and draw as in the
+original; only the tactical view is made smaller. Set_View_Dimensions 0x00498C80 keeps the
+rectangle `Native_Map_View` answers (`link/native_map_zoom.cpp`: the tactical rectangle
+divided by the zoom, even sizes, same top-left corner); the original places the sidebar at
+the view's right edge, so the sites that take the view's width as the sidebar's x (the
+sidebar's placement and its copies to the screen, the radar, the mouse on the sidebar
+surface, the command bar's area, the tooltips' boundary) ask `Native_Sidebar_X`, which
+answers the tactical rectangle's right edge while zoomed (native fixups). Tooltips placed
+for the command bar or the sidebar on the map side are moved into the view
+(`Native_Tooltip_Zoom`). The host (`host.cpp`, regions) shows the view over the whole
+tactical area, the command bar below it at the picture's scale and the sidebar column at
+the interface size, and maps the mouse per region; with a dialog up, a movie playing or a
+scenario loading the whole picture is shown. The zoom is taken at the end of Start_Scenario
+0x0065BC70 (a new game, the next mission) and in Get_All 0x00656B80 (a load); the view is
+set again when it changed. The window keeps its size (play screen = window / zoom); on iOS
+the game's width only gives back the sidebar's extra width as before (the zoom does not
+change the screen). Every setting is off by default;
 the ORIGINAL preset sets them back (fullscreen is a choice the presets leave alone).
 The settings (`platform/sdl/enhancements.cpp`) are kept in the app's own settings
-file (`enh_vsync`, `enh_scaling`), never in RA2.INI; `RA2_NATIVE_ENHANCEMENTS=
+file (`enh_vsync`, `enh_scaling`, `enh_uisize`, `enh_mapzoom`), never in RA2.INI; `RA2_NATIVE_ENHANCEMENTS=
 "preset=enhanced"` or `"vsync=on,scaling=smooth"` sets them for one run (tests).
 ctest `native-enhancements-frames` (`tests/enhancements_frames.py`) runs the main
 menu with the window at 0.75x the picture (`RA2_NATIVE_WINDOW_ZOOM`) and proves the
