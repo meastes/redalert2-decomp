@@ -79,6 +79,14 @@ bool toolbar_create(void *native_window, ToolbarItem const *items, int count, vo
 void toolbar_set(int index, bool on, const char *title);
 // The usable area moved (window points): the toolbar keeps to its top left.
 void toolbar_place(Rect usable);
+// A short note under the toolbar for a few seconds (the interface scale takes effect at
+// the next start: lane I). Logged only where there is no system toolbar.
+void toolbar_notice(const char *text);
+// Tests (iOS): RA2_NATIVE_TOOLBAR_TAPS="<ms>:<item>[;<ms>:<item>...]" sends the toolbar's
+// own button actions that many milliseconds after the toolbar is made (item -1 is the
+// "..." button, 0.. the items), the path a tap's touch-up takes, for Simulator runs
+// without the Simulator's pointer. Started by toolbar_create.
+
 // iOS: the app is active (UIApplication applicationState, read on the main thread),
 // so the host can tell a lifecycle pause whose end SDL never reported (Scout1274).
 // macOS: false (the window focus events are the only report there).

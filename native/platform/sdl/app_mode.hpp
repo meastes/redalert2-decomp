@@ -583,9 +583,14 @@ void game_resolution(double usable_w, double usable_h, double scale, int &w, int
     // Scout1274; before it only 800x600 and 1024x768 laid out whole, Scout1249/r27).
 }
 // Writes ScreenWidth/ScreenHeight into the game's RA2.INI in its write folder
-// (made from the imported ra2.ini the first time), keeping every other line.
+// (made from the imported ra2.ini the first time), keeping every other line. A size
+// the Options dialog lists only with AllowHiResModes (any width but 640, 800 or 1024,
+// or above 1024x768: behaviour_m22_options.cpp, the 0x497 case) also gets
+// AllowHiResModes=yes, so Set Game Resolution shows the current mode instead of a
+// blank (lane I; 824x600 on the iPhone Duo Simulator).
 void set_ini_resolution(std::string const &write_dir, std::string const &data_dir, int w, int h)
 {
+    bool hires = (w != 640 && w != 800 && w != 1024) || h > 768;
     std::string path = write_dir + "/RA2.INI";
     std::vector<std::string> lines;
     FILE *f = fopen(path.c_str(), "r");
@@ -600,12 +605,14 @@ void set_ini_resolution(std::string const &write_dir, std::string const &data_di
         fclose(f);
     }
     std::string width = "ScreenWidth=" + std::to_string(w), height = "ScreenHeight=" + std::to_string(h);
-    bool in_video = false, have_video = false, wrote_w = false, wrote_h = false;
+    std::string const allow = "AllowHiResModes=yes";
+    bool in_video = false, have_video = false, wrote_w = false, wrote_h = false, wrote_allow = !hires;
     std::vector<std::string> out;
     auto finish_video = [&]() {
         if (!wrote_w) out.push_back(width);
         if (!wrote_h) out.push_back(height);
-        wrote_w = wrote_h = true;
+        if (!wrote_allow) out.push_back(allow);
+        wrote_w = wrote_h = wrote_allow = true;
     };
     for (std::string const &line : lines) {
         if (!line.empty() && line[0] == '[') {
@@ -614,6 +621,7 @@ void set_ini_resolution(std::string const &write_dir, std::string const &data_di
             have_video = have_video || in_video;
         } else if (in_video && !strncasecmp(line.c_str(), "ScreenWidth=", 12)) { out.push_back(width); wrote_w = true; continue; }
         else if (in_video && !strncasecmp(line.c_str(), "ScreenHeight=", 13)) { out.push_back(height); wrote_h = true; continue; }
+        else if (in_video && hires && !strncasecmp(line.c_str(), "AllowHiResModes=", 16)) { out.push_back(allow); wrote_allow = true; continue; }
         out.push_back(line);
     }
     if (in_video) finish_video();

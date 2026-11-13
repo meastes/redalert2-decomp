@@ -95,6 +95,7 @@ struct Toggle { const char *label; int vk; bool on; };
 Toggle toggles[] = {{"FIRE", 0x11, false}, {"MOVE", 0x12, false}, {"ADD", 0x10, false}, {"KEYS", 0, false}, {"SCALE", 0, false}};
 constexpr int kToggleCount = 5, kKeysToggle = 3, kScaleToggle = 4;
 double ui_scale = 1.0;
+double started_scale = 1.0;   // the scale this run's resolution was picked with
 void (*scale_changed)(double) = nullptr;
 bool text_input_on = false;
 SDL_TouchID const script_touch = 0x5C5D;   // scripted fingers: coordinates in game pixels
@@ -590,6 +591,14 @@ void press_toggle(int i)
         ui_scale = ui_scale < 1.1 ? 1.25 : ui_scale < 1.4 ? 1.5 : 1.0;
         fprintf(stderr, "host: interface scale %.2f (at the next start)\n", ui_scale);
         if (scale_changed) scale_changed(ui_scale);
+        // The size is the game's resolution, picked before the game starts: say so on
+        // screen, since nothing else changes when the item is tapped (lane I).
+        char notice[96];
+        if (ui_scale == started_scale)
+            snprintf(notice, sizeof notice, "Interface size %gx (as now)", ui_scale);
+        else
+            snprintf(notice, sizeof notice, "Interface size %gx from the next start of the app", ui_scale);
+        hostos::toolbar_notice(notice);
     } else {
         t.on = !t.on;
         if (t.vk) {
@@ -1497,7 +1506,7 @@ void ra2_sdl_host_options(bool app, bool fullscreen, void (*on_quit)())
 // `checkpoint_seconds` of play.
 void ra2_sdl_host_touch_options(double scale, void (*on_scale)(double), int checkpoint_seconds)
 {
-    ui_scale = scale;
+    ui_scale = started_scale = scale;
     scale_changed = on_scale;
     checkpoints = true;
     if (!getenv("RA2_NATIVE_CHECKPOINT_SECONDS")) checkpoint_period_ms = (Uint64)checkpoint_seconds * 1000u;
