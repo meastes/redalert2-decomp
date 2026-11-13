@@ -24,6 +24,8 @@ Tiers (first that applies):
   xcu-prefix+map  two candidates; prefix rule (units start with their initialisers, the previous
                   ends with ordinary code) and the unit map agree on the next unit;
   xcu-prefix      two candidates; prefix rule alone.
+The rows of one compile group with one pick (a header-statics group: one include emits them all)
+take the strongest flagged tier among them.
 
 Anchors: every function of a re-filed unit's module map (manifests/original_target/modules/*.json
 `code`), else the unit whose module source holds the row. The table order equals .text order, so
@@ -286,7 +288,7 @@ def classify_entries(facts, code_owner, source_owner, unit_of, regions):
     return dict(ends_init=ends_init, starts_other=starts_other)
 
 
-def classify_files(facts, regions_by_source, unit_extremes, local_destructors=()):
+def classify_files(facts, regions_by_source, unit_extremes, local_destructors=(), group_of=None):
     """[{file, tier, unit, candidates, entries, reason}] for the address-named files with `_$E`
     rows (regions_by_source: {source: [row]}; unit_extremes: dict(ends_init, starts_other))."""
     index_of = {}
@@ -331,7 +333,29 @@ def classify_files(facts, regions_by_source, unit_extremes, local_destructors=()
         else:
             record.update(tier='group', reason=', '.join(sorted(classes - {'owned'})))
         out.append(record)
-    return out
+    return lift_groups(out, group_of or {})
+
+
+def lift_groups(records, group_of):
+    """Rows one compile group emits from one include (a header-statics group: one emitter, the
+    other rows comment-only) are one unit's or none: they cannot be split between tiers. Every
+    flagged record of a group whose records share one pick takes the strongest tier among them
+    (xcu-exclusion, then xcu-prefix+map, then xcu-prefix); `group_of` {file: group key}."""
+    rank = {t: i for i, t in enumerate(FLAG_TIERS)}
+    groups = collections.defaultdict(list)
+    for r in records:
+        if r['file'] in group_of:
+            groups[group_of[r['file']]].append(r)
+    for members in groups.values():
+        flagged = [r for r in members if r['tier'] in rank]
+        if len(flagged) < 2 or len({r['unit'] for r in flagged}) != 1:
+            continue
+        best = min(flagged, key=lambda r: rank[r['tier']])['tier']
+        for r in flagged:
+            if r['tier'] != best:
+                r['reason'] = '%s; lifted from %s: one compile group, one include' % (r['reason'], r['tier'])
+                r['tier'] = best
+    return records
 
 
 # ----------------------------------------------------------------------------- inputs
@@ -383,7 +407,8 @@ def report(repository=REPOSITORY, config=DEFAULT_CONFIG):
     extremes = classify_entries(facts, code_owner, source_owner, unit_of, regions)
     reached = {a for f in facts for a in f['members'] + f['dtors']}
     local = local_static_destructors(image, regions, reached)
-    files = classify_files(facts, e_sources, extremes, local)
+    group_of = {source: rows[0]['population'] for source, rows in e_sources.items()}
+    files = classify_files(facts, e_sources, extremes, local, group_of)
     for record in files:
         record['file'] = record['file'].replace('src/recovered/', '', 1)
     return dict(slots=len(slots), entries=collections.Counter(f['cls'] for f in facts), files=files,
