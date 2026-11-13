@@ -2415,6 +2415,66 @@ int TechnoClass::unknown_slot187(int which)
 }
 
 
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_6c9df0 at 0x006C9DF0, best score 99.46, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+#ifdef RA2_NON_MATCHING
+// LaserDrawClass *TechnoClass::unknown_6c9df0(AbstractClass *target, int weapon_index, WeaponTypeClass *weapon, CoordStruct const &source) (0x006C9DF0)
+// Draws the weapon's laser from source (or the weapon's fire coordinate when
+// source is the zero coordinate; a building then lowers it by the screen
+// height of that coordinate above its slot 42 coordinate) to the target's
+// coordinate: the weapon's inner/outer colours, or with IsHouseColor (+0x123)
+// the owner's laser colour (+0x55EC) and its half as the outer colour.
+// Body 560 bytes: ret 10h at 0x006CA01D (the inventory stopped at 368).
+
+LaserDrawClass *TechnoClass::unknown_6c9df0(AbstractClass *target, int weapon_index, WeaponTypeClass *weapon,
+                                            CoordStruct const &source)
+{
+    RGBClass half;
+    int duration = weapon->unknown_124;
+    RGBClass const *spread = &weapon->unknown_102;
+    RGBClass const *inner;
+    RGBClass const *outer;
+    if (weapon->unknown_123) {
+        inner = &House->unknown_55ec;
+        half.Red = inner->Red >> 1;
+        half.Green = inner->Green >> 1;
+        half.Blue = inner->Blue >> 1;
+        outer = &half;
+    } else {
+        inner = &weapon->unknown_fc;
+        outer = &weapon->unknown_ff;
+    }
+    CoordStruct from;
+    CoordStruct to;
+    int depth = 0;
+    if (source != unknown_geometry_l) {
+        from = source;
+    } else {
+        from = unknown_slot43(weapon_index);
+        if (Kind_Of() == 6) {
+            Point2D a = unknown_tactical_83996c->Coord_To_Pixel_Absolute(from);
+            Point2D b = unknown_tactical_83996c->Coord_To_Pixel_Absolute(unknown_slot42());
+            depth = a.Y - b.Y;
+            if (depth > 0) {
+                depth = 0;
+            }
+        } else {
+            depth = 0;
+        }
+    }
+    if (target != 0 && target->AbstractFlags.IsObject) {
+        to = ((ObjectClass *)target)->unknown_slot40();
+    } else {
+        to = target->unknown_slot22();
+    }
+    LaserDrawClass *laser = new LaserDrawClass(from, to, depth, true, *inner, *outer, *spread, duration,
+                                               false, true, 1.0f, 0.0f);
+    if (laser != 0 && weapon->unknown_123) {
+        laser->IsHouseColor = true;
+    }
+    return laser;
+}
+#endif
+
 // EBolt *TechnoClass::unknown_6ca020(AbstractClass *target, WeaponTypeClass *weapon, CoordStruct const &source) (0x006CA020)
 // Fires an electric bolt from source to the target: a new EBolt, set up
 // from source to the target's coordinate (slot 40 for objects, slot 22
@@ -4535,6 +4595,61 @@ void TechnoClass::unknown_6d0dc0(CoordStruct from, CoordStruct to, RGBClass colo
     }
 }
 
+
+// Not exact (RA2_NON_MATCHING): TechnoClass::unknown_6d0990 at 0x006D0990, best score 86.96, 2026-11-13; differs: 288 instructions in the original, 287 in the draft (shape 93.91)
+#ifdef RA2_NON_MATCHING
+// TechnoClass 0x006D0990.
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+static inline void Fill_Line_End_Rect(Point2D const &point, int pixel)
+{
+    unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Line_End_Rect(point)),pixel);
+}
+void TechnoClass::unknown_6d0990(CoordStruct from, CoordStruct to, RGBClass color)
+{
+    RGBClass shade;
+    RGBClass white(255,255,255);
+    Point2D start;
+    Point2D end;
+    CoordStruct next;
+    {
+        unknown_tactical_83996c->Coord_To_Pixel(from,start);
+        unknown_tactical_83996c->Coord_To_Pixel(to,end);
+        start.Y+=unknown_rect_839630.Y;
+        end.Y+=unknown_rect_839630.Y;
+        int pixel=Build_Hicolor_Pixel(color.Red,color.Green,color.Blue);
+        Fill_Line_End_Rect(start,pixel);
+        Fill_Line_End_Rect(end,pixel);
+    }
+    Rect clip=unknown_rect_839630;
+    int phase=timeGetTime()>>4;
+    CoordStruct last=from;
+    int i=1;
+    int j=31;
+    while (i<=32) {
+        next.X=(to.X*i+from.X*j)/32;
+        next.Y=(to.Y*i+from.Y*j)/32;
+        double t=(i-16.0)*0.0625;
+        int z=(to.Z*i+from.Z*j)/32;
+        double arc=-(t*t);
+        next.Z=(int)(z+(arc+1.0)*512.0);
+        unknown_tactical_83996c->Coord_To_Pixel(last,start);
+        unknown_tactical_83996c->Coord_To_Pixel(next,end);
+        start.Y+=unknown_rect_839630.Y;
+        end.Y+=unknown_rect_839630.Y;
+        if (Clip_Line(start,end,clip)) {
+            shade=color;
+            unsigned ratio=((i-phase)*8)&0x1f8;
+            if (ratio<=0xf8 && ratio!=0) {
+                shade.Adjust(ratio,white);
+            }
+            unknown_surface_839964->Draw_Line(start,end,Build_Hicolor_Pixel(shade.Red,shade.Green,shade.Blue));
+        }
+        last=next;
+        i++;
+        j--;
+    }
+}
+#endif
 
 // CoordStruct TechnoClass::unknown_slot241() (0x006D13B0, slot 241)
 // With mission 1 and a +0x228 object, its slot 22 coordinate; otherwise Coord.

@@ -723,6 +723,201 @@ bool IPXManagerClass::unknown_525dc0(CommHeaderType *header, char *buf, int bufl
 }
 
 
+// Not exact (RA2_NON_MATCHING): FUN_00525f60 at 0x00525F60, best score 97.99, 2026-11-13; differs: 770 instructions in the original, 771 in the draft (shape 99.94)
+#ifdef RA2_NON_MATCHING
+#include "shared/event.hpp"
+#include "shared/crt_string.hpp"
+extern bool unknown_flag_a402d8;
+extern bool unknown_session_a3f616;
+int IPXManagerClass::Service()
+{
+    int result=1;
+    int i;
+    CommHeaderType *packet;
+    int packetlen;
+    IPXAddressClass address;
+    unsigned char receive_buffer[1024];
+    char address_buffer[128];
+    unsigned short port;
+    if (PacketTransport) {
+    do {
+        int receive_length=sizeof(receive_buffer);
+        int address_length=sizeof(address_buffer);
+        port=0;
+        packetlen=PacketTransport->Read(receive_buffer,&receive_length,address_buffer,&address_length,&port);
+        if (packetlen) {
+        CurDataBuf=(char *)receive_buffer;
+        address=*(IPXAddressClass *)address_buffer;
+        packet=(CommHeaderType *)CurDataBuf;
+        if (packet->MagicNumber==GlobalChannel->MagicNum) {
+            Debug_Printf("Adding packet from %s ; %d to global queue\n",address.As_String(),port);
+            if (!unknown_525dc0(packet,(char *)receive_buffer,packetlen,(IPXAddressClass *)address_buffer,port)) {
+                if (!GlobalChannel->Receive_Packet(packet,packetlen,&address,port)) {
+                    ++unknown_a4;
+                    Debug_Printf("GlobalChannel recive buffer overflow %d\n",unknown_a4);
+                    break;
+                }
+                if (unknown_game_mode_a3d298==4 && unknown_session_a3d298.unknown_3038) {
+                    for (i=0;i<unknown_players_a3fa7c.Count();++i) {
+                        if (unknown_players_a3fa7c[i]->Address.Is_Same_Node(address) && unknown_node_ids_a402ba[i]==port) goto next_packet;
+                    }
+                    if (unknown_players_a3fa7c.Count()!=0) {
+                        Debug_Printf("NAT Alert - port number fiddling detected!\n");
+                        if ((unsigned)packetlen>=16 && packet->Code!=PACKET_ACK && (unsigned)packetlen>=63) {
+                            int *message=(int *)(CurDataBuf+16);
+                            if (*message==0x27 || *message==0x29 || *message==0x0d) {
+                                char name[22];
+                                memset(name,0,sizeof(name));
+                                strncpy(name,(char *)(message+1),20);
+                                for (i=0;i<unknown_players_a3fa7c.Count();++i) {
+                                    wchar_t *wide_name=unknown_players_a3fa7c[i]->Name;
+                                    if (!_stricmp(Unknown_006FA120(wide_name),name)) {
+                                        if (!unknown_players_a3fa7c[i]->Address.Is_Same_Node(address) || *(unsigned short *)unknown_players_a3fa7c[i]->Address.NetworkNumber!=port) {
+                                            Debug_Printf("Player %s is having his port translated to %d\n",name,port);
+                                            unsigned short old_port=unknown_node_ids_a402ba[i];
+                                            unknown_node_ids_a402ba[i]=port;
+                                            unknown_OwnerTalkClass_00ab6d18.Unknown_0063FB60(unknown_players_a3fa7c[i]->ID,port);
+                                            GlobalChannel->Discard_Packets_To(&address,old_port);
+                                            GlobalChannel->Discard_Packets_To(&address,*(unsigned short *)unknown_players_a3fa7c[i]->Address.NetworkNumber);
+                                            unknown_players_a3fa7c[i]->Address=address;
+                                            unknown_players_a3fa7c[i]->Address.Set_Port(port);
+                                            unknown_OwnerTalkClass_00ab6d18.Unknown_0063F9A0(unknown_players_a3fa7c[i]->ID,&unknown_players_a3fa7c[i]->Address);
+                                            unknown_player_slots_a3fa98[unknown_session_a3d298.Unknown_00672F90(i)]->Address=address;
+                                            unknown_player_slots_a3fa98[unknown_session_a3d298.Unknown_00672F90(i)]->Address.Set_Port(port);
+                                            for (int connection=0;connection<NumConnections;++connection) {
+                                                wchar_t *connection_name=Connection[connection]->Name;
+                                                if (!_stricmp(Unknown_006FA120(connection_name),name)) {
+                                                    Connection[connection]->Address=address;
+                                                    Connection[connection]->Address.Set_Port(port);
+                                                    Debug_Printf("Set address for connection %d to %s\n",connection,Connection[connection]->Address.As_String());
+                                                    break;
+                                                }
+                                            }
+                                            if (!unknown_session_a3f616 && NumConnections!=0 && Houses.Count()>unknown_players_a3fa7c[i]->ID && unknown_session_a3d298.Am_I_Master(Houses[unknown_players_a3fa7c[i]->ID])) {
+                                                Debug_Printf("Frame %d, Router apparently changed address from %s to %s\n",Frame,unknown_50->Address.As_String(),address.As_String());
+                                                unknown_50->Address=address;
+                                                unknown_50->Address.Set_Port(port);
+                                                unknown_address_a3db2c=address;
+                                                unknown_address_a3db2c.Set_Port(port);
+                                                unknown_forward_address_a3fbac=address;
+                                                unknown_forward_address_a3fbac.Set_Port(port);
+                                                *(unsigned short *)&unknown_forward_port_a3fbc4=port;
+                                            }
+                                        }
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (packet->MagicNumber==unknown_4c->MagicNum) {
+            if (unknown_flag_a3fba8 && !unknown_4c->Receive_Packet(packet,packetlen,&address,0)) {
+                ++unknown_a4;
+                Debug_Printf("RouterChannel recive buffer overflow %d\n",unknown_a4);
+                break;
+            }
+        } else if (packet->MagicNumber==ProductID && !unknown_525dc0(packet,(char *)receive_buffer,packetlen,(IPXAddressClass *)address_buffer,port)) {
+            if (unknown_flag_a3fba8 && packet->unknown_03==0xff) {
+                if (packet->Code==PACKET_ACK) unknown_50->Receive_Packet(packet,packetlen);
+                else if (NumConnections>0) {
+                    switch(packet->Code) {
+                    case PACKET_DATA_ACK: Debug_Printf("Adding DATA_ACK packet %d from %s ; %d to multicast queue\n",packet->PacketID,address.As_String(),port); break;
+                    case PACKET_DATA_NOACK: Debug_Printf("Adding DATA_NOACK packet %d from %s ; %d to multicast queue\n",packet->PacketID,address.As_String(),port); break;
+                    case PACKET_ACK: Debug_Printf("Adding ACK packet %d from %s ; %d to multicast queue\n",packet->PacketID,address.As_String(),port); break;
+                    default: Debug_Printf("Adding ??? packet %d from %s ; %d to multicast queue\n",packet->PacketID,address.As_String(),port); break;
+                    }
+                    if (!Connection[0]->Receive_Packet(packet,packetlen)) {
+                        packetlen=0;
+                        ++unknown_a4;
+                        Debug_Printf("Receive buffer overflow %d\n",unknown_a4);
+                    }
+                }
+
+            } else {
+                bool found=false;
+                for (i=0;i<NumConnections;++i) {
+                    if ((unknown_flag_a3fba8 && unknown_OwnerTalkClass_00ab6d18.Unknown_0063F4C0(Connection[i]->ID)==packet->unknown_03) || (!unknown_flag_a3fba8 && Connection[i]->Address==address)) {
+                        found=true;
+                        break;
+                    }
+                }
+                if (found) {
+                    if (!Connection[i]->Receive_Packet(packet,packetlen)) {
+                        packetlen=0;
+                        ++unknown_a4;
+                        Debug_Printf("Reecive buffer overflow %d\n",unknown_a4);
+                    }
+                } else {
+                if (unknown_game_mode_a3d298==4 && !unknown_a40774 && Frame>8 && !unknown_flag_a3fba8 && (unsigned)packetlen>15 && packet->Code==PACKET_DATA_NOACK) {
+                    EventClass *event=(EventClass *)((char *)packet+sizeof(CommHeaderType));
+                    if (event->Type==0x19) {
+                        int id=event->House;
+                        for (int player=1;player<unknown_players_a3fa7c.Count();++player) {
+                            if (unknown_players_a3fa7c[player]->ID==id) {
+                                unknown_players_a3fa7c[player]->Address=address;
+                                if (Connection_Index(id)!=-1) Connection[Connection_Index(id)]->Address=address;
+                                break;
+                            }
+                        }
+                    }
+                }
+                                    goto next_packet;
+                }
+
+            }
+                if (unknown_game_mode_a3d298==4 && unknown_flag_a3fba8 && address!=unknown_50->Address) {
+                    for (int player=1;player<unknown_players_a3fa7c.Count();++player) {
+                        if (unknown_players_a3fa7c[player]->Address.Is_Same_Node(unknown_50->Address) && unknown_session_a3d298.Am_I_Master(Houses[unknown_players_a3fa7c[player]->ID])) {
+                            Debug_Printf("Frame %d, Router apparently changed address from %s to %s\n",Frame,unknown_50->Address.As_String(),address.As_String());
+                            unknown_players_a3fa7c[player]->Address=address;
+                            unknown_50->Address=address;
+                            unknown_address_a3db2c=address;
+                            unknown_forward_address_a3fbac=address;
+                            unknown_OwnerTalkClass_00ab6d18.Unknown_0063F9A0(unknown_players_a3fa7c[player]->ID,&address);
+                        }
+                    }
+                }
+        }
+        }
+next_packet:
+        ;
+    } while (packetlen);
+    }
+    if (GlobalChannel && PacketTransport && !GlobalChannel->Service()) {
+        GlobalChannel->Discard_Undeliverable_Packets();
+        result=0;
+    }
+    if (unknown_flag_a3fba8) {
+        if (unknown_4c) {
+            if (!unknown_4c->Service()) {
+                unknown_4c->Discard_Undeliverable_Packets();
+                result=0;
+            }
+            if (!unknown_flag_a402d8) unknown_OwnerTalkClass_00ab6d18.Unknown_0063F840();
+        }
+        if (unknown_flag_a3fba8 && unknown_50 && !unknown_50->Service()) {
+            Debug_Printf("Multicast channel has gone bad\n");
+            result=0;
+        }
+    }
+    if (PacketTransport && NumConnections>0) {
+        i=0;
+        do {
+            if (!Connection[i]->Service()) {
+                result=0;
+                unknown_a8=Connection[i]->ID;
+                Debug_Printf("Error - Connection %d has gone bad\n",unknown_a8);
+            }
+            ++i;
+        } while (i<NumConnections);
+    }
+    if (result) unknown_a8=-1;
+    return result;
+}
+#endif
+
 // void IPXManagerClass::Set_Connection_Address(int id, IPXAddressClass *address) (0x005269F0)
 
 void IPXManagerClass::Set_Connection_Address(int id, IPXAddressClass *address)

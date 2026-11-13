@@ -502,6 +502,306 @@ void WaveClass::unknown_slot67(Point2D const &point, Rect const &window)
 }
 
 
+// Not exact (RA2_NON_MATCHING): FUN_007225b0 at 0x007225B0, best score 86.89, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+#ifdef RA2_NON_MATCHING
+#include "shared/blit.hpp"
+void __fastcall Rasterize_Polygon_0061be40(WavePolygonInput const &shape, WaveScanlineBuffer &raster);
+extern Rect unknown_rect_839630;
+#define MIN(a,b) (((a) < (b)) ? (a) : (b))
+#define MAX(a,b) (((a) > (b)) ? (a) : (b))
+
+void WaveClass::Draw_Sonic_007225b0(Point2D const &point, Rect const &cliprect)
+{
+    int zpix = Unknown_006A2970(StartCoord.Z);
+
+    unsigned short *surfptr = (unsigned short *)unknown_surface_83995c->Lock();
+    if (surfptr != 0) {
+        int top = cliprect.Y + 3;
+        int bottom = cliprect.Y + cliprect.Height - 3;
+        int left = cliprect.X + 3;
+        int right = cliprect.X + cliprect.Width - 3;
+
+        int xoff = point.X - WaveStartMiddle.X;
+        int yoff = point.Y - WaveStartMiddle.Y;
+
+        Rasterize_Polygon_0061be40(Polygon_130, Scanlines_168);
+
+        if (Scanlines_168.Spans != 0) {
+            int starty = yoff + unknown_rect_839630.Y + Scanlines_168.FirstY;
+            int endy = (Scanlines_168.Count + starty - 1 < cliprect.Height + cliprect.Y) ? Scanlines_168.Count + starty - 1 : cliprect.Height + cliprect.Y;
+
+            int y;
+            unsigned short zval;
+            Point2D *points;
+
+            Init_Offset_Tables();
+
+            if (Direction > 1 && Direction < 6) {
+                int xstop;
+                int xstart;
+                zval = (unsigned short)(DepthBuffer->MaxValue - zpix) - starty - 2;
+                unsigned short *zptr = DepthBuffer->Get_Buffer_Offset(Point2D(0, starty - unknown_rect_839630.Y));
+                int width = unknown_surface_83995c->Get_Width();
+                int zwidth = DepthBuffer->Width;
+
+                if (zptr + (width + zwidth * (endy - starty + 1)) < (unsigned short *)DepthBuffer->BufferTail) {
+                    int stride = unknown_surface_83995c->Stride() >> 1;
+                    unsigned short *dest = surfptr + starty * stride;
+                    points = Scanlines_168.Spans;
+
+                    for (y = starty; y <= endy; y++) {
+                        if (y >= top && y <= bottom) {
+                            xstop = MIN(xoff + points->Y, right);
+                            xstart = MAX(points->X + xoff, left);
+
+                            zptr += xstart;
+                            dest += xstart;
+
+                            int x;
+                            int ypos = abs(y - yoff - WaveStartMiddle.Y);
+                            for (x = xstart; x <= xstop; x++) {
+                                if (*zptr > zval) {
+                                    Brighten_Pixel_007219c0(x, xoff, ypos, dest);
+                                }
+                                zptr++;
+                                dest++;
+                            }
+                            zptr -= x;
+                            dest -= x;
+                        }
+                        dest += stride;
+                        zptr += zwidth;
+                        zval--;
+                        points++;
+                    }
+                } else {
+                    int index = 0;
+                    for (y = starty; y <= endy; y++, index++) {
+                        if (y >= cliprect.Y + 2 && y <= cliprect.Y + cliprect.Height - 2) {
+                            Point2D *entry = &Scanlines_168.Spans[index];
+                            xstop = MIN(xoff + entry->Y, cliprect.X + cliprect.Width - 2);
+                            xstart = MAX(entry->X + xoff, cliprect.X + 2);
+
+                            unsigned short *dest = surfptr + xstart + y * (unknown_surface_83995c->Stride() >> 1);
+                            int zy = y - unknown_rect_839630.Y;
+                            Point2D zpos(xstart, zy);
+                            int ypos = abs(y - yoff - WaveStartMiddle.Y);
+                            for (int x = xstart; x <= xstop; x++, dest++) {
+                                if (*DepthBuffer->Get_Buffer_Offset(zpos) > zval) {
+                                    Brighten_Pixel_007219c0(x, xoff, ypos, dest);
+                                }
+                                zpos.X++;
+                            }
+                        }
+                        zval--;
+                    }
+                }
+            } else {
+                int xstop;
+                int xstart;
+                unsigned int zoffset = (unsigned int)DepthBuffer->Get_Buffer_Offset(Point2D(0, starty - unknown_rect_839630.Y));
+                int width = unknown_surface_83995c->Get_Width();
+                int zwidth = DepthBuffer->Width;
+
+                if (zoffset + 2 * (width + zwidth * (endy - starty + 1)) < (unsigned int)DepthBuffer->BufferTail) {
+                    int stride = unknown_surface_83995c->Stride() >> 1;
+                    unsigned short *dest = surfptr + endy * stride;
+                    points = &Scanlines_168.Spans[endy - starty];
+                    zval = (unsigned short)(DepthBuffer->MaxValue - endy) - zpix - 2;
+                    unsigned short *zptr = DepthBuffer->Get_Buffer_Offset(Point2D(0, endy - unknown_rect_839630.Y));
+
+                    for (y = endy; y >= starty; y--) {
+                        if (y >= top && y <= bottom) {
+                            xstart = MIN(xoff + points->Y, right);
+                            xstop = MAX(xoff + points->X, left);
+
+                            dest += xstart;
+                            zptr += xstart;
+
+                            int x;
+                            int ypos = abs(y - yoff - WaveStartMiddle.Y);
+                            for (x = xstart; x >= xstop; x--) {
+                                if (*zptr > zval) {
+                                    Brighten_Pixel_007219c0(x, xoff, ypos, dest);
+                                }
+                                zptr--;
+                                dest--;
+                            }
+                            zptr -= x;
+                            dest -= x;
+                        }
+                        zptr -= zwidth;
+                        dest -= stride;
+                        zval++;
+                        points--;
+                    }
+                } else {
+                    zval = (unsigned short)(DepthBuffer->MaxValue - endy) - zpix - 2;
+                    int index = endy - starty;
+                    for (y = endy; y >= starty; y--, index--) {
+                        if (y >= cliprect.Y + 2 && y <= cliprect.Y + cliprect.Height - 2) {
+                            Point2D *entry = &Scanlines_168.Spans[index];
+                            xstart = MIN(entry->Y + xoff, cliprect.X + cliprect.Width - 2);
+                            xstop = MAX(xoff + entry->X, cliprect.X + 2);
+
+                            unsigned short *dest = surfptr + xstart + y * (unknown_surface_83995c->Stride() >> 1);
+                            int zy = y - unknown_rect_839630.Y;
+                            Point2D zpos(xstart, zy);
+                            int ypos = abs(y - yoff - WaveStartMiddle.Y);
+                            for (int x = xstart; x >= xstop; x--, dest--) {
+                                if (*DepthBuffer->Get_Buffer_Offset(zpos) > zval) {
+                                    Brighten_Pixel_007219c0(x, xoff, ypos, dest);
+                                }
+                                zpos.X--;
+                            }
+                        }
+                        zval++;
+                    }
+                }
+            }
+        }
+
+        unknown_surface_83995c->Unlock();
+
+        if (Scanlines_168.Spans != 0) {
+            delete [] Scanlines_168.Spans;
+            Scanlines_168.Spans = 0;
+        }
+    }
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): FUN_00722cb0 at 0x00722CB0, best score 61.27, 2026-11-13; differs: 394 instructions in the original, 396 in the draft (shape 92.41)
+#ifdef RA2_NON_MATCHING
+extern Rect unknown_rect_839630;
+#ifndef MIN
+#endif
+void __fastcall Rasterize_Polygon_0061be40(WavePolygonInput const &shape, WaveScanlineBuffer &raster);
+
+
+
+void WaveClass::Draw_Laser_00722cb0(Point2D const &point, Rect const &cliprect)
+{
+
+    if (unknown_a40b2c == 2) {
+        int zpix = Unknown_006A2970(StartCoord.Z);
+
+        unsigned short *buffer = (unsigned short *)unknown_surface_83995c->Lock();
+        if (buffer != 0) {
+
+            int top = cliprect.Y;
+            int bottom = cliprect.Y + cliprect.Height;
+            int left = cliprect.X;
+            int right = cliprect.X + cliprect.Width;
+
+            int xoff = point.X - WaveStartMiddle.X;
+            int yoff = point.Y - WaveStartMiddle.Y + unknown_rect_839630.Y;
+
+            Rasterize_Polygon_0061be40(Polygon_130, Scanlines_168);
+
+            if (Scanlines_168.Spans != 0) {
+                unsigned short depth;
+                unsigned short *zoff;
+                int zwidth;
+                int stride;
+                unsigned short *scrptr;
+                Point2D *points;
+                int xstop;
+                int xstart;
+                int x;
+                int i;
+                int y;
+
+                int ystart = yoff + Scanlines_168.FirstY;
+                int yend = MIN(Scanlines_168.Count + ystart - 1, cliprect.Y + cliprect.Height);
+
+                depth = (short)DepthBuffer->Get_Scroll() - zpix;
+                depth -= ystart;
+                depth -= 2;
+                zoff = DepthBuffer->Get_Buffer_Offset(Point2D(0, ystart - unknown_rect_839630.Y));
+                if (zoff + (unknown_surface_83995c->Get_Width() + (yend - ystart + 1) * DepthBuffer->Width) < (unsigned short *)DepthBuffer->BufferTail) {
+
+                    stride = unknown_surface_83995c->Stride() >> 1;
+                    zwidth = DepthBuffer->Width;
+                    scrptr = &buffer[ystart * stride];
+                    points = Scanlines_168.Spans;
+
+                    for (y = ystart; y <= yend; y++) {
+                        if (y >= top && y <= bottom) {
+
+                            xstop = right;
+                            if (points->Y + xoff < right) {
+                                xstop = points->Y + xoff;
+                            }
+                            xstart = points->X + xoff;
+                            if (xstart <= left) {
+                                xstart = left;
+                            }
+
+                            zoff += xstart;
+                            scrptr += xstart;
+
+                            x = xstart;
+                            for (; x <= xstop; x++) {
+                                if (*zoff > depth) {
+                                    Set_Laser_Pixel_00721b00(scrptr, LaserEC);
+                                }
+                                zoff++;
+                                scrptr++;
+                            }
+
+                            zoff -= x;
+                            scrptr -= x;
+                        }
+                        scrptr += stride;
+                        zoff += zwidth;
+                        depth--;
+                        points++;
+                    }
+
+                } else {
+
+                    i = 0;
+                    for (y = ystart; y <= yend; y++) {
+                        if (y >= cliprect.Y + 2 && y <= cliprect.Y + cliprect.Height - 2) {
+
+                            xstop = Scanlines_168.Spans[i].Y + xoff;
+                            if (xstop >= cliprect.Width + cliprect.X - 2) {
+                                xstop = cliprect.Width + cliprect.X - 2;
+                            }
+                            xstart = cliprect.X + 2;
+                            if (Scanlines_168.Spans[i].X + xoff > cliprect.X + 2) {
+                                xstart = Scanlines_168.Spans[i].X + xoff;
+                            }
+
+                            scrptr = &buffer[xstart + y * (unknown_surface_83995c->Stride() >> 1)];
+                            Point2D zpos(xstart, y - unknown_rect_839630.Y);
+
+                            for (x = xstart; x <= xstop; x++) {
+                                if (*DepthBuffer->Get_Buffer_Offset(zpos) > depth) {
+                                    Set_Laser_Pixel_00721b00(scrptr, LaserEC);
+                                }
+                                zpos.X++;
+                                scrptr++;
+                            }
+                        }
+                        depth--;
+                        i++;
+                    }
+                }
+            }
+
+            unknown_surface_83995c->Unlock();
+
+            if (Scanlines_168.Spans != 0) {
+                delete [] Scanlines_168.Spans;
+                Scanlines_168.Spans = 0;
+            }
+        }
+    }
+}
+#endif
+
 // void WaveClass::AI() (0x00723220)
 // A type 0 wave steps through its cells, types 1 and 2 fade.
 

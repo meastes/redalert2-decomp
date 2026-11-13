@@ -29,6 +29,11 @@
 // shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
 // (0x006A20E0-0x006A22C6); the other
 // drafts of this plan are emitted by these includes.
+// Not exact (RA2_NON_MATCHING) prelude: header switches the drafts below need (guard-on compile only)
+#ifdef RA2_NON_MATCHING
+#define RA2_POINT_LENGTH
+#endif
+
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
 
@@ -2682,6 +2687,78 @@ HRESULT __stdcall Tactical::Load(IStream *stream)
     return result;
 }
 
+
+// Not exact (RA2_NON_MATCHING): Tactical::Draw_Radial_Indicators at 0x006AC420, best score 78.52, 2026-11-13; differs: 269 instructions in the original, 271 in the draft (shape 94.44)
+#ifdef RA2_NON_MATCHING
+// void Tactical::Draw_Radial_Indicators() (0x006AC420): TibSun's loop over the current objects whose type
+// has a radial indicator, then RA2's placement preview: while a building is waiting for placement and has a
+// detection radius, its house-coloured radius is drawn pulsing at the cursor cell, and the nearest of the
+// player's buildings of the same type (within twice the radius) draws its own indicator. Names are
+// hypotheses: the placement flag (0x00A40B32), the pulse level (0x00ABFD78) and its direction (0x007F6974).
+#include "shared/rgb_class.hpp"
+void __fastcall Draw_Radial_Indicator_00451BF0(unsigned int radius, unsigned char mode,
+    CoordStruct center, RGBClass color, bool filled, bool radius_is_pixels);
+extern bool unknown_a40b32;        // 0x00A40B32 (the placement preview is shown)
+extern int unknown_pulse_abfd78;   // 0x00ABFD78 (the pulse level, 0..100)
+extern int unknown_pulse_7f6974;   // 0x007F6974 (the pulse direction, +1/-1)
+
+void Tactical::Draw_Radial_Indicators()
+{
+    int count = unknown_objects_a40c60.Count();
+    for (int i = 0; i < count; i++) {
+        ObjectClass *obj = unknown_objects_a40c60[i];
+        if (obj->Class_Of() && obj->Class_Of()->unknown_208) {
+            obj->unknown_slot74(1);
+        }
+    }
+
+    if (unknown_a40b32) {
+        BuildingClass *pending = (BuildingClass *)Map.unknown_11a0;
+        if (pending != 0 && pending->Kind_Of() == 6) {
+            if (pending->unknown_451930() > 0) {
+                Cell cell = Map.unknown_1170;
+                CoordStruct coord = Map[cell].unknown_475d60();
+                static RGBClass black(0, 0, 0);
+                unknown_pulse_abfd78 += unknown_pulse_7f6974 * 10;
+                if (unknown_pulse_abfd78 >= 100) {
+                    unknown_pulse_7f6974 = -1;
+                } else if (unknown_pulse_abfd78 <= 0) {
+                    unknown_pulse_7f6974 = 1;
+                }
+                RGBClass color = pending->House->unknown_55e9;
+                color.Adjust(unknown_pulse_abfd78, black);
+                int radius = pending->unknown_451930();
+                Draw_Radial_Indicator_00451BF0(radius, 0, coord, color, true, false);
+
+                int closest = 0x7FFFFFFF;
+                int count = unknown_player_a35db4->Buildings.Count();
+                for (int index = 0; index < count; index++) {
+                    BuildingClass *building = unknown_player_a35db4->Buildings[index];
+                    if (building != 0 && building->unknown_7d && building != pending && building->Type == pending->Type) {
+                        Cell zone = Map.unknown_1170;
+                        Cell bcell = Cell(building->Center_Coord());
+                        int dist = zone.Distance_To(bcell);
+                        if (dist <= radius * 2 && dist < closest) {
+                            closest = dist;
+                        }
+                    }
+                }
+                for (index = 0; index < count; index++) {
+                    BuildingClass *building = unknown_player_a35db4->Buildings[index];
+                    if (building != 0 && building->unknown_7d && building != pending && building->Type == pending->Type) {
+                        Cell zone = Map.unknown_1170;
+                        Cell bcell = Cell(building->Center_Coord());
+                        int dist = zone.Distance_To(bcell);
+                        if (dist == closest) {
+                            building->unknown_slot74(0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 // int Tactical::Kind_Of() const (0x006AC7E0)
 

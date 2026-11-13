@@ -5,6 +5,12 @@
 // stay in their own files.
 
 
+// Not exact (RA2_NON_MATCHING) prelude: header switches the drafts below need (guard-on compile only)
+#ifdef RA2_NON_MATCHING
+#define RA2_VECTOR_SIGNED_SIZE
+#define TYPELIST_IMPLEMENT_DEFAULT_CONSTRUCTOR
+#endif
+
 #include "shared/unknown_map_generator.hpp"
 #include "shared/map_gaussian.hpp"
 #include "shared/map_random.hpp"
@@ -3444,6 +3450,403 @@ double __stdcall Direction_Weighted_Cell_Distance_0057d120(Cell const *from,Cell
     return Fast_Sqrt((double)(int)((unsigned)dy*(unsigned)dy+(unsigned)dx*(unsigned)dx));
 }
 
+
+// Not exact (RA2_NON_MATCHING): MapRegionClass::Split_Region_0056ef20 at 0x0056EF20, best score 53.91, 2026-11-13; differs: 1250 instructions in the original, 1284 in the draft (shape 93.76)
+#ifdef RA2_NON_MATCHING
+extern DynamicVectorClass<MapRegionClass *> unknown_map_regions_a6fd28;
+extern int const unknown_facing_offsets_84c838[8];
+double __stdcall Unknown_Cell_Score_0056dff0(Cell const &from, Cell const &to, double direction);
+
+static inline UnknownVeinNode *Split_Remove_Min(UnknownVeinHeap *queue)
+{
+    if (queue->Count == 0) {
+        return 0;
+    }
+    UnknownVeinNode *top = queue->Array[1];
+    queue->Array[1] = queue->Array[queue->Count];
+    queue->Array[queue->Count] = 0;
+    queue->Count--;
+    queue->Sift_Down(1);
+    return top;
+}
+
+static inline MapRegionClass *Split_From_ID(int id)
+{
+    for (int i = 0; i < unknown_map_regions_a6fd28.Count(); i++) {
+        if (unknown_map_regions_a6fd28[i]->Index == id) {
+            return unknown_map_regions_a6fd28[i];
+        }
+    }
+    return 0;
+}
+
+static inline int Get_Spread(Cell const &cell)
+{
+    return MapRegionClass::Get_Cell_Data(cell).unknown_3c;
+}
+
+static inline unsigned Split_Random(unsigned minimum, unsigned maximum)
+{
+    struct Range { double Span; double Origin; };
+    Range range = {(unsigned)(maximum - minimum + 1), minimum};
+    unsigned result;
+    do {
+        result = (unsigned)((unsigned)unknown_map_random_a705c0() * range.Span * (1.0 / 4294967295.0) + range.Origin);
+    } while (result > maximum);
+    return result;
+}
+
+static inline bool Is_Dry_Map()
+{
+    if (RandomMapGen.SeedData.MapType == 3 || RandomMapGen.SeedData.MapType == 4) {
+        return true;
+    }
+    return false;
+}
+bool MapRegionClass::Split_Region_0056ef20()
+{
+    int i, j;
+
+    if (unknown_1a) {
+        return false;
+    }
+
+    int heap_size = (2 * CellCount) + 10;
+    UnknownVeinNode *nodes = new UnknownVeinNode[heap_size];
+    UnknownVeinHeap *queue = new UnknownVeinHeap((2 * CellCount) + 10);
+    queue->Clear();
+
+    Clear_Cell_Marks_0056dfc0();
+
+    int spread_count = 0;
+    for (i = Cells.Count() - 1; i >= 0; i--) {
+        MapRegionClass::Get_Cell_Data(Cells[i]).RegionIndex = -2;
+    }
+
+    unsigned target_count = Split_Random(CellCount / 8, CellCount / 3);
+    unsigned seed_index = Split_Random(0, Cells.Count() - 1);
+
+    int node_count = 1;
+    Cell seed = Cells[seed_index];
+    nodes[0].Position = seed;
+    nodes[0].Key = 0.0f;
+    MapRegionClass::Get_Cell_Data(seed).unknown_3c = -3;
+    queue->Insert(&nodes[0]);
+
+    UnknownVeinNode *node = queue->Remove_Min();
+    double dist = (unsigned)unknown_map_random_a705c0() * (6.283185307179586 / 4294967295.0);
+
+    while (node != 0) {
+        if (spread_count >= (int)target_count) {
+            break;
+        }
+
+        Set_Region(node->Position, -3);
+
+        int cell_index = node->Position.X + unknown_map_cell_side_84e804 * node->Position.Y;
+        UnknownVeinNode *newnode = &nodes[node_count];
+
+        for (int dir = 0; dir < 8; dir += 2) {
+            Cell ncell = Region_Adjacent_Cell(node->Position, dir);
+            if (Flood_In_Bounds(ncell)) {
+                if (UnknownMapGenerationCell::Get_Region(ncell) == -2 && Get_Spread(ncell) != -3 && Map[ncell].unknown_47b590()) {
+                    newnode->Position = ncell;
+                    newnode->Key = (float)RandomMapGen.Get_Angle_Score(seed, ncell, dist);
+                    MapRegionClass::Get_Cell_Data(cell_index + unknown_facing_offsets_84c838[dir]).unknown_3c = -3;
+                    node_count++;
+                    queue->Insert(newnode++);
+                }
+            }
+        }
+
+        spread_count++;
+        dist += unknown_map_gaussian_a6fd50.Next() * 0.39269908169872414;
+        node = queue->Remove_Min();
+    }
+
+    Clear_Cell_Marks_0056dfc0();
+
+    UnknownVeinNode *remaining = queue->Remove_Min();
+    DynamicVectorClass<Cell> ncells;
+
+    while (remaining != 0) {
+        Cell c = remaining->Position;
+        MapRegionClass::Get_Cell_Data(c).RegionIndex = -3;
+        remaining = queue->Remove_Min();
+    }
+
+    delete[] nodes;
+    delete queue;
+
+    DynamicVectorClass<MapRegionClass *> new_regions;
+    for (i = Cells.Count() - 1; i >= 0; i--) {
+        Cell cell = Cells[i];
+        int cell_index = cell.X + unknown_map_cell_side_84e804 * cell.Y;
+        if (MapRegionClass::Get_Cell_Data(cell_index).RegionIndex < -1) {
+            int old_id = MapRegionClass::Get_Cell_Data(cell_index).RegionIndex;
+
+            MapRegionClass *region = new MapRegionClass(cell);
+            region->Cells.Add(cell);
+            region->CellCount++;
+            new_regions.Add(region);
+            MapRegionClass::Get_Cell_Data(cell_index).RegionIndex = region->Index;
+
+            DynamicVectorClass<Cell> open;
+            open.Set_Growth_Step(100000);
+            open.Add(cell);
+
+            while (open.Count() != 0) {
+                int index = open.Count() - 1;
+                Cell c = open[index];
+                open.Delete(index);
+
+                for (int m = 0; m < 8; m++) {
+                    Cell ncell = Region_Adjacent_Cell(c, m);
+                    if (Flood_In_Bounds(ncell)) {
+                        UnknownMapGenerationCell &ndata = MapRegionClass::Get_Cell_Data(ncell);
+                        if (ndata.RegionIndex == old_id) {
+                            region->Cells.Add(ncell);
+                            region->CellCount++;
+                            ndata.RegionIndex = region->Index;
+                            open.Add(ncell);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = new_regions.Count() - 1; i >= 0; i--) {
+        MapRegionClass *region = new_regions[i];
+        if (region->unknown_24) {
+            continue;
+        }
+
+        DynamicVectorClass<Cell> *cells = region->Collect_Region_Boundary_0056fed0();
+        bool *adjacent = new bool[unknown_map_region_next_index_a70a28];
+        for (j = 0; j < unknown_map_region_next_index_a70a28; j++) {
+            adjacent[j] = false;
+        }
+
+        for (j = cells->Count() - 1; j >= 0; j--) {
+            Cell c = (*cells)[j];
+            for (int m = 0; m < 8; m++) {
+                Cell ncell = Region_Adjacent_Cell(c, m);
+                if (Flood_In_Bounds(ncell)) {
+                    int id = MapRegionClass::Get_Cell_Data(ncell).RegionIndex;
+                    if (id >= 0 && id != region->Index) {
+                        adjacent[id] = true;
+                    }
+                }
+            }
+        }
+
+        delete cells;
+
+        MapRegionClass *merge_target = 0;
+        int min_height = -1;
+        int max_height = -1;
+        int merge_height = -1;
+        int max_count = -1;
+
+        for (j = 0; j < unknown_map_region_next_index_a70a28; j++) {
+            if (adjacent[j]) {
+                MapRegionClass *other = Split_From_ID(j);
+
+                if (!other->unknown_24) {
+                    if (other->CellCount > max_count && !other->unknown_14) {
+                        max_count = other->CellCount;
+                        merge_height = other->unknown_10;
+                        merge_target = other;
+                    }
+
+                    if (min_height == -1) {
+                        min_height = other->unknown_10;
+                        max_height = other->unknown_10;
+                    } else {
+                        if (other->unknown_10 > max_height) {
+                            max_height = other->unknown_10;
+                        }
+                        if (other->unknown_10 < min_height) {
+                            min_height = other->unknown_10;
+                        }
+                    }
+                }
+            }
+        }
+
+        DynamicVectorClass<int> heights;
+        int diff = max_height - min_height;
+        if (diff != 0) {
+            if (diff != 4) {
+                if (diff == 8) {
+                    heights.Add((max_height + min_height) / 2);
+                }
+            } else {
+                heights.Add(max_height);
+                heights.Add(min_height);
+            }
+        } else {
+            if (min_height >= 4) {
+                heights.Add(min_height - 4);
+            }
+            if (max_height <= 7) {
+                heights.Add(max_height + 4);
+            }
+        }
+
+        if (Is_Dry_Map()) {
+            for (int h = heights.Count() - 1; h >= 0; h--) {
+                if (heights[h] == 0) {
+                    heights.Delete(h);
+                }
+            }
+        }
+
+        delete[] adjacent;
+
+        if (region->CellCount > 100) {
+            int old_height = region->unknown_10;
+            unsigned max_index = (unsigned)heights.Count() - 1;
+            unsigned index = Split_Random(0, max_index);
+
+            region->unknown_10 = heights[index];
+            region->Increase_Height_0056eea0((char)(region->unknown_10 - old_height));
+        } else {
+            if (merge_target != 0) {
+                int old_height = region->unknown_10;
+                region->unknown_10 = merge_height;
+                region->Increase_Height_0056eea0((char)(region->unknown_10 - old_height));
+
+                for (int n = region->Cells.Count() - 1; n >= 0; n--) {
+                    Cell c = region->Cells[n];
+                    merge_target->Cells.Add(c);
+                    merge_target->CellCount++;
+                    MapRegionClass::Get_Cell_Data(c).RegionIndex = merge_target->Index;
+                }
+
+                region->unknown_24 = true;
+            }
+        }
+    }
+
+    for (i = unknown_map_regions_a6fd28.Count() - 1; i >= 0; i--) {
+        MapRegionClass *region = unknown_map_regions_a6fd28[i];
+        if (region != this && region->unknown_24) {
+            delete region;
+        }
+    }
+
+    unknown_1c++;
+    return true;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): FUN_00576420 at 0x00576420, best score 43.93, 2026-11-13; differs: 293 instructions in the original, 358 in the draft (shape 83.87)
+#ifdef RA2_NON_MATCHING
+// Divides the starting positions between the regions large enough to hold them, largest first.
+#include "shared/ini_class.hpp"
+extern double const unknown_region_scale_7a5e10,unknown_region_minimum_7a5e08;
+extern double const unknown_random_scale_7a5dd0;
+bool __fastcall Generation_Cell_In_Bounds_0058da10(Cell const &position);
+void __fastcall Grow_Zone_Region_00575d20(CellClass *cell,int zone_type,int zone);
+bool __cdecl Generate_Starting_Points_00576420()
+{
+    int zone_types[5]={5,5,5,0,0};
+    double size=(double)RandomMapGen.LocalHeight*RandomMapGen.LocalWidth*unknown_region_scale_7a5e10;
+    if(unknown_region_minimum_7a5e08>size) {
+        size=unknown_region_minimum_7a5e08;
+    }
+    int minimum=size;
+    int largest=Map.Zone_Reset();
+    int zone_type=zone_types[RandomMapGen.SeedData.MapType];
+    int main_zone=((unsigned short *)Map.unknown_18[zone_type])[largest];
+    MapRegionClass::Destroy_Cell_Regions();
+    Map.Reset_Iterator();
+    for(CellClass *cell=Map.Iterate();cell!=0;cell=Map.Iterate()) {
+        if(Generation_Cell_In_Bounds_0058da10(cell->MapCoords)) {
+            if(MapRegionClass::Get_Cell_Data(cell->MapCoords).RegionIndex==-1 && cell->unknown_4c==0) {
+                if(Map.Zone(cell->MapCoords,zone_type,false)==main_zone) {
+                    Grow_Zone_Region_00575d20(cell,zone_type,main_zone);
+                }
+            }
+        }
+    }
+    int count=MapRegionClass::Regions.Count();
+    for(int i=count-1;i>=0;i--) {
+        MapRegionClass *region=MapRegionClass::Regions[i];
+        if(region->CellCount<minimum) {
+            delete region;
+        }
+    }
+    DynamicVectorClass<MapRegionClass *> sorted;
+    IndexClass<int,MapRegionClass *> index;
+    sorted.Clear();
+    for(i=0;i<MapRegionClass::Regions.Count();i++) {
+        MapRegionClass *const &region=MapRegionClass::Regions[i];
+        index.Add_Index((500000-region->CellCount)*count+region->Index,region);
+    }
+    for(i=0;i<index.Count();i++) {
+        sorted.Add(index.Fetch_By_Position(i));
+    }
+    int total=0;
+    for(i=0;i<sorted.Count();i++) {
+        total+=sorted[i]->CellCount;
+    }
+    int starts=RandomMapGen.SeedData.NumPlayers;
+    int running=0;
+    int assigned=0;
+    for(i=0;i<sorted.Count();i++) {
+        MapRegionClass *region=sorted[i];
+        running+=region->CellCount;
+        int share;
+        if(i==sorted.Count()-1) {
+            share=starts-assigned;
+        } else {
+            share=(double)running/total*starts+0.5-assigned;
+        }
+        region->unknown_20=share;
+        assigned+=share;
+    }
+    int first=0;
+    for(i=0;i<sorted.Count();i++) {
+        sorted[i]->Generate_Starting_Points_00576170(first);
+        first+=sorted[i]->unknown_20;
+    }
+    if(RandomMapGen.SeedData.MapType==0) {
+        for(i=0;i<sorted.Count();i++) {
+            if(sorted[i]->unknown_20==0 && unknown_map_random_a705c0()*unknown_random_scale_7a5dd0<0.5) {
+                sorted[i]->Place_Neutral_Tech_Building_00576cd0();
+            }
+        }
+    }
+    return true;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): FUN_00577010 at 0x00577010, best score 86.79, 2026-11-13; differs: same instruction count (106), shape 92.45: instruction choice and registers differ
+#ifdef RA2_NON_MATCHING
+// MapGeneratorClass::MapGeneratorClass() (0x00577010)
+// The seed settings, no seeder or preview, empty light/vegetation/lamp lists, tiberium 2500-5500,
+// 500 trees, a stale preview and cell height 4. A plain member-initialiser constructor.
+// From ra2-decomp 0x00595740 (YR twin, src/mapgen.cpp MapGeneratorClass::MapGeneratorClass).
+
+MapGeneratorClass::MapGeneratorClass() :
+    SeedData(),
+    MapSeeder(0),
+    MapPreview(0),
+    LocalWidth(0),
+    LocalHeight(0),
+    RMGMinimumTiberium(2500),
+    RMGMaximumTiberium(5500),
+    MaxTrees(500),
+    PreviewStale(true),
+    SeededWaterAmount(0),
+    CellHeight(4),
+    PlaceWaterfall(false)
+{
+}
+#endif
 
 // Operation/name/return intent are hypotheses; physical RET28 and AL predicate. A member of the generator: both
 // callers (0x57C9E0, 0x57D3A0) pass this in ECX, which is not read (ra2-decomp YR twin MapGeneratorClass::FUN_0059BAB0).
@@ -7111,6 +7514,102 @@ UnknownVeinNode *UnknownVeinHeap::Remove_Min()
 // The complete inline definition is shared with the heap consumers.
 // Init_Start_Points and Remove_Min naturally emit the original out-of-line copy.
 
+
+// Not exact (RA2_NON_MATCHING): MapGeneratorClass::Grow_Water_Region_005820b0 at 0x005820B0, best score 58.71, 2026-11-13; differs: 669 instructions in the original, 646 in the draft (shape 89.58)
+#ifdef RA2_NON_MATCHING
+void Clear_Map_Cell_Traversal_Marks_00582a50();
+extern "C" double __cdecl log(double);
+#pragma intrinsic(log)
+extern Random2Class unknown_map_random_a705c0;
+extern double const angle_half_pi_79b630,angle_pi_79d158,angle_turn_79c9b8;
+extern double const angle_weight_7a5cd0,jitter_weight_7a5cc8,random_unit_7a5dd0;
+bool __fastcall Generation_Cell_In_Bounds_0058da10(Cell const &);
+double __stdcall unknown_gaussian_value_005798d0(double mean,double deviation);
+unsigned __fastcall Map_Random_Range_005797a0(unsigned,unsigned);
+
+bool MapGeneratorClass::Grow_Water_Region(int region,float scale,Rect const &bounds,Cell const &origin,bool frontier)
+{
+    int capacity=(int)((unsigned)LocalWidth*(unsigned)LocalHeight*2u);
+    UnknownVeinNode *nodes=new UnknownVeinNode[capacity>100?capacity:100];
+    UnknownVeinHeap *queue=new UnknownVeinHeap((int)((unsigned)LocalWidth*(unsigned)LocalHeight*2u)>100?(int)((unsigned)LocalWidth*(unsigned)LocalHeight*2u):100);
+    int used=0;
+    bool success=true;
+    double angle=0.0;
+    if(bounds.X!=0)angle=0.0;
+    else if(bounds.Width!=512)angle=3.141592653589793;
+    if(bounds.Y!=0)angle=4.71238898038469;
+    else if(bounds.Height!=512)angle=1.5707963267948966;
+    Clear_Map_Cell_Traversal_Marks_00582a50();
+    DynamicVectorClass<Cell> *seeds=Build_Region_Border_Cell_List(region);
+    int seed_count=seeds->Count();
+    int index=0;
+    if(seed_count>0) {
+        UnknownVeinNode *seedNode=nodes;
+        do {
+        Cell position=(*seeds)[index];
+        if(bounds.Is_Point_Within(Point2D(position.X,position.Y))) {
+            float &seedScore=seedNode->Key;
+            seedNode->Position=position;
+            seedScore=Get_Angle_Score(origin,position,angle);
+            ++used;
+            queue->Insert(seedNode++);
+        }
+        } while(++index<seed_count);
+    }
+    UnknownVeinNode *next;
+    delete seeds;
+    double logarithm=log((double)seed_count);
+    if(1.0>logarithm)logarithm=1.0;
+    int limit=(int)(1.0f/((float)(1.0/logarithm)*scale)*0.5f);
+    limit+=Map_Random_Range_005797a0(0,limit/2);
+    UnknownVeinNode *node=queue->Remove_Min();
+    int step=0;
+    if(limit>0) {
+      while(true) {
+        if(!success || !node)break;
+        Cell const &position=node->Position;
+        UnknownMapGenerationCell &data=MapRegionClass::Get_Cell_Data(position);
+        if(data.RegionIndex==0 && Map[position].unknown_47b590()) {
+            data.unknown_4b=1;
+            data.RegionIndex=region;
+        }
+        next=&nodes[used];
+        for(int direction=0;direction<8;direction+=2) {
+            Cell adjacent=CellClass::Adjacent_Cell(position,direction);
+            if(Generation_Cell_In_Bounds_0058da10(adjacent)) {
+                if(Get_Cell_Data_Region(adjacent)==0 && Get_Cell_Data_Spread(adjacent)!=region && bounds.Is_Point_Within(Point2D(adjacent.X,adjacent.Y)) && Map[adjacent].unknown_47b590()) {
+                    next->Position=adjacent;
+                    next->Key=Get_Angle_Score(origin,adjacent,angle);
+                    Set_Cell_Data_Spread(adjacent,region);
+                    ++used;
+                    queue->Insert(next++);
+                } else {
+                    int other=UnknownMapGenerationCell::Get_Region(adjacent);
+                    if(other!=0 && other!=region)success=false;
+                }
+            }
+        }
+        ++step;
+        angle+=unknown_gaussian_value_005798d0(0.0,0.7853981633974483);
+        node=queue->Remove_Min();
+        if(step>=limit)break;
+      }
+    }
+    if(frontier) {
+        UnknownVeinNode *remaining=queue->Remove_Min();
+        while(remaining) {
+            if(!success)break;
+            int other=UnknownMapGenerationCell::Get_Region(remaining->Position);
+            if(other==0)Set_Cell_Data_Region(remaining->Position,region);
+            else if(other!=region)success=false;
+            remaining=queue->Remove_Min();
+        }
+    }
+    delete[] nodes;
+    delete queue;
+    return success;
+}
+#endif
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // VectorClass<MapRegionClass *>::Clear (0x0058E000; VectorClass<MapRegionClass *> vtable 0x007a5db0 slot 3).

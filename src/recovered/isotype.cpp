@@ -1497,6 +1497,15 @@ void IsometricTileTypeClass::Build_Preview_Tiles()
 // in this unit's cliff initializer (defined with the struct above).
 
 
+// Not exact (RA2_NON_MATCHING): IsometricTileTypeClass::Preview_Tile at 0x0052E390, best score 81.25, 2026-11-13; differs: same instruction count (16), shape 93.75: instruction choice and registers differ
+#ifdef RA2_NON_MATCHING
+unsigned short *IsometricTileTypeClass::Preview_Tile(int tile, int level)
+{
+    Load_Tile_Image();
+    return &unknown_274[tile][level * 2];
+}
+#endif
+
 // int IsometricTileTypeClass::Kind_Of() const (0x0052E680, slot 11)
 // Only the list accessors expand here: the colour table constructor stays a call.
 

@@ -2109,6 +2109,52 @@ int CellClass::Reduce_Wall(int damage)
 }
 
 
+// Not exact (RA2_NON_MATCHING): CellClass::unknown_475db0 at 0x00475DB0, best score 76.24, 2026-11-13; differs: 180 instructions in the original, 182 in the draft (shape 98.34)
+#ifdef RA2_NON_MATCHING
+// int CellClass::unknown_475db0(int levels) (0x00475DB0): Westwood's
+// Reduce_Tiberium: takes up to levels stages of the cell's ore and answers how
+// many it took. An emptied cell loses its overlay (Recalc_Attributes(-1)), is
+// redrawn on the radar, leaves the spread lists and queues its ore-free
+// neighbours for spreading; the overlay area is registered for redraw.
+#include "shared/veinhole.hpp"
+
+int CellClass::unknown_475db0(int levels)
+{
+    Rect dirty = Union(Overlay_Render_Rect(), Overlay_Shadow_Render_Rect());
+    dirty.Y -= unknown_rect_839630.Y;
+
+    int tibtype = OverlayClass::To_Tiberium(OverlayIndex);
+    int reducer = levels;
+
+    if (levels > 0 && tibtype != -1) {
+        TiberiumClass *tiberium = unknown_TiberiumClass_list_00ac0b30[tibtype];
+        if (OverlayData == 11) {
+            tiberium->Add_Growth_Cell(MapCoords);
+        }
+        if (OverlayData + 1 > levels) {
+            OverlayData -= levels;
+            reducer = levels;
+        } else {
+            reducer = OverlayData;
+            OverlayIndex = -1;
+            OverlayData = 0;
+            Recalc_Attributes(-1);
+            Map.Radar_Background(MapCoords);
+            TiberiumClass::Clear_Spread_Cell(MapCoords);
+            for (int facing = 0; facing < 8; facing++) {
+                Cell adjacent = Adjacent_Cell(MapCoords, facing);
+                if (Map.In_Radar(adjacent) && !tiberium->SpreadMap[unknown_cell_index_428a90(adjacent)]) {
+                    tiberium->Add_Spread_Cell(adjacent);
+                }
+            }
+        }
+        unknown_tactical_83996c->Register_Dirty_Area(dirty, false);
+        return reducer;
+    }
+    return 0;
+}
+#endif
+
 // int __fastcall Unknown_004763D0(CoordStruct const &coord) (0x004763D0)
 // Westwood's CellClass::Spot_Index: the sub-cell spot of a coordinate. 0 near
 // the centre of the cell (closer than 60 leptons to (0x80, 0x80)), otherwise
@@ -4095,6 +4141,76 @@ bool CellClass::unknown_47b9c0() const
     return true;
 }
 
+
+// Not exact (RA2_NON_MATCHING): CellClass::Place_Veins at 0x0047AD00, best score 78.39, 2026-11-13; differs: 669 instructions in the original, 673 in the draft (shape 98.66)
+#ifdef RA2_NON_MATCHING
+// void CellClass::Place_Veins() (0x0047AD00): TibSun Place_Veins.
+
+
+inline bool Is_Solid_Vein(CellClass const &cell)
+{
+    return cell.OverlayIndex == 0x7E && cell.OverlayData >= 0x30;
+}
+
+void CellClass::Place_Veins()
+{
+    Rect rect(0, 0, 0, 0);
+
+    if (Can_Place_Veins()) {
+        rect = Union(rect, Union(Overlay_Render_Rect(), Overlay_Shadow_Render_Rect()));
+
+        Map.Radar_Background(MapCoords);
+        OverlayIndex = 0x7E;
+
+        if (unknown_11c == 0) {
+            OverlayData = abs(unknown_id_source_a3d290->Random()()) % 3 + 0x30;
+
+            int dir;
+            for (dir = 0; dir < 8; dir += 2) {
+                CellClass &adjacent = (CellClass &)Adjacent_Cell((FacingType)dir);
+
+                if (Is_Solid_Vein(adjacent)) {
+                    continue;
+                }
+                if (adjacent.OverlayIndex != 0x7E && adjacent.OverlayIndex != -1 && OverlayTypes[adjacent.OverlayIndex]->IsVeins) {
+                    continue;
+                }
+
+                if (adjacent.unknown_11c == 0) {
+                    int frame = adjacent.Get_Vein_Frame();
+                    if (adjacent.OverlayIndex == -1 || (frame <= 15 && adjacent.OverlayData / 3 != frame)) {
+                        Rect adjrect(0, 0, 0, 0);
+                        adjrect = Union(adjrect, Union(adjacent.Overlay_Render_Rect(), adjacent.Overlay_Shadow_Render_Rect()));
+                        adjacent.OverlayIndex = 0x7E;
+                        adjacent.OverlayData = 3 * frame + abs(unknown_id_source_a3d290->Random()() % 3);
+                        adjacent.Recalc_Attributes(-1);
+                        RectPoint2D origin = unknown_rect_839630.Top_Left();
+                        adjrect = Union(adjrect, Union(adjacent.Overlay_Render_Rect(), adjacent.Overlay_Shadow_Render_Rect())) - origin;
+                        unknown_tactical_83996c->Register_Dirty_Area(adjrect, 0);
+                    }
+                } else {
+                    Rect adjrect(0, 0, 0, 0);
+                    adjrect = Union(adjrect, Union(adjacent.Overlay_Render_Rect(), adjacent.Overlay_Shadow_Render_Rect()));
+                    adjacent.OverlayIndex = 0x7E;
+                    adjacent.OverlayData = 2 * adjacent.unknown_11c + (abs(unknown_id_source_a3d290->Random()()) & 1) + 0x33;
+                    adjrect = Union(adjrect, Union(adjacent.Overlay_Render_Rect(), adjacent.Overlay_Shadow_Render_Rect())) - unknown_rect_839630.Top_Left();
+                    unknown_tactical_83996c->Register_Dirty_Area(adjrect, 0);
+                }
+
+                Map.Radar_Background(adjacent.MapCoords);
+            }
+
+            Trigger_Veins();
+        } else {
+            OverlayData = 2 * unknown_11c + (abs(unknown_id_source_a3d290->Random()()) & 1) + 0x33;
+        }
+
+        rect = Union(rect, Union(Overlay_Render_Rect(), Overlay_Shadow_Render_Rect())) - unknown_rect_839630.Top_Left();
+        unknown_tactical_83996c->Register_Dirty_Area(rect, 0);
+        Recalc_Attributes(-1);
+    }
+}
+#endif
 
 // bool CellClass::On_Ground() const (0x0047B9F0, slot 20): false when
 // the cell's tile is in the 14-tile set at 0x00A52580, else true.

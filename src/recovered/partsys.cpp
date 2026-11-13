@@ -323,6 +323,131 @@ void ParticleSystemClass::Spark_AI()
 }
 
 
+// Not exact (RA2_NON_MATCHING): ParticleSystemClass::unknown_func_60bb70 at 0x0060BB70, best score 54.23, 2026-11-13; differs: 346 instructions in the original, 351 in the draft (shape 93.54)
+#ifdef RA2_NON_MATCHING
+// NON-EXACT DRAFT 0x60BB70 ParticleSystemClass Smoke AI: 54.23 (shape 93.54), Scout1127 m6 (no Spread helper; from Scout1123 v15 49.78)
+// entry 0x60BB70; exact-match score 37.95 (Scout588/Scout1000; misses_index best 53.12 by Scout1005, text not kept);
+// plan "draft, verify". Origin: build/class-work/Scout1000/w/s0.cpp (Scout588's shape).
+// Recovered source text by our lanes/workers; never exact-match credit. Tracked by Scout1111
+// (native/drafts.json). Not original bytes. Reached at frame ~3,300 of the M12 harness runs
+// (ParticleSystemClass::AI, a smoking building or wreck). Text unchanged.
+// void ParticleSystemClass::unknown_func_60bb70() (0x0060BB70)
+// Behaviour 0 (smoke): the system follows its owner; particles run, and
+// each finished particle splits into two of its type's next particle,
+// spread sideways at random; every SpawnFrames frames a new particle rises
+// near the system, slower the longer the system has been running.
+#include "shared/foot.hpp"
+#include "shared/cd_timer.hpp"
+
+static inline bool Object_Flag_Set(ObjectClass const *object)
+{
+    if (object == 0) {
+        return false;
+    }
+    unsigned char flag = object->AbstractFlags.IsObject;
+    return flag != 0;
+}
+static inline FootClass *Foot_Of(ObjectClass *object)
+{
+    if (object != 0 && object->AbstractFlags.IsFoot) {
+        return (FootClass *)object;
+    }
+    return 0;
+}
+void ParticleSystemClass::unknown_func_60bb70()
+{
+    if (Object_Flag_Set(Owner) && Owner->What_Am_I() != 6) {
+        Set_Coord(Owner->Center_Coord() + unknown_9c);
+    }
+
+    int index;
+    for (index = 0; index < Particles.Count(); index++) {
+        Particles[index]->Behavior_AI();
+    }
+
+    for (index = Particles.Count() - 1; index >= 0; index--) {
+        ParticleClass *particle = Particles[index];
+        if (particle->unknown_121) {
+            if (particle->Class->NextParticle != -1) {
+                CoordStruct const &coord = particle->Coord;
+                int x = coord.X;
+
+                int xspread = particle->Class->Radius >> 3;
+                int xrand = unknown_id_source_a3d290->Random()() % xspread;
+                if (xrand <= 0) {
+                    xrand = xrand - xspread;
+                } else {
+                    xrand = xspread + xrand;
+                }
+
+                ParticleTypeClass *type = particle->Class;
+                int yspread = type->Radius >> 3;
+                int yrand = unknown_id_source_a3d290->Random()() % yspread;
+                if (yrand <= 0) {
+                    yrand = yrand - yspread;
+                } else {
+                    yrand = yspread + yrand;
+                }
+
+                ParticleTypeClass *next = ParticleTypes[type->NextParticle];
+
+                CoordStruct ncoord;
+                ncoord.Y = coord.Y + yrand;
+                ncoord.X = x + xrand;
+                ncoord.Z = coord.Z;
+                ParticleClass *npart = Spawn_Held_Particle(next, ncoord);
+                if (npart != 0) {
+                    npart->Velocity = particle->Velocity;
+                    npart->unknown_11f = particle->unknown_11f + (unknown_id_source_a3d290->Random() % 6 != 0 ? 25 : 0);
+                }
+
+                CoordStruct pcoord;
+                pcoord.Y = coord.Y - yrand;
+                pcoord.X = x - xrand;
+                pcoord.Z = coord.Z;
+                ParticleClass *ppart = Spawn_Held_Particle(next, pcoord);
+                if (ppart != 0) {
+                    ppart->Velocity = particle->Velocity;
+                    ppart->unknown_11f = particle->unknown_11f + (unknown_id_source_a3d290->Random() % 6 != 0 ? 25 : 0);
+                }
+            }
+            particle->Delete_Me();
+        } else {
+            Particles[index]->Motion_AI();
+        }
+    }
+
+    if (!unknown_e4 && unknown_7d && Frame % (int)unknown_d4 == 0) {
+        FootClass *foot = Foot_Of(Owner);
+        if (foot == 0 || foot->unknown_574 < 0) {
+            Random2Class &random = unknown_id_source_a3d290->Random();
+            int xrand = random;
+            int yrand = random;
+            int range = Class->SpawnRadius + 1;
+            CoordStruct scoord = Position_Coord_004f3f40() + CoordStruct(xrand % range, yrand % range, 10);
+            if (Class->HoldsWhat != -1) {
+                ParticleClass *npart = new ParticleClass(ParticleTypes[Class->HoldsWhat], scoord, TargetCoord, this);
+                if (npart != 0) {
+                    Particles.Add(npart);
+                    if (unknown_d4 > Class->SpawnTranslucencyCutoff) {
+                        npart->unknown_11f += 25;
+                    }
+                    npart->Velocity = npart->Velocity - (unknown_d4 - Class->SpawnFrames) * 0.35f;
+                    if (npart->Velocity < 2.0) {
+                        npart->Velocity = 2.0;
+                    }
+                }
+            }
+        }
+    }
+
+    unknown_d4 = Class->Slowdown + unknown_d4;
+    if (unknown_d4 > Class->SpawnCutoff) {
+        unknown_e4 = true;
+    }
+}
+#endif
+
 // void ParticleSystemClass::Railgun_AI() (0x0060C050)
 // Behaviour 4 (railgun): once, lays a spiral of particles along the line
 // from the system to its target (with random position, direction and speed

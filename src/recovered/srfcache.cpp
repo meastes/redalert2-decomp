@@ -9,6 +9,13 @@
 #define PCX_CACHE_DECLARE_IMAGES
 #define PCX_CACHE_DECLARE_UNLOAD
 #define WOL_DICTIONARY_DECLARE_GET_VALUE
+// Not exact (RA2_NON_MATCHING) prelude: header switches the drafts below need (guard-on compile only)
+#ifdef RA2_NON_MATCHING
+#define PCX_CACHE_DECLARE_DRAWS
+#define PCX_CACHE_DECLARE_UNLOAD
+#define PCX_CACHE_DECLARE_WRITE
+#endif
+
 #include "shared/unknown_static_rect.hpp"
 #include "shared/rgb_class.hpp"
 #include "shared/pcx_cache.hpp"
@@ -75,6 +82,112 @@ UnknownBitmapWriter::~UnknownBitmapWriter()
     }
 }
 
+
+// Not exact (RA2_NON_MATCHING): UnknownBitmapWriter::CacheBMP_0068c040 at 0x0068C040, best score 7.97, 2026-11-13; differs: 29 instructions in the original, 473 in the draft (shape 11.55)
+#ifdef RA2_NON_MATCHING
+// bool UnknownBitmapWriter::CacheBMP_0068c040(char const *name, void *bitmap, int bitmap_bytes, int format) (0x0068C040)
+// Caches the in-memory .bmp image bitmap (8-bit, bottom-up rows) under the lower-case name, replacing (and
+// deleting) an image already cached under it. format 2 converts the pixels to the screen pixel format through
+// the bitmap's colour table; otherwise each byte is widened to 16 bits, and format 1 also keeps the colour
+// table as the entry's palette. file is not used.
+#include "shared/win32_gdi.hpp"
+
+#pragma pack(push, 2)
+// The .bmp file header (Win32 BITMAPFILEHEADER, 14 bytes).
+struct BitmapFileHeader {
+    unsigned short Type;
+    unsigned long Size;
+    unsigned short Reserved1;
+    unsigned short Reserved2;
+    unsigned long OffBits;
+};
+#pragma pack(pop)
+
+void Lz_Touch(void *);
+
+bool UnknownBitmapWriter::CacheBMP_0068c040(char const *name, void *bitmap, int bitmap_bytes, int format)
+{
+    UnknownBitmapEntry entry;
+    unsigned char *bits = (unsigned char *)bitmap;
+    BitmapFileHeader header = *(BitmapFileHeader *)bits;
+    bits += sizeof(BitmapFileHeader);
+    BITMAPINFOHEADER info_header = *(BITMAPINFOHEADER *)bits;
+    bits += sizeof(BITMAPINFOHEADER);
+    BITMAPINFO *info = (BITMAPINFO *)operator new((1 << info_header.biBitCount) * sizeof(RGBQUAD) + sizeof(BITMAPINFOHEADER));
+    info->bmiHeader.biSize = info_header.biSize;
+    info->bmiHeader.biWidth = info_header.biWidth;
+    info->bmiHeader.biHeight = info_header.biHeight;
+    info->bmiHeader.biPlanes = info_header.biPlanes;
+    info->bmiHeader.biBitCount = info_header.biBitCount;
+    info->bmiHeader.biCompression = info_header.biCompression;
+    info->bmiHeader.biSizeImage = info_header.biSizeImage;
+    info->bmiHeader.biXPelsPerMeter = info_header.biXPelsPerMeter;
+    info->bmiHeader.biYPelsPerMeter = info_header.biYPelsPerMeter;
+    info->bmiHeader.biClrUsed = info_header.biClrUsed;
+    info->bmiHeader.biClrImportant = info_header.biClrImportant;
+    memcpy(info->bmiColors, bits, info_header.biClrUsed * sizeof(RGBQUAD));
+    bits += info_header.biClrUsed * sizeof(RGBQUAD);
+
+    unsigned short table[256];
+    unsigned char *color = (unsigned char *)info->bmiColors;
+    for (int index = 0; index < 256; index++) {
+        int blue = *color++;
+        int green = *color++;
+        int pixel = ((green >> unknown_shift_852fcc) << unknown_shift_852fc8) | ((blue >> unknown_shift_852fc4) << unknown_shift_852fc0);
+        table[index] = pixel | ((*color >> unknown_shift_852fbc) << unknown_shift_852fb8);
+        color += 2;
+    }
+
+    int size = header.Size - header.OffBits;
+    unsigned char *pixels = (unsigned char *)operator new(size);
+    memcpy(pixels, bits, size);
+
+    Surface *image = new BSurface(info_header.biWidth, info_header.biHeight, format);
+    unsigned short *buffer = (unsigned short *)image->Lock();
+    int pitch = image->Stride() / 2;
+    int row = info_header.biWidth - (info_header.biWidth & 3) + 4;
+    int offset = 0;
+    if (info_header.biHeight > 0) {
+        int row_step = -row;
+        int row_offset = row * (info_header.biHeight - 1);
+        int row_count = info_header.biHeight;
+        do {
+            int x = 0;
+            if (info_header.biWidth > 0) {
+                do {
+                    int source = row_offset + x;
+                    if (format == 2) {
+                        buffer[offset + x] = table[pixels[source]];
+                    } else {
+                        buffer[offset + x] = pixels[source];
+                    }
+                    x++;
+                } while (x < info_header.biWidth);
+            }
+            row_offset += row_step;
+            offset += pitch;
+            row_count--;
+        } while (row_count);
+    }
+    if (format == 1) memcpy(entry.Palette, info->bmiColors, sizeof(entry.Palette));
+    entry.Image = image;
+    image->Unlock();
+    operator delete(info);
+    operator delete(pixels);
+    Lz_Touch(&pixels);
+    Lz_Touch(&offset);
+
+    Wstring key((char const *)name);
+    key.To_Lower();
+    UnknownBitmapEntry old;
+    if (Images.Get_Value(key, old)) {
+        Images.Remove(key);
+        delete old.Image;
+    }
+    Images.Add(key, entry);
+    return true;
+}
+#endif
 
 // bool UnknownBitmapWriter::Load_Image_0068c600(char const *name, int arg2, int arg3) (0x0068C600)
 // Reads the .pcx file name into the cache under its lower-case name, replacing (and deleting) an image
@@ -232,3 +345,41 @@ template bool WolDictionary<Wstring, UnknownBitmapEntry>::Remove_Entry(Wstring c
 // Layout and behaviour: shared/wol_dictionary.hpp.
 
 template void WolDictionary<Wstring, UnknownBitmapEntry>::Grow_Table();
+
+// Not exact (RA2_NON_MATCHING): UnknownBitmapWriter::Draw_0068cce0 at 0x0068CCE0, best score 99.37, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+#ifdef RA2_NON_MATCHING
+// bool UnknownBitmapWriter::Draw_0068cce0(Rect const &, Surface *, Surface *, int, int) (0x0068CCE0):
+// tiles the 16-bit image over rect of destination, centred when the image is the larger, from the
+// source offset.
+
+bool UnknownBitmapWriter::Draw_0068cce0(Rect const &rect, Surface *destination, Surface *image, int source_x, int source_y)
+{
+    unsigned short *target = (unsigned short *)destination->Lock();
+    if (target == 0) {
+        return false;
+    }
+    unsigned short *source = (unsigned short *)image->Lock();
+    if (source == 0) {
+        destination->Unlock();
+        return false;
+    }
+    int target_pitch = destination->Stride() / 2;
+    int source_pitch = image->Stride() / 2;
+    Rect image_rect = image->Get_Rect();
+    Rect destination_rect = destination->Get_Rect();
+    int x_margin = (image_rect.Width - rect.Width) / 2;
+    x_margin = x_margin > 0 ? x_margin : 0;
+    int y_margin = (image_rect.Height - rect.Height) / 2;
+    y_margin = y_margin > 0 ? y_margin : 0;
+    for (int row = 0; row < rect.Height; row++) {
+        int offset = (row + rect.Y) * target_pitch + rect.X;
+        for (int column = 0; column < rect.Width; column++) {
+            target[offset + column] = source[(column + x_margin + source_x) % image_rect.Width + (row + y_margin + source_y) % image_rect.Height * source_pitch];
+        }
+    }
+    image->Unlock();
+    destination->Unlock();
+    return true;
+}
+#endif
+

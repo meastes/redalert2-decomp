@@ -420,6 +420,262 @@ void InfantryClass::unknown_slot67(Point2D const &input, Rect const &window)
 }
 
 
+// Not exact (RA2_NON_MATCHING): InfantryClass::unknown_slot93 at 0x00500AA0, best score 86.18, 2026-11-13; differs: 1441 instructions in the original, 1446 in the draft (shape 99.34)
+#ifdef RA2_NON_MATCHING
+// Infantry arrival: garrison, capture, transport, sabotage, and cell effects.
+#include "shared/session_state.hpp"
+#include "shared/sound_play.hpp"
+#include "shared/vox_class.hpp"
+#include "shared/radar_event.hpp"
+#include "shared/tileset_index.hpp"
+#include "shared/cell_class.hpp"
+
+
+#define MIN(a,b) (((a) < (b)) ? (a) : (b))
+
+inline CoordStruct Adjacent_Cell(CoordStruct coord, int facing)
+{
+    TPoint2D<int> const &offset=unknown_facing_offsets_851ac0[facing & 7];
+    return CoordStruct(coord.X+offset.X,coord.Y+offset.Y,coord.Z);
+}
+
+void InfantryClass::unknown_slot93(int why)
+{
+    CellClass *cell=&Map[CoordStruct(Coord)];
+    if (why==2) {
+        if (Get_Mission()==8 && (Type->Assaulter || Type->Occupier) && unknown_494 && unknown_494->Kind_Of()==6) {
+            BuildingClass *building=static_cast<BuildingClass *>(unknown_494);
+            if (building==cell->Cell_Building()) {
+                if (!building->Unknown_00452EB0(this)) {
+                    Assign_Destination(0,true);
+                    Scatter(building->Center_Coord(),true,true);
+                    return;
+                }
+                if (building->unknown_34) building->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+                if (Type->Occupier) {
+                    Limbo();
+                    building->unknown_554.Add(this);
+                    building->Unknown_006D9610(building->Get_Cell_Ptr());
+                    return;
+                } else if (Type->Assaulter) {
+                    building->Unknown_004536D0(this);
+                    Assign_Destination(0,true);
+                    Scatter(building->Center_Coord(),true,true);
+                    return;
+                }
+                return;
+            }
+        }
+        if (Get_Mission()==9) {
+            BuildingClass *building=static_cast<BuildingClass *>(cell->Cell_Building());
+            if (building && (building==unknown_494 || building==unknown_228)) {
+                if (building->unknown_34) building->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+                if (Techno_Type_Class()->VoiceDie.Count()>0 && House->Is_Player_Control()) {
+                    CoordStruct location=Coord;
+                    Voc_Play_At(Techno_Type_Class()->VoiceDie.Pick(unknown_random_839218()),location,0);
+                }
+                if (Techno_Type_Class()->DieSound.Count()>0) {
+                    CoordStruct location=Coord;
+                    Voc_Play_At(Techno_Type_Class()->DieSound.Pick(unknown_random_839218()),location,0);
+                }
+                building->House->Refund_Money(unknown_slot167());
+                if (unknown_34) unknown_34->Spring(48,this,unknown_geometry_k,false,0);
+                Delete_Me();
+                return;
+            }
+        }
+        if (Get_Mission()==8 || Get_Mission()==11 || Get_Mission()==25) {
+            AbstractClass *navigation=unknown_494;
+            bool is_techno;
+            if (navigation) is_techno=navigation->AbstractFlags.IsTechno;
+            if (navigation && is_techno && static_cast<ObjectClass *>(navigation)->unknown_slot31()) {
+                TechnoClass *destination=static_cast<TechnoClass *>(unknown_494);
+                if (destination && destination->Kind_Of()==6) {
+                    if (unknown_slot104()==destination->unknown_slot104()) {
+                        if (destination->unknown_34) destination->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+                        destination->unknown_slot54(false);
+                        destination->unknown_slot222(House,1);
+                        destination->unknown_290=Type->ArrayIndex;
+                        destination->unknown_slot173();
+                        if (unknown_34 && unknown_34->Is_To_Inherit()) destination->Attach_Tag(unknown_34);
+                        if (unknown_34) unknown_34->Spring(48,this,unknown_geometry_k,false,0);
+                        Delete_Me();
+                        return;
+                    }
+                    UnknownCoord434820 locomotor_destination(Locomotor.Checked()->Destination());
+                    if (locomotor_destination==unknown_geometry_l || unknown_slot104()==Coord_Cell(locomotor_destination)) {
+                        Assign_Destination(unknown_494,true);
+                        return;
+                    }
+                }
+            }
+            BuildingClass *building=static_cast<BuildingClass *>(cell->Cell_Building());
+            if (building && (building==unknown_494 || building==unknown_228)) {
+                if (building->unknown_34) building->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+                if (Type->Engineer) {
+                    if (building->Kind_Of()==6 && building->Type->BridgeRepairHut) {
+                        if (House->Is_Player_Control() && Unknown_0063B5B0(14,unknown_slot104())) Speech_Play_Name("EVA_BridgeRepaired",-1,-1);
+                        bool train=false;
+                        for (int y=-2;y<3;y++) {
+                            for (int x=-2;x<3;x++) {
+                                Cell spot=Cell(unknown_slot104()+Cell(x,y));
+                                int tile=Map[spot].IsoTileIndex;
+                                Cell overlay_spot=Cell(Cell(x,y)+unknown_slot104());
+                                int overlay=Map[overlay_spot].OverlayIndex;
+                                if ((tile>=unknown_tileset_a6cb68 && tile<unknown_tileset_a6cb68+16) || (overlay>=74 && overlay<=101)) train=true;
+                            }
+                        }
+                        if (train) Map.Unknown_00552570(unknown_slot104());
+                        else Map.Unknown_00555A60(unknown_slot104());
+                        for (int index=Infantry.Count()-1;index>=0;--index) Infantry[index]->Detach(building,false);
+                        building->unknown_slot173();
+                    } else if (House->Is_Ally(building) || (building->House->Type->MultiplayPassive && building->Type->CanBeOccupied)) {
+                        if (building->Strength==building->Techno_Type_Class()->MaxStrength) {
+                            Assign_Destination(0,true);
+                            Scatter(building->Center_Coord(),true,true);
+                            return;
+                        }
+                        building->unknown_slot233();
+                    } else {
+                        bool capturable=false;
+                        if (building->Kind_Of()==6) capturable=building->Type->Capturable;
+                        if (unknown_game_mode_a3d298!=0 && unknown_session_a3d298.unknown_34 && building->Health_Ratio()>Rules->unknown_1370) {
+                            int max_damage=building->Strength-int(building->Techno_Type_Class()->MaxStrength*Rules->unknown_1370*0.5);
+                            int damage=MIN(building->Techno_Type_Class()->MaxStrength*((1-Rules->unknown_1370/2)/2),max_damage);
+                            building->Take_Damage(&damage,0,Rules->unknown_c74,this,true,0);
+                        } else if (capturable) {
+                            if (building->Mission==19) {
+                                Assign_Destination(0,true);
+                                Scatter(building->Center_Coord(),true,true);
+                                return;
+                            }
+                            if (building->unknown_34) building->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+                            building->House->unknown_18b=true;
+                            if (unknown_34 && unknown_34->Is_To_Inherit()) building->Attach_Tag(unknown_34);
+                            building->unknown_slot222(House,1);
+                            building->unknown_290=Type->ArrayIndex;
+                            building->unknown_slot173();
+                        }
+                    }
+                } else if (Type->Agent) building->Unknown_00452390(House);
+                if (unknown_34) unknown_34->Spring(48,this,unknown_geometry_k,false,0);
+                Delete_Me();
+                return;
+            }
+            if (!unknown_494) {
+                if (Mission!=11) unknown_slot261(false,true);
+                if (Map[CoordStruct(Coord)].Cell_Building()) Scatter(unknown_geometry_l,true,false);
+            }
+        }
+        TechnoClass *transport;
+        if (Type->VehicleThief) {
+            transport=static_cast<TechnoClass *>(static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Unit(unknown_79));
+            if (!transport) transport=static_cast<TechnoClass *>(static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Aircraft(unknown_79));
+            if (!transport) transport=static_cast<TechnoClass *>(static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Building());
+        } else {
+            transport=static_cast<TechnoClass *>(static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Building());
+            if (!transport) transport=static_cast<TechnoClass *>(static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Aircraft(unknown_79));
+            if (!transport) transport=static_cast<TechnoClass *>(static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Unit(unknown_79));
+        }
+        TechnoClass *at_destination=0;
+        if (unknown_494 && unknown_494->Kind_Of()==11) {
+            CellClass *destination_cell=&Map[unknown_494->Center_Coord()];
+            if (Type->VehicleThief) {
+                at_destination=static_cast<TechnoClass *>(destination_cell->Cell_Unit(true));
+                if (!at_destination) at_destination=static_cast<TechnoClass *>(destination_cell->Cell_Aircraft(true));
+                if (!at_destination) at_destination=static_cast<TechnoClass *>(destination_cell->Cell_Building());
+            } else {
+                at_destination=static_cast<TechnoClass *>(destination_cell->Cell_Building());
+                if (!at_destination) at_destination=static_cast<TechnoClass *>(destination_cell->Cell_Aircraft(true));
+                if (!at_destination) at_destination=static_cast<TechnoClass *>(destination_cell->Cell_Unit(true));
+            }
+        }
+        if (Get_Mission()==7 && transport && (unknown_494==transport || unknown_228==transport || (at_destination && transport==at_destination))) {
+            if (transport->unknown_34) transport->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+            if (transport->Kind_Of()==6) {
+                if (transport==static_cast<CellClass *>(Get_Cell_Ptr())->Cell_Building() && unknown_slot149(21)==1) {
+                    Limbo();
+                    unknown_slot150(2,transport);
+                    transport->Cargo.Attach(this);
+                    unknown_4cd9b0();
+                    return;
+                }
+            } else if (unknown_slot104()==transport->unknown_slot104() && transport==unknown_494) {
+                if (unknown_slot150(15,transport)==1) {
+                    unknown_6d6e50(0);
+                    unknown_79=false;
+                    Limbo();
+                    static_cast<FootClass *>(transport)->Unknown_004CCE80(this);
+                    Hidden();
+                    return;
+                }
+                Assign_Destination(0,true);
+                QueueMission(5,false);
+                Scatter(unknown_geometry_l,true,true);
+                return;
+            }
+        }
+        if (Get_Mission()==17 && Type->C4) {
+            BuildingClass *building=static_cast<BuildingClass *>(cell->Cell_Building());
+            if (building && building==unknown_494) {
+                if (building->unknown_34) building->unknown_34->Spring(1,this,unknown_geometry_k,false,0);
+                bool &going_to_blow=*reinterpret_cast<bool *>(reinterpret_cast<char *>(building)+0x5af);
+                if (building->Get_Mission()!=19 && !building->unknown_slot203()) {
+                    if (going_to_blow) {
+                        Assign_Destination(0,true);
+                        unknown_244=unknown_slot187(1);
+                        Scatter(building->Center_Coord(),true,true);
+                        return;
+                    }
+                    going_to_blow=true;
+                    double warning_delay=Rules->unknown_13b8*900.0;
+                    warning_delay*=0.5;
+                    building->Clicked_As_Target(int(warning_delay));
+                    *reinterpret_cast<CDTimerClass<FrameTimerClass> *>(reinterpret_cast<char *>(building)+0x420)=int(Rules->unknown_13b8*900.0);
+                    *reinterpret_cast<AbstractClass **>(reinterpret_cast<char *>(building)+0x438)=this;
+                }
+                unknown_4cd9b0();
+                unknown_slot252(false);
+                unknown_244=unknown_slot187(1);
+                Scatter(building->Center_Coord(),true,true);
+                return;
+            }
+            if (&Map[Center_Coord()]==unknown_494) {
+                Unknown_0047E2C0(CoordStruct(Coord),Rules->unknown_13a8,this,Rules->unknown_c74,true);
+                unknown_slot291();
+                Scatter(Adjacent_Cell(CoordStruct(Coord),Dir_To_8(unknown_2e0.Current())),true,true);
+                QueueMission(2,false);
+                if (!unknown_494 || Map[unknown_494->Center_Coord()].unknown_ec==2) Mark(1);
+                Unknown_0047E2C0(CoordStruct(Coord),Rules->unknown_13a8,static_cast<TechnoClass *>(0),Rules->unknown_c74,true);
+                Unknown_0047E2C0(CoordStruct(Coord),Rules->unknown_13a8,static_cast<TechnoClass *>(0),Rules->unknown_c74,true);
+                if (!unknown_7d) return;
+                Mark(1);
+            }
+        }
+        if (unknown_370) {
+            unknown_slot149(8);
+            if (Type->VoiceComment.Count()>1) Voc_Play_At(Type->VoiceComment[1],CoordStruct(Coord),0);
+            if (unknown_79) {
+                if ((cell->unknown_128 & 0x1c)==0x1c) reinterpret_cast<UnknownCellClass *>(cell)->Unknown_00476920(&unknown_geometry_l,true,true,true);
+            } else if ((cell->unknown_124 & 0x1c)==0x1c) reinterpret_cast<UnknownCellClass *>(cell)->Unknown_00476920(&unknown_geometry_l,true,true,false);
+        }
+        if (MissionQueue==-1 && !unknown_494 && !unknown_228 && !HasAnyLink()) unknown_slot261(false,true);
+        Commence();
+        unknown_slot263(false,false,false,0);
+        unknown_slot262(false,false,false,0);
+        Map.Unknown_0054A550(CoordStruct(Coord),0,unknown_1f4+3,0);
+        CellClass *current=&Map[CoordStruct(Coord)];
+        int land=current->unknown_ec;
+        if (!Locomotor.Checked()->Is_Moving() && !Type->C4 && !unknown_6d7910(14) && (land==3 || land==2) && (!unknown_79 || !current->IsUnderBridge)) {
+            int damage=Strength;
+            Take_Damage(&damage,0,Rules->unknown_c74,0,true,0);
+            return;
+        }
+    }
+    if (unknown_7d) FootClass::unknown_slot93(why);
+}
+#endif
+
 // void InfantryClass::Detach(AbstractClass *target, bool all) (0x00501CB0, slot 10)
 
 void InfantryClass::Detach(AbstractClass *target, bool all)

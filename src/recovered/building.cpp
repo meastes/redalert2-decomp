@@ -207,6 +207,82 @@ AnimClass *__fastcall Create_Animation_At_Object_00438b80(HouseClass *house,Abst
 }
 
 
+// Not exact (RA2_NON_MATCHING): Building_Player_Detector_Covers_Target_004386f0 at 0x004386F0, best score 82.58, 2026-11-13; differs: 265 instructions in the original, 263 in the draft (shape 97.35)
+#ifdef RA2_NON_MATCHING
+// bool __fastcall Building_Player_Detector_Covers_Target_004386f0(FootClass *object) (0x004386F0)
+// Tests the player's active psychic detectors against an unallied object's
+// target and the last entry of its navigation queue.
+static inline UnknownVector3 Detector_Offset(CoordStruct const &a, CoordStruct const &b)
+{
+    return UnknownVector3(a.X - b.X, a.Y - b.Y, a.Z - b.Z);
+}
+
+bool __fastcall Building_Player_Detector_Covers_Target_004386f0(FootClass *object)
+{
+    if (!unknown_player_a35db4->Is_Ally(object->House)) {
+    int count = unknown_player_a35db4->unknown_b0.Count();
+    for (int index = 0; index < count; ++index) {
+        BuildingClass *detector = unknown_player_a35db4->unknown_b0[index];
+        if (detector->unknown_slot195()) {
+            AbstractClass *target = object->unknown_228;
+            if (target != 0) {
+                if (target->AbstractFlags.IsTechno) {
+                    CoordStruct position = detector->Center_Coord();
+                    CoordStruct other = target->Center_Coord();
+                    UnknownVector3 offset = Detector_Offset(position, other);
+                    bool hit = offset.Length() <= detector->Type->PsychicDetectionRadius * 256;
+                    if (hit) {
+                        return hit;
+                    }
+                } else {
+                    bool hit = target->Kind_Of() == 11;
+                    if (hit) {
+                        CoordStruct position = detector->Center_Coord();
+                        CoordStruct other = ((CellClass *)target)->unknown_475d60();
+                        UnknownVector3 offset = Detector_Offset(position, other);
+                        hit = offset.Length() <= detector->Type->PsychicDetectionRadius * 256;
+                    }
+                    if (hit) {
+                        return hit;
+                    }
+                }
+            }
+            if (object != 0) {
+            bool const &is_foot = object->AbstractFlags.IsFoot;
+            if (is_foot) {
+                AbstractClass *nav = object->unknown_478.Count() == 0 ? object->unknown_494 : object->unknown_478[object->unknown_478.Count() - 1];
+                if (nav != 0) {
+                    bool hit = nav->Kind_Of() == 11;
+                    if (hit) {
+                        CoordStruct position = detector->Center_Coord();
+                        CoordStruct other = ((CellClass *)nav)->unknown_475d60();
+                        UnknownVector3 offset = Detector_Offset(position, other);
+                        double y = offset.Y;
+                        double z = offset.Z;
+                        double x = offset.X;
+                        hit = (int)unknown_sqrt_4ba410(x * x + z * z + y * y) <= detector->Type->PsychicDetectionRadius * 256;
+                        if (hit) {
+                            return hit;
+                        }
+                    } else if (nav->AbstractFlags.IsTechno) {
+                        CoordStruct position = detector->Center_Coord();
+                        CoordStruct other = nav->Center_Coord();
+                        UnknownVector3 offset = Detector_Offset(position, other);
+                        hit = offset.Length() <= detector->Type->PsychicDetectionRadius * 256;
+                        if (hit) {
+                            return hit;
+                        }
+                    }
+                }
+            }
+            }
+        }
+    }
+    }
+    return false;
+}
+#endif
+
 // BuildingClass::BuildingClass(NoInitClass const &noinit) (0x00438C20)
 // The loading constructor: rebuilds the stage and the two infantry lists,
 // which have no NoInitClass constructors.

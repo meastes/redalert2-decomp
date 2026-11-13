@@ -361,6 +361,62 @@ int ShipLocomotionClass::Is_Level()
 }
 
 
+// Not exact (RA2_NON_MATCHING): ShipLocomotionClass::Draw_Matrix at 0x00676010, best score 83.48, 2026-11-13; differs: 342 instructions in the original, 348 in the draft (shape 96.23)
+#ifdef RA2_NON_MATCHING
+// Matrix3D * __stdcall ShipLocomotionClass::Draw_Matrix(Matrix3D *matrix, int *key) (0x00676010, ILocomotion 9)
+#include "shared/fast_math.hpp"
+
+Matrix3D * __stdcall ShipLocomotionClass::Draw_Matrix(Matrix3D *matrix, int *key)
+{
+    Matrix3D transform;
+    Matrix3D rotation;
+    Matrix3D tilt;
+    if (!Is_Level()) {
+        transform.Make_Identity();
+        rotation.Make_Identity();
+        float length = LinkedTo->Techno_Type_Class()->unknown_330;
+        float width = LinkedTo->Techno_Type_Class()->unknown_338;
+        float roll_cos = Fast_Cos(LinkedTo->unknown_284);
+        float roll_sin = Fast_Sin(LinkedTo->unknown_284);
+        float pitch_cos = Fast_Cos(LinkedTo->unknown_280);
+        float pitch_sin = Fast_Sin(LinkedTo->unknown_280);
+        int lift = fabs(pitch_sin) * length + fabs(roll_sin) * width;
+        int y_shift = width - (int)(roll_cos * width);
+        int x_shift = length - (int)(pitch_cos * length);
+        if (LinkedTo->unknown_284 < 0.0f) {
+            y_shift = -y_shift;
+        }
+        if (LinkedTo->unknown_280 > 0.0f) {
+            x_shift = -x_shift;
+        }
+        transform.Translate_Z((float)lift);
+        rotation.Translate_X((float)y_shift);
+        rotation.Translate_Y((float)x_shift);
+        rotation.Rotate_X(LinkedTo->unknown_280);
+        rotation.Rotate_Y(LinkedTo->unknown_284);
+        if (key != 0) {
+            *key = -1;
+        }
+        Matrix3D temp;
+        Matrix3D body(*LocomotionClass::Draw_Matrix(&temp, key));
+        transform = transform * *unknown_675a60(&tilt) * body * rotation;
+    } else {
+        if (key != 0) {
+            if (*key != -1) {
+                int keybase = *key << 6;
+                *key = keybase;
+                *key += unknown_1c;
+            }
+        }
+        Matrix3D temp;
+        Matrix3D body(*LocomotionClass::Draw_Matrix(&temp, key));
+        transform = *unknown_675a60(&tilt) * body;
+    }
+    *matrix = transform;
+    return matrix;
+}
+#endif
+
 // Matrix3D * __stdcall ShipLocomotionClass::Shadow_Matrix(Matrix3D *matrix, int *key) (0x006764C0, ILocomotion 10)
 // The base shadow transform; the key is -1 (not cached) unless the unit is
 // level.

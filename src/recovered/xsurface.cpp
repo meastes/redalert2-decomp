@@ -268,6 +268,73 @@ bool XSurface::Unknown_Slot16(Rect const &, Point2D const &, Point2D const &, RG
 }
 
 
+// Not exact (RA2_NON_MATCHING): XSurface::Plot_Line at 0x00773F00, best score 99.44, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+#ifdef RA2_NON_MATCHING
+// bool XSurface::Plot_Line (0x00773F00, slot 17)
+bool XSurface::Plot_Line(Rect const &cliprect, Point2D const &startpoint, Point2D const &endpoint,
+                         void (__fastcall *plotter)(Point2D const &))
+{
+    Rect clip = cliprect.Intersect(Get_Rect());
+    Point2D start = Offset_Point(startpoint, clip);
+    Point2D end = Offset_Point(endpoint, clip);
+    if (!Clip_Line(start, end, clip)) return false;
+    if (start.X > end.X) {
+        Point2D temp = start;
+        start = end;
+        end = temp;
+    }
+    if (start.Y == end.Y) {
+        int width = end.X - start.X;
+        for (int index = 0; index <= width; ++index) {
+            plotter(Point2D(start.X + index, end.Y));
+        }
+    } else if (start.X == end.X) {
+        int height = abs(start.Y - end.Y);
+        int top = end.Y;
+        if (start.Y <= end.Y) top = start.Y;
+        for (int index = 0; index <= height; ++index) {
+            plotter(Point2D(start.X, top + index));
+        }
+    } else {
+        int x = start.X;
+        int step = 1;
+        int y = start.Y;
+        int dx = end.X - x;
+        int dy = end.Y - y;
+        if (dy < 0) step = -1;
+        dy = abs(dy);
+        int dx2 = dx * 2;
+        int dy2 = dy * 2;
+        if (dx > dy) {
+            int error = dy2 - dx;
+            int x2 = end.X;
+            int y2 = y;
+            for (int cursor = x; cursor <= x2; ++cursor) {
+                plotter(Point2D(cursor, y2));
+                if (error > 0) {
+                    error -= dx2;
+                    y2 += step;
+                }
+                error += dy2;
+            }
+        } else {
+            int error = dx2 - dy;
+            for (int index = 0; index <= dy; ++index) {
+                plotter(Point2D(x, y));
+                if (error > 0) {
+                    ++x;
+                    error -= dy2;
+                }
+                error += dx2;
+                y += step;
+            }
+        }
+    }
+    Unlock();
+    return true;
+}
+#endif
+
 // bool XSurface::Draw_Rect(Rect const &rect, int color) (0x00774100, slot 22)
 // Outlines rect clipped to the whole surface.
 
@@ -406,6 +473,164 @@ bool XSurface::Fill_Rect_Trans(Rect const &, RGBClass const &, unsigned int)
     return false;
 }
 
+
+// Not exact (RA2_NON_MATCHING): XSurface::Draw_Ellipse at 0x007746C0, best score 22.29, 2026-11-13; differs: 483 instructions in the original, 477 in the draft (shape 79.79)
+#ifdef RA2_NON_MATCHING
+bool XSurface::Draw_Ellipse(Point2D point, int radx, int rady, Rect cliprect, int color)
+{
+    Point2D pixel;
+    int pitch = Stride() >> 1;
+
+    int bottom = point.Y + rady;
+    if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width && bottom >= cliprect.Y && bottom < cliprect.Y + cliprect.Height) {
+        pixel.X = point.X;
+        pixel.Y = bottom;
+        Put_Pixel(pixel, color);
+    }
+
+    int top = point.Y - rady;
+    if (point.X >= cliprect.X && point.X < cliprect.X + cliprect.Width && top >= cliprect.Y && top < cliprect.Y + cliprect.Height) {
+        pixel.X = point.X;
+        pixel.Y = top;
+        Put_Pixel(pixel, color);
+    }
+
+    int rady_squared = rady * rady;
+    int radx_squared = radx * radx;
+    int product = rady * radx_squared;
+    int y = rady;
+    int xterm = 0;
+    int yterm = 2 * product;
+    int decision = radx_squared / 4 - product;
+
+    short *buffer = (short *)Lock();
+
+    int bottom_offset = pitch * bottom;
+    int top_offset = pitch * top;
+    int xleft = point.X;
+    short *bottom_right = &buffer[bottom_offset + point.X];
+    short *top_left = &buffer[top_offset + point.X];
+    short *top_right = &buffer[top_offset + point.X];
+    int xright = point.X;
+    short *bottom_left = &buffer[bottom_offset + point.X];
+
+    while (true) {
+        decision += rady_squared + xterm;
+        if (decision >= 0) {
+            yterm -= 2 * radx_squared;
+            decision -= yterm;
+            y--;
+
+            bottom_right -= pitch;
+            top_left += pitch;
+            top_right += pitch;
+            bottom_left -= pitch;
+        }
+        xterm += 2 * rady_squared;
+
+        xright++;
+        xleft--;
+
+        bottom_right++;
+        top_left--;
+        top_right++;
+        bottom_left--;
+
+        if (xterm >= yterm) {
+            break;
+        }
+        int ypos = y + point.Y;
+        if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *bottom_right = color;
+        }
+        ypos = point.Y - y;
+        if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *top_left = color;
+        }
+        ypos = point.Y - y;
+        if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *top_right = color;
+        }
+        ypos = point.Y + y;
+        if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *bottom_left = color;
+        }
+    }
+
+    xright = point.X + radx;
+    if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
+        pixel.X = xright;
+        pixel.Y = point.Y;
+        Put_Pixel(pixel, color);
+    }
+
+    xleft = point.X - radx;
+    if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && point.Y >= cliprect.Y && point.Y < cliprect.Y + cliprect.Height) {
+        pixel.X = xleft;
+        pixel.Y = point.Y;
+        Put_Pixel(pixel, color);
+    }
+
+    y = 0;
+    yterm = 0;
+    product = radx * rady_squared;
+    xterm = 2 * product;
+    int x = radx;
+    decision = rady_squared / 4 - product;
+
+    int left_offset = pitch * point.Y - radx;
+    int center_offset = pitch * point.Y;
+    xleft = point.X - radx;
+    bottom_right = &buffer[point.X + center_offset + radx];
+    top_left = &buffer[xleft + center_offset];
+    xright = point.X + radx;
+    top_right = &buffer[xright + center_offset];
+    bottom_left = &buffer[point.X + left_offset];
+
+    while (true) {
+        decision += radx_squared + yterm;
+        if (decision >= 0) {
+            xterm -= 2 * rady_squared;
+            decision -= xterm;
+            bottom_right--;
+            xright--;
+            top_left++;
+            xleft++;
+            top_right--;
+            bottom_left++;
+        }
+        yterm += 2 * radx_squared;
+        y++;
+
+        bottom_right += pitch;
+        top_left -= pitch;
+        top_right -= pitch;
+        bottom_left += pitch;
+
+        if (yterm > xterm) {
+            break;
+        }
+        int ypos = y + point.Y;
+        if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *bottom_right = color;
+        }
+        ypos = point.Y - y;
+        if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *top_left = color;
+        }
+        ypos = point.Y - y;
+        if (xright >= cliprect.X && xright < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *top_right = color;
+        }
+        ypos = point.Y + y;
+        if (xleft >= cliprect.X && xleft < cliprect.X + cliprect.Width && ypos >= cliprect.Y && ypos < cliprect.Y + cliprect.Height) {
+            *bottom_left = color;
+        }
+    }
+
+    return Unlock();
+}
+#endif
 
 // void XSurface::Fill_Circle (0x00774C90; TibSun xsurface.cpp Draw_Circle): fills the
 // circle with horizontal clipped lines, stepping the midpoint circle algorithm

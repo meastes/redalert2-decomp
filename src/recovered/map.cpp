@@ -2522,6 +2522,115 @@ void MapClass::Update_Cell_Zone_Constructively(Cell const &cell)
 }
 
 
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_0054FDA0 at 0x0054FDA0, best score 62.12, 2026-11-13; differs: 249 instructions in the original, 250 in the draft (shape 92.99)
+#ifdef RA2_NON_MATCHING
+// void MapClass::Compute_Zone_Connections() (0x0054FDA0)
+// TibSun Compute_Zone_Connections: rebuilds ZoneConnections (+0x4C) from a walk over every
+// cell. A tunnel cell with tunnel cells on both sides (east and west, or south and north)
+// records one connection to its tube's exit, from the lower numbered cell of the pair
+// (type 1). A bridge or train bridge cell at the starting subtile of its span walks along
+// the span's facing until it passes the far end subtile, then records a connection to the
+// cell before the end (type 0), passable unless a cell on the way was neither a bridge nor
+// under one; a walk that leaves the map first records nothing.
+int __fastcall unknown_cell_index_428a90(Cell const &cell);
+
+void MapClass::Compute_Zone_Connections()
+{
+    static int _bridge_subtiles1[] = {
+        7, 7, -1, 7, 7, -1, 4, 4,
+        4, 4,  4, 2, 2,  2, 2, 2
+    };
+    static int _facings[] = {
+        2, 2, -1, 4, 4, -1, 2, 2,
+        2, 2,  2, 4, 4,  4, 4, 4
+    };
+    static int _bridge_subtiles2[] = {
+        -1, -1, 4, -1, -1, 2, 4, 4,
+         4,  4, 4,  2,  2, 2, 2, 2
+    };
+
+    ZoneConnections.Clear();
+    Reset_Iterator();
+    CellClass *cptr = Iterate();
+
+    while (cptr != 0) {
+
+        if (!cptr->unknown_47b960() && !cptr->unknown_47b980()) {
+
+            if (cptr->Has_Tunnel()) {
+                if ((cptr->Adjacent_Cell(2).Has_Tunnel() && cptr->Adjacent_Cell(6).Has_Tunnel()) ||
+                    (cptr->Adjacent_Cell(4).Has_Tunnel() && cptr->Adjacent_Cell(0).Has_Tunnel())) {
+
+                    Cell cell = cptr->Get_Tunnel()->ExitCell;
+                    if (unknown_cell_index_428a90(cptr->MapCoords) < unknown_cell_index_428a90(cell)) {
+                        Cell exit = cptr->Get_Tunnel()->ExitCell;
+                        ZoneConnectionClass con;
+                        con.From = cptr->MapCoords;
+                        con.To = exit;
+                        con.unknown_08 = true;
+                        con.unknown_0c = 1;
+                        ZoneConnections.Add(con);
+                    }
+                }
+            }
+
+        } else {
+
+            int faceindex;
+            if (cptr->unknown_47b960()) {
+                faceindex = cptr->IsoTileIndex - unknown_tileset_a52c74;
+            } else {
+                faceindex = cptr->IsoTileIndex - unknown_tileset_a6cb68;
+            }
+
+            if (_bridge_subtiles1[faceindex] == (unsigned char)cptr->unknown_11a) {
+
+                bool crossed = false;
+                bool passable = true;
+                int facing = _facings[faceindex];
+
+                for (CellClass *bptr = &cptr->Adjacent_Cell(facing); ; bptr = &bptr->Adjacent_Cell(facing)) {
+
+                    if (In_Radar(bptr->MapCoords)) {
+
+                        if (!crossed) {
+                            int index;
+                            if (bptr->unknown_47b960()) {
+                                index = bptr->IsoTileIndex - unknown_tileset_a52c74;
+                            } else if (bptr->unknown_47b980()) {
+                                index = bptr->IsoTileIndex - unknown_tileset_a6cb68;
+                            } else {
+                                if (!bptr->IsUnderBridge) {
+                                    passable = false;
+                                }
+                                continue;
+                            }
+                            if (index != -1 && _bridge_subtiles2[index] == (unsigned char)bptr->unknown_11a) {
+                                crossed = true;
+                            }
+                            continue;
+                        }
+
+                    } else if (!crossed) {
+                        break;
+                    }
+
+                    ZoneConnectionClass con;
+                    con.From = cptr->MapCoords;
+                    con.To = bptr->Adjacent_Cell((facing - 4) & 7).MapCoords;
+                    con.unknown_08 = passable;
+                    con.unknown_0c = 0;
+                    ZoneConnections.Add(con);
+                    break;
+                }
+            }
+        }
+
+        cptr = Iterate();
+    }
+}
+#endif
+
 // int MapClass::Zone_Connection_Index(Cell const &cell, int distance, int start) (0x005500D0)
 // The first zone connection from start on whose +0x0C is 0 and whose
 // straight segment (From..To, along Y when the X are equal, else along X)
@@ -7340,6 +7449,173 @@ bool MapClass::Unknown_0055DCA0(Cell const &cell)
 }
 
 
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_0055DEF0 at 0x0055DEF0, best score 44.98, 2026-11-13; differs: 395 instructions in the original, 441 in the draft (shape 90.43)
+#ifdef RA2_NON_MATCHING
+// bool MapClass::Unknown_0055DEF0(Cell const &cell) (0x0055DEF0)
+// Tiberian Sun's Damage_Low_Bridge_EW: damages the three cells of an east/west
+// low bridge piece one step (0x5C -> 0x5D, 0x5E -> 0x5F, below 0x50 -> 0x50,
+// below 0x53 -> 0x64 destroyed), damages the pieces beside it (0x0055FCC0),
+// redraws the overlays, recalculates the cells and, once destroyed, springs the
+// span's triggers (0x0055EA50) and resets the zones. True when it gave way.
+extern Rect unknown_rect_839630;
+
+bool MapClass::Unknown_0055DEF0(Cell const &cell)
+{
+    CellClass *cellptr1 = &Map[cell];
+    CellClass *cellptr2 = &Map[cell - Cell(0, 1)];
+    CellClass *cellptr3 = &Map[cell + Cell(0, 1)];
+
+    int otype = cellptr1->OverlayIndex;
+    bool didwork = false;
+
+    Rect draw_rect = Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect());
+    Rect recalc_rect(0, 0, 0, 0);
+
+    do {
+        if (otype == 0x5c) {
+            cellptr2->OverlayIndex = 0x5d;
+            cellptr3->OverlayIndex = 0x5d;
+            cellptr1->OverlayIndex = 0x5d;
+            Damage_Low_Bridge_Piece_EW_0055FCC0(cell - Cell(1, 0));
+        } else if (otype == 0x5e) {
+            cellptr2->OverlayIndex = 0x5f;
+            cellptr3->OverlayIndex = 0x5f;
+            cellptr1->OverlayIndex = 0x5f;
+            Damage_Low_Bridge_Piece_EW_0055FCC0(cell + Cell(1, 0));
+        } else if (otype < 0x50) {
+            cellptr2->OverlayIndex = 0x50;
+            cellptr3->OverlayIndex = 0x50;
+            cellptr1->OverlayIndex = 0x50;
+            Damage_Low_Bridge_Piece_EW_0055FCC0(cell - Cell(1, 0));
+            Damage_Low_Bridge_Piece_EW_0055FCC0(cell + Cell(1, 0));
+        } else if (otype < 0x53) {
+            cellptr2->OverlayIndex = 0x64;
+            cellptr3->OverlayIndex = 0x64;
+            cellptr1->OverlayIndex = 0x64;
+            Map.Radar_Background(cellptr2->MapCoords);
+            Map.Radar_Background(cellptr3->MapCoords);
+            Map.Radar_Background(cellptr1->MapCoords);
+            Damage_Low_Bridge_Piece_EW_0055FCC0(cell - Cell(1, 0));
+            Damage_Low_Bridge_Piece_EW_0055FCC0(cell + Cell(1, 0));
+            Spring_Low_Bridge_Destroyed_EW(cell);
+            didwork = true;
+            recalc_rect = Rect(cell.X - 1, cell.Y - 1, 3, 3);
+        } else {
+            break;
+        }
+
+        draw_rect = Union(draw_rect, Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect())) - unknown_rect_839630.Top_Left();
+        unknown_tactical_83996c->Register_Dirty_Area(draw_rect, false);
+
+        cellptr1->Recalc_Attributes(-1);
+        cellptr2->Recalc_Attributes(-1);
+        cellptr3->Recalc_Attributes(-1);
+        cellptr1->Kill_Illegal_Occupiers();
+        cellptr2->Kill_Illegal_Occupiers();
+        cellptr3->Kill_Illegal_Occupiers();
+
+        if (didwork) {
+            Zone_Reset();
+        }
+
+        if (recalc_rect.Is_Valid()) {
+            Unknown_005687B0(recalc_rect);
+        }
+    } while (false);
+
+    return didwork;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_0055E410 at 0x0055E410, best score 52.93, 2026-11-13; differs: 395 instructions in the original, 440 in the draft (shape 90.78)
+#ifdef RA2_NON_MATCHING
+// bool MapClass::Unknown_0055E410(Cell const &cell) (0x0055E410)
+// north/south twin of 0x0055DEF0 (Damage_Low_Bridge_EW): piece 0x005601F0, spring 0x0055E930 (draft, Scout1029).
+extern Rect unknown_rect_839630;
+// ref ?Damage_Low_Bridge_Piece_NS_005601F0MapClassQAEXABVCellZ=0055fcc0
+// ref ?Spring_Low_Bridge_Destroyed_EWMapClassQAEXVCellZ=0055ea50
+// ref ?Overlay_Render_RectCellClassQBE?AVRectXZ=00474eb0
+// ref ?Overlay_Shadow_Render_RectCellClassQBE?AVRectXZ=00475100
+// ref ?Recalc_AttributesCellClassQAEXHZ=00472540
+// ref ?Unknown_0047CC10CellClassQAEXXZ=0047cc10
+// ref ??$UnionVRectYI?BVRectABV00Z=0045efe0
+// ref ??GRectPoint2DQBE?AU0ABU0Z=0047d040
+// ref ??0RectQAEABURectPoint2DHHZ=00453e40
+// ref ?Register_Dirty_AreaTacticalQAEXVRect_NZ=006a3020
+// ref ?unknown_tactical_83996c3PAVTacticalA=0083996c
+// ref ?unknown_rect_8396303VRectA=00839630
+// ref ?Unknown_00631570RadarClassQAEXABVCellZ=00631570
+// ref ?Unknown_0054EBD0MapClassQAEHXZ=0054ebd0
+// ref ?Unknown_005687B0MapClassQAEXABVRectZ=005687b0
+
+bool MapClass::Unknown_0055E410(Cell const &cell)
+{
+    CellClass *cellptr1 = &Map[cell];
+    CellClass *cellptr2 = &Map[cell - Cell(1, 0)];
+    CellClass *cellptr3 = &Map[cell + Cell(1, 0)];
+
+    int otype = cellptr1->OverlayIndex;
+    bool didwork = false;
+
+    Rect draw_rect = Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect());
+    Rect recalc_rect(0, 0, 0, 0);
+
+    do {
+        if (otype == 0x60) {
+            cellptr2->OverlayIndex = 0x61;
+            cellptr3->OverlayIndex = 0x61;
+            cellptr1->OverlayIndex = 0x61;
+            Damage_Low_Bridge_Piece_NS_005601F0(cell + Cell(0, 1));
+        } else if (otype == 0x62) {
+            cellptr2->OverlayIndex = 0x63;
+            cellptr3->OverlayIndex = 0x63;
+            cellptr1->OverlayIndex = 0x63;
+            Damage_Low_Bridge_Piece_NS_005601F0(cell - Cell(0, 1));
+        } else if (otype < 0x59) {
+            cellptr2->OverlayIndex = 0x59;
+            cellptr3->OverlayIndex = 0x59;
+            cellptr1->OverlayIndex = 0x59;
+            Damage_Low_Bridge_Piece_NS_005601F0(cell - Cell(0, 1));
+            Damage_Low_Bridge_Piece_NS_005601F0(cell + Cell(0, 1));
+        } else if (otype < 0x5c) {
+            cellptr2->OverlayIndex = 0x65;
+            cellptr3->OverlayIndex = 0x65;
+            cellptr1->OverlayIndex = 0x65;
+            Map.Radar_Background(cellptr2->MapCoords);
+            Map.Radar_Background(cellptr3->MapCoords);
+            Map.Radar_Background(cellptr1->MapCoords);
+            Damage_Low_Bridge_Piece_NS_005601F0(cell - Cell(0, 1));
+            Damage_Low_Bridge_Piece_NS_005601F0(cell + Cell(0, 1));
+            Spring_Low_Bridge_Destroyed_NS(cell);
+            didwork = true;
+            recalc_rect = Rect(cell.X - 1, cell.Y - 1, 3, 3);
+        } else {
+            break;
+        }
+
+        draw_rect = Union(draw_rect, Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect())) - unknown_rect_839630.Top_Left();
+        unknown_tactical_83996c->Register_Dirty_Area(draw_rect, false);
+
+        cellptr1->Recalc_Attributes(-1);
+        cellptr2->Recalc_Attributes(-1);
+        cellptr3->Recalc_Attributes(-1);
+        cellptr1->Kill_Illegal_Occupiers();
+        cellptr2->Kill_Illegal_Occupiers();
+        cellptr3->Kill_Illegal_Occupiers();
+
+        if (didwork) {
+            Zone_Reset();
+        }
+
+        if (recalc_rect.Is_Valid()) {
+            Unknown_005687B0(recalc_rect);
+        }
+    } while (false);
+
+    return didwork;
+}
+#endif
+
 // void MapClass::Spring_Low_Bridge_Destroyed_NS(Cell cell) (0x0055E930)
 // Springs the destruction triggers of a north/south low bridge (TibSun name):
 // the bridge's span runs from the last low bridge cell (0x00562930) north of
@@ -7500,6 +7776,184 @@ bool MapClass::Unknown_0055EDB0(Cell const &cell)
     return false;
 }
 
+
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_0055F020 at 0x0055F020, best score 44.98, 2026-11-13; differs: 395 instructions in the original, 441 in the draft (shape 90.43)
+#ifdef RA2_NON_MATCHING
+// bool MapClass::Unknown_0055F020(Cell const &cell) (0x0055F020)
+// east/west-set-2 twin of 0x0055DEF0 (Damage_Low_Bridge_EW): piece 0x005606D0, spring 0x0055FB90 (draft, Scout1029).
+extern Rect unknown_rect_839630;
+// ref ?Damage_Low_Bridge2_Piece_EW_005606D0MapClassQAEXABVCellZ=0055fcc0
+// ref ?Spring_Low_Bridge_Destroyed_EWMapClassQAEXVCellZ=0055ea50
+// ref ?Overlay_Render_RectCellClassQBE?AVRectXZ=00474eb0
+// ref ?Overlay_Shadow_Render_RectCellClassQBE?AVRectXZ=00475100
+// ref ?Recalc_AttributesCellClassQAEXHZ=00472540
+// ref ?Unknown_0047CC10CellClassQAEXXZ=0047cc10
+// ref ??$UnionVRectYI?BVRectABV00Z=0045efe0
+// ref ??GRectPoint2DQBE?AU0ABU0Z=0047d040
+// ref ??0RectQAEABURectPoint2DHHZ=00453e40
+// ref ?Register_Dirty_AreaTacticalQAEXVRect_NZ=006a3020
+// ref ?unknown_tactical_83996c3PAVTacticalA=0083996c
+// ref ?unknown_rect_8396303VRectA=00839630
+// ref ?Unknown_00631570RadarClassQAEXABVCellZ=00631570
+// ref ?Unknown_0054EBD0MapClassQAEHXZ=0054ebd0
+// ref ?Unknown_005687B0MapClassQAEXABVRectZ=005687b0
+
+bool MapClass::Unknown_0055F020(Cell const &cell)
+{
+    CellClass *cellptr1 = &Map[cell];
+    CellClass *cellptr2 = &Map[cell - Cell(0, 1)];
+    CellClass *cellptr3 = &Map[cell + Cell(0, 1)];
+
+    int otype = cellptr1->OverlayIndex;
+    bool didwork = false;
+
+    Rect draw_rect = Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect());
+    Rect recalc_rect(0, 0, 0, 0);
+
+    do {
+        if (otype == 0xdf) {
+            cellptr2->OverlayIndex = 0xe0;
+            cellptr3->OverlayIndex = 0xe0;
+            cellptr1->OverlayIndex = 0xe0;
+            Damage_Low_Bridge2_Piece_EW_005606D0(cell - Cell(1, 0));
+        } else if (otype == 0xe1) {
+            cellptr2->OverlayIndex = 0xe2;
+            cellptr3->OverlayIndex = 0xe2;
+            cellptr1->OverlayIndex = 0xe2;
+            Damage_Low_Bridge2_Piece_EW_005606D0(cell + Cell(1, 0));
+        } else if (otype < 0xd3) {
+            cellptr2->OverlayIndex = 0xd3;
+            cellptr3->OverlayIndex = 0xd3;
+            cellptr1->OverlayIndex = 0xd3;
+            Damage_Low_Bridge2_Piece_EW_005606D0(cell - Cell(1, 0));
+            Damage_Low_Bridge2_Piece_EW_005606D0(cell + Cell(1, 0));
+        } else if (otype < 0xd6) {
+            cellptr2->OverlayIndex = 0xe7;
+            cellptr3->OverlayIndex = 0xe7;
+            cellptr1->OverlayIndex = 0xe7;
+            Map.Radar_Background(cellptr2->MapCoords);
+            Map.Radar_Background(cellptr3->MapCoords);
+            Map.Radar_Background(cellptr1->MapCoords);
+            Damage_Low_Bridge2_Piece_EW_005606D0(cell - Cell(1, 0));
+            Damage_Low_Bridge2_Piece_EW_005606D0(cell + Cell(1, 0));
+            Unknown_0055FB90(cell);
+            didwork = true;
+            recalc_rect = Rect(cell.X - 1, cell.Y - 1, 3, 3);
+        } else {
+            break;
+        }
+
+        draw_rect = Union(draw_rect, Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect())) - unknown_rect_839630.Top_Left();
+        unknown_tactical_83996c->Register_Dirty_Area(draw_rect, false);
+
+        cellptr1->Recalc_Attributes(-1);
+        cellptr2->Recalc_Attributes(-1);
+        cellptr3->Recalc_Attributes(-1);
+        cellptr1->Kill_Illegal_Occupiers();
+        cellptr2->Kill_Illegal_Occupiers();
+        cellptr3->Kill_Illegal_Occupiers();
+
+        if (didwork) {
+            Zone_Reset();
+        }
+
+        if (recalc_rect.Is_Valid()) {
+            Unknown_005687B0(recalc_rect);
+        }
+    } while (false);
+
+    return didwork;
+}
+#endif
+
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_0055F540 at 0x0055F540, best score 52.93, 2026-11-13; differs: 395 instructions in the original, 440 in the draft (shape 90.78)
+#ifdef RA2_NON_MATCHING
+// bool MapClass::Unknown_0055F540(Cell const &cell) (0x0055F540)
+// north/south-set-2 twin of 0x0055DEF0 (Damage_Low_Bridge_EW): piece 0x00560C10, spring 0x0055FA60 (draft, Scout1029).
+extern Rect unknown_rect_839630;
+// ref ?Damage_Low_Bridge2_Piece_NS_00560C10MapClassQAEXABVCellZ=0055fcc0
+// ref ?Spring_Low_Bridge_Destroyed_EWMapClassQAEXVCellZ=0055ea50
+// ref ?Overlay_Render_RectCellClassQBE?AVRectXZ=00474eb0
+// ref ?Overlay_Shadow_Render_RectCellClassQBE?AVRectXZ=00475100
+// ref ?Recalc_AttributesCellClassQAEXHZ=00472540
+// ref ?Unknown_0047CC10CellClassQAEXXZ=0047cc10
+// ref ??$UnionVRectYI?BVRectABV00Z=0045efe0
+// ref ??GRectPoint2DQBE?AU0ABU0Z=0047d040
+// ref ??0RectQAEABURectPoint2DHHZ=00453e40
+// ref ?Register_Dirty_AreaTacticalQAEXVRect_NZ=006a3020
+// ref ?unknown_tactical_83996c3PAVTacticalA=0083996c
+// ref ?unknown_rect_8396303VRectA=00839630
+// ref ?Unknown_00631570RadarClassQAEXABVCellZ=00631570
+// ref ?Unknown_0054EBD0MapClassQAEHXZ=0054ebd0
+// ref ?Unknown_005687B0MapClassQAEXABVRectZ=005687b0
+
+bool MapClass::Unknown_0055F540(Cell const &cell)
+{
+    CellClass *cellptr1 = &Map[cell];
+    CellClass *cellptr2 = &Map[cell - Cell(1, 0)];
+    CellClass *cellptr3 = &Map[cell + Cell(1, 0)];
+
+    int otype = cellptr1->OverlayIndex;
+    bool didwork = false;
+
+    Rect draw_rect = Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect());
+    Rect recalc_rect(0, 0, 0, 0);
+
+    do {
+        if (otype == 0xe3) {
+            cellptr2->OverlayIndex = 0xe4;
+            cellptr3->OverlayIndex = 0xe4;
+            cellptr1->OverlayIndex = 0xe4;
+            Damage_Low_Bridge2_Piece_NS_00560C10(cell + Cell(0, 1));
+        } else if (otype == 0xe5) {
+            cellptr2->OverlayIndex = 0xe6;
+            cellptr3->OverlayIndex = 0xe6;
+            cellptr1->OverlayIndex = 0xe6;
+            Damage_Low_Bridge2_Piece_NS_00560C10(cell - Cell(0, 1));
+        } else if (otype < 0xdc) {
+            cellptr2->OverlayIndex = 0xdc;
+            cellptr3->OverlayIndex = 0xdc;
+            cellptr1->OverlayIndex = 0xdc;
+            Damage_Low_Bridge2_Piece_NS_00560C10(cell - Cell(0, 1));
+            Damage_Low_Bridge2_Piece_NS_00560C10(cell + Cell(0, 1));
+        } else if (otype < 0xdf) {
+            cellptr2->OverlayIndex = 0xe8;
+            cellptr3->OverlayIndex = 0xe8;
+            cellptr1->OverlayIndex = 0xe8;
+            Map.Radar_Background(cellptr2->MapCoords);
+            Map.Radar_Background(cellptr3->MapCoords);
+            Map.Radar_Background(cellptr1->MapCoords);
+            Damage_Low_Bridge2_Piece_NS_00560C10(cell - Cell(0, 1));
+            Damage_Low_Bridge2_Piece_NS_00560C10(cell + Cell(0, 1));
+            Unknown_0055FA60(cell);
+            didwork = true;
+            recalc_rect = Rect(cell.X - 1, cell.Y - 1, 3, 3);
+        } else {
+            break;
+        }
+
+        draw_rect = Union(draw_rect, Union(cellptr1->Overlay_Render_Rect(), cellptr1->Overlay_Shadow_Render_Rect())) - unknown_rect_839630.Top_Left();
+        unknown_tactical_83996c->Register_Dirty_Area(draw_rect, false);
+
+        cellptr1->Recalc_Attributes(-1);
+        cellptr2->Recalc_Attributes(-1);
+        cellptr3->Recalc_Attributes(-1);
+        cellptr1->Kill_Illegal_Occupiers();
+        cellptr2->Kill_Illegal_Occupiers();
+        cellptr3->Kill_Illegal_Occupiers();
+
+        if (didwork) {
+            Zone_Reset();
+        }
+
+        if (recalc_rect.Is_Valid()) {
+            Unknown_005687B0(recalc_rect);
+        }
+    } while (false);
+
+    return didwork;
+}
+#endif
 
 // void MapClass::Unknown_0055FA60(Cell cell) (0x0055FA60)
 // Springs the destruction triggers of a north/south low bridge (the overlays 0xCD..0xE8):
@@ -9662,6 +10116,42 @@ void MapClass::Set_WasUnderBridge_Flags()
 }
 
 
+// Not exact (RA2_NON_MATCHING): MapClass::Closest_Edge_Cell at 0x005689D0, best score 58.18, 2026-11-13; differs: 109 instructions in the original, 111 in the draft (shape 97.27)
+#ifdef RA2_NON_MATCHING
+// Cell MapClass::Closest_Edge_Cell(Cell const &cell, bool inset) (0x005689D0)
+// The cell on the local view's nearest edge to a cell (one cell inside it
+// when inset; TibSun Closest_Edge_Cell): the cell's local view point is
+// moved to the edge on the longer axis from the view's centre.
+extern "C" int __cdecl abs(int value);
+
+Cell MapClass::Unknown_005689D0(Cell const &cell, bool inset)
+{
+    Point2D point = Unknown_00547DB0(Point2D(cell.X, cell.Y));
+    point = point - MapLocalSize.Top_Left();
+
+    Point2D center(MapLocalSize.Width / 2, MapLocalSize.Height / 2);
+    int x = point.X - center.X;
+    int y = point.Y - center.Y;
+
+    if (abs(x) < abs(y)) {
+        if (point.X < center.X) {
+            point.X = inset ? 1 : 0;
+        } else {
+            point.X = inset ? MapLocalSize.Width - 1 : MapLocalSize.Width;
+        }
+    } else {
+        if (point.Y < center.Y) {
+            point.Y = inset ? 1 : 0;
+        } else {
+            point.Y = inset ? MapLocalSize.Height - 1 : MapLocalSize.Height;
+        }
+    }
+
+    point = Unknown_00547D70(point);
+    return(Cell(point.X, point.Y));
+}
+#endif
+
 // Cell MapClass::Clip_To_Map(Cell const &cell) (0x00568D60)
 // A cell moved inside the local view (TibSun Clip_To_Map): first onto the
 // view's diagonal band, then along the diagonal until 0x0055A660 accepts it
@@ -9811,6 +10301,147 @@ bool MapClass::Unknown_00569090(Cell *cell)
     return result;
 }
 
+
+// Not exact (RA2_NON_MATCHING): MapClass::Unknown_00569320 at 0x00569320, best score 99.49, 2026-11-13; differs: same instructions; registers, stack slots or operands differ
+#ifdef RA2_NON_MATCHING
+// MapClass::Unknown_00569320: whether a bridge repair hut's bridge is intact (hypothesis).
+extern short unknown_bridge_entry_x_7e0514[];
+extern short unknown_bridge_entry_y_7e0534[];
+extern int unknown_bridge_facings_7e0554[];
+
+
+static inline bool Is_Hut1(int overlay)
+{
+    return overlay == 0x64 || overlay == 0x65;
+}
+
+static inline bool Is_Hut2(int overlay)
+{
+    return overlay == 0xE7 || overlay == 0xE8;
+}
+
+static inline bool Is_Span_EW(int overlay, int base)
+{
+    return (overlay >= base && overlay <= base + 8) || (overlay >= base + 0x12 && overlay <= base + 0x15) || overlay == base + 0x1A;
+}
+
+bool MapClass::Unknown_00569320(Cell const &cell)
+{
+    bool found = false;
+    bool second_low_bridge = false;
+    CellClass *cellptr = 0;
+    int offset = -1;
+    for (int y = -2; y < 3; ++y) {
+        for (int x = -2; x < 3; ++x) {
+            int tile = Map[Cell(Cell(x, y) + cell)].IsoTileIndex;
+            if (tile >= unknown_tileset_a6cb68 && tile < unknown_tileset_a6cb68 + 16) {
+                found = true;
+                cellptr = &Map[Cell(Cell(x, y) + cell)];
+                offset = tile - unknown_tileset_a6cb68;
+            } else if (tile >= unknown_tileset_a52c74 && tile < unknown_tileset_a52c74 + 16) {
+                found = true;
+                cellptr = &Map[Cell(Cell(x, y) + cell)];
+                offset = tile - unknown_tileset_a52c74;
+            } else {
+                if (Unknown_00562930(Cell(x, y) + cell)) {
+                    found = false;
+                    second_low_bridge = false;
+                    cellptr = &Map[Cell(Cell(x, y) + cell)];
+                } else if (Unknown_00562980(Cell(x, y) + cell)) {
+                    found = false;
+                    second_low_bridge = true;
+                    cellptr = &Map[Cell(Cell(x, y) + cell)];
+                }
+            }
+        }
+    }
+    switch (found) {
+    case false:
+        if (cellptr != 0) {
+        if (second_low_bridge) {
+            int overlay = cellptr->OverlayIndex;
+            if (Is_Span_EW(overlay, 0xCD)) {
+                for (Cell walk2 = cellptr->MapCoords; ; walk2 -= Cell(1, 0)) {
+                    if (!Unknown_00562980(walk2)) break;
+                    int overlay = Map[walk2].OverlayIndex;
+                    if (overlay == 0xE7 || overlay == 0xE8) return true;
+                }
+                for (Cell scan2 = cellptr->MapCoords; ; scan2.X++) {
+                    if (!Unknown_00562980(scan2)) break;
+                    int overlay = Map[scan2].OverlayIndex;
+                    if (overlay == 0xE7 || overlay == 0xE8) return true;
+                }
+            } else {
+                for (Cell scan = cellptr->MapCoords; ; scan.Y++) {
+                    if (!Unknown_00562980(scan)) break;
+                    int overlay = Map[scan].OverlayIndex;
+                    if (overlay == 0xE7 || overlay == 0xE8) return true;
+                }
+                for (Cell walk = cellptr->MapCoords; ; walk -= Cell(0, 1)) {
+                    if (!Unknown_00562980(walk)) break;
+                    int overlay = Map[walk].OverlayIndex;
+                    if (overlay == 0xE7 || overlay == 0xE8) return true;
+                }
+            }
+        } else {
+            int overlay = cellptr->OverlayIndex;
+            if (Is_Span_EW(overlay, 0x4A)) {
+                for (Cell walk2 = cellptr->MapCoords; ; walk2 -= Cell(1, 0)) {
+                    if (!Unknown_00562930(walk2)) break;
+                    int overlay = Map[walk2].OverlayIndex;
+                    if (overlay == 0x64 || overlay == 0x65) return true;
+                }
+                for (Cell scan2 = cellptr->MapCoords; ; scan2.X++) {
+                    if (!Unknown_00562930(scan2)) break;
+                    int overlay = Map[scan2].OverlayIndex;
+                    if (overlay == 0x64 || overlay == 0x65) return true;
+                }
+            } else {
+                for (Cell scan = cellptr->MapCoords; ; scan.Y++) {
+                    if (!Unknown_00562930(scan)) break;
+                    int overlay = Map[scan].OverlayIndex;
+                    if (overlay == 0x64 || overlay == 0x65) return true;
+                }
+                for (Cell walk = cellptr->MapCoords; ; walk -= Cell(0, 1)) {
+                    if (!Unknown_00562930(walk)) break;
+                    int overlay = Map[walk].OverlayIndex;
+                    if (overlay == 0x64 || overlay == 0x65) return true;
+                }
+            }
+        }
+        }
+        break;
+    default:
+        IsometricTileTypeClass *type = IsoTileTypes[cellptr->IsoTileIndex];
+        int subtile = (unsigned char)cellptr->unknown_11a;
+        Cell topleft = cellptr->MapCoords - Cell(subtile % type->unknown_2b4, subtile / type->unknown_2b4);
+        Cell search = topleft + Cell(unknown_bridge_entry_x_7e0514[offset], unknown_bridge_entry_y_7e0534[offset]);
+        int dir = unknown_bridge_facings_7e0554[offset];
+        if (dir != -1) {
+            Cell entry = search;
+            while (true) {
+                int index = Zone_Connection_Index(search, 3, 0);
+                if (index < 0) break;
+                if (!ZoneConnections[index].unknown_08) return true;
+                ZoneConnectionClass *con = &ZoneConnections[index];
+Cell next;
+if (con->From == entry) {
+entry = con->To;
+                    next = Adjacent_Cell(entry, dir);
+} else {
+ if (con->To != entry) return true;
+entry = con->From;
+                    next = Adjacent_Cell(entry, dir);
+}
+search = next;
+
+            }
+        }
+        break;
+    }
+    return false;
+}
+#endif
 
 // bool MapClass::Check_Map() (0x00569B60)
 // A debug consistency check of the zone tables (TibSun MapClass::Check_Map): for every
