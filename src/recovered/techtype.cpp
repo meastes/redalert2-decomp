@@ -1051,6 +1051,10 @@ CoordStruct TechnoTypeClass::Damage_Smoke_Offset() const
 // then operator delete when bit 0 of the flags is set.
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<ParticleSystemTypeClass *>::TypeList, default constructor (0x006DF7C0; vtable 0x007AD144).
+
+
 // void TypeList<ParticleSystemTypeClass *>::Save(IStream *stream) (0x006DF7F0)
 // TechnoType.cpp's copy of TypeList<T>::Save (shared/techno_type.hpp),
 // called by TechnoTypeClass::Save for the particle-system lists.

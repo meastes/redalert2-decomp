@@ -425,6 +425,10 @@ unsigned long __stdcall HouseTypeClass::Release()
 // after the unit's last member (the inlined destructor, then operator delete).
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<AircraftTypeClass *>::TypeList, default constructor (0x004FA630; vtable 0x007A30B8).
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<InfantryTypeClass *>::Clear (0x004FA570; TypeList<InfantryTypeClass *> vtable 0x007a30f8 slot 3).
 // DynamicVectorClass<InfantryTypeClass *>::ID_pointer (0x004FA5A0; TypeList<InfantryTypeClass *> vtable 0x007a30f8 slot 5).
@@ -435,6 +439,24 @@ unsigned long __stdcall HouseTypeClass::Release()
 // DynamicVectorClass<AircraftTypeClass *>::Clear (0x004FA660; TypeList<AircraftTypeClass *> vtable 0x007a30b8 slot 3).
 // DynamicVectorClass<AircraftTypeClass *>::ID_pointer (0x004FA690; TypeList<AircraftTypeClass *> vtable 0x007a30b8 slot 5).
 // VectorClass<AircraftTypeClass *>::Fetch (0x004FA6B0; VectorClass<AircraftTypeClass *> vtable 0x007a3158 slot 6).
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<InfantryTypeClass *> scalar deleting destructor (0x004FA6C0; vtable 0x007A30F8 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A3118. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x00652E90.
+// TypeList<UnitTypeClass *> scalar deleting destructor (0x004FA710; vtable 0x007A30D8 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A3138. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x00652DC0.
+// TypeList<AircraftTypeClass *> scalar deleting destructor (0x004FA760; vtable 0x007A30B8 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x007A3158. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x004FA630.
 
 
 // VectorClass<InfantryTypeClass *> scalar deleting destructor (0x004FA7B0): instantiated in the HouseType unit by HouseTypeClass::Read_INI's
@@ -510,6 +532,10 @@ unsigned long __stdcall HouseTypeClass::Release()
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<AircraftTypeClass *>::Resize (0x004FB2E0; TypeList<AircraftTypeClass *> vtable 0x007a30b8 slot 2).
 // DynamicVectorClass<AircraftTypeClass *>::ID_object (0x004FB3E0; TypeList<AircraftTypeClass *> vtable 0x007a30b8 slot 4).
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<AircraftTypeClass *>::TypeList, copy constructor (0x004FB410; vtable 0x007A30B8).
 
 
 // HouseTypeClass::QueryInterface adjustor thunk for IRTTITypeInfo (0x004FB6B0)

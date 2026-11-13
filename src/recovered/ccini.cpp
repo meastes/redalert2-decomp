@@ -1424,6 +1424,10 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
 // its own (shared/sha_pipe.hpp).
 
 
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<int>::TypeList, copy constructor (0x0046CBF0; vtable 0x0079D9F4).
+
+
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
 // DynamicVectorClass<int>::Clear (0x0046CC80; TypeList<int> vtable 0x0079d9f4 slot 3).
 // DynamicVectorClass<int>::ID_pointer (0x0046CCB0; TypeList<int> vtable 0x0079d9f4 slot 5).
@@ -1431,6 +1435,14 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
 // DynamicVectorClass<TechnoTypeClass *>::Clear (0x0046CCE0; TypeList<TechnoTypeClass *> vtable 0x0079da34 slot 3).
 // DynamicVectorClass<TechnoTypeClass *>::ID_pointer (0x0046CD10; TypeList<TechnoTypeClass *> vtable 0x0079da34 slot 5).
 // VectorClass<TechnoTypeClass *>::Fetch (0x0046CD30; VectorClass<TechnoTypeClass *> vtable 0x0079da14 slot 6).
+
+
+// TypeList members this unit emits by its own use of its type lists (bodies: shared/type_list.hpp):
+// TypeList<int> scalar deleting destructor (0x0046CDD0; vtable 0x0079D9F4 slot 0).
+// Layout and behaviour: shared/type_list.hpp. ~TypeList is implicit; the
+// expanded ~VectorClass stores the VectorClass vtable 0x0079D9D4. The
+// constructor below only makes the unit emit the vtable and with it this
+// destructor; it is the copy at 0x0050B0F0.
 
 
 // VectorClass<int> copy constructor (0x0046CFA0): instantiated in the CCINI unit by the CCINIClass list readers
