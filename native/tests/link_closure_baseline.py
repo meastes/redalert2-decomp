@@ -12,6 +12,12 @@ counts and the symbols), naming every new symbol.
   link_closure_baseline.py --build <native build dir>          check (ctest native-link-closure)
   link_closure_baseline.py --build <native build dir> --write  record the current set as the baseline
   link_closure_baseline.py --self-test                         the check fails on a grown set and passes otherwise
+  link_closure_baseline.py --build <win build dir> --target windows   the Windows cross build against the same baseline
+
+The Windows cross build (README "Windows build") names its symbols in the Mach-O spelling,
+but a parameter the sources declare as intptr_t/uintptr_t (an LPARAM, a WPARAM) mangles as
+long long there (Win64 is LLP64) and as long on the Mac: --target windows compares the
+demangled names with "long long" read as "long", so the same set passes on both.
 
 A shrinking set passes and says so; record it with --write in the same commit that
 removes the symbols, so the baseline only ever moves down.
@@ -33,10 +39,19 @@ def load_report(build):
     return json.loads(path.read_text())
 
 
-def compare(report, baseline):
+def symbol_key(s):
+    return s['symbol']
+
+
+def windows_key(s):
+    """A Windows symbol and its Mac namesake: Win64's long long is the Mac's 64-bit long."""
+    return s['name'].replace('long long', 'long')
+
+
+def compare(report, baseline, key=symbol_key):
     """Returns (ok, lines)."""
-    now = {s['symbol']: s for s in report['symbols']}
-    was = {s['symbol']: s for s in baseline['symbols']}
+    now = {key(s): s for s in report['symbols']}
+    was = {key(s): s for s in baseline['symbols']}
     new = sorted(set(now) - set(was))
     gone = sorted(set(was) - set(now))
     lines = []
@@ -53,7 +68,7 @@ def compare(report, baseline):
         ok = False
         lines.append('%d new undefined symbol(s) (each is a trap or a zero placeholder now):' % len(new))
         for s in new:
-            lines.append('  + %s  [%s]  %s' % (now[s]['name'], now[s]['cls'], s))
+            lines.append('  + %s  [%s]  %s' % (now[s]['name'], now[s]['cls'], now[s]['symbol']))
     if gone:
         lines.append('%d symbol(s) no longer undefined; lower the baseline with --write:' % len(gone))
         for s in gone[:40]:
@@ -85,11 +100,21 @@ def self_test():
     swapped = {'total': 2, 'by_class': {'c-function': 1, 'cxx-function': 1},
                'symbols': [base['symbols'][0], {'symbol': '__Z1cj', 'name': 'c(unsigned int)', 'cls': 'cxx-function'}]}
     shrunk = {'total': 1, 'by_class': {'c-function': 1}, 'symbols': base['symbols'][:1]}
+    # The Windows spelling of b(long) (Win64: long long) is the same symbol; c() is new.
+    base_l = {'total': 1, 'by_class': {'cxx-function': 1},
+              'symbols': [{'symbol': '__Z1bl', 'name': 'b(long)', 'cls': 'cxx-function'}]}
+    win_same = {'total': 1, 'by_class': {'cxx-function': 1},
+                'symbols': [{'symbol': '__Z1bx', 'name': 'b(long long)', 'cls': 'cxx-function'}]}
+    win_swapped = {'total': 1, 'by_class': {'cxx-function': 1},
+                   'symbols': [{'symbol': '__Z1cx', 'name': 'c(unsigned int)', 'cls': 'cxx-function'}]}
     checks = [('same', same, True), ('grown', grown, False), ('swapped', swapped, False), ('shrunk', shrunk, True)]
     bad = 0
-    for name, report, want in checks:
-        ok, lines = compare(report, base)
-        named = any('c(unsigned int)' in l for l in lines)
+    for name, report, want, b, key in [c + (base, symbol_key) for c in checks] + [
+            ('windows same', win_same, True, base_l, windows_key),
+            ('windows swapped', win_swapped, False, base_l, windows_key),
+            ('windows spelling without --target', win_same, False, base_l, symbol_key)]:
+        ok, lines = compare(report, b, key)
+        named = name == 'windows spelling without --target' or any('c(unsigned int)' in l for l in lines)
         if ok != want or (not want and not named):
             bad += 1
             print('self-test %s: ok=%s want %s; %s' % (name, ok, want, lines))
@@ -109,6 +134,8 @@ def main():
     ap.add_argument('--baseline', default=str(BASELINE))
     ap.add_argument('--write', action='store_true', help='record the current set as the baseline')
     ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('--target', choices=('macos', 'windows'), default='macos',
+                    help='windows: the cross build\'s set, long long read as long (see above)')
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -120,7 +147,7 @@ def main():
         print('link-closure baseline written: %d undefined %s' % (report['total'], report['by_class']))
         return 0
     baseline = json.loads(Path(a.baseline).read_text())
-    ok, lines = compare(report, baseline)
+    ok, lines = compare(report, baseline, windows_key if a.target == 'windows' else symbol_key)
     print('link-closure baseline: %d undefined (baseline %d) %s' % (report['total'], baseline['total'],
                                                                    'ok' if ok else 'GREW'))
     for l in lines:
