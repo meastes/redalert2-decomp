@@ -3268,6 +3268,61 @@
    "file": "native/link/behaviour_r32_mapseed.cpp",
    "source": "src/recovered/classes/MapSeedClass/00579750.cpp (seed scaffolding)",
    "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map's message GUI:MapSaved; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)"
+  },
+  {
+   "entry": "0x004CDA80",
+   "name": "FootClass::unknown_slot269() (clears the pending order)",
+   "symbol": "__ZN9FootClass15unknown_slot269Ev",
+   "origin_class": "unmatched (player path)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_c3_attack_move.cpp",
+   "source": "src/recovered/004cda80.cpp (seed scaffolding)",
+   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed."
+  },
+  {
+   "entry": "0x004CDAA0",
+   "name": "FootClass::unknown_slot270() (an order is pending)",
+   "symbol": "__ZN9FootClass15unknown_slot270Ev",
+   "origin_class": "unmatched (player path)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_c3_attack_move.cpp",
+   "source": "src/recovered/004cdaa0.cpp (seed scaffolding)",
+   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed."
+  },
+  {
+   "entry": "0x004CDAB0",
+   "name": "FootClass::unknown_slot271() (the pending order was resumed, +0x4C1)",
+   "symbol": "__ZN9FootClass15unknown_slot271Ev",
+   "origin_class": "unmatched (player path)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_c3_attack_move.cpp",
+   "source": "src/recovered/004cdab0.cpp (seed scaffolding)",
+   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed."
+  },
+  {
+   "entry": "0x004CDAC0",
+   "name": "FootClass::unknown_slot272() (the pending order kind)",
+   "symbol": "__ZN9FootClass15unknown_slot272Ev",
+   "origin_class": "unmatched (player path)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_c3_attack_move.cpp",
+   "source": "src/recovered/004cdac0.cpp (seed scaffolding)",
+   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed."
+  },
+  {
+   "entry": "0x004CDBD0",
+   "name": "FootClass::unknown_slot276() (the pending order is an attack-move)",
+   "symbol": "__ZN9FootClass15unknown_slot276Ev",
+   "origin_class": "unmatched (player path)",
+   "plan": "behaviour rewrite",
+   "exact": false,
+   "file": "native/link/behaviour_c3_attack_move.cpp",
+   "source": "src/recovered/004cdbd0.cpp (seed scaffolding)",
+   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed."
   }
  ]
 }
