@@ -4,8 +4,8 @@
     "id": "population-4477",
     "inventory_sha256": "134d101f4a4915cb9c9993d3d4644472ef01bf524518112ff6d8e4d471101e6f",
     "gaps_sha256": "8c2bf3130b18f4cbf98214cd6aab040a8aec75de84fafd10d7a88e8bb212c7d8",
-    "historical_population_sha256": "2ac5e6f1d65e9140f0db3cc04a5d7f273097ee593242e4c1c999edfcf20f233f",
-    "historical_acceptance_sha256": "1e8a4997588ff43a6d1ff4f1b0af2f75aa743ba4386f1e63eb92c99917047dbf"
+    "historical_population_sha256": "2643e2d892ef0d42db8f8e1c622ced014eac430b0827811223faa5141f74b516",
+    "historical_acceptance_sha256": "81192e4a24f776511e5b16181178a58e5752c41ddb15c1015c664fe7ce0d6bfe"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5435,10 +5435,10 @@
     "?get@Storage_730470@@QAEPAXIPAI@Z": 7537776,
     "?get@Storage_7304c0@@QAEPAXIPAI@Z": 7537856,
     "?get@Leaf_734100@@QAEXXZ": 7553280,
-    "?get@Leaf_7348a0@@QAEXI@Z": 7555232,
-    "?get@Leaf_7354a0@@QAEXI@Z": 7558304,
-    "?get@Leaf_7354b0@@QAEXI@Z": 7558320,
-    "?get@Leaf_7354c0@@QAEIXZ": 7558336,
+    "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z": 7555232,
+    "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z": 7558304,
+    "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z": 7558320,
+    "?Get_Port_Handle@WinModemClass@@QAEPAXXZ": 7558336,
     "?get@Leaf_735670@@QAEXXZ": 7558768,
     "?get@Leaf_735b10@@QAEIXZ": 7559952,
     "?get@Leaf_735b20@@QAEIXZ": 7559968,

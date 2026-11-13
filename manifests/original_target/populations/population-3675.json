@@ -4,8 +4,8 @@
     "id": "population-3675",
     "inventory_sha256": "8d1b45474afd9ec345a912473613db763c887c4557db7dc025d12219669cbc2e",
     "gaps_sha256": "64bd87b6ba4b194094225bcacaa6562eb1034927d7c08c310257405d7923f7f0",
-    "historical_population_sha256": "d472f5f02ec222213c35ed95c241ff3060b3c5d895cd561e4769fd0f160cb5fd",
-    "historical_acceptance_sha256": "2f36dd8ffe15bc704afcf6d747ad4daa8e73fbf905eb791d09532effb1c2cdd9"
+    "historical_population_sha256": "9562a549ad2d75466eb9f2136cd791aa53e53dd66b9ccdf988fc7df03d8b2893",
+    "historical_acceptance_sha256": "e19522e6893a60a68c3d69c54d2723bd312c503fb57d87b9f9965dd3749df16f"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -8631,10 +8631,10 @@
     "?Find_Or_Make@WeaponTypeClass@@SIPAV1@PBD@Z": 7552672,
     "??0WeaponTypeClass@@QAE@PBD@Z": 7548576,
     "?get@Leaf_734100@@QAEXXZ": 7553280,
-    "?get@Leaf_7348a0@@QAEXI@Z": 7555232,
-    "?get@Leaf_7354a0@@QAEXI@Z": 7558304,
-    "?get@Leaf_7354b0@@QAEXI@Z": 7558320,
-    "?get@Leaf_7354c0@@QAEIXZ": 7558336,
+    "?Set_Modem_Dial_Type@WinModemClass@@UAEXH@Z": 7555232,
+    "?Set_Echo_Function@WinModemClass@@UAEXP6IXD@Z@Z": 7558304,
+    "?Set_Abort_Function@WinModemClass@@UAEXP6AHXZ@Z": 7558320,
+    "?Get_Port_Handle@WinModemClass@@QAEPAXXZ": 7558336,
     "?get@Leaf_735670@@QAEXXZ": 7558768,
     "?get@Leaf_735b10@@QAEIXZ": 7559952,
     "?get@Leaf_735b20@@QAEIXZ": 7559968,
