@@ -133,6 +133,46 @@ bool UnknownPairKey::operator==(UnknownPairKey const &other) const
 }
 
 
+// 0x005de970: function not yet identified
+//
+// Body: 3 bytes (frozen inventory bound).
+// Referenced from 0 sites.
+// Ghidra prototype: undefined4 __fastcall unknown_hash_key_005de970(undefined4 *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005de970 {
+
+unsigned int __fastcall unknown_hash_key_005de970(unsigned int *key)
+{
+    return *key;
+}
+
+}  // namespace seed_005de970
+
+
+// 0x005de980: function not yet identified
+//
+// Body: 7 bytes (frozen inventory bound).
+// Referenced from 1 site (computed call).
+// Ghidra prototype: int __fastcall unknown_product_005de980(int *param_1)
+//
+// Types and names are Ghidra placeholders;
+// rename and retype as the purpose becomes known.
+//
+
+namespace seed_005de980 {
+
+int __fastcall unknown_product_005de980(int *pair)
+{
+    return pair[1] * *pair;
+}
+
+}  // namespace seed_005de980
+
+
 // The ownrdraw window table at 0x00A73688 as wlib's chained dictionary (shared/wol_dictionary.hpp:
 // thresholds 0.2/0.8, 128 buckets), keyed by window: its dynamic initializer (0x005DE9C0) inlines the
 // constructor and registers the atexit destructor (0x005DEA60, the next draft), which inlines the

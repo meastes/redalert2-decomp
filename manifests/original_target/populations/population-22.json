@@ -4,8 +4,8 @@
     "id": "population-22",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "fc491a93adcd49a62ae199caad76cf7fff9e4553116a461478335a50bacdd82b",
-    "historical_population_sha256": "a0e62e57819bdbf51c4ac85930cb12a388bfbc08217ec76a72bce4467e6d1660",
-    "historical_acceptance_sha256": "6e42d0f540644349eac521a60090b9ce0e9c942e9d3c817ddc0988734140ed44"
+    "historical_population_sha256": "a76e046b6d7ca3d57d790608746a9ff4fa0ff4b1139b46dc6a8ee474f2f83943",
+    "historical_acceptance_sha256": "31b66e269569d3598f671937d89ac78f8233f3a4113df0a63db65582d5a2a398"
   },
   "references": {
     "_table_42b510": 7980284,
@@ -2341,129 +2341,6 @@
       "source": "src/recovered/classes/VectorClass_UnitTypeClass_ptr/004fb610.cpp",
       "source_sha256": "5ab11e761f9164f0d0eb386f9b805352bcf7358fe105a5779192d1d3b3434e5a",
       "source_order": 2462,
-      "population": "population-22",
-      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 5828448,
-      "method": "58ef60",
-      "symbol": "?get@Storage_58ef60@@QAEPAXIPAI@Z",
-      "symbol_prefix": "?get@Storage_58ef60@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 74,
-      "body_sha256": "d608b74eafba7d54f393ac2059a941ccec329fe2e0bb742f1bf685552929e80b",
-      "padding_bytes": 6,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "a19a5a2ccd88ae9ac61484f515a161b7f91a873e78632133ee758e8de5fe104f",
-      "relocations": [
-        {
-          "offset": 26,
-          "kind": 6,
-          "symbol": "_table_58ef60",
-          "target": 8019376,
-          "addend": 0,
-          "resolved": 8019376
-        },
-        {
-          "offset": 54,
-          "kind": 20,
-          "symbol": "_storage_58ef60",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2044029
-        }
-      ],
-      "source": "src/recovered/classes/VectorClass_MapRegionClass_ptr/0058ef60.cpp",
-      "source_sha256": "f7c1e319dd2c567f5c19c6277d51e93770c545a928fa7938ff60467f4d6c6384",
-      "source_order": 3419,
-      "population": "population-22",
-      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 5828672,
-      "method": "58f040",
-      "symbol": "?get@Storage_58f040@@QAEPAXIPAI@Z",
-      "symbol_prefix": "?get@Storage_58f040@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 74,
-      "body_sha256": "413a937089aac215fc84eba583d46715d644eb0cbca4efeeb6c3c6d2635ed15a",
-      "padding_bytes": 6,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "61568ef9dd8b661b298c4e890e37eb3411f84cc13350530b019805d776ddf6f0",
-      "relocations": [
-        {
-          "offset": 26,
-          "kind": 6,
-          "symbol": "_table_58f040",
-          "target": 8018360,
-          "addend": 0,
-          "resolved": 8018360
-        },
-        {
-          "offset": 54,
-          "kind": 20,
-          "symbol": "_storage_58f040",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2043805
-        }
-      ],
-      "source": "src/recovered/classes/VectorClass_CellClass_ptr/0058f040.cpp",
-      "source_sha256": "32974e20555cb0c093294dbfeea1f360a17d15c07a03460b260bc9b1668f2327",
-      "source_order": 3421,
-      "population": "population-22",
-      "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
-      "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"
-    },
-    {
-      "entry": 5829136,
-      "method": "58f210",
-      "symbol": "?get@Storage_58f210@@QAEPAXIPAI@Z",
-      "symbol_prefix": "?get@Storage_58f210@@",
-      "options": [
-        "/O2",
-        "/Ob2",
-        "/G5",
-        "/Gy"
-      ],
-      "body_bytes": 74,
-      "body_sha256": "9bd42b2707b7ee299f9fd7351364a45a7a2c2eda611753e93347ae5cfd99463e",
-      "padding_bytes": 6,
-      "full_extent_bytes": 80,
-      "full_extent_sha256": "70529d090ea920c4865aa3b31f64a209c1f96b46d3f3e9337336809611cec52b",
-      "relocations": [
-        {
-          "offset": 26,
-          "kind": 6,
-          "symbol": "_table_58f210",
-          "target": 8019564,
-          "addend": 0,
-          "resolved": 8019564
-        },
-        {
-          "offset": 54,
-          "kind": 20,
-          "symbol": "_storage_58f210",
-          "target": 7872535,
-          "addend": 0,
-          "resolved": 2043341
-        }
-      ],
-      "source": "src/recovered/classes/VectorClass__WIN32_FIND_DATAA_ptr/0058f210.cpp",
-      "source_sha256": "b015e40ea2cc74f5f86777f467a5c184700a5debeb5a0ef9c01797b30dc8f734",
-      "source_order": 3422,
       "population": "population-22",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function"

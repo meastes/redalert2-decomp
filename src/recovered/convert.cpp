@@ -2071,6 +2071,236 @@ void BlitTransZRemapXlatZReadWrite<unsigned short>::BlitForward(void *target, vo
 }
 
 
+// BlitPlainXlat<unsigned char>::BlitBackward (0x004862E0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitPlainXlat<unsigned char>::BlitBackward(void *target, void const *source, int length,
+                                                int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransXlat<unsigned char>::BlitBackward (0x00486350): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransXlat<unsigned char>::BlitBackward(void *target, void const *source, int length,
+                                                int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransZRemapXlat<unsigned char>::BlitBackward (0x004863D0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransZRemapXlat<unsigned char>::BlitBackward(void *target, void const *source, int length,
+                                                      int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransRemapDest<unsigned char>::BlitBackward (0x00486440): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransRemapDest<unsigned char>::BlitBackward(void *target, void const *source, int length,
+                                                     int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransRemapXlat<unsigned char>::BlitBackward (0x004864C0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransRemapXlat<unsigned char>::BlitBackward(void *target, void const *source, int length,
+                                                     int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitPlainXlat<unsigned short>::BlitBackward (0x00486ED0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitPlainXlat<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                 int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransZRemapXlat<unsigned short>::BlitBackward (0x00486F50): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransZRemapXlat<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                       int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransDarken<unsigned short>::BlitBackward (0x00486FC0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransDarken<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                   int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent75<unsigned short>::BlitBackward (0x00487050): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent75<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                     int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent50<unsigned short>::BlitBackward (0x004870E0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent50<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                     int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent25<unsigned short>::BlitBackward (0x00487170): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent25<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                     int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitPlainXlatZRead<unsigned short>::BlitBackward (0x00487200): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitPlainXlatZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                      int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransXlatZRead<unsigned short>::BlitBackward (0x004872A0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransXlatZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                      int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransZRemapXlatZRead<unsigned short>::BlitBackward (0x00487360): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransZRemapXlatZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                            int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransDarkenZRead<unsigned short>::BlitBackward (0x004873F0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransDarkenZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                        int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent75ZRead<unsigned short>::BlitBackward (0x004874B0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent75ZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                          int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent25ZRead<unsigned short>::BlitBackward (0x00487630): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent25ZRead<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                          int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent75ZReadWarp<unsigned short>::BlitBackward (0x00487700): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent75ZReadWarp<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                              int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent50ZReadWarp<unsigned short>::BlitBackward (0x004877D0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent50ZReadWarp<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                              int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent25ZReadWarp<unsigned short>::BlitBackward (0x004878A0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent25ZReadWarp<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                              int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitPlainXlatZReadWrite<unsigned short>::BlitBackward (0x00487940): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitPlainXlatZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                           int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransXlatZReadWrite<unsigned short>::BlitBackward (0x004879F0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransXlatZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                           int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransZRemapXlatZReadWrite<unsigned short>::BlitBackward (0x00487AB0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransZRemapXlatZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                                 int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
 // 0x00487ae0: function not yet identified
 //
 // Body: 109 bytes (frozen inventory bound).
@@ -4486,6 +4716,86 @@ void RLEBlitTransLucent25AlphaZReadWrite<unsigned short>::Blit(void *target, voi
 }
 
 
+// BlitTransDarkenZReadWrite<unsigned short>::BlitBackward (0x00487B50): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransDarkenZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                             int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent75ZReadWrite<unsigned short>::BlitBackward (0x00487C20): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent75ZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                               int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent50ZReadWrite<unsigned short>::BlitBackward (0x00487CF0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent50ZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                               int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransLucent25ZReadWrite<unsigned short>::BlitBackward (0x00487DC0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransLucent25ZReadWrite<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                               int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTransXlatMultWriteAlpha<unsigned short>::BlitBackward (0x00488490): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransXlatMultWriteAlpha<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                               int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTranslucentWriteAlpha<unsigned short>::BlitBackward (0x004886C0): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTranslucentWriteAlpha<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                             int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTranslucent50NonzeroAlpha<unsigned short>::BlitBackward (0x00488780): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTranslucent50NonzeroAlpha<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                                 int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
+// BlitTranslucent50ZeroAlpha<unsigned short>::BlitBackward (0x00488840): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTranslucent50ZeroAlpha<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                              int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
+
+
 // 0x0048c790: function not yet identified
 //
 // Owner: BlitTransXlat<unsigned short>, virtual slot 0 (vtable +0x0) (from RTTI/vtables).
@@ -6092,6 +6402,16 @@ unsigned int * Owner_0048d930::scalar_deleting_destructor_0048d930(unsigned char
 }
 
 }  // namespace seed_0048d930
+
+
+// BlitTransXlat<unsigned short>::BlitBackward (0x00486210): the backward entry forwards through the virtual forward
+// slot, with zero as the last argument.
+template <>
+void BlitTransXlat<unsigned short>::BlitBackward(void *target, void const *source, int length,
+                                                 int a, void *b, void *c, int d) const
+{
+    BlitForward(target, source, length, a, b, c, d, 0);
+}
 
 
 // Container members this unit emits by its own use of its lists (bodies: shared/vector_class.hpp):
