@@ -3570,7 +3570,7 @@ int CellClass::Bounce_Direction(CoordStruct const &xorigin) const
 //
 // Body: 13 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_00479c90(int param_1)
+// Ghidra prototype: void Inc_Drawer_Ref_Count_00479c90(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -3578,9 +3578,9 @@ int CellClass::Bounce_Direction(CoordStruct const &xorigin) const
 
 namespace seed_00479c90 {
 
-void __stdcall FUN_00479c90(int param_1)
+void __stdcall Inc_Drawer_Ref_Count_00479c90(int drawer)
 {
-    *(int *)(param_1 + 0x194) = *(int *)(param_1 + 0x194) + 1;
+    *(int *)(drawer + 0x194) = *(int *)(drawer + 0x194) + 1;
     return;
 }
 
@@ -3591,7 +3591,7 @@ void __stdcall FUN_00479c90(int param_1)
 //
 // Body: 22 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: void FUN_00479ca0(int param_1)
+// Ghidra prototype: void Dec_Drawer_Ref_Count_00479ca0(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -3599,12 +3599,12 @@ void __stdcall FUN_00479c90(int param_1)
 
 namespace seed_00479ca0 {
 
-extern "C" char DAT_00a40958;
+extern "C" char GameActive_00a40958;
 
-void __stdcall FUN_00479ca0(int param_1)
+void __stdcall Dec_Drawer_Ref_Count_00479ca0(int drawer)
 {
-    if (DAT_00a40958 != '\0') {
-        *(int *)(param_1 + 0x194) = *(int *)(param_1 + 0x194) + -1;
+    if (GameActive_00a40958 != '\0') {
+        *(int *)(drawer + 0x194) = *(int *)(drawer + 0x194) + -1;
     }
     return;
 }
@@ -3705,7 +3705,7 @@ bool CellClass::Is_Near_Tunnel_ES()
 //
 // Body: 5 bytes (frozen inventory bound).
 // Referenced from 2 sites (unconditional call).
-// Ghidra prototype: undefined1 FUN_0047a120(void)
+// Ghidra prototype: undefined1 Can_Enter_Tunnel_0047a120(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -3713,7 +3713,7 @@ bool CellClass::Is_Near_Tunnel_ES()
 
 namespace seed_0047a120 {
 
-unsigned char __stdcall FUN_0047a120(int unused_0)
+unsigned char __stdcall Can_Enter_Tunnel_0047a120(int unused_0)
 {
     return 1;
 }
@@ -4549,7 +4549,7 @@ bool CellClass::Is_House_Bit(int house) const
 //
 // Body: 17 bytes (frozen inventory bound).
 // Referenced from 19 sites (unconditional call).
-// Ghidra prototype: bool __thiscall FUN_0047c2e0(int param_1,int param_2)
+// Ghidra prototype: bool __thiscall Is_Sensed_0047c2e0(int param_1,int param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -4557,12 +4557,12 @@ bool CellClass::Is_House_Bit(int house) const
 
 namespace seed_0047c2e0 {
 
-struct Owner_0047c2e0 { bool FUN_0047c2e0(int param_2); };
+struct Owner_0047c2e0 { bool Is_Sensed_0047c2e0(int house); };
 
-bool Owner_0047c2e0::FUN_0047c2e0(int param_2)
+bool Owner_0047c2e0::Is_Sensed_0047c2e0(int house)
 {
-    int param_1 = (int)this;
-    return 0 < *(short *)(param_1 + 0x7c + param_2 * 2);
+    int self = (int)this;
+    return 0 < *(short *)(self + 0x7c + house * 2);
 }
 
 }  // namespace seed_0047c2e0
@@ -4572,7 +4572,7 @@ bool Owner_0047c2e0::FUN_0047c2e0(int param_2)
 //
 // Body: 20 bytes (frozen inventory bound).
 // Referenced from 4 sites (unconditional call).
-// Ghidra prototype: bool __thiscall FUN_0047c300(int param_1,int param_2)
+// Ghidra prototype: bool __thiscall Is_Disguise_Sensed_0047c300(int param_1,int param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -4580,12 +4580,12 @@ bool Owner_0047c2e0::FUN_0047c2e0(int param_2)
 
 namespace seed_0047c300 {
 
-struct Owner_0047c300 { bool FUN_0047c300(int param_2); };
+struct Owner_0047c300 { bool Is_Disguise_Sensed_0047c300(int house); };
 
-bool Owner_0047c300::FUN_0047c300(int param_2)
+bool Owner_0047c300::Is_Disguise_Sensed_0047c300(int house)
 {
-    int param_1 = (int)this;
-    return 0 < *(short *)(param_1 + 0xac + param_2 * 2);
+    int self = (int)this;
+    return 0 < *(short *)(self + 0xac + house * 2);
 }
 
 }  // namespace seed_0047c300
@@ -4608,19 +4608,19 @@ void CellClass::Clear_House_Bit(int house)
 
 
 class Leaf_47c360 { public: void get(unsigned int a1); };
-void Leaf_47c360::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0x7c) = (*(unsigned short*)(ecx + eax*2 + 0x7c)) + 1; }
+void Leaf_47c360::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int index; unsigned int spare; index = a1; *(unsigned short*)(self + index*2 + 0x7c) = (*(unsigned short*)(self + index*2 + 0x7c)) + 1; }
 
 
 class Leaf_47c370 { public: void get(unsigned int a1); };
-void Leaf_47c370::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0x7c) = (*(unsigned short*)(ecx + eax*2 + 0x7c)) - 1; }
+void Leaf_47c370::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int index; unsigned int spare; index = a1; *(unsigned short*)(self + index*2 + 0x7c) = (*(unsigned short*)(self + index*2 + 0x7c)) - 1; }
 
 
 class Leaf_47c380 { public: void get(unsigned int a1); };
-void Leaf_47c380::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0xac) = (*(unsigned short*)(ecx + eax*2 + 0xac)) + 1; }
+void Leaf_47c380::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int index; unsigned int spare; index = a1; *(unsigned short*)(self + index*2 + 0xac) = (*(unsigned short*)(self + index*2 + 0xac)) + 1; }
 
 
 class Leaf_47c390 { public: void get(unsigned int a1); };
-void Leaf_47c390::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned short*)(ecx + eax*2 + 0xac) = (*(unsigned short*)(ecx + eax*2 + 0xac)) - 1; }
+void Leaf_47c390::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int index; unsigned int spare; index = a1; *(unsigned short*)(self + index*2 + 0xac) = (*(unsigned short*)(self + index*2 + 0xac)) - 1; }
 
 
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -4708,7 +4708,7 @@ void CellClass::unknown_47c8a0()
 //
 // Body: 39 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void __fastcall FUN_0047c900(int param_1)
+// Ghidra prototype: void __fastcall Unshroud_0047c900(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -4716,11 +4716,11 @@ void CellClass::unknown_47c8a0()
 
 namespace seed_0047c900 {
 
-void __fastcall FUN_0047c900(int param_1)
+void __fastcall Unshroud_0047c900(int self)
 {
-    *(unsigned int *)(param_1 + 300) = *(unsigned int *)(param_1 + 300) | 0x18;
-    if (0 < *(int *)(param_1 + 0x130)) {
-        *(unsigned int *)(param_1 + 0x140) = *(unsigned int *)(param_1 + 0x140) | 0x20;
+    *(unsigned int *)(self + 300) = *(unsigned int *)(self + 300) | 0x18;
+    if (0 < *(int *)(self + 0x130)) {
+        *(unsigned int *)(self + 0x140) = *(unsigned int *)(self + 0x140) | 0x20;
     }
     return;
 }
@@ -4866,7 +4866,7 @@ bool CellClass::Can_Build_Here() const
 
 
 class Leaf_47ce30 { public: void get(unsigned int a1); };
-void Leaf_47ce30::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = a1; *(unsigned int*)(ecx + 0xf8) = eax; }
+void Leaf_47ce30::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int value; unsigned int spare; value = a1; *(unsigned int*)(self + 0xf8) = value; }
 
 
 class Leaf_47ce40 { public: unsigned int get(); };
@@ -4899,7 +4899,7 @@ int CellClass::unknown_47ce70() const
 //
 // Body: 19 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void __thiscall FUN_0047cea0(int param_1,double param_2)
+// Ghidra prototype: void __thiscall RadLevel_Increase_0047cea0(int param_1,double param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -4907,12 +4907,12 @@ int CellClass::unknown_47ce70() const
 
 namespace seed_0047cea0 {
 
-struct Owner_0047cea0 { void FUN_0047cea0(double param_2); };
+struct Owner_0047cea0 { void RadLevel_Increase_0047cea0(double amount); };
 
-void Owner_0047cea0::FUN_0047cea0(double param_2)
+void Owner_0047cea0::RadLevel_Increase_0047cea0(double amount)
 {
-    int param_1 = (int)this;
-    *(double *)(param_1 + 0xf0) = param_2 + *(double *)(param_1 + 0xf0);
+    int self = (int)this;
+    *(double *)(self + 0xf0) = amount + *(double *)(self + 0xf0);
     return;
 }
 
@@ -4947,7 +4947,7 @@ bool CellClass::Set_unknown_e0(void *value)
 
 
 class Leaf_47cf70 { public: unsigned int get(unsigned int a1); };
-unsigned int Leaf_47cf70::get(unsigned int a1) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0xb; return eax; }
+unsigned int Leaf_47cf70::get(unsigned int a1) { unsigned int self = (unsigned int)this; unsigned int result; unsigned int spare; result = 0xb; return result; }
 
 
 class Leaf_47cf80 { public: unsigned int get(); };

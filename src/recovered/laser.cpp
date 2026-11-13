@@ -415,7 +415,7 @@ void LaserDrawClass::Draw_House_Color()
 //
 // Body: 1 bytes (frozen inventory bound).
 // Referenced from 1 site (data).
-// Ghidra prototype: void FUN_00534340(void)
+// Ghidra prototype: void unknown_empty_00534340(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -423,7 +423,7 @@ void LaserDrawClass::Draw_House_Color()
 
 namespace seed_00534340 {
 
-void  FUN_00534340(void)
+void  unknown_empty_00534340(void)
 {
     return;
 }

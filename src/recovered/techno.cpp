@@ -1314,11 +1314,11 @@ bool TechnoClass::Unlimbo(CoordStruct const *coord, int dir)
 
 namespace seed_006c48d0 {
 
-extern "C" unsigned int DAT_00839848;
+extern "C" unsigned int Rule_00839848;
 
 int __stdcall Get_Sight_Bonus_006c48d0(int type)
 {
-    return (*(int *)(type + 8) / *(int *)(DAT_00839848 + 0x1324)) * 10;
+    return (*(int *)(type + 8) / *(int *)(Rule_00839848 + 0x1324)) * 10;
 }
 
 }  // namespace seed_006c48d0
@@ -2090,7 +2090,7 @@ bool TechnoClass::unknown_slot158()
 // the same form written in place.
 // The local sparks vector holds const ParticleSystemTypeClass pointers (original RTTI);
 // const_cast bridges the existing mutable ParticleSystemClass constructor contract only.
-namespace seed_00496ce0 { void __fastcall FUN_00496ce0(int timer); }
+namespace seed_00496ce0 { void __fastcall End_Count_00496ce0(int timer); }
 extern double const unknown_random_scale_79c280;
 static inline bool Is_Foot(AbstractClass const *object)
 {
@@ -2170,7 +2170,7 @@ void TechnoClass::AI()
         }
         unknown_100=turret;
     }
-    if (unknown_2a8.Has_Ended()) seed_00496ce0::FUN_00496ce0(reinterpret_cast<int>(&unknown_2a8));
+    if (unknown_2a8.Has_Ended()) seed_00496ce0::End_Count_00496ce0(reinterpret_cast<int>(&unknown_2a8));
     if (unknown_376) --unknown_376;
     if (unknown_228 && unknown_404) {
         if (Mission==0 || Mission==7 || Mission==13 || Mission==14 || Mission==16 || Mission==18 || Mission==19 || Mission==20 || Mission==22 || Mission==23 || Mission==28 || Mission==24) unknown_slot220(0);
@@ -8399,7 +8399,7 @@ bool TechnoClass::unknown_slot208(ObjectClass *target)
 //
 // Body: 14 bytes (frozen inventory bound).
 // Referenced from 6 sites (data, unconditional call).
-// Ghidra prototype: bool __fastcall FUN_006d8e80(int param_1)
+// Ghidra prototype: bool __fastcall Is_Immobilized_006d8e80(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -8407,7 +8407,7 @@ bool TechnoClass::unknown_slot208(ObjectClass *target)
 
 namespace seed_006d8e80 {
 
-bool __fastcall FUN_006d8e80(int self)
+bool __fastcall Is_Immobilized_006d8e80(int self)
 {
     return 0 < *(int *)(self + 0x3fc);
 }

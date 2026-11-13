@@ -4,8 +4,8 @@
     "id": "population-3086",
     "inventory_sha256": "1b0f08704985a5c887d5a3123ae136b12c4132fef2da335fa4bc52ae9cd6ddf9",
     "gaps_sha256": "dd769c12d95f36cb69acf3ce86e15d5f183ffbc16f4cc157d2377276e2ae2484",
-    "historical_population_sha256": "168f6e0430eec4df6e6774db96553410d089d26d63155cbaaec038ec541d0796",
-    "historical_acceptance_sha256": "a22620faddc0ca206b8c273ff1ac8f70cd778377195634218dc66ee292be6237"
+    "historical_population_sha256": "0f41b0a5214be829f43c5e1bd0daf602c1394b85f081fd6704617d5e1a0051a1",
+    "historical_acceptance_sha256": "3adb6fda4c29e3af2085345c4aaaa1d7a2ed16108dbc017d28276f8484d23245"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -3053,14 +3053,14 @@
     "_DAT_008559f0": 8739312,
     "_unknown_list_00a35d0c": 10706188,
     "_unknown_list_00a35d64": 10706276,
-    "_DAT_00a3d290": 10736272,
-    "_DAT_00a3d298": 10736280,
+    "_Scen_00a3d290": 10736272,
+    "_Session_00a3d298": 10736280,
     "_DAT_00a3d560": 10736992,
     "_DAT_00a3d564": 10736996,
     "_unknown_lobby_players_00a3fa80": 10746496,
     "_unknown_lobby_00a3fa94": 10746516,
     "_player_slots_00a3fa98": 10746520,
-    "_DAT_00a40d2c": 10751276,
+    "_Frame_00a40d2c": 10751276,
     "_DAT_00a4149c": 10753180,
     "_audio_file_lock_00a52268": 10822248,
     "_audio_file_cursor_x_00a5229c": 10822300,

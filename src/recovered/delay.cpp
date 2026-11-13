@@ -241,7 +241,7 @@ void __fastcall FUN_00496c60(int param_1)
 //
 // Body: 38 bytes (frozen inventory bound).
 // Referenced from 1 site (unconditional call).
-// Ghidra prototype: void __fastcall FUN_00496ce0(int param_1)
+// Ghidra prototype: void __fastcall End_Count_00496ce0(int param_1)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -249,7 +249,7 @@ void __fastcall FUN_00496c60(int param_1)
 
 namespace seed_00496ce0 {
 
-void __fastcall FUN_00496ce0(int param_1)
+void __fastcall End_Count_00496ce0(int param_1)
 {
     if (*(char *)(param_1 + 0x18) != '\0') {
         if (*(char *)(param_1 + 0x19) != '\0') {

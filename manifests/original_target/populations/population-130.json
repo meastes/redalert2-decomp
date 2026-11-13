@@ -4,8 +4,8 @@
     "id": "population-130",
     "inventory_sha256": "11605ca7bd7a86cd6779f3df89ebb87136fa2eb6d722fa5d4283f703f27df88a",
     "gaps_sha256": "173cd90943a9cc60add2a2f81535f16c248e658fc9dc2cd583b8c89c664be23b",
-    "historical_population_sha256": "399883ef4f2e2388a4afa333a93663edeb18d7049b75e6cbc91e87ff241300e2",
-    "historical_acceptance_sha256": "acda1f1cf7c58f20da40e0c8075cb13b2b1b597674c07601f537d00906a6d451"
+    "historical_population_sha256": "aeb4bd5235bf083c97527d7eeb541f950975cb3b7987504a8baa1d6b50dc61b1",
+    "historical_acceptance_sha256": "e99061e63622521cdb75c155422f1078c9652e17bbd937fc5ed4dee3bde5d569"
   },
   "references": {
     "_DAT_00839980": 8624512,
@@ -21,7 +21,7 @@
     "?FUN_004ba060@": 4956256,
     "?FUN_00781d3b@": 7871803,
     "?FUN_0052e700@": 5433088,
-    "?FUN_00534340@": 5456704,
+    "?unknown_empty_00534340@": 5456704,
     "?FUN_00537d40@": 5471552,
     "_MapCellStride_0084e804": 8710148,
     "_map_generation_cells_00a70a24": 10947108,
@@ -445,7 +445,7 @@
     "?FUN_00781d3b@seed_005d5f40@@YAXI@Z": 7871803,
     "??0PlanningMemberClass@@QAE@XZ": 6359008,
     "?unknown_return_zero_007646b0@seed_007646b0@@YGIHHH@Z": 7751344,
-    "?FUN_00534340@seed_00534340@@YAXXZ": 5456704,
+    "?unknown_empty_00534340@seed_00534340@@YAXXZ": 5456704,
     "??1MSAnim@@UAE@XZ": 5949072,
     "??_7MSAnim@@6B@": 8023356,
     "??_GMSAnim@@UAEPAXI@Z": 5962912,

@@ -203,7 +203,7 @@ WideString FlagGameOption::Describe(rc_ptr<WDTTerritory> const &territory, WideS
 //
 // Body: 5 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined4 FUN_00728970(void)
+// Ghidra prototype: undefined4 unknown_return_zero_00728970(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -211,7 +211,7 @@ WideString FlagGameOption::Describe(rc_ptr<WDTTerritory> const &territory, WideS
 
 namespace seed_00728970 {
 
-unsigned int __stdcall FUN_00728970(int unused_0)
+unsigned int __stdcall unknown_return_zero_00728970(int unused_0)
 {
     return 0;
 }

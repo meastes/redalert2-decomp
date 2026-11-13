@@ -29,7 +29,7 @@
 //
 // Body: 3 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined1 FUN_00639960(void)
+// Ghidra prototype: undefined1 unknown_return_false_00639960(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -37,7 +37,7 @@
 
 namespace seed_00639960 {
 
-unsigned char  FUN_00639960(void)
+unsigned char  unknown_return_false_00639960(void)
 {
     return 0;
 }
@@ -487,7 +487,7 @@ bool __fastcall Create_Reinforcement(TeamTypeClass *teamtype, FootClass *object,
 //
 // Body: 5 bytes (frozen inventory bound).
 // Referenced from 0 sites.
-// Ghidra prototype: undefined1 FUN_0063a680(void)
+// Ghidra prototype: undefined1 unknown_return_false_0063a680(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -495,7 +495,7 @@ bool __fastcall Create_Reinforcement(TeamTypeClass *teamtype, FootClass *object,
 
 namespace seed_0063a680 {
 
-unsigned char __stdcall FUN_0063a680(int unused_0, int unused_1, int unused_2)
+unsigned char __stdcall unknown_return_false_0063a680(int unused_0, int unused_1, int unused_2)
 {
     return 0;
 }

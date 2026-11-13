@@ -2306,11 +2306,11 @@ bool SidebarClass::StripClass::Unknown_006816D0(FactoryClass *factory, int type,
 namespace seed_006816b0 {
 
 struct Callee_0059f250 { unsigned int Override_Mouse_Shape_0059f250(int mouse_shape, char wsmall); };
-extern "C" unsigned int DAT_008324e0;
+extern "C" unsigned int Map_008324e0;
 
 unsigned int __stdcall FUN_006816b0(int unused_0, int unused_1)
 {
-    ((Callee_0059f250*)(&DAT_008324e0))->Override_Mouse_Shape_0059f250((int)(0), (char)(0));
+    ((Callee_0059f250*)(&Map_008324e0))->Override_Mouse_Shape_0059f250((int)(0), (char)(0));
     return 1;
 }
 

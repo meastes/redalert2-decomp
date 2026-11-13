@@ -90,7 +90,7 @@ __asm__(".globl _unknown_int_839628\n.set _unknown_int_839628, _unknown_int_8396
 __asm__(".globl _unknown_int_83962c\n.set _unknown_int_83962c, _unknown_int_839620 + 12\n");  // member X.Height (+0xC original)
 alignas(16) unsigned char ra2_bss_0069[32] __asm__("_unknown_ini_8396d0");  // 0x008396D0 unknown_ini_8396d0 (?unknown_ini_8396d0@@3PAVCCINIClass@@A)
 alignas(16) unsigned char ra2_bss_0070[48] __asm__("_Rules");  // 0x00839848 Rules (?Rules@@3PAVRulesClass@@A)
-__asm__(".globl _DAT_00839848\n.set _DAT_00839848, _Rules\n");  // same address: DAT_00839848
+__asm__(".globl _Rule_00839848\n.set _Rule_00839848, _Rules\n");  // same address: Rule_00839848
 alignas(16) unsigned char ra2_bss_0071[16] __asm__("_unknown_surface_839944");  // 0x00839944 unknown_surface_839944 (?unknown_surface_839944@@3PAVSurface@@A)
 alignas(16) unsigned char ra2_bss_0072[16] __asm__("_unknown_surface_839948");  // 0x00839948 unknown_surface_839948 (?unknown_surface_839948@@3PAVSurface@@A)
 alignas(16) unsigned char ra2_bss_0073[16] __asm__("_unknown_surface_839950");  // 0x00839950 unknown_surface_839950 (?unknown_surface_839950@@3PAVSurface@@A)
@@ -281,8 +281,8 @@ alignas(16) unsigned char ra2_bss_0214[16] __asm__("_unknown_a3d23c");  // 0x00A
 __asm__(".globl _unknown_max_ahead_frame2_a3d23c\n.set _unknown_max_ahead_frame2_a3d23c, _unknown_a3d23c\n");  // same address: unknown_max_ahead_frame2_a3d23c
 alignas(16) unsigned char ra2_bss_0215[16] __asm__("_unknown_a3d258");  // 0x00A3D258 unknown_a3d258 (?unknown_a3d258@@3HA)
 __asm__(".globl _unknown_max_ahead_frame1_a3d258\n.set _unknown_max_ahead_frame1_a3d258, _unknown_a3d258\n");  // same address: unknown_max_ahead_frame1_a3d258
-alignas(16) unsigned char ra2_bss_0216[16] __asm__("_DAT_00a3d290");  // 0x00A3D290 DAT_00a3d290
-__asm__(".globl _unknown_id_source_a3d290\n.set _unknown_id_source_a3d290, _DAT_00a3d290\n");  // same address: unknown_id_source_a3d290
+alignas(16) unsigned char ra2_bss_0216[16] __asm__("_Scen_00a3d290");  // 0x00A3D290 Scen_00a3d290
+__asm__(".globl _unknown_id_source_a3d290\n.set _unknown_id_source_a3d290, _Scen_00a3d290\n");  // same address: unknown_id_source_a3d290
 alignas(16) unsigned char ra2_bss_0217[16] __asm__("_unknown_lobby_state_a3d2b0");  // 0x00A3D2B0 unknown_lobby_state_a3d2b0 (?unknown_lobby_state_a3d2b0@@3VUnknownLobbyState@@A)
 alignas(16) unsigned char ra2_bss_0218[832] __asm__("_player_statistics_00a3d584");  // 0x00A3D584 player_statistics_00a3d584 (?player_statistics_00a3d584@@3PAUUnknownNetworkPlayerStatistics@@A)
 alignas(16) unsigned char ra2_bss_0219[40] __asm__("_unknown_item_data_00a3d8dc");  // 0x00A3D8DC unknown_item_data_00a3d8dc
@@ -302,8 +302,8 @@ __asm__(".globl _unknown_crc_a40770\n.set _unknown_crc_a40770, _unknown_a40770\n
 alignas(16) unsigned char ra2_bss_0231[16] __asm__("_unknown_a40774");  // 0x00A40774 unknown_a40774 (?unknown_a40774@@3HA)
 __asm__(".globl _unknown_team_creating_a40774\n.set _unknown_team_creating_a40774, _unknown_a40774\n");  // same address: unknown_team_creating_a40774
 alignas(16) unsigned char ra2_bss_0232[16] __asm__("_unknown_special_a40920");  // 0x00A40920 unknown_special_a40920 (?unknown_special_a40920@@3VSpecialClass@@A)
-alignas(16) unsigned char ra2_bss_0233[16] __asm__("_DAT_00a40958");  // 0x00A40958 DAT_00a40958
-__asm__(".globl _unknown_flag_a40958\n.set _unknown_flag_a40958, _DAT_00a40958\n");  // same address: unknown_flag_a40958
+alignas(16) unsigned char ra2_bss_0233[16] __asm__("_GameActive_00a40958");  // 0x00A40958 GameActive_00a40958
+__asm__(".globl _unknown_flag_a40958\n.set _unknown_flag_a40958, _GameActive_00a40958\n");  // same address: unknown_flag_a40958
 alignas(16) unsigned char ra2_bss_0234[16] __asm__("_unknown_placing_a40b32");  // 0x00A40B32 unknown_placing_a40b32
 alignas(16) unsigned char ra2_bss_0235[16] __asm__("_unknown_radio_param_a40be0");  // 0x00A40BE0 unknown_radio_param_a40be0 (?unknown_radio_param_a40be0@@3PAVAbstractClass@@A)
 alignas(16) unsigned char ra2_bss_0236[16] __asm__("_unknown_target_scan_a40be4");  // 0x00A40BE4 unknown_target_scan_a40be4 (?unknown_target_scan_a40be4@@3HA)
@@ -328,7 +328,7 @@ alignas(16) unsigned char ra2_bss_0250[16] __asm__("_unknown_ini_format_a40d24")
 alignas(16) unsigned char ra2_bss_0251[16] __asm__("_unknown_flag_a40d28");  // 0x00A40D28 unknown_flag_a40d28 (?unknown_flag_a40d28@@3_NA)
 alignas(16) unsigned char ra2_bss_0252[16] __asm__("_Frame");  // 0x00A40D2C Frame (?Frame@@3HA)
 __asm__(".globl _test_network_end_flag_00a40d2c\n.set _test_network_end_flag_00a40d2c, _Frame\n");  // same address: test_network_end_flag_00a40d2c
-__asm__(".globl _DAT_00a40d2c\n.set _DAT_00a40d2c, _Frame\n");  // same address: DAT_00a40d2c
+__asm__(".globl _Frame_00a40d2c\n.set _Frame_00a40d2c, _Frame\n");  // same address: Frame_00a40d2c
 __asm__(".globl _unknown_frame_a40d2c\n.set _unknown_frame_a40d2c, _Frame\n");  // same address: unknown_frame_a40d2c
 alignas(16) unsigned char ra2_bss_0253[16] __asm__("_unknown_int_a40d34");  // 0x00A40D34 unknown_int_a40d34 (?unknown_int_a40d34@@3HA)
 alignas(16) unsigned char ra2_bss_0254[16] __asm__("_unknown_a40d39");  // 0x00A40D39 unknown_a40d39 (?unknown_a40d39@@3_NA)
@@ -374,8 +374,8 @@ alignas(16) unsigned char ra2_bss_0289[16] __asm__("_unknown_show_cursor_positio
 alignas(16) unsigned char ra2_bss_0290[48] __asm__("_unknown_flag_a417c8");  // 0x00A417C8 unknown_flag_a417c8 (?unknown_flag_a417c8@@3_NA)
 alignas(16) unsigned char ra2_bss_0291[16] __asm__("_StormActive");  // 0x00A51934 StormActive (?StormActive@@3_NA)
 alignas(16) unsigned char ra2_bss_0292[16] __asm__("_StormDeferment");  // 0x00A51938 StormDeferment (?StormDeferment@@3HA)
-alignas(16) unsigned char ra2_bss_0293[16] __asm__("_DAT_00a5193c");  // 0x00A5193C DAT_00a5193c
-__asm__(".globl _unknown_dominator_state_a5193c\n.set _unknown_dominator_state_a5193c, _DAT_00a5193c\n");  // same address: unknown_dominator_state_a5193c
+alignas(16) unsigned char ra2_bss_0293[16] __asm__("_nuke_flash_state_00a5193c");  // 0x00A5193C nuke_flash_state_00a5193c
+__asm__(".globl _unknown_dominator_state_a5193c\n.set _unknown_dominator_state_a5193c, _nuke_flash_state_00a5193c\n");  // same address: unknown_dominator_state_a5193c
 alignas(16) unsigned char ra2_bss_0294[16] __asm__("_StormOwner");  // 0x00A51940 StormOwner (?StormOwner@@3PAVHouseClass@@A)
 alignas(16) unsigned char ra2_bss_0295[16] __asm__("_StormTimeToEnd");  // 0x00A51944 StormTimeToEnd (?StormTimeToEnd@@3_NA)
 alignas(16) unsigned char ra2_bss_0296[1024] __asm__("_unknown_audio_file_table_00a51fd0");  // 0x00A51FD0 unknown_audio_file_table_00a51fd0

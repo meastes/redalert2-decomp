@@ -2088,7 +2088,7 @@ DynamicVectorClass<Cell> *MapRegionClass::Select_Separated_Cells_00576810(Dynami
 
 unsigned __fastcall Map_Random_Range_005797a0(unsigned,unsigned);
 namespace seed_0056dac0 {
-bool __fastcall FUN_0056dac0(short *position)
+bool __fastcall unknown_generation_cell_clear_0056dac0(short *position)
 {
     unsigned index=(unsigned)(int)position[1]*(unsigned)unknown_map_cell_side_84e804+(unsigned)(int)position[0];
     return unknown_map_cells_a70a24[index].unknown_45[0]==0;
@@ -2109,7 +2109,7 @@ void MapRegionClass::Place_Neutral_Tech_Building_00576cd0()
         while(list->X!=0x7fff || list->Y!=0x7fff) {
             Cell next=position + *list;
             CellClass *cell=&Map[next];
-            if(cell->OccupierPtr!=0 || !cell->unknown_47b590() || cell->unknown_11b!=height || cell->unknown_ec==3 || !Map.Unknown_0055A740(cell,true) || !seed_0056dac0::FUN_0056dac0((short *)&cell->MapCoords))clear=false;
+            if(cell->OccupierPtr!=0 || !cell->unknown_47b590() || cell->unknown_11b!=height || cell->unknown_ec==3 || !Map.Unknown_0055A740(cell,true) || !seed_0056dac0::unknown_generation_cell_clear_0056dac0((short *)&cell->MapCoords))clear=false;
             ++list;
             if(!clear)break;
         }

@@ -95,7 +95,7 @@ void __fastcall Unknown_005bbdc0()
 
 
 namespace OwnerDraw { int __fastcall unknown_5eab00(HWND control); }
-namespace seed_005c8680 { bool __fastcall FUN_005c8680(int player); }
+namespace seed_005c8680 { bool __fastcall unknown_is_host_player_005c8680(int player); }
 void __fastcall Save_List_Selection_005c5ff0(HWND list,LobbyNameSet *names);
 void __fastcall Restore_List_Selection_005c6310(HWND list,LobbyNameSet *names);
 extern int unknown_column_a71de8;
@@ -146,7 +146,7 @@ void __fastcall Unknown_005bbdd0(bool full)
         } else {
             for(int player=0;player<unknown_players_a3fa7c.Count();++player) {
                 int state=0;
-                if(seed_005c8680::FUN_005c8680(player)) {
+                if(seed_005c8680::unknown_is_host_player_005c8680(player)) {
                     state=2;
                     unknown_players_a3fa7c[player]->unknown_67=1;
                 } else if(unknown_players_a3fa7c[player]->unknown_67!=0) state=1;

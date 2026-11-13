@@ -131,11 +131,11 @@ void __fastcall Megawealth_dtor_005aa760(unsigned int *self)
 namespace seed_005aa770 {
 
 struct Callee_0055a1f0 { void Map_Unknown_0055a1f0(); };
-extern "C" unsigned int DAT_008324e0;
+extern "C" unsigned int Map_008324e0;
 
 unsigned char  unknown_slot_005aa770(void)
 {
-    ((Callee_0055a1f0*)(&DAT_008324e0))->Map_Unknown_0055a1f0();
+    ((Callee_0055a1f0*)(&Map_008324e0))->Map_Unknown_0055a1f0();
     return 1;
 }
 

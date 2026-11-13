@@ -500,7 +500,7 @@ void AnimTypeClass::unknown_func_426700()
 // Owner: ObjectTypeClass, virtual slot 28 (vtable +0x70) (from RTTI/vtables).
 // Body: 4 bytes (frozen inventory bound).
 // Referenced from 10 sites (data).
-// Ghidra prototype: undefined4 FUN_00426760(void)
+// Ghidra prototype: undefined4 unknown_return_minus_one_00426760(void)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -508,7 +508,7 @@ void AnimTypeClass::unknown_func_426700()
 
 namespace seed_00426760 {
 
-unsigned int  FUN_00426760(void)
+unsigned int  unknown_return_minus_one_00426760(void)
 {
     return 0xffffffff;
 }

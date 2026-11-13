@@ -4828,7 +4828,7 @@ extern "C" unsigned char ra2_place_1919[] __asm__("_unknown_scenario_name_a35ea8
 extern "C" unsigned char ra2_place_1920[] __asm__("_unknown_CellCount_a35f28");
 extern "C" unsigned char ra2_place_1921[] __asm__("_unknown_a3d23c");
 extern "C" unsigned char ra2_place_1922[] __asm__("_unknown_a3d258");
-extern "C" unsigned char ra2_place_1923[] __asm__("_DAT_00a3d290");
+extern "C" unsigned char ra2_place_1923[] __asm__("_Scen_00a3d290");
 extern "C" unsigned char ra2_place_1924[] __asm__("_unknown_lobby_state_a3d2b0");
 extern "C" unsigned char ra2_place_1925[] __asm__("_player_statistics_00a3d584");
 extern "C" unsigned char ra2_place_1926[] __asm__("_unknown_item_data_00a3d8dc");
@@ -4845,7 +4845,7 @@ extern "C" unsigned char ra2_place_1936[] __asm__("_unknown_flag_a40380");
 extern "C" unsigned char ra2_place_1937[] __asm__("_unknown_a40770");
 extern "C" unsigned char ra2_place_1938[] __asm__("_unknown_a40774");
 extern "C" unsigned char ra2_place_1939[] __asm__("_unknown_special_a40920");
-extern "C" unsigned char ra2_place_1940[] __asm__("_DAT_00a40958");
+extern "C" unsigned char ra2_place_1940[] __asm__("_GameActive_00a40958");
 extern "C" unsigned char ra2_place_1941[] __asm__("_unknown_placing_a40b32");
 extern "C" unsigned char ra2_place_1942[] __asm__("_unknown_radio_param_a40be0");
 extern "C" unsigned char ra2_place_1943[] __asm__("_unknown_target_scan_a40be4");
@@ -4905,7 +4905,7 @@ extern "C" unsigned char ra2_place_1996[] __asm__("_unknown_show_cursor_position
 extern "C" unsigned char ra2_place_1997[] __asm__("_unknown_flag_a417c8");
 extern "C" unsigned char ra2_place_1998[] __asm__("_StormActive");
 extern "C" unsigned char ra2_place_1999[] __asm__("_StormDeferment");
-extern "C" unsigned char ra2_place_2000[] __asm__("_DAT_00a5193c");
+extern "C" unsigned char ra2_place_2000[] __asm__("_nuke_flash_state_00a5193c");
 extern "C" unsigned char ra2_place_2001[] __asm__("_StormOwner");
 extern "C" unsigned char ra2_place_2002[] __asm__("_StormTimeToEnd");
 extern "C" unsigned char ra2_place_2003[] __asm__("_unknown_audio_file_table_00a51fd0");

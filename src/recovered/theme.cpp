@@ -521,8 +521,8 @@ long ThemeClass::Load(IStream *stream)
 namespace seed_006e8440 {
 
 extern "C" unsigned int DAT_00a35db4;
-extern "C" unsigned int DAT_00a3d290;
-extern "C" unsigned int DAT_00a3d298;
+extern "C" unsigned int Scen_00a3d290;
+extern "C" unsigned int Session_00a3d298;
 
 struct Owner_006e8440 { bool FUN_006e8440(unsigned int param_2); };
 
@@ -546,7 +546,7 @@ bool Owner_006e8440::FUN_006e8440(unsigned int param_2)
               (*(int *)(*(int *)(DAT_00a35db4 + 0x34) + 0xbc) != *(int *)(iVar1 + 0x28c))) {
             return 0;
         }
-        if ((DAT_00a3d298 == 0) && (*(int *)(DAT_00a3d290 + 0x834) < *(int *)(iVar1 + 0x280))) {
+        if ((Session_00a3d298 == 0) && (*(int *)(Scen_00a3d290 + 0x834) < *(int *)(iVar1 + 0x280))) {
             return 0;
         }
     }

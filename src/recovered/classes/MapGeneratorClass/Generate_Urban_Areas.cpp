@@ -26,7 +26,7 @@ double __stdcall Map_Clamped_Gaussian_005798f0(double mean,double deviation,doub
 // @ref ?Generate_Urban_Buildings@MapGeneratorClass@@=00587cf0
 // @ref ?Generate_Urban_Units@MapGeneratorClass@@=00588100
 bool __fastcall Neighborhood_Is_Clear_00588380(Cell const &center);
-namespace seed_0056dac0 { bool __fastcall FUN_0056dac0(short *position); }
+namespace seed_0056dac0 { bool __fastcall unknown_generation_cell_clear_0056dac0(short *position); }
 void MapGeneratorClass::Generate_Urban_Areas()
 {
     int count=(int)((SeedData.UrbanPresence+0.32)*3);
@@ -40,7 +40,7 @@ void MapGeneratorClass::Generate_Urban_Areas()
         for(;;) {
             position=MapRegionClass::Pick_Random_Clear_Map_Cell_0056d7a0();
             if(++localTries>=20)break;
-            if(seed_0056dac0::FUN_0056dac0((short *)&position) || Neighborhood_Is_Clear_00588380(position))break;
+            if(seed_0056dac0::unknown_generation_cell_clear_0056dac0((short *)&position) || Neighborhood_Is_Clear_00588380(position))break;
         }
         if(Map_Random_Fraction_00579770()<1.0-SeedData.UrbanPresence) {
             if(Generate_Rural_Roads(position)) {
