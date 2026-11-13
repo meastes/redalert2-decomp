@@ -4,8 +4,8 @@
     "id": "population-4374",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "9e97df513eb98b1ec5db9b4f830be18e45e5f06453d5f8a86e74fa72ba25fa9b",
-    "historical_acceptance_sha256": "32377369c3ac2664a1f7e44bf37cd1db21ea83a1d85f9b32d6c598e2140003eb"
+    "historical_population_sha256": "23b03d9713264657e01cc5346615928d59dc663d0e8e86b60cab6a2a224b0591",
+    "historical_acceptance_sha256": "65fea7b6d1cc64343555fdbc0f94fa33383f27875f170eda561b79fea2b9aae1"
   },
   "references": {
     "_unknown_empty_rect": 11243904,
@@ -2667,8 +2667,8 @@
     "?Set@UnknownRefHolder_00639530@@QAEXPAUUnknownRefCounted_00639530@@@Z": 6526256,
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "??0StaticButtonClass@@QAE@IPBGHHHHH@Z": 6915936,
     "??_7StaticButtonClass@@6B@": 8044752,

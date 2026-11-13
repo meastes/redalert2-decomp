@@ -4,8 +4,8 @@
     "id": "population-4358",
     "inventory_sha256": "da0fe9af7b46bb30af3b093e23274895e03e631706bc27c32971d695c89779a5",
     "gaps_sha256": "12cc7382cf13557596ba54ad4815fab3bd74b3482283828e2c27691fde7c2dda",
-    "historical_population_sha256": "81770d9c88ee82a823dc1357831cd4e3d1b2292fc10263d6516a177dc5008732",
-    "historical_acceptance_sha256": "6486823df53213ab1a95278bb257d1b2c84f4419f98bea292475f85d703efe5d"
+    "historical_population_sha256": "9d30a2711d7805f75a63d0f079502d65d5422a844620586196c7e6e87df5fbcd",
+    "historical_acceptance_sha256": "0b999d129c010158af683a62cfc0566f930c072c18986deb628d05e0e4a3486d"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -2323,7 +2323,7 @@
     "??0WaveClass@@QAE@XZ": 7476944,
     "??0TeamClass@@QAE@PAVTeamTypeClass@@PAVHouseClass@@H@Z": 7042096,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "_strncmp": 7878672,
     "??4?$VectorClass@PAVAnimTypeClass@@@@QAEAAV0@ABV0@@Z": 6632656,
     "??4?$VectorClass@PAVBuildingTypeClass@@@@QAEAAV0@ABV0@@Z": 6631648,
@@ -4564,7 +4564,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,

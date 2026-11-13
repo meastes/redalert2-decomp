@@ -2487,16 +2487,6 @@
    "notes": "Scout1177 M22 coverage ranking"
   },
   {
-   "entry": "0x0069B0F0",
-   "name": "SubTitle::~SubTitle",
-   "origin_class": "unmatched",
-   "plan": "behaviour rewrite",
-   "exact": false,
-   "file": "native/link/behaviour_m22_audio.cpp",
-   "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 coverage ranking"
-  },
-  {
    "entry": "0x00436100",
    "name": "BombClass::GetClassID",
    "origin_class": "unmatched",

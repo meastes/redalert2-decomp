@@ -4,8 +4,8 @@
     "id": "population-4218",
     "inventory_sha256": "900bc24dd5fcf1086e21df5926a9c3985c60491d2de98a969e97ab13fd9bf040",
     "gaps_sha256": "e258909821479693fc18e4797f0c9d45fd12222448d86534807fe4ffe7c25f51",
-    "historical_population_sha256": "5e63046c543b42b076b2b492ff59e2de7403fa7b0c4835b5596515c37cc25ed5",
-    "historical_acceptance_sha256": "6ea787a4fd7d1ef0abb5e17b146ceb4327d9ab94c43e2cd7f797350fddc6657f"
+    "historical_population_sha256": "0ff4044ec2c461a8a6bc17d1c8919bb2daae4c3ae86615774f32354866effed1",
+    "historical_acceptance_sha256": "3eff38a34cf088b402167d3ad04001234a91078e5b9a342e42e2a57d0f3f30f0"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3900,7 +3900,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -5432,8 +5432,8 @@
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
     "?unknown_slot3@ToolTipManager@@UAEX_N@Z": 7257696,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Speech_Clear@@YIXXZ": 7428016,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "?AssignTeams@MultiplayerGameMode@@UAE_NXZ": 5993296,

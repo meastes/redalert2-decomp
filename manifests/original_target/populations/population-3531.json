@@ -4,8 +4,8 @@
     "id": "population-3531",
     "inventory_sha256": "23c55e027ed87fc2fc5d448706008171e1d6f4e2d9d0bfa73f6554c8bda6967a",
     "gaps_sha256": "76ec07f490532bcaf285d503abc3c3dabd0560424f3f39e148a6edbe5fb5b131",
-    "historical_population_sha256": "46cc98c2ba540a1ad69b58e34d7ed714e9b1e8471659c5fd6a4059a1bb7056b3",
-    "historical_acceptance_sha256": "05dcbca7df564a57a542b60043e93fc5ea6c6550133b6cd042471a1a54d5a2fb"
+    "historical_population_sha256": "dbe02913acb98c4b59dedca03a03f230356ebf2e1103661f7239948e7b078a7a",
+    "historical_acceptance_sha256": "62a899d716e823ba9fbce08f785deb51ee3417910375b1c0ab343a45cad333b9"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3303,7 +3303,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -5322,7 +5322,7 @@
     "??_7WinModemClass@@6B@": 8058080,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Contains_Any@WideString@@QBE_NPBG@Z": 7804224,
     "?unknown_color_scheme_index_663d90@@YIHPBDH@Z": 6700432,
     "?Get@UnknownList_768260@@QAE_NPAPAXH@Z": 7766624,
@@ -8758,7 +8758,7 @@
     "?Get@WolServerArray@@QAE_NAAPAUServer@WOL@@H@Z": 7757408,
     "??0WaveClass@@QAE@XZ": 7476944,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "?RadarEventClass_unknown_all_63b910@@YAXXZ": 6535440,
     "?Speech_Stop@@YIX_N@Z": 7429600,
     "?Speech_Clear@@YIXXZ": 7428016,

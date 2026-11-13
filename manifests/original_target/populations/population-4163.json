@@ -4,8 +4,8 @@
     "id": "population-4163",
     "inventory_sha256": "338729de20ddb7572ceb64e1fb04cb2b187020902ece0bc708a6452a324f2925",
     "gaps_sha256": "cb405ff4dcdc1c51abf591354c3256ec273931824136be6ec3d25b8bb5ab58c2",
-    "historical_population_sha256": "5695e5b4c71c3e71e917ef61997eceb398decaa1b6f3d48aa453dd759749c581",
-    "historical_acceptance_sha256": "65be293b9858c9d4d793e6b0af109e8af3c6526827ec74d99d820b860a9d343f"
+    "historical_population_sha256": "5942c472801df5885f0725847e1645e31dae0a9549f36952b870ac954ad8014c",
+    "historical_acceptance_sha256": "42ebb4379b9cdff27a253d913761d7135e65858eccec7defbfd39d2c5952a0c8"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -6567,7 +6567,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -9682,8 +9682,8 @@
     "?DialogStackCount@@3HA": 11689440,
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?RadarEventClass_unknown_all_63b910@@YAXXZ": 6535440,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "??0StaticButtonClass@@QAE@IPBGHHHHH@Z": 6915936,

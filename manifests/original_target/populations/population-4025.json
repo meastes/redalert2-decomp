@@ -4,8 +4,8 @@
     "id": "population-4025",
     "inventory_sha256": "073d19fa2df52274f2d078f123a23807917ffb1b9a408799f758c7e9184a1314",
     "gaps_sha256": "e5ceebaa31af3c284875d88f93b3fc8fbcc23c071b0bf591cdd43e4a7d40c54c",
-    "historical_population_sha256": "0aea59e5d599b1b71e9312746ff48ca563ab4ac0031a953fba18dcdd1da6d62e",
-    "historical_acceptance_sha256": "a86aee4f339b2b4acab096ddd56ed17849be4ee6241fb51a2fcb47874e40e6dd"
+    "historical_population_sha256": "8ba54b66bb2915441aefb84c31fc23c1437ed27cfe1df2d445b92ccd5fac7fab",
+    "historical_acceptance_sha256": "374eef058b945fed8a4dc7d179d627214df69b3120f671a9a44ab01dcb5c1ff3"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4007,7 +4007,7 @@
     "?Set_Size@Wstring@@QAEXH@Z": 7792208,
     "?Set_Text@EditClass@@UAEXPAGH@Z": 4926096,
     "?Set_Text@StaticButtonClass@@UAEXPBG_N@Z": 6916256,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Set_Text@TActionClass@@QAEXPBD@Z": 7024320,
     "?Set_Text@TextButtonClass@@UAEXPBG_N@Z": 7238464,
     "?Set_Turret_Weapon@TechnoTypeClass@@QAEXHH@Z": 7206544,
@@ -7648,7 +7648,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -10945,7 +10945,7 @@
     "?DialogStackCount@@3HA": 11689440,
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "?Set_Caption_Text_006a53f0@Tactical@@QAEXPBGH@Z": 6968304,
     "?RadarEventClass_unknown_all_63b910@@YAXXZ": 6535440,
     "??0StaticButtonClass@@QAE@IPBGHHHHH@Z": 6915936,

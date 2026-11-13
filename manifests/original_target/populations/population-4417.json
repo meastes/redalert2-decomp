@@ -4,8 +4,8 @@
     "id": "population-4417",
     "inventory_sha256": "adcc046aabb2a1e955e9e54751fdaa99ba3007c115757c838813bf0317feb91d",
     "gaps_sha256": "44cb728f46c22ba4c70a960a24cab09755916233cc710934d56b9c6f244aadcc",
-    "historical_population_sha256": "32956f521ae362517a805771cff98f9737e01b88fbf42f7760b9ae08ad429e8d",
-    "historical_acceptance_sha256": "cb6b2f9a00fce839965c0c74317ceb6c2d76df93c1ed2e4439d714d20acf8d57"
+    "historical_population_sha256": "dd9be7beb91c9fb91cd47d758d59ae07e669d4b57fbe9bb73014a4ac6f35d3da",
+    "historical_acceptance_sha256": "201d712be255f7e6f33c4cff852f0e3c58188f823ed511134fb0fde4c09a1481"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3982,7 +3982,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -5500,7 +5500,7 @@
     "??0BombClass@@QAE@XZ": 4414432,
     "?unknown_slot3@ToolTipManager@@UAEX_N@Z": 7257696,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "?Contains_Any@UnknownWideString_00771540@@QBE_NPBG@Z": 7804224,
     "?Get@UnknownList_768260@@QAE_NPAPAXH@Z": 7766624,
     "?Find_Or_Make@TerrainTypeClass@@SIPAV1@PBD@Z": 7232032,
@@ -10631,7 +10631,7 @@
     "?DialogStackCount@@3HA": 11689440,
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
     "?RadarEventClass_unknown_all_63b910@@YAXXZ": 6535440,
     "?Speech_Stop@@YIX_N@Z": 7429600,
     "?Speech_Clear@@YIXXZ": 7428016,

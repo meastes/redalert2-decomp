@@ -4,8 +4,8 @@
     "id": "population-1629",
     "inventory_sha256": "f3a98455000b8fe059e57fa20a0681efd006683052ca29e59175c8546167ee53",
     "gaps_sha256": "cbffbccdcd728aa1288b3ac916d053b7ac1430a62f737654790917baf720cb08",
-    "historical_population_sha256": "69fa76a8474af5d476d7e9fd5469381e27dfa70f352cc53af9e422ce1e317f4c",
-    "historical_acceptance_sha256": "a0bce9d38a9f2d788a1d4879339a54bb1b086f11ed3b095fdb811650c9eaa9ed"
+    "historical_population_sha256": "5146a93dbb829aa353d4e83a9787655267ccd76e77dcdbd6c68bb4b0d25593da",
+    "historical_acceptance_sha256": "6d0c989558d1f20f1c7782ea41c0e98009a0e46fa5e86846d9ebdd12260434c4"
   },
   "references": {
     "_unknown_empty_rect": 11275224,
@@ -2185,8 +2185,8 @@
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "?Set@AudioTimeSpan@@QAEX_J@Z": 4208752,
     "??0StaticButtonClass@@QAE@IPBGHHHHH@Z": 6915936,

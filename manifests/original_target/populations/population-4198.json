@@ -4,8 +4,8 @@
     "id": "population-4198",
     "inventory_sha256": "306e112bef3fac042712256d4d3afaed4243a54693993cae9c8f97f77228dd0b",
     "gaps_sha256": "811079cfdc960679047d708a2dbb17d3567141f9e2e3120d676e4cfdc0b71d8a",
-    "historical_population_sha256": "41e1c671d108c46a72d6db0ab1bf787c4031444d4903221081abeb762aec48da",
-    "historical_acceptance_sha256": "ae55c4415b67c2684741c546d7946472a97b2e304cd81de26188368365b9452c"
+    "historical_population_sha256": "bc8c317c7176b5f48c2f5a64cb8ebfa8a75fd9bc04728bc42847f0882e924aba",
+    "historical_acceptance_sha256": "6951b70271f868f1d22980cb359abfb459c0cf5e2703a74d677bfb151cf10fb1"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4974,8 +4974,8 @@
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
-    "?Set_Color@SubTitle@@QAEXEEE@Z": 6926592,
-    "?Set_Text@SubTitle@@QAEXPBG@Z": 6926624,
+    "?Set_RGB_Color@SubTitle@@QAEXEEE@Z": 6926592,
+    "?Set_Caption@SubTitle@@QAEXPBG@Z": 6926624,
     "??1ColorScheme@@QAE@XZ": 6699952,
     "??0StaticButtonClass@@QAE@IPBGHHHHH@Z": 6915936,
     "??_7StaticButtonClass@@6B@": 8044752,
@@ -6637,7 +6637,7 @@
     "?get@Leaf_698740@@QAEXXZ": 6915904,
     "?get@Leaf_69a180@@QAEXXZ": 6922624,
     "?get@Leaf_69a640@@QAEPAXXZ": 6923840,
-    "?get@Leaf_69b0c0@@QAEIXZ": 6926528,
+    "??0SubTitle@@QAE@XZ": 6926528,
     "?get@Leaf_69b170@@QAEXXZ": 6926704,
     "?get@Leaf_69b4e0@@QAEXXZ": 6927584,
     "?get@Leaf_69b4f0@@QAEXI@Z": 6927600,
@@ -9148,7 +9148,6 @@
     "??1SubTitle@@QAE@XZ": 6926576,
     "?Draw_Sub_Title@VQAMovieCompanion@@QAEXPBVSubTitle@@@Z": 6927616,
     "??_7?$DynamicVectorClass@PAVSubTitle@@@@6B@": 8044948,
-    "??0SubTitle@@QAE@XZ": 6926528,
     "??0RadarEventClass@@QAE@W4RadarEventType@@VCell@@@Z": 6534848,
     "??BRGBClass@@QBE?AVHSVClass@@XZ": 6541312,
     "__imp__CreateDialogIndirectParamA": 7971912,
