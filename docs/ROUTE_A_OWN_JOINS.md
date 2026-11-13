@@ -177,7 +177,7 @@ body bytes.
 
 30 rows, 2,830 B.
 
-## Lane S1: stand-in declaration cleanup (batch 1, base fe02c9894)
+## Lane S1: stand-in declaration cleanup (batch 1, base 705ebac92)
 
 Stand-ins outside codex1's 30, rewritten on the unit's real class and header (the name the
 original would have used), then joined with `refile_unit.py join-own UNIT --adopt-gr`. Body
@@ -199,7 +199,7 @@ Rewritten but not joined:
   0x005C2940's int-typed `GetDlgItem`/`SendMessageA`; a native fixup points that seed at the SDK
   declarations (`native/port/fixups.json`).
 
-Left, with causes (stand-ins after this batch on fe02c9894: 139 rows / 15,373 B; 0x005EAD00 now classes as unclassified):
+Left, with causes (stand-ins after this batch: 139 rows / 15,373 B; 0x005EAD00 now classes as unclassified):
 - 41 rows / 2,580 B, a dead vtable view:
   - convert, 20 rows `X<unsigned short>::BlitBackward` (Alpha, ZRead/Warp/ReadWrite Alpha
     families): their headers define `BlitBackward` inline and the classes' destructors and
