@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "0b30daf71d65694f5abf810275251ae8374231cb8a62e87b3d59c382fc7abb06",
-    "historical_acceptance_sha256": "0351a2a9669650111e3b8f1ecdd60e773c12547b0bd546d241b3fca5e72e6ca9"
+    "historical_population_sha256": "01a6c68cb0d774e9da5b96d84a3a58bfc21ce1903f3672db6368198b7afb0494",
+    "historical_acceptance_sha256": "d7803fbbe54093e4d0c8b18e874837cf581f43676af89c881433052b7b1cff12"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -11843,7 +11843,7 @@
     "?One_Time@MapClass@@UAEXXZ": 5538000,
     "??_C@_09LGJG@PLACE?4SHP?$AA@": 8215856,
     "??_C@_0L@BIBI@SHADOW?4SHP?$AA@": 8215844,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Init_Clear@DisplayClass@@UAEXXZ": 4819936,
     "?Init_Clear@MapClass@@UAEXXZ": 5538496,
     "?Layer@DisplayClass@@2PAVLayerClass@@A": 8725880,
@@ -15634,7 +15634,7 @@
     "?unknown_shape_ac1060@@3PAUShapeFileStruct@@A": 11276384,
     "?Unknown_006F3930@@YIXPAVSurface@@ABVRect@@PAVConvertClass@@PBUShapeFileStruct@@3@Z": 7289136,
     "?unknown_point_ac11c0@@3PAUPoint2D@@A": 11276736,
-    "?Unknown_006F3A20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
+    "?Fill_Surface_Rect_006f3a20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
     "?unknown_shape_ac1010@@3PAUShapeFileStruct@@A": 11276304,
     "?unknown_shape_ac1128@@3PAUShapeFileStruct@@A": 11276584,
     "?Unknown_6F3A60@@YIXPAVSurface@@ABVRect@@@Z": 7289440,
@@ -21015,7 +21015,7 @@
     "?Unknown_00406F70@@YAXXZ": 4222832,
     "?Unknown_0047F600@@YIXUCoordStruct@@HPAVWarheadTypeClass@@HH@Z": 4716032,
     "?Unknown_006A6800@@YIXHHPAH0@Z": 6973440,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Unknown_006A2BF0@Tactical@@QAE?AUCoordStruct@@ABUPoint2D@@@Z": 6958064,
     "?Coord_To_Pixel_Absolute@Tactical@@QAE?AUPoint2D@@ABUCoordStruct@@@Z": 6956960,
     "?unknown_6e06b0@TeleportLocomotionClass@@QAE_NABUCoordStruct@@@Z": 7210672,

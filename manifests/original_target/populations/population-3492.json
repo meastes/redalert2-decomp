@@ -4,8 +4,8 @@
     "id": "population-3492",
     "inventory_sha256": "75f37c09c5152853b983bfb4d0a960bda6a301955cb0ebe3bdeea029d0276df3",
     "gaps_sha256": "1ff519f1940af0793a8ed0a79d2e86d8f566c60ebb5b5695839e62bbc5df53f5",
-    "historical_population_sha256": "f07ca5fea73e3eee9d090bd2f44fe0caec34e43939f59a17046835eaab4ae064",
-    "historical_acceptance_sha256": "387b7f5a42828695a277ffd97a63d9a8fc077722f2be707c1d5d7edbbe7ad11d"
+    "historical_population_sha256": "d1396f191990327d3ba345ac8d07cbc5a209d6ceb07e749e3028aff1153f969c",
+    "historical_acceptance_sha256": "33228caa1a2c55baab6a26287a4bc47d4c2f5fcfbb41288d41fdf339a5e68347"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -10926,7 +10926,7 @@
     "?Zone_Reset@MapClass@@QAEHXZ": 5565392,
     "?Unknown_00549C50@MapClass@@QAEXABUCoordStruct@@HPAVHouseClass@@_N2222@Z": 5545040,
     "?Unknown_0055A910@MapClass@@QAEPAVCellClass@@XZ": 5613840,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Unknown_005B4C60@UnknownObjectA3DC70@@QAEXHHHHHHHHHHH@Z": 5983328,
     "?Unknown_005B5C60@UnknownObjectA3DC70@@QAEXH@Z": 5987424,
     "?Unknown_006A2BF0@Tactical@@QAE?AUCoordStruct@@ABUPoint2D@@@Z": 6958064,

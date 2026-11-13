@@ -4,8 +4,8 @@
     "id": "population-3246",
     "inventory_sha256": "e40c783bc09f6d5eba5f36cb6cd5a013c6a087c8b5eaad809918255a60a7b022",
     "gaps_sha256": "5fa89f0401f7477fa5984aaefcd14a1315e6a9c0ecade75d95bf4beadba3404d",
-    "historical_population_sha256": "0760e307584cf7b0617b7da75a0b64e7e28d5ec6c41f246cc73b687cfbd1ff86",
-    "historical_acceptance_sha256": "10b60af1f254220a76cec0c914b282f31d6ff3a30061b7e178e66baf356d37c2"
+    "historical_population_sha256": "2f5674008da3ae7c9f86de234919bf4991acf9da2414cf69bd0c12264cf5af9d",
+    "historical_acceptance_sha256": "7813f047985c6ea8ee5537a55a5d981e67c35e582377e0f36a8f2ecf112529e7"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -14905,7 +14905,7 @@
     "?Register_Dirty_Area@Tactical@@QAEXVRect@@_N@Z": 6959136,
     "?Render@Tactical@@QAEXPAVSurface@@_NH@Z": 6964640,
     "?Set_Caption_Text_006a53f0@Tactical@@QAEXPBGH@Z": 6968304,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Set_Tactical_Position_006a6640@Tactical@@QAEXABUPoint2D@@@Z": 6972992,
     "?Set_Tactical_Position_006a66b0@Tactical@@QAEXABUCoordStruct@@@Z": 6973104,
     "?Set_Tactical_Position_006a66b0@Tactical@@QAEXABUPoint2D@@@Z": 6973104,
@@ -14959,7 +14959,7 @@
     "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Unknown_006ECF10@@YAXXZ": 7261968,
     "?Unknown_006F1B60@@YIXXZ": 7281504,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Unknown_006F1FA0@@YIXPBDPAPAX1@Z": 7282592,
     "?Unknown_006F22C0@@YIXXZ": 7283392,
     "?Unknown_006F2AB0@@YIXXZ": 7285424,
@@ -14973,7 +14973,7 @@
     "?Unknown_006F34D0@@YIXPAVSurface@@ABVRect@@@Z": 7288016,
     "?Unknown_006F3650@@YIXPAVSurface@@ABVRect@@_N@Z": 7288400,
     "?Unknown_006F3930@@YIXPAVSurface@@ABVRect@@PAVConvertClass@@PBUShapeFileStruct@@3@Z": 7289136,
-    "?Unknown_006F3A20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
+    "?Fill_Surface_Rect_006f3a20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
     "?Unknown_006F3D50@@YIXXZ": 7290192,
     "?Unknown_006F3E70@@YIXHH@Z": 7290480,
     "?Unknown_006F4160@@YIXXZ": 7291232,

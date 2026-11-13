@@ -4,8 +4,8 @@
     "id": "population-4214",
     "inventory_sha256": "c918b16fbbdb9ff12a56e940f85b8885b32f01b6879f9f207e05fbe91271cf21",
     "gaps_sha256": "29612fd36fc68d14ddf66ecf474746bf7e17bfb91418dd1046ff2ae728a7b7e7",
-    "historical_population_sha256": "f819e51a4c4f7c66c86ab8f4cccc2a84400001b0fe715efec989581e4bb7f679",
-    "historical_acceptance_sha256": "fd63c55287140edd832f7e41db7881d2b86fbd572f361776749c956bd3445aca"
+    "historical_population_sha256": "480dbc1d1b7fd375ab9dfe088a1aadee603feb65bd685c9cf06cc6ff3c545459",
+    "historical_acceptance_sha256": "d38602cadc477bb8fe00ea40e14ae00c36e2c5c48a3d1c7ef55fa5f17e37c169"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -10236,7 +10236,7 @@
     "?Select_Blitter_00485AA0@ConvertClass@@QAEPAVBlitter@@I@Z": 4741792,
     "??0XSurface@@QAE@HH@Z": 4846640,
     "?ParticleTypes@@3V?$DynamicVectorClass@PAVParticleTypeClass@@@@A": 10706432,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Draw_Line_Depth_Masked@DSurface@@UAE_NABUPoint2D@@0H_N@Z": 4918576,
     "?Make_Identity@Matrix3D@@QAEXXZ": 5832800,
     "?cleanup@Leaf_595d40@@QAEXXZ": 6926352,

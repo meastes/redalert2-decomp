@@ -1,4 +1,4 @@
-// void Tactical::Unknown_006A65A0(Rect const &rect) (0x006A65A0; DisplayClass slot 42)
+// void Tactical::Set_View_Dimensions_006a65a0(Rect const &rect) (0x006A65A0; DisplayClass slot 42)
 // Sets the view rectangle (kept in the global at 0x00ABE560, read by the tactical drawing) and re-clamps the
 // requested view position through 0x006A8C80, which becomes the view position.
 // @ref ?Unknown_006A8C80@Tactical@@QAE_NPAUPoint2D@@@Z=006a8c80
@@ -10,7 +10,7 @@
 
 extern Rect unknown_rect_abe560;
 
-void Tactical::Unknown_006A65A0(Rect const &rect)
+void Tactical::Set_View_Dimensions_006a65a0(Rect const &rect)
 {
     unknown_rect_abe560 = rect;
     Point2D clamped = unknown_d74;

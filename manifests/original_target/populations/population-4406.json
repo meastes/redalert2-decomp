@@ -4,8 +4,8 @@
     "id": "population-4406",
     "inventory_sha256": "7ec2f8e7b61abf3556c06898b3a92104771d4901adea1ecf7da6521afb869984",
     "gaps_sha256": "1cf5876247802d8507cbc7d988aa8f81fafb59e5f1811622f5e605e3eaa4559f",
-    "historical_population_sha256": "5fdb2d1a3a9a534df377c0087a3bfd079e93914e0c44f8bb7f18cd4e0379246c",
-    "historical_acceptance_sha256": "cb8caad65c5182bcc81525a95412b1293f6e2aabff37041412910b2b8195a10c"
+    "historical_population_sha256": "cabf85d7ee3fd5a695e954110b9c0e339be737b817162b935f93bedc00defa4a",
+    "historical_acceptance_sha256": "0d07f3d9db892cbd2f543ae051eaf5644ebb8b30382156864af9acd0871d3635"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4833,7 +4833,7 @@
     "?Add@?$DynamicVectorClass@H@@QAE_NABH@Z": 4641536,
     "?One_Time@DisplayClass@@UAEXXZ": 4819824,
     "?One_Time@MapClass@@UAEXXZ": 5538000,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Init_Clear@DisplayClass@@UAEXXZ": 4819936,
     "?Init_Clear@MapClass@@UAEXXZ": 5538496,
     "?Layer@DisplayClass@@2PAVLayerClass@@A": 8725880,
@@ -7254,7 +7254,7 @@
     "??_7CD@@6B@": 7985256,
     "?Unknown_0055A910@MapClass@@QAEPAVCellClass@@XZ": 5613840,
     "?unknown_slot42@DisplayClass@@UAEXABVRect@@@Z": 4820096,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Reposition_Sidebar@SidebarClass@@UAEXXZ": 6822304,
     "?unknown_rect_85291c@@3VRect@@A": 8726812,
     "?Unknown_005B4C60@UnknownObjectA3DC70@@QAEXHHHHHHHHHHH@Z": 5983328,

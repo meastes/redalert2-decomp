@@ -4,8 +4,8 @@
     "id": "population-4337",
     "inventory_sha256": "d6d02805cd37e826b934aa58d648a7ffe1317e0bee5f810b3bf1d0dce5e06892",
     "gaps_sha256": "87a0e05641f30277e6de220b0cec1e14698b772597b4cd08c002c8551d3ae009",
-    "historical_population_sha256": "16169496bff51a44eb8dadf5dbc2dc81ccd859cf6157f8942abad36f2949ebe2",
-    "historical_acceptance_sha256": "0ea849e38baa3efa5e8ce6ac54d0a8cb4307d10a944fae02d6ca2d4266dd27d2"
+    "historical_population_sha256": "2c5dd9279f39d432556ce7e98a884c5c6158673de4210e51b6f33219e8a36d6b",
+    "historical_acceptance_sha256": "068feeffad13b97d1e3c28688ce6e703c723cd00c00643bd57b4e223dbabb693"
   },
   "references": {
     "?unknown_value_8523e0@@3HA": 8725472,
@@ -357,7 +357,7 @@
     "?unknown_value_ac10c8@@3HA": 11276488,
     "?unknown_value_ac10a0@@3HA": 11276448,
     "?unknown_value_ac1080@@3HA": 11276416,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Unknown_Load_Loading_Palettes_006F24A0@@YIXH@Z": 7283872,
     "?Unknown_Load_MP_Loading_Palette_006F25C0@@YIXXZ": 7284160,
     "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
@@ -1621,7 +1621,7 @@
     "?Unknown_006F2DF0@@YAXXZ": 7286256,
     "?Unknown_006F2F70@@YAXXZ": 7286640,
     "?Unknown_006F2FB0@@YAXXZ": 7286704,
-    "?Unknown_006F3A20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
+    "?Fill_Surface_Rect_006f3a20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
     "?Unknown_6F3A60@@YIXPAVSurface@@ABVRect@@@Z": 7289440,
     "?Unknown_6F3AC0@@YIXPAVSurface@@ABVRect@@@Z": 7289536,
     "?Unknown_6F3B20@@YIXPAVSurface@@ABVRect@@@Z": 7289632,
@@ -2470,8 +2470,8 @@
     {
       "entry": 7282480,
       "method": "006f1f30",
-      "symbol": "?Unknown_006F1F30@@YI?AVRect@@XZ",
-      "symbol_prefix": "?Unknown_006F1F30@@YI?AVRect@@XZ",
+      "symbol": "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ",
+      "symbol_prefix": "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -2533,13 +2533,13 @@
           "resolved": 10751251
         }
       ],
-      "source_sha256": "fedf2e2c5c009278e03f8758047eb92acd8d647e1693a4b26ad5fa477af42b19",
-      "source": "src/recovered/unowned/Unknown_Tactical_Rect_006f1f30.cpp",
+      "source_sha256": "a3160ffbe86aa75e60676a9e44030b5e43b46b8bdba4019f982e3c4311605226",
+      "source": "src/recovered/txtlabel2/Get_Title_Screen_Area.cpp",
       "population": "population-4337",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "Unknown_Tactical_Rect_006f1f30",
+      "semantic_name": "Get_Title_Screen_Area",
       "source_order": 229077
     },
     {

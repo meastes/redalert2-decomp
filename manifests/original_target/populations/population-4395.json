@@ -4,8 +4,8 @@
     "id": "population-4395",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "aac3753b861366357252967bf37490a530f5b3ca99eb904c225d91a929254de9",
-    "historical_acceptance_sha256": "0976374287691e456db7055e5b56c69b5b081607721094edea59e2034ebeeaf7"
+    "historical_population_sha256": "a1033b92287cf18ba53bd8bb75c8d6805ec0d3ba4bcea54b20d9fc92f6541031",
+    "historical_acceptance_sha256": "9e0e94a05115cc0f7eec80a9eae97317fd3941d42e315b4ea8f26cc681ad3adf"
   },
   "references": {
     "?get@Leaf_401170@@QAEXXZ": 4198768,
@@ -6079,7 +6079,7 @@
     "?Has_Cell@MapClass@@QAE_NABVCell@@@Z": 5537968,
     "?Find_Index@HouseTypeClass@@SIHPBD@Z": 5215440,
     "?Find_Index@SideClass@@SIHPBD@Z": 6795152,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Init_Clear@DisplayClass@@UAEXXZ": 4819936,
     "?Init_Clear@MapClass@@UAEXXZ": 5538496,
     "?Layer@DisplayClass@@2PAVLayerClass@@A": 8725880,
@@ -6993,7 +6993,7 @@
     "?Unknown_00549C50@MapClass@@QAEXABUCoordStruct@@HPAVHouseClass@@_N2222@Z": 5545040,
     "?Unknown_0055A910@MapClass@@QAEPAVCellClass@@XZ": 5613840,
     "?unknown_slot42@DisplayClass@@UAEXABVRect@@@Z": 4820096,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Reposition_Sidebar@SidebarClass@@UAEXXZ": 6822304,
     "?Unknown_005B4C60@UnknownObjectA3DC70@@QAEXHHHHHHHHHHH@Z": 5983328,
     "?Unknown_005B5C60@UnknownObjectA3DC70@@QAEXH@Z": 5987424,

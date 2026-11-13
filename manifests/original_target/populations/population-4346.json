@@ -4,8 +4,8 @@
     "id": "population-4346",
     "inventory_sha256": "d5abe83cc977baf2bcfea63778dd86e12814a595c7a64093fb487559cd4a3bc0",
     "gaps_sha256": "f0375cf45016fbed8bf963a71a56dfbcaf36d03603db8d6c58c8e4637dc7cc54",
-    "historical_population_sha256": "e8b3704a143250da1c8505426dc661d48badca73f4c770846aa6df5508ca902e",
-    "historical_acceptance_sha256": "1921f0a54c091b400d2855d6ab2823b84281ff0aeff53af5e412cbf33715d74b"
+    "historical_population_sha256": "e3fc549dcc7a3e502aa3d430adca3fb6d5e3113761d5cb4c2ebbb15a9bf28f54",
+    "historical_acceptance_sha256": "f9fc2a8457408530385609faea831cdc7cf2344d484cb16908fbea8f3f1fb792"
   },
   "references": {
     "??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z": 4379616,
@@ -5458,7 +5458,7 @@
     "??0?$DynamicVectorClass@H@@QAE@ABV0@@Z": 4640288,
     "?One_Time@DisplayClass@@UAEXXZ": 4819824,
     "?One_Time@MapClass@@UAEXXZ": 5538000,
-    "?Unknown_006F1F30@@YI?AVRect@@XZ": 7282480,
+    "?Get_Title_Screen_Area_006f1f30@@YI?AVRect@@XZ": 7282480,
     "?Init_Clear@DisplayClass@@UAEXXZ": 4819936,
     "?Init_Clear@MapClass@@UAEXXZ": 5538496,
     "?Layer@DisplayClass@@2PAVLayerClass@@A": 8725880,
@@ -9054,7 +9054,7 @@
     "??0PlayerProfile@@QAE@ABVWstring@@H_NHHHHHHHH@Z": 7572544,
     "?Unknown_0055A910@MapClass@@QAEPAVCellClass@@XZ": 5613840,
     "?unknown_slot42@DisplayClass@@UAEXABVRect@@@Z": 4820096,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Reposition_Sidebar@SidebarClass@@UAEXXZ": 6822304,
     "?unknown_rect_85291c@@3VRect@@A": 8726812,
     "?Unknown_005B4C60@UnknownObjectA3DC70@@QAEXHHHHHHHHHHH@Z": 5983328,
@@ -20483,7 +20483,7 @@
     "?unknown_shape_ac1060@@3PAUShapeFileStruct@@A": 11276384,
     "?Unknown_006F3930@@YIXPAVSurface@@ABVRect@@PAVConvertClass@@PBUShapeFileStruct@@3@Z": 7289136,
     "?unknown_point_ac11c0@@3PAUPoint2D@@A": 11276736,
-    "?Unknown_006F3A20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
+    "?Fill_Surface_Rect_006f3a20@@YIXPAVSurface@@ABVRect@@_N@Z": 7289376,
     "?unknown_shape_ac1010@@3PAUShapeFileStruct@@A": 11276304,
     "?unknown_shape_ac1128@@3PAUShapeFileStruct@@A": 11276584,
     "?Unknown_6F3A60@@YIXPAVSurface@@ABVRect@@@Z": 7289440,

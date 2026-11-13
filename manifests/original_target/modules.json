@@ -16357,7 +16357,7 @@
     "entry": "006a65a0",
     "bytes": 157,
     "population": "population-4156",
-    "source": "src/recovered/classes/Tactical/Tactical_Set_View_Rect_006a65a0.cpp",
+    "source": "src/recovered/classes/Tactical/Set_View_Dimensions.cpp",
     "cause": "held by population-4156; not joined: its population changes when it leaves (00402990, 00601450, 00601470, 00667dc0)"
    },
    {
@@ -39670,7 +39670,7 @@
     "entry": "006f1f30",
     "bytes": 98,
     "population": "population-4337",
-    "source": "src/recovered/unowned/Unknown_Tactical_Rect_006f1f30.cpp",
+    "source": "src/recovered/txtlabel2/Get_Title_Screen_Area.cpp",
     "cause": "held by population-4337 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {
@@ -40038,7 +40038,7 @@
     "entry": "006f3a20",
     "bytes": 50,
     "population": "population-1226",
-    "source": "src/recovered/unowned/Unknown_Draw_Shapes_006f3a20.cpp",
+    "source": "src/recovered/txtlabel2/Fill_Surface_Rect.cpp",
     "cause": "held by population-1226 under another option set (/O2 /Ob2 /G5 /Gy)"
    },
    {

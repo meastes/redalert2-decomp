@@ -2162,7 +2162,7 @@ void __fastcall Init_Random()
 #include "shared/rect.hpp"
 
 
-void __fastcall Unknown_006F3A20(Surface *surface, Rect const &window, bool arg3);   // 0x006F3A20
+void __fastcall Fill_Surface_Rect_006f3a20(Surface *surface, Rect const &window, bool arg3);   // 0x006F3A20
 
 // Clears the surface and redraws the menu background into it through a 16-bit work surface of the same
 // size (0x006F3A20 draws it), then blits it when asked (name hypothesis: the main menu background).
@@ -2177,7 +2177,7 @@ void __fastcall unknown_5159b0(int unknown1, bool unknown2)
     int height = surface->Get_Height();
     Rect rect(0, 0, width, height);
     BSurface *work = new BSurface(width, height, 2);
-    Unknown_006F3A20(work, rect, false);
+    Fill_Surface_Rect_006f3a20(work, rect, false);
     surface->Copy_From(*work, false, true);
     delete work;
     if (unknown2) {

@@ -4,8 +4,8 @@
     "id": "population-4358",
     "inventory_sha256": "da0fe9af7b46bb30af3b093e23274895e03e631706bc27c32971d695c89779a5",
     "gaps_sha256": "12cc7382cf13557596ba54ad4815fab3bd74b3482283828e2c27691fde7c2dda",
-    "historical_population_sha256": "8801b16686e43e48f4a0eb6a00b08c9b04a96fc436269066a787e0a4e8c6d519",
-    "historical_acceptance_sha256": "6ea6b438d4732c5ef5fff057a069f4a6a45ba60981f981ddf4ded30c436c3275"
+    "historical_population_sha256": "779e20a68271d0156861831337685673cf01c5daf8dee784de7931c8bdd26575",
+    "historical_acceptance_sha256": "05bee2fcfce1237060e0449f61d9eacf30fe612da8c5295d4c01bfb9a41eca87"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -7029,7 +7029,7 @@
     "?Get_Point@INIClass@@QBE?AUINIPoint2D@@ABVWstring@@0ABUPoint2D@@@Z": 5306368,
     "?Load_Default@PlayerProfile@@SI?AV?$rc_ptr@VPlayerProfile@@@@XZ": 7571056,
     "??0PlayerProfile@@QAE@ABVWstring@@H_NHHHHHHHH@Z": 7572544,
-    "?Unknown_006A65A0@Tactical@@QAEXABVRect@@@Z": 6972832,
+    "?Set_View_Dimensions_006a65a0@Tactical@@QAEXABVRect@@@Z": 6972832,
     "?Unknown_006A2BF0@Tactical@@QAE?AUCoordStruct@@ABUPoint2D@@@Z": 6958064,
     "?Read_INI@AnimTypeClass@@UAE_NAAVCCINIClass@@@Z": 4347536,
     "?Coord_To_Pixel_Absolute@Tactical@@QAE?AUPoint2D@@ABUCoordStruct@@@Z": 6956960,

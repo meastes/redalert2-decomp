@@ -1097,7 +1097,7 @@ void PlanningNodeClass::unknown_6120c0()
 
 void PlanningNodeClass::Draw_Marker(int color)
 {
-    ::Rect view = Unknown_006F1F30();
+    ::Rect view = Get_Title_Screen_Area_006f1f30();
     ::Rect marker = Rect();
     unknown_surface_839964->Draw_Rect(view, marker, color);
     if (view.Is_Overlapping(marker)) {
@@ -1111,7 +1111,7 @@ void PlanningNodeClass::Draw_Marker(int color)
 
 void PlanningNodeClass::Fill_Marker(int color)
 {
-    ::Rect view = Unknown_006F1F30();
+    ::Rect view = Get_Title_Screen_Area_006f1f30();
     ::Rect marker = Rect();
     marker.X += 1;
     marker.Y += 1;
@@ -1126,7 +1126,7 @@ void PlanningNodeClass::Fill_Marker(int color)
 
 void PlanningNodeClass::Draw_Outer_Outline(int color)
 {
-    ::Rect view = Unknown_006F1F30();
+    ::Rect view = Get_Title_Screen_Area_006f1f30();
     ::Rect rect = Outer_Rect();
     for (int ring = 0; ring < 3; ring++) {
         unknown_surface_839964->Draw_Rect(view, rect, color);
@@ -1140,7 +1140,7 @@ void PlanningNodeClass::Draw_Outer_Outline(int color)
 
 void PlanningNodeClass::Draw_Marker_Outline(int color)
 {
-    ::Rect view = Unknown_006F1F30();
+    ::Rect view = Get_Title_Screen_Area_006f1f30();
     ::Rect rect = Outer_Rect2();
     for (int ring = 0; ring < 3; ring++) {
         unknown_surface_839964->Draw_Rect(view, rect, color);
@@ -3907,7 +3907,7 @@ void Planning_Redraw()
 // and PlanningNodeClass::Coord out of line).
 static inline void Planning_Fill_Inner_Marker(PlanningNodeClass *node, int color)
 {
-    ::Rect view = Unknown_006F1F30();
+    ::Rect view = Get_Title_Screen_Area_006f1f30();
     ::Rect marker = node->Rect();
     Planning_Inflate(marker, -1);
     unknown_surface_839964->Fill_Rect(view, marker, color);
@@ -4380,7 +4380,7 @@ int PlanningNodeClass::Highlight_Color()
 void __fastcall Planning_Draw_Dot(Point2D center, int color)
 {
     ::Rect view;
-    view = Unknown_006F1F30();
+    view = Get_Title_Screen_Area_006f1f30();
     ::Rect square;
     square = Planning_Centered_Rect(center, 6);
     unknown_surface_839964->Draw_Rect(view, square, color);
@@ -4394,7 +4394,7 @@ void __fastcall Planning_Fill_Dot(Point2D center, int color)
 {
     Point2D point = center;
     ::Rect view;
-    view = Unknown_006F1F30();
+    view = Get_Title_Screen_Area_006f1f30();
     ::Rect square;
     square = Planning_Centered_Rect(point, 6);
     Planning_Inflate(square, -1);
@@ -4435,7 +4435,7 @@ void __fastcall Planning_Draw_Midpoint(Point2D start, Point2D end, int color)
     if (length < 37) return;
     int x = (start.X + end.X) / 2 - 10;
     int y = (start.Y + end.Y) / 2 - 10;
-    ::Rect view = Unknown_006F1F30();
+    ::Rect view = Get_Title_Screen_Area_006f1f30();
     ::Rect square(x, y, 21, 21);
     unknown_surface_839964->Draw_Rect(view, square, color);
 }
@@ -4460,7 +4460,7 @@ void __fastcall Planning_Draw_Midpoint_Shape(Point2D start, Point2D end, int col
         int y = (start.Y + end.Y) / 2;
         int left = x - 10;
         int top = y - 10;
-        ::Rect view = Unknown_006F1F30();
+        ::Rect view = Get_Title_Screen_Area_006f1f30();
         ::Rect square(left, top, 21, 21);
         Planning_Inflate(square, -1);
         unknown_surface_839964->Draw_Rect(view, square, color);

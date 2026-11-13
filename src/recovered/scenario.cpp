@@ -1694,7 +1694,7 @@ bool __fastcall Read_Scenario_INI(CCINIClass &ini, bool official)
     Swizzler.Reset();
     delete unknown_tactical_83996c;
     unknown_tactical_83996c = new Tactical;
-    unknown_tactical_83996c->Unknown_006A65A0(unknown_rect_839630);
+    unknown_tactical_83996c->Set_View_Dimensions_006a65a0(unknown_rect_839630);
     unknown_id_source_a3d290->Theater = ini.Get_TheaterType("Map", "Theater", (TheaterType)0);
     Init_Theater_00519e70(unknown_id_source_a3d290->Theater);
     unknown_session_a3d298.Loading_Progress_00672160(30);

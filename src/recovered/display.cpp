@@ -164,7 +164,7 @@ void DisplayClass::One_Time()
     MapClass::One_Time();
     TransIconset = MixFileClass::Retrieve("PLACE.SHP");
     ShadowShapes = MixFileClass::Retrieve("SHADOW.SHP");
-    Rect rect = Unknown_006F1F30();
+    Rect rect = Get_Title_Screen_Area_006f1f30();
     unknown_slot42(rect);
 }
 
@@ -218,7 +218,7 @@ void DisplayClass::unknown_slot42(Rect const &rect)
     Debug_Printf("Set_View_Dimensions(%d,%d,%d,%d)\n", rect.X, rect.Y, rect.Width, rect.Height);
     unknown_rect_839630 = rect;
     if (unknown_tactical_83996c != 0) {
-        unknown_tactical_83996c->Unknown_006A65A0(unknown_rect_839630);
+        unknown_tactical_83996c->Set_View_Dimensions_006a65a0(unknown_rect_839630);
         WWMouse->Hide_Mouse();
         if (DepthBuffer != 0) {
             Debug_Printf("Deleting ZBuffer\n");
