@@ -4,8 +4,8 @@
     "id": "population-4358",
     "inventory_sha256": "da0fe9af7b46bb30af3b093e23274895e03e631706bc27c32971d695c89779a5",
     "gaps_sha256": "12cc7382cf13557596ba54ad4815fab3bd74b3482283828e2c27691fde7c2dda",
-    "historical_population_sha256": "22b389059e1e09be8e7f9eb9c1a655760e6700d4d6e0139240fced209d5ec084",
-    "historical_acceptance_sha256": "56acac8383a70f72f7bcebba62f2467a0b566c0ed04b42a8fb339d6d6f92073a"
+    "historical_population_sha256": "691ee8bef6803c3adaa3433e6b8359b7561d7ac561ee742e776aa167ad32e646",
+    "historical_acceptance_sha256": "837f8664ca5a31ddc9b1073d2823f30e670705ee08341a1540a51901203933a2"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -8867,7 +8867,7 @@
     "?Sum@CounterClass@@QBEHXZ": 4791696,
     "?Get_All_Totals_Sum@UnitTrackerClass@@QAEHXZ": 7390480,
     "?Send@NullModemConnClass@@UAEHPADHPAXH_NG@Z": 6085584,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?unknown_reset_globals_ab62e0@@YAXXZ": 6452016,
     "?unknown_ab62ec@@3HA": 11231980,
     "?unknown_ab62f0@@3HA": 11231984,
@@ -9386,7 +9386,6 @@
     "?unknown_active_object_7f4ccc@@3KA": 8342732,
     "?unknown_flag_abd48c@@3_NA": 11261068,
     "?unknown_block_abd488@@3PAXA": 11261064,
-    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Get_UnknownHex_469f10@CCINIClass@@QBE?AUUnknownHexValue@@PBD0H@Z": 4628240,
     "?Put_UnknownHex_469f30@CCINIClass@@QAE_NPBD0H@Z": 4628272,
     "?unknown_func_4ef740@HouseClass@@QAE_NPAVBuildingTypeClass@@AAV?$DynamicVectorClass@PBVBuildingTypeClass@@@@H@Z": 5175104,

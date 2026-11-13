@@ -4,8 +4,8 @@
     "id": "population-3960",
     "inventory_sha256": "c6d2bd62e1f0a08aefc5e1d8d087812d643d4fbc498cd8dffeda137f68b60500",
     "gaps_sha256": "e4b8fbd89f60886113ebf9005354a950ea7edfe2c9659b37417776f2ddff7238",
-    "historical_population_sha256": "2edad83ce6bf769b00a1ba942aef62bab0096ca87327b20c0d88c7289772f96c",
-    "historical_acceptance_sha256": "f1041688a873b4edda0f0743cb40aff7c6c159cbad16a5c470920d0d8319bff9"
+    "historical_population_sha256": "0ed831950b0ebbddcb8c952e08e2f531be8b97477f5d1850f0e6704147ad1f8b",
+    "historical_acceptance_sha256": "34b7978d599cb3118cea084eaf8d1857e4565550ca847f89b5571504c219c807"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6074,7 +6074,7 @@
     "?Send@NullModemConnClass@@UAEHPADHPAXH_NG@Z": 6085584,
     "?Init@NullModemConnClass@@UAEXXZ": 6085824,
     "?Unknown_004F52B0@UnknownHouse_00610770@@QAE_NXZ": 5198512,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?unknown_ini_839740@@3VCCINIClass@@A": 8623936,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "??YWideString@@QAEAAV0@PBG@Z": 7798224,
@@ -6969,7 +6969,6 @@
     "??_GNode@?$WolDictionary@VWstring@@H@@QAEPAXI@Z": 7759776,
     "??_7?$VectorClass@PAUThemeControl@@@@6B@": 8006340,
     "??0WindowsVersionInfo@@QAE@XZ": 7564976,
-    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Get_UnknownHex_469f10@CCINIClass@@QBE?AUUnknownHexValue@@PBD0H@Z": 4628240,
     "?Put_UnknownHex_469f30@CCINIClass@@QAE_NPBD0H@Z": 4628272,
     "?Create@CarryoverClass@@QBE_NXZ": 4623696,

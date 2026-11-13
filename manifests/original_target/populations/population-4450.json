@@ -4,8 +4,8 @@
     "id": "population-4450",
     "inventory_sha256": "58458191582259603df3f2467e385dcf205b4fcef70179f6a3c731e16a5bfedd",
     "gaps_sha256": "8a8288fa7b477a7cfdc4957c8519a0fefe699e89bb0631bcb6900deb759ca591",
-    "historical_population_sha256": "69be93af35dff0abd7fb520d0036ae4e2c2925342dcc2e8900719cb5f4ccbd6b",
-    "historical_acceptance_sha256": "41e16c271231ac125165cb0e8c55ffec961c9d23e86c6661be9232e0fd94a768"
+    "historical_population_sha256": "ce3f7ab765b9086c684f55a92939c5a4252d9d71583663282a3fa598e8d7818f",
+    "historical_acceptance_sha256": "731ef40d48ecea9e621b3cefaeaf4678e3519ce83b5184df26a413f75af01005"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8966,7 +8966,7 @@
     "?Compute_CRC@UnitClass@@UBEXAAVWWCRCEngine@@@Z": 7372272,
     "?Sum@CounterClass@@QBEHXZ": 4791696,
     "?Unknown_004F52B0@UnknownHouse_00610770@@QAE_NXZ": 5198512,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?unknown_ini_839740@@3VCCINIClass@@A": 8623936,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "?unknown_reset_globals_ab62e0@@YAXXZ": 6452016,
@@ -9444,7 +9444,6 @@
     "?unknown_active_object_7f4ccc@@3KA": 8342732,
     "?unknown_flag_abd48c@@3_NA": 11261068,
     "?unknown_block_abd488@@3PAXA": 11261064,
-    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "__imp__SysAllocString": 7971680,
     "?End@Pipe@@": 4639616,
     "??_7CacheStraw@@6B@": 8010684,

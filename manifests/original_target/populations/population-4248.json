@@ -4,8 +4,8 @@
     "id": "population-4248",
     "inventory_sha256": "756ed369d2d6372466a6e95d150f1c4dbabe49f7d504b7801b76e4360a95fb52",
     "gaps_sha256": "7141d33b1d4a10fec7c68601749a101c0e291bf8c5f048c84a3f9f0d37258256",
-    "historical_population_sha256": "9f28a8ce09cd66c768db4d98856c9eaa610107ed25e71dc42d3a59c30a90b72a",
-    "historical_acceptance_sha256": "bda38d3c8a0ac270181212d69bc707d85bb742b9c794db56ec72dbff16601dce"
+    "historical_population_sha256": "f82c15bdd7c1eabad36ce7984e0c8c2586123fbdf98ca8f0d489bb9f6cb91481",
+    "historical_acceptance_sha256": "fd90b633b5bae5ec1577f9fc80ba03c44e752c0c81d5e4c8c1ad5bf438c2c5e0"
   },
   "references": {
     "?OnServerTime@CChatEventSink@@UAGJJJ@Z": 7756112,
@@ -12856,7 +12856,7 @@
     "??1UDPInterfaceClass@@UAE@XZ": 7782640,
     "?unknown_default_port_7f60d0@@3HA": 8347856,
     "?Is_Reachable@UDPInterfaceClass@@QAE_NPAKG@Z": 7785584,
-    "?Reset_0063f070@UnknownOwnedList_0063f070@@QAEXXZ": 6549616,
+    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Reset_0063f070@UnknownStringList_007661c0@@QAEXXZ": 7758272,
     "?Wait_For_Router_Shutdown@OwnerTalkClass@@QAE_NK_N@Z": 6552944,
     "?Open_Spare_Socket@UDPInterfaceClass@@UAE_NG@Z": 7783552,
@@ -12868,7 +12868,6 @@
     "?Unknown_0063FB40@OwnerTalkClass@@QAEPADH@Z": 6552384,
     "?Unknown_0063FA00@OwnerTalkClass@@QAEPAVIPXAddressClass@@PAD@Z": 6552064,
     "?Unknown_0063FAF0@OwnerTalkClass@@QAEGPAD@Z": 6552304,
-    "?Reset_0063f070@OwnerTalkClass@@QAEXXZ": 6549616,
     "?Unknown_0063FE20@OwnerTalkClass@@QAEXH@Z": 6553120,
     "?Unknown_0063F9A0@OwnerTalkClass@@QAEXHPAVIPXAddressClass@@@Z": 6551968,
     "?Unknown_0063FBA0@OwnerTalkClass@@QAEHXZ": 6552480,
