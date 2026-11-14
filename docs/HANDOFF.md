@@ -29,6 +29,8 @@ Earlier owner periods are in [history/](history/).
 - Windows: codex1 transliteration then the 30 placeholder redefinitions (ROUTE_A_OWN_JOINS.md); codex4 native Windows exe smoke test (drop/native-win-508a6b96f), then native re-checks. Re-key coordination paths only with rename_files.py rekey-text --scope assignments --scope status.
 - Known flakes under load: native-enhancements-frames (ORIGINAL frame 0, dialog area) and native-census timeout; both pass alone. Hand to the native lane.
 
+- Parked (owner, 2026-11-14): MapGeneratorClass constructor 0x577010 is exact (100.00) under RA2_VECTOR_SIGNED_SIZE (TibSun/mischa85 VectorClass(int size)) at the top of mapgen.cpp plus 72 signed constructor bindings and two new bindings (0x58E170, vtable 0x7A5E4C); held because Build_Region_Border_Cell_List 0x581EE0 then misses by one operand-order tie (98.67), not removed by mischa85's text or TibSun declarations (net -55 B). Evidence: scratchpad mapgen-evidence (lane T1).
+
 ## NAMING_RESIDUALS (placeholder views kept; owner ruling 2026-11-13: merge into the existing class only when no accepted row flips, no re-roll)
 
 - Coord (CoordStruct::As_Cell 0x00413770; placeholder Div256PairSource_00413770, coordinates/): the member's declaration and its inline body share the RA2_COORD_AS_CELL switch in coord.hpp, so a row file cannot define the out-of-line copy without redefining the inline one or a stand-in CoordStruct. Belongs with the unit that emits the copy (a Route A join), or with a coord.hpp split of declaration and body.
