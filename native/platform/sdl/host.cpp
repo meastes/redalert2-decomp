@@ -282,6 +282,18 @@ float pixel_density()
     if (!window || !SDL_GetWindowSize(window, &ww, &wh) || !SDL_GetWindowSizeInPixels(window, &pw, &ph) || ww <= 0) return 1.0f;
     return (float)pw / (float)ww;
 }
+// The split layout applies in play only (C11, user report 2026-11-13): the sidebar surface is
+// made shorter from the start (the next game's interface size), but the menus, the movies
+// (the Movies menu's, a mission's briefing) and the loading and score screens draw over the
+// whole picture. Before, only a shown dialog turned the split off, so a movie played from the
+// Movies menu (no dialog shown while it plays) was cut at the sidebar's edge and its right
+// part drawn lower down and larger, in the sidebar column.
+bool split_wanted(double *ratio)
+{
+    *ratio = 1.0;
+    if (ra2port_menu_shown() || ra2port::movie_playing() || !ra2_enh_game_in_play()) return false;
+    return ra2_enh_sidebar_split(pic_h, ratio);
+}
 void update_layout()
 {
     layout_dirty = false;
@@ -319,7 +331,7 @@ void update_layout()
     // Split (Game interface size): in play with no dialog up and a sidebar surface shorter
     // than the screen. Dialogs in play draw over the whole picture, which is then shown whole.
     split_ratio = 1.0;
-    split_on = !ra2port_menu_shown() && ra2_enh_sidebar_split(pic_h, &split_ratio);
+    split_on = split_wanted(&split_ratio);
     // Zoom (Map zoom): in play, no dialog up, no movie playing, the view smaller than the
     // tactical area. The picture keeps its size and base scale; only the view is shown larger.
     zoom_on = !ra2port_menu_shown() && !ra2port::movie_playing() && ra2_enh_map_zoomed(pic_w, pic_h, zoom_view, zoom_full);
@@ -1325,7 +1337,7 @@ void present_now(const void *pixels, int width, int height, int pitch)
             fit_window(pic_w, pic_h);
             layout_dirty = true;
         }
-        if ((possible && !ra2port_menu_shown()) != split_on) layout_dirty = true;
+        if (split_wanted(&ratio) != split_on) layout_dirty = true;
         // The zoom layout follows the game too: a game starting or loading, a dialog, a movie.
         int view[4], full[4];
         bool zoom = !ra2port_menu_shown() && !ra2port::movie_playing() && ra2_enh_map_zoomed(pic_w, pic_h, view, full);
