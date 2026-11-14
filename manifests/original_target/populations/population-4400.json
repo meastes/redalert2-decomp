@@ -4,8 +4,8 @@
     "id": "population-4400",
     "inventory_sha256": "3e8e480171b05ea290e656559b8680fd9315a5ac2c3c5a1bb5c5a6c85cd670ff",
     "gaps_sha256": "aaa95b1b571cbfaa5277d90f4dd9aa5d1c126f35fc4ddda2792853b3045bcf30",
-    "historical_population_sha256": "2f6c4b5e73fe6116befa0ac9c3769538c3fb3a07da747a25c6355a20021cd5a4",
-    "historical_acceptance_sha256": "9dbeaa569ca7a3b7e0cca63e8368ac2eefc9bb9d94e40ba58c0eaaaa16da897e"
+    "historical_population_sha256": "8089d3db41f4785b93912aac0a363ba2d4f9cdf8d98c646e3a5285b328ba9862",
+    "historical_acceptance_sha256": "0365360d1862f30c46244d3cabc39eb5100c0db633489ca0a3de3a402c514855"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -13870,8 +13870,8 @@
     "_Megawealth_vtable_007a6aa4": 8022692,
     "_PTR_FUN_007a6b8c": 8022924,
     "?FUN_005b9b50@": 6003536,
-    "_PTR_FUN_007a6c54": 8023124,
-    "_PTR_FUN_007a6c64": 8023140,
+    "_MultiplayerSiegeDefenderTeam_VTable_007a6c54": 8023124,
+    "_MultiplayerSiegeAttackerTeam_VTable_007a6c64": 8023140,
     "_PTR_FUN_007a72b0": 8024752,
     "_unknown_lobby_players_00a3fa80": 10746496,
     "_unknown_lobby_00a3fa94": 10746516,
@@ -15381,8 +15381,8 @@
     "?scalar_deleting_destructor_005aa780@": 5941120,
     "?scalar_deleting_destructor_005aa810@": 5941264,
     "?FUN_005abba0@": 5946272,
-    "?FUN_005abec0@": 5947072,
-    "?FUN_005abef0@": 5947120,
+    "?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@": 5947072,
+    "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@": 5947120,
     "?FUN_005b8ec0@": 6000320,
     "?Set_Wide_Text_00600510@": 6292752,
     "?FUN_00783605@": 7878149,
