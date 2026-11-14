@@ -244,6 +244,22 @@ namespace {
 constexpr int kSidebarMinHeight = 360;     // three cameo rows below the radar and tabs (tried at 384: plays)
 int sidebar_for = 0, sidebar_rows = 0;     // the last screen height asked about and the answer
 }
+// Whether the sidebar's bottom buttons (the two cameo scroll buttons, 27 rows tall) lie inside
+// a sidebar this many rows tall. SidebarClass::Unknown_0067B910 (0x0067B910) gives the cameo
+// strips the rows below y 158 less the bottom piece (18 rows, 26 in the other side's art) and
+// 76 more, in whole cameo rows of 50, and puts the scroll buttons 0xEA below that (C7: at
+// 1.5x they once sat at y 734 of a 512-row sidebar, and the native layout now takes the
+// sidebar's height: link/native_map_zoom.cpp Native_Sidebar_Bottom). Some heights leave the
+// buttons up to 9 rows past the bottom (the original's own 960-row screen among them); the
+// interface sizes avoid those.
+extern "C" int ra2_enh_sidebar_buttons_inside(int rows)
+{
+    for (int piece : {18, 26}) {
+        int strips = (rows - 158 - piece - 76) / 50 * 50;
+        if (strips + 0xEA + 27 > rows) return 0;
+    }
+    return 1;
+}
 extern "C" int ra2_enh_sidebar_height(int screen_height)
 {
     load();
@@ -252,6 +268,7 @@ extern "C" int ra2_enh_sidebar_height(int screen_height)
     if (ratio > 1.0) {
         h = (int)(screen_height / ratio + 0.5) & ~1;
         if (h < kSidebarMinHeight) h = kSidebarMinHeight;
+        while (h < screen_height && !ra2_enh_sidebar_buttons_inside(h)) h += 2;   // a few rows less enlarged
         if (h > screen_height) h = screen_height;
     }
     if (h != sidebar_rows || screen_height != sidebar_for)
