@@ -2789,6 +2789,8 @@ def unjoin(unit, entries, base, unit_evidence=None):
             was = old[row['entry']]
             donor = next((r for r in catalog['regions'] if r['population'] == was['population']
                           and r['entry'] not in wanted), None)
+            if unit_table is not None and was['population'] == pid:
+                donor = dict(references=unit_table)     # a row of the unit's own compile group (join-xcu)
             catalog['regions'][index] = dict(was, references=donor['references'] if donor else was.get('references'))
         else:
             if row['source'] == module:
