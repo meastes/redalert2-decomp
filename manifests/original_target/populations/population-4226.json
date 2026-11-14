@@ -4,8 +4,8 @@
     "id": "population-4226",
     "inventory_sha256": "609eefbc72cedcf8216e2e96de705f972e69a1b22ec4d3fe4826dbdf784c6592",
     "gaps_sha256": "21065825b61fc51d4f655181781b6b5c6978c6d523359e7cc982058d092003ba",
-    "historical_population_sha256": "b369e5b781aee8401511453813d9fcbebe26c5307fe52ae3e73a5f66bf1044e7",
-    "historical_acceptance_sha256": "2b686ee32a6337ac1be523cc814e8918bac24ac3fd5a0068ba56f359db8dd621"
+    "historical_population_sha256": "0eb547c2b0eb39d233920f2441d273a4468026c79f88adac14138cc386babd6e",
+    "historical_acceptance_sha256": "5c6db4012ddab3187f89c3e23f169967cc3b17342deb0e72a8f6449a836ae637"
   },
   "references": {
     "_unknown_static_rect": 11504128,
@@ -5800,7 +5800,7 @@
     "?FUN_00675360@": 6771552,
     "?FUN_00675370@": 6771568,
     "?FUN_0067a680@": 6792832,
-    "?FUN_00681940@": 6822208,
+    "?Which_Column@seed_00681940@@": 6822208,
     "?FUN_006836b0@": 6829744,
     "?Disown_006877e0@": 6846432,
     "?FUN_005d7e60@": 6127200,
@@ -6050,7 +6050,7 @@
     "?FUN_00431460@": 4396128,
     "?FUN_004b25c0@": 4924864,
     "?Mark_Scouted_004eec70@": 5172336,
-    "?FUN_0053b1e0@": 5485024,
+    "?Delete_Dialog_0053b1e0@": 5485024,
     "?FUN_0053b770@": 5486448,
     "?Get_Generation_Cell_By_Index_0056dbc0@": 5692352,
     "?Set_Cursor@MonoClass@": 5890624,
