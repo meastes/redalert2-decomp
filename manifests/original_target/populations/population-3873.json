@@ -4,8 +4,8 @@
     "id": "population-3873",
     "inventory_sha256": "320aab6d613f4a1467fc31a56703d9e27106bc0f2ad135d1b5ffe709eb687e4d",
     "gaps_sha256": "1a2726f929648256b0bf422f328001458ee9551bc1f0b3e9ed56da4d85b3d9a9",
-    "historical_population_sha256": "2ee82006e9747ee5d107ccabf34a591e502da35420227f7e8af46e794a6d32d5",
-    "historical_acceptance_sha256": "49a8893fe83e579021f86140a2911a3890b73b84c6701ef2c5768394eb738d3d"
+    "historical_population_sha256": "e67f95aff73bd58411d1695e29302be4a0a0c202ba5012b9049de23f9b578314",
+    "historical_acceptance_sha256": "ec1bcea953a4aaa17e9f3c2fb5771f5be76f8d0cdcb9dd04d3f303acf84c6f7c"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6780,7 +6780,7 @@
     "?FUN_00675360@": 6771552,
     "?FUN_00675370@": 6771568,
     "?FUN_0067a680@": 6792832,
-    "?FUN_00681940@": 6822208,
+    "?Which_Column@seed_00681940@@": 6822208,
     "?FUN_006836b0@": 6829744,
     "?Disown_006877e0@": 6846432,
     "?FUN_005d7e60@": 6127200,
@@ -7047,7 +7047,7 @@
     "?Text_Print_0059e8e0@": 5892320,
     "?FUN_005a6230@": 5923376,
     "_DAT_00a3d2b8": 10736312,
-    "?FUN_005ac390@": 5948304,
+    "?CheckStartConditions@seed_005ac390@@": 5948304,
     "?FUN_005b73a0@": 5993376,
     "?unknown_focus_next_tab_item_005def80@": 6156160,
     "__imp__GetNextDlgTabItem@12": 7972092,
