@@ -4,6 +4,64 @@
 // manifests/original_target/modules/vanim.json carries the addresses and the rows that
 // stay in their own files.
 
+#define RA2_VOXEL_DRAW_UNIT
+// Header-static dynamic initializers of the unit at 0x0070C610:  the
+// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
+// (0x0070C610-0x0070C7F6); the other
+// drafts of this plan are emitted by these includes.
+#include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
+
+
+// Dynamic initializer (0x0070C640, _$E) of b from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C660, _$E) of c from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C680, _$E) of angle45 from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C6A0, _$E) of angle60 from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C6C0, _$E) of angle90 from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C6E0, _$E) of g from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C720, _$E) of h from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C750, _$E) of i from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C780, _$E) of j from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C7B0, _$E) of k from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C7C0, _$E) of l from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0070C7E0, _$E) of static_rect from the header(s) included
+// by HeaderStatics_diagonal_init_0070c610.cpp; no source of its own.
+
+
+
 
 #include "shared/voxel_anim.hpp"
 #include "shared/house.hpp"
