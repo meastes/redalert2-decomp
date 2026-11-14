@@ -485,8 +485,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00538f3012FUN_00485310Ev",
-   "name": "seed_00538f30::FUN_00485310()",
+   "symbol": "__ZN13seed_00538f3032ConvertClass_Destructor_00485310Ev",
+   "name": "seed_00538f30::ConvertClass_Destructor_00485310()",
    "cls": "cxx-function"
   },
   {
@@ -510,13 +510,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005a74f012FUN_005b6e20Ev",
-   "name": "seed_005a74f0::FUN_005b6e20()",
+   "symbol": "__ZN13seed_005a74f039MultiplayerGameMode_Destructor_005b6e20Ev",
+   "name": "seed_005a74f0::MultiplayerGameMode_Destructor_005b6e20()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005a750012FUN_005b6e20Ev",
-   "name": "seed_005a7500::FUN_005b6e20()",
+   "symbol": "__ZN13seed_005a750039MultiplayerGameMode_Destructor_005b6e20Ev",
+   "name": "seed_005a7500::MultiplayerGameMode_Destructor_005b6e20()",
    "cls": "cxx-function"
   },
   {
@@ -540,38 +540,38 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005ab5a015Callee_005b6cd012FUN_005b6cd0Ejjjjhj",
-   "name": "seed_005ab5a0::Callee_005b6cd0::FUN_005b6cd0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned int)",
+   "symbol": "__ZN13seed_005ab5a015Callee_005b6cd040MultiplayerGameMode_Constructor_005b6cd0Ejjjjhj",
+   "name": "seed_005ab5a0::Callee_005b6cd0::MultiplayerGameMode_Constructor_005b6cd0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned int)",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005ab5e012FUN_005b6e20Ev",
-   "name": "seed_005ab5e0::FUN_005b6e20()",
+   "symbol": "__ZN13seed_005ab5e039MultiplayerGameMode_Destructor_005b6e20Ev",
+   "name": "seed_005ab5e0::MultiplayerGameMode_Destructor_005b6e20()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005abba012FUN_005b6e20Ev",
-   "name": "seed_005abba0::FUN_005b6e20()",
+   "symbol": "__ZN13seed_005abba039MultiplayerGameMode_Destructor_005b6e20Ev",
+   "name": "seed_005abba0::MultiplayerGameMode_Destructor_005b6e20()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005abe1012FUN_005b9b50Ev",
-   "name": "seed_005abe10::FUN_005b9b50()",
+   "symbol": "__ZN13seed_005abe1035MultiplayerTeam_Destructor_005b9b50Ev",
+   "name": "seed_005abe10::MultiplayerTeam_Destructor_005b9b50()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005abeb012FUN_005b9b50Ev",
-   "name": "seed_005abeb0::FUN_005b9b50()",
+   "symbol": "__ZN13seed_005abeb035MultiplayerTeam_Destructor_005b9b50Ev",
+   "name": "seed_005abeb0::MultiplayerTeam_Destructor_005b9b50()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005abec012FUN_005b9b50Ev",
-   "name": "seed_005abec0::FUN_005b9b50()",
+   "symbol": "__ZN13seed_005abec035MultiplayerTeam_Destructor_005b9b50Ev",
+   "name": "seed_005abec0::MultiplayerTeam_Destructor_005b9b50()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005abef012FUN_005b9b50Ev",
-   "name": "seed_005abef0::FUN_005b9b50()",
+   "symbol": "__ZN13seed_005abef035MultiplayerTeam_Destructor_005b9b50Ev",
+   "name": "seed_005abef0::MultiplayerTeam_Destructor_005b9b50()",
    "cls": "cxx-function"
   },
   {
@@ -690,8 +690,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00698cd015Callee_0069a43012FUN_0069a430Ev",
-   "name": "seed_00698cd0::Callee_0069a430::FUN_0069a430()",
+   "symbol": "__ZN13seed_00698cd015Callee_0069a43041SystemTimerClass_Long_Conversion_0069a430Ev",
+   "name": "seed_00698cd0::Callee_0069a430::SystemTimerClass_Long_Conversion_0069a430()",
    "cls": "cxx-function"
   },
   {
@@ -770,13 +770,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0072bea012FUN_00639710Ev",
-   "name": "seed_0072bea0::FUN_00639710()",
+   "symbol": "__ZN13seed_0072bea036ReferenceCounted_Destructor_00639710Ev",
+   "name": "seed_0072bea0::ReferenceCounted_Destructor_00639710()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0072c9d012FUN_00639710Ev",
-   "name": "seed_0072c9d0::FUN_00639710()",
+   "symbol": "__ZN13seed_0072c9d036ReferenceCounted_Destructor_00639710Ev",
+   "name": "seed_0072c9d0::ReferenceCounted_Destructor_00639710()",
    "cls": "cxx-function"
   },
   {
@@ -785,8 +785,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00732c8012FUN_005ac690Ev",
-   "name": "seed_00732c80::FUN_005ac690()",
+   "symbol": "__ZN13seed_00732c8026MSAnim_Destructor_005ac690Ev",
+   "name": "seed_00732c80::MSAnim_Destructor_005ac690()",
    "cls": "cxx-function"
   },
   {
@@ -805,13 +805,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0073842012FUN_006eb390Ev",
-   "name": "seed_00738420::FUN_006eb390()",
+   "symbol": "__ZN13seed_0073842034ToolTipManager_Destructor_006eb390Ev",
+   "name": "seed_00738420::ToolTipManager_Destructor_006eb390()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0073a0c012FUN_00639510Ev",
-   "name": "seed_0073a0c0::FUN_00639510()",
+   "symbol": "__ZN13seed_0073a0c031rc_ptr_base_Destructor_00639510Ev",
+   "name": "seed_0073a0c0::rc_ptr_base_Destructor_00639510()",
    "cls": "cxx-function"
   },
   {
