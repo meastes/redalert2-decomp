@@ -28,6 +28,7 @@ void ra2_enh_begin(void);
 void ra2_enh_set_preset(int enhanced);
 void ra2_enh_accept(void);
 double ra2_enh_map_zoom(void);
+int ra2_enh_sidebar_buttons_inside(int rows);
 int ra2_enh_sidebar_height(int screen_height);
 }
 void ra2_enhancements_store(std::string (*get)(const char *), void (*set)(const char *, const char *));
@@ -228,6 +229,27 @@ int main(int argc, char **argv)
         ra2_enh_begin();
         ra2_enh_set_preset(1);
         expect(!strcmp(ra2_enh_preset(), "Preset: Enhanced"), "preset after ENHANCED", ra2_enh_preset());
+        // Every interface size, at every screen height from 480 to 2160 rows: the sidebar is
+        // no taller than the screen, and either the screen's own (1x) or one whose bottom
+        // buttons lie inside it (codex4 R703/R705/R706: they once sat past a 512-row sidebar).
+        int row = row_of("Game interface size");
+        for (int k = 0; k < ra2_enh_value_count(row); ++k) {
+            ra2_enh_begin();
+            ra2_enh_set_value(row, k);
+            ra2_enh_accept();
+            for (int screen = 480; screen <= 2160; screen += 2) {
+                int h = ra2_enh_sidebar_height(screen);
+                bool ok = h <= screen && (k == 0 ? h == screen : ra2_enh_sidebar_buttons_inside(h) != 0);
+                if (!ok) {
+                    expect(false, (std::string("sidebar for ") + std::to_string(screen) + " rows at " +
+                                   ra2_enh_value_name(row, k)).c_str(), std::to_string(h));
+                    break;
+                }
+            }
+        }
+        ra2_enh_begin();
+        ra2_enh_set_preset(0);
+        ra2_enh_accept();
     }
     fprintf(stderr, "enhancements-settings %s: %s\n", argv[1], failures ? "FAILED" : "ok");
     return failures ? 1 : 0;

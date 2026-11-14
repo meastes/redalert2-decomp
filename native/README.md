@@ -668,7 +668,9 @@ scaling (Sharp, the original look; Nearest; Smooth).
 
 Game interface size (enhancements v2 part 1): in play, the sidebar column is shown
 larger than the map. The game's sidebar surface is made shorter than the screen
-(screen height / size, at least 360 rows: native fixups at the three sidebar surface
+(screen height / size, at least 360 rows, a few rows more where the sidebar's bottom scroll
+buttons would fall past it: `ra2_enh_sidebar_buttons_inside`; the cameo strips and those buttons are
+laid out for the sidebar's height, `Native_Sidebar_Bottom`, C7: native fixups at the three sidebar surface
 allocations and the two sidebar layout calls ask `Native_Sidebar_Height`,
 `link/native_enhancements.cpp`), and the host draws the picture split: the map at its
 scale, the sidebar column's rows that many times larger, filling the height
