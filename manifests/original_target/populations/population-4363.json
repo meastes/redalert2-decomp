@@ -4,8 +4,8 @@
     "id": "population-4363",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "f5ec81f63c7a7ae36c2acae5990c51dc59b83fab7da6654834760ab25a642001",
-    "historical_acceptance_sha256": "c0d4f8705aeef6d62d80951ebf15855e7695ffbf5ef3b459181e86138abc6d5f"
+    "historical_population_sha256": "de5d8ae9a14bad25a3e5a28a2537504bd00bd273051e7329f09659635d5c31f4",
+    "historical_acceptance_sha256": "997ce3f3980686ca1a6e613eb6a01c320cc77f02fd6bc5db49e6d69cd601cf9c"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -9935,8 +9935,8 @@
     "?Audio_Event_Type_Loops_Forever_00406660@seed_00406660@@YIIH@Z": 4220512,
     "?Audio_Event_Type_Range_00405110@": 4215056,
     "?Audio_Event_Type_Range_00405110@seed_00405110@@YIIH@Z": 4215056,
-    "?FUN_004010a0@": 4198560,
-    "?FUN_004010a0@seed_004010a0@@YIIPAE@Z": 4198560,
+    "?AudioLevelSet_Changed_004010a0@": 4198560,
+    "?AudioLevelSet_Changed_004010a0@seed_004010a0@@YIIPAE@Z": 4198560,
     "?FUN_004026a0@": 4204192,
     "?FUN_004026b0@": 4204208,
     "?AudioDeviceService_00403810@": 4208656,
@@ -9951,7 +9951,8 @@
     "?FUN_0040caf0@seed_0040caf0@@YIXPAH@Z": 4246256,
     "?Link_0040e180@": 4252032,
     "?Link_0040e180@Owner_0040e180@seed_0040e180@@QAEXH@Z": 4252032,
-    "_DAT_00831438": 8590392
+    "_DAT_00831438": 8590392,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536
   },
   "regions": [
     {
@@ -9972,7 +9973,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "67d56dcc4f1a1ab0a5444538ae2fd7e92bf624666ed30b8e47045dd80342877b",
       "relocations": [],
-      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source_sha256": "d07c6a03285e6623c21a098bce112ba4aae1e96277a4c63b6c39e26cb1ba17b2",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -9983,8 +9984,8 @@
     {
       "entry": 4198560,
       "method": "004010a0",
-      "symbol": "?FUN_004010a0@seed_004010a0@@YIIPAE@Z",
-      "symbol_prefix": "?FUN_004010a0@",
+      "symbol": "?AudioLevelSet_Changed_004010a0@seed_004010a0@@YIIPAE@Z",
+      "symbol_prefix": "?AudioLevelSet_Changed_004010a0@",
       "options": [
         "/O2",
         "/Ob2",
@@ -9998,7 +9999,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "9e3caba04fadce59f9617045caaebde1de54c40ab42f40211472165ce76b46c2",
       "relocations": [],
-      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source_sha256": "d07c6a03285e6623c21a098bce112ba4aae1e96277a4c63b6c39e26cb1ba17b2",
       "source": "src/recovered/audattr.cpp",
       "source_order": 243424,
       "population": "population-4363",
@@ -10024,7 +10025,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "4ed140027b041aec27cdb24c36e90c2d851051097c34983ae537e4be2790b339",
       "relocations": [],
-      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source_sha256": "d07c6a03285e6623c21a098bce112ba4aae1e96277a4c63b6c39e26cb1ba17b2",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -10075,7 +10076,7 @@
           "resolved": 24663
         }
       ],
-      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source_sha256": "d07c6a03285e6623c21a098bce112ba4aae1e96277a4c63b6c39e26cb1ba17b2",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -10158,7 +10159,7 @@
           "resolved": 24587
         }
       ],
-      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source_sha256": "d07c6a03285e6623c21a098bce112ba4aae1e96277a4c63b6c39e26cb1ba17b2",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -10249,7 +10250,7 @@
           "resolved": 24460
         }
       ],
-      "source_sha256": "7d346e9b3aba54e771a457a4031071a16166f8c44bd43fcd79222ce3fa2b0afb",
+      "source_sha256": "d07c6a03285e6623c21a098bce112ba4aae1e96277a4c63b6c39e26cb1ba17b2",
       "source": "src/recovered/audattr.cpp",
       "population": "population-4363",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",

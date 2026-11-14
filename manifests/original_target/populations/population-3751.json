@@ -4,8 +4,8 @@
     "id": "population-3751",
     "inventory_sha256": "4cf028dc0cfa5984694c1a708edc47f5598e0c9b2fe4f446af475467e17f15ff",
     "gaps_sha256": "a6baab4335b570045d6f9e8c4fa8338bdb41f2cbf4f1dae35d9c9e4b1e17fb46",
-    "historical_population_sha256": "cbe2afc0ab84d4a35be3499e49da1cda8f34c2acd81732e018dcf3347dc0f37b",
-    "historical_acceptance_sha256": "f4acdfeb3dd182ab28884c6cdcf41bb7c2bd382e82224d70fc5babe94c25c378"
+    "historical_population_sha256": "434722dda0c0a2995265aa7b59fb69df050cbb605278634fcd46d43a50ccc13e",
+    "historical_acceptance_sha256": "30694c35085d64f0d1622409189b4b15796c6a7b11db94c37d9260cf49aa1944"
   },
   "references": {
     "??_7rc_ptr_base@@6B@": 8031500,
@@ -8590,8 +8590,8 @@
     "_PTR_FUN_007a43ec": 8012780,
     "?FUN_0051da40@": 5364288,
     "?FUN_00485310@": 4739856,
-    "?FUN_00538f30@": 5476144,
-    "_PTR_FUN_007a55dc": 8017372,
+    "?LightConvertClass_Scalar_Deleting_Destructor_00538f30@": 5476144,
+    "_LightConvertClass_VTable_007a55dc": 8017372,
     "?scalar_deleting_destructor_0053ae60@": 5484128,
     "_VectorClass_unsigned_short_vtable_007a5734": 8017716,
     "?FUN_0059d500@": 5887232,

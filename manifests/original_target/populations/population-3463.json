@@ -4,8 +4,8 @@
     "id": "population-3463",
     "inventory_sha256": "a3c60baecfad77f348b0e3e170d72a077b03542638f4cc6fccf85d32a5965eaf",
     "gaps_sha256": "056a1f15da5301a374d420e771bd033f508a67a332a8a278e663431d39c55408",
-    "historical_population_sha256": "a5bdc583d03b667b79860c27151b968663ea1eed20ba1a3195b9e35b548ec352",
-    "historical_acceptance_sha256": "0ff43436d39f4fae8f88b0fc819d88bbea71fb91abcd88a48d49b1cdd7a6d2e7"
+    "historical_population_sha256": "fd858264c8d0b5a646a6e07687c4b89ebe9d9e3754847dbeda8bfb2157aa58e2",
+    "historical_acceptance_sha256": "937fca0d923ea21e483ffdf5a71136623ce62b485c14bad5efa0d94221c22f34"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2299,7 +2299,7 @@
     "?FUN_0049c490@": 4834448,
     "?FUN_0049ec40@": 4844608,
     "?Unknown_0049EC60@DisplayClass@@": 4844640,
-    "?FUN_004a4d20@": 4869408,
+    "?CDTimerClass_FrameTimerClass_Value_004a4d20@": 4869408,
     "?FUN_004b9430@": 4953136,
     "?FUN_004bfb60@": 4979552,
     "?FUN_004c2030@": 4988976,
@@ -2326,8 +2326,8 @@
     "_DAT_00a35f38": 10706744,
     "_DAT_00a35f3c": 10706748,
     "?FUN_004d4730@": 5064496,
-    "?FUN_004def90@": 5107600,
-    "?FUN_004e0690@": 5113488,
+    "?VectorCursor_GraphicMenuItem_Boolean_Conversion_004def90@": 5107600,
+    "?VectorCursor_UnsignedInt_Boolean_Conversion_004e0690@": 5113488,
     "?FUN_004e11b0@": 5116336,
     "?FUN_004e1290@": 5116560,
     "?FUN_004e12a0@": 5116576,

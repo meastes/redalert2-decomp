@@ -13,7 +13,7 @@
 
 namespace seed_005a7500 {
 
-extern void __fastcall FUN_005b6e20(void);
+extern void __fastcall MultiplayerGameMode_Destructor_005b6e20(void);
 extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a69dc;
 
@@ -23,7 +23,7 @@ unsigned int * Owner_005a7500::FUN_005a7500(unsigned char deletion_flags)
 {
     unsigned int * object_words = (unsigned int *)this;
     *object_words = (unsigned int)(&PTR_FUN_007a69dc);
-    FUN_005b6e20();
+    MultiplayerGameMode_Destructor_005b6e20();
     if ((deletion_flags & 1) != 0) {
         operator_delete_00781d3b((unsigned int)(object_words));
     }

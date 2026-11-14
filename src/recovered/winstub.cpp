@@ -700,7 +700,7 @@ void __fastcall Load_Title_Screen_00738190(char const *name, Surface *surface, P
 
 namespace seed_00738420 {
 
-extern void __fastcall FUN_006eb390(void);
+extern void __fastcall ToolTipManager_Destructor_006eb390(void);
 extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007af51c;
 
@@ -710,7 +710,7 @@ unsigned int * Owner_00738420::FUN_00738420(unsigned char deletion_flags)
 {
     unsigned int * object_words = (unsigned int *)this;
     *object_words = (unsigned int)(&PTR_FUN_007af51c);
-    FUN_006eb390();
+    ToolTipManager_Destructor_006eb390();
     if ((deletion_flags & 1) != 0) {
         operator_delete_00781d3b((unsigned int)(object_words));
     }
