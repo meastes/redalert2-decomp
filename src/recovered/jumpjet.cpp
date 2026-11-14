@@ -6,16 +6,69 @@
 
 
 #include "shared/jumpjet_locomotion.hpp"
+#include "shared/rules.hpp"
+#include "shared/unknown_geometry.hpp"
 #include "shared/house.hpp"
 #include "shared/infantry.hpp"
 #include "shared/id_source.hpp"
-#include "shared/unknown_geometry.hpp"
 #include "shared/cell.hpp"
 #include "shared/techno_type.hpp"
-#include "shared/rules.hpp"
 #include "shared/building_type.hpp"
 #include "shared/fast_math.hpp"
 #include "shared/building.hpp"
+
+
+// JumpjetLocomotionClass::JumpjetLocomotionClass() (0x0052F160)
+// The facing turns at the rules' jumpjet turn rate and starts at 0x4000.
+
+JumpjetLocomotionClass::JumpjetLocomotionClass() :
+    unknown_3c(unknown_geometry_l),
+    unknown_48(false),
+    unknown_4c(0),
+    unknown_50(Rules->unknown_368),
+    unknown_68(0),
+    unknown_70(0),
+    unknown_78(0),
+    unknown_80(0),
+    unknown_88(false)
+{
+    unknown_50.Set_Desired(UnknownFacingDir(0x4000));
+    unknown_50.Set(UnknownFacingDir(0x4000));
+}
+
+
+// JumpjetLocomotionClass::~JumpjetLocomotionClass() (0x0052F210)
+
+JumpjetLocomotionClass::~JumpjetLocomotionClass()
+{
+}
+
+
+// HRESULT __stdcall JumpjetLocomotionClass::Link_To_Object(void *object) (0x0052F230, ILocomotion 3)
+// Copies the object's type's jumpjet values (the height at least twice the
+// geometry constant), turns the facing at the jumpjet turn rate from 0x4000,
+// then links.
+
+HRESULT __stdcall JumpjetLocomotionClass::Link_To_Object(void *object)
+{
+    TechnoClass *techno = (TechnoClass *)object;
+    TurnRate = techno->Techno_Type_Class()->JumpjetTurnRate;
+    Speed = techno->Techno_Type_Class()->JumpjetSpeed;
+    Climb = techno->Techno_Type_Class()->JumpjetClimb;
+    Crash = techno->Techno_Type_Class()->JumpjetCrash;
+    int height = techno->Techno_Type_Class()->JumpjetHeight;
+    int minimum = unknown_geometry_g * 2;
+    Height = height > minimum ? height : minimum;
+    Accel = techno->Techno_Type_Class()->JumpjetAccel;
+    Wobbles = techno->Techno_Type_Class()->JumpjetWobbles;
+    Deviation = techno->Techno_Type_Class()->JumpjetDeviation;
+    NoWobbles = techno->Techno_Type_Class()->JumpjetNoWobbles;
+    FacingClass facing(TurnRate);
+    unknown_50 = facing;
+    unknown_50.Set_Desired(UnknownFacingDir(0x4000));
+    unknown_50.Set(UnknownFacingDir(0x4000));
+    return LocomotionClass::Link_To_Object(object);
+}
 
 
 // bool __stdcall JumpjetLocomotionClass::Is_Moving() (0x0052F350, ILocomotion 4)
@@ -732,3 +785,10 @@ CoordStruct __stdcall JumpjetLocomotionClass::Head_To_Coord()
     }
     return CoordStruct(unknown_3c.X, unknown_3c.Y, unknown_3c.Z);
 }
+
+
+// int JumpjetLocomotionClass::Size() (0x00531320): inline in shared/jumpjet_locomotion.hpp, emitted with the vtable; no source of its own.
+
+
+// void *JumpjetLocomotionClass::`scalar deleting destructor'(unsigned int flags) (0x00531330)
+// Compiler-generated with the vtable (the destructor inlined). No source of its own.

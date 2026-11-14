@@ -4,8 +4,8 @@
     "id": "population-4028",
     "inventory_sha256": "46bc959c8807dc2089f9b1111ef435cf2880a949ae4c8d0a8a71c2e3dc3a4768",
     "gaps_sha256": "31c56922f8ba131c38734d1d7f320364dbb09344fccdf56896631de54e2735d5",
-    "historical_population_sha256": "c578ce37b5af2aeab47e79b59e2b272bfcfef6eae93056f61a47ccddc1bad370",
-    "historical_acceptance_sha256": "0d76779c0f5f0c1db2468f8b996647e8ffa03336b545a70fe3956cc83c240498"
+    "historical_population_sha256": "b1d3f7b0ef833469c688642221a8d8ea65cc10d6ca29d39d8baac05f6514d4d5",
+    "historical_acceptance_sha256": "1cb8ed693f05ea4b581984daac046b1cb9b848676ab2a6f673b7d7cdf0d25834"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -12047,7 +12047,17 @@
     "??_R0?AVWWMouseClass@@@8": 8393584,
     "__ramp_corners": 8339828,
     "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
-    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?End@ProgressScreenClass@@QAEXXZ": 6417904,
+    "?Which_Column@seed_00681940@@YIIHHH@Z": 6822208,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Flag_Attach@UnitClass@@QAE_NH@Z": 7358912,
+    "?Edge_Of_World_AI@UnitClass@@QAE_NXZ": 7322288,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Stop_Driver@DriveLocomotionClass@@QAE_NXZ": 4853392,
+    "?Stop_Driver@ShipLocomotionClass@@QAE_NXZ": 6778352,
+    "?Edge_Of_World_AI@FlyLocomotionClass@@QAE_NXZ": 4967520,
+    "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z": 5671376
   },
   "regions": [
     {
@@ -12836,7 +12846,7 @@
           "resolved": 8003596
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -12862,8 +12872,8 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "fe3b86234fe2e40df5af4ad9d79411bbb12b70c7286cd5111820bd2d7b6a24b3",
       "relocations": [],
-      "source_sha256": "5164d32598ae198fa63bed88fbb912b590403cf7719a7cc78bd8c0470b061f6e",
-      "source": "src/recovered/classes/JumpjetLocomotionClass/Size.cpp",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
+      "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12888,7 +12898,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1d1da83441cf03bb9c56c718306cdf33635e6a24c78caa768db330e4f0286613",
       "relocations": [],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -12947,8 +12957,8 @@
           "resolved": 2427369
         }
       ],
-      "source_sha256": "ba7a524b3f0e7832266be369a4996c798b4de53986155b9115d85c5fa59922bf",
-      "source": "src/recovered/classes/JumpjetLocomotionClass/Scalar_Deleting_Destructor.cpp",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
+      "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -12973,7 +12983,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13024,8 +13034,8 @@
           "resolved": 56782
         }
       ],
-      "source_sha256": "2522e83967f539811131e31219681cd296a9fd090528505b4e8c325114dbff39",
-      "source": "src/recovered/classes/JumpjetLocomotionClass/Destructor.cpp",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
+      "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13075,7 +13085,7 @@
           "resolved": 8016548
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -13142,8 +13152,8 @@
           "resolved": 56524
         }
       ],
-      "source_sha256": "b204b83713328ea40be8aa78b50779fefb2b59703aaf50fd0e1df5653c0ec899",
-      "source": "src/recovered/classes/JumpjetLocomotionClass/Link_To_Object.cpp",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
+      "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13193,7 +13203,7 @@
           "resolved": 10937320
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13300,8 +13310,8 @@
           "resolved": 4294482196
         }
       ],
-      "source_sha256": "ca26f528fa66cab193cf23a462438764296928cf256f24d811ac78a1968ad324",
-      "source": "src/recovered/classes/JumpjetLocomotionClass/Constructor.cpp",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
+      "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
@@ -13335,7 +13345,7 @@
           "resolved": 4294479745
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -13361,7 +13371,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "9cde5631e277ed90946853168e123dfe8c2f2a90d3838aa967062e607cfa7264",
       "relocations": [],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -13412,7 +13422,7 @@
           "resolved": 10937352
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -13495,7 +13505,7 @@
           "resolved": 4293801118
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -13650,7 +13660,7 @@
           "resolved": 10937352
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -13901,7 +13911,7 @@
           "resolved": 5436610
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "switch_data_bytes": 28,
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
@@ -14065,7 +14075,7 @@
           "resolved": 10937320
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -14244,7 +14254,7 @@
           "resolved": 1076937
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -14375,7 +14385,7 @@
           "resolved": 4294233535
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -14618,7 +14628,7 @@
           "resolved": 4293798402
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -14773,7 +14783,7 @@
           "resolved": 4293798009
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -14880,7 +14890,7 @@
           "resolved": 10937352
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -14931,7 +14941,7 @@
           "resolved": 10937320
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -14957,7 +14967,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "5c075ae604d4ce5c4be6a29362af03dea35bbe1845bc455fa9bc35416ba351ee",
       "relocations": [],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -15264,7 +15274,7 @@
           "resolved": 4294474411
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -15491,7 +15501,7 @@
           "resolved": 96984
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -15718,7 +15728,7 @@
           "resolved": 100070
         }
       ],
-      "source_sha256": "feed3c9ebc5458e3dac34097365eb7ed5ff4dd8425f6c291b8ffac7228c6013e",
+      "source_sha256": "300995a8112a7ee5bbdd7ba01f613e653f1e9588947fa07d92cb5cdde682180d",
       "source": "src/recovered/jumpjet.cpp",
       "population": "population-4028",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
