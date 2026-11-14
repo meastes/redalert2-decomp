@@ -31450,74 +31450,81 @@
     "population": "population-3817",
     "bound": "own frozen bound (population-3817)",
     "options": "joined under the unit's /GR (frozen without it)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "00769410",
     "bytes": 32,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Current_State_b2ad68_init_00769410.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100119)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "00769430",
     "bytes": 20,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Current_State_b2ad68_atexit_destructor_00769430.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100118)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "00769450",
     "bytes": 32,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Previous_State_b2ad80_init_00769450.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100121)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "00769470",
     "bytes": 20,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Previous_State_b2ad80_atexit_destructor_00769470.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100120)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "00769490",
     "bytes": 32,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Current_Campaign_b2ad78_init_00769490.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100123)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "007694b0",
     "bytes": 20,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Current_Campaign_b2ad78_atexit_destructor_007694b0.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100122)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "007694d0",
     "bytes": 32,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Previous_Campaign_b2ad88_init_007694d0.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100125)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "007694f0",
     "bytes": 20,
     "population": "population-3037",
-    "source": "src/recovered/unowned/WDT_Previous_Campaign_b2ad88_atexit_destructor_007694f0.cpp",
-    "cause": "held by population-3037; not joined (.CRT$XCU single): differs under the unit's state (Function symbol ambiguous/missing: _$E100124)"
+    "bound": "own frozen bound (population-3037)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    }
   ],
+  "residuals": [],
   "unit_functions": 57
  },
  "voxel": {
