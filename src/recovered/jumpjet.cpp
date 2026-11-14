@@ -4,6 +4,67 @@
 // manifests/original_target/modules/jumpjet.json carries the addresses and the rows that
 // stay in their own files.
 
+#define RA2_COORD_FROM_CELL_INLINE
+#include "shared/fast_math.hpp"
+#define RA2_POINT_LENGTH
+#include "shared/building_class.hpp"
+// Header-static dynamic initializers of the unit at 0x0052EF70:  the
+// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
+// (0x0052EF70-0x0052F156); the other
+// drafts of this plan are emitted by these includes.
+#include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
+
+
+// Dynamic initializer (0x0052EFA0, _$E) of b from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052EFC0, _$E) of c from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052EFE0, _$E) of angle45 from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F000, _$E) of angle60 from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F020, _$E) of angle90 from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F040, _$E) of g from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F080, _$E) of h from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F0B0, _$E) of i from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F0E0, _$E) of j from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F110, _$E) of k from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F120, _$E) of l from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+// Dynamic initializer (0x0052F140, _$E) of static_rect from the header(s) included
+// by HeaderStatics_diagonal_init_0052ef70.cpp; no source of its own.
+
+
+
 
 #include "shared/jumpjet_locomotion.hpp"
 #include "shared/rules.hpp"
