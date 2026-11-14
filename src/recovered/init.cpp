@@ -2400,16 +2400,16 @@ bool __fastcall Init_Secondary_Mixfiles()
 }
 
 
-// void __fastcall Load_Title_Page() -- 0x00516560
+// void __fastcall Draw_Loading_Screen() -- 0x00516560
 
 
 // When the title page was shown plus five seconds (0x00A41668, Audio_Now time).
 extern __int64 unknown_title_time_a41668;
 
 // Shows the title shape (GLSS.SHP at 640 wide, else GLSL.SHP, in GLS.PAL) centred on the hidden
-// surface with the copyright, brand and loading texts, and blits it (Red Alert's
-// Load_Title_Page).
-void __fastcall Load_Title_Page()
+// surface with the copyright, brand and loading texts, and blits it (like Red Alert's
+// Load_Title_Page; TibSun's Load_Title_Page(name, visible) is 0x00515A80).
+void __fastcall Draw_Loading_Screen()
 {
     CCFileClass file("GLS.PAL");
     ShapeFileStruct *shape = 0;
