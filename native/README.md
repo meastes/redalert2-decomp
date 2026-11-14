@@ -1076,8 +1076,9 @@ and Add holds Shift (add to the selection) while on (accent tint); A-Move turns 
 attack-move on (Ctrl and Shift held together, the keyboard form the game checks in
 Unknown_Can_Force_Order 0x006F6670: 0x00A40BAC and 0x00A40BB4 are Options +0x94 KeyForceAttack
 and +0x9C KeySelect): every tap is an attack-move until A-Move is tapped again or Fire, Move or
-Add is picked (lane C10: a toggle, tinted while on, exclusive with those three; it used to arm one
-tap); Deploy and Guard press D and G (the DeployObject and GuardObject commands' default
+Add is picked (lane C10: a toggle, tinted while on; it used to arm one tap). Fire, Move, Add and
+A-Move are one either-or group: turning one on turns the lit one off, tapping the lit one turns it
+off (lane C10, the user's choice; ctest `native-touch-controls` checks all six pairs); Deploy and Guard press D and G (the DeployObject and GuardObject commands' default
 keys; a player who rebinds them in Options > Keyboard would need the toolbar to follow); Esc presses Escape (lane I);
 Keys shows the keyboard
 (it also appears while an edit control has the focus, `ra2port_text_input_wanted`). The

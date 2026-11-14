@@ -123,17 +123,17 @@ bool layout_dirty = true;
 
 // The touch controls (Scout1248): on where the screen is touched (iOS), or with
 // RA2_NATIVE_TOUCH_UI=1 (tests). A column of toggles at the usable part's left edge:
-// force fire (Ctrl), force move (Alt), add to the selection (Shift) stay held while
-// on; attack-move (Ctrl and Shift held together, the original's keyboard form:
+// force fire (Ctrl), force move (Alt), add to the selection (Shift) stay held while on;
+// attack-move (Ctrl and Shift held together, the original's keyboard form:
 // Unknown_Can_Force_Order 0x006F6670 reads 0x00A40BAC and 0x00A40BB4, Options +0x94
-// KeyForceAttack (Ctrl) and +0x9C KeySelect (Shift)) stays on too, every tap an
-// attack-move, until A-Move is tapped again or Fire, Move or Add is picked (lane C10:
-// A-Move is exclusive with those three); Deploy (the D key, DeployObject's default); Guard (the G key, GuardObject's
-// default); the keyboard; Escape (a key press). (Lane I: attack-move, Deploy, Guard, Escape.)
-// They are the game's commands, shown in play only (lane C10): in the menus a floating Keys
-// button alone (the keyboard for names and save descriptions), during a cutscene the Skip
-// button alone (Controls). The interface scale item is gone: Game interface size is on the
-// Enhancements page.
+// KeyForceAttack (Ctrl) and +0x9C KeySelect (Shift)) stays on too, every tap an attack-move.
+// Those four are modes, one at a time (lane C10, user): turning one on turns the others off,
+// tapping the lit one turns it off. Deploy (the D key, DeployObject's default); Guard (the G
+// key, GuardObject's default); the keyboard; Escape (a key press). (Lane I: attack-move,
+// Deploy, Guard, Escape.) They are the game's commands, shown in play only (lane C10): in the
+// menus a floating Keys button alone (the keyboard for names and save descriptions), during a
+// cutscene the Skip button alone (Controls). The interface scale item is gone: Game interface
+// size is on the Enhancements page.
 bool touch_ui = false;
 bool system_toolbar = false;   // the iOS glass toolbar holds the toggles (hostos::toolbar_create; Scout1249)
 struct Toggle { const char *label; int vk; bool on; };
@@ -859,8 +859,8 @@ void set_modifier_toggle(int i, bool on)
 // Attack-move on or off: Ctrl and Shift held together while on, so every left click is an
 // attack-move, until A-Move is tapped again or another mode is picked (lane C10: a toggle like
 // Fire, Move and Add; it was armed for one tap, which lane I's 250 ms expiry after the release
-// ended). Exclusive with Fire, Move and Add: those are turned off first, so the modifiers
-// held are A-Move's alone.
+// ended). Fire, Move, Add and A-Move are one either-or group: the other three are turned off
+// first, so the modifiers held are A-Move's alone.
 void set_attack_move(bool on)
 {
     if (toggles[kAttackMove].on == on) return;
@@ -886,9 +886,16 @@ void press_toggle(int i)
         set_attack_move(!t.on);
         return;
     } else if (t.vk) {
-        // Fire, Move or Add: picking one ends attack-move (releasing its Ctrl and Shift).
-        if (!t.on) set_attack_move(false);
-        set_modifier_toggle(i, !t.on);
+        // Fire, Move or Add. The four modes (with A-Move) are one either-or group (lane C10,
+        // user): picking one turns the others off first, so only its own modifier is held;
+        // tapping the lit one turns it off.
+        bool on = !t.on;
+        if (on) {
+            set_attack_move(false);
+            for (int j = kFireToggle; j <= kAddToggle; ++j)
+                if (j != i) set_modifier_toggle(j, false);
+        }
+        set_modifier_toggle(i, on);
     } else {
         t.on = !t.on;
         fprintf(stderr, "host: toggle %s %s\n", t.label, t.on ? "on" : "off");
