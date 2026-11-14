@@ -225,28 +225,28 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_402c00_06targetEv",
-   "name": "Call_402c00_0::target()",
+   "symbol": "__ZN13Call_402c00_025Audio_List_First_004072f0Ev",
+   "name": "Call_402c00_0::Audio_List_First_004072f0()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_46c460_06targetEv",
-   "name": "Call_46c460_0::target()",
+   "symbol": "__ZN13Call_46c460_024Name_From_Speed_00482f60Ev",
+   "name": "Call_46c460_0::Name_From_Speed_00482f60()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_46c460_16targetEjjj",
-   "name": "Call_46c460_1::target(unsigned int, unsigned int, unsigned int)",
+   "symbol": "__ZN13Call_46c460_119Put_String_0050e5f0Ejjj",
+   "name": "Call_46c460_1::Put_String_0050e5f0(unsigned int, unsigned int, unsigned int)",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_46c4f0_06targetEv",
-   "name": "Call_46c4f0_0::target()",
+   "symbol": "__ZN13Call_46c4f0_024Name_From_Layer_00482fc0Ev",
+   "name": "Call_46c4f0_0::Name_From_Layer_00482fc0()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_46c4f0_16targetEjjj",
-   "name": "Call_46c4f0_1::target(unsigned int, unsigned int, unsigned int)",
+   "symbol": "__ZN13Call_46c4f0_119Put_String_0050e5f0Ejjj",
+   "name": "Call_46c4f0_1::Put_String_0050e5f0(unsigned int, unsigned int, unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -255,13 +255,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_49a5b0_16targetEv",
-   "name": "Call_49a5b0_1::target()",
+   "symbol": "__ZN13Call_49a5b0_120Cell_Object_00471830Ev",
+   "name": "Call_49a5b0_1::Cell_Object_00471830()",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_4c1f80_06targetEj",
-   "name": "Call_4c1f80_0::target(unsigned int)",
+   "symbol": "__ZN13Call_4c1f80_020Compute_CRC_004101b0Ej",
+   "name": "Call_4c1f80_0::Compute_CRC_004101b0(unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -355,8 +355,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Call_72caa0_16targetEj",
-   "name": "Call_72caa0_1::target(unsigned int)",
+   "symbol": "__ZN13Call_72caa0_112Set_00639530Ej",
+   "name": "Call_72caa0_1::Set_00639530(unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -395,13 +395,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Target_4361d06targetEjjj",
-   "name": "Target_4361d0::target(unsigned int, unsigned int, unsigned int)",
+   "symbol": "__ZN13Target_4361d013Save_004100c0Ejjj",
+   "name": "Target_4361d0::Save_004100c0(unsigned int, unsigned int, unsigned int)",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Target_499a206targetEjj",
-   "name": "Target_499a20::target(unsigned int, unsigned int)",
+   "symbol": "__ZN13Target_499a2011AI_004e10c0Ejj",
+   "name": "Target_499a20::AI_004e10c0(unsigned int, unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -415,13 +415,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Target_6822906targetEj",
-   "name": "Target_682290::target(unsigned int)",
+   "symbol": "__ZN13Target_68229013Load_00632bf0Ej",
+   "name": "Target_682290::Load_00632bf0(unsigned int)",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13Target_6822a06targetEj",
-   "name": "Target_6822a0::target(unsigned int)",
+   "symbol": "__ZN13Target_6822a013Save_00632e10Ej",
+   "name": "Target_6822a0::Save_00632e10(unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -440,8 +440,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_004015c012FUN_00781f20Ev",
-   "name": "seed_004015c0::FUN_00781f20()",
+   "symbol": "__ZN13seed_004015c016stricmp_00781f20Ev",
+   "name": "seed_004015c0::stricmp_00781f20()",
    "cls": "cxx-function"
   },
   {
@@ -455,8 +455,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_0049577012FUN_007820f4Eiii",
-   "name": "seed_00495770::FUN_007820f4(int, int, int)",
+   "symbol": "__ZN13seed_0049577016sprintf_007820f4Eiii",
+   "name": "seed_00495770::sprintf_007820f4(int, int, int)",
    "cls": "cxx-function"
   },
   {
@@ -465,8 +465,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_004cde9012FUN_00795940Ej",
-   "name": "seed_004cde90::FUN_00795940(unsigned int)",
+   "symbol": "__ZN13seed_004cde9024com_issue_error_00795940Ej",
+   "name": "seed_004cde90::com_issue_error_00795940(unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -580,13 +580,13 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005b69b012FUN_0078d816EPc",
-   "name": "seed_005b69b0::FUN_0078d816(char*)",
+   "symbol": "__ZN13seed_005b69b015strdup_0078d816EPc",
+   "name": "seed_005b69b0::strdup_0078d816(char*)",
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_005b69e012FUN_007825e8EPv",
-   "name": "seed_005b69e0::FUN_007825e8(void*)",
+   "symbol": "__ZN13seed_005b69e013free_007825e8EPv",
+   "name": "seed_005b69e0::free_007825e8(void*)",
    "cls": "cxx-function"
   },
   {
@@ -685,8 +685,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00698cd012FUN_0078298aEj",
-   "name": "seed_00698cd0::FUN_0078298a(unsigned int)",
+   "symbol": "__ZN13seed_00698cd015atexit_0078298aEj",
+   "name": "seed_00698cd0::atexit_0078298a(unsigned int)",
    "cls": "cxx-function"
   },
   {
@@ -800,8 +800,8 @@
    "cls": "cxx-function"
   },
   {
-   "symbol": "__ZN13seed_00737b2012FUN_00784130EPjc",
-   "name": "seed_00737b20::FUN_00784130(unsigned int*, char)",
+   "symbol": "__ZN13seed_00737b2015strchr_00784130EPjc",
+   "name": "seed_00737b20::strchr_00784130(unsigned int*, char)",
    "cls": "cxx-function"
   },
   {
