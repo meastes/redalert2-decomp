@@ -212,7 +212,7 @@ LightConvertClass::~LightConvertClass()
 namespace seed_00538f30 {
 
 extern void __fastcall FUN_00485310(void);
-extern void  FUN_00781d3b(unsigned int allocation_address);
+extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a55dc;
 
 struct Owner_00538f30 { unsigned int * FUN_00538f30(unsigned char deletion_flags); };
@@ -223,7 +223,7 @@ unsigned int * Owner_00538f30::FUN_00538f30(unsigned char deletion_flags)
     *object_words = (unsigned int)(&PTR_FUN_007a55dc);
     FUN_00485310();
     if ((deletion_flags & 1) != 0) {
-        FUN_00781d3b((unsigned int)(object_words));
+        operator_delete_00781d3b((unsigned int)(object_words));
     }
     return object_words;
 }

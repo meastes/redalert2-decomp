@@ -116,7 +116,7 @@ unsigned int Leaf_40e160::get() { unsigned int initialization_value = (unsigned 
 //
 // Body: 75 bytes (frozen inventory bound).
 // Referenced from 25 sites (unconditional call).
-// Ghidra prototype: void __thiscall FUN_0040e180(int param_1,int param_2)
+// Ghidra prototype: void __thiscall Link_0040e180(int param_1,int param_2)
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -124,9 +124,9 @@ unsigned int Leaf_40e160::get() { unsigned int initialization_value = (unsigned 
 
 namespace seed_0040e180 {
 
-struct Owner_0040e180 { void FUN_0040e180(int node_address); };
+struct Owner_0040e180 { void Link_0040e180(int node_address); };
 
-void Owner_0040e180::FUN_0040e180(int node_address)
+void Owner_0040e180::Link_0040e180(int node_address)
 {
     int anchor_address = (int)this;
     unsigned int neighbor_address;
@@ -164,7 +164,7 @@ void Owner_0040e180::FUN_0040e180(int node_address)
 
 namespace seed_0040e1d0 {
 
-extern void  FUN_00781d3b(unsigned int allocation_address);
+extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_0079aafc;
 
 struct Owner_0040e1d0 { unsigned int * FUN_0040e1d0(unsigned char deletion_flags); };
@@ -180,7 +180,7 @@ unsigned int * Owner_0040e1d0::FUN_0040e1d0(unsigned char deletion_flags)
         object_words[1] = 0;
     }
     if ((deletion_flags & 1) != 0) {
-        FUN_00781d3b((unsigned int)(object_words));
+        operator_delete_00781d3b((unsigned int)(object_words));
     }
     return object_words;
 }

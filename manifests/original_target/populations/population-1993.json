@@ -4,8 +4,8 @@
     "id": "population-1993",
     "inventory_sha256": "79268b97b4a7234743c77ef09878a42a424c6098329c92cef52af9efa98411f1",
     "gaps_sha256": "ca2df1260bf800f3da40b91c5b7a305112f0909294119acb22188ac14da5ac8b",
-    "historical_population_sha256": "0e3ce35083ee9056dda49e6bbcbf18962dc7036d7a170f27eba353e6804eb712",
-    "historical_acceptance_sha256": "b04807aa8b79d7951fd2a3440e51a3095c3c9e38a138514d0c41ae2f9ce3b5f2"
+    "historical_population_sha256": "084b4e1c9a06257195214bb916d9ad0593533ebfd183fe0b9a457a10253ffb50",
+    "historical_acceptance_sha256": "7b094c5d2f117bd431fb53ae646def170d288f864b6121a099acacc73fc41112"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -343,7 +343,7 @@
     "_DAT_008014f8": 8393976,
     "_DAT_0082ef34": 8580916,
     "_DAT_0082f808": 8583176,
-    "_DAT_00831590": 8590736,
+    "_Audio_Lock_00831590": 8590736,
     "_DAT_008324b0": 8594608,
     "_TacticalMap_0083996c": 8624492,
     "_DAT_0084e8d0": 8710352,
@@ -352,7 +352,7 @@
     "_DAT_00851b3c": 8723260,
     "_DAT_008523e0": 8725472,
     "_DAT_008523e4": 8725476,
-    "_DAT_008523ec": 8725484,
+    "_direct_draw_error_handler_008523ec": 8725484,
     "_DAT_008559f0": 8739312,
     "_unknown_list_00a35d0c": 10706188,
     "_unknown_list_00a35d64": 10706276,
@@ -379,7 +379,7 @@
     "_unknown_visible_count_00a737e4": 10958820,
     "_DAT_00a763cc": 10970060,
     "_DAT_00ab6fa4": 11235236,
-    "_DAT_00b263d8": 11690968,
+    "_MainWindow_00b263d8": 11690968,
     "_DAT_00b263dc": 11690972,
     "_unknown_wdt_block_00b2ad60": 11709792,
     "_unknown_wdt_block_00b2ad70": 11709808,
