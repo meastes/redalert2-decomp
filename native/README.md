@@ -1060,7 +1060,18 @@ toolbar says for 3 s: `hostos::toolbar_notice`). `RA2_NATIVE_TOOLBAR_TAPS="<ms>:
 (`RA2_NATIVE_TOUCH_UI=1`, tests) the host draws a plain column of the same toggles. The
 touch app hides the game's own cursor (`link/native_touch_cursor.cpp`: one extra
 WWMouseClass::Hide_Mouse whenever it is shown; `RA2_NATIVE_TOUCH_CURSOR=1` keeps it). Input scripts take `tdown|tmove|tup X Y
-[finger]` (or an `@ID` point, as for the mouse: Scout1295); `RA2_NATIVE_TOUCH_UI=1` shows the toggles on the Mac.
+[finger]` (or an `@ID` point, as for the mouse: Scout1295) and `toolbar ITEM` (the item's own
+action, 3 A-Move; lane C8); `RA2_NATIVE_TOUCH_UI=1` shows the toggles on the Mac.
+A touch's press waits 40 ms after the pointer moved to it (lane C8, `kPointerSeenMs` in host.cpp):
+a mouse is already where it clicks, but a touch puts the pointer there at the press, and the game
+reads the pointer twice, the press message's position and, while held, WWMouseClass's, which only
+its mouse thread (16 ms) updates. Read stale, a two-finger tap's right press was a coast-scroll
+drag (Scroll_Coast 0x0066A7A0; the port's SM_CXDRAG is 0), so it did not deselect, and a tap's
+left press began a selection band (more than 4 pixels), so A-Move's tap (Shift held) ordered
+nothing. A finger landing on the glass toolbar's controls never reaches the gestures
+(`hostos::toolbar_hit`). ctest `native-touch-two-finger` and `native-touch-attack-move`
+(`tests/touch_input.py`) play both with scripted fingers and check the selection and the pending
+attack-move order (harness-input `:p29`; the state is also logged as `harness-state` on stderr).
 The picture is drawn into the largest landscape rectangle clear of the safe area and the
 device's reserved regions (`hostos::usable_rect`; the renderer no longer uses SDL's logical
 presentation, the host converts coordinates itself). The in-game resolution (RA2.INI
