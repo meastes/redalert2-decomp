@@ -16347,6 +16347,34 @@
     "population": "population-12",
     "bound": "own frozen bound (population-12)",
     "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "006a8b70",
+    "bytes": 254,
+    "population": "population-2829",
+    "bound": "own frozen bound (population-2829)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "006a8c70",
+    "bytes": 1,
+    "population": "population-2829",
+    "bound": "own frozen bound (population-2829)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "006aa840",
+    "bytes": 284,
+    "population": "population-2841",
+    "bound": "own frozen bound (population-2841)",
+    "options": "joined under the unit's /GR (frozen without it)"
+   },
+   {
+    "entry": "006aa960",
+    "bytes": 1,
+    "population": "population-2841",
+    "bound": "own frozen bound (population-2841)",
+    "options": "joined under the unit's /GR (frozen without it)"
    }
   ],
   "residuals": [
@@ -16372,7 +16400,7 @@
     "bytes": 157,
     "population": "population-4156",
     "source": "src/recovered/classes/Tactical/Set_View_Dimensions.cpp",
-    "cause": "held by population-4156; not joined: its population changes when it leaves (006a66b0, 00765e90)"
+    "cause": "held by population-4156; not joined: its population changes when it leaves (006a66b0)"
    },
    {
     "kind": "split",
@@ -16380,7 +16408,7 @@
     "bytes": 110,
     "population": "population-4156",
     "source": "src/recovered/classes/Tactical/Tactical_Set_View_Point_006a6640.cpp",
-    "cause": "held by population-4156; not joined: its population changes when it leaves (006a66b0, 00765e90)"
+    "cause": "held by population-4156; not joined: its population changes when it leaves (006a66b0)"
    },
    {
     "kind": "split",
@@ -16388,7 +16416,7 @@
     "bytes": 255,
     "population": "population-4156",
     "source": "src/recovered/classes/Tactical/Tactical_Set_View_Coord_006a66b0.cpp",
-    "cause": "held by population-4156; not joined: does not compile in the unit: accepted.cpp(1334) : error C2084: function 'struct Point2D __fastcall __fastcall Rectangular_To_Isometric(struct Point2D)' already has a body"
+    "cause": "held by population-4156; not joined: does not compile in the unit: accepted.cpp(1330) : error C2084: function 'struct Point2D __fastcall __fastcall Rectangular_To_Isometric(struct Point2D)' already has a body"
    },
    {
     "kind": "split",
@@ -16413,38 +16441,6 @@
     "population": "population-2332",
     "source": "src/recovered/classes/Tactical/Get_Cell_Ramp.cpp",
     "cause": "frozen in another population's inventory pass (population-2332)"
-   },
-   {
-    "kind": "split",
-    "entry": "006a8b70",
-    "bytes": 254,
-    "population": "population-2829",
-    "source": "src/recovered/classes/Tactical/Scroll_Map.cpp",
-    "cause": "held by population-2829; not joined: differs in the batch apply (1)"
-   },
-   {
-    "kind": "split",
-    "entry": "006a8c70",
-    "bytes": 1,
-    "population": "population-2829",
-    "source": "src/recovered/classes/Tactical/Tactical_Move_View_atexit_006a8c70.cpp",
-    "cause": "held by population-2829; not joined: differs in the batch apply (4)"
-   },
-   {
-    "kind": "split",
-    "entry": "006aa840",
-    "bytes": 284,
-    "population": "population-2841",
-    "source": "src/recovered/classes/Tactical/Scroll_Dir.cpp",
-    "cause": "held by population-2841; not joined: differs in the batch apply (1)"
-   },
-   {
-    "kind": "split",
-    "entry": "006aa960",
-    "bytes": 1,
-    "population": "population-2841",
-    "source": "src/recovered/classes/Tactical/Tactical_unknown_6aa840_atexit_006aa960.cpp",
-    "cause": "held by population-2841; not joined: differs in the batch apply (2)"
    }
   ],
   "unit_functions": 160
