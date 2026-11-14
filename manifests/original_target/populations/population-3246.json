@@ -4,8 +4,8 @@
     "id": "population-3246",
     "inventory_sha256": "e40c783bc09f6d5eba5f36cb6cd5a013c6a087c8b5eaad809918255a60a7b022",
     "gaps_sha256": "5fa89f0401f7477fa5984aaefcd14a1315e6a9c0ecade75d95bf4beadba3404d",
-    "historical_population_sha256": "a5e09afe4f32c53722e6ed42168088b997c504891f0b4306f638fd60d9d32439",
-    "historical_acceptance_sha256": "c066d9d204fc1cda16de3801753486553b211400c348c9799eb4192296ed21b4"
+    "historical_population_sha256": "c4058a9cd562eddaa5f0e8cc060fb7e3b7ff8d3ad92470d6ed614813a52917e9",
+    "historical_acceptance_sha256": "95072fbf267755489b5468368166503a549eac89d7ef4dec2ac2b5cd16794f55"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10068,8 +10068,8 @@
     "?FUN_005abba0@Owner_005abba0@seed_005abba0@@QAEPAIE@Z": 5946272,
     "?FUN_005abe10@seed_005abe10@@YIXPAI@Z": 5946896,
     "?FUN_005abeb0@seed_005abeb0@@YIXPAI@Z": 5947056,
-    "?FUN_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z": 5947072,
-    "?FUN_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z": 5947120,
+    "?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@QAEPAIE@Z": 5947072,
+    "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@QAEPAIE@Z": 5947120,
     "?Get_CPU_Rate@@YIIAAI@Z": 5947168,
     "?CheckStartConditions@seed_005ac390@@YGII@Z": 5948304,
     "?MSAnim_dtor_005ac690@seed_007291f0@@YIXXZ": 5949072,
@@ -21178,8 +21178,8 @@
     "_PTR_FUN_007a69dc": 8022492,
     "_Megawealth_vtable_007a6aa4": 8022692,
     "_PTR_FUN_007a6b8c": 8022924,
-    "_PTR_FUN_007a6c54": 8023124,
-    "_PTR_FUN_007a6c64": 8023140,
+    "_MultiplayerSiegeDefenderTeam_VTable_007a6c54": 8023124,
+    "_MultiplayerSiegeAttackerTeam_VTable_007a6c64": 8023140,
     "_PTR_FUN_007a6d3c": 8023356,
     "_PTR_FUN_007a6d64": 8023396,
     "_PTR_FUN_007a72b0": 8024752,

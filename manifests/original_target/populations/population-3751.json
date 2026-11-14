@@ -4,8 +4,8 @@
     "id": "population-3751",
     "inventory_sha256": "4cf028dc0cfa5984694c1a708edc47f5598e0c9b2fe4f446af475467e17f15ff",
     "gaps_sha256": "a6baab4335b570045d6f9e8c4fa8338bdb41f2cbf4f1dae35d9c9e4b1e17fb46",
-    "historical_population_sha256": "4a654435f6d141ac0f61fffc11d97f33f9847b74a4ce3cd08cd06bf276c6402f",
-    "historical_acceptance_sha256": "f602f7631e47a49354386a7bf3d66feeb6025fd25a4520c49ca20e70cc96bd6d"
+    "historical_population_sha256": "b94b06aa7eff77a0dc3c47b12879d0e3fcfd814146d5fc935c89c01d0fe32283",
+    "historical_acceptance_sha256": "6ee088bb3adfdb4af321cb11008900edc2ca15a6c76ed9d93d1ec1f809d2634b"
   },
   "references": {
     "??_7rc_ptr_base@@6B@": 8031500,
@@ -8606,10 +8606,10 @@
     "?FUN_005b9b50@": 6003536,
     "?FUN_005abba0@": 5946272,
     "_PTR_FUN_007a6b8c": 8022924,
-    "?FUN_005abec0@": 5947072,
-    "_PTR_FUN_007a6c54": 8023124,
-    "?FUN_005abef0@": 5947120,
-    "_PTR_FUN_007a6c64": 8023140,
+    "?MultiplayerSiegeDefenderTeam_Scalar_Deleting_Destructor_005abec0@Owner_005abec0@seed_005abec0@@": 5947072,
+    "_MultiplayerSiegeDefenderTeam_VTable_007a6c54": 8023124,
+    "?MultiplayerSiegeAttackerTeam_Scalar_Deleting_Destructor_005abef0@Owner_005abef0@seed_005abef0@@": 5947120,
+    "_MultiplayerSiegeAttackerTeam_VTable_007a6c64": 8023140,
     "?FUN_005b8ec0@": 6000320,
     "_PTR_FUN_007a72b0": 8024752,
     "?Set_Wide_Text_00600510@": 6292752,
