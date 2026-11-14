@@ -194,7 +194,7 @@ bool __fastcall FUN_004e0690(int cursor_address)
 
 namespace seed_004e06a0 {
 
-extern void  FUN_00781d3b(unsigned int allocation_address);
+extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a2c08;
 
 struct Owner_004e06a0 { unsigned int * FUN_004e06a0(unsigned char deletion_flags); };
@@ -204,7 +204,7 @@ unsigned int * Owner_004e06a0::FUN_004e06a0(unsigned char deletion_flags)
     unsigned int * object_words = (unsigned int *)this;
     *object_words = (unsigned int)(&PTR_FUN_007a2c08);
     if ((deletion_flags & 1) != 0) {
-        FUN_00781d3b((unsigned int)(object_words));
+        operator_delete_00781d3b((unsigned int)(object_words));
     }
     return object_words;
 }

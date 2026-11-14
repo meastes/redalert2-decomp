@@ -689,7 +689,7 @@ void __fastcall FUN_00732c30(unsigned int *vector_words)
 namespace seed_00732c80 {
 
 extern void __fastcall FUN_005ac690(void);
-extern void  FUN_00781d3b(unsigned int allocation_address);
+extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007af40c;
 
 struct Owner_00732c80 { unsigned int * FUN_00732c80(unsigned char deletion_flags); };
@@ -700,7 +700,7 @@ unsigned int * Owner_00732c80::FUN_00732c80(unsigned char deletion_flags)
     *object_words = (unsigned int)(&PTR_FUN_007af40c);
     FUN_005ac690();
     if ((deletion_flags & 1) != 0) {
-        FUN_00781d3b((unsigned int)(object_words));
+        operator_delete_00781d3b((unsigned int)(object_words));
     }
     return object_words;
 }

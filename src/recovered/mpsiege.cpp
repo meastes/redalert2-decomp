@@ -266,7 +266,7 @@ bool MultiplayerSiege::SpawnBaseUnits(HouseClass *house, int *money)
 namespace seed_005abba0 {
 
 extern void __fastcall FUN_005b6e20(void);
-extern void  FUN_00781d3b(unsigned int allocation_address);
+extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007a6b8c;
 
 struct Owner_005abba0 { unsigned int * FUN_005abba0(unsigned char deletion_flags); };
@@ -277,7 +277,7 @@ unsigned int * Owner_005abba0::FUN_005abba0(unsigned char deletion_flags)
     *object_words = (unsigned int)(&PTR_FUN_007a6b8c);
     FUN_005b6e20();
     if ((deletion_flags & 1) != 0) {
-        FUN_00781d3b((unsigned int)(object_words));
+        operator_delete_00781d3b((unsigned int)(object_words));
     }
     return object_words;
 }
