@@ -56,7 +56,7 @@ def run(a, prefix, env, argv, seconds):
         except subprocess.TimeoutExpired as x:
             out = x.stdout.decode('utf-8', 'replace') if isinstance(x.stdout, bytes) else (x.stdout or '')
             code, timed_out = -1, True
-        why = winehost.host_failure(out, timed_out) if prefix else ''
+        why = winehost.host_failure(out, timed_out, code) if prefix else ''
         if not why or attempt == winehost.HOST_RETRIES:
             break
         print('truncated-save: %s; launching again' % why)
