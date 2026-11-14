@@ -4,8 +4,8 @@
     "id": "population-2714",
     "inventory_sha256": "e9427ee195f4b7818d59f75e3baeaafd0d3e5bb288d7ac6337a4da82c4139595",
     "gaps_sha256": "8a402390be28360d1c36face73aa8a2a8c584ba0743c9287cdca6e48aa330dbe",
-    "historical_population_sha256": "dd7136bcaa8df1577ff98d2b55565a4c31b176e24e3efb185ac39f0dba384900",
-    "historical_acceptance_sha256": "342b9dc0d29991826d5c9b73be155774ba3c8760596162bc98acc7a84c49f300"
+    "historical_population_sha256": "a27cb3cc80aa3da7948fb4788926735cea5e2fe35300ec584d8e3eef25f5c816",
+    "historical_acceptance_sha256": "c0f33b78a134e2a5f151e5338eadc91236866bf9ae04a7236bc89efcaa2c7a4a"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -3462,7 +3462,7 @@
     "?Write@WinModemClass@@QAEXPAXH@Z": 7556208,
     "?Init@NullModemConnClass@@UAEXXZ": 6085824,
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?unknown_14@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525040,
     "?Release@WideString@@QAEXXZ": 7799600,
     "?Load@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760576,
@@ -9971,7 +9971,6 @@
     "?Save@MouseClass@@QAEJPAUIStream@@@Z": 5897344,
     "?BombList@@3VBombListClass@@A": 8594144,
     "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Get_All@@YI_NPAUIStream@@_N@Z": 6646656,
     "?unknown_slot42@MouseClass@@QAEXABVRect@@@Z": 4820096,
     "?Load@MouseClass@@QAEJPAUIStream@@@Z": 5895472,

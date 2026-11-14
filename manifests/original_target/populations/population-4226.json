@@ -4,8 +4,8 @@
     "id": "population-4226",
     "inventory_sha256": "609eefbc72cedcf8216e2e96de705f972e69a1b22ec4d3fe4826dbdf784c6592",
     "gaps_sha256": "21065825b61fc51d4f655181781b6b5c6978c6d523359e7cc982058d092003ba",
-    "historical_population_sha256": "0eb547c2b0eb39d233920f2441d273a4468026c79f88adac14138cc386babd6e",
-    "historical_acceptance_sha256": "5c6db4012ddab3187f89c3e23f169967cc3b17342deb0e72a8f6449a836ae637"
+    "historical_population_sha256": "3a9232f0677f246673c028b2618745d2983a3a67a62775c0512e7299689c2e09",
+    "historical_acceptance_sha256": "3b5dcefd2289c725e6327a541a3a457dbf93c43c606140115122ce1117f1411e"
   },
   "references": {
     "_unknown_static_rect": 11504128,
@@ -2339,7 +2339,7 @@
     "?unknown_add_ref@UnknownComHolder_0069ed20@@QAEXXZ": 6941984,
     "?Lepton_To_Map_Pixel@Tactical@@QAEXHHAAH0@Z": 6973728,
     "?Suspend@ThemeClass@@QAEXXZ": 7242352,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?unknown_reset_flags_ac109c@@YAXXZ": 7281184,
     "?unknown_dispatch@@YAXXZ": 7300240,
     "?Is_Techno@AbstractClass@@QBE_NXZ": 7309936,

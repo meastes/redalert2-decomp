@@ -4,8 +4,8 @@
     "id": "population-4418",
     "inventory_sha256": "a03052fc790966c1d618ec4bcb4e056a8de953e628f903008437cc6eb0dd46a3",
     "gaps_sha256": "08e88490cf94f19ffab21b058b78a99b27facc0a0edb95695b0560f4d05ac3ae",
-    "historical_population_sha256": "40fbedec4d8bcc3666dad5da304e828a127f0b4a97e224eadbda7916c670f420",
-    "historical_acceptance_sha256": "8bfe225670cc7dceda4685198b95535cd6127a99ae01e79425b9f2eab5eb207a"
+    "historical_population_sha256": "74521cc35e25bc1157a577264495de8f91720d8588c01d293a839c02c3862806",
+    "historical_acceptance_sha256": "5b8f595f35bc792fc02da5ec6fdafff3f07a77eceec2ea21775c4612ec8d0a59"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3970,7 +3970,7 @@
     "?Write@WinModemClass@@QAEXPAXH@Z": 7556208,
     "?Init@NullModemConnClass@@UAEXXZ": 6085824,
     "?Value@UnknownTimeSource_0069a160@@QAEHXZ": 6923312,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?unknown_14@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525040,
     "?Release@WideString@@QAEXXZ": 7799600,
     "?String_Pixel_Width@ScoreFontClass@@UAEHPBG@Z": 6716000,
@@ -9179,7 +9179,6 @@
     "?Save@MouseClass@@QAEJPAUIStream@@@Z": 5897344,
     "?Logic@@3VLogicClass@@A": 8594544,
     "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Load@MouseClass@@QAEJPAUIStream@@@Z": 5895472,
     "??_7ConvertClass@@6B@": 7987056,
     "??_GConvertClass@@UAEPAXI@Z": 4743456,

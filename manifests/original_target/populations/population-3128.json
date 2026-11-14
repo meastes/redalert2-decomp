@@ -4,8 +4,8 @@
     "id": "population-3128",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "19522129ad9230baec3cc5c1135a99e50fe10b527a22f07f5b8329f33f483624",
-    "historical_acceptance_sha256": "37dd823e822b7bcad4c7e9491e52da1f36201851296bdc56efbee204afc832d3"
+    "historical_population_sha256": "d2af38a55309766cdab5848d547fbfdb624e1c3c96b34344f9f2df68af43fe9e",
+    "historical_acceptance_sha256": "8c970d52fd0cefe0bb6adf782550b2131767d9e4f1b6db6811f33812263e7ffa"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -2403,7 +2403,7 @@
     "?Save@UnitClass@@UAGJPAUIStream@@H@Z": 7372208,
     "?Load@BulletClass@@UAGJPAUIStream@@@Z": 4601776,
     "?Write@WinModemClass@@QAEXPAXH@Z": 7556208,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "__imp__CoCreateInstance": 7972336,
     "__imp__OleRun": 7972340,
     "??_7AbstractClass@@6B@": 7974360,
