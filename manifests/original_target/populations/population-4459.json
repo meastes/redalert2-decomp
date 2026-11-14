@@ -4,8 +4,8 @@
     "id": "population-4459",
     "inventory_sha256": "3d0d879b3bbcfad1e039304ec20ce8983c620d6d0be785e6d612ec3a0db2bf12",
     "gaps_sha256": "3bc11a59e2e7e183a808a8ee4646c49fbd78008bccd07ec23c0bd1639291718f",
-    "historical_population_sha256": "69ea084137a5a7fbfc25b53d5378475fe9b09f85db8f38ed9ec89efab015907b",
-    "historical_acceptance_sha256": "11b407682fb1ec575f70a5301f701b664b021852aa47a7ef4be33dd55cfd79be"
+    "historical_population_sha256": "6c20c78f8c884df1c770582adda0c4b62c9757d5fe022ae06a4d45ff740fcbdc",
+    "historical_acceptance_sha256": "2cb5603edaba49b15a61aaa003648219466c735e0b2e5825f0b84157a85a498d"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9269,7 +9269,7 @@
     "?unknown_window_section_b25f28@@3PBDB": 11689768,
     "?unknown_save_child_window@@YGHPAUHWND__@@J@Z": 7564096,
     "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
-    "?Is_ASCII@WideString@@QBE_NXZ": 7803008,
+    "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
     "?unknown_b2a7e8@@3HA": 11708392,
     "?unknown_b2a804@@3HA": 11708420,
     "?unknown_center@UnknownOwner_00611610@@QBE?AUCoordStruct@@XZ": 6362640,
@@ -12742,7 +12742,6 @@
     "?unknown_wstring_b26944@@3VWstring@@A": 11692356,
     "?unknown_open_url_73c580@@YIXPBDH@Z": 7587200,
     "?Unknown_0073FEE0@@YIXH_N@Z": 7601888,
-    "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
     "?unknown_add_node@UnknownNodeList_006003d0@@QAEPAUUnknownNode_006003d0@@H@Z": 6292432,
     "?unknown_text_770430@WideString@@QBEPBGXZ": 7799856,
     "??_GMultiplayerTeam@@UAEPAXI@Z": 6003744,

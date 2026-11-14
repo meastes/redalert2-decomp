@@ -4,8 +4,8 @@
     "id": "population-1642",
     "inventory_sha256": "0933c53798ded41043a14dd9aa2477a34fdbd7609771c87cf964fccf825a2a42",
     "gaps_sha256": "d848eea4214bb28c137d691b8e4d40698e8f7107ae953e9f7c67c646814321ec",
-    "historical_population_sha256": "da4ae52982ed56da5458271aad69132690d2b343a0b173af63bc3683bd4e5944",
-    "historical_acceptance_sha256": "94886a6438ed53b526f7183e6859355f17a49578132eaa3db2d1cb15e9447d8d",
+    "historical_population_sha256": "44d18b4f3eb39f8fbb8361485aafd41e387909308de6744718334f9c9d348604",
+    "historical_acceptance_sha256": "a887ecebf775eecff4a721891ef09af75b52cb3a69d10092e387d2fcb7496f21",
     "separate_units": true
   },
   "references": {
@@ -206,7 +206,7 @@
     "?unknown_save_child_window@@YGHPAUHWND__@@J@Z": 7564096,
     "??_7WinModemClass@@6B@": 8058080,
     "?WS_Find_Dialog_00735940@@YIPAUHWND__@@H@Z": 7559488,
-    "?Is_ASCII@WideString@@QBE_NXZ": 7803008,
+    "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
     "?unknown_b2a7e8@@3HA": 11708392,
     "?unknown_b2a804@@3HA": 11708420,
     "?unknown_center@UnknownOwner_00611610@@QBE?AUCoordStruct@@XZ": 6362640,
@@ -5346,7 +5346,20 @@
     "??_ENode@?$WolDictionary@VWstring@@H@@QAEPAXI@Z": 7759776,
     "??_EMapSelect@@UAEPAXI@Z": 5832096,
     "??_EPlayerProfile@@UAEPAXI@Z": 7577744,
-    "??_ECacheStraw@@UAEPAXI@Z": 5311184
+    "??_ECacheStraw@@UAEPAXI@Z": 5311184,
+    "??0MultiplayerTeam@@QAE@ABVWideString@@H@Z": 6003488,
+    "??_7MultiplayerTeam@@6B@": 8024852,
+    "_wcstol": 7883704,
+    "??1MultiplayerTeam@@UAE@XZ": 6003536,
+    "_wcslen": 7878149,
+    "?Wstring_To_Wide@@YI?AVWideString@@ABVWstring@@@Z": 7803328,
+    "_wcscmp": 7878611,
+    "?unknown_text_770430@UnknownWideText_005c3450@@QBEPBGXZ": 7799856,
+    "?unknown_text_770430@WideString@@QBEPBGXZ": 7799856,
+    "??_GMultiplayerTeam@@UAEPAXI@Z": 6003744,
+    "?Narrow_Copy_00771280@@YI?AVWstring@@ABVWideString@@@Z": 7803520,
+    "?unknown_char_770400@WideString@@QBEGI@Z": 7799808,
+    "??_EMultiplayerTeam@@UAEPAXI@Z": 6003744
   },
   "regions": [
     {
@@ -6196,7 +6209,7 @@
         {
           "offset": 59,
           "kind": 20,
-          "symbol": "?Is_ASCII@WideString@@QBE_NXZ",
+          "symbol": "?Is_Narrow@WideString@@QBE_NXZ",
           "target": 7803008,
           "addend": 0,
           "resolved": 216977
@@ -6218,7 +6231,7 @@
           "resolved": 11708420
         }
       ],
-      "source_sha256": "ac2e139dc7efec00b5764766104b13f053f9c42fc8c794d09eef83c2097acd5f",
+      "source_sha256": "502165b8284e7994080e16d728bd2a4b7ead9cd47051644eb478ff97b91dc879",
       "source": "src/recovered/wonline/unknown_can_send_chat.cpp",
       "population": "population-1642",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
