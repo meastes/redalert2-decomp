@@ -4,8 +4,8 @@
     "id": "population-3642",
     "inventory_sha256": "b1a3c7e642af6f6ad6ce692b6e736d8894182e7aa97db42740f90eec5574b71a",
     "gaps_sha256": "743e222e6bb24366a2b619714c6b9501e30b990f458792b41f38a14e98e85b9b",
-    "historical_population_sha256": "d792227473f18d1132dd6e8b14b6290f7db2d5b50f0a80b831af063940d64203",
-    "historical_acceptance_sha256": "a8f7a9e0b74bea3c9b05a7390e2e11458ea9d3d496daeb863aef17a87a5cee7a"
+    "historical_population_sha256": "06fad429b3d0b0bd20166392d27604cdd11e866c82f3bb517342b657a7b6168f",
+    "historical_acceptance_sha256": "fda62f3acce2bd067e1088edcac0e372a77ed4f005d23af0b2ed20c8c2e9c4d1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3605,7 +3605,7 @@
     "__imp__timeGetTime@0": 7972132,
     "__imp__ShowWindow@8": 7971992,
     "?Init@NullModemConnClass@@UAEXXZ": 6085824,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Release@WideString@@QAEXXZ": 7799600,
     "__imp__GetWindowRect@8": 7971736,
     "??0WinModemClass@@QAE@XZ": 7553312,
@@ -5389,7 +5389,6 @@
     "?Init@PhoneEntryEdit@@QAEXXZ": 6351104,
     "?Save@PhoneEntryEdit@@QAEXXZ": 6350752,
     "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
     "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,
     "?Load@TiberiumClass@@UAGJPAUIStream@@@Z": 7246176,

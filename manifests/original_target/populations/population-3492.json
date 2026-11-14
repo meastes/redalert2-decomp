@@ -4,8 +4,8 @@
     "id": "population-3492",
     "inventory_sha256": "75f37c09c5152853b983bfb4d0a960bda6a301955cb0ebe3bdeea029d0276df3",
     "gaps_sha256": "1ff519f1940af0793a8ed0a79d2e86d8f566c60ebb5b5695839e62bbc5df53f5",
-    "historical_population_sha256": "741a44af3f65f0ff3c3e7fb28f1bfc915a14d20e4a41881685d1871c478c24d7",
-    "historical_acceptance_sha256": "659dc75f7e03f79ac46301abc53fee7cb4e044cc431e24596d26cb2e420dbbe9"
+    "historical_population_sha256": "059076a79b6e5ff77e90380f46a6dc9c1621adfddc26e6bc5a9aba82360d7a24",
+    "historical_acceptance_sha256": "3fd3367095b9213ec8f31aa15df4ad1722ca26bd16616fb8d8476ae55500c025"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -7362,7 +7362,7 @@
     "?Save@LayerClass@@QAEJPAUIStream@@@Z": 5458448,
     "?Save@UnitClass@@UAGJPAUIStream@@H@Z": 7372208,
     "?Compute_CRC@UnitClass@@UBEXAAVWWCRCEngine@@@Z": 7372272,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
     "?Get_Waypoint_Location@ScenarioClass@@QBE?AVCell@@H@Z": 6697344,
     "?Compute_CRC@ParticleSystemTypeClass@@UBEXAAVWWCRCEngine@@@Z": 6425696,
@@ -8936,7 +8936,6 @@
     "??0UnknownCoord434820@@QAE@ABVCell@@H@Z": 6417024,
     "?Save@MouseClass@@QAEJPAUIStream@@@Z": 5897344,
     "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Load@MouseClass@@QAEJPAUIStream@@@Z": 5895472,
     "?Load@BombListClass@@QAEJPAUIStream@@@Z": 4417632,
     "?Load@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760576,

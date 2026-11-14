@@ -4,8 +4,8 @@
     "id": "population-3246",
     "inventory_sha256": "e40c783bc09f6d5eba5f36cb6cd5a013c6a087c8b5eaad809918255a60a7b022",
     "gaps_sha256": "5fa89f0401f7477fa5984aaefcd14a1315e6a9c0ecade75d95bf4beadba3404d",
-    "historical_population_sha256": "dbec4138c84739afa8ac797939b7f48b0a17c05ae977fcf0fc91d0887f1a61c6",
-    "historical_acceptance_sha256": "12f339d62539c24bbe3ab85e548766d05848b3dd8a36dd1fa1b5f44de600ffd6"
+    "historical_population_sha256": "2df30fe22c76d28ab9782e7a1865b3e566e53e2060ba291002cf7c7a949bee0a",
+    "historical_acceptance_sha256": "667b0979873cb8b8dbeb5596d16953e2e85ff264a754ee38ad9c8e888aa5c472"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -13518,7 +13518,7 @@
     "?Save@TemporalClass@@UAGJPAUIStream@@H@Z": 7217616,
     "?Save@TerrainClass@@UAGJPAUIStream@@H@Z": 7227136,
     "?Save@TerrainTypeClass@@UAGJPAUIStream@@H@Z": 7231936,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Save@TiberiumClass@@UAGJPAUIStream@@H@Z": 7246768,
     "?Save@TriggerClass@@UAGJPAUIStream@@H@Z": 7265088,
     "?Save@TriggerTypeClass@@UAGJPAUIStream@@H@Z": 7270048,
@@ -24997,7 +24997,6 @@
     "?Put_All@@YI_NPAUIStream@@H@Z": 6641840,
     "?Save@MouseClass@@QAEJPAUIStream@@@Z": 5897344,
     "?Save@GameOptionsType@@QAE_NPAUIStream@@@Z": 6760496,
-    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Get_All@@YI_NPAUIStream@@_N@Z": 6646656,
     "?unknown_slot42@MouseClass@@QAEXABVRect@@@Z": 4820096,
     "?Load@MouseClass@@QAEJPAUIStream@@@Z": 5895472,

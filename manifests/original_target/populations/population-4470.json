@@ -4,8 +4,8 @@
     "id": "population-4470",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "659a82ad599d5d7794d0747d568e93f69a562fb74c76b09ab29500488848fffd",
-    "historical_acceptance_sha256": "dd8eb972798e33a1ec06659b92e0b258a4f467b0c49b5e0af1818be34c94f38a"
+    "historical_population_sha256": "23ef1f4c17f2a55f14a6c551c1602cccaca5b8fd69b03fbf907037fcaa22628d",
+    "historical_acceptance_sha256": "42ced800f7b39f70e4df29dbb28c48c29427b0f6e3d788beed00e51ed4a93d7c"
   },
   "references": {
     "_unknown_empty_rect": 8806368,
@@ -5165,7 +5165,7 @@
     "?Save@LayerClass@@QAEJPAUIStream@@@Z": 5458448,
     "?Save@UnitClass@@UAGJPAUIStream@@H@Z": 7372208,
     "?Compute_CRC@UnitClass@@UBEXAAVWWCRCEngine@@@Z": 7372272,
-    "?Save@ThemeClass@@QAEXPAUIStream@@@Z": 7242512,
+    "?Save@ThemeClass@@QAEJPAUIStream@@@Z": 7242512,
     "?Save@UnknownBlock_a3d2b0@@QAE_NPAUIStream@@@Z": 6760496,
     "?Get_Waypoint_Location@ScenarioClass@@QBE?AVCell@@H@Z": 6697344,
     "?Compute_CRC@ParticleSystemTypeClass@@UBEXAAVWWCRCEngine@@@Z": 6425696,
