@@ -4,8 +4,8 @@
     "id": "population-3246",
     "inventory_sha256": "e40c783bc09f6d5eba5f36cb6cd5a013c6a087c8b5eaad809918255a60a7b022",
     "gaps_sha256": "5fa89f0401f7477fa5984aaefcd14a1315e6a9c0ecade75d95bf4beadba3404d",
-    "historical_population_sha256": "37fea241f3fdba333a900362d7dc29a0983ec3be6ccc076d771b9c4747b95e87",
-    "historical_acceptance_sha256": "c3c7295e6f51a1e1a91ca2c20228f5e46d50e66f37732f2d048c5b2ee2c509a4"
+    "historical_population_sha256": "1a7161d13faf21e29fa1a335892322781dd4a7b86730f4554a1abfc4b10d95c6",
+    "historical_acceptance_sha256": "878f83440b4bc09e3e77047b08d9b44690b8ba20b8aed7a14b8562f14971831e"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11936,7 +11936,7 @@
     "?IsDirty@HouseTypeClass@@UAGJXZ": 5218128,
     "?IsDirty@LocomotionClass@@UAGJXZ": 4869104,
     "?IsLocal@CD@@2_NA": 8718376,
-    "?Is_ASCII@WideString@@QBE_NXZ": 7803008,
+    "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
     "?Is_Accepted_Slot_005ca3b0@@YIHH@Z": 6071216,
     "?Is_Active@RadBeam@@QBE_NXZ": 6510576,
     "?Is_Active@ToolTipManager@@QBE_NXZ": 7257824,
@@ -12026,7 +12026,6 @@
     "?Is_Moving_Now@ShipLocomotionClass@@UAG_NXZ": 6773968,
     "?Is_Moving_Now@TunnelLocomotionClass@@UAG_NXZ": 7273536,
     "?Is_Moving_Now@WalkLocomotionClass@@UAG_NXZ": 7462576,
-    "?Is_Narrow@WideString@@QBE_NXZ": 7803008,
     "?Is_Ok_To_End@DriveLocomotionClass@@UAG_NXZ": 4848240,
     "?Is_Ok_To_End@DropPodLocomotionClass@@UAG_NXZ": 4875200,
     "?Is_Ok_To_End@ShipLocomotionClass@@UAG_NXZ": 6773296,
