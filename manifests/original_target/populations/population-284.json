@@ -4,8 +4,8 @@
     "id": "population-284",
     "inventory_sha256": "5f366e467b0fb17b786d62928ca64a0d40d8ce8baf786b1e4a99872e10d4dc17",
     "gaps_sha256": "9df6651f0c7c620ced554c6dad2e0052eaba1e35da9d61ad0b195df643c51d54",
-    "historical_population_sha256": "e05bb6120be89f4ac7c85c7bbe7a88b9ada23ee4456010d69c35c3607e05bcb5",
-    "historical_acceptance_sha256": "9b3af159935eeacdcab18f01c129138997aefa0694b20428d9a359fc515d79c2"
+    "historical_population_sha256": "4b58440873d96cf441a7283a905dbe7a91429b5eef905469c31377086e78588c",
+    "historical_acceptance_sha256": "c21c901463e69ce3ae11664b87c33896031f9f5f97e8f3745a9e8a1a97ef78c1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2039,14 +2039,14 @@
     "??_R0?AVVeinholeMonsterClass@@@8": 8361640,
     "??_R0?AVWaveClass@@@8": 8369160,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "?FUN_005b9b50@seed_005abec0@@YIXXZ": 6003536,
+    "?MultiplayerTeam_Destructor_005b9b50@seed_005abec0@@YIXXZ": 6003536,
     "?operator_delete_00781d3b@seed_005abec0@@YAXI@Z": 7871803,
     "_PTR_FUN_007a6c54": 8023124,
-    "?FUN_005b9b50@seed_005abef0@@YIXXZ": 6003536,
+    "?MultiplayerTeam_Destructor_005b9b50@seed_005abef0@@YIXXZ": 6003536,
     "?operator_delete_00781d3b@seed_005abef0@@YAXI@Z": 7871803,
     "_PTR_FUN_007a6c64": 8023140,
-    "?FUN_005b9b50@seed_005abe10@@YIXXZ": 6003536,
-    "?FUN_005b9b50@seed_005abeb0@@YIXXZ": 6003536,
+    "?MultiplayerTeam_Destructor_005b9b50@seed_005abe10@@YIXXZ": 6003536,
+    "?MultiplayerTeam_Destructor_005b9b50@seed_005abeb0@@YIXXZ": 6003536,
     "?Owner@TechnoClass@@UBEHXZ": 7107616,
     "?Owner@AbstractClass@@UBEHXZ": 4260400,
     "?operator_delete_00781d3b@seed_00781d3b@@YAXI@Z": 7871803,
@@ -2178,7 +2178,7 @@
           "resolved": 10950428
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -2245,7 +2245,7 @@
           "resolved": 10950440
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -2296,7 +2296,7 @@
           "resolved": 10950512
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -2347,7 +2347,7 @@
           "resolved": 10950496
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -2398,7 +2398,7 @@
           "resolved": 10950488
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -2449,7 +2449,7 @@
           "resolved": 10950448
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -2500,7 +2500,7 @@
           "resolved": 10950408
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -2583,7 +2583,7 @@
           "resolved": 10950520
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -2642,7 +2642,7 @@
           "resolved": 10950456
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -2701,7 +2701,7 @@
           "resolved": 10950480
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -2760,7 +2760,7 @@
           "resolved": 10950504
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -2803,7 +2803,7 @@
           "resolved": 10950434
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -2854,7 +2854,7 @@
           "resolved": 10950472
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -2891,7 +2891,7 @@
         {
           "offset": 10,
           "kind": 20,
-          "symbol": "?FUN_005b9b50@seed_005abec0@@YIXXZ",
+          "symbol": "?MultiplayerTeam_Destructor_005b9b50@seed_005abec0@@YIXXZ",
           "target": 6003536,
           "addend": 0,
           "resolved": 56450
@@ -2905,7 +2905,7 @@
           "resolved": 1924704
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "source_order": 243271,
       "population": "population-284",
@@ -2943,7 +2943,7 @@
         {
           "offset": 10,
           "kind": 20,
-          "symbol": "?FUN_005b9b50@seed_005abef0@@YIXXZ",
+          "symbol": "?MultiplayerTeam_Destructor_005b9b50@seed_005abef0@@YIXXZ",
           "target": 6003536,
           "addend": 0,
           "resolved": 56402
@@ -2957,7 +2957,7 @@
           "resolved": 1924656
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "source_order": 243272,
       "population": "population-284",
@@ -2995,13 +2995,13 @@
         {
           "offset": 7,
           "kind": 20,
-          "symbol": "?FUN_005b9b50@seed_005abe10@@YIXXZ",
+          "symbol": "?MultiplayerTeam_Destructor_005b9b50@seed_005abe10@@YIXXZ",
           "target": 6003536,
           "addend": 0,
           "resolved": 56629
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -3039,13 +3039,13 @@
         {
           "offset": 7,
           "kind": 20,
-          "symbol": "?FUN_005b9b50@seed_005abeb0@@YIXXZ",
+          "symbol": "?MultiplayerTeam_Destructor_005b9b50@seed_005abeb0@@YIXXZ",
           "target": 6003536,
           "addend": 0,
           "resolved": 56469
         }
       ],
-      "source_sha256": "b7e4601bd87f7358a3599492be709d30bdf3e2ca1d135c19cf51bf66d6651572",
+      "source_sha256": "aa1bb3bc242e7dc72451aca28c46044cb8fdd5aede4adb9d3e900ed4d3c7e03f",
       "source": "src/recovered/mpsiegeteam.cpp",
       "population": "population-284",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",

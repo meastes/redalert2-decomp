@@ -84,7 +84,7 @@ WDTTerritory::WDTTerritory()
 // Referenced from 0 sites.
 // Ghidra prototype: void __fastcall FUN_0072bea0(undefined4 *param_1)
 // Callees with accepted source:
-//   FUN_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
+//   ReferenceCounted_Destructor_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
 //
 // Types and names are Ghidra placeholders;
 // rename and retype as the purpose becomes known.
@@ -92,13 +92,13 @@ WDTTerritory::WDTTerritory()
 
 namespace seed_0072bea0 {
 
-extern void __fastcall FUN_00639710(void);
+extern void __fastcall ReferenceCounted_Destructor_00639710(void);
 extern "C" void* PTR_FUN_007af2d8;
 
 void __fastcall FUN_0072bea0(unsigned int *object_words)
 {
     *object_words = (unsigned int)(&PTR_FUN_007af2d8);
-    FUN_00639710();
+    ReferenceCounted_Destructor_00639710();
     return;
 }
 
@@ -403,7 +403,7 @@ bool WDTState::unknown_72c490(void *data, int length)
 // Referenced from 1 site (data).
 // Ghidra prototype: undefined4 * __thiscall FUN_0072c9d0(undefined4 *param_1,byte param_2)
 // Callees with accepted source:
-//   FUN_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
+//   ReferenceCounted_Destructor_00639710 -> src/recovered/classes/ReferenceCounted/00639710.cpp
 //   FUN_00781d3b -> src/recovered/00781d3b.cpp
 //
 // Types and names are Ghidra placeholders;
@@ -412,7 +412,7 @@ bool WDTState::unknown_72c490(void *data, int length)
 
 namespace seed_0072c9d0 {
 
-extern void __fastcall FUN_00639710(void);
+extern void __fastcall ReferenceCounted_Destructor_00639710(void);
 extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007af2d8;
 
@@ -422,7 +422,7 @@ unsigned int * Owner_0072c9d0::FUN_0072c9d0(unsigned char deletion_flags)
 {
     unsigned int * object_words = (unsigned int *)this;
     *object_words = (unsigned int)(&PTR_FUN_007af2d8);
-    FUN_00639710();
+    ReferenceCounted_Destructor_00639710();
     if ((deletion_flags & 1) != 0) {
         operator_delete_00781d3b((unsigned int)(object_words));
     }

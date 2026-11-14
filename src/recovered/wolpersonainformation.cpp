@@ -414,7 +414,7 @@ void __fastcall Unknown_Persona_Stats_Text_00739a50(HWND window, bool clear)
 
 namespace seed_0073a0c0 {
 
-extern void __fastcall FUN_00639510(void);
+extern void __fastcall rc_ptr_base_Destructor_00639510(void);
 extern void  operator_delete_00781d3b(unsigned int allocation_address);
 extern "C" void* PTR_FUN_007af54c;
 
@@ -424,7 +424,7 @@ unsigned int * Owner_0073a0c0::FUN_0073a0c0(unsigned char deletion_flags)
 {
     unsigned int * object_words = (unsigned int *)this;
     *object_words = (unsigned int)(&PTR_FUN_007af54c);
-    FUN_00639510();
+    rc_ptr_base_Destructor_00639510();
     if ((deletion_flags & 1) != 0) {
         operator_delete_00781d3b((unsigned int)(object_words));
     }
