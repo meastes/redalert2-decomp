@@ -22546,25 +22546,27 @@
     "population": "population-66",
     "bound": "own frozen bound (population-66)",
     "options": "joined under the unit's /GR (frozen without it)"
-   }
-  ],
-  "residuals": [
+   },
    {
-    "kind": "split",
     "entry": "00738640",
     "bytes": 27,
     "population": "population-2258",
-    "source": "src/recovered/unowned/unknown_wstring_b26418_init_00738640.cpp",
-    "cause": "held by population-2258; not joined (.CRT$XCU single): the joined unit fails the strict audit (Unsupported allocatable data section .CRT$XCU)"
+    "bound": "own frozen bound (population-2258)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
    },
    {
-    "kind": "split",
     "entry": "00738660",
     "bytes": 10,
     "population": "population-2258",
-    "source": "src/recovered/unowned/unknown_wstring_b26418_atexit_destructor_00738660.cpp",
-    "cause": "held by population-2258; not joined (.CRT$XCU single): the joined unit fails the strict audit (Unsupported allocatable data section .CRT$XCU)"
-   },
+    "bound": "own frozen bound (population-2258)",
+    "options": "joined under the unit's /GR (frozen without it)",
+    "placed": "address",
+    "unit_evidence": "xcu single"
+   }
+  ],
+  "residuals": [
    {
     "kind": "split",
     "entry": "00739920",
