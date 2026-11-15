@@ -11,11 +11,15 @@ game's state and the host's own measures:
           map ("mapcheck": no pixel comes back as another); a click through the window (as a
           player's, RA2_NATIVE_SCRIPT_AS_USER) on a given tank selects that tank; and the sidebar's
           place in the window ("host: layout") is the same at every zoom.
+  menu    the in-game menu at the render scale (Escape), its Save screen, Back and Resume Mission, each
+          clicked through the window (as a player's): the host shows the menu's backdrop (the map
+          column from 0,0), then the Save screen's controls (from the map column's centre, 428,368 at
+          1024x768), then the menu again, then the game, which plays on to its last frame.
   pinch   two scripted fingers (the touch controls on, RA2_NATIVE_TOUCH_UI) move apart from 100 to
           220 points: a pinch (no click, no selection, no pan), the zoom about 2.2x; then they move
           together: back down.
 
-  zoom_input.py --case steps|pinch --binary <ra2-native> --data-dir <installed RA2> --game-exe <game.exe>
+  zoom_input.py --case steps|menu|pinch --binary <ra2-native> --data-dir <installed RA2> --game-exe <game.exe>
                 [--log <file>]
 
 Without the data folder or game.exe it exits 77 (skipped); the Windows build too (no window
@@ -44,6 +48,12 @@ STEPS = ['90 mapcheck', '100 zoom 1.37 @MTNK:1', '110 mapcheck', '120 click @MTN
 WANT_ZOOMS = [1.369, 2.602, 0.5]     # as the player sees them (the logged zoom over the render scale)
 CLICKS = [(140, 1), (195, 2), (240, 3)]     # frame, the tank (n-th MTNK) selected then
 
+# The in-game menu's buttons in game pixels at render scale 2 (a 1880x1504 screen): Save Game in the
+# sidebar column's list, Back and Resume Mission at its bottom ("dN": the N-th dialog shown).
+MENU = ['150 key Escape', 'd1+1500 click 1739 287', 'd2+1500 click 1795 1464', 'd3+1500 click 1795 1464']
+MENU_WANT = ['0,0', '428,368', '0,0']
+DIALOG = re.compile(r'^host: layout: dialog in play \d+x\d+ at -?\d+,-?\d+: map column from (-?\d+,-?\d+)$', re.M)
+
 
 def pinch_script():
     lines = ['100 tdown 350 300 1', '100 tdown 450 300 2']
@@ -61,7 +71,7 @@ def tanks_selected(state):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--case', required=True, choices=['steps', 'pinch'])
+    ap.add_argument('--case', required=True, choices=['steps', 'menu', 'pinch'])
     ap.add_argument('--binary', required=True)
     ap.add_argument('--data-dir', default=os.environ.get('RA2_NATIVE_CENSUS_DATA_DIR', ''))
     ap.add_argument('--game-exe', default=os.environ.get('RA2_NATIVE_CENSUS_GAME_EXE', ''))
@@ -80,6 +90,9 @@ def main():
     if a.case == 'steps':
         env['RA2_NATIVE_SCRIPT_AS_USER'] = '1'
         lines, frames = STEPS, 250
+    elif a.case == 'menu':
+        env['RA2_NATIVE_SCRIPT_AS_USER'] = '1'
+        lines, frames = MENU, 250
     else:
         env['RA2_NATIVE_TOUCH_UI'] = '1'
         lines, frames = pinch_script(), 140
@@ -139,6 +152,19 @@ def main():
             print('frame %d: tanks selected %s (wanted [%d])' % (frame, sel, tank))
             if sel != [tank]:
                 problems.append('frame %d: tanks selected %s, not [%d]' % (frame, sel, tank))
+    elif a.case == 'menu':
+        shown = []
+        for m in DIALOG.finditer(out):
+            if not shown or shown[-1] != m.group(1):
+                shown.append(m.group(1))
+        print('in-game menu layouts: %s' % shown)
+        if shown != MENU_WANT:
+            problems.append('the dialog layouts were %s, wanted %s' % (shown, MENU_WANT))
+        last = out.rfind('host: layout: dialog in play')
+        if last < 0 or 'host: layout: map zoom' not in out[last:]:
+            problems.append('the game was not shown again after Resume Mission')
+        if 'stopped: target reached' not in out:
+            problems.append('the game did not play on to its last frame')
     else:
         if 'touch: pinch (' not in out:
             problems.append('no pinch')
