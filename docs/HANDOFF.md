@@ -32,7 +32,7 @@ Main is clean and published. After the restart: C: mount (/Volumes/mike-gaming),
 - C15/C17 (.claude/worktrees/lane-c17): stopped until codex4 reruns SAVE0029 on drop native-win-9bd49f33f (font guard) and resumes the installed-game save test (G).
 - P1 performance (review message 074c0347, box 4 h): stage timings in the receipt and native gate, native-only changes off the full-build lock, object cache if compile dominates, a heavy-job concurrency cap; measure on the quiet machine after the restart.
 - Y1: done (PRs gibbo101/ra2-decomp #258-#260 open; answer reviews only). K1: idle.
-- Windows: codex1 active (prunes its own gate builds), codex4 on R747+ (SAVE0029 rerun note sent 03:50Z).
+- Windows (05:45Z): codex1 resumed with 119 GB free after a user-approved removal of 40 old gate folders (owner removes finished gate-* folders; codex1's own review refuses deletes). codex4: hands-on checks (drag, held keys, Explorer, audible audio, device switch, manual menus) DEFERRED by the user for a while; headless checks only; SAVE0029 investigation continues on the Mac (C17).
 
 ## In flight (owner, 2026-11-13 ~10:40Z): start here after a compaction
 
