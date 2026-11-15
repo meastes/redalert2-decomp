@@ -210,6 +210,16 @@
    "file": "src/init.cpp",
    "append": "init_native.inc",
    "why": "Allocate_Surfaces (0x00533FD0) is unmatched in the YR tree; a native draft from the RA2 tree's and gamemd.exe's code (lane Y2)."
+  },
+  {
+   "file": "src/ccini.cpp",
+   "append": "ccini_native.inc",
+   "why": "CCINIClass::ReadCCFile (0x004741F0) is the function ccini.h also declares as Load(FileClass &, bool, bool); both names bound to the one definition."
+  },
+  {
+   "file": "src/init.cpp",
+   "append": "init_game_native.inc",
+   "why": "Init_Game (0x0052BA60) is unmatched in the YR tree; a native draft from the RA2 tree's and gamemd.exe's code (lane Y2)."
   }
  ]
 }
