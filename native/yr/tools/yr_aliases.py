@@ -90,7 +90,14 @@ def main():
     paths = [l.strip() for l in a.inputs.read_text().splitlines() if l.strip()]
     defined, undefined = nm(paths)
     dem_undefined = demangle(sorted(undefined))
-    wanted = [s for s in undefined if ADDRESS.search(dem_undefined[s])]
+    data_by_name = {}
+    for line in GLOBALS.read_text().splitlines():
+        if line and not line.startswith('#') and not line.startswith('name\t'):
+            name, address = line.split('\t')[:2]
+            data_by_name[name] = int(address, 16)
+    # Address names, and any global globals.tsv places at an address where a unit defines
+    # another name (VisibleSurface is DAT_00887308; Map is DAT_0087F7E8).
+    wanted = [s for s in undefined if ADDRESS.search(dem_undefined[s]) or dem_undefined[s] in data_by_name]
     dem_defined = demangle(sorted(defined))
     by_name = defaultdict(list)            # qualified name (no parameters) -> [(symbol, demangled)]
     for sym, dem in dem_defined.items():
@@ -106,8 +113,9 @@ def main():
     dem_wanted = dem_undefined
     rows, unbound = [], 0
     for sym in sorted(wanted):
-        address = int(ADDRESS.search(dem_wanted[sym]).group(1), 16)
         dem = dem_wanted[sym]
+        m = ADDRESS.search(dem)
+        address = int(m.group(1), 16) if m else data_by_name[dem]
         target = None
         if address in functions:
             name = msvc_name(functions[address])
