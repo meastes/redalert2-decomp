@@ -166,3 +166,595 @@ int __fastcall StandardWndProc(HWND window, UINT message, WPARAM wparam, LPARAM 
 	return 0;
 }
 }
+
+// OwnerDraw::DefaultHandler, YR 0x00610CA0 (7,265 bytes, unmatched in ra2-decomp): the window
+// procedure every subclassed owner-draw control gets (RegisterChildControlProc), which calls the
+// control's own handler (SubclassProcs) around the shared work. TibSun's CtrlProc (TibSun archive
+// code/ownrdraw.cpp) as the RA2 tree's draft of its RA2 counterpart 0x005EE460 carries it
+// (native/drafts/005ee460.cpp, behaviour-checked), with gamemd.exe's code read for the YR
+// differences: the IME service first, this unit's tables and statics (ProcessedMessages,
+// ActiveWindows), End_Tooltip, the parent's status-bar text through the 0x4E8/0x4E9 requests, the
+// cleanup copy skipped while the web browser shows, RunOpenAnimationIfNeeded for the slide-in and
+// FUN_00610570's teardown on WM_NCDESTROY. Record fields the tree does not name are reached at
+// gamemd.exe's offsets: +0x70/+0xA8 (Dialog.reserved70) and the tail +0x1E8..+0x1FC (reserved).
+#define YR_REC_TAIL(type, data, off) (*(type *)&(data)->reserved[(off) - 0x140])
+#define YR_REC_70(data) (*(int *)&(data)->Dialog.reserved70[0])
+#define YR_REC_A8(data) ((data)->Dialog.reserved70[0x38])
+extern HWND DAT_00AC48C0;                         // 0x00AC48C0 the open combo drop-down
+extern HWND DAT_00AC48C4;                         // 0x00AC48C4 its owner dialog
+int __fastcall Is_Web_Browser_Visible(void);
+bool __fastcall RunOpenAnimationIfNeeded(HWND dialog);
+void __fastcall WideToCharString(char *destination, unsigned short const *source, int length);
+void __fastcall FUN_0072AA10(Rect *rect, int x, int y);
+BOOL CALLBACK ODAddWindowToList(HWND window, ArrayList<HWND> *list);
+namespace OwnerDraw {
+int __fastcall ServiceIMEMessage(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+int __fastcall GetIMEResult(void);
+void __fastcall CancelIMEComposition(void);
+LRESULT CALLBACK OwnerDrawButtonHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+LRESULT CALLBACK ListBoxHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+LRESULT CALLBACK ComboDropWindowHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+
+LRESULT CALLBACK DefaultHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+{
+	static POINT min_update_rect = {0xFFFFFF, 0xFFFFFF};
+	static POINT max_update_rect;
+	static int num_rect_updates;
+	static bool was_in_focus = true;
+	static char in_programmatic_reorder;
+
+	if (message == WM_SETCURSOR) {
+		return(1);
+	}
+	if (ServiceIMEMessage(window, message, wparam, lparam)) {
+		return(GetIMEResult());
+	}
+
+	WNDPROC specific_proc = NULL;
+	SubclassProcs.getValue(window, specific_proc);
+
+	if (message == WM_SYSKEYUP && wparam == VK_TAB) {
+		SendMessage(MainWindow, WM_SYSKEYUP, VK_TAB, lparam);
+	}
+
+	LRESULT result = 0;
+	BOOL show_tooltip = FALSE;
+	BOOL allow_proc = TRUE;
+	int anim_state = 0;
+
+	CtrlMsgData key;
+	key.window = window;
+	key.message = message;
+
+	RECT display_rect;
+	Get_Display_Rect(window, &display_rect);
+	RECT window_rect;
+	GetWindowRect(window, &window_rect);
+	int offset_x = window_rect.left - display_rect.left;
+	int offset_y = window_rect.top - display_rect.top;
+
+	HWND owner = NULL;
+	WinData *ownerdata = NULL;
+	int state = 0;
+
+	if (ActiveWindows.length() != 0) {
+		HWND topwindow = NULL;
+		ActiveWindows.getTail(topwindow);
+		BOOL allow = FALSE;
+		BOOL forward = FALSE;
+		if (GetParent(window) == NULL) {
+			allow = TRUE;
+		}
+		if (GetWindowLong(window, GWL_ID) <= 0) {
+			allow = TRUE;
+		}
+		for (HWND parent = window; parent != NULL; parent = GetParent(parent)) {
+			if (parent == topwindow) {
+				allow = TRUE;
+				break;
+			}
+		}
+		if (message < WM_MOUSEMOVE || message > WM_MBUTTONDBLCLK) {
+			forward = TRUE;
+		}
+		if (message >= WM_NCMOUSEMOVE && message <= 0xA9) {
+			forward = FALSE;
+		}
+		if (message >= WM_KEYFIRST && message <= WM_KEYLAST) {
+			forward = FALSE;
+		}
+		if (message == WM_SYSKEYUP || message == WM_SYSKEYDOWN || message == WM_SYSCOMMAND || message == WM_SYSCHAR) {
+			forward = TRUE;
+		}
+		if (message == 0x49B || message == WM_TIMER || message == 0x4AD) {
+			forward = FALSE;
+		}
+		if (!allow && !forward) {
+			return(0);
+		}
+	}
+
+	if (ProcessedMessages.contains(key)) {
+		if (message != WM_COMMAND && message != WM_SYSKEYDOWN && message != WM_SYSKEYUP
+			&& message != WM_SYSCOMMAND && message != WM_SYSCHAR) {
+			return(0);
+		}
+	}
+	bool processing = true;
+	ProcessedMessages.remove(key);
+	ProcessedMessages.add(key, processing);
+
+	RECT client_rect;
+	GetClientRect(window, &client_rect);
+	RECT disp_rect;
+	Get_Display_Rect(window, &disp_rect);
+
+	bool in_focus = GameInFocus;
+	bool is_paint = false;
+	if (message == WM_PAINT) {
+		is_paint = true;
+		if (!in_focus) {
+			ValidateRect(window, NULL);
+			ProcessedMessages.remove(key);
+			return(0);
+		}
+	}
+	if (in_focus == true && !was_in_focus) {
+		InvalidateRect(MainWindow, NULL, FALSE);
+		in_focus = GameInFocus;
+	}
+	was_in_focus = in_focus;
+
+	RECT update_rect;
+	if (is_paint) {
+		++num_rect_updates;
+		GetUpdateRect(window, &update_rect, FALSE);
+		update_rect.left += disp_rect.left;
+		update_rect.right += disp_rect.left;
+		update_rect.top += disp_rect.top;
+		update_rect.bottom += disp_rect.top;
+	}
+
+	WinData *data = NULL;
+	Dialogs.getPointer(window, &data);
+
+	if (message == 0x4A0) {
+		result = (data != NULL && data->attachedWindow != NULL);
+		goto cleanup;
+	}
+	if (data != NULL) {
+		if (message == 0x49F) {
+			HDC hdc = (HDC)lparam;
+			HGDIOBJ old = SelectObject(hdc, GetStockObject(SYSTEM_FONT));
+			YR_REC_TAIL(HGDIOBJ, data, 0x1E8) = old;
+			SelectObject(hdc, old);
+			YR_REC_TAIL(int, data, 0x1EC) = GetBkMode(hdc);
+			YR_REC_TAIL(COLORREF, data, 0x1F0) = GetBkColor(hdc);
+			YR_REC_TAIL(COLORREF, data, 0x1F4) = GetTextColor(hdc);
+			result = 1;
+			goto cleanup;
+		}
+		if (message == 0x49E) {
+			HDC hdc = (HDC)lparam;
+			SelectObject(hdc, YR_REC_TAIL(HGDIOBJ, data, 0x1E8));
+			SetBkMode(hdc, YR_REC_TAIL(int, data, 0x1EC));
+			SetBkColor(hdc, YR_REC_TAIL(COLORREF, data, 0x1F0));
+			SetTextColor(hdc, YR_REC_TAIL(COLORREF, data, 0x1F4));
+			result = 1;
+			goto cleanup;
+		}
+		if (message == 0x49D) {
+			HWND linked = data->attachedWindow;
+			result = data->paintDisabled;
+			data->paintDisabled = lparam;
+			if (linked != NULL) {
+				WinData *linkeddata = NULL;
+				if (Dialogs.getPointer(linked, &linkeddata) && linkeddata != NULL) {
+					linkeddata->paintDisabled = lparam;
+				}
+			}
+			goto call_custom_proc;
+		}
+	}
+	if (message == 0x4A9) {
+		HWND topwindow = NULL;
+		ActiveWindows.getTail(topwindow);
+		result = (LRESULT)topwindow;
+		HWND target = window;
+		if (wparam) {
+			target = (HWND)wparam;
+		}
+		HWND found = NULL;
+		int scan = 0;
+		for (int index = 0; index < ActiveWindows.length(); index++) {
+			ActiveWindows.get(found, scan);
+			if (found == target) {
+				ActiveWindows.remove(scan);
+			} else {
+				scan++;
+			}
+		}
+		if (lparam) {
+			ActiveWindows.addTail(target);
+			in_programmatic_reorder = 1;
+			SetWindowPos(target, NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+			in_programmatic_reorder = 0;
+		}
+		goto cleanup;
+	}
+	if (ActiveWindows.length() != 0) {
+		if (message == WM_WINDOWPOSCHANGING) {
+			if (in_programmatic_reorder != 1) {
+				HWND found = NULL;
+				for (int index = 0; index < ActiveWindows.length(); index++) {
+					ActiveWindows.get(found, index);
+					if (found == window) {
+						WINDOWPOS *wp = (WINDOWPOS *)lparam;
+						if (index == ActiveWindows.length() - 1 && wp->hwndInsertAfter != NULL && (wp->flags & SWP_NOZORDER) == 0) {
+							wp->hwndInsertAfter = NULL;
+						} else {
+							wp->flags |= SWP_NOOWNERZORDER | SWP_NOZORDER;
+						}
+						InvalidateRect(window, NULL, FALSE);
+						result = 0;
+						goto cleanup;
+					}
+				}
+			}
+			goto call_custom_proc;
+		}
+		if (message == WM_DESTROY) {
+			HWND found = NULL;
+			int scan = 0;
+			for (int index = 0; index < ActiveWindows.length(); index++) {
+				ActiveWindows.get(found, scan);
+				if (found == window) {
+					ActiveWindows.remove(scan);
+				} else {
+					scan++;
+				}
+			}
+		}
+	}
+
+	if (window == ODTooltip.window && (message == WM_NCDESTROY || message == WM_SHOWWINDOW || message == WM_KILLFOCUS)) {
+		End_Tooltip();
+	}
+
+	if (message == WM_ERASEBKGND) {
+		result = 1;
+		goto cleanup;
+	} else if (message == WM_SETFOCUS) {
+		if (specific_proc == OwnerDrawButtonHandler || specific_proc == ListBoxHandler) {
+			SetFocus((HWND)wparam);
+		}
+		if (data == NULL) {
+			goto after_messages;
+		}
+		if (!data->Wide.hasFocus) {
+			CancelIMEComposition();
+			data->Wide.hasFocus = 1;
+		}
+	} else if (message == WM_KILLFOCUS) {
+		data->Wide.hasFocus = 0;
+	} else if (message == WM_SHOWWINDOW) {
+		if (wparam == 0) {
+			if (data == NULL) {
+				goto after_messages;
+			}
+			YR_REC_TAIL(int, data, 0x1FC) = 0;
+		}
+	}
+	if (data != NULL) {
+		if (message == 0x49C) {
+			result = (LRESULT)data->image;
+			data->image = (Surface *)lparam;
+			goto cleanup;
+		} else if (message == 0x4AA) {
+			result = (LRESULT)data->altImage;
+			data->altImage = (Surface *)lparam;
+			goto cleanup;
+		} else if (message == 0x49A) {
+			result = data->toolTipsEnabled;
+			data->toolTipsEnabled = lparam;
+			goto cleanup;
+		}
+		if (data->toolTipsEnabled && (message == WM_TIMER || (message >= WM_MOUSEMOVE && message <= WM_MBUTTONDBLCLK))) {
+			RECT corner;
+			GetWindowRect(window, &corner);
+			WindowFromPoint(*(POINT *)&corner);
+		}
+	}
+	if (message == WM_GETTEXT) {
+		allow_proc = FALSE;
+	} else if (message == WM_GETTEXTLENGTH) {
+		allow_proc = FALSE;
+		result = 0;
+	} else if (message == LB_GETTEXT) {
+		allow_proc = FALSE;
+		result = 0;
+	} else if (message == CB_ADDSTRING || message == CB_INSERTSTRING || message == CB_SELECTSTRING || message == CB_FINDSTRINGEXACT
+		|| message == CB_GETLBTEXT || message == CB_GETLBTEXTLEN || message == LB_ADDSTRING || message == LB_FINDSTRING
+		|| message == LB_FINDSTRINGEXACT || message == LB_SELECTSTRING || message == LB_INSERTSTRING) {
+		allow_proc = FALSE;
+		result = -1;
+	}
+	if (data != NULL) {
+		if (message == 0x4CE) {
+			allow_proc = FALSE;
+			result = data->Wide.hasText == 0;
+			goto after_messages;
+		} else if (message == 0x4B5) {
+			char *destination = (char *)lparam;
+			if (destination != NULL) {
+				*destination = '\0';
+				if (data->Wide.text != NULL) {
+					WideToCharString(destination, (unsigned short const *)data->Wide.text, wparam);
+					if (wparam > 0) {
+						destination[wparam - 1] = '\0';
+					}
+				}
+			}
+		} else if (message == 0x4B3) {
+			wchar_t *destination = (wchar_t *)lparam;
+			if (destination != NULL) {
+				*destination = L'\0';
+				if (data->Wide.text != NULL) {
+					wcsncpy(destination, data->Wide.text, wparam);
+					if ((int)wparam > 0) {
+						destination[wparam - 1] = L'\0';
+					}
+				}
+			}
+		} else if (message == 0x4EB) {
+			data->Wide.rejectChars = (wchar_t *)lparam;
+		} else if (message == 0x4B4) {
+			data->Set_Text((char const *)lparam);
+			data->Wide.hasText = 1;
+		} else if (message == 0x4D1) {
+			result = data->Wide.asciiOnly;
+			data->Wide.asciiOnly = wparam;
+			allow_proc = FALSE;
+			goto after_messages;
+		} else if (message == 0x4B2) {
+			wchar_t const *text = data->Wide.text;
+			wchar_t const *new_text = (wchar_t const *)lparam;
+			bool both = text != NULL || new_text != NULL;
+			bool added = text == NULL && new_text != NULL;
+			bool removed = text != NULL && new_text == NULL;
+			bool changed = added || removed || (both && wcscmp(text, new_text) != 0);
+			data->Set_Text((wchar_t const *)lparam);
+			data->Wide.hasText = 0;
+			if (changed && YR_REC_70(data) == 1 && YR_REC_A8(data)) {
+				KillTimer(window, 0);
+				YR_REC_A8(data) = 0;
+				SendMessage(window, 0x4EE, 0, 0);
+			}
+		}
+	}
+	if (message == WM_MOUSEMOVE) {
+		HWND parent = GetParent(window);
+		HWND status = GetDlgItem(parent, 0x695);
+		if (status != NULL) {
+			WideWstring text = FUN_00603FC0(parent, window, LOWORD(lparam), HIWORD(lparam));
+			if (wcscmp(text.get(), DAT_00887734) == 0) {
+				text = FUN_00603F60(parent, window);
+				if (wcscmp(text.get(), DAT_00887734) == 0) {
+					text = FUN_00604060(parent, window);
+				}
+			}
+			SendMessage(status, 0x4B2, 0, (LPARAM)text.text());
+		}
+	}
+
+after_messages:
+	if (is_paint && data != NULL) {
+		if (data->paintDisabled) {
+			ValidateRect(window, NULL);
+			result = CallWindowProc(specific_proc, window, 0x4A5, wparam, lparam);
+		} else {
+			{
+				RECT tooltip_rect;
+				tooltip_rect.left = ODTooltip.bounds.X;
+				tooltip_rect.right = ODTooltip.bounds.Width + ODTooltip.bounds.X + 1;
+				tooltip_rect.top = ODTooltip.bounds.Y;
+				tooltip_rect.bottom = ODTooltip.bounds.Height + ODTooltip.bounds.Y + 1;
+				RECT intersect;
+				if (num_rect_updates == 1 && IntersectRect(&intersect, &disp_rect, &tooltip_rect)) {
+					if (ODTooltip.isActive && ODTooltip.isHidden != 1 && ODTooltip.background != NULL) {
+						Rect drect = ODTooltip.bounds;
+						Rect srect(0, 0, ODTooltip.bounds.Width, ODTooltip.bounds.Height);
+						DAT_00887308->Blit_From(drect, *ODTooltip.background, srect, false, true);
+						ODTooltip.isHidden = true;
+						show_tooltip = TRUE;
+					}
+				}
+			}
+			if (min_update_rect.x >= disp_rect.left) {
+				min_update_rect.x = disp_rect.left;
+			}
+			if (min_update_rect.y >= disp_rect.top) {
+				min_update_rect.y = disp_rect.top;
+			}
+			if (max_update_rect.x <= disp_rect.right) {
+				max_update_rect.x = disp_rect.right;
+			}
+			if (max_update_rect.y <= disp_rect.bottom) {
+				max_update_rect.y = disp_rect.bottom;
+			}
+
+			owner = window;
+			while (owner != NULL) {
+				if (GetWindowLong(owner, DWL_DLGPROC) != 0) {
+					break;
+				}
+				owner = GetParent(owner);
+			}
+			ownerdata = NULL;
+			if (owner != NULL) {
+				Dialogs.getPointer(owner, &ownerdata);
+			}
+			if (owner == window) {
+				if (YR_REC_TAIL(int, ownerdata, 0x1FC) < 1) {
+					state = 1;
+					anim_state = 1;
+					goto call_proc_paint;
+				}
+				state = YR_REC_TAIL(int, ownerdata, 0x1FC);
+			} else {
+				if (ownerdata == NULL) {
+					state = anim_state;
+					ValidateRect(window, NULL);
+					result = 1;
+					goto finalize_paint;
+				}
+				state = YR_REC_TAIL(int, ownerdata, 0x1FC);
+			}
+			anim_state = state;
+			if (state < 1) {
+				ValidateRect(window, NULL);
+				result = 1;
+			} else {
+			call_proc_paint:
+				result = CallWindowProc(specific_proc, window, message, wparam, lparam);
+				if (ownerdata != NULL) {
+					YR_REC_TAIL(int, ownerdata, 0x1FC) = state;
+				}
+				{
+					ArrayList<HWND> children;
+					EnumChildWindows(window, (WNDENUMPROC)ODAddWindowToList, (LPARAM)&children);
+					HWND combo_owner = NULL;
+					HWND child = NULL;
+					for (int index = 0; index < children.length(); index++) {
+						children.get(child, index);
+						WNDPROC childproc = NULL;
+						DialogProcs.getValue(child, childproc);
+						if (childproc != ComboDropWindowHandler) {
+							InvalidateRect(child, NULL, FALSE);
+							UpdateWindow(child);
+						} else {
+							combo_owner = child;
+						}
+					}
+					if (combo_owner != NULL) {
+						InvalidateRect(combo_owner, NULL, FALSE);
+						UpdateWindow(combo_owner);
+					} else if (DAT_00AC48C0 != NULL && DAT_00AC48C4 == owner) {
+						RECT drop_rect;
+						Get_Display_Rect(DAT_00AC48C0, &drop_rect);
+						RECT intersect;
+						if (IntersectRect(&intersect, &disp_rect, &drop_rect)) {
+							InvalidateRect(DAT_00AC48C0, NULL, FALSE);
+							UpdateWindow(DAT_00AC48C0);
+						}
+					}
+				}
+				state = anim_state;
+			}
+
+		finalize_paint:
+			if (state > 0) {
+				HWND sibling = owner;
+				while (window == owner || num_rect_updates == 1) {
+					if (sibling == NULL) {
+						break;
+					}
+					sibling = GetWindow(sibling, GW_HWNDPREV);
+					if (sibling == NULL) {
+						break;
+					}
+					if (GetWindowLong(sibling, DWL_DLGPROC)) {
+						RECT sibling_rect;
+						Get_Display_Rect(sibling, &sibling_rect);
+						RECT intersect;
+						if (IntersectRect(&intersect, &disp_rect, &sibling_rect)) {
+							InvalidateRect(sibling, NULL, FALSE);
+							UpdateWindow(sibling);
+							break;
+						}
+					}
+				}
+			}
+		}
+		goto after_proc;
+	}
+	if (!allow_proc) {
+		goto after_proc;
+	}
+
+call_custom_proc:
+	if (specific_proc != NULL) {
+		result = CallWindowProc(specific_proc, window, message, wparam, lparam);
+	}
+
+after_proc:
+	if (message == WM_NCDESTROY) {
+		WinData *destroydata = NULL;
+		if (Dialogs.getPointer(window, &destroydata) && destroydata != NULL && destroydata->cachedSurface != NULL) {
+			delete destroydata->cachedSurface;
+			destroydata->cachedSurface = NULL;
+			CachedSurfaceCount--;
+		}
+		FUN_00610570(window, 0);
+	}
+
+cleanup:
+	ProcessedMessages.remove(key);
+	if (data != NULL && is_paint) {
+		if (GetWindowLong(window, DWL_DLGPROC) && num_rect_updates > 1) {
+			YR_REC_TAIL(int, data, 0x1FC) = 2;
+		}
+		if (--num_rect_updates == 0) {
+			if (!data->paintDisabled && anim_state >= 1 && !Is_Web_Browser_Visible()) {
+				Rect whole(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
+				Rect source = whole;
+				Rect destination(whole.X + offset_x, whole.Y + offset_y, whole.Width, whole.Height);
+				if (YR_REC_TAIL(int, data, 0x1FC) == 1) {
+					YR_REC_TAIL(int, data, 0x1FC) = 2;
+					if (GetWindowLong(window, DWL_DLGPROC) && RunOpenAnimationIfNeeded(window)) {
+						YR_REC_TAIL(int, data, 0x1FC) = 3;
+						// NATIVE (as the RA2 tree's draft, Scout1209 r15): paint the slide-in's final
+						// update now, children included, so the copy below shows the strip with them.
+						UpdateWindow(window);
+					}
+					DAT_00887308->Lock();
+					AlternateSurface->Lock();
+					DAT_00887308->Blit_From(destination, *AlternateSurface, whole, false, true);
+					AlternateSurface->Unlock();
+					DAT_00887308->Unlock();
+					ArrayList<HWND> children;
+					EnumChildWindows(window, (WNDENUMPROC)ODAddWindowToList, (LPARAM)&children);
+					HWND child = NULL;
+					for (int index = 0; index < children.length(); index++) {
+						children.get(child, index);
+						SendMessage(child, 0x4AF, 0, 0);
+					}
+				} else {
+					char class_name[128];
+					GetClassName(window, class_name, sizeof(class_name));
+					if (strcmp(class_name, "ComboBox") == 0) {
+						FUN_0072AA10(&source, -1, -1);
+						FUN_0072AA10(&destination, -1, -1);
+					}
+					DAT_00887308->Lock();
+					AlternateSurface->Lock();
+					DAT_00887308->Blit_From(destination, *AlternateSurface, source, false, true);
+					AlternateSurface->Unlock();
+					DAT_00887308->Unlock();
+				}
+			}
+			min_update_rect.x = 0xFFFFFF;
+			min_update_rect.y = 0xFFFFFF;
+			max_update_rect.x = 0;
+			max_update_rect.y = 0;
+		}
+	}
+	if (show_tooltip) {
+		DrawTooltip(true);
+	}
+	if (message == WM_INITDIALOG) {
+		result = 0;
+	}
+	return(result);
+}
+}
