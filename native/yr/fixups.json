@@ -160,6 +160,36 @@
    "old": "Timer = (Timer > Rule->ChronoMinimumDelay) ? Timer : Rule->ChronoMinimumDelay;",
    "new": "Timer = ((int)Timer > Rule->ChronoMinimumDelay) ? (int)Timer : Rule->ChronoMinimumDelay;",
    "why": "Timer is a CDTimerClass; its conditional with an int converts both ways and clang refuses. VC6 compared and kept the timer's int value."
+  },
+  {
+   "file": "src/cell.cpp",
+   "old": "for the building %s\\n\", obj->Class->IniName);",
+   "new": "for the building %s\\n\", (const char *)obj->Class->IniName);",
+   "why": "A TStringID object passed through a debug print's varargs: VC6 copied its bytes onto the stack, so %s read its first four bytes as a pointer; clang refuses a class through varargs (and would trap). The name's text is what the message wants; the print is the debug output (FUN_004068E0)."
+  },
+  {
+   "file": "src/worlddom.cpp",
+   "old": "sprintf(buffer, \"TheaterChoice%sMenu\", *WorldDominationTour::FUN_007AF2A0(side));",
+   "new": "sprintf(buffer, \"TheaterChoice%sMenu\", (*WorldDominationTour::FUN_007AF2A0(side)).get());",
+   "why": "A Wstring object passed to %s: VC6 pushed the object's bytes and the format read the first four as its value, which is the Wstring's text pointer (its first member). clang refuses a class through varargs; get() passes that pointer."
+  },
+  {
+   "file": "src/mainloop.cpp",
+   "old": "swprintf(buffer, L\"NFT : %d\", NetFrameTimer);",
+   "new": "swprintf(buffer, L\"NFT : %d\", *(int const *)&NetFrameTimer);",
+   "why": "A timer object passed to %d: VC6 pushed the object's bytes and the format read the first four as its value (the timer's first field); the cast reads the same four bytes."
+  },
+  {
+   "file": "src/overlay.cpp",
+   "old": "DebugString(\"Overlay %s not really tiberium\\n\", otype->GivenName);",
+   "new": "DebugString(\"Overlay %s not really tiberium\\n\", (const char *)otype->GivenName);",
+   "why": "A TStringID object passed to a debug print's %s: VC6 pushed the object's bytes and the format read the first four as its value as a pointer (the name's first characters); the debug text names the overlay instead."
+  },
+  {
+   "file": "src/scenario.cpp",
+   "old": ", ElapsedTimer);",
+   "new": ", *(int const *)&ElapsedTimer);",
+   "why": "A timer object passed to a debug print's %ld (save and load): VC6 pushed the object's bytes and the format read the first four as its value (the timer's first field); the cast reads the same four bytes."
   }
  ]
 }

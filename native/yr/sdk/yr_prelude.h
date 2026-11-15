@@ -25,6 +25,8 @@ typedef long long _off64_t;
 typedef long long off64_t;
 typedef int _off_t;
 #define _VA_LIST_DEFINED
+// No inline C-runtime helpers from the mingw headers (stralign.h, ...): they call its own CRT.
+#define __CRT__NO_INLINE 1
 #define __GNUC_VA_LIST
 typedef va_list __gnuc_va_list;
 // Win64 headers (LLP64): pointer-sized WPARAM/LPARAM/handles, as the RA2 native tree (--win64-params).
