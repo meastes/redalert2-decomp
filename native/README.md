@@ -981,6 +981,24 @@ loads Allied 1 (`ALL01T.sav` in the census data folder) through the menus with
 N frames into the loaded game) and fails on a trap, a fault, a swizzle failure, a type
 read without a map, or no object converted.
 
+### Pointer offsets in unsigned 32-bit arithmetic (lane C17)
+
+VC6's pointers are 32 bits, so a pointer moved by an unsigned 32-bit offset that is really
+negative (a row pointer `Buffer + (Pitch * y + x)` with x < 0, a step back `dst += 8 -
+rowbytes`) wraps back to the right address; on LP64/LLP64 the offset is zero-extended and the
+pointer lands about 4 GB (8 GB for 16-bit pixels) away. That faulted SAVE0029 on Windows
+(codex4 R740-R751: a selected unit's team number at the top left). `tools/pitch_wrap_check.yaml`
+is a clang-tidy query check for such offsets (a pointer offset of type unsigned int with a
+signed operand inside); over the Mac and Windows trees it found the two Draw_Char row
+pointers and seven steps in the VQA C decoders (vqalib_unvq.cpp, unvqtblc.cpp). Each is
+fixed in port/fixups.json by taking the offset as signed ("signed, as VC6's 32-bit wrap"),
+the address VC6 computes. The rest of its hits, and of a broader query over every unsigned
+offset, are offsets that cannot be negative (counts, masks, hashes, positive pitches,
+`strlen() - 1` on non-empty strings). ctest `native-draw-selftest` (link/selftest_draw.cpp,
+RA2_NATIVE_DRAW_SELFTEST=1 in the game binary, under Wine on Windows) draws one negative-offset
+case per family: text (Draw_Char at -4,0 and 4,-2) and VQA (UnVQ2_4x4_Table, two blocks: the
+second was lost); each fails without its fixup.
+
 ## Layers
 
 1. **Native view** (`tools/native_units.py`, run at configure time). Reads the
