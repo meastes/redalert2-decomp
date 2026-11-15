@@ -827,9 +827,10 @@ the frame shown) and the 2x work per picture; `RA2_NATIVE_HD_COMPARE=1` with
 the units driving, two tanks force-firing in eight directions (turret facings) and the view
 scrolling, and checks that every count shows units at 2x, none disagrees, no picture falls back to
 1x after one at 2x (flicker), and the work stays under 4 ms a picture (on the Mac);
-`native-hd-vehicles-zoom2` the same at Map zoom 2x. On the Mac (Apple M4) the 2x work is about
-1.4 ms a picture (the passes 0.55, the 2x blits 0.75, copies and the overlay under 0.1), about 2 ms of
-CPU a game frame, inside the game's own pacing. Shadows' 2x edges are closed (a 3x3 dilation then
+`native-hd-vehicles-zoom2` the same at Map zoom 2x. The 2x work a picture: Mac (Apple M4) about 1.4 ms
+(the passes 0.55, the 2x blits 0.75, copies and the overlay under 0.1; about 2 ms of CPU a game frame,
+inside the game's own pacing); the Windows build under Wine (x86_64 under Rosetta) 1.9 ms at -O2
+(10 ms at -O0); the iOS Simulator 2.5 ms (20.8 frames a second, 148 MB, as without). Shadows' 2x edges are closed (a 3x3 dilation then
 erosion of the four passes' union, the 1x render's own pixels kept) so they are solid, not checkered.
 
 ### Original saves (C6, roadmap (d))
