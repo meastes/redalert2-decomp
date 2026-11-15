@@ -118,6 +118,28 @@ def tracked_native():
             continue
 
 
+SELF_SET = re.compile(r'^__asm__\("\.globl (_\w+)\\n\.set \1, \1\\n"\);[^\n]*\n', re.M)
+
+
+def merged(path, text):
+    """After a rename merges two names of one entity: an alias table row whose alias and target
+    are now one name, a repeated row, and a `.set X, X` alias line go."""
+    text = SELF_SET.sub('', text)
+    if not path.endswith('.tsv'):
+        return text
+    out, seen = [], set()
+    for line in text.split('\n'):
+        cells = line.split('\t')
+        if line and not line.startswith('#'):
+            if path.endswith('aliases.tsv') and len(cells) > 1 and cells[0] == cells[1]:
+                continue
+            if line in seen:
+                continue
+            seen.add(line)
+        out.append(line)
+    return '\n'.join(out)
+
+
 def rekey(spec, dry_run=False):
     """{path: {kind: count}} of the edits; writes unless dry_run. Also returns review notes."""
     rule_list, review = rules(spec)
@@ -133,6 +155,8 @@ def rekey(spec, dry_run=False):
             for match in re.finditer(r'(?:\.|->)%s\b' % re.escape(old), new):
                 review.append('%s:%d: member access %s (type not known here; the native build checks it)' % (
                     path, new.count('\n', 0, match.start()) + 1, match.group(0)))
+        if new != text:
+            new = merged(path, new)
         if new != text:
             changed[path] = counts
             if not dry_run:
