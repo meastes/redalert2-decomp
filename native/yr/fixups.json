@@ -705,6 +705,23 @@
    "file": "src/planmgr.cpp",
    "append": "planmgr_native.inc",
    "why": "FUN_0063AB60 (planning-mode test) is unmatched in the YR tree; a partial native draft from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/display.cpp",
+   "append": "display_native.inc",
+   "why": "DisplayClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/vox.cpp",
+   "append": "vox_native.inc",
+   "why": "FUN_00752760 (the EVA speech service) is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/voxlib.cpp",
+   "regex": true,
+   "old": "short\\((float\\(.*?\\)(?: / [a-z_]+)? \\* 256)\\);",
+   "new": "(short)ra2port::x87_ftol(\\1);",
+   "why": "VC6 converts the voxel span steps (8.8 fixed point) to short through _ftol, which wraps a value past 32767 into the 16-bit step the drawers expect; arm64's float-to-short conversion saturates instead, so the voxel bodies drew nowhere. ra2port::x87_ftol keeps the x87 result (lane Y3)."
   }
  ]
 }
