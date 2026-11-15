@@ -11,8 +11,8 @@ BOOL CALLBACK SendTransitionCompleteToCustomTextChildProc(HWND window, LPARAM lp
 bool __fastcall TrySetDialogLayoutBand1(HWND dialog);
 bool __fastcall TrySetDialogLayoutBand2(HWND dialog);
 void __fastcall PrepareDialogChildControls(HWND dialog, int kind);
-}
 void __fastcall UpdateControlPosition(HWND dialog, LPARAM lparam);
+}
 unsigned char __fastcall FUN_0060C930(HWND dialog);
 unsigned char __fastcall FUN_0060CCC0(HWND dialog);
 unsigned char __fastcall FUN_0060CDB0(HWND dialog);
@@ -136,7 +136,7 @@ int __fastcall StandardWndProc(HWND window, UINT message, WPARAM wparam, LPARAM 
 		EnumChildWindows(window, OwnerDraw::InitCompactDialogControlsProc, 0);
 		if (OwnerDraw::TrySetDialogLayoutBand1(window)) {
 			int offset[2] = { DAT_007F5BE0, DAT_007F5BEC };
-			UpdateControlPosition(window, (LPARAM)offset);
+			OwnerDraw::UpdateControlPosition(window, (LPARAM)offset);
 		} else {
 			OwnerDraw::TrySetDialogLayoutBand2(window);
 		}
@@ -1380,4 +1380,182 @@ LRESULT CALLBACK OwnerDraw::StaticHandler(HWND window, UINT message, WPARAM wpar
 	WNDPROC proc = NULL;
 	DialogProcs.getValue(window, proc);
 	return CallWindowProc(proc, window, message, wparam, lparam);
+}
+
+// OwnerDraw::ResetControlDrawModeAndTimerProc, YR 0x0060A5B0 (1,184 bytes, unmatched in
+// ra2-decomp; RA2 counterpart 0x005E8130): the WM_INITDIALOG pass over a dialog's controls that
+// gives each static its kind (+0x70) and timers. From gamemd.exe's code: a typed-text control
+// (FUN_00602490) gets kind 1 with its period, step and tail (FUN_00600CA0, FUN_006015E0,
+// FUN_00601D20) and MessageCharTyped as its sound in the 0x103/0xBC7 dialogs' control 0x6F4;
+// a special control (Is_Special_Control) kind 2 with no image yet; the animated controls
+// (control 0x71C of the listed dialogs, 0x6EA/0x6EB/0x6EC of 0x94, 0x72B of 0x103/0xBC7, 0x7A9
+// of 0xC4) kind 4 with their shape and drawer; then the reveal delay (Is_Typed_Control_Int)
+// starts the control's timer.
+// NATIVE: gamemd.exe takes the drawer from Play_Control_Sound's register result and the shape
+// from FUN_00603870 (both declared without a pointer result in the tree); natively the two
+// helpers below repeat their dialog/control tables and return the pointers whole.
+bool __fastcall FUN_00602490(HWND dialog, HWND control);
+int __fastcall FUN_00600CA0(HWND dialog, HWND control);
+int __fastcall FUN_006015E0(HWND dialog, HWND control);
+int __fastcall FUN_00601D20(HWND dialog, HWND control);
+bool __fastcall Is_Special_Control(HWND dialog, HWND control);
+int __fastcall Is_Typed_Control_Int(HWND dialog, HWND control);
+ConvertClass *YR_FUN_0072E280(void) __asm__("__Z12FUN_0072E280v");
+ConvertClass *YR_FUN_0072E2A0(void) __asm__("__Z12FUN_0072E2A0v");
+void *YR_LoadWholeFileEx(char const *name, bool &allocated) __asm__("__ZN10FileSystem15LoadWholeFileExEPKcRb");
+ConvertClass *YR_FUN_0072DAC0(void) __asm__("__Z12FUN_0072DAC0v");
+ConvertClass *YR_FUN_0072DAD0(void) __asm__("__Z12FUN_0072DAD0v");
+ConvertClass *YR_FUN_0072D450(void) __asm__("__Z12FUN_0072D450v");
+ConvertClass *YR_FUN_0072CC80(void) __asm__("__Z12FUN_0072CC80v");
+extern SHPStruct *YR_Shape_B0FB48 __asm__("_DAT_00B0FB48");
+extern SHPStruct *YR_Shape_B0FB10 __asm__("_DAT_00B0FB10");
+extern SHPStruct *YR_Shape_B0FB30 __asm__("_DAT_00B0FB30");
+extern SHPStruct *YR_Shape_B0FAD0 __asm__("_DAT_00B0FAD0");
+
+namespace {
+bool YR_Animated_Dialog(int type)
+{
+	static int const listed[] = {0x94, 0xD8, 0xF5, 0xE2, 0xD5, 0x101, 0x129, 0xD7, 0xBB, 0x100, 0xD6, 0x125, 0x122, 0x112, 0xE7,
+		0x116, 0x11D, 0x11C, 0xFE, 0x10F, 0x117, 0x114, 0xE6, 0xF3, 0xF4, 0x2BC, 0x10E, 0x108, 0xBC6, 0xBC7};
+	for (int index = 0; index < ARRAY_SIZE(listed); index++) {
+		if (listed[index] == type) {
+			return true;
+		}
+	}
+	return false;
+}
+
+int YR_Dialog_Type(HWND dialog)
+{
+	OwnerDraw::WinData *data = Find_Data(dialog);
+	return (data != NULL) ? data->Dialog.DialogID : 0;
+}
+
+// Play_Control_Sound (0x006035F0): the drawer of the control's animation.
+ConvertClass *YR_Control_Drawer(HWND dialog, HWND control)
+{
+	int type = YR_Dialog_Type(dialog);
+	int id = GetDlgCtrlID(control);
+	ConvertClass *drawer = YR_FUN_0072E280();
+	if (YR_Animated_Dialog(type) && id == 0x71C) {
+		drawer = YR_FUN_0072E2A0();
+	}
+	if (type == 0x94) {
+		if (id == 0x6EA) {
+			return YR_FUN_0072DAC0();
+		}
+		if (id == 0x6EC) {
+			return YR_FUN_0072DAD0();
+		}
+	}
+	if (type == 0x103 || type == 0xBC7) {
+		if (id == 0x72B) {
+			drawer = YR_FUN_0072D450();
+		}
+		return drawer;
+	}
+	if (type == 0xC4 && id == 0x7A9) {
+		drawer = YR_FUN_0072CC80();
+	}
+	return drawer;
+}
+
+// FUN_00603870 (0x00603870): the control's animation shape (allocated says it was loaded for it).
+void const *YR_Control_Shape(HWND dialog, HWND control, bool &allocated)
+{
+	int type = YR_Dialog_Type(dialog);
+	int id = GetDlgCtrlID(control);
+	if (YR_Animated_Dialog(type) && id == 0x71C) {
+		return YR_LoadWholeFileEx("SDWRNANM.SHP", allocated);   // DAT_00833674's name
+	}
+	if (type == 0x94) {
+		if (id == 0x6EA) {
+			return YR_Shape_B0FB48;
+		}
+		if (id == 0x6EC) {
+			return YR_Shape_B0FB10;
+		}
+	}
+	if (type == 0x103 || type == 0xBC7) {
+		return (id == 0x72B) ? YR_Shape_B0FB30 : NULL;
+	}
+	if (type == 0xC4 && id == 0x7A9) {
+		return YR_Shape_B0FAD0;
+	}
+	return NULL;
+}
+}
+
+BOOL CALLBACK OwnerDraw::ResetControlDrawModeAndTimerProc(HWND window, LPARAM lparam)
+{
+	HWND parent = GetParent(window);
+	WinData *data = Find_Data(window);
+	if (data == NULL) {
+		return TRUE;
+	}
+	if (FUN_00602490(parent, window)) {
+		YR_REC(int, data, 0x70) = 1;
+		YR_REC(bool, data, 0xA8) = false;
+		YR_REC(int, data, 0x80) = 1;
+		YR_REC(int, data, 0x84) = FUN_00600CA0(parent, window);
+		YR_REC(int, data, 0x88) = FUN_006015E0(parent, window);
+		YR_REC(int, data, 0x8C) = FUN_00601D20(parent, window);
+		int type = YR_Dialog_Type(parent);
+		int id = GetDlgCtrlID(window);
+		if ((type == 0x103 || type == 0xBC7) && id == 0x6F4) {
+			YR_REC(int, data, 0x90) = Rule->MessageCharTyped;
+		} else {
+			YR_REC(int, data, 0x90) = -1;
+		}
+		return TRUE;
+	}
+
+	bool animated = false;
+	if (Is_Special_Control(parent, window)) {
+		YR_REC(int, data, 0x70) = 2;
+		if (data->image == NULL) {
+			data->image = NULL;
+		}
+	} else {
+		int type = YR_Dialog_Type(parent);
+		int id = GetDlgCtrlID(window);
+		if (YR_Animated_Dialog(type) && id == 0x71C) {
+			animated = true;
+		} else if (type == 0x94) {
+			animated = (id == 0x6EA || id == 0x6EC || id == 0x6EB);
+		} else if (type == 0x103 || type == 0xBC7) {
+			animated = (id == 0x72B);
+		} else if (type == 0xC4) {
+			animated = (id == 0x7A9);
+		}
+		if (!animated) {
+			goto timer;
+		}
+		YR_REC(int, data, 0x70) = 4;
+		YRStaticPointers &extra = YR_Static(window);
+		if (extra.Shape == NULL) {
+			bool allocated = false;
+			extra.Drawer = YR_Control_Drawer(parent, window);
+			extra.Shape = YR_Control_Shape(parent, window, allocated);
+			YR_REC(bool, data, 0x7C) = allocated;
+		}
+	}
+	YR_REC(int, data, 0x98) = 0;
+	YR_REC(unsigned, data, 0x9C) = GetTickCount();
+	YR_REC(int, data, 0xA0) = Is_Typed_Control_Int(parent, window);
+
+timer:
+	if (YR_REC(int, data, 0xA0) > 0) {
+		SetTimer(window, 0, YR_REC(int, data, 0xA0), NULL);
+		if (animated) {
+			YR_REC(bool, data, 0xA8) = true;
+		}
+	} else if (animated) {
+		YRStaticPointers &extra = YR_Static(window);
+		if (extra.Shape != NULL) {
+			YR_REC(int, data, 0x94) = ((ShapeSet const *)extra.Shape)->Get_Count();
+			YR_REC(bool, data, 0xA8) = false;
+		}
+	}
+	return TRUE;
 }
