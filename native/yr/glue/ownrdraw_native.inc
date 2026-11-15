@@ -997,3 +997,387 @@ LRESULT CALLBACK OwnerDraw::OwnerDrawButtonHandler(HWND window, UINT message, WP
 	}
 	return CallWindowProc(proc, window, message, wparam, lparam);
 }
+
+// OwnerDraw::StaticHandler, YR 0x006153E0 (4,032 bytes, unmatched in ra2-decomp; RA2 counterpart
+// 0x005F2B50, whose behaviour rewrite in native/link/behaviour_m14_ownerdraw.cpp follows its
+// decompile): the label/picture control. From gamemd.exe's code: the record's kind (+0x70):
+// 0 text, 1 typed text (characters shown +0x80, step +0x88, period +0x84, typing sound +0x90),
+// 2 a picture (+0x14, centred, magenta transparent), 3 a shape frame, 4 an animated shape (shape
+// +0x78 through drawer +0x74, frame +0x98 of +0x94; 0x4D3 starts it at Control_Volume's period,
+// 0x4D4 stops it, 0x4D5/0x4D6 set/get the frame, 0x4D7 names the window told of each frame);
+// kinds 2-4 wait +0xA0 ms from +0x9C. The first paint saves the background under the control
+// (+0x10); 0x4B1 sets a fill colour (+0xB4/+0xB8); 0x498 the text colour (+0xEC). Movies: 0x4E4
+// by name, 0x4DF by Movies index, a MovieHandle (+0x58) on the background surface advanced by
+// timer 0x65 every 34 ms; 0x4E3 loops it, 0x4E0/0x4E1 pause/resume, 0x4E2 stops, 0x4F0 blits.
+// NATIVE: the record's pointer fields in this range (+0x58, +0x60, +0x74, +0x78, +0xA4) are
+// pointer-sized, kept by window in a side table as the RA2 tree's rewrite does; the other fields
+// are reached at their 32-bit offsets through the record's Dialog view (YR_REC).
+#include "movies.h"
+#include "shapeset.h"
+void FUN_004068E0(char const *format, ...);
+#define YR_REC(type, data, off) (*(type *)((char *)&(data)->Dialog + (off) - 0x28))
+namespace OwnerDraw { extern int DisabledTextColor; }
+int Control_Volume(HWND dialog, HWND control);
+MovieHandle * __fastcall OwnerDraw_InitMovieHandle(char const * name, Surface * surface, Rect * bounds);
+extern DynamicVectorClass<char const *> Movies;
+
+namespace {
+struct YRStaticPointers {
+	HWND Window;
+	MovieHandle *Movie;           // +0x58
+	MovieHandle *Second;          // +0x60
+	ConvertClass *Drawer;         // +0x74
+	void const *Shape;            // +0x78
+	HWND Notify;                  // +0xA4
+};
+YRStaticPointers YRStatics[256];
+YRStaticPointers &YR_Static(HWND window)
+{
+	YRStaticPointers *free_slot = NULL;
+	for (int index = 0; index < ARRAY_SIZE(YRStatics); index++) {
+		if (YRStatics[index].Window == window) {
+			return YRStatics[index];
+		}
+		if (YRStatics[index].Window == NULL && free_slot == NULL) {
+			free_slot = &YRStatics[index];
+		}
+	}
+	if (free_slot == NULL) {
+		free_slot = &YRStatics[0];
+	}
+	memset(free_slot, 0, sizeof(*free_slot));
+	free_slot->Window = window;
+	return *free_slot;
+}
+
+void YR_Static_Release_Movies(HWND window, YRStaticPointers &extra)
+{
+	if (extra.Movie != NULL) {
+		delete extra.Movie;
+		extra.Movie = NULL;
+	}
+	KillTimer(window, 0x65);
+	if (extra.Second != NULL) {
+		delete extra.Second;
+		extra.Second = NULL;
+	}
+}
+
+void YR_Static_Start_Movie(HWND window, YRStaticPointers &extra, char const *name)
+{
+	YR_Static_Release_Movies(window, extra);
+	RECT area;
+	Get_Display_Rect(window, &area);
+	extra.Movie = OwnerDraw_InitMovieHandle(name, AlternateSurface, NULL);
+	if (extra.Movie != NULL) {
+		extra.Movie->SetPosition(area.left, area.top);
+		MoveWindow(window, area.left, area.top, extra.Movie->Width, extra.Movie->Height, FALSE);
+		SetTimer(window, 0x65, 0x22, NULL);
+	}
+}
+
+unsigned short YR_Hicolor(unsigned color)
+{
+	return (unsigned short)DSurface::Build_Hicolor_Pixel(color & 0xFF, (color >> 8) & 0xFF, (color >> 16) & 0xFF);
+}
+}
+
+LRESULT CALLBACK OwnerDraw::StaticHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+{
+	WinData *data = Find_Data(window);
+	if (data == NULL) {
+		return 0;
+	}
+	YRStaticPointers &extra = YR_Static(window);
+
+	switch (message) {
+	case WM_DESTROY:
+		if (data->cachedSurface != NULL) {
+			delete data->cachedSurface;
+			data->cachedSurface = NULL;
+		}
+		if (YR_REC(bool, data, 0x7C)) {
+			delete (char *)extra.Shape;
+			extra.Shape = NULL;
+		}
+		if ((YR_REC(int, data, 0x70) == 1 && YR_REC(bool, data, 0xA8)) || YR_REC(int, data, 0x70) == 4) {
+			KillTimer(window, 0);
+		}
+		YR_Static_Release_Movies(window, extra);
+		{
+			WNDPROC proc = NULL;
+			DialogProcs.getValue(window, proc);
+			LRESULT result = CallWindowProc(proc, window, message, wparam, lparam);
+			extra.Window = NULL;
+			return result;
+		}
+
+	case WM_MOVE:
+	case WM_SIZE:
+	case WM_WINDOWPOSCHANGED:
+		if (data->cachedSurface != NULL) {
+			delete data->cachedSurface;
+		}
+		data->cachedSurface = NULL;
+		InvalidateRect(window, NULL, FALSE);
+		return 0;
+
+	case WM_PAINT: {
+		if (data->ScrollBar.skipDraw || extra.Movie != NULL) {
+			ValidateRect(window, NULL);
+			return 0;
+		}
+		RECT client;
+		if (data->cachedSurface == NULL) {
+			RECT where;
+			Get_Display_Rect(window, &where);
+			GetClientRect(window, &client);
+			int width = client.right + 1;
+			int height = client.bottom + 1;
+			data->cachedSurface = new BSurface(width, height, 2);
+			CachedSurfaceCount++;
+			data->cachedSurface->Blit_From(Rect(0, 0, width, height), *AlternateSurface, Rect(where.left, where.top, width, height), false, true);
+		}
+		RECT area;
+		Get_Display_Rect(window, &area);
+		if (YR_REC(bool, data, 0xB4)) {
+			AlternateSurface->Fill_Rect(Rect(area.left, area.top, area.right - area.left, area.bottom - area.top), YR_Hicolor(YR_REC(unsigned, data, 0xB8)));
+		}
+		int kind = YR_REC(int, data, 0x70);
+		if (kind == 0 || kind == 1) {
+			if (data->Wide.text != NULL && (kind == 0 || YR_REC(bool, data, 0xA8))) {
+				LONG style = GetWindowLong(window, GWL_STYLE);
+				int flags = (style & SS_CENTER) ? 0x11 : ((style & SS_RIGHT) ? 0x12 : 0x10);
+				unsigned color = (style & WS_DISABLED) ? DisabledTextColor : YR_REC(unsigned, data, 0xEC);
+				DrawWideText(AlternateSurface, data->Wide.text, (LTRBStruct *)&area, data->Wide.font, color, flags,
+					YR_REC(int, data, 0xAC), 0, YR_REC(int, data, 0x80), YR_REC(int, data, 0x8C));
+				if (YR_REC(int, data, 0x90) != -1) {
+					VocClass::PlayGlobal(YR_REC(int, data, 0x90), 1.0f, 0x2000);
+				}
+				if (kind == 1) {
+					int length = wcslen(data->Wide.text) + 1 + YR_REC(int, data, 0x8C);
+					if (YR_REC(int, data, 0x80) < length) {
+						YR_REC(int, data, 0x80) += YR_REC(int, data, 0x88);
+						if (YR_REC(int, data, 0x80) >= length) {
+							KillTimer(window, 0);
+						}
+					}
+				}
+			}
+		} else if ((kind == 2 || kind == 3 || kind == 4) && (int)(GetTickCount() - YR_REC(unsigned, data, 0x9C)) > YR_REC(int, data, 0xA0)) {
+			Rect to(area.left, area.top, area.right - area.left, area.bottom - area.top);
+			GetClientRect(window, &client);
+			Rect from(client.left, client.top, client.right - client.left, client.bottom - client.top);
+			AlternateSurface->Blit_From(to, *data->cachedSurface, from, false, true);
+			if (kind == 2) {
+				Surface *image = data->image;
+				if (image != NULL) {
+					int width = image->Get_Width();
+					int height = image->Get_Height();
+					Rect at = to;
+					if (to.Width > width) {
+						at.Width = width;
+						at.X = to.X + (to.Width - width) / 2;
+					}
+					if (to.Height > height) {
+						at.Height = height;
+						at.Y = to.Y + (to.Height - height) / 2;
+					}
+					SurfaceCache.DrawTrans(at, *AlternateSurface, *image, (short)YR_Hicolor(0xFF00FF));
+				}
+			} else if (extra.Shape != NULL) {
+				ShapeSet const *shape = (ShapeSet const *)extra.Shape;
+				int frame = YR_REC(int, data, 0x98);
+				Point2D at(to.X, to.Y);
+				if (shape->Get_Height() < to.Height) {
+					at.Y = to.Y + (to.Height - shape->Get_Height()) / 2;
+				}
+				if (shape->Get_Width() < to.Width) {
+					at.X = to.X + (to.Width - shape->Get_Width()) / 2;
+				}
+				Rect clip = AlternateSurface->Get_Rect();
+				Draw_Shape(*AlternateSurface, *extra.Drawer, (ShapeSet const *)shape, frame, at, clip, SHAPE_WIN_REL);
+				if (kind == 4 && YR_REC(bool, data, 0xA8)) {
+					int next = frame + 1;
+					if (next >= YR_REC(int, data, 0x94)) {
+						next = 0;
+					}
+					YR_REC(int, data, 0x98) = next;
+					if (extra.Notify != NULL) {
+						SendMessage(extra.Notify, 0x4D8, next, (LPARAM)window);
+					}
+				}
+			}
+		}
+		ValidateRect(window, NULL);
+		return 0;
+	}
+
+	case WM_TIMER:
+		if (wparam == 0x65) {
+			if (extra.Movie == NULL) {
+				return 0;
+			}
+			if (extra.Movie->AdvanceFrame()) {
+				InvalidateRect(window, NULL, FALSE);
+			}
+			if (!extra.Movie->FramesLeft()) {
+				return 0;
+			}
+			if (YR_REC(int, data, 0x5C)) {
+				extra.Movie->SeekToFrame(1);
+				FUN_004068E0("Movie looped\n");
+				return 0;
+			}
+			YR_Static_Release_Movies(window, extra);
+			return 0;
+		} else {
+			int kind = YR_REC(int, data, 0x70);
+			if (kind == 1) {
+				InvalidateRect(window, NULL, TRUE);
+				return 0;
+			}
+			bool reveal = kind == 2 || kind == 3;
+			if (!reveal && kind != 4) {
+				return 0;
+			}
+			if ((int)(GetTickCount() - YR_REC(unsigned, data, 0x9C)) <= YR_REC(int, data, 0xA0)) {
+				return 0;
+			}
+			if (reveal || YR_REC(bool, data, 0xA8)) {
+				InvalidateRect(window, NULL, TRUE);
+				if (reveal) {
+					KillTimer(window, 0);
+					return 0;
+				}
+			}
+			if (YR_REC(int, data, 0x94) != 0) {
+				return 0;
+			}
+			KillTimer(window, 0);
+			if (extra.Shape == NULL) {
+				return 0;
+			}
+			int frames = ((ShapeSet const *)extra.Shape)->Get_Count();
+			YR_REC(int, data, 0x94) = frames;
+			SetTimer(window, 0, frames, NULL);
+			return 0;
+		}
+
+	case 0x497: {
+		HWND parent = GetParent(window);
+		YR_REC(int, data, 0x70) = 0;
+		GetDlgCtrlID(window);
+		YR_REC(int, data, 0xAC) = 0xC;
+		YR_REC(unsigned, data, 0xEC) = PrimaryTextColor;
+		(void)parent;
+		return 0;
+	}
+
+	case 0x498:
+		if ((unsigned)lparam != YR_REC(unsigned, data, 0xEC)) {
+			InvalidateRect(window, NULL, FALSE);
+		}
+		YR_REC(unsigned, data, 0xEC) = ((int)lparam == -1) ? PrimaryTextColor : (unsigned)lparam;
+		return 0;
+
+	case 0x4B1:
+		YR_REC(bool, data, 0xB4) = true;
+		YR_REC(unsigned, data, 0xB8) = (unsigned)lparam;
+		return 0;
+
+	case 0x4B2:
+	case 0x4B4:
+		if (data->cachedSurface != NULL) {
+			RECT where;
+			Get_Display_Rect(window, &where);
+			RECT inner;
+			GetClientRect(window, &inner);
+			int width = inner.right + 1;
+			int height = inner.bottom + 1;
+			AlternateSurface->Blit_From(Rect(where.left, where.top, width, height), *data->cachedSurface, Rect(0, 0, width, height), false, true);
+			InvalidateRect(window, NULL, FALSE);
+		}
+		return 1;
+
+	case 0x4D3:
+		if (extra.Shape == NULL || YR_REC(int, data, 0x70) != 4 || YR_REC(bool, data, 0xA8)) {
+			return 0;
+		}
+		YR_REC(bool, data, 0xA8) = true;
+		SetTimer(window, 0, Control_Volume(GetParent(window), window), NULL);
+		return 0;
+
+	case 0x4D4:
+		if (YR_REC(int, data, 0x70) == 4 && YR_REC(bool, data, 0xA8)) {
+			KillTimer(window, 0);
+			YR_REC(bool, data, 0xA8) = false;
+		}
+		return 0;
+
+	case 0x4D5:
+		if (YR_REC(int, data, 0x70) == 4) {
+			YR_REC(int, data, 0x98) = (int)lparam;
+			InvalidateRect(window, NULL, TRUE);
+		}
+		return 0;
+
+	case 0x4D6:
+		return (YR_REC(int, data, 0x70) == 4) ? YR_REC(int, data, 0x98) : -1;
+
+	case 0x4D7:
+		if (YR_REC(int, data, 0x70) == 4) {
+			extra.Notify = (HWND)lparam;
+		}
+		return 0;
+
+	case 0x4DF:
+		if ((int)wparam >= 0 && (int)wparam < Movies.Count()) {
+			YR_Static_Start_Movie(window, extra, Movies[(int)wparam]);
+		}
+		return 0;
+
+	case 0x4E0:
+		if (extra.Movie != NULL) {
+			extra.Movie->Pause(true);
+		}
+		return 0;
+
+	case 0x4E1:
+		if (extra.Movie != NULL) {
+			extra.Movie->Pause(false);
+		}
+		return 0;
+
+	case 0x4E2:
+		YR_Static_Release_Movies(window, extra);
+		return 0;
+
+	case 0x4E3:
+		YR_REC(int, data, 0x5C) = (int)wparam;
+		return 0;
+
+	case 0x4E4:
+		YR_Static_Start_Movie(window, extra, (char const *)lparam);
+		return 0;
+
+	case 0x4EE:
+		if (YR_REC(int, data, 0x70) == 1 && !YR_REC(bool, data, 0xA8)) {
+			YR_REC(bool, data, 0xA8) = true;
+			YR_REC(int, data, 0x80) = 1;
+			SetTimer(window, 0, YR_REC(int, data, 0x84), NULL);
+			InvalidateRect(window, NULL, FALSE);
+		}
+		return 0;
+
+	case 0x4F0:
+		if (extra.Movie != NULL) {
+			extra.Movie->Blit();
+		}
+		return 0;
+	}
+
+	WNDPROC proc = NULL;
+	DialogProcs.getValue(window, proc);
+	return CallWindowProc(proc, window, message, wparam, lparam);
+}
