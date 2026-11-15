@@ -651,6 +651,34 @@
    "old": "int zbuffer_offset = 0;\n\tint abuffer_offset = 0;",
    "new": "intptr_t zbuffer_offset = 0;\n\tintptr_t abuffer_offset = 0;",
    "why": "RLE_Blit and Buffer_To_Surface_With_Z keep the depth and alpha buffer positions (addresses from Get_Buffer_Offset) in ints; pointer-width natively (lane Y3)."
+  },
+  {
+   "file": "src/techno.cpp",
+   "append": "techno_native.inc",
+   "why": "TechnoClass functions unmatched in the YR tree; TibSun's text adjusted to gamemd.exe as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/credits.cpp",
+   "append": "credits_native.inc",
+   "why": "CreditClass::Graphic_Logic is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/radar.cpp",
+   "old": "extern int DAT_00B04A38;",
+   "new": "extern intptr_t DAT_00B04A38;",
+   "why": "The radar's animation shape pointer kept in an int global (DAT_00B04A38 = RadarAnimShape); pointer-width natively (lane Y3)."
+  },
+  {
+   "file": "src/radar.cpp",
+   "old": "\tDAT_00B04A38 = RadarAnimShape;",
+   "new": "\tDAT_00B04A38 = (intptr_t)RadarAnimShape;",
+   "why": "As above (lane Y3)."
+  },
+  {
+   "file": "src/radar.cpp",
+   "old": "extern int RadarAnimShape;",
+   "new": "extern class SHPStruct * RadarAnimShape;",
+   "why": "radar.cpp declares the radar animation shape (an SHPStruct * that txtlabel2.cpp loads) as int; natively the int read takes only the pointer's low half (lane Y3)."
   }
  ]
 }

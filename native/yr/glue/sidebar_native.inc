@@ -384,3 +384,204 @@ bool SidebarClass::StripClass::AI(KeyNumType & input, Point2D const & xy)
 
 	return(redraw);
 }
+
+// ---------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y3): SidebarClass::StripClass::Draw_It (YR 0x006A9540, 4,280
+// bytes) is unmatched in ra2-decomp. The text is the RA2 tree's exact counterpart
+// (src/recovered/sidebar.cpp, SidebarClass::StripClass::Unknown_0067F800, RA2 0x0067F800) with
+// the YR tree's names and gamemd.exe's differences: the cameos' palette is FileSystem::CAMEO_PAL
+// (0x0087F6B0), the clock GCLOCK2.SHP, the hover frame and the texts take the tooltip colour
+// (DAT_00B0FA1C), the queue text is L"%d" through Fancy_Text_Print_Wide. The observer's player
+// list (PlayerPtr == DAT_00AC1198, YR 0x006AA05B..0x006AA59B) is not written. Behaviour code for
+// the native build; never part of an exact build.
+// ---------------------------------------------------------------------------------------------
+extern ConvertClass * DAT_0087F6B0;        // FileSystem::CAMEO_PAL, the cameos' drawer
+extern RGBClass DAT_00B0FA1C;              // the tooltip/tab text colour (txtlabel2.cpp)
+void __fastcall FUN_006AC480(wchar_t const * text, Point2D const & point, Rect const & window, int width);
+void __fastcall FUN_00621B80(Rect * rect, Surface * surface, unsigned short color, int alpha);
+
+static void Strip_Box_Text(wchar_t const * text, Point2D const & point, Rect const & cliprect, unsigned color, unsigned flags, int value)
+{
+	// The text over a darkened box (gamemd.exe: Drawing_GetTextDimensions, FUN_00621B80 at 0xAF).
+	Rect box;
+	Drawing_GetTextDimensions(&box, text, point, (unsigned short)flags, 2, 1);
+	FUN_00621B80(&box, SidebarSurface, 0, 0xAF);
+	Point2D drawn;
+	Fancy_Text_Print_Wide(&drawn, text, SidebarSurface, &cliprect, &point, color, 0, TextPrintType(flags), value);
+}
+
+void SidebarClass::StripClass::Draw_It(bool complete)
+{
+	if (AllowedToDraw && (IsToRedraw || complete)) {
+		IsToRedraw = false;
+		IsToBlitSidebar = true;
+		Rect cliprect(0, 0, SidebarSurface->Get_Width(), SidebarSurface->Get_Height());
+
+		if (PlayerPtr == DAT_00AC1198) {
+			LastSlid = Slid;	// NATIVE: the observer's player list is not written (see above)
+			return;
+		}
+
+		bool busy = false;
+		for (int i = 0; i < BuildableCount; i++) {
+			if (Buildables[i].unknown_10 == 1 || Buildables[i].unknown_10 == 2) {
+				busy = true;
+				break;
+			}
+		}
+
+		unsigned pixel = DSurface::Build_Hicolor_Pixel(DAT_00B0FA1C);
+		int rows = Strip_Rows() + (IsScrolling ? 1 : 0);
+		int columns = 2;
+		for (int row = 0; row < rows; row++) {
+			for (int col = 0; col < columns; col++) {
+				bool draw = complete;
+				int stage = 0;
+				void const * shape = NULL;
+				FactoryClass * factory = NULL;
+				wchar_t const * state = NULL;
+				int index = col + (TopIndex + row) * columns;
+				bool production = false;
+				bool completed = false;
+				bool darken = false;
+				bool hover = false;
+				int x = DAT_00B0B4FC * col - SidebarRect.X + X;
+				int y = DAT_00B0B500 * row + 1 + Y;
+				SelectClass * button = &SelectButton[row * columns + ID * 60 + col];
+				if (IsScrolling) {
+					y += Slid - DAT_00B0B500;
+				}
+				wchar_t const * name = NULL;
+				TechnoTypeClass const * obj = NULL;
+
+				if (index < BuildableCount) {
+					hover = button->FUN_006ABA20();
+					if (Buildables[index].BuildableType != RTTI_SPECIAL) {
+						obj = Fetch_Techno_Type(Buildables[index].BuildableType, Buildables[index].BuildableID);
+						if (obj) {
+							name = obj->UIName;
+							bool isbusy = false;
+							if (obj->What_Am_I() == RTTI_BUILDINGTYPE && busy) {
+								isbusy = true;
+							} else if (obj->Who_Can_Build_Me(true, true, true, PlayerPtr) == NULL) {
+								isbusy = true;
+							} else {
+								TechnoTypeClass const * type = Fetch_Techno_Type(Buildables[index].BuildableType, Buildables[index].BuildableID);
+								bool none = PlayerPtr->Can_Build(type, false, false) == -1;
+								bool limited = PlayerPtr->FUN_0050B370(type);
+								if (none || limited) {
+									isbusy = true;
+								}
+							}
+							shape = obj->Get_Cameo_Data();
+							factory = Buildables[index].Factory;
+							if (factory) {
+								production = true;
+								completed = factory->Has_Completed();
+								if (completed) {
+									state = StringTable::LoadString("TXT_READY", NULL, "D:\\ra2mdpost\\Sidebar.CPP", 0xDE5);
+								} else {
+									draw = true;
+								}
+								stage = FUN_006A94F0(index);
+								darken = false;
+							} else {
+								production = false;
+								darken = isbusy;
+								switch (Buildables[index].unknown_10) {
+									case 1:
+										draw = true;
+										production = true;
+										stage = FUN_006A94F0(index);
+										darken = false;
+										break;
+									case 3:
+										production = true;
+										completed = true;
+										darken = false;
+										break;
+									case 2:
+										production = true;
+										completed = false;
+										darken = true;
+										stage = FUN_006A94F0(index);
+										break;
+									case 0:
+										if (!complete) {
+											continue;
+										}
+										break;
+								}
+							}
+						} else {
+							darken = false;
+						}
+					} else {
+						int id = Buildables[index].BuildableID;
+						SuperClass * super = PlayerPtr->SuperWeapon[id];
+						name = SuperWeaponTypes[id]->UIName;
+						shape = Get_Special_Cameo(SuperWeaponType(id));
+						production = true;
+						completed = !super->ShouldDrawProgress();
+						state = super->NameReadiness();
+						stage = super->Anim_Stage();
+						darken = false;
+						draw = true;
+					}
+				} else {
+					production = false;
+				}
+
+				Rect window(0, 0, x + 60, y + 48);
+				if (draw) {
+					if (shape) {
+						Draw_Shape(*SidebarSurface, *DAT_0087F6B0, (ShapeSet const *)shape, 0, Point2D(x, y), window, ShapeFlags_Type(0x400));
+					}
+					if (hover) {
+						SidebarSurface->Draw_Rect(window, Rect(x, y, 60, 48), pixel);
+					}
+					if (darken) {
+						Draw_Shape(*SidebarSurface, *FileSystem::SIDEBAR_PAL, (ShapeSet const *)FileSystem::DARKEN_SHP, 0, Point2D(x, y), window, ShapeFlags_Type(0x401));
+					}
+					if (Buildables[index].FlashEndFrame > Unsorted::CurrentFrame && Unsorted::CurrentFrame % 16 > 8) {
+						Draw_Shape(*SidebarSurface, *FileSystem::SIDEBAR_PAL, (ShapeSet const *)FileSystem::DARKEN_SHP, 0, Point2D(x, y), window, ShapeFlags_Type(0x404));
+					}
+					if (name) {
+						FUN_006AC480(name, Point2D(x, y + 36), cliprect, 60);
+					}
+					bool hasqueue = false;
+					if (obj) {
+						FactoryClass * queue = PlayerPtr->Fetch_Factory((RTTIType)obj->What_Am_I(), obj->Naval, 0);
+						if (queue) {
+							int total = queue->Total(obj);
+							TechnoClass * making = queue->Get_Object();
+							if (total > 1 || (total > 0 && (making == NULL || (making->Techno_Type_Class() && making->Techno_Type_Class() != obj)))) {
+								wchar_t buffer[256];
+								swprintf(buffer, L"%d", total);
+								Strip_Box_Text(buffer, Point2D(x + 60, y + 1), cliprect, pixel, 0x242, total);
+								hasqueue = true;
+							}
+						}
+					}
+					if (production) {
+						if (state) {
+							Strip_Box_Text(state, Point2D(x + 30, y + 1), cliprect, pixel, 0x142, 0);
+						}
+						if (!completed) {
+							Draw_Shape(*SidebarSurface, *FileSystem::SIDEBAR_PAL, (ShapeSet const *)FileSystem::GCLOCK2_SHP, stage + 1, Point2D(x, y), window, ShapeFlags_Type(0x404));
+							if ((factory && !factory->Is_Building()) || Buildables[index].unknown_10 == 2) {
+								wchar_t const * hold = StringTable::LoadString("TXT_HOLD", NULL, "D:\\ra2mdpost\\Sidebar.CPP", 0xE34);
+								if (hasqueue) {
+									Strip_Box_Text(hold, Point2D(x + 2, y + 1), cliprect, pixel, 0x42, 0);
+								} else {
+									Strip_Box_Text(hold, Point2D(x + 30, y + 1), cliprect, pixel, 0x142, 0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		LastSlid = Slid;
+	}
+}
