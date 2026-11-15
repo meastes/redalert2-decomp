@@ -304,7 +304,7 @@ void TabClass::Init_IO()
     if (!Debug_Map && Unknown_Get_Art_006f4590()) {
         Unknown_006A1880();
         unknown_button_abe400.ID = 0xF0;
-        unknown_button_abe400.ShapeDrawer = unknown_drawer_8323cc;
+        unknown_button_abe400.ShapeDrawer = SidebarDrawer;
         unknown_button_abe400.IsOn = false;
         unknown_button_abe400.ToggleType = 0;
         unknown_button_abe400.Flags = 5;
@@ -313,7 +313,7 @@ void TabClass::Init_IO()
         unknown_button_abe400.Set_Position(area.X, area.Y);
         unknown_button_abe400.Set_Shape(shape, 0, 0);
         unknown_button_abe390.ID = 0xF1;
-        unknown_button_abe390.ShapeDrawer = unknown_drawer_8323cc;
+        unknown_button_abe390.ShapeDrawer = SidebarDrawer;
         unknown_button_abe390.IsOn = false;
         unknown_button_abe390.ToggleType = 0;
         unknown_button_abe390.Flags = 5;
@@ -439,7 +439,7 @@ void TabClass::AI(int &input, Point2D const &xy)
         Unknown_Play_Sound(Rules->unknown_190);
         Unknown_006A1F10();
     } else if (key == 0x80F1) {
-        if (unknown_int_a3d548 == 0) {
+        if (MuteSWLaunches == 0) {
             Unknown_Play_Sound(Rules->unknown_18c);
             Unknown_006A1EC0();
         }
@@ -540,7 +540,7 @@ void TabClass::Draw_It(bool complete)
             Rect narrow = view;
             narrow.Width = unknown_rect_ac11fc->Width;
             Surface *surface = unknown_surface_83995c;
-            CC_Draw_Shape(surface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_buffer_ac1048, 0,
+            CC_Draw_Shape(surface, SidebarDrawer, (ShapeFileStruct const *)unknown_buffer_ac1048, 0,
                           where, narrow, 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             if (unknown_4f14) {
                 where.X = unknown_rect_ac1204->X;
@@ -549,13 +549,13 @@ void TabClass::Draw_It(bool complete)
                 where.X = unknown_rect_ac1208->X;
                 where.Y = unknown_rect_ac1208->Y;
             }
-            CC_Draw_Shape(surface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_buffer_ac1098, 0,
+            CC_Draw_Shape(surface, SidebarDrawer, (ShapeFileStruct const *)unknown_buffer_ac1098, 0,
                           where, view, 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             if (unknown_4f14) {
                 where.X = unknown_rect_ac120c->X;
                 where.Y = unknown_rect_ac11fc->Y;
                 for (int tile = 0; tile < unknown_int_ac0ff4; tile++) {
-                    CC_Draw_Shape(surface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_buffer_ac10a4, 0,
+                    CC_Draw_Shape(surface, SidebarDrawer, (ShapeFileStruct const *)unknown_buffer_ac10a4, 0,
                                   where, view, 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                     where.X += unknown_rect_ac120c->Width;
                 }
@@ -568,7 +568,7 @@ void TabClass::Draw_It(bool complete)
                 }
             }
             where.X = unknown_rect_ac1210->X;
-            CC_Draw_Shape(surface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_buffer_ac10b0, 0,
+            CC_Draw_Shape(surface, SidebarDrawer, (ShapeFileStruct const *)unknown_buffer_ac10b0, 0,
                           where, view, 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             if (unknown_4f14) {
                 unknown_button_abe400.Draw_Me(1);
@@ -603,7 +603,7 @@ void TabClass::Draw_It(bool complete)
 void TabClass::Draw_Credits_Tab()
 {
     ShapeFileStruct const *shape = (ShapeFileStruct const *)unknown_buffer_ac10f8;
-    CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, shape, 0,
+    CC_Draw_Shape(SidebarSurface, SidebarDrawer, shape, 0,
                   Point2D(0, 0), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
     unknown_flag_abcd84 = true;
 }
@@ -633,7 +633,7 @@ void TabClass::Unknown_006A1880()
             int y = unknown_int_abe374;
             if (box.Width+x<=right) {
                 button->ID=slot+0xd6;
-                button->ShapeDrawer=unknown_drawer_8323cc;
+                button->ShapeDrawer=SidebarDrawer;
                 button->IsOn=false;
                 button->ToggleType=0;
                 button->Set_Flags(5);
@@ -662,7 +662,7 @@ void TabClass::Unknown_006A1880()
 void TabClass::Unknown_006A19E0()
 {
     unknown_button_abe400.ID = 0xF0;
-    unknown_button_abe400.ShapeDrawer = unknown_drawer_8323cc;
+    unknown_button_abe400.ShapeDrawer = SidebarDrawer;
     unknown_button_abe400.IsOn = false;
     unknown_button_abe400.ToggleType = 0;
     unknown_button_abe400.Flags = 5;
@@ -671,7 +671,7 @@ void TabClass::Unknown_006A19E0()
     unknown_button_abe400.Set_Position(area.X, area.Y);
     unknown_button_abe400.Set_Shape(shape, 0, 0);
     unknown_button_abe390.ID = 0xF1;
-    unknown_button_abe390.ShapeDrawer = unknown_drawer_8323cc;
+    unknown_button_abe390.ShapeDrawer = SidebarDrawer;
     unknown_button_abe390.IsOn = false;
     unknown_button_abe390.ToggleType = 0;
     unknown_button_abe390.Flags = 5;

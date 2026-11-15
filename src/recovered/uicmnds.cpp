@@ -340,7 +340,7 @@ void Unknown_006F5BC0()
 
 void Unknown_006F5C50()
 {
-    if (Frame >= unknown_cheer_frame_ac134c && unknown_int_a3d548 == 0) {
+    if (Frame >= unknown_cheer_frame_ac134c && MuteSWLaunches == 0) {
         OutList.Add(EventClass(unknown_player_a35db4->ArrayIndex, 0x2D));
         unknown_cheer_frame_ac134c = Rules->MaximumCheerRate + Frame;
     }
@@ -960,7 +960,7 @@ static bool None_On_Screen(DynamicVectorClass<TechnoClass *> *list)
 // message through 0x006F58E0.
 void __fastcall Unknown_006F6D00(bool flag)
 {
-    if (unknown_int_a3d548 != 0) {
+    if (MuteSWLaunches != 0) {
         return;
     }
     unknown_selected_83996c->Unknown_006AAD70();
@@ -1141,7 +1141,7 @@ static void Select_Named(DynamicVectorClass<TechnoClass *> *list, DynamicVectorC
 
 void __fastcall Unknown_006F7360()
 {
-    if (unknown_int_a3d548 != 0) {
+    if (MuteSWLaunches != 0) {
         return;
     }
     unknown_selected_83996c->Unknown_006AAD70();
@@ -1376,7 +1376,7 @@ static wchar_t const *Selection_Message(int kind)
 
 void __fastcall Unknown_006F7B80(bool flag)
 {
-    if (unknown_int_a3d548 != 0) {
+    if (MuteSWLaunches != 0) {
         return;
     }
     int kind;
@@ -1483,7 +1483,7 @@ static wchar_t const *Experience_Message(int kind)
 
 void __fastcall Unknown_006F7EC0(bool flag)
 {
-    if (unknown_int_a3d548 != 0) {
+    if (MuteSWLaunches != 0) {
         return;
     }
     int kind;

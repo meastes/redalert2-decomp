@@ -169,15 +169,15 @@ void ScoreClass::Presentation()
     unsigned char *fontpal = (unsigned char *)Load_Alloc_Data(file);
     file.Close();
     for (i = 0; i < 256; i++) {
-        unknown_palette_838710[i] = RGBClass(fontpal[i * 3] << 2, fontpal[i * 3 + 1] << 2, fontpal[i * 3 + 2] << 2);
+        CCPalette[i] = RGBClass(fontpal[i * 3] << 2, fontpal[i * 3 + 1] << 2, fontpal[i * 3 + 2] << 2);
     }
     Color = Build_Hicolor_Pixel(fontpal[204] << 2, fontpal[205] << 2, fontpal[206] << 2);
     delete fontpal;
 
-    ConvertClass *drawer = new ConvertClass(unknown_palette_838710, unknown_palette_838710, unknown_surface_839950, 1, 0);
+    ConvertClass *drawer = new ConvertClass(CCPalette, CCPalette, unknown_surface_839950, 1, 0);
     SurfacePtr = new DSurface(HiddenSurface->Get_Width(), HiddenSurface->Get_Height(), false);
     SurfacePtr->Fill(0);
-    Load_Title_Screen_00738190("SCORE.PCX", SurfacePtr, &unknown_palette_838710);
+    Load_Title_Screen_00738190("SCORE.PCX", SurfacePtr, &CCPalette);
 
     LOAD(best01shape, "BEST01.SHP")
     LOAD(best02shape, "BEST02.SHP")
@@ -209,7 +209,7 @@ void ScoreClass::Presentation()
     HiddenSurface->Copy_From(*SurfacePtr, false, true);
     AlternateSurface->Copy_From(*SurfacePtr, false, true);
 
-    Drawer = new ConvertClass(unknown_palette_838710, unknown_palette_838710, unknown_surface_839950, 1, 0);
+    Drawer = new ConvertClass(CCPalette, CCPalette, unknown_surface_839950, 1, 0);
     Add_Anim(new ScoreTimeClass(XOffset + 7, YOffset + 6, logo01shape, 60, 3, Drawer));
 
     Play_Sound("Efficiency", 128);
@@ -786,7 +786,7 @@ void ScoreClass::ScoreDelay(int ticks)
         do {
             Service_Game_IO_00481fb0();
             unknown_5b5ee0();
-            if(!unknown_flag_a40d28) {
+            if(!GameInFocus) {
                 timer.Stop();
                 Wait_While_Inactive();
                 timer.Start();
@@ -806,8 +806,8 @@ void ScoreClass::ScoreDelay(int ticks)
 void ScoreClass::Update_Anims()
 {
     unknown_score_print_ab6f9c = false;
-    if (unknown_redraw_8523dc) {
-        unknown_redraw_8523dc = false;
+    if (SurfacesRestored) {
+        SurfacesRestored = false;
         HiddenSurface->Fill(0);
         HiddenSurface->Copy_From(*AlternateSurface, false, true);
     }
@@ -847,11 +847,11 @@ void ScoreClass::Blit_Score()
 
 void ScoreClass::Wait_While_Inactive()
 {
-    if (unknown_flag_a40d28 != true) {
+    if (GameInFocus != true) {
         for (int index = 0; index < Anims.Count(); index++) {
             Anims[index]->Pause();
         }
-        while (!unknown_flag_a40d28) {
+        while (!GameInFocus) {
             Sleep(500);
             unknown_5b5ee0();
         }

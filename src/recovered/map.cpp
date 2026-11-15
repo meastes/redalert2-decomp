@@ -739,7 +739,7 @@ void MapClass::Set_Map_Dimensions(Rect const *rect, bool reset_cells, int cell_h
             }
         }
 
-        unknown_a40774++;
+        ScenarioInit++;
 
         for (i = 0; i < unknown_objects_a40368.Count(); i++) {
             if (unknown_objects_a40368[i]->Kind_Of() != 0x18 || !ra2native_is_gas_system_5484e0(unknown_objects_a40368[i])) {   // NATIVE: Class +0x98, BehavesLike +0x284 == 1
@@ -758,7 +758,7 @@ void MapClass::Set_Map_Dimensions(Rect const *rect, bool reset_cells, int cell_h
             }
         }
 
-        unknown_a40774--;
+        ScenarioInit--;
 
         for (i = 0; i < Cells.Length(); i++) {
             CellClass *c1 = Cells[i];
@@ -9176,7 +9176,7 @@ void MapClass::Unknown_00562F50(CellClass *cell)
                 Cell here = origin + Cell(x, y);
                 if (image->Tiles[y * isotype->unknown_2b4 + x] != 0 && Unknown_0055A660(here, true)
                     && Fine_Subzone(here) == 0) {
-                    Unknown_00566340(here);
+                    Update_Cell_Subzones(here);
                 }
             }
         }
@@ -9259,7 +9259,7 @@ void MapClass::Unknown_00562F50(CellClass *cell)
                 Cell here = origin + Cell(x, y);
                 if (image->Tiles[y * row_width + x] != 0 && Unknown_0055A660(here, true)) {
                     if (Fine_Subzone(here) == 0) {
-                        Unknown_00566340(here);
+                        Update_Cell_Subzones(here);
                     }
                 }
             }
@@ -10332,9 +10332,9 @@ void MapClass::Unknown_00566F90(ZoneConnectionClass *connection)
 }
 
 
-// Not exact (RA2_NON_MATCHING): MapClass::Unknown_00566340 at 0x00566340, best score 64.37, 2026-11-13; differs: 709 instructions in the original, 711 in the draft (shape 98.45)
+// Not exact (RA2_NON_MATCHING): MapClass::Update_Cell_Subzones at 0x00566340, best score 64.37, 2026-11-13; differs: 709 instructions in the original, 711 in the draft (shape 98.45)
 #ifdef RA2_NON_MATCHING
-// NON-EXACT DRAFT 0x566340 MapClass::Unknown_00566340 (rebuild the subzone graph around a changed cell)
+// NON-EXACT DRAFT 0x566340 MapClass::Update_Cell_Subzones (rebuild the subzone graph around a changed cell)
 // entry 0x566340; exact-match score 64.37 (misses_index best; shape 98.45, calls equal); plan "draft, verify"
 // origin lane: Scout664 (build/class-work/Scout664/w/keep/c_6437.cpp, overlay w/h2; Scout662 c_5141 before it)
 // Recovered source text by our lanes/workers; never exact-match credit. Tracked by
@@ -10353,7 +10353,7 @@ inline int Cell_Passability(MapClass *map, Cell const &cell)
     return map->CellZones[map->Get_Cell_Zone_Index(cell)].unknown_00;
 }
 
-void MapClass::Unknown_00566340(Cell const &cell)
+void MapClass::Update_Cell_Subzones(Cell const &cell)
 {
     if (Unknown_0055A660(cell, true)) {
         int y;
@@ -10905,7 +10905,7 @@ bool MapClass::Is_Under_Fog(CoordStruct const &coord)
 bool MapClass::Is_Fogged(CoordStruct const &coord)
 {
     CellClass *cellptr;
-    if (unknown_game_mode_a3d298 == 0 || !unknown_player_a35db4->unknown_13d || !unknown_int_a3d548) {
+    if (unknown_game_mode_a3d298 == 0 || !unknown_player_a35db4->unknown_13d || !MuteSWLaunches) {
         int level = coord.Z / unknown_geometry_g;
         if ((level & 1) != 0) {
             int offset = level / 2 + 1;
@@ -11052,7 +11052,7 @@ void MapClass::Unknown_005688A0(DynamicVectorClass<Cell> &cells)
         Cell cell = cells[index];
         if (Unknown_0055A660(cell, true)) {
             if (*(short *)(CellSubzones + Get_Cell_Zone_Index(cell) * 10) == 0) {
-                Unknown_00566340(cell);
+                Update_Cell_Subzones(cell);
             }
         }
     }

@@ -348,14 +348,14 @@ void __fastcall Dropship_Screen_004A6B90()
         palette_data[i] = RGBClass(palette_data[i].Red * 4, palette_data[i].Green * 4, palette_data[i].Blue * 4);
     }
 
-    ConvertClass *drawer_dropship = new ConvertClass(palette_data, unknown_palette_837e10, unknown_surface_839950, 53, false);
-    ConvertClass *drawer_dropship_alpha = new ConvertClass(palette_data, unknown_palette_837e10, unknown_surface_839950, 1, false);
+    ConvertClass *drawer_dropship = new ConvertClass(palette_data, GamePalette, unknown_surface_839950, 53, false);
+    ConvertClass *drawer_dropship_alpha = new ConvertClass(palette_data, GamePalette, unknown_surface_839950, 1, false);
 
     memmove(&palette_data, MixFileClass::Retrieve("CAMEO.PAL"), sizeof(palette_data));
     for (i = 0; i < 256; ++i) {
         palette_data[i] = RGBClass(palette_data[i].Red * 4, palette_data[i].Green * 4, palette_data[i].Blue * 4);
     }
-    ConvertClass *drawer_cameo = new ConvertClass(palette_data, unknown_palette_837e10, unknown_surface_839950, 1, false);
+    ConvertClass *drawer_cameo = new ConvertClass(palette_data, GamePalette, unknown_surface_839950, 1, false);
 
     Blitter *plain_blitter = drawer_dropship->Select_Blitter_00485AA0(0);
     Blitter *cameo_alpha_blitter = drawer_cameo->Select_Blitter_00485AA0(0x40);
@@ -493,8 +493,8 @@ void __fastcall Dropship_Screen_004A6B90()
     while (!accept) {
         bool redraw = false;
 
-        if (unknown_redraw_8523dc) {
-            unknown_redraw_8523dc = false;
+        if (SurfacesRestored) {
+            SurfacesRestored = false;
             full_redraw = true;
         }
 

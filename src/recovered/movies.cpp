@@ -105,7 +105,7 @@ void Movie_Unlock_Surface()
 void Movie_Blit_To_Screen()
 {
     RECT rect;
-    if (!VQA_Unknown_0071DBA0(15)) {
+    if (!Get_Option(15)) {
         GetClientRect(MainWindow, &rect);
         ClientToScreen(MainWindow, (POINT *)&rect);
         Rect area;
@@ -124,7 +124,7 @@ void Movie_Blit_To_Screen()
 void Movie_Blit_To_Screen_Hidden()
 {
     RECT rect;
-    if (!VQA_Unknown_0071DBA0(15)) {
+    if (!Get_Option(15)) {
         HiddenSurface->Copy_From(CurrentVQAMovie->Source, *CurrentVQAMovie->FrameSurface,
                                           CurrentVQAMovie->Source, false, true);
         if (CurrentVQAMovie->Companion != 0 && CurrentVQAMovie->Companion->unknown_00 != 0) {
@@ -181,10 +181,10 @@ VQAMovie *__fastcall Movie_Create(char const *name, Surface *surface, Rect sourc
         int flags = 0;
 
         if (!unknown_check_406f30()) {
-            VQA_Unknown_0071DB60(3);
+            Set_Option(3);
         }
 
-        if (VQA_Unknown_0071DBA0(0)) {
+        if (Get_Option(0)) {
             flags |= 1;
         }
 
@@ -239,7 +239,7 @@ VQAMovie *__fastcall Movie_Create(char const *name, Surface *surface, Rect sourc
         movie->FrameSurface = surface;
         movie->Player->Set_Draw_Buffer(0, surface->Stride() / surface->Bytes_Per_Pixel(), surface->Get_Height(),
                                         0, 0);
-        movie->Companion = unknown_create_companion_69b190(name);
+        movie->Companion = Subtitles_Open(name);
         if (movie->Companion != 0) {
             movie->Player->Companion = movie->Companion;
         }
@@ -288,7 +288,7 @@ void __fastcall VQA_Movie_Play(VQAMovie *movie, bool hide, int theme, bool unkno
     int start = 0;
     int unknown2 = -1;
     int repeats = 0;
-    if (VQA_Unknown_0071DBA0(2)) {
+    if (Get_Option(2)) {
         start = movie->unknown_10;
         if (movie->unknown_14 >= 0) {
             unknown2 = movie->unknown_14;
@@ -334,11 +334,11 @@ void __fastcall VQA_Movie_Play(VQAMovie *movie, bool hide, int theme, bool unkno
 }
 
 
-// bool __fastcall VQA_Movie_Unknown_005A15F0(VQAMovie *movie, bool *unknown) (0x005A15F0)
+// bool __fastcall Movie_Advance_Frame(VQAMovie *movie, bool *unknown) (0x005A15F0)
 // Runs one player step (0x0071CFC0) as the current movie unless another
 // movie is playing.
 
-bool __fastcall VQA_Movie_Unknown_005A15F0(VQAMovie *movie, bool *unknown)
+bool __fastcall Movie_Advance_Frame(VQAMovie *movie, bool *unknown)
 {
     if (CurrentVQAMovie) {
         return false;
@@ -389,7 +389,7 @@ void __fastcall VQA_Movie_Blit()
     if (CurrentVQAMovie) {
         AlternateSurface->Fill(0);
         Unknown_004E0C90(false, AlternateSurface, 0);
-        if (!VQA_Unknown_0071DBA0(15)) {
+        if (!Get_Option(15)) {
             RECT client;
             GetClientRect(MainWindow, &client);
             ClientToScreen(MainWindow, (POINT *)&client);
@@ -491,7 +491,7 @@ bool VQMovieHandle::Is_Finished()
 bool VQMovieHandle::AdvanceFrame()
 {
     if (!Movie->Player->unknown_548 && Movie->Playing) {
-        return VQA_Movie_Unknown_005A15F0(Movie, &Finished);
+        return Movie_Advance_Frame(Movie, &Finished);
     }
     return false;
 }

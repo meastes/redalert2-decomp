@@ -180,7 +180,7 @@ inline UnknownFacingDir Direction(CoordStruct const &coord1, CoordStruct const &
 // A value in [a, b] from the generator at 0x00839218 (TibSun Sim_Random_Pick; file-local hypothesis).
 inline int Sim_Random_Pick(int a, int b)
 {
-    return unknown_random_839218(a, b);
+    return NonCriticalRandomNumber(a, b);
 }
 
 // The glow offset table's element: a screen point with a destructor (the table's atexit

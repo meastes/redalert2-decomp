@@ -719,7 +719,7 @@ bool ObjectClass::Limbo()
 // ObjectClass placement005D3890, original824+8; private typed candidate.
 // Interface/source types remain explicit compatible hypotheses.
 extern bool GameActive;
-extern int unknown_a40774;
+extern int ScenarioInit;
 static inline void Object_Placement_Add_Point(Point2D &point, Point2D const &offset)
 {
     Point2D delta = offset;
@@ -730,7 +730,7 @@ static inline void Object_Placement_Add_Point(Point2D &point, Point2D const &off
 bool ObjectClass::Unlimbo(CoordStruct const *coord, int direction)
 {
     if (!GameActive || !unknown_76 || unknown_74) return false;
-    if (!unknown_a40774 && Can_Enter_Cell(&Map[*coord], -1, -1, 0, 0))
+    if (!ScenarioInit && Can_Enter_Cell(&Map[*coord], -1, -1, 0, 0))
         return false;
     unknown_76 = false;
     unknown_75 = false;
@@ -759,7 +759,7 @@ bool ObjectClass::Unlimbo(CoordStruct const *coord, int direction)
                     pixel.X = (int)((unsigned int)pixel.X - (unsigned int)half.X);
                     pixel.Y = (int)((unsigned int)pixel.Y - (unsigned int)half.Y);
                     new AlphaShapeClass(this, pixel.X, pixel.Y);
-                    if (!unknown_a40774) {
+                    if (!ScenarioInit) {
                         TacticalMap->Register_Dirty_Area(Rect(
                             (int)((unsigned int)pixel.X - (unsigned int)TacticalMap->TacPixelX),
                             (int)((unsigned int)pixel.Y - (unsigned int)TacticalMap->TacPixelY),

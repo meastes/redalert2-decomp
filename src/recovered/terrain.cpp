@@ -499,9 +499,9 @@ bool TerrainClass::Limbo()
     Cell cell = unknown_slot104();
     bool result = ObjectClass::Limbo();
     Map[cell].Recalc_Attributes(-1);
-    if (unknown_a40774 == 0) {
+    if (ScenarioInit == 0) {
         Map.Update_Cell_Zone(cell);
-        Map.Unknown_00566340(cell);
+        Map.Update_Cell_Subzones(cell);
         ((RadarClass &)Map).Radar_Background(cell);
     }
     return result;

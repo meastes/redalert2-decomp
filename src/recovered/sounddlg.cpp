@@ -42,7 +42,7 @@ void SoundControlsDialog::Run_00688CD0()
                 rc = 2;
             }
             if (!GameActive) {
-                unknown_517370(false);
+                Title_Screen_Restore(false);
             }
         }
         unknown_dialog_5ff6e0(dialog);

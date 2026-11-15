@@ -142,7 +142,7 @@ bool __fastcall Try_Mode_Dialog()
             if (unknown_6000d0()) {
                 break;
             }
-            unknown_517370(false);
+            Title_Screen_Restore(false);
         }
         unknown_dialog_5ff6e0(dialog);
     }
@@ -228,7 +228,7 @@ void __fastcall Main_Options_Dialog()
             if (unknown_6000d0() == true) {
                 break;
             }
-            unknown_517370(false);
+            Title_Screen_Restore(false);
         }
         Main_Options_Apply(dialog);
         unknown_dialog_5ff6e0(dialog);
@@ -244,7 +244,7 @@ void __fastcall Main_Options_Dialog()
                         if (unknown_6000d0() == true) {
                             break;
                         }
-                        unknown_517370(false);
+                        Title_Screen_Restore(false);
                     }
                     unknown_dialog_5ff6e0(dialog);
                 }
@@ -435,7 +435,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
     int blue_left = Get_Blue_Left();
     WWMouse->Hide_Mouse();
     Wait_For_Surface_Blit_004961d0();
-    if (unknown_flag_851cb0 == true) {
+    if (WindowedMode == true) {
         unknown_window_839640 = Rect(0, 0, width, height);
         VideoModeWidth = width;
         VideoModeHeight = height;
@@ -496,7 +496,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
         delete unknown_surface_839964;
         unknown_surface_839964 = 0;
     }
-    if (unknown_flag_851cb0 == false) {
+    if (WindowedMode == false) {
         Debug_Printf("Setting new window size to %dx%d\n", width, height);
         SetWindowPos(MainWindow, 0, 0, 0, width, height, 2);
         Debug_Printf("Creating primary surface\n");
@@ -510,7 +510,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
     }
     Rect tactical = Get_Title_Screen_Area_006f1f30();
     {
-        Rect sidebar(0, 0, unknown_int_7add80, unknown_window_839640.Height);
+        Rect sidebar(0, 0, SidebarWidth, unknown_window_839640.Height);
         Rect tile(0, 0, tactical.Width, unknown_window_839640.Height);
         Rect composite(0, 0, tactical.Width, unknown_window_839640.Height);
         Allocate_Surfaces(&unknown_window_839640, &composite, &tile, &sidebar, false);
@@ -537,7 +537,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
     Map.unknown_slot54(1);
     Map.Reposition_Sidebar();
     Map.Flag_To_Redraw(2);
-    for (HWND dialog = Unknown_00735B10(); dialog != 0; dialog = (HWND)unknown_previous_key((int)dialog)) {
+    for (HWND dialog = WS_Top_Window(); dialog != 0; dialog = (HWND)unknown_previous_key((int)dialog)) {
         Unknown_005FF380(dialog);
         Unknown_005E9F00(dialog, &old_size);
     }
@@ -575,7 +575,7 @@ bool __fastcall Test_Display_Mode(int width, int height)
             if (unknown_6000d0() == true) {
                 break;
             }
-            unknown_517370(false);
+            Title_Screen_Restore(false);
             if (timer <= 0) {
                 PostMessageA(dialog, 0x111, 0x6CA, 0);
                 timer = 300;

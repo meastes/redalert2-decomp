@@ -1867,7 +1867,7 @@ AbstractClass *AircraftClass::New_LZ(AbstractClass *desired)
             if (Cell_Seems_Ok(cell, false)) return desired;
         }
         CoordStruct coord = desired->Center_Coord();
-        if (!unknown_a40774) {
+        if (!ScenarioInit) {
             for (int radius = 0; radius < Rules->unknown_10e0 / 256; radius++) {
                 int phase = unknown_id_source_a3d290->Random()(0, 7);
                 Cell previous(0, 0);
@@ -2049,7 +2049,7 @@ int AircraftClass::Can_Enter_Cell(CellClass *arg1, int arg2, int arg3, CellClass
         active = occupier->AbstractFlags.IsTechno;
     }
     if ((occupier == 0 || !active || occupier->House->Is_Ally(House)
-         || (occupier->unknown_1b8 != 2 && unknown_a40774 == 0
+         || (occupier->unknown_1b8 != 2 && ScenarioInit == 0
              && (occupier->Kind_Of() != 6 || !((BuildingClass *)occupier)->Type->Invisible)))
         && !cell->Unknown_00478760(4, 0, 0, -1, 0, -1, 1)) {
         return 7;

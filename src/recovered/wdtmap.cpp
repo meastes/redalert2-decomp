@@ -231,7 +231,7 @@ void Map::Load(INIClass &ini, MSEngine *engine, int unknown3)
     back_origin += unknown_44;
     ini.Get_String(art, "BackButtonPalette", "sdbtnanm.pal", value);
     delete unknown_78;
-    unknown_78 = unknown_load_drawer_5ac560(value);
+    unknown_78 = Create_Drawer(value);
     unknown_6c.unknown_0 = ini.Get_Int(art, "BackButtonNormalFrame", unknown_6c.unknown_0);
     unknown_6c.unknown_4 = ini.Get_Int(art, "BackButtonDepressedFrame", unknown_6c.unknown_4);
     ini.Get_String(art, "BackButton", unknown_string_83c55c, value);
@@ -243,7 +243,7 @@ void Map::Load(INIClass &ini, MSEngine *engine, int unknown3)
     ini.Get_String(art, "BackButtonHighlighted", unknown_string_83c55c, value);
     ini.Get_String(art, "OverlayPrefix", 0, unknown_28);
     ini.Get_String(art, "OverlayPalette", 0, value);
-    unknown_14 = unknown_load_drawer_5ac560(value);
+    unknown_14 = Create_Drawer(value);
     Wstring name_prefix = Wstring("WDT:") + map_section;
     ini.Get_String(faction_section, "NameKeyPrefix", name_prefix, name_prefix);
     {
@@ -335,7 +335,7 @@ ConvertClass *Map::Get_Drawer(Wstring const &name)
             return Palettes[i]->Drawer;
         }
     }
-    ConvertClass *drawer = unknown_load_drawer_5ac560(name);
+    ConvertClass *drawer = Create_Drawer(name);
     if (drawer) {
         Palettes.Add(new AnimationPalette(name, drawer));
     }

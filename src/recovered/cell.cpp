@@ -567,7 +567,7 @@ ObjectClass *CellClass::Cell_Object(Point2D const &spot, bool alt)
 
 bool CellClass::Is_Clear_To_Build(int speed, BuildingTypeClass const *what, HouseClass *who)
 {
-    if (unknown_a40774) {
+    if (ScenarioInit) {
         return true;
     }
 
@@ -2025,14 +2025,14 @@ void CellClass::Wall_Update(bool flag)
             if (newcell.unknown_4c != old_passability) {
                 if (recalc_around) {
                     Map.Update_Cell_Zone(newcell.MapCoords);
-                    Map.Unknown_00566340(newcell.MapCoords);
+                    Map.Update_Cell_Subzones(newcell.MapCoords);
                     for (unsigned dir = 0; dir < 8; dir++) {
                         CellClass &adjacent = Map[Adjacent_Cell(newcell.MapCoords, dir)];
                         adjacent.unknown_122--;
                     }
                 } else {
                     Map.Update_Cell_Zone_Constructively(newcell.MapCoords);
-                    Map.Unknown_00566340(newcell.MapCoords);
+                    Map.Update_Cell_Subzones(newcell.MapCoords);
                 }
             }
         }
@@ -2063,7 +2063,7 @@ int CellClass::Reduce_Wall(int damage)
         bool destroyed;
         OverlayTypeClass const *wall = OverlayTypes[OverlayIndex];
         if (wall->Wall) {
-            if (damage == -1 || damage >= wall->Strength || unknown_a40774) {
+            if (damage == -1 || damage >= wall->Strength || ScenarioInit) {
                 destroyed = true;
             } else {
                 destroyed = Random_Pick(0, wall->Strength) < damage;
@@ -2090,7 +2090,7 @@ int CellClass::Reduce_Wall(int damage)
                     OverlayData = 0;
                     Recalc_Attributes(-1);
                     Map.Update_Cell_Zone(MapCoords);
-                    Map.Unknown_00566340(MapCoords);
+                    Map.Update_Cell_Subzones(MapCoords);
                     Map.Radar_Background(MapCoords);
                     ((CellClass &)((CellClass const *)this)->Adjacent_Cell(0)).Wall_Update(false);
                     ((CellClass &)((CellClass const *)this)->Adjacent_Cell(6)).Wall_Update(false);
@@ -2325,7 +2325,7 @@ int CellClass::Clear_Icon(int type,int count) const
         for(int i=0;i<64;++i) {
             int random=-1;
             for(int attempt=0;attempt<64;++attempt) {
-                random=unknown_random_839218()&7;
+                random=NonCriticalRandomNumber()&7;
                 bool duplicate=false;
                 for(int adjacent=0;adjacent<8;++adjacent) {
                     ClearIconOffset const &offset=Clear_Icon_Adjacent[adjacent];

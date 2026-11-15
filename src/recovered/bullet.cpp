@@ -688,7 +688,7 @@ void BulletClass::Draw_It(Point2D const &point, Rect const &clip)
 void BulletClass::unknown_func_461470()
 {
     Cell cell = Coord_Cell(Target->Center_Coord());
-    if (unknown_a40774 == 0 && !Target->In_Air() && (cell.X != unknown_geometry_k.X || cell.Y != unknown_geometry_k.Y)) {
+    if (ScenarioInit == 0 && !Target->In_Air() && (cell.X != unknown_geometry_k.X || cell.Y != unknown_geometry_k.Y)) {
         Target = (AbstractClass *)&Map[cell];
         return;
     }
@@ -714,7 +714,7 @@ inline Cell Cell_Of(AbstractClass *object)
 inline void Retarget(BulletClass *self)
 {
     Cell cell = Cell_Of(self->Target);
-    if (unknown_a40774 == 0 && !self->Target->In_Air() && cell != unknown_geometry_k) {
+    if (ScenarioInit == 0 && !self->Target->In_Air() && cell != unknown_geometry_k) {
         self->Target = &Map[cell];
     } else {
         self->Target = 0;
@@ -967,7 +967,7 @@ int __stdcall Get_Explosion_Z_0047fcc0(CoordStruct coord);
 // form of Random_Pick in shared/id_source.hpp: the result is a variable).
 template<class T> inline T Random2_Pick(T a, T b)
 {
-    return T(unknown_random_839218((int)a, (int)b));
+    return T(NonCriticalRandomNumber((int)a, (int)b));
 }
 
 // The target as a techno (flag bit 0), or 0.

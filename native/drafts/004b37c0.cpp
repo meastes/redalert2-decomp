@@ -29,8 +29,8 @@
 extern DynamicVectorClass<EgoClass *> unknown_EgoClass_list_00855930;
 extern char const *unknown_scheme_name_007d83b4;
 extern bool unknown_surfaces_restored_008523dc;
-extern bool unknown_flag_851cb0;
-extern bool unknown_flag_a40d28;
+extern bool WindowedMode;
+extern bool GameInFocus;
 extern Surface *unknown_surface_853118;
 extern int VideoModeWidth,VideoModeHeight;
 extern TTimerClass<SystemTimerClass> TickCount;
@@ -151,7 +151,7 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
             if (unknown_surfaces_restored_008523dc) {
                 unknown_surfaces_restored_008523dc=false;
                 fresh=true;
-                if (!unknown_flag_851cb0) {
+                if (!WindowedMode) {
                     unknown_surface_839950->Fill(0);
                     unknown_surface_853118->Fill(0);
                 }
@@ -190,7 +190,7 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
                 }
                 unknown_surface_853118->Unlock();
             }
-            if (unknown_flag_a40d28) {
+            if (GameInFocus) {
                 if (fresh) unknown_surface_839950->Copy_From(*unknown_surface_853118,false,true);
                 else {
                     unknown_surface_839950->Copy_From(top,*unknown_surface_853118,top,false,true);

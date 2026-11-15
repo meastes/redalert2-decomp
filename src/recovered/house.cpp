@@ -1056,7 +1056,7 @@ void HouseClass::AI()
         Recalc_Power_004f2cc0();
         unknown_5669 = true;
     }
-    if ((unknown_5669 != false) && (unknown_int_a3d548 == 0)) {
+    if ((unknown_5669 != false) && (MuteSWLaunches == 0)) {
         unknown_func_4f2e50();
         unknown_func_4f2fc0();
     }
@@ -1536,10 +1536,10 @@ void HouseClass::Make_Ally(HouseClass *house, bool announce)
         if (unknown_54f0 == house->ArrayIndex) {
             unknown_54f0 = -1;
         }
-        if (unknown_a40774) {
+        if (ScenarioInit) {
             unknown_120 |= 1 << house->ArrayIndex;
         }
-        if (unknown_game_mode_a3d298 == 4 || !unknown_a40774) {
+        if (unknown_game_mode_a3d298 == 4 || !ScenarioInit) {
             if (Is_Human_Control() && Rules->Paranoid && !house->Type->MultiplayPassive && unknown_game_mode_a3d298 != 0) {
                 unknown_func_4ec5e0();
             }
@@ -1560,7 +1560,7 @@ void HouseClass::Make_Ally(HouseClass *house, bool announce)
                 unknown_messages_a3dc70.Add_Message(0, 0, buffer, Type->Color, 0x4046, (int)(Rules->MessageDelay * 900.0), 0);
                 if (announce) {
                     if (house->Is_Ally(this)) {
-                        if (!unknown_int_a3d548) {
+                        if (!MuteSWLaunches) {
                             if (unknown_player_a35db4->Is_Ally(house) && unknown_player_a35db4->Is_Ally(this)) {
                                 Speech_Play_Name("EVA_AllianceFormed", -1, -1);
                             } else {
@@ -1607,20 +1607,20 @@ void HouseClass::Make_Enemy(HouseClass *house, bool announce)
     unknown_func_4eeba0(1, house);
     if (Is_Ally(house)) {
         Allies &= ~(1 << house->ArrayIndex);
-        if (unknown_a40774) {
+        if (ScenarioInit) {
             unknown_120 &= !(1 << house->ArrayIndex);
         }
         unknown_func_4f3420();
         if (house->Is_Ally(this)) {
             house->Allies &= ~(1 << ArrayIndex);
             broken = true;
-            if (unknown_a40774) {
+            if (ScenarioInit) {
                 unknown_120 &= ~(1 << ArrayIndex);
             }
             house->unknown_func_4f3420();
             house->unknown_func_4eeba0(1, house);
         }
-        if (unknown_game_mode_a3d298 != 0 && !unknown_a40774 && unknown_134) {
+        if (unknown_game_mode_a3d298 != 0 && !ScenarioInit && unknown_134) {
             wchar_t buffer[80];
             swprintf(buffer, StringTable::Load_String("TXT_AT_WAR", 0, "D:\\Ra2\\House.CPP", 3272), UIName, house->UIName);
             unknown_messages_a3dc70.Add_Message(0, 0, buffer, Type->Color, 0x4046, (int)(Rules->MessageDelay * 900.0), 0);
@@ -2242,13 +2242,13 @@ void HouseClass::MPlayer_Defeated_004e77f0()
         } else unknown_flag_7d9fe8=false;
         Planning_End();
         Map.Unknown_0049CAC0(0);
-        unknown_int_a3d548=1;
+        MuteSWLaunches=1;
         Map.Unknown_0055A1F0();
         Map.Toggle_Radar(true);
         HiddenSurface->Fill(0);
         Map.Flag_To_Redraw(2);
         memset(unknown_flags_a3f118,1,sizeof(unknown_flags_a3f118));
-        if (Current_Dialog_Id_00735b20()==0x73) Map.Unknown_00634970((int)Unknown_00735B10());
+        if (Current_Dialog_Id_00735b20()==0x73) Map.Unknown_00634970((int)WS_Top_Window());
         if (unknown_house_a72d28!=unknown_player_a35db4) {
             swprintf(text,StringTable::Load_String("TXT_PLAYER_DEFEATED",0,"D:\\Ra2\\House.CPP",0x125f),UIName);
             unknown_session_a3d298.Messages.Add_Message(0,0,text,unknown_session_a3d298.Unknown_006715D0(unknown_a3d3b4),0x4046,(int)(Rules->MessageDelay*900),false);
@@ -2537,7 +2537,7 @@ void HouseClass::Sell_Wall(Cell const &cell, bool quiet)
                         Map.Radar_Background(cell);
                         Unknown_006D7C80(&Map[cell]);
                         Map.Update_Cell_Zone(cell);
-                        Map.Unknown_00566340(cell);
+                        Map.Update_Cell_Subzones(cell);
                     }
                 }
             }
@@ -4057,7 +4057,7 @@ class SideClass {
 public:
     static int __fastcall Find_Index(char const *name);   // 0x0067AF90
 };
-extern int unknown_a40774;                  // 0x00A40774
+extern int ScenarioInit;                  // 0x00A40774
 
 bool HouseClass::Is_Allowed_To_Ally(HouseClass *house)
 {
@@ -4067,7 +4067,7 @@ bool HouseClass::Is_Allowed_To_Ally(HouseClass *house)
     if (house->Type->Side == SideClass::Find_Index("Civilian") && unknown_game_mode_a3d298 != 0) {
         return false;
     }
-    if (unknown_a40774 != 0) {
+    if (ScenarioInit != 0) {
         return true;
     }
     if (unknown_13d) {
@@ -4156,7 +4156,7 @@ void HouseClass::Adjust_Power(int amount)
         Power += amount;
         unknown_func_4ec9b0();
         bool low = Power < Drain;
-        if (!unknown_a40774 && was_low != low) {
+        if (!ScenarioInit && was_low != low) {
             IConnectionPointContainer *container;
             QueryInterface(IID_IConnectionPointContainer, (void **)&container);
             IEnumConnectionPoints *points;
@@ -4199,7 +4199,7 @@ void HouseClass::Adjust_Drain(int amount)
     Drain += amount;
     unknown_func_4ec9b0();
     bool low = Power < Drain;
-    if (!unknown_a40774 && was_low != low) {
+    if (!ScenarioInit && was_low != low) {
         IConnectionPointContainer *container;
         QueryInterface(IID_IConnectionPointContainer, (void **)&container);
         IEnumConnectionPoints *points;
@@ -5147,7 +5147,7 @@ void HouseClass::Plan_Naval_Yard_Path_004eecb0(int node)
 // void HouseClass::Unknown_004EF5A0() (0x004EF5A0)
 // After the MCV deploys (UnitClass 0x006FDFC0): a computer house in a
 // multiplayer game runs 0x004EC5E0; a house without base nodes plans its
-// base (0x004EF890) with unknown_a40774 cleared.
+// base (0x004EF890) with ScenarioInit cleared.
 
 void HouseClass::Unknown_004EF5A0()
 {
@@ -5155,10 +5155,10 @@ void HouseClass::Unknown_004EF5A0()
         unknown_func_4ec5e0();
     }
     if (unknown_55f0.Nodes.Count() == 0) {
-        int saved = unknown_a40774;
-        unknown_a40774 = 0;
+        int saved = ScenarioInit;
+        ScenarioInit = 0;
         unknown_func_4ef890();
-        unknown_a40774 = saved;
+        ScenarioInit = saved;
     }
 }
 
@@ -6668,10 +6668,10 @@ void HouseClass::AI_Takeover()
     BaseCenter=Cell_Coord(center);
     if (Is_Network_Computer(this)) unknown_func_4ec5e0();
     if (unknown_55f0.Nodes.Count()==0) {
-        int saved_init=unknown_a40774;
-        unknown_a40774=0;
+        int saved_init=ScenarioInit;
+        ScenarioInit=0;
         unknown_func_4ef890();
-        unknown_a40774=saved_init;
+        ScenarioInit=saved_init;
     }
     unknown_55f0.Nodes[0].Cell=center;
     unknown_55f0.unknown_50=center;
@@ -7240,10 +7240,10 @@ void HouseClass::unknown_func_4f5be0()
     BaseCenter=Cell_Coord(center);
     if (!Is_Human_Control() && unknown_game_mode_a3d298!=0) unknown_func_4ec5e0();
     if (unknown_55f0.Nodes.Count()==0) {
-        int saved_initialization=unknown_a40774;
-        unknown_a40774=0;
+        int saved_initialization=ScenarioInit;
+        ScenarioInit=0;
         unknown_func_4ef890();
-        unknown_a40774=saved_initialization;
+        ScenarioInit=saved_initialization;
     }
     unknown_55f0.Nodes[0].Cell=center;
     unknown_55f0.unknown_50=center;

@@ -116,7 +116,7 @@ _unknown_name_a3d3a0	_unknown_session_a3d298	276	264	exact	unknown_name_a3d3a0	u
 _unknown_a3d3b4	_unknown_session_a3d298	296	284	exact	unknown_a3d3b4	unknown_session_a3d298	(anon).unknown_11c	int	int	12592
 _unknown_a3d3bc	_unknown_session_a3d298	304	292	exact	unknown_a3d3bc	unknown_session_a3d298	(anon).unknown_124	int	int	12592
 _DAT_00a3d548	_unknown_session_a3d298	700	688	compatible	DAT_00a3d548	unknown_session_a3d298	(anon).unknown_2b0	unsigned int	int	12592
-_unknown_int_a3d548	_unknown_session_a3d298	700	688	exact	unknown_int_a3d548	unknown_session_a3d298	(anon).unknown_2b0	int	int	12592
+_MuteSWLaunches	_unknown_session_a3d298	700	688	exact	MuteSWLaunches	unknown_session_a3d298	(anon).unknown_2b0	int	int	12592
 _unknown_last_nickname_slot_a3d554	_unknown_session_a3d298	712	700	exact	unknown_last_nickname_slot_a3d554	unknown_session_a3d298	(anon).LastNickSlot	int	int	12592
 _unknown_max_players_a3d558	_unknown_session_a3d298	716	704	range	unknown_max_players_a3d558	unknown_session_a3d298	(anon).unknown_2c0	int	char[4]	12592
 _unknown_team_count_a3d558	_unknown_session_a3d298	716	704	range	unknown_team_count_a3d558	unknown_session_a3d298	(anon).unknown_2c0	int	char[4]	12592
@@ -243,5 +243,5 @@ _unknown_session_a3d2c4	_unknown_session_a3d298	56	44	range	unknown_session_a3d2
 _unknown_session_a3d340	_unknown_session_a3d298	180	168	range	unknown_session_a3d340	unknown_session_a3d298	(anon).unknown_a8	int	_Bool	12592
 _unknown_a3d29c	_unknown_session_a3d298	8	4	compatible	unknown_a3d29c	unknown_session_a3d298	(anon).(anon).Type.Mode	UnknownA3D29CView*	MultiplayerGameMode *	12592
 _unknown_session_a3d29c	_unknown_session_a3d298	8	4	compatible	unknown_session_a3d29c	unknown_session_a3d298	(anon).(anon).Type.Mode	UnknownSessionA3D29C*	MultiplayerGameMode *	12592
-_unknown_connection_a409c4	_unknown_ipx_manager_a40978	120	76	compatible	unknown_connection_a409c4	unknown_ipx_manager_a40978	base:class ConnManClass.unknown_4c	ConnectionClass*	IPXGlobalConnClass *	232
+_PacketRouterConnection	_unknown_ipx_manager_a40978	120	76	compatible	PacketRouterConnection	unknown_ipx_manager_a40978	base:class ConnManClass.unknown_4c	ConnectionClass*	IPXGlobalConnClass *	232
 _unknown_profile_b28cc4	_unknown_profile_ptr_b28cc0	8	4	compatible	unknown_profile_b28cc4	unknown_profile_ptr_b28cc0	base:class rc_ptr_base.(vptr).Pointer	PlayerProfile*	ReferenceCounted *	16

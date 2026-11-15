@@ -470,10 +470,10 @@ void ParasiteClass::Detach(AbstractClass *target, bool all)
             return;
         }
         CoordStruct coord = Unknown_00607C30();
-        unknown_a40774++;
+        ScenarioInit++;
         if (coord != unknown_geometry_l) {
             if (Owner->Unlimbo(&coord, Dir_To_256(unknown_28->unknown_2e0.Current()))) {
-                unknown_a40774--;
+                ScenarioInit--;
                 if (Owner->unknown_381 && Owner->House->Is_Player_Control()) {
                     Owner->unknown_381 = false;
                     Owner->unknown_slot80();
@@ -493,7 +493,7 @@ void ParasiteClass::Detach(AbstractClass *target, bool all)
                 return;
             }
         }
-        unknown_a40774--;
+        ScenarioInit--;
         Owner->Strength = 0;
         Owner->Delete_Me();
         unknown_28 = 0;

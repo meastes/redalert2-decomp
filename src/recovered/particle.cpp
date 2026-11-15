@@ -867,7 +867,7 @@ int ParticleClass::Shape_Number()
             Point2D to;
             TacticalMap->Coord_To_Pixel(unknown_e4, from);
             TacticalMap->Coord_To_Pixel(unknown_d8, to);
-            int direction = Unknown_00721DB0(from, to);
+            int direction = Facing_Between_Points(from, to);
             if (direction == 2 || direction == 6) {
                 return unknown_11e + Class->EndStateAI * 2;
             }

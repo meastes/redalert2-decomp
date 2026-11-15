@@ -1399,7 +1399,7 @@ void DisplayClass::Mouse_Left_Release(CoordStruct const &coord, Cell const &cell
                             else OutList.Add(EventClass(unknown_player_a35db4->ArrayIndex, 1, TargetClass(object)));
                         }
                     } else if (action == 0x3c) {
-                        if (unknown_int_a3d548 == 0) {
+                        if (MuteSWLaunches == 0) {
                             CoordStruct point = cell.As_Coord(Map[cell].unknown_11b * unknown_height_step_852948);
                             unknown_object_84e8d0.Unknown_0042E370(unknown_player_a35db4->ArrayIndex, point, -1);
                         }

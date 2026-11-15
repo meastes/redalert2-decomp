@@ -1648,7 +1648,7 @@ bool TActionClass::unknown_center_on_waypoint(HouseClass *house, ObjectClass *ob
 bool TActionClass::unknown_func_6b1c80(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
     TacticalMap->unknown_c0 = Rules->ZoomInFactor;
-    unknown_flag_a40d44 = true;
+    IgnoreInput = true;
     WWKeyboard->Clear();
     WWMouse->Hide_Mouse();
     Map.Abort_Drag_Select();
@@ -1666,7 +1666,7 @@ bool TActionClass::unknown_func_6b1d00(HouseClass *house, ObjectClass *object, T
 {
     TacticalMap->unknown_c0 = 1.0;
     WWKeyboard->Clear();
-    unknown_flag_a40d44 = unknown_id_source_a3d290->unknown_2306;
+    IgnoreInput = unknown_id_source_a3d290->unknown_2306;
     WWMouse->Show_Mouse();
     Map.Flag_To_Redraw(0);
     Map.Render();
@@ -2428,7 +2428,7 @@ bool TActionClass::unknown_func_6b2f50(HouseClass *house, ObjectClass *object, T
 
 bool TActionClass::unknown_func_6b2f90(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
-    Unknown_0065C1F0(Data.Value);
+    Hold_Scenario(Data.Value);
     return true;
 }
 
