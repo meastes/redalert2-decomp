@@ -15,7 +15,7 @@
     "?Get_Buffer_Ptr@ZBuffer@@QAEPAGUPoint2D@@@Z": "00411230",
     "?AlphaBuffer@@3PAVZBuffer@@A": "008315B4",
     "?unknown_rect_839630@@3VRect@@A": "00839630",
-    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "?TacticalMap@@3PAVTactical@@A": "0083996C",
     "_unknown_empty_rect": "0083C600",
     "_?_tilemask@?1??Draw_In_Area@AlphaShapeClass@@SIXABUPoint2D@@ABVRect@@@Z@4QBEB": "0079B850"
    },
@@ -40,7 +40,7 @@
     "?Get_Buffer_Offset@ABuffer@@QAEPAGUPoint2D@@@Z": "00411230",
     "?AlphaBuffer@@3PAVABuffer@@A": "008315B4",
     "?unknown_rect_839630@@3VRect@@A": "00839630",
-    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "?TacticalMap@@3PAVTactical@@A": "0083996C",
     "_unknown_empty_rect": "0083C600"
    },
    "non_exact": {
@@ -200,7 +200,7 @@
     "?Map@@3VMouseClass@@A": "008324E0",
     "?WWMouse@@3PAVMouse@@A": "00839C68",
     "?unknown_rect_839630@@3VRect@@A": "00839630",
-    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "?TacticalMap@@3PAVTactical@@A": "0083996C",
     "?unknown_a40d13@@3_NA": "00A40D13",
     "?Click_Cell_Calc@RadarClass@@QAE?AVCell@@ABUPoint2D@@@Z": "0062FBD0",
     "?Pixel_To_Cell@Tactical@@QAE?AVCell@@ABUPoint2D@@@Z": "006A6BD0",
@@ -685,7 +685,7 @@
     "??GRectPoint2D@@QBE?AU0@ABU0@@Z": "0047D040",
     "??0Rect@@QAE@ABURectPoint2D@@HH@Z": "00453E40",
     "?Register_Dirty_Area@Tactical@@QAEXVRect@@_N@Z": "006A3020",
-    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "?TacticalMap@@3PAVTactical@@A": "0083996C",
     "?unknown_rect_839630@@3VRect@@A": "00839630",
     "?Radar_Background@RadarClass@@QAEXABVCell@@@Z": "00631570",
     "?Zone_Reset@MapClass@@QAEHXZ": "0054EBD0",
@@ -1233,7 +1233,7 @@
     "?Unknown_00672F10@UnknownSessionState@@QAEEXZ": "00672F10",
     "?unknown_7add6c@OwnerDraw@@3HA": "007ADD6C",
     "?unknown_7add78@OwnerDraw@@3HA": "007ADD78",
-    "?unknown_8523e0@@3HA": "008523E0",
+    "?VideoModeWidth@@3HA": "008523E0",
     "?unknown_screen_heights_7add74@@3PAHA": "007ADD74",
     "?Is_Listed_Kind_5e0da0@OwnerDraw@@YI_NH@Z": "005E0DA0",
     "__imp__GetParent@4": "0079A500",
@@ -1895,7 +1895,7 @@
    "symbol": "?unknown_6c9df0@TechnoClass@@QAEPAVLaserDrawClass@@PAVAbstractClass@@HPAVWeaponTypeClass@@ABUCoordStruct@@@Z",
    "references": {
     "_unknown_geometry_l": "00AC0188",
-    "?unknown_tactical_83996c@@3PAVTactical@@A": "0083996C",
+    "?TacticalMap@@3PAVTactical@@A": "0083996C",
     "?Coord_To_Pixel_Absolute@Tactical@@QAE?AUPoint2D@@ABUCoordStruct@@@Z": "006A27A0",
     "??0LaserDrawClass@@QAE@UCoordStruct@@0H_NVRGBClass@@22H11MM@Z": "00533110"
    },
