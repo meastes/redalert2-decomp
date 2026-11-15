@@ -835,6 +835,14 @@ erosion of the four passes' union, the 1x render's own pixels kept) so they are 
 
 ### Original saves (C6, roadmap (d))
 
+End state (user, 2026-11-14): original-format saves only, as in the Outpost 2 port; the port's own
+save container is dropped. Until then RA2_NATIVE_SAVE_FORMAT=original is a temporary switch (no
+Enhancements row). The container goes once the functional proof (written saves load and play in the
+port on Mac, Windows and iOS and in the installed game on real Windows; Mac-to-iPhone transfer carries
+original-format saves) passes; that release still loads port-format saves so they can be re-saved in
+the original format, then the reader is removed.
+
+
 The user's saves from the original game (base RA2, internal version 0x288CC) are
 read in place, never copied or written. `port/src/storage.cpp` reads a compound
 file (the format ole32's StgCreateDocfile wrote) read only: the root storage's
