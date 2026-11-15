@@ -21,8 +21,11 @@ extern const char launcher_expected_message_007d52b8[] = "UIDATA,3DDATA,MAPS";
 // After the port has filled the YR globals from gamemd.exe (main.cpp, before WinMain): the YR
 // units' static initialisers, which defer_initializers.py took out of dyld's list, in link order
 // (the units' order), as the original's _initterm ran them with its data in place.
+void yr_construct_globals();   // yr_globals.cpp
+
 void ra2_native_original_records()
 {
+    yr_construct_globals();
     unsigned long size = 0;
     uint8_t *start = getsectiondata(&_mh_execute_header, "__DATA", "__yr_init_func", &size);
     typedef void (*Initialiser)(void);
