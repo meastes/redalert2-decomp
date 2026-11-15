@@ -3018,7 +3018,9 @@
    "exact": false,
    "file": "native/link/behaviour_r3_mapgen.cpp",
    "source": "TibSun mapgen.cpp MapRegionClass::Split_Region; RA2 differences from inventory/decompiled/0056ef20.c",
-   "notes": "Scout1209 (r3): heap tie order; an empty height list keeps the height (the original indexes past it)"
+   "notes": "Scout1209 (r3): heap tie order; an empty height list keeps the height (the original indexes past it)",
+   "behaviour_verdict": "same except the empty height list guard (the original reads past an empty list): the heap's insert and sift-down compare strictly as the original's (0x0056F14D, 0x0058F090)",
+   "behaviour_checked_by": "C16 audit 2026-11-15: static check of the heap against the original's instructions; not reached in the coverage runs"
   },
   {
    "entry": "0x006F7020",
