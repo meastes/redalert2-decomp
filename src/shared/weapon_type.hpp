@@ -110,7 +110,7 @@ public:
     bool unknown_123;                       // +0x123
     char unknown_124;                       // +0x124 "LaserDuration"
     bool unknown_125;                       // +0x125
-    bool unknown_126;                       // +0x126
+    bool AreaFire;                       // +0x126
     bool unknown_127;                       // +0x127
     bool unknown_128;                       // +0x128
     bool unknown_129;                       // +0x129

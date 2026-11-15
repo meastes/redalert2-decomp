@@ -205,7 +205,7 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
             if (cell_variation != 0) {
                 IsometricTileTypeClass const * next = this;
                 do {
-                    next = (IsometricTileTypeClass const *)next->unknown_28c;
+                    next = (IsometricTileTypeClass const *)next->NextTileTypeInSet;
                 } while (--cell_variation != 0);
                 if (next != this) {
                     next->Draw_Tile(drawer, subtile, surface, x, y, cliprect, height, brightness, use_z, 0, fill, depth_only, fog, fog_color);

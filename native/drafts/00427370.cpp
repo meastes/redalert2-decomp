@@ -188,7 +188,7 @@ PathStruct *AStarClass::Find_Path_Regular(Cell const &from, Cell const &to, Foot
     if (foot->Techno_Type_Class()->IsTrain) {
         is_train = true;
         for (face = 0; face <= 8; face++) {
-            int facing_diff = Dir_To_8(foot->unknown_2e0.Current()) - face;
+            int facing_diff = Dir_To_8(foot->PrimaryFacing.Current()) - face;
             int abs_diff = abs(facing_diff);
             if (abs_diff > 2 && abs_diff < 6 && face != 8) {
                 CellClass *&neighbor = from_pptr[_offsets[face]];

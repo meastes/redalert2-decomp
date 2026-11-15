@@ -103,7 +103,7 @@ void WalkLocomotionClass::unknown_71e220(bool first_pass)
                             LinkedTo->unknown_53c--;
                         } else {
                             if (LinkedTo->unknown_57a) {
-                                Voc_Play(Rules->unknown_620, 1.0f, 0x2000, 0);
+                                Voc_Play(Rules->ScoldSound, 1.0f, 0x2000, 0);
                             }
                             LinkedTo->unknown_57a = false;
                             Cell dest = unknown_1c.As_Cell();
@@ -200,7 +200,7 @@ void WalkLocomotionClass::unknown_71e220(bool first_pass)
                     if (move == 2) {
                         if (!LinkedTo->unknown_5a1) {
                             LinkedTo->unknown_5a1 = true;
-                            LinkedTo->unknown_558 = Rules->unknown_13d0;
+                            LinkedTo->unknown_558 = Rules->BlockagePathDelay;
                         }
                         if (LinkedTo->unknown_530 != 0) {
                             return;

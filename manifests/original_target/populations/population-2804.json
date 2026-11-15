@@ -4,8 +4,8 @@
     "id": "population-2804",
     "inventory_sha256": "e5282bf2c831073c0c4bd9724068076d0a8c094299ab15c9cac43d8d94dc2c64",
     "gaps_sha256": "1080f45ddeb65f9675feeff2aaced6582ddfcafd39fec1adafcabc34aa7fd204",
-    "historical_population_sha256": "289a52a2ee366a39bf85082fac88fc5b8252291a70b8fc945d9088b13f9fbc12",
-    "historical_acceptance_sha256": "4766cc2fa3e0284bb77f8bd48821ee17173eb1ae3ca2c64f2b6a927fdeb61ecd"
+    "historical_population_sha256": "8e4769244967afe43378a3c22a9d21a2e406890060e43616a4f723fb431cde3a",
+    "historical_acceptance_sha256": "0afc0ab9318b3aa63fbd43e612408b6f6dfc1471c14a5e90bb51a926a69731ef"
   },
   "references": {
     "?Clamp_To_Tactical_Rect@Tactical@@QAE_NPAUPoint2D@@@Z": 6982784,
@@ -6672,7 +6672,7 @@
           "resolved": 24931
         }
       ],
-      "source_sha256": "00797fce5e3be6a038efca145cc05ca21548723558b09f5cb0d71bc87ba3485a",
+      "source_sha256": "9d2eee402a464184f2d35bab6c54e2d9123057b87649d7014f564ed867f37993",
       "source": "src/recovered/classes/Tactical/AI.cpp",
       "population": "population-2804",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",

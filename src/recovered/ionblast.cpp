@@ -247,7 +247,7 @@ void IonBlastClass::AI()
                                 to_blast.Z = (float)(blast_coord.Z - occupier_coord.Z);
                                 Vector3 flat = to_blast;
 
-                                double facing_rad = (double)((short)foot->unknown_2e0.Current().Raw - 0x3FFF) * -9.587672516830327e-05;
+                                double facing_rad = (double)((short)foot->PrimaryFacing.Current().Raw - 0x3FFF) * -9.587672516830327e-05;
                                 float facing_sin = (float)unknown_sin_4ba480(facing_rad);
                                 Vector3 facing;
                                 facing.X = (float)unknown_cos_4ba4d0(facing_rad);

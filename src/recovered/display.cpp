@@ -144,7 +144,7 @@ DisplayClass::TacticalClass DisplayClass::TacButton;
 DisplayClass::DisplayClass()
     : unknown_1170(unknown_geometry_k), unknown_1174(0, 0), unknown_1178(0), unknown_117c(false),
       unknown_117d(false), unknown_117e(unknown_geometry_k), unknown_1182(0, 0), unknown_1188(0),
-      unknown_118c(0), unknown_1190(0), unknown_1194(-1), unknown_1198(false), unknown_119c(0),
+      CopyPendingObjectPtr(0), CopyPendingObject(0), CopyPendingHouse(-1), unknown_1198(false), unknown_119c(0),
       PendingObjectPtr(0), PendingObject(0), unknown_11a8(-1), unknown_11ac(false), unknown_11ad(false),
       unknown_11ae(false), unknown_11af(false), unknown_11b0(false), unknown_11b4(-1), unknown_11b8(0),
       unknown_11bc(0), unknown_11c0(0), unknown_11c4(0), WaypointColor(0, 0, 0), unknown_11cb(false), unknown_11cc(false), unknown_11cd(false), unknown_11d0(0, 0),
@@ -1324,12 +1324,12 @@ void DisplayClass::Mouse_Left_Release(CoordStruct const &coord, Cell const &cell
             else placed = pending->Kind_Of() == 6 ? static_cast<BuildingClass *>(pending) : 0;
             Unknown_006F8A20(placed);
             if (!Debug_Map) {
-                unknown_1190 = PendingObject;
-                unknown_118c = PendingObjectPtr;
+                CopyPendingObject = PendingObject;
+                CopyPendingObjectPtr = PendingObjectPtr;
                 unknown_117e = cell;
                 unknown_1182 = unknown_1174;
                 unknown_1188 = unknown_1178;
-                unknown_1194 = unknown_11a8;
+                CopyPendingHouse = unknown_11a8;
                 if (PendingObject) Map.Set_Cursor_Shape(PendingObject->Occupy_List(true));
                 Map.Unknown_00498F10(0);
                 Map.PendingObjectPtr = 0;
@@ -1342,7 +1342,7 @@ void DisplayClass::Mouse_Left_Release(CoordStruct const &coord, Cell const &cell
     } else {
         int continue_select = 0;
         if (unknown_11cb) {
-            TacticalMap->unknown_d7d = true;
+            TacticalMap->IsToRedraw = true;
             if (!WWKeyboard->Down(0x10)) {
                 if (TacticalMap->Rubber_Band_Contains_Selectable()) Clear_Selected_Objects_00482bc0();
                 else continue_select = 1;
@@ -1810,7 +1810,7 @@ void DisplayClass::Mouse_Left_Held(Point2D const &xy)
         }
         Point2D point(x, y);
         if (point != unknown_11d8) {
-            TacticalMap->unknown_d7d = true;
+            TacticalMap->IsToRedraw = true;
             TacticalMap->Modify_Rubber_Band(point);
         }
     } else if (unknown_11cc) {
@@ -1820,7 +1820,7 @@ void DisplayClass::Mouse_Left_Held(Point2D const &xy)
             unknown_11cb = true;
             unknown_11cc = false;
             if (!unknown_11af && !unknown_11b0) {
-                TacticalMap->unknown_d7d = true;
+                TacticalMap->IsToRedraw = true;
                 TacticalMap->Start_Rubber_Band(start);
                 Map.Override_Mouse_Shape(0, false);
             }

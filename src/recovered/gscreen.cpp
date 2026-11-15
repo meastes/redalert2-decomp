@@ -279,7 +279,7 @@ void GScreenClass::Init_IO()
 void GScreenClass::Flag_To_Redraw(int flags)
 {
     if (TacticalMap != 0) {
-        TacticalMap->unknown_d7d = true;
+        TacticalMap->IsToRedraw = true;
     }
     if (flags) {
         if (IsToRedraw != 2) {

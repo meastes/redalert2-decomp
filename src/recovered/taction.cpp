@@ -531,7 +531,7 @@ bool TActionClass::unknown_set_session_flag_222b(HouseClass *house, ObjectClass 
 
 bool TActionClass::unknown_set_session_flag_222a(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
-    unknown_id_source_a3d290->unknown_222a = Data.Boolean;
+    unknown_id_source_a3d290->IsTibGrowth = Data.Boolean;
     return true;
 }
 
@@ -635,15 +635,15 @@ bool TActionClass::unknown_player_4e82c0(HouseClass *house, ObjectClass *object,
 bool TActionClass::TAction_DAMAGE(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
     int damage = 100;
-    Unknown_0047E2C0(Waypoint_As_Coord(), damage, 0, Rules->unknown_c74, 1);
+    Unknown_0047E2C0(Waypoint_As_Coord(), damage, 0, Rules->C4Warhead, 1);
     damage = 100;
-    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(85, 85, 0), damage, 0, Rules->unknown_c74, 1);
+    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(85, 85, 0), damage, 0, Rules->C4Warhead, 1);
     damage = 100;
-    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(-85, 85, 0), damage, 0, Rules->unknown_c74, 1);
+    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(-85, 85, 0), damage, 0, Rules->C4Warhead, 1);
     damage = 100;
-    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(85, -85, 0), damage, 0, Rules->unknown_c74, 1);
+    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(85, -85, 0), damage, 0, Rules->C4Warhead, 1);
     damage = 100;
-    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(-85, -85, 0), damage, 0, Rules->unknown_c74, 1);
+    Unknown_0047E2C0(Waypoint_As_Coord() + CoordStruct(-85, -85, 0), damage, 0, Rules->C4Warhead, 1);
     bool valid_waypoint = unknown_id_source_a3d290->Is_Valid_Waypoint(Data.Value);
     if (valid_waypoint) {
         Cell spot = unknown_id_source_a3d290->Get_Waypoint_Location(Data.Value);
@@ -665,7 +665,7 @@ bool TActionClass::TAction_DAMAGE(HouseClass *house, ObjectClass *object, Trigge
 
 bool TActionClass::unknown_explosion_50_at_waypoint(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
-    Unknown_0047F600(unknown_id_source_a3d290->Waypoint_Coord(Data.Value), 50, Rules->unknown_c74, 0, 0);
+    Unknown_0047F600(unknown_id_source_a3d290->Waypoint_Coord(Data.Value), 50, Rules->C4Warhead, 0, 0);
     return true;
 }
 
@@ -675,7 +675,7 @@ bool TActionClass::unknown_explosion_50_at_waypoint(HouseClass *house, ObjectCla
 
 bool TActionClass::unknown_explosion_100_at_waypoint(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
-    Unknown_0047F600(unknown_id_source_a3d290->Waypoint_Coord(Data.Value), 100, Rules->unknown_c74, 0, 0);
+    Unknown_0047F600(unknown_id_source_a3d290->Waypoint_Coord(Data.Value), 100, Rules->C4Warhead, 0, 0);
     return true;
 }
 
@@ -685,7 +685,7 @@ bool TActionClass::unknown_explosion_100_at_waypoint(HouseClass *house, ObjectCl
 
 bool TActionClass::unknown_explosion_300_at_waypoint(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
-    Unknown_0047F600(unknown_id_source_a3d290->Waypoint_Coord(Data.Value), 300, Rules->unknown_c74, 0, 0);
+    Unknown_0047F600(unknown_id_source_a3d290->Waypoint_Coord(Data.Value), 300, Rules->C4Warhead, 0, 0);
     return true;
 }
 
@@ -1449,7 +1449,7 @@ bool TActionClass::TAction_DESTROY_OBJECT(HouseClass *house, ObjectClass *object
             if (techno->Strength > 0 && techno->IsActive && techno->unknown_74 && !techno->unknown_76 && techno->unknown_34 != 0
                 && techno->unknown_34->Is_Trigger_Attached(trigger)) {
                 int damage = techno->Strength;
-                techno->Take_Damage(&damage, 0, Rules->unknown_c74, 0, true, 0);
+                techno->Take_Damage(&damage, 0, Rules->C4Warhead, 0, true, 0);
                 killed = true;
                 again = true;
                 index--;

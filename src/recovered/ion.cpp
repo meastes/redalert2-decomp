@@ -358,7 +358,7 @@ void __fastcall Unknown_0051F930(int duration, int deferment, Cell cell, HouseCl
         }
     }
     if (unknown_player_a35db4 != 0) {
-        unknown_player_a35db4->unknown_5669 = true;
+        unknown_player_a35db4->RecalcRadar = true;
     }
     if (unknown_dominator_state_a5193c != 1) {
         unknown_id_source_a3d290->unknown_22b0 = unknown_id_source_a3d290->IonAmbient;
@@ -675,7 +675,7 @@ void Unknown_00520770()
             unknown_id_source_a3d290->unknown_22e8 * 1000 / 100,
             unknown_id_source_a3d290->unknown_22ec * 1000 / 100, true);
     } else if (StormActive) {
-        unknown_player_a35db4->unknown_5669 = true;
+        unknown_player_a35db4->RecalcRadar = true;
         unknown_id_source_a3d290->unknown_22b0 = unknown_id_source_a3d290->IonAmbient;
         Set_Lighting_00520B00(unknown_id_source_a3d290->IonRed * 1000 / 100,
             unknown_id_source_a3d290->IonGreen * 1000 / 100,

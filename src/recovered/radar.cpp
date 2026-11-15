@@ -2173,7 +2173,7 @@ void RadarClass::Set_Radar_State(bool on, bool sound)
             unknown_14a8 = 3;
             unknown_14bc.Unknown_00406070();
             if (sound) {
-                Voc_Play(Rules->unknown_610, 1.0f, 0x2000, 0);
+                Voc_Play(Rules->RadarOn, 1.0f, 0x2000, 0);
             }
             Debug_Printf("Radar: ACTIVATING\n");
         }
@@ -2181,7 +2181,7 @@ void RadarClass::Set_Radar_State(bool on, bool sound)
         unknown_14bc.Unknown_00406070();
         unknown_14a8 = 2;
         if (sound) {
-            Voc_Play(Rules->unknown_614, 1.0f, 0x2000, 0);
+            Voc_Play(Rules->RadarOff, 1.0f, 0x2000, 0);
         }
         Debug_Printf("Radar: DEACTIVING\n");
     }
@@ -2523,7 +2523,7 @@ void RadarClass::Update_Transmission()
         }
         Radar_Activate(3, false);
         unknown_14bc.Unknown_00406070();
-        unknown_14bc.Unknown_00406100(Voc_Play(Rules->unknown_618, 1.0f, 0x2000, 0), 0);
+        unknown_14bc.Unknown_00406100(Voc_Play(Rules->MovieOn, 1.0f, 0x2000, 0), 0);
         Set_Frame_Rate_Limit(Rules->DetailMinFrameRateMovie);
         break;
     }
@@ -2580,7 +2580,7 @@ void RadarClass::Play_Movie()
         if (has) {
             Debug_Printf("Radar: Next movie.\n");
             unknown_14bc.Unknown_00406070();
-            unknown_14bc.Unknown_00406100(Voc_Play(Rules->unknown_618, 1.0f, 0x2000, 0), 0);
+            unknown_14bc.Unknown_00406100(Voc_Play(Rules->MovieOn, 1.0f, 0x2000, 0), 0);
             unknown_14a8 = 4;
             unknown_14f8 = 25;
         }

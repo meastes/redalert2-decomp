@@ -1069,7 +1069,7 @@ void __fastcall Draw_Type_Details_004a97b0(Surface *background, ConvertClass *co
         if (type->Get_Weapon(0)->WeaponType)
             swprintf(armament,type_armament_format_007d6238,(char const *)type->Get_Weapon(0)->WeaponType->Name);
         else swprintf(armament,type_armament_none_007d6218);
-        swprintf(armor,type_armor_format_007d6204,ArmorNames[type->unknown_9c]);
+        swprintf(armor,type_armor_format_007d6204,ArmorNames[type->Armor]);
         ColorScheme *scheme;
         if(show_cost) scheme=Fetch_Scheme_By_Name(type_green_scheme_007d61fc,1);
         else scheme=Fetch_Scheme_By_Name(type_red_scheme_007d61f8,1);

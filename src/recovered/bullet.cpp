@@ -1023,7 +1023,7 @@ void BulletClass::unknown_func_462110(CoordStruct const &position)
     } else if (WH->Temporal) {
         if (Owner != 0 && Target != 0) {
             TechnoClass *target = Bullet_Target_Techno(Target);
-            Owner->unknown_208->Unknown_006E27B0(target);
+            Owner->TemporalImUsing->Unknown_006E27B0(target);
         }
     } else if (WH->BombDisarm) {
         if (Target != 0 && Target->AbstractFlags.IsObject) {

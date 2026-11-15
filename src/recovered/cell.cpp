@@ -265,7 +265,7 @@ CellClass::CellClass() :
     unknown_4c(0),
     unknown_50(-1),
     unknown_54(-1),
-    unknown_58(-1),
+    BridgeInfType(-1),
     unknown_5c(-1),
     unknown_60(-1),
     unknown_64(-1),
@@ -441,11 +441,11 @@ void CellClass::Cell_Color(RGBClass &lowcolor, RGBClass &highcolor) const
     }
 
     IsometricTileTypeClass *next = itype->Next_Tile_From_Set(tile);
-    if (next->unknown_a4 == 0 && next->unknown_2c4) {
+    if (next->ImageData == 0 && next->IsFileLoaded) {
         next->Load_Tile_Image();
     }
 
-    IsoTileImageStruct const *image = (IsoTileImageStruct const *)next->unknown_a4;
+    IsoTileImageStruct const *image = (IsoTileImageStruct const *)next->ImageData;
     if (image->Tiles[(unsigned char)unknown_11a] != 0) {
         IsoTileCellStruct const *record = (IsoTileCellStruct const *)image->Tiles[(unsigned char)unknown_11a];
         RGBClass lowest(record->LowRed, record->LowGreen, record->LowBlue);
@@ -1062,7 +1062,7 @@ void CellClass::Destroy_Bridge()
         ObjectClass *occupier = OccupierPtr;
         while (occupier != 0) {
             ObjectClass *next = occupier->unknown_30;
-            occupier->Take_Damage(&occupier->Strength, 0, Rules->unknown_c74, 0, true, true);
+            occupier->Take_Damage(&occupier->Strength, 0, Rules->C4Warhead, 0, true, true);
             occupier = next;
         }
 
@@ -1386,7 +1386,7 @@ bool CellClass::Draw_Placement_Cursor(Point2D const &pixel, Rect const &rect, bo
 
     bool ok = false;
     if ((unknown_12c & 2) != 0 || (unknown_12c & 4) != 0) {
-        ObjectTypeClass const *pending = (unknown_12c & 2) ? (ObjectTypeClass const *)Map.PendingObject : (ObjectTypeClass const *)Map.unknown_1190;
+        ObjectTypeClass const *pending = (unknown_12c & 2) ? (ObjectTypeClass const *)Map.PendingObject : (ObjectTypeClass const *)Map.CopyPendingObject;
         int loco = -1;
         if (pending != 0 && pending->Kind_Of() == 7) {
             loco = ((BuildingTypeClass const *)pending)->SpeedType;
@@ -2385,7 +2385,7 @@ void CellClass::Incoming(void const *threat, bool forced, bool nokidding, bool a
     for (int i = 0; i < objs.Count(); i++) {
         TechnoClass *techno = objs[i]->As_Techno();
         if (elite || nokidding || Rules->unknown_1431
-            || (techno != 0 && (techno->unknown_6d7910(3) || techno->House->unknown_194 >= Rules->IQScatter))) {
+            || (techno != 0 && (techno->unknown_6d7910(3) || techno->House->IQ >= Rules->IQScatter))) {
             objs[i]->Scatter(*(CoordStruct const *)threat, forced, nokidding);
         }
     }
@@ -2446,7 +2446,7 @@ int CellClass::Tiberium_Adjust(bool pregame)
                     count++;
                 }
             }
-            OverlayData = unknown_tiberium_stage_7d2c10[count % unknown_TiberiumClass_list_00ac0b30[tiberium]->unknown_e4];
+            OverlayData = unknown_tiberium_stage_7d2c10[count % unknown_TiberiumClass_list_00ac0b30[tiberium]->FrameCount];
             return (OverlayData + 1) * value;
         }
     }
@@ -2721,15 +2721,15 @@ crate_money:
                 damage = data;
                 {
                     int d = damage;
-                    object->Take_Damage(&d, 0, Rules->unknown_c74, 0, true, 0);
+                    object->Take_Damage(&d, 0, Rules->C4Warhead, 0, true, 0);
                 }
                 {
                 for (int i = 0; i < 5; i++) {
                     CoordStruct frag_coord = Coord_Scatter(Ground_Coord(), Random_Pick(0, 2 * 256), false);
-                    Unknown_0047E2C0(frag_coord, damage, (TechnoClass *)0, Rules->unknown_c74, true);
-                    AnimTypeClass *anim = Select_Damage_Anim(damage, Rules->unknown_c74, 0, &frag_coord);
+                    Unknown_0047E2C0(frag_coord, damage, (TechnoClass *)0, Rules->C4Warhead, true);
+                    AnimTypeClass *anim = Select_Damage_Anim(damage, Rules->C4Warhead, 0, &frag_coord);
                     new AnimClass(anim, frag_coord, 0, 1, 0x2600, Get_Explosion_Z_0047fcc0(frag_coord));
-                    Unknown_0047F600(frag_coord, damage, Rules->unknown_c74, 0, 0);
+                    Unknown_0047F600(frag_coord, damage, Rules->C4Warhead, 0, 0);
                 }
                 }
                 break;
@@ -2790,7 +2790,7 @@ crate_money:
                     ObjectClass *obj = unknown_list_832470[i];
                     if (obj != 0 && object->Is_Techno() && object->House == obj->Owning_House()) {
                         int damage = obj->Strength - obj->Class_Of()->MaxStrength;
-                        obj->Take_Damage(&damage, 0, Rules->unknown_c74, 0, true, 1);
+                        obj->Take_Damage(&damage, 0, Rules->C4Warhead, 0, true, 1);
                     }
                 }
                 }
@@ -3006,7 +3006,7 @@ bool CellClass::Is_Bridge_Here() const
 
 bool CellClass::Can_Tiberium_Grow() const
 {
-    if (!unknown_id_source_a3d290->unknown_222a) {
+    if (!unknown_id_source_a3d290->IsTibGrowth) {
         return false;
     }
     int tiberium = OverlayClass::To_Tiberium(OverlayIndex);
@@ -3017,7 +3017,7 @@ bool CellClass::Can_Tiberium_Grow() const
     if (unknown_11c) {
         return false;
     }
-    if (OverlayData >= type->unknown_e4 - 1) {
+    if (OverlayData >= type->FrameCount - 1) {
         return false;
     }
     if (type->unknown_b0 < 0.00001) {
@@ -3064,11 +3064,11 @@ bool CellClass::Can_Tiberium_Spread() const
 
 bool CellClass::Grow_Tiberium()
 {
-    if (unknown_id_source_a3d290->unknown_222a) {
+    if (unknown_id_source_a3d290->IsTibGrowth) {
         int tiberium = OverlayClass::To_Tiberium(OverlayIndex);
         if (tiberium != -1) {
             TiberiumClass *type = unknown_TiberiumClass_list_00ac0b30[tiberium];
-            if (!unknown_11c && OverlayData < type->unknown_e4 - 1 && !(type->unknown_b0 < 0.00001)) {
+            if (!unknown_11c && OverlayData < type->FrameCount - 1 && !(type->unknown_b0 < 0.00001)) {
                 int type_index = OverlayClass::To_Tiberium(OverlayIndex);
                 return Place_Tiberium(type_index, 1);
             }
@@ -4523,7 +4523,7 @@ bool CellClass::Can_Burrow_Here()
     if (!Map.Unknown_0055A740(this, true)) {
         return true;
     }
-    if ((IsoTileIndex >= 0 && IsoTileIndex < IsoTileTypes.Count() && !IsoTileTypes[IsoTileIndex]->unknown_2d5)
+    if ((IsoTileIndex >= 0 && IsoTileIndex < IsoTileTypes.Count() && !IsoTileTypes[IsoTileIndex]->IsAllowBurrowing)
         || unknown_11c || (unknown_140 & 0x500) != 0) {
         return false;
     }
@@ -4620,7 +4620,7 @@ void Leaf_47c390::get(unsigned int a1) { unsigned int self = (unsigned int)this;
 bool CellClass::Place_Tiberium(int tib, int data)
 {
     TiberiumClass *tiberium = unknown_TiberiumClass_list_00ac0b30[tib];
-    if (data < tiberium->unknown_e4) {
+    if (data < tiberium->FrameCount) {
         if (Can_Tiberium_Germinate(tiberium)) {
             if (unknown_11c != 0) {
                 new OverlayClass(OverlayTypes[tiberium->Image->ArrayIndex + tiberium->NumFrames + 2 * unknown_11c + (Random_Pick(0, 1) - 2)], Fetch_CellID());
@@ -4636,7 +4636,7 @@ bool CellClass::Place_Tiberium(int tib, int data)
         if (Can_Tiberium_Grow()) {
             if (Tiberium_Type_Here() == tib) {
                 OverlayData += data;
-                OverlayData = OverlayData < tiberium->unknown_e4 - 1 ? OverlayData : tiberium->unknown_e4 - 1;
+                OverlayData = OverlayData < tiberium->FrameCount - 1 ? OverlayData : tiberium->FrameCount - 1;
                 Rect rect = Union(Union(Cell_Render_Rect(), Overlay_Render_Rect()), Overlay_Shadow_Render_Rect());
                 TacticalMap->Register_Dirty_Area(rect - unknown_rect_839630.Top_Left(), 0);
                 tiberium->Add_Spread_Cell(MapCoords);
@@ -4741,7 +4741,7 @@ void CellClass::On_Bridge_Collapse()
                             FootClass *fptr = (FootClass *)optr;
                             if (fptr->Locomotor.Checked()->Is_Moving_Here(coord)) {
                                 int damage = fptr->Strength;
-                                fptr->Take_Damage(&damage, 0, Rules->unknown_c74, 0, true, true);
+                                fptr->Take_Damage(&damage, 0, Rules->C4Warhead, 0, true, true);
                             }
                         }
                         optr = next;
@@ -4757,7 +4757,7 @@ void CellClass::On_Bridge_Collapse()
                             FootClass *fptr = (FootClass *)optr;
                             if (fptr->Locomotor.Checked()->Is_Moving_Here(coord)) {
                                 int damage = fptr->Strength;
-                                fptr->Take_Damage(&damage, 0, Rules->unknown_c74, 0, true, true);
+                                fptr->Take_Damage(&damage, 0, Rules->C4Warhead, 0, true, true);
                             }
                         }
                         optr = next;
@@ -4805,7 +4805,7 @@ void CellClass::Kill_Illegal_Occupiers()
         next=object->unknown_30;
         if(object->Can_Enter_Cell(this,-1,-1,0,true)==7) {
             int damage=object->Strength;
-            object->Take_Damage(&damage,0,Rules->unknown_c74,0,true,true);
+            object->Take_Damage(&damage,0,Rules->C4Warhead,0,true,true);
         }
         object=next;
     }
@@ -4823,7 +4823,7 @@ void CellClass::Kill_Illegal_Occupiers()
                         if(foot->Locomotor.Checked()->Is_Moving_Here(center)
                             && foot->Can_Enter_Cell(this,-1,-1,0,true)==7) {
                             int damage=foot->Strength;
-                            foot->Take_Damage(&damage,0,Rules->unknown_c74,0,true,true);
+                            foot->Take_Damage(&damage,0,Rules->C4Warhead,0,true,true);
                         }
                     }
                     object=object->unknown_30;
