@@ -107,7 +107,7 @@ def gate(build_dir, logs, configure=(), tests=None, jobs=None, played=None, stag
         receipt['failed'] = 'build'
         return receipt
     junit = logs / 'native-ctest.xml'
-    with heavy_slots('native ctest ' + build_dir.name, WEIGHTS['ctest'] * max(1, ctest_jobs or 1)):
+    with heavy_slots('native ctest ' + build_dir.name, WEIGHTS['ctest'] * ((max(1, ctest_jobs or 1) + 1) // 2)):
         stages.mark('ctest slot wait')
         test = ['ctest', '--test-dir', str(build_dir), '--output-junit', str(junit)] + (['-R', tests] if tests else []) \
             + (['-j', str(ctest_jobs)] if ctest_jobs and ctest_jobs > 1 else [])

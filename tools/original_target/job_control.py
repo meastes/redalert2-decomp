@@ -32,9 +32,12 @@ import sys
 import time
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-# Measured 2026-11-15 on the 10-core 16 GB Mac (docs/ORIGINAL_TARGET_BUILD.md, "Heavy-job cap").
+# Measured 2026-11-15 on the 10-core 16 GB Mac (docs/ORIGINAL_TARGET_BUILD.md, "Heavy-job cap"):
+# about 11 GB is in use before any heavy job; a whole-file build peaks near 2.9 GB, a cold native
+# compile (ninja -j10) near 1.2 GB of clang, a ctest game about 0.25 GB. Four slots hold two
+# heavy jobs at once (a whole-file build and a native compile, or either and a ctest -j4 run).
 DEFAULT_SLOTS = 4
-WEIGHTS = dict(full_build=2, native_build=2, ctest=1)
+WEIGHTS = dict(full_build=2, native_build=2, ctest=1)    # ctest: per two parallel tests
 HELD = 'RA2_HEAVY_HELD'
 
 
