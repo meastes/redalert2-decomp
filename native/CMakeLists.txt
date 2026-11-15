@@ -516,6 +516,14 @@ if(RA2_NATIVE_SDL)
                    ${ra2_wine_args_controls})
           set_tests_properties(native-controls-${ra2_controls_case} PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900)
         endforeach()
+        # 12c. HD vehicles (C16): a skirmish with HD vehicles 2x and Map zoom 1.5x, units moving and
+        #      turrets turning; every picture shows units at 2x and no 2x group disagrees with its
+        #      1x pixel (tests/hd_vehicles.py).
+        add_test(NAME native-hd-vehicles COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/hd_vehicles.py"
+                 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --log "${CMAKE_CURRENT_BINARY_DIR}/native-hd-vehicles.log"
+                 ${ra2_wine_args_hdvox})
+        set_tests_properties(native-hd-vehicles PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900)
         # 13. Touch controls (C10): the app's movies, menus and a game with the touch controls on;
         #     Skip alone during a movie, the Keys button alone in the menus (its tap turns the
         #     keyboard on), the toolbar alone in play.
