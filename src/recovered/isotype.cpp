@@ -1106,7 +1106,7 @@ bool IsometricTileTypeClass::Is_Randomized(int tile) const
 // int offset) (0x0052B770)
 #include "shared/palette.hpp"
 
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 
 void IsometricTileTypeClass::Draw_Shadow_Caster(int index, Surface *surface, Point2D point, Rect cliprect, int offset)
 {
@@ -1163,8 +1163,8 @@ void IsometricTileTypeClass::Draw_Shadow_Caster(int index, Surface *surface, Poi
     if (can_draw) {
         point.X += x;
         point.Y += y;
-        point.X += unknown_rect_839630.X;
-        point.Y += unknown_rect_839630.Y;
+        point.X += TacticalRect.X;
+        point.Y += TacticalRect.Y;
         point.X -= cliprect.X;
         point.Y -= cliprect.Y;
         CC_Draw_Shape(surface, TileDrawers[0], (ShapeFileStruct const *)unknown_block_a6e38c,
@@ -1271,7 +1271,7 @@ Cell const *IsometricTileTypeClass::Shadow_Caster_List() const
 #include "shared/blit.hpp"
 #include "shared/alpha_table_cache.hpp"
 // The tactical area (0x00839630; shared/display.hpp).
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 #include "shared/rules.hpp"
 #include "shared/always.hpp"
 
@@ -1591,10 +1591,10 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
                         if (!record->IsHasZData) {
                             use_z = false;
                         } else if (use_z) {
-                            IsoDrawData.DepthPtr = DepthBuffer->Get_Buffer_Offset(Point2D(lock_x, work.Y - unknown_rect_839630.Y));
+                            IsoDrawData.DepthPtr = DepthBuffer->Get_Buffer_Offset(Point2D(lock_x, work.Y - TacticalRect.Y));
                             IsoDrawData.DepthWidth = DepthBuffer->Width;
                         }
-                        IsoDrawData.AlphaPtr = AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, work.Y - unknown_rect_839630.Y));
+                        IsoDrawData.AlphaPtr = AlphaBuffer->Get_Buffer_Offset(Point2D(lock_x, work.Y - TacticalRect.Y));
                         IsoDrawData.AlphaWidth = AlphaBuffer->Width;
                         IsoDrawData.SrcPixel = (int)(record + 1);
                         unsigned char const * image = (unsigned char const *)IsoDrawData.SrcPixel;
@@ -1930,10 +1930,10 @@ void IsometricTileTypeClass::Draw_Tile(LightConvertClass * drawer, int subtile, 
                             IsoDrawData.ImageRowStep = record->ExtraWidth - IsoDrawData.SpanWidth;
                             IsoDrawData.SurfacePitch = surface.Stride() - IsoDrawData.SpanWidth * surface.Bytes_Per_Pixel();
                             if (use_z) {
-                                IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(ex, ey - unknown_rect_839630.Y));
+                                IsoDrawData.DepthPtr = (unsigned short *)DepthBuffer->Get_Buffer_Offset(Point2D(ex, ey - TacticalRect.Y));
                                 IsoDrawData.DepthWidth = DepthBuffer->Width - IsoDrawData.SpanWidth;
                             }
-                            IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(ex, ey - unknown_rect_839630.Y));
+                            IsoDrawData.AlphaPtr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(ex, ey - TacticalRect.Y));
                             IsoDrawData.AlphaWidth = AlphaBuffer->Width - IsoDrawData.SpanWidth;
                             IsoDrawData.DestPtr = (unsigned short *)surface.Lock(Point2D(ex, ey));
                             if (IsoDrawData.DestPtr != NULL) {

@@ -703,7 +703,7 @@ void RulesClass::Process(CCINIClass &ini)
     while (BuildingTypes.Count()) delete BuildingTypes[0];
     while (SuperWeaponTypes.Count()) delete SuperWeaponTypes[0];
     while (AnimTypes.Count()) delete AnimTypes[0];
-    while (unknown_WeaponTypeClass_list_00839b90.Count()) delete unknown_WeaponTypeClass_list_00839b90[0];
+    while (Weapons.Count()) delete Weapons[0];
     while (unknown_WarheadTypeClass_list_00839b00.Count()) delete unknown_WarheadTypeClass_list_00839b00[0];
     while (VoxelAnimTypes.Count()) delete VoxelAnimTypes[0];
     while (ParticleTypes.Count()) delete ParticleTypes[0];
@@ -3080,8 +3080,8 @@ bool RulesClass::Objects(CCINIClass &ini)
     for (index = 0; index < InfantryTypes.Count(); index++) {
         InfantryTypes[index]->Read_INI(ini);
     }
-    for (index = 0; index < unknown_WeaponTypeClass_list_00839b90.Count(); index++) {
-        unknown_WeaponTypeClass_list_00839b90[index]->Read_INI(ini);
+    for (index = 0; index < Weapons.Count(); index++) {
+        Weapons[index]->Read_INI(ini);
     }
     for (index = 0; index < BulletTypes.Count(); index++) {
         BulletTypes[index]->Read_INI(ini);
@@ -3089,8 +3089,8 @@ bool RulesClass::Objects(CCINIClass &ini)
     for (index = 0; index < unknown_WarheadTypeClass_list_00839b00.Count(); index++) {
         unknown_WarheadTypeClass_list_00839b00[index]->Read_INI(ini);
     }
-    for (index = 0; index < unknown_WeaponTypeClass_list_00839b90.Count(); index++) {
-        unknown_WeaponTypeClass_list_00839b90[index]->Init_Max_Speed();
+    for (index = 0; index < Weapons.Count(); index++) {
+        Weapons[index]->Init_Max_Speed();
     }
     for (index = 0; index < BuildingTypes.Count(); index++) {
         BuildingTypes[index]->Calculate_Base_Defense_Values();

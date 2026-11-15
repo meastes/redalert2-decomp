@@ -170,11 +170,11 @@
 // Free/static source ownership and input constness remain hypotheses.
 bool __fastcall Building_Player_Detector_Covers_Cell_00438a60(HouseClass const *house, CellClass const *cell)
 {
-    if (unknown_player_a35db4->Is_Ally(house))
+    if (PlayerPtr->Is_Ally(house))
         return false;
-    int count = unknown_player_a35db4->unknown_b0.Count();
+    int count = PlayerPtr->unknown_b0.Count();
     for (int index = 0; index < count; ++index) {
-        BuildingClass *detector = unknown_player_a35db4->unknown_b0[index];
+        BuildingClass *detector = PlayerPtr->unknown_b0[index];
         if (detector->unknown_slot195()) {
             CoordStruct position = detector->Center_Coord();
             CoordStruct other = cell->unknown_475d60();
@@ -219,10 +219,10 @@ static inline UnknownVector3 Detector_Offset(CoordStruct const &a, CoordStruct c
 
 bool __fastcall Building_Player_Detector_Covers_Target_004386f0(FootClass *object)
 {
-    if (!unknown_player_a35db4->Is_Ally(object->House)) {
-    int count = unknown_player_a35db4->unknown_b0.Count();
+    if (!PlayerPtr->Is_Ally(object->House)) {
+    int count = PlayerPtr->unknown_b0.Count();
     for (int index = 0; index < count; ++index) {
-        BuildingClass *detector = unknown_player_a35db4->unknown_b0[index];
+        BuildingClass *detector = PlayerPtr->unknown_b0[index];
         if (detector->unknown_slot195()) {
             AbstractClass *target = object->unknown_228;
             if (target != 0) {
@@ -668,7 +668,7 @@ int BuildingClass::Receive_Message(RadioClass *radio,int message,AbstractClass *
 // Clip the update bounds, test the translated drawing area, then dispatch a draw.
 extern bool Debug_Map;
 extern HWND MainWindow;
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 inline bool Overlap_Draw_Bounds(Rect const &clip,Rect const &draw) {
     return clip.X<(int)((unsigned int)draw.Width+(unsigned int)draw.X)
         && clip.Y<(int)((unsigned int)draw.Height+(unsigned int)draw.Y)
@@ -680,17 +680,17 @@ bool BuildingClass::Render(Rect *bounds,bool force,bool alternate)
 {
     if(Debug_Map || !MainWindow || ((force || unknown_75) && unknown_74 && !unknown_76)) {
         unknown_75=false;
-        *bounds=bounds->Intersect(unknown_rect_839630);
-        Point2D origin=Point2D(unknown_rect_839630.X,unknown_rect_839630.Y);
+        *bounds=bounds->Intersect(TacticalRect);
+        Point2D origin=Point2D(TacticalRect.X,TacticalRect.Y);
 
         if(Overlap_Draw_Bounds(*bounds,Offset_Draw_Bounds(Get_Render_Rect(),origin))) {
             Point2D pixel;
             TacticalMap->Coord_To_Pixel(unknown_slot42(),pixel);
-            if(bounds->X>unknown_rect_839630.X) {
-                pixel.X=(int)((unsigned int)pixel.X+(unsigned int)unknown_rect_839630.X-(unsigned int)bounds->X);
+            if(bounds->X>TacticalRect.X) {
+                pixel.X=(int)((unsigned int)pixel.X+(unsigned int)TacticalRect.X-(unsigned int)bounds->X);
             }
-            if(bounds->Y>unknown_rect_839630.Y) {
-                pixel.Y=(int)((unsigned int)pixel.Y+(unsigned int)unknown_rect_839630.Y-(unsigned int)bounds->Y);
+            if(bounds->Y>TacticalRect.Y) {
+                pixel.Y=(int)((unsigned int)pixel.Y+(unsigned int)TacticalRect.Y-(unsigned int)bounds->Y);
             }
             if(alternate) {
                 if(!unknown_5b7) {
@@ -825,7 +825,7 @@ void BuildingClass::Draw_It(Point2D const &draw_point, Rect const &bounds)
 extern bool unknown_voxel_cache_839a58;
 extern int unknown_barrel_dir_adjust_7cf658;
 extern bool unknown_barrel_make_visible_7cf65c;
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 Matrix3D __fastcall Aircraft_Isometric_View_Matrix_00717f90();
 inline double Barrel_Direction_Angle_00453900(UnknownFacingDir const &direction);
 inline int Draw_Dir4_0043abd0(UnknownFacingDir const &direction)
@@ -931,14 +931,14 @@ void BuildingClass::unknown_slot284(Point2D const &xy,Rect const &bounds)
             AnimClass *animation=static_cast<AnimClass *>(unknown_454[9]);
             if(in_front && animation) {
                 if(unknown_barrel_make_visible_7cf65c) animation->unknown_17d=false;
-                animation->Render(&unknown_rect_839630,true,false);
+                animation->Render(&TacticalRect,true,false);
                 animation->unknown_17d=true;
             }
             unknown_slot246(Type->unknown_c0,0,-1,&Type->unknown_214,bounds,xy+Point2D(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y),
                 Aircraft_Isometric_View_Matrix_00717f90()*matrix,Map[cell].unknown_10a,0);
             if(!in_front && animation) {
                 if(unknown_barrel_make_visible_7cf65c) animation->unknown_17d=false;
-                animation->Render(&unknown_rect_839630,true,false);
+                animation->Render(&TacticalRect,true,false);
                 animation->unknown_17d=true;
             }
         }
@@ -959,13 +959,13 @@ extern ConvertClass *NormalDrawer;
 void BuildingClass::Draw_Selection_Overlay_0043b660(Point2D const &point, Rect const &bounds)
 {
     unknown_slot104();
-    if (unknown_77 && (House->Is_Ally(unknown_player_a35db4) ||
-        (unknown_1a8 & (1 << unknown_player_a35db4->Type->House)))) {
+    if (unknown_77 && (House->Is_Ally(PlayerPtr) ||
+        (unknown_1a8 & (1 << PlayerPtr->Type->House)))) {
         Point2D text = point + Point2D(-10, 10);
         // Slot251's existing declaration carries the three physical pointer words.
         unknown_slot251(text, point, bounds);
     }
-    if ((unknown_1a8 & (1 << unknown_player_a35db4->Type->House)) && unknown_77) {
+    if ((unknown_1a8 & (1 << PlayerPtr->Type->House)) && unknown_77) {
         FactoryClass *factory;
         if (House->Is_Human_Player()) factory = House->Fetch_Factory(Type->Factory, Type->Naval, 0);
         else factory = static_cast<FactoryClass *>(unknown_41c);
@@ -1066,7 +1066,7 @@ UnknownFacingDir BuildingClass::unknown_slot170(AbstractClass *target)
         CoordStruct tcoord = XY_0043b7e0(target->Center_Coord(), Map.Get_Height_GL(target->Center_Coord()));
         CoordStruct fcoord = unknown_slot43(0);
         Direction_0043b7e0(fcoord, tcoord);
-        int max_speed = Unknown_0047FB70(unknown_5d4c00(target), Rules->unknown_1320);
+        int max_speed = Calculate_Projectile_Speed(unknown_5d4c00(target), Rules->unknown_1320);
 
         CoordStruct ucoord = Turret_Coord(0);
         CoordStruct disp = target->Center_Coord() - ucoord;
@@ -1251,9 +1251,9 @@ bool BuildingClass::Mark(int mark)
                                         }
                                         ObjectClass *iptr = Type->unknown_bf0->Create_One_Of(House);
                                         iptr->Unlimbo(&CoordStruct(newcell), 0);
-                                        if (House == unknown_player_a35db4) {
-                                            Map.Sight_From(CoordStruct(newcell), 1, unknown_player_a35db4, false, false, false, true, false);
-                                            Map.Sight_From(CoordStruct(newcell), 1, unknown_player_a35db4, false, false, false, true, true);
+                                        if (House == PlayerPtr) {
+                                            Map.Sight_From(CoordStruct(newcell), 1, PlayerPtr, false, false, false, true, false);
+                                            Map.Sight_From(CoordStruct(newcell), 1, PlayerPtr, false, false, false, true, true);
                                         }
                                         any_created = true;
                                     }
@@ -1734,7 +1734,7 @@ bool BuildingClass::Unlimbo(CoordStruct const *coord, int dir)
         unknown_43c = 0;
 
         if ((!unknown_373 && (Map[*coord].unknown_12c & 0x10)) || unknown_game_mode_a3d298 != 0) {
-            Revealed(unknown_player_a35db4);
+            Revealed(PlayerPtr);
         } else if (Type->LightIntensity != 0) {
             if (unknown_4e8 == 0) {
                 unknown_4e8 = new LightSourceClass(Center_Coord(), Type->LightVisibility, Type->LightIntensity, Type->LightRedTint, Type->LightGreenTint, Type->LightBlueTint);
@@ -1947,7 +1947,7 @@ void BuildingClass::unknown_slot286(TechnoClass *last_contact,TechnoClass *sourc
 
 
 // 0043EBA0: replace the footprint with rubble and optionally leave a crate.
-extern Rect unknown_rect_839630; // existing declaration in shared/display.hpp
+extern Rect TacticalRect; // existing declaration in shared/display.hpp
 static inline bool Is_List_End(Cell const *offset);
 void BuildingClass::Leave_Rubble_0043eba0()
 {
@@ -1970,7 +1970,7 @@ void BuildingClass::Leave_Rubble_0043eba0()
         CellClass &base = Map[origin];
         base.unknown_40 = Type;
         Rect area = Union(base.Overlay_Render_Rect(), base.Overlay_Shadow_Render_Rect());
-        Point2D view_origin(unknown_rect_839630.X, unknown_rect_839630.Y);
+        Point2D view_origin(TacticalRect.X, TacticalRect.Y);
         Point2D translated(area.X - view_origin.X, area.Y - view_origin.Y);
         TacticalMap->Register_Dirty_Area(Rect(RectPoint2D(translated.X, translated.Y), area.Width, area.Height), 0);
         TacticalMap->Flag_Cell(&Map[origin]);
@@ -2341,32 +2341,32 @@ void BuildingClass::unknown_slot220(AbstractClass *target)
 // Building production options available to the local player's sidebar.
 void BuildingClass::unknown_slot283()
 {
-    if (House == unknown_player_a35db4 && !unknown_76 && unknown_373 && unknown_530) {
+    if (House == PlayerPtr && !unknown_76 && unknown_373 && unknown_530) {
         switch (Type->Factory) {
         case 7: {
             for (int index = 0; index < BuildingTypes.Count(); ++index) {
-                if (unknown_player_a35db4->Can_Build(BuildingTypes[index], 0, 1))
+                if (PlayerPtr->Can_Build(BuildingTypes[index], 0, 1))
                     Map.Unknown_0067C530(7, index);
             }
             break;
         }
         case 40: {
             for (int index = 0; index < UnitTypes.Count(); ++index) {
-                if (unknown_player_a35db4->Can_Build(UnitTypes[index], 0, 1))
+                if (PlayerPtr->Can_Build(UnitTypes[index], 0, 1))
                     Map.Unknown_0067C530(40, index);
             }
             break;
         }
         case 16: {
             for (int index = 0; index < InfantryTypes.Count(); ++index) {
-                if (unknown_player_a35db4->Can_Build(InfantryTypes[index], 0, 1))
+                if (PlayerPtr->Can_Build(InfantryTypes[index], 0, 1))
                     Map.Unknown_0067C530(16, index);
             }
             break;
         }
         case 3: {
             for (int index = 0; index < AircraftTypes.Count(); ++index) {
-                if (unknown_player_a35db4->Can_Build(AircraftTypes[index], 0, 1))
+                if (PlayerPtr->Can_Build(AircraftTypes[index], 0, 1))
                     Map.Unknown_0067C530(3, index);
             }
             break;
@@ -2906,7 +2906,7 @@ bool BuildingClass::Limbo()
         House->unknown_func_4eaba0(this);
         House->unknown_144 = true;
         House->unknown_func_4e8640();
-        if (House == unknown_player_a35db4) {
+        if (House == PlayerPtr) {
             unknown_flag_8339e8 = true;
             Map.Flag_To_Redraw(0);
         }
@@ -3049,7 +3049,7 @@ void BuildingClass::unknown_slot282(bool captured)
     }
     if (Type->RevealToAll && !House->Is_Player_Control()) {
         if (!captured) {
-            unknown_slot262(false, false, true, unknown_player_a35db4);
+            unknown_slot262(false, false, true, PlayerPtr);
             CoordStruct coordinate = Coord;
             Map.Unknown_0054A550(coordinate, 0, unknown_1f4 + 3, 0);
         }
@@ -3237,7 +3237,7 @@ int BuildingClass::unknown_slot28(ObjectClass *object, bool alternate)
     if (action == 4) {
         BuildingTypeClass *type = Type;
         int factory;
-        if (type->GapGenerator && unknown_player_a35db4 == House) {
+        if (type->GapGenerator && PlayerPtr == House) {
             if (!unknown_1fc && House->Power_Output() - House->Power_Drain() <= type->ExtraPowerDrain_c74) goto no_action;
         } else if (unknown_554.Count() <= 0) {
             if (type->Factory == 0) { action = 0; goto result_action; }
@@ -5087,7 +5087,7 @@ void BuildingClass::Update_Radar_Spied()
 // Turn_On 0x44D3E0, Power_On 0x44D600 and Adjust_House_Power 0x44FA40 are inlined; the online call goes through a
 // pointer copy, which gives the original's base/index order in the inlined Power_On anim loop.
 extern "C" char const *unknown_structure_section_0079cb88;
-extern int unknown_ini_format_a40d24;
+extern int NewINIFormat;
 void __fastcall BuildingClass::Read_INI(CCINIClass &ini)
 {
     BuildingClass *b;
@@ -5120,7 +5120,7 @@ void __fastcall BuildingClass::Read_INI(CCINIClass &ini)
             continue;
         }
 
-        if (unknown_game_mode_a3d298 != 0 && bhptr == unknown_player_a35db4) {
+        if (unknown_game_mode_a3d298 != 0 && bhptr == PlayerPtr) {
             continue;
         }
 
@@ -5132,7 +5132,7 @@ void __fastcall BuildingClass::Read_INI(CCINIClass &ini)
 
             strength = atoi(strtok(0, ","));
 
-            if (unknown_ini_format_a40d24 >= 4) {
+            if (NewINIFormat >= 4) {
                 Cell parsed;
                 parsed.X = (short)atoi(strtok(0, ","));
                 parsed.Y = (short)atoi(strtok(0, ","));
@@ -6994,8 +6994,8 @@ int BuildingClass::unknown_slot25(bool arg1, int arg2)
                 }
             } else {
                 if (unknown_372 || unknown_slot191() || !MainWindow
-                    || unknown_game_mode_a3d298 && House && unknown_player_a35db4
-                    && unknown_player_a35db4->Is_Ally(House) && House->Is_Ally(unknown_player_a35db4)) {
+                    || unknown_game_mode_a3d298 && House && PlayerPtr
+                    && PlayerPtr->Is_Ally(House) && House->Is_Ally(PlayerPtr)) {
                     return 3;
                 }
             }
@@ -7859,18 +7859,18 @@ void __fastcall Draw_Radial_Indicator_00451BF0(unsigned int radius,unsigned char
     }
     Point2D pixel;
     TacticalMap->Coord_To_Pixel(center, pixel);
-    pixel += Point2D(unknown_rect_839630.X, unknown_rect_839630.Y);
+    pixel += Point2D(TacticalRect.X, TacticalRect.Y);
     Rect area = Rect(pixel.X - pixels, pixel.Y - pixels / 2, pixels * 2, pixels);
-    Rect visible = Intersect(area, unknown_rect_839630);
+    Rect visible = Intersect(area, TacticalRect);
     if (visible.Width > 0 && visible.Height > 0) {
         RGBClass black(0, 0, 0);
         RGBClass shade = color;
         if (filled) {
             shade.Adjust(50, black);
         }
-        LogicalSurface->Draw_Ellipse(pixel, pixels, (pixels / 2), unknown_rect_839630,
+        LogicalSurface->Draw_Ellipse(pixel, pixels, (pixels / 2), TacticalRect,
             Build_Hicolor_Pixel(shade.Red, shade.Green, shade.Blue));
-        LogicalSurface->Draw_Ellipse(pixel, pixels - 1, (pixels / 2) - 1, unknown_rect_839630,
+        LogicalSurface->Draw_Ellipse(pixel, pixels - 1, (pixels / 2) - 1, TacticalRect,
             Build_Hicolor_Pixel(shade.Red, shade.Green, shade.Blue));
         if (mode) {
             double rx = pixels;
@@ -7898,8 +7898,8 @@ void __fastcall Draw_Radial_Indicator_00451BF0(unsigned int radius,unsigned char
                     end = pixel + Point2D((int)x, (int)y);
                 }
 
-                int top = unknown_rect_839630.Y;
-LogicalSurface->Draw_Depth_Antialiased_Line(unknown_rect_839630, pixel - Point2D(unknown_rect_839630.X, top), end - Point2D(unknown_rect_839630.X, top), color,
+                int top = TacticalRect.Y;
+LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, pixel - Point2D(TacticalRect.X, top), end - Point2D(TacticalRect.X, top), color,
                     -500, -500, false, true, true, true, (float)unknown_radial_intensity_7cf678[i]);
             }
         }
@@ -7987,7 +7987,7 @@ bool BuildingClass::unknown_slot190(int *out_kind)
             && unknown_b263d8;
         if (unknown_1b8 != 2 && unknown_5bd != 15 && !unknown_5b7 && !shrouded) return true;
         if (!unknown_slot191()) return false;
-        if (!unknown_player_a35db4->Is_Ally(House) && !unknown_5b7 && !shrouded) *out_kind = 1;
+        if (!PlayerPtr->Is_Ally(House) && !unknown_5b7 && !shrouded) *out_kind = 1;
         return true;
     }
     return false;

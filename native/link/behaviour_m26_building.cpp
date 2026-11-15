@@ -194,7 +194,7 @@ int BuildingClass::Do_MISSION_MISSILE()
             Map.Get_Height_GL(position);
             CoordStruct to(House->EMPDest.X * 256 + 128, House->EMPDest.Y * 256 + 128, 0);
             UnknownFacingDir yaw = Radian_Dir_m26(unknown_math_4ba600(double(fire.Y) - to.Y, double(to.X) - fire.X));
-            int speed = Unknown_0047FB70(unknown_5d4c00(target), Rules->unknown_1320);
+            int speed = Calculate_Projectile_Speed(unknown_5d4c00(target), Rules->unknown_1320);
 
             BulletClass *bullet = Create_Bullet(weapon->Projectile, target, this, weapon->unknown_a4,
                 weapon->Warhead, 3 * speed / 4, weapon->unknown_10b);

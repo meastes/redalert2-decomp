@@ -181,7 +181,7 @@ Matrix3D *__stdcall HoverLocomotionClass::Draw_Matrix(Matrix3D *matrix,int *key)
             int ramp=Map[Object_Coord(LinkedTo)].unknown_11c;
             Matrix3D slope;
             Matrix3D result;
-            result=*Unknown_00718D60(&slope,ramp);
+            result=*Get_Slope_Matrix(&slope,ramp);
             result.Rotate_Z((float)((Dir_To_32(LinkedTo->PrimaryFacing.Current())-8)*unknown_hover_facing_step_79d090));
             if (key && *key!=-1) {
                 *key=32*(ramp+(*key<<6));
@@ -508,10 +508,10 @@ int HoverLocomotionClass::While_Moving_004fcbc0(bool first_pass)
 
     if (nextface == 8) {
         int tubenum = Map[Object_Coord(LinkedTo)].unknown_116;
-        if (tubenum >= 0 && tubenum < unknown_TubeClass_list_008661c8.Count()) {
+        if (tubenum >= 0 && tubenum < Tubes.Count()) {
             LinkedTo->Mark(0);
             LinkedTo->Clear_Occupy_Bit(Object_Coord(LinkedTo));
-            TubeClass *tube = unknown_TubeClass_list_008661c8[tubenum];
+            TubeClass *tube = Tubes[tubenum];
             Cell exit = tube->ExitCell;
             unknown_24 = exit.As_Coord();
             memcpy(&LinkedTo->Path[0], &LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * 23);

@@ -18,7 +18,7 @@ class AnimTypeClass;
 #include "shared/vein_heap.hpp"
 
 class TiberiumClass;
-extern DynamicVectorClass<TiberiumClass *> unknown_TiberiumClass_list_00ac0b30;   // 0x00AC0B30
+extern DynamicVectorClass<TiberiumClass *> Tiberiums;   // 0x00AC0B30
 extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;                 // 0x00AC0CB0
 void __fastcall Detach_This_From_All(AbstractClass *object, bool all);             // 0x006ECB90
 

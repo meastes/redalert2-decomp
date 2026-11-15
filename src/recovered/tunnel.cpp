@@ -454,7 +454,7 @@ Matrix3D * __stdcall TunnelLocomotionClass::Draw_Matrix(Matrix3D *matrix, int *k
             Matrix3D temp;
             Matrix3D body(*LocomotionClass::Draw_Matrix(&temp, key));
             Matrix3D ramp_matrix;
-            transform = *Unknown_00718D60(&ramp_matrix, ramp) * body;
+            transform = *Get_Slope_Matrix(&ramp_matrix, ramp) * body;
         } else {
             Matrix3D temp;
             Matrix3D body(*LocomotionClass::Draw_Matrix(&temp, key));

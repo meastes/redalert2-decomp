@@ -227,13 +227,13 @@ int __stdcall Get_Explosion_Z_0047fcc0(CoordStruct position);
 
 // Called from the bullets' AI (0x00422BA0; arg1 is not read): damages the
 // center of cell and, in game mode 0, has 0x004955D0
-// schedule unknown_481fb0 (hypotheses).
+// schedule Call_Back (hypotheses).
 void __fastcall Unknown_00422BA0(int arg1, Cell const &cell);
 // Gives every animated-tiberium animation the palette entry of its cell's
 // tiberium (0x00423C70; name hypothesis).
 void __fastcall Unknown_00423C70();
 // Set_Palette and GamePalette are in shared/unknown_globals.hpp.
-void unknown_481fb0();                              // 0x00481FB0 (shared/ms_engine.hpp)
+void Call_Back();                              // 0x00481FB0 (shared/ms_engine.hpp)
 
 // The cell offsets of the eight facings (0x00851A70; shared/aircraft.hpp
 // declares the same table as AdjacentCell).

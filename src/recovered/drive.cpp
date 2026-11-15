@@ -275,7 +275,7 @@ Matrix3D *DriveLocomotionClass::unknown_49faa0(Matrix3D *matrix)
         tilt = *Get_Slope_Transition_Matrix(&blend, unknown_20, unknown_1c, ratio);
     } else if (unknown_1c != 0) {
         Matrix3D ramp;
-        tilt = *Unknown_00718D60(&ramp, unknown_1c);
+        tilt = *Get_Slope_Matrix(&ramp, unknown_1c);
     }
     *matrix = tilt;
     return matrix;
@@ -821,8 +821,8 @@ bool DriveLocomotionClass::While_Moving(bool just_started)
 
         CellClass *cell = (CellClass *)LinkedTo->Get_Cell_Ptr();
         int tubenum = cell->unknown_116;
-        if (tubenum >= 0 && tubenum < unknown_TubeClass_list_008661c8.Count()) {
-            TubeClass *tube = unknown_TubeClass_list_008661c8[tubenum];
+        if (tubenum >= 0 && tubenum < Tubes.Count()) {
+            TubeClass *tube = Tubes[tubenum];
             Cell c = tube->ExitCell;
             unknown_40 = c.As_Coord();
             memcpy((char *)&LinkedTo->Path, (char *)&LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * 23);

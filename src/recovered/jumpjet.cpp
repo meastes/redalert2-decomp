@@ -200,15 +200,15 @@ bool __stdcall JumpjetLocomotionClass::Process()
             Process_Unknown();
             break;
         }
-        if (LinkedTo->unknown_77 && LinkedTo->House != unknown_player_a35db4) {
+        if (LinkedTo->unknown_77 && LinkedTo->House != PlayerPtr) {
             if (Map.Is_Shrouded(Object_Coord(LinkedTo)) ||
                 ((unknown_id_source_a3d290->unknown_000 & 0x1000) && Map.Is_Fogged(Object_Coord(LinkedTo)))) {
                 LinkedTo->Unselect();
             }
         }
-        if (!LinkedTo->unknown_373 && LinkedTo->House != unknown_player_a35db4) {
+        if (!LinkedTo->unknown_373 && LinkedTo->House != PlayerPtr) {
             if (!Map.Is_Shrouded(Object_Coord(LinkedTo))) {
-                LinkedTo->Revealed(unknown_player_a35db4);
+                LinkedTo->Revealed(PlayerPtr);
             }
         }
     }

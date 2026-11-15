@@ -43,9 +43,9 @@ extern int unknown_layers_7d5ce8[3];
 double __cdecl unknown_sqrt_4ba410(double value);
 
 // The tactical area: X, Y, width, height (0x00839630; as shared/tool_tip.hpp).
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 // The cursor position display toggle (0x00A416BC; CursorPositionCommandClass 0x0051D990 flips it).
-extern bool unknown_show_cursor_position_a416bc;
+extern bool CursorCheat;
 
 // The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell;
 // the same block as shared/infantry.hpp).

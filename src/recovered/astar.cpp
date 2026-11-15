@@ -523,7 +523,7 @@ PathStruct *AStarClass::Find_Path_Regular(Cell const &from, Cell const &to, Foot
             if (face == 8) {
                 int tube = (*working_from)->unknown_116;
                 if (tube != -1) {
-                    Cell exit_cell = unknown_TubeClass_list_008661c8[tube]->ExitCell;
+                    Cell exit_cell = Tubes[tube]->ExitCell;
                     neighbor_slot = Native_Map_Cell_Slot(512 * exit_cell.Y + exit_cell.X);
                 } else {
                     static CellClass *NoneCell = 0;
@@ -1832,7 +1832,7 @@ Cell __fastcall AStarClass::Next_Cell(Cell const &cell, int facing)
     if (facing == 8) {
         int tube = Map[cell].unknown_116;
         if (tube != -1) {
-            return Cell(unknown_TubeClass_list_008661c8[tube]->ExitCell);
+            return Cell(Tubes[tube]->ExitCell);
         }
         return Cell(0, 0);
     }
