@@ -828,6 +828,7 @@ def main():
 
 
 def _build(args,config,catalog,catalog_blobs,audit,tools,library,assembly,generated,destination,started,stages,phase):
+    import library_build, assembly_build, generated_data
     # A gate that fails from here on still leaves a receipt (whole_file_receipt.py).
     global GATE_STARTED; GATE_STARTED=not args.shift_module
     # Pin authored tools and source catalog at build start. Verify again at end.
