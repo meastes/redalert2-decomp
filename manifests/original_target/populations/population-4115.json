@@ -4,8 +4,8 @@
     "id": "population-4115",
     "inventory_sha256": "94019ab436507604bdf8cd89e53c9ab4a0518a4a7f3694cb2a54c0098d9ec305",
     "gaps_sha256": "0a2756f2763527d0d8f18695249008de07d1452e0405ff5621660e9bda0f065e",
-    "historical_population_sha256": "3156d113d24c2f13378e49c0c9dbf98ea27e575926b44eff6308589cd3dc7012",
-    "historical_acceptance_sha256": "c87f0b22cf260b391e37904143bece98dacfe7dd188e86cecd14347078dd9517"
+    "historical_population_sha256": "d6813923b23d02863b01ac30e02b544e455938dc585db4c85ccea70019bb6db5",
+    "historical_acceptance_sha256": "242e0a657024fab85aef876fc890ce7b979cb8995640ff83588c6e703f7cf49e"
   },
   "references": {
     "_unknown_empty_rect": 10751528,
@@ -3059,7 +3059,7 @@
     "??_7BulletClass@@6BIRTTITypeInfo@@@": 7983960,
     "??_7BulletClass@@6BINoticeSink@@@": 7983952,
     "??_7BulletClass@@6BINoticeSource@@@": 7983944,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?In_Which_Layer@BulletClass@@UBEHXZ": 4594672,
     "?Release@BulletClass@@UAGKXZ": 4602160,
     "?Release@BulletClass@@W3AGKXZ": 4604640,
@@ -3183,7 +3183,7 @@
     "?Load@TagTypeClass@@UAGJPAUIStream@@@Z": 7032352,
     "?Detach@TriggerTypeClass@@UAEXPAVAbstractClass@@_N@Z": 7267008,
     "?Load@TriggerTypeClass@@UAGJPAUIStream@@@Z": 7269904,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?Detach@TagClass@@UAEXPAVAbstractClass@@_N@Z": 7028800,
     "?Load@TagClass@@UAGJPAUIStream@@@Z": 7029088,
     "?Read_INI@TEventClass@@QAEXXZ": 7235840,

@@ -4,8 +4,8 @@
     "id": "population-4456",
     "inventory_sha256": "b74438acc86622b2c05c5a89957495d9f7834c409027a33fcfc9c065b59fad96",
     "gaps_sha256": "53fdc6151831fa25236eebff75bbda80a907aee6e1ee02848bdd7b6b0f6cce5f",
-    "historical_population_sha256": "7cf0f6ab272862ebfc8029e3a07418cebab5ed40c8973601295252ad2103685d",
-    "historical_acceptance_sha256": "e89d899a52072c8adcdf4d0269efa7d0f5b9b32c0cb9b6ec977cf7282edea0a9"
+    "historical_population_sha256": "8810aa658ea715e82230198350b3b5b2c7a28da441aa51a6baf79ad38ba554a3",
+    "historical_acceptance_sha256": "c5f687dfd0d463725ecbfdd4dfd4c20d9de63ef550bab5204c00994ff076e58c"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6235,10 +6235,10 @@
     "?unknown_surface_83995c@@3PAVSurface@@A": 8624476,
     "?unknown_b263d8@@3HA": 11690968,
     "?unknown_slot23@MapClass@@UAEXXZ": 5538768,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?unknown_flag_83740c@@3_NA": 8614924,
     "?Discard_Undeliverable_Packets@IPXGlobalConnClass@@UAEHXZ": 5392944,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "_wcsncpy": 7878178,
     "?unknown_int_839630@@3HA": 8623664,
     "?unknown_drawer_8323cc@@3PAVConvertClass@@A": 8594380,
@@ -18541,7 +18541,7 @@
         {
           "offset": 513,
           "kind": 6,
-          "symbol": "?unknown_flag_a40d04@@3_NA",
+          "symbol": "?ScenarioActive@@3_NA",
           "target": 10751236,
           "addend": 0,
           "resolved": 10751236
@@ -18779,7 +18779,7 @@
           "resolved": 8625256
         }
       ],
-      "source_sha256": "633e09620a8b9911f4e2b2fb7817912665b86360e7401decebd8d132f2574f0d",
+      "source_sha256": "8626da98bf6d55d2cbda28b5d41697db0a4413f04b3b9b28c56d1940dbbebecd",
       "source": "src/recovered/conquer/Main_Game.cpp",
       "population": "population-4456",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",

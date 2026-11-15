@@ -425,7 +425,7 @@ bool LoadOptionsClass::Dialog()
                 if (unknown_14) {
                     ((void (*)())unknown_14)();
                 }
-                if (!unknown_flag_a40958) {
+                if (!GameActive) {
                     unknown_517370(false);
                 }
             }
@@ -772,7 +772,7 @@ bool __stdcall Load_Game_With_Dialog(char const *filename)
     if (dialog) {
         unknown_dialog_5ff7c0(dialog);
     }
-    unknown_flag_a40d04 = false;
+    ScenarioActive = false;
     TacticalActive = false;
     unknown_session_a3d298.Unknown_00672E70();
     bool loaded = Unknown_00656890(filename);

@@ -87,8 +87,8 @@ int __stdcall Restate_Dialog_Proc_0063b270(HWND window, UINT message, WPARAM wpa
 
 void __fastcall Unknown_0063B090(ScenarioClass *scenario)
 {
-    bool old = unknown_flag_a40d04;
-    unknown_flag_a40d04 = false;
+    bool old = ScenarioActive;
+    ScenarioActive = false;
 
     CCFileClass file;
     CCINIClass ini;
@@ -130,7 +130,7 @@ void __fastcall Unknown_0063B090(ScenarioClass *scenario)
         Map.Flag_To_Redraw(2);
     }
 
-    unknown_flag_a40d04 = old;
+    ScenarioActive = old;
 }
 
 

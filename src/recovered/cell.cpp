@@ -223,7 +223,7 @@ int CellClass::unknown_4706c0(Point2D const &point) const
 
 // CellClass::~CellClass() (0x00470E80): deletes the fogged-object list and
 // the owned +0xFC object, clears the occupier and, for a cell other than the
-// zero cell, releases +0x34 (its count drops while unknown_flag_a40958 is set).
+// zero cell, releases +0x34 (its count drops while GameActive is set).
 
 CellClass::~CellClass()
 {
@@ -237,7 +237,7 @@ CellClass::~CellClass()
     }
     OccupierPtr = 0;
     if (MapCoords != unknown_geometry_k && unknown_34 != 0) {
-        if (unknown_flag_a40958) {
+        if (GameActive) {
             unknown_34->unknown_194--;
         }
         unknown_34 = 0;
@@ -501,12 +501,12 @@ ObjectClass *CellClass::Cell_Techno(Point2D const &spot, bool alt, ObjectClass *
 
 // ObjectClass *CellClass::Find_Object(int kind, bool alt) const (0x00471760):
 // the first occupant (alt: of the alternate list) whose Kind_Of is kind;
-// none while unknown_flag_a40958 is clear (TibSun cell.cpp Cell_Find_Object: the list head once, then a while
+// none while GameActive is clear (TibSun cell.cpp Cell_Find_Object: the list head once, then a while
 // loop; this form lets Draw_Placement_Cursor 0x00473F20 expand it through Cell_Terrain as the original does).
 
 ObjectClass *CellClass::Find_Object(int kind, bool alt) const
 {
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         ObjectClass *object = alt ? AltOccupierPtr : OccupierPtr;
 
         while (object != 0) {
@@ -3308,7 +3308,7 @@ inline void CellClass::Inc_Drawer_Ref_Count(LightConvertClass *drawer) const
 
 inline void CellClass::Dec_Drawer_Ref_Count(LightConvertClass *drawer) const
 {
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         drawer->unknown_194--;
     }
 }

@@ -4,8 +4,8 @@
     "id": "population-2867",
     "inventory_sha256": "4e24e5f96a2ad39bec0a3bcf1e9d7b02df7f90b48ff246fedc6f23ef670338ab",
     "gaps_sha256": "131c5912b639e72c58ad36cf046e1c10cb44136826d8ccbf271467ab9b1399d2",
-    "historical_population_sha256": "75597063cf3afb872d49109018d5d387b4d1655261080fe7013431bf05e77a96",
-    "historical_acceptance_sha256": "271bc57dcd47e9f2ce2ba4ee03bfe2d8a83465764c1b1ddc23b84ff80dddf96a"
+    "historical_population_sha256": "0aebf52aea8459f0a0bff97c2070a5dddc61c750dea4c702350384992ad5280f",
+    "historical_acceptance_sha256": "820befd061cf2cd60220f3081e5286c49040293319cbf3fa96c5a01de5a51b84"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4802,7 +4802,7 @@
     "?Detach@AnimClass@@UAEXPAVAbstractClass@@_N@Z": 4336416,
     "?Save@AnimClass@@UAGJPAUIStream@@H@Z": 4336976,
     "?Compute_CRC@AnimClass@@UBEXAAVWWCRCEngine@@@Z": 4337072,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Occupy_List@BulletClass@@UAEPBVCell@@H@Z": 4585104,
     "?Mark@BulletClass@@UAE_NH@Z": 4585200,
     "?unknown_slot116@BulletClass@@UAEHXZ": 4591680,
@@ -5103,7 +5103,7 @@
     "??_7TagClass@@6BINoticeSink@@@": 8046300,
     "??_7TagClass@@6BINoticeSource@@@": 8046292,
     "??0TriggerClass@@QAE@PAVTriggerTypeClass@@@Z": 7262752,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?As_Pointer@HouseClass@@SIPAV1@H@Z": 5166944,
     "?Mark_To_Delete@TagClass@@QAEXXZ": 7027904,
     "?Find_Or_Make@TagClass@@SIPAV1@PAVTagTypeClass@@@Z": 7028016,

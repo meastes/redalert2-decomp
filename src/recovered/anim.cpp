@@ -270,7 +270,7 @@ AnimClass::AnimClass() :
 
 
 // AnimClass::~AnimClass() (0x00420A90)
-// Detaches itself everywhere; while unknown_flag_a40958 is set it also lets
+// Detaches itself everywhere; while GameActive is set it also lets
 // go of the object it follows (clearing that object's flag when no other
 // animation follows it) and leaves the map (slot 52, expanded here). Then
 // it leaves the object list, releases its type's image and audio, and
@@ -280,7 +280,7 @@ AnimClass::AnimClass() :
 AnimClass::~AnimClass()
 {
     Unknown_006ECB90(this, true);
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         if (unknown_b4 != 0) {
             ObjectClass *object = unknown_b4;
             int index;

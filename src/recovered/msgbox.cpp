@@ -66,7 +66,7 @@ int WWMessageBox::Process(unsigned short const *text, unsigned short const *butt
                 if (unknown_6000d0()) {
                     break;
                 }
-                if (!unknown_flag_a40958) {
+                if (!GameActive) {
                     unknown_517370(false);
                 }
             }

@@ -96,7 +96,7 @@ SmudgeClass::~SmudgeClass()
 {
     Unknown_006ECB90(this, true);
     Smudges.Delete(this);
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         ObjectClass::Limbo();
     }
     Class = 0;

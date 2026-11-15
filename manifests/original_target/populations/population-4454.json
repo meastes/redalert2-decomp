@@ -4,8 +4,8 @@
     "id": "population-4454",
     "inventory_sha256": "b7af94f6537ec610a75ecf9c3267be31ec20a9418c7f5e7c77557db0df4540f6",
     "gaps_sha256": "95a23856959aae32954a28c625316245a5dfb6498f4da1f656b5bb8d2d584f2a",
-    "historical_population_sha256": "9d0034cd710a648a7d1543b46a01a481ea7d20d4aa0c3cd0ec4b17618c5a06e4",
-    "historical_acceptance_sha256": "312a12f5c66803fad50b2bce15c7a106727b14577589bb3a4388f860deb87a31"
+    "historical_population_sha256": "b0792831d0c02538dc03b6bf38b2b32bbaeef472d1117479103199f14c146a49",
+    "historical_acceptance_sha256": "41b2a99ff0e46de343f15af822d5b73bf344a61de7d97da6384934715785d2fb"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4757,8 +4757,8 @@
     "?unknown_empty_wide_839d4c@@3PAGA": 8625484,
     "?unknown_empty_wide_839d4c@@3QBGB": 8625484,
     "?unknown_events_section_7ada58@@3PBDB": 8051288,
-    "?unknown_flag_a40958@@3_NA": 10750296,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?GameActive@@3_NA": 10750296,
+    "?ScenarioActive@@3_NA": 10751236,
     "?Debug_Map@@3_NA": 10751251,
     "?unknown_func_491d10@UnknownHouseCounter@@QAEHH@Z": 4791568,
     "?unknown_func_4e4ef0@HouseClass@@QAEXXZ": 5132016,

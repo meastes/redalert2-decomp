@@ -787,7 +787,7 @@ bool __fastcall Unknown_00656890(char const *filename)
     TiberiumClass::Init_Growth();
     TiberiumClass::Init_Spread();
     Map.Complete_Radar_Refresh();
-    unknown_flag_a40d04 = true;
+    ScenarioActive = true;
     TacticalActive = true;
     Unknown_Free_Art_Set_006F30F0();
     Debug_Printf("LOADING GAME [%s] - Complete\n\n", filename);
@@ -1176,24 +1176,24 @@ HRESULT __fastcall Save_Misc_Values(IStream *stream)
         return res;
     }
     Save_Storm_0051F3F0(stream);
-    count = unknown_tags_866160.Count();
+    count = LogicTags.Count();
     res = stream->Write(&count, sizeof(count), 0);
     if (FAILED(res)) {
         return res;
     }
     for (i = 0; i < count; i++) {
-        res = stream->Write(&unknown_tags_866160[i], sizeof(unknown_tags_866160[i]), 0);
+        res = stream->Write(&LogicTags[i], sizeof(LogicTags[i]), 0);
         if (FAILED(res)) {
             return res;
         }
     }
-    count = unknown_tags_866238.Count();
+    count = MapTags.Count();
     res = stream->Write(&count, sizeof(count), 0);
     if (FAILED(res)) {
         return res;
     }
     for (i = 0; i < count; i++) {
-        res = stream->Write(&unknown_tags_866238[i], sizeof(unknown_tags_866238[i]), 0);
+        res = stream->Write(&MapTags[i], sizeof(MapTags[i]), 0);
         if (FAILED(res)) {
             return res;
         }
@@ -1279,10 +1279,10 @@ HRESULT __fastcall Load_Misc_Values(IStream *stream)
         if (FAILED(res)) {
             return res;
         }
-        unknown_tags_866160.Add(*(TagClass **)&ptr);
+        LogicTags.Add(*(TagClass **)&ptr);
     }
-    for (i = 0; i < unknown_tags_866160.Count(); i++) {
-        Swizzler.Swizzle((void **)&unknown_tags_866160[i]);
+    for (i = 0; i < LogicTags.Count(); i++) {
+        Swizzler.Swizzle((void **)&LogicTags[i]);
     }
     res = stream->Read(&count, sizeof(count), 0);
     if (FAILED(res)) {
@@ -1293,10 +1293,10 @@ HRESULT __fastcall Load_Misc_Values(IStream *stream)
         if (FAILED(res)) {
             return res;
         }
-        unknown_tags_866238.Add(*(TagClass **)&ptr);
+        MapTags.Add(*(TagClass **)&ptr);
     }
-    for (i = 0; i < unknown_tags_866238.Count(); i++) {
-        Swizzler.Swizzle((void **)&unknown_tags_866238[i]);
+    for (i = 0; i < MapTags.Count(); i++) {
+        Swizzler.Swizzle((void **)&MapTags[i]);
     }
     res = stream->Read(&CrateShares, sizeof(CrateShares), 0);
     if (FAILED(res)) {

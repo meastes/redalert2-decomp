@@ -4,8 +4,8 @@
     "id": "population-2714",
     "inventory_sha256": "e9427ee195f4b7818d59f75e3baeaafd0d3e5bb288d7ac6337a4da82c4139595",
     "gaps_sha256": "8a402390be28360d1c36face73aa8a2a8c584ba0743c9287cdca6e48aa330dbe",
-    "historical_population_sha256": "6a1e1872a2d1d420976202b1bce0f16587e3249369a1477b32a19a3667824a65",
-    "historical_acceptance_sha256": "b7b521e24cd6a055169f912c1709821818e795db4a780c7b3d34d4c7a71da5ef"
+    "historical_population_sha256": "c58624a262e942039ba476745d0d693185dba4a1cddfa83bc91de7a218ff6049",
+    "historical_acceptance_sha256": "66b24a30ff112af88db23f5f9a325507afb7b155c8b993369e538dc486a61b90"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -2606,7 +2606,7 @@
     "?Fetch@?$VectorClass@PAUSpawnControl@@@@UBEPAUSpawnControl@@H@Z": 6859376,
     "?Frame@@3HA": 10751276,
     "?Rules@@3PAVRulesClass@@A": 8624200,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Kill_Nodes@SpawnManagerClass@@QAEXXZ": 6855536,
     "?KamikazeTracker@@3VKamikazeTrackerClass@@A": 10937384,
     "?Detach@KamikazeTrackerClass@@QAEXPAVAbstractClass@@@Z": 5445760,
@@ -5544,7 +5544,7 @@
     "??_7TagClass@@6BINoticeSink@@@": 8046300,
     "??_7TagClass@@6BINoticeSource@@@": 8046292,
     "??0TriggerClass@@QAE@PAVTriggerTypeClass@@@Z": 7262752,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?Mark_To_Delete@TagClass@@QAEXXZ": 7027904,
     "?Find_Or_Make@TagClass@@SIPAV1@PAVTagTypeClass@@@Z": 7028016,
     "?Get_Cell@TagClass@@QBE?AVCell@@XZ": 7028096,
@@ -10862,7 +10862,19 @@
     "_table_68b0e0": 8042828,
     "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
     "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
-    "__ramp_corners": 8339828
+    "__ramp_corners": 8339828,
+    "?End@ProgressScreenClass@@QAEXXZ": 6417904,
+    "?Which_Column@seed_00681940@@YIIHHH@Z": 6822208,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Movies@@3V?$DynamicVectorClass@PBD@@A": 10948688,
+    "?Flag_Attach@UnitClass@@QAE_NH@Z": 7358912,
+    "?AI@CreditClass@@QAEX_N@Z": 4802128,
+    "?Graphic_Logic@CreditClass@@QAEX_N@Z": 4801840,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Stop_Driver@DriveLocomotionClass@@QAE_NXZ": 4853392,
+    "?Stop_Driver@ShipLocomotionClass@@QAE_NXZ": 6778352,
+    "?What_Action@ScrollClass@@QAEHABVCell@@PAVObjectClass@@_N@Z": 6723936,
+    "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z": 5671376
   },
   "regions": [
     {
@@ -10924,7 +10936,7 @@
           "resolved": 11259864
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -10975,7 +10987,7 @@
           "resolved": 11259936
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11026,7 +11038,7 @@
           "resolved": 11259920
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11077,7 +11089,7 @@
           "resolved": 11259912
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11128,7 +11140,7 @@
           "resolved": 11259872
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11179,7 +11191,7 @@
           "resolved": 11259832
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11262,7 +11274,7 @@
           "resolved": 11259968
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11321,7 +11333,7 @@
           "resolved": 11259880
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11380,7 +11392,7 @@
           "resolved": 11259904
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -11439,7 +11451,7 @@
           "resolved": 11259928
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -11482,7 +11494,7 @@
           "resolved": 11259858
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -11533,7 +11545,7 @@
           "resolved": 11259896
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -11592,7 +11604,7 @@
           "resolved": 11259852
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -11699,7 +11711,7 @@
           "resolved": 1020607
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -11725,7 +11737,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "54bd634821aa450f8933b715c33ed9fe4a92f0ebc68cebdb935e75237c446304",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11784,7 +11796,7 @@
           "resolved": 8003036
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -11810,7 +11822,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "b30b4d1bcf9bd83a253e60abe10ccbd81d11b62e5af81a2ea7e3b411a9bfff8b",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -11836,7 +11848,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "39bf9b0c0f84fba46b3903bd6873a665d0b233054ffe552ee556e1bb343b4bf1",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -11879,7 +11891,7 @@
           "resolved": 1012518
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -11914,7 +11926,7 @@
           "resolved": 1012384
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -11941,7 +11953,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -11968,7 +11980,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "303129b1a01ef27e24f6b44e0c65b46e0fd9d0b94de6c447e930b7ddd8d30870",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -11995,7 +12007,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "0eef8d7862a022f5ef32d9410122878a63096e608afd76a915433c41963b522d",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -12031,7 +12043,7 @@
           "resolved": 1011443
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -12058,7 +12070,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c6868881439f371398a306736b476d92acc4acea388f0261fff975e3b7d52e82",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12085,7 +12097,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "50ac6ede411dbd3deb1da7a115478ddc8a3fd5d49ffa3ed64f4c1597a5486ebc",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -12112,7 +12124,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "7f245f62d175c76d575c8b9ee7ac4dab5e79472b63942de246ae5c90719b8ef4",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -12165,7 +12177,7 @@
         }
       ],
       "source": "src/recovered/spawnmanager.cpp",
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source_order": 243047,
       "population": "population-2714",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -12216,7 +12228,7 @@
         }
       ],
       "source": "src/recovered/spawnmanager.cpp",
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source_order": 243048,
       "population": "population-2714",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -12267,7 +12279,7 @@
         }
       ],
       "source": "src/recovered/spawnmanager.cpp",
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source_order": 243049,
       "population": "population-2714",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -12318,7 +12330,7 @@
         }
       ],
       "source": "src/recovered/spawnmanager.cpp",
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source_order": 243050,
       "population": "population-2714",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -12361,7 +12373,7 @@
         }
       ],
       "source": "src/recovered/spawnmanager.cpp",
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source_order": 243051,
       "population": "population-2714",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -12386,7 +12398,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "b689923155aea94486474f58c0247301a01aaef64e685b8ae47c5d4d85656fb5",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -12412,7 +12424,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "044805a25951451779d6dc62fa7a66d31d7773c470d8b2b3d42f9b6242480756",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -12438,7 +12450,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "ce8c24eeb8527140f0617673bb0b32d67a4760e19d202e585d1a2b18bb4e7720",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -12481,7 +12493,7 @@
           "resolved": 1011520
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -12525,7 +12537,7 @@
           "resolved": 1011213
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -12617,7 +12629,7 @@
           "resolved": 11259952
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -12740,7 +12752,7 @@
           "resolved": 4292908979
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -12959,7 +12971,7 @@
           "resolved": 11259948
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -13146,7 +13158,7 @@
           "resolved": 11259948
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13237,7 +13249,7 @@
           "resolved": 8042652
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -13298,7 +13310,7 @@
         {
           "offset": 33,
           "kind": 6,
-          "symbol": "?unknown_flag_a40958@@3_NA",
+          "symbol": "?GameActive@@3_NA",
           "target": 10750296,
           "addend": 0,
           "resolved": 10750296
@@ -13392,7 +13404,7 @@
           "resolved": 4292371501
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13475,7 +13487,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13558,7 +13570,7 @@
           "resolved": 69
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -13584,7 +13596,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "dc3df521732c94e925407631270a26b26508f5c0ad776d7a026328c4a080b8e6",
       "relocations": [],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13643,7 +13655,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -13862,7 +13874,7 @@
           "resolved": 86462
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -13897,7 +13909,7 @@
           "resolved": 4292368185
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -14244,7 +14256,7 @@
           "resolved": 6857152
         }
       ],
-      "source_sha256": "7510459d8a766be3b151560359e5c353e5785f2635e361bd71b0d379b8daf240",
+      "source_sha256": "8cc25da902218f750a52e4f87633f4ad79bc86e64d41318522d6def5de4dcd70",
       "switch_data_bytes": 32,
       "source": "src/recovered/spawnmanager.cpp",
       "population": "population-2714",

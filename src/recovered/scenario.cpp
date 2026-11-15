@@ -480,7 +480,7 @@ bool __fastcall Start_Scenario_0065bc70(char const *name, bool briefing, int cam
     } else {
         Theme.Stop(true);
     }
-    unknown_flag_a40d04 = true;
+    ScenarioActive = true;
     TacticalActive = true;
     return true;
 }
@@ -890,10 +890,10 @@ void __fastcall Fill_In_Data_0065cdd0()
     for (int tag_index = 0; tag_index < TagTypes.Count(); tag_index++) {
         TagTypeClass *tagtype = TagTypes[tag_index];
         if (tagtype->Attaches_To() & 4) {
-            unknown_tags_866238.Add(TagClass::Find_Or_Make(tagtype));
+            MapTags.Add(TagClass::Find_Or_Make(tagtype));
         }
         if (tagtype->Attaches_To() & 0x10) {
-            unknown_tags_866160.Add(TagClass::Find_Or_Make(tagtype));
+            LogicTags.Add(TagClass::Find_Or_Make(tagtype));
         }
         if (tagtype->Attaches_To() & 8) {
             TagClass *tag = TagClass::Find_Or_Make(tagtype);
@@ -1022,8 +1022,8 @@ extern BombListClass unknown_bomb_list_8322e0;
 extern DynamicVectorClass<ObjectClass *> CurrentObjects;
 extern DynamicVectorClass<int> unknown_map_list_83252c;
 extern ParticleSystemClass *GasSystem;
-extern DynamicVectorClass<TagClass *> unknown_tags_866160;
-extern DynamicVectorClass<TagClass *> unknown_tags_866238;
+extern DynamicVectorClass<TagClass *> LogicTags;
+extern DynamicVectorClass<TagClass *> MapTags;
 extern Tactical *TacticalMap;
 
 void Clear_Scenario_0065d370()
@@ -1076,8 +1076,8 @@ void Clear_Scenario_0065d370()
     while (TagTypes.Count()) {
         delete TagTypes[0];
     }
-    unknown_tags_866238.Clear();
-    unknown_tags_866160.Clear();
+    MapTags.Clear();
+    LogicTags.Clear();
     unknown_id_source_a3d290->ParTimeEasy = 3600;
     unknown_id_source_a3d290->ParTimeMedium = unknown_id_source_a3d290->ParTimeEasy;
     unknown_id_source_a3d290->ParTimeHard = unknown_id_source_a3d290->ParTimeEasy;
@@ -1135,7 +1135,7 @@ void __fastcall Do_Win_0065d7f0()
         Unknown_00624850();
         Unknown_0053F780();
     }
-    unknown_flag_a40d04 = false;
+    ScenarioActive = false;
     TacticalActive = false;
     unknown_id_source_a3d290->ElapsedTime.Stop();
     Unknown_005A09E0();
@@ -1183,7 +1183,7 @@ void __fastcall Do_Win_0065d7f0()
             if (unknown_session_a3d29c != 0) {
                 unknown_session_a3d29c->unknown_slot35(1);
             }
-            unknown_flag_a40958 = false;
+            GameActive = false;
             return;
         }
         unknown_session_a3d29c->unknown_slot37();
@@ -1201,7 +1201,7 @@ void __fastcall Do_Win_0065d7f0()
             Unknown_005A07F0(unknown_id_source_a3d290->PreMapSelectMovie, -1, 1, 1, 1);
         }
         if (!Unknown_00491A10() || unknown_id_source_a3d290->OneTimeOnly) {
-            unknown_flag_a40958 = false;
+            GameActive = false;
             WWMouse->Show_Mouse();
             return;
         }
@@ -1210,7 +1210,7 @@ void __fastcall Do_Win_0065d7f0()
                 Unknown_005A07F0(Campaigns[unknown_id_source_a3d290->unknown_224c]->unknown_29c, -1, 1, 1, 1);
             }
             Unknown_004B37C0();
-            unknown_flag_a40958 = false;
+            GameActive = false;
             WWMouse->Show_Mouse();
             return;
         }
@@ -1254,7 +1254,7 @@ void __fastcall Do_Win_0065d7f0()
                 delete PacketTransport;
                 PacketTransport = 0;
             }
-            unknown_flag_a40958 = false;
+            GameActive = false;
             return;
         }
         unknown_session_a3d298.AICount = ai_count;
@@ -1265,8 +1265,8 @@ void __fastcall Do_Win_0065d7f0()
         }
         WWKeyboard->Clear();
     }
-    unknown_flag_a40958 = Unknown_00491A10();
-    if (!unknown_flag_a40958) {
+    GameActive = Unknown_00491A10();
+    if (!GameActive) {
         WWMouse->Show_Mouse();
         return;
     }
@@ -1305,7 +1305,7 @@ void __fastcall Do_Lose_0065dec0()
         Unknown_00624850();
         Unknown_0053F780();
     }
-    unknown_flag_a40d04 = false;
+    ScenarioActive = false;
     TacticalActive = false;
     unknown_id_source_a3d290->ElapsedTime.Stop();
     Unknown_005A09E0();
@@ -1354,7 +1354,7 @@ void __fastcall Do_Lose_0065dec0()
             if (unknown_session_a3d29c != 0) {
                 unknown_session_a3d29c->unknown_slot35(0);
             }
-            unknown_flag_a40958 = false;
+            GameActive = false;
             return;
         }
         unknown_session_a3d29c->unknown_slot37();
@@ -1388,7 +1388,7 @@ void __fastcall Do_Lose_0065dec0()
                     delete PacketTransport;
                     PacketTransport = 0;
                 }
-                unknown_flag_a40958 = false;
+                GameActive = false;
                 return;
             }
             unknown_session_a3d298.AICount = ai_count;
@@ -1417,7 +1417,7 @@ void __fastcall Do_Lose_0065dec0()
         Map.Render();
         return;
     }
-    unknown_flag_a40958 = false;
+    GameActive = false;
 }
 
 
@@ -1431,7 +1431,7 @@ void __fastcall Do_Lose_0065dec0()
 
 void __fastcall Do_Restart_0065e440()
 {
-    unknown_flag_a40d04 = false;
+    ScenarioActive = false;
     TacticalActive = false;
     if (ToolTips != 0) {
         ToolTips->Enable(false);
@@ -1471,7 +1471,7 @@ void __fastcall Do_Restart_0065e440()
 
 void __fastcall Unknown_0065e590()
 {
-    unknown_flag_a40d04 = false;
+    ScenarioActive = false;
     TacticalActive = false;
     unknown_id_source_a3d290->ElapsedTime.Stop();
     unknown_id_source_a3d290->TechLevel = 1;
@@ -1494,7 +1494,7 @@ void __fastcall Unknown_0065e590()
     Unknown_00714410();
     Audio_Global_Levels[7]->Volume.Set(0x4000);
     Toggle_Display_Mode_0065c480(false);
-    unknown_flag_a40958 = false;
+    GameActive = false;
 }
 
 

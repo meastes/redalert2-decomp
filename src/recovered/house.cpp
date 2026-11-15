@@ -716,7 +716,7 @@ int HouseClass::Assign_Handicap(int difficulty)
 // Deletes the house's waypoint paths, super weapons and tags, releases its
 // connection points and removes it from the global lists and Houses.
 
-extern bool unknown_flag_a40958;            // 0x00A40958
+extern bool GameActive;            // 0x00A40958
 extern HouseClass *unknown_house_84e894;    // 0x0084E894
 
 HouseClass::~HouseClass()
@@ -731,7 +731,7 @@ HouseClass::~HouseClass()
         delete Supers[index];
     }
     Supers.Clear();
-    if (unknown_56cc != 0 && unknown_flag_a40958) {
+    if (unknown_56cc != 0 && GameActive) {
         unknown_56cc->Release();
         unknown_56cc = 0;
     }
@@ -4151,7 +4151,7 @@ void HouseClass::unknown_func_4ec5e0()
 
 void HouseClass::Adjust_Power(int amount)
 {
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         bool was_low = Power < Drain;
         Power += amount;
         unknown_func_4ec9b0();
@@ -6796,7 +6796,7 @@ void HouseClass::AI_Takeover()
 // second test stays; the second named negation sets the compare order of the Fetch_ID pair.
 void HouseClass::Update_Present_Super_Weapons()
 {
-    if (!unknown_flag_a40958) return;
+    if (!GameActive) return;
     bool is_player = unknown_player_a35db4 == this;
     for (int s = 0; s < Supers.Count(); ++s) {
         if (Supers[s]->Is_Present() && ((Supers[s]->unknown_0x48 && !Supers[s]->Is_One_Time()) || unknown_13d)) {

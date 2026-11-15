@@ -812,7 +812,7 @@ extern bool unknown_session_a40d04;     // 0x00A40D04
 
 void SidebarClass::Unknown_0067D420(bool complete)
 {
-    if (unknown_4ee1 && unknown_flag_a40958 && unknown_session_a40d04) {
+    if (unknown_4ee1 && GameActive && unknown_session_a40d04) {
         RECT crect;
         GetClientRect(MainWindow, &crect);
         POINT scrnpt;
@@ -1594,7 +1594,7 @@ building:
 wchar_t const *SidebarClass::StripClass::Help_Text(int gadget_index)
 {
     int index = gadget_index + unknown_40 * 2;
-    if (!unknown_flag_a40958 || index >= BuildableCount || BuildableCount >= 75) {
+    if (!GameActive || index >= BuildableCount || BuildableCount >= 75) {
         return 0;
     }
     if (Buildables[index].unknown_04 == 31) {

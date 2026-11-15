@@ -4,8 +4,8 @@
     "id": "population-3539",
     "inventory_sha256": "581cd964f0a860551ff371b65340107678e0fc690ced4e3b7b370f9423b1f441",
     "gaps_sha256": "4d30f006364241db658b5163bb493ee6bfc6537c3bb7d645d837cd3e5be029dd",
-    "historical_population_sha256": "16bc89ac3f971474ffc9cbf5f927ba07898fabfb70251e9385f6362fae467d00",
-    "historical_acceptance_sha256": "7e2ac319762d456776c23d90d4bca2372ac571bf10c921ea4d057bebbb86a3c1"
+    "historical_population_sha256": "61b27791130e671e5f7a95d31a516535eb90d1e196915710d31e4e0a9c3205e9",
+    "historical_acceptance_sha256": "2d7bfc63fb7abf99c1f6a487e9142c0247ca8832052c11446abb5d16a32503cb"
   },
   "references": {
     "_unknown_empty_rect": 11259808,
@@ -472,7 +472,7 @@
     "?DialogInitialized@SoundControlsDialog@@2_NA": 11259824,
     "?Sound_Option_Dialog_Func@SoundControlsDialog@@SGHPAUHWND__@@IIJ@Z": 6852000,
     "?Options@@3VOptionsClass@@A": 10750744,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Debug_Printf@@YAXPBDZZ": 4221168,
     "__imp__SetWindowLongA@12": 7971976,
     "?unknown_create_dialog_5ff610@@YIPAUHWND__@@HP6GHPAU1@IIJ@ZH@Z": 6288912,
@@ -2402,7 +2402,7 @@
     "?Write_Scenario_INI@TagTypeClass@@SIXAAVCCINIClass@@@Z": 7031280,
     "__imp__wsprintfA": 7972004,
     "?Detach@TriggerTypeClass@@UAEXPAVAbstractClass@@_N@Z": 7267008,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?Detach@TagClass@@UAEXPAVAbstractClass@@_N@Z": 7028800,
     "??0TActionClass@@QAE@XZ": 7000944,
     "??_7TActionClass@@6BIPersistStream@@@": 8046172,
@@ -4525,7 +4525,34 @@
     "??_R0?AVWDTState@@@8": 8372688,
     "??_R0?AVWinModemClass@@@8": 8374768,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?Draw_It@IsometricTileClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5407312,
+    "?Draw_It@ObjectClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5853472,
+    "?Draw_It@OverlayClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6144752,
+    "?Draw_It@SmudgeClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6847216,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Full_Name@Owner_006e7cb0@seed_006e7cb0@@QAEHI@Z": 7240880,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Draw_It@WaveClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7480624,
+    "?Add@TeamClass@@QAE_NPAVFootClass@@@Z": 7048384,
+    "?AI@CreditClass@@QAEX_N@Z": 4802128,
+    "?Graphic_Logic@CreditClass@@QAEX_N@Z": 4801840,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Draw_It@ParticleSystemClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6336656,
+    "?Draw_It@TerrainClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7223696,
+    "?Draw_It@InfantryClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5244240,
+    "?Draw_It@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5020608,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Draw_It@AircraftClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4276672,
+    "?Draw_It@ParticleClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6331664,
+    "?Draw_It@AnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4329040,
+    "?Draw_It@VoxelAnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7393216,
+    "?Draw_It@BuildingClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4433376,
+    "__ramp_corners": 8339828,
+    "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7343728,
+    "?Draw_It@BulletClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4591824,
+    "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096
   },
   "regions": [
     {
@@ -4579,7 +4606,7 @@
           "resolved": 11259820
         }
       ],
-      "source_sha256": "8ea3dbe6a7f2ae6e5120195c5bcbe32a1c8562ae617e66d555e3f34e140ffa74",
+      "source_sha256": "298d4eb3e984fdc719c77d3a850fffa2ea7dd15e29065cacd88620162d8d6355",
       "source": "src/recovered/sounddlg.cpp",
       "population": "population-3539",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -4648,7 +4675,7 @@
         {
           "offset": 41,
           "kind": 6,
-          "symbol": "?unknown_flag_a40958@@3_NA",
+          "symbol": "?GameActive@@3_NA",
           "target": 10750296,
           "addend": 0,
           "resolved": 10750296
@@ -4704,7 +4731,7 @@
         {
           "offset": 132,
           "kind": 6,
-          "symbol": "?unknown_flag_a40958@@3_NA",
+          "symbol": "?GameActive@@3_NA",
           "target": 10750296,
           "addend": 0,
           "resolved": 10750296
@@ -4766,7 +4793,7 @@
           "resolved": 4292336482
         }
       ],
-      "source_sha256": "8ea3dbe6a7f2ae6e5120195c5bcbe32a1c8562ae617e66d555e3f34e140ffa74",
+      "source_sha256": "298d4eb3e984fdc719c77d3a850fffa2ea7dd15e29065cacd88620162d8d6355",
       "source": "src/recovered/sounddlg.cpp",
       "population": "population-3539",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -4963,7 +4990,7 @@
         {
           "offset": 390,
           "kind": 6,
-          "symbol": "?unknown_flag_a40958@@3_NA",
+          "symbol": "?GameActive@@3_NA",
           "target": 10750296,
           "addend": 0,
           "resolved": 10750296
@@ -5601,7 +5628,7 @@
           "resolved": 10750801
         }
       ],
-      "source_sha256": "8ea3dbe6a7f2ae6e5120195c5bcbe32a1c8562ae617e66d555e3f34e140ffa74",
+      "source_sha256": "298d4eb3e984fdc719c77d3a850fffa2ea7dd15e29065cacd88620162d8d6355",
       "source": "src/recovered/sounddlg.cpp",
       "population": "population-3539",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",

@@ -454,8 +454,8 @@ _unknown_surface_ae0db8	40	unknown_surface_ae0db8	BSurface
 _unknown_sync_states_a780d8	220160	unknown_sync_states_a780d8	UnknownSyncState[256]
 _unknown_tab_a35e78	16	unknown_tab_a35e78	CreditClass
 _unknown_tactical_pixels_abe5f8	8000	unknown_tactical_pixels_abe5f8	TacticalObjectPixel[500]
-_unknown_tags_866160	32	unknown_tags_866160	DynamicVectorClass<TagClass*>
-_unknown_tags_866238	32	unknown_tags_866238	DynamicVectorClass<TagClass*>
+_LogicTags	32	LogicTags	DynamicVectorClass<TagClass*>
+_MapTags	32	MapTags	DynamicVectorClass<TagClass*>
 _unknown_their_timing_aabdd0	168	unknown_their_timing_aabdd0	FrameSyncStruct[7]
 _unknown_tiberiums_ac0b30	32	unknown_tiberiums_ac0b30	DynamicVectorClass<UnknownAnimTiberium*>
 _unknown_time_stamp_866074	4	unknown_time_stamp_866074	GameTimeClass

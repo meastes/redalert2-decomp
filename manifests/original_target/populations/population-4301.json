@@ -4,8 +4,8 @@
     "id": "population-4301",
     "inventory_sha256": "e3904bfa22cf989d2d26a0e016aa2ca52c5e3d67a4090506b1b079d75be5f0b8",
     "gaps_sha256": "4f9095dc7124eab2120fdf153a9045bf73f463ee8ba9a29887bab38154c7913f",
-    "historical_population_sha256": "5aa520921fe549b93d1ef1bdb312c909b5219a0ea928a9e605870dffa607ac4a",
-    "historical_acceptance_sha256": "509a6e123da1ecef0b9f0a3295a5e2793a662be5346b593296b223d51f436f7f"
+    "historical_population_sha256": "58daa70e06157d890eba5b348827d2cc024a14a396b077fb5ab7eed2829cc787",
+    "historical_acceptance_sha256": "c113acbe13cd3457a0c347c7e580ef5538e910b24fd7d36d00d8bd32732e4501"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4453,7 +4453,7 @@
     "??_7BulletClass@@6BIRTTITypeInfo@@@": 7983960,
     "??_7BulletClass@@6BINoticeSink@@@": 7983952,
     "??_7BulletClass@@6BINoticeSource@@@": 7983944,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Occupy_List@BulletClass@@UAEPBVCell@@H@Z": 4585104,
     "?Mark@BulletClass@@UAE_NH@Z": 4585200,
     "?unknown_slot116@BulletClass@@UAEHXZ": 4591680,
@@ -4860,7 +4860,7 @@
     "??_7TagClass@@6BINoticeSink@@@": 8046300,
     "??_7TagClass@@6BINoticeSource@@@": 8046292,
     "??0TriggerClass@@QAE@PAVTriggerTypeClass@@@Z": 7262752,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?As_Pointer@HouseClass@@SIPAV1@H@Z": 5166944,
     "?Mark_To_Delete@TagClass@@QAEXXZ": 7027904,
     "?Find_Or_Make@TagClass@@SIPAV1@PAVTagTypeClass@@@Z": 7028016,
@@ -13122,7 +13122,9 @@
     "__ramp_corners": 8339828,
     "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z": 5671376,
     "?Which_Column@seed_00681940@@YIIHHH@Z": 6822208,
-    "?Action@seed_006816b0@@YGIHH@Z": 6821552
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Movies@@3V?$DynamicVectorClass@PBD@@A": 10948688,
+    "?Play_Ingame_Movie@@YIXH_N@Z": 5900576
   },
   "regions": [
     {
@@ -13184,7 +13186,7 @@
           "resolved": 10752224
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13235,7 +13237,7 @@
           "resolved": 10752296
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13286,7 +13288,7 @@
           "resolved": 10752280
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13337,7 +13339,7 @@
           "resolved": 10752272
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13388,7 +13390,7 @@
           "resolved": 10752232
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13439,7 +13441,7 @@
           "resolved": 10752192
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13522,7 +13524,7 @@
           "resolved": 10752304
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13581,7 +13583,7 @@
           "resolved": 10752240
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13640,7 +13642,7 @@
           "resolved": 10752264
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -13699,7 +13701,7 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13742,7 +13744,7 @@
           "resolved": 10752218
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -13793,7 +13795,7 @@
           "resolved": 10752256
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -13852,7 +13854,7 @@
           "resolved": 10752212
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13878,7 +13880,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "17f9ff962dbe4fee08c7e3265f0c00b5820ad0356a67d7fdf0334886efc82949",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13913,7 +13915,7 @@
           "resolved": 4294711484
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -13939,7 +13941,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "064d069f2e06ccb426c95863836751de114581db7176c7a314bdb817aafd81a1",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13965,7 +13967,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "084b08f4fb3378bcb69485e25134f0b6c2c3d4201502d49ad723874d500e1845",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13991,7 +13993,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "f8f2d001ce57a315a640b5e8083443ae2fe66885ec4c51b02e752224ebbf3154",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -14050,7 +14052,7 @@
           "resolved": 8002556
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -14076,7 +14078,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a9afa4661cf71c421f9849e1103fce0e2bc6a391a4f0365ced832a6e31d9a0a9",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -14119,7 +14121,7 @@
           "resolved": 2589974
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -14145,7 +14147,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "999210270408eb63a80496c2a2571d0259f485b75ebd755f65ca14607861bf7d",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -14171,7 +14173,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "e10e36803fa43e9e57c0378d902a41dfd96fbcbde0ce04d1c5878d270caebf19",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -14197,7 +14199,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "3f2d51500796882bc6e3c9db021fb1dd46c271f89c8b16fb796b659767994afb",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -14223,7 +14225,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c5d1f04fda375e0b5cd1a63e9461aa5c2be9fd31aba33b81c6574c208c1daedf",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -14249,7 +14251,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "22454e0fb8a438d335846488f6e4b2ed43b42dab110c43d6d174460faaf0d371",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -14275,7 +14277,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "d43debc37156b4fcca45478c628306968f9effa6e31e18b49c034248749ae0fc",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -14646,7 +14648,7 @@
           "resolved": 11272028
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -14705,7 +14707,7 @@
           "resolved": 2178015
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -14766,7 +14768,7 @@
         {
           "offset": 40,
           "kind": 6,
-          "symbol": "?unknown_flag_a40958@@3_NA",
+          "symbol": "?GameActive@@3_NA",
           "target": 10750296,
           "addend": 0,
           "resolved": 10750296
@@ -15036,7 +15038,7 @@
           "resolved": 4294717777
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -15071,7 +15073,7 @@
           "resolved": 4294731677
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -15106,7 +15108,7 @@
           "resolved": 1865170
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -15189,7 +15191,7 @@
           "resolved": 2694502
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -15272,7 +15274,7 @@
           "resolved": 1915761
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -15347,7 +15349,7 @@
           "resolved": 4294705062
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -15390,7 +15392,7 @@
           "resolved": 4294724744
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -15425,7 +15427,7 @@
           "resolved": 1857828
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15556,7 +15558,7 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -15655,7 +15657,7 @@
           "resolved": 4294717599
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -15738,7 +15740,7 @@
           "resolved": 5267591
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "switch_data_bytes": 73,
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
@@ -15806,7 +15808,7 @@
           "resolved": 4294833051
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -15832,7 +15834,7 @@
       "full_extent_bytes": 176,
       "full_extent_sha256": "f35a9435f088f937d6b53224b4184584203336e0de5d88f441c94c9a0db757d6",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -15939,7 +15941,7 @@
           "resolved": 4294697187
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -15990,7 +15992,7 @@
           "resolved": 4294698105
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -16033,7 +16035,7 @@
           "resolved": 4294697436
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -16076,7 +16078,7 @@
           "resolved": 4294702172
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -16119,7 +16121,7 @@
           "resolved": 4294693794
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16154,7 +16156,7 @@
           "resolved": 4294726459
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -16197,7 +16199,7 @@
           "resolved": 2676222
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -16240,7 +16242,7 @@
           "resolved": 4294889252
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -16315,7 +16317,7 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -16350,7 +16352,7 @@
           "resolved": 1805843
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16376,7 +16378,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "f56d321371e757f246329890007c45525c95b9879e15bbb0663297a449f5ac48",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16419,7 +16421,7 @@
           "resolved": 8008820
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -16454,7 +16456,7 @@
           "resolved": 1896660
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -16480,7 +16482,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "5b6c987ac1f12f75192cb3a1f4726f8b5544f4fa93b290b85c0b6ee920517710",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -16587,7 +16589,7 @@
           "resolved": 4294489413
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16613,7 +16615,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "c564102e79b1e504ed6188a43497d4122cdaa07946be0216699511eb5b1b971a",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -16688,7 +16690,7 @@
           "resolved": 8003584
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -16851,7 +16853,7 @@
           "resolved": 4294056733
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -16934,7 +16936,7 @@
           "resolved": 1243157
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -16960,7 +16962,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2c2251aaa9702ebe88cb06238ead55a9c16ffd9cc1960b811dc3e49ab69d42b7",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -16986,7 +16988,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "a996d42a4d6472cc56e401bd85f0d726cc6294f6a3bba9ad21653524eeb94830",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -17012,7 +17014,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "0e82f91eb08a9ed1190351f483f499851b298992ff4b4d52fb0716fa0b6db040",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -17038,7 +17040,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c54814981aac061f5a2070446816c8de9f7164a92f936063783f20f272ead8ba",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -17121,7 +17123,7 @@
           "resolved": 1242867
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -17156,7 +17158,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -17223,7 +17225,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -17274,7 +17276,7 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -17309,7 +17311,7 @@
           "resolved": 1897392
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -17344,7 +17346,7 @@
           "resolved": 8624200
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -17411,7 +17413,7 @@
           "resolved": 4294820113
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -17454,7 +17456,7 @@
           "resolved": 4294222210
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -17480,7 +17482,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "85ce1b73e0f25f56de31ec7bc0da95a42f3c75eb8832b25ce64d186a082270fd",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -17506,7 +17508,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "b037688f4e8056f109e4c129e8adf3c13062c730e7ffcc07113aeff250dec395",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -17532,7 +17534,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "c5d34184ac2440d309df21fa2d16dcf7c6a38cd73adf1ad06205173bca7cc650",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -17583,7 +17585,7 @@
           "resolved": 10752248
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -17698,7 +17700,7 @@
           "resolved": 8008692
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -17877,7 +17879,7 @@
           "resolved": 10706520
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -17952,7 +17954,7 @@
           "resolved": 10752288
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -18251,7 +18253,7 @@
           "resolved": 1668134
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -18286,7 +18288,7 @@
           "resolved": 4294709640
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -18369,7 +18371,7 @@
           "resolved": 2674367
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -18500,7 +18502,7 @@
           "resolved": 1261106
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -18639,7 +18641,7 @@
           "resolved": 4294373518
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -18778,7 +18780,7 @@
           "resolved": 8010288
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -18821,7 +18823,7 @@
           "resolved": 2670701
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -19016,7 +19018,7 @@
           "resolved": 18958
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -19379,7 +19381,7 @@
           "resolved": 5259429
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "switch_data_bytes": 40,
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
@@ -19927,7 +19929,7 @@
           "resolved": 10706356
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -20002,7 +20004,7 @@
           "resolved": 4294715179
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -20605,7 +20607,7 @@
           "resolved": 4294895071
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -20664,7 +20666,7 @@
           "resolved": 10752248
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -20707,7 +20709,7 @@
           "resolved": 276921
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -20942,7 +20944,7 @@
           "resolved": 1246627
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -20968,7 +20970,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "41af1f857529919253917151d0c7b1245a6ef7c6ea2666c59b8f5474c2fed812",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -20994,7 +20996,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2d8680bfffcf74534c3ad8b2508de5c0eaf9cd2fbe557725e7d4d6e4d2abbbf1",
       "relocations": [],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -21213,7 +21215,7 @@
           "resolved": 4294896042
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -21248,7 +21250,7 @@
           "resolved": 1899211
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -21283,7 +21285,7 @@
           "resolved": 1899227
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -21318,7 +21320,7 @@
           "resolved": 4294707358
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -21513,7 +21515,7 @@
           "resolved": 5274188
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "switch_data_bytes": 54,
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
@@ -21717,7 +21719,7 @@
           "resolved": 2679968
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -22088,7 +22090,7 @@
           "resolved": 4294704376
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -22523,7 +22525,7 @@
           "resolved": 5243172
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "switch_data_bytes": 28,
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
@@ -23007,7 +23009,7 @@
           "resolved": 4294742318
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -23322,7 +23324,7 @@
           "resolved": 5257419
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "switch_data_bytes": 31,
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
@@ -23686,7 +23688,7 @@
           "resolved": 4294728650
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -24153,7 +24155,7 @@
           "resolved": 276808
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -24308,7 +24310,7 @@
           "resolved": 2673844
         }
       ],
-      "source_sha256": "111912a9493ba5b8373ac3fad3f80c2998465b29b1d22a086900e8ec9d0b2319",
+      "source_sha256": "3ccdb722df85903f8c9714ffb170c9848b9ab846153c5dbcf32c67c71b5bf2e0",
       "source": "src/recovered/infantry.cpp",
       "population": "population-4301",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",

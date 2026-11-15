@@ -701,7 +701,7 @@ bool OptionsClass::Unknown_005DA360()
             if (unknown_6000d0() == true) {
                 rc = 2;
             }
-            if (!unknown_flag_a40958) {
+            if (!GameActive) {
                 unknown_517370(false);
             }
         }

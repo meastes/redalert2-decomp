@@ -166,7 +166,7 @@ ret_addr:
         }
         Unknown_Reload_Art_Set_006F31B0();
         unknown_session_a3d298.Unknown_00672E70();
-        unknown_flag_a40d04 = false;
+        ScenarioActive = false;
         TacticalActive = false;
 
         Debug_Printf("Game loop finished. Average FPS = %d\n", fps_sample_count_00a6eb24 ? accumulated_fps_00a6eb20 / fps_sample_count_00a6eb24 : 0);

@@ -337,7 +337,7 @@ bool __fastcall Main_Loop_End_0053f840()
         }
         unknown_a3fabc--;
     }
-    return !unknown_flag_a40958;
+    return !GameActive;
 }
 
 
@@ -432,8 +432,8 @@ bool __fastcall unknown_53fbd0()
     int y;
     int x;
 
-    if (!unknown_flag_a40958) {
-        return !unknown_flag_a40958;
+    if (!GameActive) {
+        return !GameActive;
     }
 
     unknown_main_loop_flag_a6eb30 = true;
@@ -529,7 +529,7 @@ bool __fastcall unknown_53fbd0()
             Map.Render();
             Sync_Delay();
             unknown_main_loop_flag_a6eb30 = false;
-            return !unknown_flag_a40958;
+            return !GameActive;
         }
     }
 
@@ -613,7 +613,7 @@ bool __fastcall unknown_53fbd0()
         Unknown_006ecf10();
         Unknown_00614010();
         unknown_main_loop_flag_a6eb30 = false;
-        return !unknown_flag_a40958;
+        return !GameActive;
     }
 
     unknown_main_loop_flag_a6eb30 = false;

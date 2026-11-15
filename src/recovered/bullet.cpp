@@ -179,7 +179,7 @@ BulletClass::~BulletClass()
     if (SpawnNextAnim) {
         AnimPtrTracker.Delete(this);
     }
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         ObjectClass::Limbo();
     }
     Type = 0;
