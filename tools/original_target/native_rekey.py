@@ -72,6 +72,9 @@ def rules(spec):
             continue
         seen.add(key)
         out += name_rules(oname, oscopes, nname, nscopes)
+    for item in spec.get('global_renames') or []:
+        out.append(('msvc-prefix', re.compile(r'(?<![\w?@$])\?%s@@' % re.escape(item['old'])), '?%s@@' % item['new']))
+        out += name_rules(item['old'], [], item['new'], [])
     for item in spec.get('function_renames') or []:
         out.append(('msvc-prefix', re.compile(r'(?<![\w?@$])\?%s@@' % re.escape(item['old'])), '?%s@@' % item['new']))
         out += name_rules(item['old'], [], item['new'], [])

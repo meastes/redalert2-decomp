@@ -99,6 +99,9 @@ class MemberRenameTests(unittest.TestCase):
             member_rename.plan('Derived', 'Use', 'Count')
         result = member_rename.plan('Derived', 'Use', 'Count', allow_hiding=True)
         self.assertEqual(self.lines(result, 'src/shared/a.hpp'), [4])
+        # never a virtual base member (clang refuses a static or plain member hiding it)
+        with self.assertRaises(SystemExit):
+            member_rename.plan('Derived', 'Use', 'Draw', allow_hiding=True)
 
     def test_an_overridden_virtual_refuses(self):
         with self.assertRaises(SystemExit) as caught:
@@ -193,6 +196,27 @@ class SpecFormTests(unittest.TestCase):
             text = pattern.sub(replacement, text)
         self.assertIn('void Center_Window_Within_Window(HWND w) { Center_Window_Within_Window(w, x); }', text)
         self.assertIn('@ref ?unknown_center_window_737080@@', text)     # the decorated name follows overload_renames
+
+    def test_global_renames_take_every_decorated_spelling_and_the_identifier(self):
+        import apply_rename
+        catalog = dict(regions=[dict(entry=0x401000, symbol='?f@@YAXXZ', symbol_prefix='?f@@',
+                                     references={'?unknown_8523e0@@3HA': 0x8523E0, '_unknown_8523e4': 0x8523E4},
+                                     relocations=[])])
+        renames = {}
+        saved = apply_rename.SYMBOLS
+        apply_rename.SYMBOLS = Path(tempfile.mkdtemp()) / 'symbols.json'
+        apply_rename.SYMBOLS.write_text('{"symbols": []}')
+        try:
+            rules = apply_rename.global_rules({'global_renames': [{'old': 'unknown_8523e0', 'new': 'VideoModeWidth'},
+                                                                  {'old': 'unknown_8523e4', 'new': 'VideoModeHeight'}]},
+                                              catalog, renames, {})
+        finally:
+            apply_rename.SYMBOLS = saved
+        self.assertEqual(renames, {'?unknown_8523e0@@3HA': '?VideoModeWidth@@3HA', '_unknown_8523e4': '_VideoModeHeight'})
+        text = 'extern int unknown_8523e0; x = unknown_8523e4 + my_unknown_8523e0;'
+        for pattern, replacement in rules:
+            text = pattern.sub(replacement, text)
+        self.assertEqual(text, 'extern int VideoModeWidth; x = VideoModeHeight + my_unknown_8523e0;')
 
     def test_function_renames_refuse_a_member_or_a_missing_row(self):
         import apply_rename
