@@ -700,6 +700,11 @@
    "file": "src/queue.cpp",
    "append": "queue_native.inc",
    "why": "Execute_DoList (FUN_0064C380) is unmatched in the YR tree; TibSun's text as a native draft (lane Y3)."
+  },
+  {
+   "file": "src/planmgr.cpp",
+   "append": "planmgr_native.inc",
+   "why": "FUN_0063AB60 (planning-mode test) is unmatched in the YR tree; a partial native draft from gamemd.exe's code (lane Y3)."
   }
  ]
 }
