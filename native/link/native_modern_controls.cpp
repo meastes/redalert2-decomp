@@ -138,7 +138,7 @@ bool Tap_Selects_Across_Houses(ObjectClass *object, int action)
 {
     if ((action != 1 && action != 2) || !ra2_host_touch_click() || In_Mode() || Held(kCtrl) || Held(kAlt) || Held(kShift))
         return false;
-    if (!Selectable(object) || object->unknown_77 || !object->AbstractFlags.IsTechno || unknown_objects_a40c60.Count() == 0)
+    if (!Selectable(object) || object->unknown_77 || !object->AbstractFlags.IsTechno || CurrentObject.Count() == 0)
         return false;
     HouseClass *house = object->Owning_House();
     if (house == 0 || !house->Is_Player_Control()) return false;
