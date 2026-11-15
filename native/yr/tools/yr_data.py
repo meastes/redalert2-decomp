@@ -77,10 +77,11 @@ def text_index(gen):
 
 
 def enum_values(gen):
-    """The enumerators of the generated headers with their values (THEATER_COUNT is 6), for array
-    bounds written with an enumerator (`Theaters[THEATER_COUNT]`; lane Y3)."""
+    """The enumerators of the generated headers and units with their values (THEATER_COUNT is 6,
+    wave.cpp's _RADIUS_TABLE_SIZE 300), for array bounds written with an enumerator
+    (`Theaters[THEATER_COUNT]`, `RadiusTable[_RADIUS_TABLE_SIZE][_RADIUS_TABLE_SIZE]`; lane Y3)."""
     values = {}
-    for path in (gen / 'hdr').rglob('*'):
+    for path in list((gen / 'hdr').rglob('*')) + list((gen / 'units').glob('*.cpp')):
         if not path.is_file():
             continue
         text = re.sub(r'//[^\n]*|/\*.*?\*/', '', path.read_text(encoding='latin-1'), flags=re.S)
