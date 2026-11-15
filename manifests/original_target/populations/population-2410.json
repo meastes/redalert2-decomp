@@ -4,8 +4,8 @@
     "id": "population-2410",
     "inventory_sha256": "10af80db1a6d38c4414efdf5250c525bf160cf73e2cb01c0f70b3c480e5fcbfd",
     "gaps_sha256": "e8c2996cdb98f3060894f657a56560081bc5b590cafd16f914ae0b29f4a590e1",
-    "historical_population_sha256": "66777557c9bdb86a23d63b587544b743b76967394153798178827ec1acb94f17",
-    "historical_acceptance_sha256": "2e58d1de595141778ee5ed257bb1075f729e14121639bd4a5c9cbe98e7fc6561"
+    "historical_population_sha256": "cb0baf9adf5e30797c19cb1faef231e08ddf34d78da5592a0e41485a2b8ce336",
+    "historical_acceptance_sha256": "6a3c7aa14f4248159f17f69f80c0e708a687675b4586eed1045ab37838d8d678"
   },
   "references": {
     "??_7CNetUtilEventSink@@6B@": 8058944,
@@ -3278,7 +3278,7 @@
     "_PTR_DAT_0082ef7c": 8580988,
     "_PTR_FUN_0079a658": 7972440,
     "_GenericNode_VTable_0079aafc": 7973628,
-    "_PTR_FUN_0079c4dc": 7980252,
+    "_DynamicVectorClass_UnsignedInt_VTable_0079c4dc": 7980252,
     "_PTR_FUN_0079d724": 7984932,
     "_PTR_FUN_0079d730": 7984944,
     "_PTR_FUN_0079d9d4": 7985620,
@@ -3307,7 +3307,7 @@
     "_MSFrameAnim_vtable_007af1bc": 8057276,
     "_rc_ptr_vtable_007af27c": 8057468,
     "_WDTTerritory_VTable_007af2d8": 8057560,
-    "_PTR_FUN_007af40c": 8057868,
+    "_WorldDominationTour_Voices_Anim_VTable_007af40c": 8057868,
     "_PTR_FUN_007af6f4": 8058612,
     "_PTR_FUN_007af840": 8058944,
     "_PTR_FUN_007af868": 8058984,

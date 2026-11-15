@@ -4,8 +4,8 @@
     "id": "population-66",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "20e8ca7cc99c604a7fdc8a213e992d140ea8360138a57e89959fefc5fad010ea",
-    "historical_acceptance_sha256": "eb3ac455889c7260a9657aaf17ff8af205cef723e3f439a0bd6e3d537ef21e0e"
+    "historical_population_sha256": "355d2d766ddfcddef124ae406c8f125eb0f027936fd659050dbce2e99cd4fd7b",
+    "historical_acceptance_sha256": "6d85a98cbecb865c7b970d16ba8f036c654f93e2cec4eec10adea9f2fe96001e"
   },
   "references": {
     "?FUN_0051afa0@": 5353376,
@@ -198,8 +198,8 @@
     "_VectorCursor_vtable_007af3a4": 8057764,
     "?FUN_00732c50@": 7547984,
     "_PTR_FUN_0079c4fc": 7980284,
-    "?FUN_00732c80@": 7548032,
-    "_PTR_FUN_007af40c": 8057868,
+    "?WorldDominationTour_Voices_Anim_Scalar_Deleting_Destructor_00732c80@Owner_00732c80@seed_00732c80@@": 7548032,
+    "_WorldDominationTour_Voices_Anim_VTable_007af40c": 8057868,
     "?FUN_004068f0@": 4221168,
     "?FUN_00735610@": 7558672,
     "_PTR_FUN_007af4e0": 8058080,
@@ -754,7 +754,7 @@
     "??_7WDTTerritory@@6B@": 8057560,
     "??_EWDTTerritory@@": 7522768,
     "??_GWDTTerritory@@": 7522768,
-    "?FUN_00732c80@Owner_00732c80@seed_00732c80@@QAEPAIE@Z": 7548032,
+    "?WorldDominationTour_Voices_Anim_Scalar_Deleting_Destructor_00732c80@Owner_00732c80@seed_00732c80@@QAEPAIE@Z": 7548032,
     "??1Anim@Voices@WorldDominationTour@@UAE@XZ": 7547616,
     "??_7Anim@Voices@WorldDominationTour@@6B@": 8057868,
     "??1Voices@WorldDominationTour@@QAE@XZ": 7542400,

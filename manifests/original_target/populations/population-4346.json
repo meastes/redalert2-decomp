@@ -4,8 +4,8 @@
     "id": "population-4346",
     "inventory_sha256": "d5abe83cc977baf2bcfea63778dd86e12814a595c7a64093fb487559cd4a3bc0",
     "gaps_sha256": "f0375cf45016fbed8bf963a71a56dfbcaf36d03603db8d6c58c8e4637dc7cc54",
-    "historical_population_sha256": "8c3da5e9c2f173a6c547ccfa996e82bbd9d1740be8ec31610d54ebcaffc02f64",
-    "historical_acceptance_sha256": "19403af0d5520e871dd3c793ab7ce6e6a4614fb3df45173e44f4fbdd5d064b69"
+    "historical_population_sha256": "633d873617345b90d297ef31273e4e8776407aac9f923204e2b0797e2eb9fb5d",
+    "historical_acceptance_sha256": "008cca412fa51b8ebbae46f092371d4aa8f29f261341f832d6a6e20b97fd98cd"
   },
   "references": {
     "??_E?$DynamicVectorClass@VCell@@@@UAEPAXI@Z": 4379616,
@@ -17115,8 +17115,8 @@
     "?FUN_00732c50@seed_00732c50@@YIXPAI@Z": 7547984,
     "_PTR_FUN_0079c4fc": 7980284,
     "?FUN_00781d3b@seed_00732c50@@YAXI@Z": 7871803,
-    "?FUN_00732c80@Owner_00732c80@seed_00732c80@@QAEPAIE@Z": 7548032,
-    "_PTR_FUN_007af40c": 8057868,
+    "?WorldDominationTour_Voices_Anim_Scalar_Deleting_Destructor_00732c80@Owner_00732c80@seed_00732c80@@QAEPAIE@Z": 7548032,
+    "_WorldDominationTour_Voices_Anim_VTable_007af40c": 8057868,
     "?MSAnim_Destructor_005ac690@seed_00732c80@@YIXXZ": 5949072,
     "?operator_delete_00781d3b@seed_00732c80@@YAXI@Z": 7871803,
     "?FUN_00735610@Owner_00735610@seed_00735610@@QAEPAIE@Z": 7558672,
@@ -18010,7 +18010,7 @@
     "?FUN_00732ae0@seed_00732ae0@@YIXPAI@Z": 7547616,
     "?FUN_005ac690@seed_00732ae0@@YIXXZ": 5949072,
     "?FUN_00732c30@seed_00732c30@@YIXPAI@Z": 7547952,
-    "_PTR_FUN_0079c4dc": 7980252,
+    "_DynamicVectorClass_UnsignedInt_VTable_0079c4dc": 7980252,
     "?FUN_0073c020@seed_0073c020@@YIXPAI@Z": 7585824,
     "?FUN_006010e0@seed_0073c020@@YIXXZ": 6295776,
     "??0CNetUtilEventSink@@QAE@XZ": 7721456,
