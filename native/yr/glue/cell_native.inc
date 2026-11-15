@@ -97,3 +97,73 @@ Coord CellClass::Closest_Free_Spot(Coord const & xcoord, bool any, bool bridge, 
 	*/
 	return(COORD_NONE);
 }
+
+void CellClass::Draw_Shroud_Or_Fog_Shape(Point2D const & drawpoint, Rect const & cliprect, int shapenum)
+{
+	static bool shapes_loaded = false;
+	static ShapeSet const * shadow_shapes = NULL;
+	static ShapeSet const * fog_shapes = NULL;
+
+	if (!shapes_loaded) {
+		shapes_loaded = true;
+		shadow_shapes = (ShapeSet const *)FileSystem::LoadFile("SHROUD.SHP", false);	// NATIVE: YR loads through FileSystem::LoadFile (gamemd 0x0047EFE0)
+		fog_shapes = (ShapeSet const *)FileSystem::LoadFile("FOG.SHP", false);
+	}
+
+	ShapeSet const * shapes;
+	if (Scen->Special.IsFogOfWar) {
+		shapes = fog_shapes;
+	} else {
+		shapes = shadow_shapes;
+	}
+
+	Rect shaperect = shapes->Get_Rect(shapenum);
+
+	if (drawpoint.Y + shaperect.Y + shaperect.Height < cliprect.Y + 1) return;
+	if (drawpoint.Y >= cliprect.Height + cliprect.Y) return;
+	if (drawpoint.X + shaperect.X + shaperect.Width < cliprect.X + 1) return;
+	if (drawpoint.X >= cliprect.X + cliprect.Width) return;
+
+	int inter_top = MAX(cliprect.Y, drawpoint.Y + shaperect.Y);
+	int src_y = inter_top - drawpoint.Y - shaperect.Y;
+	int inter_bottom = MIN(cliprect.Y + cliprect.Height, drawpoint.Y + shaperect.Y + shaperect.Height);
+
+	int inter_left = MAX(cliprect.X, drawpoint.X + shaperect.X);
+	int src_x = inter_left - drawpoint.X - shaperect.X;
+	int inter_right = MIN(drawpoint.X + shaperect.X + shaperect.Width, cliprect.X + cliprect.Width);
+
+	int shape_skip = drawpoint.X - inter_right + shaperect.X + shaperect.Width + src_x;
+	int alpha_skip = inter_left - inter_right + AlphaBuffer->Get_Buffer_Width();
+
+	unsigned char * shapedata = (unsigned char *)shapes->Get_Data(shapenum);
+	unsigned short * alphaptr = (unsigned short *)AlphaBuffer->Get_Buffer_Offset(Point2D(inter_left, inter_top - TacticalRect.Y));
+
+	unsigned char * shapeptr = (unsigned char *)&shapedata[src_x + src_y * shaperect.Width];
+	if (&alphaptr[inter_right - inter_left + (inter_bottom - inter_top) * AlphaBuffer->Get_Buffer_Width() + 2] >= (unsigned short *)AlphaBuffer->Get_Buffer_End()) {
+		for (int i = inter_top; i < inter_bottom; i++) {
+			for (int j = inter_left; j < inter_right; j++) {
+				unsigned char pixel = *shapeptr++;
+				if (pixel != 0xFE) {
+					*alphaptr = pixel;
+				}
+				alphaptr++;
+				alphaptr = (unsigned short *)AlphaBuffer->Wrap_Overflow((uintptr_t)alphaptr);
+			}
+			shapeptr += shape_skip;
+			alphaptr += alpha_skip;
+			alphaptr = (unsigned short *)AlphaBuffer->Wrap_Overflow((uintptr_t)alphaptr);
+		}
+	} else {
+		for (int i = inter_top; i < inter_bottom; i++) {
+			for (int j = inter_left; j < inter_right; j++) {
+				unsigned char pixel = *shapeptr++;
+				if (pixel != 0xFE) {
+					*alphaptr = pixel;
+				}
+				++alphaptr;
+			}
+			shapeptr += shape_skip;
+			alphaptr += alpha_skip;
+		}
+	}
+}
