@@ -46,8 +46,9 @@ RDATA = (0x7E1000, 0x811074)
 DATA = (0x812000, 0x87E000, 0xB79BE4)     # start, end of the file-backed part, end
 CAP = 0x10000
 POD_STRUCTS = {'GUID', 'IID', 'CLSID', '_GUID', 'RECT', 'POINT', 'tagRECT', 'tagPOINT',
-               'TheaterDataType'}   # theater.h: chars, floats and ints only (lane Y3)
-POD_SIZES = {'TheaterDataType': 0x70}
+               'TheaterDataType',   # theater.h: chars, floats and ints only (lane Y3)
+               'VoxelRenderOrientation'}   # voxdrsys.h: nine ints (lane Y3)
+POD_SIZES = {'TheaterDataType': 0x70, 'VoxelRenderOrientation': 36}
 ADDRESS = re.compile(r'_([0-9A-Fa-f]{8})$')
 
 
