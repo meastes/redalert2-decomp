@@ -3311,6 +3311,27 @@
    "old": "out += 8 * count - (int)(width << 2);",
    "new": "out += (int)(8 * count - (int)(width << 2));   // NATIVE (C17): signed, as VC6's 32-bit wrap",
    "why": "Native only (lane C17 pitch sweep): a pointer advanced by an unsigned 32-bit difference that is negative (the step back from the end of a block's rows to the next block). VC6's 32-bit pointers wrap it back; LP64/LLP64 zero-extends it to about 4 GB ahead (the same class as Draw_Char's row pointer, codex4 R749/R751). The difference is taken as int, which gives the address VC6 computes."
+  },
+  {
+   "source": "src/recovered/conquer.cpp",
+   "old": "    while (unknown_int_a40d48 != 0) {\n",
+   "new": "    Native_Dialog_Screen(true);   // NATIVE (C16): link/native_map_zoom.cpp\n    while (unknown_int_a40d48 != 0) {\n",
+   "why": "Native addition (C16, Zoom gestures: zooming out below 1x; not original behaviour): with Zoom gestures on the game's screen is twice the window's in its map column, and the in-game dialogs (the in-game menu, Abort Mission, Save/Load, Game Controls, Diplomacy, the message boxes) are laid out for the screen size; for their time the screen size is the window's, so each is laid out as the original lays it out at the window's size and the host shows it at the window's scale (link/native_map_zoom.cpp Native_Dialog_Screen). Off (the default and the ORIGINAL preset): nothing changes. This row: Special_Dialog 0x00481850 before its dialog loop.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/conquer.cpp",
+   "old": "    UpdateWindow(MainWindow);\n",
+   "new": "    Native_Dialog_Screen(false);   // NATIVE (C16)\n    UpdateWindow(MainWindow);\n",
+   "why": "Native addition (C16, Zoom gestures: zooming out below 1x; not original behaviour): with Zoom gestures on the game's screen is twice the window's in its map column, and the in-game dialogs (the in-game menu, Abort Mission, Save/Load, Game Controls, Diplomacy, the message boxes) are laid out for the screen size; for their time the screen size is the window's, so each is laid out as the original lays it out at the window's size and the host shows it at the window's scale (link/native_map_zoom.cpp Native_Dialog_Screen). Off (the default and the ORIGINAL preset): nothing changes. This row: after the loop, the screen size restored.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/conquer.cpp",
+   "old": "void __fastcall Special_Dialog_00481850()\n{\n",
+   "new": "void Native_Dialog_Screen(bool on);   // NATIVE (C16): link/native_map_zoom.cpp\nvoid __fastcall Special_Dialog_00481850()\n{\n",
+   "why": "Native addition (C16, Zoom gestures: zooming out below 1x; not original behaviour): with Zoom gestures on the game's screen is twice the window's in its map column, and the in-game dialogs (the in-game menu, Abort Mission, Save/Load, Game Controls, Diplomacy, the message boxes) are laid out for the screen size; for their time the screen size is the window's, so each is laid out as the original lays it out at the window's size and the host shows it at the window's scale (link/native_map_zoom.cpp Native_Dialog_Screen). Off (the default and the ORIGINAL preset): nothing changes. This row: declares it.",
+   "verified": false
   }
  ]
 }
