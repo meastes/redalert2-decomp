@@ -307,6 +307,8 @@ def global_rules(spec, catalog, renames, overloads):
         for name in sorted(names):
             if name.startswith('?%s@@' % old):
                 renamed = '?%s@@' % new + name[len(old) + 3:]
+            elif name == '?' + old:
+                renamed = '?' + new         # a bare prefix key (`?Unknown_005c7570`, lane M1)
             elif name == '_' + old:
                 renamed = '_' + new
             else:
