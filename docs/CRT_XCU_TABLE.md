@@ -167,8 +167,14 @@ cause.
   table's other copy of the statics (0x00852600-0x00852948) was stale: no motlib row relocates to
   it (ruling 2), so it was not a hidden unit.
 - Still refused: jumpjet and vanim (the group's emitter does not compile placed in the
-  module), voxdrsys (no twin citation for its include block), subtitle (five headers, not one statics
-  include), globals (files with several rows).
+  module), voxdrsys (no twin citation for its include block), subtitle (0x0069B170: its emitter file
+  0069b170.cpp opens population-3436 and carries the header state its 8 other rows compile under,
+  VQA_MOVIE_COMPANION_UNIT, movie.hpp, file_straw.hpp, text_print.hpp, hicolor.hpp; the include
+  block would be six directives, not one statics include: a re-roll candidate like coopcamp),
+  globals (136 files whose rows sit in one emitter file of 339 rows,
+  header_statics/004d2ba0/HeaderStatics_diagonal_init_004d2ba0.cpp: a file of several rows does
+  not join; it needs a split first), txtlabel2 (its emitter 0x006F1810 is one of the 4 rows the
+  unit map gives to the other candidate).
 
 ## Runs
 
