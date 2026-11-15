@@ -50,6 +50,8 @@ extern Surface *unknown_surface_839950;                     // 0x00839950 the sc
 extern int unknown_voxel_record_count_ae0cb0;               // 0x00AE0CB0 objects queued for the draw
 extern int unknown_voxel_shadow_count_ae3000;               // 0x00AE3000 shadows queued for the draw
 
+extern "C" int ra2port_last_frame(void);                   // port: the last Main_Loop frame
+
 // The setting (platform/sdl/enhancements.cpp): 0 off, 2 for 2x. Weak default: off.
 extern "C" __attribute__((weak)) int ra2_enh_hd_vehicles(void) { return 0; }
 
@@ -676,7 +678,12 @@ extern "C" int ra2_hd_overlay(const void *pixels, int pitch, int w, int h, uint3
     }
     // A flicker: a picture showing fewer than half the 2x unit pixels of the one before (from at
     // least 2,000), the units falling back to 1x for a picture.
-    if (counts.shown >= 2000 && shown < counts.shown / 2) ++counts.drops;
+    if (counts.shown >= 2000 && shown < counts.shown / 2) {
+        ++counts.drops;
+        if (stats)
+            fprintf(stderr, "hd-vehicles: drop at frame %d: %ld screen pixels at 2x after %ld (%d areas)\n", ra2port_last_frame(),
+                    shown, counts.shown, l->areas);
+    }
     counts.shown = shown;
     counts.mismatched = mismatched;
     static int calls = 0;

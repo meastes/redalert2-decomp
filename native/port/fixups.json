@@ -3196,6 +3196,20 @@
    "new": "        bool blitted = VideoSurfacePtr->Blt(&destination_rectangle, ((DSurface &)source).VideoSurfacePtr,\n                                    &source_rectangle, DDBLT_WAIT, 0) == DD_OK;\n        void Native_Hd_Copied(Surface &dest, Rect const &destrect, Surface &source, Rect const &sourcerect);   // NATIVE (C16)\n        if (blitted) Native_Hd_Copied(*this, Rect(destination_rectangle.left, destination_rectangle.top, destination_area.Width, destination_area.Height),\n                                      source, Rect(source_rectangle.left, source_rectangle.top, source_area.Width, source_area.Height));\n        return blitted;\n",
    "why": "Native addition (C16, HD vehicles; not original behaviour): with the Enhancements setting HD vehicles 2x (taken when a game starts), voxel units and their shadows get a second, 2x image the host shows over the 1x picture where the picture still shows what the unit drew (link/native_hd_vehicles.cpp). Off (the default and the ORIGINAL preset) every hook answers the original's value and the 1x drawing is unchanged. This row: DSurface::Copy_From 0x004AAF80's DirectDraw copy: the 2x image follows the pixels it copies (the software copy goes through Bit_Blit).",
    "verified": false
+  },
+  {
+   "source": "src/recovered/voxdrsys.cpp",
+   "old": "// VoxelDrawSystem::Render(Rect &rect, int &x, int &y) (0x007176C0;",
+   "new": "void Native_Hd_Voxel_Passes(Rect const &rect, Vector3 const &center, UnknownVoxelRecord88 **render_data);   // NATIVE (C16): link/native_hd_vehicles.cpp\n// VoxelDrawSystem::Render(Rect &rect, int &x, int &y) (0x007176C0;",
+   "why": "Native addition (C16, HD vehicles; not original behaviour): with the Enhancements setting HD vehicles 2x (taken when a game starts), voxel units and their shadows get a second, 2x image the host shows over the 1x picture where the picture still shows what the unit drew (link/native_hd_vehicles.cpp). Off (the default and the ORIGINAL preset) every hook answers the original's value and the 1x drawing is unchanged. This row: declares the passes for Render(Rect &, int &, int &) 0x007176C0, which comes first.",
+   "verified": false
+  },
+  {
+   "source": "src/recovered/voxdrsys.cpp",
+   "old": "    unknown_rect_ae2ff0 = rect;\n\n    x = (int)center.X - rect.Width / 2;\n",
+   "new": "    unknown_rect_ae2ff0 = rect;\n    Native_Hd_Voxel_Passes(rect, center, render_data);   // NATIVE (C16)\n\n    x = (int)center.X - rect.Width / 2;\n",
+   "why": "Native addition (C16, HD vehicles; not original behaviour): with the Enhancements setting HD vehicles 2x (taken when a game starts), voxel units and their shadows get a second, 2x image the host shows over the 1x picture where the picture still shows what the unit drew (link/native_hd_vehicles.cpp). Off (the default and the ORIGINAL preset) every hook answers the original's value and the 1x drawing is unchanged. This row: VoxelDrawSystem::Render(Rect &, int &, int &) 0x007176C0 (voxel animations and debris, VoxelAnimClass::Draw_It; voxel bullets): the same half-pixel passes as Render() 0x007178E0.",
+   "verified": false
   }
  ]
 }

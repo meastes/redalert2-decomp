@@ -798,7 +798,9 @@ redalert2-recomp design notes describe, our own mechanism, no code taken): voxel
 shadows shown at twice the picture's resolution, the game's own 1x drawing unchanged
 (`link/native_hd_vehicles.cpp`). Off by default and in the Original preset; the Enhanced preset sets
 2x. A game takes the setting when it starts or loads, as the map zoom. With it on:
-VoxelDrawSystem::Render 0x007178E0 draws each voxel object or shadow three more times, each pass
+VoxelDrawSystem::Render 0x007178E0 (units, aircraft, buildings' voxel parts, their shadows) and
+Render(Rect &, int &, int &) 0x007176C0 (voxel animations and debris, voxel bullets) draw each voxel
+object or shadow three more times, each pass
 starting half a pixel further left, up or both (native fixups at VoxelLibrary::Render_Object and
 Render_Shadow's start offsets; the replay of the queued sections is a fixup in voxdrsys.cpp); the
 four 1x images interleaved are the 2x image (each pass is whole, so there are no holes), and the
@@ -822,8 +824,13 @@ top-left pixel (the 1x render's own) disagrees with the picture (0 when the 2x i
 the frame shown) and the 2x work per picture; `RA2_NATIVE_HD_COMPARE=1` with
 `RA2_NATIVE_WINDOW_DUMP` also writes each dump without the overlay (`<file>.<n>.1x.bmp`). ctest
 `native-hd-vehicles` (`tests/hd_vehicles.py`) plays a skirmish with HD vehicles and Map zoom 1.5x,
-the units driving and two tanks force-firing in eight directions (turret facings), and checks that
-every count shows units at 2x, none disagrees, and the work stays under 4 ms a picture.
+the units driving, two tanks force-firing in eight directions (turret facings) and the view
+scrolling, and checks that every count shows units at 2x, none disagrees, no picture falls back to
+1x after one at 2x (flicker), and the work stays under 4 ms a picture (on the Mac);
+`native-hd-vehicles-zoom2` the same at Map zoom 2x. On the Mac (Apple M4) the 2x work is about
+1.4 ms a picture (the passes 0.55, the 2x blits 0.75, copies and the overlay under 0.1), about 2 ms of
+CPU a game frame, inside the game's own pacing. Shadows' 2x edges are closed (a 3x3 dilation then
+erosion of the four passes' union, the 1x render's own pixels kept) so they are solid, not checkered.
 
 ### Original saves (C6, roadmap (d))
 
@@ -1346,6 +1353,15 @@ cmake -S native -B build/native-win -G Ninja \
   -DRA2_NATIVE_SDL_SOURCE=<SDL 3.4.2 source> -DRA2_NATIVE_SUBSYSTEM=all -DRA2_NATIVE_LINK_CLOSURE=ON
 cmake --build build/native-win          # build/native-win/RA2Native.exe and ra2-native.exe, self-contained (no toolchain DLLs)
 ```
+
+The toolchain file compiles at -O2 by default, as the iOS build does (no build type, so no
+NDEBUG; lane C16: before, no build type was set and the Windows build compiled at -O0);
+`-DRA2_WINDOWS_OPT=-O0` makes a debugging build. At -O2 the build needs the dialect's
+`-fno-delete-null-pointer-checks` (all targets): VC6 code tests `this` against null
+(AbstractClass::As_Techno 0x0040DC20), which clang otherwise deletes as always true; the first -O2
+Windows build called a null object's Kind_Of at the first game frame (ScrollClass::Resolve_Point
+over open ground). A build folder configured before keeps the
+flags in its cache: configure a fresh folder (or pass `-DCMAKE_CXX_FLAGS=-O2 -DCMAKE_C_FLAGS=-O2`).
 
 The toolchain is the extracted llvm-mingw release (20261020, macOS universal), found by
 `RA2_LLVM_MINGW` or under the main checkout's `private/toolchains/llvm-mingw-20261020/`;
