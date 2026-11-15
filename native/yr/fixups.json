@@ -373,6 +373,16 @@
    "old": "DynamicVectorClass<TechnoTypeClass *> TechnoTypes;",
    "new": "/* native: TechnoTypes is TechnoTypeClass::Array's storage (one address), bound by yr_aliases.py */",
    "why": "gamemd.exe has one vector at this address, which the tree defines twice (TechnoTypes here, TechnoTypeClass::Array in its class unit); natively two definitions were two vectors (rules filled one, the skirmish dialog read the other), so this name becomes an alias of the class array (lane Y3)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "append": "ownrdraw_combo_native.inc",
+   "why": "OwnerDraw::ComboBoxHandler (0x00617250) and the ComboDropWin procedure FUN_0060D540 (0x0060D540), unmatched in the YR tree; native drafts from the RA2 tree's rewrite and matched twin with gamemd.exe's globals (lane Y3)."
+  },
+  {
+   "file": "src/srfcache.cpp",
+   "append": "srfcache_native.inc",
+   "why": "SurfaceCacheClass::Draw (0x006BA3E0) and DrawMasked, unmatched in the YR tree; TibSun's text, adopted with attribution (lane Y3)."
   }
  ]
 }
