@@ -4,8 +4,8 @@
     "id": "population-3542",
     "inventory_sha256": "9d27bfeaf39b73ebf24e93ec9ce3c691f9e873f57856befc5b3147d839230783",
     "gaps_sha256": "6b58d5b5c03845b0678e5ef0ce479b365cea3e4a1d631447677c250f9e0105dc",
-    "historical_population_sha256": "54d07dd3d219b4af1616c28f8df210d34d4ba6f03c35f7d9dbac8c3fea58e0f0",
-    "historical_acceptance_sha256": "eeb5b7eae7b1814e7a71027b2056c4bbfca90f5c237871608c646af1bd9e4b83"
+    "historical_population_sha256": "7ad753c12f9a89cda0edd88661001e7259e64aca657f7bdf4d3aec2b2497138a",
+    "historical_acceptance_sha256": "cb84c2bc5f7c103546e493859b0784a992a6661e8b7c4786a058f1b0c5aa35ff"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1667,7 +1667,7 @@
     "?unknown_surface_839954@@": 8624468,
     "?unknown_surface_839964@@": 8624484,
     "?unknown_surface_839944@@": 8624452,
-    "?unknown_surface_839948@@": 8624456,
+    "?SidebarSurface@@": 8624456,
     "?unknown_surface_839958@@": 8624472,
     "?Dump_Exception_004b7df0@@": 4947440,
     "?Show_Exception_Dialog_004b7cf0@@": 4947184,
@@ -1887,7 +1887,7 @@
     "?Get_Pixel@XSurface@@UAEHABUPoint2D@@ABVRect@@@Z": 7815808,
     "?Put_Pixel@XSurface@@UAE_NABUPoint2D@@HABVRect@@@Z": 7815936,
     "?Unlock@DSurface@@UAE_NXZ": 4894272,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
@@ -6744,7 +6744,28 @@
     "?RDTSC@@YAXXZ": 5947232,
     "?TSC_Low@@3KA": 10950528,
     "?TSC_High@@3KA": 10950524,
-    "?Build_By_String_00737b00@seed_00737b00@@YIPADPAD@Z": 7568128
+    "?Build_By_String_00737b00@seed_00737b00@@YIPADPAD@Z": 7568128,
+    "?Draw_It@IsometricTileClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5407312,
+    "?Draw_It@ObjectClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5853472,
+    "?Draw_It@OverlayClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6144752,
+    "?Draw_It@SmudgeClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6847216,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Draw_It@WaveClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7480624,
+    "?Add@TeamClass@@QAE_NPAVFootClass@@@Z": 7048384,
+    "?AI@CreditClass@@QAEX_N@Z": 4802128,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Draw_It@ParticleSystemClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6336656,
+    "?Draw_It@TerrainClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7223696,
+    "?Draw_It@InfantryClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5244240,
+    "?Draw_It@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5020608,
+    "?Draw_It@AircraftClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4276672,
+    "?Draw_It@ParticleClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6331664,
+    "?Draw_It@AnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4329040,
+    "?Draw_It@VoxelAnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7393216,
+    "?Draw_It@BuildingClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4433376,
+    "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7343728,
+    "?Draw_It@BulletClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4591824,
+    "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096
   },
   "regions": [
     {
@@ -8004,7 +8025,7 @@
         {
           "offset": 195,
           "kind": 6,
-          "symbol": "?unknown_surface_839948@@3PAVSurface@@A",
+          "symbol": "?SidebarSurface@@3PAVSurface@@A",
           "target": 8624456,
           "addend": 0,
           "resolved": 8624456
@@ -8122,7 +8143,7 @@
           "resolved": 1338779
         }
       ],
-      "source_sha256": "deebbd7346f6f7a02af98bdff3c7aff41c123b6d6c242de9778bdd8eac6bce32",
+      "source_sha256": "13ea4ceaf0b13929d53710eb8899fbfd62b08206406ff17de2f22488ef833008",
       "source": "src/recovered/facing/Handle_Exception.cpp",
       "population": "population-3542",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",

@@ -4,8 +4,8 @@
     "id": "population-1932",
     "inventory_sha256": "be54464b3c12413d9cf6486a4dca357b4c89a4316576bd8f622f8e810c38a531",
     "gaps_sha256": "845f9d5ca6da4fc78a9262f556e34006c889ec806cbc84241052ff381dc1364b",
-    "historical_population_sha256": "c236320f36ff2d7bb0ac366a4833d3b83c910c53b0cbc6ebd13a8529adecddf3",
-    "historical_acceptance_sha256": "98be4645da664e1dc1f32b82857f9c923194c09770477df2d52d7784c65a6274"
+    "historical_population_sha256": "18f11218e1f7f87c11d51d38196f48fb313bf85dcab3fa6635a5105b4c7e9978",
+    "historical_acceptance_sha256": "7c117c5ec3950f1bf8ce06e286c4ea1cf7fdc2511c1e386317d53712ce08eb3a"
   },
   "references": {
     "_unknown_empty_rect": 8739104,
@@ -3349,7 +3349,7 @@
     "??0MultiplayerGameMode@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5991632,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?unknown_int_839638@@3HA": 8623672,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,

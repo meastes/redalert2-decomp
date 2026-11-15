@@ -4,8 +4,8 @@
     "id": "population-3429",
     "inventory_sha256": "7776fc2ba0fe62d448952fc4bd56f2eb923d0a5874f15d5ba2656051319ca50b",
     "gaps_sha256": "ba49c6970058011b491258066429042c68486b2ef7b3840dafb3e040e7ba353e",
-    "historical_population_sha256": "b18ff815c42fb0ee34c34a8a474ac5efcf4adb61c75f94ae261d766ff435fb81",
-    "historical_acceptance_sha256": "6251eb8dd6765c15734de6855f021d9fc9de12d93022e0af2103483bed3a5941"
+    "historical_population_sha256": "d4cec71de245eb3b1690cb4b9dec00a005188eef04a480f92701e29f7bde362a",
+    "historical_acceptance_sha256": "dbeb0696ef73c44a4a6f94dc302341198f6dc9eac5171652f67a006a14798942"
   },
   "references": {
     "?Open@CCFileClass@@UAEHPBDH@Z": 4200832,
@@ -2259,7 +2259,7 @@
     "__imp__ClientToScreen@8": 7972012,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?unknown_int_839638@@3HA": 8623672,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "??0Rect@@QAE@HHHH@Z": 4373712,
     "__imp__GetCursorPos@4": 7971752,

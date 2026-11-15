@@ -194,8 +194,8 @@ void WWMouseClass::Draw_Mouse(Surface *surface, bool issidebar)
         background = SidebarBackground;
         rect = &SidebarBackgroundRect;
     } else {
-        xoffset = unknown_flag_a40b30 ? 0 : (-unknown_surface_839948->Get_Width() > surface->Get_Width() - unknown_int_839648
-                ? -unknown_surface_839948->Get_Width()
+        xoffset = unknown_flag_a40b30 ? 0 : (-SidebarSurface->Get_Width() > surface->Get_Width() - unknown_int_839648
+                ? -SidebarSurface->Get_Width()
                 : surface->Get_Width() - unknown_int_839648);
         background = SurfaceBackground;
         rect = &SurfaceBackgroundRect;

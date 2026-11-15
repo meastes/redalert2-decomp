@@ -262,7 +262,7 @@ void TabClass::Init_For_House()
     unknown_int_abe374 = unknown_rect_ac11fc->Y;
     unknown_int_abe460 = slot.Width - unknown_int_abe478;
     unknown_int_abe388 = unknown_int_abe460 + unknown_int_abe478;
-    unknown_4eec.unknown_04 = 0;
+    Credits.Current = 0;
 }
 
 
@@ -449,7 +449,7 @@ void TabClass::AI(int &input, Point2D const &xy)
             Unknown_006F5E10(Unknown_006A06D0(id));
         }
     }
-    unknown_4eec.Unknown_00494650(0);
+    Credits.AI(0);
     SidebarClass::AI(input, xy);
 }
 
@@ -530,8 +530,8 @@ void TabClass::Draw_It(bool complete)
         }
     }
     if (!Debug_Map) {
-        Unknown_006A1710();
-        unknown_4eec.Unknown_00494530(true);
+        Draw_Credits_Tab();
+        Credits.Graphic_Logic(true);
         if (redraw) {
             Rect view = unknown_surface_83995c->Get_Rect();
             Point2D where(0, 0);
@@ -596,15 +596,15 @@ void TabClass::Draw_It(bool complete)
 // emitted by the definition in TabClass_Draw_It_006a12d0.cpp; no source of its own.
 
 
-// void TabClass::Unknown_006A1710() (0x006A1710)
+// void TabClass::Draw_Credits_Tab() (0x006A1710)
 // Draws the bar's background shape at the origin of the sidebar surface
 // (brightness 1000) and notes that a sidebar button repainted.
 
-void TabClass::Unknown_006A1710()
+void TabClass::Draw_Credits_Tab()
 {
     ShapeFileStruct const *shape = (ShapeFileStruct const *)unknown_buffer_ac10f8;
-    CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, shape, 0,
-                  Point2D(0, 0), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+    CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, shape, 0,
+                  Point2D(0, 0), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
     unknown_flag_abcd84 = true;
 }
 

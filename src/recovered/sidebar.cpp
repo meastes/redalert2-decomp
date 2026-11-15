@@ -158,7 +158,7 @@ SidebarClass::SidebarClass() :
     unknown_4ee0(false),
     unknown_4ee1(false),
     unknown_4ee2(true),
-    unknown_4ee4(false),
+    IsToRedrawCredits(false),
     unknown_4ee5(false),
     unknown_4ee6(false)
 {
@@ -727,15 +727,15 @@ void SidebarClass::Draw_It(bool complete)
 {
     unknown_rect_8336e8 = StripClass::unknown_rect_ab9688;
     Surface *old = unknown_surface_83995c;
-    unknown_surface_83995c = unknown_surface_839948;
+    unknown_surface_83995c = SidebarSurface;
     bool drawn = false;
-    Rect window(0, 0, unknown_surface_839948->Get_Width(), unknown_surface_839948->Get_Height());
+    Rect window(0, 0, SidebarSurface->Get_Width(), SidebarSurface->Get_Height());
     complete = complete || unknown_4ee2 || unknown_4ee3;
 
     if (unknown_4ee1 && complete && !Debug_Map) {
         if (unknown_4ee3) {
             drawn = true;
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[0], 0,
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[0], 0,
                 Point2D(0, unknown_int_839624), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             int y = unknown_abcd64;
             int row = 0;
@@ -743,14 +743,14 @@ void SidebarClass::Draw_It(bool complete)
                 if (row >= StripClass::Max_Visible_Rows()) {
                     break;
                 }
-                CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[1], 0,
+                CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[1], 0,
                     Point2D(0, y), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                 y += ((ShapeFileStruct const *)unknown_shapes_abcd20[1])->Height;
                 row++;
             }
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[2], 0,
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[2], 0,
                 Point2D(0, y), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[3], 0,
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[3], 0,
                 Point2D(0, y + ((ShapeFileStruct const *)unknown_shapes_abcd20[2])->Height), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
         }
         unknown_button_ab96b8.Draw_Me(drawn);
@@ -761,11 +761,11 @@ void SidebarClass::Draw_It(bool complete)
         unknown_button_abcbe8.Draw_Me(drawn);
         unknown_button_abccc0.Draw_Me(drawn);
         if (unknown_4ed4) {
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[4], unknown_4ed0,
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[4], unknown_4ed0,
                 Point2D(0, unknown_abcd64), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[5], unknown_4ed0,
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[5], unknown_4ed0,
                 Point2D(0, unknown_abcd64), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[6], unknown_4ed0,
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[6], unknown_4ed0,
                 Point2D(0, unknown_abcd64), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
         }
         unknown_flag_abcd84 = true;
@@ -823,12 +823,12 @@ void SidebarClass::Unknown_0067D420(bool complete)
         if (!unknown_flag_abcd84 && !complete) {
             unknown_flag_abcd84 = false;
             if (unknown_rect_8336e8 == StripClass::unknown_rect_ab9688) {
-                if (unknown_4ee4) {
-                    WWMouse->Draw_Mouse(unknown_surface_839948, true);
+                if (IsToRedrawCredits) {
+                    WWMouse->Draw_Mouse(SidebarSurface, true);
                     unknown_surface_839950->Copy_From(
                         Rect(scrnpt.x + (unknown_flag_a40b30 ? unknown_int_839638 : 0), scrnpt.y, unknown_int_839628, 16),
-                        *unknown_surface_839948, Rect(0, 0, unknown_int_839628, 16), false, true);
-                    unknown_4ee4 = false;
+                        *SidebarSurface, Rect(0, 0, unknown_int_839628, 16), false, true);
+                    IsToRedrawCredits = false;
                     unknown_flag_abcd85 = true;
                 }
                 unknown_flag_abcd84 = false;
@@ -838,28 +838,28 @@ void SidebarClass::Unknown_0067D420(bool complete)
             unknown_flag_abcd84 = true;
         }
 
-        WWMouse->Draw_Mouse(unknown_surface_839948, true);
+        WWMouse->Draw_Mouse(SidebarSurface, true);
         if (unknown_rect_8336e8 == StripClass::unknown_rect_ab9688 && !complete) {
-            if (unknown_4ee4) {
+            if (IsToRedrawCredits) {
                 unknown_surface_839950->Copy_From(
                     Rect(scrnpt.x + (unknown_flag_a40b30 ? unknown_int_839638 : 0), scrnpt.y, unknown_int_839628, 16),
-                    *unknown_surface_839948, Rect(0, 0, unknown_int_839628, 16), false, true);
-                unknown_4ee4 = false;
+                    *SidebarSurface, Rect(0, 0, unknown_int_839628, 16), false, true);
+                IsToRedrawCredits = false;
             }
             unknown_surface_839950->Copy_From(
                 Rect(scrnpt.x + (unknown_flag_a40b30 ? unknown_int_839638 : 0), scrnpt.y + unknown_int_839624,
-                     unknown_int_839628, unknown_surface_839948->Get_Height() - unknown_int_839624),
-                *unknown_surface_839948, Rect(0, unknown_int_839624, unknown_int_839628, unknown_int_83962c), false, true);
+                     unknown_int_839628, SidebarSurface->Get_Height() - unknown_int_839624),
+                *SidebarSurface, Rect(0, unknown_int_839624, unknown_int_839628, unknown_int_83962c), false, true);
         } else if (unknown_flag_abcd84) {
-            Rect sb_rect = unknown_surface_839948->Get_Rect();
+            Rect sb_rect = SidebarSurface->Get_Rect();
             unknown_surface_839950->Copy_From(
                 Rect(scrnpt.x + (unknown_flag_a40b30 ? unknown_int_839638 : 0), scrnpt.y, sb_rect.Width, sb_rect.Height),
-                *unknown_surface_839948, Rect(0, 0, sb_rect.Width, sb_rect.Height), false, true);
+                *SidebarSurface, Rect(0, 0, sb_rect.Width, sb_rect.Height), false, true);
         } else {
             unknown_surface_839950->Copy_From(
                 Rect(scrnpt.x + unknown_rect_8336e8.X + (unknown_flag_a40b30 ? unknown_int_839638 : 0),
                      scrnpt.y + unknown_rect_8336e8.Y, unknown_rect_8336e8.Width, unknown_rect_8336e8.Height),
-                *unknown_surface_839948, unknown_rect_8336e8, false, true);
+                *SidebarSurface, unknown_rect_8336e8, false, true);
         }
         unknown_flag_abcd85 = true;
     }
@@ -1677,8 +1677,8 @@ void SidebarClass::StripClass::Unknown_0067F800(bool complete)
         Rect cliprect;
         cliprect.X = 0;
         cliprect.Y = 0;
-        cliprect.Width = unknown_surface_839948->Get_Width();
-        cliprect.Height = unknown_surface_839948->Get_Height();
+        cliprect.Width = SidebarSurface->Get_Width();
+        cliprect.Height = SidebarSurface->Get_Height();
 
         bool busy = false;
         for (int i = 0; i < BuildableCount; i++) {
@@ -1791,29 +1791,29 @@ void SidebarClass::StripClass::Unknown_0067F800(bool complete)
                 Rect window(0, 0, x + 60, y + 48);
                 if (draw) {
                     if (shape) {
-                        CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323b0, (ShapeFileStruct const *)shape, 0,
+                        CC_Draw_Shape(SidebarSurface, unknown_drawer_8323b0, (ShapeFileStruct const *)shape, 0,
                             Point2D(x, y), window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                     }
                     if (hover) {
-                        RGBClass color = unknown_color_ac1028;
-                        unknown_surface_839948->Draw_Rect(window, Rect(x, y, 60, 48),
+                        RGBClass color = TooltipColor;
+                        SidebarSurface->Draw_Rect(window, Rect(x, y, 60, 48),
                             (int)(((color.Green >> unknown_shift_852fcc) << unknown_shift_852fc8) | ((color.Red >> unknown_shift_852fbc) << unknown_shift_852fb8) | ((color.Blue >> unknown_shift_852fc4) << unknown_shift_852fc0)));
                     }
                     if (darken) {
-                        CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab9480, 0,
+                        CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab9480, 0,
                             Point2D(x, y), window, 0x401, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                     }
                     if (Buildables[index].unknown_2c > Frame && Frame % 16 > 8) {
-                        CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab9480, 0,
+                        CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab9480, 0,
                             Point2D(x, y), window, 0x404, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                     }
                     if (name) {
                         Unknown_00682140(name, Point2D(x, y + 36), cliprect, 60);
                     }
                     bool hasqueue = false;
-                    unsigned pixel = ((unknown_color_ac1028.Red >> unknown_shift_852fbc) << unknown_shift_852fb8)
-                        | ((unknown_color_ac1028.Blue >> unknown_shift_852fc4) << unknown_shift_852fc0)
-                        | ((unknown_color_ac1028.Green >> unknown_shift_852fcc) << unknown_shift_852fc8);
+                    unsigned pixel = ((TooltipColor.Red >> unknown_shift_852fbc) << unknown_shift_852fb8)
+                        | ((TooltipColor.Blue >> unknown_shift_852fc4) << unknown_shift_852fc0)
+                        | ((TooltipColor.Green >> unknown_shift_852fcc) << unknown_shift_852fc8);
                     if (obj) {
                         FactoryClass *queue = ((UnknownSidebarHouse *)unknown_player_a35db4)->Unknown_004EB580(obj->Kind_Of(), obj->Naval, 0);
                         if (queue) {
@@ -1823,8 +1823,8 @@ void SidebarClass::StripClass::Unknown_0067F800(bool complete)
                                 swprintf(buffer, L"%d", total);
                                 Point2D point(x + 60, y + 1);
                                 Rect rect = Text_Rect(buffer, point.X, point.Y, 0x242, 2, 1);
-                                Unknown_005feb60(&rect, unknown_surface_839948, 0, 0xaf);
-                                Plain_Text_Print(L"%d", unknown_surface_839948, &cliprect, &point, pixel, 0, 0x242, total);
+                                Unknown_005feb60(&rect, SidebarSurface, 0, 0xaf);
+                                Plain_Text_Print(L"%d", SidebarSurface, &cliprect, &point, pixel, 0, 0x242, total);
                                 hasqueue = true;
                             }
                         }
@@ -1833,24 +1833,24 @@ void SidebarClass::StripClass::Unknown_0067F800(bool complete)
                         if (state) {
                             Point2D point(x + 30, y + 1);
                             Rect rect = Text_Rect(state, point.X, point.Y, 0x142, 2, 1);
-                            Unknown_005feb60(&rect, unknown_surface_839948, 0, 0xaf);
-                            Plain_Text_Print(state, unknown_surface_839948, &cliprect, &point, pixel, 0, 0x142);
+                            Unknown_005feb60(&rect, SidebarSurface, 0, 0xaf);
+                            Plain_Text_Print(state, SidebarSurface, &cliprect, &point, pixel, 0, 0x142);
                         }
                         if (!completed) {
-                            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[7], stage + 1,
+                            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shapes_abcd20[7], stage + 1,
                                 Point2D(x, y), window, 0x404, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                             if (factory && (!factory->unknown_34 || factory->unknown_6c) || Buildables[index].unknown_10 == 2) {
                                 wchar_t const *hold = StringTable::Load_String("TXT_HOLD", 0, "D:\\Ra2\\Sidebar.CPP", 3070);
                                 if (hasqueue) {
                                     Point2D point(x + 2, y + 1);
                                     Rect rect = Text_Rect(hold, point.X, point.Y, 0x42, 2, 1);
-                                    Unknown_005feb60(&rect, unknown_surface_839948, 0, 0xaf);
-                                    Plain_Text_Print(hold, unknown_surface_839948, &cliprect, &point, pixel, 0, 0x42);
+                                    Unknown_005feb60(&rect, SidebarSurface, 0, 0xaf);
+                                    Plain_Text_Print(hold, SidebarSurface, &cliprect, &point, pixel, 0, 0x42);
                                 } else {
                                     Point2D point(x + 30, y + 1);
                                     Rect rect = Text_Rect(hold, point.X, point.Y, 0x142, 2, 1);
-                                    Unknown_005feb60(&rect, unknown_surface_839948, 0, 0xaf);
-                                    Plain_Text_Print(hold, unknown_surface_839948, &cliprect, &point, pixel, 0, 0x142);
+                                    Unknown_005feb60(&rect, SidebarSurface, 0, 0xaf);
+                                    Plain_Text_Print(hold, SidebarSurface, &cliprect, &point, pixel, 0, 0x142);
                                 }
                             }
                         }
@@ -2492,7 +2492,7 @@ void SidebarClass::Reposition_Sidebar()
     } else {
         Background.Set_Position(0, top);
     }
-    Background.Set_Size(unknown_surface_839948->Get_Width(), unknown_surface_839948->Get_Height() - top);
+    Background.Set_Size(SidebarSurface->Get_Width(), SidebarSurface->Get_Height() - top);
 
     unknown_button_abcc58.Set_Position(unknown_abcd48, unknown_abcd4c);
     unknown_button_abcc58.Flag_To_Redraw();
@@ -2690,7 +2690,7 @@ void __fastcall Unknown_00682140(wchar_t const *text, Point2D const &point, Rect
         int text_height;
         font->Get_Text_Area(text, &text_width, &text_height, width);
         xy.Y += font->Height - text_height;
-        BitText->Print_Box(font, unknown_surface_839948, text, xy.X, xy.Y, width, 0, 0, 0, 0);
+        BitText->Print_Box(font, SidebarSurface, text, xy.X, xy.Y, width, 0, 0, 0, 0);
     }
 }
 

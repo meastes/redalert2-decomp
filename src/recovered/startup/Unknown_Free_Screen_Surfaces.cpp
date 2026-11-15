@@ -33,9 +33,9 @@ void Unknown_Free_Screen_Surfaces_0068E1C0()
             delete unknown_surface_839944;
             unknown_surface_839944 = 0;
         }
-        if (unknown_surface_839948 != 0) {
-            delete unknown_surface_839948;
-            unknown_surface_839948 = 0;
+        if (SidebarSurface != 0) {
+            delete SidebarSurface;
+            SidebarSurface = 0;
         }
         if (unknown_surface_839964 != 0) {
             delete unknown_surface_839964;

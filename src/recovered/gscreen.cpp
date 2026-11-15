@@ -243,7 +243,7 @@ void GScreenClass::Render()
     unknown_tactical_83996c->Render(unknown_surface_839964, any, 2);
 
     if (unknown_flag_abcd85 && !Debug_Map) {
-        WWMouse->Erase_Mouse(unknown_surface_839948, true);
+        WWMouse->Erase_Mouse(SidebarSurface, true);
         unknown_flag_abcd85 = false;
     }
     if (Buttons != 0) {
@@ -315,8 +315,8 @@ void __fastcall GScreenClass::Blit(bool mouse, Surface *surface, Rect const *are
     }
 
     if (!unknown_flag_a40b30 && !Debug_Map) {
-        dest_rect.X += (((unknown_surface_839948->Get_Width() < unknown_int_839648 - dest_rect.Width) ? unknown_surface_839948->Get_Width() : unknown_int_839648 - dest_rect.Width) > 0)
-            ? ((unknown_surface_839948->Get_Width() < unknown_int_839648 - dest_rect.Width) ? unknown_surface_839948->Get_Width() : unknown_int_839648 - dest_rect.Width)
+        dest_rect.X += (((SidebarSurface->Get_Width() < unknown_int_839648 - dest_rect.Width) ? SidebarSurface->Get_Width() : unknown_int_839648 - dest_rect.Width) > 0)
+            ? ((SidebarSurface->Get_Width() < unknown_int_839648 - dest_rect.Width) ? SidebarSurface->Get_Width() : unknown_int_839648 - dest_rect.Width)
             : 0;
     }
 

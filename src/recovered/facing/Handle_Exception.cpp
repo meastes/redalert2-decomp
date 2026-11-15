@@ -22,8 +22,8 @@ extern Surface *unknown_surface_839964;
 // @ref ?unknown_surface_839964@@=00839964
 extern Surface *unknown_surface_839944;
 // @ref ?unknown_surface_839944@@=00839944
-extern Surface *unknown_surface_839948;
-// @ref ?unknown_surface_839948@@=00839948
+extern Surface *SidebarSurface;
+// @ref ?SidebarSurface@@=00839948
 extern Surface *unknown_surface_839958;
 // @ref ?unknown_surface_839958@@=00839958
 // @ref ?Unknown_00522e10@@=00522e10
@@ -64,7 +64,7 @@ int __fastcall Handle_Exception_004b87f0(unsigned int exceptionCode, _EXCEPTION_
       || (unknown_surface_839954 && unknown_surface_839954->Is_Locked())
       || (unknown_surface_839964 && unknown_surface_839964->Is_Locked())
       || (unknown_surface_839944 && unknown_surface_839944->Is_Locked())
-      || (unknown_surface_839948 && unknown_surface_839948->Is_Locked())
+      || (SidebarSurface && SidebarSurface->Is_Locked())
       || (unknown_surface_839958 && unknown_surface_839958->Is_Locked())) && unknown_flag_839c4c)
         goto unavailable;
     if (GetCurrentThreadId()!=main_thread_00b25f78) {

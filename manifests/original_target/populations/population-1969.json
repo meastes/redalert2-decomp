@@ -4,8 +4,8 @@
     "id": "population-1969",
     "inventory_sha256": "2c505700623acac8df55837719cd2e066117883ee0436542007cb2f3cc636900",
     "gaps_sha256": "6ad91395152264b43a517008206f0ecf0c17d8e673e4d388c7f7779d8eae0c91",
-    "historical_population_sha256": "7ce0bb46f1cda09883746bd1b8bd18a9b5413575584da198cab0e6e323c3794f",
-    "historical_acceptance_sha256": "39709d7454f5867d7b218b05e65a758b28f53cf66a358f8449d75048bb0c60f9"
+    "historical_population_sha256": "351f413cfa5142a6218bf56569b7f988115534d93f22fcba82de013f10fede4e",
+    "historical_acceptance_sha256": "e1dc9ce5dde4cbf8b6b7b149ec807bfb3763f815b8d89ad8d211d1fabc1faabb"
   },
   "references": {
     "_unknown_empty_rect": 8727000,
@@ -3007,7 +3007,7 @@
     "?Process_Mouse@WWMouseClass@@QAEXXZ": 7812096,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?unknown_int_839638@@3HA": 8623672,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,

@@ -4,8 +4,8 @@
     "id": "population-3996",
     "inventory_sha256": "9c2cc29d53bf5e0a74879e29a1570d5e22fd5b0dcdb6d3a5a78d79a133f9e22e",
     "gaps_sha256": "c4ac89e142618510b04ff241bf6036e58580c8675ece1fc8b1f8cf8a67f24196",
-    "historical_population_sha256": "2153106f7da74295486e998edc893247e6dbb44775133f83673901745431101c",
-    "historical_acceptance_sha256": "557c20fd2bb58db0e5f0852bbb7ad0e0770c55b482a9857a1f9f3a97bd03d28d"
+    "historical_population_sha256": "e2ee962f829ff34fd9a077f568b3c9dba0425113f62dd953760a3e5708d6d206",
+    "historical_acceptance_sha256": "f8c07ac4bc1527ce2ae2ddffadb036bd3004ec9402d7d4283a0465e131736099"
   },
   "references": {
     "?Map@@3VMouseClass@@A": 8594656,
@@ -3673,7 +3673,7 @@
     "__imp__ClientToScreen@8": 7972012,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?unknown_int_839638@@3HA": 8623672,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "??0Rect@@QAE@HHHH@Z": 4373712,
     "__imp__GetCursorPos@4": 7971752,
@@ -4662,7 +4662,7 @@
     "__real@8@4005c800000000000000": 7976944,
     "?unknown_14@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525040,
     "?unknown_select_color@@YIXH@Z": 7292320,
-    "?unknown_color_ac1028@@3UUnknownColor_006f45a0@@A": 11276328,
+    "?TooltipColor@@3UUnknownColor_006f45a0@@A": 11276328,
     "?DialogStackCount@@3HA": 11689440,
     "?DialogStack@@3PAUDialogStackEntry@@A": 11688888,
     "?Release@WideString@@QAEXXZ": 7799600,
@@ -4890,7 +4890,7 @@
     "??0AnimClass@@QAE@PBVAnimTypeClass@@ABUCoordStruct@@HHHH@Z": 4325648,
     "__real@8@3ffdccccccccccccd000": 7979624,
     "?Next@AudioListIterator@@QAEPAUAudioListNode@@XZ": 4208080,
-    "?unknown_color_ac1028@@3VRGBClass@@A": 11276328,
+    "?TooltipColor@@3VRGBClass@@A": 11276328,
     "?Unknown_0051A2B0@@YIXXZ": 5350064,
     "??0VoxelAnimClass@@QAE@XZ": 7392544,
     "??_7VoxelAnimClass@@6BIPersistStream@@@": 8053800,

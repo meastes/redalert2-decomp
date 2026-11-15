@@ -4,8 +4,8 @@
     "id": "population-4115",
     "inventory_sha256": "94019ab436507604bdf8cd89e53c9ab4a0518a4a7f3694cb2a54c0098d9ec305",
     "gaps_sha256": "0a2756f2763527d0d8f18695249008de07d1452e0405ff5621660e9bda0f065e",
-    "historical_population_sha256": "fca7cf69eba0b84fed0efc0eaedf485421f8bbf0874be0dac5f1de0034f1e8e4",
-    "historical_acceptance_sha256": "9b0ee4976285f14a011ec537b1ab470e8c20fcdb28f1759908e2385d409d58b2"
+    "historical_population_sha256": "6e16aaf4a92d6727fc18a1e07222f49bfffdda08d61507b8a7183e15675d05ac",
+    "historical_acceptance_sha256": "ce5f25b6d3bd0bd500f8c4ca6a923e4566996e8eb82198f6c5fd3cb82e544894"
   },
   "references": {
     "_unknown_empty_rect": 10751528,
@@ -2746,7 +2746,7 @@
     "?Draw_Mouse@WWMouseClass@@UAEXPAVSurface@@_N@Z": 7808016,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?unknown_int_839638@@3HA": 8623672,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "?Erase_Mouse@WWMouseClass@@UAEXPAVSurface@@_N@Z": 7808544,
     "?unknown_convert_8323c8@@3PAXA": 8594376,

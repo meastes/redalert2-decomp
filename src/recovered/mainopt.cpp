@@ -486,10 +486,10 @@ bool __fastcall Set_Display_Mode(int width, int height)
         delete unknown_surface_839944;
         unknown_surface_839944 = 0;
     }
-    if (unknown_surface_839948) {
+    if (SidebarSurface) {
         Debug_Printf("Deleting SidebarSurface\n");
-        delete unknown_surface_839948;
-        unknown_surface_839948 = 0;
+        delete SidebarSurface;
+        SidebarSurface = 0;
     }
     if (unknown_surface_839964) {
         Debug_Printf("Deleting CompositeSurface\n");

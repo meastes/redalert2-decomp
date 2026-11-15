@@ -299,7 +299,7 @@ void RadarClass::Init_For_House()
     unknown_int_ab6340=((ShapeFileStruct const *)unknown_shape_ab6318)->Width;
     unknown_int_ab6344=((ShapeFileStruct const *)unknown_shape_ab6318)->Height;
     RadarButton.unknown_28=unknown_art_ac1070;
-    unknown_1204=Build_Hicolor_Pixel(unknown_color_ac1028.Get_Red(),unknown_color_ac1028.Get_Green(),unknown_color_ac1028.Get_Blue());
+    unknown_1204=Build_Hicolor_Pixel(TooltipColor.Get_Red(),TooltipColor.Get_Green(),TooltipColor.Get_Blue());
 }
 
 
@@ -354,8 +354,8 @@ void RadarClass::Draw_It(bool complete)
     unknown_14d5 = (unknown_14d5 == true || unknown_14d6 == true);
     if (unknown_14d5) {
         ShapeFileStruct const *shape = (ShapeFileStruct const *)unknown_buffer_ac0ff0;
-        CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, shape, 0,
-                      Point2D(unknown_11e0, unknown_11e4), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+        CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, shape, 0,
+                      Point2D(unknown_11e0, unknown_11e4), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
         unknown_button_ab63e8.Draw_Me(true);
         unknown_button_ab6380.Draw_Me(true);
     }
@@ -381,8 +381,8 @@ void RadarClass::Draw_It(bool complete)
         }
         if (unknown_14a8 != 1 && (unknown_14d5 == true || redraw)
             && unknown_14f8 >= 0 && unknown_14f8 < ((ShapeFileStruct const *)RadarButton.unknown_28)->FrameCount) {
-            CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)RadarButton.unknown_28, unknown_14f8,
-                          Point2D(unknown_11e0, unknown_11e8), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+            CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)RadarButton.unknown_28, unknown_14f8,
+                          Point2D(unknown_11e0, unknown_11e8), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             unknown_1208 = Rect(unknown_11e0, unknown_11e8, unknown_int_7add80, 110);
         }
     }
@@ -398,8 +398,8 @@ void RadarClass::Draw_It(bool complete)
             if (unknown_14d5) {
                 unknown_14d5 = false;
                 if (unknown_14d6) {
-                    CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)RadarButton.unknown_28, 32,
-                                  Point2D(unknown_11e0, unknown_11e8), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+                    CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)RadarButton.unknown_28, 32,
+                                  Point2D(unknown_11e0, unknown_11e8), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                     Draw_Names();
                     unknown_1208 = Rect(unknown_11e0, unknown_11e8, unknown_int_7add80, 110);
                 } else {
@@ -414,8 +414,8 @@ void RadarClass::Draw_It(bool complete)
         default:
             if (unknown_14d5) {
                 unknown_14d5 = false;
-                CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)RadarButton.unknown_28, 0,
-                              Point2D(unknown_11e0, unknown_11e8), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+                CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)RadarButton.unknown_28, 0,
+                              Point2D(unknown_11e0, unknown_11e8), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
                 unknown_1208 = Rect(unknown_11e0, unknown_11e8, unknown_int_7add80, 110);
             }
             break;
@@ -726,17 +726,17 @@ ColorScheme *__fastcall Fetch_Scheme_By_Name(char const *name, int kind);
 void RadarClass::Draw_Names()
 {
     if (unknown_flag_8373c1) {
-        CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab64a0, 32,
-                      Point2D(unknown_11e0, unknown_11e8), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0,
+        CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab64a0, 32,
+                      Point2D(unknown_11e0, unknown_11e8), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0,
                       Point2D(0, 0));
         int y = unknown_11f0 + 2;
-        Fancy_Text_Printf(StringTable::Load_String("TXT_NAME_COLON", 0, "D:\\Ra2\\Radar.CPP", 1217), unknown_surface_839948,
-                          &unknown_surface_839948->Get_Rect(), &Point2D(unknown_11ec, y), Fetch_Scheme_By_Name("Grey", 1), 0, 0x19);
-        Fancy_Text_Printf(StringTable::Load_String("TXT_KILLS_COLON", 0, "D:\\Ra2\\Radar.CPP", 1219), unknown_surface_839948,
-                          &unknown_surface_839948->Get_Rect(), &Point2D(unknown_11ec + unknown_11f4 - 2, y),
+        Fancy_Text_Printf(StringTable::Load_String("TXT_NAME_COLON", 0, "D:\\Ra2\\Radar.CPP", 1217), SidebarSurface,
+                          &SidebarSurface->Get_Rect(), &Point2D(unknown_11ec, y), Fetch_Scheme_By_Name("Grey", 1), 0, 0x19);
+        Fancy_Text_Printf(StringTable::Load_String("TXT_KILLS_COLON", 0, "D:\\Ra2\\Radar.CPP", 1219), SidebarSurface,
+                          &SidebarSurface->Get_Rect(), &Point2D(unknown_11ec + unknown_11f4 - 2, y),
                           Fetch_Scheme_By_Name("Grey", 1), 0, 0x219);
         y += 7;
-        unknown_surface_839948->Draw_Line(Point2D(unknown_11ec, y), Point2D(unknown_11ec + unknown_11f4 - 1, y),
+        SidebarSurface->Draw_Line(Point2D(unknown_11ec, y), Point2D(unknown_11ec + unknown_11f4 - 1, y),
                                           unknown_drawer_8323cc->Convert(14));
         y += 4;
         for (int index = 0; index < Houses.Count(); index++) {
@@ -762,14 +762,14 @@ void RadarClass::Draw_Names()
                     text[18] = '.';
                     text[19] = 0;
                 }
-                Fancy_Text_Printf(text, unknown_surface_839948, &unknown_surface_839948->Get_Rect(), &Point2D(unknown_11ec, y),
+                Fancy_Text_Printf(text, SidebarSurface, &SidebarSurface->Get_Rect(), &Point2D(unknown_11ec, y),
                                   scheme, 0, flags);
                 int kills = 0;
                 for (int other = 0; other < 20; other++) {
                     kills += house->unknown_5310[other] + house->unknown_5364[other];
                 }
                 swprintf(text, L"%2d", kills);
-                Fancy_Text_Printf(text, unknown_surface_839948, &unknown_surface_839948->Get_Rect(),
+                Fancy_Text_Printf(text, SidebarSurface, &SidebarSurface->Get_Rect(),
                                   &Point2D(unknown_11ec + unknown_11f4 - 2, y), scheme, 0, flags | 0x200);
                 y += 9;
             }
@@ -1974,17 +1974,17 @@ void RadarClass::Render_Radar()
         if (tactical) {
             if (unknown_14d6) {
                 unknown_1208 = unknown_1498;
-                CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab64a0, 32,
-                    Point2D(unknown_11e0, unknown_11e8), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+                CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab64a0, 32,
+                    Point2D(unknown_11e0, unknown_11e8), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             }
             if (unknown_1208.Is_Valid()) {
                 Rect from = unknown_1208 - RectPoint2D(unknown_1498.X, unknown_1498.Y);
-                unknown_surface_839948->Copy_From(unknown_1208, *unknown_1218, from, false, true);
+                SidebarSurface->Copy_From(unknown_1208, *unknown_1218, from, false, true);
             }
-            unknown_surface_839948->Draw_Rect(unknown_14d8, unknown_1204);
+            SidebarSurface->Draw_Rect(unknown_14d8, unknown_1204);
             Rect area = unknown_1498;
             Rect border(area.X - 1, area.Y - 1, area.Width + 2, area.Height + 2);
-            unknown_surface_839948->Draw_Rect(border, unknown_1204);
+            SidebarSurface->Draw_Rect(border, unknown_1204);
         }
         if (moved) {
             Rect const &inner = Union(unknown_14e8, unknown_1208);
@@ -2054,8 +2054,8 @@ void RadarClass::Play_Movie()
         Speech_Is_Playing();
     }
     if (unknown_14d6 == true && !unknown_14b9) {
-        CC_Draw_Shape(unknown_surface_839948, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab64a0, 32,
-                      Point2D(unknown_11e0, unknown_11e8), unknown_surface_839948->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0,
+        CC_Draw_Shape(SidebarSurface, unknown_drawer_8323cc, (ShapeFileStruct const *)unknown_shape_ab64a0, 32,
+                      Point2D(unknown_11e0, unknown_11e8), SidebarSurface->Get_Rect(), 0, 0, 0, 0, 1000, 0, 0,
                       Point2D(0, 0));
         unknown_1208 = Rect(unknown_11e0, unknown_11e8, unknown_int_7add80, 110);
         Debug_Printf("Radar: Movie full redrawn\n");

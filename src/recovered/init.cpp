@@ -3089,10 +3089,10 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
         delete unknown_surface_839944;
         unknown_surface_839944 = 0;
     }
-    if (unknown_surface_839948 != 0) {
+    if (SidebarSurface != 0) {
         Debug_Printf("Deleting SidebarSurface\n");
-        delete unknown_surface_839948;
-        unknown_surface_839948 = 0;
+        delete SidebarSurface;
+        SidebarSurface = 0;
     }
 
     bool tile_sysmem = !unknown_tile_sysmem_7f4cc4;
@@ -3132,10 +3132,10 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
     }
 
     if (sidebar->Is_Valid()) {
-        unknown_surface_839948 = new DSurface(sidebar->Width, sidebar->Height, Memory_Flag(sidebar_sysmem));
-        unknown_surface_839948->Fill(0);
+        SidebarSurface = new DSurface(sidebar->Width, sidebar->Height, Memory_Flag(sidebar_sysmem));
+        SidebarSurface->Fill(0);
         Debug_Printf("SidebarSurface (%dx%d) %s\n", sidebar->Width, sidebar->Height,
-                     ((DSurface *)unknown_surface_839948)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
+                     ((DSurface *)SidebarSurface)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
     }
 
     if (!hidden_first && hidden->Is_Valid()) {
