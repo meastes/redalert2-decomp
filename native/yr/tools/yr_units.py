@@ -52,7 +52,7 @@ def load_fixups():
     rows = json.loads(FIXUPS_PATH.read_text())['fixups']
     for r in rows:
         r['hits'] = 0
-        if r.get('skip_unit'):
+        if r.get('skip_unit') or 'append' in r:
             r['rx'] = None
             continue
         if 'cut' in r:
@@ -89,6 +89,12 @@ def apply_fixups(key, text, fixups):
             continue
         text, n = r['rx'].subn((lambda m, r=r: m.expand(r['new'])) if r.get('regex') else (lambda m, r=r: r['new']), text)
         r['hits'] += n
+    # "append": a native glue file (native/yr/glue) added to the end of the unit, so it sees the
+    # unit's includes and declarations (a native draft of a function the tree leaves unmatched).
+    for r in fixups:
+        if 'append' in r and r['file'].lower() == key.lower():
+            text += '\n#line 1 "native/yr/glue/%s"\n' % r['append'] + (ROOT / 'native/yr/glue' / r['append']).read_text(encoding='latin-1')
+            r['hits'] += 1
     return text
 
 

@@ -138,12 +138,17 @@ def main():
         short = name.split('::')[-1]
         lines = index.get(short, [])
         decl = original_data.declaration(short, lines)
+        if decl is None and re.match(r'(?:IID|CLSID|LIBID|FMTID)_\w+$', short):
+            decl = ('GUID', 0, False)     # declared by the Win32 headers (objidl.h: EXTERN_C const IID)
         nxt = starts[bisect.bisect_right(starts, address)] if bisect.bisect_right(starts, address) < len(starts) else address + 4
         gap = min(nxt - address, CAP)
         bss = DATA[1] <= address < DATA[2]
         shape, extent, storage = None, gap, 2 * gap
         if decl:
             base, stars, is_array = decl
+            # The COM headers declare `EXTERN_C const CLSID CLSID_X;` (isun.h): the macro and the
+            # qualifiers are not part of the type.
+            base = ' '.join(w for w in base.split() if w not in ('EXTERN_C', 'const', 'volatile', 'static'))
             count = dims(short, lines) if is_array else 1
             if stars == 1:
                 extent = 4 * (count if count else gap // 4)

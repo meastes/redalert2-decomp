@@ -184,6 +184,27 @@
    "old": ", ElapsedTimer);",
    "new": ", *(int const *)&ElapsedTimer);",
    "why": "A timer object passed to a debug print's %ld (save and load): VC6 pushed the object's bytes and the format read the first four as its value (the timer's first field); the cast reads the same four bytes."
+  },
+  {
+   "file": "src/startup.cpp",
+   "append": "startup_winmain.inc",
+   "why": "WinMain (0x006BB9A0) is unmatched in the YR tree; a native draft from the RA2 tree's WinMain and gamemd.exe's code (lane Y2), appended to the startup unit."
+  },
+  {
+   "file": "src/wwmous.cpp",
+   "append": "wwmous_native.inc",
+   "why": "WinMain's mouse: made and hidden where gamemd.exe's WWMouseClass is in scope (the startup unit sees TibSun's)."
+  },
+  {
+   "file": "src/uicmnds2.cpp",
+   "append": "uicmnds2_native.inc",
+   "why": "StringTable::LoadString: uicmnds2.cpp defines it after #undef LoadString; units that include windows.h call it as LoadStringA (the Win32 macro). One definition, both spellings (an assembler alias)."
+  },
+  {
+   "file": "src/base64.cpp",
+   "old": "#ifdef BIG_ENDIAN",
+   "new": "#if defined(BIG_ENDIAN) && defined(BYTE_ORDER) && BYTE_ORDER == BIG_ENDIAN",
+   "why": "Darwin's headers define BIG_ENDIAN (4321) on every machine (machine/endian.h, with LITTLE_ENDIAN and BYTE_ORDER); the packet union's byte order is chosen by the machine's actual order, little-endian on arm64 as on x86. Without this the base64 decoder swapped bytes and the encryption keys (Init_Keys) decoded to nothing."
   }
  ]
 }
