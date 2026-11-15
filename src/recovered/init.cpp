@@ -238,9 +238,9 @@ int __fastcall Init_Game()
     Gadget_Scheme_Name = "Grey";
 
     Debug_Printf("Creating TacticalMap\n");
-    delete unknown_tactical_83996c;
-    unknown_tactical_83996c = new Tactical;
-    if (unknown_tactical_83996c == 0) {
+    delete TacticalMap;
+    TacticalMap = new Tactical;
+    if (TacticalMap == 0) {
         Debug_Printf("Failed to create TacticalMap!\n");
         return -1;
     }
@@ -3201,7 +3201,7 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
 void __fastcall Delete_All_Objects_00519960()
 {
     unknown_a40774++;
-    unknown_objects_ac0cd8.Clear();
+    ObjectsToDelete.Clear();
     while (unknown_object_index_abff58.Count()) {
         delete unknown_object_index_abff58.Fetch_By_Position(0);
     }
@@ -3321,8 +3321,8 @@ void __fastcall Delete_All_Objects_00519960()
         delete AbstractTypes[0];
     }
     Unknown_006ecf10();
-    delete unknown_tactical_83996c;
-    unknown_tactical_83996c = 0;
+    delete TacticalMap;
+    TacticalMap = 0;
     Map.unknown_slot23();
     Unknown_006ecf10();
     unknown_object_84e8d0.Unknown_0042E150();
@@ -5141,9 +5141,9 @@ void CenterBaseCommandClass::Execute(int key) const
         }
     }
     if (yard != unknown_geometry_l) {
-        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(yard);
+        TacticalMap->Set_Tactical_Position_006a66b0(yard);
     } else if (other != unknown_geometry_l) {
-        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(other);
+        TacticalMap->Set_Tactical_Position_006a66b0(other);
     }
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
@@ -6011,7 +6011,7 @@ void View1CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[0].X * 256 + 128, unknown_id_source_a3d290->Views[0].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+    TacticalMap->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6062,7 +6062,7 @@ void View2CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[1].X * 256 + 128, unknown_id_source_a3d290->Views[1].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+    TacticalMap->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6113,7 +6113,7 @@ void View3CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[2].X * 256 + 128, unknown_id_source_a3d290->Views[2].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+    TacticalMap->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6164,7 +6164,7 @@ void View4CommandClass::Execute(int key) const
 {
     CoordStruct coord(unknown_id_source_a3d290->Views[3].X * 256 + 128, unknown_id_source_a3d290->Views[3].Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
-    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+    TacticalMap->Set_Tactical_Position_006a66b0(coord);
     if (Map.unknown_11a4 != 0) {
         Map.Unknown_004994D0(unknown_geometry_k);
     }
@@ -6212,8 +6212,8 @@ wchar_t const *SetView1CommandClass::Get_Description() const
 
 void SetView1CommandClass::Execute(int key) const
 {
-    Point2D point = unknown_tactical_83996c->Unknown_006A67D0();
-    unknown_id_source_a3d290->Views[0] = unknown_tactical_83996c->Pixel_To_Cell(point);
+    Point2D point = TacticalMap->Unknown_006A67D0();
+    unknown_id_source_a3d290->Views[0] = TacticalMap->Pixel_To_Cell(point);
 }
 
 
@@ -6258,8 +6258,8 @@ wchar_t const *SetView2CommandClass::Get_Description() const
 
 void SetView2CommandClass::Execute(int key) const
 {
-    Point2D point = unknown_tactical_83996c->Unknown_006A67D0();
-    unknown_id_source_a3d290->Views[1] = unknown_tactical_83996c->Pixel_To_Cell(point);
+    Point2D point = TacticalMap->Unknown_006A67D0();
+    unknown_id_source_a3d290->Views[1] = TacticalMap->Pixel_To_Cell(point);
 }
 
 
@@ -6304,8 +6304,8 @@ wchar_t const *SetView3CommandClass::Get_Description() const
 
 void SetView3CommandClass::Execute(int key) const
 {
-    Point2D point = unknown_tactical_83996c->Unknown_006A67D0();
-    unknown_id_source_a3d290->Views[2] = unknown_tactical_83996c->Pixel_To_Cell(point);
+    Point2D point = TacticalMap->Unknown_006A67D0();
+    unknown_id_source_a3d290->Views[2] = TacticalMap->Pixel_To_Cell(point);
 }
 
 
@@ -6350,8 +6350,8 @@ wchar_t const *SetView4CommandClass::Get_Description() const
 
 void SetView4CommandClass::Execute(int key) const
 {
-    Point2D point = unknown_tactical_83996c->Unknown_006A67D0();
-    unknown_id_source_a3d290->Views[3] = unknown_tactical_83996c->Pixel_To_Cell(point);
+    Point2D point = TacticalMap->Unknown_006A67D0();
+    unknown_id_source_a3d290->Views[3] = TacticalMap->Pixel_To_Cell(point);
 }
 
 

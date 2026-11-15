@@ -140,7 +140,7 @@ void ParasiteClass::Unknown_006064C0()
         Victim = 0;
     }
     if (unknown_54) {
-        unknown_abstracts_ac0bf8.Delete(this);
+        AnimPtrTracker.Delete(this);
         unknown_54 = false;
     }
 }
@@ -155,7 +155,7 @@ HRESULT __stdcall ParasiteClass::Load(IStream *stream)
     if (SUCCEEDED(result)) {
         new (this) ParasiteClass(NoInitClass());
         if (Victim != 0) {
-            unknown_abstracts_ac0bf8.Add(this);
+            AnimPtrTracker.Add(this);
         }
         Swizzler.Swizzle((void **)&Owner);
         Swizzler.Swizzle((void **)&unknown_28);
@@ -273,7 +273,7 @@ void ParasiteClass::Unknown_00606780()
                     AnimClass *anim = new AnimClass(type, coord, 0, 1, 0x600, 0);
                     if (anim) {
                         Victim = (ParasiteVictim *)anim;
-                        unknown_abstracts_ac0bf8.Add(this);
+                        AnimPtrTracker.Add(this);
                     }
                 }
             }

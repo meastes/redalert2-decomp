@@ -100,8 +100,8 @@
 // lists, counts itself in its type (and the owner's team count), makes the
 // script and tag, and heads for the type's waypoint.
 
-extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0cb0;
-extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0d30;
+extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;
+extern DynamicVectorClass<AbstractClass *> NeuronPtrTracker;
 
 TeamClass::TeamClass(TeamTypeClass *type, HouseClass *owner, int arg3) :
     Class(type),
@@ -138,10 +138,10 @@ TeamClass::TeamClass(TeamTypeClass *type, HouseClass *owner, int arg3) :
     IsSuspended(false)
 {
     Teams.Add(this);
-    unknown_objects_ac0cb0.Add(this);
-    unknown_objects_ac0c58.Add(this);
-    unknown_AbstractClass_list_00ac0d60.Add(this);
-    unknown_objects_ac0d30.Add(this);
+    AbstractTypePtrTracker.Add(this);
+    TagPtrTracker.Add(this);
+    ObjectPtrTracker.Add(this);
+    NeuronPtrTracker.Add(this);
     memset(unknown_84, 0, sizeof(unknown_84));
     if (Class != 0) {
         if (Owner != 0 && Class->IsBaseDefense) {
@@ -165,8 +165,8 @@ TeamClass::TeamClass(TeamTypeClass *type, HouseClass *owner, int arg3) :
 // team type.
 
 extern bool unknown_flag_a40958;            // 0x00A40958
-extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0cb0;
-extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0d30;
+extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;
+extern DynamicVectorClass<AbstractClass *> NeuronPtrTracker;
 
 TeamClass::~TeamClass()
 {
@@ -195,10 +195,10 @@ TeamClass::~TeamClass()
         }
     }
     Unknown_006ECB90(this, true);
-    unknown_objects_ac0d30.Delete(this);
-    unknown_AbstractClass_list_00ac0d60.Delete(this);
-    unknown_objects_ac0cb0.Delete(this);
-    unknown_objects_ac0c58.Delete(this);
+    NeuronPtrTracker.Delete(this);
+    ObjectPtrTracker.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
+    TagPtrTracker.Delete(this);
     Teams.Delete(this);
     if (IsTransient && Class != 0) {
         delete Class;
@@ -2100,7 +2100,7 @@ void TeamClass::TMission_unknown_6bc4c0(ScriptMissionClass const &mission, bool 
     if ((Map[coord].unknown_140 & 0x100) || (Map[coord].unknown_140 & 0x400)) {
         coord.Z += unknown_geometry_j;
     }
-    unknown_tactical_83996c->Setup_Trigger_Scroll(coord, mission.Data);
+    TacticalMap->Setup_Trigger_Scroll(coord, mission.Data);
     StepCompleted = true;
 }
 

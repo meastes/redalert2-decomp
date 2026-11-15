@@ -75,8 +75,8 @@ int __fastcall Unknown_006A2970(int height);
 void EBolt::Draw_Line_004B1850(CoordStruct start,CoordStruct end,int color,int first_depth,int second_depth)
 {
     Point2D first_pixel,second_pixel;
-    unknown_tactical_83996c->Coord_To_Pixel(start,first_pixel);
-    unknown_tactical_83996c->Coord_To_Pixel(end,second_pixel);
+    TacticalMap->Coord_To_Pixel(start,first_pixel);
+    TacticalMap->Coord_To_Pixel(end,second_pixel);
     int first_z=first_depth-Unknown_006A2970(start.Z)-2;
     int second_z=second_depth-Unknown_006A2970(end.Z)-2;
     int pixel=unknown_drawer_8323c4->Convert(color);
@@ -249,8 +249,8 @@ void EBolt::Draw_004B2170()
 {
  if(unknown_28) {
   Point2D start,end;
-  unknown_tactical_83996c->Coord_To_Pixel(Start,start);
-  unknown_tactical_83996c->Coord_To_Pixel(End,end);
+  TacticalMap->Coord_To_Pixel(Start,start);
+  TacticalMap->Coord_To_Pixel(End,end);
   if(Clip_Line(start,end,unknown_rect_839630)) Draw_Bolt_004B1900(Start,End,unknown_2c ? 5 : 10);
   ++unknown_1c;
  }

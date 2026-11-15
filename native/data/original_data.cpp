@@ -4862,7 +4862,7 @@ extern "C" unsigned char ra2_place_1952[] __asm__("_unknown_flag_a40d10");
 extern "C" unsigned char ra2_place_1953[] __asm__("_Debug_Map");
 extern "C" unsigned char ra2_place_1954[] __asm__("_unknown_trap_check_heap_a40d1a");
 extern "C" unsigned char ra2_place_1955[] __asm__("_unknown_debug_print_events_a40d1c");
-extern "C" unsigned char ra2_place_1956[] __asm__("_unknown_gas_cloud_system_a40d20");
+extern "C" unsigned char ra2_place_1956[] __asm__("_GasSystem");
 extern "C" unsigned char ra2_place_1957[] __asm__("_unknown_ini_format_a40d24");
 extern "C" unsigned char ra2_place_1958[] __asm__("_unknown_flag_a40d28");
 extern "C" unsigned char ra2_place_1959[] __asm__("_Frame");

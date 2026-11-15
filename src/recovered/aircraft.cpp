@@ -279,7 +279,7 @@ void AircraftClass::Draw_It(Point2D const &point, Rect const &window)
         CoordStruct ground = Position_Coord_004f3f40();
         ground.Z = Map.Get_Height_GL(ground);
         Point2D shadow_point;
-        unknown_tactical_83996c->Coord_To_Pixel(ground, shadow_point);
+        TacticalMap->Coord_To_Pixel(ground, shadow_point);
         shadow_point += Locomotor.Checked()->Shadow_Point();
 
         int key = 0;
@@ -313,7 +313,7 @@ void AircraftClass::Draw_It(Point2D const &point, Rect const &window)
         }
         Set_Height_AGL(saved_height);
         unknown_5a0 = saved_flag;
-        unknown_tactical_83996c->Add_To_Selectables(this, draw_point);
+        TacticalMap->Add_To_Selectables(this, draw_point);
 
         int scenario_scale;
         if (Unknown_0051FC50()) scenario_scale = unknown_id_source_a3d290->IonLevel;

@@ -66,7 +66,7 @@ FactoryClass::FactoryClass() :
     Factories.Add(this);
     Set_Rate(0);
     Stage = 0;
-    unknown_AbstractClass_list_00ac0d60.Add(this);
+    ObjectPtrTracker.Add(this);
 }
 
 
@@ -76,7 +76,7 @@ FactoryClass::~FactoryClass()
     Unknown_006ECB90(this, true);
     Factories.Delete(this);
     if (unknown_flag_a40958) Abandon_Production_004B97C0();
-    unknown_AbstractClass_list_00ac0d60.Delete(this);
+    ObjectPtrTracker.Delete(this);
 }
 
 

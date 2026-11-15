@@ -378,8 +378,8 @@ BuildingClass::BuildingClass(BuildingTypeClass *type, HouseClass *house) :
     unknown_4f4.Value = 0;
     unknown_BuildingClass_list_00a40af8.Add(this);
     Init();
-    unknown_abstracts_ac0c80.Add(this);
-    unknown_abstracts_ac0bf8.Add(this);
+    FactoryPtrTracker.Add(this);
+    AnimPtrTracker.Add(this);
     unknown_object_index_abff58.Add_Index(Fetch_ID(), this);
     if (Type) {
         int count = Type->NumberOfDocks;
@@ -454,8 +454,8 @@ BuildingClass::~BuildingClass()
     }
     delete unknown_41c;
     unknown_41c = 0;
-    Remove_From(unknown_abstracts_ac0bf8, this);
-    Remove_From(unknown_abstracts_ac0c80, this);
+    Remove_From(AnimPtrTracker, this);
+    Remove_From(FactoryPtrTracker, this);
     unknown_object_index_abff58.Remove_Index(Fetch_ID());
     Type = 0;
     unknown_7d = false;
@@ -482,7 +482,7 @@ void BuildingClass::Create_Damage_Fires_004395f0()
         for (int index = 0; index < 8; ++index) {
             if (Type->DamageFireOffset[index] == Damage_Fire_Offset_End_0084ed30) return;
             if (unknown_49c[index] != 0) return;
-            CoordStruct coordinate = Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900(Type->DamageFireOffset[index]));
+            CoordStruct coordinate = Projected_Coord_0043bbd0(TacticalMap->Unknown_006A2900(Type->DamageFireOffset[index]));
             Accumulate_Coord_004395f0(coordinate, unknown_slot42());
             AnimClass *fire = new AnimClass(Rules->DamageFireTypes[type_index], coordinate, 0, 1, 0x600, 0);
             if (fire) {
@@ -685,7 +685,7 @@ bool BuildingClass::Render(Rect *bounds,bool force,bool alternate)
 
         if(Overlap_Draw_Bounds(*bounds,Offset_Draw_Bounds(Get_Render_Rect(),origin))) {
             Point2D pixel;
-            unknown_tactical_83996c->Coord_To_Pixel(unknown_slot42(),pixel);
+            TacticalMap->Coord_To_Pixel(unknown_slot42(),pixel);
             if(bounds->X>unknown_rect_839630.X) {
                 pixel.X=(int)((unsigned int)pixel.X+(unsigned int)unknown_rect_839630.X-(unsigned int)bounds->X);
             }
@@ -797,7 +797,7 @@ void BuildingClass::Draw_It(Point2D const &draw_point, Rect const &bounds)
         depth_point+=Type->ZShapePointMove;
     }
     Point2D footprint(Type->Width()*256-256,Type->Foundation_Height(false)*256-256);
-    depth_point-=unknown_tactical_83996c->Coord_To_Pixel_Absolute(footprint);
+    depth_point-=TacticalMap->Coord_To_Pixel_Absolute(footprint);
     ShapeFileStruct const *depth_shape=unknown_building_depth_shape_85029c;
     if(Type->Width()>=8) depth_shape=0;
     if(bounds.Height>0) {
@@ -848,7 +848,7 @@ void BuildingClass::unknown_slot284(Point2D const &xy,Rect const &bounds)
                 if(!unknown_b263d8 || Debug_Map || !(unknown_id_source_a3d290->unknown_000&0x1000) ||
                    (!Map.Is_Fogged(product->Position_Coord_004f3f40()) && !Map.Is_Fogged(destination))) {
                     Point2D point;
-                    unknown_tactical_83996c->Coord_To_Pixel(product->unknown_slot42(),point);
+                    TacticalMap->Coord_To_Pixel(product->unknown_slot42(),point);
                     product->Draw_It(point,bounds);
                 }
             }
@@ -1032,7 +1032,7 @@ UnknownFacingDir BuildingClass::unknown_slot170(AbstractClass *target)
             WeaponStruct *weap = unknown_slot231(0);
             int z = weap->FLH.Z;
             CoordStruct coord = unknown_slot42() + CoordStruct(0, 0, z);
-            CoordStruct pt(unknown_tactical_83996c->Unknown_006A2900(Point2D(Type->Anims[9].Offset.X, Type->Anims[9].Offset.Y)), 0);
+            CoordStruct pt(TacticalMap->Unknown_006A2900(Point2D(Type->Anims[9].Offset.X, Type->Anims[9].Offset.Y)), 0);
             coord += pt;
             CoordStruct fire = predicted - coord;
 
@@ -1100,11 +1100,11 @@ UnknownFacingDir BuildingClass::unknown_slot285(AbstractClass *target)
     CoordStruct offset=unknown_geometry_l;
     Point2D const &pixel=Type->PrimaryFirePixelOffset;
     if(Fire_Pixels_Differ_0043bbd0(pixel,Point2D(65535,65535))) {
-        offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900(pixel));
+        offset=Projected_Coord_0043bbd0(TacticalMap->Unknown_006A2900(pixel));
     } else {
         Point2D turret(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y);
         if(turret.X!=0 || turret.Y!=0) {
-            offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900(turret));
+            offset=Projected_Coord_0043bbd0(TacticalMap->Unknown_006A2900(turret));
         }
     }
     CoordStruct from=Center_Coord()+offset;
@@ -1401,7 +1401,7 @@ void BuildingClass::AI()
         } else {
             for (int index = 0; index < Type->MaxNumberOccupants; ++index) {
                 if ((Frame + index) % 24 == 0 && Rules->unknown_2a8) {
-                    CoordStruct location(unknown_tactical_83996c->Unknown_006A2900(Type->MuzzleFlash[index]), 0);
+                    CoordStruct location(TacticalMap->Unknown_006A2900(Type->MuzzleFlash[index]), 0);
                     location = unknown_slot42() + location;
                     AnimClass *effect = new AnimClass(Rules->unknown_2a8, location, 0, 1, 0x600, 0);
                     effect->ZAdjust = -200;
@@ -1972,8 +1972,8 @@ void BuildingClass::Leave_Rubble_0043eba0()
         Rect area = Union(base.Overlay_Render_Rect(), base.Overlay_Shadow_Render_Rect());
         Point2D view_origin(unknown_rect_839630.X, unknown_rect_839630.Y);
         Point2D translated(area.X - view_origin.X, area.Y - view_origin.Y);
-        unknown_tactical_83996c->Register_Dirty_Area(Rect(RectPoint2D(translated.X, translated.Y), area.Width, area.Height), 0);
-        unknown_tactical_83996c->Flag_Cell(&Map[origin]);
+        TacticalMap->Register_Dirty_Area(Rect(RectPoint2D(translated.X, translated.Y), area.Width, area.Height), 0);
+        TacticalMap->Flag_Cell(&Map[origin]);
     }
     if (Type->CrateBeneath) {
         Cell position = Coord_Cell(unknown_slot42());
@@ -2897,8 +2897,8 @@ bool BuildingClass::Limbo()
                 }
             }
         }
-        if (unknown_tactical_83996c != 0) {
-            unknown_tactical_83996c->Register_Dirty_Area(Get_Render_Rect(), 0);
+        if (TacticalMap != 0) {
+            TacticalMap->Register_Dirty_Area(Get_Render_Rect(), 0);
         }
         if (unknown_4d4 != 0) {
             ((ObjectClass *)unknown_4d4)->Delete_Me();
@@ -4717,7 +4717,7 @@ int BuildingClass::Do_MISSION_OPEN()
                         unknown_2a8.Count_Up(Type->DeployTime);
                         CoordStruct position = Coord;
                         Voc_Play_At(Rules->GateDown, position, 0);
-                        unknown_tactical_83996c->Register_Dirty_Area(Get_Render_Rect(), 0);
+                        TacticalMap->Register_Dirty_Area(Get_Render_Rect(), 0);
                     }
                 }
                 unknown_a8 = 1;
@@ -5788,7 +5788,7 @@ void BuildingClass::unknown_44c9a0()
         // Original dispatch requires the ObjectClass slot103 interface; concrete entry class is not assumed.
         ObjectClass *animation=static_cast<ObjectClass *>(unknown_454[index]);
         if(animation) {
-            CoordStruct position=unknown_tactical_83996c->Unknown_006A2BF0(Type->Anims[index].Offset)+center;
+            CoordStruct position=TacticalMap->Unknown_006A2BF0(Type->Anims[index].Offset)+center;
             animation->Set_Coord(position);
         }
     }
@@ -5813,7 +5813,7 @@ void BuildingClass::unknown_44ca60(char const *name, int index, bool damaged, bo
     unknown_44d070(damaged);
     int type = AnimTypeClass::From_Name(name);
     if (type != -1) {
-        CoordStruct coord(unknown_slot42() + unknown_tactical_83996c->Unknown_006A2BF0(Type->Anims[index].Offset));
+        CoordStruct coord(unknown_slot42() + TacticalMap->Unknown_006A2BF0(Type->Anims[index].Offset));
         AnimClass *animation = new AnimClass(AnimTypes[type], coord, delay, 1, 0x1600, 0);
         animation->ZAdjust = Type->Anims[index].ZAdjust;
         animation->YSortAdjust = Type->Anims[index].YSort;
@@ -6720,16 +6720,16 @@ static inline CoordStruct Add_Pixel_Offset(CoordStruct &coord,Point2D const &poi
 CoordStruct BuildingClass::unknown_slot43(int weapon)
 {
     if(Type->CanBeOccupied && unknown_554.Count()>0) {
-        CoordStruct offset(unknown_tactical_83996c->Unknown_006A2900(Type->MuzzleFlash[unknown_56c]),0);
+        CoordStruct offset(TacticalMap->Unknown_006A2900(Type->MuzzleFlash[unknown_56c]),0);
         return unknown_slot42()+offset;
     } else {
         Point2D const &pixel=Type->PrimaryFirePixelOffset;
         if(Fire_Pixels_Differ_0043bbd0(pixel,Point2D(65535,65535))) {
             if(Type->PrimaryFireDualOffset) {
-                CoordStruct offset(unknown_tactical_83996c->Unknown_006A2900(pixel),0);
+                CoordStruct offset(TacticalMap->Unknown_006A2900(pixel),0);
                 return TechnoClass::unknown_slot43(weapon)+offset;
             } else {
-                CoordStruct offset(unknown_tactical_83996c->Unknown_006A2900(pixel),0);
+                CoordStruct offset(TacticalMap->Unknown_006A2900(pixel),0);
                 return unknown_slot42()+offset;
             }
         } else {
@@ -6737,7 +6737,7 @@ CoordStruct BuildingClass::unknown_slot43(int weapon)
             CoordStruct coord=TechnoClass::unknown_slot43(weapon);
             if(Type->TurretAnimIsVoxel) {
                 Point2D turret(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y);
-                coord=Add_Pixel_Offset(coord,unknown_tactical_83996c->Unknown_006A2900(turret));
+                coord=Add_Pixel_Offset(coord,TacticalMap->Unknown_006A2900(turret));
             }
             return coord;
         }
@@ -6750,19 +6750,19 @@ static inline CoordStruct Add_Pixel_Offset(CoordStruct &coord,Point2D const &poi
 CoordStruct BuildingClass::Turret_Coord(int weapon)
 {
     if(Type->CanBeOccupied && unknown_554.Count()>0) {
-        CoordStruct offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900(Type->MuzzleFlash[unknown_56c]));
+        CoordStruct offset=Projected_Coord_0043bbd0(TacticalMap->Unknown_006A2900(Type->MuzzleFlash[unknown_56c]));
         return unknown_slot42()+offset;
     } else {
         Point2D const &pixel=Type->PrimaryFirePixelOffset;
         if(Fire_Pixels_Differ_0043bbd0(pixel,Point2D(65535,65535))) {
-            CoordStruct offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900(pixel));
+            CoordStruct offset=Projected_Coord_0043bbd0(TacticalMap->Unknown_006A2900(pixel));
             return unknown_slot42()+offset;
         }
         if(Type->BarrelAnimIsVoxel) return unknown_44ed60(weapon,false);
         CoordStruct coord=TechnoClass::Turret_Coord(weapon);
         if(Type->TurretAnimIsVoxel) {
             Point2D turret(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y);
-            coord=Add_Pixel_Offset(coord,unknown_tactical_83996c->Unknown_006A2900(turret));
+            coord=Add_Pixel_Offset(coord,TacticalMap->Unknown_006A2900(turret));
         }
         return coord;
     }
@@ -6792,7 +6792,7 @@ CoordStruct BuildingClass::unknown_44ed60(int weapon, bool previous)
     CoordStruct delta(x,y,z);
     CoordStruct result=unknown_slot42()+delta;
     Point2D pixel(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y);
-    return Add_Pixel_Offset(result,unknown_tactical_83996c->Unknown_006A2900(pixel));
+    return Add_Pixel_Offset(result,TacticalMap->Unknown_006A2900(pixel));
 }
 
 
@@ -7542,13 +7542,13 @@ inline Rect Offset_Draw_Bounds(Rect const &bounds,Point2D const &pixel) { Point2
 Rect BuildingClass::Get_Render_Rect()
 {
     CoordStruct position=unknown_slot42();
-    Point2D view(unknown_tactical_83996c->TacPixelX, unknown_tactical_83996c->TacPixelY);
+    Point2D view(TacticalMap->TacPixelX, TacticalMap->TacPixelY);
     Rect result;
     if(position==unknown_51c && view==unknown_528) {
         result=unknown_50c;
     } else {
         Point2D pixel;
-        unknown_tactical_83996c->Coord_To_Pixel(position,pixel);
+        TacticalMap->Coord_To_Pixel(position,pixel);
         result=Offset_Draw_Bounds(Type->unknown_func_45e290(),pixel);
         unknown_51c=position;
         unknown_528=view;
@@ -7858,7 +7858,7 @@ void __fastcall Draw_Radial_Indicator_00451BF0(unsigned int radius,unsigned char
         pixels = (int)(((double)radius + 0.5) / unknown_sqrt_4ba410(2.0) * 60.0);
     }
     Point2D pixel;
-    unknown_tactical_83996c->Coord_To_Pixel(center, pixel);
+    TacticalMap->Coord_To_Pixel(center, pixel);
     pixel += Point2D(unknown_rect_839630.X, unknown_rect_839630.Y);
     Rect area = Rect(pixel.X - pixels, pixel.Y - pixels / 2, pixels * 2, pixels);
     Rect visible = Intersect(area, unknown_rect_839630);
@@ -8467,7 +8467,7 @@ void BuildingClass::KillOccupants(InfantryClass *infantry)
     } else {
         for(int index=unknown_554.Count()-1;index>=0;--index) {
             CoordStruct coordinate;
-            Occupant_Offset_To_Coord(coordinate,unknown_tactical_83996c->Unknown_006A2900(Type->MuzzleFlash[index]));
+            Occupant_Offset_To_Coord(coordinate,TacticalMap->Unknown_006A2900(Type->MuzzleFlash[index]));
             coordinate=coordinate+unknown_slot42();
             AnimClass *animation=new AnimClass(reinterpret_cast<AnimTypeClass *>(infantry->unknown_slot231(0)->WeaponType->unknown_f4),coordinate,0,1,0x600,0);
             animation->ZAdjust=-200;

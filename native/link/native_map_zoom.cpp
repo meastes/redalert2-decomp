@@ -125,7 +125,7 @@ Point2D set_view_origin(Tactical *t, int x, int y)
 void apply_zoom()
 {
     pending = false;
-    Tactical *tactical = unknown_tactical_83996c;
+    Tactical *tactical = TacticalMap;
     double z0 = game_zoom, z1 = z0 * pending_factor;
     if (z1 < zoom_min()) z1 = zoom_min();
     if (z1 > kZoomMax * render_scale) z1 = kZoomMax * render_scale;
@@ -264,7 +264,7 @@ void Native_Map_Zoom_Start()
         // (lane C16: the view's origin kept the old size's, and a zoomed start showed the base in a
         // corner; with a larger screen the map's edge had moved the base off the centre, so the point
         // asked is used, else the centre of what the game shows now).
-        Tactical *t = unknown_tactical_83996c;
+        Tactical *t = TacticalMap;
         bool asked = view_asked;
         Point2D asked_at = view_asked_at;
         double cx = 0, cy = 0;

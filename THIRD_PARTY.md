@@ -126,6 +126,9 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   CreditClass member names (Credits, Current, IsToRedraw, IsUp, IsAudible, Countdown, AI, Graphic_Logic),
   TabClass::Credits/Draw_Credits_Tab, SidebarClass::IsToRedrawCredits, the globals SidebarSurface and TooltipColor
   (names.csv) and the Westwood comment blocks, in src/recovered/credits.cpp.
+  Adopted 2026-11-14 (lane M1, names and comments only): from src/tracker.cpp at 392e904 the twelve tracker list
+  names (ObjectPtrTracker ... NeuronPtrTracker, ObjectsToDelete), Detach_From_Command_List, GasSystem,
+  AircraftTracker (and its Detach), TacticalMap (names.csv) and the comment blocks, in src/recovered/tracker.cpp.
 
 ## Native linked libraries (tested development versions)
 

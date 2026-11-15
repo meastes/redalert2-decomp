@@ -197,7 +197,7 @@ IsometricTileClass::~IsometricTileClass()
     IsometricTileClass::Limbo();
     Type = 0;
     IsoTiles.Delete(this);
-    unknown_objects_ac0cb0.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
 }
 
 

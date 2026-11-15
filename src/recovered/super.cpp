@@ -143,8 +143,8 @@ SuperClass::SuperClass(SuperWeaponTypeClass *type, HouseClass *house) :
 {
     Create_ID();
     Supers.Add(this);
-    unknown_objects_ac0cb0.Add(this);
-    unknown_abstracts_ac0d08.Add(this);
+    AbstractTypePtrTracker.Add(this);
+    HousePtrTracker.Add(this);
 }
 
 
@@ -158,8 +158,8 @@ SuperClass::~SuperClass()
     unknown_69ca70();
     unknown_supers_a35db8.Delete(this);
     Supers.Delete(this);
-    unknown_objects_ac0cb0.Delete(this);
-    unknown_abstracts_ac0d08.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
+    HousePtrTracker.Delete(this);
 }
 #pragma auto_inline(on)
 
@@ -175,10 +175,10 @@ void SuperClass::unknown_69ca70()
     if (Anim != 0) {
         Anim->Loops = 0;
         Anim = 0;
-        unknown_abstracts_ac0bf8.Delete((AbstractClass *)this);
+        AnimPtrTracker.Delete((AbstractClass *)this);
     }
     if (AnimDetached) {
-        unknown_abstracts_ac0bf8.Delete((AbstractClass *)this);
+        AnimPtrTracker.Delete((AbstractClass *)this);
         AnimDetached = false;
     }
 }
@@ -195,7 +195,7 @@ void SuperClass::unknown_place_anim_69cb30(CoordStruct coord)
     AnimClass *anim = new AnimClass(Rules->ChronoPlacement, coord + CoordStruct(0, 0, 5), 0, 1, 0x600, 0);
     if (anim != 0) {
         Anim = anim;
-        unknown_abstracts_ac0bf8.Add(this);
+        AnimPtrTracker.Add(this);
     }
 }
 
@@ -929,7 +929,7 @@ HRESULT __stdcall SuperClass::Load(IStream *stream)
     }
     new (this) SuperClass(NoInitClass());
     if (Anim != 0) {
-        unknown_abstracts_ac0bf8.Add(this);
+        AnimPtrTracker.Add(this);
     }
     Swizzler.Swizzle((void **)&Type);
     Swizzler.Swizzle((void **)&House);

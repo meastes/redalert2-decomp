@@ -399,7 +399,7 @@ void InfantryClass::Draw_It(Point2D const &input, Rect const &window)
             ShapeFileStruct const *shape=static_cast<ShapeFileStruct const *>(Get_Image_Data());
             if (!shape) return;
             Cell target_cell=Get_Target_Cell();
-            unknown_tactical_83996c->Add_To_Selectables(this, point);
+            TacticalMap->Add_To_Selectables(this, point);
             int level_light;
             if (Unknown_0051FC50()) level_light=unknown_id_source_a3d290->IonLevel;
             else if (Unknown_0051FC60()) level_light=unknown_id_source_a3d290->unknown_22f4;
@@ -428,7 +428,7 @@ void InfantryClass::Draw_It(Point2D const &input, Rect const &window)
             signed char draw_offset=*reinterpret_cast<signed char const *>(&unknown_59e);
             unknown_slot293(shape,unknown_500350(),&(point+Point2D(0,-draw_offset)),&window,0,256,unknown_infantry_zadjust_007daeb8,2,0,brightness,0,0,Point2D(0,0),0);
         }
-    } else unknown_tactical_83996c->Add_To_Selectables(this, point);
+    } else TacticalMap->Add_To_Selectables(this, point);
     FootClass::Draw_It(point,window);
 }
 
@@ -1446,7 +1446,7 @@ void InfantryClass::Scatter(CoordStruct const &threat, bool forced, bool nokiddi
                 if (unknown_geometry_k==Cell(0,0)) {
                     CoordStruct projected=Cell_Coord(check);
                     projected.Z=destination.Z;
-                    if (check==unknown_tactical_83996c->Coord_To_Cell(projected) && !Map[check].IsUnderBridge) {
+                    if (check==TacticalMap->Coord_To_Cell(projected) && !Map[check].IsUnderBridge) {
                         best=check;
                         break;
                     }

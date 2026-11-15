@@ -237,7 +237,7 @@ void LogicClass::AI()
     AlphaShapeClass::Update_All();
 
     Map.unknown_slot27();
-    unknown_tactical_83996c->AI();
+    TacticalMap->AI();
 
     for (index = 0; index < Factories.Count(); index++) {
         Factories[index]->AI();
@@ -252,7 +252,7 @@ void LogicClass::AI()
 
     if (Map.Unknown_0049EC40() != 0) {
         CoordStruct coord = Map.Unknown_0049EC40()->Coord;
-        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+        TacticalMap->Set_Tactical_Position_006a66b0(coord);
     }
 }
 

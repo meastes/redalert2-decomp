@@ -101,7 +101,7 @@ alignas(16) unsigned char ra2_bss_0077[16] __asm__("_unknown_surface_839964");  
 alignas(16) unsigned char ra2_bss_0078[16] __asm__("_unknown_surface_839968");  // 0x00839968 unknown_surface_839968 (?unknown_surface_839968@@3PAVSurface@@A)
 alignas(16) unsigned char ra2_bss_0079[16] __asm__("_TacticalMap_0083996c");  // 0x0083996C TacticalMap_0083996c
 __asm__(".globl _unknown_selected_83996c\n.set _unknown_selected_83996c, _TacticalMap_0083996c\n");  // same address: unknown_selected_83996c
-__asm__(".globl _unknown_tactical_83996c\n.set _unknown_tactical_83996c, _TacticalMap_0083996c\n");  // same address: unknown_tactical_83996c
+__asm__(".globl _TacticalMap\n.set _TacticalMap, _TacticalMap_0083996c\n");  // same address: TacticalMap
 alignas(16) unsigned char ra2_bss_0080[16] __asm__("_ToolTips");  // 0x008399B0 ToolTips (?ToolTips@@3PAVCCToolTip@@A)
 alignas(16) unsigned char ra2_bss_0081[16] __asm__("_unknown_use_voxel_cache_839a58");  // 0x00839A58 unknown_use_voxel_cache_839a58 (?unknown_use_voxel_cache_839a58@@3_NA)
 __asm__(".globl _unknown_voxel_cache_839a58\n.set _unknown_voxel_cache_839a58, _unknown_use_voxel_cache_839a58\n");  // same address: unknown_voxel_cache_839a58
@@ -322,7 +322,7 @@ __asm__(".globl _unknown_flag_a40d13\n.set _unknown_flag_a40d13, _Debug_Map\n");
 alignas(16) unsigned char ra2_bss_0247[16] __asm__("_unknown_trap_check_heap_a40d1a");  // 0x00A40D1A unknown_trap_check_heap_a40d1a (?unknown_trap_check_heap_a40d1a@@3_NA)
 alignas(16) unsigned char ra2_bss_0248[16] __asm__("_unknown_debug_print_events_a40d1c");  // 0x00A40D1C unknown_debug_print_events_a40d1c (?unknown_debug_print_events_a40d1c@@3_NA)
 __asm__(".globl _unknown_flag_a40d1c\n.set _unknown_flag_a40d1c, _unknown_debug_print_events_a40d1c\n");  // same address: unknown_flag_a40d1c
-alignas(16) unsigned char ra2_bss_0249[16] __asm__("_unknown_gas_cloud_system_a40d20");  // 0x00A40D20 unknown_gas_cloud_system_a40d20 (?unknown_gas_cloud_system_a40d20@@3PAVParticleSystemClass@@A)
+alignas(16) unsigned char ra2_bss_0249[16] __asm__("_GasSystem");  // 0x00A40D20 GasSystem (?GasSystem@@3PAVParticleSystemClass@@A)
 alignas(16) unsigned char ra2_bss_0250[16] __asm__("_unknown_ini_format_a40d24");  // 0x00A40D24 unknown_ini_format_a40d24 (?unknown_ini_format_a40d24@@3HA)
 alignas(16) unsigned char ra2_bss_0251[16] __asm__("_unknown_flag_a40d28");  // 0x00A40D28 unknown_flag_a40d28 (?unknown_flag_a40d28@@3_NA)
 alignas(16) unsigned char ra2_bss_0252[16] __asm__("_Frame");  // 0x00A40D2C Frame (?Frame@@3HA)

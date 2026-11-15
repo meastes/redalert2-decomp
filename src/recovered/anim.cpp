@@ -298,7 +298,7 @@ AnimClass::~AnimClass()
         }
         Limbo();
     }
-    unknown_objects_ac0cb0.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
     Class->Free_Image();
     unknown_180.Unknown_00406070();
     unknown_194.Unknown_00406070();
@@ -639,7 +639,7 @@ void AnimClass::AI()
                             }
                         }
                     }
-                    unknown_tactical_83996c->Register_Dirty_Area(update,false);
+                    TacticalMap->Register_Dirty_Area(update,false);
                 }
             }
             Delete_Me();

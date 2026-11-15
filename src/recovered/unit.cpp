@@ -1975,8 +1975,8 @@ void UnitClass::unknown_slot310(Point2D point,Rect window,int brightness)
         }
     }
     rect=window;
-    if (unknown_322>0) rect=Intersect(rect,Rect(0,0,unknown_int_839638,unknown_322-unknown_tactical_83996c->TacPixelY));
-    else if (unknown_325) unknown_322=(short)(unknown_tactical_83996c->TacPixelY+point.Y+unknown_unit_rect_ad0490.Y+unknown_unit_rect_ad0490.Height-128);
+    if (unknown_322>0) rect=Intersect(rect,Rect(0,0,unknown_int_839638,unknown_322-TacticalMap->TacPixelY));
+    else if (unknown_325) unknown_322=(short)(TacticalMap->TacPixelY+point.Y+unknown_unit_rect_ad0490.Y+unknown_unit_rect_ad0490.Height-128);
     int apparent_brightness=unknown_slot254(brightness);
     if (unknown_slot203()) apparent_brightness=unknown_6d86f0(apparent_brightness);
     unknown_slot312(*old_surface,point,rect,apparent_brightness);
@@ -2003,7 +2003,7 @@ plain:
         if (type->HunterSeeker) {
             CoordStruct coord=Position_Coord_004f3f40();
             coord.Z=Map.Get_Height_GL(coord);
-            unknown_tactical_83996c->Coord_To_Pixel(coord,shadow_drawpoint);
+            TacticalMap->Coord_To_Pixel(coord,shadow_drawpoint);
             shadow_drawpoint+=Locomotor.Checked()->Shadow_Point();
         }
         if (unknown_37c) shadow_drawpoint.Y-=14;
@@ -2040,7 +2040,7 @@ bool Unknown_0051FC60();
 // declaration-count tie (Scout1293: exact under the Can_Deploy_Now headers only with this form).
 inline bool Coord_Pixel_00700e70(CoordStruct coord, Point2D &pixel)
 {
-    return unknown_tactical_83996c->Coord_To_Pixel(coord, pixel);
+    return TacticalMap->Coord_To_Pixel(coord, pixel);
 }
 
 inline CoordStruct Move_Coord_00700e70(CoordStruct const &start, UnknownFacingDir const &dir, int distance)
@@ -2061,7 +2061,7 @@ void UnitClass::Draw_It(Point2D const &input, Rect const &window)
     }
     Cell cell = unknown_slot104();
     if (unknown_slot25(false, 0) != 5) {
-        unknown_tactical_83996c->Add_To_Selectables(this, adjusted_point);
+        TacticalMap->Add_To_Selectables(this, adjusted_point);
         int height = Get_Height_AGL();
         CellClass *cptr = &Map[CoordStruct(Coord)];
         int brightness;
@@ -4403,7 +4403,7 @@ void UnitClass::Scatter(CoordStruct const &source, bool forced, bool nokidding)
                     if (found == unknown_geometry_k) {
                         CoordStruct coord = Cell_Center(adjacent);
                         coord.Z = here.Z;
-                        if (adjacent == ((UnknownTacticalView *)unknown_tactical_83996c)->Unknown_006A6A50(coord)
+                        if (adjacent == ((UnknownTacticalView *)TacticalMap)->Unknown_006A6A50(coord)
                             && !(Map[adjacent].unknown_140 & 0x100)) {
                             found = adjacent;
                             break;

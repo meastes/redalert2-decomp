@@ -4,8 +4,8 @@
     "id": "population-4248",
     "inventory_sha256": "756ed369d2d6372466a6e95d150f1c4dbabe49f7d504b7801b76e4360a95fb52",
     "gaps_sha256": "7141d33b1d4a10fec7c68601749a101c0e291bf8c5f048c84a3f9f0d37258256",
-    "historical_population_sha256": "e9066e47030264d6b3519dd3b6cee3fd5a0ce1e16c80ac371bf75ba1f559ba6e",
-    "historical_acceptance_sha256": "6664dab55b922a57ada8c7b8126e91b83fe2efe77162e9f67a3f54936650124c"
+    "historical_population_sha256": "dfafa1fa6298c3e3463265a7cca747f1f9b49d1c59f37fd8451b7aba2fbca568",
+    "historical_acceptance_sha256": "33bc3bbd64f7bd2c7a11b42963ebdb7bc518f0c99707d893571afede0a0c39b1"
   },
   "references": {
     "?OnServerTime@CChatEventSink@@UAGJJJ@Z": 7756112,
@@ -13284,7 +13284,7 @@
     "?Unknown_006A6800@@YIXHHPAH0@Z": 6973440,
     "??0Vector3@@QAE@XZ": 7437520,
     "?Redraw@MSEngine@@QAEXXZ": 5975952,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Blit_Display@GScreenClass@@UAEXXZ": 5114960,
     "??0Matrix3D@@QAE@PBM@Z": 5832160,
     "??0Matrix3D@@QAE@ABV0@@Z": 5832208,

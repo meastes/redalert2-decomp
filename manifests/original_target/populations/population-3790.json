@@ -4,8 +4,8 @@
     "id": "population-3790",
     "inventory_sha256": "1ee2af7ea9833afe759f4a0ef737054ece626ed960449a344b0e00fb1aadf5ba",
     "gaps_sha256": "127d116d9a790e6a709dbd0dc436e408108faee9625ba6a17e1883537f2821a3",
-    "historical_population_sha256": "78a546c4c6ae1cf7880814f167ae2c67483d9ed049bbd70d87ac68e653d26e83",
-    "historical_acceptance_sha256": "226cd5e60cf2f27f72186b2f6145f6fa530a627b8738a027b24894d95a122f16"
+    "historical_population_sha256": "4a3828c8b3536181cdc2b357d20fba2493b06aef5bb68a377f7107b1ce79f648",
+    "historical_acceptance_sha256": "af10f90c562e0c6bcf03a6bc65624ba1845ee7e1cc99b4359d32edc57279b190"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -1934,16 +1934,16 @@
     "?ID@?$VectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z": 7258256,
     "?ID@?$VectorClass@PAVToolTip@@@@UAEHPBQAVToolTip@@@Z": 7258320,
     "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z": 7258528,
-    "?unknown_AbstractClass_list_00ac0d60@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
-    "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
-    "?unknown_objects_ac0c58@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
-    "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
-    "?unknown_abstracts_ac0c80@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
-    "?unknown_AbstractClass_list_00ac0c98@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
-    "?unknown_objects_ac0c30@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
-    "?unknown_list_ac0c18@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
-    "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
-    "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
+    "?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
+    "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
+    "?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
+    "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
+    "?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
+    "?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
+    "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
+    "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
+    "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
+    "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
     "?GetClassID@TriggerClass@@UAGJPAUGUID@@@Z": 7264912,
     "_CLSID_TriggerClass": 8002896,
     "?Disable@TriggerClass@@QAEXXZ": 7265136,
@@ -7204,7 +7204,7 @@
     "?unknown_slot56@ObjectClass@@UAE_NH@Z": 6111808,
     "??_H@YGXPAXIHP6EX0@Z@Z": 4239056,
     "?As_Pointer@HouseClass@@SIPAV1@H@Z": 5166944,
-    "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275592,
+    "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275592,
     "?unknown_tag_position_a35d44@@3HA": 10706244,
     "?unknown_tag_position_a35e24@@3HA": 10706468,
     "?unknown_tags_866160@@3V?$DynamicVectorClass@PAVTagClass@@@@A": 8806752,
@@ -9389,7 +9389,7 @@
     "??_7MovieHandle@@6B@": 8021588,
     "?Name_From@ParticleSystemTypeClass@@SIPBDI@Z": 6425664,
     "??1Tactical@@UAE@XZ": 6956816,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Fill_Rect@DSurface@@UAE_NABVRect@@H@Z": 4895984,
     "?Fill_Rect@DSurface@@UAE_NABVRect@@0H@Z": 4896032,
     "?Get_Pixel@XSurface@@UAEHABUPoint2D@@ABVRect@@@Z": 7815808,
@@ -10851,7 +10851,20 @@
     "??_R0?AVCCToolTip@@@8": 8376664,
     "??_R0?AVPlayerProfile@@@8": 8376904,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?End@ProgressScreenClass@@QAEXXZ": 6417904,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?Which_Column@seed_00681940@@YIIHHH@Z": 6822208,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Remove@TeamClass@@QAE_NPAVFootClass@@H_N@Z": 7049136,
+    "?Cheer@InfantryClass@@UAEXXZ": 5281456,
+    "?Flag_Attach@UnitClass@@QAE_NH@Z": 7358912,
+    "?Add@TeamClass@@QAE_NPAVFootClass@@@Z": 7048384,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "__ramp_corners": 8339828,
+    "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z": 5671376
   },
   "regions": [
     {
@@ -10913,7 +10926,7 @@
           "resolved": 11271728
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -10964,7 +10977,7 @@
           "resolved": 11271824
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11015,7 +11028,7 @@
           "resolved": 11271808
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11066,7 +11079,7 @@
           "resolved": 11271800
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11117,7 +11130,7 @@
           "resolved": 11271736
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11168,7 +11181,7 @@
           "resolved": 11271696
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -11251,7 +11264,7 @@
           "resolved": 11271832
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11310,7 +11323,7 @@
           "resolved": 11271744
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -11369,7 +11382,7 @@
           "resolved": 11271792
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -11428,7 +11441,7 @@
           "resolved": 11271816
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -11471,7 +11484,7 @@
           "resolved": 11271722
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -11522,7 +11535,7 @@
           "resolved": 11271784
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -11581,7 +11594,7 @@
           "resolved": 11271716
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -11688,7 +11701,7 @@
           "resolved": 848223
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -11714,7 +11727,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1acd20c4703c2c2e050c2170732024544b97c1fddcc941f4112e9f150c5f5ca0",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -11740,7 +11753,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "0781ef9da7876896a61cc4f7db55ee00b6d2a460bcd4c78bf90fa81981f371ab",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -11766,7 +11779,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "1f65a6cf77548bae2f5e4cc2a9cfb5f1fb75cd35c349430429d4bb1497c6803b",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -11809,7 +11822,7 @@
           "resolved": 842310
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -11835,7 +11848,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "9f34b4152096e345173825be1b4071703694b27905a8ac7aa299d938be1d2b2e",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -11870,7 +11883,7 @@
           "resolved": 4292198108
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -11961,7 +11974,7 @@
           "resolved": 11271760
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -12110,7 +12123,7 @@
         {
           "offset": 148,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 8,
           "resolved": 11275448
@@ -12118,7 +12131,7 @@
         {
           "offset": 154,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -12126,7 +12139,7 @@
         {
           "offset": 164,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 13,
           "resolved": 11275453
@@ -12134,7 +12147,7 @@
         {
           "offset": 176,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 20,
           "resolved": 11275460
@@ -12142,7 +12155,7 @@
         {
           "offset": 186,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -12150,7 +12163,7 @@
         {
           "offset": 195,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -12158,7 +12171,7 @@
         {
           "offset": 208,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -12166,7 +12179,7 @@
         {
           "offset": 217,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -12174,7 +12187,7 @@
         {
           "offset": 223,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 4,
           "resolved": 11275444
@@ -12182,7 +12195,7 @@
         {
           "offset": 231,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 8,
           "resolved": 11275600
@@ -12190,7 +12203,7 @@
         {
           "offset": 237,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 16,
           "resolved": 11275608
@@ -12198,7 +12211,7 @@
         {
           "offset": 247,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 13,
           "resolved": 11275605
@@ -12206,7 +12219,7 @@
         {
           "offset": 259,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 20,
           "resolved": 11275612
@@ -12214,7 +12227,7 @@
         {
           "offset": 269,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 0,
           "resolved": 11275592
@@ -12222,7 +12235,7 @@
         {
           "offset": 278,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 0,
           "resolved": 11275592
@@ -12230,7 +12243,7 @@
         {
           "offset": 291,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 16,
           "resolved": 11275608
@@ -12238,7 +12251,7 @@
         {
           "offset": 300,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 16,
           "resolved": 11275608
@@ -12246,7 +12259,7 @@
         {
           "offset": 306,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 4,
           "resolved": 11275596
@@ -12268,7 +12281,7 @@
           "resolved": 235603
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -12505,7 +12518,7 @@
         {
           "offset": 373,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 8,
           "resolved": 11275488
@@ -12513,7 +12526,7 @@
         {
           "offset": 379,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -12521,7 +12534,7 @@
         {
           "offset": 387,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 13,
           "resolved": 11275493
@@ -12529,7 +12542,7 @@
         {
           "offset": 401,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 20,
           "resolved": 11275500
@@ -12537,7 +12550,7 @@
         {
           "offset": 411,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -12545,7 +12558,7 @@
         {
           "offset": 421,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -12553,7 +12566,7 @@
         {
           "offset": 434,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -12561,7 +12574,7 @@
         {
           "offset": 443,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -12569,7 +12582,7 @@
         {
           "offset": 449,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 4,
           "resolved": 11275484
@@ -12577,7 +12590,7 @@
         {
           "offset": 457,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 8,
           "resolved": 11275488
@@ -12585,7 +12598,7 @@
         {
           "offset": 469,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -12593,7 +12606,7 @@
         {
           "offset": 479,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -12601,7 +12614,7 @@
         {
           "offset": 497,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -12609,7 +12622,7 @@
         {
           "offset": 510,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -12617,7 +12630,7 @@
         {
           "offset": 518,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 4,
           "resolved": 11275444
@@ -12625,7 +12638,7 @@
         {
           "offset": 532,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -12633,7 +12646,7 @@
         {
           "offset": 542,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 0,
           "resolved": 11275592
@@ -12641,7 +12654,7 @@
         {
           "offset": 552,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 0,
           "resolved": 11275592
@@ -12649,7 +12662,7 @@
         {
           "offset": 570,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 16,
           "resolved": 11275608
@@ -12657,7 +12670,7 @@
         {
           "offset": 583,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 16,
           "resolved": 11275608
@@ -12665,7 +12678,7 @@
         {
           "offset": 591,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 4,
           "resolved": 11275596
@@ -12673,7 +12686,7 @@
         {
           "offset": 605,
           "kind": 6,
-          "symbol": "?unknown_AbstractClass_list_00ac0d48@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?TriggerPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275592,
           "addend": 16,
           "resolved": 11275608
@@ -12743,7 +12756,7 @@
           "resolved": 4292199138
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -12772,7 +12785,7 @@
         {
           "offset": 8,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 8,
           "resolved": 11275488
@@ -12780,7 +12793,7 @@
         {
           "offset": 14,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -12788,7 +12801,7 @@
         {
           "offset": 22,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 13,
           "resolved": 11275493
@@ -12796,7 +12809,7 @@
         {
           "offset": 36,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 20,
           "resolved": 11275500
@@ -12804,7 +12817,7 @@
         {
           "offset": 47,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -12812,7 +12825,7 @@
         {
           "offset": 55,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -12820,7 +12833,7 @@
         {
           "offset": 68,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -12828,7 +12841,7 @@
         {
           "offset": 77,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -12836,13 +12849,13 @@
         {
           "offset": 83,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 4,
           "resolved": 11275484
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -12901,7 +12914,7 @@
           "resolved": 4294966021
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12927,7 +12940,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "634972f3a29d03b030518d672e9838ac514b1a971c5628b3920ff4f6fbe6bcb0",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -12962,7 +12975,7 @@
           "resolved": 3832
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -12997,7 +13010,7 @@
           "resolved": 3768
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13032,7 +13045,7 @@
           "resolved": 3848
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13067,7 +13080,7 @@
           "resolved": 3688
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13093,7 +13106,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "908ccfbbe1763af2492f0130afc4a064b208e3dcf85e358afa911adb3de6b436",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13144,7 +13157,7 @@
           "resolved": 11271768
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -13179,7 +13192,7 @@
           "resolved": 235075
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13208,7 +13221,7 @@
         {
           "offset": 44,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 8,
           "resolved": 11275488
@@ -13216,7 +13229,7 @@
         {
           "offset": 50,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -13224,7 +13237,7 @@
         {
           "offset": 58,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 13,
           "resolved": 11275493
@@ -13232,7 +13245,7 @@
         {
           "offset": 72,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 20,
           "resolved": 11275500
@@ -13240,7 +13253,7 @@
         {
           "offset": 82,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -13248,7 +13261,7 @@
         {
           "offset": 92,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -13256,7 +13269,7 @@
         {
           "offset": 105,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -13264,7 +13277,7 @@
         {
           "offset": 114,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -13272,13 +13285,13 @@
         {
           "offset": 120,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 4,
           "resolved": 11275484
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13337,7 +13350,7 @@
           "resolved": 4292738346
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -13444,7 +13457,7 @@
           "resolved": 4294883685
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13470,7 +13483,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "7eeca5add404fab5b39d7e5994904f60be8d963c77910265ce062caab24a6681",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13529,7 +13542,7 @@
           "resolved": 11271768
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -13588,7 +13601,7 @@
           "resolved": 11271768
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -13631,7 +13644,7 @@
           "resolved": 11271756
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -13764,7 +13777,7 @@
         {
           "offset": 310,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 8,
           "resolved": 11275488
@@ -13772,7 +13785,7 @@
         {
           "offset": 316,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -13780,7 +13793,7 @@
         {
           "offset": 326,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 13,
           "resolved": 11275493
@@ -13788,7 +13801,7 @@
         {
           "offset": 340,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 20,
           "resolved": 11275500
@@ -13796,7 +13809,7 @@
         {
           "offset": 351,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -13804,7 +13817,7 @@
         {
           "offset": 359,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 0,
           "resolved": 11275480
@@ -13812,7 +13825,7 @@
         {
           "offset": 372,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -13820,7 +13833,7 @@
         {
           "offset": 381,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 16,
           "resolved": 11275496
@@ -13828,13 +13841,13 @@
         {
           "offset": 387,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275480,
           "addend": 4,
           "resolved": 11275484
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -13869,7 +13882,7 @@
           "resolved": 235107
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13895,7 +13908,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e33fc089b73263491fa76176ca30ec6a68a47f5d94d4e30baabaed1d83583c12",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13921,7 +13934,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "5034bb37b065e4889a05e9f5960f2f337853662b503851551f535c1bd9aa33cc",
       "relocations": [],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -13980,7 +13993,7 @@
           "resolved": 8002876
         }
       ],
-      "source_sha256": "c8749e20529f313285d05227140c53952a82a1d89428ffe08d764377b4745d88",
+      "source_sha256": "399ad5438e0fc4f376788f07a2038afd228e4058d336da6f1ca3891338e42096",
       "source": "src/recovered/tag.cpp",
       "population": "population-3790",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",

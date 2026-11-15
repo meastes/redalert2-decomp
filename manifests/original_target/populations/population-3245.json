@@ -4,8 +4,8 @@
     "id": "population-3245",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "edd8f491e7eb95dac40e4f193b4b1e61845a1d78df4725a28c7b28aeca8a746d",
-    "historical_acceptance_sha256": "18b8f8c51ad1c17fb49031843f84962d790178c1c8b7a91907eb6f18aa0fc8aa"
+    "historical_population_sha256": "7e772e7bb0af4e502c815e9ea44e56e47f91739bf8a2a7e43e1ea575bcadf47b",
+    "historical_acceptance_sha256": "7c575dee704d44e1bfcf8925152c78db2d90a956c05b3b15cc05e5597185f3d1"
   },
   "references": {
     "??8?$VectorClass@USubzoneConnectionStruct@@@@UBE_NABV0@@Z": 4239472,
@@ -4045,7 +4045,7 @@
     "??_7?$VectorClass@PAVVoxClass@@@@6B@": 8055300,
     "?QueryInterface@GScreenClass@@UAGJABUGUID@@PAPAX@Z": 5114096,
     "_IID_IGameMap": 8006696,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Unknown_0055ACC0@MapClass@@QAEXXZ": 5614784,
     "?Is_Button_Listed@GScreenClass@@UAE_NAAVGadgetClass@@@Z": 5114528,
     "?Add_A_Button@GScreenClass@@UAE_NAAVGadgetClass@@@Z": 5114560,

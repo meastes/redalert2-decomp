@@ -466,12 +466,12 @@ void __stdcall FUN_0062fbc0(int unused_0, int unused_1)
 Cell RadarClass::Click_Cell_Calc(Point2D const &xy)
 {
     Point2D point = xy;
-    CoordStruct coord = unknown_tactical_83996c->Pixel_To_Coord(point);
+    CoordStruct coord = TacticalMap->Pixel_To_Coord(point);
     if (coord != unknown_coord_ab6370) {
         if (Debug_Map) {
-            return unknown_tactical_83996c->Pixel_To_Cell(point);
+            return TacticalMap->Pixel_To_Cell(point);
         }
-        return unknown_tactical_83996c->Pixel_To_Cell(point);
+        return TacticalMap->Pixel_To_Cell(point);
     }
     return unknown_cell_ab6330;
 }
@@ -672,7 +672,7 @@ int RTacticalClass::Action(unsigned flags, unsigned &key)
                         cell.Y -= adjust;
                     }
                     CoordStruct center = reinterpret_cast<UnknownCellClass &>(Map[cell]).unknown_475d60();
-                    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(center);
+                    TacticalMap->Set_Tactical_Position_006a66b0(center);
                     Map.Flag_To_Redraw(1);
                     if (DepthBuffer != 0) {
                         DepthBuffer->MaxValue = 0x8000;
@@ -702,7 +702,7 @@ void RadarClass::Set_Map_Dimensions(Rect const *rect, bool arg2, int arg3, bool 
 
 void RadarClass::Set_Tactical_Position(CoordStruct const &coord)
 {
-    unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+    TacticalMap->Set_Tactical_Position_006a66b0(coord);
 }
 
 
@@ -1923,7 +1923,7 @@ void RadarClass::Render_Radar()
     int edge;
     Rect previous = unknown_1208;
     bool tactical = unknown_14ac == 1 && unknown_14a8 == 1;
-    Cell center = Map[unknown_tactical_83996c->Pixel_To_Cell(Point2D(
+    Cell center = Map[TacticalMap->Pixel_To_Cell(Point2D(
         unknown_rect_839630.X + unknown_rect_839630.Width / 2,
         unknown_rect_839630.Y + unknown_rect_839630.Height / 2))].Fetch_CellID();
     unknown_14d8 = Cell_To_Radar_Pixel(center);

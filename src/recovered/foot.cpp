@@ -146,7 +146,7 @@ FootClass::FootClass(HouseClass *house) :
     unknown_43c.Init();
     unknown_FootClass_list_00865f38.Add(this);
     AbstractFlags.IsFoot = 1;
-    unknown_list_ac0c18.Add(this);
+    TeamPtrTracker.Add(this);
 }
 
 
@@ -178,7 +178,7 @@ FootClass::~FootClass()
         Team->Remove(this, -1, 0);
     }
     unknown_FootClass_list_00865f38.Delete(this);
-    unknown_list_ac0c18.Delete(this);
+    TeamPtrTracker.Delete(this);
     if (unknown_588 != 0) {
         delete unknown_588;
         unknown_588 = 0;
@@ -1173,7 +1173,7 @@ bool FootClass::Unlimbo(CoordStruct const *coord, int dir)
         if (!In_Air()) {
             unknown_454 = cell;
         } else if (Techno_Type_Class()->ConsideredAircraft) {
-            unknown_tracker_839ea0.Unknown_004131E0(this);
+            AircraftTracker.Unknown_004131E0(this);
         }
         double threat = Techno_Type_Class()->ThreatAvoidanceCoefficient;
         unknown_428 = threat;
@@ -2729,7 +2729,7 @@ bool FootClass::Limbo()
             unknown_slot286(unknown_geometry_k);
         }
         if (unknown_slot178() != unknown_geometry_k) {
-            unknown_tracker_839ea0.Unknown_00413310(this);
+            AircraftTracker.Unknown_00413310(this);
         }
     }
     return TechnoClass::Limbo();
@@ -3148,8 +3148,8 @@ void FootClass::unknown_4cab90()
     }
     Point2D start;
     Point2D end;
-    unknown_tactical_83996c->Coord_To_Pixel(start_coord, start);
-    unknown_tactical_83996c->Coord_To_Pixel(end_coord, end);
+    TacticalMap->Coord_To_Pixel(start_coord, start);
+    TacticalMap->Coord_To_Pixel(end_coord, end);
     start.Y += unknown_rect_839630.Y;
     end.Y += unknown_rect_839630.Y;
     color = House->unknown_55e9;
