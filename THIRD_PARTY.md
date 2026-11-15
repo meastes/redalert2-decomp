@@ -151,6 +151,8 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   Adopted 2026-11-15 (lane M1 batch b4, comments only): the same for droppod, power, nullmgr, ionblast, trigtype,
   trigger, aitrig, smudge, infatype, smudtype, ipxgconn, ccini, dialog, laser, bounce, wspipx, crate, msfont,
   scheme and ddraw.
+  Adopted 2026-11-15 (lane M1 batch b5, names only): HouseClass::Blockage and BorrowedTime from src/tag.cpp at 392e904
+  (TibSun house.h), by apply_rename member_renames.
 
 ## Native linked libraries (tested development versions)
 
