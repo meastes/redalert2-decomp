@@ -758,3 +758,242 @@ cleanup:
 	return(result);
 }
 }
+
+// OwnerDraw::OwnerDrawButtonHandler, YR 0x00612B70 (3,168 bytes, unmatched in ra2-decomp; RA2
+// counterpart 0x005F0320): the push button. From gamemd.exe's code with the tree's matched sibling
+// AutoRadioButtonHandler (0x00616980, the same three-piece PCX art, TibSun's ButtonCtrlProc) for
+// its kind-0 paint. The button's kind (+0xB0, Dialog.LayoutBand, which ClassifyLayoutBand sets)
+// picks the art: kinds 1-3 draw a frame of the small-button, side-button or close-button shape
+// through its drawer (kind 1 frames 2 / 3 lit / 4 pressed, kinds 2-3 frames 0 / 2 lit / 1 pressed);
+// kind 0 the image (+0x14, pressed +0x18) or the b?e_li/mi/ri PCX pieces with the click sound.
+// A disabled shape button's text takes the side's colour (txtlabel2.cpp's RGBs, through the
+// hicolor format). Message 0x4DC flashes the button (+0xC4) by a one-second timer toggling the
+// lit flag (+0xC5); a press plays GUIMainButtonSound. The button state is +0xE8.
+#define YR_REC_FLASH(data) ((data)->Dialog.reservedBE[0xC4 - 0xBE])
+#define YR_REC_LIT(data) ((data)->Dialog.reservedBE[0xC5 - 0xBE])
+namespace OwnerDraw {
+ConvertClass * GetSmallButtonAnimConvert(void);
+ConvertClass * GetSideButtonConvert(void);
+extern SHPStruct *SmallButtonAnimShape;
+extern SHPStruct *SideButtonShape;
+extern SHPStruct *CloseButtonShape;
+extern int PrimaryTextColor;
+int __fastcall DrawWideText(Surface * surface, wchar_t const * text, LTRBStruct * rect, BitFont * font, unsigned color, int style, int p5, int p6, int p7, int p8);
+}
+ConvertClass * __fastcall FUN_0072B050(void);
+Point2D __fastcall FUN_0072A9C0(Rect const * rect);
+void __fastcall FUN_00621B80(Rect * rect, Surface * surface, unsigned short color, int alpha);
+extern RGBClass DAT_00B0F9FC;
+extern RGBClass DAT_00B0FB14;
+extern RGBClass DAT_00B0FB19;
+extern RGBClass DAT_00B0FA94;
+
+static unsigned YR_Hicolor_Text_Color(RGBClass const & rgb)
+{
+	RGBClass shown = DSurface::Deconstruct_Hicolor_Pixel((unsigned short)DSurface::Build_Hicolor_Pixel(rgb));
+	return 0x02000000 | (shown.Get_Blue() << 16) | (shown.Get_Green() << 8) | shown.Get_Red();
+}
+
+LRESULT CALLBACK OwnerDraw::OwnerDrawButtonHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+{
+	static char _prev_state = 'u';
+
+	WNDPROC proc = NULL;
+	DialogProcs.getValue(window, proc);
+
+	RECT drect;
+	memset(&drect, 0, sizeof(drect));
+	Get_Display_Rect(window, &drect);
+	Rect origin(drect.left, drect.top, drect.right - drect.left, drect.bottom - drect.top);
+
+	RECT crect;
+	memset(&crect, 0, sizeof(crect));
+	GetClientRect(window, &crect);
+
+	WinData *data = Find_Data(window);
+	if (data == NULL) {
+		return CallWindowProc(proc, window, message, wparam, lparam);
+	}
+	int state = data->DrawItem.itemState;
+	LONG style = GetWindowLong(window, GWL_STYLE);
+
+	switch (message) {
+	case WM_ACTIVATE:
+	case WM_KILLFOCUS:
+	case WM_MOUSEACTIVATE:
+		return 0;
+
+	case WM_TIMER:
+		YR_REC_LIT(data) = !YR_REC_LIT(data);
+		InvalidateRect(window, NULL, TRUE);
+		break;
+
+	case WM_LBUTTONDOWN:
+	case WM_LBUTTONDBLCLK:
+		if (data->ScrollBar.skipDraw) {
+			return 0;
+		}
+		VocClass::PlayGlobal(Rule->GUIMainButtonSound, 1.0f, 0x2000);
+		break;
+
+	case 0x4DC:
+		data = Find_Data(window);
+		if (lparam == 1) {
+			if (!YR_REC_FLASH(data)) {
+				YR_REC_FLASH(data) = 1;
+				SetTimer(window, 0, 1000, NULL);
+			}
+		} else if (YR_REC_FLASH(data)) {
+			YR_REC_FLASH(data) = 0;
+			YR_REC_LIT(data) = 0;
+			KillTimer(window, 0);
+			InvalidateRect(window, NULL, TRUE);
+		}
+		break;
+
+	case WM_PAINT: {
+		if (data->ScrollBar.skipDraw) {
+			ValidateRect(window, NULL);
+			return 0;
+		}
+		Rect rect = origin;
+		unsigned color = PrimaryTextColor;
+
+		if (data->cachedSurface == NULL) {
+			Surface *surface = new BSurface(crect.right + 1, crect.bottom + 1, 2);
+			data->cachedSurface = surface;
+			CachedSurfaceCount++;
+			Rect dest(0, 0, crect.right + 1, crect.bottom + 1);
+			Rect src(drect.left, drect.top, crect.right + 1, crect.bottom + 1);
+			surface->Blit_From(dest, *AlternateSurface, src);
+		}
+
+		int kind = data->Dialog.LayoutBand;
+		if (kind != 0) {
+			ConvertClass *convert = NULL;
+			SHPStruct *shape = NULL;
+			int frame = 0;
+			if (kind == 1) {
+				convert = GetSmallButtonAnimConvert();
+				shape = SmallButtonAnimShape;
+				frame = (state & 1) ? 4 : (YR_REC_LIT(data) ? 3 : 2);
+			} else if (kind == 2) {
+				convert = GetSideButtonConvert();
+				shape = SideButtonShape;
+				frame = (state & 1) ? 1 : (YR_REC_LIT(data) ? 2 : 0);
+			} else if (kind == 3) {
+				convert = FUN_0072B050();
+				shape = CloseButtonShape;
+				frame = (state & 1) ? 1 : (YR_REC_LIT(data) ? 2 : 0);
+			}
+			if (style & WS_DISABLED) {
+				if (Session.FUN_0069BBE0()) {
+					if (Scen->PlayerSideIndex == 0) {
+						color = YR_Hicolor_Text_Color(DAT_00B0F9FC);
+					} else if (Scen->PlayerSideIndex == 1) {
+						color = YR_Hicolor_Text_Color(DAT_00B0FB14);
+					} else {
+						color = YR_Hicolor_Text_Color(DAT_00B0FB19);
+					}
+				} else {
+					color = YR_Hicolor_Text_Color(DAT_00B0FA94);
+				}
+			}
+			Point2D point = FUN_0072A9C0(&rect);
+			Rect clip = AlternateSurface->Get_Rect();
+			if (convert != NULL && shape != NULL) {
+				Draw_Shape(*AlternateSurface, *convert, (ShapeSet const *)shape, frame, point, clip, SHAPE_WIN_REL);
+			}
+		} else if (data->image != NULL) {
+			Surface *image = data->image;
+			if ((state & 1) && data->altImage != NULL) {
+				image = data->altImage;
+			}
+			Rect src(0, 0, rect.Width, rect.Height);
+			AlternateSurface->Blit_From(rect, *image, src);
+		} else {
+			char updown = (state & 1) ? 'd' : 'u';
+			if (style & WS_DISABLED) {
+				updown = 'u';
+			} else if (updown == 'd' && _prev_state == 'u') {
+				VocClass::PlayGlobal(Rule->GenericClick, 1.0f, 0x2000);
+			}
+			_prev_state = updown;
+
+			int widths[2] = {7, 7};
+			int margins[2] = {10, 10};
+			int heights[2] = {24, 30};
+			int index = 0;
+			for (unsigned int i = 0; i < 2; i++) {
+				if (heights[i] > rect.Height && i != 0) {
+					break;
+				}
+				index = i;
+			}
+			int height = heights[index];
+			int w = widths[index];
+			int margin = margins[index];
+
+			if (data->cachedSurface != NULL) {
+				Rect cachesrc(0, 0, crect.right + 1, crect.bottom + 1);
+				Rect cachedest(drect.left, drect.top, crect.right + 1, crect.bottom + 1);
+				AlternateSurface->Blit_From(cachedest, *data->cachedSurface, cachesrc);
+				InvalidateRect(window, NULL, FALSE);
+			}
+
+			origin.Y += (rect.Height - height) / 2;
+			if (state & 1) {
+				origin.Y += 2;
+			}
+
+			Rect destrect;
+			Rect sourcerect;
+			char buffer[40];
+			Surface *image;
+
+			sprintf(buffer, "b%c%c_li%d.pcx", updown, 'e', height);
+			image = SurfaceCache.GetSurface(buffer);
+			origin.Height = image->Get_Height();
+			destrect = origin;
+			destrect.Width = w;
+			destrect.Height = height;
+			sourcerect = Rect(0, 0, w, height);
+			AlternateSurface->Blit_From(destrect, *image, sourcerect);
+
+			sprintf(buffer, "b%c%c_mi%d.pcx", updown, 'e', height);
+			image = SurfaceCache.GetSurface(buffer);
+			Rect midrect = origin;
+			midrect.X += w;
+			midrect.Width -= margin;
+			midrect.Height = image->Get_Height();
+			SurfaceCache.Draw(midrect, *AlternateSurface, *image, 0, 0);
+
+			sprintf(buffer, "b%c%c_ri%d.pcx", updown, 'e', height);
+			image = SurfaceCache.GetSurface(buffer);
+			destrect = origin;
+			destrect.X += origin.Width - margin;
+			destrect.Width = margin;
+			destrect.Height = image->Get_Height();
+			sourcerect = Rect(0, 0, destrect.Width, destrect.Height);
+			AlternateSurface->Blit_From(destrect, *image, sourcerect);
+		}
+
+		if (data->image == NULL && data->Wide.text != NULL) {
+			RECT client;
+			GetClientRect(window, &client);
+			Rect text_rect(origin.X, origin.Y + 1, origin.Width + origin.X - 2, origin.Height + origin.Y);
+			if (state & 1) {
+				text_rect.X += 2;
+				text_rect.Y += 4;
+			}
+			DrawWideText(AlternateSurface, data->Wide.text, (LTRBStruct *)&text_rect, data->Wide.font, color, 5, 0xC, 0, 0, 0);
+		}
+		if (data->Dialog.LayoutBand == 0 && (style & WS_DISABLED)) {
+			FUN_00621B80(&rect, AlternateSurface, 0, 128);
+		}
+		ValidateRect(window, NULL);
+		return 0;
+	}
+	}
+	return CallWindowProc(proc, window, message, wparam, lparam);
+}
