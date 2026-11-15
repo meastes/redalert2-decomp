@@ -160,6 +160,13 @@ class NativeRekeyTests(unittest.TestCase):
         out, _ = self.apply(spec, 'offsetof(DisplayClass, unknown_11a0) offsetof(MapView, unknown_11a0)')
         self.assertEqual(out, 'offsetof(DisplayClass, PendingObjectPtr) offsetof(MapView, unknown_11a0)')
 
+    def test_a_merge_drops_self_aliases_and_repeated_rows(self):
+        text = '# header\nalias\ttarget\n_Movies\t_Movies\t0x00A71050\tdata\n_A\t_B\t1\n_A\t_B\t1\n'
+        self.assertEqual(native_rekey.merged('native/data/bss_aliases.tsv', text),
+                         '# header\nalias\ttarget\n_A\t_B\t1\n')
+        cpp = '__asm__(".globl _Movies\\n.set _Movies, _Movies\\n");  // same\nint x;\n'
+        self.assertEqual(native_rekey.merged('native/data/bss_globals.cpp', cpp), 'int x;\n')
+
     def test_signature_only_rename_is_left_for_review(self):
         _, review = self.apply({'renames': {'?F@@YAXH@Z': '?F@@YAXI@Z'}}, '')
         self.assertTrue(any('only the signature' in r for r in review))
