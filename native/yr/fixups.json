@@ -349,6 +349,30 @@
    "old": "(char *)this + 0x",
    "new": "((char *)&this->Dialog - 0x28) + 0x",
    "why": "The record constructor's other raw 32-bit offsets, taken through the pointer-free Dialog view as for (char *)data (lane Y3)."
+  },
+  {
+   "file": "src/globals.cpp",
+   "old": "DynamicVectorClass<SideClass *> Sides;",
+   "new": "/* native: Sides is SideClass::Array's storage (one address), bound by yr_aliases.py */",
+   "why": "gamemd.exe has one vector at this address, which the tree defines twice (Sides here, SideClass::Array in its class unit); natively two definitions were two vectors (rules filled one, the skirmish dialog read the other), so this name becomes an alias of the class array (lane Y3)."
+  },
+  {
+   "file": "src/globals.cpp",
+   "old": "DynamicVectorClass<HouseTypeClass *> HouseTypes;",
+   "new": "/* native: HouseTypes is HouseTypeClass::Array's storage (one address), bound by yr_aliases.py */",
+   "why": "gamemd.exe has one vector at this address, which the tree defines twice (HouseTypes here, HouseTypeClass::Array in its class unit); natively two definitions were two vectors (rules filled one, the skirmish dialog read the other), so this name becomes an alias of the class array (lane Y3)."
+  },
+  {
+   "file": "src/globals.cpp",
+   "old": "DynamicVectorClass<TeamTypeClass *> TeamTypes;",
+   "new": "/* native: TeamTypes is TeamTypeClass::Array's storage (one address), bound by yr_aliases.py */",
+   "why": "gamemd.exe has one vector at this address, which the tree defines twice (TeamTypes here, TeamTypeClass::Array in its class unit); natively two definitions were two vectors (rules filled one, the skirmish dialog read the other), so this name becomes an alias of the class array (lane Y3)."
+  },
+  {
+   "file": "src/globals.cpp",
+   "old": "DynamicVectorClass<TechnoTypeClass *> TechnoTypes;",
+   "new": "/* native: TechnoTypes is TechnoTypeClass::Array's storage (one address), bound by yr_aliases.py */",
+   "why": "gamemd.exe has one vector at this address, which the tree defines twice (TechnoTypes here, TechnoTypeClass::Array in its class unit); natively two definitions were two vectors (rules filled one, the skirmish dialog read the other), so this name becomes an alias of the class array (lane Y3)."
   }
  ]
 }
