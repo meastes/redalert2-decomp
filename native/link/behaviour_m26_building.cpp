@@ -160,8 +160,8 @@ int BuildingClass::Do_MISSION_MISSILE()
         case 0: {
             UnknownFacingDir aim = unknown_slot285(&Map[House->EMPDest]);
             UnknownFacingDir barrel = unknown_slot170(&Map[House->EMPDest]);
-            if (Facing_Turning_m26(unknown_2e0.Current(), aim)) {
-                unknown_2e0.Set_Desired(aim);
+            if (Facing_Turning_m26(PrimaryFacing.Current(), aim)) {
+                PrimaryFacing.Set_Desired(aim);
             } else if (Facing_Turning_m26(unknown_2c8.Current(), barrel)) {
                 unknown_2c8.Set_Desired(barrel);
             } else {

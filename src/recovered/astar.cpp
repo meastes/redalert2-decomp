@@ -175,7 +175,7 @@ double AStarClass::Get_Movement_Cost(CellClass **from, CellClass **to, bool brid
                         break;
                     }
                 } else {
-                    facing = Dir_To_8(((FootClass *)occupier)->unknown_2e0.Current());
+                    facing = Dir_To_8(((FootClass *)occupier)->PrimaryFacing.Current());
                 }
                 clear = false;
                 cellptr = &Map[Path_Adjacent_Cell(occupier->unknown_slot104(), facing)];
@@ -486,7 +486,7 @@ PathStruct *AStarClass::Find_Path_Regular(Cell const &from, Cell const &to, Foot
     if (foot->Techno_Type_Class()->IsTrain) {
         is_train = true;
         for (face = 0; face <= 8; face++) {
-            int facing_diff = Dir_To_8(foot->unknown_2e0.Current()) - face;
+            int facing_diff = Dir_To_8(foot->PrimaryFacing.Current()) - face;
             int abs_diff = abs(facing_diff);
             if (abs_diff > 2 && abs_diff < 6 && face != 8) {
                 CellClass *&neighbor = from_pptr[_offsets[face]];
@@ -848,7 +848,7 @@ void AStarClass::Apply_Path_Collision_Avoidance(FootClass *foot)
     if(IsAvoidPathCollision) {
     Cell current=foot->unknown_slot104();
     CellClass *currentCell=&Map[current];
-    CellClass *next=&Map[CellClass::Adjacent_Cell(current,Dir_To_8(foot->unknown_2e0.Current()))];
+    CellClass *next=&Map[CellClass::Adjacent_Cell(current,Dir_To_8(foot->PrimaryFacing.Current()))];
     bool bridge=(next->unknown_140&0x100)!=0 &&
         (abs(currentCell->unknown_11b-next->unknown_11b)>3 || foot->unknown_79);
     FootClass *blocker=(FootClass*)(bridge?next->AltOccupierPtr:next->OccupierPtr);

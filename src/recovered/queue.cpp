@@ -2519,7 +2519,7 @@ int __fastcall Execute_DoList(int max_houses, int base_house, ConnManClass *net,
                         }
                         if ((unknown_flags_a3f600 & 2) && DoList[j].Type == 0x13) {
                             hptr->unknown_134 = false;
-                            hptr->unknown_194 = Rules->MaxIQ;
+                            hptr->IQ = Rules->MaxIQ;
                             HouseClass::unknown_func_4ec5e0();
                             hptr->IniName = FixedString<21>("Computer");
                             wcsncpy(hptr->UIName, StringTable::Load_String("TXT_COMPUTER", 0, "D:\\Ra2\\Queue.CPP", 0x1623), 0x15);
@@ -2906,20 +2906,20 @@ void __fastcall Compute_Game_CRC()
 
     for (i = 0; i < Infantry.Count(); i++) {
         infp = Infantry[i];
-        unsigned long val = Coord_CRC(infp->Coord) + Dir_To_256(infp->unknown_2e0.Current());
+        unsigned long val = Coord_CRC(infp->Coord) + Dir_To_256(infp->PrimaryFacing.Current());
         Add_CRC(&GameCRC, val);
     }
 
     for (i = 0; i < Units.Count(); i++) {
         unitp = Units[i];
-        unsigned long val = Coord_CRC(unitp->Coord) + Dir_To_256(unitp->unknown_2e0.Current())
-            + Dir_To_256(unitp->unknown_2f8.Current());
+        unsigned long val = Coord_CRC(unitp->Coord) + Dir_To_256(unitp->PrimaryFacing.Current())
+            + Dir_To_256(unitp->SecondaryFacing.Current());
         Add_CRC(&GameCRC, val);
     }
 
     for (i = 0; i < unknown_BuildingClass_list_00a40af8.Count(); i++) {
         bldgp = unknown_BuildingClass_list_00a40af8[i];
-        unsigned long val = Coord_CRC(bldgp->Coord) + Dir_To_256(bldgp->unknown_2e0.Current());
+        unsigned long val = Coord_CRC(bldgp->Coord) + Dir_To_256(bldgp->PrimaryFacing.Current());
         Add_CRC(&GameCRC, val);
     }
 
@@ -3149,12 +3149,12 @@ void __fastcall Print_CRCs(EventClass *event)
                 int target_id, navcom_id;
                 char const *target_name;
                 char const *navcom_name;
-                unsigned long val = Coord_CRC(infp->Coord) + Dir_To_256(infp->unknown_2e0.Current());
+                unsigned long val = Coord_CRC(infp->Coord) + Dir_To_256(infp->PrimaryFacing.Current());
                 Add_CRC(&GameCRC, val);
                 target_name = Sync_Target_Name(infp->unknown_228, target_id);
                 navcom_name = Sync_Target_Name(infp->unknown_494, navcom_id);
                 fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%s(%d) Speed:%d NavCom:%s(%d)\n",
-                    Coord_CRC(infp->Coord), Dir_To_256(infp->unknown_2e0.Current()), infp->Get_Mission(),
+                    Coord_CRC(infp->Coord), Dir_To_256(infp->PrimaryFacing.Current()), infp->Get_Mission(),
                     infp->Type->ArrayIndex, (char const *)infp->Type->ID, target_name, target_id, int(infp->unknown_468 * 256.0),
                     navcom_name, navcom_id);
             }
@@ -3172,13 +3172,13 @@ void __fastcall Print_CRCs(EventClass *event)
                 int target_id, navcom_id;
                 char const *target_name;
                 char const *navcom_name;
-                unsigned long val = Coord_CRC(unitp->Coord) + Dir_To_256(unitp->unknown_2e0.Current())
-                    + Dir_To_256(unitp->unknown_2f8.Current());
+                unsigned long val = Coord_CRC(unitp->Coord) + Dir_To_256(unitp->PrimaryFacing.Current())
+                    + Dir_To_256(unitp->SecondaryFacing.Current());
                 Add_CRC(&GameCRC, val);
                 target_name = Sync_Target_Name(unitp->unknown_228, target_id);
                 navcom_name = Sync_Target_Name(unitp->unknown_494, navcom_id);
                 fprintf(file, "COORD:%x   Facing:%d   Facing2:%d   Mission:%d   Type:%d(%s)   Tgt:%s(%d)  NavCom:%s(%d)   TrkNum:%d TrkInd:%d SpdAc:%d\n",
-                    Coord_CRC(unitp->Coord), Dir_To_256(unitp->unknown_2e0.Current()), Dir_To_256(unitp->unknown_2f8.Current()),
+                    Coord_CRC(unitp->Coord), Dir_To_256(unitp->PrimaryFacing.Current()), Dir_To_256(unitp->SecondaryFacing.Current()),
                     unitp->Get_Mission(), unitp->Type->ArrayIndex, (char const *)unitp->Type->ID, target_name, target_id,
                     navcom_name, navcom_id, unitp->Locomotor.Checked()->Get_Track_Number(),
                     unitp->Locomotor.Checked()->Get_Track_Index(), unitp->Locomotor.Checked()->Get_Speed_Accum());
@@ -3194,10 +3194,10 @@ void __fastcall Print_CRCs(EventClass *event)
         for (i = 0; i < unknown_BuildingClass_list_00a40af8.Count(); i++) {
             BuildingClass *bldgp = unknown_BuildingClass_list_00a40af8[i];
             if (bldgp->House == housep) {
-                unsigned long val = Coord_CRC(bldgp->Coord) + Dir_To_256(bldgp->unknown_2e0.Current());
+                unsigned long val = Coord_CRC(bldgp->Coord) + Dir_To_256(bldgp->PrimaryFacing.Current());
                 Add_CRC(&GameCRC, val);
                 fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%x\n",
-                    Coord_CRC(bldgp->Coord), Dir_To_256(bldgp->unknown_2e0.Current()), bldgp->Get_Mission(),
+                    Coord_CRC(bldgp->Coord), Dir_To_256(bldgp->PrimaryFacing.Current()), bldgp->Get_Mission(),
                     bldgp->Type->ArrayIndex, (char const *)bldgp->Type->ID, Sync_Target(TargetClass(bldgp)));
             }
         }
@@ -3211,10 +3211,10 @@ void __fastcall Print_CRCs(EventClass *event)
         for (i = 0; i < Aircraft.Count(); i++) {
             AircraftClass *aircraftp = Aircraft[i];
             if (aircraftp->House == housep) {
-                unsigned long val = Coord_CRC(aircraftp->Coord) + Dir_To_256(aircraftp->unknown_2e0.Current());
+                unsigned long val = Coord_CRC(aircraftp->Coord) + Dir_To_256(aircraftp->PrimaryFacing.Current());
                 Add_CRC(&GameCRC, val);
                 fprintf(file, "COORD:%x   Facing:%d   Mission:%d   Type:%d(%s)   Tgt:%x\n",
-                    Coord_CRC(aircraftp->Coord), Dir_To_256(aircraftp->unknown_2e0.Current()), aircraftp->Get_Mission(),
+                    Coord_CRC(aircraftp->Coord), Dir_To_256(aircraftp->PrimaryFacing.Current()), aircraftp->Get_Mission(),
                     aircraftp->Type->ArrayIndex, (char const *)aircraftp->Type->ID, Sync_Target(TargetClass(aircraftp)));
             }
         }
@@ -3440,7 +3440,7 @@ void __fastcall Unknown_0062CF40(int index)
     for (count = 0; count < Infantry.Count(); count++) {
         InfantryClass *infp = Infantry[count];
         obj->Coord = Coord_CRC(infp->Coord);
-        obj->Facing = Dir_To_256(infp->unknown_2e0.Current());
+        obj->Facing = Dir_To_256(infp->PrimaryFacing.Current());
         obj->Mission = infp->Get_Mission();
         obj->Type = infp->Type->ArrayIndex;
         obj->Speed = infp->unknown_468 * 256.0;
@@ -3492,8 +3492,8 @@ void __fastcall Unknown_0062CF40(int index)
     for (i = 0; i < Units.Count(); i++) {
         UnitClass *unitp = Units[i];
         obj->Coord = Coord_CRC(unitp->Coord);
-        obj->Facing = Dir_To_256(unitp->unknown_2e0.Current());
-        obj->Facing2 = Dir_To_256(unitp->unknown_2f8.Current());
+        obj->Facing = Dir_To_256(unitp->PrimaryFacing.Current());
+        obj->Facing2 = Dir_To_256(unitp->SecondaryFacing.Current());
         obj->Mission = unitp->Get_Mission();
         obj->Type = unitp->Type->ArrayIndex;
         obj->Speed = unitp->unknown_468 * 256.0;
@@ -3549,7 +3549,7 @@ void __fastcall Unknown_0062CF40(int index)
     for (i = 0; i < Aircraft.Count(); i++) {
         AircraftClass *aircraftp = Aircraft[i];
         obj->Coord = Coord_CRC(aircraftp->Coord);
-        obj->Facing = Dir_To_256(aircraftp->unknown_2e0.Current());
+        obj->Facing = Dir_To_256(aircraftp->PrimaryFacing.Current());
         obj->Mission = aircraftp->Get_Mission();
         obj->Type = aircraftp->Type->ArrayIndex;
         obj->Speed = aircraftp->unknown_468 * 256.0;
@@ -3602,7 +3602,7 @@ void __fastcall Unknown_0062CF40(int index)
     for (i = 0; i < unknown_BuildingClass_list_00a40af8.Count(); i++) {
         BuildingClass *bldgp = unknown_BuildingClass_list_00a40af8[i];
         obj->Coord = Coord_CRC(bldgp->Coord);
-        obj->Facing = Dir_To_256(bldgp->unknown_2e0.Current());
+        obj->Facing = Dir_To_256(bldgp->PrimaryFacing.Current());
         obj->Mission = bldgp->Get_Mission();
         obj->Type = bldgp->Type->ArrayIndex;
         obj->Owner = bldgp->House->ArrayIndex;

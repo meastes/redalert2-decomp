@@ -5185,7 +5185,7 @@ LRESULT __stdcall unknown_button_proc_5f42d0(HWND window,UINT message,WPARAM wpa
         if(!data->unknown_e8) {
             data->unknown_e8=1;
             InvalidateRect(window,0,1);
-            Voc_Play(Rules->unknown_62c,1.0f,0x2000,0);
+            Voc_Play(Rules->GenericClick,1.0f,0x2000,0);
             break;
         }
         return 0;
@@ -6653,7 +6653,7 @@ LRESULT __stdcall unknown_trackbar_proc_5fb270(HWND window, UINT message, WPARAM
         SendMessageA(parent, 0x114, (WPARAM)((unsigned short)5 | (unsigned long)(unsigned short)(value + minimum) << 16), (LPARAM)window);
 
         if (play_click == true && !track->click_suppress) {
-            Voc_Play(Rules->unknown_62c, 1.0f, 0x2000, 0);
+            Voc_Play(Rules->GenericClick, 1.0f, 0x2000, 0);
         }
     }
 

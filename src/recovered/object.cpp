@@ -117,7 +117,7 @@ ObjectClass::ObjectClass() :
     unknown_7c(false),
     IsActive(true),
     unknown_80(-1),
-    unknown_84(false),
+    IsSubmittedToLayer(false),
     unknown_85(true),
     Coord(unknown_geometry_l),
     unknown_94(0)
@@ -259,7 +259,7 @@ void ObjectClass::AI()
         if (!unknown_7a) {
         if (unknown_7c && Strength > 0) {
             int damage = Strength;
-            Take_Damage(&damage, 0, Rules->unknown_c74, 0, true, 1);
+            Take_Damage(&damage, 0, Rules->C4Warhead, 0, true, 1);
         }
         if (Kind_Of() == 4) {
             AnimClass *animation = static_cast<AnimClass *>(this);
@@ -334,7 +334,7 @@ int ObjectClass::In_Which_Layer() const
     if (!In_Air()) {
         return 2;
     }
-    return (Get_Height_AGL() >= Rules->unknown_378) + 3;
+    return (Get_Height_AGL() >= Rules->JumpjetCruiseHeight) + 3;
 }
 
 
@@ -869,7 +869,7 @@ int ObjectClass::Take_Damage(int *damage, int distance, WarheadTypeClass *warhea
     int old_strength = Strength;
     if (old_strength <= 0 || *damage == 0 || (!forced && Class_Of()->unknown_203)) goto damage_done;
     int maximum_strength = Class_Of()->MaxStrength;
-    if (!forced) *damage = Unknown_0047E1C0(*damage, warhead, Class_Of()->unknown_9c, distance);
+    if (!forced) *damage = Unknown_0047E1C0(*damage, warhead, Class_Of()->Armor, distance);
     if (*damage == 0) return 0;
     if (*damage < 0) {
         int before_heal = Strength;

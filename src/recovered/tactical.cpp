@@ -146,14 +146,14 @@ Tactical::Tactical()
       unknown_c0(1.0),
       unknown_c8(unknown_abe540),
       unknown_d0(unknown_abe540),
-      unknown_d8(0),
+      MoveSpeed(0),
       unknown_dc(0),
       unknown_e0(0),
       unknown_d64(0, 0),
       unknown_d6c(0, 0),
       unknown_d74(0, 0),
       unknown_d7c(true),
-      unknown_d7d(false),
+      IsToRedraw(false),
       unknown_d7e(false),
       unknown_d80(unknown_static_rect),
       RubberBandStart(0, 0),
@@ -373,7 +373,7 @@ extern float unknown_scroll_speeds_7f6914[5];      // 0x007F6914 (TibSun's stati
 void Tactical::Setup_Trigger_Scroll(CoordStruct const &coord, int speed)
 {
     unknown_dc = 0;
-    unknown_d8 = unknown_scroll_speeds_7f6914[speed];
+    MoveSpeed = unknown_scroll_speeds_7f6914[speed];
 
     Point2D to;
     Coord_To_Pixel(coord, to);
@@ -1038,8 +1038,8 @@ void Tactical::Draw_Placement(bool drawtrans)
         }
     }
 
-    if (!Debug_Map && Map.unknown_1190 != 0) {
-        if (((ObjectTypeClass *)Map.unknown_1190)->Kind_Of() == 7 && ((BuildingTypeClass *)Map.unknown_1190)->Gate) {
+    if (!Debug_Map && Map.CopyPendingObject != 0) {
+        if (((ObjectTypeClass *)Map.CopyPendingObject)->Kind_Of() == 7 && ((BuildingTypeClass *)Map.CopyPendingObject)->Gate) {
             dims = Cell(3, 3);
             start = Cell(-1, -1);
         } else {
@@ -1674,12 +1674,12 @@ void Tactical::Render(Surface *surface, bool fullredraw, int drawpass)
     bool render;
     if (fullredraw) {
         render = true;
-    } else if (!unknown_d7c && !has_selectable_buildings && TacticalLists::DirtyAreas.Count() == 0 && !unknown_d7d && unknown_d64.X == unknown_d6c.X && unknown_d64.Y == unknown_d6c.Y) {
+    } else if (!unknown_d7c && !has_selectable_buildings && TacticalLists::DirtyAreas.Count() == 0 && !IsToRedraw && unknown_d64.X == unknown_d6c.X && unknown_d64.Y == unknown_d6c.Y) {
         render = false;
     } else if (has_selectable_buildings) {
         render = true;
     } else {
-        render = unknown_d7d || TacticalLists::DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
+        render = IsToRedraw || TacticalLists::DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
     }
 
     if (render) {
@@ -1896,7 +1896,7 @@ void Tactical::Render(Surface *surface, bool fullredraw, int drawpass)
 
         Draw_Screen_Text((wchar_t const *)&unknown_24);
         unknown_d7c = false;
-        unknown_d7d = false;
+        IsToRedraw = false;
     }
 }
 #endif
@@ -3029,11 +3029,11 @@ void Tactical::Detach(AbstractClass *target, bool all)
             sel.Object = 0;
         }
     }
-    if (target == Map.unknown_118c) {
+    if (target == Map.CopyPendingObjectPtr) {
         Map.Set_Cursor_Shape(0);
-        Map.unknown_118c = 0;
-        Map.unknown_1190 = 0;
-        Map.unknown_1194 = -1;
+        Map.CopyPendingObjectPtr = 0;
+        Map.CopyPendingObject = 0;
+        Map.CopyPendingHouse = -1;
     }
 }
 
@@ -3158,7 +3158,7 @@ void Tactical::Flag_Cell(CellClass *cell)
                 unknown_e0++;
             }
             cell->unknown_138 = false;
-            unknown_d7d = true;
+            IsToRedraw = true;
         }
     }
 }
@@ -3472,7 +3472,7 @@ HRESULT __stdcall Tactical::Load(IStream *stream)
         unknown_d64 = Point2D(x, y);
         unknown_d74 = Point2D(x, y);
         Update_Visible_Cells();
-        unknown_d7d = true;
+        IsToRedraw = true;
         result = S_OK;
     }
     return result;

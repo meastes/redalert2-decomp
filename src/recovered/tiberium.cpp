@@ -99,7 +99,7 @@ TiberiumClass::TiberiumClass(char const *ininame)
       Power(0),
       unknown_c0(0),
       Image(0),
-      unknown_e4(0),
+      FrameCount(0),
       NumFrames(0),
       NumImages(0),
       SpreadCount(0),
@@ -182,27 +182,27 @@ bool TiberiumClass::Read_INI(CCINIClass &ini)
 
             case 2:
                 Image = OverlayTypes[27];
-                unknown_e4 = 12;
+                FrameCount = 12;
                 NumFrames = 12;
                 break;
 
             case 3:
                 Image = OverlayTypes[127];
-                unknown_e4 = 12;
+                FrameCount = 12;
                 NumFrames = 12;
                 NumImages = 8;
                 break;
 
             case 4:
                 Image = OverlayTypes[147];
-                unknown_e4 = 12;
+                FrameCount = 12;
                 NumFrames = 12;
                 NumImages = 8;
                 break;
 
             default:
                 Image = OverlayTypes[102];
-                unknown_e4 = 12;
+                FrameCount = 12;
                 NumFrames = 12;
                 NumImages = 8;
                 break;
@@ -255,7 +255,7 @@ void TiberiumClass::Compute_CRC(WWCRCEngine &crc) const
     crc((long)Value);
     crc((long)Power);
     crc((long)unknown_c0);
-    crc((long)unknown_e4);
+    crc((long)FrameCount);
     crc((long)NumFrames);
 }
 
@@ -381,7 +381,7 @@ void TiberiumClass::Detach(AbstractClass *target, bool all)
 
 void TiberiumClass::Spread_AI()
 {
-    if (unknown_id_source_a3d290->unknown_222a) {
+    if (unknown_id_source_a3d290->IsTibGrowth) {
         for (int index = 0; index < unknown_TiberiumClass_list_00ac0b30.Count(); index++) {
             if (unknown_TiberiumClass_list_00ac0b30[index]->SpreadTimer == 0) {
                 unknown_TiberiumClass_list_00ac0b30[index]->Process_Spread();
@@ -689,7 +689,7 @@ void TiberiumClass::Add_Spread_Cell(Cell const &cell)
 
 void TiberiumClass::Growth_AI()
 {
-    if (unknown_id_source_a3d290->unknown_222a) {
+    if (unknown_id_source_a3d290->IsTibGrowth) {
         for (int index = 0; index < unknown_TiberiumClass_list_00ac0b30.Count(); index++) {
             if (unknown_TiberiumClass_list_00ac0b30[index]->GrowthTimer == 0) {
                 unknown_TiberiumClass_list_00ac0b30[index]->Process_Growth();

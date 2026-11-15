@@ -513,7 +513,7 @@ bool ScrollClass::Is_Scrolling()
     if (unknown_4f2a || IgnoreInput) {
         return true;
     }
-    if (TacticalMap != 0 && TacticalMap->unknown_d8 != 0.0f) {
+    if (TacticalMap != 0 && TacticalMap->MoveSpeed != 0.0f) {
         return true;
     }
     return false;

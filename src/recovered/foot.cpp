@@ -112,7 +112,7 @@ FootClass::FootClass(HouseClass *house) :
     unknown_4bc(0),
     unknown_4c1(false),
     Team(0),
-    unknown_4c8(0),
+    Member(0),
     unknown_4cc(0),
     unknown_53c(10),
     unknown_568(unknown_geometry_l),
@@ -730,8 +730,8 @@ int FootClass::Do_MISSION_GUARD()
         QueueMission(17, false);
     }
     int result = 0;
-    if (unknown_244.Value() != 0) {
-        result = unknown_244.Value();
+    if (Arm.Value() != 0) {
+        result = Arm.Value();
     } else if (!Techno_Type_Class()->DistributedFire || unknown_3a8.Count() <= 0) {
         result = delay + unknown_id_source_a3d290->Random()(0, 2);
     }
@@ -1707,7 +1707,7 @@ void FootClass::unknown_slot93(int why)
             if (building->Type->LaserFence && building->unknown_4ec < 8) {
                 int rtti = Kind_Of();
                 if (rtti > 0 && (rtti <= 2 || rtti == 15) && Strength > 0) {
-                    Take_Damage(&Strength, 0, Rules->unknown_c74, (TechnoClass *)building, true, true);
+                    Take_Damage(&Strength, 0, Rules->C4Warhead, (TechnoClass *)building, true, true);
                 }
             }
         }
@@ -1948,7 +1948,7 @@ void FootClass::Assign_Destination(AbstractClass *target, bool immediate)
         unknown_494 = 0;
     }
     unknown_5a1 = false;
-    unknown_558 = CDTimerClass<FrameTimerClass>(Rules->unknown_13d0);
+    unknown_558 = CDTimerClass<FrameTimerClass>(Rules->BlockagePathDelay);
     unknown_530 = CDTimerClass<FrameTimerClass>(0);
 }
 
@@ -2073,8 +2073,8 @@ void FootClass::Detach(AbstractClass *target, bool all)
     if (target == this) {
         unknown_580 = 0;
     }
-    if (unknown_4c8 == target && all && target != 0) {
-        unknown_4c8 = ((FootClass *)unknown_4c8)->unknown_4c8;
+    if (Member == target && all && target != 0) {
+        Member = ((FootClass *)Member)->Member;
     }
     if (unknown_1b0 == target) {
         Assign_Archive_Target(0);
@@ -2221,7 +2221,7 @@ void FootClass::Sell_Back(int arg1)
     if (arg1) {
         if (House->Is_Player_Control()) {
             Speech_Play_Name("EVA_UnitSold", -1, -1);
-            Voc_Play(Rules->unknown_5c4, 1.0f, 0x2000, 0);
+            Voc_Play(Rules->SellSound, 1.0f, 0x2000, 0);
         }
         House->Refund_Money(unknown_slot167());
         unknown_slot210();
@@ -2782,7 +2782,7 @@ HRESULT __stdcall FootClass::Load(IStream *stream)
         OleLoadFromStream(stream, IID_ILocomotion, (void **)&Locomotor);
         unknown_490 = 0;
         Swizzle_Pointer(Team);
-        Swizzle_Pointer(unknown_4c8);
+        Swizzle_Pointer(Member);
         Swizzle_Pointer(unknown_494);
         Swizzle_Pointer(unknown_498);
         Swizzle_Pointer(unknown_4b8);
@@ -2959,8 +2959,8 @@ void FootClass::Compute_CRC(WWCRCEngine &crc) const
     if (Team != 0) {
         crc(Team->Fetch_ID());
     }
-    if (unknown_4c8 != 0) {
-        crc(unknown_4c8->Fetch_ID());
+    if (Member != 0) {
+        crc(Member->Fetch_ID());
     }
     crc(unknown_530.Value());
     crc((long)unknown_53c);
@@ -4057,7 +4057,7 @@ void FootClass::IronCurtain(int arg1)
 {
     if (Techno_Type_Class()->Organic) {
         int damage = Techno_Type_Class()->MaxStrength;
-        Take_Damage(&damage, 0, Rules->unknown_c74, 0, false, 0);
+        Take_Damage(&damage, 0, Rules->C4Warhead, 0, false, 0);
         return;
     }
     if (unknown_580 != 0) {
@@ -4130,10 +4130,10 @@ void *FootClass::Get_Image_Data()
 {
     UnknownCellClass *cell = (UnknownCellClass *)&Map[Coord_Cell(Center_Coord())];
     if (!House->Is_Ally(unknown_player_a35db4) && unknown_slot48() && !cell->unknown_47c300(unknown_player_a35db4->ArrayIndex)) {
-        return GetDisguise(false)->unknown_a4;
+        return GetDisguise(false)->ImageData;
     }
     if (!unknown_slot245(unknown_player_a35db4)) {
-        return GetDisguise(true)->unknown_a4;
+        return GetDisguise(true)->ImageData;
     }
     return ObjectClass::Get_Image_Data();
 }
@@ -4441,7 +4441,7 @@ unsigned char Leaf_4cdde0::get() { return 1; }
 
 UnknownFacingDir TechnoClass::Turret_Facing()
 {
-    return unknown_2e0.Current();
+    return PrimaryFacing.Current();
 }
 
 

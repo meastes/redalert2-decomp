@@ -973,7 +973,7 @@ void WaveClass::Draw_NonMagnetic_007238b0(CoordStruct const &source, CoordStruct
     Polygon_130.Points[2]=WaveEndRight;
     Polygon_130.Points[3]=WaveStartRight;
     Polygon_130.Points[5]=WaveStartLeft;
-    Facing=Owner->unknown_2f8;
+    Facing=Owner->SecondaryFacing;
 }
 
 

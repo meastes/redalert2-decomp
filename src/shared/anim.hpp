@@ -84,7 +84,7 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x00422DB0 slot 13
 #ifdef RA2_ANIM_INLINE_CENTER
     virtual CoordStruct Center_Coord() const {
-        if (unknown_b4 != 0) return unknown_b4->Center_Coord() + ObjectClass::Center_Coord();
+        if (xObject != 0) return xObject->Center_Coord() + ObjectClass::Center_Coord();
         return ObjectClass::Center_Coord();
     }
 #else
@@ -117,7 +117,7 @@ public:
     void unknown_func_422c20();                                         // 0x00422C20 (unknown_17e = false)
 
     AnimTypeClass *Class;                   // +0x0B0
-    ObjectClass *unknown_b4;                // +0x0B4
+    ObjectClass *xObject;                // +0x0B4
     int unknown_b8;                         // +0x0B8
     ConvertClass *unknown_bc;               // +0x0BC (a ColorSchemes entry's Converter)
     int unknown_c0;                         // +0x0C0

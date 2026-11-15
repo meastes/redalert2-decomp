@@ -128,7 +128,7 @@ WeaponTypeClass::WeaponTypeClass(char const *ini_name)
       unknown_123(false),
       unknown_124(10),
       unknown_125(false),
-      unknown_126(false),
+      AreaFire(false),
       unknown_127(false),
       unknown_128(false),
       unknown_129(false),
@@ -262,7 +262,7 @@ bool WeaponTypeClass::Read_INI(CCINIClass &ini)
         unknown_122 = ini.Get_Bool(ID, "IsBigLaser", unknown_122);
         unknown_10b = ini.Get_Bool(ID, "Bright", unknown_10b);
         unknown_125 = ini.Get_Bool(ID, "IonSensitive", unknown_125);
-        unknown_126 = ini.Get_Bool(ID, "AreaFire", unknown_126);
+        AreaFire = ini.Get_Bool(ID, "AreaFire", AreaFire);
         unknown_127 = ini.Get_Bool(ID, "IsElectricBolt", unknown_127);
         unknown_128 = ini.Get_Bool(ID, "DrawBoltAsLaser", unknown_128);
         unknown_129 = ini.Get_Bool(ID, "IsAlternateColor", unknown_129);

@@ -178,7 +178,7 @@ VeinholeMonsterClass::VeinholeMonsterClass(::Cell const *cell) :
     CoordStruct coord = CoordStruct(cell->X * 256 + 128, cell->Y * 256 + 128, 0);
     coord.Z = Map.Get_Height_GL(coord);
     ObjectClass::Unlimbo(&coord, 0);
-    Strength = Rules->unknown_cb4->MaxStrength;
+    Strength = Rules->VeinholeTypeClass->MaxStrength;
     unknown_object_index_abff58.Add_Index(Fetch_ID(), this);
 }
 
@@ -1051,7 +1051,7 @@ HRESULT __stdcall VeinholeMonsterClass::Save(IStream *stream, BOOL cleardirty)
 
 ObjectTypeClass *VeinholeMonsterClass::Class_Of() const
 {
-    return Rules->unknown_cb4;
+    return Rules->VeinholeTypeClass;
 }
 
 

@@ -91,12 +91,12 @@ void Tactical::Render(Surface *surface, bool fullredraw, int drawpass)
     bool render;
     if (fullredraw) {
         render = true;
-    } else if (!unknown_d7c && !has_selectable_buildings && TacticalLists::DirtyAreas.Count() == 0 && !unknown_d7d && unknown_d64.X == unknown_d6c.X && unknown_d64.Y == unknown_d6c.Y) {
+    } else if (!unknown_d7c && !has_selectable_buildings && TacticalLists::DirtyAreas.Count() == 0 && !IsToRedraw && unknown_d64.X == unknown_d6c.X && unknown_d64.Y == unknown_d6c.Y) {
         render = false;
     } else if (has_selectable_buildings) {
         render = true;
     } else {
-        render = unknown_d7d || TacticalLists::DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
+        render = IsToRedraw || TacticalLists::DirtyAreas.Count() != 0 || TacPixelX != LastTacPixelX || TacPixelY != LastTacPixelY;
     }
 
     if (render) {
@@ -313,6 +313,6 @@ void Tactical::Render(Surface *surface, bool fullredraw, int drawpass)
 
         Draw_Screen_Text((wchar_t const *)&unknown_24);
         unknown_d7c = false;
-        unknown_d7d = false;
+        IsToRedraw = false;
     }
 }

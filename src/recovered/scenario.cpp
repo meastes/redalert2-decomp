@@ -324,7 +324,7 @@ void ScenarioClass::Set_Defaults()
     unknown_2224 = 0;
     FreeRadar = false;
     unknown_2229 = false;
-    unknown_222a = true;
+    IsTibGrowth = true;
     unknown_222b = true;
     unknown_222c = true;
     unknown_222d = false;
@@ -2001,7 +2001,7 @@ void __fastcall Assign_Houses_0065fbb0()
             house->IniName = FixedString<21>("Computer");
             wcscpy(house->UIName, StringTable::Load_String("TXT_COMPUTER", 0, "D:\\Ra2\\Scenario.CPP", 3947));
             if (unknown_game_mode_a3d298 != 0) {
-                house->unknown_194 = Rules->MaxIQ;
+                house->IQ = Rules->MaxIQ;
             }
             int difficulty = unknown_session_a3d298.AIDifficulty[slot];
             if (unknown_players_a3fa7c.Count() > 1 && Rules->CompEasyBonus && difficulty > 0) {
@@ -2672,7 +2672,7 @@ bool ScenarioClass::Read_Basic(CCINIClass &ini)
     StartingDropships = ini.Get_Int("Basic", "StartingDropships", StartingDropships);
     AllowableUnits = ini.Get_Techno_List("Basic", "AllowableUnits", AllowableUnits);
     AllowableUnitMaximums = ini.Get_Integer_List("Basic", "AllowableUnitMaximums", AllowableUnitMaximums);
-    unknown_222a = ini.Get_Bool("Basic", "TiberiumGrowthEnabled", unknown_222a);
+    IsTibGrowth = ini.Get_Bool("Basic", "TiberiumGrowthEnabled", IsTibGrowth);
     unknown_222b = ini.Get_Bool("Basic", "VeinGrowthEnabled", unknown_222b);
     unknown_222c = ini.Get_Bool("Basic", "IceGrowthEnabled", unknown_222c);
     TiberiumDeathToVisceroid = ini.Get_Bool("Basic", "TiberiumDeathToVisceroid", TiberiumDeathToVisceroid);
@@ -2798,7 +2798,7 @@ bool ScenarioClass::Write_Basic(CCINIClass &ini, bool skip_player)
         ini.Put_Int(unknown_basic_section_7a9204, "AltHomeCell", AltHomeCell);
     }
     ini.Put_Int(unknown_basic_section_7a9204, "MultiplayerOnly", MultiplayerOnly);
-    ini.Put_Bool(unknown_basic_section_7a9204, "TiberiumGrowthEnabled", unknown_222a);
+    ini.Put_Bool(unknown_basic_section_7a9204, "TiberiumGrowthEnabled", IsTibGrowth);
     ini.Put_Bool(unknown_basic_section_7a9204, "VeinGrowthEnabled", unknown_222b);
     ini.Put_Bool(unknown_basic_section_7a9204, "IceGrowthEnabled", unknown_222c);
     ini.Put_Bool(unknown_basic_section_7a9204, "TiberiumDeathToVisceroid", TiberiumDeathToVisceroid);
