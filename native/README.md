@@ -575,7 +575,13 @@ BombClass 0x00435FB0, WDTState::Is_Valid).
   its wait loop, fixed in r19 9037a5e7e / r21). Passes on equal per-frame CRCs over every
   frame both logged, the Sound dialog shown twice, no fault, and the network rate at most
   1.5 times the skirmish's. `--binary-b` runs Bravo from another build (a Windows .exe under
-  Wine).
+  Wine): a Mac host and the Windows build under Wine played 4,000 frames in step (lane C17w).
+  The Windows build had faulted on entering the lobby: the socket thread's poll
+  (`platform/win/posix_win.cpp` `ra2_bsd_poll`) took a heap vector on each pass, and in that
+  thread under Wine malloc handed back an address that faulted on its first write; the poll
+  now uses a stack array (up to 64 sockets; the game opens two). The Windows fault handler also
+  walks the faulting thread's frames from the exception's context ("fault frame N:
+  module+offset", for llvm-symbolizer), which the handler's own backtrace cannot reach.
   The IPX layer delivers each datagram once: on a Mac with Ethernet and Wi-Fi on
   one subnet every broadcast arrived twice, the Wi-Fi copy late, and a stale
   progress report made the joiner drop the host at load (2 starts in 10); a
