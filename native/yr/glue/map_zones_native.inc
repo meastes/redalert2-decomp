@@ -1081,3 +1081,367 @@ bool MapClass::Is_Fogged(Coord const &)
 {
 	return(false);
 }
+
+int MapClass::Zone_Span(CellZoneStruct * data, int zone, int & skip)
+{
+	int passability = data->Passability;
+	bool nopass = passability == PASSABLE_NO;
+	int cell_height = data->Height;
+
+	CellZoneStruct * begin = data;
+	CellZoneStruct * end = data;
+
+	/*
+	**	Find the full extent of the current span by first scanning leftward
+	**	until a boundary is reached.
+	*/
+	while (begin->Passability == passability) {
+		if (abs(begin->Height - cell_height) >= 2) {
+			break;
+		}
+		begin->ZoneID = zone;
+		cell_height = begin->Height;
+		begin--;
+	}
+
+	int begin_zone = begin->ZoneID;
+	if (begin_zone != 0 && (abs(begin->Height - cell_height) < 2 || nopass) && begin_zone != LastAdjacentZone && begin_zone != (unsigned short)zone) {
+		ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(begin_zone, (unsigned short)zone));
+		LastAdjacentZone = begin_zone;
+	}
+
+	/*
+	 * Scan rightward until a boundary is reached. This will then define the
+	 * extent of the current span. The end pointer advances, so its ZoneID is
+	 * the active zone boundary; data remains fixed at the seed cell.
+	 */
+	while (end->Passability == passability) {
+		if (abs(end->Height - cell_height) >= 4) {
+			break;
+		}
+		end->ZoneID = zone;
+		cell_height = end->Height;
+		end++;
+	}
+
+	int end_zone = end->ZoneID;
+	if (end_zone != 0 && (abs(end->Height - cell_height) < 2 || nopass) && end_zone != LastAdjacentZone && end_zone != (unsigned short)zone) {
+		ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(end_zone, (unsigned short)zone));
+		LastAdjacentZone = end_zone;
+	}
+
+	int filled = end - begin - 1;
+	begin++;
+	int skip1 = 0;
+	int skip2 = 0;
+	skip = end - data - 1;
+	end--;
+
+	int stride = PlayRect.Height + PlayRect.Width + 1;
+	int diag = stride + 1;
+
+	CellZoneStruct * fbegin = begin - diag;
+	CellZoneStruct * fbegin2 = begin + stride - 1;
+	CellZoneStruct * fend2 = end + diag;
+	CellZoneStruct * fend = end - stride + 1;
+
+	/*
+	**	At this point we know the bounds of the current span. Fill in the zone values
+	**	for the entire span.
+	*/
+	while (fbegin <= fend) {
+		int zzone = fbegin->ZoneID;
+		CellZoneStruct * adjacent;
+		if (fbegin < fend - 1) {
+			adjacent = fbegin + diag;
+		} else {
+			adjacent = fbegin == fend - 1 ? fbegin + stride : fbegin - 1 + stride;
+		}
+		if (zzone == 0) {
+			if (fbegin->Passability == passability && abs(fbegin->Height - adjacent->Height) < 2) {
+				filled += Zone_Span(fbegin, zone, skip1);
+				fbegin += skip1;
+			} else {
+				fbegin++;
+			}
+		} else {
+			if (zzone != (unsigned short)zone && zzone != LastAdjacentZone && (abs(fbegin->Height - adjacent->Height) < 2 || nopass)) {
+				ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(zzone, (unsigned short)zone));
+				LastAdjacentZone = zzone;
+			}
+			fbegin++;
+		}
+	}
+
+	/*
+	**	Now scan the upper and lower shadow rows. If any of these rows contain
+	**	candidate cells, then recursively call the span process for them. Take
+	**	note that the adjacent span scanning starts one cell wider on each
+	**	end of the scan. This is necessary because diagonals are considered
+	**	adjacent.
+	*/
+	while (fbegin2 <= fend2) {
+		int id = fbegin2->ZoneID;
+		CellZoneStruct * adjacent;
+		if (fbegin2 < fend2 - 1) {
+			adjacent = fbegin2 - stride + 1;
+		} else {
+			adjacent = fbegin2 == fend2 - 1 ? fbegin2 - stride : fbegin2 - diag;
+		}
+		if (id == 0) {
+			if (fbegin2->Passability == passability && abs(fbegin2->Height - adjacent->Height) < 2) {
+				filled += MapClass::Zone_Span(fbegin2, zone, skip2);
+				fbegin2 += skip2;
+			} else {
+				fbegin2++;
+			}
+		} else {
+			if (id != (unsigned short)zone && id != LastAdjacentZone && (abs(fbegin2->Height - adjacent->Height) < 2 || nopass)) {
+				ZoneAdjacency->Add_Object(ZONE_PAIR_HASH_SET::ObjectType(id, (unsigned short)zone));
+				LastAdjacentZone = id;
+			}
+			fbegin2++;
+		}
+	}
+
+	return(filled);
+}
+
+int MapClass::Subzone_Span(CellSubzoneStruct * seed, int subzone_level, int subzone_id, Rect const & bounds, Cell const & cell)
+{
+	int zone = seed->ZoneID;
+
+	CellSubzoneStruct * begin = seed;
+	CellSubzoneStruct * end = seed;
+	SUBZONE_CONNECTION_HASH_SET::ObjectType entry;
+
+	int x = cell.X;
+	int y = cell.Y;
+
+	int xmin = bounds.X;
+	int ymin = bounds.Y;
+	int last_adjacent = -1;
+	int begin_x = x;
+	int xmax = bounds.Width + bounds.X - 1;
+	int end_x = x;
+	int ymax = bounds.Height + bounds.Y - 1;
+
+	SUBZONE_CONNECTION_HASH_SET * table = SubzoneConnectionHashTable[subzone_level];
+	int prev_height = seed->Height;
+
+	/*
+	**	Find the full extent of the current span by first scanning leftward
+	**	until a boundary is reached.
+	*/
+	while (true) {
+		if (x < xmin) {
+			break;
+		}
+		if (abs(begin->Height - prev_height) >= 2) {
+			break;
+		}
+		begin->SubzoneID[subzone_level] = (short)subzone_id;
+		prev_height = begin->Height;
+		int prev_zone = begin[-1].ZoneID;
+		begin--;
+		x--;
+		if (prev_zone != zone) {
+			break;
+		}
+	}
+
+	begin_x = x;
+	int begin_subzone = begin->SubzoneID[subzone_level];
+	if (begin_subzone > 0 && abs(begin->Height - prev_height) < 2 && begin_subzone != last_adjacent) {
+		Cell probe;
+		probe = Cell(x, y);
+		if (In_Local_Radar(probe, true)) {
+			probe = Cell(x + 1, y);
+			if (In_Local_Radar(probe, true)) {
+				int packed_pair = Zone_Pack32(begin_subzone, (unsigned short)subzone_id);
+				entry.Value.IsCrossBlock = false;
+				entry.Key = entry.Value.SubzoneID = packed_pair;
+				table->Add_Object(Zone_Pack8(begin_subzone, (unsigned short)subzone_id), entry);
+				last_adjacent = begin_subzone;
+			}
+		}
+	}
+
+	/*
+	**	Scan rightward until a boundary is reached. This will then define the
+	**	extent of the current span.
+	*/
+	prev_height = seed->Height;
+	while (end->ZoneID == zone) {
+		if (end_x > xmax) {
+			break;
+		}
+		if (abs(end->Height - prev_height) >= 2) {
+			break;
+		}
+		end->SubzoneID[subzone_level] = (short)subzone_id;
+		prev_height = end->Height;
+		end++;
+		end_x++;
+	}
+
+	int end_subzone = end->SubzoneID[subzone_level];
+	if (end_subzone > 0 && abs(end->Height - prev_height) < 2 && end_subzone != last_adjacent) {
+		Cell probe;
+		probe.X = end_x;
+		probe.Y = y;
+		if (In_Local_Radar(probe, true)) {
+			probe = Cell(end_x - 1, y);
+			if (In_Local_Radar(probe, true)) {
+				int packed_pair = Zone_Pack32(end_subzone, (unsigned short)subzone_id);
+				entry.Value.IsCrossBlock = false;
+				entry.Key = entry.Value.SubzoneID = packed_pair;
+				table->Add_Object(Zone_Pack8(end_subzone, (unsigned short)subzone_id), entry);
+				last_adjacent = end_subzone;
+			}
+		}
+	}
+
+	int skip = end - seed - 1;
+	int stride = PlayRect.Width + PlayRect.Height + 1;
+
+	CellSubzoneStruct * above = &begin[-stride];
+	CellSubzoneStruct * below = &begin[stride];
+	x = begin_x;
+
+	Cell span_cell;
+	span_cell.X = 0;
+	span_cell.Y = 0;
+
+	/*
+	 * Fill the row above the current span, recursing into any same-zone neighbor
+	 * spans and recording connections to adjacent foreign subzones.
+	 */
+	while (x <= end_x) {
+		int shadow_subzone = above->SubzoneID[subzone_level];
+		CellSubzoneStruct * span_ptr;
+		if (x == begin_x) {
+			Cell left;
+			left.Y = y;
+			left.X = x + 1;
+			span_cell = left;
+			span_ptr = &above[stride + 1];
+		} else if (x < end_x) {
+			Cell middle;
+			middle.X = x;
+			middle.Y = y;
+			span_cell = middle;
+			span_ptr = &above[stride];
+		} else {
+			Cell right;
+			right.X = x - 1;
+			right.Y = y;
+			span_cell = right;
+			span_ptr = &above[stride - 1];
+		}
+
+		if (shadow_subzone != 0 || y <= ymin || x < xmin || x > xmax) {
+			if (shadow_subzone != (unsigned short)subzone_id && shadow_subzone != last_adjacent) {
+				if (shadow_subzone != 0) {
+					if (abs(span_ptr->Height - above->Height) < 2 && In_Local_Radar(span_cell, true)) {
+						Cell shadow_cell;
+						shadow_cell.Y = y - 1;
+						shadow_cell.X = x;
+						if (In_Local_Radar(shadow_cell, true)) {
+							int packed_pair = Zone_Pack32(shadow_subzone, (unsigned short)subzone_id);
+							if (x < xmin) {
+								entry.Value.IsCrossBlock = true;
+							} else {
+								entry.Value.IsCrossBlock = false;
+								if (x > xmax) {
+									entry.Value.IsCrossBlock = true;
+								}
+							}
+							entry.Key = entry.Value.SubzoneID = packed_pair;
+							table->Add_Object(Zone_Pack8(shadow_subzone, (unsigned short)subzone_id), entry);
+							last_adjacent = shadow_subzone;
+						}
+					}
+				}
+			}
+			above++;
+			x++;
+		} else if (above->ZoneID == zone) {
+			if (abs(span_ptr->Height - above->Height) < 2) {
+				Cell shadow_cell;
+				shadow_cell.X = x;
+				shadow_cell.Y = y - 1;
+				Subzone_Span(above, subzone_level, subzone_id, bounds, shadow_cell);
+				continue;
+			}
+			above++;
+			x++;
+		} else {
+			above++;
+			x++;
+		}
+	}
+
+	/*
+	 * Fill the row below the current span using the same rules.
+	 */
+	x = begin_x;
+	while (x <= end_x) {
+		int shadow_subzone = below->SubzoneID[subzone_level];
+		CellSubzoneStruct * span_ptr;
+		if (x == begin_x) {
+			Cell left;
+			left.X = x + 1;
+			left.Y = y;
+			span_cell = left;
+			span_ptr = &below[-stride + 1];
+		} else if (x < end_x) {
+			Cell middle;
+			middle.X = x;
+			middle.Y = y;
+			span_cell = middle;
+			span_ptr = &below[-stride];
+		} else {
+			Cell right;
+			span_ptr = &below[-stride - 1];
+			right.X = x - 1;
+			right.Y = y;
+			span_cell = right;
+		}
+
+		if (shadow_subzone != 0 || y >= ymax || x < xmin || x > xmax) {
+			if (shadow_subzone != (unsigned short)subzone_id && shadow_subzone != last_adjacent) {
+				if (shadow_subzone != 0) {
+					if (abs(below->Height - span_ptr->Height) < 2 && In_Local_Radar(span_cell, true)) {
+						Cell shadow_cell;
+						shadow_cell.X = x;
+						shadow_cell.Y = y + 1;
+						if (In_Local_Radar(shadow_cell, true)) {
+							int packed_pair = Zone_Pack32(shadow_subzone, (unsigned short)subzone_id);
+							if (x < xmin) {
+								entry.Value.IsCrossBlock = true;
+							} else {
+								entry.Value.IsCrossBlock = false;
+								if (x > xmax) {
+									entry.Value.IsCrossBlock = true;
+								}
+							}
+							entry.Key = entry.Value.SubzoneID = packed_pair;
+							table->Add_Object(Zone_Pack8(shadow_subzone, (unsigned short)subzone_id), entry);
+							last_adjacent = shadow_subzone;
+						}
+					}
+				}
+			}
+			below++;
+			x++;
+		} else if (below->ZoneID == zone && abs(below->Height - span_ptr->Height) < 2) {
+			Subzone_Span(below, subzone_level, subzone_id, bounds, Cell(x, y + 1));
+		} else {
+			below++;
+			x++;
+		}
+	}
+
+	return(skip);
+}

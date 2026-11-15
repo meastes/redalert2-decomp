@@ -285,6 +285,12 @@
    "why": "ToolTip::Text holds either 0 or the label's char pointer (tooltip.cpp passes it to StringTable::LoadString); a 32-bit int cuts the pointer natively, intptr_t keeps it (lane Y3)."
   },
   {
+   "file": "hdr/isotype.h",
+   "old": "\t\tIsoTileRecord *Tiles[1];",
+   "new": "\t\tstruct TileRef {   // NATIVE: the file's 4-byte record slot (ra2port::IsoTileRef), read as a pointer\n\t\t\tra2port::IsoTileRef Ref;\n\t\t\toperator IsoTileRecord *() const { return (IsoTileRecord *)Ref.get(); }\n\t\t\tIsoTileRecord * operator->() const { return (IsoTileRecord *)Ref.get(); }\n\t\t\tvoid Resolve(void const * base) { Ref.Resolve(base); }\n\t\t} Tiles[1];",
+   "why": "An .tem/.sno/.urb tile set holds 4-byte record offsets the game converts in place to pointers; natively each slot keeps the record's distance from the slot (ra2port::IsoTileRef, as ra2-native's IsoTileSet) and reads back as a pointer (lane Y3)."
+  },
+  {
    "file": "src/radar.cpp",
    "old": "tip.Text = (int)\"",
    "new": "tip.Text = (intptr_t)\"",
@@ -295,6 +301,12 @@
    "old": "tip.Text = (int)text;",
    "new": "tip.Text = (intptr_t)text;",
    "why": "The tooltip label's pointer stored whole (ToolTip::Text is intptr_t natively; lane Y3)."
+  },
+  {
+   "file": "src/tab.cpp",
+   "old": "int p = (int)CommandBarStatics::Buttons; for(; p < (int)(CommandBarStatics::Buttons + 25);",
+   "new": "intptr_t p = (intptr_t)CommandBarStatics::Buttons; for(; p < (intptr_t)(CommandBarStatics::Buttons + 25);",
+   "why": "The command-bar button walk steps a whole pointer (a 32-bit int cuts it natively; lane Y3)."
   },
   {
    "file": "src/sidebar.cpp",
@@ -408,6 +420,18 @@
    "file": "src/palette.cpp",
    "append": "palette_native.inc",
    "why": "FUN_006267A0 (0x006267A0, the scheme library's theater change) is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/isotype.cpp",
+   "old": "\t\t\t\t\t\tIsoTileRecord ** record = &mixfile_set->Tiles[j];\n\t\t\t\t\t\tif (*record != 0 && (unsigned int)*record < (unsigned int)mixfile_set) {\n\t\t\t\t\t\t\t*record = (IsoTileRecord *)((unsigned int)mixfile_set + (unsigned int)*record);\n\t\t\t\t\t\t}",
+   "new": "\t\t\t\t\t\tmixfile_set->Tiles[j].Resolve(mixfile_set);   // NATIVE: offset -> record reference (the original's 'not yet a pointer' test is Resolve's)",
+   "why": "The tile set's record offsets resolved through the native slot (lane Y3)."
+  },
+  {
+   "file": "src/isotype.cpp",
+   "old": "\t\tif (tileset->Tiles[i] != NULL) {\n\t\t\tunsigned char * ptr = (unsigned char *)ImageData;\n\t\t\t// Only fix up pointers that have not been converted already. The file\n\t\t\t// has just been read fresh, so none of them ever have been.\n\t\t\tif ((void *)tileset->Tiles[i] < ptr) {\n\t\t\t\ttileset->Tiles[i] = (IsoTileRecord *)(ptr + (unsigned int)tileset->Tiles[i]);\n\t\t\t}",
+   "new": "\t\tif (tileset->Tiles[i].Ref != 0) {   // NATIVE: the raw slot (an unresolved offset reads back as no record)\n\t\t\tunsigned char * ptr = (unsigned char *)ImageData;\n\t\t\t// Only fix up pointers that have not been converted already. The file\n\t\t\t// has just been read fresh, so none of them ever have been.\n\t\t\ttileset->Tiles[i].Resolve(ptr);   // NATIVE: offset -> record reference",
+   "why": "The tile set's record offsets resolved through the native slot (lane Y3)."
   }
  ]
 }
