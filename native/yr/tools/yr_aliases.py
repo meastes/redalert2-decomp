@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / 'yr/ra2-decomp/data/manifest.csv'
 GLOBALS = ROOT / 'native/yr/data/globals.tsv'
+NAME_ALIASES = ROOT / 'native/yr/data/name_aliases.tsv'   # one function, two names in the tree
 ADDRESS = re.compile(r'(?:FUN|DAT|PTR|LAB)_([0-9A-Fa-f]{8})\b')
 
 
@@ -133,6 +134,11 @@ def main():
             rows.append((sym, target))
         else:
             unbound += 1
+    for line in NAME_ALIASES.read_text().splitlines():
+        if line and not line.startswith(('#', 'alias\t')):
+            alias, target = line.split('\t')[:2]
+            if alias in undefined and target in defined:
+                rows.append((alias, target))
     a.out.write_text('# yr_aliases.py: YR address names bound to the definition at that address\nalias\ttarget\n'
                      + ''.join('%s\t%s\n' % r for r in rows))
     print('yr_aliases: %d address names bound, %d left' % (len(rows), unbound))
