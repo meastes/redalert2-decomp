@@ -241,6 +241,21 @@ class SpecFormTests(unittest.TestCase):
         finally:
             apply_rename.SYMBOLS = saved
 
+    def test_an_existing_bare_prefix_of_the_new_name_becomes_the_other_overloads_full_name(self):
+        import apply_rename
+        catalog = dict(regions=[
+            dict(entry=0x737060, symbol='?unknown_center_on_owner_737060@@YIXPAUHWND__@@@Z',
+                 symbol_prefix='?unknown_center_on_owner_737060@@', references={}, relocations=[]),
+            dict(entry=0x737080, symbol='?Center_Window_Within_Window@@YIXPAUHWND__@@0@Z',
+                 symbol_prefix='?Center_Window_Within_Window@@',
+                 references={'?Center_Window_Within_Window@@': 0x737080}, relocations=[])])
+        scoped, overloads = {}, {}
+        apply_rename.function_rules({'function_renames': [{'old': 'unknown_center_on_owner_737060',
+                                                           'new': 'Center_Window_Within_Window', 'at': '00737060'}]},
+                                    catalog, {}, overloads, scoped)
+        self.assertEqual(scoped, {'?Center_Window_Within_Window@@': ('?Center_Window_Within_Window@@YIXPAUHWND__@@0@Z',
+                                                                     {0x737080})})
+
     def test_function_renames_refuse_a_member_or_a_missing_row(self):
         import apply_rename
         with self.assertRaises(SystemExit):
