@@ -91,7 +91,7 @@ bool BinkClass::Open(char const *filename)
     Rect movie(0, 0, Handle->Width, Handle->Height);
     if (Target == 0) {
         if (Companion != 0 && *(int *)Companion != 0) {
-            Target = unknown_surface_839954;
+            Target = HiddenSurface;
             movie.X = (Target->Get_Width() - movie.Width) / 2;
             movie.Y = (Target->Get_Height() - movie.Height) / 2;
         } else {

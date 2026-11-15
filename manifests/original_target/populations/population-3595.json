@@ -4,8 +4,8 @@
     "id": "population-3595",
     "inventory_sha256": "52b738f935747298be3c1947829e4971d8777d799b0e5d1318d0b546473e6b7c",
     "gaps_sha256": "1801de4a64892115a246b4046ee4447ef6de69fcd3c50f221ddfcd70fac685cb",
-    "historical_population_sha256": "5190f3ccb7abfd846283fba3b783fe90dbfccc8478643358f151ab97004789d0",
-    "historical_acceptance_sha256": "34ee3deb6f9e00c390c09e9a167ccbc05adf6efd1eede7dd38f11b8b28f567f9"
+    "historical_population_sha256": "242a425a0b63c65b39256e6ab83698ee42ca5fe023fda0dfaa1a4e53fed65af8",
+    "historical_acceptance_sha256": "263a4a395b5be1799bb6ad5e8efa6279e66faf2dcf6340deaaef5b2f62496170"
   },
   "references": {
     "_unknown_empty_rect": 10751560,
@@ -2293,7 +2293,7 @@
     "?Pause_VQA@VQAClass@@QAEXXZ": 7459232,
     "?VQA_Movie_Resume@@YIXPAVVQAMovie@@@Z": 5903936,
     "?VQA_Movie_Blit@@YIXXZ": 5903952,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?MainWindow@@3PAUHWND__@@A": 11690968,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "??0VQAMovie@@QAE@XZ": 5904144,
@@ -2322,7 +2322,7 @@
     "?Create_Movie_Handle@@YIPAVMovieHandle@@PBDPAVSurface@@PBVRect@@@Z": 5905712,
     "?Find_Movie_File@@YI_NPBDPADH@Z": 5905328,
     "??0BinkClass@@QAE@PBDPAVSurface@@@Z": 4390560,
-    "?VQA_Unknown_005A1010@@YIPAVVQAMovie@@PBDPAVSurface@@VRect@@2H_N@Z": 5902352,
+    "?Movie_Create@@YIPAVVQAMovie@@PBDPAVSurface@@VRect@@2H_N@Z": 5902352,
     "?Movie_Handle_Blit@@YIXXZ": 5906160,
     "??_GVQMovieHandle@@UAEPAXI@Z": 5906176,
     "??_GBinkMovieHandle@@UAEPAXI@Z": 5906304,
@@ -2338,7 +2338,7 @@
     "??0MSShapeAnim@@QAE@ABVWstring@@HHPAVConvertClass@@H_NH@Z": 5949088,
     "?unknown_load_shape_495310@@YIPAUShapeFileStruct@@ABVWstring@@PA_N@Z": 4805392,
     "?Set_Frame@MSShapeAnim@@QAEXH@Z": 5949280,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "?Get_Rect@MSShapeAnim@@UAE?AVRect@@XZ": 5950720,
     "??0MSFadeAnim@@QAE@ABVWstring@@HHPAVConvertClass@@HHPAV?$DynamicVectorClass@PAVMSAnim@@@@@Z": 5950896,
     "??_7MSFadeAnim@@6B@": 8023436,
@@ -5568,7 +5568,32 @@
     "?Is_Mouse_Over_004dfd10@Owner_004dfd10@seed_004dfd10@@QAEIPAH@Z": 5111056,
     "__ramp_corners": 8339828,
     "?Set_Transient@MSPrintAnim@@QAEX_N@Z": 5960752,
-    "?Reset@BitFontClass@@QAEXXZ": 4399536
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Draw_It@IsometricTileClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5407312,
+    "?Draw_It@ObjectClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5853472,
+    "?Draw_It@OverlayClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6144752,
+    "?End@ProgressScreenClass@@QAEXXZ": 6417904,
+    "?Draw_It@SmudgeClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6847216,
+    "?Has_Finished@seed_005ad8c0@@YIIH@Z": 5953728,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Remove@TeamClass@@QAE_NPAVFootClass@@H_N@Z": 7049136,
+    "?Draw_It@WaveClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7480624,
+    "?Add@TeamClass@@QAE_NPAVFootClass@@@Z": 7048384,
+    "?AI@CreditClass@@QAEX_N@Z": 4802128,
+    "?Graphic_Logic@CreditClass@@QAEX_N@Z": 4801840,
+    "?Draw_It@ParticleSystemClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6336656,
+    "?Draw_It@TerrainClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7223696,
+    "?Draw_It@InfantryClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5244240,
+    "?Draw_It@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5020608,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Draw_It@AircraftClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4276672,
+    "?Draw_It@ParticleClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6331664,
+    "?Draw_It@AnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4329040,
+    "?Draw_It@VoxelAnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7393216,
+    "?Draw_It@BuildingClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4433376,
+    "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7343728,
+    "?Draw_It@BulletClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4591824,
+    "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096
   },
   "regions": [
     {
@@ -5622,7 +5647,7 @@
           "resolved": 10751572
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -5648,7 +5673,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "a9f426a467f1921e500e62e0b70e143a0d71ee015e87ed7642133b60a2fad2e3",
       "relocations": [],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "source_order": 243383,
       "population": "population-3595",
@@ -5716,7 +5741,7 @@
           "resolved": 1088
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -5791,7 +5816,7 @@
           "resolved": 2760174
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -6290,7 +6315,7 @@
           "resolved": 2678462
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -6521,7 +6546,7 @@
           "resolved": 858349
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -6564,7 +6589,7 @@
           "resolved": 864560
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -6649,7 +6674,7 @@
         {
           "offset": 104,
           "kind": 6,
-          "symbol": "?unknown_surface_839958@@3PAVSurface@@A",
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
           "target": 8624472,
           "addend": 0,
           "resolved": 8624472
@@ -6671,7 +6696,7 @@
           "resolved": 864308
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -6874,7 +6899,7 @@
           "resolved": 864413
         }
       ],
-      "source_sha256": "5a2ebeac4bb17d7ef4c66f54dafe969660295571f2b39e53fbaddf59c1b32cc9",
+      "source_sha256": "b789f0d089bc6fd27f4e0d384c5b1c2e0482a5406f143b030f864c5fd27cf1e0",
       "source": "src/recovered/grphmimg.cpp",
       "population": "population-3595",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",

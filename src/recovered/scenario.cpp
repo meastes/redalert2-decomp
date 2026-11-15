@@ -461,7 +461,7 @@ bool __fastcall Start_Scenario_0065bc70(char const *name, bool briefing, int cam
     int brief = unknown_id_source_a3d290->BriefMovie;
     if (brief != -1) {
         char movie_name[28];
-        wsprintfA(movie_name, "%s.VQA", unknown_names_a71050[brief]);
+        wsprintfA(movie_name, "%s.VQA", Movies[brief]);
     }
     if (unknown_id_source_a3d290->StartingDropships > 0) {
         Unknown_004A6B90();
@@ -471,8 +471,8 @@ bool __fastcall Start_Scenario_0065bc70(char const *name, bool briefing, int cam
     }
     Unknown_Free_Art_Set_006F30F0();
     Options.Set();
-    unknown_surface_839954->Fill(0);
-    Unknown_004E0C90(true, unknown_surface_839954, 0);
+    HiddenSurface->Fill(0);
+    Unknown_004E0C90(true, HiddenSurface, 0);
     Toggle_Display_Mode_0065c480(true);
     unknown_id_source_a3d290->ElapsedTime.Start();
     if (unknown_id_source_a3d290->Theme != -1) {
@@ -481,7 +481,7 @@ bool __fastcall Start_Scenario_0065bc70(char const *name, bool briefing, int cam
         Theme.Stop(true);
     }
     unknown_flag_a40d04 = true;
-    unknown_flag_a40380 = true;
+    TacticalActive = true;
     return true;
 }
 
@@ -1136,10 +1136,10 @@ void __fastcall Do_Win_0065d7f0()
         Unknown_0053F780();
     }
     unknown_flag_a40d04 = false;
-    unknown_flag_a40380 = false;
+    TacticalActive = false;
     unknown_id_source_a3d290->ElapsedTime.Stop();
     Unknown_005A09E0();
-    WWMouse->Erase_Mouse(unknown_surface_839954, false);
+    WWMouse->Erase_Mouse(HiddenSurface, false);
     WWMouse->Release_Mouse();
     Map.Set_Default_Mouse(0, false);
     WWMouse->Hide_Mouse();
@@ -1306,10 +1306,10 @@ void __fastcall Do_Lose_0065dec0()
         Unknown_0053F780();
     }
     unknown_flag_a40d04 = false;
-    unknown_flag_a40380 = false;
+    TacticalActive = false;
     unknown_id_source_a3d290->ElapsedTime.Stop();
     Unknown_005A09E0();
-    WWMouse->Erase_Mouse(unknown_surface_839954, false);
+    WWMouse->Erase_Mouse(HiddenSurface, false);
     WWMouse->Release_Mouse();
     Map.Set_Default_Mouse(0, false);
     WWMouse->Hide_Mouse();
@@ -1432,7 +1432,7 @@ void __fastcall Do_Lose_0065dec0()
 void __fastcall Do_Restart_0065e440()
 {
     unknown_flag_a40d04 = false;
-    unknown_flag_a40380 = false;
+    TacticalActive = false;
     if (ToolTips != 0) {
         ToolTips->Enable(false);
     }
@@ -1472,12 +1472,12 @@ void __fastcall Do_Restart_0065e440()
 void __fastcall Unknown_0065e590()
 {
     unknown_flag_a40d04 = false;
-    unknown_flag_a40380 = false;
+    TacticalActive = false;
     unknown_id_source_a3d290->ElapsedTime.Stop();
     unknown_id_source_a3d290->TechLevel = 1;
     Unknown_005A09E0();
     WWKeyboard->Clear();
-    WWMouse->Erase_Mouse(unknown_surface_839954, false);
+    WWMouse->Erase_Mouse(HiddenSurface, false);
     WWMouse->Release_Mouse();
     Map.Set_Default_Mouse(0, false);
     Theme.Stop(true);

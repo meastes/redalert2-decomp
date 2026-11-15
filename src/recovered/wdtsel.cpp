@@ -748,7 +748,7 @@ void Selection::Set_Description(WideString const &text, int unknown2)
 {
     if (Description != 0) {
         Remove_Anim(Description);
-        unknown_surface_839954->Copy_From(TheMap->DescriptionRect, *unknown_surface_839958, TheMap->DescriptionRect, false, true);
+        HiddenSurface->Copy_From(TheMap->DescriptionRect, *AlternateSurface, TheMap->DescriptionRect, false, true);
         Add_Rect(TheMap->DescriptionRect);
         Description = 0;
     }
@@ -772,7 +772,7 @@ void Selection::Set_Tooltip(WideString const &text)
     Rect rect = TheMap->TooltipRect;
     if (Tooltip != 0) {
         Remove_Anim(Tooltip);
-        unknown_surface_839954->Copy_From(rect, *unknown_surface_839958, rect, false, true);
+        HiddenSurface->Copy_From(rect, *AlternateSurface, rect, false, true);
         Add_Rect(rect);
         Tooltip = 0;
     }
@@ -892,9 +892,9 @@ void Selection::Start_Theme()
         Theme.IsRepeat = true;
     }
     WWMouse->Hide_Mouse();
-    unknown_surface_839958->Fill(0);
-    unknown_surface_839954->Fill(0);
-    unknown_surface_839950->Copy_From(*unknown_surface_839954, false, true);
+    AlternateSurface->Fill(0);
+    HiddenSurface->Fill(0);
+    unknown_surface_839950->Copy_From(*HiddenSurface, false, true);
     WWKeyboard->Clear();
     TheMap->unknown_72a620(this, &TheVoices);
     while (WWMouse->Get_Mouse_State() < 0) {
@@ -913,8 +913,8 @@ void Selection::Clear_Screen()
 {
     WWMouse->Hide_Mouse();
     Theme.Queue_Song(-3);
-    unknown_surface_839958->Fill(0);
-    unknown_surface_839954->Fill(0);
+    AlternateSurface->Fill(0);
+    HiddenSurface->Fill(0);
     while (WWMouse->Get_Mouse_State() < 0) {
         WWMouse->Show_Mouse();
     }

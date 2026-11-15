@@ -4,8 +4,8 @@
     "id": "population-4258",
     "inventory_sha256": "cdfe2b5bbf767d244b3780a740b1cd5542eaa62455b233b10d1817a089248388",
     "gaps_sha256": "3752e1b60a0f7fb51c1419fd0c47bfb5f7beef2cba17ea20bcd1365a06c6ed4f",
-    "historical_population_sha256": "755b95102cdd119791c65913a5580e606a9bb802568e81a368438cd72c85d0cb",
-    "historical_acceptance_sha256": "2ee7e9a3d481ccd28ea75d63b1de6bb84219339d2df7f2a1a2984abbcee3f569"
+    "historical_population_sha256": "5a8e540611f8a589fdf78ed168af72fcd29cac3abe704944ec6d0e283bb7dea4",
+    "historical_acceptance_sha256": "28bd5b66f1f23fbb007c96326cce482d3b6de8db9bd55b284932c6e5a38dc2c4"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4767,7 +4767,7 @@
     "?unknown_int_839638@@3HA": 8623672,
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?Release@?$TClassFactory@VCampaignClass@@@@UAGKXZ": 6891776,
     "?Release@?$TClassFactory@VAlphaShapeClass@@@@UAGKXZ": 6914816,
@@ -4775,7 +4775,7 @@
     "?Protocol_Event_Message@IPXInterfaceClass@@UAEIH@Z": 7776864,
     "?Get_Protocol@UDPInterfaceClass@@UAEHXZ": 7787488,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z": 4732496,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "??0MSEngine@@QAE@XZ": 5975008,
     "??_7?$VectorClass@VRect@@@@6B@": 8019632,
     "??_7MSEngine@@6B@": 8024104,

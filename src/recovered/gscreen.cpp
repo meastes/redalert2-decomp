@@ -172,7 +172,7 @@ void GScreenClass::Get_Input(int &input, int &x, int &y)
     if (Buttons != 0) {
         if (Buttons->Is_List_To_Redraw()) Flag_To_Redraw();
         Surface *oldpage = unknown_surface_83995c;
-        unknown_surface_83995c = unknown_surface_839954;
+        unknown_surface_83995c = HiddenSurface;
         input = Buttons->Input();
         unknown_surface_83995c = oldpage;
     } else {
@@ -348,7 +348,7 @@ void __fastcall GScreenClass::Blit(bool mouse, Surface *surface, Rect const *are
         src_rect.X -= Map.ShakeX;
     }
 
-    if (unknown_flag_a40380) {
+    if (TacticalActive) {
         bool active = ToolTips != 0 && ToolTips->Is_Active();
         if (!unknown_flag_8373f6 && Map.ShakeY == 0 && !active) {
             dest_rect.Height -= unknown_ac11fc->unknown_0c;

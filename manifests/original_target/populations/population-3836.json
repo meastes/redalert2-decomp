@@ -4,8 +4,8 @@
     "id": "population-3836",
     "inventory_sha256": "546c8f9dbda1770bec57d367bcdea85dafa1a9f14443df0055ea95ebb5642291",
     "gaps_sha256": "544a84c492d4e835996b5afda07419a8eb9796d57e185db3ed6370dc877bffbe",
-    "historical_population_sha256": "5c4f5462fbe1882c4257dc97c21db22c37196d0d8235057f4a3e05875a6b8c90",
-    "historical_acceptance_sha256": "8215aa9e7b1dc9ba798a71a1cd8fe4d5ed27a14ee102679991c3aecdeb9982a4"
+    "historical_population_sha256": "14e6f7bc3f7bd4bcecb18cac6dd053b33373064ce1667a6a7b3c1887ccd1895e",
+    "historical_acceptance_sha256": "ede221b3a58958f8432c6582d23bc02dd4cacb17cc2c5236c97a70e8de4f62f6"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5195,7 +5195,7 @@
     "?Move_Cursor@WWMouseClass@@QAEXHH_N@Z": 7811488,
     "?Get_Mouse_XY@WWMouseClass@@UBE?AUPoint2D@@XZ": 7812816,
     "?WWMouse@@3PAVMouse@@A": 8625256,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?AddRef@CStreamClass@@UAGKXZ": 4802832,
     "?Release@?$TClassFactory@VCampaignClass@@@@UAGKXZ": 6891776,
@@ -5207,7 +5207,7 @@
     "?GetClassID@WeaponTypeClass@@UAGJPAUGUID@@@Z": 7552080,
     "?Protocol_Event_Message@IPXInterfaceClass@@UAEIH@Z": 7776864,
     "?Get_Protocol@UDPInterfaceClass@@UAEHXZ": 7787488,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "?Background@SidebarClass@@2VSBGadgetClass@1@A": 11245336,
     "??_7?$VectorClass@VRect@@@@6B@": 8019632,
     "?Stop@ThemeClass@@QAEX_N@Z": 7242144,

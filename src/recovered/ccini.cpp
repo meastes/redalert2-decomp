@@ -787,10 +787,10 @@ int CCINIClass::Get_Listed_Name(char const *section, char const *entry, int defv
 
 bool CCINIClass::Put_Listed_Name(char const *section, char const *entry, unsigned index)
 {
-    if (index >= (unsigned)unknown_names_a71050.Count()) {
+    if (index >= (unsigned)Movies.Count()) {
         return Put_String(section, entry, "<none>");
     }
-    return Put_String(section, entry, unknown_names_a71050[index]);
+    return Put_String(section, entry, Movies[index]);
 }
 
 

@@ -4,8 +4,8 @@
     "id": "population-3542",
     "inventory_sha256": "9d27bfeaf39b73ebf24e93ec9ce3c691f9e873f57856befc5b3147d839230783",
     "gaps_sha256": "6b58d5b5c03845b0678e5ef0ce479b365cea3e4a1d631447677c250f9e0105dc",
-    "historical_population_sha256": "07393499791d5561533a77939bedbc19cbe3136b18fb6dd4f26859ba65a19f29",
-    "historical_acceptance_sha256": "cb4832a4914d7ff6d42def2ed200801c51ad0eb131317da6779b9e2ec3cebfdc"
+    "historical_population_sha256": "5172c3c30a23410d4dfd89aef561ca7bc92f626af0a7361d44083e92c6d4d822",
+    "historical_acceptance_sha256": "b95f10d501370aa5f12c113d5e3deb84a9a65e7e8a1fd25ed955d0b0bcc0c8b2"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1664,11 +1664,11 @@
     "__imp__lstrcatA@8": 7971120,
     "__imp__wsprintfA": 7972004,
     "?unknown_surface_839950@@": 8624464,
-    "?unknown_surface_839954@@": 8624468,
+    "?HiddenSurface@@": 8624468,
     "?unknown_surface_839964@@": 8624484,
     "?unknown_surface_839944@@": 8624452,
     "?SidebarSurface@@": 8624456,
-    "?unknown_surface_839958@@": 8624472,
+    "?AlternateSurface@@": 8624472,
     "?Dump_Exception_004b7df0@@": 4947440,
     "?Show_Exception_Dialog_004b7cf0@@": 4947184,
     "?Destroy_Exception_Window_005ff6e0@@": 6289120,
@@ -1888,9 +1888,9 @@
     "?Put_Pixel@XSurface@@UAE_NABUPoint2D@@HABVRect@@@Z": 7815936,
     "?Unlock@DSurface@@UAE_NXZ": 4894272,
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "?unknown_flag_839c4c@@3_NA": 8625228,
     "?Has_Finished@MSBinkAnim@@UAE_NXZ": 5954048,
     "?unknown_surface_839964@@3PAVSurface@@A": 8624484,
@@ -6765,7 +6765,8 @@
     "?Draw_It@BuildingClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4433376,
     "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7343728,
     "?Draw_It@BulletClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4591824,
-    "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096
+    "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592
   },
   "regions": [
     {
@@ -8001,7 +8002,7 @@
         {
           "offset": 138,
           "kind": 6,
-          "symbol": "?unknown_surface_839954@@3PAVSurface@@A",
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
           "target": 8624468,
           "addend": 0,
           "resolved": 8624468
@@ -8033,7 +8034,7 @@
         {
           "offset": 214,
           "kind": 6,
-          "symbol": "?unknown_surface_839958@@3PAVSurface@@A",
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
           "target": 8624472,
           "addend": 0,
           "resolved": 8624472
@@ -8143,7 +8144,7 @@
           "resolved": 1338779
         }
       ],
-      "source_sha256": "13ea4ceaf0b13929d53710eb8899fbfd62b08206406ff17de2f22488ef833008",
+      "source_sha256": "15b07f1c1f13b1fea54189e859b3fecee9fec27e435afc60e607c9bb734ed28b",
       "source": "src/recovered/facing/Handle_Exception.cpp",
       "population": "population-3542",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",

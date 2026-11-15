@@ -220,7 +220,7 @@ _lobby_fast_key_00839010	516	lobby_fast_key_00839010	PKey
 _mono_test_handle_a70e70	32	mono_test_handle_a70e70	AudioEventHandle
 _mono_test_streams_a70dec	40	mono_test_streams_a70dec	AudioStreamPlayer*[5]
 _player_statistics_00a3d584	832	player_statistics_00a3d584	UnknownNetworkPlayerStatistics[8]
-_queued_movies_00af8fd8	32	queued_movies_00af8fd8	DynamicVectorClass<MovieHandle*>
+_IngameVQ	32	IngameVQ	DynamicVectorClass<MovieHandle*>
 _serial_manager_00a40a28	152	serial_manager_00a40a28	NullModemClass
 _unknown_839a60	12	unknown_839a60	Vector3
 _unknown_839ab0	12	unknown_839ab0	Vector3
@@ -378,7 +378,7 @@ _unknown_motd_b26954	8	unknown_motd_b26954	Wstring
 _unknown_movie_handles_af8fd8	32	unknown_movie_handles_af8fd8	DynamicVectorClass<MovieHandle*>
 _unknown_movies_mixes_8374a0	32	unknown_movies_mixes_8374a0	DynamicVectorClass<MixFileClass*>
 _unknown_multi_missions_a3d8d8	32	unknown_multi_missions_a3d8d8	DynamicVectorClass<MultiMission*>
-_unknown_names_a71050	32	unknown_names_a71050	DynamicVectorClass<char*>
+_Movies	32	Movies	DynamicVectorClass<char*>
 _unknown_names_b29848	64	unknown_names_b29848	WolNameTable
 _unknown_null_modem_a40a28	152	unknown_null_modem_a40a28	NullModemClass
 _unknown_object_84e8d0	240	unknown_object_84e8d0	BeaconManagerClass

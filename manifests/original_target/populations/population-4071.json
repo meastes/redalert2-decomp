@@ -4,8 +4,8 @@
     "id": "population-4071",
     "inventory_sha256": "6493666fd53f9042428665b1ddf4e3272850f948d735b8d49eccb00ff41e1edc",
     "gaps_sha256": "5075db484b4836bb4c4a8ddbf5bea9b375231115959cbe1e87f8c85a41c837bc",
-    "historical_population_sha256": "f54d18abc606e317a390f5467daf1e98e3a776bb64622b5698d94efea3557e83",
-    "historical_acceptance_sha256": "ce2f7323dee3ed348e480d4091662deecfd61a3bf360fbdbec2993a3b6d75c43"
+    "historical_population_sha256": "2843d13d00be8529d73c73c28b5f07cbd408bb60bb3e6677181d87221f9d1752",
+    "historical_acceptance_sha256": "3cb8b4a7743138b504ea475718853ce729e03005c6d525e689b3e725cb207b5d"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3689,13 +3689,13 @@
     "??0MultiplayerGameMode@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5991632,
     "?unknown_int_839638@@3HA": 8623672,
     "?unknown_int_839648@@3HA": 8623688,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?Fetch_Heap_ID@TEventClass@@UBEHXZ": 7237008,
     "?Protocol_Event_Message@IPXInterfaceClass@@UAEIH@Z": 7776864,
     "?Get_Protocol@UDPInterfaceClass@@UAEHXZ": 7787488,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z": 4732496,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "??0MixFileClass@@QAE@PBDPBVPKey@@@Z": 5853936,
     "??0WideString@@QAE@PBG@Z": 7797184,
     "??4WideString@@QAEAAV0@ABV0@@Z": 7797712,

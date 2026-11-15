@@ -123,11 +123,11 @@ void Focus_Restore()
         WWMouse->Capture_Mouse();
     }
     if (!unknown_flag_851cb0) {
-        if (unknown_surface_839958 != 0) {
-            ((DSurface *)unknown_surface_839958)->Restore_Check();
+        if (AlternateSurface != 0) {
+            ((DSurface *)AlternateSurface)->Restore_Check();
         }
-        if (unknown_surface_839954 != 0) {
-            static_cast<DSurface *>(unknown_surface_839954)->Restore_Check();
+        if (HiddenSurface != 0) {
+            static_cast<DSurface *>(HiddenSurface)->Restore_Check();
         }
         if (unknown_surface_839964 != 0) {
             if (((DSurface *)unknown_surface_839964)->Restore_Check() && (!unknown_flag_a40d04 || Frame > 0x10)) {
@@ -192,7 +192,7 @@ LRESULT WINAPI Windows_Procedure(HWND window, UINT message, WPARAM wparam, LPARA
         return 0;
     case 0xf:
         if (unknown_int_a40d48 == 0 && (unknown_flag_a40d28 == true || unknown_flag_851cb0 == true)
-            && WWMouse && unknown_surface_839950 && unknown_surface_839954 && unknown_surface_839964) {
+            && WWMouse && unknown_surface_839950 && HiddenSurface && unknown_surface_839964) {
             if (unknown_flag_a40d04 == true) {
                 Unknown_004E0C90(WWMouse->Is_Captured(), unknown_surface_839964, 0);
                 Map.Unknown_0067D420(true);
@@ -204,7 +204,7 @@ LRESULT WINAPI Windows_Procedure(HWND window, UINT message, WPARAM wparam, LPARA
                 ValidateRect(window, 0);
                 break;
             }
-            Unknown_004E0C90(WWMouse->Is_Captured(), unknown_surface_839954, 0);
+            Unknown_004E0C90(WWMouse->Is_Captured(), HiddenSurface, 0);
         }
         ValidateRect(window, 0);
         break;

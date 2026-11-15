@@ -660,9 +660,9 @@ cleanup:
                     Rect whole(min_update_rect.x, min_update_rect.y, max_update_rect.x - min_update_rect.x, max_update_rect.y - min_update_rect.y);
                     destination = Offset_Rect(whole, offset_x, offset_y);
                     unknown_surface_839950->Lock();
-                    unknown_surface_839958->Lock();
-                    unknown_surface_839950->Copy_From(destination, *unknown_surface_839958, whole, false, true);
-                    unknown_surface_839958->Unlock();
+                    AlternateSurface->Lock();
+                    unknown_surface_839950->Copy_From(destination, *AlternateSurface, whole, false, true);
+                    AlternateSurface->Unlock();
                     unknown_surface_839950->Unlock();
                     WolArrayList<HWND> children;
                     EnumChildWindows(window, (WNDENUMPROC)unknown_add_window_5ff430, (LPARAM)&children);
@@ -680,9 +680,9 @@ cleanup:
                         Unknown_Rect_Shrink_006F1B30(&destination, -1, -1);
                     }
                     unknown_surface_839950->Lock();
-                    unknown_surface_839958->Lock();
-                    unknown_surface_839950->Copy_From(destination, *unknown_surface_839958, source, false, true);
-                    unknown_surface_839958->Unlock();
+                    AlternateSurface->Lock();
+                    unknown_surface_839950->Copy_From(destination, *AlternateSurface, source, false, true);
+                    AlternateSurface->Unlock();
                     unknown_surface_839950->Unlock();
                 }
             }

@@ -853,8 +853,8 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
         if (unknown_flag_852fd7) {
             Init_Direct3D();
         }
-        unknown_surface_83995c = unknown_surface_839954;
-        GScreenClass::Blit(true, unknown_surface_839954);
+        unknown_surface_83995c = HiddenSurface;
+        GScreenClass::Blit(true, HiddenSurface);
 
         DepthBuffer = new ZBuffer(Rect(unknown_int_839630, unknown_int_839634, 480, 480 - unknown_int_839634));
         DepthBuffer->Set_Scroll(0x8000);
@@ -900,8 +900,8 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
         }
 
         WWMouse->Hide_Mouse();
-        unknown_surface_839954->Fill(0);
-        GScreenClass::Blit(true, unknown_surface_839954);
+        HiddenSurface->Fill(0);
+        GScreenClass::Blit(true, HiddenSurface);
 
         ReadyToQuit = 1;
         Theme.Unknown_006E7A70();
@@ -1007,11 +1007,11 @@ void __cdecl Prog_End()
 
     Delete_All_Objects_00519960();
 
-    while (unknown_names_a71050.Count()) {
-        free((void *)unknown_names_a71050[0]);
-        unknown_names_a71050.Delete(0);
+    while (Movies.Count()) {
+        free((void *)Movies[0]);
+        Movies.Delete(0);
     }
-    unknown_names_a71050.Clear();
+    Movies.Clear();
 
     for (int index = 0; index < unknown_commands_832358.Count(); index++) {
         delete unknown_commands_832358[index];

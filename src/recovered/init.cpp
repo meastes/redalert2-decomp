@@ -245,7 +245,7 @@ int __fastcall Init_Game()
         return -1;
     }
 
-    Surface *hidden = unknown_surface_839954;
+    Surface *hidden = HiddenSurface;
     unknown_surface_83995c = hidden;
 
     Debug_Printf("Reading SOUND.INI\n");
@@ -1144,7 +1144,7 @@ static int Choose_Campaign()
             if (unknown_redraw_8523dc) {
                 unknown_redraw_8523dc = false;
                 unknown_5159b0(0, true);
-                Unknown_004E0C90(false, unknown_surface_839954, 0);
+                Unknown_004E0C90(false, HiddenSurface, 0);
             }
         }
         unknown_dialog_5ff6e0(window);
@@ -1300,9 +1300,9 @@ top:
                     selection = 4;
                     if (unknown_flag_a40d10) {
                         if (unknown_a41698 <= 0) {
-                            unknown_a41698 = unknown_names_a71050.Count();
+                            unknown_a41698 = Movies.Count();
                         }
-                        if (unknown_a41698 == unknown_names_a71050.Count()) {
+                        if (unknown_a41698 == Movies.Count()) {
                             unknown_a41698--;
                         }
                         Unknown_005A07F0(unknown_a41698--, -1, 1, 1, 1);
@@ -1522,8 +1522,8 @@ top:
                 if (!unknown_flag_7ce008) {
                     Unknown_004955D0(&unknown_palette_837510, 15, unknown_481fb0);
                 }
-                unknown_surface_839954->Fill(0);
-                Unknown_004E0C90(true, unknown_surface_839954, 0);
+                HiddenSurface->Fill(0);
+                Unknown_004E0C90(true, HiddenSurface, 0);
             }
             WWMouse->Show_Mouse();
             if (unknown_session_a3d298.Type == 4) {
@@ -1569,10 +1569,10 @@ top:
         if (!unknown_flag_7ce008) {
             Unknown_004955D0(&unknown_palette_837510, 15, unknown_481fb0);
         }
-        unknown_surface_839954->Fill(0);
-        Unknown_004E0C90(true, unknown_surface_839954, 0);
+        HiddenSurface->Fill(0);
+        Unknown_004E0C90(true, HiddenSurface, 0);
         WWMouse->Show_Mouse();
-        unknown_surface_83995c = unknown_surface_839954;
+        unknown_surface_83995c = HiddenSurface;
         Map.Override_Mouse_Shape(0x13, false);
         Map.Revert_Mouse_Shape();
         if (!Debug_Map) {
@@ -2156,7 +2156,7 @@ void __fastcall Init_Random()
 
 // void __fastcall unknown_5159b0(int unknown1, bool unknown2) -- 0x005159B0
 // Body 0x005159B0-0x00515A79 (202 bytes, nop padding to 0x00515A80). unknown1 is really the surface to draw
-// on (0: unknown_surface_839954) and unknown2 whether to blit it afterwards; the declaration in
+// on (0: HiddenSurface) and unknown2 whether to blit it afterwards; the declaration in
 // shared/unknown_globals.hpp keeps its int parameter until a rename spec changes the signature.
 #include "shared/surface.hpp"
 #include "shared/rect.hpp"
@@ -2170,7 +2170,7 @@ void __fastcall unknown_5159b0(int unknown1, bool unknown2)
 {
     Surface *surface = (Surface *)unknown1;
     if (surface == 0) {
-        surface = unknown_surface_839954;
+        surface = HiddenSurface;
     }
     surface->Fill(0);
     int width = surface->Get_Width();
@@ -2197,10 +2197,10 @@ void __fastcall Unknown_00738190(char const *filename, Surface *surface, Palette
 
 void __fastcall Load_Title_Page(char const *filename, bool blit)
 {
-    unknown_surface_839954->Fill(0);
-    Unknown_00738190(filename, unknown_surface_839954, &unknown_palette_838710);
+    HiddenSurface->Fill(0);
+    Unknown_00738190(filename, HiddenSurface, &unknown_palette_838710);
     if (blit) {
-        GScreenClass::Blit(true, unknown_surface_839954);
+        GScreenClass::Blit(true, HiddenSurface);
     }
 }
 
@@ -2210,9 +2210,9 @@ void __fastcall Load_Title_Page(char const *filename, bool blit)
 
 void __fastcall Unknown_00515AC0(bool blit)
 {
-    unknown_surface_839954->Fill(0);
+    HiddenSurface->Fill(0);
     if (blit) {
-        GScreenClass::Blit(true, unknown_surface_839954);
+        GScreenClass::Blit(true, HiddenSurface);
     }
 }
 
@@ -2439,7 +2439,7 @@ void __fastcall Draw_Loading_Screen()
     Rect area(0, 0, client.right - client.left, client.bottom - client.top);
     if (shape != 0) {
         Point2D xy((area.Width - shape->Width) / 2, (area.Height - shape->Height) / 2);
-        CC_Draw_Shape(unknown_surface_839954, drawer, shape, 0, xy, area, 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+        CC_Draw_Shape(HiddenSurface, drawer, shape, 0, xy, area, 0, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
     }
 
     wchar_t const *text = StringTable::Load_String("TXT_COPYRIGHT", 0, "D:\\Ra2\\Init.CPP", 4700);
@@ -2448,21 +2448,21 @@ void __fastcall Draw_Loading_Screen()
     if (font != 0) {
         xy.X = area.Width - font->String_Pixel_Width(text, 0) - 50;
     }
-    Plain_Text_Print(text, unknown_surface_839954, &area, &xy, 0xFFFF, 0, 0x16);
+    Plain_Text_Print(text, HiddenSurface, &area, &xy, 0xFFFF, 0, 0x16);
 
     text = StringTable::Load_String("GUI:WWBrand", 0, "D:\\Ra2\\Init.CPP", 4711);
     if (font != 0) {
         xy.X = area.Width - font->String_Pixel_Width(text, 0) - 50;
         xy.Y += font->Height + 3;
     }
-    Plain_Text_Print(text, unknown_surface_839954, &area, &xy, 0xFFFF, 0, 0x16);
+    Plain_Text_Print(text, HiddenSurface, &area, &xy, 0xFFFF, 0, 0x16);
 
     text = StringTable::Load_String("GUI:LoadingEx", 0, "D:\\Ra2\\Init.CPP", 4721);
     xy.X = 10;
     xy.Y = 10;
-    Plain_Text_Print(text, unknown_surface_839954, &area, &xy, 0xFFFF, 0, 0x16);
+    Plain_Text_Print(text, HiddenSurface, &area, &xy, 0xFFFF, 0, 0x16);
 
-    GScreenClass::Blit(true, unknown_surface_839954);
+    GScreenClass::Blit(true, HiddenSurface);
     unknown_title_time_a41668 = Audio_Now() + 5000;
     if (palette != 0) {
         operator delete(palette);
@@ -2824,7 +2824,7 @@ void __fastcall Unknown_00517370(bool force)
     if (unknown_redraw_8523dc || force) {
         unknown_redraw_8523dc = false;
         unknown_5159b0(0, true);
-        GScreenClass::Blit(false, unknown_surface_839954);
+        GScreenClass::Blit(false, HiddenSurface);
     }
 }
 
@@ -3069,15 +3069,15 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
 {
     Debug_Printf("Allocating new surfaces\n");
 
-    if (unknown_surface_839958 != 0) {
+    if (AlternateSurface != 0) {
         Debug_Printf("Deleting AlternateSurface\n");
-        delete unknown_surface_839958;
-        unknown_surface_839958 = 0;
+        delete AlternateSurface;
+        AlternateSurface = 0;
     }
-    if (unknown_surface_839954 != 0) {
+    if (HiddenSurface != 0) {
         Debug_Printf("Deleting HiddenSurface\n");
-        delete unknown_surface_839954;
-        unknown_surface_839954 = 0;
+        delete HiddenSurface;
+        HiddenSurface = 0;
     }
     if (unknown_surface_839964 != 0) {
         Debug_Printf("Deleting CompositeSurface\n");
@@ -3099,10 +3099,10 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
     bool sidebar_sysmem = !Options.AllowVRAMSidebar;
 
     if (hidden_first && hidden->Is_Valid()) {
-        unknown_surface_839954 = new DSurface(hidden->Width, hidden->Height, false);
-        unknown_surface_839954->Fill(0);
+        HiddenSurface = new DSurface(hidden->Width, hidden->Height, false);
+        HiddenSurface->Fill(0);
         Debug_Printf("HiddenSurface (%dx%d) %s\n", hidden->Width, hidden->Height,
-                     ((DSurface *)unknown_surface_839954)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
+                     ((DSurface *)HiddenSurface)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
     }
 
     if (composite->Is_Valid()) {
@@ -3139,17 +3139,17 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
     }
 
     if (!hidden_first && hidden->Is_Valid()) {
-        unknown_surface_839954 = new DSurface(hidden->Width, hidden->Height, false);
-        unknown_surface_839954->Fill(0);
+        HiddenSurface = new DSurface(hidden->Width, hidden->Height, false);
+        HiddenSurface->Fill(0);
         Debug_Printf("HiddenSurface (%dx%d) %s\n", hidden->Width, hidden->Height,
-                     ((DSurface *)unknown_surface_839954)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
+                     ((DSurface *)HiddenSurface)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
     }
 
     if (hidden->Is_Valid()) {
-        unknown_surface_839958 = new DSurface(hidden->Width, hidden->Height, true);
-        unknown_surface_839958->Fill(0);
+        AlternateSurface = new DSurface(hidden->Width, hidden->Height, true);
+        AlternateSurface->Fill(0);
         Debug_Printf("AlternateSurface (%dx%d) %s\n", hidden->Width, hidden->Height,
-                     ((DSurface *)unknown_surface_839958)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
+                     ((DSurface *)AlternateSurface)->Is_Video_Ram() ? "VRAM" : "SYSTEM MEMORY");
     }
 
     return true;
@@ -3724,9 +3724,9 @@ int __fastcall Get_Performance_Profile()
         int speed = 5;
         int blits = 0;
         if (unknown_surface_839944 != 0 && ((DSurface *)unknown_surface_839944)->Is_Video_Ram()
-            && !((DSurface *)unknown_surface_839958)->Is_Video_Ram()) {
+            && !((DSurface *)AlternateSurface)->Is_Video_Ram()) {
             Rect area = unknown_surface_839944->Get_Rect();
-            Rect other = unknown_surface_839958->Get_Rect();
+            Rect other = AlternateSurface->Get_Rect();
             if (area.Width >= other.Width) {
                 area.Width = other.Width;
             }
@@ -3740,18 +3740,18 @@ int __fastcall Get_Performance_Profile()
                 area.Height = 400;
             }
             for (int index = 0; index < 4; index++) {
-                unknown_surface_839944->Copy_From(area, *unknown_surface_839958, area, false, true);
-                unknown_surface_839958->Copy_From(area, *unknown_surface_839944, area, false, true);
+                unknown_surface_839944->Copy_From(area, *AlternateSurface, area, false, true);
+                AlternateSurface->Copy_From(area, *unknown_surface_839944, area, false, true);
                 Sleep(0);
             }
             DWORD start = timeGetTime();
             if ((start & 0xFF000000) != 0xFF) {
-                unknown_surface_839944->Copy_From(area, *unknown_surface_839958, area, false, true);
-                unknown_surface_839958->Copy_From(area, *unknown_surface_839944, area, false, true);
+                unknown_surface_839944->Copy_From(area, *AlternateSurface, area, false, true);
+                AlternateSurface->Copy_From(area, *unknown_surface_839944, area, false, true);
                 blits++;
                 while (timeGetTime() - start <= 1000 && blits <= 5000) {
-                    unknown_surface_839944->Copy_From(area, *unknown_surface_839958, area, false, true);
-                    unknown_surface_839958->Copy_From(area, *unknown_surface_839944, area, false, true);
+                    unknown_surface_839944->Copy_From(area, *AlternateSurface, area, false, true);
+                    AlternateSurface->Copy_From(area, *unknown_surface_839944, area, false, true);
                     blits++;
                 }
                 speed = blits / 4 < 1 ? 1 : blits / 4;
@@ -6461,17 +6461,17 @@ void ScreenCaptureCommandClass::Execute(int key) const
             bottomright.y = client.bottom;
             if (ClientToScreen(MainWindow, &bottomright)) {
                 Rect area(topleft.x, topleft.y, client.right + 1, client.bottom + 1);
-                if (area.Width >= unknown_surface_839954->Get_Width()) {
-                    area.Width = unknown_surface_839954->Get_Width();
+                if (area.Width >= HiddenSurface->Get_Width()) {
+                    area.Width = HiddenSurface->Get_Width();
                 }
-                if (area.Height >= unknown_surface_839954->Get_Height()) {
-                    area.Height = unknown_surface_839954->Get_Height();
+                if (area.Height >= HiddenSurface->Get_Height()) {
+                    area.Height = HiddenSurface->Get_Height();
                 }
                 WWMouse->Hide_Mouse();
-                int width = unknown_surface_839954->Get_Width();
-                int height = unknown_surface_839954->Get_Height();
+                int width = HiddenSurface->Get_Width();
+                int height = HiddenSurface->Get_Height();
                 Rect full(0, 0, width, height);
-                unknown_surface_839954->Copy_From(full, *unknown_surface_839950, area, false, true);
+                HiddenSurface->Copy_From(full, *unknown_surface_839950, area, false, true);
                 WWMouse->Show_Mouse();
                 char filename[128];
                 int index = -1;
@@ -6482,7 +6482,7 @@ void ScreenCaptureCommandClass::Execute(int key) const
                     exists = CCFileClass(filename).Is_Available();
                 } while (exists);
                 CCFileClass file(filename);
-                Write_PCX_File(file, *unknown_surface_839954, &unknown_palette_837e10);
+                Write_PCX_File(file, *HiddenSurface, &unknown_palette_837e10);
             }
         }
     }

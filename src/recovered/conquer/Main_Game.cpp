@@ -84,7 +84,7 @@ extern bool unknown_flag_7ce008;                        // 0x007CE008
 extern PaletteClass unknown_palette_837510;             // 0x00837510
 // Also declared in shared/gscreen.hpp, which cannot follow map_view.hpp in this unit.
 extern CCToolTip *ToolTips;                             // 0x008399B0
-extern bool unknown_flag_a40380;                        // 0x00A40380 (also in gscreen.hpp and load_dlg.hpp)
+extern bool TacticalActive;                        // 0x00A40380 (also in gscreen.hpp and load_dlg.hpp)
 
 void __fastcall Main_Game(int argc, char *argv[])
 {
@@ -167,7 +167,7 @@ ret_addr:
         Unknown_Reload_Art_Set_006F31B0();
         unknown_session_a3d298.Unknown_00672E70();
         unknown_flag_a40d04 = false;
-        unknown_flag_a40380 = false;
+        TacticalActive = false;
 
         Debug_Printf("Game loop finished. Average FPS = %d\n", fps_sample_count_00a6eb24 ? accumulated_fps_00a6eb20 / fps_sample_count_00a6eb24 : 0);
 
