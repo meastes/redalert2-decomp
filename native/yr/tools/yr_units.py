@@ -41,6 +41,10 @@ FIXUPS_PATH = ROOT / 'native/yr/fixups.json'
 def load_fixups():
     rows = json.loads(FIXUPS_PATH.read_text())['fixups']
     for r in rows:
+        r['hits'] = 0
+        if r.get('skip_unit'):
+            r['rx'] = None
+            continue
         if 'cut' in r:
             r['rx'] = re.compile(r'^[ \t]*//[ \t]*FUNCTION:[ \t]*GAMEMD[ \t]+%s\b[\s\S]*?(?=^[ \t]*//[ \t]*(?:FUNCTION|TEMPLATE|SYNTHETIC|LIBRARY):|\Z)'
                                  % re.escape(r['cut']), re.M | re.I)
@@ -70,9 +74,9 @@ def apply_fixups(key, text, fixups):
     text = FOR_INIT.sub(lambda m: '%s%s; for(;' % (m.group(1), m.group(2)), text)
     """key: 'hdr/<name>' or 'src/<path>'"""
     for r in fixups:
-        if r['file'] != '*' and r['file'].lower() != key.lower():
+        if r['rx'] is None or (r['file'] != '*' and r['file'].lower() != key.lower()):
             continue
-        text, n = r['rx'].subn(lambda m, r=r: r['new'], text)
+        text, n = r['rx'].subn((lambda m, r=r: m.expand(r['new'])) if r.get('regex') else (lambda m, r=r: r['new']), text)
         r['hits'] += n
     return text
 
@@ -104,21 +108,27 @@ def main():
         if spelled != k:
             emit(out / 'hdr' / spelled, text)
     only = set(x for x in a.only.split(',') if x)
-    units = []
+    units, skipped = [], []
     for src in sorted((TREE / 'src').rglob('*.cpp')):
         rel = src.relative_to(TREE / 'src').as_posix()
         if only and rel not in only and src.stem not in only:
+            continue
+        if any(r.get('skip_unit') and r['file'].lower() == ('src/' + rel).lower() for r in fixups):
+            skipped.append(rel)
+            for r in fixups:
+                if r.get('skip_unit') and r['file'].lower() == ('src/' + rel).lower():
+                    r['hits'] += 1
             continue
         name = rel[:-4].replace('/', '__')
         target = out / 'units' / (name + '.cpp')
         emit(target, '#line 1 "yr/ra2-decomp/src/%s"\n' % rel + native_units.port(apply_fixups('src/' + rel, read(src), fixups)))
         units.append(target)
-    unused = [r.get('old', r.get('cut')) for r in fixups if not r['hits'] and (not only or r['file'] == '*' or r['file'].startswith('hdr/'))]
+    unused = [r.get('old', r.get('cut', r['file'])) for r in fixups if not r['hits'] and (not only or r['file'] == '*' or r['file'].startswith('hdr/'))]
     if unused:
         raise SystemExit('yr_units: fixups that match nothing: %s' % unused)
     emit(out / 'units.cmake', 'set(YR_NATIVE_UNITS\n%s)\n' % ''.join('  "%s"\n' % u for u in units))
-    emit(out / 'report.json', json.dumps({'headers': len(headers), 'units': len(units)}, indent=1) + '\n')
-    print('yr_units: %d headers, %d units -> %s' % (len(headers), len(units), out))
+    emit(out / 'report.json', json.dumps({'headers': len(headers), 'units': len(units), 'skipped': skipped}, indent=1) + '\n')
+    print('yr_units: %d headers, %d units (%d left out) -> %s' % (len(headers), len(units), len(skipped), out))
 
 
 if __name__ == '__main__':
