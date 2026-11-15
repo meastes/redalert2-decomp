@@ -309,6 +309,7 @@ TechnoTypeClass::TechnoTypeClass(char const * ininame, SpeedType speed) :
 	ZFudgeTunnel = 10;
 	ZFudgeBridge = 0;
 	Palette = NULL;
+	PaletteFile[0] = '\0';
 	IsHasRadialIndicator = true;
 
 	DebrisTypes.Clear();
