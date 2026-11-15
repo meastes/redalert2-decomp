@@ -4,8 +4,8 @@
     "id": "population-66",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "4d39d6f6b504bfc7719431e9af96149d9d23efddcf55b8e1ea6a4bd53ee1dd2f",
-    "historical_acceptance_sha256": "a9fc12b421f53f1175f641b2dd8506fc5557de2fa1d7c4c7de08eedcc7667bd8"
+    "historical_population_sha256": "63725a12cb0259bc45ea3dab669943fb11a0a2c56e7bede80120b63876646064",
+    "historical_acceptance_sha256": "666e09565914b3fb8382ae7c4fb0ae3a06a75824e05c2f877ff6fdc2118cc7a5"
   },
   "references": {
     "?FUN_0051afa0@": 5353376,
@@ -21,9 +21,9 @@
     "?MotionLibrary_dtor_0059eba0@": 5893024,
     "?FUN_005a22d0@": 5907152,
     "_PTR_FUN_007a6604": 8021508,
-    "?FUN_005a7500@": 5928192,
+    "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@": 5928192,
     "?FUN_005b6e20@": 5991968,
-    "_PTR_FUN_007a69dc": 8022492,
+    "_MultiplayerManBattle_VTable_007a69dc": 8022492,
     "?scalar_deleting_destructor_005aa780@": 5941120,
     "_Megawealth_vtable_007a6aa4": 8022692,
     "?scalar_deleting_destructor_005aa810@": 5941264,
@@ -700,7 +700,7 @@
     "??_ELightConvertClass@@": 5476144,
     "??_GLightConvertClass@@": 5476144,
     "?FUN_005a22d0@Owner_005a22d0@seed_005a22d0@@QAEPAIE@Z": 5907152,
-    "?FUN_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z": 5928192,
+    "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z": 5928192,
     "??0MultiplayerManBattle@@QAE@ABVWideString@@0ABVWstring@@1_NH@Z": 5928112,
     "??_7MultiplayerManBattle@@6B@": 8022492,
     "??_EMultiplayerManBattle@@": 5928192,
@@ -844,8 +844,8 @@
     {
       "entry": 5928192,
       "method": "005a7500",
-      "symbol": "?FUN_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z",
-      "symbol_prefix": "?FUN_005a7500@",
+      "symbol": "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@QAEPAIE@Z",
+      "symbol_prefix": "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@",
       "options": [
         "/O2",
         "/Ob2",
@@ -861,7 +861,7 @@
         {
           "offset": 5,
           "kind": 6,
-          "symbol": "_PTR_FUN_007a69dc",
+          "symbol": "_MultiplayerManBattle_VTable_007a69dc",
           "target": 8022492,
           "addend": 0,
           "resolved": 8022492
@@ -883,7 +883,7 @@
           "resolved": 1943584
         }
       ],
-      "source_sha256": "427a7f1c0c08c723dfbd93d2d3dea9df90c88a4c539a1ada793c7259355fb76a",
+      "source_sha256": "85ff1e3b3dd11951571099e6a1f7b115cc937142945cd3ea59e6c6967e2f3314",
       "source": "src/recovered/classes/MultiplayerManBattle/005a7500.cpp",
       "source_order": 7800,
       "population": "population-66",

@@ -4,8 +4,8 @@
     "id": "population-3761",
     "inventory_sha256": "e9a55a8f9951fb06fd56b0666e08d6781cfbfb37efebd33374edf399999095d1",
     "gaps_sha256": "f53e56d4c1204421bf2fe49d076415f406a70a2dae26d50a4bbf4be54508e869",
-    "historical_population_sha256": "2ff2a8e0da45050346bfde0c1b204622ac498b574fbd37aff8401bac6d87fe87",
-    "historical_acceptance_sha256": "42f901019000d849fa448f0a6a99b7f4f57d394ac61686044ab847f026c0e641"
+    "historical_population_sha256": "41dbca0e2879215d2c9c7d61dbff1d5eaea63da286db70b9597c76cecb917e94",
+    "historical_acceptance_sha256": "753cf3d8bdcb00bf861903f9beaec15c664789edfd68e1e6a49a1a30835c3c41"
   },
   "references": {
     "_unknown_empty_rect": 11261240,
@@ -1485,9 +1485,9 @@
     "?MotionLibrary_dtor_0059eba0@": 5893024,
     "?FUN_005a22d0@": 5907152,
     "_PTR_FUN_007a6604": 8021508,
-    "?FUN_005a7500@": 5928192,
+    "?MultiplayerManBattle_Scalar_Deleting_Destructor_005a7500@Owner_005a7500@seed_005a7500@@": 5928192,
     "?FUN_005b6e20@": 5991968,
-    "_PTR_FUN_007a69dc": 8022492,
+    "_MultiplayerManBattle_VTable_007a69dc": 8022492,
     "?scalar_deleting_destructor_005aa780@": 5941120,
     "_Megawealth_vtable_007a6aa4": 8022692,
     "?scalar_deleting_destructor_005aa810@": 5941264,
