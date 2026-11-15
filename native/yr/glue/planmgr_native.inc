@@ -12,3 +12,11 @@ bool __stdcall FUN_0063AB60(int x, int y)
 	// mode as well until its body is written (see above).
 	return(false);
 }
+
+// FUN_0063A5A0 (YR 0x0063A5A0, partial, as above): the planning-mode handling of a left button
+// press at the mouse position (ScrollClass::Message_Handler). gamemd.exe returns false unless
+// planning mode is on; NATIVE: false in planning mode too until its body is written.
+bool __stdcall FUN_0063A5A0(int x, int y)
+{
+	return(false);
+}
