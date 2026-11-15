@@ -31,6 +31,7 @@ game went on after; the network edge-scroll rate is at most 1.5 times the skirmi
 on one machine). Without the installed game it exits 77 (skipped)."""
 import argparse
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -38,6 +39,11 @@ import sys
 import time
 
 import wine as winehost
+
+# The pair's own network (RA2_NATIVE_IPX_PORT, native/port/src/wsock32.cpp): a first UDP port of
+# its own, so games other lanes' pairs host on this machine (on 26300 or their own ports) are
+# neither seen nor joined.
+IPX_PORT = str(random.SystemRandom().randrange(27000, 60000, 8))
 
 SKIP = 77
 BAD = re.compile(r'unrecovered|\btrap\b|signal \d+|SIG(SEGV|BUS|ILL|ABRT|FPE)|crash:|\babort\b', re.I)
@@ -132,7 +138,8 @@ class Instance:
         env.update({'HOME': os.path.join(folder, 'home'), 'RA2_GAME_EXE': game_exe, 'RA2_NATIVE_LOG_STDERR': '1',
                     'RA2_NATIVE_MOVIE_SKIP': '1', 'RA2_NATIVE_IGNORE_FOCUS': '1', 'RA2_NATIVE_CRASH_TRACE': '1',
                     'RA2_NATIVE_SCRIPT_AS_USER': '1', 'RA2_NATIVE_DIALOG_LOG': '1', 'RA2_NATIVE_CRC_LOG': '1',
-                    'RA2_NATIVE_DEBUG_LOG': '1', 'RA2_NATIVE_INPUT_LOG': '20', 'RA2_NATIVE_PROGRESS_LOG': '1'})
+                    'RA2_NATIVE_DEBUG_LOG': '1', 'RA2_NATIVE_INPUT_LOG': '20', 'RA2_NATIVE_PROGRESS_LOG': '1',
+                    'RA2_NATIVE_IPX_PORT': IPX_PORT})
         if name == 'Bravo':
             env['RA2_NATIVE_MSG_LOG'] = '1'      # the Sound dialog's controls
         if skirmish:
