@@ -155,6 +155,11 @@ class NativeRekeyTests(unittest.TestCase):
         self.assertEqual(out, '__ZNK8TagClass12Get_PositionEv TagClass::Get_Position() '
                               '?Get_Position@TagClass@@QBE?AVCell@@XZ OtherClass::Get_Cell ?Get_Cell@OtherClass@@')
 
+    def test_offsetof_spellings_follow_a_member_rename(self):
+        spec = {'member_renames': [{'class': 'DisplayClass', 'old': 'unknown_11a0', 'new': 'PendingObjectPtr'}]}
+        out, _ = self.apply(spec, 'offsetof(DisplayClass, unknown_11a0) offsetof(MapView, unknown_11a0)')
+        self.assertEqual(out, 'offsetof(DisplayClass, PendingObjectPtr) offsetof(MapView, unknown_11a0)')
+
     def test_signature_only_rename_is_left_for_review(self):
         _, review = self.apply({'renames': {'?F@@YAXH@Z': '?F@@YAXI@Z'}}, '')
         self.assertTrue(any('only the signature' in r for r in review))
