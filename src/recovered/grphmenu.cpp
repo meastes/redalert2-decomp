@@ -74,7 +74,7 @@ GraphicMenu *__fastcall GraphicMenu::Load(INIClass &ini, Wstring const &section)
         if (anim == 0) {
             Wstring bik = value + ".BIK";
             if (CCFileClass(bik).Is_Available()) {
-                Rect rect(0, 0, unknown_8523e0, unknown_8523e4);
+                Rect rect(0, 0, VideoModeWidth, VideoModeHeight);
                 anim = new MSBinkAnim(bik, unknown_surface_839958, &menu->Engine.Anims, rect, true);
             }
         }

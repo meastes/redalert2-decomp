@@ -4,8 +4,8 @@
     "id": "population-4301",
     "inventory_sha256": "e3904bfa22cf989d2d26a0e016aa2ca52c5e3d67a4090506b1b079d75be5f0b8",
     "gaps_sha256": "4f9095dc7124eab2120fdf153a9045bf73f463ee8ba9a29887bab38154c7913f",
-    "historical_population_sha256": "4fd703b5af4101adeb6140ff9093b061a0678d0f9b3af370670995d6d4be3b2a",
-    "historical_acceptance_sha256": "a2bd66962d5c970fab440e61f6a86313b903755a7d35395f110b9cb9207011eb"
+    "historical_population_sha256": "4c9e4229dea8fe544f297cc019e01ca51b92d878d373c3ef884b57173102517e",
+    "historical_acceptance_sha256": "da0e90b71fe8b0c2487e86d37d0b11e9f9f5b8193f1170513615c408c5d05c5a"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4017,8 +4017,8 @@
     "??0MouseClass@@QAE@XZ": 5894176,
     "??_7MouseClass@@6BSidebarClass@@@": 7973204,
     "??_7MouseClass@@6BINoticeSink@@@": 7973196,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "__imp__MoveWindow@24": 7971808,
     "__imp__InvalidateRect@12": 7971988,
     "__imp__UpdateWindow@4": 7971948,
@@ -10331,7 +10331,7 @@
     "?FUN_00735ba0@": 7560096,
     "?FUN_00735bc0@": 7560128,
     "?On_WM_HELP_00736880@": 7563392,
-    "?FUN_00736ea0@": 7564960,
+    "?noop@": 7564960,
     "?Build_By_String_00737b00@": 7568128,
     "?FUN_00737b20@": 7568160,
     "?FUN_00738110@": 7569680,

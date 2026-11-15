@@ -2740,7 +2740,7 @@ bool DSurface::Draw_Line_Depth_Masked(Point2D const &startpoint, Point2D const &
 // HRESULT Init_Direct3D() (0x004B1340)
 // Creates the Direct3D device on the composing surface's DirectDraw surface:
 // IDirect3D and IDirect3D2 from the DirectDraw object, a HAL device, and a
-// viewport covering unknown_8523e0 x unknown_8523e4 that becomes the
+// viewport covering VideoModeWidth x VideoModeHeight that becomes the
 // device's current viewport. Returns the first failing HRESULT (the
 // viewport is released again when the device rejects it). The name is a
 // hypothesis.
@@ -2773,8 +2773,8 @@ HRESULT Init_Direct3D()
     D3DVIEWPORT2 viewport;
     memset(&viewport, 0, sizeof(viewport));
     viewport.dwSize = sizeof(viewport);
-    viewport.dwWidth = unknown_8523e0;
-    viewport.dwHeight = unknown_8523e4;
+    viewport.dwWidth = VideoModeWidth;
+    viewport.dwHeight = VideoModeHeight;
     viewport.dvClipX = -1.0f;
     viewport.dvClipWidth = 2.0f;
     viewport.dvClipY = 1.0f;

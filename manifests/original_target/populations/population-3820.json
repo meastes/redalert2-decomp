@@ -4,8 +4,8 @@
     "id": "population-3820",
     "inventory_sha256": "43f0a7f1418852672433a98c8f9e4fd8c2f4523486c39d6b7de99522d44545cf",
     "gaps_sha256": "fe124168a4492470ff9a4eb46d4e36e0bead1982f2de3d93031086f12ceb1621",
-    "historical_population_sha256": "8f86c4f698a91948a400db218280c34b81c1ed666ce1a29ccb36d7e625b4929e",
-    "historical_acceptance_sha256": "693bc0354c7ff7cb1acabde07b1f1ed65aef33875580000757a306572cdd3d2d"
+    "historical_population_sha256": "0c632a0239ff088239964259c9daa0304d96c3bcb4fea8b1eabafe1143dc3762",
+    "historical_acceptance_sha256": "68a8b814f9289eebb015cbe5520018ebe0180fba8b6b6da2574fbcb702816717"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3196,8 +3196,8 @@
     "__imp__GetSystemMetrics@4": 7971804,
     "??0CCFileClass@@QAE@ABVWstring@@@Z": 4624272,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "_malloc": 7874096,
     "?Get_Image_Data@ObjectClass@@UAEPAXXZ": 6105008,
     "?In_Which_Layer@ObjectClass@@UBEHXZ": 6106048,
@@ -9482,7 +9482,7 @@
     "?Mix1@Random3Class@@1PAHA": 8316076,
     "?Mix2@Random3Class@@1PAHA": 8316156,
     "?Waiting@BinkMovieHandle@@UAEXXZ": 5905152,
-    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "?Version_String@WindowsVersionInfo@@QAEPADXZ": 7565120,
     "??0RandomClass@@QAE@I@Z": 6522608,
     "_iswgraph": 7883494,
     "?FUN_00525f60@": 5398368,

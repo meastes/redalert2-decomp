@@ -426,7 +426,7 @@ int __stdcall Main_Options_Proc2(HWND window, UINT message, WPARAM wparam, LPARA
 bool __fastcall Set_Display_Mode(int width, int height)
 {
     Debug_Printf("About to set video mode\n");
-    Point2D old_size(unknown_8523e0, unknown_8523e4);
+    Point2D old_size(VideoModeWidth, VideoModeHeight);
     int red_right = Get_Red_Right();
     int red_left = Get_Red_Left();
     int green_right = Get_Green_Right();
@@ -437,8 +437,8 @@ bool __fastcall Set_Display_Mode(int width, int height)
     Wait_For_Surface_Blit_004961d0();
     if (unknown_flag_851cb0 == true) {
         unknown_window_839640 = Rect(0, 0, width, height);
-        unknown_8523e0 = width;
-        unknown_8523e4 = height;
+        VideoModeWidth = width;
+        VideoModeHeight = height;
         Debug_Printf("VisibleRect: %dx%d\n", width, height);
     } else {
         if (WWMouse) {
@@ -532,7 +532,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
         ((WWMouseClass *)WWMouse)->Calc_Confining_Rect();
     }
     Map.unknown_slot42(tactical);
-    Unknown_Reset_Art_006F33B0(unknown_8523e0, unknown_8523e4);
+    Unknown_Reset_Art_006F33B0(VideoModeWidth, VideoModeHeight);
     Map.Init_IO();
     Map.unknown_slot54(1);
     Map.Reposition_Sidebar();

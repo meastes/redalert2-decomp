@@ -4,8 +4,8 @@
     "id": "population-4091",
     "inventory_sha256": "a1f9a8bae13577d082a40ef750c2619d53b391924c9a1e479cfd653d9d0e15bd",
     "gaps_sha256": "dc4f592883e7e44dff8eef686b939e2dd63d9e18d62a925ff80ce2c10dc5a047",
-    "historical_population_sha256": "b5931038737382deaa65ddfc0c9cc4d490edc23161f656250cf096d1be75ad17",
-    "historical_acceptance_sha256": "f5dfa7cb67c7a37845e8745cad091ebebb869da324c3700df9b039c5eb21cf7f"
+    "historical_population_sha256": "46bef7b1165cb744233500e4cf1b6d814b1ff816be081b7063d039c316d2e801",
+    "historical_acceptance_sha256": "1c498ad7b55cbe1647dc61a0a3f20be57f213aeec05e004ddd14b26fef436f36"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3607,8 +3607,8 @@
     "?Get_String@INIClass@@QBEHABVWstring@@00AAV2@@Z": 5303104,
     "?Load_String@StringTable@@SIPBGPBDPAD0H@Z": 7315136,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "??_7INoticeSink@@6B@": 7974468,
     "??_7INoticeSource@@6B@": 7974460,
     "?What_Am_I@AbstractClass@@UAGHXZ": 4259760,
@@ -11078,7 +11078,7 @@
     "_s_SUN_HLP_007fd094": 8376468,
     "__imp__GetWindowContextHelpId@4": 7971880,
     "__imp__WinHelpA@16": 7971884,
-    "?FUN_00736ea0@": 7564960,
+    "?noop@": 7564960,
     "?FUN_00737b20@": 7568160,
     "?FUN_00784130@": 7881008,
     "_s_gsmallwoo_007d8904": 8227076,

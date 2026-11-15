@@ -4,8 +4,8 @@
     "id": "population-3806",
     "inventory_sha256": "d2a043b267365d8cdade028a4f3a8a1c4388d3521812b702696b327caa594f60",
     "gaps_sha256": "484223bb8d71073075f0d59db97319946bbd591209729e825e264c5cb146060c",
-    "historical_population_sha256": "6af6221cf619200708c7123eea679a6b11c67154ea72bb51bd93c65ff2a6bd50",
-    "historical_acceptance_sha256": "a3297020edfc0935ff45c78efd2bf980559e65d9c1526acf04d81132e0e0a505"
+    "historical_population_sha256": "0a6d3aba0753f94497bfa81aecff9a1ea9135d6dad58024162bec90d0daae735",
+    "historical_acceptance_sha256": "c8cd0bc48594f40b0c85df7e6522958489c9c4ebd0d0014e215d8a98d3b3a882"
   },
   "references": {
     "__imp__RegOpenKeyExA@20": 7970828,
@@ -2527,8 +2527,8 @@
     "?Load@JumpjetLocomotionClass@@UAGJPAUIStream@@@Z": 5438432,
     "?Load@MechLocomotionClass@@UAGJPAUIStream@@@Z": 5845344,
     "?Name@MissionControlClass@@QBEPBDXZ": 5852688,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "__imp__MoveWindow@24": 7971808,
     "?unknown_dialog_a763cc@OwnerDraw@@3PAUHWND__@@A": 10970060,
     "?unknown_5e9bb0@OwnerDraw@@YGHPAUHWND__@@J@Z": 6200240,

@@ -210,10 +210,10 @@ __asm__(".globl _unknown_palette_surface_008523d8\n.set _unknown_palette_surface
 alignas(16) unsigned char ra2_bss_0160[16] __asm__("_unknown_redraw_8523dc");  // 0x008523DC unknown_redraw_8523dc (?unknown_redraw_8523dc@@3_NA)
 __asm__(".globl _unknown_surfaces_restored_008523dc\n.set _unknown_surfaces_restored_008523dc, _unknown_redraw_8523dc\n");  // same address: unknown_surfaces_restored_008523dc
 alignas(16) unsigned char ra2_bss_0161[16] __asm__("_direct_draw_width_008523e0");  // 0x008523E0 direct_draw_width_008523e0 (?direct_draw_width_008523e0@@3HA)
-__asm__(".globl _unknown_8523e0\n.set _unknown_8523e0, _direct_draw_width_008523e0\n");  // same address: unknown_8523e0
+__asm__(".globl _VideoModeWidth\n.set _VideoModeWidth, _direct_draw_width_008523e0\n");  // same address: VideoModeWidth
 __asm__(".globl _unknown_value_8523e0\n.set _unknown_value_8523e0, _direct_draw_width_008523e0\n");  // same address: unknown_value_8523e0
 alignas(16) unsigned char ra2_bss_0162[16] __asm__("_direct_draw_height_008523e4");  // 0x008523E4 direct_draw_height_008523e4 (?direct_draw_height_008523e4@@3HA)
-__asm__(".globl _unknown_8523e4\n.set _unknown_8523e4, _direct_draw_height_008523e4\n");  // same address: unknown_8523e4
+__asm__(".globl _VideoModeHeight\n.set _VideoModeHeight, _direct_draw_height_008523e4\n");  // same address: VideoModeHeight
 __asm__(".globl _unknown_value_8523e4\n.set _unknown_value_8523e4, _direct_draw_height_008523e4\n");  // same address: unknown_value_8523e4
 alignas(16) unsigned char ra2_bss_0163[16] __asm__("_direct_draw_depth_008523e8");  // 0x008523E8 direct_draw_depth_008523e8 (?direct_draw_depth_008523e8@@3HA)
 __asm__(".globl _unknown_depth_8523e8\n.set _unknown_depth_8523e8, _direct_draw_depth_008523e8\n");  // same address: unknown_depth_8523e8
@@ -1303,12 +1303,12 @@ alignas(16) unsigned char ra2_bss_0983[16] __asm__("_DialogStackCount");  // 0x0
 alignas(16) unsigned char ra2_bss_0984[24] __asm__("_unknown_template_size_b25de4");  // 0x00B25DE4 unknown_template_size_b25de4 (?unknown_template_size_b25de4@@3PAJA)
 alignas(16) unsigned char ra2_bss_0985[512] __asm__("_unknown_version_name_b25df0");  // 0x00B25DF0 unknown_version_name_b25df0 (?unknown_version_name_b25df0@@3PADA)
 alignas(16) unsigned char ra2_bss_0986[64] __asm__("_unknown_buffer_b25ef0");  // 0x00B25EF0 unknown_buffer_b25ef0 (?unknown_buffer_b25ef0@@3PADA)
-alignas(16) unsigned char ra2_bss_0987[48] __asm__("_unknown_label_buffer_b25f10");  // 0x00B25F10 unknown_label_buffer_b25f10 (?unknown_label_buffer_b25f10@@3PADA)
-alignas(16) unsigned char ra2_bss_0988[16] __asm__("_unknown_window_section_b25f28");  // 0x00B25F28 unknown_window_section_b25f28 (?unknown_window_section_b25f28@@3PBDB)
-alignas(16) unsigned char ra2_bss_0989[16] __asm__("_unknown_dragging_b25f2c");  // 0x00B25F2C unknown_dragging_b25f2c (?unknown_dragging_b25f2c@@3_NA)
-alignas(16) unsigned char ra2_bss_0990[16] __asm__("_unknown_tree_b25f30");  // 0x00B25F30 unknown_tree_b25f30 (?unknown_tree_b25f30@@3PAUHWND__@@A)
-alignas(16) unsigned char ra2_bss_0991[16] __asm__("_unknown_drag_item_b25f34");  // 0x00B25F34 unknown_drag_item_b25f34 (?unknown_drag_item_b25f34@@3PAXA)
-alignas(16) unsigned char ra2_bss_0992[128] __asm__("_unknown_drag_image_b25f38");  // 0x00B25F38 unknown_drag_image_b25f38 (?unknown_drag_image_b25f38@@3PAXA)
+alignas(16) unsigned char ra2_bss_0987[48] __asm__("_TreeView_Text");  // 0x00B25F10 TreeView_Text (?TreeView_Text@@3PADA)
+alignas(16) unsigned char ra2_bss_0988[16] __asm__("_last_view_ini_section_name");  // 0x00B25F28 last_view_ini_section_name (?last_view_ini_section_name@@3PBDB)
+alignas(16) unsigned char ra2_bss_0989[16] __asm__("_s_dragging");  // 0x00B25F2C s_dragging (?s_dragging@@3_NA)
+alignas(16) unsigned char ra2_bss_0990[16] __asm__("_TreeView_LastHandle");  // 0x00B25F30 TreeView_LastHandle (?TreeView_LastHandle@@3PAUHWND__@@A)
+alignas(16) unsigned char ra2_bss_0991[16] __asm__("_TreeView_DraggedItem");  // 0x00B25F34 TreeView_DraggedItem (?TreeView_DraggedItem@@3PAXA)
+alignas(16) unsigned char ra2_bss_0992[128] __asm__("_TreeView_ImageList");  // 0x00B25F38 TreeView_ImageList (?TreeView_ImageList@@3PAXA)
 alignas(16) unsigned char ra2_bss_0993[16] __asm__("_main_thread_00b25f78");  // 0x00B25F78 main_thread_00b25f78 (?main_thread_00b25f78@@3KA)
 alignas(16) unsigned char ra2_bss_0994[1032] __asm__("_IMEResultString");  // 0x00B25F7C IMEResultString (?IMEResultString@@3PAGA)
 alignas(16) unsigned char ra2_bss_0995[80] __asm__("_ProgramInstance");  // 0x00B26180 ProgramInstance (?ProgramInstance@@3PAXA)

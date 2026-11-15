@@ -2210,16 +2210,16 @@ void __fastcall unknown_5e5150(HWND dialog, bool reverse)
             int phase = Slide_Phase(step - order[total - 1]);
             if (phase == -1) {
                 if (!reverse) {
-                    if (unknown_8523e0 >= unknown_7add6c) point.X += 0x50;
+                    if (VideoModeWidth >= unknown_7add6c) point.X += 0x50;
                 }
                 CC_Draw_Shape(unknown_surface_839958, drawer_c, (reverse ? unknown_shape_ac110c : shape_f0), 0, point, window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             } else if (phase == -2) {
                 if (reverse) {
-                    if (unknown_8523e0 >= unknown_7add6c) point.X += 0x50;
+                    if (VideoModeWidth >= unknown_7add6c) point.X += 0x50;
                 }
                 CC_Draw_Shape(unknown_surface_839958, drawer_c, (reverse ? shape_f0 : unknown_shape_ac110c), 0, point, window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             } else {
-                if (unknown_8523e0 >= unknown_7add6c) point.X += 0x50;
+                if (VideoModeWidth >= unknown_7add6c) point.X += 0x50;
                 CC_Draw_Shape(unknown_surface_839958, drawer_c, shape_f0, phase * dir + base_90, point, window, 0x400, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             }
         }
@@ -2411,7 +2411,7 @@ bool __fastcall Select_Control_Rect_005e6450(HWND dialog,HWND control,Rect *boun
     int id = GetDlgCtrlID(control);
     Rect *selected = 0;
     if (kind == 0x94) {
-        if (unknown_8523e0 < unknown_screen_widths_7add68[1]) return false;
+        if (VideoModeWidth < unknown_screen_widths_7add68[1]) return false;
         if (id == 0x6ea) selected = new Rect(0x1e,0x1a,0x23a,0x87);
         else if (id == 0x6eb) selected = new Rect(0x52,0xbb,0x1d4,0x6c);
         else if (id == 0x6ec) selected = new Rect(0x62,0x12a,0x1bc,0x95);
@@ -2422,7 +2422,7 @@ bool __fastcall Select_Control_Rect_005e6450(HWND dialog,HWND control,Rect *boun
     }
     else if (kind == 0x103) {
         if (id != 0x72b) return false;
-        if (unknown_8523e0 >= unknown_screen_widths_7add68[1]) {
+        if (VideoModeWidth >= unknown_screen_widths_7add68[1]) {
             if (unknown_id_source_a3d290->unknown_2239) selected = new Rect(0x68,0x8e,0x1a8,0xdc);
             else selected = new Rect(0x67,0x82,0x1a8,0xe6);
         } else {
@@ -2432,7 +2432,7 @@ bool __fastcall Select_Control_Rect_005e6450(HWND dialog,HWND control,Rect *boun
     }
     else if (kind == 0xbc7) {
         if (id != 0x72b) return false;
-        if (unknown_8523e0 >= unknown_screen_widths_7add68[1]) {
+        if (VideoModeWidth >= unknown_screen_widths_7add68[1]) {
             if (unknown_id_source_a3d290->unknown_2239) selected = new Rect(0x68,0x8e,0x1a8,0xdc);
             else selected = new Rect(0x67,0x82,0x1a8,0xe6);
         } else {
@@ -2442,26 +2442,26 @@ bool __fastcall Select_Control_Rect_005e6450(HWND dialog,HWND control,Rect *boun
     }
     else if (kind == 0xbc) {
         if (id != 0x72f) return false;
-        if (unknown_8523e0 == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
-        else if (unknown_8523e0 == unknown_screen_widths_7add68[1] || unknown_8523e0 == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
+        if (VideoModeWidth == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
+        else if (VideoModeWidth == unknown_screen_widths_7add68[1] || VideoModeWidth == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
         else return false;
     }
     else if (kind == 0xbd) {
         if (id != 0x72f) return false;
-        if (unknown_8523e0 == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
-        else if (unknown_8523e0 == unknown_screen_widths_7add68[1] || unknown_8523e0 == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
+        if (VideoModeWidth == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
+        else if (VideoModeWidth == unknown_screen_widths_7add68[1] || VideoModeWidth == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
         else return false;
     }
     else if (kind == 0xc2) {
         if (id != 0x72f) return false;
-        if (unknown_8523e0 == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
-        else if (unknown_8523e0 == unknown_screen_widths_7add68[1] || unknown_8523e0 == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
+        if (VideoModeWidth == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
+        else if (VideoModeWidth == unknown_screen_widths_7add68[1] || VideoModeWidth == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
         else return false;
     }
     else if (kind == 0xc9) {
         if (id != 0x72f) return false;
-        if (unknown_8523e0 == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
-        else if (unknown_8523e0 == unknown_screen_widths_7add68[1] || unknown_8523e0 == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
+        if (VideoModeWidth == unknown_screen_widths_7add68[0]) selected = new Rect(0x34,0x4e,0x18c,0x8f);
+        else if (VideoModeWidth == unknown_screen_widths_7add68[1] || VideoModeWidth == unknown_screen_widths_7add68[2]) selected = new Rect(0x84,0x8a,0x18c,0x8f);
         else return false;
     }
     else return false;
@@ -3142,8 +3142,8 @@ void __fastcall unknown_5e9390(HWND window, Point2D const &size)
     RECT rect;
     GetWindowRect(parent, &parent_rect);
     GetWindowRect(window, &rect);
-    MoveWindow(window, (unknown_8523e0 - size.X) / 2 - parent_rect.left + rect.left,
-               (unknown_8523e4 - size.Y) / 2 - parent_rect.top + rect.top, rect.right - rect.left,
+    MoveWindow(window, (VideoModeWidth - size.X) / 2 - parent_rect.left + rect.left,
+               (VideoModeHeight - size.Y) / 2 - parent_rect.top + rect.top, rect.right - rect.left,
                rect.bottom - rect.top, FALSE);
 }
 
@@ -3208,8 +3208,8 @@ BOOL __stdcall unknown_5e9bb0(HWND window, LPARAM lparam)
 // Sizes a dialog to the movie frame and moves its controls from old_size by 0x005E9BB0 (0x005E9F00).
 void __fastcall Unknown_005E9F00(HWND dialog, Point2D *old_size)
 {
-    int width = unknown_8523e0;
-    int height = unknown_8523e4;
+    int width = VideoModeWidth;
+    int height = VideoModeHeight;
     MoveWindow(dialog, 0, 0, width, height, 0);
     OwnerDraw::unknown_dialog_a763cc = dialog;
     LPARAM param = (LPARAM)old_size;
@@ -3805,13 +3805,13 @@ void __fastcall unknown_5e9410(HWND window)
         }
     } else if (kind == 0x103) {
         if (id == 0x6f3 || id == 0x6f4 || id == 0x69f || id == 0x6f6 || id == 0x6ef || id == 0x6f1 || id == 0x6f0 || id == 0x6f2) {
-            if (unknown_8523e0 >= unknown_7add6c) {
+            if (VideoModeWidth >= unknown_7add6c) {
                 y -= (unknown_7add78 - unknown_screen_heights_7add74[0]) / 2;
             }
         }
     } else if (kind == 0xbc7) {
         if (id == 0x733 || id == 0x735 || id == 0x732 || id == 0x3ea || id == 0x73c || id == 0x411 || id == 0x412 || id == 0x73d || id == 0x419 || id == 0x41a || id == 0x73e || id == 0x6a3 || id == 0x6a4 || id == 0x73f || id == 0x6a5 || id == 0x6a7 || id == 0x740 || id == 0x6a6 || id == 0x6a8 || id == 0x736 || id == 0x73a || id == 0x73b || id == 0x737 || id == 0x739 || id == 0x738) {
-            if (unknown_8523e0 >= unknown_7add6c) {
+            if (VideoModeWidth >= unknown_7add6c) {
                 y -= (unknown_7add78 - unknown_screen_heights_7add74[0]) / 2;
             }
         }
@@ -7521,11 +7521,11 @@ void __fastcall unknown_draw_dialog_back_5fee70(HWND window)
                 to.Y -= screen.top;
                 int width = back->Get_Width();
                 int height = back->Get_Height();
-                if (unknown_8523e0 > width) {
-                    from.X -= (unknown_8523e0 - width) / 2;
+                if (VideoModeWidth > width) {
+                    from.X -= (VideoModeWidth - width) / 2;
                 }
-                if (unknown_8523e4 > height) {
-                    from.Y -= (unknown_8523e4 - height) / 2;
+                if (VideoModeHeight > height) {
+                    from.Y -= (VideoModeHeight - height) / 2;
                 }
                 surface->Copy_From(to, *back, from, false, true);
             }
@@ -7785,10 +7785,10 @@ void __fastcall unknown_move_window_600120(HWND window, int x, int y)
 {
     RECT screen;
     RECT rect;
-    screen.right = unknown_8523e0;
+    screen.right = VideoModeWidth;
     screen.left = 0;
     screen.top = 0;
-    screen.bottom = unknown_8523e4;
+    screen.bottom = VideoModeHeight;
     ClientToScreen(MainWindow, (POINT *)&screen.left);
     ClientToScreen(MainWindow, (POINT *)&screen.right);
     GetWindowRect(window, &rect);

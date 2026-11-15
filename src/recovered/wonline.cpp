@@ -3419,7 +3419,7 @@ bool __fastcall Join_Game_Channel_00745780(WOL::Channel const *channel,bool obse
     if(!Can_Join_Channel_00755cd0(channel,true,observer)) return false;
     unsigned int mode=channel->unknown_20;
     int maximum=(mode&0x400)?800:((mode&0x200)?640:1024);
-    if(unknown_8523e0>maximum) {
+    if(VideoModeWidth>maximum) {
         {
             WideString warning((mode&0x400)?
                 StringTable::Load_String(wol_screen_800_label_7fe8b8,0,wol_source_file_007fd62c,0x279f):
@@ -3434,7 +3434,7 @@ bool __fastcall Join_Game_Channel_00745780(WOL::Channel const *channel,bool obse
                 }
             }
         }
-        if(unknown_8523e0>maximum) return false;
+        if(VideoModeWidth>maximum) return false;
     }
     Wstring password;
     // The external WOL channel flags occupy the second DWORD of this still-flat field.
@@ -3518,7 +3518,7 @@ inline void Reset_Session_Players()
 bool __fastcall Host_Game_007459a0()
 {
     Wstring password;
-    if(unknown_8523e0>=0x400) unknown_session_a3d298.WOLLimitResolution=false;
+    if(VideoModeWidth>=0x400) unknown_session_a3d298.WOLLimitResolution=false;
     CreateGameDialogControl control(unknown_session_a3d298.WOLLimitResolution,unknown_a72c68==1);
     unknown_b2ac04=false;
     if(Is_Online_Session()) wol_max_players_b2abdc=2;
@@ -3554,7 +3554,7 @@ bool __fastcall Host_Game_007459a0()
         channel.unknown_14=control.unknown_10;
         if(control.unknown_11) channel.unknown_20|=0x100;
         unknown_session_a3d298.WOLLimitResolution=control.unknown_12;
-        if(control.unknown_12) channel.unknown_20|=unknown_8523e0==800?0x400:0x200;
+        if(control.unknown_12) channel.unknown_20|=VideoModeWidth==800?0x400:0x200;
     }
     channel.unknown_20+=unknown_b2abec;
     Leave_Game_Channel(0xc0,false);
@@ -4524,7 +4524,7 @@ long __stdcall Wonline_Create_Game_Dialog_00748e10(HWND window,UINT message,WPAR
         if((unknown_game_mode_a3d298!=4 || unknown_a3d2a4!=2) && (int)unknown_squad_id_b2abfc<1)
             EnableWindow(GetDlgItem(window,0x66c),0);
         HWND resolution=GetDlgItem(window,0x71e);
-        bool high_resolution=unknown_8523e0>=1024;
+        bool high_resolution=VideoModeWidth>=1024;
         EnableWindow(resolution,!high_resolution);
         SendMessageA(resolution,0xf1,control->unknown_12 && !high_resolution ? 1:0,0);
         HWND unknown_option=GetDlgItem(window,0x71f);
@@ -9891,7 +9891,7 @@ int __fastcall Start_Quick_Match_00759e20()
     }
     unknown_b2abd9=false;
     Set_Matchmaking_State(1,-1,0);
-    if(unknown_8523e0>640) {
+    if(VideoModeWidth>640) {
         WideString query(unknown_session_a3d298.Type==4&&unknown_a3d2a4==2?
             StringTable::Load_String(wol_wdt_resolution_7ffe14,0,wol_source_file_007fd62c,0x64d8):
             StringTable::Load_String(wol_quick_resolution_7ffdf4,0,wol_source_file_007fd62c,0x64d9));
@@ -10132,7 +10132,7 @@ bool __fastcall Unknown_0075a920()
     options+=request_match_rating_option_007ffef4;
     options+=Wstring_From_Integer(Get_Performance_Profile());
     options+=request_match_resolution_option_007ffeec;
-    options+=Wstring_From_Integer(unknown_8523e0);
+    options+=Wstring_From_Integer(VideoModeWidth);
     NetNumType net;
     NetNodeType node;
     unsigned short socket;

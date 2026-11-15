@@ -425,7 +425,7 @@ rc_ptr<Campaign> const &__fastcall Previous_WDT_Campaign_00769680();
 
 int __fastcall WDT_Setup_Game_00768e90(bool first_time)
 {
-    if (unknown_8523e0 > 640) {
+    if (VideoModeWidth > 640) {
         WideString text(StringTable::Load_String("WOL:WDTResolutionQuery", 0, "D:\\Ra2\\WorldDom.cpp", 385));
         if (Message_Box_005c3230(text.Get(), 4, Unknown_0073e100, true) != 6) {
             return false;

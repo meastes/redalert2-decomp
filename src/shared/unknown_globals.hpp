@@ -47,8 +47,8 @@ extern Surface *unknown_surface_839958;  // 0x00839958 background
 extern Surface *unknown_surface_83995c;  // 0x0083995C current drawing surface
 extern Surface *unknown_surface_839964;  // 0x00839964 the surface Render composes
 extern bool unknown_flag_839c4c;  // 0x00839C4C
-extern int unknown_8523e0;  // 0x008523E0 VQA frame width (hypothesis)
-extern int unknown_8523e4;  // 0x008523E4 VQA frame height (hypothesis)
+extern int VideoModeWidth;  // 0x008523E0 VQA frame width (hypothesis)
+extern int VideoModeHeight;  // 0x008523E4 VQA frame height (hypothesis)
 extern bool unknown_flag_852fd7;  // 0x00852FD7
 extern HouseClass *unknown_player_a35db4;  // 0x00A35DB4 the player's house
 // A flag at 0x00A3D548 (radar: with the player's +0x13D, forces mode 1; no cheering while set;

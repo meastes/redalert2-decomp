@@ -4,8 +4,8 @@
     "id": "population-3701",
     "inventory_sha256": "d1c807fab9a78362b422c6ddb86d8f893b4d837fab7b00ae971a702769a86120",
     "gaps_sha256": "268bb79ce2f9021902d21e3b6f42af2c7dc5ed11e6dbb390d94a5b3edf913b3c",
-    "historical_population_sha256": "42505781378f2775031c7ff3e7e2289600c48e2a2993eb28d5f8935388f7e1ff",
-    "historical_acceptance_sha256": "d7d97502bcd01ce8ea28b1d359835ac88272c8347ad29b1bf3d7dc090ff7956b"
+    "historical_population_sha256": "106b6a87ff419ed37efaf5689549c9274af6642eb67ff555199d9d8a75c77338",
+    "historical_acceptance_sha256": "cdb06fb5073a19b59024c8adac1c71b6da265ecb82bacbbd2f2e11ff034f2b05"
   },
   "references": {
     "_unknown_static_rect": 10754000,
@@ -2487,8 +2487,8 @@
     "?Load@JumpjetLocomotionClass@@UAGJPAUIStream@@@Z": 5438432,
     "?Load@MechLocomotionClass@@UAGJPAUIStream@@@Z": 5845344,
     "?Name@MissionControlClass@@QBEPBDXZ": 5852688,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "__imp__MoveWindow@24": 7971808,
     "__imp__InvalidateRect@12": 7971988,
     "__imp__UpdateWindow@4": 7971948,

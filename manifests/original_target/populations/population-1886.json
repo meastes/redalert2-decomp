@@ -4,8 +4,8 @@
     "id": "population-1886",
     "inventory_sha256": "481c0a5d3bb8312204e906f1987c3260a3cdbe840c5c715b9e2dc49a0df76f2c",
     "gaps_sha256": "82b45117a2fe70c78ec83081a058887aa64d19777e11d604be503aac15ebf8c2",
-    "historical_population_sha256": "33df64df703c3fca6894926c8dbfe4c5c0412ebd72922c9c2c34d651ebb65858",
-    "historical_acceptance_sha256": "c96ded0ffd4c723183529b2b5130190d76e4273b996cdaccc27f0663d530f1ab"
+    "historical_population_sha256": "28ba0a0da21977a643ef8d5099d94dab506dc6e1decf81b15cfd084962f3e4a6",
+    "historical_acceptance_sha256": "cb8f4dda1ffd7187873f68e87d39e6dfe9c37d2cfadf8c7bd5b366b957991100"
   },
   "references": {
     "_unknown_empty_rect": 8728704,
@@ -2899,8 +2899,8 @@
     "??1WinModemClass@@UAE@XZ": 7553392,
     "??0AbstractClass@@QAE@XZ": 4259600,
     "?VerNum@@3VVersionClass@@A": 10751112,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "__imp__MoveWindow@24": 7971808,
     "__imp__InvalidateRect@12": 7971988,
     "__imp__UpdateWindow@4": 7971948,

@@ -323,8 +323,8 @@ void ScrollClass::Edge_Scroll_00669EC0(Point2D const &xy)
             if (at_screen_edge) {
                 player_scrolled = true;
 
-                int width = unknown_8523e0;
-                int height = unknown_8523e4;
+                int width = VideoModeWidth;
+                int height = VideoModeHeight;
 
                 static double edge_x = 0.16;
                 static double edge_y = 0.21;
@@ -593,18 +593,18 @@ void ScrollClass::Scroll_Coast(Point2D const &xy)
         if (dx == 0) {
             if (unknown_4f20.X == 0) {
                 dx = -1;
-            } else if (unknown_4f20.X >= unknown_8523e0 - 1) {
+            } else if (unknown_4f20.X >= VideoModeWidth - 1) {
                 dx = 1;
             }
         }
         if (dy == 0) {
             if (unknown_4f20.Y == 0) {
                 dy = -1;
-            } else if (unknown_4f20.Y >= unknown_8523e4) {
+            } else if (unknown_4f20.Y >= VideoModeHeight) {
                 dy = 1;
             }
         }
-        if ((unknown_4f20.X < 10 && dx < 0) || (unknown_4f20.X > unknown_8523e0 - 10 && dx > 0)) {
+        if ((unknown_4f20.X < 10 && dx < 0) || (unknown_4f20.X > VideoModeWidth - 10 && dx > 0)) {
             if (dx < 0 && dx > -5) {
                 dx = -5;
             }
@@ -613,7 +613,7 @@ void ScrollClass::Scroll_Coast(Point2D const &xy)
             }
             dx *= 4;
         }
-        if ((unknown_4f20.Y < 10 && dy < 0) || (unknown_4f20.Y > unknown_8523e4 - 10 && dy > 0)) {
+        if ((unknown_4f20.Y < 10 && dy < 0) || (unknown_4f20.Y > VideoModeHeight - 10 && dy > 0)) {
             if (dy < 0 && dy > -5) {
                 dy = -5;
             }

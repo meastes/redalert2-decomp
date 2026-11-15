@@ -4,8 +4,8 @@
     "id": "population-4319",
     "inventory_sha256": "4561fef15881a174280f664c3da69f3572b0f40d6a57ded4209ce7b31878aea1",
     "gaps_sha256": "0baa7bda5ebef6d6cf568fdefef66cf30ee0a1eb39d972a92747e8da2522eecb",
-    "historical_population_sha256": "5b882f8821fd95ce113d7892eca85f812528d6ae6dd5260eedd3a03396633805",
-    "historical_acceptance_sha256": "097237d22509262bfbc6ea4b0faf6d7ff028ba25751f043f1784e7284c61f1e6"
+    "historical_population_sha256": "88f0cf6f4896b474df3cddacba8a2368d786ec6760920244859674bb30e081dd",
+    "historical_acceptance_sha256": "45c992bb77ba166ae9023d9343cb7ed23641348a110e9c02366f7158989c5ddc"
   },
   "references": {
     "Unknown_0073FEE0": 7601888,
@@ -3483,8 +3483,8 @@
     "?Load@JumpjetLocomotionClass@@UAGJPAUIStream@@@Z": 5438432,
     "?Load@MechLocomotionClass@@UAGJPAUIStream@@@Z": 5845344,
     "?Name@MissionControlClass@@QBEPBDXZ": 5852688,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "__imp__MoveWindow@24": 7971808,
     "?unknown_dialog_a763cc@OwnerDraw@@3PAUHWND__@@A": 10970060,
     "?unknown_5e9bb0@OwnerDraw@@YGHPAUHWND__@@J@Z": 6200240,
@@ -7683,7 +7683,7 @@
     "?unknown_5e12a0@OwnerDraw@@YIHPAUHWND__@@0@Z": 6165152,
     "?Clear@AStarClass@@QAEXXZ": 4357776,
     "?Draw_Overlay_Shadow@CellClass@@QAEXABUPoint2D@@ABVRect@@@Z": 4671536,
-    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "?Version_String@WindowsVersionInfo@@QAEPADXZ": 7565120,
     "??0HashString@@QAE@PBD@Z": 5116224,
     "??8HashString@@QBE_NABV0@@Z": 5116400,
     "??9HashString@@QBE_NABV0@@Z": 5116480,

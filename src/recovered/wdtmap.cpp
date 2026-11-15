@@ -175,8 +175,8 @@ void Map::Load(INIClass &ini, MSEngine *engine, int unknown3)
     Wstring faction_section;
     ini.Get_String(map_section, Faction_Name(unknown_10), unknown_string_83c55c, faction_section);
     Wstring art;
-    bool found = ini.Get_String(faction_section, "Art_" + Wstring_From_Integer(unknown_8523e0), unknown_string_83c55c, art) > 0;
-    if (unknown_8523e0 > 800 && !found) {
+    bool found = ini.Get_String(faction_section, "Art_" + Wstring_From_Integer(VideoModeWidth), unknown_string_83c55c, art) > 0;
+    if (VideoModeWidth > 800 && !found) {
         ini.Get_String(faction_section, "Art_800", unknown_string_83c55c, art);
     }
     Point2D size(640, 400);
@@ -602,7 +602,7 @@ void __fastcall unknown_write_wdtmap_ini_72a880(Wstring const &prefix, Wstring c
     int i = 0;
     while (cursor) {
         Wstring section = Wstring_Join(prefix, Wstring_From_Integer(i, 2));
-        Wstring number = Wstring_From_Integer(unknown_8523e0);
+        Wstring number = Wstring_From_Integer(VideoModeWidth);
         ini.Put_Point(section, Wstring("Target_") + number, To_Point(centroids[i].Average()));
         ++cursor;
         i++;
