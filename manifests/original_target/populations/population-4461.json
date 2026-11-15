@@ -4,8 +4,8 @@
     "id": "population-4461",
     "inventory_sha256": "6a0aea991343e88e56bf9a8532a40b4ab311c1fd06044b2b25deddfb2e215aea",
     "gaps_sha256": "1014b51efbf8d8242410f02f87237f3b519c2c5f4ddf0e0fc433fb608faa6aeb",
-    "historical_population_sha256": "cdc93bc653f86521e2e5e8754330f977a64b1a65d9a4dd2e3195ef4b8b04a7b1",
-    "historical_acceptance_sha256": "bfe409057304dd1a446d9c8df3034065fd3ef704c2efa17fbbc9fa6e58842ddc"
+    "historical_population_sha256": "b4bb89b470536e57aabc5431136d3690a7ba635e95e2b0c24a2fb31d37b0305c",
+    "historical_acceptance_sha256": "0304ebf95c778e33f69127170e07b3643fb212994745270023b6b742801ce16b"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -8472,8 +8472,8 @@
     "??_GMSOverlayAnim@@UAEPAXI@Z": 5963104,
     "??_GMSFont@@UAEPAXI@Z": 5981808,
     "??1MSFont@@UAE@XZ": 5980016,
-    "?FUN_005b8ec0@Owner_005b8ec0@seed_005b8ec0@@QAEPAIE@Z": 6000320,
-    "_PTR_FUN_007a72b0": 8024752,
+    "?MultiplayerGameMode_InitializerBase_Scalar_Deleting_Destructor_005b8ec0@Owner_005b8ec0@seed_005b8ec0@@QAEPAIE@Z": 6000320,
+    "_MultiplayerGameMode_InitializerBase_VTable_007a72b0": 8024752,
     "?operator_delete_00781d3b@seed_005b8ec0@@YAXI@Z": 7871803,
     "??_GObjectClass@@UAEPAXI@Z": 6116672,
     "?Set_Wide_Text_00600510@Owner_00600510@seed_00600510@@QAEXPAF@Z": 6292752,
