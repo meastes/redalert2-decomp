@@ -162,9 +162,12 @@ cause.
   src/coopcamp.cpp line 17 includes geometry.h) screens exact, but population-3596, which holds
   the emitter, also holds coopcamp split rows (0x0048E210, 0x004904A0) whose object then emits a
   .CRT$XCU of its own. Whole compile groups do not move.
+- **motlib (0x0059D590-0x0059D760, 13 rows) joined** with its include block (shape_file.hpp,
+  unknown_geometry.hpp; the YR twin src/motlib.cpp lines 7-8 include geometry.h and rect.h). Its
+  table's other copy of the statics (0x00852600-0x00852948) was stale: no motlib row relocates to
+  it (ruling 2), so it was not a hidden unit.
 - Still refused: jumpjet and vanim (the group's emitter does not compile placed in the
-  module), voxdrsys (no twin citation for its include block), motlib (its own code binds another
-  copy of the statics, 0x00852618: a hidden unit), subtitle (five headers, not one statics
+  module), voxdrsys (no twin citation for its include block), subtitle (five headers, not one statics
   include), globals (files with several rows).
 
 ## Runs
