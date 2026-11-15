@@ -28,7 +28,8 @@ execute_process(
 if(ra2_yr_rc)
   message(FATAL_ERROR "yr_units.py failed")
 endif()
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+file(GLOB ra2_yr_appends "${CMAKE_CURRENT_SOURCE_DIR}/yr/glue/*.inc")   # fixups.json "append" files
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${ra2_yr_appends}
   "${CMAKE_CURRENT_SOURCE_DIR}/yr/fixups.json" "${CMAKE_CURRENT_SOURCE_DIR}/yr/tools/yr_units.py"
   "${CMAKE_CURRENT_SOURCE_DIR}/yr/tools/yr_sdk.py")
 include("${RA2_NATIVE_YR_GEN}/units.cmake")
