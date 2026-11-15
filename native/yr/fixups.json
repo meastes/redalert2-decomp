@@ -100,8 +100,8 @@
   {
    "file": "src/teleport.cpp",
    "old": "bool bridge = cptr->Is_Bridge_Here;",
-   "new": "bool bridge = cptr->Is_Bridge_Here(); /* native: see fixups.json */",
-   "why": "The text names the member function without calling it; ISO C++ refuses. NOT VERIFIED against the original bytes: the call is the evident intent (TibSun's teleport.cpp tests the cell's bridge state); if VC6 compiled the bare name as always true, this differs where a teleporting unit lands beside a bridge. Recorded as a known difference to check."
+   "new": "bool bridge = true; /* native: VC6 took the bare member name as true (no call in gamemd.exe) */",
+   "why": "The text names CellClass::Is_Bridge_Here without calling it; ISO C++ refuses. Checked against gamemd.exe 1.001 (lane Y2): the matched TeleportLocomotionClass function 0x00718260 makes no call to Is_Bridge_Here (0x00483610), so VC6 compiled the bare name as a true constant; natively the flag is true, as there."
   },
   {
    "file": "src/animtype.cpp",
@@ -148,12 +148,6 @@
    "file": "src/wolpersonainformation2.cpp",
    "skip_unit": true,
    "why": "Westwood Online persona data (Internet play; also needs ATL), as above."
-  },
-  {
-   "file": "src/winstub.cpp",
-   "old": "wndclass.lpfnWndProc = Windows_Procedure;",
-   "new": "wndclass.lpfnWndProc = (WNDPROC)Windows_Procedure;",
-   "why": "Windows_Procedure takes UINT/LONG message parameters (VC6 Win32) and hands them on by reference (Map.Message_Handler); the class registration casts it to the Win64 WNDPROC. KNOWN LIMIT: a message that carries a pointer in lParam reaches it cut to 32 bits; the port's messages to the game window carry values (the RA2 native tree passes the same messages)."
   },
   {
    "file": "src/teleport.cpp",
