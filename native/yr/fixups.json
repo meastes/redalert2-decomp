@@ -679,6 +679,11 @@
    "old": "extern int RadarAnimShape;",
    "new": "extern class SHPStruct * RadarAnimShape;",
    "why": "radar.cpp declares the radar animation shape (an SHPStruct * that txtlabel2.cpp loads) as int; natively the int read takes only the pointer's low half (lane Y3)."
+  },
+  {
+   "file": "src/drive.cpp",
+   "append": "drive_native.inc",
+   "why": "DriveLocomotionClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
   }
  ]
 }
