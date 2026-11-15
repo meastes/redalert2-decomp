@@ -1559,3 +1559,203 @@ timer:
 	}
 	return TRUE;
 }
+
+// FUN_0060B950, YR 0x0060B950 (1,895 bytes, unmatched in ra2-decomp): the per-dialog nudges of a
+// control's position after the layout pass (a pixel or a few in the listed dialogs, the 0x103
+// dialog's typed lines by the render height), moving the control only when one applied.
+// Transcribed from gamemd.exe's tables.
+int __fastcall Is_Owner_Draw_Subset_Message(unsigned int message);
+namespace Drawing { extern int RenderWidth; }
+extern int DAT_007F5BE4;
+extern int DAT_007F5BF0;
+
+namespace {
+bool YR_In(int value, int const *list, int count)
+{
+	for (int index = 0; index < count; index++) {
+		if (list[index] == value) {
+			return true;
+		}
+	}
+	return false;
+}
+}
+#define YR_IN(value, ...) ([&]() { static int const list_[] = {__VA_ARGS__}; return YR_In((value), list_, ARRAY_SIZE(list_)); }())
+
+void __fastcall FUN_0060B950(HWND window)
+{
+	HWND parent = GetParent(window);
+	RECT parent_rect;
+	RECT rect;
+	GetWindowRect(parent, &parent_rect);
+	GetWindowRect(window, &rect);
+	int x = rect.left - parent_rect.left;
+	int y = rect.top - parent_rect.top;
+	int w = rect.right - rect.left;
+	int h = rect.bottom - rect.top;
+	int const x0 = x, y0 = y, w0 = w, h0 = h;
+
+	int type = YR_Dialog_Type(parent);
+	int id = GetDlgCtrlID(window);
+	bool listed = YR_IN(type, 0x10C, 0x94, 0xA3, 0x73, 0xD8, 0xBBB, 0xF5, 0x105, 0xE2, 0xD5, 0x2B5, 0xB7, 0x2B4, 0xBC7, 0x101, 0x129,
+		0xBC6, 0xD7, 0x108, 0xBC, 0xBD, 0xBB, 0xB5, 0xBBA, 0xFF, 0x6B, 0x100, 0x102, 0xB8, 0xD6, 0x103);
+
+	if ((listed || Is_Owner_Draw_Subset_Message(type)) && id == 0x694) {
+		if (listed) {
+			if (Session.FUN_0069BBE0()) {
+				return;
+			}
+			if (YR_IN(type, 0xBC, 0xBD, 0x102, 0xC2, 0xC9, 0xBC6, 0x105, 0x6B, 0x113)) {
+				y++;
+			} else {
+				h++;
+				y += 7;
+			}
+		} else if (YR_IN(type, 0x125, 0xE7, 0x116, 0x11D, 0x11C, 0x114, 0x2BC, 0x109, 0x10F, 0x117, 0xE6, 0xF3, 0xF4, 0x10E, 0x112)) {
+			y += 2;
+		} else {
+			return;
+		}
+	} else if (type == 0x102) {
+		if (id == 0x50C) {
+			y--;
+		} else if (YR_IN(id, 0x54E, 0x693, 0x696, 0x69A)) {
+			x--;
+		} else if (id == 0x6A0) {
+			x++;
+			w++;
+		} else {
+			return;
+		}
+	} else if (type == 0xBB) {
+		if (id != 0x540) {
+			return;
+		}
+		w--;
+	} else if (type == 0xBC || type == 0xBD) {
+		if (id == 0x53F) {
+			w++;
+		} else if (id == 0x54F || id == 0x402) {
+			y--;
+		} else if (YR_IN(id, 0x54E, 0x3E8, 0x54D, 0x69A)) {
+			x--;
+		} else {
+			return;
+		}
+	} else if (type == 0x103) {
+		if (!YR_IN(id, 0x6F3, 0x6F4, 0x69F, 0x6F6, 0x6EF, 0x6F1, 0x6F0, 0x6F2) || Drawing::RenderWidth < DAT_007F5BE4) {
+			return;
+		}
+		y += 10 - (DAT_007F5BF0 - DAT_007F5BEC) / 2;
+	} else if (type == 0x108) {
+		if (YR_IN(id, 0x793, 0x794, 0x792, 0x795)) {
+			y++;
+		}
+		if (YR_IN(id, 0x797, 0x796, 0x798)) {
+			y += 2;
+		}
+		if (YR_IN(id, 0x790, 0x791, 0x78F, 0x792, 0x793, 0x794, 0x795, 0x796, 0x797, 0x798)) {
+			x++;
+		}
+	} else if (type == 0x113) {
+		if (id == 0x768) {
+			x++;
+		} else if (id == 0x53F) {
+			w--;
+		} else {
+			return;
+		}
+	} else if (type == 0x10E) {
+		if (id != 0x79F) {
+			return;
+		}
+		x++;
+	} else {
+		return;
+	}
+	if (x != x0 || y != y0 || w != w0 || h != h0) {
+		MoveWindow(window, x, y, w, h, FALSE);
+	}
+}
+
+// FUN_0060C0C0, YR 0x0060C0C0 (987 bytes, unmatched in ra2-decomp): UpdateControlPosition's
+// per-control callback (lparam: the layout offset). From gamemd.exe's code: each control of the
+// current dialog is placed by the first layout rule that claims it (FUN_00608500's explicit
+// rectangle, the owner-drawn or plain FUN_00608CD0 / FUN_00609730 groups, the tooltip bar 0x695,
+// the 0xE2 dialog's 0x71D, the listed dialogs' FUN_0060B7A0), else kept where it is relative to
+// its parent; then FUN_0060B950 applies the dialog's nudges.
+bool __fastcall FUN_00608500(HWND parent, HWND child, Rect *out);
+void __fastcall FUN_0060AF50(HWND window, RECT *rect);
+bool __fastcall FUN_00608CD0(HWND parent, HWND child);
+bool FUN_00609730(HWND dialog, HWND control);
+void __fastcall FUN_0060B000(HWND window, Point2D const &size);
+void __fastcall FUN_0060B1D0(HWND window, Point2D const &size);
+void __fastcall FUN_0060B350(HWND window);
+void __fastcall FUN_0060B420(HWND window);
+void __fastcall FUN_0060B550(HWND window);
+void __fastcall FUN_0060B610(HWND window);
+void __fastcall FUN_0060B7A0(HWND window);
+bool Is_Owner_Draw_Message(unsigned int msg);
+
+BOOL CALLBACK FUN_0060C0C0(HWND window, LPARAM lparam)
+{
+	HWND parent = GetParent(window);
+	if (OwnerDraw::CurrentDialogHwnd != parent) {
+		return TRUE;
+	}
+	Point2D const &offset = *(Point2D const *)lparam;
+
+	Rect rect(0, 0, 0, 0);
+	if (FUN_00608500(parent, window, &rect)) {
+		FUN_0060AF50(window, (RECT *)&rect);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	bool owner_drawn = (GetWindowLong(window, GWL_STYLE) & BS_OWNERDRAW) == BS_OWNERDRAW;
+	OwnerDraw::WinData *data = Find_Data(window);
+	if (owner_drawn && data != NULL && data->Dialog.ControlType == 0 && FUN_00608CD0(parent, window)) {
+		FUN_0060B000(window, offset);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	if (FUN_00608CD0(parent, window)) {
+		FUN_0060B1D0(window, offset);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	data = Find_Data(window);
+	if (owner_drawn && data != NULL && data->Dialog.ControlType == 0 && FUN_00609730(parent, window)) {
+		FUN_0060B350(window);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	if (FUN_00609730(parent, window)) {
+		FUN_0060B420(window);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	int type = YR_Dialog_Type(parent);
+	int id = GetDlgCtrlID(window);
+	if (Is_Owner_Draw_Message(type) && id == 0x695) {
+		FUN_0060B550(window);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	if (type == 0xE2 && id == 0x71D) {
+		FUN_0060B610(window);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	if (YR_IN(type, 0xB7, 0x2B4, 0xBBB, 0xF5, 0x2B5, 0xB8, 0xA3, 0xB6, 0x10C, 0x73, 0xFF, 0xEA)) {
+		FUN_0060B7A0(window);
+		FUN_0060B950(window);
+		return TRUE;
+	}
+	RECT parent_rect;
+	RECT where;
+	GetWindowRect(GetParent(window), &parent_rect);
+	GetWindowRect(window, &where);
+	MoveWindow(window, where.left - parent_rect.left, where.top - parent_rect.top, where.right - where.left, where.bottom - where.top, FALSE);
+	FUN_0060B950(window);
+	return TRUE;
+}
