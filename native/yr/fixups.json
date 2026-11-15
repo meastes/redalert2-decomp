@@ -310,6 +310,21 @@
    "file": "src/techtype.cpp",
    "append": "techtype_native.inc",
    "why": "TechnoTypeClass::TechnoTypeClass(char const *, SpeedType) (0x00710AF0) is unmatched in the YR tree; a native draft from gamemd.exe's stores mapped to the tree's field offsets (lane Y3)."
+  },
+  {
+   "file": "src/multiplayer.cpp",
+   "append": "multiplayer_native.inc",
+   "why": "The game-mode initialisers' Allocate members (gamemd.exe's vtable slots hold the tree's __stdcall Allocate_MP* functions) call those functions (lane Y3)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "append": "ownrdraw_native.inc",
+   "why": "UI::StandardWndProc (0x00622B50) and the other unmatched owner-draw functions the menus reach; native drafts from gamemd.exe's code and the RA2 tree's counterparts (lane Y3)."
+  },
+  {
+   "file": "src/srfcache.cpp",
+   "append": "pcx_native.inc",
+   "why": "Read_PCX_File (0x00630310) is unmatched in the YR tree; TibSun's text (gamemd.exe repeats it), adopted with attribution (lane Y3)."
   }
  ]
 }
