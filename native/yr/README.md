@@ -99,11 +99,11 @@ twin `src/recovered/voxel.cpp` Unknown_00718060).
   (a constructor's stores by field), `tools/yr_run.sh` (a run with window dumps).
 
 Run: the "Yuri's Revenge" main menu shows (Single Player, Internet, Network, Movies & Credits,
-Options, Exit Game, Version 1.001) and Main_Menu's loop runs. Link closure: 343 entries.
+Options, Exit Game, Version 1.001) with its TV movie playing, and Main_Menu's loop runs. Link closure: 343 entries.
 
 ## Next
 
-1. The menu movie (runs here with RA2_NATIVE_MOVIE_SKIP=1) and the buttons' targets: each submenu
+1. The buttons' targets (input not yet exercised; the runs are unattended): each submenu
    will stop at its unmatched handlers (ListBoxHandler 14.7 KB, ComboBoxHandler 6.9 KB,
    ComboDropWindowHandler 7.6 KB, SysTabHandler, NewEditHandler, PrepareDialogChildControls,
    UI::RegisterWindow; RA2 counterparts in native/link/behaviour_m14_ownerdraw.cpp).
