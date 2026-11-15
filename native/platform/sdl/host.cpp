@@ -1459,10 +1459,16 @@ bool fill_menu_bands(float density)
 // in the picture, laid over it at the picture's scale (the regions' too, so with Map zoom the units
 // are sharper, not only larger). hd_argb is the overlay at twice the picture's size, transparent
 // but where a unit's 2x pixels show; each new picture clears the box it wrote last and writes the new.
-extern "C" __attribute__((weak)) int ra2_hd_overlay(const void *, int, int, int, uint32_t *, int box[4]) { return 0; }
+extern "C" __attribute__((weak)) int ra2_hd_overlay(const void *, int, int, int, uint32_t *, int (*)[4], int, int *count)
+{
+    *count = 0;
+    return 0;
+}
 SDL_Texture *hd_texture = nullptr;
 std::vector<uint32_t> hd_argb;
-int hd_w = 0, hd_h = 0, hd_box[4] = {0, 0, 0, 0};
+int hd_w = 0, hd_h = 0;
+constexpr int kHdAreas = 64;
+int hd_areas[kHdAreas][4], hd_area_count = 0;   // the areas written last (1x pixels: x, y, w, h)
 bool hd_shown = false;
 void hd_update(const void *pixels, int width, int height, int pitch)
 {
@@ -1473,36 +1479,30 @@ void hd_update(const void *pixels, int width, int height, int pitch)
         hd_argb.assign((size_t)width * height * 4, 0);
         hd_w = width;
         hd_h = height;
-        hd_box[0] = hd_box[1] = hd_box[2] = hd_box[3] = 0;
+        hd_area_count = 0;
     }
-    int old_box[4] = {hd_box[0], hd_box[1], hd_box[2], hd_box[3]};
-    for (int y = old_box[1] * 2; y < (old_box[1] + old_box[3]) * 2; ++y)
-        memset(&hd_argb[(size_t)y * width * 2 + old_box[0] * 2], 0, (size_t)old_box[2] * 2 * sizeof(uint32_t));
-    int box[4] = {0, 0, 0, 0};
-    bool any = ra2_hd_overlay(pixels, pitch, width, height, hd_argb.data(), box) != 0;
-    if (!any) box[0] = box[1] = box[2] = box[3] = 0;
-    memcpy(hd_box, box, sizeof box);
+    int W = width * 2;
+    int old_areas[kHdAreas][4], old_count = hd_area_count;
+    memcpy(old_areas, hd_areas, sizeof hd_areas);
+    for (int k = 0; k < old_count; ++k)
+        for (int y = old_areas[k][1] * 2; y < (old_areas[k][1] + old_areas[k][3]) * 2; ++y)
+            memset(&hd_argb[(size_t)y * W + old_areas[k][0] * 2], 0, (size_t)old_areas[k][2] * 2 * sizeof(uint32_t));
+    bool any = ra2_hd_overlay(pixels, pitch, width, height, hd_argb.data(), hd_areas, kHdAreas, &hd_area_count) != 0;
     if (!any && !hd_shown) return;
     if (!hd_texture) {
-        hd_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, width * 2, height * 2);
+        hd_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, W, height * 2);
         if (!hd_texture) return;
         SDL_SetTextureBlendMode(hd_texture, SDL_BLENDMODE_BLEND);
-        SDL_UpdateTexture(hd_texture, nullptr, hd_argb.data(), width * 2 * sizeof(uint32_t));
+        SDL_UpdateTexture(hd_texture, nullptr, hd_argb.data(), W * sizeof(uint32_t));
     }
     SDL_SetTextureScaleMode(hd_texture, picture_scale_mode);
-    // The union of the old and the new box goes up.
-    int x0 = old_box[2] ? old_box[0] : box[0], y0 = old_box[3] ? old_box[1] : box[1];
-    int x1 = old_box[2] ? old_box[0] + old_box[2] : box[0] + box[2], y1 = old_box[3] ? old_box[1] + old_box[3] : box[1] + box[3];
-    if (box[2] && box[3]) {
-        x0 = SDL_min(x0, box[0]);
-        y0 = SDL_min(y0, box[1]);
-        x1 = SDL_max(x1, box[0] + box[2]);
-        y1 = SDL_max(y1, box[1] + box[3]);
-    }
-    if (x1 > x0 && y1 > y0) {
-        SDL_Rect r = {x0 * 2, y0 * 2, (x1 - x0) * 2, (y1 - y0) * 2};
-        SDL_UpdateTexture(hd_texture, &r, &hd_argb[(size_t)r.y * width * 2 + r.x], width * 2 * sizeof(uint32_t));
-    }
+    // The areas cleared and the areas written go up.
+    auto upload = [&](const int *a) {
+        SDL_Rect r = {a[0] * 2, a[1] * 2, a[2] * 2, a[3] * 2};
+        if (r.w > 0 && r.h > 0) SDL_UpdateTexture(hd_texture, &r, &hd_argb[(size_t)r.y * W + r.x], W * sizeof(uint32_t));
+    };
+    for (int k = 0; k < old_count; ++k) upload(old_areas[k]);
+    for (int k = 0; k < hd_area_count; ++k) upload(hd_areas[k]);
     hd_shown = any;
 }
 

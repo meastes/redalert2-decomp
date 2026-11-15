@@ -12,7 +12,7 @@ facing would have none and show at 1x. Passes when, from the first count on:
   * every picture shows units at 2x (shown at least 1,000 screen pixels; the start positions vary);
   * no 2x pixel group disagrees with the 1x pixel it stands for (mismatched 0: the top-left 2x
     pixel is the 1x render's own, so a 2x image of another facing or frame would show here);
-  * the 2x work stays under 4 ms a picture on average;
+  * the 2x work stays under 4 ms a picture on average (not checked under Wine);
   * no picture flickers back to 1x (drops 0: fewer than half the 2x unit pixels of the picture
     before, from at least 2,000);
 and the run ends without a fault.
@@ -124,7 +124,8 @@ def main():
             problems.append('count %d: %d 2x groups disagree with their 1x pixel' % (k, c[4]))
     if counts and counts[-1][6] != 0:
         problems.append('%d pictures showed the units at 1x after one at 2x (flicker)' % counts[-1][6])
-    if counts:
+    # The time is the Mac's measure: under Wine (x86_64 under Rosetta) it is not the game's.
+    if counts and not prefix:
         mean = sum(c[5] for c in counts) / len(counts)
         if mean > 4.0:
             problems.append('the 2x work took %.2f ms a picture on average (wanted under 4)' % mean)
