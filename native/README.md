@@ -910,6 +910,19 @@ The port's own container stays the default. ctest `native-original-save-write` w
 fresh skirmish and each of the user's five saves (loaded, then saved at frame 50) this way
 and loads each back for 300 frames.
 
+**iOS and the Mac-to-phone transfer (lane C17 stage H).** The iOS app has no environment, so
+`save_format=original` in the settings file sets the same switch (main.cpp, as `lan=1`;
+temporary, no Enhancements row). The iOS build had no field maps before stage H (its
+CMAKE_SYSTEM_PROCESSOR is empty: `RA2_NATIVE_ARM64` now also follows
+CMAKE_OSX_ARCHITECTURES), so an original save loaded on the phone was read without them.
+Checked on the "RA2 Duo Validation" Simulator (`xcrun simctl launch --console-pty` with
+`SIMCTL_CHILD_` variables and `--data-dir` the imported GameData): a fresh skirmish saved
+in the original's format and a periodic checkpoint (CHECKPT.SAV, written twice: the second
+replaces the port's own compound file) load back and play; each of the user's five saves,
+loaded on the Mac and saved in the original's format, copied into the app's Documents/Game
+(the Files folder), loads and plays 300 frames on the phone and is saved there again; that
+save, copied back, loads and plays on the Mac; the phone's fresh save loads on the Mac.
+
 The x86_64 Windows build (lane C15) reads them the same way. Win64 is LLP64: `long` is
 4 bytes, as on VC6, and the pointer-width rewrites are `long long`, so the typed read
 kinds are keyed on intptr_t/uintptr_t (size_t is uintptr_t on both targets; no save
