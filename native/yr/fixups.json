@@ -388,6 +388,11 @@
    "file": "src/map.cpp",
    "append": "map_native.inc",
    "why": "MapClass::Set_Map_Dimensions (0x00565C10) is unmatched in the YR tree; TibSun's text, adopted with attribution (lane Y3)."
+  },
+  {
+   "file": "src/map.cpp",
+   "append": "map_zones_native.inc",
+   "why": "MapClass's zone and pathfinding functions, Place_Down/Pick_Up, threat, bridge repair and fog tests, unmatched in the YR tree; TibSun's text, adopted with attribution (lane Y3)."
   }
  ]
 }
