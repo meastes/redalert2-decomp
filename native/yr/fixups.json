@@ -398,6 +398,11 @@
    "file": "src/ldprgmgr.cpp",
    "append": "ldprgmgr_native.inc",
    "why": "LoadProgressManager::Draw (0x00552D60) is unmatched in the YR tree and has no RA2 twin; a partial behaviour draft (the skirmish loading picture) from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/progress2.cpp",
+   "append": "progress_native.inc",
+   "why": "ProgressScreenClass::Draw_Player (0x00643720) is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
   }
  ]
 }
