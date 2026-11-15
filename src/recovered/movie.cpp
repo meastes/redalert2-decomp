@@ -247,7 +247,7 @@ void __fastcall Play_Movie(int movie, int theme, bool clrscrn_after, bool stretc
 void __fastcall Unknown_Queue_Movie_005a0840(char const *name, bool flag)
 {
     if (unknown_game_mode_a3d298 == 0) {
-        MovieHandle *movie = Create_Movie_Handle(name, unknown_surface_839948, 0);
+        MovieHandle *movie = Create_Movie_Handle(name, SidebarSurface, 0);
         if (movie != 0) {
             movie->Set_Position(unknown_radar_x_8336cc - 3, unknown_radar_y_8336d0 - 1);
             movie->InitSubtitles((int)Unknown_Movie_Message_005a08f0);

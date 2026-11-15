@@ -220,10 +220,10 @@ Rect __fastcall Get_Title_Screen_Area_006f1f30();     // the tactical rectangle 
 bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rect *sidebar, bool hidden_first);   // 0x00519500
 void Native_Sidebar_New_Game()
 {
-    if (unknown_surface_839948 == 0) return;
+    if (SidebarSurface == 0) return;
     int height = Native_Sidebar_Height(unknown_window_839640.Height);
-    if (unknown_surface_839948->Get_Height() == height) return;
-    fprintf(stderr, "enhancements: new game: sidebar surface %d rows, was %d\n", height, unknown_surface_839948->Get_Height());
+    if (SidebarSurface->Get_Height() == height) return;
+    fprintf(stderr, "enhancements: new game: sidebar surface %d rows, was %d\n", height, SidebarSurface->Get_Height());
     Rect temp = Get_Title_Screen_Area_006f1f30();
     Rect sidebar(0, 0, unknown_int_7add80, height);
     Rect tile(0, 0, temp.Width, unknown_window_839640.Height);

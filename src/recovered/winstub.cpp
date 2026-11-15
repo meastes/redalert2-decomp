@@ -139,11 +139,11 @@ void Focus_Restore()
                 unknown_surface_839944->Fill(0);
             }
         }
-        if (unknown_surface_839948 != 0) {
-            if (((DSurface *)unknown_surface_839948)->Restore_Check()) {
+        if (SidebarSurface != 0) {
+            if (((DSurface *)SidebarSurface)->Restore_Check()) {
                 unknown_flag_8373c3 = true;
                 if (!unknown_flag_a40d04 || Frame > 0x10) {
-                    unknown_surface_839948->Fill(0);
+                    SidebarSurface->Fill(0);
                 }
             }
         }

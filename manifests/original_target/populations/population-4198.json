@@ -4,8 +4,8 @@
     "id": "population-4198",
     "inventory_sha256": "306e112bef3fac042712256d4d3afaed4243a54693993cae9c8f97f77228dd0b",
     "gaps_sha256": "811079cfdc960679047d708a2dbb17d3567141f9e2e3120d676e4cfdc0b71d8a",
-    "historical_population_sha256": "d54c013ec0d5bffdce4042d3b9fba4275716558e3b9c00914103b892276c89cf",
-    "historical_acceptance_sha256": "10a85213d57db9095cb0b3fb9ed8ae2df699ed3aa9201fa49cbb5bd0b99f59ef"
+    "historical_population_sha256": "1edf9aa6ba0578ca71836001dece801bbcd70f4cbc4aa8734b498bdbf964461c",
+    "historical_acceptance_sha256": "21d6aaff8764008240e035eb65a2cbb94016a9e88cb68889ca3a94565ffb83a5"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -744,7 +744,7 @@
     "?queued_movies_00af8fd8@@3V?$DynamicVectorClass@PAVMovieHandle@@@@A": 11505624,
     "?unknown_radar_x_8336cc@@3HA": 8599244,
     "?unknown_radar_y_8336d0@@3HA": 8599248,
-    "?unknown_surface_839948@@3PAVSurface@@A": 8624456,
+    "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_game_mode_a3d298@@3HA": 10736280,
     "?Create_Movie_Handle@@YIPAVMovieHandle@@PBDPAVSurface@@PBVRect@@@Z": 5905712,
     "?Unknown_Movie_Message_005a08f0@@YIXH@Z": 5900528,

@@ -122,6 +122,10 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   attribution: an adopted file keeps its SPDX and copyright lines plus a provenance line naming the commit, and the
   commit subject says "from mischa85 <address>". Acceptance is unchanged: strict audit and exact whole-file build; an
   `__asm` block still needs the TibSun archive citation under the evidenced-inline-asm rule.
+  Adopted 2026-11-14 (lane M1, names and comments only, no shape change): from src/credits.cpp at 392e904 the
+  CreditClass member names (Credits, Current, IsToRedraw, IsUp, IsAudible, Countdown, AI, Graphic_Logic),
+  TabClass::Credits/Draw_Credits_Tab, SidebarClass::IsToRedrawCredits, the globals SidebarSurface and TooltipColor
+  (names.csv) and the Westwood comment blocks, in src/recovered/credits.cpp.
 
 ## Native linked libraries (tested development versions)
 

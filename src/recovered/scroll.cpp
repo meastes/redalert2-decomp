@@ -309,7 +309,7 @@ void ScrollClass::Edge_Scroll_00669EC0(Point2D const &xy)
         Point2D p = Point2D(unknown_rect_839630.X, unknown_rect_839630.Y) + xy;
         int x = p.X;
         int y = p.Y;
-        int w = (unknown_surface_839964->Get_Width() + unknown_surface_839948->Get_Width()) - 1;
+        int w = (unknown_surface_839964->Get_Width() + SidebarSurface->Get_Width()) - 1;
         int h = unknown_surface_839964->Get_Height() - 1;
 
         bool at_screen_edge = (y <= 0 || x <= 0 || x >= w || y >= h);

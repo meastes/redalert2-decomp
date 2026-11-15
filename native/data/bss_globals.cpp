@@ -92,7 +92,7 @@ alignas(16) unsigned char ra2_bss_0069[32] __asm__("_unknown_ini_8396d0");  // 0
 alignas(16) unsigned char ra2_bss_0070[48] __asm__("_Rules");  // 0x00839848 Rules (?Rules@@3PAVRulesClass@@A)
 __asm__(".globl _Rule_00839848\n.set _Rule_00839848, _Rules\n");  // same address: Rule_00839848
 alignas(16) unsigned char ra2_bss_0071[16] __asm__("_unknown_surface_839944");  // 0x00839944 unknown_surface_839944 (?unknown_surface_839944@@3PAVSurface@@A)
-alignas(16) unsigned char ra2_bss_0072[16] __asm__("_unknown_surface_839948");  // 0x00839948 unknown_surface_839948 (?unknown_surface_839948@@3PAVSurface@@A)
+alignas(16) unsigned char ra2_bss_0072[16] __asm__("_SidebarSurface");  // 0x00839948 SidebarSurface (?SidebarSurface@@3PAVSurface@@A)
 alignas(16) unsigned char ra2_bss_0073[16] __asm__("_unknown_surface_839950");  // 0x00839950 unknown_surface_839950 (?unknown_surface_839950@@3PAVSurface@@A)
 alignas(16) unsigned char ra2_bss_0074[16] __asm__("_unknown_surface_839954");  // 0x00839954 unknown_surface_839954 (?unknown_surface_839954@@3PAVSurface@@A)
 alignas(16) unsigned char ra2_bss_0075[16] __asm__("_unknown_surface_839958");  // 0x00839958 unknown_surface_839958 (?unknown_surface_839958@@3PAVSurface@@A)
@@ -916,7 +916,7 @@ __asm__(".globl _unknown_buffer_ac100c\n.set _unknown_buffer_ac100c, _unknown_ar
 __asm__(".globl _unknown_shape_ac100c\n.set _unknown_shape_ac100c, _unknown_art_ac100c\n");  // same address: unknown_shape_ac100c
 alignas(16) unsigned char ra2_bss_0747[48] __asm__("_unknown_art_ac1010");  // 0x00AC1010 unknown_art_ac1010 (?unknown_art_ac1010@@3PAXA)
 __asm__(".globl _unknown_shape_ac1010\n.set _unknown_shape_ac1010, _unknown_art_ac1010\n");  // same address: unknown_shape_ac1010
-alignas(16) unsigned char ra2_bss_0748[16] __asm__("_unknown_color_ac1028");  // 0x00AC1028 unknown_color_ac1028 (?unknown_color_ac1028@@3VRGBClass@@A)
+alignas(16) unsigned char ra2_bss_0748[16] __asm__("_TooltipColor");  // 0x00AC1028 TooltipColor (?TooltipColor@@3VRGBClass@@A)
 alignas(16) unsigned char ra2_bss_0749[40] __asm__("_unknown_count_ac102c");  // 0x00AC102C unknown_count_ac102c (?unknown_count_ac102c@@3HA)
 alignas(16) unsigned char ra2_bss_0750[16] __asm__("_unknown_art_ac1040");  // 0x00AC1040 unknown_art_ac1040 (?unknown_art_ac1040@@3PAXA)
 alignas(16) unsigned char ra2_bss_0751[16] __asm__("_unknown_art_ac1044");  // 0x00AC1044 unknown_art_ac1044 (?unknown_art_ac1044@@3PAXA)
