@@ -739,7 +739,7 @@ ORIGINAL preset's frames byte-identical to the defaults outside the menu's anima
 pixels, and the ENHANCED preset's different.
 
 Zoom gestures (C16; the user's smooth pinch zoom, the Outpost 2 port's model): with the setting on,
-the map's zoom follows the player in play, from 1x to 3x: a mouse wheel over the map (10% a notch)
+the map's zoom follows the player in play, from 0.5x to 3x: a mouse wheel over the map (10% a notch)
 and a trackpad pinch (SDL_EVENT_PINCH_UPDATE) about the pointer, a two-finger pinch on a touch screen
 about its middle; Map zoom is the zoom a game starts at. The world point under the pointer or the
 pinch's middle stays where it is. The part of the map shown is the tactical rectangle divided by the
@@ -755,10 +755,18 @@ Picture scaling's (Nearest gives crisp pixels). Touch (`touch.cpp`): two fingers
 by max(8 points, 4%) before they move as a pan become a pinch, which only zooms (no pan, no click),
 each move scaling by the span over the last; a gesture already a pan, a selection box or a tap stays
 one. The span is measured in window points, so it does not follow the zoom it makes. Below 1x (more
-map than the screen) is not yet there: it needs a game screen larger than the window in play.
+map than the window): with the setting on, a game screen of 800x600 or more is made twice as large in
+its map column and above the command bar, (w-168)*2+168 by (h-32)*2+32 (`Native_Render_Size`,
+native fixups at WinMain 0x0068E280 after RA2.INI and at Set_Display_Mode 0x005434E0's top), and the
+game's zoom is the player's times that render scale, so 0.5x shows the art at its own pixels. The
+host shows the sidebar at Game interface size times the render scale and the command bar's left part
+twice as large, so the window's layout is unchanged; menus, dialogs, loading and score screens show
+the screen's centre at the window's scale (`update_layout_scaled`). A start is centred on the point
+the game asked for (its base) before the larger screen's map edge moved it (native fixup at
+Tactical::Set_Tactical_Position 0x006A6640, `Native_View_Asked`).
 Off by default and in the Original preset (the Enhanced preset leaves it). ctest
 `native-zoom-steps` (`tests/zoom_input.py`; input script `zoom FACTOR X Y|@ID`, `mapcheck`) zooms
-to 1.37x, 2.6x and back, checking the view logged, the window mapping both ways over the shown map, a
+to 1.37x, 2.6x and out to 0.5x, checking the view logged, the window mapping both ways over the shown map, a
 click through the window on a given tank at each zoom, and that the sidebar stays put;
 `native-zoom-pinch` plays a scripted two-finger pinch out and back in.
 
