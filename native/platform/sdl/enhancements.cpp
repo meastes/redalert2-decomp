@@ -104,6 +104,7 @@ std::vector<std::string> (*mod_list)() = nullptr;
 void (*mod_switch)(const char *name) = nullptr;
 std::string mod_running;
 std::vector<std::string> mod_names;     // the row's values after None (taken when the page opens)
+bool mod_restarts = true;               // the app starts again for a new mod (not on iOS: at the next start)
 bool mod_row() { return mod_list != nullptr; }
 void (*store_set)(const char *key, const char *value) = nullptr;
 bool loaded = false;
@@ -207,8 +208,10 @@ void ra2_enhancements_start()
 
 // Mods (lane C16): the folders to list, the mod the game runs ("" for none) and what a different
 // choice does (main.cpp).
-void ra2_enhancements_mods(std::vector<std::string> (*list)(), const char *running, void (*switch_to)(const char *))
+void ra2_enhancements_mods(std::vector<std::string> (*list)(), const char *running, void (*switch_to)(const char *),
+                           bool restarts)
 {
+    mod_restarts = restarts;
     mod_list = list;
     mod_running = running ? running : "";
     mod_switch = switch_to;
@@ -227,8 +230,10 @@ const char *ra2_enh_label(int i)
 const char *ra2_enh_help(int i)
 {
     if (is_mod_row(i))
-        return mod_names.empty() ? "No mods: put a mod's folder in a Mods folder. Restarts the game."
-                                 : "Game files from a folder in Mods; saves kept per mod. Restarts the game.";
+        return mod_names.empty() ? (mod_restarts ? "No mods: put a mod's folder in a Mods folder. Restarts the game."
+                                                 : "No mods: put a mod's folder in a Mods folder. From the next start.")
+                                 : (mod_restarts ? "Game files from a folder in Mods; saves kept per mod. Restarts the game."
+                                                 : "Game files from a folder in Mods; saves kept per mod. From the next start.");
     if (i < 0 || i >= ra2_enh_rows())
         return "Native additions, not in the original. Each is off in the Original preset.";
     if (automatic(rows()[i])) return "Fullscreen follows the display here.";
