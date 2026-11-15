@@ -4,8 +4,8 @@
     "id": "population-4407",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "7b1726238b1929cf066895d676ca7aea24b66e929af224e65e6536583f2acea4",
-    "historical_acceptance_sha256": "3de3d46d5f520c42a906421e54fa5525213268d362d357f891b3766bd0bc81d7"
+    "historical_population_sha256": "1ac1977bb3ca61c7ddab8c4d06f96fac0573aa3855cbc5ab1babfd4fa67e7dd2",
+    "historical_acceptance_sha256": "0ce1ba910f37f5aa7858a4ae10646a2e16d4b2b52723e57d36af10921e570f25"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2216,7 +2216,7 @@
     "?FUN_005abeb0@": 5947056,
     "_MultiplayerSiegeAttackerTeam_VTable_007a6c64": 8023140,
     "?FUN_005b8bc0@": 5999552,
-    "_PTR_FUN_007a72b0": 8024752,
+    "_MultiplayerGameMode_InitializerBase_VTable_007a72b0": 8024752,
     "_unknown_lobby_players_00a3fa80": 10746496,
     "_unknown_lobby_00a3fa94": 10746516,
     "_player_slots_00a3fa98": 10746520,

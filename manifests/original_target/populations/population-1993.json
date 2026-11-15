@@ -4,8 +4,8 @@
     "id": "population-1993",
     "inventory_sha256": "79268b97b4a7234743c77ef09878a42a424c6098329c92cef52af9efa98411f1",
     "gaps_sha256": "ca2df1260bf800f3da40b91c5b7a305112f0909294119acb22188ac14da5ac8b",
-    "historical_population_sha256": "13cc287f9c1d216184ef97799a073753d3c6244a8928b2c93706176507d6f955",
-    "historical_acceptance_sha256": "6a21d032f96f1d778913c7623d87b688862b07c9b669326a61d14ec627bb6498"
+    "historical_population_sha256": "6bf88d36c742d3144eed293b9e4d421d40cfed0c82c38832b124ae5c3b8027eb",
+    "historical_acceptance_sha256": "65e45161519cc9980a03b39e4bc4032de9b6679322d2e1b1a9e2ca891144f8bd"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -428,7 +428,7 @@
     "_MultiplayerSiege_VTable_007a6b8c": 8022924,
     "_MultiplayerSiegeDefenderTeam_VTable_007a6c54": 8023124,
     "_MultiplayerSiegeAttackerTeam_VTable_007a6c64": 8023140,
-    "_PTR_FUN_007a72b0": 8024752,
+    "_MultiplayerGameMode_InitializerBase_VTable_007a72b0": 8024752,
     "_DialogControl_vtable_007a7b28": 8026920,
     "_PTR_FUN_007a7b78": 8027000,
     "_PTR_FUN_007a92a0": 8032928,
