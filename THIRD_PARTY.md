@@ -129,6 +129,11 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   Adopted 2026-11-14 (lane M1, names and comments only): from src/tracker.cpp at 392e904 the twelve tracker list
   names (ObjectPtrTracker ... NeuronPtrTracker, ObjectsToDelete), Detach_From_Command_List, GasSystem,
   AircraftTracker (and its Detach), TacticalMap (names.csv) and the comment blocks, in src/recovered/tracker.cpp.
+  Adopted 2026-11-14 (lane M1, names and comments only): from src/winfix.cpp at 392e904 (Renegade/TibSun
+  WinFix.CPP) the function, global and parameter names (TreeView_*, read/write_view(s)_*_ini, On_WM_CONTEXTMENU,
+  On_WM_MOVING, Make_Identifier, ComboBox_Find_Item_Data, Capture_Or_Release_Mouse, noop,
+  WindowsVersionInfo::Version_String, Center_Window_Within_Window (two-window form), Prefetch_Audio_Buffer,
+  item_data, VideoModeWidth/Height) and the comment blocks, in src/recovered/winfix.cpp and src/recovered/winfix/.
 
 ## Native linked libraries (tested development versions)
 

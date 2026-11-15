@@ -346,19 +346,19 @@ void Native_Dialog_Screen(bool on)
     static int saved_w = 0, saved_h = 0;
     static bool set = false;
     if (on && render_scale > 1 && !set) {
-        saved_w = unknown_8523e0;
-        saved_h = unknown_8523e4;
-        unknown_8523e0 = (saved_w - 168) / render_scale + 168;
-        unknown_8523e4 = (saved_h - 32) / render_scale + 32;
+        saved_w = VideoModeWidth;
+        saved_h = VideoModeHeight;
+        VideoModeWidth = (saved_w - 168) / render_scale + 168;
+        VideoModeHeight = (saved_h - 32) / render_scale + 32;
         set = true;
         // The interface art's layouts (the dialogs' backdrop and sidebar column, the places of the
         // column's bottom buttons) made again for that size, as a mode change makes them.
-        relayout_art(unknown_8523e0, unknown_8523e4, saved_h);
+        relayout_art(VideoModeWidth, VideoModeHeight, saved_h);
         ra2_enh_set_dialog_screen(1);
-        fprintf(stderr, "zoom: in-play dialogs at %dx%d (the screen %dx%d)\n", unknown_8523e0, unknown_8523e4, saved_w, saved_h);
+        fprintf(stderr, "zoom: in-play dialogs at %dx%d (the screen %dx%d)\n", VideoModeWidth, VideoModeHeight, saved_w, saved_h);
     } else if (!on && set) {
-        unknown_8523e0 = saved_w;
-        unknown_8523e4 = saved_h;
+        VideoModeWidth = saved_w;
+        VideoModeHeight = saved_h;
         set = false;
         relayout_art(saved_w, saved_h, saved_h);
         ra2_enh_set_dialog_screen(0);

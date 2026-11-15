@@ -4,8 +4,8 @@
     "id": "population-2570",
     "inventory_sha256": "f01b3a5496ee5f460cc0f89bafa96df8f84788e8b44a1fdd5caab8e8cfdb63f0",
     "gaps_sha256": "09b456ada54df906b3c5bbb591a3292a177884544773afa6d500bced6cb90eba",
-    "historical_population_sha256": "9d6ebd6ef15f4d0a15a68d9b7cfd7102b4347814a86598c600421138dc5706a5",
-    "historical_acceptance_sha256": "0c70d7f62244e5bb8e807db1a36f94e224bef4e8428950cf62c390016d9303c7"
+    "historical_population_sha256": "a2b718329fc1c5bd38c91d132027db0f5bc4f4505146b43ea444c14013cc2e5e",
+    "historical_acceptance_sha256": "ca98c0eaae8a765b2f6de297a4418b52c7bdd8c972e753b00713328a0ebbdb40"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1821,7 +1821,7 @@
     "_s_SUN_HLP_007fd094": 8376468,
     "__imp__GetWindowContextHelpId@4": 7971880,
     "__imp__WinHelpA@16": 7971884,
-    "?FUN_00736ea0@": 7564960,
+    "?noop@": 7564960,
     "?FUN_00737b20@": 7568160,
     "?FUN_00784130@": 7881008,
     "_s_gsmallwoo_007d8904": 8227076,
@@ -4151,8 +4151,8 @@
     "?Load_String@StringTable@@SIPBGPBDPAD0H@Z": 7315136,
     "?Get@WWKeyboardClass@@QAEGXZ": 5448480,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "??_7INoticeSink@@6B@": 7974468,
     "??_7INoticeSource@@6B@": 7974460,
     "?What_Am_I@AbstractClass@@UAGHXZ": 4259760,

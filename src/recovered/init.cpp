@@ -61,7 +61,7 @@
 
 
 // Centres the dialog's movie control 0x71A in the 800x600 area of the screen
-// (unknown_8523e0 x unknown_8523e4), starts it (0x4E3) and loads the large or, at
+// (VideoModeWidth x VideoModeHeight), starts it (0x4E3) and loads the large or, at
 // 640 wide, the small Ra2ts clip (0x4E4) (0x005115F0; called by 0x005EAB60).
 #include "shared/ms_message_box.hpp"
 #include "shared/unknown_globals.hpp"
@@ -70,11 +70,11 @@ void __fastcall unknown_5115f0(HWND dialog)
 {
     HWND control = GetDlgItem(dialog, 0x71A);
     if (control != 0) {
-        int x = unknown_8523e0 <= 800 ? 0 : (unknown_8523e0 - 800) / 2;
-        int y = unknown_8523e4 <= 600 ? 0 : (unknown_8523e4 - 600) / 2;
+        int x = VideoModeWidth <= 800 ? 0 : (VideoModeWidth - 800) / 2;
+        int y = VideoModeHeight <= 600 ? 0 : (VideoModeHeight - 600) / 2;
         SetWindowPos(control, 0, x, y, -1, -1, 0xD);     // SWP_NOSIZE | SWP_NOZORDER | SWP_NOREDRAW
         SendMessageA(control, 0x4E3, 1, 0);
-        if (unknown_8523e0 == 640) {
+        if (VideoModeWidth == 640) {
             SendMessageA(control, 0x4E4, 0, (LPARAM)"Ra2ts_s");
         } else {
             SendMessageA(control, 0x4E4, 0, (LPARAM)"Ra2ts_l");
@@ -2425,7 +2425,7 @@ void __fastcall Draw_Loading_Screen()
         if (palette != 0) {
             drawer = new ConvertClass(*palette, unknown_palette_837e10, unknown_surface_839950, 1, false);
             if (drawer != 0) {
-                CCFileClass shapefile(unknown_8523e0 == 640 ? "GLSS.SHP" : "GLSL.SHP");
+                CCFileClass shapefile(VideoModeWidth == 640 ? "GLSS.SHP" : "GLSL.SHP");
                 if (shapefile.Is_Available()) {
                     shape = (ShapeFileStruct *)Load_Alloc_Data(shapefile);
                     shapefile.Close();
@@ -2725,7 +2725,7 @@ int __fastcall Unknown_00516F00(int unknown_timeout)
     HWND window = unknown_create_dialog_5ff610(0xE2, Unknown_005171D0, 0);
     if (window != 0) {
         SetWindowLongA(window, 8, (LONG)&choice);
-        unknown_center_window_737080(window, MainWindow);
+        Center_Window_Within_Window(window, MainWindow);
         unknown_dialog_5ff7c0(window);
         SetFocus(MainWindow);
         unknown_5115f0(window);

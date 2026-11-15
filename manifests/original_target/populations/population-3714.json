@@ -4,8 +4,8 @@
     "id": "population-3714",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "76c46d3610ce0f362530fc1dd966babcd9dab0a984b9c9ee6c1f98d39a11a69f",
-    "historical_acceptance_sha256": "06441aba8151e346b9a06b6e41ec34fb63bf478669e8879b28714cd10b6e8003"
+    "historical_population_sha256": "5d93d2b726b87ac4e5035efb0a3d66984e1dee754c82c096c1a2fa4ee8e91d6b",
+    "historical_acceptance_sha256": "e746109053fb8bcdb9a9f7752303060692d912bd89cabf3064d44f21126fc31a"
   },
   "references": {
     "__strupr": 7954916,
@@ -2639,8 +2639,8 @@
     "?Unknown_Free_Art_Set_006F30F0@@YIXXZ": 7287024,
     "?Get_Rect@MSBinkAnim@@UAE?AVRect@@XZ": 5954000,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "?Get_Rect@MSVQAnim@@UAE?AVRect@@XZ": 5956576,
     "?Get_Rect@MSPCXAnim@@UAE?AVRect@@XZ": 5962688,
     "?unknown_slot19@AbstractClass@@UBE?AUCoordStruct@@PAVTechnoClass@@@Z": 4260496,

@@ -4,8 +4,8 @@
     "id": "population-4195",
     "inventory_sha256": "31d639dbaf9424d5a06d0d3dff0394405aaf49af7f8c2ec587c0c470a7bde64e",
     "gaps_sha256": "c39982183334853b1d09bc43d6f8f5b7a3ee17249bfc4054e8b26a97dfef201c",
-    "historical_population_sha256": "73ae54b01d7178630b97c21915cec305cdb3d5a55f05006b2dfed90a9bc05550",
-    "historical_acceptance_sha256": "616289fcb9e7d236a39d8c082b7e3076f12f5276823fea04c6cd533bcd6a3396"
+    "historical_population_sha256": "cc03da7217d7cb2f80ff8ba9c67b6e0bb626fd1b5e0df7f1743d0bc314ae631e",
+    "historical_acceptance_sha256": "cbb956eaf818da3cc1089488ab5e9f2892d8a3b283b4f5ba7db0f65b950e546f"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3613,8 +3613,8 @@
     "?Load_String@StringTable@@SIPBGPBDPAD0H@Z": 7315136,
     "?Get@WWKeyboardClass@@QAEGXZ": 5448480,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "??_7INoticeSink@@6B@": 7974468,
     "??_7INoticeSource@@6B@": 7974460,
     "?What_Am_I@AbstractClass@@UAGHXZ": 4259760,
@@ -13146,7 +13146,7 @@
     "?Missing_Glyph@BitFontClass@@QAEPAXPAG@Z": 4398928,
     "_Audio_Event_List": 8588960,
     "?Audio_Events_Free_Stopped@@YAXXZ": 4214944,
-    "?Unknown_Clamp_Rect_To_Screen_00736D80@@YI_NPAXIPAVRect@@@Z": 7564672,
+    "?On_WM_MOVING@@YI_NPAXIPAVRect@@@Z": 7564672,
     "?Clear_Cell_Data_Spreads@MapGeneratorClass@@QAEXXZ": 5778000,
     "?Cell_In_Generation_Shape@MapGeneratorClass@@QAE_NABVCell@@ABVRect@@_NNN@Z": 5755536,
     "?Audio_Ring_Is_Full@@YIHPAUAudioStream@@@Z": 4230272,

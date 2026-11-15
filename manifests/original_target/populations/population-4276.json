@@ -4,8 +4,8 @@
     "id": "population-4276",
     "inventory_sha256": "f0ba66bcc6cfa0153e4c98b8bbc9843455fe4ebed65e775b5274baff035c0824",
     "gaps_sha256": "a020107b9032433344665f35a0a6a6023553454934c00d9d781ccea5b9e260eb",
-    "historical_population_sha256": "839a9384bfcf3fd743c2c8731fce86f79904289b491845df9833dafdceb1538c",
-    "historical_acceptance_sha256": "3e313c9a8034a501a2bb5b586d1b620a711ff97d1f6b584bfe76e201d4616295"
+    "historical_population_sha256": "4f1b1d9284f35bfe44be0a210374b9e3186ae7a6ad7a8b9d84580a0794f578c0",
+    "historical_acceptance_sha256": "eca9ae519f52e6dd39a002e1745bec7e429fd717601834587110f17721dcd8dc"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3845,8 +3845,8 @@
     "??0MSVQAnim@@QAE@ABVWstring@@PAVSurface@@PAV?$DynamicVectorClass@PAVMSAnim@@@@ABVRect@@_N@Z": 5954464,
     "??_7MSVQAnim@@6B@": 8023556,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "?unknown_load_pcx_60d110@@YIPAVSurface@@PAVFileClass@@PAVPaletteClass@@HH@Z": 6344976,
     "??0MSVQAnim@@QAE@ABVWstring@@PAVSurface@@PAV?$DynamicVectorClass@PAVMSAnim@@@@_N@Z": 5954960,
     "??1MSVQAnim@@UAE@XZ": 5955472,
@@ -8568,7 +8568,7 @@
     "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
     "?Draw_Overlay_Shadow@CellClass@@QAEXABUPoint2D@@ABVRect@@@Z": 4671536,
     "?Decode@TargetClass@@QAE?AV1@H@Z": 5512848,
-    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "?Version_String@WindowsVersionInfo@@QAEPADXZ": 7565120,
     "?Hicolor_Translate@@YIXPAXH@Z": 7387120,
     "?Create_Reinforcement@@YI_NPAVTeamTypeClass@@PAVFootClass@@ABVCell@@_N@Z": 6529104,
     "?Render@TerrainClass@@UAE_NPAVRect@@_N1@Z": 7226416,

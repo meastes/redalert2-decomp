@@ -4,8 +4,8 @@
     "id": "population-3698",
     "inventory_sha256": "4cc6fbbae277de2aa5f54bc8335844228867de8d5c647826102563b21f7282cf",
     "gaps_sha256": "c1a5b0a01c67f73a667a0934832e35e24f65b9332cee30a2b1637e5383e37462",
-    "historical_population_sha256": "b17f1ae62d611da63f90411fb94d0e68faed552d445fb0a6f78c2f173c0e81a0",
-    "historical_acceptance_sha256": "821d87d9d331ee324352b2b3a91f057823436196aae6bbc3539d7fc7b4752b31"
+    "historical_population_sha256": "64b75bb82ac22979e8af77044e4f7be18a49ca187dd5a63c4ded1c67f3feedde",
+    "historical_acceptance_sha256": "fc7fb965d4a4e728e4a15b4b6d59db0184272ad41eee5560894d485f8e707a67"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -6108,8 +6108,8 @@
     "??0MouseClass@@QAE@XZ": 5894176,
     "??_7MouseClass@@6BSidebarClass@@@": 7973204,
     "??_7MouseClass@@6BINoticeSink@@@": 7973196,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "?Name_From_Persistence@TriggerTypeClass@@SIPBDH@Z": 7267328,
     "?PersistenceNames@@3PAPBDA": 8357312,
     "_wcslen": 7878149,
@@ -12774,7 +12774,7 @@
     "?Reset@AStarClass@@QAEXXZ": 4364944,
     "?AI_Takeover@HouseClass@@QAEXXZ": 5193840,
     "?Remove@?$WolArrayList@VWstring@@@@QAE_NH@Z": 7758320,
-    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "?Version_String@WindowsVersionInfo@@QAEPADXZ": 7565120,
     "?Render@VoxelDrawSystem@@YIXAAVRect@@AAH1@Z": 7435968,
     "?Load@CellClass@@UAGJPAUIStream@@@Z": 4689072,
     "??_GWideString@@QAEPAXI@Z": 6296624,

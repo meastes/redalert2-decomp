@@ -243,7 +243,7 @@ public:
 // copied into the target when it ends (RTTI vtable 0x007A6E04).
 class MSVQAnim : public MSAnim {
 public:
-    // Plays in `dest`; the source is a centred unknown_8523e0 x unknown_8523e4 box.
+    // Plays in `dest`; the source is a centred VideoModeWidth x VideoModeHeight box.
     MSVQAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSAnim *> *anims, Rect const &dest,
              bool unknown_2c);                                  // 0x005ADBA0
     // Plays a 640x400 movie centred on the screen.

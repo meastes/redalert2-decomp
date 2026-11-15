@@ -759,8 +759,8 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
             if (unknown_flag_851cb0) {
                 Rect rect1(0, 0, 640, 400);
                 unknown_window_839640 = rect1;
-                unknown_8523e0 = 640;
-                unknown_8523e4 = 400;
+                VideoModeWidth = 640;
+                VideoModeHeight = 400;
                 unknown_depth_8523e8 = unknown_hicolor_7ce008 ? 16 : 8;
             } else {
                 Rect rect2(0, 0, 640, 400);
@@ -784,8 +784,8 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
             if (unknown_flag_851cb0) {
                 Rect rect4(0, 0, unknown_screen_width_a40b38, unknown_screen_height_a40b3c);
                 unknown_window_839640 = rect4;
-                unknown_8523e0 = unknown_screen_width_a40b38;
-                unknown_8523e4 = unknown_screen_height_a40b3c;
+                VideoModeWidth = unknown_screen_width_a40b38;
+                VideoModeHeight = unknown_screen_height_a40b3c;
                 unknown_depth_8523e8 = unknown_hicolor_7ce008 ? 16 : 8;
             } else {
                 video_success = Set_Video_Mode(MainWindow, unknown_screen_width_a40b38, unknown_screen_height_a40b3c, unknown_hicolor_7ce008 ? 16 : 8);

@@ -4,8 +4,8 @@
     "id": "population-3092",
     "inventory_sha256": "2731a920403dcdf2b925c817b33704ad5f4c99c1d2546380034766868d886072",
     "gaps_sha256": "cb3fb5be8b0422d025103c4e9f69ecb40563f8db5951ff78b86241daf46e28ea",
-    "historical_population_sha256": "4e95fd448439cb4e5214cc62fcef9bfa3444f8495beccb7b6f10aa26c2f73302",
-    "historical_acceptance_sha256": "91444a5a3ac3f7ca9487596bfd7f18c96cf630b21805071395474d961c476a59"
+    "historical_population_sha256": "fb0b8d537d025272627f0908e4a0cbf9d41d38cc442e2355839b675834188f95",
+    "historical_acceptance_sha256": "4019d64deb14812d5f40e15d427f5d56088378a692772513c50b919d86a42580"
   },
   "references": {
     "_unknown_empty_rect": 8710160,
@@ -2085,8 +2085,8 @@
     "?Get_Rect@MSBinkAnim@@UAE?AVRect@@XZ": 5954000,
     "?unknown_volume_a40b44@@3MA": 10750788,
     "__real@8@4006ff00000000000000": 8007504,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "?Get_Rect@MSVQAnim@@UAE?AVRect@@XZ": 5956576,
     "_?empty@?1??Get_Rect@MSVQAnim@@UAE?AVRect@@XZ@4V3@A": 10950680,
     "?Get_Rect@MSPCXAnim@@UAE?AVRect@@XZ": 5962688,

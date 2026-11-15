@@ -4,8 +4,8 @@
     "id": "population-3404",
     "inventory_sha256": "9f56d266568bda21f516411a71773c44ead8b1ae164eb3f6f0b2a171e055a676",
     "gaps_sha256": "b7f82ca41a6a0cf94979d2f29b9748246b5b38e139a0a5297ab2be087e272dae",
-    "historical_population_sha256": "cb62b4d52813b338debf3876f9951da72933629b159687e2db3dfc177abdfacb",
-    "historical_acceptance_sha256": "b05df041d36f0919e3187a41457c171a63eef9afcfc6d584037023e7ea1190cf"
+    "historical_population_sha256": "b44da9765bfdf6c69d407f79ff661bb691ad327ce20040766069b61b2d3cd740",
+    "historical_acceptance_sha256": "da15699e38db9c15424068ebd8639aa1b11610652c7d9c493d5755a2da01fed7"
   },
   "references": {
     "_unknown_empty_rect": 8710576,
@@ -2244,8 +2244,8 @@
     "__DAT_00a70cc0": 10947776,
     "??1MovieHandle@@UAE@XZ": 5905312,
     "??_7MovieHandle@@6B@": 8021588,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "__imp__MoveWindow@24": 7971808,
     "__imp__InvalidateRect@12": 7971988,
     "__imp__UpdateWindow@4": 7971948,

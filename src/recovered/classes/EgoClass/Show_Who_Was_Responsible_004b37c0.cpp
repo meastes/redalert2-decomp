@@ -20,7 +20,7 @@ extern bool unknown_surfaces_restored_008523dc;
 extern bool unknown_flag_851cb0;
 extern bool unknown_flag_a40d28;
 extern Surface *unknown_surface_853118;
-extern int unknown_8523e0,unknown_8523e4;
+extern int VideoModeWidth,VideoModeHeight;
 extern TTimerClass<SystemTimerClass> TickCount;
 extern wchar_t labels_0085311c[];
 extern int credits_scroll_speed_007d6430;
@@ -152,10 +152,10 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
                     break;
                 }
             }
-            Rect dest(0,32,unknown_8523e0,unknown_8523e4-66);
-            Rect source(0,34,unknown_8523e0,unknown_8523e4-66);
-            Rect top(0,0,unknown_8523e0,34);
-            Rect bottom(0,unknown_8523e4-34,unknown_8523e0,34);
+            Rect dest(0,32,VideoModeWidth,VideoModeHeight-66);
+            Rect source(0,34,VideoModeWidth,VideoModeHeight-66);
+            Rect top(0,0,VideoModeWidth,34);
+            Rect bottom(0,VideoModeHeight-34,VideoModeWidth,34);
             unknown_surface_853118->Fill_Rect(top,0);
             unknown_surface_853118->Fill_Rect(bottom,0);
             for (i=unknown_EgoClass_list_00855930.Count()-1;i>=0;--i) unknown_EgoClass_list_00855930[i]->Draw(fresh);
@@ -166,8 +166,8 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
                 for (int fade_y=0;fade_y<32;fade_y++) {
                     int alpha=min(256-fade_y*8,255);
                     int first=step*fade_y;
-                    int last=step*(unknown_8523e4-fade_y-1);
-                    for (int x=0;x<unknown_8523e0;++x) {
+                    int last=step*(VideoModeHeight-fade_y-1);
+                    for (int x=0;x<VideoModeWidth;++x) {
                         (pixels+first)[x]=OwnerDraw::Blend_Color((pixels+first)[x],0,alpha);
                         (pixels+last)[x]=OwnerDraw::Blend_Color((pixels+last)[x],0,alpha);
                     }

@@ -577,8 +577,8 @@ MSVQAnim::MSVQAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSA
         Movie = VQA_Unknown_005A1010(name.Peek_Buffer(), surface, Rect(0, 0, 0, 0), Rect(0, 0, 0, 0),
                                      (int)(unknown_volume_a40b44 * 255.0), 0);
         if (Movie != 0) {
-            Movie->Source = Rect((surface->Get_Width() - unknown_8523e0) / 2,
-                                 (surface->Get_Height() - unknown_8523e4) / 2, unknown_8523e0, unknown_8523e4);
+            Movie->Source = Rect((surface->Get_Width() - VideoModeWidth) / 2,
+                                 (surface->Get_Height() - VideoModeHeight) / 2, VideoModeWidth, VideoModeHeight);
             Movie->Dest = dest;
         }
         Wstring base;

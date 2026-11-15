@@ -4,8 +4,8 @@
     "id": "population-1993",
     "inventory_sha256": "79268b97b4a7234743c77ef09878a42a424c6098329c92cef52af9efa98411f1",
     "gaps_sha256": "ca2df1260bf800f3da40b91c5b7a305112f0909294119acb22188ac14da5ac8b",
-    "historical_population_sha256": "a2acf6781e7540dd11f3763e33cee69d8c53c1c38b42b18bbeac085c5db6dc4b",
-    "historical_acceptance_sha256": "377a85d05d64cb83e50f807f6eaa0018e49faf6766f5399c74849fbf49dafe53"
+    "historical_population_sha256": "f0ec96bb073d7686ae71e16eebe77fb3e6b7531080520a7bbdf6a6c474a1b1d9",
+    "historical_acceptance_sha256": "db38b01a2c20ad50a684421963322a3414a5afc7e7fb8b29835410dfaff8d18e"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -898,7 +898,7 @@
     "_?as@?1??Faction_Code@@YIABVWstring@@H@Z@4V2@A": 11709748,
     "?Version_Name@@YIPBDXZ": 7418320,
     "?Version_Name@VersionClass@@QAEPADXZ": 7417552,
-    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "?Version_String@WindowsVersionInfo@@QAEPADXZ": 7565120,
     "?Version_Number@VersionClass@@QAEIXZ": 7416656,
     "?Major_Version@VersionClass@@QAEGXZ": 7417168,
     "?Minor_Version@VersionClass@@QAEGXZ": 7417360,

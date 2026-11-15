@@ -4,8 +4,8 @@
     "id": "population-4258",
     "inventory_sha256": "cdfe2b5bbf767d244b3780a740b1cd5542eaa62455b233b10d1817a089248388",
     "gaps_sha256": "3752e1b60a0f7fb51c1419fd0c47bfb5f7beef2cba17ea20bcd1365a06c6ed4f",
-    "historical_population_sha256": "b3426965acc8e09748d0879b69ea8339935c3d862d2e860a9f9cf0c2e468ae2d",
-    "historical_acceptance_sha256": "fcd96eac9c830cfd4e7b92ca0ba4dff6cc03e1cbe1b7844f99e72a6e7ff88c59"
+    "historical_population_sha256": "755b95102cdd119791c65913a5580e606a9bb802568e81a368438cd72c85d0cb",
+    "historical_acceptance_sha256": "2ee7e9a3d481ccd28ea75d63b1de6bb84219339d2df7f2a1a2984abbcee3f569"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4806,8 +4806,8 @@
     "__imp__GetSystemMetrics@4": 7971804,
     "??0CCFileClass@@QAE@ABVWstring@@@Z": 4624272,
     "?unknown_volume_a40b44@@3MA": 10750788,
-    "?unknown_8523e4@@3HA": 8725476,
-    "?unknown_8523e0@@3HA": 8725472,
+    "?VideoModeHeight@@3HA": 8725476,
+    "?VideoModeWidth@@3HA": 8725472,
     "?Next_ID@ScenarioClass@@QAEJXZ": 6697328,
     "??RWWCRCEngine@@QAEX_N@Z": 4800128,
     "?unknown_slot19@AbstractClass@@UBE?AUCoordStruct@@PAVTechnoClass@@@Z": 4260496,
@@ -10441,7 +10441,7 @@
     "?unknown_window_proc_table_a73688@@3V?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@A": 10958472,
     "?Closest_Color@VoxelPaletteLibrary@@QAEEMMM_N@Z": 7455312,
     "?Remove_Entry@?$WolDictionary@PAUHWND__@@P6GJPAU1@IIJ@Z@@QAE_NABQAUHWND__@@PAP6GJPAU2@IIJ@Z@Z": 6297936,
-    "?Version_Name@WindowsVersionInfo@@QAEPADXZ": 7565120,
+    "?Version_String@WindowsVersionInfo@@QAEPADXZ": 7565120,
     "??0RandomClass@@QAE@I@Z": 6522608,
     "?Remove_Entry@?$WolDictionary@IUWinData@OwnerDraw@@@@QAE_NABIPAUWinData@OwnerDraw@@@Z": 6298704,
     "?Select_Game@@YI_N_N@Z": 5322224,
