@@ -33,6 +33,11 @@ function, overload-aware (on `overload_renames`): its identifier is renamed as a
 sources (an address-suffixed seed name spells one function), and the decorated name of the row
 bound at `at` becomes the new identifier's (`?OLD@@...` -> `?NEW@@...`) by its full name and
 address, so two functions may take one name with their own parameter lists.
+`global_renames` ([{"old": IDENTIFIER, "new": IDENTIFIER}]) rename a free function or global by
+its identifier everywhere it is one name: every catalog/symbols name it decorates (`?OLD@@...`,
+`_OLD`) becomes the new one's (plain renames), and the identifier is renamed as a whole word in
+every tracked source, non-exact drafts included (an address-suffixed seed name spells one entity;
+use function_renames when two functions are to share a name).
 `member_renames` (member_rename.py) rename a member of a class at every use whose static type
 resolves it to that class's declaration (the class or a derived class that does not declare its
 own), found by clang's parse of every translation unit that spells it; a token no parse
@@ -213,6 +218,7 @@ def load_spec(path, catalog):
     spec['member_edits'] = member_plans(spec, catalog, renames, overloads)
     spec['rules'] = [(re.compile(r['pattern'], re.M), r['replace']) for r in spec.get('rewrite', [])]
     spec['rules'] += function_rules(spec, catalog, renames, overloads)
+    spec['rules'] += global_rules(spec, catalog, renames, overloads)
     return spec
 
 
@@ -279,6 +285,37 @@ def function_rules(spec, catalog, renames, overloads):
         if full in renames or full in overloads or renamed in {n for n, _ in overloads.values()}:
             raise SystemExit('function_renames: %s is renamed twice' % full)
         overloads[full] = (renamed, int(at, 16))
+        rules.append((re.compile(r'(?<![\w$?@])%s(?!\w)' % re.escape(old)), new))
+    return rules
+
+
+def global_rules(spec, catalog, renames, overloads):
+    """`global_renames` -> whole-word source rules; every decorated spelling to `renames`."""
+    items = spec.get('global_renames') or []
+    if not items:
+        return []
+    names = {n for region in catalog['regions'] for n in
+             [region['symbol'], region['symbol_prefix'], *(region.get('references') or {}),
+              *(r['symbol'] for r in region.get('relocations') or [])]}
+    names |= {s['mangled_prefix'] for s in json.loads(SYMBOLS.read_text())['symbols'] if s.get('mangled_prefix')}
+    rules = []
+    for item in items:
+        old, new = item.get('old'), item.get('new')
+        if not (old and new and re.fullmatch(r'[A-Za-z_]\w*', old) and re.fullmatch(r'[A-Za-z_]\w*', new)):
+            raise SystemExit('global_renames: %r needs old and new identifiers' % item)
+        found = 0
+        for name in sorted(names):
+            if name.startswith('?%s@@' % old):
+                renamed = '?%s@@' % new + name[len(old) + 3:]
+            elif name == '_' + old:
+                renamed = '_' + new
+            else:
+                continue
+            if name in overloads or renames.setdefault(name, renamed) != renamed:
+                raise SystemExit('global_renames: %s is renamed twice' % name)
+            found += 1
+        if not found:
+            raise SystemExit('global_renames: no catalog name decorates %s' % old)
         rules.append((re.compile(r'(?<![\w$?@])%s(?!\w)' % re.escape(old)), new))
     return rules
 

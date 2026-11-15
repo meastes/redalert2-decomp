@@ -141,7 +141,7 @@ class Unit:
         if not self.tu:
             raise SystemExit('member_rename: clang could not parse %s' % path)
         self.at, self.decls, self.macro = {}, {}, set()
-        self.bases, self.new_owners = set(), set()
+        self.bases, self.new_owners, self.new_virtual = set(), set(), set()
 
         @VISITOR
         def visit(cursor, parent, data):
@@ -154,6 +154,8 @@ class Unit:
             spelled = text_of(L.clang_getCursorSpelling(referenced)) if not L.clang_Cursor_isNull(referenced) else ''
             if new and spelled == new and cursor.kind in (CXX_METHOD, FIELD_DECL, VAR_DECL, FUNCTION_TEMPLATE):
                 self.new_owners.add(text_of(L.clang_getCursorSpelling(L.clang_getCursorSemanticParent(cursor))))
+                if cursor.kind == CXX_METHOD and L.clang_CXXMethod_isVirtual(cursor):
+                    self.new_virtual.add(text_of(L.clang_getCursorSpelling(L.clang_getCursorSemanticParent(cursor))))
             if spelled == name:
                 usr = text_of(L.clang_getCursorUSR(L.clang_getCanonicalCursor(referenced)))
                 where, offset, in_macro = location(cursor)
@@ -238,11 +240,12 @@ def plan(klass, old, new, mangled=None, files=None, allow_hiding=False):
     # units: every .cpp that spells the name or includes a header that does
     headers = {p for p in spelled if p.startswith('src/shared/')}
     units = sorted(p for p in graph if p.endswith('.cpp') and (p in spelled or includes(p, graph) & headers))
-    seen, decls, macro, bases, new_owners = {}, {}, set(), set(), set()
+    seen, decls, macro, bases, new_owners, new_virtual = {}, {}, set(), set(), set(), set()
     for path in units:
         unit = Unit(path, old, new)
         bases |= unit.bases
         new_owners |= unit.new_owners
+        new_virtual |= unit.new_virtual
         for key, usrs in unit.at.items():
             seen.setdefault(key, set()).update(usrs)
         for usr, decl in unit.decls.items():
@@ -265,7 +268,9 @@ def plan(klass, old, new, mangled=None, files=None, allow_hiding=False):
     ancestors, descendants = closure(bases) - {klass}, closure({(b, d) for d, b in bases})
     # `allow_hiding` (evidenced, e.g. TibSun's static TagClass::Init beside AbstractClass::Init):
     # the new member may hide a base's; never a member of the class itself or a derived class
-    clash = sorted(new_owners & (descendants if allow_hiding else descendants | ancestors))
+    # a virtual base member is never hidden: clang (the native build) refuses a static or
+    # non-virtual member that hides a virtual one, and a virtual one would override it
+    clash = sorted(new_owners & (descendants | (ancestors & new_virtual) if allow_hiding else descendants | ancestors))
     if clash:
         raise SystemExit('member_rename: %s is already a member of %s (in %s::%s\'s hierarchy)' % (
             new, ', '.join(clash), klass, old))
