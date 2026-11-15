@@ -81,6 +81,15 @@ class MemberRenameTests(unittest.TestCase):
         self.assertIn('no parse explains', str(caught.exception))
         self.assertIn('b.cpp:3', str(caught.exception))
 
+    def test_uses_in_a_non_exact_draft_are_renamed_by_type(self):
+        (self.root / 'src/recovered/d.cpp').write_text(
+            '#include "shared/a.hpp"\n#ifdef RA2_NON_MATCHING\nvoid h(Derived *d, Other *o) { d->Get_Cell(); o->Get_Cell(); }\n#endif\n')
+        result = member_rename.plan('Base', 'Get_Cell', 'Get_Position')
+        text = (self.root / 'src/recovered/d.cpp').read_text()
+        self.assertEqual([text.count('\n', 0, o) + 1 for o in result['edits']['src/recovered/d.cpp']], [3])
+        edited = member_rename.apply_edits(text, result['edits']['src/recovered/d.cpp'], 'Get_Cell', 'Get_Position')
+        self.assertIn('d->Get_Position(); o->Get_Cell();', edited)
+
     def test_a_use_inside_a_macro_refuses(self):
         (self.root / 'src/recovered/c.cpp').write_text(
             '#include "shared/a.hpp"\n#define CALL(p) (p)->Get_Cell()\nvoid g(Base *b) { CALL(b); }\n')
