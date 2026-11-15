@@ -217,7 +217,7 @@ def load_spec(path, catalog):
     spec['xcu_rewrites'] = rewrites
     spec['member_edits'] = member_plans(spec, catalog, renames, overloads)
     spec['rules'] = [(re.compile(r['pattern'], re.M), r['replace']) for r in spec.get('rewrite', [])]
-    spec['rules'] += function_rules(spec, catalog, renames, overloads)
+    spec['rules'] += function_rules(spec, catalog, renames, overloads, spec['address_renames'])
     spec['rules'] += global_rules(spec, catalog, renames, overloads)
     return spec
 
@@ -263,8 +263,11 @@ def member_plans(spec, catalog, renames, overloads):
     return edits
 
 
-def function_rules(spec, catalog, renames, overloads):
-    """`function_renames` -> whole-word source rules; the row's decorated name goes to `overloads`."""
+def function_rules(spec, catalog, renames, overloads, scoped=None):
+    """`function_renames` -> whole-word source rules; the row's decorated name goes to `overloads`.
+    When the new identifier already names another function whose tables bind it by its bare
+    prefix (`?NEW@@` at that function's address), that prefix key becomes the other function's
+    full name there (an address-scoped rename), so no prefix covers both overloads."""
     rules = []
     by_entry = {}
     for region in catalog['regions']:
@@ -286,6 +289,19 @@ def function_rules(spec, catalog, renames, overloads):
             raise SystemExit('function_renames: %s is renamed twice' % full)
         overloads[full] = (renamed, int(at, 16))
         rules.append((re.compile(r'(?<![\w$?@])%s(?!\w)' % re.escape(old)), new))
+        if scoped is not None:
+            target = '?%s@@' % new
+            for region in catalog['regions']:
+                for key, value in list((region.get('references') or {}).items()) + [(region['symbol_prefix'], region['entry'])]:
+                    if key != target or value == int(at, 16):
+                        continue
+                    other = [r['symbol'] for r in by_entry.get(value, []) if r['symbol'].startswith(target)]
+                    if len(other) != 1:
+                        raise SystemExit('function_renames: %s is bound at %08x by prefix and no row there spells it' % (key, value))
+                    item_ = scoped.setdefault(key, (other[0], set()))
+                    if item_[0] != other[0]:
+                        raise SystemExit('function_renames: %s prefixes two functions' % key)
+                    item_[1].add(value)
     return rules
 
 
