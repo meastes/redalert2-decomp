@@ -1759,3 +1759,251 @@ BOOL CALLBACK FUN_0060C0C0(HWND window, LPARAM lparam)
 	FUN_0060B950(window);
 	return TRUE;
 }
+
+// DrawCampaignMenuTransition, YR 0x006071E0 (3,553 bytes, unmatched in ra2-decomp): slides the
+// dialog's frame pieces in (reverse) or out, one piece after another, then tells the dialog 0x4EC
+// (in) or 0x4ED (out). The RA2 tree's matched counterpart OwnerDraw::unknown_5e5150
+// (src/recovered/ownrdraw.cpp, RA2 0x005E5150) with gamemd.exe's code read for the YR globals:
+// the drawers FUN_0072E280 / GetSmallButtonAnimConvert / FUN_0072D450, the shapes DAT_00B0F9DC
+// (top panel), DAT_00B0FAF8 / DAT_00B0FAC0 (side panel and its slide), SmallButtonAnimShape (the
+// button rows), DAT_00B0FB00 / DAT_00B0FB34 (main screen piece), the piece count DAT_00B0FA20,
+// the layout rectangles DAT_00B0FC10..DAT_00B0FC28, the record flags +0xD5..+0xD7, the visible
+// button counts FUN_0060A180 / FUN_0060A250, and ShellButtonSlideSound.
+BOOL CALLBACK FUN_0060A180(HWND window, LPARAM lparam);
+BOOL CALLBACK FUN_0060A250(HWND window, LPARAM lparam);
+void __fastcall FUN_00406F70(void);
+extern int DAT_00AC1CAC;
+extern int DAT_00AC4894;
+extern int DAT_00B0FA20;
+extern Rect *DAT_00B0FC10;
+extern Rect *DAT_00B0FC14;
+extern Rect *DAT_00B0FC18;
+extern Rect *DAT_00B0FC1C;
+extern Rect *DAT_00B0FC20;
+extern Rect *DAT_00B0FC28;
+extern SHPStruct *YR_Shape_B0F9DC __asm__("_DAT_00B0F9DC");
+extern SHPStruct *YR_Shape_B0FAF8 __asm__("_DAT_00B0FAF8");
+extern SHPStruct *YR_Shape_B0FAC0 __asm__("_DAT_00B0FAC0");
+extern SHPStruct *YR_Shape_B0FB00 __asm__("_DAT_00B0FB00");
+extern SHPStruct *YR_Shape_B0FB34 __asm__("_DAT_00B0FB34");
+
+namespace {
+inline int YR_Slide_Phase(int delta)
+{
+	if (delta < 0) {
+		return -1;
+	}
+	if (delta >= 6) {
+		return -2;
+	}
+	return delta;
+}
+
+inline void YR_Draw_Piece(ConvertClass *drawer, SHPStruct *shape, int frame, Point2D const &point, Rect const &window)
+{
+	Draw_Shape(*AlternateSurface, *drawer, (ShapeSet const *)shape, frame, point, window, SHAPE_WIN_REL);
+}
+}
+
+void __fastcall DrawCampaignMenuTransition(HWND dialog, bool reverse)
+{
+	OwnerDraw::WinData *record = Find_Data(dialog);
+	bool has_d7 = record ? YR_REC(bool, record, 0xD7) : false;
+	record = Find_Data(dialog);
+	bool has_d6 = record ? YR_REC(bool, record, 0xD6) : false;
+	record = Find_Data(dialog);
+	bool has_d5 = record ? YR_REC(bool, record, 0xD5) : false;
+
+	ConvertClass *drawer = YR_FUN_0072E280();
+	ConvertClass *drawer_b = OwnerDraw::GetSmallButtonAnimConvert();
+	SHPStruct *shape_button = OwnerDraw::SmallButtonAnimShape;
+	SHPStruct *shape_top = YR_Shape_B0F9DC;
+	SHPStruct *shape_side = YR_Shape_B0FAF8;
+	SHPStruct *shape_side_slide = YR_Shape_B0FAC0;
+	ConvertClass *drawer_c = YR_FUN_0072D450();
+	SHPStruct *shape_main = YR_Shape_B0FB00;
+	int count = DAT_00B0FA20;
+	Rect window = AlternateSurface->Get_Rect();
+	Rect rect_side_slide = *DAT_00B0FC20;
+	Rect rect_top = *DAT_00B0FC14;
+	Rect rect_side = *DAT_00B0FC18;
+	Rect rect_rows = *DAT_00B0FC10;
+	Rect rect_main = *DAT_00B0FC1C;
+
+	RECT client;
+	Get_Display_Rect(dialog, &client);
+	RECT screen;
+	GetWindowRect(dialog, &screen);
+	int dx = screen.left - client.left;
+	int dy = screen.top - client.top;
+
+	int x = rect_rows.X;
+	int y = rect_rows.Y;
+	int width = rect_rows.Width;
+	int height = rect_rows.Height * count;
+	if (has_d5) {
+		x = rect_side.X;
+		width = rect_side.Width;
+		y = rect_side.Y;
+		height += rect_rows.Y;
+	}
+	Rect from(x, y, width, height);
+	Rect to = from;
+	to.X += dx;
+	to.Y += dy;
+	Rect from_main = rect_main;
+	Rect to_main = from_main;
+	to_main.X += dx;
+	to_main.Y += dy;
+
+	int dir = reverse ? -1 : 1;
+	int base_rows = reverse ? 10 : 5;
+	int base_empty = reverse ? 16 : 11;
+	int base_top = reverse ? 6 : 1;
+	int base_side = reverse ? 5 : 0;
+	int base_main = reverse ? 5 : 0;
+
+	DAT_00AC1CAC = 0;
+	EnumChildWindows(dialog, FUN_0060A180, 0);
+	int buttons = DAT_00AC1CAC;
+	int last = count - 1;
+	int top = rect_rows.Y;
+	if (has_d6) {
+		top += rect_rows.Height;
+	}
+	DAT_00AC4894 = 0;
+	EnumChildWindows(dialog, FUN_0060A250, 0);
+	bool any = DAT_00AC4894 >= 1;
+	if (!any) {
+		last++;
+	}
+
+	int pieces = count + 3;
+	int limit = pieces - 2;
+	int *order = new int[pieces];
+	int value = 1;
+	for (int i = 0; i < limit; i++) {
+		order[i] = value++;
+	}
+	order[pieces - 1] = 0;
+	order[limit] = value + 1;
+	order[pieces - 3] = 0;
+	int steps = 0;
+	for (int j = 0; j < pieces; j++) {
+		if (steps <= order[j]) {
+			steps = order[j];
+		}
+	}
+	steps += 6;
+
+	for (int step = 0; step < steps; step++) {
+		if (has_d6) {
+			Point2D point = FUN_0072A9C0(&rect_top);
+			int phase = YR_Slide_Phase(step - order[pieces - 3]);
+			if (phase == -1) {
+				YR_Draw_Piece(drawer, shape_top, reverse ? 6 : 0, point, window);
+			} else if (phase == -2 && !reverse) {
+				YR_Draw_Piece(drawer, shape_top, 6, point, window);
+			}
+		}
+		if (has_d5) {
+			Point2D point = FUN_0072A9C0(&rect_side);
+			int phase = YR_Slide_Phase(step - order[pieces - 2]);
+			if (phase == -1) {
+				YR_Draw_Piece(drawer, shape_side, !reverse, point, window);
+			} else if (phase == -2) {
+				YR_Draw_Piece(drawer, shape_side, reverse != 0, point, window);
+			} else {
+				point = FUN_0072A9C0(&rect_side_slide);
+				YR_Draw_Piece(drawer, shape_side, 1, point, window);
+				point = FUN_0072A9C0(&rect_side);
+				YR_Draw_Piece(drawer, shape_side_slide, phase * dir + base_side, point, window);
+			}
+		}
+		if (has_d6) {
+			Point2D point = FUN_0072A9C0(&rect_top);
+			int phase = YR_Slide_Phase(step - order[pieces - 3]);
+			if (phase == -2) {
+				if (reverse) {
+					YR_Draw_Piece(drawer, shape_top, 0, point, window);
+				}
+			} else {
+				YR_Draw_Piece(drawer, shape_top, phase * dir + base_top, point, window);
+			}
+		}
+		int k;
+		for (k = 0; k < buttons; k++) {
+			Point2D point(rect_rows.X, k * rect_rows.Height + top);
+			int phase = YR_Slide_Phase(step - order[k]);
+			if (phase == -1) {
+				YR_Draw_Piece(drawer_b, shape_button, reverse ? 10 : 1, point, window);
+			} else if (phase == -2) {
+				YR_Draw_Piece(drawer_b, shape_button, reverse ? 1 : 10, point, window);
+			} else {
+				YR_Draw_Piece(drawer_b, shape_button, phase * dir + base_rows, point, window);
+			}
+		}
+		for (k = buttons; k < last; k++) {
+			Point2D point(rect_rows.X, k * rect_rows.Height + top);
+			int phase = YR_Slide_Phase(step - order[k]);
+			if (phase == -1) {
+				YR_Draw_Piece(drawer_b, shape_button, reverse ? 10 : 0, point, window);
+			} else if (phase == -2) {
+				YR_Draw_Piece(drawer_b, shape_button, reverse ? 0 : 10, point, window);
+			} else {
+				YR_Draw_Piece(drawer_b, shape_button, phase * dir + base_empty, point, window);
+			}
+		}
+		if (any) {
+			Point2D point(rect_rows.X, DAT_00B0FC28->Y - rect_rows.Height);
+			int phase = YR_Slide_Phase(step - order[count - 1]);
+			if (phase == -1) {
+				YR_Draw_Piece(drawer_b, shape_button, reverse ? 10 : 1, point, window);
+			} else if (phase == -2) {
+				YR_Draw_Piece(drawer_b, shape_button, reverse ? 1 : 10, point, window);
+			} else {
+				YR_Draw_Piece(drawer_b, shape_button, phase * dir + base_rows, point, window);
+			}
+		}
+		if (has_d7) {
+			Point2D point = FUN_0072A9C0(&rect_main);
+			int phase = YR_Slide_Phase(step - order[pieces - 1]);
+			if (phase == -1) {
+				if (!reverse && Drawing::RenderWidth >= DAT_007F5BE4) {
+					point.X += 0x50;
+				}
+				YR_Draw_Piece(drawer_c, reverse ? YR_Shape_B0FB34 : shape_main, 0, point, window);
+			} else if (phase == -2) {
+				if (reverse && Drawing::RenderWidth >= DAT_007F5BE4) {
+					point.X += 0x50;
+				}
+				YR_Draw_Piece(drawer_c, reverse ? shape_main : YR_Shape_B0FB34, 0, point, window);
+			} else {
+				if (Drawing::RenderWidth >= DAT_007F5BE4) {
+					point.X += 0x50;
+				}
+				YR_Draw_Piece(drawer_c, shape_main, phase * dir + base_main, point, window);
+			}
+		}
+		DAT_00887308->Lock();
+		AlternateSurface->Lock();
+		DAT_00887308->Blit_From(to, *AlternateSurface, from, false, true);
+		if (has_d7) {
+			DAT_00887308->Blit_From(to_main, *AlternateSurface, from_main, false, true);
+		}
+		AlternateSurface->Unlock();
+		DAT_00887308->Unlock();
+		FUN_00406F70();
+		Sleep(30);
+	}
+	delete [] order;
+	if (reverse) {
+		VocClass::PlayGlobal(Rule->ShellButtonSlideSound, 1.0f, 0x2000);
+		while (MouseCursor->Get_Mouse_State()) {
+			MouseCursor->Show_Mouse();
+		}
+		SendMessage(dialog, 0x4EC, 0, 0);
+	} else {
+		SendMessage(dialog, 0x4ED, 0, 0);
+	}
+}
