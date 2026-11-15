@@ -331,6 +331,24 @@
    "old": "(char *)data + 0x",
    "new": "((char *)&data->Dialog - 0x28) + 0x",
    "why": "The unit reaches some WinData fields at their 32-bit offsets ((char *)data + 0x6c, 0xbc, ...), others by name. Natively the record's leading pointers are 8 bytes, so a raw offset from the record start lands elsewhere; taken from the union's pointer-free Dialog view (which starts at 32-bit offset 0x28) the raw and named accesses agree again (lane Y3)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "*(BitFont **)((char *)this + 0x64) = BitFont::Instance;",
+   "new": "Wide.font = BitFont::Instance;",
+   "why": "The record constructor sets the font at its 32-bit offset 0x64, which is Wide.font: natively a pointer member placed after 8-byte pointers, so it is set by name (lane Y3)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "*(int *)((char *)this + 0x40) = 0;",
+   "new": "Wide.caretIndex = 0;",
+   "why": "32-bit offset 0x40 is Wide.caretIndex; set by name natively (lane Y3)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "(char *)this + 0x",
+   "new": "((char *)&this->Dialog - 0x28) + 0x",
+   "why": "The record constructor's other raw 32-bit offsets, taken through the pointer-free Dialog view as for (char *)data (lane Y3)."
   }
  ]
 }
