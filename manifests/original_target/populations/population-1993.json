@@ -4,8 +4,8 @@
     "id": "population-1993",
     "inventory_sha256": "79268b97b4a7234743c77ef09878a42a424c6098329c92cef52af9efa98411f1",
     "gaps_sha256": "ca2df1260bf800f3da40b91c5b7a305112f0909294119acb22188ac14da5ac8b",
-    "historical_population_sha256": "6bf88d36c742d3144eed293b9e4d421d40cfed0c82c38832b124ae5c3b8027eb",
-    "historical_acceptance_sha256": "65e45161519cc9980a03b39e4bc4032de9b6679322d2e1b1a9e2ca891144f8bd"
+    "historical_population_sha256": "93f4b64eed204d92580ab75bda317be72fcd493d59f4cc8d89c3babe654cd696",
+    "historical_acceptance_sha256": "3a554b2f2e3ef7ebc212dacd5bffeb96336ba412e17e1ed5d4582061ca2a3039"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -438,7 +438,7 @@
     "_Tactical_vtable_007ac570": 8045936,
     "_MSFrameAnim_vtable_007af1bc": 8057276,
     "_rc_ptr_vtable_007af27c": 8057468,
-    "_PTR_FUN_007af2d8": 8057560,
+    "_WDTTerritory_VTable_007af2d8": 8057560,
     "_PTR_FUN_007af40c": 8057868,
     "_PTR_FUN_007af6f4": 8058612,
     "_PTR_FUN_007af840": 8058944,

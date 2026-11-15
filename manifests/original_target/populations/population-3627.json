@@ -4,8 +4,8 @@
     "id": "population-3627",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "b31450867d196db4229a7046b75ec0353b4d0d2d7d1ca0318888b0f93816a4fe",
-    "historical_acceptance_sha256": "5141b153ae881de4595b9f064bbe119183261d930c9c925367ba0a0bdc7395b3"
+    "historical_population_sha256": "55f2bc6a1c61ca6e40a75298d53678cc44e17f3db8af6d51c64572e9a8e3d8bc",
+    "historical_acceptance_sha256": "188d894b2d37ee1c61885baa072d7b64a8316ab594633482805185b2a89c164a"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -4067,8 +4067,8 @@
     "_rc_ptr_vtable_007af1e4": 8057316,
     "?scalar_deleting_destructor_0072b0f0@": 7516400,
     "_VectorCursor_vtable_007af284": 8057476,
-    "?FUN_0072c9d0@": 7522768,
-    "_PTR_FUN_007af2d8": 8057560,
+    "?WDTTerritory_Scalar_Deleting_Destructor_0072c9d0@Owner_0072c9d0@seed_0072c9d0@@": 7522768,
+    "_WDTTerritory_VTable_007af2d8": 8057560,
     "?scalar_deleting_destructor_007303d0@": 7537616,
     "_VectorCursor_vtable_007af390": 8057744,
     "?scalar_deleting_destructor_007303f0@": 7537648,

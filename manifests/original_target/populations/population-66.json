@@ -4,8 +4,8 @@
     "id": "population-66",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "6d1bdb7e0e2f4c89a4338c6ebcf19e6a78fbb0e3c883a7633cd8cfcc5f6d263b",
-    "historical_acceptance_sha256": "d5d366cd74cefa73a015d9434186b467f7f01b96c7e481180318548e54253a19"
+    "historical_population_sha256": "20e8ca7cc99c604a7fdc8a213e992d140ea8360138a57e89959fefc5fad010ea",
+    "historical_acceptance_sha256": "eb3ac455889c7260a9657aaf17ff8af205cef723e3f439a0bd6e3d537ef21e0e"
   },
   "references": {
     "?FUN_0051afa0@": 5353376,
@@ -190,8 +190,8 @@
     "_rc_ptr_vtable_007af1e4": 8057316,
     "?scalar_deleting_destructor_0072b0f0@": 7516400,
     "_VectorCursor_vtable_007af284": 8057476,
-    "?FUN_0072c9d0@": 7522768,
-    "_PTR_FUN_007af2d8": 8057560,
+    "?WDTTerritory_Scalar_Deleting_Destructor_0072c9d0@Owner_0072c9d0@seed_0072c9d0@@": 7522768,
+    "_WDTTerritory_VTable_007af2d8": 8057560,
     "?scalar_deleting_destructor_007303d0@": 7537616,
     "_VectorCursor_vtable_007af390": 8057744,
     "?scalar_deleting_destructor_007303f0@": 7537648,
@@ -749,7 +749,7 @@
     "??_EMapSizeGameOption@WorldDominationTour@@": 7506992,
     "??_GMapSizeGameOption@WorldDominationTour@@": 7506992,
     "??_EReferenceCounted@@UAEPAXI@Z": 6526800,
-    "?FUN_0072c9d0@Owner_0072c9d0@seed_0072c9d0@@QAEPAIE@Z": 7522768,
+    "?WDTTerritory_Scalar_Deleting_Destructor_0072c9d0@Owner_0072c9d0@seed_0072c9d0@@QAEPAIE@Z": 7522768,
     "??0WDTTerritory@@QAE@XZ": 7519744,
     "??_7WDTTerritory@@6B@": 8057560,
     "??_EWDTTerritory@@": 7522768,
