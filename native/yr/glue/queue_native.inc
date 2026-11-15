@@ -262,3 +262,13 @@ int __fastcall FUN_0064C380(int max_houses, HousesType base_house, void * net_ar
 	return(1);
 
 }	// end of Execute_DoList
+
+// ---------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y3): FUN_00652540 (YR 0x00652540), the event queue's Next for
+// OutList, is unmatched in the YR tree: gamemd.exe drops the first event (the head moves on
+// within the 128-entry ring and the count drops), as TibSun's QueueClass::Next.
+// ---------------------------------------------------------------------------------------------
+void __fastcall FUN_00652540(void * list)
+{
+	((decltype(&OutList))list)->Next();
+}
