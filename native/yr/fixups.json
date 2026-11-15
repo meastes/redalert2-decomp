@@ -220,6 +220,96 @@
    "file": "src/init.cpp",
    "append": "init_game_native.inc",
    "why": "Init_Game (0x0052BA60) is unmatched in the YR tree; a native draft from the RA2 tree's and gamemd.exe's code (lane Y2)."
+  },
+  {
+   "file": "src/voxel.cpp",
+   "append": "voxel_native.inc",
+   "why": "FUN_00754CB0 (TibSun Init_Voxel_Matrices) is unmatched in the YR tree; a native draft from the RA2 twin Unknown_00718060 (src/recovered/voxel.cpp) mapped to this unit's tables (lane Y3)."
+  },
+  {
+   "file": "src/conquer.cpp",
+   "append": "conquer_native.inc",
+   "why": "Game::CallBack (0x0048D080) is the tree's Call_Back under a second name and a bool return; one definition calls the other and returns what gamemd.exe leaves in eax (lane Y3)."
+  },
+  {
+   "file": "src/movie.cpp",
+   "append": "movie_native.inc",
+   "why": "Game::PlayMovie (0x005BED40) and FUN_005BF260 (0x005BF260) are the tree's matched Play_Movie overloads under other names and argument types; each forwards to the definition at its address (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audmpool.cpp",
+   "old": "(unsigned)pool + (unsigned)sizeof",
+   "new": "(uintptr_t)pool + (uintptr_t)sizeof",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audmpool.cpp",
+   "old": "(MemoryItem *)((unsigned)item + (unsigned)(sizeof",
+   "new": "(MemoryItem *)((uintptr_t)item + (uintptr_t)(sizeof",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audmpool.cpp",
+   "old": "(void *)((unsigned)item + (unsigned)sizeof",
+   "new": "(void *)((uintptr_t)item + (uintptr_t)sizeof",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audmpool.cpp",
+   "old": "(MemoryItem *)((unsigned)item - (unsigned)sizeof",
+   "new": "(MemoryItem *)((uintptr_t)item - (uintptr_t)sizeof",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audevent.cpp",
+   "old": "(VocClass *)((unsigned)event - ((unsigned)&event->nodeVol - (unsigned)event))",
+   "new": "(VocClass *)((uintptr_t)event - ((uintptr_t)&event->nodeVol - (uintptr_t)event))",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audcache.cpp",
+   "old": "(void *)((unsigned)frame + sizeof(AudioFrame))",
+   "new": "(void *)((uintptr_t)frame + sizeof(AudioFrame))",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "src/wpaudio/audstrm.cpp",
+   "old": "(unsigned char *)(((unsigned)buf->buffer_memory + (1 << align) - 1) & (-1 << align))",
+   "new": "(unsigned char *)(((uintptr_t)buf->buffer_memory + (1 << align) - 1) & ((uintptr_t)-1 << align))",
+   "why": "Pointer arithmetic through a 32-bit unsigned cuts the pointer natively; uintptr_t keeps the same address arithmetic at full width (lane Y3)."
+  },
+  {
+   "file": "hdr/tooltip.h",
+   "old": "\tint Text;\n\n\tbool Flag;",
+   "new": "\tintptr_t Text; /* native: holds a string pointer (the label's name), pointer-sized */\n\n\tbool Flag;",
+   "why": "ToolTip::Text holds either 0 or the label's char pointer (tooltip.cpp passes it to StringTable::LoadString); a 32-bit int cuts the pointer natively, intptr_t keeps it (lane Y3)."
+  },
+  {
+   "file": "src/radar.cpp",
+   "old": "tip.Text = (int)\"",
+   "new": "tip.Text = (intptr_t)\"",
+   "why": "The tooltip label's pointer stored whole (ToolTip::Text is intptr_t natively; lane Y3)."
+  },
+  {
+   "file": "src/tab.cpp",
+   "old": "tip.Text = (int)text;",
+   "new": "tip.Text = (intptr_t)text;",
+   "why": "The tooltip label's pointer stored whole (ToolTip::Text is intptr_t natively; lane Y3)."
+  },
+  {
+   "file": "src/sidebar.cpp",
+   "append": "sidebar_native.inc",
+   "why": "SidebarClass::Reposition_Sidebar (0x006ABD30) is unmatched in the YR tree; a native draft from the RA2 twin (src/recovered/sidebar.cpp 0x006819A0) and gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/ionblast.cpp",
+   "append": "ionblast_native.inc",
+   "why": "IonBlastClass::One_Time (0x0053D330) is unmatched in the YR tree; a native draft from the RA2 tree's draft (0x00521A90, TibSun's text) with gamemd.exe's surface sizes (lane Y3)."
+  },
+  {
+   "file": "src/techtype.cpp",
+   "append": "techtype_native.inc",
+   "why": "TechnoTypeClass::TechnoTypeClass(char const *, SpeedType) (0x00710AF0) is unmatched in the YR tree; a native draft from gamemd.exe's stores mapped to the tree's field offsets (lane Y3)."
   }
  ]
 }
