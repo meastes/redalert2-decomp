@@ -127,7 +127,14 @@ def main():
     index = text_index(a.gen)
     out, places, report = [], [], defaultdict(list)
     defs = []
+    primary = {}                 # address -> the storage variable of the first name there
+    aliases = []
     for n, (address, symbol, name) in enumerate(wanted):
+        if address in primary:
+            # One original address, several names (VisibleSurface and DAT_00887308): one storage.
+            aliases.append('__asm__(".globl %s\\n%s = %s");   // %s, the same address' % (symbol, symbol, primary[address], name))
+            continue
+        primary[address] = symbol
         short = name.split('::')[-1]
         lines = index.get(short, [])
         decl = original_data.declaration(short, lines)
@@ -168,7 +175,7 @@ def main():
             '#include <stdint.h>',
             'struct ra2_original_global { void *storage; uint32_t address; uint32_t extent; uint32_t shape; };',
             'struct ra2_original_place { uint32_t address; uint32_t extent; void *storage; uint32_t pointers; };',
-            'extern "C" {'] + defs + [
+            'extern "C" {'] + defs + aliases + [
             'extern const ra2_original_global ra2_original_globals[] = {'] + out + ['    {0, 0, 0, 0}};',
             'extern const ra2_original_place ra2_original_storage[] = {'] + [
             '    {0x%08X, %d, %s, %d},' % p for p in sorted(places)] + ['    {0, 0, 0, 0}};', '}', '']
