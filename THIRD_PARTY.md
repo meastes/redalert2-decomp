@@ -148,6 +148,9 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   Adopted 2026-11-15 (lane M1 batch b3, comments only): the function comment blocks of src/<unit>.cpp at 392e904
   for radar, msanim, vein, bfiofile2, tiberium, factory, wspudp, msengine, light, gscreen, overlay, scroll,
   dropship, isotile and ipxconn, each file carrying the mischa85 file's licence block and a provenance line.
+  Adopted 2026-11-15 (lane M1 batch b4, comments only): the same for droppod, power, nullmgr, ionblast, trigtype,
+  trigger, aitrig, smudge, infatype, smudtype, ipxgconn, ccini, dialog, laser, bounce, wspipx, crate, msfont,
+  scheme and ddraw.
 
 ## Native linked libraries (tested development versions)
 
