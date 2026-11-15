@@ -98,12 +98,12 @@ void ra2_enhancements_store(std::string (*get)(const char *), void (*set)(const 
 #endif
 
 #ifdef RA2_NATIVE_GAME
-extern "C" int ra2_native_font_selftest(void);   // link/selftest_font.cpp (lane C17, tests)
+extern "C" int ra2_native_draw_selftest(void);   // link/selftest_draw.cpp (lane C17, tests)
 #endif
 int main(int argc, char **argv)
 {
 #ifdef RA2_NATIVE_GAME
-    if (getenv("RA2_NATIVE_FONT_SELFTEST")) return ra2_native_font_selftest();
+    if (getenv("RA2_NATIVE_DRAW_SELFTEST")) return ra2_native_draw_selftest();
 #endif
 #ifdef RA2_APP_MODE
     // The crash dialog of RA2.app (app_mode.hpp): a fresh process.
