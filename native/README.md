@@ -807,6 +807,13 @@ its Continue through the window. The input script's `dump` (also timed: `dN+MS d
 last picture to RA2_NATIVE_WINDOW_DUMP whatever its period: a dialog idle in its own loop presents
 nothing new.
 
+Campaign chains in ctest (C16): `native-campaign-allied` and `native-campaign-soviet`
+(`tests/campaign_chain.py`) start the side's new campaign through the menus (Single Player, New
+Campaign, the emblem), win each of its twelve missions with `RA2_NATIVE_FORCE_END` (an entry every
+200 loop frames; each entry logs `force-end: win at frame N in <scenario>`), leave each score screen
+by Continue and pass only when ALL01-ALL12 (SOV01-SOV12) were won in order, the ending ran and the
+main menu came back. Both also run under Wine on the Windows build.
+
 Queue five with Shift (C16, the user's 2026-11-14 list; written from the behaviour the
 redalert2-recomp design notes describe, no code taken): with the setting on, Shift with a click
 on a build icon in the sidebar queues five of it, and Shift with a right click removes five
