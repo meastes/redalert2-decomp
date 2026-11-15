@@ -37,9 +37,10 @@ struct Image {
     uint32_t resource_rva = 0, resource_size = 0;   // data directory 2 (.rsrc)
 };
 
-// The game this process runs (lane Y2): yr-native's glue defines this (native/yr/glue); RA2's does not.
-extern "C" __attribute__((weak)) int ra2port_game_yr(void);
-ra2build::Game current_game() { return ra2port_game_yr && ra2port_game_yr() ? ra2build::Game::yr : ra2build::Game::ra2; }
+// The game this process runs (lane Y2): RA2 by default; yr-native's glue (native/yr/glue)
+// defines a strong ra2port_game_yr that answers 1.
+extern "C" __attribute__((weak)) int ra2port_game_yr(void) { return 0; }
+ra2build::Game current_game() { return ra2port_game_yr() ? ra2build::Game::yr : ra2build::Game::ra2; }
 
 Image &image()
 {
