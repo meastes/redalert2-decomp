@@ -197,7 +197,7 @@ void Paint_Button(HWND window, WinData *record, bool lit)
     } else {
         char state = pressed ? 'd' : 'u';
         if (disabled) state = 'u';
-        else if (state == 'd' && unknown_button_state_7e8d4c == 'u') Voc_Play(Rules->unknown_62c, 1.0f, 0x2000, 0);   // GenericClick
+        else if (state == 'd' && unknown_button_state_7e8d4c == 'u') Voc_Play(Rules->GenericClick, 1.0f, 0x2000, 0);   // GenericClick
         unknown_button_state_7e8d4c = state;
         int piece = area.Height >= 30 ? 30 : 24;
         const int left_end = 7, right_end = 10;
@@ -905,10 +905,10 @@ LRESULT __stdcall unknown_list_proc_5f6690(HWND window, UINT message, WPARAM wpa
         SetFocus(window);
         if (style & 8) {                            // LBS_MULTIPLESEL: the row toggles
             int selected = (int)SendMessageA(window, 0x187, row, 0);
-            Voc_Play(Rules->unknown_62c, 1.0f, 0x2000, 0);   // GenericClick
+            Voc_Play(Rules->GenericClick, 1.0f, 0x2000, 0);   // GenericClick
             SendMessageA(window, 0x185, !selected, row);
         } else if (!(style & 0x4000)) {             // not LBS_NOSEL
-            Voc_Play(Rules->unknown_62c, 1.0f, 0x2000, 0);
+            Voc_Play(Rules->GenericClick, 1.0f, 0x2000, 0);
             SendMessageA(window, 0x186, row, 0);
         }
         InvalidateRect(window, 0, FALSE);
