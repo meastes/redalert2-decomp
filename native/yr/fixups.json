@@ -325,6 +325,12 @@
    "file": "src/srfcache.cpp",
    "append": "pcx_native.inc",
    "why": "Read_PCX_File (0x00630310) is unmatched in the YR tree; TibSun's text (gamemd.exe repeats it), adopted with attribution (lane Y3)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "(char *)data + 0x",
+   "new": "((char *)&data->Dialog - 0x28) + 0x",
+   "why": "The unit reaches some WinData fields at their 32-bit offsets ((char *)data + 0x6c, 0xbc, ...), others by name. Natively the record's leading pointers are 8 bytes, so a raw offset from the record start lands elsewhere; taken from the union's pointer-free Dialog view (which starts at 32-bit offset 0x28) the raw and named accesses agree again (lane Y3)."
   }
  ]
 }
