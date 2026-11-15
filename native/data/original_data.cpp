@@ -4687,8 +4687,8 @@ extern "C" unsigned char ra2_place_1777[] __asm__("_Rules");
 extern "C" unsigned char ra2_place_1778[] __asm__("_unknown_surface_839944");
 extern "C" unsigned char ra2_place_1779[] __asm__("_SidebarSurface");
 extern "C" unsigned char ra2_place_1780[] __asm__("_unknown_surface_839950");
-extern "C" unsigned char ra2_place_1781[] __asm__("_unknown_surface_839954");
-extern "C" unsigned char ra2_place_1782[] __asm__("_unknown_surface_839958");
+extern "C" unsigned char ra2_place_1781[] __asm__("_HiddenSurface");
+extern "C" unsigned char ra2_place_1782[] __asm__("_AlternateSurface");
 extern "C" unsigned char ra2_place_1783[] __asm__("_unknown_surface_83995c");
 extern "C" unsigned char ra2_place_1784[] __asm__("_unknown_surface_839964");
 extern "C" unsigned char ra2_place_1785[] __asm__("_unknown_surface_839968");
@@ -4842,7 +4842,7 @@ extern "C" unsigned char ra2_place_1932[] __asm__("_unknown_forward_address_a3fb
 extern "C" unsigned char ra2_place_1933[] __asm__("_unknown_forward_address_a3fbb8");
 extern "C" unsigned char ra2_place_1934[] __asm__("_unknown_address_a3fbc8");
 extern "C" unsigned char ra2_place_1935[] __asm__("_unknown_spare_ticks_a4031c");
-extern "C" unsigned char ra2_place_1936[] __asm__("_unknown_flag_a40380");
+extern "C" unsigned char ra2_place_1936[] __asm__("_TacticalActive");
 extern "C" unsigned char ra2_place_1937[] __asm__("_unknown_a40770");
 extern "C" unsigned char ra2_place_1938[] __asm__("_unknown_a40774");
 extern "C" unsigned char ra2_place_1939[] __asm__("_unknown_special_a40920");
@@ -5064,7 +5064,7 @@ extern "C" unsigned char ra2_place_2154[] __asm__("_unknown_mono_window_a70f10")
 extern "C" unsigned char ra2_place_2155[] __asm__("_unknown_mono_font_a70f14");
 extern "C" unsigned char ra2_place_2156[] __asm__("__ZN10MouseClass11MouseShapesE");
 extern "C" unsigned char ra2_place_2157[] __asm__("__ZN10MouseClass20MouseShapesAllocatedE");
-extern "C" unsigned char ra2_place_2158[] __asm__("_unknown_audio_paused_a7101c");
+extern "C" unsigned char ra2_place_2158[] __asm__("_MovieAudioSuspended");
 extern "C" unsigned char ra2_place_2159[] __asm__("_unknown_colors_a71118");
 extern "C" unsigned char ra2_place_2160[] __asm__("_unknown_sorted_scores_a715f0");
 extern "C" unsigned char ra2_place_2161[] __asm__("_unknown_score_a71684");

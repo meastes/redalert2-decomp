@@ -4,8 +4,8 @@
     "id": "population-1635",
     "inventory_sha256": "2043d796943478a0778c992d0949f4e69b7531046116acbbfe43ed0f7ab66f4a",
     "gaps_sha256": "fb4f346fcfa52c5bdff073adf02479344ddbcdff6f46647031c3df24bc281855",
-    "historical_population_sha256": "fcb7018e220fcab23396ef3dd3bf995834b6661cdb2f805a153cedb495a355a1",
-    "historical_acceptance_sha256": "bd6f4b037936c1264ae41d9433922d493ad4b4bbfbffe6a692920c8f43fe3b20"
+    "historical_population_sha256": "490d80f060c2437e409aa24cf0a18f9f15f3f02ec012e9f7adfa45a6cc9ad04d",
+    "historical_acceptance_sha256": "71ded81351f23ddd3ea15409f055851619b01dbce03db2bf15d6c3ef3fd00120"
   },
   "references": {
     "_unknown_empty_rect": 10938784,
@@ -4584,10 +4584,10 @@
     "?unknown_int_839638@@3HA": 8623672,
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?Free_Font_Data@BitFontClass@@SIXPAUFontDataType@@@Z": 4395968,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "??_7TacticalClass@DisplayClass@@6B@": 7989396,
     "?Draw@MSEngine@@QAEXPAVSurface@@@Z": 5975984,
     "??0MixFileClass@@QAE@PBDPBVPKey@@@Z": 5853936,

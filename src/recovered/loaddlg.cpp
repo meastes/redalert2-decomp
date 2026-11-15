@@ -773,7 +773,7 @@ bool __stdcall Load_Game_With_Dialog(char const *filename)
         unknown_dialog_5ff7c0(dialog);
     }
     unknown_flag_a40d04 = false;
-    unknown_flag_a40380 = false;
+    TacticalActive = false;
     unknown_session_a3d298.Unknown_00672E70();
     bool loaded = Unknown_00656890(filename);
     while (WWMouse->Get_Mouse_State() < mouse_state) {

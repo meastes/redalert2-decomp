@@ -788,7 +788,7 @@ bool __fastcall Unknown_00656890(char const *filename)
     TiberiumClass::Init_Spread();
     Map.Complete_Radar_Refresh();
     unknown_flag_a40d04 = true;
-    unknown_flag_a40380 = true;
+    TacticalActive = true;
     Unknown_Free_Art_Set_006F30F0();
     Debug_Printf("LOADING GAME [%s] - Complete\n\n", filename);
     return true;

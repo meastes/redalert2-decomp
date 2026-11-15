@@ -156,9 +156,9 @@ Map::~Map()
     for (int i = 0; i < Palettes.Count(); i++) {
         delete Palettes[i];
     }
-    unknown_surface_839958->Fill(0);
-    unknown_surface_839954->Fill(0);
-    unknown_surface_839950->Copy_From(*unknown_surface_839954, false, true);
+    AlternateSurface->Fill(0);
+    HiddenSurface->Fill(0);
+    unknown_surface_839950->Copy_From(*HiddenSurface, false, true);
     delete unknown_78;
 }
 
@@ -185,8 +185,8 @@ void Map::Load(INIClass &ini, MSEngine *engine, int unknown3)
     sidebar_size = ini.Get_Point(art, "SideBarSize", sidebar_size);
     Point2D helpbar_size(0, 0);
     helpbar_size = ini.Get_Point(art, "HelpBarSize", helpbar_size);
-    unknown_44 = Point2D((unknown_surface_839954->Get_Width() - sidebar_size.X - size.X) / 2,
-                         (unknown_surface_839954->Get_Height() - size.Y - helpbar_size.Y) / 2);
+    unknown_44 = Point2D((HiddenSurface->Get_Width() - sidebar_size.X - size.X) / 2,
+                         (HiddenSurface->Get_Height() - size.Y - helpbar_size.Y) / 2);
     unknown_4c = Point2D(unknown_44.X, unknown_44.Y + size.Y);
     (INIRect &)DescriptionRect = ini.Get_Rect(art, "TextRect", (INIRect &)DescriptionRect);
     DescriptionRect += unknown_44;
@@ -200,7 +200,7 @@ void Map::Load(INIClass &ini, MSEngine *engine, int unknown3)
     ini.Get_String(art, "Opening", unknown_string_83c55c, value);
     if (value.Length() > 0) {
         Rect rectangle(unknown_44, size.X, size.Y);
-        unknown_18 = new MSBinkAnim(value, unknown_surface_839958, &engine->Anims, rectangle, false);
+        unknown_18 = new MSBinkAnim(value, AlternateSurface, &engine->Anims, rectangle, false);
         engine->Add_Anim(unknown_18);
     }
     ini.Get_String(art, "Background", unknown_string_83c55c, value);
@@ -216,7 +216,7 @@ void Map::Load(INIClass &ini, MSEngine *engine, int unknown3)
         ini.Get_String(art, "SideBar", unknown_string_83c55c, value);
         if (value.Length() > 0) {
             int const &width = size.X;
-            Point2D position(width, (unknown_surface_839954->Get_Height() - sidebar_size.Y) / 2);
+            Point2D position(width, (HiddenSurface->Get_Height() - sidebar_size.Y) / 2);
             position.X += unknown_44.X;
             sidebar = new MSPCXAnim(value, &engine->Anims, position, true);
         }

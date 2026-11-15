@@ -4,8 +4,8 @@
     "id": "population-4089",
     "inventory_sha256": "f30072ef5da0c720ae0bc68b8e672332f2da4ff9e55733d4975c0651c73c1d77",
     "gaps_sha256": "169a6717ee167bd6a6a69784f74517aac89113aadad1e101b9a80feebe7492d8",
-    "historical_population_sha256": "b036ab897b49429611debb94c7a8d0c0c08ef3e082e6650c4863887a63302bdc",
-    "historical_acceptance_sha256": "ad3cf6d16e8fb0b0e6de0059bbaf204987b223ced22a972a12458ae91b22e608"
+    "historical_population_sha256": "c58accb34cef21eaf1796434d3909bc5226a58b727f0f05daa9a7b55463b477e",
+    "historical_acceptance_sha256": "868a80aafd8ae847bce015be08c7ffead0b2212dd613623f3979581b7439db39"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5375,7 +5375,7 @@
     "__imp__GetCursorPos@4": 7971752,
     "?Get_Mouse_XY@WWMouseClass@@UBE?AUPoint2D@@XZ": 7812816,
     "?WWMouse@@3PAVMouse@@A": 8625256,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?Play@VQMovieHandle@@UAEXXZ": 5904432,
     "?Timing@BinkMovieHandle@@UAEHXZ": 5905232,
@@ -5407,7 +5407,7 @@
     "?Load@MSFont@@QAE_N_N@Z": 5980112,
     "?Load_Alloc_Data@@YIPAXAAVFileClass@@@Z": 4805168,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z": 4732496,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "??0MSEngine@@QAE@XZ": 5975008,
     "??_7?$VectorClass@VRect@@@@6B@": 8019632,
     "??_7MSEngine@@6B@": 8024104,

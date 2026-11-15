@@ -471,15 +471,15 @@ bool __fastcall Set_Display_Mode(int width, int height)
         unknown_window_839640 = Rect(0, 0, width, height);
         Debug_Printf("VisibleRect: %dx%d\n", width, height);
     }
-    if (unknown_surface_839958) {
+    if (AlternateSurface) {
         Debug_Printf("Deleting AlternateSurface\n");
-        delete unknown_surface_839958;
-        unknown_surface_839958 = 0;
+        delete AlternateSurface;
+        AlternateSurface = 0;
     }
-    if (unknown_surface_839954) {
+    if (HiddenSurface) {
         Debug_Printf("Deleting HiddenSurface\n");
-        delete unknown_surface_839954;
-        unknown_surface_839954 = 0;
+        delete HiddenSurface;
+        HiddenSurface = 0;
     }
     if (unknown_surface_839944) {
         Debug_Printf("Deleting TileSurface\n");
@@ -515,7 +515,7 @@ bool __fastcall Set_Display_Mode(int width, int height)
         Rect composite(0, 0, tactical.Width, unknown_window_839640.Height);
         Allocate_Surfaces(&unknown_window_839640, &composite, &tile, &sidebar, false);
     }
-    unknown_surface_83995c = unknown_surface_839954;
+    unknown_surface_83995c = HiddenSurface;
     Debug_Printf("Recalc color remap tables\n");
     Unknown_00486010(red_right, red_left, green_right, green_left, blue_right, blue_left);
     if (WWMouse == 0) {
@@ -557,13 +557,13 @@ bool __fastcall Test_Display_Mode(int width, int height)
     int result = -1;
     Debug_Printf("Testing display mode @ %dx%d\n", width, height);
     WWMouse->Hide_Mouse();
-    unknown_surface_839954->Fill(0);
-    Unknown_004E0C90(true, unknown_surface_839954, 0);
+    HiddenSurface->Fill(0);
+    Unknown_004E0C90(true, HiddenSurface, 0);
     if (!Set_Display_Mode(width, height)) {
         return false;
     }
-    unknown_surface_839954->Fill(0);
-    Unknown_004E0C90(true, unknown_surface_839954, 0);
+    HiddenSurface->Fill(0);
+    Unknown_004E0C90(true, HiddenSurface, 0);
     WWMouse->Show_Mouse();
     unknown_5159b0(0, true);
     HWND dialog = unknown_create_dialog_5ff610(0xD9, Confirm_Mode_Proc, 0);
@@ -585,12 +585,12 @@ bool __fastcall Test_Display_Mode(int width, int height)
         if (result != 1) {
             Debug_Printf("Resetting display mode @ %dx%d\n", Options.ScreenWidth, Options.ScreenHeight);
             Set_Display_Mode(Options.ScreenWidth, Options.ScreenHeight);
-            unknown_surface_83995c = unknown_surface_839954;
+            unknown_surface_83995c = HiddenSurface;
             return false;
         }
     }
     Debug_Printf("Keeping display mode @ %dx%d\n", width, height);
-    unknown_surface_83995c = unknown_surface_839954;
+    unknown_surface_83995c = HiddenSurface;
     return true;
 }
 

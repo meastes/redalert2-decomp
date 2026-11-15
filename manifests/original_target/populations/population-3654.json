@@ -4,8 +4,8 @@
     "id": "population-3654",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "c028a09c80ce909d4b8c848d9f4c71c31b9aabeb92ab6f95cfc799cfa73c4cda",
-    "historical_acceptance_sha256": "697daf5865decec09f0aa5e292ae849d29b19bc7f3dfea932fa4bb4c250cb0d7"
+    "historical_population_sha256": "7020ee11cb320a5f32c18db32e6b4b38ff490ebf69022f96187fc73fd3d353f6",
+    "historical_acceptance_sha256": "3a47ffa190803fcd1f8752d78ddeff279c64f1131680b61d2021b5dfd9bbaa1f"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6791,14 +6791,14 @@
     "?unknown_int_839638@@3HA": 8623672,
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?Load_Interface@SwizzleManagerClass@@UAGJPAUIStream@@PAUGUID@@PAPAX@Z": 6946240,
     "?GetClassID@TubeClass@@UAGJPAUGUID@@@Z": 7272656,
     "?Protocol_Event_Message@IPXInterfaceClass@@UAEIH@Z": 7776864,
     "?Get_Protocol@UDPInterfaceClass@@UAEHXZ": 7787488,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z": 4732496,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "??0WideString@@QAE@PBG@Z": 7797184,
     "??4WideString@@QAEAAV0@ABV0@@Z": 7797712,
     "?unknown_flag_839c4c@@3_NA": 8625228,

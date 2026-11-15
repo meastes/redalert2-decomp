@@ -241,10 +241,10 @@ namespace WorldDominationTour {
 
 void FactionSelectDialogControl::Draw_00768940(int unknown)
 {
-    if (unknown_surface_839958 != 0 && Current != 0) {
+    if (AlternateSurface != 0 && Current != 0) {
         Rect rect = Current->Get_Rect();
-        unknown_surface_839958->Fill_Rect(rect, 0);
-        unknown_surface_839958->Copy_From(rect, *Current, rect, false, true);
+        AlternateSurface->Fill_Rect(rect, 0);
+        AlternateSurface->Copy_From(rect, *Current, rect, false, true);
     }
 }
 

@@ -2438,7 +2438,7 @@ void DisplayClass::Write_INI_0049D910(CCINIClass &ini)
     static char const * const MAPPACK3 = "IsoMapPack3";
     static char const * const MAPPACK4 = "IsoMapPack4";
     static char const * const MAPPACK5 = "IsoMapPack5";
-    BufferPipe bpipe(unknown_surface_839958->Lock(), unknown_surface_839958->Get_Height() * unknown_surface_839958->Get_Width() * unknown_surface_839958->Bytes_Per_Pixel());
+    BufferPipe bpipe(AlternateSurface->Lock(), AlternateSurface->Get_Height() * AlternateSurface->Get_Width() * AlternateSurface->Bytes_Per_Pixel());
     int len = Map.Unknown_0054DB10(bpipe);
     ini.Clear(MAPPACK1);
     ini.Clear(MAPPACK2);
@@ -2446,10 +2446,10 @@ void DisplayClass::Write_INI_0049D910(CCINIClass &ini)
     ini.Clear(MAPPACK4);
     ini.Clear(MAPPACK5);
     if (len > 0) {
-        ini.Put_UUBlock(MAPPACK5, unknown_surface_839958->Lock(), len);
-        unknown_surface_839958->Unlock();
+        ini.Put_UUBlock(MAPPACK5, AlternateSurface->Lock(), len);
+        AlternateSurface->Unlock();
     }
-    unknown_surface_839958->Unlock();
+    AlternateSurface->Unlock();
 }
 
 

@@ -831,9 +831,9 @@ static inline void Close_Reconnect_Dialog()
             WWMouse->Capture_Mouse();
         }
         Unknown_007357E0(dialog, 0);
-        unknown_flag_a40380 = unknown_flag_ab62fc;
+        TacticalActive = unknown_flag_ab62fc;
         Map.Flag_To_Redraw(2);
-        if (unknown_flag_a40380) {
+        if (TacticalActive) {
             Map.Render();
         }
     }
@@ -852,8 +852,8 @@ static inline int Process_Reconnect_Dialog(ConnManClass *net, CDTimerClass<Syste
         unknown_timing_aabcf0[i] = their[i];
     }
     if (fresh) {
-        unknown_flag_ab62fc = unknown_flag_a40380;
-        unknown_flag_a40380 = false;
+        unknown_flag_ab62fc = TacticalActive;
+        TacticalActive = false;
         unknown_reconnect_result_ab5ed0 = -1;
         unknown_reconnect_dialog_a780d4 = (HWND)unknown_create_dialog_735700(unknown_instance_b26180, 0xEA, unknown_parent_b263d8,
             (UnknownDialogProc)Unknown_00627350, 0);
@@ -1087,7 +1087,7 @@ int __fastcall Wait_For_Players(int first_time, ConnManClass *net, int resend_de
                 if (unknown_flag_ab5ed8) {
                     WWMouse->Capture_Mouse();
                 }
-                unknown_flag_a40380 = unknown_flag_ab62fc;
+                TacticalActive = unknown_flag_ab62fc;
                 Map.Flag_To_Redraw(2);
                 if (reconnect_dlg) {
                     Close_Reconnect_Dialog();
@@ -1699,13 +1699,13 @@ void __fastcall Unknown_00626CB0(HWND dialog)
         bar_rect.Width = (6 > w / 100 ? 6 : w / 100);
 
         int outline_color = Build_Hicolor_Pixel(unknown_bar_color_ab6831.Red, unknown_bar_color_ab6831.Green, unknown_bar_color_ab6831.Blue);
-        unknown_surface_839958->Draw_Rect(unknown_surface_839958->Get_Rect(), outline, outline_color);
+        AlternateSurface->Draw_Rect(AlternateSurface->Get_Rect(), outline, outline_color);
         Rect inside = bar_rect;
         inside.X += 2;
         inside.Y += 2;
         inside.Width -= 4;
         inside.Height -= 4;
-        unknown_surface_839958->Fill_Rect(unknown_surface_839958->Get_Rect(), inside, color);
+        AlternateSurface->Fill_Rect(AlternateSurface->Get_Rect(), inside, color);
 
     }
 }

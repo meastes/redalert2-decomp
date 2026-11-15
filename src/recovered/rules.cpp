@@ -2156,7 +2156,7 @@ bool RulesClass::Movies(CCINIClass &ini)
             char buffer[32];
             if (ini.Get_String(RulesSection_Movies, ini.Get_Entry(RulesSection_Movies, index), "<none>", buffer, sizeof(buffer))) {
                 if (unknown_name_index_482e60(buffer) == -1) {
-                    unknown_names_a71050.Add(_strdup(buffer));
+                    ::Movies.Add(_strdup(buffer));
                 }
             }
         }

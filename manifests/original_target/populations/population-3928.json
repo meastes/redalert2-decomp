@@ -4,8 +4,8 @@
     "id": "population-3928",
     "inventory_sha256": "dde300cbbb7fbaeb8c1d08f1dd4bc393913e4b6e79a96e7189f392d07c871fa0",
     "gaps_sha256": "ccc45cc9656d2a521bd1b2abd21e192e858ca721d92399c434b2ea4d56ecc814",
-    "historical_population_sha256": "55e91f9371eef948a0f111277749e55d2395dd2df91d9fa107dbc8156b733d5a",
-    "historical_acceptance_sha256": "e88b6568003c0e4d063944d788286f59eb92f7b921dd360188f90e1007358203"
+    "historical_population_sha256": "e1a38e42357175c821d19cd2c05f9fa1bb62de9cee83c314cfe67cb8a15f0481",
+    "historical_acceptance_sha256": "284383723cdc790682dd04c1083b9de5585c0849c4c81ce1b3c68a4b68f9f966"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3591,7 +3591,7 @@
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "__imp__GetCursorPos@4": 7971752,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?Class_Of@AircraftClass@@UBEPAVObjectTypeClass@@XZ": 4306432,
     "?AddRef@CStreamClass@@UAGKXZ": 4802832,
@@ -3607,7 +3607,7 @@
     "?Protocol_Event_Message@IPXInterfaceClass@@UAEIH@Z": 7776864,
     "?Get_Protocol@UDPInterfaceClass@@UAEHXZ": 7787488,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z": 4732496,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "??0MSEngine@@QAE@XZ": 5975008,
     "??_7MSEngine@@6B@": 8024104,
     "?Replace_Anim@MSEngine@@QAEXPAVMSAnim@@0@Z": 5975504,

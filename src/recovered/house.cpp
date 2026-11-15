@@ -2245,7 +2245,7 @@ void HouseClass::MPlayer_Defeated_004e77f0()
         unknown_int_a3d548=1;
         Map.Unknown_0055A1F0();
         Map.Toggle_Radar(true);
-        unknown_surface_839954->Fill(0);
+        HiddenSurface->Fill(0);
         Map.Flag_To_Redraw(2);
         memset(unknown_flags_a3f118,1,sizeof(unknown_flags_a3f118));
         if (Current_Dialog_Id_00735b20()==0x73) Map.Unknown_00634970((int)Unknown_00735B10());

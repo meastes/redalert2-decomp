@@ -4,8 +4,8 @@
     "id": "population-3246",
     "inventory_sha256": "e40c783bc09f6d5eba5f36cb6cd5a013c6a087c8b5eaad809918255a60a7b022",
     "gaps_sha256": "5fa89f0401f7477fa5984aaefcd14a1315e6a9c0ecade75d95bf4beadba3404d",
-    "historical_population_sha256": "e8e9fca8109fc098f49e7348ac2cdee45c74bb253a441745293dc5c6ea629153",
-    "historical_acceptance_sha256": "2a3e52bb2e2f3e8656c4f22b36ba7a247a8d5923010a0bd91ad3317d2341010f"
+    "historical_population_sha256": "012595cce1b4fb82575071588e1afe771f8614b8828217f443a6c3470d9d8f08",
+    "historical_acceptance_sha256": "d306d1082f4585274dc928a3779e664622626cf53de001dbdf994f41ccbd7f10"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1597,7 +1597,7 @@
     "?Load@MapSelectData@@": 5963824,
     "?Find_Stage_04@MapSelectData@@": 5965984,
     "??0MSFont@@": 5979968,
-    "?unknown_surface_839954@@": 8624468,
+    "?HiddenSurface@@": 8624468,
     "??0WideString@@QAE@ABV0@@Z": 7797264,
     "??1WideString@@": 7797328,
     "?unknown_wrap_text_5ae9a0@@": 5958048,
@@ -15220,14 +15220,14 @@
     "?Unknown_Load_Shape_00495270@@YIPBXPBDAA_N@Z": 4805232,
     "?Unknown_Load_Shape_00495310@@YIPBXABVWstring@@AA_N@Z": 4805392,
     "?Unknown_Lobby_Entry_Name_005cd0e0@@YI?AVWstring@@PAUNodeNameType@@@Z": 6082784,
-    "?Unknown_Movie_Message_005a08f0@@YIXH@Z": 5900528,
+    "?Ingame_Movie_Subtitle@@YIXH@Z": 5900528,
     "?Unknown_Pack_Color_0068BC70@@YIIHHH@Z": 6863984,
     "?Unknown_Play_Taunt_00715fb0@@YIXD@Z": 7430064,
     "?Unknown_Point_Assign_006F1AF0@@YIXPAUPoint2D@@PBU1@@Z": 7281392,
     "?Unknown_Point_Copy_006F1AE0@@YI?AUPoint2D@@PBU1@@Z": 7281376,
     "?Unknown_Pregame_Setup_005c74f0@@YAXXZ": 6059248,
     "?Unknown_Quantize_Color_005385a0@@YIXPAH00@Z": 5473696,
-    "?Unknown_Queue_Movie_005a0840@@YIXPBD_N@Z": 5900352,
+    "?Play_Ingame_Movie@@YIXPBD_N@Z": 5900352,
     "?Unknown_Rect_Shrink_006F1B30@@YIXPAVRect@@HH@Z": 7281456,
     "?Unknown_Release_Reload_Art_Pairs_006F5540@@YIXXZ": 7296320,
     "?Unknown_Release_Slot_005c91c0@@YIXAAVIPXAddressClass@@@Z": 6066624,
@@ -15339,7 +15339,7 @@
     "?VQA_Movie_Play@@YIXPAVVQAMovie@@_NH1@Z": 5903568,
     "?VQA_Movie_Resume@@YIXPAVVQAMovie@@@Z": 5903936,
     "?VQA_Movie_Unknown_005A15F0@@YI_NPAVVQAMovie@@PA_N@Z": 5903856,
-    "?VQA_Unknown_005A1010@@YIPAVVQAMovie@@PBDPAVSurface@@VRect@@2H_N@Z": 5902352,
+    "?Movie_Create@@YIPAVVQAMovie@@PBDPAVSurface@@VRect@@2H_N@Z": 5902352,
     "?VQA_Unknown_0070B7F0@@YIXPAXH@Z": 7387120,
     "?VQA_Unknown_0071C590@@YA_NXZ": 7456144,
     "?VQA_Unknown_0071D490@@YAHPAUVQAHandle@@HHH@Z": 7459984,
@@ -16822,7 +16822,7 @@
     "?ptr_compare_func@@YAHPBX0@Z": 6945792,
     "??_C@_0DA@GDOO@Error?5?9?5unable?5to?5queue?5incoming@": 8204892,
     "??_C@_0EB@KLNL@Error?5?9?5ConnectClass?3?3Receive_Pa@": 8204756,
-    "?queued_movies_00af8fd8@@3V?$DynamicVectorClass@PAVMovieHandle@@@@A": 11505624,
+    "?IngameVQ@@3V?$DynamicVectorClass@PAVMovieHandle@@@@A": 11505624,
     "??_C@_0BM@NHHA@Received?5ACK?5for?5packet?5?$CFd?6?$AA@": 8205032,
     "?recursive_exception_007d795c@@3QBDB": 8223068,
     "?resource_found_007d79cc@@3QBDB": 8223180,
@@ -18260,7 +18260,7 @@
     "?unknown_flag_a3f120@@3_NA": 10744096,
     "?unknown_flag_a3f121@@3_NA": 10744097,
     "?unknown_flag_a3fba8@@3_NA": 10746792,
-    "?unknown_flag_a40380@@3_NA": 10748800,
+    "?TacticalActive@@3_NA": 10748800,
     "?unknown_flag_a40958@@3_NA": 10750296,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?unknown_flag_a40d04@@3_NA": 10751236,
@@ -19024,7 +19024,7 @@
     "?unknown_name_7f8814@@3QBDB": 8357908,
     "?unknown_name_a3d3a0@@3PADA": 10736544,
     "?unknown_name_index_482e60@@YIHPBD@Z": 4730464,
-    "?unknown_names_a71050@@3V?$DynamicVectorClass@PBD@@A": 10948688,
+    "?Movies@@3V?$DynamicVectorClass@PBD@@A": 10948688,
     "?unknown_narrow_buffers_ac136c@@3PADA": 11277164,
     "?unknown_narrow_index_ad045c@@3HA": 11338844,
     "?unknown_net_status_b2ac00@@3JA": 11709440,
@@ -19163,8 +19163,8 @@
     "?unknown_radar_event_word_ab67b8@@3HA": 11233208,
     "?unknown_radar_events_ab67e8@@3V?$DynamicVectorClass@PAVRadarEventClass@@@@A": 11233256,
     "?unknown_radar_surface_8336f8@@3PAVSurface@@A": 8599288,
-    "?unknown_radar_x_8336cc@@3HA": 8599244,
-    "?unknown_radar_y_8336d0@@3HA": 8599248,
+    "?SidebarMovieX@@3HA": 8599244,
+    "?SidebarMovieY@@3HA": 8599248,
     "?unknown_radio_param_a40be0@@3PAVAbstractClass@@A": 10750944,
     "?unknown_random_839218@@3VRandom2Class@@A": 8622616,
     "?unknown_random_a705c0@@3VRandom2Class@@A": 10945984,
@@ -20299,8 +20299,8 @@
     "?unknown_surface_839944@@3PAVSurface@@A": 8624452,
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_83995c@@3PAVSurface@@A": 8624476,
     "?unknown_surface_839964@@3PAVSurface@@A": 8624484,
     "?unknown_surface_839968@@3PAVSurface@@A": 8624488,
@@ -25742,7 +25742,18 @@
     "??_7?$VectorClass@PAUDamageGroup@@@@6B@": 7986524,
     "??0?$VectorClass@PAUDamageGroup@@@@QAE@IPBQAUDamageGroup@@@Z": 4718672,
     "??_E?$VectorClass@PAUDamageGroup@@@@UAEPAXI@Z": 4718512,
-    "__ramp_corners": 8339828
+    "__ramp_corners": 8339828,
+    "?Draw_It@InfantryClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5244240,
+    "?Draw_It@FootClass@@UAEXABUPoint2D@@ABVRect@@@Z": 5020608,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Draw_It@AircraftClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4276672,
+    "?Draw_It@ParticleClass@@UAEXABUPoint2D@@ABVRect@@@Z": 6331664,
+    "?Draw_It@AnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4329040,
+    "?Draw_It@VoxelAnimClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7393216,
+    "?Draw_It@BuildingClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4433376,
+    "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7343728,
+    "?Draw_It@BulletClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4591824,
+    "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096
   },
   "regions": [
     {
@@ -25796,7 +25807,7 @@
           "resolved": 10947196
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -25863,7 +25874,7 @@
           "resolved": 10947208
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -25914,7 +25925,7 @@
           "resolved": 10947280
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -25965,7 +25976,7 @@
           "resolved": 10947264
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26016,7 +26027,7 @@
           "resolved": 10947256
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26067,7 +26078,7 @@
           "resolved": 10947216
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26118,7 +26129,7 @@
           "resolved": 10947176
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26201,7 +26212,7 @@
           "resolved": 10947288
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -26260,7 +26271,7 @@
           "resolved": 10947224
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -26319,7 +26330,7 @@
           "resolved": 10947248
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -26378,7 +26389,7 @@
           "resolved": 10947272
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -26421,7 +26432,7 @@
           "resolved": 10947202
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -26472,7 +26483,7 @@
           "resolved": 10947240
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -26499,7 +26510,7 @@
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
       "source": "src/recovered/mapsel.cpp",
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source_order": 243431,
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26524,7 +26535,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "3004f92f58d17d5816db8b502d475d818e57c2ba54e31a90c4f95edece32ad1b",
       "relocations": [],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "19f3c2045194c5d2e45451e3dfe6a203b5e240aec5a2400a92cdb425c3331137",
@@ -26551,7 +26562,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -26578,7 +26589,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -27162,7 +27173,7 @@
           "resolved": 4293358325
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -27341,7 +27352,7 @@
           "resolved": 151473
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -27554,7 +27565,7 @@
         {
           "offset": 334,
           "kind": 6,
-          "symbol": "?unknown_surface_839954@@3PAVSurface@@A",
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
           "target": 8624468,
           "addend": 0,
           "resolved": 8624468
@@ -27562,7 +27573,7 @@
         {
           "offset": 358,
           "kind": 6,
-          "symbol": "?unknown_surface_839954@@3PAVSurface@@A",
+          "symbol": "?HiddenSurface@@3PAVSurface@@A",
           "target": 8624468,
           "addend": 0,
           "resolved": 8624468
@@ -27616,7 +27627,7 @@
           "resolved": 1091590
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -27651,7 +27662,7 @@
           "resolved": 133751
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -27702,7 +27713,7 @@
           "resolved": 137639
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -27745,7 +27756,7 @@
           "resolved": 1091297
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -27804,7 +27815,7 @@
           "resolved": 2039665
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -27847,7 +27858,7 @@
           "resolved": 1091400
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -28650,7 +28661,7 @@
           "resolved": 134748
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -28885,7 +28896,7 @@
           "resolved": 591
         }
       ],
-      "source_sha256": "8f496738cbf3fdd78f5d2d9ca244958da9ced542ccf3e5211b3c41fd06124b14",
+      "source_sha256": "ef79b7f053f812cdfdacba7551156484cfe64b7ccbac9406845c15a857d9d61d",
       "source": "src/recovered/mapsel.cpp",
       "population": "population-3246",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",

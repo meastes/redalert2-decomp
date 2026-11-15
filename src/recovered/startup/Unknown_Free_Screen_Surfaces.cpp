@@ -21,13 +21,13 @@ void Unknown_Free_Screen_Surfaces_0068E1C0()
         Unknown_004B1470();
     }
     if (!unknown_flag_abd48d) {
-        if (unknown_surface_839954 != 0) {
-            delete unknown_surface_839954;
-            unknown_surface_839954 = 0;
+        if (HiddenSurface != 0) {
+            delete HiddenSurface;
+            HiddenSurface = 0;
         }
-        if (unknown_surface_839958 != 0) {
-            delete unknown_surface_839958;
-            unknown_surface_839958 = 0;
+        if (AlternateSurface != 0) {
+            delete AlternateSurface;
+            AlternateSurface = 0;
         }
         if (unknown_surface_839944 != 0) {
             delete unknown_surface_839944;

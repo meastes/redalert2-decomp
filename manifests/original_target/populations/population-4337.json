@@ -4,8 +4,8 @@
     "id": "population-4337",
     "inventory_sha256": "d6d02805cd37e826b934aa58d648a7ffe1317e0bee5f810b3bf1d0dce5e06892",
     "gaps_sha256": "87a0e05641f30277e6de220b0cec1e14698b772597b4cd08c002c8551d3ae009",
-    "historical_population_sha256": "44e21dc9f2090e277db0bc0b8af6796d4f3fef1fe65b10858cd87431ac12927a",
-    "historical_acceptance_sha256": "af9bc9318129fc395c870baf5579d0eb189572f010a85dde687cfbd52e41f41f"
+    "historical_population_sha256": "dc880ba7e28a35319a344cc7c51527e37656fbeba8749b77a0dc7eefb21e5848",
+    "historical_acceptance_sha256": "4d113b0a23f5ce624b86b5b35f09f7373cdcb68c647f2caae37adecf6705622c"
   },
   "references": {
     "?unknown_value_8523e0@@3HA": 8725472,
@@ -269,7 +269,7 @@
     "?unknown_window_839640@@3VRect@@A": 8623680,
     "?unknown_flag_a40b30@@3_NA": 10750768,
     "?Debug_Map@@3_NA": 10751251,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_name_7f86f0@@3QBDB": 8357616,
     "?unknown_name_7f86f4@@3QBDB": 8357620,
     "?unknown_name_7f86f8@@3QBDB": 8357624,
@@ -5138,7 +5138,7 @@
         {
           "offset": 214,
           "kind": 6,
-          "symbol": "?unknown_surface_839958@@3PAVSurface@@A",
+          "symbol": "?AlternateSurface@@3PAVSurface@@A",
           "target": 8624472,
           "addend": 0,
           "resolved": 8624472
@@ -5152,7 +5152,7 @@
           "resolved": 4292416965
         }
       ],
-      "source_sha256": "0ba2de381ec2ee2f3221e102bf1e4378e7e111e5362c1581ce75688c62f203c3",
+      "source_sha256": "c209c507900fce37b79167bf932c55cb28d3676c6a1c72569a2ec3434c8f4b27",
       "source": "src/recovered/txtlabel2/Unknown_Load_Palette.cpp",
       "population": "population-4337",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",

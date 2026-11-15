@@ -458,7 +458,7 @@ bool ScrollClass::Is_Scrolling()
 
 void ScrollClass::Message_Handler(HWND window, unsigned &message, unsigned &wparam, long &lparam)
 {
-    if (!unknown_flag_a40380) {
+    if (!TacticalActive) {
         return;
     }
     if (!unknown_flag_a40d04 && !Debug_Map) {
@@ -564,7 +564,7 @@ void ScrollClass::Scroll_Coast(Point2D const &xy)
     if (!unknown_flag_a40958) {
         return;
     }
-    if (!unknown_flag_a40380 && !Debug_Map) {
+    if (!TacticalActive && !Debug_Map) {
         return;
     }
     if (!unknown_4f28) {

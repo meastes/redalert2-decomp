@@ -4,8 +4,8 @@
     "id": "population-4463",
     "inventory_sha256": "701995512cd92635a10191bc6a1af00ce13b8d1fd8908a2616676afff1944366",
     "gaps_sha256": "c171e1e3cec4dcea43b74fbbe4fc3aeb76a97bf4401cbfac43594120a7542154",
-    "historical_population_sha256": "894244d5f3c731f87b26bcb99443ce7a567c795019e81aabc9cb1e040619e7f5",
-    "historical_acceptance_sha256": "2d965666c87792da74eeadf8619a7e2508bd8c50046cb44231d17577ea0dece9"
+    "historical_population_sha256": "de9321affb9e195c39145c22c62822af98c3bb64d6f2505c8bb109e515c97322",
+    "historical_acceptance_sha256": "d98948d53cd9ecd9a8ca9975013a5cd060232e99632f52eb07071572ffc3b34a"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -5431,7 +5431,7 @@
     "?SidebarSurface@@3PAVSurface@@A": 8624456,
     "?unknown_int_839648@@3HA": 8623688,
     "__imp__GetCursorPos@4": 7971752,
-    "?unknown_surface_839958@@3PAVSurface@@A": 8624472,
+    "?AlternateSurface@@3PAVSurface@@A": 8624472,
     "?unknown_surface_839950@@3PAVSurface@@A": 8624464,
     "?AddRef@CStreamClass@@UAGKXZ": 4802832,
     "?Release@?$TClassFactory@VCampaignClass@@@@UAGKXZ": 6891776,
@@ -5444,7 +5444,7 @@
     "?Get_Protocol@UDPInterfaceClass@@UAEHXZ": 7787488,
     "?Load@MSFont@@QAE_N_N@Z": 5980112,
     "??0ConvertClass@@QAE@ABVPaletteClass@@0PAVSurface@@H_N@Z": 4732496,
-    "?unknown_surface_839954@@3PAVSurface@@A": 8624468,
+    "?HiddenSurface@@3PAVSurface@@A": 8624468,
     "?Redraw@MSEngine@@QAEXXZ": 5975952,
     "?Stop@ThemeClass@@QAEX_N@Z": 7242144,
     "??0MixFileClass@@QAE@PBDPBVPKey@@@Z": 5853936,

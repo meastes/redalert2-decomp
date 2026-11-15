@@ -122,7 +122,7 @@ extern UnknownStruct_AC11FC *unknown_ac11fc;
 void __fastcall Unknown_005419E0(bool unknown);              // 0x005419E0 Render, when unknown_flag_a3d8c4
 extern bool unknown_flag_a3d8c4;
 extern bool unknown_flag_abcd85;                // Render erases the mouse from the sidebar once
-extern bool unknown_flag_a40380;
+extern bool TacticalActive;
 extern bool unknown_flag_8373f6;
 extern int unknown_int_a40d34;                  // Blit copies with the last Copy_From flag when zero
 

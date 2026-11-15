@@ -59,7 +59,7 @@ static wchar_t const *Expand_Labels_004b37c0(char const *text)
 }
 void __fastcall Show_Who_Was_Responsible_004b37c0()
 {
-    unknown_surface_83995c=unknown_surface_839958;
+    unknown_surface_83995c=AlternateSurface;
     CCFileClass file("CREDITS.TXT");
     if (file.Is_Available()) {
         char *credits=new char[file.Size()+1];
@@ -69,7 +69,7 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
         int length=file.Size();
         int line=0,column=0;
         char *cursor=credits;
-        int y=unknown_surface_839954->Get_Height()+2;
+        int y=HiddenSurface->Get_Height()+2;
         int lastline=-2;
         do {
             char ch=*cursor++;
@@ -116,13 +116,13 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
             }
         } while (length>0);
         Theme.Stop();
-        unknown_surface_839954->Fill(0);
-        Unknown_004E0C90(true,unknown_surface_839954,0);
+        HiddenSurface->Fill(0);
+        Unknown_004E0C90(true,HiddenSurface,0);
         unknown_surface_853118=new DSurface(unknown_int_839648,unknown_int_83964c,false);
-        unknown_surface_853118->Copy_From(*unknown_surface_839954,false,true);
+        unknown_surface_853118->Copy_From(*HiddenSurface,false,true);
         WWKeyboard->Clear();
         float oldvolume=Options.ScoreVolume;
-        unknown_surface_83995c=unknown_surface_839954;
+        unknown_surface_83995c=HiddenSurface;
         if ((double)oldvolume==0.0) Options.Set_Score_Volume(0.4f,false);
         Theme.Queue_Song(Theme.From_Name("CREDITS"));
         int time=TickCount.Time();
@@ -195,8 +195,8 @@ void __fastcall Show_Who_Was_Responsible_004b37c0()
             Service_Game_IO_00481fb0();
             while (TickCount.Time()-time<frame*credits_scroll_speed_007d6430 && !WWKeyboard->Check()) {}
         }
-        unknown_surface_839954->Fill(0);
-        Unknown_004E0C90(true,unknown_surface_839954,0);
+        HiddenSurface->Fill(0);
+        Unknown_004E0C90(true,HiddenSurface,0);
         WWMouse->Show_Mouse();
         unknown_scheme_name_007d83b4="Blue";
         Theme.Stop();

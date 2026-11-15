@@ -42,8 +42,8 @@ extern char unknown_profile_text_a4127c[];
 extern Surface *unknown_surface_839944;  // 0x00839944 (a video memory surface: Get_Performance_Profile times blits from it)
 extern Surface *unknown_surface_839950;  // 0x00839950 screen
 class DSurface;
-extern Surface *unknown_surface_839954; // 0x00839954 (Get_Input draws the buttons on it; shared/dsurface.hpp)
-extern Surface *unknown_surface_839958;  // 0x00839958 background
+extern Surface *HiddenSurface; // 0x00839954 (Get_Input draws the buttons on it; shared/dsurface.hpp)
+extern Surface *AlternateSurface;  // 0x00839958 background
 extern Surface *unknown_surface_83995c;  // 0x0083995C current drawing surface
 extern Surface *unknown_surface_839964;  // 0x00839964 the surface Render composes
 extern bool unknown_flag_839c4c;  // 0x00839C4C

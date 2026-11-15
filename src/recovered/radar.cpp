@@ -2049,7 +2049,7 @@ void RadarClass::Play_Movie()
 {
     MovieHandle *movie = 0;
     bool flag = false;
-    bool playing = queued_movies_00af8fd8.Count() > 0;
+    bool playing = IngameVQ.Count() > 0;
     if (!unknown_14b9 && playing) {
         Speech_Is_Playing();
     }
@@ -2061,7 +2061,7 @@ void RadarClass::Play_Movie()
         Debug_Printf("Radar: Movie full redrawn\n");
     }
     bool done;
-    if (playing && queued_movies_00af8fd8.Count() > 0 && (movie = queued_movies_00af8fd8[0]) != 0) {
+    if (playing && IngameVQ.Count() > 0 && (movie = IngameVQ[0]) != 0) {
         if (movie->AdvanceFrame() == true) {
             unknown_1208 = Rect(unknown_11e0, unknown_11e8, unknown_int_7add80, 110);
         }
@@ -2074,10 +2074,10 @@ void RadarClass::Play_Movie()
     }
     if (done == true) {
         if (movie != 0) {
-            queued_movies_00af8fd8.Delete(movie);
+            IngameVQ.Delete(movie);
             delete movie;
         }
-        playing = queued_movies_00af8fd8.Count() != 0;
+        playing = IngameVQ.Count() != 0;
         if (playing) {
             Debug_Printf("Radar: Next movie.\n");
             unknown_14bc.Unknown_00406070();

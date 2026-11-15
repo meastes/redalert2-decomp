@@ -134,6 +134,11 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   On_WM_MOVING, Make_Identifier, ComboBox_Find_Item_Data, Capture_Or_Release_Mouse, noop,
   WindowsVersionInfo::Version_String, Center_Window_Within_Window (two-window form), Prefetch_Audio_Buffer,
   item_data, VideoModeWidth/Height) and the comment blocks, in src/recovered/winfix.cpp and src/recovered/winfix/.
+  Adopted 2026-11-14 (lane M1): from src/movie.cpp at 392e904 (ra2-decomp and OpenTS copyright lines) the
+  function, global, parameter and local names (IngameVQ, Movies, Play_Ingame_Movie, Ingame_Movie_Subtitle,
+  Stop_Ingame_Movie, Has_Ingame_Movies, Movie_Audio_Resume/Suspend, MovieAudioSuspended, Movie_Create,
+  Play_Movie_Simple, SidebarMovieX/Y, HiddenSurface, AlternateSurface, TacticalActive; names.csv) and
+  Stop_Ingame_Movie's call of Movie_Audio_Resume in place of its inline copy, in src/recovered/movie.cpp.
 
 ## Native linked libraries (tested development versions)
 
