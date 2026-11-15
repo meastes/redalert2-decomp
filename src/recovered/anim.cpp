@@ -217,8 +217,8 @@ AnimClass::AnimClass(AnimTypeClass const *type, CoordStruct const &coord, int lo
         }
     }
     if (Class == Rules->DropZoneAnim) {
-        Map.Sight_From(coord, Rules->DropZoneRadius / 256, unknown_player_a35db4, false, 0, 0, true, 0);
-        Map.Sight_From(coord, Rules->DropZoneRadius / 256, unknown_player_a35db4, false, 0, 0, true, 1);
+        Map.Sight_From(coord, Rules->DropZoneRadius / 256, PlayerPtr, false, 0, 0, true, 0);
+        Map.Sight_From(coord, Rules->DropZoneRadius / 256, PlayerPtr, false, 0, 0, true, 1);
     }
     if (loops <= 1) {
         loops = 1;
@@ -434,7 +434,7 @@ void AnimClass::Draw_It(Point2D const &point, Rect const &cliprect)
             ConvertClass *convert;
 
             if (Class->IsVeins) {
-                convert = ColorSchemes[unknown_player_a35db4->ColorSchemeIndex]->Converter;
+                convert = ColorSchemes[PlayerPtr->ColorSchemeIndex]->Converter;
                 if (!Class->UseNormalLight) {
                     brightness = Map[unknown_slot42()].unknown_10c;
                 }
@@ -473,7 +473,7 @@ void AnimClass::Draw_It(Point2D const &point, Rect const &cliprect)
                 bool done = false;
                 int height_offset = ZAdjust + Class->YDrawOffset - Unknown_006A2970(Get_Height()) - 50;
                 while (!done) {
-                    CC_Draw_Shape(LogicalSurface, Unit_Draw_Convert_008323C0, shapefile, shapenum, Point2D(origin.X, drawpoint.Y + Class->YDrawOffset), unknown_rect_839630, flags | 0x2000, 0, height_offset, 2, brightness, 0, 0, Point2D(0, 0));
+                    CC_Draw_Shape(LogicalSurface, Unit_Draw_Convert_008323C0, shapefile, shapenum, Point2D(origin.X, drawpoint.Y + Class->YDrawOffset), TacticalRect, flags | 0x2000, 0, height_offset, 2, brightness, 0, 0, Point2D(0, 0));
                     if (drawpoint.Y < 0) done = true;
                     drawpoint.Y -= frameheight;
                     height_offset -= frameheight + frameheight / 2;
@@ -559,7 +559,7 @@ int AnimClass::unknown_slot116()
 
 // AnimClass AI 00421710: RA2 visibility, bounce effects, tiberium and frame lifecycle.
 extern DynamicVectorClass<OverlayTypeClass *> OverlayTypes;
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 bool __fastcall Building_Player_Detector_Covers_Cell_00438a60(HouseClass const *house, CellClass const *cell);
 void AnimClass::AI()
 {
@@ -633,7 +633,7 @@ void AnimClass::AI()
                                     unsigned char data=(unsigned char)Random_Pick(0,2);
                                     cell->OverlayData=data;
                                     Rect overlay=cell->Overlay_Render_Rect();
-                                    overlay.Y-=unknown_rect_839630.Y;
+                                    overlay.Y-=TacticalRect.Y;
                                     update=Union(update,overlay);
                                 }
                             }
@@ -907,7 +907,7 @@ void AnimClass::Detach(AbstractClass *target, bool all)
 
 // void __fastcall Unknown_00422BA0(int arg1, Cell const &cell) (0x00422BA0)
 // Damages the center of a cell with the rules' values (+0x1190, warhead
-// +0xC60); in game mode 0 it also hands unknown_481fb0 to 0x004955D0 (30).
+// +0xC60); in game mode 0 it also hands Call_Back to 0x004955D0 (30).
 // Called from BulletClass's AI; arg1 is not read.
 
 void __fastcall Unknown_00422BA0(int arg1, Cell const &cell)
@@ -918,7 +918,7 @@ void __fastcall Unknown_00422BA0(int arg1, Cell const &cell)
     coord.Y = cell.Y * 256 + 128;
     Unknown_0047E2C0(coord, Rules->unknown_1190, 0, Rules->unknown_c60, 0);
     if (unknown_game_mode_a3d298 == 0) {
-        Set_Palette(&GamePalette, 30, unknown_481fb0);
+        Set_Palette(&GamePalette, 30, Call_Back);
     }
 }
 

@@ -191,18 +191,18 @@ void BuildingLightClass::Draw_It(Point2D const &point, Rect const &window)
     TacticalMap->Coord_To_Pixel(arc2, arc2_px);
     TacticalMap->Coord_To_Pixel(there + CoordStruct(0, 0, 430), caster_px);
 
-    arc1_px += unknown_rect_839630.Top_Left();
-    arc2_px += unknown_rect_839630.Top_Left();
-    caster_px += unknown_rect_839630.Top_Left();
+    arc1_px += TacticalRect.Top_Left();
+    arc2_px += TacticalRect.Top_Left();
+    caster_px += TacticalRect.Top_Left();
     Point2D caster_px2 = caster_px;
 
     int zstart = -Unknown_006A2970(there.Z + 400);
     int zend = -Unknown_006A2970((Position_Coord_004f3f40() + CoordStruct(0, 0, 250)).Z);
 
-    if (Clip_Line(caster_px, arc1_px, unknown_rect_839630)) {
+    if (Clip_Line(caster_px, arc1_px, TacticalRect)) {
         LogicalSurface->Draw_Depth_Glow_Line(LogicalSurface->Get_Rect(), caster_px, arc1_px, 75 - 6 * stage, zstart, zend);
     }
-    if (Clip_Line(caster_px2, arc2_px, unknown_rect_839630)) {
+    if (Clip_Line(caster_px2, arc2_px, TacticalRect)) {
         LogicalSurface->Draw_Depth_Glow_Line(LogicalSurface->Get_Rect(), caster_px2, arc2_px, 75 - 6 * stage, zstart, zend);
     }
 }

@@ -501,7 +501,7 @@ inline void Copy_Recoil(RecoilData &block, RecoilControl const &data)
 void TechnoClass::Init()
 {
     if (House != 0) {
-        if (unknown_player_a35db4 == House) {
+        if (PlayerPtr == House) {
             unknown_372 = true;
         } else {
             unknown_372 = false;
@@ -668,7 +668,7 @@ int TechnoClass::Unknown_006C22A0()
 
 bool TechnoClass::Revealed(HouseClass *house)
 {
-    if (house == unknown_player_a35db4) {
+    if (house == PlayerPtr) {
         if (unknown_373) {
             return false;
         }
@@ -682,7 +682,7 @@ bool TechnoClass::Revealed(HouseClass *house)
         if (!house->Unknown_004F52F0() && Get_Mission() == 14) {
             QueueMission(15, false);
         }
-        if (house == unknown_player_a35db4) {
+        if (house == PlayerPtr) {
             unknown_373 = true;
             House->RecalcPower = true;
             House->RecalcRadar = true;
@@ -900,7 +900,7 @@ void TechnoClass::unknown_slot93(int arg1)
             unknown_32d = true;
         }
         if (!unknown_373 && (Map_Cell_At(cell)->unknown_12c & 0x10)) {
-            Revealed(unknown_player_a35db4);
+            Revealed(PlayerPtr);
         }
         Map_Cell_At(cell)->Trigger_Veins();
     }
@@ -909,7 +909,7 @@ void TechnoClass::unknown_slot93(int arg1)
 
 // TechnoClass slot 66 0x006C2C40: Draw_Post_Render (TibSun techno.cpp 1225).
 extern void *unknown_convert_8323c8;
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 void __fastcall Draw_Double_Selection_Bracket_006c3950(::Coord const &,::Coord const &,int);
 // 0x006C3A90: the last infantry site refuses it, so this unit emits the out-of-line copy (TibSun techno.cpp).
 inline void __fastcall Draw_Single_Selection_Bracket(::Coord const &from, ::Coord const &to, int color)
@@ -929,7 +929,7 @@ void TechnoClass::unknown_slot66(Point2D const &point, Rect const &window)
     bool sensed_underground = false;
     if (!unknown_325) {
         CellClass *cell = static_cast<CellClass *>(Get_Cell_Ptr());
-        if (!unknown_77 && Get_Height_AGL() < -20 && cell && cell->Is_Sensed(unknown_player_a35db4->ArrayIndex)) {
+        if (!unknown_77 && Get_Height_AGL() < -20 && cell && cell->Is_Sensed(PlayerPtr->ArrayIndex)) {
             sensed_underground = true;
         }
         if (unknown_68 && unknown_38 && !Map[unknown_slot104()].unknown_47cb50()) {
@@ -937,7 +937,7 @@ void TechnoClass::unknown_slot66(Point2D const &point, Rect const &window)
             TacticalMap->Coord_To_Pixel(unknown_slot42(), bomb_point);
             CC_Draw_Shape(LogicalSurface, static_cast<ConvertClass *>(unknown_convert_8323c8),
                 static_cast<ShapeFileStruct const *>(Rules->BombCursorShape), unknown_38->Get_Current_Flicker_Frame(),
-                bomb_point, unknown_rect_839630, 0xe00, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
+                bomb_point, TacticalRect, 0xe00, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
         }
         if (this && Kind_Of() == 6) {
             BuildingClass *building = Kind_Of() == 6 ? static_cast<BuildingClass *>(this) : 0;
@@ -951,7 +951,7 @@ void TechnoClass::unknown_slot66(Point2D const &point, Rect const &window)
                     ((Frame % delay) * 6) / (delay - 1), repair_point, window, 0xe00, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
             }
         }
-        if (!IsDisguisedAs(unknown_player_a35db4) && unknown_slot25(false, 0) != 5) {
+        if (!IsDisguisedAs(PlayerPtr) && unknown_slot25(false, 0) != 5) {
             unknown_slot250(point, window);
         }
         if (unknown_77 || sensed_underground) {
@@ -974,7 +974,7 @@ void TechnoClass::unknown_slot66(Point2D const &point, Rect const &window)
                     Draw_Double_Selection_Bracket_006c3950(center + ::Coord(-x, y, 0), center + ::Coord(-x, y, dim.Z), color);
                     Draw_Double_Selection_Bracket_006c3950(center + ::Coord(x, -y, 0), center + ::Coord(x, -y, dim.Z), color);
                 }
-                if (Strength > 0 && (House->Is_Ally(unknown_player_a35db4) || Rules->EnemyHealth)) {
+                if (Strength > 0 && (House->Is_Ally(PlayerPtr) || Rules->EnemyHealth)) {
                     unknown_slot247(reinterpret_cast<int>(&point), reinterpret_cast<int>(&window));
                 }
                 if (Kind_Of() != 15) {
@@ -991,7 +991,7 @@ void TechnoClass::unknown_slot66(Point2D const &point, Rect const &window)
             unknown_slot248(point, window, sensed_underground);
         }
         if (Flag_380(this) && !Is_Selected(this)) {
-            if (IsDisguisedAs(unknown_player_a35db4)) {
+            if (IsDisguisedAs(PlayerPtr)) {
                 if (GetDisguiseHouse(true)) {
                     unknown_slot248(point, window, true);
                 }
@@ -1142,7 +1142,7 @@ void TechnoClass::unknown_slot248(Point2D const &point, Rect const &window, bool
             xoff += 4;
             yoff -= 2;
         }
-        if (House->Is_Ally(unknown_player_a35db4) || (unknown_1a8 & (1 << unknown_player_a35db4->Type->House))) {
+        if (House->Is_Ally(PlayerPtr) || (unknown_1a8 & (1 << PlayerPtr->Type->House))) {
             unknown_slot249(point + p2, point, window);
         }
     } else {
@@ -1185,7 +1185,7 @@ void TechnoClass::unknown_slot248(Point2D const &point, Rect const &window, bool
             CC_Draw_Shape(LogicalSurface, NormalDrawer, (ShapeFileStruct const *)unknown_pips_shapes_a72fe4,
                           frame, position, window, 0x600, 0, 0, 0, 1000, 0, 0, Point2D(0, 0));
         }
-        if (House->Is_Ally(unknown_player_a35db4) || (unknown_1a8 & (1 << unknown_player_a35db4->Type->House))) {
+        if (House->Is_Ally(PlayerPtr) || (unknown_1a8 & (1 << PlayerPtr->Type->House))) {
             unknown_slot249(point + Point2D(-10, 10), point, window);
         }
     }
@@ -1204,7 +1204,7 @@ bool TechnoClass::Limbo()
 {
     if (!unknown_76 && Techno_Type_Class() != 0) {
         if (Techno_Type_Class()->RevealToAll) {
-            unknown_slot263(0, 0, true, unknown_player_a35db4);
+            unknown_slot263(0, 0, true, PlayerPtr);
         } else {
             unknown_slot263(0, 0, false, 0);
         }
@@ -1457,8 +1457,8 @@ bool TechnoClass::unknown_6c4bb0(CoordStruct const *coord, AbstractClass *target
             if (dist > arcrange) {
                 return false;
             }
-            double gravity = weapon->Projectile->Floater ? Unknown_0047FCD0() : Rules->unknown_1320;
-            int speed = Unknown_0047FB70(arcrange, gravity);
+            double gravity = weapon->Projectile->Floater ? Get_Floater_Gravity() : Rules->unknown_1320;
+            int speed = Calculate_Projectile_Speed(arcrange, gravity);
             if (!Is_Projectile_Trajectory_Valid(speed, dist, delta.Z, gravity)) {
                 return false;
             }
@@ -2064,7 +2064,7 @@ HouseClass *TechnoClass::Owning_House() const
 
 void TechnoClass::Clicked_As_Target(int arg1)
 {
-    if (!IsDisguisedAs(unknown_player_a35db4) || GetDisguiseHouse(1)) {
+    if (!IsDisguisedAs(PlayerPtr) || GetDisguiseHouse(1)) {
         FlashCount = arg1;
     }
 }
@@ -2295,7 +2295,7 @@ void TechnoClass::StartReloading()
 // Gap-generator registration/removal, with the original void return behavior.
 void TechnoClass::unknown_slot235()
 {
-    if (unknown_player_a35db4 && !unknown_1fd && unknown_slot195()) {
+    if (PlayerPtr && !unknown_1fd && unknown_slot195()) {
         if (!unknown_200) unknown_200=Techno_Type_Class()->GapRadiusInCells;
         unknown_1fd=true;
         CoordStruct projected=Coord;
@@ -2307,7 +2307,7 @@ void TechnoClass::unknown_slot235()
             for (int y=-radius-2; y<radius+2; ++y) {
                 if (x*x+y*y<(radius+1)*(radius+1)) {
                     Cell cell=Cell(center.X+x,center.Y+y);
-                    if (!Owning_House()->Is_Player_Control() && !House->Is_Ally(unknown_player_a35db4) && !unknown_player_a35db4->unknown_13d) {
+                    if (!Owning_House()->Is_Player_Control() && !House->Is_Ally(PlayerPtr) && !PlayerPtr->unknown_13d) {
                         if (Map[cell].unknown_130!=1 && Map[cell].unknown_130>=0) {
                             ++Map[cell].unknown_130;
                         }
@@ -2317,13 +2317,13 @@ void TechnoClass::unknown_slot235()
                             Map[cell].unknown_12c&=~0x08u;
                         }
                     }
-                    if (Owning_House()->Is_Player_Control() || House->Is_Ally(unknown_player_a35db4) || unknown_player_a35db4->unknown_13d) {
+                    if (Owning_House()->Is_Player_Control() || House->Is_Ally(PlayerPtr) || PlayerPtr->unknown_13d) {
                         ++Map[cell].unknown_13c;
                     }
                 }
             }
         }
-        if (unknown_player_a35db4) unknown_player_a35db4->unknown_188=false;
+        if (PlayerPtr) PlayerPtr->unknown_188=false;
         Map.Complete_Radar_Refresh();
         Map.Flag_To_Redraw(2);
     }
@@ -2333,7 +2333,7 @@ void TechnoClass::unknown_slot235()
 // Gap-generator registration/removal, with the original void return behavior.
 void TechnoClass::unknown_slot236()
 {
-    if (unknown_player_a35db4 && unknown_1fd) {
+    if (PlayerPtr && unknown_1fd) {
         if (!unknown_200) unknown_200=Techno_Type_Class()->GapRadiusInCells;
         unknown_1fd=false;
         CoordStruct projected=Coord;
@@ -2345,9 +2345,9 @@ void TechnoClass::unknown_slot236()
             for (int y=-radius-2; y<radius+2; ++y) {
                 if (x*x+y*y<(radius+1)*(radius+1)) {
                     Cell cell=Cell(center.X+x,center.Y+y);
-                    if (!Owning_House()->Is_Player_Control() && !House->Is_Ally(unknown_player_a35db4) && !unknown_player_a35db4->unknown_13d) {
+                    if (!Owning_House()->Is_Player_Control() && !House->Is_Ally(PlayerPtr) && !PlayerPtr->unknown_13d) {
                         --Map[cell].unknown_134;
-                        if (unknown_player_a35db4->unknown_566a && Map[cell].unknown_134<=0) {
+                        if (PlayerPtr->unknown_566a && Map[cell].unknown_134<=0) {
                             --Map[cell].unknown_130;
                             if (Map[cell].unknown_130<=0) {
                                 Map[cell].unknown_12c|=0x08u;
@@ -2355,13 +2355,13 @@ void TechnoClass::unknown_slot236()
                             }
                         }
                     }
-                    if (Owning_House()->Is_Player_Control() || House->Is_Ally(unknown_player_a35db4) || unknown_player_a35db4->unknown_13d) {
+                    if (Owning_House()->Is_Player_Control() || House->Is_Ally(PlayerPtr) || PlayerPtr->unknown_13d) {
                         --Map[cell].unknown_13c;
                     }
                 }
             }
         }
-        if (unknown_player_a35db4) unknown_player_a35db4->unknown_188=false;
+        if (PlayerPtr) PlayerPtr->unknown_188=false;
         Map.Complete_Radar_Refresh();
         Map.Flag_To_Redraw(2);
     }
@@ -3019,7 +3019,7 @@ UnknownFacingDir TechnoClass::unknown_slot170(AbstractClass *target)
         WeaponTypeClass *type = unknown_slot231(weapon)->WeaponType;
         double speed = Rules->unknown_1320;
         if (type->Projectile != 0 && type->Projectile->Floater) {
-            speed = Unknown_0047FCD0();
+            speed = Get_Floater_Gravity();
         }
         int distance = (int)unknown_sqrt_4ba410(pow(delta.X, 2.0) + pow(delta.Y, 2.0));
         int velocity = type->Get_Speed(distance);
@@ -3327,7 +3327,7 @@ BulletClass *TechnoClass::Fire_At(AbstractClass *target, int which)
         if (bullet->Type->Arcing) {
             double gravity = (double)Rules->unknown_1320;
             if (bullet->Type->Floater) {
-                gravity = Unknown_0047FCD0();
+                gravity = Get_Floater_Gravity();
             }
             int planar = Planar_006ca890(displacement);
             valid = Unknown_0047F8B0(Should_Use_High_Arc(which), speed, planar, height, gravity, &pitch);
@@ -3516,7 +3516,7 @@ BulletClass *TechnoClass::Fire_At(AbstractClass *target, int which)
 
 
 // Draw a dashed targeting line with a three-pixel marker at each end.
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 // Reference rectangle/point operations, with their ordinary C++ copy lifetimes.
 inline Rect::Rect(RectPoint2D const &point,int width,int height):X(point.X),Y(point.Y),Width(width),Height(height) {}
 inline RectPoint2D Rect::Top_Left() const { return RectPoint2D(X,Y); }
@@ -3537,11 +3537,11 @@ void TechnoClass::Draw_Target_Laser()
         Point2D end;
         TacticalMap->Coord_To_Pixel(source,start);
         TacticalMap->Coord_To_Pixel(target,end);
-        start.Y+=unknown_rect_839630.Y;
-        end.Y+=unknown_rect_839630.Y;
-        LogicalSurface->Fill_Rect(unknown_rect_839630.Intersect(Rect(RectPoint2D(start.X,start.Y),3,3)-RectPoint2D(2,2)),NormalDrawer->Convert(8));
-        LogicalSurface->Fill_Rect(unknown_rect_839630.Intersect(Target_Laser_Rect(end)),NormalDrawer->Convert(8));
-        Rect clip=unknown_rect_839630;
+        start.Y+=TacticalRect.Y;
+        end.Y+=TacticalRect.Y;
+        LogicalSurface->Fill_Rect(TacticalRect.Intersect(Rect(RectPoint2D(start.X,start.Y),3,3)-RectPoint2D(2,2)),NormalDrawer->Convert(8));
+        LogicalSurface->Fill_Rect(TacticalRect.Intersect(Target_Laser_Rect(end)),NormalDrawer->Convert(8));
+        Rect clip=TacticalRect;
         if(Clip_Line(start,end,clip)) {
             LogicalSurface->Draw_Dashed_Line(start,end,NormalDrawer->Convert(8),pattern,7*Frame%16);
         }
@@ -3564,7 +3564,7 @@ bool TechnoClass::Player_Assign_Mission(int mission, AbstractClass *target, Abst
         mission = 0x1D;
     }
     if (Planning_Active()) {
-        EventClass event(unknown_player_a35db4->ArrayIndex, TargetClass(this), (unsigned char)mission, target, destination, follow);
+        EventClass event(PlayerPtr->ArrayIndex, TargetClass(this), (unsigned char)mission, target, destination, follow);
         Planning_Send_Event(event);
         return false;
     }
@@ -3610,7 +3610,7 @@ bool Planning_Active();
 
 bool TechnoClass::unknown_slot199(int type)
 {
-    EventClass event(unknown_player_a35db4->ArrayIndex, type, TargetClass(this));
+    EventClass event(PlayerPtr->ArrayIndex, type, TargetClass(this));
     if (Planning_Active()) {
         Planning_Refuse_Event(&event);
         return false;
@@ -3668,7 +3668,7 @@ int TechnoClass::unknown_slot28(ObjectClass *object, bool arg2)
     if (object == this && CurrentObject.Count() == 1 && House->Is_Player_Control()) {
         return 4;
     }
-    if (object == this && CurrentObject.Count() == 1 && House->Is_Ally(unknown_player_a35db4) && unknown_game_mode_a3d298 == 0) {
+    if (object == this && CurrentObject.Count() == 1 && House->Is_Ally(PlayerPtr) && unknown_game_mode_a3d298 == 0) {
         if (this != 0) {
             if (Kind_Of() == 1 && ((UnitClass *)this)->Type->Passengers > 0 && Cargo.Count > 0) {
                 return 4;
@@ -3780,7 +3780,7 @@ int TechnoClass::What_Action(Cell const *cell, bool arg2, bool arg3)
                 if (entry->unknown_30 == 0x14) {
                     overlay_index = entry->unknown_24;
                 } else if (entry->unknown_30 == 6
-                    && (entry->unknown_28 == 0 || !unknown_player_a35db4->Is_Ally(entry->unknown_28))
+                    && (entry->unknown_28 == 0 || !PlayerPtr->Is_Ally(entry->unknown_28))
                     && (Unknown_004C2030(entry) == 0 || Unknown_004C2030(entry)->unknown_201)) {
                     entry_target = true;
                 }
@@ -3795,7 +3795,7 @@ int TechnoClass::What_Action(Cell const *cell, bool arg2, bool arg3)
     bool can_deploy = Is_Renovator();
     if (House->Is_Player_Control() && ((force_fire && third) || unknown_388)
         && Can_Player_Move() && (Can_Player_Fire() || can_deploy)) {
-        if (unknown_player_a35db4->Waypoint_At(*cell) == 0 && !unknown_388) {
+        if (PlayerPtr->Waypoint_At(*cell) == 0 && !unknown_388) {
             return 0x1A;
         }
         return 0x33;
@@ -4186,7 +4186,7 @@ bool TechnoClass::Captured(HouseClass *house, int arg2)
 void TechnoClass::unknown_6cdc00(HouseClass *house)
 {
     House = house;
-    unknown_372 = house == unknown_player_a35db4 && unknown_player_a35db4 != 0;
+    unknown_372 = house == PlayerPtr && PlayerPtr != 0;
 }
 
 
@@ -4604,11 +4604,11 @@ int TechnoClass::unknown_slot25(bool arg1, int arg2)
                 return 3;
             }
             Cell cell = Coord_Cell(CoordStruct(Coord));
-            if (((UnknownCellClass *)&Map[cell])->Is_Sensed(unknown_player_a35db4->ArrayIndex)) {
+            if (((UnknownCellClass *)&Map[cell])->Is_Sensed(PlayerPtr->ArrayIndex)) {
                 return 3;
             }
-            if (unknown_game_mode_a3d298 != 0 && House != 0 && unknown_player_a35db4 != 0
-                && unknown_player_a35db4->Is_Ally(House) && House->Is_Ally(unknown_player_a35db4)) {
+            if (unknown_game_mode_a3d298 != 0 && House != 0 && PlayerPtr != 0
+                && PlayerPtr->Is_Ally(House) && House->Is_Ally(PlayerPtr)) {
                 return 3;
             }
         }
@@ -4963,8 +4963,8 @@ void TechnoClass::unknown_6d0510(CoordStruct from, CoordStruct to, RGBClass colo
     Point2D end;
     TacticalMap->Coord_To_Pixel(from,start);
     TacticalMap->Coord_To_Pixel(to,end);
-    start.Y+=unknown_rect_839630.Y;
-    end.Y+=unknown_rect_839630.Y;
+    start.Y+=TacticalRect.Y;
+    end.Y+=TacticalRect.Y;
     Point2D shadow_start=start;
     shadow_start.Y+=1;
     Point2D shadow_end=end;
@@ -4972,25 +4972,25 @@ void TechnoClass::unknown_6d0510(CoordStruct from, CoordStruct to, RGBClass colo
     char shadow=(char)arg9;
     if (shadow) {
         int black=NormalDrawer->Convert(0);
-        unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_start)),black);
+        CompositeSurface->Fill_Rect(TacticalRect.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_start)),black);
         black=NormalDrawer->Convert(0);
-        unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_end)),black);
+        CompositeSurface->Fill_Rect(TacticalRect.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_end)),black);
     }
-    Rect clip=unknown_rect_839630;
+    Rect clip=TacticalRect;
     if (shadow && Clip_Line(shadow_start,shadow_end,clip)) {
-        unknown_surface_839964->Draw_Line(shadow_start,shadow_end,NormalDrawer->Convert(0));
+        CompositeSurface->Draw_Line(shadow_start,shadow_end,NormalDrawer->Convert(0));
     }
     int pixel=((color.Red>>unknown_shift_852fbc)<<unknown_shift_852fb8)|((color.Blue>>unknown_shift_852fc4)<<unknown_shift_852fc0)|((color.Green>>unknown_shift_852fcc)<<unknown_shift_852fc8);
-    unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Moved_Rect(Rect(-2,-2,3,3),start)),pixel);
-    unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Moved_Rect(Rect(-2,-2,3,3),end)),pixel);
+    CompositeSurface->Fill_Rect(TacticalRect.Intersect(Moved_Rect(Rect(-2,-2,3,3),start)),pixel);
+    CompositeSurface->Fill_Rect(TacticalRect.Intersect(Moved_Rect(Rect(-2,-2,3,3),end)),pixel);
     if ((char)arg8) {
         int offset=(0x7fffffff-Frame)%15;
         if (Clip_Line(start,end,clip)) {
-            unknown_surface_839964->Draw_Dashed_Line_Depth_Masked(start,end,pixel,unknown_dash_7f7130,offset,false);
+            CompositeSurface->Draw_Dashed_Line_Depth_Masked(start,end,pixel,unknown_dash_7f7130,offset,false);
         }
     } else {
         if (Clip_Line(start,end,clip)) {
-            unknown_surface_839964->Draw_Line(start,end,pixel);
+            CompositeSurface->Draw_Line(start,end,pixel);
         }
     }
 }
@@ -5019,8 +5019,8 @@ void TechnoClass::unknown_6d0dc0(CoordStruct from, CoordStruct to, RGBClass colo
     Point2D end;
     TacticalMap->Coord_To_Pixel(from,start);
     TacticalMap->Coord_To_Pixel(to,end);
-    start.Y+=unknown_rect_839630.Y;
-    end.Y+=unknown_rect_839630.Y;
+    start.Y+=TacticalRect.Y;
+    end.Y+=TacticalRect.Y;
     int pixel=Build_Hicolor_Pixel(color);
     int fade=Build_Hicolor_Pixel(unknown_rgb_ab6841);
     Point2D shadow_start=start;
@@ -5028,15 +5028,15 @@ void TechnoClass::unknown_6d0dc0(CoordStruct from, CoordStruct to, RGBClass colo
     Point2D shadow_end=end;
     shadow_end.Y+=1;
     if (shadow) {
-        unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_start)),pixel);
-        unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_end)),fade);
+        CompositeSurface->Fill_Rect(TacticalRect.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_start)),pixel);
+        CompositeSurface->Fill_Rect(TacticalRect.Intersect(Moved_Rect(Rect(-2,-2,3,3),shadow_end)),fade);
     }
-    Rect clip=unknown_rect_839630;
+    Rect clip=TacticalRect;
     if (shadow && Clip_Line(shadow_start,shadow_end,clip)) {
-        unknown_surface_839964->Draw_Line(shadow_start,shadow_end,NormalDrawer->Convert(0));
+        CompositeSurface->Draw_Line(shadow_start,shadow_end,NormalDrawer->Convert(0));
     }
-    unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Line_End_Rect(start)),fade);
-    unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Line_End_Rect(end)),pixel);
+    CompositeSurface->Fill_Rect(TacticalRect.Intersect(Line_End_Rect(start)),fade);
+    CompositeSurface->Fill_Rect(TacticalRect.Intersect(Line_End_Rect(end)),pixel);
     CoordStruct last=from;
     CoordStruct next;
     int i=1;
@@ -5047,13 +5047,13 @@ void TechnoClass::unknown_6d0dc0(CoordStruct from, CoordStruct to, RGBClass colo
         next.Z=(from.Z*j+to.Z*i)/64;
         TacticalMap->Coord_To_Pixel(last,start);
         TacticalMap->Coord_To_Pixel(next,end);
-        start.Y+=unknown_rect_839630.Y;
-        end.Y+=unknown_rect_839630.Y;
+        start.Y+=TacticalRect.Y;
+        end.Y+=TacticalRect.Y;
         if (Clip_Line(start,end,clip)) {
             shade=color;
             int ratio=j*4;
             shade.Adjust(ratio<0xfe?ratio:0xfe,unknown_rgb_ab6841);
-            unknown_surface_839964->Draw_Line(start,end,Build_Hicolor_Pixel(shade));
+            CompositeSurface->Draw_Line(start,end,Build_Hicolor_Pixel(shade));
         }
         last=next;
         i++;
@@ -5068,7 +5068,7 @@ void TechnoClass::unknown_6d0dc0(CoordStruct from, CoordStruct to, RGBClass colo
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 static inline void Fill_Line_End_Rect(Point2D const &point, int pixel)
 {
-    unknown_surface_839964->Fill_Rect(unknown_rect_839630.Intersect(Line_End_Rect(point)),pixel);
+    CompositeSurface->Fill_Rect(TacticalRect.Intersect(Line_End_Rect(point)),pixel);
 }
 void TechnoClass::unknown_6d0990(CoordStruct from, CoordStruct to, RGBClass color)
 {
@@ -5080,13 +5080,13 @@ void TechnoClass::unknown_6d0990(CoordStruct from, CoordStruct to, RGBClass colo
     {
         TacticalMap->Coord_To_Pixel(from,start);
         TacticalMap->Coord_To_Pixel(to,end);
-        start.Y+=unknown_rect_839630.Y;
-        end.Y+=unknown_rect_839630.Y;
+        start.Y+=TacticalRect.Y;
+        end.Y+=TacticalRect.Y;
         int pixel=Build_Hicolor_Pixel(color.Red,color.Green,color.Blue);
         Fill_Line_End_Rect(start,pixel);
         Fill_Line_End_Rect(end,pixel);
     }
-    Rect clip=unknown_rect_839630;
+    Rect clip=TacticalRect;
     int phase=timeGetTime()>>4;
     CoordStruct last=from;
     int i=1;
@@ -5100,15 +5100,15 @@ void TechnoClass::unknown_6d0990(CoordStruct from, CoordStruct to, RGBClass colo
         next.Z=(int)(z+(arc+1.0)*512.0);
         TacticalMap->Coord_To_Pixel(last,start);
         TacticalMap->Coord_To_Pixel(next,end);
-        start.Y+=unknown_rect_839630.Y;
-        end.Y+=unknown_rect_839630.Y;
+        start.Y+=TacticalRect.Y;
+        end.Y+=TacticalRect.Y;
         if (Clip_Line(start,end,clip)) {
             shade=color;
             unsigned ratio=((i-phase)*8)&0x1f8;
             if (ratio<=0xf8 && ratio!=0) {
                 shade.Adjust(ratio,white);
             }
-            unknown_surface_839964->Draw_Line(start,end,Build_Hicolor_Pixel(shade.Red,shade.Green,shade.Blue));
+            CompositeSurface->Draw_Line(start,end,Build_Hicolor_Pixel(shade.Red,shade.Green,shade.Blue));
         }
         last=next;
         i++;
@@ -5190,7 +5190,7 @@ ConvertClass *TechnoClass::unknown_slot115()
     if (palette != 0) {
         return (*palette)[scheme]->Converter;
     }
-    if (!unknown_slot245(unknown_player_a35db4) && GetDisguiseHouse(true) != 0) {
+    if (!unknown_slot245(PlayerPtr) && GetDisguiseHouse(true) != 0) {
         return ColorSchemes[GetDisguiseHouse(true)->ColorSchemeIndex]->Converter;
     }
     return ColorSchemes[scheme]->Converter;
@@ -5251,7 +5251,7 @@ void TechnoClass::Techno_Draw_Object(void const *shape, int frame, Point2D const
             break;
         }
         if (Techno_Type_Class()->NoShadow) shadow=false;
-        if (!unknown_slot245(unknown_player_a35db4)) {
+        if (!unknown_slot245(PlayerPtr)) {
             if (GetDisguise(true)->Kind_Of()!=21 && GetDisguise(true)->Kind_Of()!=37) converter=ColorSchemes[GetDisguiseHouse(true)->ColorSchemeIndex]->Converter;
             else {
                 CellClass *cell=static_cast<CellClass *>(Get_Cell_Ptr());
@@ -5262,7 +5262,7 @@ void TechnoClass::Techno_Draw_Object(void const *shape, int frame, Point2D const
                 }
                 brightness=cell->unknown_10c;
             }
-            if (!converter) converter=ColorSchemes[unknown_player_a35db4->ColorSchemeIndex]->Converter;
+            if (!converter) converter=ColorSchemes[PlayerPtr->ColorSchemeIndex]->Converter;
         }
         if (gradient!=-1) flags|=0x2000;
         if ((unsigned char)zwrite) flags|=0x4000;
@@ -7621,7 +7621,7 @@ bool TechnoClass::unknown_slot190(int *out_kind)
     if (!unknown_slot191()) {
         return false;
     }
-    if (!unknown_player_a35db4->Is_Ally(House) && !ability && !tunnel && !hidden) {
+    if (!PlayerPtr->Is_Ally(House) && !ability && !tunnel && !hidden) {
         *out_kind = value < -20 ? 2 : 1;
     }
     return true;
@@ -7633,8 +7633,8 @@ bool TechnoClass::unknown_slot190(int *out_kind)
 
 bool TechnoClass::unknown_slot191()
 {
-    if (unknown_player_a35db4) {
-        return Map_Cell(Center_Coord())->Is_Sensed(unknown_player_a35db4->ArrayIndex);
+    if (PlayerPtr) {
+        return Map_Cell(Center_Coord())->Is_Sensed(PlayerPtr->ArrayIndex);
     }
     return false;
 }
@@ -7893,7 +7893,7 @@ void TechnoClass::unknown_slot267(bool arg1)
     if (!unknown_37b && visible) {
         unknown_slot264();
     }
-    if (House == unknown_player_a35db4 && unknown_13c.Value() > 0 && unknown_13c.Value() % Rules->FlashFrameTime == 0) {
+    if (House == PlayerPtr && unknown_13c.Value() > 0 && unknown_13c.Value() % Rules->FlashFrameTime == 0) {
         unknown_slot266();
     }
 }
@@ -8521,7 +8521,7 @@ void __fastcall TechnoClass::Set_Talker(TechnoClass *techno, int value)
         unknown_talk_value_ac01c8 = value;
         unknown_talk_techno_ac01c4 = techno;
         unknown_timer_ac0168 = Rules->TalkBubbleTime;
-        Map.Unknown_00549C50(techno->Center_Coord(), 2, unknown_player_a35db4, false, false, false, true, true);
+        Map.Unknown_00549C50(techno->Center_Coord(), 2, PlayerPtr, false, false, false, true, true);
     } else {
         unknown_talk_value_ac01c8 = 0;
         unknown_talk_techno_ac01c4 = 0;
@@ -8569,7 +8569,7 @@ void TechnoClass::unknown_6d9080(Point2D const &center, void const *unused)
                 LogicalSurface->Draw_Line(origin+Point2D(0,-4),origin+Point2D(0,4),color);
                 ++origin.X;
                 ++origin.Y;
-                RGBClass rgb=ColorSchemes[unknown_player_a35db4->ColorSchemeIndex]->BaseColor.To_RGB();
+                RGBClass rgb=ColorSchemes[PlayerPtr->ColorSchemeIndex]->BaseColor.To_RGB();
                 color=Build_Hicolor_Pixel(rgb.Red,rgb.Green,rgb.Blue);
             }
         }

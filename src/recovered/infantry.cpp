@@ -340,7 +340,7 @@ int InfantryClass::unknown_500350()
         }
     }
     InfantryTypeClass *type = Type;
-    if (!unknown_slot245(unknown_player_a35db4)) {
+    if (!unknown_slot245(PlayerPtr)) {
         type = (InfantryTypeClass *)GetDisguise(true);
     }
     int count = type->DoControls[sequence].Count;
@@ -1100,10 +1100,10 @@ inline CoordStruct operator+(CoordStruct const &coord, TPoint2D<int> const &offs
 // TibSun InfantryClass::Tunnel_AI: walks the soldier along its tube and sets it down at the exit.
 void InfantryClass::unknown_5025c0()
 {
-    bool finished = unknown_TubeClass_list_008661c8[unknown_574]->Directions[unknown_575] == -1;
+    bool finished = Tubes[unknown_574]->Directions[unknown_575] == -1;
     if (!finished) {
         int distance = Distance(unknown_45c);
-        TubeClass *tube = unknown_TubeClass_list_008661c8[unknown_574];
+        TubeClass *tube = Tubes[unknown_574];
         UnknownFacingDir facing;
         UnknownFacingDir direction = facing.Direction(Center_Coord(), unknown_45c);
         int speed = Type->Speed;
@@ -1953,7 +1953,7 @@ infiltration:
         } else {
 cloning:
             if (action == 7 && object->Kind_Of() == 6 && House->Is_Player_Control() && !object->Considered_Vehicle() && building->Type->Cloning)
-                return object->Owning_House() != unknown_player_a35db4 ? 0x1f : 0xb;
+                return object->Owning_House() != PlayerPtr ? 0x1f : 0xb;
             goto finish;
         }
 finish:
@@ -2027,7 +2027,7 @@ wchar_t const *InfantryClass::unknown_slot35()
     if (unknown_5c1) {
         return StringTable::Load_String("TXT_TECHNICIAN", 0, "D:\\Ra2\\Infantry.CPP", 4221);
     }
-    if (unknown_slot48() && !House->Is_Ally(unknown_player_a35db4)) {
+    if (unknown_slot48() && !House->Is_Ally(PlayerPtr)) {
         return GetDisguise(true)->UIName;
     }
     return Type->UIName;
@@ -2277,7 +2277,7 @@ ObjectTypeClass *InfantryClass::Class_Of() const
 
 // Creates scenario infantry from the [Infantry] records (0x00506960).
 extern char const *unknown_infantry_section_7a33f0;
-extern int unknown_ini_format_a40d24;
+extern int NewINIFormat;
 extern CoordStruct const unknown_infantry_spots_850e50[];
 extern CellClass unknown_dummy_cell_a6f9f8;
 inline CoordStruct Infantry_Subcell_Position(CoordStruct center, int spot)
@@ -2301,7 +2301,7 @@ void __fastcall InfantryClass::Read_INI(CCINIClass &ini)
                 if (infantry != 0) {
                     int health = atoi(strtok(0, ","));
                     CoordStruct coord;
-                    if (unknown_ini_format_a40d24 >= 4) {
+                    if (NewINIFormat >= 4) {
                         int x = atoi(strtok(0, ","));
                         short y = (short)atoi(strtok(0, ","));
                         coord = Cell_Coord(Cell((short)x, y));
@@ -3313,13 +3313,13 @@ void InfantryClass::IronCurtain(int arg1)
 
 ObjectTypeClass *InfantryClass::GetDisguise(bool arg1)
 {
-    if (House->Is_Ally(unknown_player_a35db4) && !arg1) {
+    if (House->Is_Ally(PlayerPtr) && !arg1) {
         return Type;
     }
     if (unknown_40c != 0) {
         return unknown_40c;
     }
-    if (unknown_player_a35db4 != 0 && unknown_player_a35db4->unknown_130 == 0) {
+    if (PlayerPtr != 0 && PlayerPtr->unknown_130 == 0) {
         return Rules->AlliedDisguise;
     }
     return Rules->SovietDisguise;
@@ -3332,10 +3332,10 @@ ObjectTypeClass *InfantryClass::GetDisguise(bool arg1)
 
 HouseClass *InfantryClass::GetDisguiseHouse(bool arg1)
 {
-    if (House->Is_Ally(unknown_player_a35db4) && !arg1) {
+    if (House->Is_Ally(PlayerPtr) && !arg1) {
         return House;
     }
-    return unknown_410 != 0 ? unknown_410 : unknown_player_a35db4;
+    return unknown_410 != 0 ? unknown_410 : PlayerPtr;
 }
 
 

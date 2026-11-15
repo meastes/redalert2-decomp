@@ -534,7 +534,7 @@ void __fastcall TerrainClass::Read_INI(CCINIClass &ini)
         TerrainTypeClass *terrain = TGet_Class<TerrainTypeClass>(ini, unknown_terrain_section_7ad390, entry, 0);
 
         Cell cell;
-        if (unknown_ini_format_a40d24 >= 4) {
+        if (NewINIFormat >= 4) {
             int val = atoi(entry);
             cell = Cell(val % 1000, val / 1000);
         } else {
@@ -581,18 +581,18 @@ bool TerrainClass::Render(Rect *bounds, bool forced, bool extras_only)
 
         Point2D point;
 
-        *bounds = Intersect(*bounds, unknown_rect_839630);
+        *bounds = Intersect(*bounds, TacticalRect);
 
-        Rect rect = Get_Render_Rect() + unknown_rect_839630.Top_Left();
+        Rect rect = Get_Render_Rect() + TacticalRect.Top_Left();
 
         if (bounds->Is_Overlapping(rect)) {
             TacticalMap->Coord_To_Pixel(unknown_slot42(), point);
 
-            if (bounds->X > unknown_rect_839630.X) {
-                point.X += unknown_rect_839630.X - bounds->X;
+            if (bounds->X > TacticalRect.X) {
+                point.X += TacticalRect.X - bounds->X;
             }
-            if (bounds->Y > unknown_rect_839630.Y) {
-                point.Y += unknown_rect_839630.Y - bounds->Y;
+            if (bounds->Y > TacticalRect.Y) {
+                point.Y += TacticalRect.Y - bounds->Y;
             }
 
             Draw_It(point, *bounds);

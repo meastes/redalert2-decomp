@@ -368,11 +368,11 @@ void TeamClass::AI()
         case 0x0D: TMission_IDLE_ANIM(mission, is_next); break;
         case 0x06: TMission_LOOP(mission, is_next); break;
         case 0x07:
-            unknown_player_a35db4->Flag_To_Win(false);
+            PlayerPtr->Flag_To_Win(false);
             StepCompleted = true;
             break;
         case 0x17:
-            unknown_player_a35db4->Flag_To_Lose(false);
+            PlayerPtr->Flag_To_Lose(false);
             StepCompleted = true;
             break;
         case 0x19: TMission_PLAY_SOUND(mission, is_next); break;
@@ -896,7 +896,7 @@ void TeamClass::unknown_func_6b9610(AbstractClass **center, AbstractClass **clos
         }
         if (closest != 0) {
             if (closest->unknown_574 >= 0) {
-                Cell exit = unknown_TubeClass_list_008661c8[closest->unknown_574]->ExitCell;
+                Cell exit = Tubes[closest->unknown_574]->ExitCell;
                 *center = &Map[exit];
             } else {
                 *center = closest;

@@ -183,10 +183,10 @@ int TechnoTypeClass::GetRefund(HouseClass *house, bool full) const
 
 void const *TechnoTypeClass::unknown_slot38() const
 {
-    if (unknown_player_a35db4 && unknown_player_a35db4->unknown_206 && Kind_Of() == 0x10 && AltCameoData && Trainable) {
+    if (PlayerPtr && PlayerPtr->unknown_206 && Kind_Of() == 0x10 && AltCameoData && Trainable) {
         return AltCameoData;
     }
-    if (unknown_player_a35db4 && unknown_player_a35db4->WarFactoryInfiltrated && Kind_Of() == 0x28 && AltCameoData && Trainable) {
+    if (PlayerPtr && PlayerPtr->WarFactoryInfiltrated && Kind_Of() == 0x28 && AltCameoData && Trainable) {
         return AltCameoData;
     }
     return CameoData;

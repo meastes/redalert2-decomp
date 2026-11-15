@@ -142,7 +142,7 @@ public:
 #include "shared/rules.hpp"
 
 // A game-mode value (0x00A3D298); Compute_CRC adds two flags for 0 and 5.
-// Slot 76 passes the player's house (unknown_player_a35db4, shared/house.hpp)
+// Slot 76 passes the player's house (PlayerPtr, shared/house.hpp)
 // to slot 49.
 
 // The type of ObjectClass::unknown_slot64's function-local static: a cell

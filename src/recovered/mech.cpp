@@ -334,10 +334,10 @@ void MechLocomotionClass::Movement_AI(bool continue_moving)
             int dir = LinkedTo->Path[0];
             if (dir == 8) {
                 int tube = Map[Object_Coord(LinkedTo)].unknown_116;
-                if (tube >= 0 && tube < unknown_TubeClass_list_008661c8.Count()) {
+                if (tube >= 0 && tube < Tubes.Count()) {
                     LinkedTo->Mark(0);
                     LinkedTo->Clear_Occupy_Bit(Object_Coord(LinkedTo));
-                    TubeClass *tube_ptr = unknown_TubeClass_list_008661c8[tube];
+                    TubeClass *tube_ptr = Tubes[tube];
                     Cell cell = tube_ptr->ExitCell;
                     unknown_24 = Cell_Coord(cell);
                     memcpy(&LinkedTo->Path[0], &LinkedTo->Path[1], sizeof(LinkedTo->Path[0]) * 23);

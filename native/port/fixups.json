@@ -1074,8 +1074,8 @@
   },
   {
    "source": "src/recovered/sidebar.cpp",
-   "old": "if (((UnknownSidebarIHouse *)((char *)unknown_player_a35db4 + 0x24))->Available_Money() >= ",
-   "new": "if (Native_House_Available_Money(unknown_player_a35db4) >= ",
+   "old": "if (((UnknownSidebarIHouse *)((char *)PlayerPtr + 0x24))->Available_Money() >= ",
+   "new": "if (Native_House_Available_Money(PlayerPtr) >= ",
    "why": "The sidebar's start-production click reaches the player's IHouse interface at the VC6 offset HouseClass +0x24 (slot 6 Available_Money 0x004E2B30). On arm64 the interface's vtable pointer is elsewhere: the first cameo click of the M13 input script faulted at 0x30 (slot 6 of a null vtable; Scout1115). Natively the call goes through native/link/native_house_iface.cpp, which calls HouseClass::Available_Money on the real class. Same value; the exact build is untouched.",
    "verified": true
   },
@@ -1095,15 +1095,15 @@
   },
   {
    "source": "src/recovered/sidebar.cpp",
-   "old": "OutList.Add(EventClass(unknown_player_a35db4->ArrayIndex, 0xE, Strip->Buildables[index].unknown_04,",
-   "new": "Native_Queue_Five_Add(EventClass(unknown_player_a35db4->ArrayIndex, 0xE, Strip->Buildables[index].unknown_04,",
+   "old": "OutList.Add(EventClass(PlayerPtr->ArrayIndex, 0xE, Strip->Buildables[index].unknown_04,",
+   "new": "Native_Queue_Five_Add(EventClass(PlayerPtr->ArrayIndex, 0xE, Strip->Buildables[index].unknown_04,",
    "why": "Native addition (C16, Queue five with Shift; not original behaviour): with the Enhancements setting on and Shift held, a sidebar build icon's production click (event 0x0E) or right-click abandon (0x10) adds its event five times, as five clicks would (link/native_queue_five.cpp Native_Queue_Five_Add). Off (the default and the ORIGINAL preset), or without Shift, it is OutList.Add once, as the original. This row: SidebarClass::StripClass::SelectClass::Action 0x006809F0: its two production adds (the original's 0x0068119E and 0x006813EF sites).",
    "verified": false
   },
   {
    "source": "src/recovered/sidebar.cpp",
-   "old": "OutList.Add(EventClass(unknown_player_a35db4->ArrayIndex, 0x10, kind, id, choice->Naval));",
-   "new": "Native_Queue_Five_Add(EventClass(unknown_player_a35db4->ArrayIndex, 0x10, kind, id, choice->Naval));",
+   "old": "OutList.Add(EventClass(PlayerPtr->ArrayIndex, 0x10, kind, id, choice->Naval));",
+   "new": "Native_Queue_Five_Add(EventClass(PlayerPtr->ArrayIndex, 0x10, kind, id, choice->Naval));",
    "why": "Native addition (C16, Queue five with Shift; not original behaviour): with the Enhancements setting on and Shift held, a sidebar build icon's production click (event 0x0E) or right-click abandon (0x10) adds its event five times, as five clicks would (link/native_queue_five.cpp Native_Queue_Five_Add). Off (the default and the ORIGINAL preset), or without Shift, it is OutList.Add once, as the original. This row: SidebarClass::StripClass::SelectClass::Action 0x006809F0: its two right-click abandon adds (the hold event 0x0F stays one).",
    "verified": false
   },
@@ -2859,8 +2859,8 @@
   },
   {
    "source": "src/recovered/display.cpp",
-   "old": "    unknown_rect_839630 = rect;\n    if (TacticalMap != 0) {\n",
-   "new": "    Rect Native_Map_View(Rect const &rect);   // NATIVE (C4): link/native_map_zoom.cpp\n    unknown_rect_839630 = Native_Map_View(rect);\n    if (TacticalMap != 0) {\n",
+   "old": "    TacticalRect = rect;\n    if (TacticalMap != 0) {\n",
+   "new": "    Rect Native_Map_View(Rect const &rect);   // NATIVE (C4): link/native_map_zoom.cpp\n    TacticalRect = Native_Map_View(rect);\n    if (TacticalMap != 0) {\n",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): the map in play may be shown larger than the interface. The game's screen keeps its size; only the tactical view rectangle is made smaller (link/native_map_zoom.cpp) and the host shows it over the whole tactical area, larger (host.cpp zoom layout). At map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Set_View_Dimensions 0x00498C80 keeps the view rectangle Native_Map_View answers (the tactical rectangle divided by the game's zoom, at its corner; the rectangle itself at 1x).",
    "verified": false
   },
@@ -2915,8 +2915,8 @@
   },
   {
    "source": "src/recovered/sidebar.cpp",
-   "old": "        Background.Set_Position(unknown_rect_839630.X + unknown_rect_839630.Width, top);\n",
-   "new": "        Background.Set_Position(Native_Sidebar_X(unknown_rect_839630.X + unknown_rect_839630.Width), top);\n",
+   "old": "        Background.Set_Position(TacticalRect.X + TacticalRect.Width, top);\n",
+   "new": "        Background.Set_Position(Native_Sidebar_X(TacticalRect.X + TacticalRect.Width), top);\n",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Reposition_Sidebar 0x006819A0's background gadget.",
    "verified": false
   },
@@ -2978,15 +2978,15 @@
   },
   {
    "source": "src/recovered/cctooltip.cpp",
-   "old": "unknown_rect_839630.X + unknown_rect_839630.Width",
-   "new": "Native_Sidebar_X(unknown_rect_839630.X + unknown_rect_839630.Width)",
+   "old": "TacticalRect.X + TacticalRect.Width",
+   "new": "Native_Sidebar_X(TacticalRect.X + TacticalRect.Width)",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: CCToolTip::Show 0x0046DFC0, Hide 0x0046E1D0 and the tip drawing 0x0046E250 take the sidebar's x as the boundary between the map side and the sidebar.",
    "verified": false
   },
   {
    "source": "src/recovered/cctooltip.cpp",
    "old": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n    }\n    return true;\n",
-   "new": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n        Native_Tooltip_Zoom(area == &unknown_rect_839630, &record->unknown_00, &record->unknown_04, record->unknown_08, record->unknown_0c);\n    }\n    return true;\n",
+   "new": "            record->unknown_04 = area->Y > record->unknown_04 ? area->Y : record->unknown_04;\n        }\n        Native_Tooltip_Zoom(area == &TacticalRect, &record->unknown_00, &record->unknown_04, record->unknown_08, record->unknown_0c);\n    }\n    return true;\n",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): with the map zoomed the view rectangle is smaller than the tactical area (link/native_map_zoom.cpp), but the sidebar and the command bar keep their places on the screen. The original takes the view's right edge as the sidebar's x; Native_Sidebar_X answers the tactical rectangle's right edge while the view is zoomed and the value asked about otherwise, so at map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: CCToolTip::Show 0x0046DFC0 places a tip for the map side in screen pixels (a command bar button's above the bar, a sidebar button's left of the sidebar); with the view zoomed such a tip lies outside the view, so Native_Tooltip_Zoom moves it into the view at the same place on screen. Unchanged at 1x.",
    "verified": false
   },

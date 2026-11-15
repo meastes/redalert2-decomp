@@ -92,7 +92,7 @@ class HouseClass;
 
 // Members of other classes read here, as views until their headers exist.
 class TiberiumClass;
-extern DynamicVectorClass<TiberiumClass *> unknown_TiberiumClass_list_00ac0b30;   // 0x00AC0B30
+extern DynamicVectorClass<TiberiumClass *> Tiberiums;   // 0x00AC0B30
 struct UnknownTiberiumView {
     char unknown_00[0xB8];
     int Value;                              // +0xB8 credits per unit (hypothesis)
@@ -329,7 +329,7 @@ public:
         if (unknown_game_mode_a3d298 == 0) {
             return unknown_134 || unknown_135;
         }
-        return this == unknown_player_a35db4;
+        return this == PlayerPtr;
     }
     // Whether a human controls the house: the human flag, in the campaign also
     // the player-control flag (inline; YRpp calls it ControlledByHuman).

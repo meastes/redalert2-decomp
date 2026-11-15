@@ -936,8 +936,8 @@ int AircraftClass::Do_MISSION_MOVE_Normal()
                 proceed = true;
             }
             if (proceed) {
-                unknown_4cb110(unknown_player_a35db4->WaypointPaths[unknown_418]->Next_Waypoint(
-                    unknown_player_a35db4->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576)));
+                unknown_4cb110(PlayerPtr->WaypointPaths[unknown_418]->Next_Waypoint(
+                    PlayerPtr->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576)));
             }
         }
         if (Locomotor.Checked()->Is_Moving()) {
@@ -1222,8 +1222,8 @@ int AircraftClass::Do_MISSION_PATROL()
                 proceed = true;
             }
             if (proceed) {
-                unknown_4cb110(unknown_player_a35db4->WaypointPaths[unknown_418]->Next_Waypoint(
-                    unknown_player_a35db4->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576)));
+                unknown_4cb110(PlayerPtr->WaypointPaths[unknown_418]->Next_Waypoint(
+                    PlayerPtr->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576)));
             }
         }
         if (!Locomotor.Checked()->Is_Moving()) {
@@ -2710,7 +2710,7 @@ void __fastcall AircraftClass::Write_INI_0041A6C0(CCINIClass &ini)
 
 // Aircraft.cpp scenario input0041A840; static member identity is a hypothesis.
 extern char const *unknown_aircraft_section_79b0d0;
-extern int unknown_ini_format_a40d24;
+extern int NewINIFormat;
 void __fastcall AircraftClass::Read_INI_0041A840(CCINIClass &ini)
 {
     int count = ini.Entry_Count(unknown_aircraft_section_79b0d0);
@@ -2727,7 +2727,7 @@ void __fastcall AircraftClass::Read_INI_0041A840(CCINIClass &ini)
                 if (aircraft) {
                     int health = atoi(strtok(0, ","));
                     Cell cell;
-                    if (unknown_ini_format_a40d24 >= 4) {
+                    if (NewINIFormat >= 4) {
                         Cell parsed;
                         parsed.X = (short)atoi(strtok(0, ","));
                         parsed.Y = (short)atoi(strtok(0, ","));

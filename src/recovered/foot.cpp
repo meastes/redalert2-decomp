@@ -783,7 +783,7 @@ int FootClass::Do_MISSION_HUNT()
         }
     } else if (!House->Unknown_004F52F0() && unknown_game_mode_a3d298 == 0) {
         Cell cell = unknown_geometry_k;
-        cell = Coord_Cell(unknown_player_a35db4->BaseCenter);
+        cell = Coord_Cell(PlayerPtr->BaseCenter);
         if (cell != unknown_geometry_k) {
             Assign_Destination((AbstractClass *)&Map[cell], true);
             QueueMission(2, true);
@@ -1536,8 +1536,8 @@ bool FootClass::unknown_slot261(bool initial,bool resume_waypoint)
         }
         if (Mission!=25 || unknown_a8==0) {
             if (unknown_418!=-1 && resume_waypoint) {
-                WaypointClass *waypoint=unknown_player_a35db4->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576);
-                WaypointClass *next_waypoint=unknown_player_a35db4->WaypointPaths[unknown_418]->Next_Waypoint(waypoint);
+                WaypointClass *waypoint=PlayerPtr->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576);
+                WaypointClass *next_waypoint=PlayerPtr->WaypointPaths[unknown_418]->Next_Waypoint(waypoint);
                 unknown_4cb110(next_waypoint);
             }
         }
@@ -1729,7 +1729,7 @@ void FootClass::unknown_slot93(int why)
     }
 
     if (unknown_418 != -1) {
-        WaypointPathClass *path = unknown_player_a35db4->WaypointPaths[unknown_418];
+        WaypointPathClass *path = PlayerPtr->WaypointPaths[unknown_418];
         WaypointClass *next = path->Get_Waypoint(unknown_576);
         if (next != 0) {
             Cell wp_cell = Coord_Cell(next->Coord);
@@ -2495,7 +2495,7 @@ void FootClass::AI()
         && Map.Unknown_0055A740((CellClass *)Get_Cell_Ptr(), 1)) {
         unknown_32d = true;
     }
-    if (Locomotor.Checked()->Is_Moving_Now() && In_Air() && House->Is_Ally(unknown_player_a35db4)
+    if (Locomotor.Checked()->Is_Moving_Now() && In_Air() && House->Is_Ally(PlayerPtr)
         && unknown_54c.Value() == 0) {
         unknown_slot263(0, 0, 0, 0);
         unknown_slot262(0, 0, 0, 0);
@@ -3006,7 +3006,7 @@ bool FootClass::unknown_slot154()
 CoordStruct FootClass::unknown_slot19(TechnoClass *techno) const
 {
     if (unknown_574 >= 0) {
-        Cell cell = unknown_TubeClass_list_008661c8[unknown_574]->ExitCell;
+        Cell cell = Tubes[unknown_574]->ExitCell;
         return CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
     }
     CoordStruct coord = Locomotor.Checked()->Head_To_Coord();
@@ -3104,7 +3104,7 @@ void FootClass::unknown_slot243(bool force, int arg2)
 #include "shared/map_cell_view.hpp"
 #include "shared/tactical.hpp"
 #include "shared/surface.hpp"
-extern Rect unknown_rect_839630;
+extern Rect TacticalRect;
 extern bool const unknown_action_line_pattern_7d81dc[];
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
@@ -3121,8 +3121,8 @@ inline int Build_Hicolor_Pixel(RGBClass const &rgb)
 // The inline helper's original declaration and name remain hypotheses.
 static inline void Clipped_Fill(Rect area, int pixel)
 {
-    Rect clipped = Intersect(unknown_rect_839630, area);
-    unknown_surface_839964->Fill_Rect(clipped, pixel);
+    Rect clipped = Intersect(TacticalRect, area);
+    CompositeSurface->Fill_Rect(clipped, pixel);
 }
 
 void FootClass::Draw_Action_Line()
@@ -3150,13 +3150,13 @@ void FootClass::Draw_Action_Line()
     Point2D end;
     TacticalMap->Coord_To_Pixel(start_coord, start);
     TacticalMap->Coord_To_Pixel(end_coord, end);
-    start.Y += unknown_rect_839630.Y;
-    end.Y += unknown_rect_839630.Y;
+    start.Y += TacticalRect.Y;
+    end.Y += TacticalRect.Y;
     color = House->unknown_55e9;
     int pixel = Build_Hicolor_Pixel(color);
     Clipped_Fill(Rect(RectPoint2D(start.X - 2, start.Y - 2), 3, 3), pixel);
     Clipped_Fill(Rect(RectPoint2D(end.X - 2, end.Y - 2), 3, 3), pixel);
-    Rect clip = unknown_rect_839630;
+    Rect clip = TacticalRect;
     if (Clip_Line(start, end, clip)) {
         unsigned long tick = timeGetTime();
         unsigned amount = tick & 0x3ff;
@@ -3164,7 +3164,7 @@ void FootClass::Draw_Action_Line()
             if (amount & 0x100) amount ^= 0xff;
             color.Adjust(amount & 0xff, white);
         }
-        unknown_surface_839964->Draw_Dashed_Line_Depth_Masked(start, end, Build_Hicolor_Pixel(color), unknown_action_line_pattern_7d81dc, ((-(int)tick) >> 5) & 15, false);
+        CompositeSurface->Draw_Dashed_Line_Depth_Masked(start, end, Build_Hicolor_Pixel(color), unknown_action_line_pattern_7d81dc, ((-(int)tick) >> 5) & 15, false);
     }
 }
 
@@ -3208,7 +3208,7 @@ void FootClass::Set_Waypoint_Path(int path, char waypoint)
     if (path != -1) {
         unknown_418 = path;
         unknown_576 = waypoint;
-        unknown_420 = Coord_Cell(unknown_player_a35db4->WaypointPaths[path]->Get_Waypoint(waypoint)->Coord);
+        unknown_420 = Coord_Cell(PlayerPtr->WaypointPaths[path]->Get_Waypoint(waypoint)->Coord);
     } else {
         unknown_418 = -1;
         unknown_576 = 0;
@@ -3242,7 +3242,7 @@ bool FootClass::unknown_4cb110(WaypointClass *waypoint)
     }
 
     if (waypoint != 0) {
-        unknown_player_a35db4->Fetch_Waypoint_Data(waypoint, &unknown_418, &unknown_576);
+        PlayerPtr->Fetch_Waypoint_Data(waypoint, &unknown_418, &unknown_576);
 
         CoordStruct coord = waypoint->Coord;
         ObjectClass *occupier = ((UnknownCellClass *)&Map[coord])->unknown_e4;
@@ -3261,12 +3261,12 @@ bool FootClass::unknown_4cb110(WaypointClass *waypoint)
         if (techno != 0) {
             action = unknown_slot28(occupier, true);
 
-            if (unknown_player_a35db4->Is_Ally(techno->House)) {
+            if (PlayerPtr->Is_Ally(techno->House)) {
                 if (techno->Kind_Of() == 6) {
                     BuildingClass *building = (BuildingClass *)techno;
                     bool repair = building->Type->UnitRepair && Strength < Techno_Type_Class()->MaxStrength && Kind_Of() != 15;
                     bool reload = building->Type->UnitReload && unknown_254 < Techno_Type_Class()->Ammo && unknown_254 != -1;
-                    bool allied = building->House->Is_Ally(unknown_player_a35db4);
+                    bool allied = building->House->Is_Ally(PlayerPtr);
                     if ((repair || reload) && allied && action != 7 && action != 8) {
                         click = true;
                     }
@@ -3873,8 +3873,8 @@ Cell FootClass::unknown_4cca40(Cell const &cell, bool arg2)
 void FootClass::unknown_slot194()
 {
     if (unknown_418 != -1) {
-        unknown_4cb110(unknown_player_a35db4->WaypointPaths[unknown_418]->Next_Waypoint(
-            unknown_player_a35db4->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576)));
+        unknown_4cb110(PlayerPtr->WaypointPaths[unknown_418]->Next_Waypoint(
+            PlayerPtr->WaypointPaths[unknown_418]->Get_Waypoint(unknown_576)));
     }
 }
 
@@ -4000,7 +4000,7 @@ void FootClass::unknown_slot285(Cell cell)
                     }
                 }
                 BuildingClass *building = object->Unknown_004717B0();
-                if (building != 0 && building->House != unknown_player_a35db4 && building->unknown_slot25(false, 0)) {
+                if (building != 0 && building->House != PlayerPtr && building->unknown_slot25(false, 0)) {
                     building->unknown_75 = true;
                 }
             }
@@ -4037,7 +4037,7 @@ void FootClass::unknown_slot286(Cell cell)
                         }
                     }
                     BuildingClass *building = object->Unknown_004717B0();
-                    if (building != 0 && building->House != unknown_player_a35db4 && building->unknown_slot25(false, 0)) {
+                    if (building != 0 && building->House != PlayerPtr && building->unknown_slot25(false, 0)) {
                         building->unknown_75 = true;
                     }
                 }
@@ -4129,10 +4129,10 @@ bool FootClass::unknown_slot224(int source)
 void *FootClass::Get_Image_Data()
 {
     UnknownCellClass *cell = (UnknownCellClass *)&Map[Coord_Cell(Center_Coord())];
-    if (!House->Is_Ally(unknown_player_a35db4) && unknown_slot48() && !cell->unknown_47c300(unknown_player_a35db4->ArrayIndex)) {
+    if (!House->Is_Ally(PlayerPtr) && unknown_slot48() && !cell->unknown_47c300(PlayerPtr->ArrayIndex)) {
         return GetDisguise(false)->ImageData;
     }
-    if (!unknown_slot245(unknown_player_a35db4)) {
+    if (!unknown_slot245(PlayerPtr)) {
         return GetDisguise(true)->ImageData;
     }
     return ObjectClass::Get_Image_Data();

@@ -453,10 +453,10 @@ inline CoordStruct Move_Coord_006faa30(CoordStruct const &start, UnknownFacingDi
 void UnitClass::Unknown_006FAA30()
 {
     CoordStruct coord;
-    bool finished = unknown_TubeClass_list_008661c8[unknown_574]->Directions[unknown_575] == -1;
+    bool finished = Tubes[unknown_574]->Directions[unknown_575] == -1;
     if (!finished) {
         int distance = Distance_006faa30(Center_Coord(), unknown_45c);
-        TubeClass *tube = unknown_TubeClass_list_008661c8[unknown_574];
+        TubeClass *tube = Tubes[unknown_574];
         UnknownFacingDir direction_temp;
         UnknownFacingDir direction = direction_temp.Direction(Center_Coord(), unknown_45c);
         int speed = (int)(Type->Speed * unknown_tube_speed_79d568);
@@ -519,7 +519,7 @@ void UnitClass::Unknown_006FAA30()
         }
         unknown_slot306(0.0);
     } else {
-        TubeClass *tube = unknown_TubeClass_list_008661c8[unknown_574];
+        TubeClass *tube = Tubes[unknown_574];
         CoordStruct exit_coord = Cell_Center_006faa30(tube->ExitCell, unknown_45c.Z);
         Set_Coord(exit_coord);
         unknown_574 = -1;
@@ -994,7 +994,7 @@ drop_crate:
             if (!unknown_325) Delete_Me();
         }
     } else {
-        if (result && Type->Harvester && House == unknown_player_a35db4) {
+        if (result && Type->Harvester && House == PlayerPtr) {
             Cell cell = Coord_Cell(unknown_slot19(0));
             if (Unknown_0063B5B0(4, cell))
                 Speech_Play_Name(Unit_Ore_Miner_Under_Attack_007F819C, -1, -1);
@@ -1035,8 +1035,8 @@ void UnitClass::Explode()
         new AnimClass(animation,Position_Coord_004f3f40(),0,1,0x600,0);
         if (unknown_294.Get_Total_Amount()>0 && Rules->unknown_1429 && !(unknown_id_source_a3d290->unknown_000&0x800)) {
             int power=0;
-            for (int i=0;i<unknown_TiberiumClass_list_00ac0b30.Count();i++) {
-                power+=unknown_294.Get_Amount(i)*unknown_TiberiumClass_list_00ac0b30[i]->Power;
+            for (int i=0;i<Tiberiums.Count();i++) {
+                power+=unknown_294.Get_Amount(i)*Tiberiums[i]->Power;
             }
         }
         if (Type->MaxStrength>Rules->unknown_4e8) {
@@ -2105,7 +2105,7 @@ void UnitClass::Draw_It(Point2D const &input, Rect const &window)
             Type = oldclass->UnloadingClass;
         }
         ObjectTypeClass *type = Type;
-        if (!unknown_slot245(unknown_player_a35db4)) {
+        if (!unknown_slot245(PlayerPtr)) {
             type = GetDisguise(true);
         }
         if (unknown_574 == -1) {
@@ -4137,7 +4137,7 @@ AbstractClass *UnitClass::unknown_slot219(int arg1, CoordStruct const *coord, bo
 // Original 0x00706AE0: 1147 body bytes and 5 independently bounded NOP bytes.
 // Creates scenario units from [Units], then resolves their linked-unit indices.
 extern char const *unknown_units_section_7addc0;
-extern int unknown_ini_format_a40d24;
+extern int NewINIFormat;
 // VC6 health block emits exact original native instructions, without a float32 store. This does not establish a portable source-width contract.
 static inline UnitTypeClass *Unit_Read_Float_Health_00706AE0(UnitClass &unit, float health)
 {
@@ -4174,7 +4174,7 @@ void __fastcall UnitClass::Read_INI(CCINIClass &ini)
                 if (unit != 0) {
                     int health = atoi(strtok(0, ","));
                     Cell cell;
-                    if (unknown_ini_format_a40d24 >= 4) {
+                    if (NewINIFormat >= 4) {
                         int x = atoi(strtok(0, ","));
                         short y = (short)atoi(strtok(0, ","));
                         cell = Cell((short)x, y);
@@ -5009,7 +5009,7 @@ void UnitClass::RemoveGunner(int arg1)
 
 ObjectTypeClass *UnitClass::GetDisguise(bool arg1)
 {
-    if (House->Is_Ally(unknown_player_a35db4) && !arg1) {
+    if (House->Is_Ally(PlayerPtr) && !arg1) {
         return Type;
     }
     return (ObjectTypeClass *)unknown_40c;
@@ -5022,7 +5022,7 @@ ObjectTypeClass *UnitClass::GetDisguise(bool arg1)
 
 HouseClass *UnitClass::GetDisguiseHouse(bool arg1)
 {
-    if (House->Is_Ally(unknown_player_a35db4) && !arg1) {
+    if (House->Is_Ally(PlayerPtr) && !arg1) {
         return House;
     }
     return (HouseClass *)unknown_410;
@@ -5200,7 +5200,7 @@ struct UnknownUnitInfantryView : TechnoClass {
 
 wchar_t const *UnitClass::unknown_slot35()
 {
-    if (IsDisguisedAs(unknown_player_a35db4) && GetDisguise(true)) {
+    if (IsDisguisedAs(PlayerPtr) && GetDisguise(true)) {
         if (!GetDisguiseHouse(true)) {
             return 0;
         }

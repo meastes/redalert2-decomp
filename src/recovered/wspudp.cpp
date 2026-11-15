@@ -471,7 +471,7 @@ void UDPInterfaceClass::Broadcast(void *buffer, int buffer_len, bool alternate)
             send_socket = Socket;
         }
         SendMessageA((HWND)unknown_window_b263d8, Protocol_Event_Message(send_socket), 0, 2);
-        Unknown_005B5EE0();
+        Windows_Message_Handler();
     }
 }
 
@@ -492,7 +492,7 @@ bool UDPInterfaceClass::Start_Listening()
             }
         }
     }
-    Unknown_005B5EE0();
+    Windows_Message_Handler();
     return true;
 }
 

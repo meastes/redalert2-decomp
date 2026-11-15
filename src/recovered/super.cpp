@@ -812,7 +812,7 @@ void SuperClass::Place(Cell const &cell, bool player)
                 if (Map[spot].unknown_140 & 0x100) {
                     coord.Z += unknown_geometry_j;
                 }
-                WeaponTypeClass *payload = unknown_WeaponTypeClass_list_00839b90[WeaponTypeClass::Index_From_Name("NukePayload")];
+                WeaponTypeClass *payload = Weapons[WeaponTypeClass::Index_From_Name("NukePayload")];
                 CellClass *target = &Map[coord];
                 CoordStruct sound = coord;
                 CoordStruct launch(sound.X, sound.Y, sound.Z + 20000);

@@ -1078,7 +1078,7 @@ Matrix3D * __stdcall FlyLocomotionClass::Shadow_Matrix(Matrix3D *matrix, int *ke
     }
     Matrix3D transform;
     Matrix3D ramp_matrix;
-    transform = *Unknown_00718D60(&ramp_matrix, ramp);
+    transform = *Get_Slope_Matrix(&ramp_matrix, ramp);
     transform.Rotate_Z((float)((Dir_To_32(LinkedTo->SecondaryFacing.Current()) - 8) * -0.19634954084936207));
     if (key != 0 && *key != -1) {
         *key = ((*key << 6) + ramp) << 5;
