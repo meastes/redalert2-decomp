@@ -222,9 +222,9 @@ void LaserDrawClass::Draw_It()
             int facing = Dir_To_8(dir);
 
             Point2D start_pixel;
-            unknown_tactical_83996c->Coord_To_Pixel(Source, start_pixel);
+            TacticalMap->Coord_To_Pixel(Source, start_pixel);
             Point2D end_pixel;
-            unknown_tactical_83996c->Coord_To_Pixel(Target, end_pixel);
+            TacticalMap->Coord_To_Pixel(Target, end_pixel);
 
             int start_z = ZAdjust - Unknown_006A2970(Source.Z) - 2;
             int end_z = -Unknown_006A2970(Target.Z) - 2;
@@ -329,9 +329,9 @@ void LaserDrawClass::Draw_House_Color()
     UnknownFacingDir dir = Direction(Source, Target);
     int facing = Dir_To_8(dir);
     Point2D start_pixel;
-    unknown_tactical_83996c->Coord_To_Pixel(Source, start_pixel);
+    TacticalMap->Coord_To_Pixel(Source, start_pixel);
     Point2D end_pixel;
-    unknown_tactical_83996c->Coord_To_Pixel(Target, end_pixel);
+    TacticalMap->Coord_To_Pixel(Target, end_pixel);
     int start_z = ZAdjust - Unknown_006A2970(Source.Z) - 2;
     int end_z = -Unknown_006A2970(Target.Z) - 2;
     bool high_detail = unknown_a6eb1c >= Unknown_0053D840() && unknown_a40b2c != 0;

@@ -1217,9 +1217,9 @@ void __cdecl Prog_End()
         delete unknown_language_mix_8374bc;
         unknown_language_mix_8374bc = 0;
     }
-    if (unknown_tactical_83996c) {
-        delete unknown_tactical_83996c;
-        unknown_tactical_83996c = 0;
+    if (TacticalMap) {
+        delete TacticalMap;
+        TacticalMap = 0;
     }
     RadarEventClass_unknown_delete_all_63b890();
     Map.DisposeOfArt();

@@ -762,7 +762,7 @@ void __fastcall Wait_For_End_Game()
         if (!unknown_int_a40d48) {
             Map.Get_Input(input, x, y);
             Keyboard_Process(input);
-            unknown_tactical_83996c->AI();
+            TacticalMap->AI();
             Map.Render();
         }
 
@@ -1231,7 +1231,7 @@ service:
         if (!first_time && !unknown_int_a40d48 && !reconnect_dlg) {
             Map.Get_Input(input, x, y);
             Keyboard_Process(input);
-            unknown_tactical_83996c->AI();
+            TacticalMap->AI();
             Map.Render();
         }
         loop_count++;

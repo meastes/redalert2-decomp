@@ -4,8 +4,8 @@
     "id": "population-3839",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "07af96e9c65fd2f192998d4c3ebb59bc04a786f0cfcfaa405d7b63d6897c7874",
-    "historical_acceptance_sha256": "87f319cfd4a18cd6b2de6f3ef6c7ed43572cf7043c91f0bba8ef84c00645d895"
+    "historical_population_sha256": "342cd2815446f44aab03f1a4ae13d995b718dfb169c32540f1c6ff92a661b4a1",
+    "historical_acceptance_sha256": "4714511a21082486fdefd9784c0fdb414d9c9d63e35470af245768aec58df8ab"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1584,7 +1584,7 @@
     "?Clear@?$VectorClass@PAVTechnoClass@@@@UAEXXZ": 4241760,
     "?Clear_00413540@AircraftTrackerClass@@QAEXXZ": 4273472,
     "?Fetch@?$VectorClass@PAVTechnoClass@@@@UBEPAVTechnoClass@@H@Z": 4240896,
-    "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A": 8625824,
+    "?AircraftTracker@@3UAircraftTrackerClass@@A": 8625824,
     "_$E44": 4269648,
     "?Append_Bin_00412720@AircraftTrackerClass@@QAEXH@Z": 4269856,
     "_$E2": 4269024,
@@ -3768,17 +3768,17 @@
     "?Fetch@?$VectorClass@PAVToolTip@@@@UBEPAVToolTip@@H@Z": 7257952,
     "?Clear@?$VectorClass@PAVToolTip@@@@UAEXXZ": 7258208,
     "?get@Leaf_6ec1d0@@QAEPAXI@Z": 7258576,
-    "?unknown_AbstractClass_list_00ac0d60@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
-    "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
+    "?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
+    "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
     "_$E51": 7259856,
-    "?unknown_objects_ac0c58@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
-    "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
-    "?unknown_abstracts_ac0c80@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
-    "?unknown_AbstractClass_list_00ac0c98@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
-    "?unknown_objects_ac0c30@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
-    "?unknown_list_ac0c18@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
-    "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
-    "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
+    "?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
+    "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
+    "?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
+    "?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
+    "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
+    "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
+    "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
+    "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
     "?GetClassID@TriggerClass@@UAGJPAUGUID@@@Z": 7264912,
     "_CLSID_TriggerClass": 8002896,
     "?Disable@TriggerClass@@QAEXXZ": 7265136,
@@ -4872,7 +4872,7 @@
     "?unknown_slot149@RadioClass@@UAEHH@Z": 6516112,
     "?SendToEachLink@RadioClass@@UAEXH@Z": 6516160,
     "?QueryInterface@GScreenClass@@UAGJABUGUID@@PAPAX@Z": 5114096,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Unknown_0055ACC0@MapClass@@QAEXXZ": 5614784,
     "?Render@GScreenClass@@UAEXXZ": 5114672,
     "?unknown_surface_839964@@3PAVSurface@@A": 8624484,
@@ -9901,7 +9901,7 @@
     "?Place@SuperClass@@QAEXABVCell@@_N@Z": 6936656,
     "?unknown_6ef740@TubeClass@@QBE_NABVCell@@@Z": 7272256,
     "?Add_Direction@TubeClass@@QAEXH@Z": 7272400,
-    "?Detach_004131d0@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
     "?Detach@MapClass@@QAEXPAVAbstractClass@@_N@Z": 5610880,
     "?QueryInterface@TiberianSunClassFactory@@UAGJABUGUID@@PAPAX@Z": 4352784,
     "?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z": 5668128,
@@ -12456,7 +12456,7 @@
     "?unknown_func_6c0010@TeamTypeClass@@QAE_NPAVFootClass@@PAVHouseClass@@@Z": 7077904,
     "?unknown_func_6c0180@TeamTypeClass@@QAEXXZ": 7078272,
     "?unknown_func_724d80@WaypointPathClass@@QAEXABUCoordStruct@@@Z": 7490944,
-    "?unknown_gas_cloud_system_a40d20@@3PAVParticleSystemClass@@A": 10751264,
+    "?GasSystem@@3PAVParticleSystemClass@@A": 10751264,
     "?unknown_invalid_cell_a410d8@@3VCell@@A": 10752216,
     "?unknown_invalid_coord_a410f8@@3UCoordStruct@@A": 10752248,
     "?unknown_left_rotor_83c554@@3PBXB": 8635732,
@@ -14992,7 +14992,13 @@
     "_unknown_wdt_block_00b2ad70": 11709808,
     "_waypoint_none_00ab6e88": 11234952,
     "?FUN_00412710@seed_00412710@@YIXI@Z": 4269840,
-    "?Reset@BitFontClass@@QAEXXZ": 4399536
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?End@ProgressScreenClass@@QAEXXZ": 6417904,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Flag_Attach@UnitClass@@QAE_NH@Z": 7358912,
+    "?Stop_Driver@DriveLocomotionClass@@QAE_NXZ": 4853392,
+    "?Stop_Driver@ShipLocomotionClass@@QAE_NXZ": 6778352,
+    "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z": 5671376
   },
   "regions": [
     {
@@ -15054,7 +15060,7 @@
           "resolved": 8625776
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -15105,7 +15111,7 @@
           "resolved": 8635472
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15156,7 +15162,7 @@
           "resolved": 8635456
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15207,7 +15213,7 @@
           "resolved": 8635448
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15258,7 +15264,7 @@
           "resolved": 8625784
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15309,7 +15315,7 @@
           "resolved": 8625744
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15392,7 +15398,7 @@
           "resolved": 8635480
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -15451,7 +15457,7 @@
           "resolved": 8625792
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -15510,7 +15516,7 @@
           "resolved": 8625816
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -15569,7 +15575,7 @@
           "resolved": 8635464
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -15612,7 +15618,7 @@
           "resolved": 8625770
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -15663,7 +15669,7 @@
           "resolved": 8625808
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -15722,7 +15728,7 @@
           "resolved": 8625764
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -15748,7 +15754,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c4e48398aa494fd8abf1c3e8e6cc058bcdca3836fdfe6744b7d353c518e1c019",
       "relocations": [],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15775,7 +15781,7 @@
       "full_extent_sha256": "30af68b9c6a673326067624c6aebf06e6d7145fa754b7738b9265393be87482f",
       "relocations": [],
       "source": "src/recovered/ahandle2.cpp",
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source_order": 243538,
       "population": "population-3839",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15800,7 +15806,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7d7670145773439c0b166806cd483b988254fa9047f2e919d01163b4e6e285e4",
       "relocations": [],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -15835,7 +15841,7 @@
           "resolved": 4294918618
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "source_order": 243344,
       "population": "population-3839",
@@ -15862,7 +15868,7 @@
       "full_extent_bytes": 96,
       "full_extent_sha256": "51487f3fe60462daf8095b527ec83a531b36e2eaad912d6c4520d6c36fd7191d",
       "relocations": [],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -15888,7 +15894,7 @@
       "full_extent_bytes": 112,
       "full_extent_sha256": "27e385c1821b9f5cbbc29cd216993f3215481032e75ceff04ed905231970698c",
       "relocations": [],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15931,7 +15937,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15974,7 +15980,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -16000,7 +16006,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "f69e2177da12da359fcaa35c3a26e3c5bc65cfb10a092ce6006bc0aef8ff1f0d",
       "relocations": [],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -16051,7 +16057,7 @@
           "resolved": 8594956
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -16124,7 +16130,7 @@
         {
           "offset": 4,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 0,
           "resolved": 8625824
@@ -16156,7 +16162,7 @@
         {
           "offset": 53,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16164,7 +16170,7 @@
         {
           "offset": 59,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9608,
           "resolved": 8635432
@@ -16172,7 +16178,7 @@
         {
           "offset": 65,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9612,
           "resolved": 8635436
@@ -16180,7 +16186,7 @@
         {
           "offset": 72,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9613,
           "resolved": 8635437
@@ -16188,7 +16194,7 @@
         {
           "offset": 78,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16204,7 +16210,7 @@
         {
           "offset": 88,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9620,
           "resolved": 8635444
@@ -16212,7 +16218,7 @@
         {
           "offset": 98,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9616,
           "resolved": 8635440
@@ -16226,7 +16232,7 @@
           "resolved": 3605327
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -16255,7 +16261,7 @@
         {
           "offset": 5,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 0,
           "resolved": 8625824
@@ -16263,7 +16269,7 @@
         {
           "offset": 42,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16271,7 +16277,7 @@
         {
           "offset": 48,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9608,
           "resolved": 8635432
@@ -16279,7 +16285,7 @@
         {
           "offset": 53,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16287,7 +16293,7 @@
         {
           "offset": 62,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16295,7 +16301,7 @@
         {
           "offset": 69,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16303,7 +16309,7 @@
         {
           "offset": 77,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16319,7 +16325,7 @@
         {
           "offset": 90,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9600,
           "resolved": 8635424
@@ -16327,7 +16333,7 @@
         {
           "offset": 98,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9613,
           "resolved": 8635437
@@ -16343,7 +16349,7 @@
         {
           "offset": 115,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16351,7 +16357,7 @@
         {
           "offset": 121,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9613,
           "resolved": 8635437
@@ -16359,7 +16365,7 @@
         {
           "offset": 127,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9608,
           "resolved": 8635432
@@ -16367,7 +16373,7 @@
         {
           "offset": 132,
           "kind": 6,
-          "symbol": "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A",
+          "symbol": "?AircraftTracker@@3UAircraftTrackerClass@@A",
           "target": 8625824,
           "addend": 9604,
           "resolved": 8635428
@@ -16381,7 +16387,7 @@
           "resolved": 3601990
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -16407,7 +16413,7 @@
       "full_extent_bytes": 128,
       "full_extent_sha256": "be0a0045e7744bd1a5f645f404b7f3ed8e7a02484916941c6502f0fbb1530bad",
       "relocations": [],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -16738,7 +16744,7 @@
           "resolved": 4294964585
         }
       ],
-      "source_sha256": "a41bf8deaa26fc08d49b0e3c693a6b4515d1a2e3afcacfbc7e6c5976b60212b6",
+      "source_sha256": "fcd190c20527d635bc35879e7ee351fccaf2829854449d2dbb3f8944a1a4f9c4",
       "source": "src/recovered/ahandle2.cpp",
       "population": "population-3839",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",

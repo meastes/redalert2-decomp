@@ -3228,9 +3228,9 @@ void MapGeneratorClass::Init_Map(int fullInit)
             Map.MouseClass::Init_Clear();
             Map.RadarClass::Set_Map_Dimensions(&size,true,false,true);
             Map.RadarClass::Set_Local_Dimensions(localSize);
-            if(unknown_tactical_83996c)delete unknown_tactical_83996c;
-            unknown_tactical_83996c=new Tactical;
-            unknown_tactical_83996c->Reset_Dirty_Rectangles();
+            if(TacticalMap)delete TacticalMap;
+            TacticalMap=new Tactical;
+            TacticalMap->Reset_Dirty_Rectangles();
         }
         Report_Generation_Progress_0057be50(10);
         while(Units.Count()>0)delete Units[Units.Count()-1];

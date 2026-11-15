@@ -4,8 +4,8 @@
     "id": "population-4427",
     "inventory_sha256": "b6047876bb36bea5f8541882ea35b4b691929b609c59a7250f926aabe1518a2b",
     "gaps_sha256": "25bc691900fe659f630940bcb5664c802d4e5e9376599fd72065cc1bfc7349db",
-    "historical_population_sha256": "2c427eedef40db3228f66f8b6e1cef9427b5c0c0cb50b82d42201eaf2088feb9",
-    "historical_acceptance_sha256": "c4f5ff74e526c50674129c8ee91590c78318537fcd60be204284fdc24a11659f"
+    "historical_population_sha256": "ccfcb837cfa9f6319c0568e63b968639167075b6b8ed08a9130f853c3536ff2a",
+    "historical_acceptance_sha256": "de422bccfd97319e3f5d57e920c9e23b91f95402d620e3b189dfe8862be0a63b"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -3792,7 +3792,7 @@
     "??_7Tactical@@6BIRTTITypeInfo@@@": 8045908,
     "??_7Tactical@@6BINoticeSink@@@": 8045900,
     "??_7Tactical@@6BINoticeSource@@@": 8045892,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "__imp__InitializeCriticalSection@4": 7971304,
     "_wcslen": 7878149,
     "??0DSurface@@QAE@HHE@Z": 4891808,

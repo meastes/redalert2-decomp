@@ -4,8 +4,8 @@
     "id": "population-4320",
     "inventory_sha256": "ba9354eec2f33f58ab3c439363b289d35831396ca84a16e3800f045c7e465783",
     "gaps_sha256": "2f1c2b202eaafc60474786a8db6dccf74a44326890a9fb44abe72cf6abd95e95",
-    "historical_population_sha256": "356dcc8a2e72dd0feecbd61215f436fec4c2471469ee854dcd5508f4dd133db2",
-    "historical_acceptance_sha256": "4b10cc4dcacf66b229302afe361948a17c4cd8fb664e93296433f34b18f26918"
+    "historical_population_sha256": "08740d906ce9b040dbaf6e9a06c25342ddc1ad33ddc98693aae725baeef05c4b",
+    "historical_acceptance_sha256": "109a7942079dca4cca48eebabcc87e769132f6463983797cd27c26b54f2e040e"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1990,11 +1990,11 @@
     "?On_Ground@AbstractClass@@UBE_NXZ": 4260544,
     "?In_Air@AbstractClass@@UBE_NXZ": 4260560,
     "?unknown_slot22@AbstractClass@@UBE?AUCoordStruct@@XZ": 4260576,
-    "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
-    "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
+    "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
+    "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
     "?unknown_supers_a35db8@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": 10706360,
     "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NH@Z": 4541216,
-    "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
+    "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
     "??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z": 4325648,
     "?Start@?$CDTimerClass@VFrameTimerClass@@@@QAEXXZ": 6942000,
     "??0?$CDTimerClass@VFrameTimerClass@@@@QAE@J@Z": 4603776,
@@ -4804,9 +4804,9 @@
     "?Compute_CRC@MissionClass@@UBEXAAVWWCRCEngine@@@Z": 5853248,
     "?Compute_CRC@ObjectClass@@UBEXAAVWWCRCEngine@@@Z": 6114064,
     "?Init@UnknownAudioController@@QAEXXZ": 4217840,
-    "?unknown_AbstractClass_list_00ac0d60@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
-    "?unknown_objects_ac0c58@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
-    "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
+    "?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
+    "?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
+    "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
     "?Unknown_00405D50@UnknownAudioController@@QAEXXZ": 4218192,
     "?Unknown_00405C10@UnknownAudioController@@QAEXXZ": 4217872,
     "?Clear_Owner@LineTrail@@QAEXXZ": 5477616,
@@ -7011,10 +7011,10 @@
     "??0TerrainTypeClass@@QAE@PBD@Z": 7230048,
     "?Fetch_Heap_ID@TerrainTypeClass@@UBEHXZ": 7232208,
     "?cleanup@Leaf_6ea9f0@@QAEXXZ": 7244640,
-    "?unknown_abstracts_ac0c80@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
-    "?unknown_AbstractClass_list_00ac0c98@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
-    "?unknown_objects_ac0c30@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
-    "?unknown_list_ac0c18@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
+    "?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
+    "?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
+    "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
+    "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
     "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
     "?Next@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV1@XZ": 7504688,
     "?Prev@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV1@XZ": 7504704,
@@ -9383,7 +9383,7 @@
     "?Unknown_0049EC60@DisplayClass@@QAEXPAVObjectClass@@@Z": 4844640,
     "?unknown_slot149@RadioClass@@UAEHH@Z": 6516112,
     "?SendToEachLink@RadioClass@@UAEXH@Z": 6516160,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Unknown_0055ACC0@MapClass@@QAEXXZ": 5614784,
     "?Unknown_00547F30@MapClass@@QAE?AVCell@@ABV2@@Z": 5537584,
     "?Is_Visible@MapClass@@UAGJVCell@@@Z": 5537696,
@@ -9877,7 +9877,7 @@
     "?Do_MISSION_CAPTURE@FootClass@@UAEHXZ": 4997600,
     "?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ": 4659120,
     "?Do_MISSION_EATEN@FootClass@@UAEHXZ": 4998000,
-    "?unknown_tracker_839ea0@@3UAircraftTrackerClass@@A": 8625824,
+    "?AircraftTracker@@3UAircraftTrackerClass@@A": 8625824,
     "?Unknown_004131E0@AircraftTrackerClass@@QAEXPAVFootClass@@@Z": 4272608,
     "?Unknown_006B9AA0@TeamClass@@QAEXPAVFootClass@@HPAVTechnoClass@@@Z": 7051936,
     "?unknown_6d3400@TechnoClass@@QAEXPAV1@@Z": 7156736,
@@ -10819,7 +10819,7 @@
     "?Audio_DS_Open@@YIJPAUAudioDevice@@@Z": 4235184,
     "?unknown_6ef740@TubeClass@@QBE_NABVCell@@@Z": 7272256,
     "?Add_Direction@TubeClass@@QAEXH@Z": 7272400,
-    "?Detach_004131d0@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
     "?Region_Threat@MapClass@@QAEHPAVHouseClass@@HHH@Z": 5668128,
     "?Unknown_004128A0@AircraftTrackerClass@@QAEXPAVCellClass@@H@Z": 4270240,
     "?Is_Rookie@VeterancyClass@@QBE_NXZ": 7418832,
@@ -12353,7 +12353,7 @@
           "resolved": 11261796
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -12420,7 +12420,7 @@
           "resolved": 11261808
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -12471,7 +12471,7 @@
           "resolved": 11261920
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12522,7 +12522,7 @@
           "resolved": 11261904
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12573,7 +12573,7 @@
           "resolved": 11261896
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12624,7 +12624,7 @@
           "resolved": 11261816
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12675,7 +12675,7 @@
           "resolved": 11261776
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -12758,7 +12758,7 @@
           "resolved": 11261928
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -12817,7 +12817,7 @@
           "resolved": 11261824
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -12876,7 +12876,7 @@
           "resolved": 11261848
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -12935,7 +12935,7 @@
           "resolved": 11261912
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -12978,7 +12978,7 @@
           "resolved": 11261802
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -13029,7 +13029,7 @@
           "resolved": 11261840
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -13055,7 +13055,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "499f1f307c1cb989f968a6b7fcaec591e1828877223d0b0e7e8e8b76cde8c9ca",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -13115,7 +13115,7 @@
           "resolved": 8002300
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13141,7 +13141,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "d7945b2aabca6b5ec27ec9678761b9e9df2e8d479e8380bf4c427ca7682ba6c8",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -13167,7 +13167,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e4c5b313d5defef4bc15c9d78745a9ba57448c5fe5acdc999dd09a5aeebbbaab",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -13193,7 +13193,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "c8556042dca50e6886f7f6349d2eea42e0f03b96a4b6bfe98ca590af1279cbc6",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "bde559b24d3a5302d82a4e56eb6f4b12d39057d100fd0ca81b337f5c1aa80cba",
@@ -13236,7 +13236,7 @@
           "resolved": 929878
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -13262,7 +13262,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "e7a2ea8dc2c18577462f973cfde0d72d0760cb0452a37f47dd1e6f7211dda9a2",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "source_order": 243421,
       "population": "population-4320",
@@ -13298,7 +13298,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "source_order": 243422,
       "population": "population-4320",
@@ -13325,7 +13325,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "9cde20efac45c3d99df82d8372872e27bdb21b396b1a24c6a466c1e4d36e8397",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -13351,7 +13351,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "2a2f950faf0d7851fcb17366fb6bc179054ac4270b9c00d37aa03373db6cc20a",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -13387,7 +13387,7 @@
           "resolved": 4292285916
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -13486,7 +13486,7 @@
           "resolved": 11261888
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -13649,7 +13649,7 @@
           "resolved": 10706220
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -13814,7 +13814,7 @@
         {
           "offset": 204,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 8,
           "resolved": 11275448
@@ -13822,7 +13822,7 @@
         {
           "offset": 210,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -13830,7 +13830,7 @@
         {
           "offset": 220,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 13,
           "resolved": 11275453
@@ -13838,7 +13838,7 @@
         {
           "offset": 232,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 20,
           "resolved": 11275460
@@ -13846,7 +13846,7 @@
         {
           "offset": 242,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -13854,7 +13854,7 @@
         {
           "offset": 251,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -13862,7 +13862,7 @@
         {
           "offset": 264,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -13870,7 +13870,7 @@
         {
           "offset": 273,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -13878,7 +13878,7 @@
         {
           "offset": 279,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 4,
           "resolved": 11275444
@@ -13886,7 +13886,7 @@
         {
           "offset": 287,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 8,
           "resolved": 11275536
@@ -13894,7 +13894,7 @@
         {
           "offset": 293,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 16,
           "resolved": 11275544
@@ -13902,7 +13902,7 @@
         {
           "offset": 303,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 13,
           "resolved": 11275541
@@ -13910,7 +13910,7 @@
         {
           "offset": 315,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 20,
           "resolved": 11275548
@@ -13918,7 +13918,7 @@
         {
           "offset": 325,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 0,
           "resolved": 11275528
@@ -13926,7 +13926,7 @@
         {
           "offset": 334,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 0,
           "resolved": 11275528
@@ -13934,7 +13934,7 @@
         {
           "offset": 347,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 16,
           "resolved": 11275544
@@ -13942,7 +13942,7 @@
         {
           "offset": 356,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 16,
           "resolved": 11275544
@@ -13950,13 +13950,13 @@
         {
           "offset": 362,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 4,
           "resolved": 11275532
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -14017,7 +14017,7 @@
         {
           "offset": 54,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14025,7 +14025,7 @@
         {
           "offset": 64,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14033,7 +14033,7 @@
         {
           "offset": 82,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14049,7 +14049,7 @@
         {
           "offset": 100,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14057,7 +14057,7 @@
         {
           "offset": 110,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14065,7 +14065,7 @@
         {
           "offset": 128,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14177,7 +14177,7 @@
         {
           "offset": 289,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -14185,7 +14185,7 @@
         {
           "offset": 299,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 0,
           "resolved": 11275440
@@ -14193,7 +14193,7 @@
         {
           "offset": 317,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -14201,7 +14201,7 @@
         {
           "offset": 330,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -14209,7 +14209,7 @@
         {
           "offset": 338,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 4,
           "resolved": 11275444
@@ -14217,7 +14217,7 @@
         {
           "offset": 352,
           "kind": 6,
-          "symbol": "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275440,
           "addend": 16,
           "resolved": 11275456
@@ -14225,7 +14225,7 @@
         {
           "offset": 362,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 0,
           "resolved": 11275528
@@ -14233,7 +14233,7 @@
         {
           "offset": 372,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 0,
           "resolved": 11275528
@@ -14241,7 +14241,7 @@
         {
           "offset": 390,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 16,
           "resolved": 11275544
@@ -14249,7 +14249,7 @@
         {
           "offset": 403,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 16,
           "resolved": 11275544
@@ -14257,7 +14257,7 @@
         {
           "offset": 411,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 4,
           "resolved": 11275532
@@ -14265,7 +14265,7 @@
         {
           "offset": 425,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275528,
           "addend": 16,
           "resolved": 11275544
@@ -14279,7 +14279,7 @@
           "resolved": 4292293928
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -14308,7 +14308,7 @@
         {
           "offset": 27,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14316,7 +14316,7 @@
         {
           "offset": 37,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14324,7 +14324,7 @@
         {
           "offset": 55,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14332,7 +14332,7 @@
         {
           "offset": 68,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14340,7 +14340,7 @@
         {
           "offset": 76,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 4,
           "resolved": 11275260
@@ -14348,7 +14348,7 @@
         {
           "offset": 90,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14356,7 +14356,7 @@
         {
           "offset": 107,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14364,7 +14364,7 @@
         {
           "offset": 117,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14372,7 +14372,7 @@
         {
           "offset": 135,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14380,7 +14380,7 @@
         {
           "offset": 148,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14388,7 +14388,7 @@
         {
           "offset": 156,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 4,
           "resolved": 11275260
@@ -14396,13 +14396,13 @@
         {
           "offset": 170,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ca4b9a2ec05863e71b87c84feb71741348a30400daeddedd67bc4cdbca737252",
@@ -14479,7 +14479,7 @@
         {
           "offset": 74,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 8,
           "resolved": 11275264
@@ -14487,7 +14487,7 @@
         {
           "offset": 80,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14495,7 +14495,7 @@
         {
           "offset": 90,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 13,
           "resolved": 11275269
@@ -14503,7 +14503,7 @@
         {
           "offset": 104,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 20,
           "resolved": 11275276
@@ -14511,7 +14511,7 @@
         {
           "offset": 114,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14519,7 +14519,7 @@
         {
           "offset": 124,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14527,7 +14527,7 @@
         {
           "offset": 137,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14535,7 +14535,7 @@
         {
           "offset": 146,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -14543,7 +14543,7 @@
         {
           "offset": 152,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 4,
           "resolved": 11275260
@@ -14597,7 +14597,7 @@
           "resolved": 4202
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -14704,7 +14704,7 @@
           "resolved": 4292825993
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -14730,7 +14730,7 @@
       "full_extent_bytes": 80,
       "full_extent_sha256": "56098e886a851fb7a88750e15215dd06c24416ff6599485e7e3593304ab3956d",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -14757,7 +14757,7 @@
       "full_extent_bytes": 64,
       "full_extent_sha256": "f22477776f7356c2bfdd03ed5a5aebc8dc8d6e74d002e296ff415d39fcc13d2f",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -14801,7 +14801,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -14876,7 +14876,7 @@
           "resolved": 10706376
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -14905,7 +14905,7 @@
         {
           "offset": 27,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14913,7 +14913,7 @@
         {
           "offset": 37,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14921,7 +14921,7 @@
         {
           "offset": 55,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14937,7 +14937,7 @@
         {
           "offset": 71,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14945,7 +14945,7 @@
         {
           "offset": 81,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14953,7 +14953,7 @@
         {
           "offset": 99,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -14983,7 +14983,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15202,7 +15202,7 @@
           "resolved": 6935806
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "switch_data_bytes": 28,
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
@@ -15302,7 +15302,7 @@
           "resolved": 924335
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -15457,7 +15457,7 @@
           "resolved": 6936342
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "switch_data_bytes": 28,
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
@@ -15484,7 +15484,7 @@
       "full_extent_bytes": 16,
       "full_extent_sha256": "7b790bbcbfb4c098ae50cfa27100f506da209e3553fc07407f4a0408e38fc800",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ff35ffe14925642da6f3a258b35811e08101c03f8b5db346e5afcca448677564",
@@ -15631,7 +15631,7 @@
           "resolved": 378542
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -15657,7 +15657,7 @@
       "full_extent_bytes": 48,
       "full_extent_sha256": "0c004db7a2d03c63288a857ac1c4f7d92839694be349c7af7466c58587462532",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -15683,7 +15683,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "99b6992c773aa05b8ca5ac0df84b8148bf1444501de443920b56c7a18fa39ea0",
       "relocations": [],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
@@ -15712,7 +15712,7 @@
         {
           "offset": 27,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15720,7 +15720,7 @@
         {
           "offset": 37,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15728,7 +15728,7 @@
         {
           "offset": 55,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15744,7 +15744,7 @@
         {
           "offset": 71,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15752,7 +15752,7 @@
         {
           "offset": 81,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15760,7 +15760,7 @@
         {
           "offset": 99,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15790,7 +15790,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -15819,7 +15819,7 @@
         {
           "offset": 29,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15827,7 +15827,7 @@
         {
           "offset": 39,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15835,7 +15835,7 @@
         {
           "offset": 57,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15851,7 +15851,7 @@
         {
           "offset": 75,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15859,7 +15859,7 @@
         {
           "offset": 85,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15867,7 +15867,7 @@
         {
           "offset": 103,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15907,7 +15907,7 @@
         {
           "offset": 212,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 8,
           "resolved": 11275264
@@ -15915,7 +15915,7 @@
         {
           "offset": 218,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -15923,7 +15923,7 @@
         {
           "offset": 226,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 13,
           "resolved": 11275269
@@ -15931,7 +15931,7 @@
         {
           "offset": 240,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 20,
           "resolved": 11275276
@@ -15939,7 +15939,7 @@
         {
           "offset": 251,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15947,7 +15947,7 @@
         {
           "offset": 259,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -15955,7 +15955,7 @@
         {
           "offset": 272,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -15963,7 +15963,7 @@
         {
           "offset": 281,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 16,
           "resolved": 11275272
@@ -15971,13 +15971,13 @@
         {
           "offset": 287,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 4,
           "resolved": 11275260
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -16142,7 +16142,7 @@
         {
           "offset": 620,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16150,7 +16150,7 @@
         {
           "offset": 630,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16158,7 +16158,7 @@
         {
           "offset": 647,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16174,7 +16174,7 @@
         {
           "offset": 671,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16204,7 +16204,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
@@ -16337,7 +16337,7 @@
         {
           "offset": 351,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16353,7 +16353,7 @@
         {
           "offset": 377,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16399,7 +16399,7 @@
           "resolved": 1896
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "source": "src/recovered/super.cpp",
       "population": "population-4320",
       "padding_sha256": "182003d5c37dc5253d84cc5156ca9f93aab75e72e395d157748de67cc20f4f76",
@@ -16612,7 +16612,7 @@
         {
           "offset": 498,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16620,7 +16620,7 @@
         {
           "offset": 508,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16628,7 +16628,7 @@
         {
           "offset": 526,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -16644,7 +16644,7 @@
         {
           "offset": 547,
           "kind": 6,
-          "symbol": "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
+          "symbol": "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A",
           "target": 11275256,
           "addend": 0,
           "resolved": 11275256
@@ -18002,7 +18002,7 @@
           "resolved": 6939709
         }
       ],
-      "source_sha256": "87b6f5c2dd4a18d6bfae356aaed3a8f9649083ae35ab9d76caf9d8c371f953a3",
+      "source_sha256": "e9282368d9d553d7e2aee762eb84b2bbeb1f51c6f3011208872b9d4161e1e909",
       "switch_data_bytes": 28,
       "source": "src/recovered/super.cpp",
       "population": "population-4320",

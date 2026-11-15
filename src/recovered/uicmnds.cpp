@@ -1285,12 +1285,12 @@ void __fastcall Unknown_006F7800(char const *name, UnknownVisit visit, int argum
 }
 
 
-// void __fastcall Unknown_006F7970(void *item) (0x006F7970)
+// void __fastcall Detach_From_Command_List(void *item) (0x006F7970)
 // Removes the last entry equal to item from the list at 0x00AC1344 (searched from the end).
 
 extern UnknownPointerList *unknown_list_ac1344;
 
-void __fastcall Unknown_006F7970(void *item)
+void __fastcall Detach_From_Command_List(void *item)
 {
     if (unknown_list_ac1344 != 0) {
         for (int index = unknown_list_ac1344->Count - 1; index >= 0; index--) {
@@ -1624,7 +1624,7 @@ void Unknown_006F88F0()
         CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
         int height = Map[coord].unknown_11b * 256 / 2;
         coord -= CoordStruct(height, height, 0);
-        unknown_tactical_83996c->Set_Tactical_Position_006a66b0(coord);
+        TacticalMap->Set_Tactical_Position_006a66b0(coord);
         if (unknown_833684 != 0) {
             Map.Unknown_004994D0(unknown_geometry_k);
         }

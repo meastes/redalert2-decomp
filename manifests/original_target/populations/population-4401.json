@@ -4,8 +4,8 @@
     "id": "population-4401",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "c0ce47e49c765e7508011b38eaa863f9374023cdbf738cb8801535694b525fbd",
-    "historical_acceptance_sha256": "ae5138a4e2f7c8cbb3aab7696012ab892ec77392893a30587621b58c990a59c3"
+    "historical_population_sha256": "4af7da157dfe234d01bf092ee0ff79adaee8a72acdda40fe7d1edd8731fbb05b",
+    "historical_acceptance_sha256": "6da4a49da193b3b661888e3a8678f12128b67abf3e4aeadc5bb27dc01f81ad34"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2608,7 +2608,7 @@
     "?Clear@?$DynamicVectorClass@PAVToolTip@@@@UAEXXZ": 7257872,
     "?Fetch@?$VectorClass@PAVToolTip@@@@UBEPAVToolTip@@H@Z": 7257952,
     "?Clear@?$VectorClass@PAVToolTip@@@@UAEXXZ": 7258208,
-    "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
+    "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
     "?GetClassID@TriggerClass@@UAGJPAUGUID@@@Z": 7264912,
     "?Size_Of@TriggerClass@@UBEHXZ": 7265152,
     "?Kind_Of@TriggerClass@@UBEHXZ": 7265168,
@@ -7549,7 +7549,7 @@
     "?unknown_table_a76684@@3PAHA": 10970756,
     "?unknown_table_entry@@YIHH@Z": 6384976,
     "?unknown_table_lookup@@YGHPAUUnknownOuter_00728b70@@@Z": 7506800,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?unknown_tactical_pixels_abe5f8@@3PAUTacticalObjectPixel@@A": 11265528,
     "?unknown_time_source_abd4c4@@3UUnknownTimeSource_0069a160@@A": 11261124,
     "?unknown_value_72d290@UnknownSource_00726350@@QAEHXZ": 7525008,

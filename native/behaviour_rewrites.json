@@ -972,8 +972,8 @@
   },
   {
    "entry": "0x004131D0",
-   "name": "AircraftTrackerClass::Detach_004131d0(AbstractClass *)",
-   "symbol": "__ZN20AircraftTrackerClass15Detach_004131d0EP13AbstractClass",
+   "name": "AircraftTrackerClass::Detach(AbstractClass *)",
+   "symbol": "__ZN20AircraftTrackerClass6DetachEP13AbstractClass",
    "origin_class": "unmatched leaf",
    "plan": "behaviour rewrite",
    "exact": false,

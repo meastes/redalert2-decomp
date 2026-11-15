@@ -377,11 +377,11 @@ HouseClass::HouseClass(HouseTypeClass *type)
     if (Type != 0) {
         ColorSchemeIndex = Type->Color;
     }
-    unknown_objects_ac0cb0.Add(this);
-    unknown_abstracts_ac0c80.Add(this);
-    unknown_objects_ac0c30.Add(this);
-    unknown_objects_ac0c58.Add(this);
-    unknown_AbstractClass_list_00ac0d60.Add(this);
+    AbstractTypePtrTracker.Add(this);
+    FactoryPtrTracker.Add(this);
+    WaypointPathPtrTracker.Add(this);
+    TagPtrTracker.Add(this);
+    ObjectPtrTracker.Add(this);
     ArrayIndex = Houses.Count();
     if (type != 0) {
         for (int index = 0; index < Houses.Count(); index++) {
@@ -745,11 +745,11 @@ HouseClass::~HouseClass()
     }
     ConnectionPoints.Clear();
     unknown_15f60 = 0;
-    unknown_objects_ac0cb0.Delete((ObjectClass *)this);
-    unknown_abstracts_ac0c80.Delete(this);
-    unknown_objects_ac0c30.Delete(this);
-    unknown_objects_ac0c58.Delete(this);
-    unknown_AbstractClass_list_00ac0d60.Delete(this);
+    AbstractTypePtrTracker.Delete((ObjectClass *)this);
+    FactoryPtrTracker.Delete(this);
+    WaypointPathPtrTracker.Delete(this);
+    TagPtrTracker.Delete(this);
+    ObjectPtrTracker.Delete(this);
     if (unknown_house_84e894 == this) {
         unknown_house_84e894 = 0;
     }
@@ -1876,7 +1876,7 @@ bool HouseClass::Unknown_004E6950(int kind, int index, bool naval, Cell const &c
                             if (Map.unknown_1190) {
                                 Map.Unknown_00498F10(((ObjectTypeClass *)Map.unknown_1190)->Occupy_List(1));
                                 Point2D xy = WWMouse->Get_Mouse_XY();
-                                unknown_tactical_83996c->Pixel_To_Coord(xy);
+                                TacticalMap->Pixel_To_Coord(xy);
                                 xy -= Point2D(unknown_rect_839630.X, unknown_rect_839630.Y);
                                 Cell mouse_cell;
                                 CoordStruct mouse_coord;
@@ -2405,12 +2405,12 @@ bool HouseClass::Flag_To_Win(bool quiet)
         if (unknown_game_mode_a3d298 == 0) {
             if (Is_Player_Control()) {
                 Pause_Game_0065c3d0();
-                unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_SCENARIO_WON", 0, "D:\\Ra2\\House.CPP", 5304), 0);
+                TacticalMap->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_SCENARIO_WON", 0, "D:\\Ra2\\House.CPP", 5304), 0);
                 Speech_Play_Name("EVA_MissionAccomplished", -1, -1);
                 Map.Flag_To_Redraw(false);
             }
         } else if (Is_Player_Control()) {
-            unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_VICTORIOUS", 0, "D:\\Ra2\\House.CPP", 5307), 2);
+            TacticalMap->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_VICTORIOUS", 0, "D:\\Ra2\\House.CPP", 5307), 2);
             Speech_Play_Name("EVA_YouAreVictorious", -1, -1);
             Map.Flag_To_Redraw(false);
         }
@@ -2447,12 +2447,12 @@ bool HouseClass::Flag_To_Lose(bool quiet)
         if (unknown_game_mode_a3d298 == 0) {
             if (Is_Player_Control()) {
                 Pause_Game_0065c3d0();
-                unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_SCENARIO_LOST", 0, "D:\\Ra2\\House.CPP", 5359), 1);
+                TacticalMap->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_SCENARIO_LOST", 0, "D:\\Ra2\\House.CPP", 5359), 1);
                 Speech_Play_Name("EVA_MissionFailed", -1, -1);
                 Map.Flag_To_Redraw(false);
             }
         } else if (Is_Player_Control()) {
-            unknown_tactical_83996c->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_LOST", 0, "D:\\Ra2\\House.CPP", 5362), 3);
+            TacticalMap->Set_Caption_Text_006a53f0(StringTable::Load_String("TXT_LOST", 0, "D:\\Ra2\\House.CPP", 5362), 3);
             if (unknown_player_a35db4 != unknown_house_a72d28) {
                 Speech_Play_Name("EVA_YouHaveLost", -1, -1);
             }

@@ -360,7 +360,7 @@ static inline void Do_Record_Playback()
     unsigned int ltgt;
 
     if (unknown_session_a3d298.Record) {
-        coord = unknown_tactical_83996c->Get_Tactical_Position();
+        coord = TacticalMap->Get_Tactical_Position();
         unknown_session_a3d298.RecordFile.Write(&coord, sizeof(coord));
 
         count = unknown_objects_a40c60.Count();
@@ -386,7 +386,7 @@ static inline void Do_Record_Playback()
 
     if (unknown_session_a3d298.Play) {
         if (unknown_session_a3d298.RecordFile.Read(&coord, sizeof(coord)) == sizeof(coord)) {
-            unknown_tactical_83996c->Set_Tactical_Position_006a6640(coord);
+            TacticalMap->Set_Tactical_Position_006a6640(coord);
         }
 
         if (unknown_session_a3d298.RecordFile.Read(&count, sizeof(count)) == sizeof(count)) {
@@ -525,7 +525,7 @@ bool __fastcall unknown_53fbd0()
         if (unknown_id_source_a3d290->unknown_62c) {
             Windows_Message_Handler();
             Service_Game_IO_00481fb0();
-            unknown_tactical_83996c->AI();
+            TacticalMap->AI();
             Map.Render();
             Sync_Delay();
             unknown_main_loop_flag_a6eb30 = false;
@@ -715,7 +715,7 @@ void __fastcall Sync_Delay()
                 if (unknown_net_frame_timer_839970.Value() > 10) {
                     Map.Get_Input(input, x, y);
                     Keyboard_Process(input);
-                    unknown_tactical_83996c->AI();
+                    TacticalMap->AI();
                     Map.Render();
                 } else {
                     Sleep(0);

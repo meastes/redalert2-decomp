@@ -150,7 +150,7 @@ IsometricTileTypeClass::IsometricTileTypeClass(int type, int unknown1, unsigned 
     unknown_2d6(false),
     UseCount(0)
 {
-    unknown_objects_ac0cb0.Add(this);
+    AbstractTypePtrTracker.Add(this);
     if (!skip_registration) {
         IsoTileTypes.Add(this);
     }
@@ -192,7 +192,7 @@ IsometricTileTypeClass::~IsometricTileTypeClass()
         delete owned;
     }
     IsoTileTypes.Delete(this);
-    unknown_objects_ac0cb0.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
     for (int i = unknown_274.Count() - 1; i >= 0; i--) {
         if (unknown_274[i] != 0) {
             delete unknown_274[i];

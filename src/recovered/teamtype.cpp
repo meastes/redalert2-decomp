@@ -157,7 +157,7 @@ TeamTypeClass::TeamTypeClass(char const *ini_name) :
 {
     TeamTypes.Add(this);
     ArrayIndex = TeamTypes.ID(this);
-    unknown_objects_ac0cb0.Add(this);
+    AbstractTypePtrTracker.Add(this);
 }
 
 
@@ -169,7 +169,7 @@ TeamTypeClass::~TeamTypeClass()
 {
     Unknown_006ECB90(this, true);
     TeamTypes.Delete(this);
-    unknown_objects_ac0cb0.Delete(this);
+    AbstractTypePtrTracker.Delete(this);
 }
 
 

@@ -938,8 +938,8 @@ void __fastcall Fill_In_Data_0065cdd0()
     Map.Reset_All_Subzones();
     Map.Set_WasUnderBridge_Flags();
 
-    if (unknown_gas_cloud_system_a40d20 == 0) {
-        unknown_gas_cloud_system_a40d20 = new ParticleSystemClass(
+    if (GasSystem == 0) {
+        GasSystem = new ParticleSystemClass(
             ParticleSystemTypes[ParticleSystemTypeClass::Index_Or_Make("GasCloudSys")],
             CoordStruct(0xA80, 0xA80, 0), 0, 0, unknown_geometry_l);
     }
@@ -1021,10 +1021,10 @@ extern HouseClass *unknown_player_a35db4;
 extern BombListClass unknown_bomb_list_8322e0;
 extern DynamicVectorClass<ObjectClass *> CurrentObjects;
 extern DynamicVectorClass<int> unknown_map_list_83252c;
-extern ParticleSystemClass *unknown_gas_cloud_system_a40d20;
+extern ParticleSystemClass *GasSystem;
 extern DynamicVectorClass<TagClass *> unknown_tags_866160;
 extern DynamicVectorClass<TagClass *> unknown_tags_866238;
-extern Tactical *unknown_tactical_83996c;
+extern Tactical *TacticalMap;
 
 void Clear_Scenario_0065d370()
 {
@@ -1061,9 +1061,9 @@ void Clear_Scenario_0065d370()
                 }
         }
     }
-    delete unknown_tactical_83996c;
-    unknown_tactical_83996c = new Tactical;
-    unknown_tactical_83996c->Reset_Dirty_Rectangles();
+    delete TacticalMap;
+    TacticalMap = new Tactical;
+    TacticalMap->Reset_Dirty_Rectangles();
     unknown_flag_7df630 = false;
     while (unknown_objects_a40368.Count()) {
         if (unknown_objects_a40368[0]->Kind_Of() == 8) {
@@ -1093,7 +1093,7 @@ void Clear_Scenario_0065d370()
     seed_006ea130::Deinit_Tiberium_Growth_System_006ea130();
     unknown_bomb_list_8322e0.Clear();
     KamikazeTracker.Clear();
-    unknown_tracker_839ea0.Clear_00413540();
+    AircraftTracker.Clear_00413540();
     Unknown_00613E50();
     Map.MapSize = Rect(0, 0, 0, 0);
     Debug_Printf("Map.Init_Clear()\n");
@@ -1107,10 +1107,10 @@ void Clear_Scenario_0065d370()
     seed_00663220::Clear_All_Waypoints_00663220((int)unknown_id_source_a3d290);
     Debug_Printf("Init_Campaigns()\n");
     Read_Battle_Files();
-    if (unknown_gas_cloud_system_a40d20 != 0) {
-        unknown_gas_cloud_system_a40d20->Remove_All_Particles();
-        delete unknown_gas_cloud_system_a40d20;
-        unknown_gas_cloud_system_a40d20 = 0;
+    if (GasSystem != 0) {
+        GasSystem->Remove_All_Particles();
+        delete GasSystem;
+        GasSystem = 0;
     }
     unknown_id_source_a3d290->RandomNumber.IsLocked = false;
     Unknown_006F89E0();
@@ -1692,9 +1692,9 @@ bool __fastcall Read_Scenario_INI(CCINIClass &ini, bool official)
     Unknown_00535910()->Unknown_00535BF0();
     unknown_session_a3d298.Update_Progress(3);
     Swizzler.Reset();
-    delete unknown_tactical_83996c;
-    unknown_tactical_83996c = new Tactical;
-    unknown_tactical_83996c->Set_View_Dimensions_006a65a0(unknown_rect_839630);
+    delete TacticalMap;
+    TacticalMap = new Tactical;
+    TacticalMap->Set_View_Dimensions_006a65a0(unknown_rect_839630);
     unknown_id_source_a3d290->Theater = ini.Get_TheaterType("Map", "Theater", (TheaterType)0);
     Init_Theater_00519e70(unknown_id_source_a3d290->Theater);
     unknown_session_a3d298.Update_Progress(30);

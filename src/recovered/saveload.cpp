@@ -449,7 +449,7 @@ bool __fastcall Put_All(IStream *stream, int save_net)
     DebugString("Saving Logic\n");
     Logic.Save(stream);
     DebugString("Saving TacticalMap\n");
-    if (FAILED(OleSaveToStream(unknown_tactical_83996c, stream))) {
+    if (FAILED(OleSaveToStream(TacticalMap, stream))) {
         DebugString("\t***** FAILED!\n");
         return false;
     }
@@ -688,7 +688,7 @@ bool __fastcall Put_All(IStream *stream, int save_net)
         return false;
     }
     DebugString("Saving Unit Tracker\n");
-    if (FAILED(unknown_tracker_839ea0.Save_00413590(stream))) {
+    if (FAILED(AircraftTracker.Save_00413590(stream))) {
         DebugString("\t***** FAILED!\n");
         return false;
     }
@@ -835,9 +835,9 @@ bool __fastcall Get_All(IStream *stream, bool save_net)
     }
     Map.Reset_All_Subzones();
     Logic.Load(stream);
-    if (unknown_tactical_83996c != 0) {
-        delete unknown_tactical_83996c;
-        unknown_tactical_83996c = 0;
+    if (TacticalMap != 0) {
+        delete TacticalMap;
+        TacticalMap = 0;
     }
     Tactical *old_tactical;
     if (FAILED(OleLoadFromStream(stream, IID_IUnknown_7afce0, (void **)&old_tactical))) {
@@ -1087,8 +1087,8 @@ bool __fastcall Get_All(IStream *stream, bool save_net)
         DebugString("\t***** FAILED!\n");
         return false;
     }
-    unknown_tracker_839ea0.Clear_00413540();
-    if (FAILED(unknown_tracker_839ea0.Load_00413400(stream))) {
+    AircraftTracker.Clear_00413540();
+    if (FAILED(AircraftTracker.Load_00413400(stream))) {
         DebugString("\t***** FAILED!\n");
         return false;
     }
@@ -1148,7 +1148,7 @@ HRESULT __fastcall Save_Misc_Values(IStream *stream)
     int count;
     HRESULT res;
 
-    res = stream->Write(&unknown_gas_cloud_system_a40d20, sizeof(unknown_gas_cloud_system_a40d20), 0);
+    res = stream->Write(&GasSystem, sizeof(GasSystem), 0);
     if (FAILED(res)) {
         return res;
     }
@@ -1237,11 +1237,11 @@ HRESULT __fastcall Load_Misc_Values(IStream *stream)
     void *ptr;
     HRESULT res;
 
-    res = stream->Read(&unknown_gas_cloud_system_a40d20, sizeof(unknown_gas_cloud_system_a40d20), 0);
+    res = stream->Read(&GasSystem, sizeof(GasSystem), 0);
     if (FAILED(res)) {
         return res;
     }
-    Swizzler.Swizzle((void **)&unknown_gas_cloud_system_a40d20);
+    Swizzler.Swizzle((void **)&GasSystem);
     res = stream->Read(&unknown_player_a35db4, sizeof(unknown_player_a35db4), 0);
     if (FAILED(res)) {
         return res;

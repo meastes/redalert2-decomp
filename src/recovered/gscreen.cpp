@@ -140,8 +140,8 @@ void GScreenClass::Init_IO()
 
 void GScreenClass::Flag_To_Redraw(int complete)
 {
-    if (unknown_tactical_83996c != 0) {
-        unknown_tactical_83996c->unknown_d7d = true;
+    if (TacticalMap != 0) {
+        TacticalMap->unknown_d7d = true;
     }
     if (complete) {
         if (IsToRedraw != 2) {
@@ -237,10 +237,10 @@ void GScreenClass::Render()
     bool any = IsToRedraw != 0;
     bool complete = IsToRedraw == 2;
     IsToRedraw = 0;
-    unknown_tactical_83996c->Render(unknown_surface_839964, any, 0);
-    unknown_tactical_83996c->Render(unknown_surface_839964, any, 1);
+    TacticalMap->Render(unknown_surface_839964, any, 0);
+    TacticalMap->Render(unknown_surface_839964, any, 1);
     Draw_It(complete);
-    unknown_tactical_83996c->Render(unknown_surface_839964, any, 2);
+    TacticalMap->Render(unknown_surface_839964, any, 2);
 
     if (unknown_flag_abcd85 && !Debug_Map) {
         WWMouse->Erase_Mouse(SidebarSurface, true);
@@ -321,13 +321,13 @@ void __fastcall GScreenClass::Blit(bool mouse, Surface *surface, Rect const *are
     }
 
     Rect src_rect = *area;
-    if (unknown_tactical_83996c != 0 && unknown_tactical_83996c->unknown_c0 != 1.0) {
+    if (TacticalMap != 0 && TacticalMap->unknown_c0 != 1.0) {
         int zoom_surface_width = surface->Get_Width();
         int zoom_surface_height = surface->Get_Height();
         Rect tmp;
-        double zoomed_width = (double)zoom_surface_width / unknown_tactical_83996c->unknown_c0;
+        double zoomed_width = (double)zoom_surface_width / TacticalMap->unknown_c0;
         tmp.X = (int)(((double)zoom_surface_width - zoomed_width) / 2.0);
-        double zoomed_height = (double)zoom_surface_height / unknown_tactical_83996c->unknown_c0;
+        double zoomed_height = (double)zoom_surface_height / TacticalMap->unknown_c0;
         tmp.Y = (int)(((double)zoom_surface_height - zoomed_height) / 2.0);
         tmp.Width = (int)zoomed_width;
         tmp.Height = (int)zoomed_height;

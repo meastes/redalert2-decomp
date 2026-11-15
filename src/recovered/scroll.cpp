@@ -131,9 +131,9 @@ bool ScrollClass::Resolve_Point(Point2D const &xy,Cell &cell,CoordStruct &coord,
     fog=false;
     shadow=false;
     if (xy.X<0 || xy.Y<0) return false;
-    cell = unknown_tactical_83996c ? unknown_tactical_83996c->Pixel_To_Cell(xy+Point2D(unknown_rect_839630.X,unknown_rect_839630.Y)) : unknown_geometry_k;
-    coord = unknown_tactical_83996c ? unknown_tactical_83996c->Pixel_To_Coord(xy+Point2D(unknown_rect_839630.X,unknown_rect_839630.Y)) : unknown_geometry_l;
-    if (unknown_tactical_83996c && Map.Unknown_0054AB00(coord)) {
+    cell = TacticalMap ? TacticalMap->Pixel_To_Cell(xy+Point2D(unknown_rect_839630.X,unknown_rect_839630.Y)) : unknown_geometry_k;
+    coord = TacticalMap ? TacticalMap->Pixel_To_Coord(xy+Point2D(unknown_rect_839630.X,unknown_rect_839630.Y)) : unknown_geometry_l;
+    if (TacticalMap && Map.Unknown_0054AB00(coord)) {
         UnknownCoord434820 adjusted = UnknownCoord434820(cell,Map.Get_Height_GL(UnknownCoord434820(cell)));
         shadow=Map.Is_Shrouded(adjusted) && unknown_b263d8!=0;
         fog=false;
@@ -143,7 +143,7 @@ bool ScrollClass::Resolve_Point(Point2D const &xy,Cell &cell,CoordStruct &coord,
             else fog=Map.Is_Fogged(adjusted) && unknown_b263d8!=0;
         }
         if (!shadow && !fog) {
-            object=unknown_tactical_83996c->Get_Selectable_Object_006aa990(xy);
+            object=TacticalMap->Get_Selectable_Object_006aa990(xy);
             TechnoClass *techno=object->As_Techno();
             if (techno && !techno->unknown_372) {
                 if ((techno->unknown_1b8==2 && !Map[techno->Center_Coord()].Is_Sensed(unknown_player_a35db4->ArrayIndex)) || techno->Techno_Type_Class()->Invisible) object=0;
@@ -447,7 +447,7 @@ bool ScrollClass::Is_Scrolling()
     if (unknown_4f2a || unknown_flag_a40d44) {
         return true;
     }
-    if (unknown_tactical_83996c != 0 && unknown_tactical_83996c->unknown_d8 != 0.0f) {
+    if (TacticalMap != 0 && TacticalMap->unknown_d8 != 0.0f) {
         return true;
     }
     return false;
@@ -464,7 +464,7 @@ void ScrollClass::Message_Handler(HWND window, unsigned &message, unsigned &wpar
     if (!unknown_flag_a40d04 && !Debug_Map) {
         return;
     }
-    if (!unknown_flag_a40958 || unknown_tactical_83996c == 0 || WWMouse == 0) {
+    if (!unknown_flag_a40958 || TacticalMap == 0 || WWMouse == 0) {
         return;
     }
     if (unknown_flag_a40d44 && message != 0x215) {

@@ -4,8 +4,8 @@
     "id": "population-3531",
     "inventory_sha256": "23c55e027ed87fc2fc5d448706008171e1d6f4e2d9d0bfa73f6554c8bda6967a",
     "gaps_sha256": "76ec07f490532bcaf285d503abc3c3dabd0560424f3f39e148a6edbe5fb5b131",
-    "historical_population_sha256": "3ee01de27244af65ec18b43976061b0c111a5903ecacbffb21484723cfb11e00",
-    "historical_acceptance_sha256": "152c9c15fda86aaeae5c65d327797042df0a07ae277032fd22a12b7cfae33778"
+    "historical_population_sha256": "9f129a6e2ad1fae7eb591d362f67e20851ac93555862a5708cf9c365614a3174",
+    "historical_acceptance_sha256": "ab21bd0737d6159a263c7299f96c3d07535d7c7f34d9adb2a2acf1051ce315da"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -3495,17 +3495,17 @@
     "?Fetch@?$VectorClass@PAVToolTip@@@@UBEPAVToolTip@@H@Z": 7257952,
     "?Clear@?$VectorClass@PAVToolTip@@@@UAEXXZ": 7258208,
     "?get@Leaf_6ec1d0@@QAEPAXI@Z": 7258576,
-    "?unknown_AbstractClass_list_00ac0d60@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
-    "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
+    "?ObjectPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275616,
+    "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
     "_$E51": 7259856,
-    "?unknown_objects_ac0c58@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
-    "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
-    "?unknown_abstracts_ac0c80@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
-    "?unknown_AbstractClass_list_00ac0c98@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
-    "?unknown_objects_ac0c30@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
-    "?unknown_list_ac0c18@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
-    "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
-    "?unknown_objects_ac0cd8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
+    "?TagPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275352,
+    "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
+    "?FactoryPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275392,
+    "?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
+    "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
+    "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
+    "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
+    "?ObjectsToDelete@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275480,
     "?GetClassID@TriggerClass@@UAGJPAUGUID@@@Z": 7264912,
     "_CLSID_TriggerClass": 8002896,
     "?Disable@TriggerClass@@QAEXXZ": 7265136,
@@ -4493,7 +4493,7 @@
     "?unknown_a72fdc@@3HA": 10956764,
     "?Limbo@RadioClass@@UAE_NXZ": 6515552,
     "?QueryInterface@GScreenClass@@UAGJABUGUID@@PAPAX@Z": 5114096,
-    "?unknown_tactical_83996c@@3PAVTactical@@A": 8624492,
+    "?TacticalMap@@3PAVTactical@@A": 8624492,
     "?Unknown_0055ACC0@MapClass@@QAEXXZ": 5614784,
     "?Render@GScreenClass@@UAEXXZ": 5114672,
     "?unknown_surface_839964@@3PAVSurface@@A": 8624484,
@@ -9786,7 +9786,19 @@
     "??_R0?AVCCToolTip@@@8": 8376664,
     "??_R0?AVPlayerProfile@@@8": 8376904,
     "??_R0?AVWWMouseClass@@@8": 8393584,
-    "??_R0?AVMouse@@@8": 8393616
+    "??_R0?AVMouse@@@8": 8393616,
+    "?End@ProgressScreenClass@@QAEXXZ": 6417904,
+    "?Service_Game_IO_00481fb0@seed_00482100@@YAXXZ": 4726704,
+    "?Service_Game_IO_00481fb0@seed_005bbd10@@YAXXZ": 4726704,
+    "?Which_Column@seed_00681940@@YIIHHH@Z": 6822208,
+    "?Action@seed_006816b0@@YGIHH@Z": 6821552,
+    "?Remove@TeamClass@@QAE_NPAVFootClass@@H_N@Z": 7049136,
+    "?Cheer@InfantryClass@@UAEXXZ": 5281456,
+    "?Add@TeamClass@@QAE_NPAVFootClass@@@Z": 7048384,
+    "?Reset@BitFontClass@@QAEXXZ": 4399536,
+    "?Detach@AircraftTrackerClass@@QAEXPAVAbstractClass@@@Z": 4272592,
+    "__ramp_corners": 8339828,
+    "?Unknown_005689D0@MapClass@@QAE?AVCell@@ABV2@_N@Z": 5671376
   },
   "regions": [
     {
@@ -9832,7 +9844,7 @@
           "resolved": 8723488
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -9883,7 +9895,7 @@
           "resolved": 8723472
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -9934,7 +9946,7 @@
           "resolved": 8723464
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -9985,7 +9997,7 @@
           "resolved": 8723424
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -10036,7 +10048,7 @@
           "resolved": 8723384
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -10119,7 +10131,7 @@
           "resolved": 8723496
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -10178,7 +10190,7 @@
           "resolved": 8723432
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "40f0d021fa824f3b40dc646f67479997734d273d9121690b6f042c512df3a838",
@@ -10237,7 +10249,7 @@
           "resolved": 8723456
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -10296,7 +10308,7 @@
           "resolved": 8723480
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -10339,7 +10351,7 @@
           "resolved": 8723410
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -10390,7 +10402,7 @@
           "resolved": 8723448
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "e2dac2a3e4166130a2801c775fbc9d722fbafd40c777e11c307e3e69c0feaffc",
@@ -10449,7 +10461,7 @@
           "resolved": 8723404
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
@@ -10516,7 +10528,7 @@
           "resolved": 8723416
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -10617,7 +10629,7 @@
         {
           "offset": 306,
           "kind": 6,
-          "symbol": "?unknown_tactical_83996c@@3PAVTactical@@A",
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
           "target": 8624492,
           "addend": 0,
           "resolved": 8624492
@@ -10631,7 +10643,7 @@
           "resolved": 2159199
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",
@@ -10698,7 +10710,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10791,7 +10803,7 @@
         {
           "offset": 134,
           "kind": 6,
-          "symbol": "?unknown_tactical_83996c@@3PAVTactical@@A",
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
           "target": 8624492,
           "addend": 0,
           "resolved": 8624492
@@ -10877,7 +10889,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -11042,7 +11054,7 @@
         {
           "offset": 379,
           "kind": 6,
-          "symbol": "?unknown_tactical_83996c@@3PAVTactical@@A",
+          "symbol": "?TacticalMap@@3PAVTactical@@A",
           "target": 8624492,
           "addend": 0,
           "resolved": 8624492
@@ -11072,7 +11084,7 @@
           "resolved": 10749812
         }
       ],
-      "source_sha256": "2c0cfa7d38ab767f3af08f370f95fe3107f21f7edbfe1b23896c886a13df987e",
+      "source_sha256": "89c4816c936092dfa88c27e3674b14d316e90af4880d1d22bdeeb879b367ce4a",
       "source": "src/recovered/crate.cpp",
       "population": "population-3531",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",

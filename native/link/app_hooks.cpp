@@ -12,7 +12,7 @@
 
 extern "C" int ra2_native_scroll_map(int, int, int dx, int dy)
 {
-    Tactical *tactical = unknown_tactical_83996c;
+    Tactical *tactical = TacticalMap;
     if (!tactical) return 0;
     Point2D view = tactical->Get_Tactical_Position();
     view.X += dx;

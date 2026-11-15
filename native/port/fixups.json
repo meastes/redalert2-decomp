@@ -2859,8 +2859,8 @@
   },
   {
    "source": "src/recovered/display.cpp",
-   "old": "    unknown_rect_839630 = rect;\n    if (unknown_tactical_83996c != 0) {\n",
-   "new": "    Rect Native_Map_View(Rect const &rect);   // NATIVE (C4): link/native_map_zoom.cpp\n    unknown_rect_839630 = Native_Map_View(rect);\n    if (unknown_tactical_83996c != 0) {\n",
+   "old": "    unknown_rect_839630 = rect;\n    if (TacticalMap != 0) {\n",
+   "new": "    Rect Native_Map_View(Rect const &rect);   // NATIVE (C4): link/native_map_zoom.cpp\n    unknown_rect_839630 = Native_Map_View(rect);\n    if (TacticalMap != 0) {\n",
    "why": "Native addition (C4, Map zoom, enhancements v2 part 2; not original behaviour): the map in play may be shown larger than the interface. The game's screen keeps its size; only the tactical view rectangle is made smaller (link/native_map_zoom.cpp) and the host shows it over the whole tactical area, larger (host.cpp zoom layout). At map zoom 1x (the default and the ORIGINAL preset) nothing changes. This row: Set_View_Dimensions 0x00498C80 keeps the view rectangle Native_Map_View answers (the tactical rectangle divided by the game's zoom, at its corner; the rectangle itself at 1x).",
    "verified": false
   },
@@ -3092,8 +3092,8 @@
   },
   {
    "source": "src/recovered/display.cpp",
-   "old": "            unknown_tactical_83996c->Unknown_006AA610(Unknown_0049C3F0);\n",
-   "new": "            void (__fastcall *Native_Modern_Band_Walk(void (__fastcall *select)(ObjectClass *)))(ObjectClass *);   // NATIVE (C16)\n            unknown_tactical_83996c->Unknown_006AA610(Native_Modern_Band_Walk(Unknown_0049C3F0));\n",
+   "old": "            TacticalMap->Unknown_006AA610(Unknown_0049C3F0);\n",
+   "new": "            void (__fastcall *Native_Modern_Band_Walk(void (__fastcall *select)(ObjectClass *)))(ObjectClass *);   // NATIVE (C16)\n            TacticalMap->Unknown_006AA610(Native_Modern_Band_Walk(Unknown_0049C3F0));\n",
    "why": "Native addition (C16, Controls: Modern; not original behaviour): with the Enhancements setting Modern, left click selects and right click orders (link/native_modern_controls.cpp). With Classic (the default and the ORIGINAL preset) every Native_Modern_* answer is the original's own value, so the code runs as before. This row: DisplayClass::Mouse_Left_Release 0x0049BB20: the selection band's walk; Modern with Shift over objects that are all selected unselects them (otherwise 0x0049C3F0, the original's).",
    "verified": false
   },

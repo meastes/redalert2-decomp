@@ -68,7 +68,7 @@ DynamicVectorClass<TagClass *> Tags;
 // A live tag with one trigger per trigger type of its type.
 
 // The abstract list 0x00AC0D48 (element type AbstractClass * by RTTI).
-extern DynamicVectorClass<AbstractClass *> unknown_AbstractClass_list_00ac0d48;
+extern DynamicVectorClass<AbstractClass *> TriggerPtrTracker;
 
 TagClass::TagClass(TagTypeClass *type) :
     Class(type),
@@ -79,8 +79,8 @@ TagClass::TagClass(TagTypeClass *type) :
     IsCurrentlySprung(false)
 {
     Tags.Add(this);
-    unknown_objects_ac0cb0.Add((ObjectClass *)this);
-    unknown_AbstractClass_list_00ac0d48.Add(this);
+    AbstractTypePtrTracker.Add((ObjectClass *)this);
+    TriggerPtrTracker.Add(this);
     if (type != 0) {
         for (TriggerTypeClass *trigger = type->FirstTrigger; trigger != 0; trigger = trigger->LinkedTo) {
             TriggerClass *made = new TriggerClass(trigger);
@@ -97,7 +97,7 @@ TagClass::TagClass(TagTypeClass *type) :
 #include "shared/house.hpp"
 
 // The abstract list 0x00AC0D48 (element type AbstractClass * by RTTI).
-extern DynamicVectorClass<AbstractClass *> unknown_AbstractClass_list_00ac0d48;
+extern DynamicVectorClass<AbstractClass *> TriggerPtrTracker;
 // Two tag lists and their positions (0x00866160 / 0x00A35D44 for types
 // with flag 0x10, 0x00866238 / 0x00A35E24 for flag 4; hypotheses).
 extern DynamicVectorClass<TagClass *> unknown_tags_866160;
@@ -135,10 +135,10 @@ TagClass::~TagClass()
         house->unknown_1e0 = 60;
     }
     for (TriggerClass *trigger = Trigger; trigger != 0; trigger = trigger->LinkedTo) {
-        unknown_objects_ac0cd8.Add(trigger);
+        ObjectsToDelete.Add(trigger);
     }
-    unknown_objects_ac0cb0.Delete((ObjectClass *)this);
-    unknown_AbstractClass_list_00ac0d48.Delete(this);
+    AbstractTypePtrTracker.Delete((ObjectClass *)this);
+    TriggerPtrTracker.Delete(this);
     Tags.Delete(this);
     Unknown_006ECB90(this, true);
 }
@@ -150,7 +150,7 @@ TagClass::~TagClass()
 void TagClass::Mark_To_Delete()
 {
     IsToDie = true;
-    unknown_objects_ac0cd8.Add(this);
+    ObjectsToDelete.Add(this);
 }
 
 
@@ -284,7 +284,7 @@ bool TagClass::Spring(int event, ObjectClass *object, Cell cell, bool forced, in
     }
     if (remove) {
         Unknown_006ECB90(this, true);
-        unknown_objects_ac0cd8.Add(this);
+        ObjectsToDelete.Add(this);
     }
     return sprung;
 }

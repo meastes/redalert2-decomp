@@ -4,8 +4,8 @@
     "id": "population-2393",
     "inventory_sha256": "3387c8f85a6ad84a2db0846f505e60a27c64e001e4b7d7b976766283fbea2aca",
     "gaps_sha256": "a97c06ce7511c5f4cd4f82740ea46c7d4cc53acb852697849361d1646bb005d1",
-    "historical_population_sha256": "e61f46adf6e2bfeac71ebd16c10687614af836c3050d75b75d0fd4eb8c9960df",
-    "historical_acceptance_sha256": "e4639d54f067f80e1dd077771d7679ef8b44d2f73472aea64c7331f57e10bf99"
+    "historical_population_sha256": "af9a7c4600f0403db9f3dc1a38889eb93d94827dae9d3d8b6ce2cecb4cdb112d",
+    "historical_acceptance_sha256": "8ac9b6b57b2cb36eadabc153dd82e86e51d61f3704d4a54bd458ea5c40ddf84c"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -145,9 +145,9 @@
     "?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABVCell@@@Z": 5537904,
     "?unknown_4cb8f0@FootClass@@QAE?AVCell@@H_N@Z": 5028080,
     "?Delete@?$DynamicVectorClass@PAVAbstractClass@@@@QAE_NH@Z": 4541216,
-    "?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
-    "?unknown_abstracts_ac0bf8@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
-    "?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
+    "?AbstractTypePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275440,
+    "?AnimPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275256,
+    "?HousePtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275528,
     "?unknown_player_a35db4@@3PAVHouseClass@@A": 10706356,
     "?unknown_id_source_a3d290@@3PAVScenarioClass@@A": 10736272,
     "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": 10691224,
