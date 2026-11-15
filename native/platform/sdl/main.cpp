@@ -147,7 +147,8 @@ void enhancement_set(const char *key, const char *value)
 #include <string>
 extern "C" int ra2_enh_sidebar_height(int screen_height);   // platform/sdl/enhancements.cpp
 void ra2_enhancements_store(std::string (*get)(const char *), void (*set)(const char *, const char *));
-void ra2_enhancements_mods(std::vector<std::string> (*list)(), const char *running, void (*switch_to)(const char *));
+void ra2_enhancements_mods(std::vector<std::string> (*list)(), const char *running, void (*switch_to)(const char *),
+                           bool restarts);
 #endif
 
 #ifdef RA2_NATIVE_GAME
@@ -392,7 +393,7 @@ int main(int argc, char **argv)
             }
             mod = nullptr;      // resolved here
         }
-        ra2_enhancements_mods(app_mods, mod_name.c_str(), switch_mod);
+        ra2_enhancements_mods(app_mods, mod_name.c_str(), switch_mod, hostos::relaunch_supported());
         atexit(restart_if_wanted);
         // Writes (RA2.INI, saved games) beside the settings, never into the installation; a
         // mod's in Mods/<name> below them.

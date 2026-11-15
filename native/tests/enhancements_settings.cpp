@@ -38,7 +38,8 @@ int ra2_enh_sidebar_height(int screen_height);
 }
 void ra2_enhancements_store(std::string (*get)(const char *), void (*set)(const char *, const char *));
 void ra2_enhancements_start();
-void ra2_enhancements_mods(std::vector<std::string> (*list)(), const char *running, void (*switch_to)(const char *));
+void ra2_enhancements_mods(std::vector<std::string> (*list)(), const char *running, void (*switch_to)(const char *),
+                           bool restarts);
 static std::string switched = "-";      // the Mod row's last switch (main.cpp saves it and restarts)
 static std::vector<std::string> two_mods() { return {"Another", "TestMod"}; }
 static void switch_to(const char *name) { switched = name; }
@@ -228,7 +229,7 @@ int main(int argc, char **argv)
         // Mods (lane C16, level 2): with the app's mod list the page has an eleventh row, Mod:
         // None and the folders; a different mod at Ok is switched to (main.cpp), the same one
         // or a preset is not.
-        ra2_enhancements_mods(two_mods, "", switch_to);
+        ra2_enhancements_mods(two_mods, "", switch_to, true);
         expect(ra2_enh_rows() == kRows + 1 && !strcmp(ra2_enh_label(kRows), "Mod"), "Mod row with mods listed",
                std::to_string(ra2_enh_rows()));
         ra2_enh_begin();
@@ -241,7 +242,7 @@ int main(int argc, char **argv)
         ra2_enh_set_value(kRows, 2);
         ra2_enh_accept();
         expect(switched == "TestMod", "TestMod chosen is switched to", switched);
-        ra2_enhancements_mods(two_mods, "TestMod", switch_to);
+        ra2_enhancements_mods(two_mods, "TestMod", switch_to, true);
         switched = "-";
         ra2_enh_begin();
         expect(ra2_enh_value_index(kRows) == 2, "the mod running is the row's value");
@@ -251,7 +252,7 @@ int main(int argc, char **argv)
         ra2_enh_set_value(kRows, 0);
         ra2_enh_accept();
         expect(switched.empty(), "None chosen is switched to", switched);
-        ra2_enhancements_mods(nullptr, "", nullptr);
+        ra2_enhancements_mods(nullptr, "", nullptr, true);
         // main.cpp keeps the window's fullscreen state in the same file at exit.
         set("fullscreen", fullscreen ? "1" : "0");
     } else {
