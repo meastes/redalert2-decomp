@@ -91,3 +91,53 @@ bool Allocate_Surfaces(const Rect &hidden, const Rect &composite, const Rect &ti
 	}
 	return true;
 }
+
+// NON-EXACT NATIVE DRAFT: ConvertClass::CreateFromFile, YR 0x0072ADE0 (303 bytes; declared by the
+// tree as FUN_0072ADE0), from gamemd.exe's code: a 6-bit palette file read whole into a new
+// palette (each channel << 2) and a drawer for it on the alternate surface.
+void __fastcall FUN_0072ADE0(char const *name, PaletteClass **palette, ConvertClass **convert)
+{
+	CCFileClass file(name);
+	unsigned char *data = (unsigned char *)Load_Alloc_Data(file);
+	if (data == NULL) {
+		return;
+	}
+	*palette = new PaletteClass;
+	for (int index = 0; index < 256; index++) {
+		(**palette)[index] = RGBClass((unsigned char)(data[index * 3] << 2), (unsigned char)(data[index * 3 + 1] << 2),
+			(unsigned char)(data[index * 3 + 2] << 2));
+	}
+	delete [] data;
+	*convert = new ConvertClass(**palette, **palette, *AlternateSurface, 1, false);
+}
+
+// NON-EXACT NATIVE DRAFT: FUN_00534E50 (330 bytes, unnamed, unmatched), from gamemd.exe's code:
+// the neutral mixfiles reloaded: NEUTRAL.MIX (0x00884E5C) and NTRLMD.MIX (0x00884E58) freed, then
+// NTRLMD.MIX and NEUTRAL.MIX made again with the fast key. The original returns whether both
+// loaded (the tree declares it void; its callers ignore the result).
+extern MixFileClass *DAT_00884E58;
+extern MixFileClass *DAT_00884E5C;
+
+void FUN_00534E50(void)
+{
+	if (DAT_00884E5C != NULL) {
+		FUN_004068E0("Deleting %s\n", DAT_00884E5C->Filename);
+		delete DAT_00884E5C;
+	}
+	DAT_00884E5C = NULL;
+	if (DAT_00884E58 != NULL) {
+		FUN_004068E0("Deleting %s\n", DAT_00884E58->Filename);
+		delete DAT_00884E58;
+		DAT_00884E58 = NULL;
+	}
+	DAT_00884E58 = new MixFileClass("NTRLMD.MIX", &FastKey);
+	if (DAT_00884E58 == NULL) {
+		return;
+	}
+	DebugStringNoPrefix("LOADED NTRLMD.MIX");
+	DAT_00884E5C = new MixFileClass("NEUTRAL.MIX", &FastKey);
+	if (DAT_00884E5C == NULL) {
+		return;
+	}
+	DebugStringNoPrefix("LOADED NEUTRAL.MIX");
+}
