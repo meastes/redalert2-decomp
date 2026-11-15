@@ -291,6 +291,102 @@
    "why": "An .tem/.sno/.urb tile set holds 4-byte record offsets the game converts in place to pointers; natively each slot keeps the record's distance from the slot (ra2port::IsoTileRef, as ra2-native's IsoTileSet) and reads back as a pointer (lane Y3)."
   },
   {
+   "file": "hdr/abuffer.h",
+   "old": "void Set(unsigned int dst,",
+   "new": "void Set(uintptr_t dst,",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "unsigned int Get_Buffer_Offset(Point2D position);",
+   "new": "uintptr_t Get_Buffer_Offset(Point2D position);",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "unsigned int Wrap_Overflow(unsigned int position) const;",
+   "new": "uintptr_t Wrap_Overflow(uintptr_t position) const;",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "unsigned int Wrap_Underflow(unsigned int position) const;",
+   "new": "uintptr_t Wrap_Underflow(uintptr_t position) const;",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "unsigned int Get_Buffer_End(void) const",
+   "new": "uintptr_t Get_Buffer_End(void) const",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "unsigned int BufferStart;\n\t\tunsigned int BufferEnd;",
+   "new": "uintptr_t BufferStart;\n\t\tuintptr_t BufferEnd;",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "inline unsigned int ABuffer::Wrap_Overflow(unsigned int position) const",
+   "new": "inline uintptr_t ABuffer::Wrap_Overflow(uintptr_t position) const",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/abuffer.h",
+   "old": "inline unsigned int ABuffer::Wrap_Underflow(unsigned int position) const",
+   "new": "inline uintptr_t ABuffer::Wrap_Underflow(uintptr_t position) const",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "void Set(unsigned int dst,",
+   "new": "void Set(uintptr_t dst,",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "unsigned int Get_Buffer_Offset(Point2D position);",
+   "new": "uintptr_t Get_Buffer_Offset(Point2D position);",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "unsigned int Wrap_Overflow(unsigned int position) const;",
+   "new": "uintptr_t Wrap_Overflow(uintptr_t position) const;",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "unsigned int Wrap_Underflow(unsigned int position) const;",
+   "new": "uintptr_t Wrap_Underflow(uintptr_t position) const;",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "unsigned int Get_Buffer_End(void) const",
+   "new": "uintptr_t Get_Buffer_End(void) const",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "unsigned int BufferStart;\n\t\tunsigned int BufferEnd;",
+   "new": "uintptr_t BufferStart;\n\t\tuintptr_t BufferEnd;",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "inline unsigned int ZBuffer::Wrap_Overflow(unsigned int position) const",
+   "new": "inline uintptr_t ZBuffer::Wrap_Overflow(uintptr_t position) const",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "hdr/zbuffer.h",
+   "old": "inline unsigned int ZBuffer::Wrap_Underflow(unsigned int position) const",
+   "new": "inline uintptr_t ZBuffer::Wrap_Underflow(uintptr_t position) const",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
    "file": "src/radar.cpp",
    "old": "tip.Text = (int)\"",
    "new": "tip.Text = (intptr_t)\"",
@@ -457,6 +553,104 @@
    "file": "src/scenario.cpp",
    "append": "scenario_native.inc",
    "why": "Wait_For_Players_To_Load is unmatched in the YR tree; a partial native draft from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/tactical.cpp",
+   "append": "tactical_native.inc",
+   "why": "Tactical functions unmatched in the YR tree; TibSun's text adjusted to gamemd.exe as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/builtype.cpp",
+   "append": "builtype_native.inc",
+   "why": "BuildingTypeClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/alphashp.cpp",
+   "append": "alphashp_native.inc",
+   "why": "AlphaShapeClass::Draw_All is unmatched in the YR tree; TibSun's text as a native draft (lane Y3)."
+  },
+  {
+   "file": "src/abuffer.cpp",
+   "old": "BufferStart = (unsigned int)(SurfacePtr->Lock());",
+   "new": "BufferStart = (uintptr_t)(SurfacePtr->Lock());",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/abuffer.cpp",
+   "old": "void ABuffer::Set(unsigned int dst,",
+   "new": "void ABuffer::Set(uintptr_t dst,",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/abuffer.cpp",
+   "old": "dst = (unsigned int)((unsigned short *)dst + 1);",
+   "new": "dst = (uintptr_t)((unsigned short *)dst + 1);",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/abuffer.cpp",
+   "old": "unsigned int new_offset = Wrap_Underflow(SurfaceOffset + BufferStart);",
+   "new": "uintptr_t new_offset = Wrap_Underflow(SurfaceOffset + BufferStart);",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/abuffer.cpp",
+   "old": "unsigned int buffptr = Get_Buffer_Offset(Point2D(rect.X, rect.Y));",
+   "new": "uintptr_t buffptr = Get_Buffer_Offset(Point2D(rect.X, rect.Y));",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/abuffer.cpp",
+   "old": "unsigned int ABuffer::Get_Buffer_Offset(Point2D pos)\n{\n\tunsigned int buffptr = (unsigned int)SurfacePtr->Lock(pos);",
+   "new": "uintptr_t ABuffer::Get_Buffer_Offset(Point2D pos)\n{\n\tuintptr_t buffptr = (uintptr_t)SurfacePtr->Lock(pos);",
+   "why": "The ABuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/zbuffer.cpp",
+   "old": "BufferStart = (unsigned int)(SurfacePtr->Lock());",
+   "new": "BufferStart = (uintptr_t)(SurfacePtr->Lock());",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/zbuffer.cpp",
+   "old": "void ZBuffer::Set(unsigned int dst,",
+   "new": "void ZBuffer::Set(uintptr_t dst,",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/zbuffer.cpp",
+   "old": "dst = (unsigned int)((unsigned short *)dst + 1);",
+   "new": "dst = (uintptr_t)((unsigned short *)dst + 1);",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/zbuffer.cpp",
+   "old": "unsigned int new_offset = Wrap_Underflow(SurfaceOffset + BufferStart);",
+   "new": "uintptr_t new_offset = Wrap_Underflow(SurfaceOffset + BufferStart);",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/zbuffer.cpp",
+   "old": "unsigned int buffptr = Get_Buffer_Offset(Point2D(rect.X, rect.Y));",
+   "new": "uintptr_t buffptr = Get_Buffer_Offset(Point2D(rect.X, rect.Y));",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/zbuffer.cpp",
+   "old": "unsigned int ZBuffer::Get_Buffer_Offset(Point2D pos)\n{\n\tunsigned int buffptr = (unsigned int)SurfacePtr->Lock(pos);",
+   "new": "uintptr_t ZBuffer::Get_Buffer_Offset(Point2D pos)\n{\n\tuintptr_t buffptr = (uintptr_t)SurfacePtr->Lock(pos);",
+   "why": "The ZBuffer ring folds raw addresses held in 32-bit unsigned ints (BufferStart/BufferEnd, Get_Buffer_Offset, Wrap_Overflow, Set's destination); natively they are pointer-width (uintptr_t) with the same arithmetic, as ra2-native's ABuffer/ZBuffer (native/port/fixups.json; lane Y3)."
+  },
+  {
+   "file": "src/isotype.cpp",
+   "append": "isotype_native.inc",
+   "why": "IsometricTileTypeClass::Draw_Tile is unmatched in the YR tree; the RA2 tree's native draft of its twin with YR names (lane Y3)."
+  },
+  {
+   "file": "src/blowfish.cpp",
+   "old": "int zbuffer_offset = 0;\n\tint abuffer_offset = 0;",
+   "new": "intptr_t zbuffer_offset = 0;\n\tintptr_t abuffer_offset = 0;",
+   "why": "RLE_Blit and Buffer_To_Surface_With_Z keep the depth and alpha buffer positions (addresses from Get_Buffer_Offset) in ints; pointer-width natively (lane Y3)."
   }
  ]
 }
