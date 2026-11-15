@@ -811,7 +811,7 @@ bool __fastcall Get_All(IStream *stream, bool save_net)
     }
     Rect temp = Get_Title_Screen_Area_006f1f30();
     {
-        Rect sidebar(0, 0, unknown_int_7add80, unknown_window_839640.Height);
+        Rect sidebar(0, 0, SidebarWidth, unknown_window_839640.Height);
         Rect tile(0, 0, temp.Width, unknown_window_839640.Height);
         Rect composite(0, 0, temp.Width, unknown_window_839640.Height);
         Allocate_Surfaces(&unknown_window_839640, &composite, &tile, &sidebar, false);

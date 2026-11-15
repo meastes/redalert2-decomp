@@ -343,7 +343,7 @@ extern bool unknown_hicolor_7ce008;
 extern int unknown_depth_8523e8;
 extern int unknown_audio_mode_a41664;
 extern bool unknown_no_exception_handler_a4168c;
-extern bool unknown_redraw_8523dc;
+extern bool SurfacesRestored;
 unsigned long Get_Video_Memory();
 void Prep_Direct_Draw();
 void Release_DirectDraw_00495a60();
@@ -756,7 +756,7 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
         if (unknown_allow_mode_toggle_a40d0b) {
             Create_Main_Window(instance, command_show, 640, 400);
             Prep_Direct_Draw();
-            if (unknown_flag_851cb0) {
+            if (WindowedMode) {
                 Rect rect1(0, 0, 640, 400);
                 unknown_window_839640 = rect1;
                 VideoModeWidth = 640;
@@ -781,7 +781,7 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
         } else {
             Create_Main_Window(instance, command_show, unknown_screen_width_a40b38, unknown_screen_height_a40b3c);
             Prep_Direct_Draw();
-            if (unknown_flag_851cb0) {
+            if (WindowedMode) {
                 Rect rect4(0, 0, unknown_screen_width_a40b38, unknown_screen_height_a40b3c);
                 unknown_window_839640 = rect4;
                 VideoModeWidth = unknown_screen_width_a40b38;
@@ -832,17 +832,17 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
 
         do {
             Windows_Message_Handler();
-        } while (!unknown_flag_a40d28);
+        } while (!GameInFocus);
 
-        unknown_redraw_8523dc = false;
-        if (!unknown_flag_851cb0) {
+        SurfacesRestored = false;
+        if (!WindowedMode) {
             unknown_surface_839950->Fill(0);
         }
-        Mono_Window_Init(ProgramInstance, MainWindow, unknown_flag_851cb0);
+        Mono_Window_Init(ProgramInstance, MainWindow, WindowedMode);
         Planning_Reset();
 
         {
-        int sidebar_width = unknown_int_7add80;
+        int sidebar_width = SidebarWidth;
         int screen_height = unknown_window_839640.Height;
         Rect side_rect(0, 0, sidebar_width, screen_height);
         int width = unknown_window_839640.Width;
@@ -850,7 +850,7 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE, char *command_line, int com
         Rect composite_rect(0, 0, width - side_rect.Width, side_rect.Height);
         Allocate_Surfaces(&unknown_window_839640, &composite_rect, &tile_rect, &side_rect, false);
         }
-        if (unknown_flag_852fd7) {
+        if (UseDirect3D) {
             Init_Direct3D();
         }
         unknown_surface_83995c = HiddenSurface;
@@ -1070,9 +1070,9 @@ void __cdecl Prog_End()
         delete (ConvertClass *)unknown_convert_8323c8;
         unknown_convert_8323c8 = 0;
     }
-    if (unknown_drawer_8323cc) {
-        delete unknown_drawer_8323cc;
-        unknown_drawer_8323cc = 0;
+    if (SidebarDrawer) {
+        delete SidebarDrawer;
+        SidebarDrawer = 0;
     }
     if (unknown_drawer_8323b0) {
         delete unknown_drawer_8323b0;

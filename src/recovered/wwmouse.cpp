@@ -443,12 +443,12 @@ void WWMouseClass::Move_Cursor(int x, int y, bool force)
 {
     Block_Mouse();
     if (x != DrawX || y != DrawY || force) {
-        if (Is_Captured() && !Is_Hidden() && unknown_flag_a40d28) {
+        if (Is_Captured() && !Is_Hidden() && GameInFocus) {
             Low_Hide_Mouse();
         }
         DrawX = x;
         DrawY = y;
-        if (Is_Captured() && !Is_Hidden() && unknown_flag_a40d28) {
+        if (Is_Captured() && !Is_Hidden() && GameInFocus) {
             Low_Show_Mouse();
         }
     }

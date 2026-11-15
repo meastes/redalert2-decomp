@@ -1777,7 +1777,7 @@ void __fastcall Unknown_00627210(int id, int index)
         }
         Debug_Printf("Player %s votes to kick player %s from the game\n", name, unknown_ipx_manager_a40978.Connection_Name(index));
         swprintf(buffer, StringTable::Load_String("TXT_RECONNECT_KICK_RECEIVED", 0, "D:\\Ra2\\Queue.CPP", 3488), name, unknown_ipx_manager_a40978.Connection_Name(index));
-        HWND dialog = Unknown_00735B10();
+        HWND dialog = WS_Top_Window();
         HWND list = GetDlgItem(dialog, 0x651);
         _DrawMessage_005c2da0(-1, buffer, list);
         Unknown_00626FA0(list);

@@ -687,7 +687,7 @@ bool TechnoClass::Revealed(HouseClass *house)
             House->unknown_5668 = true;
             House->unknown_5669 = true;
             if (!unknown_372) {
-                if (unknown_a40774 == 0 && unknown_34 != 0) {
+                if (ScenarioInit == 0 && unknown_34 != 0) {
                     unknown_34->Spring(4, this, unknown_cell_ac0148, 0, 0);
                 }
                 House->unknown_13c = true;
@@ -2972,15 +2972,15 @@ void TechnoClass::unknown_6ca340(int spread)
                 offset.Y *= y;
                 Cell spot = offset + cell;
                 CoordStruct to = ((UnknownCellClass *)&Map[spot])->unknown_475d60();
-                int dx = unknown_random_839218(-128, 128);
-                int dy = unknown_random_839218(-128, 128);
+                int dx = NonCriticalRandomNumber(-128, 128);
+                int dy = NonCriticalRandomNumber(-128, 128);
                 to.X += dx;
                 to.Y += dy;
                 RadBeam *beam = RadBeam::Allocate(2);
                 beam->Set_Color(color);
-                int period = unknown_random_839218(5, 20);
-                int amplitude = unknown_random_839218(100, 500);
-                int value = unknown_random_839218(0, 20);
+                int period = NonCriticalRandomNumber(5, 20);
+                int amplitude = NonCriticalRandomNumber(100, 500);
+                int value = NonCriticalRandomNumber(0, 20);
                 beam->Set_Source(center);
                 beam->Set_Target(to);
                 beam->Set_Period(period);
@@ -3589,7 +3589,7 @@ bool TechnoClass::Player_Assign_Mission(int mission, AbstractClass *target, Abst
             }
         } else if (Techno_Type_Class()->VoiceSpecialAttack.Count() > 0) {
             DynamicVectorClass<int> &sounds = Techno_Type_Class()->VoiceSpecialAttack;
-            unsigned random = unknown_random_839218();
+            unsigned random = NonCriticalRandomNumber();
             Voc_Play(sounds[random % sounds.Count()], 1.0f, 0x2000, 0);
         }
     }
@@ -4278,10 +4278,10 @@ int TechnoClass::Take_Damage(int *damage, int distance, WarheadTypeClass *warhea
     case 4:
         {
             if (Techno_Type_Class()->VoiceDie.Count()>0 && House->Is_Player_Control()) {
-                Voc_Play_At(Techno_Type_Class()->VoiceDie.Pick(unknown_random_839218()),Position_Coord_004f3f40(),0);
+                Voc_Play_At(Techno_Type_Class()->VoiceDie.Pick(NonCriticalRandomNumber()),Position_Coord_004f3f40(),0);
             }
             if (Techno_Type_Class()->DieSound.Count()>0) {
-                Voc_Play_At(Techno_Type_Class()->DieSound.Pick(unknown_random_839218()),Position_Coord_004f3f40(),0);
+                Voc_Play_At(Techno_Type_Class()->DieSound.Pick(NonCriticalRandomNumber()),Position_Coord_004f3f40(),0);
             }
             SendToEachLink(3);
             unknown_slot210();
@@ -4324,8 +4324,8 @@ int TechnoClass::Take_Damage(int *damage, int distance, WarheadTypeClass *warhea
     case 2:
         {
             TechnoTypeClass *type=Techno_Type_Class();
-            if (type->VoiceFeedback.Count()>0 && unknown_random_839218(0,99)<30 && House->Is_Player_Control()) {
-                int selection=unknown_random_839218();
+            if (type->VoiceFeedback.Count()>0 && NonCriticalRandomNumber(0,99)<30 && House->Is_Player_Control()) {
+                int selection=NonCriticalRandomNumber();
                 int voice=type->VoiceFeedback.Pick(selection);
                 Voc_Play_At(voice,Center_Coord(),0);
             }
@@ -5553,7 +5553,7 @@ void TechnoClass::Detach(AbstractClass *target, bool all)
         }
     }
     if (unknown_228 == target && forget && (all || target->Owning_House() != House)) {
-        if (unknown_148.Value() > 10 && unknown_a40774 == 0) {
+        if (unknown_148.Value() > 10 && ScenarioInit == 0) {
             unknown_148 = unknown_id_source_a3d290->Random()(4, 8);
         }
         unknown_slot220(0);
@@ -6050,7 +6050,7 @@ void TechnoClass::unknown_slot196()
     if (unknown_sound_enabled_7d88d6) {
         if (Techno_Type_Class()->VoiceSelect.Count()) {
             DynamicVectorClass<int> &sounds = Techno_Type_Class()->VoiceSelect;
-            unsigned random = unknown_random_839218();
+            unsigned random = NonCriticalRandomNumber();
             Voc_Play(sounds[random % sounds.Count()], 1.0f, 0x2000, 0);
         }
     }
@@ -6065,7 +6065,7 @@ void TechnoClass::unknown_slot197()
     if (unknown_sound_enabled_7d88d6) {
         if (Techno_Type_Class()->VoiceMove.Count()) {
             DynamicVectorClass<int> &sounds = Techno_Type_Class()->VoiceMove;
-            unsigned random = unknown_random_839218();
+            unsigned random = NonCriticalRandomNumber();
             Voc_Play(sounds[random % sounds.Count()], 1.0f, 0x2000, 0);
         }
     }
@@ -6080,7 +6080,7 @@ void TechnoClass::unknown_slot198()
     if (unknown_sound_enabled_7d88d6) {
         if (Techno_Type_Class()->VoiceAttack.Count()) {
             DynamicVectorClass<int> &sounds = Techno_Type_Class()->VoiceAttack;
-            unsigned random = unknown_random_839218();
+            unsigned random = NonCriticalRandomNumber();
             Voc_Play(sounds[random % sounds.Count()], 1.0f, 0x2000, 0);
         }
     }
@@ -8631,7 +8631,7 @@ void TechnoClass::unknown_6d9670(long delay)
 
 void TechnoClass::unknown_6d96a0()
 {
-    if (unknown_148.Value() > 10 && unknown_a40774 == 0) {
+    if (unknown_148.Value() > 10 && ScenarioInit == 0) {
         unknown_148 = CDTimerClass<FrameTimerClass>(unknown_id_source_a3d290->Random()(4, 8));
     }
 }

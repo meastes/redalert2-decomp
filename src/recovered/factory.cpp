@@ -210,10 +210,10 @@ bool FactoryClass::Abandon_Production_004B97C0()
             if (Object->Kind_Of() == 2) Owner->unknown_5548 = -1;
             if (Object->Kind_Of() == 6) Owner->unknown_553c = -1;
         }
-        ++unknown_a40774;
+        ++ScenarioInit;
         delete Object;
         Object = 0;
-        --unknown_a40774;
+        --ScenarioInit;
         return true;
     }
     return false;

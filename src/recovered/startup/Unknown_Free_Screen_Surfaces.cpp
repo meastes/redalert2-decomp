@@ -17,7 +17,7 @@ void __cdecl Restore_Video_Mode_00495e90();
 
 void Unknown_Free_Screen_Surfaces_0068E1C0()
 {
-    if (unknown_flag_852fd7) {
+    if (UseDirect3D) {
         Unknown_004B1470();
     }
     if (!unknown_flag_abd48d) {

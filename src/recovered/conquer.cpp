@@ -769,7 +769,7 @@ void __fastcall Copy_Cell_List_00482e10(Cell const *input,int capacity,Cell *out
 extern "C" int __cdecl _stricmp(char const *left,char const *right);
 extern DynamicVectorClass<char const *> Movies;
 extern char const none_name_007cdecc[];
-int __fastcall unknown_name_index_482e60(char const *name)
+int __fastcall VQ_From_Name(char const *name)
 {
     if (name && _stricmp(none_name_007cdecc,name)!=0) {
         for (int index=0;index<Movies.Count();++index)

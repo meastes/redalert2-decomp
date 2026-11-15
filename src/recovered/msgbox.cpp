@@ -67,7 +67,7 @@ int WWMessageBox::Process(unsigned short const *text, unsigned short const *butt
                     break;
                 }
                 if (!GameActive) {
-                    unknown_517370(false);
+                    Title_Screen_Restore(false);
                 }
             }
         } else {

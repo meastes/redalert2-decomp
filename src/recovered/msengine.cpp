@@ -104,7 +104,7 @@ void MSEngine::Wait_For(MSAnim *anim,unsigned time)
 
 void MSEngine::Redraw()
 {
-    unknown_redraw_8523dc = true;
+    SurfacesRestored = true;
     Draw(HiddenSurface);
 }
 
@@ -117,8 +117,8 @@ void MSEngine::Redraw()
 void MSEngine::Draw(Surface *surface)
 {
     int index;
-    if (unknown_redraw_8523dc == true) {
-        unknown_redraw_8523dc = false;
+    if (SurfacesRestored == true) {
+        SurfacesRestored = false;
         surface->Fill(0);
         Rect rect = AlternateSurface->Get_Rect();
         rect.X = (surface->Get_Width() - rect.Width) / 2;
@@ -306,7 +306,7 @@ void MSEngine::Run(int frames)
             Draw(HiddenSurface);
             Blit_Rects(HiddenSurface);
             unknown_5b5ee0();
-            if (!unknown_flag_a40d28) {
+            if (!GameInFocus) {
                 timer.Stop();
                 Check_Focus();
                 timer.Start();
@@ -325,13 +325,13 @@ void MSEngine::Run(int frames)
 
 void MSEngine::Check_Focus()
 {
-    if (unknown_flag_a40d28 != true) {
+    if (GameInFocus != true) {
         Debug_Printf("MSEngine - Pausing animations\n");
         int index;
         for (index = 0; index < Anims.Count(); index++) {
             Anims[index]->Pause();
         }
-        while (!unknown_flag_a40d28) {
+        while (!GameInFocus) {
             Debug_Printf("MSEngine - Sleeping\n");
             Sleep(500);
             unknown_5b5ee0();

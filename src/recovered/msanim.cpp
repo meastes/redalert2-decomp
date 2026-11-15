@@ -18,11 +18,11 @@
 // empty Rect from shared/shape_file.hpp (0x00A71808 in this unit).
 
 
-// ConvertClass *__fastcall unknown_load_drawer_5ac560(Wstring const &filename) (0x005AC560)
+// ConvertClass *__fastcall Create_Drawer(Wstring const &filename) (0x005AC560)
 // Reads a 256-colour palette (6-bit components) into 0x00838710 and returns
 // a new drawer for it; null without a name, file or data.
 
-ConvertClass *__fastcall unknown_load_drawer_5ac560(Wstring const &filename)
+ConvertClass *__fastcall Create_Drawer(Wstring const &filename)
 {
     if (filename == 0) {
         return 0;
@@ -36,11 +36,11 @@ ConvertClass *__fastcall unknown_load_drawer_5ac560(Wstring const &filename)
         return 0;
     }
     for (int index = 0; index < 256; index++) {
-        unknown_palette_838710[index] = RGBClass(palette[index * 3] << 2, palette[index * 3 + 1] << 2,
+        CCPalette[index] = RGBClass(palette[index * 3] << 2, palette[index * 3 + 1] << 2,
                                                  palette[index * 3 + 2] << 2);
     }
     operator delete(palette);
-    return new ConvertClass(unknown_palette_838710, unknown_palette_838710, unknown_surface_839950, 1, false);
+    return new ConvertClass(CCPalette, CCPalette, unknown_surface_839950, 1, false);
 }
 
 
@@ -644,7 +644,7 @@ bool MSVQAnim::Advance(Surface *surface, Rect *dirty)
     if (Movie != 0) {
         bool finished = false;
         if (!Done) {
-            if (VQA_Movie_Unknown_005A15F0(Movie, &finished) == true) {
+            if (Movie_Advance_Frame(Movie, &finished) == true) {
                 Draw(surface, 0);
                 *dirty = Movie->Dest;
                 index = Anims->ID(this);

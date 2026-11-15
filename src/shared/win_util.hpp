@@ -72,7 +72,7 @@ void __fastcall Prefetch_Audio_Buffer(char *buffer, int length);
 // The dialog stack (shared/win32_window.hpp) and its users. Also declared in shared/queue.hpp
 // (0x005B6000/0x005B6060), shared/gscreen.hpp (0x00A40D34) and shared/lobby.hpp (0x00735700,
 // 0x007359E0): identical redeclarations so this unit does not include those headers.
-extern int unknown_int_a40d34;
+extern int _dialog_count;
 void __fastcall Unknown_005B6000(HWND dialog);
 void __fastcall Unknown_005B6060(HWND dialog);
 typedef long (__stdcall *UnknownDialogProc)(HWND window, unsigned message, unsigned wparam, long lparam);
@@ -83,7 +83,7 @@ void *__fastcall unknown_create_dialog_735700(void *instance, int id, HWND paren
 // below current and records result (0x00B25DDC); false when dialog is not on the stack (0x007357E0;
 // shared/unknown_globals.hpp still declares it as Unknown_007357E0(void *, int)).
 bool __fastcall End_Dialog_007357e0(HWND dialog, int result);
-extern int unknown_dialog_result_b25ddc;
+extern int g_LastResponse;
 // Called on a dialog before it is closed (0x005E5FC0; also declared in shared/owner_draw_dialog_control.hpp).
 namespace OwnerDraw {
 bool __fastcall unknown_5e5fc0(HWND dialog);
@@ -100,10 +100,10 @@ int __fastcall unknown_is_listed_b25bb8(int key);
 // Also declared in shared/movie.hpp, shared/ms_message_box.hpp and shared/wol_sink.hpp.
 WIN32_IMPORT BOOL WINAPI TranslateMessage(MSG const *message);
 WIN32_IMPORT LRESULT WINAPI DispatchMessageA(MSG const *message);
-BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT first, UINT last, UINT remove);
-extern int unknown_message_count_a52298;
-void __fastcall unknown_517370(bool unknown1);
-extern bool unknown_b2abd9;
+BOOL __fastcall Peek_Windows_Message(MSG *message, HWND window, UINT first, UINT last, UINT remove);
+extern int MessageLoopCount;
+void __fastcall Title_Screen_Restore(bool unknown1);
+extern bool g_PlayingNetGame;
 // Tree-view item dragging: the drag is on (0x00B25F2C), the dragged item (0x00B25F34) and its
 // drag image list (0x00B25F38).
 extern bool s_dragging;

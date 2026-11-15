@@ -424,7 +424,7 @@ int __fastcall Unknown_0047E2C0(CoordStruct const &coord, int strength, TechnoCl
         cptr->OverlayIndex = -1;
         cptr->Recalc_Attributes(-1);
         Map.Update_Cell_Zone(cptr->MapCoords);
-        Map.Unknown_00566340(cptr->MapCoords);
+        Map.Update_Cell_Subzones(cptr->MapCoords);
         Unknown_006D7C80((AbstractClass *)cptr);
 
         new AnimClass(Rules->BarrelExplode, coord, 0, 1, 0x600, 0);

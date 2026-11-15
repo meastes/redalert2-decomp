@@ -199,7 +199,7 @@ UnitClass::~UnitClass()
             Team = 0;
         }
         House->Tracking_Remove(this);
-        if (unknown_a40774 == 0) {
+        if (ScenarioInit == 0) {
             while (Cargo.Object != 0) {
                 ObjectClass *passenger = Cargo.Detach_Object();
                 if (passenger != 0) {
@@ -926,7 +926,7 @@ remove_passengers:
                 if (!passenger) break;
                 int move = passenger->Can_Enter_Cell(&Map[CoordStruct(Coord)], -1, -1, 0, 1);
                 bool can_place = move == 0 || move == 2;
-                ++unknown_a40774;
+                ++ScenarioInit;
                 passenger->unknown_79 = unknown_79;
                 animation_position = Coord;
                 animation_position.Z = Get_Cell_Ptr()->Center_Coord().Z;
@@ -945,7 +945,7 @@ remove_passengers:
                 passenger->Record_The_Kill(source);
                 delete passenger;
 passenger_removed:
-                --unknown_a40774;
+                --ScenarioInit;
             }
         }
         {
@@ -2246,12 +2246,12 @@ int UnitClass::Do_MISSION_UNLOAD()
                             continue;
                         }
                         if (Map[near_cell].unknown_140&0x100) continue;
-                        ++unknown_a40774;
+                        ++ScenarioInit;
                         CoordStruct position=Cell_Coord(near_cell);
                         position=Map.Unknown_0049CB70(position,false);
                         UnknownFacingDir direction((unsigned short)(facing<<13));
                         placed=passenger->Unlimbo(&position,Dir_To_256(direction));
-                        --unknown_a40774;
+                        --ScenarioInit;
                         if (placed) {
                             passenger->QueueMission(2,false);
                             if (prefer_far) passenger->Assign_Destination(&Map[far_cell],true);
@@ -2591,9 +2591,9 @@ int UnitClass::Do_MISSION_HARVEST()
                     unknown_a8 = HEADINGHOME;
                     break;
                 }
-                unknown_a40774++;
+                ScenarioInit++;
                 nearest = unknown_slot299((DynamicVectorClass<TechnoTypeClass *> const *)&Type->Dock, 0, 1);
-                unknown_a40774--;
+                ScenarioInit--;
                 if (nearest != 0) {
                     if (DIST_B(nearest) > 0x300 || teleporter) {
                         Cell cell = Coord_Cell(CoordStruct(nearest->Coord));
@@ -2743,7 +2743,7 @@ int UnitClass::Can_Enter_Cell(CellClass *cell,int direction,int height,CellClass
         vehicle=reinterpret_cast<CellOccupancyFlags_00703040 const &>(cell->unknown_128).vehicle!=0;
         infantry_owner=cell->unknown_58;
     }
-    if (!unknown_a40774 && !Map.Unknown_0055A740(cell,true) && !unknown_slot189() && unknown_32d) return 7;
+    if (!ScenarioInit && !Map.Unknown_0055A740(cell,true) && !unknown_slot189() && unknown_32d) return 7;
     result=FootClass::Can_Enter_Cell(cell,direction,height,adjacent,unused);
     if (result==7) return 7;
     if (cell->OverlayIndex!=-1) {

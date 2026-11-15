@@ -232,7 +232,7 @@ int __fastcall Init_Game()
 
     Debug_Printf("Init Anim System\n");
     VQA_Unknown_0071DB20();
-    VQA_Unknown_0071DB60(0);
+    Set_Option(0);
 
     Debug_Printf("Init Color Remap Tables\n");
     Gadget_Scheme_Name = "Grey";
@@ -361,9 +361,9 @@ static bool Bootstrap()
 
     do {
         WWKeyboard->Check();
-    } while (!unknown_flag_a40d28);
+    } while (!GameInFocus);
 
-    unknown_redraw_8523dc = false;
+    SurfacesRestored = false;
     Unknown_0059DA50(4)->Clear();
 
     if (!Init_Bootstrap_Mixfiles()) {
@@ -386,15 +386,15 @@ static bool Bootstrap()
             (unsigned char)(unknown_palette_838a10[index].Blue << 2));
     }
 
-    memmove(&unknown_palette_837e10[0], MixFileClass::Retrieve("TEMPERAT.PAL"), sizeof(unknown_palette_837e10));
+    memmove(&GamePalette[0], MixFileClass::Retrieve("TEMPERAT.PAL"), sizeof(GamePalette));
     for (index = 0; index < 256; index++) {
-        unknown_palette_837e10[index] = RGBClass(
-            (unsigned char)(unknown_palette_837e10[index].Red << 2),
-            (unsigned char)(unknown_palette_837e10[index].Green << 2),
-            (unsigned char)(unknown_palette_837e10[index].Blue << 2));
+        GamePalette[index] = RGBClass(
+            (unsigned char)(GamePalette[index].Red << 2),
+            (unsigned char)(GamePalette[index].Green << 2),
+            (unsigned char)(GamePalette[index].Blue << 2));
     }
-    unknown_palette_838110 = unknown_palette_837e10;
-    unknown_palette_838710 = unknown_palette_837e10;
+    unknown_palette_838110 = GamePalette;
+    CCPalette = GamePalette;
     unknown_palette_838410[0] = unknown_palette_837510[0];
 
     memmove(&unknown_palette_837810[0], MixFileClass::Retrieve("WAYPOINT.PAL"), sizeof(unknown_palette_837810));
@@ -418,7 +418,7 @@ static bool Bootstrap()
     unknown_af6610 = 0;
     Unknown_00718060();
 
-    unknown_drawer_8323b8 = new ConvertClass(unknown_palette_837e10, unknown_palette_837e10, unknown_surface_839950, 0x35, false);
+    unknown_drawer_8323b8 = new ConvertClass(GamePalette, GamePalette, unknown_surface_839950, 0x35, false);
 
     PaletteClass pal;
     memmove(&pal[0], MixFileClass::Retrieve("ANIM.PAL"), sizeof(pal));
@@ -426,35 +426,35 @@ static bool Bootstrap()
         pal[index] = RGBClass((unsigned char)(pal[index].Red << 2), (unsigned char)(pal[index].Green << 2),
             (unsigned char)(pal[index].Blue << 2));
     }
-    Unit_Draw_Convert_008323C0 = new ConvertClass(pal, unknown_palette_837e10, unknown_surface_839950, 0x35, false);
+    Unit_Draw_Convert_008323C0 = new ConvertClass(pal, GamePalette, unknown_surface_839950, 0x35, false);
 
     memmove(&pal[0], MixFileClass::Retrieve("PALETTE.PAL"), sizeof(pal));
     for (index = 0; index < 256; index++) {
         pal[index] = RGBClass((unsigned char)(pal[index].Red << 2), (unsigned char)(pal[index].Green << 2),
             (unsigned char)(pal[index].Blue << 2));
     }
-    unknown_drawer_8323c4 = new ConvertClass(pal, unknown_palette_837e10, unknown_surface_839950, 0x35, false);
+    unknown_drawer_8323c4 = new ConvertClass(pal, GamePalette, unknown_surface_839950, 0x35, false);
 
     memmove(&pal[0], MixFileClass::Retrieve("UNITSNO.PAL"), sizeof(pal));
     for (index = 0; index < 256; index++) {
         pal[index] = RGBClass((unsigned char)(pal[index].Red << 2), (unsigned char)(pal[index].Green << 2),
             (unsigned char)(pal[index].Blue << 2));
     }
-    unknown_drawer_8323b4 = new ConvertClass(pal, unknown_palette_837e10, unknown_surface_839950, 0x35, false);
+    unknown_drawer_8323b4 = new ConvertClass(pal, GamePalette, unknown_surface_839950, 0x35, false);
 
     memmove(&pal[0], MixFileClass::Retrieve("CAMEO.PAL"), sizeof(pal));
     for (index = 0; index < 256; index++) {
         pal[index] = RGBClass((unsigned char)(pal[index].Red << 2), (unsigned char)(pal[index].Green << 2),
             (unsigned char)(pal[index].Blue << 2));
     }
-    unknown_drawer_8323b0 = new ConvertClass(pal, unknown_palette_837e10, unknown_surface_839950, 0x35, false);
+    unknown_drawer_8323b0 = new ConvertClass(pal, GamePalette, unknown_surface_839950, 0x35, false);
 
     memmove(&pal[0], MixFileClass::Retrieve("MOUSEPAL.PAL"), sizeof(pal));
     for (index = 0; index < 256; index++) {
         pal[index] = RGBClass((unsigned char)(pal[index].Red << 2), (unsigned char)(pal[index].Green << 2),
             (unsigned char)(pal[index].Blue << 2));
     }
-    unknown_drawer_8323c8 = new ConvertClass(pal, unknown_palette_837e10, unknown_surface_839950, 1, false);
+    unknown_drawer_8323c8 = new ConvertClass(pal, GamePalette, unknown_surface_839950, 1, false);
 
     unknown_drawer_8323bc = unknown_drawer_8323b4;
 
@@ -471,7 +471,7 @@ static bool Bootstrap()
     }
     if (unknown_grfxtxt_palette_a41670 != 0) {
         unknown_grfxtxt_drawer_a41678 = new ConvertClass(*(PaletteClass *)unknown_grfxtxt_palette_a41670,
-            unknown_palette_837e10, unknown_surface_839950, 1, false);
+            GamePalette, unknown_surface_839950, 1, false);
     }
 
     CCFileClass shpfile("GRFXTXT.SHP");
@@ -510,13 +510,13 @@ static bool Init_CDROM_Access()
             error = CDFileClass::Set_Search_Drives("?:\\");
             switch (error) {
                 case 1:
-                    Unknown_004955D0(&unknown_palette_837e10, 0, 0);
+                    Unknown_004955D0(&GamePalette, 0, 0);
                     WWMessageBox(L" ").Process(StringTable::Load_String("TXT_CD_ERROR1", 0, "D:\\Ra2\\Init.CPP", 0x104D),
                         StringTable::Load_String("TXT_OK", 0, "D:\\Ra2\\Init.CPP", 0x104D), 0, 0, false);
                     return false;
 
                 case 2:
-                    Unknown_004955D0(&unknown_palette_837e10, 0, 0);
+                    Unknown_004955D0(&GamePalette, 0, 0);
                     if (WWMessageBox(L" ").Process(StringTable::Load_String("TXT_CD_DIALOG_1", 0, "D:\\Ra2\\Init.CPP", 0x1056),
                             StringTable::Load_String("TXT_OK", 0, "D:\\Ra2\\Init.CPP", 0x1056),
                             StringTable::Load_String("TXT_CANCEL", 0, "D:\\Ra2\\Init.CPP", 0x1056), 0, false) == 1) {
@@ -692,7 +692,7 @@ have_rules:
 
     unknown_session_a3d298.unknown_24 = Rules->Money;
     unknown_session_a3d298.UnitCount = Rules->UnitCount;
-    unknown_house_setting_7d88d8 = Rules->TechLevel;
+    BuildLevel = Rules->TechLevel;
     unknown_session_a3d298.GameSpeed_30 = Rules->GameSpeed;
     unknown_session_a3d298.unknown_difficulty_40 = Rules->AIDifficulty;
     unknown_session_a3d298.AICount = Rules->AIPlayers;
@@ -1085,7 +1085,7 @@ extern int unknown_a41698;                  // 0x00A41698
 extern int unknown_7db55c;                  // 0x007DB55C
 extern bool unknown_flag_7ce008;            // 0x007CE008
 extern PaletteClass unknown_palette_837510; // 0x00837510
-extern bool unknown_redraw_8523dc;
+extern bool SurfacesRestored;
 
 int __fastcall Unknown_00516F00(int timeout);
 bool __fastcall Unknown_00514EE0();
@@ -1141,8 +1141,8 @@ static int Choose_Campaign()
                 Voc_Play(unknown_side_voc_7db4f8, 1.0f, 0x2000, &unknown_side_sound_a411e8);
                 unknown_side_voc_7db4f8 = -1;
             }
-            if (unknown_redraw_8523dc) {
-                unknown_redraw_8523dc = false;
+            if (SurfacesRestored) {
+                SurfacesRestored = false;
                 unknown_5159b0(0, true);
                 Unknown_004E0C90(false, HiddenSurface, 0);
             }
@@ -1214,7 +1214,7 @@ top:
             while (process) {
                 if (PacketTransport != 0) {
                     if (unknown_session_a3d298.ViaPacketRouter) {
-                        if (unknown_connection_a409c4 != 0) {
+                        if (PacketRouterConnection != 0) {
                             unknown_OwnerTalkClass_00ab6d18.Unknown_0063FC90();
                         }
                         unknown_session_a3d298.ViaPacketRouter = false;
@@ -1366,9 +1366,9 @@ top:
                     break;
                 }
                 case 9:
-                    unknown_a40774++;
+                    ScenarioInit++;
                     Read_Battle_Files();
-                    unknown_a40774--;
+                    ScenarioInit--;
                     if (LoadOptionsClass().Load_Dialog_0053b190()) {
                         gameloaded = true;
                         process = false;
@@ -1902,7 +1902,7 @@ bool __fastcall Unknown_00514EE0()
 void __cdecl Unknown_00515100()
 {
     VQA_Unknown_0071DB20();
-    VQA_Unknown_0071DB60(0);
+    Set_Option(0);
 }
 
 
@@ -2079,7 +2079,7 @@ bool __fastcall Parse_Command_Line(int argc, char *argv[])
             }
 
             if (_stricmp(string, "-WIN") == 0) {
-                unknown_flag_851cb0 = true;
+                WindowedMode = true;
                 continue;
             }
 
@@ -2118,7 +2118,7 @@ void __fastcall Init_Random()
     Debug_Printf("Init random number\n");
     if (unknown_a3d8c8 != 0 || (unknown_flags_a3f600 & 2) != 0 || unknown_function_522e80() != 0) {
         unknown_id_source_a3d290->RandomNumber = Seed;
-        unknown_random_839218 = Seed;
+        NonCriticalRandomNumber = Seed;
         Debug_Printf("Seed is %08x\n", Seed);
         return;
     }
@@ -2150,7 +2150,7 @@ void __fastcall Init_Random()
     }
     Debug_Printf("Seed is %08x\n", Seed);
     unknown_id_source_a3d290->RandomNumber = Seed;
-    unknown_random_839218 = Seed;
+    NonCriticalRandomNumber = Seed;
 }
 
 
@@ -2191,14 +2191,14 @@ void __fastcall unknown_5159b0(int unknown1, bool unknown2)
 // 0x00838710 (0x00738190) and, when asked, blits it with the mouse.
 #include "shared/palette.hpp"
 
-extern PaletteClass unknown_palette_838710;
+extern PaletteClass CCPalette;
 // Reads a picture file onto a surface with a palette (0x00738190; hypothesis).
 void __fastcall Unknown_00738190(char const *filename, Surface *surface, PaletteClass *palette);
 
 void __fastcall Load_Title_Page(char const *filename, bool blit)
 {
     HiddenSurface->Fill(0);
-    Unknown_00738190(filename, HiddenSurface, &unknown_palette_838710);
+    Unknown_00738190(filename, HiddenSurface, &CCPalette);
     if (blit) {
         GScreenClass::Blit(true, HiddenSurface);
     }
@@ -2423,7 +2423,7 @@ void __fastcall Draw_Loading_Screen()
             color = RGBClass(color.Red << 2, color.Green << 2, color.Blue << 2);
         }
         if (palette != 0) {
-            drawer = new ConvertClass(*palette, unknown_palette_837e10, unknown_surface_839950, 1, false);
+            drawer = new ConvertClass(*palette, GamePalette, unknown_surface_839950, 1, false);
             if (drawer != 0) {
                 CCFileClass shapefile(VideoModeWidth == 640 ? "GLSS.SHP" : "GLSL.SHP");
                 if (shapefile.Is_Available()) {
@@ -2550,7 +2550,7 @@ bool __fastcall Init_Bulk_Data()
 bool __fastcall Save_Recording_Values(CCFileClass &file)
 {
     Debug_Printf("Saving recording values for scenario : %s\n", unknown_id_source_a3d290->FileName);
-    file.Write(&unknown_house_setting_7d88d8, sizeof(unknown_house_setting_7d88d8));
+    file.Write(&BuildLevel, sizeof(BuildLevel));
     file.Write(&unknown_a40d3c, sizeof(unknown_a40d3c));
     file.Write(&unknown_id_source_a3d290->TechLevel, sizeof(unknown_id_source_a3d290->TechLevel));
     file.Write(unknown_id_source_a3d290->FileName, sizeof(unknown_id_source_a3d290->FileName));
@@ -2568,7 +2568,7 @@ bool __fastcall Save_Recording_Values(CCFileClass &file)
 
 bool __fastcall Load_Recording_Values(CCFileClass &file)
 {
-    file.Read(&unknown_house_setting_7d88d8, sizeof(unknown_house_setting_7d88d8));
+    file.Read(&BuildLevel, sizeof(BuildLevel));
     file.Read(&unknown_a40d3c, sizeof(unknown_a40d3c));
     file.Read(&unknown_id_source_a3d290->TechLevel, sizeof(unknown_id_source_a3d290->TechLevel));
     file.Read(unknown_id_source_a3d290->FileName, sizeof(unknown_id_source_a3d290->FileName));
@@ -2644,7 +2644,7 @@ int __stdcall Unknown_00516C40(HWND window, UINT message, WPARAM wparam, LPARAM 
 
 // void __fastcall Unknown_00516E70() -- 0x00516E70
 
-extern bool unknown_redraw_8523dc;
+extern bool SurfacesRestored;
 int __stdcall Unknown_00516C40(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 void __fastcall Unknown_00517370(bool force);
 
@@ -2672,7 +2672,7 @@ void __fastcall Unknown_00516E70()
 
 
 extern "C" int __cdecl isalnum(int character);
-extern bool unknown_redraw_8523dc;
+extern bool SurfacesRestored;
 int __stdcall Unknown_005171D0(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 void __fastcall Unknown_00517370(bool force);
 
@@ -2817,12 +2817,12 @@ int __stdcall Unknown_005171D0(HWND window, UINT message, WPARAM wparam, LPARAM 
 // When the screen is marked for a redraw (0x008523DC) or force: clears the
 // mark, clears the hidden surface (0x005159B0) and blits it.
 
-extern bool unknown_redraw_8523dc;
+extern bool SurfacesRestored;
 
 void __fastcall Unknown_00517370(bool force)
 {
-    if (unknown_redraw_8523dc || force) {
-        unknown_redraw_8523dc = false;
+    if (SurfacesRestored || force) {
+        SurfacesRestored = false;
         unknown_5159b0(0, true);
         GScreenClass::Blit(false, HiddenSurface);
     }
@@ -3200,7 +3200,7 @@ bool __fastcall Allocate_Surfaces(Rect *hidden, Rect *composite, Rect *tile, Rec
 
 void __fastcall Delete_All_Objects_00519960()
 {
-    unknown_a40774++;
+    ScenarioInit++;
     ObjectsToDelete.Clear();
     while (unknown_object_index_abff58.Count()) {
         delete unknown_object_index_abff58.Fetch_By_Position(0);
@@ -3326,13 +3326,13 @@ void __fastcall Delete_All_Objects_00519960()
     Map.unknown_slot23();
     Unknown_006ecf10();
     unknown_object_84e8d0.Unknown_0042E150();
-    unknown_a40774--;
+    ScenarioInit--;
 }
 
 
 // void __fastcall Init_Theater_00519e70(int theater) -- 0x00519E70
 // Body 0x00519E70-0x0051A263 (1012 bytes). Tiberian Sun's Init_Theater: reopens the theater mixfiles,
-// loads the theater palette (unknown_palette_837e10, the game palette), copies it to the original
+// loads the theater palette (GamePalette, the game palette), copies it to the original
 // palette (0x00838110), loads UNIT<suffix>.PAL into the scheme palette and rebuilds every colour
 // scheme's converters from the two.
 #include "shared/anim_type.hpp"
@@ -3401,14 +3401,14 @@ void __fastcall Init_Theater_00519e70(int theater)
                 unsigned char r = (unsigned char)((*ptr++) << 2);
                 unsigned char g = (unsigned char)((*ptr++) << 2);
                 unsigned char b = (unsigned char)((*ptr++) << 2);
-                unknown_palette_837e10[color] = RGBClass(r, g, b);
+                GamePalette[color] = RGBClass(r, g, b);
             }
         } else {
             for (int color = 0; color < 256; color++) {
-                unknown_palette_837e10[color] = RGBClass(color, 255 - color, (color << 2) & 0xFF);
+                GamePalette[color] = RGBClass(color, 255 - color, (color << 2) & 0xFF);
             }
         }
-        unknown_palette_838110 = unknown_palette_837e10;
+        unknown_palette_838110 = GamePalette;
 
         wsprintfA(fullname, "UNIT%s.PAL", Theaters[theater].Suffix);
         PaletteClass const *unitpal = (PaletteClass const *)MixFileClass::Retrieve(fullname);
@@ -3426,7 +3426,7 @@ void __fastcall Init_Theater_00519e70(int theater)
         int last_percent = 12;
         int prog_step = ColorSchemes.Count() / (25 - 12);
         for (int s = 0; s < ColorSchemes.Count(); s++) {
-            ColorSchemes[s]->Unknown_00663B40(&unknown_palette_838a10, &unknown_palette_837e10, 1000, 1000, 1000);
+            ColorSchemes[s]->Unknown_00663B40(&unknown_palette_838a10, &GamePalette, 1000, 1000, 1000);
             int percent = (min(12 + (s / prog_step), 25));
             if (percent != last_percent) {
                 unknown_session_a3d298.Update_Progress(percent);
@@ -3545,7 +3545,7 @@ bool __fastcall Unknown_0051a330(int side)
 }
 
 
-// ObjectClass *__fastcall Unknown_0051A690(Cell const *cell, ObjectClass *object) -- 0x0051A690
+// ObjectClass *__fastcall Best_Selected_Object(Cell const *cell, ObjectClass *object) -- 0x0051A690
 // Body 0x0051A690-0x0051A864 (469 bytes, nop padding to 0x0051A870). Called from 0x00630049/0x00630063
 // and 0x00669984/0x006699A5.
 #include "shared/techno.hpp"
@@ -3557,7 +3557,7 @@ bool __fastcall Unknown_0051a330(int side)
 // techno with unknown_slot201, 2 the other flagged technos, 3 with unknown_slot163, 4 that and not a
 // building (Kind_Of 6), 5 that and unknown_6c16f0(-1) > 0. The separate Count() > 0 guard is the
 // original's (the count is tested twice before the loop).
-ObjectClass *__fastcall Unknown_0051A690(Cell const *cell, ObjectClass *object)
+ObjectClass *__fastcall Best_Selected_Object(Cell const *cell, ObjectClass *object)
 {
     ObjectClass *best = 0;
     int best_priority = -1;
@@ -6482,7 +6482,7 @@ void ScreenCaptureCommandClass::Execute(int key) const
                     exists = CCFileClass(filename).Is_Available();
                 } while (exists);
                 CCFileClass file(filename);
-                Write_PCX_File(file, *HiddenSurface, &unknown_palette_837e10);
+                Write_PCX_File(file, *HiddenSurface, &GamePalette);
             }
         }
     }

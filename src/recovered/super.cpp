@@ -683,7 +683,7 @@ void SuperClass::Place(Cell const &cell, bool player)
                 object = object->unknown_30;
             }
         }
-        if (!unknown_int_a3d548) {
+        if (!MuteSWLaunches) {
             Speech_Play_Name("EVA_ChronosphereActivated", -1, -1);
         }
         if (player) {
@@ -697,7 +697,7 @@ void SuperClass::Place(Cell const &cell, bool player)
     case 2:
         if (unknown_0x57) {
             Unknown_0051F930(Rules->LightningStormDuration, Rules->unknown_13e8, cell, House);
-            if (!unknown_int_a3d548) {
+            if (!MuteSWLaunches) {
                 Speech_Play_Name("EVA_LightningStormCreated", -1, -1);
             }
             if (player) {
@@ -712,7 +712,7 @@ void SuperClass::Place(Cell const &cell, bool player)
         if (unknown_0x57) {
             CoordStruct coord = Map[cell].Center_Coord();
             new AnimClass(Rules->IronCurtainInvokeAnim, coord + CoordStruct(0, 0, 5), 0, 1, 0x600, 0);
-            if (!unknown_int_a3d548) {
+            if (!MuteSWLaunches) {
                 Speech_Play_Name("EVA_IronCurtainActivated", -1, -1);
             }
             Unknown_0063B5B0(13, cell);
@@ -829,7 +829,7 @@ void SuperClass::Place(Cell const &cell, bool player)
                     velocity.XY() = planar;
                     velocity.Z = unknown_sin_4ba480(1.5707483884323126) * -100.0;
                     bullet->unknown_slot118(launch, velocity);
-                    if (!unknown_int_a3d548) {
+                    if (!MuteSWLaunches) {
                         Speech_Play_Name("EVA_NuclearMissileLaunched", -1, -1);
                     }
                     Voc_Static_Add(Rules->unknown_16c, sound, 0);
@@ -855,7 +855,7 @@ void SuperClass::Place(Cell const &cell, bool player)
                         House->NukeDest = cell;
                         *(int *)((char *)site + 0x4CC) = Type->Type;   // TODO: BuildingClass +0x4CC (building_class.hpp unknown_4cc; the BuildingClass in scope differs)
                         Voc_Static_Add(Rules->unknown_16c, sound, 0);
-                        if (!unknown_int_a3d548) {
+                        if (!MuteSWLaunches) {
                             Speech_Play_Name("EVA_NuclearMissileLaunched", -1, -1);
                         }
                     }

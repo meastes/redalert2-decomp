@@ -117,10 +117,10 @@ bool CrateClass::Create_Crate(Cell const &cell)
 
 bool __fastcall CrateClass::Put_Crate(Cell &cell)
 {
-    int old = unknown_a40774;
-    unknown_a40774 = 0;
+    int old = ScenarioInit;
+    ScenarioInit = 0;
     if (!Map.Unknown_0055A660(cell, true)) {
-        unknown_a40774 = old;
+        ScenarioInit = old;
         return false;
     }
     CellClass *cellptr = &Map[cell];
@@ -133,10 +133,10 @@ bool __fastcall CrateClass::Put_Crate(Cell &cell)
         Rect rect = Union(cellptr->Overlay_Render_Rect(), cellptr->Overlay_Shadow_Render_Rect());
         Point2D pt(unknown_int_839630, unknown_int_839634);
         TacticalMap->Register_Dirty_Area(Rect(rect.X - pt.X, rect.Y - pt.Y, rect.Width, rect.Height), false);
-        unknown_a40774 = old;
+        ScenarioInit = old;
         return true;
     }
-    unknown_a40774 = old;
+    ScenarioInit = old;
     return false;
 }
 

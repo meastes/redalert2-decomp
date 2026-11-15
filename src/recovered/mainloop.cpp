@@ -217,7 +217,7 @@ void __fastcall Motion_Capture()
                 sprintf(filename, "cap%04d.pcx", index);
                 CCFileClass file(filename);
                 temp_page.Copy_From(*_array[index], false, true);
-                Write_PCX_File(file, temp_page, &unknown_palette_837e10);
+                Write_PCX_File(file, temp_page, &GamePalette);
             }
 
             _sequence = 0;
@@ -236,7 +236,7 @@ void __fastcall Unknown_0053F780()
 {
     Debug_Printf("Disconnect_Gracefully\n");
     if (unknown_game_mode_a3d298 == 4 && PacketTransport != 0 && unknown_flag_a3fba8) {
-        if (unknown_connection_a409c4 != 0) {
+        if (PacketRouterConnection != 0) {
             unknown_OwnerTalkClass_00ab6d18.Unknown_0063FC90();
             CDTimerClass<SystemTimerClass> timer = 480;
             while (timer.Value() != 0) {
@@ -438,7 +438,7 @@ bool __fastcall unknown_53fbd0()
 
     unknown_main_loop_flag_a6eb30 = true;
 
-    while (!unknown_flag_a40d28) {
+    while (!GameInFocus) {
         if (unknown_session_a3d298.Type == 0 || unknown_session_a3d298.Type == 5) {
             Sleep(500);
             Windows_Message_Handler();
@@ -534,7 +534,7 @@ bool __fastcall unknown_53fbd0()
     }
 
     if (!unknown_session_a3d298.Play) {
-        if (unknown_int_a40d48 == 0 && unknown_flag_a40d28) {
+        if (unknown_int_a40d48 == 0 && GameInFocus) {
             Map.Get_Input(input, x, y);
             Keyboard_Process(input);
             if (unknown_flag_a3d8c4) {
@@ -640,7 +640,7 @@ void __fastcall Keyboard_Process(int &input)
     } else if (!command->unknown_slot5(plain)) {
         command = unknown_hotkeys_832380[(int)plain];
     }
-    if (command != 0 && (!unknown_flag_a40d44 || _wcsicmp(command->Get_Category(), L"Debug") == 0)) {
+    if (command != 0 && (!IgnoreInput || _wcsicmp(command->Get_Category(), L"Debug") == 0)) {
         if (command->unknown_slot6(input)) {
             command->Execute(input);
         }
@@ -708,7 +708,7 @@ void __fastcall Sync_Delay()
     if (unknown_game_mode_a3d298 != 0 && unknown_game_mode_a3d298 != 5) {
         while (unknown_net_frame_timer_839970.Value()) {
             Service_Game_IO_00481fb0();
-            if (unknown_int_a40d48 == 0 && unknown_flag_a40d28 == true) {
+            if (unknown_int_a40d48 == 0 && GameInFocus == true) {
                 int input = 0;
                 int x;
                 int y;
@@ -1007,7 +1007,7 @@ void __fastcall Message_Input(int &input)
                 }
 
                 count = Houses.Count();
-                if (unknown_int_a3d548 && (unknown_chat_target_a6ebe0 == 1 || unknown_chat_target_a6ebe0 == 2)) {
+                if (MuteSWLaunches && (unknown_chat_target_a6ebe0 == 1 || unknown_chat_target_a6ebe0 == 2)) {
                     for (i = 0; i < count; i++) {
                         HouseClass *house = Houses[i];
                         if (house && house->Type->Multiplay

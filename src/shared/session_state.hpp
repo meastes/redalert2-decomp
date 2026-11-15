@@ -143,7 +143,7 @@ struct SessionClass {
     SessionOptionsClass SkirmishOptions;     // +0x13C
     SessionOptionsClass LANOptions;          // +0x1B8
     SessionOptionsClass WonlineOptions;      // +0x234
-    int unknown_2b0;                        // +0x2B0 (also unknown_int_a3d548)
+    int unknown_2b0;                        // +0x2B0 (also MuteSWLaunches)
     
 #ifdef RA2_SESSION_CTOR_FIELDS
     int unknown_2b4;

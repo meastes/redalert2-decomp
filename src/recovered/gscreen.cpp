@@ -268,7 +268,7 @@ void GScreenClass::Render()
 
 void GScreenClass::Blit_Display()
 {
-    if (unknown_flag_852fd7 && unknown_device_852fe0->BeginScene() == 0) {
+    if (UseDirect3D && unknown_device_852fe0->BeginScene() == 0) {
         unknown_device_852fe0->EndScene();
     }
     Blit(false, unknown_surface_839964);
@@ -373,7 +373,7 @@ void __fastcall GScreenClass::Blit(bool mouse, Surface *surface, Rect const *are
         WWMouse->Draw_Mouse(surface, false);
     }
 
-    unknown_surface_839950->Copy_From(dest_rect, *surface, src_rect, false, unknown_int_a40d34 == 0);
+    unknown_surface_839950->Copy_From(dest_rect, *surface, src_rect, false, _dialog_count == 0);
 
     if (mouse && WWMouse != 0) {
         Sleep(50);

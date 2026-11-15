@@ -173,9 +173,9 @@ int ScrollClass::What_Action(Cell const &cell, ObjectClass *object, bool arg3)
     int action = 0;
     if (unknown_objects_a40c60.Count()) {
         if (object != 0) {
-            action = Unknown_0051A690(0, object)->unknown_slot28(object, false);
+            action = Best_Selected_Object(0, object)->unknown_slot28(object, false);
         } else {
-            action = Unknown_0051A690(&cell, 0)->What_Action(&cell, arg3, false);
+            action = Best_Selected_Object(&cell, 0)->What_Action(&cell, arg3, false);
         }
     } else {
         bool visible = true;
@@ -233,12 +233,12 @@ int ScrollClass::What_Action(Cell const &cell, ObjectClass *object, bool arg3)
             if (Map.unknown_11b8 != 0) {
                 action = 0x30;
             } else if (force && waypoint != 0 && path == unknown_player_a35db4->unknown_154
-                    && unknown_player_a35db4->Unknown_004F3120()
+                    && unknown_player_a35db4->Can_Add_Waypoint_To_Path()
                     && unknown_player_a35db4->WaypointPaths[path]->Next_Waypoint(waypoint) != 0) {
                 action = 0x2F;
             } else if (waypoint != 0) {
                 action = 0x2E;
-            } else if (unknown_player_a35db4->unknown_154 != -1 && unknown_player_a35db4->Unknown_004F3120()
+            } else if (unknown_player_a35db4->unknown_154 != -1 && unknown_player_a35db4->Can_Add_Waypoint_To_Path()
                     && Map.Unknown_0055A660(cell, true)) {
                 action = 0x2A;
             } else {
@@ -406,7 +406,7 @@ void ScrollClass::Edge_Scroll_00669EC0(Point2D const &xy)
 
 void ScrollClass::Scroll_AI()
 {
-    if (unknown_flag_a40d44) {
+    if (IgnoreInput) {
         return;
     }
     int x = unknown_rect_839630.X;
@@ -444,7 +444,7 @@ void ScrollClass::Scroll_AI()
 
 bool ScrollClass::Is_Scrolling()
 {
-    if (unknown_4f2a || unknown_flag_a40d44) {
+    if (unknown_4f2a || IgnoreInput) {
         return true;
     }
     if (TacticalMap != 0 && TacticalMap->unknown_d8 != 0.0f) {
@@ -467,7 +467,7 @@ void ScrollClass::Message_Handler(HWND window, unsigned &message, unsigned &wpar
     if (!GameActive || TacticalMap == 0 || WWMouse == 0) {
         return;
     }
-    if (unknown_flag_a40d44 && message != 0x215) {
+    if (IgnoreInput && message != 0x215) {
         return;
     }
     Point2D xy;
@@ -586,7 +586,7 @@ void ScrollClass::Scroll_Coast(Point2D const &xy)
     if (unknown_4f1c) {
         int dx = xy.X - unknown_4f20.X;
         int dy = xy.Y - unknown_4f20.Y;
-        int direction = Unknown_00721DB0(unknown_4f20, xy);
+        int direction = Facing_Between_Points(unknown_4f20, xy);
         if (direction != _direction) {
             _direction = direction;
         }
@@ -705,7 +705,7 @@ void ScrollClass::Mouse_Right_Release(Point2D const &xy)
 
 void ScrollClass::Mouse_Right_Press(Point2D const &point)
 {
-    if (!unknown_flag_a40d44) {
+    if (!IgnoreInput) {
         DisplayClass::Mouse_Right_Press(point);
         unknown_4f20.X = point.X;
         unknown_4f20.Y = point.Y;

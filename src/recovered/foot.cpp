@@ -1961,7 +1961,7 @@ void FootClass::Assign_Destination(AbstractClass *target, bool immediate)
 void FootClass::unknown_slot54(bool arg1)
 {
     if (arg1) {
-        if (Team != 0 && unknown_a40774 == 0) {
+        if (Team != 0 && ScenarioInit == 0) {
             Team->Remove(this, -1, 0);
         }
     }
@@ -2469,7 +2469,7 @@ public:
 // A random entry of a sound list.
 inline int Random_Sound(TypeList<int> &list)
 {
-    unsigned index = unknown_random_839218();
+    unsigned index = NonCriticalRandomNumber();
     return list[index % list.Count()];
 }
 
@@ -2718,7 +2718,7 @@ bool FootClass::Limbo()
             UnknownCellClass *next = (UnknownCellClass *)&Map[Adjacent_Cell(cell, facing)];
             next->unknown_122--;
         }
-        if (unknown_a40774 == 0) {
+        if (ScenarioInit == 0) {
             Stop_Driver();
         }
         if (Locomotor) {
@@ -4101,7 +4101,7 @@ bool FootClass::unknown_slot224(int source)
         unknown_slot149(3);
         unknown_slot210();
         Kill_Cargo((TechnoClass *)source);
-        if (Kind_Of() != 15 && unknown_a40774 == 0) {
+        if (Kind_Of() != 15 && ScenarioInit == 0) {
             double spin = unknown_id_source_a3d290->Random()(0, 0x7FFFFFFE);
             spin *= 1.0 / 2147483646.0;
             spin *= 0.15;

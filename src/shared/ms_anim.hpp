@@ -271,8 +271,8 @@ VQAMovie *__fastcall Movie_Create(char const *filename, Surface *surface, Rect u
 // Loads a palette file into 0x00838710 (6-bit components scaled by 4) and
 // returns a new drawer for it, or null (0x005AC560, __fastcall; name is a
 // hypothesis).
-ConvertClass *__fastcall unknown_load_drawer_5ac560(Wstring const &filename);
-extern PaletteClass unknown_palette_838710;     // 0x00838710
+ConvertClass *__fastcall Create_Drawer(Wstring const &filename);
+extern PaletteClass CCPalette;     // 0x00838710
 
 // A PCX picture copied into the background surface, then every other
 // animation redrawn over it (RTTI vtable 0x007A6E80). Name of the loader and

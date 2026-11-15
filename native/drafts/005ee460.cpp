@@ -218,7 +218,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 	RECT disp_rect;
 	Window_Rect_In_Main_Client(window, &disp_rect);
 
-	bool in_focus = unknown_flag_a40d28;
+	bool in_focus = GameInFocus;
 
 	bool is_paint = false;
 	if (message == 0xf) {
@@ -232,7 +232,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 
 	if (in_focus == true && !was_in_focus) {
 		InvalidateRect(MainWindow, 0, 0);
-		in_focus = unknown_flag_a40d28;
+		in_focus = GameInFocus;
 	}
 	was_in_focus = in_focus;
 

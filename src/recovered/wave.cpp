@@ -441,7 +441,7 @@ HRESULT __stdcall WaveClass::GetClassID(GUID *clsid)
 bool WaveClass::Unlimbo(CoordStruct const *coord, int dir)
 {
     if (GameActive && unknown_76 && !unknown_74) {
-        if (unknown_a40774 == 0 && Can_Enter_Cell(&Map[*coord], -1, coord->Z, 0, 1) != 0) {
+        if (ScenarioInit == 0 && Can_Enter_Cell(&Map[*coord], -1, coord->Z, 0, 1) != 0) {
             return false;
         }
         unknown_76 = false;

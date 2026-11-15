@@ -426,7 +426,7 @@ bool LoadOptionsClass::Dialog()
                     ((void (*)())unknown_14)();
                 }
                 if (!GameActive) {
-                    unknown_517370(false);
+                    Title_Screen_Restore(false);
                 }
             }
             if (State == 1 || State == 0x40f) {

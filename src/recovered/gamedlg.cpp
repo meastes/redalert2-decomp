@@ -102,7 +102,7 @@ void GameControlsDialog::Run()
                 result = 2;
             }
             if (!GameActive) {
-                unknown_517370(false);
+                Title_Screen_Restore(false);
             }
         }
         if (result == 1) {
@@ -226,7 +226,7 @@ int __stdcall Game_Controls_Proc(HWND window, UINT message, WPARAM wparam, LPARA
                 SendMessageA(slider, 0x406, 1, 0x60000);
                 SendMessageA(slider, 0x405, 1, 6 - Options.GameSpeed);
             }
-            if (unknown_int_a3d548) {
+            if (MuteSWLaunches) {
                 HWND hidden = GetDlgItem(window, 0x529);
                 ShowWindow(hidden, SW_HIDE);
                 hidden = GetDlgItem(window, 0x714);

@@ -142,6 +142,9 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   Adopted 2026-11-14 (lane M1, names and comments only): from src/tag.cpp at 392e904 (OpenTS copyright line) the
   globals LogicTags, MapTags, LogicTriggerID (merging the second spelling of 0x00A35D44), MapTriggerID,
   GameActive and ScenarioActive (names.csv) and the function comment blocks, in src/recovered/tag.cpp.
+  Adopted 2026-11-15 (lane M1 batch b12, names only): 80 function and global names for placeholder-named
+  identifiers, from ra2-decomp's names of byte-identical twins (build/ra2decomp/twins.json) where they exist and
+  agree in scope, otherwise from mischa85 config/ra2-1.006/names.csv at 392e904; list in the commit message.
 
 ## Native linked libraries (tested development versions)
 

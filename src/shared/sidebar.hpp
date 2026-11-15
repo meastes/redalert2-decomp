@@ -346,7 +346,7 @@ public:
 
     static SBGadgetClass Background;                    // 0x00AB9718
     static ShapeButtonClass unknown_button_ab96b8;      // 0x00AB96B8
-    static ShapeButtonClass unknown_button_abcc58;      // 0x00ABCC58
+    static ShapeButtonClass Upgrade;      // 0x00ABCC58
     static ShapeButtonClass unknown_buttons_ab9508[4];  // 0x00AB9508
     static ShapeButtonClass unknown_button_abcbe8;      // 0x00ABCBE8
     static ShapeButtonClass unknown_button_abccc0;      // 0x00ABCCC0

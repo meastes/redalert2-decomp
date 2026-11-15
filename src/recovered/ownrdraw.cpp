@@ -5380,7 +5380,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 	RECT disp_rect;
 	Window_Rect_In_Main_Client(window, &disp_rect);
 
-	bool in_focus = unknown_flag_a40d28;
+	bool in_focus = GameInFocus;
 
 	bool is_paint = false;
 	if (message == 0xf) {
@@ -5394,7 +5394,7 @@ LRESULT __stdcall unknown_control_proc_5ee460(HWND window, UINT message, WPARAM 
 
 	if (in_focus == true && !was_in_focus) {
 		InvalidateRect(MainWindow, 0, 0);
-		in_focus = unknown_flag_a40d28;
+		in_focus = GameInFocus;
 	}
 	was_in_focus = in_focus;
 
@@ -7150,7 +7150,7 @@ float __fastcall unknown_5fe130(int value)
 int __fastcall unknown_text_draw_005fe1b0(unsigned int color, BitFontClass *font, Rect const &area, wchar_t const *text,
     int length, int x_alignment, int y_alignment, Surface *surface, int unknown9)
 {
-    if (!unknown_flag_a40d28) return 0;
+    if (!GameInFocus) return 0;
     if (!surface) surface = AlternateSurface;
     unsigned int pixel = (((unsigned char)color >> (unsigned char)unknown_shift_852fbc) << unknown_shift_852fb8)
         | (((unsigned char)((unsigned short)color >> 8) >> (unsigned char)unknown_shift_852fcc) << unknown_shift_852fc8)
@@ -8207,7 +8207,7 @@ int __fastcall unknown_controlled_dialog_6011a0(int resource,DialogProc procedur
     WWKeyboard->Clear();
     while(!control->unknown_slot2()&&!control->unknown_slot4()) {
         if(unknown_6000d0())break;
-        unknown_517370(false);
+        Title_Screen_Restore(false);
     }
     unknown_dialog_5ff6e0(window);
     return (int)control->Get_Window_00601180();

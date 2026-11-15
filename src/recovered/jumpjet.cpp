@@ -264,7 +264,7 @@ void __stdcall JumpjetLocomotionClass::Move_To(CoordStruct to)
 
 void __stdcall JumpjetLocomotionClass::Stop_Moving()
 {
-    if (unknown_a40774 == 0 && unknown_48) {
+    if (ScenarioInit == 0 && unknown_48) {
         if (unknown_3c != unknown_geometry_l && unknown_4c != 0 && unknown_88) {
             LinkedTo->Clear_Occupy_Bit(unknown_3c);
             unknown_88 = false;

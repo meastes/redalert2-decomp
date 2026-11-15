@@ -124,7 +124,7 @@ VeinholeMonsterClass::VeinholeMonsterClass(::Cell const *cell) :
         return;
     }
     VeinholeMonsters.Add(this);
-    if (unknown_a40774 == 0) {
+    if (ScenarioInit == 0) {
         for (int y = -1; y <= 1; y++) {
             for (int x = -1; x <= 1; x++) {
                 CellClass *spot = &Map[*cell + ::Cell(x, y)];
@@ -422,11 +422,11 @@ int VeinholeMonsterClass::Take_Damage(int *damage, int distance, WarheadTypeClas
 // cell, no occupier list and the same level as the cell (+0x11B).
 #include "shared/crt_memory.hpp"
 
-extern int unknown_a40774;
+extern int ScenarioInit;
 
 bool __fastcall VeinholeMonsterClass::Can_Monster_Go_Here(::Cell const &cell)
 {
-    if (unknown_a40774 > 0) {
+    if (ScenarioInit > 0) {
         return true;
     }
     for (int index = VeinholeMonsters.Count() - 1; index >= 0; index--) {
@@ -762,7 +762,7 @@ void VeinholeMonsterClass::Destroy_Monster()
     }
     Build_Shrinking_Queue();
     Map.Update_Cell_Zone(CellID);
-    Map.Unknown_00566340(CellID);
+    Map.Update_Cell_Subzones(CellID);
     IsDead = true;
 }
 
