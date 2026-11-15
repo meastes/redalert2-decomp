@@ -84,7 +84,7 @@ bool active = false;             // taken when a game starts or loads
 const bool stats = getenv("RA2_NATIVE_HD_STATS") != nullptr;
 struct Stats { long renders, blits, pixels, shown, mismatched, drops; } counts = {0, 0, 0, 0, 0, 0};
 // Time spent on the 2x work (microseconds; RA2_NATIVE_HD_STATS logs it per frame).
-long long busy_us = 0;
+long long busy_us = 0, stage_us[4] = {0, 0, 0, 0};   // all; passes, blits, copies, overlay
 long long now_us()
 {
     struct timespec t;
@@ -92,8 +92,15 @@ long long now_us()
     return (long long)t.tv_sec * 1000000 + t.tv_nsec / 1000;
 }
 struct Timed {
+    int stage;
     long long start = now_us();
-    ~Timed() { busy_us += now_us() - start; }
+    explicit Timed(int s) : stage(s) {}
+    ~Timed()
+    {
+        long long d = now_us() - start;
+        busy_us += d;
+        stage_us[stage] += d;
+    }
 };
 
 // A surface's 2x image: hd (2w x 2h) and, per 1x pixel, the 1x value it was made for.
@@ -103,19 +110,65 @@ struct Layer {
     Buf<uint16_t> hd, stamp;
     Buf<uint8_t> valid;
     int x0 = 0, y0 = 0, x1 = 0, y1 = 0;      // the box holding every valid pixel (empty: x0 >= x1)
+    // The areas holding valid pixels (the box is their union): a few units' rectangles, so copies and
+    // the host's overlay work over them, not over the whole box between them.
+    enum { kAreas = 64 };
+    int areas = 0, area[kAreas][4];
     bool empty() const { return x0 >= x1 || y0 >= y1; }
     void clear_box()
     {
-        for (int y = y0; y < y1; ++y) memset(&valid[(size_t)y * w + x0], 0, x1 - x0);
+        for (int k = 0; k < areas; ++k)
+            for (int y = area[k][1]; y < area[k][3]; ++y) memset(&valid[(size_t)y * w + area[k][0]], 0, area[k][2] - area[k][0]);
+        areas = 0;
         x0 = y0 = x1 = y1 = 0;
     }
     void grow(int x, int y, int xe, int ye)
     {
-        if (empty()) { x0 = x; y0 = y; x1 = xe; y1 = ye; return; }
-        if (x < x0) x0 = x;
-        if (y < y0) y0 = y;
-        if (xe > x1) x1 = xe;
-        if (ye > y1) y1 = ye;
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (xe > w) xe = w;
+        if (ye > h) ye = h;
+        if (x >= xe || y >= ye) return;
+        if (empty()) { x0 = x; y0 = y; x1 = xe; y1 = ye; }
+        else {
+            if (x < x0) x0 = x;
+            if (y < y0) y0 = y;
+            if (xe > x1) x1 = xe;
+            if (ye > y1) y1 = ye;
+        }
+        // Into an area it overlaps or touches, else a new one; when they run out, the box.
+        for (int k = 0; k < areas; ++k) {
+            int *a = area[k];
+            if (x <= a[2] && xe >= a[0] && y <= a[3] && ye >= a[1]) {
+                if (x < a[0]) a[0] = x;
+                if (y < a[1]) a[1] = y;
+                if (xe > a[2]) a[2] = xe;
+                if (ye > a[3]) a[3] = ye;
+                return;
+            }
+        }
+        if (areas == kAreas) {
+            areas = 1;
+            area[0][0] = x0; area[0][1] = y0; area[0][2] = x1; area[0][3] = y1;
+            return;
+        }
+        int *a = area[areas++];
+        a[0] = x; a[1] = y; a[2] = xe; a[3] = ye;
+    }
+    // The copied area (x, y, xe, ye) loses its valid pixels; areas wholly inside it go.
+    void drop(int x, int y, int xe, int ye)
+    {
+        int kept = 0;
+        for (int k = 0; k < areas; ++k) {
+            int *a = area[k];
+            int ax = x > a[0] ? x : a[0], ay = y > a[1] ? y : a[1], bx = xe < a[2] ? xe : a[2], by = ye < a[3] ? ye : a[3];
+            for (int row = ay; row < by && ax < bx; ++row) memset(&valid[(size_t)row * w + ax], 0, bx - ax);
+            if (a[0] >= x && a[1] >= y && a[2] <= xe && a[3] <= ye) continue;
+            if (kept != k) memcpy(area[kept], a, sizeof area[0]);
+            ++kept;
+        }
+        areas = kept;
+        if (!areas) x0 = y0 = x1 = y1 = 0;
     }
 };
 Layer *layers[16];
@@ -243,19 +296,10 @@ void copy_layer(Surface &dest, int dx, int dy, Surface &source, int sx, int sy, 
 {
     Layer *dl = live(&dest), *sl = live(&source);
     if (!sl && !dl) return;
-    Timed timed;
-    if (dl) {
-        // The copied area takes the source's: what the destination had there goes.
-        int ax = dx > dl->x0 ? dx : dl->x0, ay = dy > dl->y0 ? dy : dl->y0;
-        int bx = dx + w < dl->x1 ? dx + w : dl->x1, by = dy + h < dl->y1 ? dy + h : dl->y1;
-        for (int y = ay; y < by; ++y)
-            if (bx > ax) memset(&dl->valid[(size_t)y * dl->w + ax], 0, bx - ax);
-        if (ax <= dl->x0 && ay <= dl->y0 && bx >= dl->x1 && by >= dl->y1) dl->x0 = dl->y0 = dl->x1 = dl->y1 = 0;
-    }
+    Timed timed(2);
+    if (dl) dl->drop(dx, dy, dx + w, dy + h);     // the copied area takes the source's
     if (!sl) return;
-    int ax = sx > sl->x0 ? sx : sl->x0, ay = sy > sl->y0 ? sy : sl->y0;
-    int bx = sx + w < sl->x1 ? sx + w : sl->x1, by = sy + h < sl->y1 ? sy + h : sl->y1;
-    if (ax >= bx || ay >= by) return;
+    if (sx + w <= sl->x0 || sx >= sl->x1 || sy + h <= sl->y0 || sy >= sl->y1) return;
     Pixels sp, dp;
     if (!lock(source, sp)) return;
     if (!lock(dest, dp)) {
@@ -269,25 +313,35 @@ void copy_layer(Surface &dest, int dx, int dy, Surface &source, int sx, int sy, 
         return;
     }
     int ox = dx - sx, oy = dy - sy;
-    bool any = false;
-    for (int y = ay; y < by; ++y) {
-        int ty = y + oy;
-        if (ty < 0 || ty >= dl->h) continue;
-        for (int x = ax; x < bx; ++x) {
-            int tx = x + ox;
-            if (tx < 0 || tx >= dl->w) continue;
-            size_t si = (size_t)y * sl->w + x;
-            if (!sl->valid[si] || sl->stamp[si] != sp.at(x, y)) continue;
-            size_t di = (size_t)ty * dl->w + tx;
-            dl->valid[di] = 1;
-            dl->stamp[di] = dp.at(tx, ty);
-            for (int k = 0; k < 4; ++k)
-                dl->hd[(size_t)(2 * ty + (k >> 1)) * (dl->w * 2) + 2 * tx + (k & 1)] =
-                    sl->hd[(size_t)(2 * y + (k >> 1)) * (sl->w * 2) + 2 * x + (k & 1)];
-            any = true;
+    for (int k = 0; k < sl->areas; ++k) {
+        int *a = sl->area[k];
+        int ax = sx > a[0] ? sx : a[0], ay = sy > a[1] ? sy : a[1];
+        int bx = sx + w < a[2] ? sx + w : a[2], by = sy + h < a[3] ? sy + h : a[3];
+        if (ax + ox < 0) ax = -ox;
+        if (ay + oy < 0) ay = -oy;
+        if (bx + ox > dl->w) bx = dl->w - ox;
+        if (by + oy > dl->h) by = dl->h - oy;
+        if (ax >= bx || ay >= by) continue;
+        bool any = false;
+        for (int y = ay; y < by; ++y) {
+            int ty = y + oy;
+            for (int x = ax; x < bx; ++x) {
+                size_t si = (size_t)y * sl->w + x;
+                if (!sl->valid[si] || sl->stamp[si] != sp.at(x, y)) continue;
+                int tx = x + ox;
+                size_t di = (size_t)ty * dl->w + tx;
+                dl->valid[di] = 1;
+                dl->stamp[di] = dp.at(tx, ty);
+                size_t s0 = (size_t)(2 * y) * (sl->w * 2) + 2 * x, d0 = (size_t)(2 * ty) * (dl->w * 2) + 2 * tx;
+                dl->hd[d0] = sl->hd[s0];
+                dl->hd[d0 + 1] = sl->hd[s0 + 1];
+                dl->hd[d0 + dl->w * 2] = sl->hd[s0 + sl->w * 2];
+                dl->hd[d0 + dl->w * 2 + 1] = sl->hd[s0 + sl->w * 2 + 1];
+                any = true;
+            }
         }
+        if (any) dl->grow(ax + ox, ay + oy, bx + ox, by + oy);
     }
-    if (any) dl->grow(ax + ox, ay + oy, bx + ox, by + oy);
     dest.Unlock();
     source.Unlock();
 }
@@ -341,7 +395,7 @@ void Native_Hd_Voxel_Passes(Rect const &rect, Vector3 const &center, UnknownVoxe
 {
     Surface *grid = VoxelDrawSystem::Get_Surface();
     if (!active || !grid) return;
-    Timed timed;
+    Timed timed(0);
     Layer *l = make(grid);
     if (!l || l->w != 256 || l->h != 256 || l->bpp != 1) return;
     l->clear_box();
@@ -387,10 +441,7 @@ void Native_Hd_Voxel_Passes(Rect const &rect, Vector3 const &center, UnknownVoxe
             l->valid[i] = 1;
         }
     }
-    l->x0 = x0;
-    l->y0 = y0;
-    l->x1 = x1;
-    l->y1 = y1;
+    l->grow(x0, y0, x1, y1);
     ++counts.renders;
 }
 
@@ -426,7 +477,7 @@ bool __fastcall Bit_Blit(Surface &dest, Rect const &destwindow, Rect const &dest
     if (ax >= bx || ay >= by || dest.Bytes_Per_Pixel() > 2)
         return Bit_Blit_Core_Native(dest, destwindow, destarea, source, sourcewindow, sourcearea, blitter, depth, ramp_index,
                                     alpha, unknown);
-    Timed timed;
+    Timed timed(1);
     int ox = dx - sx, oy = dy - sy;            // source to destination
     int w = bx - ax, h = by - ay;
     // The destination before the blit.
@@ -462,48 +513,79 @@ bool __fastcall Bit_Blit(Surface &dest, Rect const &destwindow, Rect const &dest
     src_row.resize((size_t)W2 * 2);
     dst_row.resize((size_t)W2 * 2);
     static Buf<uint16_t> out;
+    static Buf<unsigned char> chg;
     out.resize((size_t)W2 * 2 * h);
-    for (int Y = 0; Y < 2 * h; ++Y) {
-        int sY = 2 * ay + Y, dY = 2 * (ay + oy) + Y;
-        unsigned short *zrow = row_start(DepthBuffer, ax + ox, dY >> 1, w, keep_depth);
-        unsigned short *arow = row_start(AlphaBuffer, ax + ox, dY >> 1, w, keep_alpha);
-        for (int X = 0; X < W2; ++X) {
-            uint16_t sv = hd_at(sl, sp, 2 * ax + X, sY);
-            if (sbpp == 1) src_row[X] = (unsigned char)sv;
-            else ((uint16_t *)src_row.data())[X] = sv;
-            int yb = (dY >> 1) - (ay + oy), xb = ((2 * (ax + ox) + X) >> 1) - (ax + ox);
-            uint16_t dv = before[(size_t)yb * w + xb];
-            if (dl0) {
-                // The destination's own 2x pixel counted only if it was for the value before this blit.
-                int x1 = (2 * (ax + ox) + X) >> 1, y1 = dY >> 1;
-                size_t i = (size_t)y1 * dl0->w + x1;
-                bool counted = x1 >= dl0->x0 && x1 < dl0->x1 && y1 >= dl0->y0 && y1 < dl0->y1 && dl0->valid[i]
-                               && dl0->stamp[i] == before[(size_t)yb * w + xb];
-                dv = counted ? dl0->hd[(size_t)dY * (dl0->w * 2) + 2 * (ax + ox) + X] : before[(size_t)yb * w + xb];
+    chg.resize((size_t)w * h);
+    int SW = sl->w, DW = dl0 ? dl0->w : 0;
+    for (int y = 0; y < h; ++y) {
+        // This 1x row's 2x pixels, source and destination (as they were), for both 2x rows: a layer's
+        // 2x pixel where it still counts for the 1x value, else the 1x value.
+        int sy1 = ay + y, dy1 = ay + oy + y;
+        const unsigned char *s1 = sp.base + (size_t)sy1 * sp.stride + (size_t)ax * sbpp;
+        const uint16_t *b1 = &before[(size_t)y * w];
+        bool sin = sy1 >= sl->y0 && sy1 < sl->y1;
+        bool din = dl0 && dy1 >= dl0->y0 && dy1 < dl0->y1;
+        for (int half = 0; half < 2; ++half) {
+            unsigned char *srow8 = src_row.data();
+            uint16_t *srow16 = (uint16_t *)src_row.data();
+            const uint16_t *shd = &sl->hd[(size_t)(2 * sy1 + half) * (SW * 2) + 2 * ax];
+            const unsigned char *sval = &sl->valid[(size_t)sy1 * SW + ax];
+            const uint16_t *sst = &sl->stamp[(size_t)sy1 * SW + ax];
+            for (int x = 0; x < w; ++x) {
+                uint16_t v = sbpp == 1 ? s1[x] : ((const uint16_t *)s1)[x];
+                uint16_t a = v, b = v;
+                int gx = ax + x;
+                if (sin && gx >= sl->x0 && gx < sl->x1 && sval[x] && sst[x] == v) {
+                    a = shd[2 * x];
+                    b = shd[2 * x + 1];
+                }
+                if (sbpp == 1) { srow8[2 * x] = (unsigned char)a; srow8[2 * x + 1] = (unsigned char)b; }
+                else { srow16[2 * x] = a; srow16[2 * x + 1] = b; }
             }
-            if (dbpp == 1) dst_row[X] = (unsigned char)dv;
-            else ((uint16_t *)dst_row.data())[X] = dv;
+            unsigned char *drow8 = dst_row.data();
+            uint16_t *drow16 = dbpp == 2 ? &out[(size_t)(2 * y + half) * W2] : nullptr;
+            const uint16_t *dhd = din ? &dl0->hd[(size_t)(2 * dy1 + half) * (DW * 2) + 2 * (ax + ox)] : nullptr;
+            const unsigned char *dval = din ? &dl0->valid[(size_t)dy1 * DW + ax + ox] : nullptr;
+            const uint16_t *dst_ = din ? &dl0->stamp[(size_t)dy1 * DW + ax + ox] : nullptr;
+            for (int x = 0; x < w; ++x) {
+                uint16_t v = b1[x], a = v, b = v;
+                int gx = ax + ox + x;
+                if (din && gx >= dl0->x0 && gx < dl0->x1 && dval[x] && dst_[x] == v) {
+                    a = dhd[2 * x];
+                    b = dhd[2 * x + 1];
+                }
+                if (dbpp == 1) { drow8[2 * x] = (unsigned char)a; drow8[2 * x + 1] = (unsigned char)b; }
+                else { drow16[2 * x] = a; drow16[2 * x + 1] = b; }
+            }
+            void *target = dbpp == 2 ? (void *)drow16 : (void *)drow8;
+            unsigned short *zrow = row_start(DepthBuffer, ax + ox, dy1, w, keep_depth);
+            unsigned short *arow = row_start(AlphaBuffer, ax + ox, dy1, w, keep_alpha);
+            blitter.BlitForward(target, src_row.data(), W2, -1, zrow, arow, alpha, 0);
+            row_restore(DepthBuffer, zrow, keep_depth, W2);
+            row_restore(AlphaBuffer, arow, keep_alpha, W2);
+            if (dbpp == 1) {
+                uint16_t *o = &out[(size_t)(2 * y + half) * W2];
+                for (int X = 0; X < W2; ++X) o[X] = drow8[X];
+            }
         }
-        blitter.BlitForward(dst_row.data(), src_row.data(), W2, -1, zrow, arow, alpha, 0);
-        row_restore(DepthBuffer, zrow, keep_depth, W2);
-        row_restore(AlphaBuffer, arow, keep_alpha, W2);
-        for (int X = 0; X < W2; ++X)
-            out[(size_t)Y * W2 + X] = dbpp == 1 ? dst_row[X] : ((uint16_t *)dst_row.data())[X];
+        // Which 1x pixels the blit changed.
+        const unsigned char *d1 = dp.base + (size_t)dy1 * dp.stride + (size_t)(ax + ox) * dbpp;
+        for (int x = 0; x < w; ++x) {
+            uint16_t v = dbpp == 1 ? d1[x] : ((const uint16_t *)d1)[x];
+            chg[(size_t)y * w + x] = v != b1[x];
+        }
     }
     // The pixels the 1x blit changed, and transparent ones beside them, take their 2x pixels.
     bool any = false;
     int gx0 = 1 << 30, gy0 = 1 << 30, gx1 = -1, gy1 = -1;
-    auto changed = [&](int x, int y) {
-        if (x < 0 || y < 0 || x >= w || y >= h) return false;
-        return dp.at(ax + ox + x, ay + oy + y) != before[(size_t)y * w + x];
-    };
+    auto changed = [&](int x, int y) { return x >= 0 && y >= 0 && x < w && y < h && chg[(size_t)y * w + x]; };
     for (int y = 0; y < h; ++y) {
         int ty = ay + oy + y;
         if (ty < 0 || ty >= dl->h) continue;
         for (int x = 0; x < w; ++x) {
             int tx = ax + ox + x;
             if (tx < 0 || tx >= dl->w) continue;
-            bool take = changed(x, y);
+            bool take = chg[(size_t)y * w + x];
             if (!take && sp.at(ax + x, ay + y) == 0)
                 take = changed(x - 1, y) || changed(x + 1, y) || changed(x, y - 1) || changed(x, y + 1);
             if (!take) continue;
@@ -546,31 +628,51 @@ void Native_Hd_Copied(Surface &dest, Rect const &destrect, Surface &source, Rect
 
 // The host's overlay (platform/sdl/host.cpp): the screen's 2x pixels that still count in the picture
 // it shows (pixels: the 16-bit screen, w x h, pitch in bytes) written opaque into argb (2w x 2h,
-// 0xAARRGGBB), the box in 1x pixels returned in box (x, y, w, h); 0 when there is nothing (HD off,
-// or no 2x pixels on the screen). The caller clears what it wrote before.
-extern "C" int ra2_hd_overlay(const void *pixels, int pitch, int w, int h, uint32_t *argb, int box[4])
+// 0xAARRGGBB), the rest of each area transparent with the picture's colour (a filtering scale then
+// blends the overlay's edge with the right colour). The areas written (1x pixels: x, y, w, h) go into
+// areas (at most max; *count of them); 0 when there is nothing (HD off, or no 2x pixels on the
+// screen). The caller clears the areas it was given before.
+extern "C" int ra2_hd_overlay(const void *pixels, int pitch, int w, int h, uint32_t *argb, int (*areas)[4], int max, int *count)
 {
+    *count = 0;
     if (!active || !unknown_surface_839950) return 0;
-    Timed timed;
+    Timed timed(3);
     Layer *l = live(unknown_surface_839950);
     if (!l || l->w != w || l->h != h || l->bpp != 2) return 0;
     int W = 2 * w;
     long shown = 0, mismatched = 0;
-    for (int y = l->y0; y < l->y1; ++y) {
-        const uint16_t *row = (const uint16_t *)((const unsigned char *)pixels + (size_t)y * pitch);
-        for (int x = l->x0; x < l->x1; ++x) {
-            size_t i = (size_t)y * w + x;
-            if (!l->valid[i] || l->stamp[i] != row[x]) continue;
-            for (int k = 0; k < 4; ++k) {
-                uint16_t c = l->hd[(size_t)(2 * y + (k >> 1)) * W + 2 * x + (k & 1)];
-                unsigned r = (c >> 11) & 31, g = (c >> 5) & 63, b = c & 31;
-                argb[(size_t)(2 * y + (k >> 1)) * W + 2 * x + (k & 1)] =
-                    0xFF000000u | ((r << 3 | r >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (b << 3 | b >> 2);
+    for (int k = 0; k < l->areas && *count < max; ++k) {
+        int *a = l->area[k];
+        for (int y = a[1]; y < a[3]; ++y) {
+            const uint16_t *row = (const uint16_t *)((const unsigned char *)pixels + (size_t)y * pitch);
+            uint32_t *out0 = argb + (size_t)(2 * y) * W, *out1 = out0 + W;
+            for (int x = a[0]; x < a[2]; ++x) {
+                size_t i = (size_t)y * w + x;
+                uint16_t c = row[x];
+                bool show = l->valid[i] && l->stamp[i] == c;
+                if (!show) {
+                    unsigned r = (c >> 11) & 31, g = (c >> 5) & 63, b = c & 31;
+                    uint32_t clear = ((r << 3 | r >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (b << 3 | b >> 2);
+                    out0[2 * x] = out0[2 * x + 1] = out1[2 * x] = out1[2 * x + 1] = clear;
+                    continue;
+                }
+                const uint16_t *h0 = &l->hd[(size_t)(2 * y) * W + 2 * x], *h1 = h0 + W;
+                uint16_t q[4] = {h0[0], h0[1], h1[0], h1[1]};
+                uint32_t *o[4] = {&out0[2 * x], &out0[2 * x + 1], &out1[2 * x], &out1[2 * x + 1]};
+                for (int k2 = 0; k2 < 4; ++k2) {
+                    unsigned r = (q[k2] >> 11) & 31, g = (q[k2] >> 5) & 63, b = q[k2] & 31;
+                    *o[k2] = 0xFF000000u | ((r << 3 | r >> 2) << 16) | ((g << 2 | g >> 4) << 8) | (b << 3 | b >> 2);
+                }
+                // The 2x group's top-left pixel is the 1x render's own (pass 0): it must be the 1x pixel.
+                if (q[0] != c) ++mismatched;
+                ++shown;
             }
-            // The 2x group's top-left pixel is the 1x render's own (pass 0): it must be the 1x pixel.
-            if (l->hd[(size_t)(2 * y) * W + 2 * x] != row[x]) ++mismatched;
-            ++shown;
         }
+        areas[*count][0] = a[0];
+        areas[*count][1] = a[1];
+        areas[*count][2] = a[2] - a[0];
+        areas[*count][3] = a[3] - a[1];
+        ++*count;
     }
     // A flicker: a picture showing fewer than half the 2x unit pixels of the one before (from at
     // least 2,000), the units falling back to 1x for a picture.
@@ -581,14 +683,12 @@ extern "C" int ra2_hd_overlay(const void *pixels, int pitch, int w, int h, uint3
     static long long busy_before = 0;
     if (stats && ++calls % 100 == 0) {
         fprintf(stderr, "hd-vehicles: renders %ld blits %ld pixels %ld; shown %ld, mismatched %ld; 2x work %.2f ms a picture; "
-                "drops %ld\n", counts.renders, counts.blits, counts.pixels, shown, mismatched, (busy_us - busy_before) / 100000.0,
-                counts.drops);
+                "drops %ld (passes %.2f, blits %.2f, copies %.2f, overlay %.2f)\n", counts.renders, counts.blits, counts.pixels, shown,
+                mismatched, (busy_us - busy_before) / 100000.0, counts.drops, stage_us[0] / 100000.0, stage_us[1] / 100000.0,
+                stage_us[2] / 100000.0, stage_us[3] / 100000.0);
         busy_before = busy_us;
+        stage_us[0] = stage_us[1] = stage_us[2] = stage_us[3] = 0;
     }
-    box[0] = l->x0;
-    box[1] = l->y0;
-    box[2] = l->x1 - l->x0;
-    box[3] = l->y1 - l->y0;
     return shown > 0;
 }
 
