@@ -585,3 +585,96 @@ void SidebarClass::StripClass::Draw_It(bool complete)
 		LastSlid = Slid;
 	}
 }
+
+bool SidebarClass::StripClass::Recalc(void)
+{
+	int ok;
+
+	if (Debug_Map || !BuildableCount) {
+		return(false);
+	}
+
+	bool scroll = false;
+	int max_visible = Strip_Rows() * 2;	// NATIVE: YR's strips show two cameos a row (the RA2 twin, RA2 0x006802D0)
+	BuildType * unshifted = new BuildType[max_visible];
+
+	for (int i = 0; i < max_visible; i++) {
+		if (i + TopIndex * 2 < BuildableCount) {
+			unshifted[i] = Buildables[i + TopIndex * 2];
+		}
+	}
+
+	/*
+	**	Sweep through all objects listed in the sidebar. If any of those object can
+	**	not be created -- even in theory -- then they must be removed form the sidebar and
+	**	any current production must be abandoned.
+	*/
+	bool redraw = false;
+	for (int index = 0; index < BuildableCount; index++) {
+		TechnoTypeClass const * tech = Fetch_Techno_Type(Buildables[index].BuildableType, Buildables[index].BuildableID);
+		if (tech != NULL) {
+			BuildingClass const * who = tech->Who_Can_Build_Me(true, false, false, PlayerPtr);
+			ok = who != NULL && who->House->Can_Build(tech, true, true);
+		} else {
+			if ((unsigned)Buildables[index].BuildableID < (unsigned)PlayerPtr->SuperWeapon.Count()) {
+				ok = PlayerPtr->SuperWeapon[Buildables[index].BuildableID]->Is_Present();
+			} else {
+				ok = false;
+			}
+		}
+
+		if (!ok) {
+			for (int i = 0; i < max_visible; i++) {
+				if (unshifted[i] == Buildables[index]) {
+					unshifted[i] = BuildType(0, RTTI_NONE);
+				}
+			}
+
+			/*
+			**	Removes this entry from the list.
+			*/
+			if (BuildableCount > 1 && index < BuildableCount-1) {
+				memmove(&Buildables[index], &Buildables[index+1], sizeof(Buildables[0])*((BuildableCount-index)-1));
+			}
+			redraw = true;
+			scroll = true;
+			Buildables[BuildableCount-1].Factory = NULL;
+			IsToRedraw = true;
+			BuildableCount--;
+			index--;
+		}
+	}
+
+	if (scroll) {
+		bool got_old = false;
+		bool got_new = false;
+
+		int oldpos;
+		for (oldpos = 0; oldpos < max_visible; oldpos++) {
+			if (unshifted[oldpos] != BuildType(0, RTTI_NONE)) {
+				got_old = true;
+				break;
+			}
+		}
+
+		int newpos;
+		if (got_old && BuildableCount != 0) {
+			for (newpos = 0; newpos < BuildableCount; newpos++) {
+				if (Buildables[newpos] == unshifted[oldpos]) {
+					got_new = true;
+					break;
+				}
+			}
+		}
+
+		if (got_old && got_new) {
+			TopIndex = (newpos - oldpos) / 2;	// NATIVE: YR's TopIndex counts rows
+			TopIndex = MAX(0, MIN(TopIndex, (BuildableCount - max_visible + 1) / 2));
+		} else {
+			TopIndex = 0;
+		}
+	}
+
+	delete[] unshifted;
+	return(redraw);
+}

@@ -684,6 +684,22 @@
    "file": "src/drive.cpp",
    "append": "drive_native.inc",
    "why": "DriveLocomotionClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/voc.cpp",
+   "old": "DAT_00B1D3A4 = FUN_004074D0(200, 60);",
+   "new": "DAT_00B1D3A4 = FUN_004074D0(200, sizeof(SoundNode));   // NATIVE: 60 is VC6's sizeof(SoundNode)",
+   "why": "The positional-sound pool's item size is the 32-bit SoundNode's 60 bytes; the native SoundNode is larger and overran its neighbours' links (lane Y3)."
+  },
+  {
+   "file": "src/house.cpp",
+   "append": "house_native.inc",
+   "why": "HouseClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/queue.cpp",
+   "append": "queue_native.inc",
+   "why": "Execute_DoList (FUN_0064C380) is unmatched in the YR tree; TibSun's text as a native draft (lane Y3)."
   }
  ]
 }
