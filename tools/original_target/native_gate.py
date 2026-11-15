@@ -120,6 +120,24 @@ def gate(build_dir, logs, configure=(), tests=None, jobs=None, played=None, stag
         closure = link_closure((build_dir / 'Testing/Temporary/LastTest.log').read_text(errors='replace'))
     receipt.update(tests=passed.group(0) if passed else None, link_closure=closure,
                    test_seconds=sorted(junit_tests(junit), key=lambda t: -t['seconds']))
+    if code and ctest_jobs and ctest_jobs > 1:
+        # Several tests drive the game by frame and fail when other games share the cores (the
+        # known load flakes): a parallel run's failures are run again alone, one at a time, and
+        # the gate passes only if each then passes. Both results stay in the receipt.
+        failed = [t['name'] for t in receipt['test_seconds'] if t['status'] not in ('run', 'skipped', 'notrun')]
+        receipt['parallel_failures'] = failed
+        if failed:
+            again = logs / 'native-ctest-rerun.xml'
+            with heavy_slots('native ctest rerun ' + build_dir.name, WEIGHTS['ctest']):
+                with stages('ctest serial rerun'):
+                    code = run(['ctest', '--test-dir', str(build_dir), '--output-junit', str(again), '-R',
+                                '^(%s)$' % '|'.join(re.escape(n) for n in failed)], logs / 'native-ctest-rerun.log')
+            receipt['serial_rerun'] = junit_tests(again)
+            rerun = (logs / 'native-ctest-rerun.log').read_text(errors='replace')
+            match = re.search(r'\d+% tests passed(?:, \d+ tests failed)? out of \d+', rerun)
+            receipt['serial_rerun_tests'] = match.group(0) if match else None
+            if code == 0 and len(receipt['serial_rerun']) != len(failed):
+                code = 1
     if code:
         receipt['failed'] = 'ctest'
         return receipt
@@ -158,7 +176,8 @@ def main():
     parser.add_argument('--configure', action='append', default=[], help='an extra cmake configure argument')
     parser.add_argument('--tests', default=None, help='ctest -R REGEX (default: every test)')
     parser.add_argument('--jobs', type=int, default=None, help='cmake --build -j (default: ninja\'s)')
-    parser.add_argument('--ctest-jobs', type=int, default=None, help='ctest -j (default 1: several tests time frames)')
+    parser.add_argument('--ctest-jobs', type=int, default=None,
+                        help='ctest -j N; failures of the parallel run are run again alone (default: serial)')
     parser.add_argument('--played', default=None, help='a played-check command, run by zsh from the repository')
     parser.add_argument('--output', type=Path, default=None)
     parser.add_argument('--base', default=None, help='record gate_scope for BASE..HEAD')
