@@ -218,6 +218,29 @@ class SpecFormTests(unittest.TestCase):
             text = pattern.sub(replacement, text)
         self.assertEqual(text, 'extern int VideoModeWidth; x = VideoModeHeight + my_unknown_8523e0;')
 
+    def test_bare_prefix_keys_follow_both_forms(self):
+        import apply_rename
+        catalog = dict(regions=[dict(entry=0x5C7570, symbol='?Unknown_005c7570@@YIXPAUHWND__@@@Z',
+                                     symbol_prefix='?Unknown_005c7570', references={'?Unknown_005c7570': 0x5C7570},
+                                     relocations=[])])
+        saved = apply_rename.SYMBOLS
+        apply_rename.SYMBOLS = Path(tempfile.mkdtemp()) / 'symbols.json'
+        apply_rename.SYMBOLS.write_text('{"symbols": []}')
+        try:
+            renames = {}
+            apply_rename.global_rules({'global_renames': [{'old': 'Unknown_005c7570', 'new': 'Refresh_Dialog'}]},
+                                      catalog, renames, {})
+            self.assertEqual(renames, {'?Unknown_005c7570@@YIXPAUHWND__@@@Z': '?Refresh_Dialog@@YIXPAUHWND__@@@Z',
+                                       '?Unknown_005c7570': '?Refresh_Dialog'})
+            # as an overload: the bare prefix bound at the row's address becomes the new full name
+            overloads = {}
+            apply_rename.function_rules({'function_renames': [{'old': 'Unknown_005c7570', 'new': 'Refresh_Dialog',
+                                                               'at': '005c7570'}]}, catalog, {}, overloads)
+            self.assertEqual(apply_rename.overload_name(overloads, '?Unknown_005c7570', 0x5C7570),
+                             '?Refresh_Dialog@@YIXPAUHWND__@@@Z')
+        finally:
+            apply_rename.SYMBOLS = saved
+
     def test_function_renames_refuse_a_member_or_a_missing_row(self):
         import apply_rename
         with self.assertRaises(SystemExit):
