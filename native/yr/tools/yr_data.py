@@ -96,6 +96,7 @@ def main():
     ap.add_argument('--host', nargs='*', default=[])
     ap.add_argument('--gen', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--aliases', type=Path, help='yr_aliases.py output: address names bound elsewhere (no storage here)')
     ap.add_argument('--system-libs', nargs='*', default=[])
     ap.add_argument('--frameworks', nargs='*', default=[])
     a = ap.parse_args()
@@ -106,6 +107,10 @@ def main():
     missing, _ = link_closure.missing_symbols(paths, system=system)
     rows = link_closure.classify(missing)
     known = known_addresses()
+    bound = set()
+    if a.aliases and a.aliases.exists():
+        bound = {l.split('\t')[0] for l in a.aliases.read_text().splitlines() if l and not l.startswith(('#', 'alias\t'))}
+    rows = [r for r in rows if r['symbol'] not in bound]
     demangled = {r['symbol']: r['name'] for r in rows}
     wanted = []
     for r in rows:
