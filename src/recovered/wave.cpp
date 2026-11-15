@@ -440,7 +440,7 @@ HRESULT __stdcall WaveClass::GetClassID(GUID *clsid)
 
 bool WaveClass::Unlimbo(CoordStruct const *coord, int dir)
 {
-    if (unknown_flag_a40958 && unknown_76 && !unknown_74) {
+    if (GameActive && unknown_76 && !unknown_74) {
         if (unknown_a40774 == 0 && Can_Enter_Cell(&Map[*coord], -1, coord->Z, 0, 1) != 0) {
             return false;
         }
@@ -467,7 +467,7 @@ bool WaveClass::Unlimbo(CoordStruct const *coord, int dir)
 
 bool WaveClass::Limbo()
 {
-    if (unknown_flag_a40958 && !unknown_76) {
+    if (GameActive && !unknown_76) {
         unknown_slot54(1);
         Mark(0);
         Map.Remove(this);

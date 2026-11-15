@@ -4,8 +4,8 @@
     "id": "population-4342",
     "inventory_sha256": "e44a5103f96f828553c158a703572725dc927b2dc2c936b8543884d4d5f1d707",
     "gaps_sha256": "d6127909d40f3ec17894ccd1b80caa77ad3452e4982d4df473ecaa74ab3790bb",
-    "historical_population_sha256": "25d2ff9aff39b89a28c4dd1627c7a45879d1ab6ca21d4d347972cdeb7b403194",
-    "historical_acceptance_sha256": "65c32867325527e31d6dddcc28f063d6890b11b81a8d26bdee95298aebcabd02"
+    "historical_population_sha256": "f5c1b24c8dfed75508d8ac8b2ae95ce7dd0fa297946917c1fa729c8546563ec7",
+    "historical_acceptance_sha256": "edbd3beffba7366a0face3acde6796af75031931bfe3a55a85af43ee1ae4fde1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4566,7 +4566,7 @@
     "?unknown_empty_wide_839d4c@@3PAGA": 8625484,
     "?unknown_empty_wide_839d4c@@3QBGB": 8625484,
     "?unknown_events_section_7ada58@@3PBDB": 8051288,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?unknown_func_491d10@UnknownHouseCounter@@QAEHH@Z": 4791568,
     "?unknown_func_4e4ef0@HouseClass@@QAEXXZ": 5132016,
     "?unknown_func_4e5160@HouseClass@@QAEPAVBuildingClass@@XZ": 5132640,
@@ -6209,7 +6209,7 @@
     "?Set_Broadcast_Address@UDPInterfaceClass@@UAEXPADG@Z": 7783056,
     "?WriteTo@UDPInterfaceClass@@UAEXPAXH0H_NEG@Z": 7784800,
     "?Protocol_Event_Message@UDPInterfaceClass@@UAEIH@Z": 7787504,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?unknown_func_6c0110@TeamTypeClass@@QBEXH@Z": 7078160,
     "?unknown_int_839630@@3HA": 8623664,
     "?unknown_drawer_8323cc@@3PAVConvertClass@@A": 8594380,

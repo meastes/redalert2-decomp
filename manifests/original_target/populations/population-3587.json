@@ -4,8 +4,8 @@
     "id": "population-3587",
     "inventory_sha256": "43585fc3843c1bc6e223929c9444ba605bfad1987e2c553c71d3e51a8e76ec18",
     "gaps_sha256": "b08d99b09e47d8a9d814e3315468c4a4ea5229531507e74f3fd8d431df014680",
-    "historical_population_sha256": "77d6cab7333375c0043192b2d606bff7bcf9e315430e8b214e2092f12c16e358",
-    "historical_acceptance_sha256": "7481ddcd56646aea9d46994faac776040a32b2d1d405d65bff42119aea79452b"
+    "historical_population_sha256": "ff7fe7f9ece87e41323c506ba8b8eb627be599cc2c84cf3e19d1d30842e2c359",
+    "historical_acceptance_sha256": "c64dd7001cc06a792cc8502c55fb4fa28bf3ba0ce50d93ad33a0282ee8bef90a"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3501,7 +3501,7 @@
     "?unknown_slot24@MapClass@@UAEXXZ": 5538960,
     "??0UnknownBulletData@@QAE@XZ": 5041648,
     "?Construct@BulletClass@@QAEXPAVBulletTypeClass@@PAVAbstractClass@@PAVTechnoClass@@HPAVWarheadTypeClass@@H_N@Z": 4584688,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Occupy_List@BulletClass@@UAEPBVCell@@H@Z": 4585104,
     "?Mark@BulletClass@@UAE_NH@Z": 4585200,
     "?unknown_slot116@BulletClass@@UAEHXZ": 4591680,
@@ -3838,7 +3838,7 @@
     "??_7TagClass@@6BINoticeSink@@@": 8046300,
     "??_7TagClass@@6BINoticeSource@@@": 8046292,
     "??0TriggerClass@@QAE@PAVTriggerTypeClass@@@Z": 7262752,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?Mark_To_Delete@TagClass@@QAEXXZ": 7027904,
     "?Find_Or_Make@TagClass@@SIPAV1@PAVTagTypeClass@@@Z": 7028016,
     "?Get_Cell@TagClass@@QBE?AVCell@@XZ": 7028096,

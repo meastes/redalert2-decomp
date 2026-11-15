@@ -6337,7 +6337,7 @@ bool MapClass::Unknown_00559000(Cell const & cell)
 // forgets it (0x0047A340), and the tag leaves the tag list 0x00866238.
 
 // The tag list (0x00866238; as TagClass's destructor 0x006B39F0 declares it).
-extern DynamicVectorClass<TagClass *> unknown_tags_866238;
+extern DynamicVectorClass<TagClass *> MapTags;
 
 void MapClass::Detach(AbstractClass *target, bool all)
 {
@@ -6353,7 +6353,7 @@ void MapClass::Detach(AbstractClass *target, bool all)
         unknown_dummy_cell_a6f9f8.unknown_47a340(target);
     }
     if (target->Kind_Of() == 0x2C) {
-        unknown_tags_866238.Delete((TagClass *)target);
+        MapTags.Delete((TagClass *)target);
     }
 }
 

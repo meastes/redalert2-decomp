@@ -164,7 +164,7 @@ TeamClass::TeamClass(TeamTypeClass *type, HouseClass *owner, int arg3) :
 // releases its members and tag, leaves the lists and deletes a transient
 // team type.
 
-extern bool unknown_flag_a40958;            // 0x00A40958
+extern bool GameActive;            // 0x00A40958
 extern DynamicVectorClass<AbstractClass *> AbstractTypePtrTracker;
 extern DynamicVectorClass<AbstractClass *> NeuronPtrTracker;
 
@@ -182,7 +182,7 @@ TeamClass::~TeamClass()
     if (Owner != 0 && Class != 0 && Class->IsBaseDefense) {
         Owner->unknown_555c--;
     }
-    if (unknown_flag_a40958 && Class != 0) {
+    if (GameActive && Class != 0) {
         while (Member != 0) {
             Remove(Member, -1, 0);
         }
@@ -298,11 +298,11 @@ void TeamClass::AI()
     }
     if (Member == 0 && (IsHasBeen || (unknown_game_mode_a3d298 != 0 && Frame - unknown_50 > Rules->DissolveUnfilledTeamDelay))) {
         if (TargetNotAssigned) {
-            for (int index = 0; index < unknown_tags_866160.Count(); index++) {
-                TagClass *tag = unknown_tags_866160[index];
+            for (int index = 0; index < LogicTags.Count(); index++) {
+                TagClass *tag = LogicTags[index];
                 if (tag->Spring(0x17, 0, unknown_geometry_k)) {
                     index--;
-                    if (unknown_tags_866160.Count() == 0) {
+                    if (LogicTags.Count() == 0) {
                         break;
                     }
                 }
@@ -500,7 +500,7 @@ void TeamClass::unknown_func_6b88b0()
 // force's total; a team that never had members is deleted when its last
 // member is gone.
 
-extern DynamicVectorClass<TagClass *> unknown_tags_866160;      // 0x00866160
+extern DynamicVectorClass<TagClass *> LogicTags;      // 0x00866160
 
 bool TeamClass::unknown_func_6b8bb0()
 {
@@ -536,9 +536,9 @@ bool TeamClass::unknown_func_6b8bb0()
         unknown_34 = 0;
         if (IsHasBeen) {
             if (TargetNotAssigned) {
-                for (int index = unknown_tags_866160.Count() - 1; index >= 0; index--) {
-                    TagClass *tag = unknown_tags_866160[index];
-                    if (tag->Spring(0x17, 0, unknown_geometry_k, 0, 0) && unknown_tags_866160.Count() == 0) {
+                for (int index = LogicTags.Count() - 1; index >= 0; index--) {
+                    TagClass *tag = LogicTags[index];
+                    if (tag->Spring(0x17, 0, unknown_geometry_k, 0, 0) && LogicTags.Count() == 0) {
                         break;
                     }
                 }

@@ -461,10 +461,10 @@ void ScrollClass::Message_Handler(HWND window, unsigned &message, unsigned &wpar
     if (!TacticalActive) {
         return;
     }
-    if (!unknown_flag_a40d04 && !Debug_Map) {
+    if (!ScenarioActive && !Debug_Map) {
         return;
     }
-    if (!unknown_flag_a40958 || TacticalMap == 0 || WWMouse == 0) {
+    if (!GameActive || TacticalMap == 0 || WWMouse == 0) {
         return;
     }
     if (unknown_flag_a40d44 && message != 0x215) {
@@ -561,7 +561,7 @@ void ScrollClass::Scroll_Coast(Point2D const &xy)
         0x3D, 0x3E, 0x40, 0x3F, 0x42, 0x3D, 0x41, 0x3D, 0x44, 0x45, 0x3D, 0x3D, 0x43, 0x3D, 0x3D, 0x3D
     };
 
-    if (!unknown_flag_a40958) {
+    if (!GameActive) {
         return;
     }
     if (!TacticalActive && !Debug_Map) {

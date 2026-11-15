@@ -985,7 +985,7 @@ void __cdecl CopyProtection_Shutdown_00491b00();
 
 void __cdecl Prog_End()
 {
-    unknown_flag_a40958 = false;
+    GameActive = false;
     if (unknown_grfxtxt_shape_a41674) {
         delete unknown_grfxtxt_shape_a41674;
         unknown_grfxtxt_shape_a41674 = 0;

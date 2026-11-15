@@ -130,25 +130,25 @@ void Focus_Restore()
             static_cast<DSurface *>(HiddenSurface)->Restore_Check();
         }
         if (unknown_surface_839964 != 0) {
-            if (((DSurface *)unknown_surface_839964)->Restore_Check() && (!unknown_flag_a40d04 || Frame > 0x10)) {
+            if (((DSurface *)unknown_surface_839964)->Restore_Check() && (!ScenarioActive || Frame > 0x10)) {
                 unknown_surface_839964->Fill(0);
             }
         }
         if (unknown_surface_839944 != 0) {
-            if (((DSurface *)unknown_surface_839944)->Restore_Check() && (!unknown_flag_a40d04 || Frame > 0x10)) {
+            if (((DSurface *)unknown_surface_839944)->Restore_Check() && (!ScenarioActive || Frame > 0x10)) {
                 unknown_surface_839944->Fill(0);
             }
         }
         if (SidebarSurface != 0) {
             if (((DSurface *)SidebarSurface)->Restore_Check()) {
                 unknown_flag_8373c3 = true;
-                if (!unknown_flag_a40d04 || Frame > 0x10) {
+                if (!ScenarioActive || Frame > 0x10) {
                     SidebarSurface->Fill(0);
                 }
             }
         }
         if (unknown_surface_839950 != 0) {
-            if (((DSurface *)unknown_surface_839950)->Restore_Check() && (!unknown_flag_a40d04 || Frame > 0x10)) {
+            if (((DSurface *)unknown_surface_839950)->Restore_Check() && (!ScenarioActive || Frame > 0x10)) {
                 unknown_surface_839950->Fill_Rect(unknown_window_839640, 0);
             }
         }
@@ -193,7 +193,7 @@ LRESULT WINAPI Windows_Procedure(HWND window, UINT message, WPARAM wparam, LPARA
     case 0xf:
         if (unknown_int_a40d48 == 0 && (unknown_flag_a40d28 == true || unknown_flag_851cb0 == true)
             && WWMouse && unknown_surface_839950 && HiddenSurface && unknown_surface_839964) {
-            if (unknown_flag_a40d04 == true) {
+            if (ScenarioActive == true) {
                 Unknown_004E0C90(WWMouse->Is_Captured(), unknown_surface_839964, 0);
                 Map.Unknown_0067D420(true);
                 ValidateRect(window, 0);

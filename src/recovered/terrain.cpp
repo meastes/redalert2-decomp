@@ -88,7 +88,7 @@ TerrainClass::~TerrainClass()
 {
     Unknown_006ECB90(this, true);
     Terrains.Delete(this);
-    if (unknown_flag_a40958 && Class != 0) {
+    if (GameActive && Class != 0) {
         unknown_7d = true;
         TerrainClass::Limbo();
     }

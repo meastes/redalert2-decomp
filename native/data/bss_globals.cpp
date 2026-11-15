@@ -260,7 +260,6 @@ __asm__(".globl _unknown_flag_00866250\n.set _unknown_flag_00866250, _player_res
 alignas(16) unsigned char ra2_bss_0203[40] __asm__("_unknown_list_00a35cdc");  // 0x00A35CDC unknown_list_00a35cdc
 alignas(16) unsigned char ra2_bss_0204[56] __asm__("_unknown_list_00a35d0c");  // 0x00A35D0C unknown_list_00a35d0c
 alignas(16) unsigned char ra2_bss_0205[16] __asm__("_LogicTriggerID");  // 0x00A35D44 LogicTriggerID (?LogicTriggerID@@3HA)
-__asm__(".globl _unknown_tag_position_a35d44\n.set _unknown_tag_position_a35d44, _LogicTriggerID\n");  // same address: unknown_tag_position_a35d44
 alignas(16) unsigned char ra2_bss_0206[40] __asm__("_unknown_list_00a35d64");  // 0x00A35D64 unknown_list_00a35d64
 alignas(16) unsigned char ra2_bss_0207[16] __asm__("_player_aborts_a35db0");  // 0x00A35DB0 player_aborts_a35db0 (?player_aborts_a35db0@@3_NA)
 __asm__(".globl _unknown_a35db0\n.set _unknown_a35db0, _player_aborts_a35db0\n");  // same address: unknown_a35db0
@@ -273,7 +272,7 @@ __asm__(".globl _DAT_00a35db4\n.set _DAT_00a35db4, _global_6bc210_a35db4\n");  /
 __asm__(".globl _unknown_player_a35db4\n.set _unknown_player_a35db4, _global_6bc210_a35db4\n");  // same address: unknown_player_a35db4
 __asm__(".globl _unknown_player_house_a35db4\n.set _unknown_player_house_a35db4, _global_6bc210_a35db4\n");  // same address: unknown_player_house_a35db4
 alignas(16) unsigned char ra2_bss_0210[16] __asm__("_unknown_buffer_a35e20");  // 0x00A35E20 unknown_buffer_a35e20 (?unknown_buffer_a35e20@@3PAVBuffer@@A)
-alignas(16) unsigned char ra2_bss_0211[16] __asm__("_unknown_tag_position_a35e24");  // 0x00A35E24 unknown_tag_position_a35e24 (?unknown_tag_position_a35e24@@3HA)
+alignas(16) unsigned char ra2_bss_0211[16] __asm__("_MapTriggerID");  // 0x00A35E24 MapTriggerID (?MapTriggerID@@3HA)
 alignas(16) unsigned char ra2_bss_0212[256] __asm__("_unknown_scenario_name_a35ea8");  // 0x00A35EA8 unknown_scenario_name_a35ea8 (?unknown_scenario_name_a35ea8@@3PADA)
 alignas(16) unsigned char ra2_bss_0213[16] __asm__("_unknown_CellCount_a35f28");  // 0x00A35F28 unknown_CellCount_a35f28 (?unknown_CellCount_a35f28@@3HA)
 alignas(16) unsigned char ra2_bss_0214[16] __asm__("_unknown_a3d23c");  // 0x00A3D23C unknown_a3d23c (?unknown_a3d23c@@3HA)
@@ -302,7 +301,7 @@ alignas(16) unsigned char ra2_bss_0231[16] __asm__("_unknown_a40774");  // 0x00A
 __asm__(".globl _unknown_team_creating_a40774\n.set _unknown_team_creating_a40774, _unknown_a40774\n");  // same address: unknown_team_creating_a40774
 alignas(16) unsigned char ra2_bss_0232[16] __asm__("_unknown_special_a40920");  // 0x00A40920 unknown_special_a40920 (?unknown_special_a40920@@3VSpecialClass@@A)
 alignas(16) unsigned char ra2_bss_0233[16] __asm__("_GameActive_00a40958");  // 0x00A40958 GameActive_00a40958
-__asm__(".globl _unknown_flag_a40958\n.set _unknown_flag_a40958, _GameActive_00a40958\n");  // same address: unknown_flag_a40958
+__asm__(".globl _GameActive\n.set _GameActive, _GameActive_00a40958\n");  // same address: GameActive
 alignas(16) unsigned char ra2_bss_0234[16] __asm__("_unknown_placing_a40b32");  // 0x00A40B32 unknown_placing_a40b32
 alignas(16) unsigned char ra2_bss_0235[16] __asm__("_unknown_radio_param_a40be0");  // 0x00A40BE0 unknown_radio_param_a40be0 (?unknown_radio_param_a40be0@@3PAVAbstractClass@@A)
 alignas(16) unsigned char ra2_bss_0236[16] __asm__("_unknown_target_scan_a40be4");  // 0x00A40BE4 unknown_target_scan_a40be4 (?unknown_target_scan_a40be4@@3HA)
@@ -310,8 +309,8 @@ alignas(16) unsigned char ra2_bss_0237[16] __asm__("_unknown_sound_enabled_a40c1
 alignas(16) unsigned char ra2_bss_0238[32] __asm__("_unknown_a40c38");  // 0x00A40C38 unknown_a40c38 (?unknown_a40c38@@3HA)
 alignas(16) unsigned char ra2_bss_0239[16] __asm__("_player_loses_a40c78");  // 0x00A40C78 player_loses_a40c78 (?player_loses_a40c78@@3_NA)
 __asm__(".globl _unknown_flag_a40c78\n.set _unknown_flag_a40c78, _player_loses_a40c78\n");  // same address: unknown_flag_a40c78
-alignas(16) unsigned char ra2_bss_0240[16] __asm__("_unknown_flag_a40d04");  // 0x00A40D04 unknown_flag_a40d04 (?unknown_flag_a40d04@@3_NA)
-__asm__(".globl _unknown_session_a40d04\n.set _unknown_session_a40d04, _unknown_flag_a40d04\n");  // same address: unknown_session_a40d04
+alignas(16) unsigned char ra2_bss_0240[16] __asm__("_ScenarioActive");  // 0x00A40D04 ScenarioActive (?ScenarioActive@@3_NA)
+__asm__(".globl _unknown_session_a40d04\n.set _unknown_session_a40d04, _ScenarioActive\n");  // same address: unknown_session_a40d04
 alignas(16) unsigned char ra2_bss_0241[16] __asm__("_unknown_flag_a40d05");  // 0x00A40D05 unknown_flag_a40d05 (?unknown_flag_a40d05@@3_NA)
 alignas(16) unsigned char ra2_bss_0242[16] __asm__("_Debug_MotionCapture");  // 0x00A40D09 Debug_MotionCapture (?Debug_MotionCapture@@3_NA)
 alignas(16) unsigned char ra2_bss_0243[16] __asm__("_unknown_allow_mode_toggle_a40d0b");  // 0x00A40D0B unknown_allow_mode_toggle_a40d0b (?unknown_allow_mode_toggle_a40d0b@@3_NA)

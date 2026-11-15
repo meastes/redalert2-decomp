@@ -116,7 +116,7 @@ VoxelAnimClass::~VoxelAnimClass()
         unknown_f0->Delete_Me();
         unknown_f0 = 0;
     }
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         Limbo();
     }
     unknown_fc.Unknown_00406070();

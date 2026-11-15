@@ -271,7 +271,7 @@ static void Queue_AI_Normal()
         Queue_Record();
     }
     if (!Execute_DoList(1, unknown_player_a35db4->Type->House, 0, 0, 0)) {
-        unknown_flag_a40958 = false;
+        GameActive = false;
         return;
     }
     Clean_DoList(0);
@@ -290,12 +290,12 @@ static void Queue_Playback()
     if (WWKeyboard->Check()) {
         key = WWKeyboard->Get();
         if (key == 0x1B || (unknown_flags_a3f600 & 4)) {
-            unknown_flag_a40958 = false;
+            GameActive = false;
             return;
         }
     }
     if ((unknown_flags_a3f600 & 4) && ::Frame > 0 && (unknown_mouse_x_a76b70 != WWMouse->Get_Mouse_X() || unknown_mouse_y_a76c78 != WWMouse->Get_Mouse_Y())) {
-        unknown_flag_a40958 = false;
+        GameActive = false;
         return;
     }
     unknown_mouse_x_a76b70 = WWMouse->Get_Mouse_X();
@@ -339,7 +339,7 @@ static void Queue_Playback()
         ok = 0;
     }
     if (!ok) {
-        unknown_flag_a40958 = false;
+        GameActive = false;
         return;
     }
 
@@ -351,7 +351,7 @@ static void Queue_Playback()
         base_house = 0;
     }
     if (!Execute_DoList(max_houses, base_house, 0, 0, 0)) {
-        unknown_flag_a40958 = false;
+        GameActive = false;
         return;
     }
     Clean_DoList(0);
@@ -516,7 +516,7 @@ static void __fastcall Stop_Game_00623b00(bool cancelled)
 {
     unknown_a3d8c8=0;
     unknown_a3d8cc=0;
-    unknown_flag_a40958=false;
+    GameActive=false;
     if(unknown_ab62dc)Unknown_0059DA00();
     if(unknown_game_mode_a3d298==4) {
         unknown_flag_abd500=true;
@@ -4030,7 +4030,7 @@ void __fastcall Unknown_0062E6E0(EventClass *event)
         unknown_counter_a3fabc--;
         unknown_a3d8c8 = 0;
         unknown_a3d8cc = 0;
-        unknown_flag_a40958 = false;
+        GameActive = false;
         if (unknown_ab62dc) {
             Unknown_0059DA00();
         }

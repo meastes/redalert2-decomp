@@ -4,8 +4,8 @@
     "id": "population-3659",
     "inventory_sha256": "eb37a402c589b1feb8b8c69da9878dccb02456c5f53dc92b9cd1d6fb1af681f1",
     "gaps_sha256": "129efb8d8e0b6c491692c9fa0a0b38f438b46256157b893b2c51b50e716aa5c3",
-    "historical_population_sha256": "5fb36a062e5041c55b8e93e93729cf95120a062f5d5234a2f28d68ecc6504290",
-    "historical_acceptance_sha256": "65e314f3365a5f38e53826d0cf0e06ed7059c0a22f7ed08a1ff05cb84b9487dd"
+    "historical_population_sha256": "26a517f172b24037ee4746b236a226862bb8f530e3342042cd11279044d909dc",
+    "historical_acceptance_sha256": "44b6a65c0a1aa083a3ff464965134018c9f0418eea37b48e62177091361e5ea6"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5733,7 +5733,7 @@
     "?Unlock@DSurface@@UAE_NXZ": 4894272,
     "?Set_Mission@ScriptClass@@QAE_NH@Z": 6719760,
     "?Layer@DisplayClass@@2PAVLayerClass@@A": 8725880,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Find_By_ID_Or_Name@TeamTypeClass@@SIPAV1@PBD@Z": 7074400,
     "??0ParasiteClass@@QAE@XZ": 6316448,
     "??_7ParasiteClass@@6BIPersistStream@@@": 8027288,
@@ -5764,7 +5764,7 @@
     "?Find_By_Name@ScriptTypeClass@@SIPAV1@PBD@Z": 6721312,
     "??_GScriptClass@@UAEPAXI@Z": 6722128,
     "??_GScriptTypeClass@@UAEPAXI@Z": 6722320,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?unknown_func_6bd990@TeamClass@@QAEXH@Z": 7068048,
     "?TMission_unknown_6bc1e0@TeamClass@@QAEXABVScriptMissionClass@@_N@Z": 7061984,
     "?TMission_unknown_6bc250@TeamClass@@QAEXABVScriptMissionClass@@_N@Z": 7062096,

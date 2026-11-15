@@ -459,7 +459,7 @@ void ParasiteClass::Detach(AbstractClass *target, bool all)
         return;
     }
     if (target == unknown_28) {
-        if (!unknown_flag_a40d04) {
+        if (!ScenarioActive) {
             unknown_28 = 0;
             return;
         }

@@ -4780,7 +4780,7 @@ int __stdcall Wonline_Options_Dialog_00749b50(HWND window,UINT message,WPARAM wp
     if(result) return result;
     switch(message) {
     case 2:
-        unknown_flag_a40958=true;
+        GameActive=true;
         return 0;
     case 0xf:
         Unknown_005FEE70(window);
@@ -4835,7 +4835,7 @@ int __stdcall Wonline_Options_Dialog_00749b50(HWND window,UINT message,WPARAM wp
         case 0x63a: {
             OwnerDraw::unknown_5e5150(window,false);
             unknown_5159b0(0,true);
-            unknown_flag_a40958=false;
+            GameActive=false;
             SoundControlsDialog dialog;
             dialog.Run_00688CD0();
             ShowWindow(window,5);

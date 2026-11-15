@@ -212,9 +212,9 @@ void __fastcall Main_Options_Apply(HWND window)
 
 void __fastcall Main_Options_Dialog()
 {
-    bool game_flag = unknown_flag_a40958;
+    bool game_flag = GameActive;
     int result;
-    unknown_flag_a40958 = false;
+    GameActive = false;
     for (;;) {
         unknown_options_a6ec38 = Options;
         result = -1;
@@ -255,7 +255,7 @@ void __fastcall Main_Options_Dialog()
                 continue;
             default:
                 Options.Save_Settings();
-                unknown_flag_a40958 = game_flag;
+                GameActive = game_flag;
                 return;
         }
     }

@@ -190,7 +190,7 @@ UnitClass::~UnitClass()
         unknown_5c4->unknown_4b25c0();
         unknown_5c4 = 0;
     }
-    if (unknown_flag_a40958 && Type != 0) {
+    if (GameActive && Type != 0) {
         if (House->Can_Build(Type, 0, 0) == -1) {
             House->unknown_144 = true;
         }

@@ -4824,7 +4824,7 @@ extern "C" unsigned char ra2_place_1914[] __asm__("_player_aborts_a35db0");
 extern "C" unsigned char ra2_place_1915[] __asm__("_player_wins_a35db1");
 extern "C" unsigned char ra2_place_1916[] __asm__("_global_6bc210_a35db4");
 extern "C" unsigned char ra2_place_1917[] __asm__("_unknown_buffer_a35e20");
-extern "C" unsigned char ra2_place_1918[] __asm__("_unknown_tag_position_a35e24");
+extern "C" unsigned char ra2_place_1918[] __asm__("_MapTriggerID");
 extern "C" unsigned char ra2_place_1919[] __asm__("_unknown_scenario_name_a35ea8");
 extern "C" unsigned char ra2_place_1920[] __asm__("_unknown_CellCount_a35f28");
 extern "C" unsigned char ra2_place_1921[] __asm__("_unknown_a3d23c");
@@ -4853,7 +4853,7 @@ extern "C" unsigned char ra2_place_1943[] __asm__("_unknown_target_scan_a40be4")
 extern "C" unsigned char ra2_place_1944[] __asm__("_unknown_sound_enabled_a40c18");
 extern "C" unsigned char ra2_place_1945[] __asm__("_unknown_a40c38");
 extern "C" unsigned char ra2_place_1946[] __asm__("_player_loses_a40c78");
-extern "C" unsigned char ra2_place_1947[] __asm__("_unknown_flag_a40d04");
+extern "C" unsigned char ra2_place_1947[] __asm__("_ScenarioActive");
 extern "C" unsigned char ra2_place_1948[] __asm__("_unknown_flag_a40d05");
 extern "C" unsigned char ra2_place_1949[] __asm__("_Debug_MotionCapture");
 extern "C" unsigned char ra2_place_1950[] __asm__("_unknown_allow_mode_toggle_a40d0b");

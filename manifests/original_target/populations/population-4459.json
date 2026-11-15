@@ -4,8 +4,8 @@
     "id": "population-4459",
     "inventory_sha256": "3d0d879b3bbcfad1e039304ec20ce8983c620d6d0be785e6d612ec3a0db2bf12",
     "gaps_sha256": "3bc11a59e2e7e183a808a8ee4646c49fbd78008bccd07ec23c0bd1639291718f",
-    "historical_population_sha256": "1723c200160ad08494c9ccdf934b3525bde193a2712a9259b1a3b8fe7e35dc91",
-    "historical_acceptance_sha256": "97cfb7a2590116ca67e0d019664515e15adf60bf1b2068fc8b4ee8e06807896f"
+    "historical_population_sha256": "e11ce4d1a2094668c906f377d6e6d07e48c82e0286359977f75f2a769ff040ba",
+    "historical_acceptance_sha256": "9beae980bffc04a1c261bedfcd586ceaffbb1ac26666937836f851d8750b2985"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6408,7 +6408,7 @@
     "?unknown_surface_83995c@@3PAVSurface@@A": 8624476,
     "?Debug_Map@@3_NA": 10751251,
     "?unknown_slot23@MapClass@@UAEXXZ": 5538768,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?Voc_Name@@YIPBDH@Z": 7424512,
     "?As_TechnoType@TargetClass@@QBEPAVTechnoTypeClass@@XZ": 7036192,
     "?unknown_flag_83740c@@3_NA": 8614924,
@@ -6432,7 +6432,7 @@
     "?Set_Broadcast_Address@UDPInterfaceClass@@UAEXPADG@Z": 7783056,
     "?WriteTo@UDPInterfaceClass@@UAEXPAXH0H_NEG@Z": 7784800,
     "?Protocol_Event_Message@UDPInterfaceClass@@UAEIH@Z": 7787504,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?unknown_func_6c0110@TeamTypeClass@@QBEXH@Z": 7078160,
     "?Input@GadgetClass@@UAEHXZ": 5042992,
     "?Step@SliderClass@@UAEHH@Z": 6835184,

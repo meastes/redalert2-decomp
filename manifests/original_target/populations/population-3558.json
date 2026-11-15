@@ -4,8 +4,8 @@
     "id": "population-3558",
     "inventory_sha256": "bcd83cb9d5dafdc822a3242b49b298e078061a3079c1a808ff3fcc7feee9dddf",
     "gaps_sha256": "c25d9d00be2a126b3ade741e658572510bf4dae4273585c8349e69666e9a8523",
-    "historical_population_sha256": "f3ca48cbb3cb6a99d6f32a8ef0b61459e51f7f2cb9116364f55982a2cb62605f",
-    "historical_acceptance_sha256": "bb90800fc6e1e422ce8b3c8b6cbf4e3ff69963e6a81df18ffb5f13b8d64036a3"
+    "historical_population_sha256": "fafcbd63a317dc5fe4b9361394ca1623688d3b2ee246230df0d2597a2e4b3cfa",
+    "historical_acceptance_sha256": "e2533b7c50a89f18ca3fab0e4e7b407fef16e6562348403b9750d9c59ea80144"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3935,7 +3935,7 @@
     "?unknown_slot22@MapClass@@UAEXXZ": 5538672,
     "?unknown_slot23@MapClass@@UAEXXZ": 5538768,
     "?unknown_slot24@MapClass@@UAEXXZ": 5538960,
-    "?unknown_flag_a40958@@3_NA": 10750296,
+    "?GameActive@@3_NA": 10750296,
     "?In_Which_Layer@BulletClass@@UBEHXZ": 4594672,
     "?Find_Index@SuperWeaponTypeClass@@SIHPBD@Z": 6944656,
     "?Find_Index@VoxClass@@SIHPBD@Z": 7431744,
@@ -4003,7 +4003,7 @@
     "?Write_Scenario_INI@TagTypeClass@@SIXAAVCCINIClass@@@Z": 7031280,
     "__imp__wsprintfA": 7972004,
     "?Detach@TriggerTypeClass@@UAEXPAVAbstractClass@@_N@Z": 7267008,
-    "?unknown_flag_a40d04@@3_NA": 10751236,
+    "?ScenarioActive@@3_NA": 10751236,
     "?Detach@TagClass@@UAEXPAVAbstractClass@@_N@Z": 7028800,
     "?Read_INI@TEventClass@@QAEXXZ": 7235840,
     "??0TActionClass@@QAE@XZ": 7000944,

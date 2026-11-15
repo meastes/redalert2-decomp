@@ -429,7 +429,7 @@ BuildingClass::~BuildingClass()
     unknown_44cfd0(-2);
     Type->Free_Buildup();
     unknown_4397c0();
-    if (unknown_flag_a40958 && Type && Type->CloakGenerator) {
+    if (GameActive && Type && Type->CloakGenerator) {
         unknown_5bb = -1;
         if (!unknown_5bc) {
             unknown_5bc = Type->CloakRadiusInCells;
@@ -441,11 +441,11 @@ BuildingClass::~BuildingClass()
     if (unknown_452800() != -1 || unknown_452860() != -1) {
         House->Update_Present_Super_Weapons();
     }
-    if (unknown_flag_a40958) {
+    if (GameActive) {
         if (Strength != unknown_43c) {
             House->unknown_5668 = true;
         }
-        if (unknown_flag_a40958 && Type) {
+        if (GameActive && Type) {
             if (House) {
                 House->Tracking_Remove(this);
             }
@@ -2863,7 +2863,7 @@ bool BuildingClass::Limbo()
                 break;
             }
         }
-        if (!unknown_flag_a40958) {
+        if (!GameActive) {
             result = true;
             goto fence;
         }

@@ -139,6 +139,9 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   Stop_Ingame_Movie, Has_Ingame_Movies, Movie_Audio_Resume/Suspend, MovieAudioSuspended, Movie_Create,
   Play_Movie_Simple, SidebarMovieX/Y, HiddenSurface, AlternateSurface, TacticalActive; names.csv) and
   Stop_Ingame_Movie's call of Movie_Audio_Resume in place of its inline copy, in src/recovered/movie.cpp.
+  Adopted 2026-11-14 (lane M1, names and comments only): from src/tag.cpp at 392e904 (OpenTS copyright line) the
+  globals LogicTags, MapTags, LogicTriggerID (merging the second spelling of 0x00A35D44), MapTriggerID,
+  GameActive and ScenarioActive (names.csv) and the function comment blocks, in src/recovered/tag.cpp.
 
 ## Native linked libraries (tested development versions)
 

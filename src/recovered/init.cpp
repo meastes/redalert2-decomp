@@ -1166,7 +1166,7 @@ top:
         int selection;
         bool process = true;
 
-        unknown_flag_a40958 = true;
+        GameActive = true;
         unknown_player_a35db4 = 0;
         DoList.Init();
         OutList.Init();

@@ -681,10 +681,10 @@ void ObjectClass::Mark_For_Redraw()
 // Existing ObjectClass removal interface, diagnostic only.
 // Existing shape-file header supports a unit's own shared empty rectangle.
 // Keep the actual Rect initializer; do not suppress emitted startup output.
-extern bool unknown_flag_a40958;
+extern bool GameActive;
 bool ObjectClass::Limbo()
 {
-    if (!unknown_flag_a40958 || unknown_76) return false;
+    if (!GameActive || unknown_76) return false;
     Unselect();
     unknown_slot54(true);
     Mark(0);
@@ -718,7 +718,7 @@ bool ObjectClass::Limbo()
 
 // ObjectClass placement005D3890, original824+8; private typed candidate.
 // Interface/source types remain explicit compatible hypotheses.
-extern bool unknown_flag_a40958;
+extern bool GameActive;
 extern int unknown_a40774;
 static inline void Object_Placement_Add_Point(Point2D &point, Point2D const &offset)
 {
@@ -729,7 +729,7 @@ static inline void Object_Placement_Add_Point(Point2D &point, Point2D const &off
 
 bool ObjectClass::Unlimbo(CoordStruct const *coord, int direction)
 {
-    if (!unknown_flag_a40958 || !unknown_76 || unknown_74) return false;
+    if (!GameActive || !unknown_76 || unknown_74) return false;
     if (!unknown_a40774 && Can_Enter_Cell(&Map[*coord], -1, -1, 0, 0))
         return false;
     unknown_76 = false;

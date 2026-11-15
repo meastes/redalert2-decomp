@@ -1886,7 +1886,7 @@ void SessionClass::Unknown_00672BB0()
 // Pauses for a dialog once (+0x3080 records it); see the declaration.
 void SessionClass::Unknown_00672DE0()
 {
-    if (!unknown_3080 && unknown_flag_a40958) {
+    if (!unknown_3080 && GameActive) {
         unknown_3080 = true;
         if (unknown_game_speed_7f3230 == -1) {
             unknown_game_speed_7f3230 = Options.GameSpeed;

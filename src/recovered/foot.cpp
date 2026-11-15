@@ -167,14 +167,14 @@ FootClass::FootClass(NoInitClass const &noinit) :
 
 
 // FootClass::~FootClass() (0x004C2CB0)
-// Leaves its team (only while unknown_flag_a40958 is set) and both lists,
+// Leaves its team (only while GameActive is set) and both lists,
 // deletes the owned object at +0x588 and stops the sound controller; the
 // member destructors release the locomotor and the two vectors.
 #include "shared/parasite.hpp"
 
 FootClass::~FootClass()
 {
-    if (Team != 0 && unknown_flag_a40958) {
+    if (Team != 0 && GameActive) {
         Team->Remove(this, -1, 0);
     }
     unknown_FootClass_list_00865f38.Delete(this);
@@ -1690,8 +1690,8 @@ void FootClass::unknown_slot93(int why)
                 }
             }
 
-            for (unknown_tag_position_a35e24 = 0; unknown_tag_position_a35e24 < unknown_tags_866238.Count(); unknown_tag_position_a35e24++) {
-                tag = unknown_tags_866238[unknown_tag_position_a35e24];
+            for (MapTriggerID = 0; MapTriggerID < MapTags.Count(); MapTriggerID++) {
+                tag = MapTags[MapTriggerID];
                 if (tag != 0) {
                     if (tag->Is_Enters_Zone()) {
                         if (Map.Unknown_0054F7C0(tag->Get_Cell(), Coord_Cell(unknown_slot19(0)), Techno_Type_Class()->MovementZone, ((UnknownCellClass *)&Map[tag->Get_Cell()])->Flags >> 8 & 1, Is_Moving_Onto_Bridge(0), false)) {
@@ -2064,7 +2064,7 @@ void FootClass::Detach(AbstractClass *target, bool all)
     if (Team == target) {
         Team = 0;
     }
-    if (unknown_580 == target && (unknown_580->Strength == 0 || !unknown_flag_a40d04)) {
+    if (unknown_580 == target && (unknown_580->Strength == 0 || !ScenarioActive)) {
         unknown_580 = 0;
     }
     if (unknown_580 != 0 && unknown_580->Strength > 0) {

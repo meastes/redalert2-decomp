@@ -70,12 +70,12 @@ FactoryClass::FactoryClass() :
 }
 
 
-extern bool unknown_flag_a40958;
+extern bool GameActive;
 FactoryClass::~FactoryClass()
 {
     Unknown_006ECB90(this, true);
     Factories.Delete(this);
-    if (unknown_flag_a40958) Abandon_Production_004B97C0();
+    if (GameActive) Abandon_Production_004B97C0();
     ObjectPtrTracker.Delete(this);
 }
 
