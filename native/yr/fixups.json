@@ -403,6 +403,11 @@
    "file": "src/progress2.cpp",
    "append": "progress_native.inc",
    "why": "ProgressScreenClass::Draw_Player (0x00643720) is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
+  },
+  {
+   "file": "src/palette.cpp",
+   "append": "palette_native.inc",
+   "why": "FUN_006267A0 (0x006267A0, the scheme library's theater change) is unmatched in the YR tree; a native draft from gamemd.exe's code (lane Y3)."
   }
  ]
 }
