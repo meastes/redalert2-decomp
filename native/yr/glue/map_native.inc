@@ -234,3 +234,80 @@ void MapClass::Set_Map_Dimensions(Rect const & rect, bool reset_cells, int cell_
 	new(&BlubCell) CellClass;
 	delete (void *)cells_base; /// operator delete is called directly here.
 }
+
+// -------------------------------------------------------------------------------------------------
+// NON-EXACT NATIVE DRAFT (lane Y3): MapClass::AddContentAt (gamemd 0x005683C0) is unmatched in the
+// YR tree; written from gamemd.exe's code as the mirror of the tree's RemoveContentAt (0x005687F0):
+// the object occupies each footprint cell, and a building that hides things raises the cells its
+// height covers (and its RemoveOccupy/AddOccupy cells). An out-of-range cell is the map's BlubCell
+// through MapClass::operator[], as the original. Behaviour code for the native build only.
+// -------------------------------------------------------------------------------------------------
+void MapClass::AddContentAt(Cell const * coords, TechnoClass * content)
+{
+	if (!content) return;
+	Cell const * list;
+	int height;
+	int length = Array.Length();
+
+	if (content->Class_Of()->IsFootprint && content->In_Which_Layer() == LAYER_GROUND) {
+		Cell xlist[32];
+		List_Copy(content->Occupy_List(), ARRAY_SIZE(xlist), xlist);
+		for (list = xlist; *list != REFRESH_EOL; list++) {
+			Cell newcell = *coords + *list;
+			if (Cell_In_Range(newcell, length)) {
+				(*this)[newcell].Occupy_Down(content, content->IsOnBridge);
+				(*this)[newcell].Recalc_Attributes();
+			}
+		}
+
+		if (content->What_Am_I() == RTTI_BUILDING) {
+			BuildingClass * building = As_Building(content);
+			if (building->Class->CanHideThings) {
+				height = building->Class->OccupyHeight - 1;
+				if (height <= 0) height = 1;
+
+				char seen[2048];
+				memset(seen, 0, sizeof(seen));
+				for (list = xlist; *list != REFRESH_EOL; list++) {
+					Cell newcell = *coords + *list;
+					int rx = list->X;
+					int ry = list->Y;
+					for (int i = height; i > 0; i--) {
+						if (newcell.X < 0 || newcell.Y < 0) continue;
+						if (rx < 0) rx += 16;
+						if (ry < 0) ry += 16;
+						if (!seen[ry * 16 + rx]) {
+							seen[ry * 16 + rx] = 1;
+							if (Cell_In_Range(newcell, length)) {
+								(*this)[newcell].OccupyHeightsCoveringMe++;
+							}
+						}
+						newcell.X--;
+						newcell.Y--;
+						rx--;
+						ry--;
+					}
+				}
+
+				for (int i = 0; i < 8; i++) {
+					if (building->Class->RemoveOccupy[i].X != 0xFFFF || building->Class->RemoveOccupy[i].Y != 0xFFFF) {
+						Cell newcell = *coords;
+						newcell.X += building->Class->RemoveOccupy[i].X;
+						newcell.Y += building->Class->RemoveOccupy[i].Y;
+						if (Cell_In_Range(newcell, length)) {
+							(*this)[newcell].OccupyHeightsCoveringMe++;
+						}
+					}
+					if (building->Class->AddOccupy[i].X != 0xFFFF || building->Class->AddOccupy[i].Y != 0xFFFF) {
+						Cell newcell = *coords;
+						newcell.X += building->Class->AddOccupy[i].X;
+						newcell.Y += building->Class->AddOccupy[i].Y;
+						if (Cell_In_Range(newcell, length)) {
+							(*this)[newcell].OccupyHeightsCoveringMe++;
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -432,6 +432,31 @@
    "old": "\t\tif (tileset->Tiles[i] != NULL) {\n\t\t\tunsigned char * ptr = (unsigned char *)ImageData;\n\t\t\t// Only fix up pointers that have not been converted already. The file\n\t\t\t// has just been read fresh, so none of them ever have been.\n\t\t\tif ((void *)tileset->Tiles[i] < ptr) {\n\t\t\t\ttileset->Tiles[i] = (IsoTileRecord *)(ptr + (unsigned int)tileset->Tiles[i]);\n\t\t\t}",
    "new": "\t\tif (tileset->Tiles[i].Ref != 0) {   // NATIVE: the raw slot (an unresolved offset reads back as no record)\n\t\t\tunsigned char * ptr = (unsigned char *)ImageData;\n\t\t\t// Only fix up pointers that have not been converted already. The file\n\t\t\t// has just been read fresh, so none of them ever have been.\n\t\t\ttileset->Tiles[i].Resolve(ptr);   // NATIVE: offset -> record reference",
    "why": "The tile set's record offsets resolved through the native slot (lane Y3)."
+  },
+  {
+   "file": "src/overtype.cpp",
+   "append": "shapeset_native.inc",
+   "why": "ShapeSet::Get_Color is unmatched in the YR tree; TibSun's inline text (lane Y3)."
+  },
+  {
+   "file": "src/unit.cpp",
+   "append": "unit_native.inc",
+   "why": "UnitClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/cell.cpp",
+   "append": "cell_native.inc",
+   "why": "CellClass functions unmatched in the YR tree; TibSun's text as native drafts (lane Y3)."
+  },
+  {
+   "file": "src/taction.cpp",
+   "append": "taction_native.inc",
+   "why": "Attaches_To(TActionType) is unmatched in the YR tree; TibSun's text with gamemd.exe's case list (lane Y3)."
+  },
+  {
+   "file": "src/scenario.cpp",
+   "append": "scenario_native.inc",
+   "why": "Wait_For_Players_To_Load is unmatched in the YR tree; a partial native draft from gamemd.exe's code (lane Y3)."
   }
  ]
 }
