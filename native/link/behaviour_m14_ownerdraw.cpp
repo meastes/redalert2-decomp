@@ -1395,6 +1395,18 @@ LRESULT __stdcall unknown_tab_proc_5f0f40(HWND window, UINT message, WPARAM wpar
     return 0;
 }
 
+namespace {
+// An edit of the text: EN_CHANGE then EN_UPDATE to the dialog (0x005F29FF-0x005F2A4F), and the
+// control repainted (natively; the original's caret timer and the dialog's repaint show it).
+void Edit_Changed(HWND window, HWND parent)
+{
+    WPARAM id = (WPARAM)(GetWindowLongA(window, -12) & 0xFFFF);
+    SendMessageA(parent, 0x111, id | 0x3000000, (LPARAM)window);
+    SendMessageA(parent, 0x111, id | 0x4000000, (LPARAM)window);
+    InvalidateRect(window, 0, TRUE);
+}
+}
+
 // 0x005F22A0: the "NewEdit" procedure (a list box standing in for an edit,
 // 0x005ECB00): the text is the record's WideString (+0x3C), its limit +0x48.
 // Keys: Return and Tab notify the dialog (0x4DA, 0x4DB), characters edit the
@@ -1418,6 +1430,30 @@ LRESULT __stdcall unknown_new_edit_proc_5f22a0(HWND window, UINT message, WPARAM
         if (message == 0x100 && wparam == 0xD) {
             SendMessageA(parent, 0x4DA, 0, (LPARAM)window);
             return 0;
+        }
+        if (message == 0x100) {
+            // The caret keys and the deletes at the caret (+0x40; C16 audit, the keydown table
+            // 0x005F28AC-0x005F2963): Delete removes the character after it, Backspace the one
+            // before; Left, Right, Home and End move it. Each answers 0.
+            int &caret = record->unknown_40;
+            int length = (int)text.Length();
+            switch (wparam) {
+            case 0x2E:
+                if (caret >= length) return 0;
+                text.Remove(caret, 1);
+                Edit_Changed(window, parent);
+                return 0;
+            case 0x8:
+                if (caret <= 0) return 0;
+                --caret;
+                text.Remove(caret, 1);
+                Edit_Changed(window, parent);
+                return 0;
+            case 0x25: if (caret > 0) --caret; return 0;
+            case 0x27: if (caret < length) ++caret; return 0;
+            case 0x23: caret = length; return 0;
+            case 0x24: caret = 0; return 0;
+            }
         }
         break;
     case 0x497: {                                   // fit inside the frame
@@ -1459,19 +1495,21 @@ LRESULT __stdcall unknown_new_edit_proc_5f22a0(HWND window, UINT message, WPARAM
         record->unknown_40 = text.Length();
         InvalidateRect(window, 0, TRUE);
         break;
-    case 0x102:                                     // WM_CHAR
-        if (wparam == 8) {
-            if (text.Length()) text.Truncate(text.Length() - 1);
-        } else if (wparam >= 0x20 && (!limit || (int)text.Length() < limit)) {
-            unsigned short add[2] = {(unsigned short)wparam, 0};
-            text.Concatenate(add);
-        } else {
-            return 0;
-        }
-        record->unknown_40 = text.Length();
-        InvalidateRect(window, 0, TRUE);
-        SendMessageA(parent, 0x111, (WPARAM)((GetDlgCtrlID(window) & 0xFFFF) | (0x300 << 16)), (LPARAM)window);   // EN_CHANGE
+    case 0x102: case 0x4D9: {                       // WM_CHAR, and a character sent as 0x4D9
+        // Inserted at the caret, which moves past it (0x005F2996-0x005F29EF); a control
+        // character (WM_CHAR below 0x20) goes to the list's own procedure; past the limit
+        // (+0x48) nothing changes. NATIVE: the record's character filter (+0x50) and its
+        // narrow-only flag (+0x30) are never set by the port, so neither is tested.
+        unsigned short character = (unsigned short)wparam;
+        if (message == 0x102 && character <= 0x1F) break;
+        if (!character) return 0;
+        if ((limit && (int)text.Length() >= limit) || character <= 0x1F) return 0;
+        int &caret = record->unknown_40;
+        text.Insert(character, (unsigned)caret);
+        ++caret;
+        Edit_Changed(window, parent);
         return 0;
+    }
     case 0x7:                                       // WM_SETFOCUS: the caret blinks once a second
         caret_hidden = 0;
         SetTimer(window, 0, 1000, 0);
