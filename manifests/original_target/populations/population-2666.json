@@ -4,8 +4,8 @@
     "id": "population-2666",
     "inventory_sha256": "457c223bbe3017670b62056b16b03ea6fdb4b79228becdd97c39b3a0a46ed65e",
     "gaps_sha256": "505127c4cdd739d9f6d1f1e87fd84ffa851f605ec57e351578df12c163260985",
-    "historical_population_sha256": "1c7285ad60dde23ce867fb019232b2d5beca17e24571df523e0f1792d4586101",
-    "historical_acceptance_sha256": "0ed89fe7f7c3d3c249d390a12121e5c235ce3a0ba3cf8d1d22e83e07f8157117"
+    "historical_population_sha256": "a9a7c02cfbb2687de44e65303623aea7894cbb4e163b5f778f6e28ffb8d65a5f",
+    "historical_acceptance_sha256": "f13c5e163605c315cde3b919a0e164b47c3bf97f67daa7add2154322cc601e32"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3916,7 +3916,7 @@
     "?Turn_Off@ToggleClass@@QAEXXZ": 7254384,
     "?Enable@TriggerClass@@QAEXXZ": 7265120,
     "?Reset_All_Timed_Events@TriggerClass@@QAEXXZ": 7263872,
-    "?FUN_006f8a00@seed_006f8a00@@YIXH@Z": 7309824,
+    "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z": 7309824,
     "?FUN_006f8a20@seed_006f8a20@@YIXH@Z": 7309856,
     "?Get_Value@FlagGameOption@WorldDominationTour@@UBEHABV?$rc_ptr@VWDTTerritory@@@@@Z": 7506000,
     "?unknown_18@CampaignProperties@WorldDominationTour@@QBEHXZ": 7525008,

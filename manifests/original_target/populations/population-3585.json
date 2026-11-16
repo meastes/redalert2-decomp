@@ -4,8 +4,8 @@
     "id": "population-3585",
     "inventory_sha256": "d1449619dc9f8ba754538573ac9758efe42b4aa99d68e39a073c7651d954d2b6",
     "gaps_sha256": "bf902963bdc44bd7b549c8ba21a79675645c924786df6781787dad762410794b",
-    "historical_population_sha256": "c6e7a4d4da892d6f5571c92fe26616b74d043d21587192ad1d063147051a69da",
-    "historical_acceptance_sha256": "f4768924fe35589d5da4118a72dcef0b40d98cbed72b2b4b7ddb50b6200a8d4a"
+    "historical_population_sha256": "b6cac6f74c5962332fbe55e7f1e85dcd83fed5d9e11a6257d81ecced698d0828",
+    "historical_acceptance_sha256": "91ab5b1d0c68238852dd5e26c63d0af3d193f9d932e73dd27940ebc2e937e890"
   },
   "references": {
     "?Array@AlphaLightingRemapClass@@2V?$DynamicVectorClass@PAVAlphaLightingRemapClass@@@@A": 8635864,
@@ -4493,7 +4493,7 @@
     "?unknown_slot2@SimpleDialogControl@OwnerDraw@@UAE_NXZ": 6295920,
     "?Is_Inactive@ParticleSystemClass@@UBE_NXZ": 6343792,
     "?Techno_Type_Class@TechnoClass@@UAEPAVTechnoTypeClass@@XZ": 7082688,
-    "?FUN_006f8a00@seed_006f8a00@@YIXH@Z": 7309824,
+    "?unknown_file_pending_building_006f8a00@@YIXPAVBuildingClass@@@Z": 7309824,
     "?FUN_006f8a20@seed_006f8a20@@YIXH@Z": 7309856,
     "?In_Which_Layer@VeinholeMonsterClass@@UBEHXZ": 7415584,
     "?Init_Ports@UDPInterfaceClass@@UAE_NXZ": 7784144,

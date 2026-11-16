@@ -1,24 +1,9 @@
-// 0x0069be30: function not yet identified
-//
-// Body: 12 bytes (frozen inventory bound).
-// Referenced from 2 sites (computed call, data).
-// Ghidra prototype: void __fastcall FUN_0069be30(undefined4 param_1,undefined4 *param_2)
-//
-// Types and names are Ghidra placeholders;
-// rename and retype as the purpose becomes known.
-//
+// void __fastcall unknown_store_timecode_0069be30(unsigned short const *text, unsigned *target) (0x0069BE30):
+// stores the time parsed from a "H:M:S:F" string (unknown_parse_timecode, 0x0069BD60) in target.
 
-namespace seed_0069be30 {
+unsigned __fastcall unknown_parse_timecode(unsigned short const *text);
 
-extern unsigned int __fastcall FUN_0069bd60(void);
-
-void __fastcall FUN_0069be30(unsigned int unused_argument, unsigned int *output_value)
+void __fastcall unknown_store_timecode_0069be30(unsigned short const *text, unsigned *target)
 {
-    unsigned int result_value;
-
-    result_value = (unsigned int)(FUN_0069bd60());
-    *output_value = result_value;
-    return;
+    *target = unknown_parse_timecode(text);
 }
-
-}  // namespace seed_0069be30
