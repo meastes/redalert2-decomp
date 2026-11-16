@@ -2288,14 +2288,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/TemporalClass/TemporalClass_Release_Target_State_006e2610.cpp",
+   "source": "src/recovered/classes/TemporalClass/Unknown_Release_Target_State.cpp",
    "old": "void __fastcall unknown_temporal_thaw_0044d380(int building);\n",
    "new": "void __fastcall unknown_temporal_thaw_0044d380(int building);\nvoid Native_Building_Temporal_Thaw_0044D380(TechnoClass *building);   // NATIVE: native/link/behaviour_temporal_building.cpp\n",
    "why": "TemporalClass passes the warped building to 0x0044D320 / 0x0044D380 as an int; their seed sources write the building's fields at VC6 offsets through it, so natively the cut 64-bit address faulted on a Chrono Legionnaire's first shot at a building. The calls go to behaviour rows that use the real members (native/link/behaviour_temporal_building.cpp). Scout1242 (64/32 audit).",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/TemporalClass/TemporalClass_Release_Target_State_006e2610.cpp",
+   "source": "src/recovered/classes/TemporalClass/Unknown_Release_Target_State.cpp",
    "old": "unknown_temporal_thaw_0044d380((int)building);",
    "new": "Native_Building_Temporal_Thaw_0044D380(building);   /* NATIVE: real members (Scout1242) */",
    "why": "TemporalClass passes the warped building to 0x0044D320 / 0x0044D380 as an int; their seed sources write the building's fields at VC6 offsets through it, so natively the cut 64-bit address faulted on a Chrono Legionnaire's first shot at a building. The calls go to behaviour rows that use the real members (native/link/behaviour_temporal_building.cpp). Scout1242 (64/32 audit).",
