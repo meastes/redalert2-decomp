@@ -4,8 +4,8 @@
     "id": "population-4358",
     "inventory_sha256": "da0fe9af7b46bb30af3b093e23274895e03e631706bc27c32971d695c89779a5",
     "gaps_sha256": "12cc7382cf13557596ba54ad4815fab3bd74b3482283828e2c27691fde7c2dda",
-    "historical_population_sha256": "1a50350bf87da255e1a0b32d674949435d827806f2bb741323bcfd3665d65a23",
-    "historical_acceptance_sha256": "bf928e840f174441d9d27c239c01e6420934c26ca55f4d4e649b7004c3981b34"
+    "historical_population_sha256": "254bbca865e918a287581fb6cb6e66a5635426a1e0983beae412b16d1838f676",
+    "historical_acceptance_sha256": "ca0ab5237e0da86a6c51d6c810bc3d82c4ca1b8e6f5fe394fe56e3d5d3b60182"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -8179,7 +8179,7 @@
     "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": 10691224,
     "?Campaigns@@3V?$DynamicVectorClass@PAVCampaignClass@@@@A": 10706272,
     "?HouseTypes@@3V?$DynamicVectorClass@PAVHouseTypeClass@@@@A": 10706184,
-    "?Supers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": 10706216,
+    "?SuperWeapons@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": 10706216,
     "?TechnoTypes@@3V?$DynamicVectorClass@PAVTechnoTypeClass@@@@A": 10750648,
     "?AbstractTypes@@3V?$DynamicVectorClass@PAVAbstractTypeClass@@@@A": 10750248,
     "?Power_Output@HouseClass@@UAGJXZ": 5122976,
@@ -8290,7 +8290,7 @@
     "?Reset_Delay@CommBufferClass@@QAEX_N@Z": 4721280,
     "?OutList@@3V?$QueueClass@VEventClass@@$0IA@@@A": 10691384,
     "?DoList@@3V?$QueueClass@VEventClass@@$0EAAA@@@A": 8807024,
-    "?unknown_event_queue_a35f30@@3V?$QueueClass@VEventClass@@$0BAA@@@A": 10706736,
+    "?MegaMissionQueue@@3V?$QueueClass@VEventClass@@$0BAA@@@A": 10706736,
     "?Set_Port@IPXAddressClass@@QAEXG@Z": 5388640,
     "?Global_Num_Send@IPXManagerClass@@UAEHXZ": 5401152,
     "?Global_Num_Receive@IPXManagerClass@@UAEHXZ": 5401184,

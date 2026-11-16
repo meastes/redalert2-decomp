@@ -4,8 +4,8 @@
     "id": "population-3012",
     "inventory_sha256": "b75de47a78a1b7009510842848846be7fd9df6814b0104185c802718316a5698",
     "gaps_sha256": "53b3fc469c75bade7aa14db532943ef43fa42b8620872aae500a8701a6da96cd",
-    "historical_population_sha256": "9b8d7429f760be5d986b2e9472fe84f08b0bfeed5b3ad93b2bd24806628c52b4",
-    "historical_acceptance_sha256": "a9cc5dae9da45b4f07f81472c508e36e4e72709f09378dba56ca10d1df5b1db1"
+    "historical_population_sha256": "0af6dc7db06e4e8a28b1f3a27b84b24443c0e4432e43b15c54b939e116a335eb",
+    "historical_acceptance_sha256": "d021937cb620d63573ed22c0661d17d9a028b3c3452e8cb6994d8a9454b8e1be"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -6692,7 +6692,7 @@
     "?Size_Of@FoggedObjectClass@@UBEHXZ": 4988720,
     "?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A": 10691224,
     "?Campaigns@@3V?$DynamicVectorClass@PAVCampaignClass@@@@A": 10706272,
-    "?Supers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": 10706216,
+    "?SuperWeapons@@3V?$DynamicVectorClass@PAVSuperClass@@@@A": 10706216,
     "?TechnoTypes@@3V?$DynamicVectorClass@PAVTechnoTypeClass@@@@A": 10750648,
     "?AbstractTypes@@3V?$DynamicVectorClass@PAVAbstractTypeClass@@@@A": 10750248,
     "?Array@BuildChoiceClass@HouseClass@@2V?$DynamicVectorClass@PAUBuildChoiceClass@HouseClass@@@@A": 10751776,
@@ -8373,7 +8373,7 @@
     "?ID@?$DynamicVectorClass@UDrawRecord@FoggedObjectClass@@@@UAEHABUDrawRecord@FoggedObjectClass@@@Z": 4990016,
     "?ID@?$VectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5039776,
     "?ID@?$DynamicVectorClass@V?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@@UAEHABV?$DistributionObject@PAVCellClass@@@?$DiscreteDistributionClass@VCellClass@@@@@Z": 5040560,
-    "?unknown_event_queue_a35f30@@3V?$QueueClass@VEventClass@@$0BAA@@@A": 10706736,
+    "?MegaMissionQueue@@3V?$QueueClass@VEventClass@@$0BAA@@@A": 10706736,
     "?ID@?$VectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207200,
     "?ID@?$DynamicVectorClass@UAngerStruct@@@@UAEHABUAngerStruct@@@Z": 5207568,
     "?ID@?$VectorClass@UScoutStruct@@@@UAEHABUScoutStruct@@@Z": 5208016,
