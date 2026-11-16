@@ -261,7 +261,19 @@ What it took:
   runs never built anything by hand): adopted from a newer ra2-decomp commit where it matches
   exactly (`glue/sidebar_native.inc`, with `SuperClass::Impatient_Click`). An aircraft flying to a
   destination reached `FlyLocomotionClass::Nearing_Target`: a draft from the RA2 twin and
-  gamemd.exe (`glue/fly_native.inc`, non-exact).
+  gamemd.exe (`glue/fly_native.inc`, non-exact). Computer players' units reached
+  `HouseClass::Random_Cell_In_Zone` (Where_To_Go; TibSun's text with gamemd.exe's changes,
+  `glue/house_native.inc`), deployed slave miners `TechnoClass::ScanForTiberium` (bound to the
+  tree's `TechnoClass::FUN_0070F8F0`, gamemd.exe's BuildingClass vtable entry) and their slaves
+  `SlaveManagerClass::FUN_006B0880` (from gamemd.exe, `glue/slavemanager_native.inc`).
+* **Map's members named as globals.** The tree declares the pending placement and the interface
+  modes (0x0088098C..0x008809A0: Map 0x0087F7E8 + 0x11A4 PendingObjectPtr ... +0x11B8
+  IsTargettingMode) and the placement copy (0x00880978..0x00880980) as separate `int` globals;
+  natively those are other storage than Map's members, so a building picked up for placement never
+  reached the placement code (and its pointers were cut to 32 bits). fixups.json points
+  Manual_Place, TAction_CLEAR_MODES, the coop setup, super.cpp and Tactical at the members. Others of
+  the kind remain (the radar's 0x008809F4 LastDrawRect in sidebar.cpp, movie.cpp's 0x008809D8): not
+  on the play path checked here.
 
 Simulator route (`yr/tests/ios_sim_skirmish.py`, not a ctest: "RA2 Duo Validation" only, booted
 and shut down by the script): the first start imports the files (`RA2_NATIVE_IMPORT`), then taps
@@ -269,6 +281,12 @@ through the menus to a skirmish and plays with the touch gestures (swipe pan, ho
 the toolbar's Deploy, Guard and A-Move, taps on sidebar icons and the map); `--score` adds a
 second start that loses a short game and goes through the Skirmish Score screen back to the main
 menu. Window dumps are the pictures (`simctl io screenshot` shows black for the game's Metal layer).
+Results (2026-11-16, Duo Simulator, 872x600, sound on, about 62 frames a second, 101-106 MB): the
+import, the menus, the skirmish, the score route back to the main menu; 300-360 s of play without a
+trap after the fixes above, with the MCV deployed and power plants built and placed by taps. Open:
+one SIGBUS in CellClass::Draw_Shroud_Or_Fog_Shape (glue/cell_native.inc, the shape copy) at a
+game's start in one run of ten, not seen again; computer players reach more unrecovered functions
+the longer a game runs (each a trap, as on the Mac).
 
 ## One game (lane Y5, 2026-11-16): Red Alert 2 and Yuri's Revenge in one app
 
