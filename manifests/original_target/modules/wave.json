@@ -590,7 +590,8 @@
    "address": "007c5030",
    "bytes": 16,
    "kind": "rtti",
-   "section": 72
+   "section": 72,
+   "known_difference": "hierarchy ambiguous bit"
   },
   {
    "symbol": "??_R4WaveClass@@6BIPersistStream@@@",
@@ -937,7 +938,8 @@
    "symbol": "??_R3WaveClass@@8",
    "address": "007c5030",
    "bytes": 16,
-   "kind": "rtti"
+   "kind": "rtti",
+   "known_difference": "hierarchy ambiguous bit"
   },
   {
    "symbol": "??_R4WaveClass@@6BIPersistStream@@@",
@@ -1239,6 +1241,10 @@
   {
    "symbol": "?Detach@ObjectClass@@UAEXPAVAbstractClass@@_N@Z",
    "address": "005d3bd0"
+  },
+  {
+   "symbol": "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z",
+   "address": "006ecb90"
   },
   {
    "symbol": "?Do_Shimmer@ObjectClass@@UAEXXZ",
@@ -1567,10 +1573,6 @@
   {
    "symbol": "?Unknown_00562F50@MapClass@@QAEXPAVCellClass@@@Z",
    "address": "00562f50"
-  },
-  {
-   "symbol": "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z",
-   "address": "006ecb90"
   },
   {
    "symbol": "?Unselect@ObjectClass@@UAEXXZ",
