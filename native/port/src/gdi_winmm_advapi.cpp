@@ -110,8 +110,11 @@ BOOL TextOutA(HDC dc, int x, int y, const char *text, int n)
 typedef void (*TIMECALLBACK)(UINT id, UINT msg, uintptr_t user, uintptr_t r1, uintptr_t r2);
 namespace {
 struct MMTimer { std::thread thread; std::atomic<bool> stop{false}; };
-std::mutex timer_lock;
-std::map<UINT, MMTimer *> mm_timers;
+// Never destroyed (lane Y9): the one-game app stops the timers after the exit handlers ran.
+std::mutex &timer_lock_() { static std::mutex *m = new std::mutex; return *m; }
+std::map<UINT, MMTimer *> &mm_timers_() { static auto *m = new std::map<UINT, MMTimer *>; return *m; }
+#define timer_lock timer_lock_()
+#define mm_timers mm_timers_()
 UINT next_timer = 1;
 }
 

@@ -269,11 +269,15 @@ ssize_t broadcast_sendto(int s, const char *buffer, int length, int flags, uint3
 }
 
 struct AsyncSelect { HWND window; UINT message; LONG events; };
-std::mutex async_lock;
-std::map<SOCKET, AsyncSelect> async_sockets;
+// Never destroyed (lane Y9): the one-game app ends the thread after the exit handlers ran.
+std::mutex &async_lock_() { static std::mutex *m = new std::mutex; return *m; }
+std::map<SOCKET, AsyncSelect> &async_sockets_() { static auto *m = new std::map<SOCKET, AsyncSelect>; return *m; }
+#define async_lock async_lock_()
+#define async_sockets async_sockets_()
 bool async_running = false;
 std::atomic<bool> async_stop{false};
-std::thread async_worker;
+std::thread &async_worker_() { static std::thread *t = new std::thread; return *t; }
+#define async_worker async_worker_()
 
 void async_thread()
 {

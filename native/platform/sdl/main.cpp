@@ -287,9 +287,9 @@ extern "C" __attribute__((visibility("default"))) int ra2_engine_main(int argc, 
     if (engine->toggle_label && *engine->toggle_label) ra2port::set_game_toggle(engine->toggle_label, engine_toggle_clicked);
     if (engine->skip_intro) ra2port::set_skip_startup_movies(true);
     int code = host_main(argc, argv);
-    // Lane Y9: the game's threads end before anything else of it does (a one-executable engine's
-    // code stays live and its data is reset at its next start; ra2port_stop_threads).
-    if (engine->swap) ra2port_stop_threads();
+    // Lane Y9: the host ends the game's remaining threads after its exit handlers (a
+    // one-executable engine's code stays live and its data is reset at its next start).
+    engine->stop_threads = ra2port_stop_threads;
     engine->window = ra2_sdl_host_window();
     ra2_sdl_host_release();
     return code;
