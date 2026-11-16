@@ -646,6 +646,11 @@
    "why": "SuperClass::Launch, unmatched in the YR tree; the RA2 twin's Place text with YR's super weapons read from gamemd.exe (lane Y6)."
   },
   {
+   "file": "src/slavemanager.cpp",
+   "append": "slavemanager_native.inc",
+   "why": "The slave miner's two state machines (SlaveManagerClass FUN_006AF6C0, FUN_006AFD60), unmatched in the YR tree; written from gamemd.exe's code (lane Y6)."
+  },
+  {
    "file": "src/partsys.cpp",
    "append": "partsys_native.inc",
    "why": "ParticleSystemClass::Smoke_AI and Spark_AI, unmatched in the YR tree; the RA2 twins' text checked against gamemd.exe (lane Y6)."
