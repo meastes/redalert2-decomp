@@ -5,6 +5,7 @@
 // they are logged failures (CreateDialog* return NULL, DialogBox* return -1).
 #include "ra2port/win32_port.hpp"
 
+#include <atomic>
 #include <chrono>
 #include <deque>
 #include <map>
@@ -1034,7 +1035,25 @@ extern "C" {
 
 short GetAsyncKeyState(int vk) { return (vk >= 0 && vk < 256 && key_state[vk]) ? (short)0x8000 : 0; }
 short GetKeyState(int vk) { return (vk >= 0 && vk < 256 && key_state[vk]) ? (short)0x8000 : 0; }
-BOOL GetCursorPos(POINT *p) { if (p) *p = cursor; return 1; }
+// RA2_NATIVE_TEST_CURSOR_JITTER=1 (test scaffolding, lane C23's cursor stress): every read is one
+// pixel right of the last, then back, so the mouse thread (Process_Mouse 0x00773400) moves and
+// redraws the software cursor on each of its turns, and its turns come every millisecond instead
+// of every 16 (link/app_hooks.cpp sets MouseThreadInfo's delay; weak default: nothing).
+extern "C" __attribute__((weak)) void ra2_native_test_mouse_delay(int) {}
+static const bool cursor_jitter = getenv("RA2_NATIVE_TEST_CURSOR_JITTER") != nullptr;
+static std::atomic<int> cursor_jitter_reads{0};
+BOOL GetCursorPos(POINT *p)
+{
+    if (p) {
+        *p = cursor;
+        if (cursor_jitter) {
+            int k = cursor_jitter_reads.fetch_add(1);
+            if (k % 64 == 0) ra2_native_test_mouse_delay(1);   // again now and then: Start_Mouse_Thread sets 16
+            p->x += k & 1;
+        }
+    }
+    return 1;
+}
 BOOL SetCursorPos(int x, int y) { cursor = {x, y}; return 1; }
 int ShowCursor(BOOL show)
 {
