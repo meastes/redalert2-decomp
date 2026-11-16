@@ -90,18 +90,18 @@ def play_script(play_w, play_ms):
     lines += ['%s toolbar 4' % at(g, 28000)]
     lines += ['%s toolbar 5' % at(g, 36000)]
     lines += ['%s toolbar 3' % at(g, 38000), '%s toolbar 3' % at(g, 40000)]
-    # Then build: every 40 s H, a tap on the sidebar's first icon (production starts: a power
-    # plant once the construction yard stands), 35 s later a tap on it again (the finished
+    # Then build: every 60 s H, a tap on the sidebar's first icon (production starts: a power
+    # plant once the construction yard stands), 55 s later a tap on it again (the finished
     # building is picked up for placement) and taps beside the yard (placed).
     t = 45000
-    while t < play_ms - 40000:
+    while t < play_ms - 60000:
         lines += ['%s key H' % at(g, t)]
         lines += tap(at(g, t + 1000), play_w - 120, 260)
-        lines += ['%s key H' % at(g, t + 34000)]
-        lines += tap(at(g, t + 35000), play_w - 120, 260)
-        lines += tap(at(g, t + 36500), cx - 130, cy + 50)
-        lines += tap(at(g, t + 38000), cx + 130, cy + 70)
-        t += 40000
+        lines += ['%s key H' % at(g, t + 54000)]
+        lines += tap(at(g, t + 55000), play_w - 120, 260)
+        for k, (dx, dy) in enumerate(((-90, 60), (90, 60), (0, 100), (-120, -20))):
+            lines += tap(at(g, t + 56500 + 700 * k), cx + dx, cy + dy)
+        t += 60000
     return lines
 
 
