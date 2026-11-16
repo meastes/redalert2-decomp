@@ -332,23 +332,29 @@ the longer a game runs (each a trap, as on the Mac).
   --opponents N` now pick map 30 (a four-player map) for more than one opponent; `--trap-continue`
   lists every trap of a research run, `--enhancements` sets the settings for one run.
 
-* **Open: the sound driver's view of wpaudio (parked).** With sound on (every Mac test passes
-  `-noaudio`), Exit Game crashes in AudioCloseDown (and so does the one-game app's swap away from
-  Yuri's Revenge): drv_dsnd.cpp's header (auddsnd.h) spells the members of AudioSystem,
-  AudioDevice, AudioChannel, AudioSample, AudioServiceInfo and AudioSearch it does not use as
-  32-bit gaps, so natively its load writes numUnits = 1 over the low half of AudioSystem::master
-  (offset 0x18; the real numUnits, at 0x28, stays 0), and AudioUnloadAllSystems calls through
-  0x1_00000001. A consequence: wpaudio's device never opens natively (Audio_Open_Device finds no
-  unit), so whatever Yuri's Revenge plays through wpaudio is silent. Spelling the gaps as the real
-  members (a probe showed both views' offsets equal) opens the device, and Init_Game then faults in
-  AudioChannelStop under AudioStreamerStop (FUN_007531A0: a streamer whose channel the device did
-  not give): the device path has never run natively and needs its own lane. Debugged on the Mac
-  (sound on, lldb): the streamer's channel had CB_Stop at a heap address right after
-  AudioStreamerCreate, because audplay.cpp declares its own AudioChannel view with 32-bit byte pads
-  as well (padA0[0x10] over Control and Device, padB4[4] over CB_NextSample, padC4, pad17C): every
-  32-bit-padded view of wpaudio's structures (auddsnd.h, audplay.cpp, audchan.h's pads) has to be
-  spelled at native widths together before the device can open. Reverted to the status
-  quo; the analysis and the fixup text are in this lane's hand-back.
+* **wpaudio's device, EVA and music (sound on).** Every Mac test passes `-noaudio`; with sound on,
+  Exit Game crashed in AudioCloseDown (and so did the one-game app's swap away from Yuri's
+  Revenge). drv_dsnd.cpp's header (auddsnd.h) spelled the members of AudioSystem, AudioDevice,
+  AudioChannel, AudioSample, AudioServiceInfo and AudioSearch it does not use as 32-bit gaps, so
+  natively its load wrote numUnits = 1 over the low half of AudioSystem::master and the real
+  numUnits stayed 0: wpaudio's device never opened natively, so the EVA voice (VoxClass's stream)
+  and the music (ThemeClass's stream) were silent, and AudioUnloadAllSystems called through
+  0x1_00000001. Fixed (fixups.json, yr/data/name_aliases.tsv), each found by running with sound
+  on (lldb, guard malloc):
+  * auddsnd.h's views and audplay.cpp's own AudioChannel view (byte pads) spelled as the real
+    members at native widths, and audchan.h naming the three members the driver keeps in its
+    padding (a probe compiled both views: equal offsets);
+  * theme.cpp and vox.cpp declared the streamers' attribute setters and the attribute globals as
+    int (the pointers were cut to 32 bits: AudioAttribsApply faulted);
+  * Is_Speaking (Select_Game waits on it at Exit Game) is the tree's FUN_007529E0 (bound);
+  * the speech queue's VoxNode was allocated with its 32-bit size 0x20 (vox.cpp);
+  * ShapeSet's Get_Data, Get_Rect, Get_Color, Is_Transparent and Is_RLE_Compressed are SHPStruct's
+    GetPixels, GetFrameBounds, GetColor, HasTransparency and HasCompression (gamemd.exe calls those;
+    the tree's inlines and lane Y3's Get_Color draft read an SHPReference's own bytes as frame
+    records: BuildingTypeClass::Get_Draw_Rect and the overlays' radar colours read past it). The
+    same cause as the shroud's SIGBUS above.
+  With sound on and guard malloc, the smoke route (a skirmish, Abort Mission, back to the setup)
+  runs clean, and Exit Game returns from WinMain.
 
 ctest `yr-native-controls` (yr/tests/yr_controls.py): a skirmish with Modern and Queue five (a double
 click on a tank selects the tanks on the screen, a right click on open ground gives a move, Shift
@@ -505,7 +511,7 @@ the third start a reset of its data, then a skirmish): passes. Simulator: `ios_s
 --app build/ios-one-simulator/RA2YR.app --bundle io.github.ra2native.RA2YR --launch-arg=--game=yr
 [--toggle]`: a 180 s Yuri's Revenge skirmish against three computer players passes; `--toggle`
 (the YR main menu's toggle, then the play in Red Alert 2) found YR's exit crashing with sound on
-(lane Y8 section: open), so the swap is checked on the Mac (`-noaudio`) only. Not done: the import of both games' files in one flow (each engine imports what it
+(lane Y8 section: wpaudio's device, fixed). Not done: the import of both games' files in one flow (each engine imports what it
 needs), the thread stop, one host_apple copy, a device build.
 
 Size (lane time, one lane): the two `-r` objects with markers and the app link in CMake (iOS and
