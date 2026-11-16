@@ -935,6 +935,30 @@
    "old": "extern ObjectClass const * DAT_00880978;\nextern int DAT_0088097C;\nextern int DAT_00880980;",
    "new": "#define DAT_00880978 Map.CurrentBuildingCopy\n#define DAT_0088097C (*(ObjectTypeClass const **)&Map.CurrentBuildingTypeCopy)\n#define DAT_00880980 (*(int *)&Map.CurrentBuildingOwnerArrayIndexCopy)",
    "why": "lane Y7: Map's own members at these addresses (Map 0x0087F7E8: +0x11B8 IsTargettingMode = 0x008809A0; +0x1190 CurrentBuildingCopy, +0x1194 CurrentBuildingTypeCopy, +0x1198 CurrentBuildingOwnerArrayIndexCopy = 0x00880978..0x00880980; display.h), which the tree declares as separate globals; natively those are other storage than Map's, so the super weapon targeting mode and the placement copy were never the ones the interface reads. Each name now stands for the member."
+  },
+  {
+   "file": "src/scroll.cpp",
+   "old": "\t\t\t\tMap.Mouse_Left_Release(coord, cell, object, What_Action(cell, object, false));\n",
+   "new": "\t\t\t\tActionType Yr_Modern_Left_Up(ObjectClass *&object, ActionType action, bool band);\n\t\t\t\tvoid Yr_Modern_Left_Done();\n\t\t\t\tMap.Mouse_Left_Release(coord, cell, object, Yr_Modern_Left_Up(object, What_Action(cell, object, false), IsRubberBand));\n\t\t\t\tYr_Modern_Left_Done();\n",
+   "why": "lane Y8, Controls: Modern (native addition, not original behaviour; RA2's link/native_modern_controls.cpp rules on the YR tree's classes, glue/yr_enhancements.cpp). With Classic (the default and the Original preset) every Yr_Modern_* answer is the original's own value. This row: ScrollClass::Message_Handler 0x006930A0, WM_LBUTTONUP: the action Mouse_Left_Release performs (Modern: select, deselect on open ground, Shift toggles, a double click selects the type)."
+  },
+  {
+   "file": "src/scroll.cpp",
+   "old": "\t\t\tif (IsMouseDown) {\n\t\t\t\tMap.Mouse_Right_Release(point);\n\t\t\t\tBASECLASS::Abort_Drag_Select();\n",
+   "new": "\t\t\tif (IsMouseDown) {\n\t\t\t\tbool Yr_Modern_Right_Order(bool scrolled);\n\t\t\t\tActionType Yr_Modern_Right_Action(ActionType action);\n\t\t\t\tif (Yr_Modern_Right_Order(IsDragOperation)) {\n\t\t\t\t\tResolve_Point(pos, cell, coord, object, fog, shadow);\n\t\t\t\t\tActionType action = Yr_Modern_Right_Action(What_Action(cell, object, false));\n\t\t\t\t\tif (action != ACTION_NONE) Map.Mouse_Left_Release(coord, cell, object, action);\n\t\t\t\t} else {\n\t\t\t\t\tMap.Mouse_Right_Release(point);\n\t\t\t\t}\n\t\t\t\tBASECLASS::Abort_Drag_Select();\n",
+   "why": "lane Y8, Controls: Modern (native addition, not original behaviour; RA2's link/native_modern_controls.cpp rules on the YR tree's classes, glue/yr_enhancements.cpp). With Classic (the default and the Original preset) every Yr_Modern_* answer is the original's own value. This row: ScrollClass::Message_Handler 0x006930A0, WM_RBUTTONUP: Modern takes a right click (no scroll ran, no mode on) as the order the original's left click would give there, never a selection; Classic, a scroll or a mode: Mouse_Right_Release as before."
+  },
+  {
+   "file": "src/display.cpp",
+   "old": "\t\tTacticalMap->Select_Rubber_Band(Bandbox_Selection_Callback);\n",
+   "new": "\t\tvoid (*Yr_Modern_Band_Walk(void (*select)(ObjectClass *)))(ObjectClass *);\n\t\tTacticalMap->Select_Rubber_Band(Yr_Modern_Band_Walk(Bandbox_Selection_Callback));\n",
+   "why": "lane Y8, Controls: Modern (native addition, not original behaviour; RA2's link/native_modern_controls.cpp rules on the YR tree's classes, glue/yr_enhancements.cpp). With Classic (the default and the Original preset) every Yr_Modern_* answer is the original's own value. This row: DisplayClass::Mouse_Left_Release 0x004AB9B0, the band's walk: Modern with Shift over objects all selected already unselects them (otherwise Bandbox_Selection_Callback, the original's)."
+  },
+  {
+   "file": "src/radar.cpp",
+   "old": "int RadarClass::RTacticalClass::Action(unsigned flags, KeyNumType & key, int modifier)\n{\n",
+   "new": "unsigned Yr_Modern_Radar_Flags(unsigned flags);\nint RadarClass::RTacticalClass::Action(unsigned flags, KeyNumType & key, int modifier)\n{\n\tflags = Yr_Modern_Radar_Flags(flags);\n",
+   "why": "lane Y8, Controls: Modern (native addition, not original behaviour; RA2's link/native_modern_controls.cpp rules on the YR tree's classes, glue/yr_enhancements.cpp). With Classic (the default and the Original preset) every Yr_Modern_* answer is the original's own value. This row: RadarClass::RTacticalClass::Action 0x006539D0: Modern swaps the radar's buttons (left centres the view, right orders)."
   }
  ]
 }

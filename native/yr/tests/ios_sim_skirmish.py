@@ -18,7 +18,10 @@ Only the "RA2 Duo Validation" Simulator is used (its UDID by default; another na
 It is booted when shut down and shut down again afterwards; the app stays installed.
 
   ios_sim_skirmish.py --app build/ios-yr-simulator/YR.app --data-dir <RA2 + YR folder> --work <dir>
-                      [--play-seconds 180] [--score]
+                      [--play-seconds 180] [--score] [--opponents N --difficulty hard|normal|easy]
+
+--opponents (lane Y8) writes the skirmish setup into the app's RA2MD.INI (Documents/Game/YR) before
+the play run, as yr_skirmish_long.py does on the Mac: the opponents in slots 1..N, the rest closed.
 """
 import argparse
 import json
@@ -128,6 +131,40 @@ def score_script(play_w):
     return lines
 
 
+# The skirmish setup's slot types (skirmish.cpp Skirmish_Slot_Type): 4 hard, 5 normal, 6 easy, 1 closed.
+SLOT_TYPE = {'hard': 4, 'normal': 5, 'easy': 6}
+
+
+def set_skirmish_slots(udid, opponents, difficulty):
+    """The app's RA2MD.INI (its write folder, Documents/Game/YR) gets [Skirmish] SlotNN lines; the
+    rest of the file (the app's [Video] lines, the game's own settings) is kept."""
+    data = simctl('get_app_container', udid, BUNDLE, 'data').stdout.strip()
+    folder = os.path.join(data, 'Documents', 'Game', 'YR')
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, 'RA2MD.INI')
+    lines = open(path, errors='replace').read().splitlines() if os.path.exists(path) else []
+    slots = ['Slot%02d=%d,-2,-2' % (i, SLOT_TYPE[difficulty] if i <= opponents else 1) for i in range(1, 8)]
+    out, section, done = [], None, False
+    for l in lines:
+        m = re.match(r'\s*\[([^\]]*)\]', l)
+        if m:
+            if section == 'skirmish' and not done:
+                out += slots
+                done = True
+            section = m.group(1).strip().lower()
+        elif section == 'skirmish' and re.match(r'\s*slot\d\d\s*=', l, re.I):
+            continue
+        out.append(l)
+    if section == 'skirmish' and not done:
+        out += slots
+        done = True
+    if not done:
+        out += ['', '[Skirmish]'] + slots
+    with open(path, 'w') as f:
+        f.write('\r\n'.join(out) + '\r\n')
+    print('setup: %d %s opponent(s) in %s' % (opponents, difficulty, path))
+
+
 def dialogs(text):
     titles = []
     for l in text.splitlines():
@@ -180,11 +217,12 @@ def run(a, name, script_lines, seconds, extra_env):
                 if started is None and 'app: game folder' in text:
                     started = time.monotonic()
                     deadline = started + seconds
-                if 'unrecovered ' in text or 'crash: signal' in text:
+                if ('unrecovered ' in text and not a.trap_continue) or 'crash: signal' in text:
                     break
                 time.sleep(1)
             text = open(log_path, errors='replace').read()
-            alive = g.poll() is None and started is not None and 'unrecovered ' not in text and 'crash: signal' not in text
+            alive = (g.poll() is None and started is not None and ('unrecovered ' not in text or a.trap_continue)
+                     and 'crash: signal' not in text)
     finally:
         stop.set()
         shooter.join()
@@ -205,6 +243,10 @@ def main():
     ap.add_argument('--play-w', type=int, default=872, help='the play width the first run assumes (the Duo Simulator: 872)')
     ap.add_argument('--score', action='store_true')
     ap.add_argument('--keep-booted', action='store_true')
+    ap.add_argument('--trap-continue', action='store_true',
+                    help='research runs: RA2_NATIVE_TRAP_CONTINUE=1, every trap reached is listed (the run fails)')
+    ap.add_argument('--opponents', type=int, default=0, choices=range(0, 8), help='0: the setup as it is')
+    ap.add_argument('--difficulty', default='hard', choices=sorted(SLOT_TYPE))
     a = ap.parse_args()
     a.data_dir = os.path.abspath(a.data_dir)
     a.work = os.path.abspath(a.work)
@@ -223,10 +265,16 @@ def main():
     failures = []
     try:
         simctl('install', a.udid, a.app)
+        if a.opponents:
+            set_skirmish_slots(a.udid, a.opponents, a.difficulty)
         play_ms = a.play_seconds * 1000
         # The play width the app picks from the screen (main.cpp, app::game_resolution) is in the
         # log; the first run's menu taps assume it from the Duo Simulator's points (872).
-        text, work = run(a, 'play', play_script(a.play_w, play_ms), a.play_seconds, {})
+        text, work = run(a, 'play', play_script(a.play_w, play_ms), a.play_seconds,
+                         {'RA2_NATIVE_TRAP_CONTINUE': '1'} if a.trap_continue else {})
+        traps = sorted(set(re.findall(r'unrecovered (.*) reached', text)))
+        for t in traps:
+            failures.append('play: trap %s' % t)
         m = re.search(r'play (\d+)x(\d+)', text)
         width = int(m.group(1)) if m else a.play_w
         stop = [l for l in text.splitlines() if 'stopped:' in l]
