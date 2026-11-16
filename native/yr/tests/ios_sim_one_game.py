@@ -12,6 +12,7 @@ Route "carry-over" (the default; a player who had the Red Alert 2 app):
      from --data-dir with Red Alert 2's files only;
   1. Red Alert 2 starts (no import asked) -> Single Player -> Skirmish -> Start Game -> play; the
      harness saves the game (RA2_NATIVE_SAVE_AT) into Documents/Game;
+  1b. the toggle -> Yuri's Revenge asks for its files -> Not Now -> back to Red Alert 2's main menu;
   2. the next start is Red Alert 2 (chosen last) -> the main menu's toggle -> Yuri's Revenge, which
      finds its files missing and imports them (RA2_NATIVE_IMPORT, the app's own import: added to
      the Red Alert 2 files, those the folder has the same are linked) -> its menus -> a skirmish ->
@@ -254,6 +255,17 @@ def main():
             check('app: imported' not in text, 'step 1: Red Alert 2 started on the import it had (no import asked)')
             common(check, 'step 1 (Red Alert 2)', text, ['MainMenu', 'SinglePlayerMenu', 'SkirmishGame'])
             check(is_save(os.path.join(writes, 'Y9RA2.SAV')), 'step 1: Red Alert 2\'s save in Documents/Game')
+            if ra2_only:
+                # 1b. The toggle to Yuri's Revenge, whose import the player declines (Not Now):
+                # back to Red Alert 2's main menu, not out of the app.
+                text = launch(a, 'carry-1b-not-now', [], [toggle_script(w), []], 45,
+                              {'RA2_NATIVE_SETUP_ANSWERS': '1'}, import_dir=False)
+                check('app: setup cancelled: back to the other game' in text, 'step 1b: Not Now at Yuri\'s Revenge\'s import')
+                check(text.count('one-game: swap:') == 2 and "one-game: engine 2: Red Alert 2 (after a swap" in text,
+                      'step 1b: back in Red Alert 2 (%d swaps)' % text.count('one-game: swap:'))
+                check(dialogs(text)[-1:] == ['MainMenu'] and 'crash: signal' not in text and 'unrecovered ' not in text,
+                      'step 1b: Red Alert 2\'s main menu again (%s)' % ' -> '.join(dialogs(text)))
+                check(not os.path.exists(os.path.join(gd, 'gamemd.exe')), 'step 1b: nothing imported')
             # 2. The toggle to Yuri's Revenge: its import added, a skirmish and a save.
             text = launch(a, 'carry-2-toggle-yr', [], [toggle_script(w), skirmish], a.play_seconds,
                           {'RA2_NATIVE_SAVE_AT': '%d,Y9YR.SAV' % a.save_frame})
