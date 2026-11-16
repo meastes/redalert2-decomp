@@ -360,7 +360,7 @@
    "file": "native/link/behaviour_launch.cpp",
    "source": "vector_class.hpp template body (multi_mission.hpp declares the specialisation)",
    "behaviour_verdict": "same (the original constructs the elements in the caller's block after its count word, VC6's placement new[] cookie; natively the same call without the cookie, matched by its callers)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-menu, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-menu, audio-skirmish, camp-allied, camp-soviet, exit-game, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
   },
   {
    "entry": "0x00603D50",
@@ -552,7 +552,7 @@
    "file": "native/link/behaviour_scenario.cpp",
    "source": "leaf src/recovered/0053d820.cpp",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-SAVE4FBD, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-SAVE4FBD, modes, specials, supers-save)"
   },
   {
    "entry": "0x0053D830",
@@ -564,7 +564,7 @@
    "file": "native/link/behaviour_scenario.cpp",
    "source": "leaf src/recovered/0053d830.cpp",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-ui, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-keys, ingame-ui, lanpair, modes, specials, supers-save)"
   },
   {
    "entry": "0x0049EC40",
@@ -888,7 +888,7 @@
    "file": "native/link/behaviour_audio_m8.cpp",
    "source": "instructions 0x00402940 (two list inits, Busy = 0, master levels = &system->Levels, levels Init, initialised flag)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x007CCE20",
@@ -900,7 +900,7 @@
    "file": "native/link/behaviour_audio_driver.cpp",
    "source": "descriptor words from game.exe; recovered Audio_DS_* functions; leaves 0040a690.cpp (0x80040000), 0040a6a0/0040a6b0.cpp (Enter/LeaveCriticalSection on 0x00831590)",
    "behaviour_verdict": "same (the descriptor's name, words and tag read from game.exe; its Init/Release/Open/Close and the channel table's twelve entries are the functions at the original's addresses 0x00409390.. and 0x0040A180..0x0040A6B0)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions and of the original data; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions and of the original data; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x00403810",
@@ -912,7 +912,7 @@
    "file": "native/link/behaviour_audio_m8.cpp",
    "source": "instructions 0x00403810 (jmp [ecx+0x10C])",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x004010A0",
@@ -924,7 +924,7 @@
    "file": "native/link/behaviour_audio_m8.cpp",
    "source": "decompile 0x004010A0",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x004015C0",
@@ -936,7 +936,7 @@
    "file": "native/link/behaviour_audio_m8.cpp",
    "source": "decompile 0x004015C0 (bsearch with _stricmp)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x0040A6C0",
@@ -948,7 +948,7 @@
    "file": "native/link/behaviour_audio_m8.cpp",
    "source": "decompile 0x0040A6C0 (returns 0x008315AC)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x00423D90",
@@ -972,7 +972,7 @@
    "file": "native/link/behaviour_m9.cpp",
    "source": "seed decompile 0x00402030 (returns this + 0x1C: the Source member, shared/audio.hpp)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x004026A0",
@@ -984,7 +984,7 @@
    "file": "native/link/behaviour_m9.cpp",
    "source": "seed decompile 0x004026A0 (tail jump to channel->Driver->Lock, +0x28)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x004026B0",
@@ -996,7 +996,7 @@
    "file": "native/link/behaviour_m9.cpp",
    "source": "seed decompile 0x004026B0 (tail jump to channel->Driver->Unlock, +0x2C)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x00401190",
@@ -1008,7 +1008,7 @@
    "file": "native/link/behaviour_m9.cpp",
    "source": "seed decompile 0x00401190 ((Frequency.Current >> 16) * value / 100)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-menu, audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x006E8440",
@@ -1020,7 +1020,7 @@
    "file": "native/link/behaviour_m9_theme.cpp",
    "source": "seed decompile 0x006E8440 (TibSun ThemeClass::Is_Allowed shape)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x004CDE90",
@@ -1104,7 +1104,7 @@
    "file": "native/link/behaviour_m10_audio.cpp",
    "source": "seed decompile 0x00405A00",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-skirmish)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (audio-skirmish, ingame-keys)"
   },
   {
    "entry": "0x004B9420",
@@ -1247,7 +1247,7 @@
    "source": "seed src/recovered/00406f50.cpp",
    "notes": "the pair of 0x00406F70; reached at frame ~2,100 of the harness build order; Scout1111",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys)"
   },
   {
    "entry": "0x006AC7B0",
@@ -1260,7 +1260,7 @@
    "source": "seed src/recovered/006ac7b0.cpp (Tactical +0xDB0)",
    "notes": "the selection band and Clear_Selected_Objects (first map click); Scout1115 (M13)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys)"
   },
   {
    "entry": "0x006AC7C0",
@@ -1273,7 +1273,7 @@
    "source": "seed src/recovered/006ac7c0.cpp (the 0x00ABE5F8 table)",
    "notes": "the selection band; Scout1115 (M13)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys)"
   },
   {
    "entry": "0x0041B360",
@@ -1299,7 +1299,7 @@
    "source": "seed (an empty body, ret 8)",
    "notes": "drawing a selected unit; Scout1115 (M13)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys)"
   },
   {
    "entry": "0x006F58E0",
@@ -1312,7 +1312,7 @@
    "source": "seed src/recovered/006f58e0.cpp",
    "notes": "the on-screen messages (type select, refusals); Scout1115 (M13)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-ui)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys, ingame-ui)"
   },
   {
    "entry": "0x005F0320",
@@ -1548,7 +1548,9 @@
    "exact": false,
    "file": "native/link/behaviour_m15.cpp",
    "source": "pass-6a decompile 00482e00",
-   "notes": "shared empty leaf (Leaf_482e00::get); UnitClass::Explode calls it; Scout1125 (M15)"
+   "notes": "shared empty leaf (Leaf_482e00::get); UnitClass::Explode calls it; Scout1125 (M15)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": null,
@@ -1594,7 +1596,9 @@
    "exact": false,
    "file": "native/link/behaviour_m15.cpp",
    "source": "pass-6a decompiles 0053c970..0053c9d0",
-   "notes": "string table labels GUI:LoadMissionMenu, GUI:SaveMissionMenu, GUI:DeleteMissionMenu, TXT_GAME_WAS_SAVED; Scout1125 (M15)"
+   "notes": "string table labels GUI:LoadMissionMenu, GUI:SaveMissionMenu, GUI:DeleteMissionMenu, TXT_GAME_WAS_SAVED; Scout1125 (M15)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x0047A410",
@@ -1700,7 +1704,9 @@
    "exact": false,
    "file": "native/link/behaviour_m15_cp.cpp",
    "source": "recovered twin EnumConnectionsClass 0x004924B0/0x00492210/Next",
-   "notes": "a native IEnumConnectionPoints built in the house's allocation; Next fails when exhausted (ends Adjust_Drain's loop); Clone not implemented; Scout1125 (M15)"
+   "notes": "a native IEnumConnectionPoints built in the house's allocation; Next fails when exhausted (ends Adjust_Drain's loop); Clone not implemented; Scout1125 (M15)",
+   "behaviour_verdict": "same for the constructor (the points copied and each AddRef'd, as 0x00492E20 does); the enumerator's Next/Release follow the recovered twin EnumConnectionsClass and were not compared slot by slot",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x006EA9B0",
@@ -1722,7 +1728,9 @@
    "exact": false,
    "file": "native/link/behaviour_m16.cpp",
    "source": "pass-6a decompile 005a7500",
-   "notes": "the vtable's key function (the vtable was a placeholder); Scout1133 (M16)"
+   "notes": "the vtable's key function (the vtable was a placeholder); Scout1133 (M16)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (exit-game)"
   },
   {
    "entry": "0x005AA800",
@@ -1732,7 +1740,9 @@
    "exact": false,
    "file": "native/link/behaviour_m16.cpp",
    "source": "pass-6a decompile 005aa800",
-   "notes": "forwards to MultiplayerTeam slot 1; the vtable's key function; Scout1133 (M16)"
+   "notes": "forwards to MultiplayerTeam slot 1; the vtable's key function; Scout1133 (M16)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005E8710",
@@ -1812,7 +1822,9 @@
    "exact": false,
    "file": "native/link/behaviour_m17.cpp",
    "source": "pass-6a decompile 007291f0",
-   "notes": "Scout1138 (M17)"
+   "notes": "Scout1138 (M17)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00729200",
@@ -1822,7 +1834,9 @@
    "exact": false,
    "file": "native/link/behaviour_m17.cpp",
    "source": "pass-6a decompile 00729200 (accepted as unknown_callback_6f3650)",
-   "notes": "Scout1138 (M17)"
+   "notes": "Scout1138 (M17)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00728B70",
@@ -1832,7 +1846,9 @@
    "exact": false,
    "file": "native/link/behaviour_m17.cpp",
    "source": "pass-6a decompile 00728b70",
-   "notes": "Scout1138 (M17)"
+   "notes": "Scout1138 (M17)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00728AB0",
@@ -1842,7 +1858,9 @@
    "exact": false,
    "file": "native/link/behaviour_m17.cpp",
    "source": "pass-6a decompile 00728ab0",
-   "notes": "Scout1138 (M17)"
+   "notes": "Scout1138 (M17)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x004F3120",
@@ -1852,7 +1870,9 @@
    "exact": false,
    "file": "native/link/behaviour_m20.cpp",
    "source": "unowned view unknown_slot_ready_004f3120.cpp (0x154-byte pad) against house_screen.hpp/waypoint_path.hpp",
-   "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members"
+   "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00435FB0",
@@ -1960,7 +1980,7 @@
    "source": "pass-6a decompile 0041b3e0",
    "notes": "Scout1170 M21: reached by Allied 1's win, the score screen and Allied 2 (TRAP_CONTINUE)",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-ui)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys, ingame-ui)"
   },
   {
    "entry": "0x0069A640",
@@ -1994,7 +2014,9 @@
    "exact": false,
    "file": "native/link/behaviour_m21_wdt.cpp",
    "source": "pass-6a decompile 0072a6d0 against wdt_map.hpp (RA2_WDT_MAP_LOAD_LAYOUT)",
-   "notes": "Scout1170 M21: the unowned UnknownToggle_72a6d0 view is refused by the padded-view alias rule"
+   "notes": "Scout1170 M21: the unowned UnknownToggle_72a6d0 view is refused by the padded-view alias rule",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x0072A720",
@@ -2004,7 +2026,9 @@
    "exact": false,
    "file": "native/link/behaviour_m21_wdt.cpp",
    "source": "pass-6a decompile 0072a720 against wdt_map.hpp (RA2_WDT_MAP_LOAD_LAYOUT)",
-   "notes": "Scout1170 M21: the unowned UnknownToggle_72a6d0 view is refused by the padded-view alias rule"
+   "notes": "Scout1170 M21: the unowned UnknownToggle_72a6d0 view is refused by the padded-view alias rule",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x0072C390",
@@ -2014,7 +2038,9 @@
    "exact": false,
    "file": "native/link/behaviour_m20_wdt.cpp",
    "source": "unowned view unknown_has_44_0072c390.cpp (0x44-byte pad) against wdt_state.hpp",
-   "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members"
+   "notes": "Scout1161 M20: address_aliases.py refuses padded this views for RTTI class members",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00423DA0",
@@ -2530,7 +2556,7 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-ui)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ingame-keys, ingame-ui)"
   },
   {
    "entry": "0x0040D120",
@@ -2554,7 +2580,7 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, specials, supers-save)"
   },
   {
    "entry": "0x005E0DA0",
@@ -2626,7 +2652,7 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (exit-game)"
   },
   {
    "entry": "0x005EAC20",
@@ -2638,7 +2664,7 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (exit-game)"
   },
   {
    "entry": "0x006F6730",
@@ -2710,7 +2736,7 @@
    "source": "pass-6a decompile",
    "notes": "Scout1177 M22 coverage ranking",
    "behaviour_verdict": "same",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, specials, supers-save)"
   },
   {
    "entry": "0x0040CB00",
@@ -2768,7 +2794,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_audio.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 coverage ranking"
+   "notes": "Scout1177 M22 coverage ranking",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00436100",
@@ -2850,7 +2878,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005A31F0",
@@ -2860,7 +2890,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005A46B0",
@@ -2870,7 +2902,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005A3F70",
@@ -2880,7 +2914,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005A5340",
@@ -2890,7 +2926,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005A62A0",
@@ -2900,7 +2938,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005AC390",
@@ -2910,7 +2950,9 @@
    "exact": false,
    "file": "native/link/behaviour_m22_modes.cpp",
    "source": "pass-6a decompile",
-   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)"
+   "notes": "Scout1177 M22 live vtable slot (saves with bombs/EMP pulses; cooperative mode)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00775980",
@@ -2941,7 +2983,9 @@
    "exact": false,
    "file": "native/link/behaviour_m24.cpp",
    "source": "pass-6a decompile 00493df0",
-   "notes": "forwards to the recovered CRCEngine body at the same address (one class, two names); Scout1191 (M24)"
+   "notes": "forwards to the recovered CRCEngine body at the same address (one class, two names); Scout1191 (M24)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00493E80",
@@ -2952,7 +2996,9 @@
    "exact": false,
    "file": "native/link/behaviour_m24.cpp",
    "source": "pass-6a decompile 00493e80",
-   "notes": "forwards to CRCEngine (same address); Scout1191 (M24)"
+   "notes": "forwards to CRCEngine (same address); Scout1191 (M24)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00493FC0",
@@ -2963,7 +3009,9 @@
    "exact": false,
    "file": "native/link/behaviour_m24.cpp",
    "source": "pass-6a decompile 00493fc0",
-   "notes": "forwards to CRCEngine (same address); Scout1191 (M24)"
+   "notes": "forwards to CRCEngine (same address); Scout1191 (M24)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x006E9380",
@@ -2974,7 +3022,9 @@
    "exact": false,
    "file": "native/link/behaviour_m24.cpp",
    "source": "pass-6a decompile 006e9380",
-   "notes": "pass-6a decompile: AbstractClass size + Debris count*4 + 4; Scout1191 (M24)"
+   "notes": "pass-6a decompile: AbstractClass size + Debris count*4 + 4; Scout1191 (M24)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x006EA9E0",
@@ -2985,7 +3035,9 @@
    "exact": false,
    "file": "native/link/behaviour_m24.cpp",
    "source": "pass-6a decompile 006ea9e0",
-   "notes": "returns ArrayIndex (+0x98); Scout1191 (M24)"
+   "notes": "returns ArrayIndex (+0x98); Scout1191 (M24)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x004C1F80",
@@ -2996,7 +3048,9 @@
    "exact": false,
    "file": "native/link/behaviour_m24.cpp",
    "source": "pass-6a decompile 004c1f80",
-   "notes": "pass-6a decompile; Scout1191 (M24)"
+   "notes": "pass-6a decompile; Scout1191 (M24)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00448400",
@@ -3059,7 +3113,7 @@
    "source": "pass-6a decompile 004e1290",
    "notes": "forwards to the member 0x004E11F0; Scout1208 (M26)",
    "behaviour_verdict": "differs, kept: the original's free operator== (and != through it) is EB FE, a jump to itself (the source compared through itself: endless recursion); its only callers, the DynamicVectorClass<HashString> instances at 0x00605A4C/0x00605D4C/0x00605876, would hang the game, so the original never runs them; natively the comparison is the member's (0x004E11F0), which the native callers need",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-menu, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-menu, audio-skirmish, camp-allied, camp-soviet, exit-game, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
   },
   {
    "entry": "0x004E12A0",
@@ -3072,7 +3126,7 @@
    "source": "pass-6a decompile 004e12a0",
    "notes": "forwards to the member 0x004E1240; Scout1208 (M26)",
    "behaviour_verdict": "differs, kept: see 0x004E1290 (the original calls that endless loop)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, options, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-skirmish, camp-allied, camp-soviet, exit-game, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
   },
   {
    "entry": "0x004FF1E0",
@@ -3085,7 +3139,7 @@
    "source": "pass-6a decompile 004ff1e0",
    "notes": "forwards to the member 0x004FF170; Scout1208 (M26)",
    "behaviour_verdict": "differs, kept: the original is EB FE, a jump to itself, like 0x004E1290; its callers 0x006053EC/0x0060556C never run there; natively the member's comparison (0x004FF170)",
-   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-menu, audio-skirmish, camp-allied, camp-soviet, ingame-ui, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; reached in the C21 coverage runs (ai-crowd, audio-menu, audio-skirmish, camp-allied, camp-soviet, exit-game, ingame-keys, ingame-ui, lanpair, load-ALL01T, load-ALL02S, load-ALL03U, load-SAVE397A, load-SAVE4FBD, modes, options, specials, supers-save)"
   },
   {
    "entry": "0x0069A430",
@@ -3096,7 +3150,9 @@
    "exact": false,
    "file": "native/link/behaviour_m26_rows.cpp",
    "source": "pass-6a decompile 0069a430",
-   "notes": "same body as operator long; Scout1208 (M26)"
+   "notes": "same body as operator long; Scout1208 (M26)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00770400",
@@ -3107,7 +3163,9 @@
    "exact": false,
    "file": "native/link/behaviour_m26_rows.cpp",
    "source": "pass-6a decompile 00770400",
-   "notes": "second copy of Get_Char 0x00770470; Scout1208 (M26)"
+   "notes": "second copy of Get_Char 0x00770470; Scout1208 (M26)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00435FF0",
@@ -3118,7 +3176,9 @@
    "exact": false,
    "file": "native/link/behaviour_m26_rows.cpp",
    "source": "pass-6a decompile 00435ff0",
-   "notes": "returns Type (+0x30); Scout1208 (M26)"
+   "notes": "returns Type (+0x30); Scout1208 (M26)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00579960",
@@ -3207,7 +3267,9 @@
    "exact": false,
    "file": "native/link/behaviour_m28_mapgen.cpp",
    "source": "asm 0x00582A50",
-   "notes": "Scout1208 (M28)"
+   "notes": "Scout1208 (M28)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x0056EF20",
@@ -3244,7 +3306,9 @@
    "exact": false,
    "file": "native/link/behaviour_r5_uicmnds.cpp",
    "source": "shared/system_timer.hpp 0x0069A430 (SystemTimerClass::operator())",
-   "notes": "Scout1209 (r5): unknown_restart_timer 0x0069A160's name for the system clock"
+   "notes": "Scout1209 (r5): unknown_restart_timer 0x0069A160's name for the system clock",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x006729F0",
@@ -3255,7 +3319,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "inventory/decompiled/006729f0.c",
-   "notes": "Scout1209 (r9): reached when the LAN host creates a game (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): reached when the LAN host creates a game (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00672A10",
@@ -3266,7 +3332,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "inventory/decompiled/00672a10.c",
-   "notes": "Scout1209 (r9): reached when the LAN host creates a game (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): reached when the LAN host creates a game (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005C8CC0",
@@ -3277,7 +3345,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/005c8cc0.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005BBD10",
@@ -3288,7 +3358,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/005bbd10.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005DEF80",
@@ -3299,7 +3371,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/ownrdraw/unknown_focus_next_tab_item.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005C9320",
@@ -3310,7 +3384,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/005c9320.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005C9370",
@@ -3321,7 +3397,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/005c9370.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005C93A0",
@@ -3332,7 +3410,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/005c93a0.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x007837D3",
@@ -3356,7 +3436,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/00672f20.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00737B00",
@@ -3367,7 +3449,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/winstub/Build_By_String.cpp (accepted seed); string from game.exe at run time",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00738100",
@@ -3378,7 +3462,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/00738100.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)"
+   "notes": "Scout1209 (r9): the named declaration callers use; the accepted seed's int-typed globals and namespace keep it from being a native alias target. Reached from the LAN lobby (Net_Join_Dialog 0x005BD070)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005C2940",
@@ -3389,7 +3475,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/005c2940.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target"
+   "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x0075CA00",
@@ -3400,7 +3488,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/wonline/unknown_send_4dc.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target"
+   "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x0073BDB0",
@@ -3411,7 +3501,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/0073bdb0.cpp (accepted seed)",
-   "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target"
+   "notes": "Scout1209 (r9): the named declaration callers use (Decode_Pub_Gameopt 0x005C3FF0 draft); the seed's int-typed handles and namespace keep it from being a native alias target",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00668EA0",
@@ -3422,7 +3514,9 @@
    "exact": false,
    "file": "native/link/behaviour_r9_lan.cpp",
    "source": "src/recovered/00668ea0.cpp (accepted seed, empty)",
-   "notes": "Scout1209 (r14): reachable from the random map dialog (Write_Scenario_INI 0x0065F980)"
+   "notes": "Scout1209 (r14): reachable from the random map dialog (Write_Scenario_INI 0x0065F980)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x006F8A50",
@@ -3459,7 +3553,9 @@
    "exact": false,
    "file": "native/link/behaviour_m23_planning.cpp",
    "source": "src/recovered/00617a00.cpp (Leaf_617a00, raw read of 0x00A766B0)",
-   "notes": "Scout1281: the Delete command (DeleteCommandClass::Execute 0x0051DA30 -> unknown_dispatch 0x006F6490) reads it; a link-closure trap before (static reach from executed code, coverage battery)"
+   "notes": "Scout1281: the Delete command (DeleteCommandClass::Execute 0x0051DA30 -> unknown_dispatch 0x006F6490) reads it; a link-closure trap before (static reach from executed code, coverage battery)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00454BF0",
@@ -3483,7 +3579,9 @@
    "exact": false,
    "file": "native/link/behaviour_r32_mapseed.cpp",
    "source": "src/recovered/classes/MapSeedClass/005794d0.cpp (seed scaffolding)",
-   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Delete Map: Delete_Save_File 0x0053C7D0; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)"
+   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Delete Map: Delete_Save_File 0x0053C7D0; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x005796F0",
@@ -3494,7 +3592,9 @@
    "exact": false,
    "file": "native/link/behaviour_r32_mapseed.cpp",
    "source": "src/recovered/classes/MapSeedClass/005796f0.cpp (seed scaffolding)",
-   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Load Map dialog title GUI:LoadMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)"
+   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Load Map dialog title GUI:LoadMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00579710",
@@ -3505,7 +3605,9 @@
    "exact": false,
    "file": "native/link/behaviour_r32_mapseed.cpp",
    "source": "src/recovered/classes/MapSeedClass/00579710.cpp (seed scaffolding)",
-   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map dialog title GUI:SaveMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)"
+   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map dialog title GUI:SaveMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00579730",
@@ -3516,7 +3618,9 @@
    "exact": false,
    "file": "native/link/behaviour_r32_mapseed.cpp",
    "source": "src/recovered/classes/MapSeedClass/00579730.cpp (seed scaffolding)",
-   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Delete Map dialog title GUI:DeleteMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)"
+   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Delete Map dialog title GUI:DeleteMapMenu; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x00579750",
@@ -3527,7 +3631,9 @@
    "exact": false,
    "file": "native/link/behaviour_r32_mapseed.cpp",
    "source": "src/recovered/classes/MapSeedClass/00579750.cpp (seed scaffolding)",
-   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map's message GUI:MapSaved; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)"
+   "notes": "Scout1281 r32: the random map dialog's Load/Save/Delete Map (LoadOptionsClass::Dialog 0x0053B770 virtual slot): Save Map's message GUI:MapSaved; a link-closure trap before (reached: skirmish, Customize Battle, Random Map, Generate Map, Save Map)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x004CDA80",
@@ -3564,7 +3670,9 @@
    "exact": false,
    "file": "native/link/behaviour_c3_attack_move.cpp",
    "source": "src/recovered/004cdab0.cpp (seed scaffolding)",
-   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed."
+   "notes": "C3: attack-move (Ctrl+Shift, pending order 0x1D). Natively undefined and bound by data/address_aliases.tsv to TechnoClass's inline default of the same slot (different behaviour), so the attack-move never scanned for enemies (TechnoClass::AI slot 276 -> 278) and ended as a plain move; alias row removed.",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "C21 audit 2026-11-16: static check against the original's instructions; not reached in the C21 coverage runs"
   },
   {
    "entry": "0x004CDAC0",
