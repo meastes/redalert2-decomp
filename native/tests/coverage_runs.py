@@ -200,6 +200,10 @@ def play(s, a):
     for k, v in s.get('cmd_env', {}).items():
         env[k] = v
     t0 = time.monotonic()
+    # The binary's functions as this run has them: a rebuilt binary moves every address, so the
+    # report maps this run's counters with this table, not the binary's later one.
+    with open(os.path.join(d, 'functions.txt'), 'w') as f:
+        f.write(subprocess.run(['nm', '-n', '-U', a.binary], capture_output=True, text=True).stdout)
     with open(os.path.join(d, 'run.log'), 'w') as log:
         log.write('# ' + ' '.join(cmd) + '\n# env ' + ' '.join('%s=%s' % kv for kv in s['env'].items()) + '\n')
         log.flush()
@@ -215,8 +219,9 @@ def play(s, a):
         s['name'], code, time.monotonic() - t0, text.count('unrecovered'), dumps, stop)
 
 
-def functions(binary):
-    nm = subprocess.run(['nm', '-n', '-U', binary], capture_output=True, text=True).stdout.splitlines()
+def functions(binary=None, table=None):
+    nm = (open(table).read() if table else
+          subprocess.run(['nm', '-n', '-U', binary], capture_output=True, text=True).stdout).splitlines()
     syms = []
     for line in nm:
         p = line.split(None, 2)
@@ -226,16 +231,26 @@ def functions(binary):
 
 
 def reached(binary, out):
+    """(the binary's functions, {function: runs}): each run's counters mapped with the function
+    table saved with it (a run without one is left out: its binary may have been rebuilt)."""
     syms = functions(binary)
-    addrs = [x for x, _ in syms]
     runs = collections.defaultdict(set)
+    tables = {}
     for f in sorted(glob.glob(os.path.join(out, '*', 'cov', '*.sancov'))):
         run = f.split(os.sep)[-3]
+        table = os.path.join(out, run, 'functions.txt')
+        if not os.path.isfile(table):
+            print('report: %s left out (no functions.txt: run it again)' % run, file=sys.stderr)
+            continue
+        if run not in tables:
+            t = functions(table=table)
+            tables[run] = (t, [x for x, _ in t])
+        t, addrs = tables[run]
         b = open(f, 'rb').read()
         for pc in set(struct.unpack_from('<%dQ' % ((len(b) - 8) // 8), b, 8)):
             i = bisect.bisect_right(addrs, pc) - 1
             if i >= 0:
-                runs[syms[i][1]].add(run)
+                runs[t[i][1]].add(run)
     return syms, runs
 
 
@@ -272,8 +287,12 @@ def report(a):
     syms, runs = reached(a.binary, a.out)
     cand = row_symbols(rows, syms)
     result = []
+    earlier = collections.defaultdict(set)
+    for path in a.merge:
+        for r in json.load(open(path)):
+            earlier[(r['entry'], r['name'])].update(r['reached'])
     for r, c in zip(rows, cand):
-        hit = sorted({x for s in c for x in runs.get(s, ())})
+        hit = sorted({x for s in c for x in runs.get(s, ())} | earlier.get((r.get('entry'), r['name']), set()))
         unchecked = not r.get('behaviour_verdict') and not r.get('test')
         if a.rows == 'unchecked' and not unchecked:
             continue
@@ -305,6 +324,7 @@ def main():
     p.add_argument('--json', default='')
     p.add_argument('--rows', choices=('unchecked', 'all'), default='unchecked')
     p.add_argument('--all', action='store_true', help='list the rows not reached too')
+    p.add_argument('--merge', action='append', default=[], help='an earlier report (--json) whose runs are added')
     sub.add_parser('list')
     a = ap.parse_args()
     if a.cmd == 'list':
