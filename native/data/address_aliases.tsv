@@ -17,7 +17,7 @@ __ZN22UnknownAudioController16Unknown_00406070Ev	__Z30Audio_Event_Handle_Finish_
 __ZN15UnknownList14BC16Unknown_00406100EP10AudioEventP14AudioEventType	__Z22Audio_Event_Handle_SetP16AudioEventHandleP10AudioEventP14AudioEventType	0x00406100	function	same address, IR signature void (ptr, ptr, ptr)
 __ZN22UnknownAudioController16Unknown_00406100EP10AudioEventP14AudioEventType	__Z22Audio_Event_Handle_SetP16AudioEventHandleP10AudioEventP14AudioEventType	0x00406100	function	same address, IR signature void (ptr, ptr, ptr)
 __Z9Debug_LogPKcz	__Z12Debug_PrintfPKcz	0x004068F0	function	same address, IR signature void (ptr, ...)
-__ZN13seed_005b69b012FUN_00406f30Ev	__Z20AudioDeviceAvailablev	0x00406F30	function	same address, IR signature i32 ()
+__ZN13seed_005b69b020AudioDeviceAvailableEv	__Z20AudioDeviceAvailablev	0x00406F30	function	same address, IR signature i32 ()
 __ZN10AudioLevel4InitEi	__Z22unknown_start_00407030P26UnknownFixedTimer_00407030i	0x00407030	function	same address, IR signature void (ptr, i32)
 __Z21unknown_update_4070f0P26UnknownFixedTimer_00407030	__ZN10AudioLevel6UpdateEv	0x004070F0	function	same address, IR signature void (ptr)
 __Z20AudioStreamerDestroyPv	__Z20Audio_Stream_DestroyP17AudioStreamPlayer	0x004079C0	function	same address, IR signature void (ptr)
