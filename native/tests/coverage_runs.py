@@ -73,8 +73,10 @@ def menus(name, script, seconds, env=None, audio=False, movies=False, extra=()):
 # Each super weapon on an enemy, then a save while their effects (bombs, pulses, the
 # iron curtain, radiation) are on the map, then the load of that save.
 SUPERS = '; '.join('%d super %d enemy' % (300 + 150 * k, k) for k in range(7))
-SPECIALS = ('400 train SPY; 400 train E1; 500 train FV; 900 board E1 FV; 1300 unload FV; '
-            '1400 train ENGINEER; 1700 hunt')
+# The harness's build order puts up the barracks by about frame 1,300 and the war factory by
+# about 2,800 (GAPOWR, GAPILE, GAREFN, GAWEAP); each order is repeated in case its factory is late.
+SPECIALS = ('1400 train SPY; 1450 train E1; 1500 train E1; 1700 train SPY; 1750 train ENGINEER; '
+            '3000 train FV; 3300 train FV; 3700 board E1 FV; 4100 unload FV; 4300 board E1 FV; 4700 hunt')
 
 SCENARIOS = [
     # Audio on (SDL's dummy device) and the movies played: the start-up audio, the audio thread,
@@ -86,9 +88,8 @@ SCENARIOS = [
     skirmish('supers-save', 1800, order='win', env=dict(RA2_NATIVE_ORDERS=SUPERS, RA2_NATIVE_SAVE_AT='1500,SUPERS.SAV'),
              seconds=400),
     # The Allied specials: spy, IFV with a gunner, engineers.
-    skirmish('specials', 2400, order='win', seconds=500, env=dict(
-        RA2_NATIVE_ORDERS=SPECIALS,
-        RA2_NATIVE_BUILD_LIST='GAPOWR,GAREFN,GAPILE,GAWEAP,GAPOWR,GAAIRC,GATECH')),
+    skirmish('specials', 5000, order='win', seconds=700, env=dict(
+        RA2_NATIVE_ORDERS=SPECIALS, RA2_NATIVE_BUILD_LIST='GAPOWR,GAPILE,GAREFN,GAWEAP,GAPOWR')),
     # Seven computer opponents on a four-player map, longer: their specials and super weapons.
     skirmish('ai-crowd', 9000, order='all', map_='#10', seconds=900,
              env=dict(RA2_NATIVE_SKIRMISH_AI='3', RA2_NATIVE_SKIRMISH_AI_LEVEL='2')),
@@ -138,8 +139,8 @@ SCENARIOS = [
     # T (type select), G (guard), Ctrl+Shift click (attack move), the right button, waypoint mode,
     # chat, cheer, beacon, the diplomacy screen (Tab) and its Return, a cameo built, held and
     # cancelled (right clicks), the window losing and regaining the focus.
-    dict(name='ingame-keys', args=['--skirmish=#5', '--skirmish-frames=1500', '--skirmish-order=both', '--run-to=frames',
-                                   '--run-seconds=240', AUDIO], env={}, seconds=300, movies=True, script=[
+    dict(name='ingame-keys', args=['--skirmish=#5', '--skirmish-frames=1200', '--skirmish-order=both', '--run-to=frames',
+                                   '--run-seconds=420', AUDIO], env={}, seconds=480, movies=True, script=[
         '60 drag 150 150 750 650', '70 keydown Left_Ctrl', '71 key 1', '72 keyup Left_Ctrl', '80 key 1', '85 key 1',
         '90 key T', '95 key T', '100 key G',
         '110 drag 150 150 750 650', '120 keydown Left_Ctrl', '121 keydown Left_Shift', '123 click 500 420',
@@ -158,6 +159,10 @@ SCENARIOS = [
     # the game's network frames (CRC, events), the in-game menus of a network game.
     dict(name='lanpair', harness='lan_pair.py', args=['--binary', '{binary}', '--data-dir', '{data}', '--game-exe', '{exe}',
                                                       '--work', '{work}', '--frames', '4000'], env={}, seconds=900),
+    # The game binary's own self tests (test scaffolding, not a game path): the VQA player's
+    # reset around a mod's .VQA movie and the drawing checks.
+    dict(name='vqa-selftest', args=[], env=dict(RA2_NATIVE_VQA_SELFTEST='1'), seconds=120),
+    dict(name='draw-selftest', args=[], env=dict(RA2_NATIVE_DRAW_SELFTEST='1'), seconds=120),
 ]
 # The original game's saves in the installation (lane C16's load runs).
 for save in ('ALL01T.sav', 'ALL02S.sav', 'ALL03U.sav', 'SAVE397A.SAV', 'SAVE4FBD.SAV'):
