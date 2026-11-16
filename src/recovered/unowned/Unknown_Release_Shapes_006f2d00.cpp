@@ -1,4 +1,4 @@
-// void Unknown_006F2D00() -- 0x006F2D00
+// void Unknown_Release_Shapes_006F2D00() -- 0x006F2D00
 // Releases the four shapes 0x006F2C40 / 0x006F2DF0 load (each freed only when its flag at
 // 0x00AC1228 says it was allocated) and the art pair at 0x00AC1178 / 0x00AC117C (hypothesis).
 // @ref ??3@YAXPAX@Z=00781d3b
@@ -28,7 +28,7 @@ extern void *unknown_art_ac1074;
 extern void *unknown_art_ac1178;
 extern UnknownArtData_006f2390 *unknown_art_ac117c;
 
-void __fastcall Unknown_006F2D00()
+void __fastcall Unknown_Release_Shapes_006F2D00()
 {
     if (unknown_flag_ac1228) {
         operator delete(unknown_art_ac1120);

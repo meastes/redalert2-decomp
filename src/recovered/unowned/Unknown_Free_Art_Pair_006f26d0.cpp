@@ -1,4 +1,4 @@
-// void Unknown_Free_Art_Pair_006F26D0() (0x006F26D0)
+// void Unknown_Free_MP_Loading_Palette_006F26D0() (0x006F26D0)
 // Frees the multiplayer loading-screen palette 0x00AC1158 and its drawer
 // 0x00AC115C (MPLS.PAL or MPLSOBS.PAL, loaded by 0x006F25C0).
 // @ref ??3@YAXPAX@Z=00781d3b
@@ -9,7 +9,7 @@
 extern PaletteClass *unknown_palette_ac1158;
 extern ConvertClass *unknown_drawer_ac115c;
 
-void __fastcall Unknown_Free_Art_Pair_006F26D0()
+void __fastcall Unknown_Free_MP_Loading_Palette_006F26D0()
 {
     if (unknown_palette_ac1158 != 0) {
         delete unknown_palette_ac1158;

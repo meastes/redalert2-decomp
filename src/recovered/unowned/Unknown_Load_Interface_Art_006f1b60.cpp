@@ -1,4 +1,4 @@
-// void Unknown_006F1B60() (0x006F1B60)
+// void Unknown_Load_Interface_Art_006F1B60() (0x006F1B60)
 // Loads the interface art (hypothesis): four shapes by name into their slots,
 // two blocks with their objects, and, once (flag 0x00AC119C), ten more shapes,
 // three more blocks and the final 0x006F3E70 call with the two values at 0x008523E0.
@@ -136,7 +136,7 @@ extern void *unknown_block_ac1184;
 extern void *unknown_block_ac118c;
 extern void *unknown_block_ac1194;
 
-void __fastcall Unknown_006F1B60()
+void __fastcall Unknown_Load_Interface_Art_006F1B60()
 {
     unknown_art_ac1218 = Unknown_00495270(unknown_name_7f8740, &unknown_flag_ac1224);
     unknown_art_ac121c = Unknown_00495270(unknown_name_7f8744, &unknown_flag_ac1225);

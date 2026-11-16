@@ -1,4 +1,4 @@
-// void __fastcall Unknown_006F3650(Surface *surface, Rect const &window, bool arg3) -- 0x006F3650
+// void __fastcall Unknown_Draw_Interface_006F3650(Surface *surface, Rect const &window, bool arg3) -- 0x006F3650
 // Loads the interface art once, then draws the panel frame shapes clipped to the window (hypothesis).
 #include "shared/rect.hpp"
 // @ref ?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBUShapeFileStruct@@HABUPoint2D@@ABVRect@@HPBEHHH2HUPoint2D@@@Z=0049eea0
@@ -75,7 +75,7 @@ extern ConvertClass *unknown_drawer_ac1188;
 extern ConvertClass *unknown_drawer_ac1190;
 extern ConvertClass *unknown_drawer_ac1198;
 
-void __fastcall Unknown_006F3650(Surface *surface, Rect const &window, bool arg3)
+void __fastcall Unknown_Draw_Interface_006F3650(Surface *surface, Rect const &window, bool arg3)
 {
     if (!unknown_flag_ac119c) {
         Unknown_0051A2B0();

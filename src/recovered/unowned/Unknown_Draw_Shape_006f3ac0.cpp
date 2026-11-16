@@ -1,4 +1,4 @@
-// void __fastcall Unknown_6F3AC0(Surface *surface, Rect const &window) -- 0x6F3AC0
+// void __fastcall Unknown_Draw_Shell_Shape_Second_Frame_6F3AC0(Surface *surface, Rect const &window) -- 0x6F3AC0
 // Draws frame 1 of the shape at 0x00AC10E8 (hypothesis).
 #include "shared/rect.hpp"
 // @ref ?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBUShapeFileStruct@@HABUPoint2D@@ABVRect@@HPBEHHH2HUPoint2D@@@Z=0049eea0
@@ -17,7 +17,7 @@ extern Point2D *unknown_point_ac11c4;
 extern ConvertClass *unknown_drawer_ac1188;
 extern ShapeFileStruct *unknown_shape_ac10e8;
 
-void __fastcall Unknown_6F3AC0(Surface *surface, Rect const &window)
+void __fastcall Unknown_Draw_Shell_Shape_Second_Frame_6F3AC0(Surface *surface, Rect const &window)
 {
     Point2D point(0, 0);
     point.X = unknown_point_ac11c4->X;

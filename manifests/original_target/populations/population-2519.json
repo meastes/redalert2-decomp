@@ -4,8 +4,8 @@
     "id": "population-2519",
     "inventory_sha256": "c5af56432329dde200240815ab625dc0ef715b547405c649d7ed2628915a0f94",
     "gaps_sha256": "105b20b6b85bd7a60ca2f756cbf9021ef1bcfdb2c94392b7382ac67f1c13ccd4",
-    "historical_population_sha256": "4793be9399988aaf034bb1d1b1a9b8b0687347d3b7050881d39d3d2a89a0839c",
-    "historical_acceptance_sha256": "84af33f97af2dba371b651b9576d5bdb067c1d8302c9ac89fe3cbab6a0336527"
+    "historical_population_sha256": "ad6c64035f8db1fdfaa95cb1d09d342e0ab990b4a3a9305026638283047aae2e",
+    "historical_acceptance_sha256": "a8fc2a2763e912c54ba28e0ba0f8a0bfcc509ef3337bbb21f81a32455cf0aa34"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4973,7 +4973,7 @@
     "?Kind_Of@TubeClass@@UBEHXZ": 7272640,
     "?Set_Text@TextLabelClass@@UAEXPBG@Z": 7280608,
     "?Inflate_Rect@@YIXPAVRect@@H@Z": 7281408,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "??1WaypointClass@@QAE@XZ": 7490304,
     "?ID@?$VectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@UAEHPBV?$rc_ptr@VGameOption@WorldDominationTour@@@@@Z": 7504176,
     "?Next@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV1@XZ": 7504688,
@@ -5307,7 +5307,7 @@
     "?Audio_Event_Create@@YIPAUAudioEvent@@PAUAudioEventType@@@Z": 4215152,
     "?Audio_Event_Apply_Keyword@@YIHPAIPBD@Z": 4221056,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Unknown_004366D0@UnknownList8322E0@@QAEXPAVTechnoClass@@@Z": 4417232,
     "?Unlink@SpawnManagerClass@@QAEXPAVAbstractClass@@@Z": 6858080,
     "?Tactical_Z_Lepton_To_Pixel@@YIHH@Z": 6957424,

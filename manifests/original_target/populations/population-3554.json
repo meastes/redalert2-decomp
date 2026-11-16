@@ -4,8 +4,8 @@
     "id": "population-3554",
     "inventory_sha256": "fe150b7acbc222ccf7f78c72ef0ba962b967743f3c8e1725e9e3e79c8d25c69a",
     "gaps_sha256": "98fb0641f265cd6b47df6736832a29c8f5634caa0523b2430f803a87fd703a1b",
-    "historical_population_sha256": "68664bb8c2b7d6c4b4411145d4d7614fcb14b87adc67b832ce1aece3462076d6",
-    "historical_acceptance_sha256": "b7025411207e8bb39bae57224a003ddc7f53a66c47826a1bd1e812dc0acf34c6"
+    "historical_population_sha256": "f3cd63da5943bb8c11fef5e7957c0149abfa39469c4c9288e92820c211af4302",
+    "historical_acceptance_sha256": "17d708d9c5733d959acfe5ac8fd2f2389d647ac76b1b3aa5ca1ba95c515dfff0"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -2809,7 +2809,7 @@
     "?Fetch@?$VectorClass@PAVToolTip@@@@UBEPAVToolTip@@H@Z": 7257952,
     "?Clear@?$VectorClass@PAVToolTip@@@@UAEXXZ": 7258208,
     "?Fetch_Heap_ID@TriggerTypeClass@@UBEHXZ": 7270112,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "?Get_Mouse_Start_Frame_0059f170@Target_6f6750@@QAEIII@Z": 5894512,
     "?Get_Mouse_Start_Frame_0059f170@Target_6f6760@@QAEIII@Z": 5894512,
     "??0UnitTypeClass@@QAE@PBD@Z": 7382528,
@@ -3972,7 +3972,7 @@
     "?Detach@BuildingLightClass@@UAEXPAVAbstractClass@@_N@Z": 4407696,
     "?Update@AudioLevel@@QAIHXZ": 4223216,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Close_All_Port_Sockets@UDPInterfaceClass@@UAEXXZ": 7785664,
     "?Read_INI@SpecialClass@@QAEXAAVINIClass@@@Z": 6862240,
     "??_7TechnoClass@@6BIPersistStream@@@": 8047488,
@@ -9426,7 +9426,7 @@
     "??1Anim@Voices@WorldDominationTour@@UAE@XZ": 7547616,
     "?Resume@Anim@Voices@WorldDominationTour@@UAEXXZ": 7547808,
     "?Advance@Anim@Voices@WorldDominationTour@@UAE_NPAVSurface@@PAVRect@@@Z": 7547840,
-    "?Unknown_006F3650@@YIXPAVSurface@@ABVRect@@_N@Z": 7288400,
+    "?Unknown_Draw_Interface_006F3650@@YIXPAVSurface@@ABVRect@@_N@Z": 7288400,
     "?Dial@PhoneEdit@@QAE_NXZ": 6347904,
     "?Hotkey_To_Key@@YIHH@Z": 6129616,
     "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPAVCommandClass@@@@PAU12@HABU12@@Z": 6137232,

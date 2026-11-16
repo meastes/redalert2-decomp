@@ -4,8 +4,8 @@
     "id": "population-4374",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "9986172f21a83dd4a6284401ef74a1dea6a19b8fc87f75b42a0b84898ae7f0b0",
-    "historical_acceptance_sha256": "0e983c3797e9625223ecf4005b0295a3aed5a3f2ab187e6a2277b02e0b525c0d"
+    "historical_population_sha256": "53f94400d00ca68c4b5582dff698780a5a200253049344f42e101ab181fdc351",
+    "historical_acceptance_sha256": "77ad399ae80d0917c5a73e2ae23c55a17dc546e91089a89bb82da1871f9e0169"
   },
   "references": {
     "_unknown_empty_rect": 11243904,
@@ -3377,7 +3377,7 @@
     "?Fetch_Heap_ID@TerrainTypeClass@@UBEHXZ": 7232208,
     "?Detach@TEventClass@@UAEXPAVAbstractClass@@_N@Z": 7236512,
     "?Fetch_Heap_ID@TriggerTypeClass@@UBEHXZ": 7270112,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ": 7386608,
     "?In_Which_Layer@VoxelAnimClass@@UBEHXZ": 7396768,
     "?Create_One_Of@VoxelAnimTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": 7401024,
@@ -4268,7 +4268,7 @@
     "?MuteSWLaunches@@3HA": 10736968,
     "?Unknown_Reload_Art_006F44D0@@YIXXZ": 7292112,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?unknown_slot38@DisplayClass@@UAE_NABVCell@@PAVHouseClass@@@Z": 4825328,
     "?unknown_slot40@ObjectClass@@UAE?AUCoordStruct@@XZ": 4305472,
     "??1WaveClass@@UAE@XZ": 7477504,

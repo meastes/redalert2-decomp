@@ -4,8 +4,8 @@
     "id": "population-4383",
     "inventory_sha256": "66c0f183965995a65b47b97c59055e6eca957e1cff781a5498b4362a8551cd58",
     "gaps_sha256": "b8cf9bc8d07633025048201f3b2f4d7a7e45a6ff8d1f46e6e1064514fab06f38",
-    "historical_population_sha256": "8c2192bb474a92766497f0b717fe59c97aa27390b8af8dab95f7a5d1411e1a09",
-    "historical_acceptance_sha256": "197459f8b7945950d5c9d036a1bd8bdff08cea137d7ca1928f1dbf75189fcabd"
+    "historical_population_sha256": "b606d83af7ecc600c14ce55cd003b1b2b9a1391c89c475066e0d091fd1acfc98",
+    "historical_acceptance_sha256": "6f41a387aa6e65c600b46d2a5373bedf584be6eb2794c05979269b05c4526740"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3762,7 +3762,7 @@
     "?Kind_Of@TubeClass@@UBEHXZ": 7272640,
     "?GetClassID@TunnelLocomotionClass@@UAGJPAUGUID@@@Z": 7279280,
     "?get@Leaf_6f17e0@@QAEXI@Z": 7280608,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "?get@Leaf_6f6730@@QAEIXZ": 7300912,
     "?get@Leaf_6f6740@@QAEIXZ": 7300928,
     "?get@Leaf_6f6750@@QAEIXZ": 7300944,
@@ -4894,7 +4894,7 @@
     "?Compute_CRC@BuildingLightClass@@UBEXAAVWWCRCEngine@@@Z": 4409040,
     "?Init@AudioLevel@@QAIXH@Z": 4223024,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Close_All_Port_Sockets@UDPInterfaceClass@@UAEXXZ": 7785664,
     "??_7TechnoClass@@6BIPersistStream@@@": 8047488,
     "??_7TechnoClass@@6BIRTTITypeInfo@@@": 8047460,
@@ -10785,7 +10785,7 @@
     "??_C@_0M@OOFK@Invalid?5Voc?$AA@": 8362812,
     "?unknown_table_ad0970@@3PADA": 11340144,
     "?FrameAdvanceDraws@@3_NA": 8371460,
-    "?Unknown_006F3650@@YIXPAVSurface@@ABVRect@@_N@Z": 7288400,
+    "?Unknown_Draw_Interface_006F3650@@YIXPAVSurface@@ABVRect@@_N@Z": 7288400,
     "?unknown_open_url_73c580@@YIXPBDH@Z": 7587200,
     "??_C@_0DO@NKGO@http?3?1?1www?4westwood?4com?1westwood@": 8377700,
     "?Unknown_0073FEE0@@YIXH_N@Z": 7601888,
