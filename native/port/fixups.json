@@ -3264,14 +3264,14 @@
    "verified": false
   },
   {
-   "source": "src/recovered/classes/Tactical/Tactical_Set_View_Point_006a6640.cpp",
+   "source": "src/recovered/classes/Tactical/Set_Tactical_Position_Point.cpp",
    "old": "    TacticalCoord = Point2D(x, y);\n",
    "new": "    Native_View_Asked(point.X, point.Y);   // NATIVE (C16): link/native_map_zoom.cpp\n    TacticalCoord = Point2D(x, y);\n",
    "why": "Native addition (C16, Zoom gestures: zooming out below 1x; not original behaviour): with Zoom gestures on, the game frames the start for its larger screen, where the map's edge can move the point it asked for; the start's zoomed view is centred on the point asked (link/native_map_zoom.cpp Native_View_Asked). Off (the default and the ORIGINAL preset) the point is only recorded. This row: Tactical::Set_Tactical_Position 0x006A6640 records the point asked before its clamp.",
    "verified": false
   },
   {
-   "source": "src/recovered/classes/Tactical/Tactical_Set_View_Point_006a6640.cpp",
+   "source": "src/recovered/classes/Tactical/Set_Tactical_Position_Point.cpp",
    "old": "#include \"shared/unknown_globals.hpp\"\n",
    "new": "#include \"shared/unknown_globals.hpp\"\n\nvoid Native_View_Asked(int x, int y);   // NATIVE (C16): link/native_map_zoom.cpp\n",
    "why": "Native addition (C16, Zoom gestures: zooming out below 1x; not original behaviour): with Zoom gestures on, the game frames the start for its larger screen, where the map's edge can move the point it asked for; the start's zoomed view is centred on the point asked (link/native_map_zoom.cpp Native_View_Asked). Off (the default and the ORIGINAL preset) the point is only recorded. This row: declares it.",
