@@ -1224,6 +1224,8 @@ LRESULT CALLBACK OwnerDraw::StaticHandler(HWND window, UINT message, WPARAM wpar
 			}
 			if (extra.Movie->AdvanceFrame()) {
 				InvalidateRect(window, NULL, FALSE);
+				// NATIVE (lane C23): the one-game toggle (id 0x7F5E) over the main menu's movie, drawn again after each frame.
+				if (HWND toggle = GetDlgItem(GetParent(window), 0x7F5E)) InvalidateRect(toggle, NULL, FALSE);
 			}
 			if (!extra.Movie->FramesLeft()) {
 				return 0;
