@@ -284,6 +284,9 @@ def gate(build_dir, logs, configure=(), tests=None, jobs=None, played=None, stag
         receipt.update(tier='full' if tests is None else 'regex', slow_tests_run=[])
     if tests is None and selected is None:
         receipt['slow_tests_run'] = sorted(n for n, labels in ctest_tests(build_dir).items() if 'slow' in labels)
+    if selected is not None and not selected:
+        receipt['failed'] = 'no tests selected'
+        return receipt
     regex = tests if tests else ('^(%s)$' % '|'.join(re.escape(n) for n in selected) if selected else None)
     junit = logs / 'native-ctest.xml'
     with heavy_slots('native ctest ' + build_dir.name, WEIGHTS['ctest'] * ((max(1, ctest_jobs or 1) + 1) // 2)):
@@ -338,6 +341,14 @@ def gate(build_dir, logs, configure=(), tests=None, jobs=None, played=None, stag
 
 def table(receipt, stages, top=8):
     lines = [stages.table('native gate stages')]
+    if receipt.get('tier'):
+        lines.append('  tier: %s%s' % (receipt['tier'], (' (slow: %s)' % ', '.join(receipt['slow_tests_run']))
+                                         if receipt.get('slow_tests_run') else ''))
+    skipped = receipt.get('played_skipped')
+    if skipped:
+        lines.append('  played tests skipped: build %s to the passing run of %s (%s, receipt %s)' % (
+            skipped['verdict'], (skipped['rests_on'].get('commit') or '?')[:10], skipped['rests_on'].get('tier'),
+            skipped['rests_on'].get('receipt')))
     tests = receipt.get('test_seconds') or []
     if tests:
         lines.append('  slowest tests:')
