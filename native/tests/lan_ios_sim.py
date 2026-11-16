@@ -111,7 +111,9 @@ def main():
         child = {'RA2_NATIVE_LOG_STDERR': '1', 'RA2_NATIVE_IPX_PORT': lan_pair.IPX_PORT, 'RA2_NATIVE_TEST_NO_BROADCAST': '1',
                  'RA2_NATIVE_DIALOG_LOG': '1', 'RA2_NATIVE_CRC_LOG': '1', 'RA2_NATIVE_DEBUG_LOG': '1',
                  'RA2_NATIVE_PROGRESS_LOG': '1', 'RA2_NATIVE_MOVIE_SKIP': '1', 'RA2_GAME_EXE': a.game_exe,
-                 'RA2_NATIVE_ENHANCEMENTS': 'hdvehicles=%s' % a.hd, 'RA2_NATIVE_ORDERS': ORDERS,
+                 # The Duo's settings from the user's log (render scale 2 comes with Zoom gestures).
+                 'RA2_NATIVE_ENHANCEMENTS': 'hdvehicles=%s,zoomgestures=on,vsync=on,scaling=smooth,uisize=1.25' % a.hd,
+                 'RA2_NATIVE_ORDERS': ORDERS,
                  'RA2_NATIVE_FPS_LOG': '1', 'RA2_NATIVE_NO_CRASH_DIALOG': '1'}
         for k, v in child.items():
             env['SIMCTL_CHILD_' + k] = v
