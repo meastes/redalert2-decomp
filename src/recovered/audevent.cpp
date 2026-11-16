@@ -737,7 +737,7 @@ void Audio_Events_Free_Stopped()
 }
 
 
-//  (0x00405110)
+// Audio_Event_Type_Range_00405110 (0x00405110)
 
 extern "C" unsigned int Audio_Events_Ready_00830fb8;
 
@@ -763,7 +763,7 @@ float __fastcall Audio_Event_Type_Get_Rate(AudioEventType *type)
 }
 
 
-//  (0x00405140)
+// Audio_Event_Type_Flags_00405140 (0x00405140)
 
 extern "C" unsigned int Audio_Events_Ready_00830fb8;
 
@@ -849,7 +849,7 @@ AudioEvent *__fastcall Audio_Event_Create(AudioEventType *type)
 }
 
 
-//  (0x004052F0)
+// Audio_Event_Set_Flag_8_004052f0 (0x004052F0)
 
 void __fastcall Audio_Event_Set_Flag_8_004052f0(int event)
 {
@@ -1083,7 +1083,7 @@ again:
 }
 
 
-//  (0x00405A00)
+// Audio_Event_Channel_End_00405a00 (0x00405A00)
 
 unsigned int __fastcall Audio_Event_Channel_End_00405a00(int event)
 {
@@ -1277,7 +1277,7 @@ void __fastcall Audio_Event_Handle_Finish_Loop(AudioEventHandle *handle)
 }
 
 
-//  (0x00406100)
+// Audio_Event_Handle_Set_00406100 (0x00406100)
 
 extern "C" unsigned int Audio_Event_Bag_00830fac;
 
@@ -1459,7 +1459,7 @@ class Leaf_406320 { public: unsigned int get(); };
 unsigned int Leaf_406320::get() { return *(unsigned int*)((char*)this + 0x24); }
 
 
-//  (0x00406330)
+// Audio_Event_Loops_Forever_00406330 (0x00406330)
 
 unsigned int __fastcall Audio_Event_Loops_Forever_00406330(int event)
 {
@@ -1738,7 +1738,7 @@ void __fastcall Audio_Event_Type_Set_Loop(AudioEventType *type, int count)
 }
 
 
-//  (0x00406660)
+// Audio_Event_Type_Loops_Forever_00406660 (0x00406660)
 
 unsigned int __fastcall Audio_Event_Type_Loops_Forever_00406660(int type)
 {
@@ -1783,7 +1783,7 @@ void __fastcall Audio_Event_Play_Named(char const *name, int volume)
 }
 
 
-//  (0x00406740)
+// Audio_Disable_00406740 (0x00406740)
 
 extern "C" unsigned int Audio_Enabled_007ccbd8;
 
@@ -1795,7 +1795,7 @@ void  Audio_Disable_00406740(void)
 
 
 
-//  (0x00406750)
+// Audio_Enable_00406750 (0x00406750)
 
 extern "C" unsigned int Audio_Enabled_007ccbd8;
 
@@ -1807,7 +1807,7 @@ void  Audio_Enable_00406750(void)
 
 
 
-//  (0x00406760)
+// Audio_Is_Enabled_00406760 (0x00406760)
 
 extern "C" unsigned int Audio_Enabled_007ccbd8;
 

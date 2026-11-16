@@ -2546,7 +2546,7 @@ void HouseClass::Sell_Wall(Cell const &cell, bool quiet)
 }
 
 
-//  (0x004E8540)
+// unknown_lookup_553c_004e8540 (0x004E8540)
 
 extern "C" unsigned int unknown_list_00a35cdc;
 
@@ -5889,7 +5889,7 @@ DynamicVectorClass<BuildingTypeClass *> HouseClass::Get_Anti_Ground_Defense_Buil
 }
 
 
-//  (0x004F2330)
+// unknown_reset_ratios_004f2330 (0x004F2330)
 
 void __fastcall unknown_reset_ratios_004f2330(int house)
 {
@@ -6485,7 +6485,7 @@ void HouseClass::unknown_func_4f3bb0(SuperClass *super)
 }
 
 
-//  (0x004F3C40)
+// unknown_empty_004f3c40 (0x004F3C40)
 
 void __stdcall unknown_empty_004f3c40(int unused_0)
 {
@@ -7146,7 +7146,7 @@ float HouseClass::unknown_func_4f5a70(TechnoTypeClass *type)
 }
 
 
-//  (0x004F5B30)
+// unknown_type_float_148_004f5b30 (0x004F5B30)
 
 long double __fastcall unknown_type_float_148_004f5b30(int house)
 {
@@ -7570,7 +7570,7 @@ unsigned int * Owner_004f6fc0::scalar_deleting_destructor_004f6fc0(unsigned char
 }  // namespace seed_004f6fc0
 
 
-//  (0x004F83E0)
+// unknown_empty_004f83e0 (0x004F83E0)
 
 void  unknown_empty_004f83e0(void)
 {
@@ -7786,7 +7786,7 @@ template <> VectorClass<HouseBuildingDistributionElement>::VectorClass(unsigned 
 }
 
 
-//  (0x004F8CF0)
+// unknown_compare_004f8cf0 (0x004F8CF0)
 
 int  unknown_compare_004f8cf0(int *a, int *b)
 {

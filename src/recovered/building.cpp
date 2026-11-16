@@ -5374,7 +5374,7 @@ void BuildingClass::Factory_AI_0044b480()
 }
 
 
-//  (0x0044B760)
+// unknown_empty_0044b760 (0x0044B760)
 
 void  unknown_empty_0044b760(void)
 {
@@ -6003,7 +6003,7 @@ void BuildingClass::unknown_44d2d0(int layer)
 }
 
 
-//  (0x0044D320)
+// unknown_temporal_freeze_0044d320 (0x0044D320)
 
 void __fastcall unknown_temporal_freeze_0044d320(int self)
 {
@@ -6030,7 +6030,7 @@ void __fastcall unknown_temporal_freeze_0044d320(int self)
 
 
 
-//  (0x0044D380)
+// unknown_temporal_thaw_0044d380 (0x0044D380)
 
 void __fastcall unknown_temporal_thaw_0044d380(int self)
 {
@@ -8537,7 +8537,7 @@ class Leaf_453b50 { public: bool get(); };
 bool Leaf_453b50::get() { return false; }
 
 
-//  (0x00453B60)
+// unknown_return_true_00453b60 (0x00453B60)
 
 unsigned char __stdcall unknown_return_true_00453b60(int unused_0)
 {
@@ -8550,7 +8550,7 @@ class Leaf_453b70 { public: unsigned int get(); };
 unsigned int Leaf_453b70::get() { return 2; }
 
 
-//  (0x00453B80)
+// unknown_none_cell_00453b80 (0x00453B80)
 
 extern "C" unsigned int _cell_none_0084ed10;
 
@@ -8578,7 +8578,7 @@ class Leaf_453bc0 { public: bool get(); };
 bool Leaf_453bc0::get() { return false; }
 
 
-//  (0x00453BD0)
+// unknown_return_false_00453bd0 (0x00453BD0)
 
 unsigned char __stdcall unknown_return_false_00453bd0(int unused_0)
 {
@@ -8656,7 +8656,7 @@ template <> void UnknownComPtr<ILocomotion,&unknown_uuid_ILocomotion_7ce600>::_A
 #pragma auto_inline(on)
 
 
-//  (0x00453EB0)
+// CDTimer_Value_00453eb0 (0x00453EB0)
 
 extern "C" unsigned int Frame_00a40d2c;
 

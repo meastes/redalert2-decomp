@@ -445,7 +445,7 @@ void LaserDrawClass::Draw_House_Color()
 }
 
 
-//  (0x00534340)
+// unknown_empty_00534340 (0x00534340)
 
 void  unknown_empty_00534340(void)
 {

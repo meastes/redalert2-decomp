@@ -37,7 +37,7 @@ void AudioLevelSet::Update()
 }
 
 
-//  (0x004010A0)
+// AudioLevelSet_Changed_004010a0 (0x004010A0)
 
 unsigned int __fastcall AudioLevelSet_Changed_004010a0(unsigned char *level_set)
 {

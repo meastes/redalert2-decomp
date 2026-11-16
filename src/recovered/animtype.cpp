@@ -552,7 +552,7 @@ void AnimTypeClass::Free_Image()
 }
 
 
-//  (0x00426760)
+// unknown_return_minus_one_00426760 (0x00426760)
 
 unsigned int  unknown_return_minus_one_00426760(void)
 {

@@ -284,7 +284,7 @@ class Leaf_4def10 { public: void cleanup();void* get(unsigned int flags); };
 void* Leaf_4def10::get(unsigned int flags) { cleanup(); if (flags & 1) release_4def10(this); return this; }
 
 
-//  (0x004DEF90)
+// VectorCursor_GraphicMenuItem_Boolean_Conversion_004def90 (0x004DEF90)
 
 bool __fastcall VectorCursor_GraphicMenuItem_Boolean_Conversion_004def90(int cursor_address)
 {

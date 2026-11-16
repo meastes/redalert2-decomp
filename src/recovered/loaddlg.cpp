@@ -102,7 +102,7 @@ LoadOptionsClass::~LoadOptionsClass()
 }
 
 
-//  (0x0053B190)
+// Load_Dialog_0053b190 (0x0053B190)
 
 extern unsigned int __fastcall Dialog_0053b770(void);
 

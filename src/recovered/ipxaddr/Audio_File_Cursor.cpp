@@ -1,4 +1,4 @@
-//  (0x00523360)
+// Audio_File_Cursor_00523360 (0x00523360)
 #include "shared/ghidra_types.hpp"
 
 extern "C" __declspec(dllimport) undefined4 __stdcall EnterCriticalSection(int);  // @ref __imp__EnterCriticalSection@4=0079a1dc

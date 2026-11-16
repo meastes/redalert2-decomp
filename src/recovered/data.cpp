@@ -132,7 +132,7 @@ int __fastcall Load_Compressed_Data_Scaled_00495520(FileClass &file, Buffer cons
 }
 
 
-//  (0x004954D0)
+// Fetch_String_004954d0 (0x004954D0)
 
 unsigned int  Fetch_String_004954d0(void)
 {

@@ -188,7 +188,7 @@ bool GraphicMenuShortcutItem::Is_Input_Key(int key)
 // expanded inline.
 
 
-//  (0x004E0690)
+// VectorCursor_UnsignedInt_Boolean_Conversion_004e0690 (0x004E0690)
 
 bool __fastcall VectorCursor_UnsignedInt_Boolean_Conversion_004e0690(int cursor_address)
 {
