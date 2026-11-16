@@ -89,6 +89,16 @@ def play_script(play_w, play_ms):
     for k in range(1, 9):
         lines += ['%s tmove %d %d' % (at(g, t + 500 + 60 * k), 20 + (play_w - 220) * k // 8, 20 + 540 * k // 8)]
     lines += ['%s tup %d 560' % (at(g, t + 1200), play_w - 200)]
+    # A two-finger tap on open ground (a right click: Classic clears the selection, Modern orders a
+    # move there and logs it), then the box again.
+    t = 26600
+    lines += ['%s tdown %d %d 1' % (at(g, t), cx - 150, cy - 120), '%s tdown %d %d 2' % (at(g, t + 30), cx - 110, cy - 120),
+              '%s tup %d %d 1' % (at(g, t + 120), cx - 150, cy - 120), '%s tup %d %d 2' % (at(g, t + 140), cx - 110, cy - 120)]
+    t = 27000
+    lines += ['%s tdown 20 20' % at(g, t), '%s tmove 22 22' % at(g, t + 500)]
+    for k in range(1, 9):
+        lines += ['%s tmove %d %d' % (at(g, t + 500 + 40 * k), 20 + (play_w - 220) * k // 8, 20 + 540 * k // 8)]
+    lines += ['%s tup %d 560' % (at(g, t + 900), play_w - 200)]
     # The toolbar's Deploy (the MCV deploys), Guard, A-Move on and off.
     lines += ['%s toolbar 4' % at(g, 28000)]
     lines += ['%s toolbar 5' % at(g, 36000)]
@@ -302,7 +312,10 @@ def main():
             failures.append('play: menus %s' % ' -> '.join(order))
         if dumps < a.play_seconds // 5 // 2:
             failures.append('play: too few window presents (%d)' % dumps)
-        for needle, what in (('touch: pan from', 'the swipe pan'), ('touch: left down', 'a tap')):
+        checks = [('touch: pan from', 'the swipe pan'), ('touch: left down', 'a tap')]
+        if 'controls=modern' in a.enhancements:
+            checks.append(('modern-controls: right click: action', "Modern's order from the two-finger tap"))
+        for needle, what in checks:
             if needle not in text:
                 failures.append('play: no %s in the log' % what)
         if a.score:
