@@ -101,7 +101,9 @@ def host_script(frames):
 # with 5 s of background time left it leaves the game (the EXIT event) and only then holds, so
 # Alpha plays on alone with no reconnect dialog. Bravo also cannot broadcast (as on iOS).
 BACKGROUND_SECONDS = 10
-BACKGROUND = [(1500, 'resign'), (1650, 'foreground'), (4200, 'background'), (4400, 'foreground'), (5200, 'background')]
+# Script frames (the Main_Loop seam's count, which in a network game runs at about half the game
+# frames: the backgrounds come at about 5,000 and 6,000 game frames).
+BACKGROUND = [(1500, 'resign'), (1650, 'foreground'), (2700, 'background'), (2900, 'foreground'), (3300, 'background')]
 
 
 def joiner_script(frames, background=False):
@@ -125,7 +127,7 @@ def skirmish_script():
 
 
 class Instance:
-    def __init__(self, name, binary, work, data_dir, game_exe, script, prefix=None, skirmish=False, ios_like=False):
+    def __init__(self, name, binary, work, data_dir, game_exe, script, prefix=None, skirmish=False, ios_like=False, hd='3'):
         self.name, self.prefix = name, prefix
         folder = os.path.join(work, name)
         shutil.rmtree(folder, ignore_errors=True)
@@ -156,7 +158,7 @@ class Instance:
                     'RA2_NATIVE_IPX_PORT': IPX_PORT,
                     # HD vehicles 3x chosen (C22, user 2026-11-16): a network game plays it at 2x,
                     # the skirmish (Solo, same setting) at 3x.
-                    'RA2_NATIVE_ENHANCEMENTS': 'hdvehicles=3'})
+                    'RA2_NATIVE_ENHANCEMENTS': 'hdvehicles=%s' % hd})
         if name == 'Bravo':
             env['RA2_NATIVE_MSG_LOG'] = '1'      # the Sound dialog's controls
         if ios_like:
@@ -341,6 +343,7 @@ def main():
     ap.add_argument('--game-exe', default='')
     ap.add_argument('--work', required=True)
     ap.add_argument('--frames', type=int, default=18000, help='the host\'s game frames (about 60 a second: 5 minutes)')
+    ap.add_argument('--hd', default='3', help='HD vehicles chosen in all three games (0: off; the cap checks need 3)')
     ap.add_argument('--background', action='store_true', help='Bravo plays as the iOS app: resign, backgrounds, no broadcast (C22)')
     ap.add_argument('--wine-prefix-b', default='')
     ap.add_argument('--wine', default='')
@@ -363,13 +366,13 @@ def main():
     lock = pair_lock()
 
     # The one-player reference: the same edge holds in a skirmish.
-    solo = Instance('Solo', a.binary, work, a.data_dir, a.game_exe, skirmish_script(), skirmish=True)
+    solo = Instance('Solo', a.binary, work, a.data_dir, a.game_exe, skirmish_script(), skirmish=True, hd=a.hd)
     solo.run(300)
     solo_rates = scroll_rate(solo.out)
 
-    alpha = Instance('Alpha', a.binary, work, a.data_dir, a.game_exe, host_script(a.frames))
+    alpha = Instance('Alpha', a.binary, work, a.data_dir, a.game_exe, host_script(a.frames), hd=a.hd)
     bravo = Instance('Bravo', a.binary_b or a.binary, work, a.data_dir, a.game_exe, joiner_script(a.frames, a.background), prefix=prefix,
-                     ios_like=a.background)
+                     ios_like=a.background, hd=a.hd)
     # Alpha leaves at its frame count; Bravo, told the host has gone, is then closed (20 s on).
     # Alpha's wait follows its own frames (finish_paced): a loaded machine plays the pair slower.
     try:
@@ -396,12 +399,12 @@ def main():
     if a.background:
         problems += background_problems(alpha.out, bravo.out)
     # HD vehicles in a network game (C22): 3x chosen, 2x played; the skirmish keeps 3x.
-    for inst in (alpha, bravo):
+    for inst in (alpha, bravo) if a.hd == '3' else ():
         if prefix and inst is bravo:
             continue
         if 'hd-vehicles: 3x chosen, 2x for this network game' not in inst.out or 'hd-vehicles: 3x for this game' in inst.out:
             problems.append('%s: HD vehicles not capped at 2x in the network game' % inst.name)
-    if 'hd-vehicles: 3x for this game' not in solo.out:
+    if a.hd == '3' and 'hd-vehicles: 3x for this game' not in solo.out:
         problems.append('the skirmish did not take HD vehicles 3x (the cap must lift outside network games)')
     if 'Multiplayer is not available' in alpha.out + bravo.out or 'not available in this build' in alpha.out + bravo.out:
         problems.append('the Network button showed the not-available box')

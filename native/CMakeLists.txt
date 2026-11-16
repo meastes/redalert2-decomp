@@ -613,7 +613,7 @@ if(RA2_NATIVE_SDL)
           # background whose time runs out: Bravo leaves (EXIT) before it holds and Alpha plays on with
           # no reconnect dialog; HD vehicles 3x chosen play 2x (tests/lan_pair.py --background).
           add_test(NAME native-lan-background COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/lan_pair.py"
-                   --background --frames 7000 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                   --background --frames 9000 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
                    --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/lan-background")
           set_tests_properties(native-lan-background PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 1800 RUN_SERIAL TRUE)
           # The LAN lobby (C20, the user's reports of 2026-11-16): chat lines sent with Return
