@@ -189,13 +189,17 @@ void const *__fastcall unknown_5e1a80(unsigned int key, HWND window, bool &alloc
 
 // 0x005E7EB0 EnumChildWindows callback (Scout720 draft keep/e7eb0_8955.cpp,
 // 89.55): the record's image state (+0xB0) from the control's tests.
+// NATIVE (lane C23, user request 2026-11-16): the one-game app's toggle (port/src/user32.cpp, the
+// id 0x7F5E, a clone of the main menu's Exit Game) is drawn as the main menu's buttons are (+0xB0 1:
+// the button art SDBTNANM, lit and pressed frames); 0x005E7230 knows only the menu column's ids.
+const int kGameToggleId = 0x7F5E;
 BOOL __stdcall unknown_5e7eb0(HWND window, LPARAM)
 {
     WinData *record = unknown_registry_a73640.Find((unsigned int)(uintptr_t)window);
     if (record != 0) {
         unsigned int parent = (unsigned int)(uintptr_t)GetParent(window);
         if (!unknown_session_a3d298.Is_In_Game()) {
-            if (unknown_5e7230(parent, window) || unknown_5e7620(parent, window)) {
+            if (unknown_5e7230(parent, window) || unknown_5e7620(parent, window) || GetDlgCtrlID(window) == kGameToggleId) {
                 record->unknown_b0 = 1;
                 return TRUE;
             }

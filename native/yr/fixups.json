@@ -1217,6 +1217,12 @@
    "old": "\tSwizzlePointerClass pair(id, pointer);\n\tRequestTable.Add(pair);\n\n\t*pointer = NULL;",
    "new": "\tSwizzlePointerClass pair(id, pointer);\n\tRequestTable.Add(pair);\n\n\tra2port_swizzle_note(pointer, __builtin_return_address(0));   // native diagnostics\n\t*pointer = NULL;",
    "why": "lane Y10, diagnostic as the RA2 tree's (Scout1133): with RA2_NATIVE_SWIZZLE_TRACE=1 each recorded field remembers its caller (the Load that asked), which the unmatched report prints. No behaviour change."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "\t\tif (FUN_00609BC0(parent, window)) {\n\t\t\tdata->Dialog.LayoutBand = 1;\n",
+   "new": "\t\tif (FUN_00609BC0(parent, window) || GetDlgCtrlID(window) == 0x7F5E) {\t// NATIVE (lane C23): the one-game toggle\n\t\t\tdata->Dialog.LayoutBand = 1;\n",
+   "why": "lane C23 (user request 2026-11-16: the one-game toggle looked like help text): the one-game app's toggle (port/src/user32.cpp, id 0x7F5E, a clone of the main menu's Exit Game 0x3EE) takes the main menu buttons' art (WinData +0xB0 = 1: the button shape's normal, lit and pressed frames), as RA2's twin 0x005E7EB0 gives it (link/behaviour_launch.cpp). FUN_00609BC0 knows only the menu column's ids."
   }
  ]
 }
