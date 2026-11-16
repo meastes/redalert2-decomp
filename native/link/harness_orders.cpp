@@ -145,6 +145,50 @@ int Scripted_Order(char const *command)
         }
         return listed;
     }
+    if (Same(word[1], "money", 6)) {
+        // `money` (lane P2, test scaffolding): logs `harness-money <credits>`, the player's
+        // Available_Money (a harvester's delivery raises it; ctest native-basics).
+        if (PlayerPtr == 0) return -1;
+        fprintf(stderr, "harness-money %ld\n", (long)PlayerPtr->Available_Money());
+        return 1;
+    }
+    if ((Same(word[1], "scout", 6) && words >= 5) || Same(word[1], "mapped", 7)) {
+        // `scout <ID> <dx> <dy>` (lane P2, test scaffolding): the player's first unit of type ID is
+        // sent to its cell + (dx, dy) (the move a click queues), which becomes the scouted cell;
+        // `mapped` logs `harness-mapped @x,y <mapped>/<cells>`: how many cells within 3 of the
+        // scouted cell the player has mapped (CellClass +0x12C bit 3, which Unshroud sets). The
+        // shroud lifts as the unit arrives (ctest native-basics).
+        static Cell scouted;
+        static bool have = false;
+        if (Same(word[1], "scout", 6)) {
+            for (int i = 0; i < Technos.Count(); ++i) {
+                TechnoClass *techno = Technos[i];
+                if (techno == 0 || techno->House != PlayerPtr || techno->Techno_Type_Class() == 0) continue;
+                if (!Same_Type(techno->Techno_Type_Class()->ID.Buffer, word[2])) continue;
+                Cell at = techno->Center_Coord().As_Cell();
+                scouted.X = (short)(at.X + atoi(word[3]));
+                scouted.Y = (short)(at.Y + atoi(word[4]));
+                have = true;
+                Queue_Mission(TargetClass(techno), 2, TargetClass(), TargetClass(scouted));
+                fprintf(stderr, "harness-scout #%d @%d,%d -> @%d,%d\n", i, at.X, at.Y, scouted.X, scouted.Y);
+                break;
+            }
+            if (!have) return -1;
+        }
+        if (!have) return -1;
+        int mapped = 0, cells = 0;
+        for (int dy = -3; dy <= 3; ++dy) {
+            for (int dx = -3; dx <= 3; ++dx) {
+                Cell cell;
+                cell.X = (short)(scouted.X + dx);
+                cell.Y = (short)(scouted.Y + dy);
+                ++cells;
+                if (Map[cell].unknown_12c & 0x8) ++mapped;
+            }
+        }
+        fprintf(stderr, "harness-mapped @%d,%d %d/%d\n", scouted.X, scouted.Y, mapped, cells);
+        return 1;
+    }
     if (Same(word[1], "shoot", 6) && words >= 3) {
         // `shoot <ID>` (lane C22, test scaffolding): the player's first unit of type ID attacks the
         // player's second one (mission Attack with it as the target, the order a force-fire click
