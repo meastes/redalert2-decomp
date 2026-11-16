@@ -4,8 +4,8 @@
     "id": "population-1600",
     "inventory_sha256": "262e39118f125bcd7bdeb8e6afb7c0e9f9174a6ec78ab03de1e154881b525b18",
     "gaps_sha256": "52fc8a09bcf9ed25d91f0c7d101c70b25841478273479120b242772c4af96058",
-    "historical_population_sha256": "bef82e6368556b9a278d798a746953bcfbd3b579cfe724f4b90d03885056efce",
-    "historical_acceptance_sha256": "84c288f9dc09f68bc62b73e2c49aca9a9b842ae2760c7c1d3dde932c0d54ae26"
+    "historical_population_sha256": "53fa87026983067698d54952682481b5e9109435d7918e68b6c2ee517a0f00f1",
+    "historical_acceptance_sha256": "3a5a41356330175c7aae980271be68a0857d7bc5f6fda1bf92a552cc75d64e7d"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -4633,12 +4633,12 @@
         }
       ],
       "source_sha256": "ee8fc8d3391b3ea9debec7619177c843f3df36e31d2ebf757a23457cd5f0657e",
-      "source": "src/recovered/classes/VoxelAnimClass/VoxelAnimClass_list_init_0040ec40.cpp",
+      "source": "src/recovered/classes/VoxelAnimClass/VoxelAnimClass_list_init.cpp",
       "population": "population-1600",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimClass_list_init_0040ec40",
+      "semantic_name": "VoxelAnimClass_list_init",
       "source_order": 54427
     },
     {
@@ -4724,12 +4724,12 @@
         }
       ],
       "source_sha256": "4c455ac87bc302e5482d4254a6085c4bc65ca077333032c558382341c6de2b3b",
-      "source": "src/recovered/classes/VoxelAnimClass/VoxelAnimClass_list_atexit_destructor_0040ec80.cpp",
+      "source": "src/recovered/classes/VoxelAnimClass/VoxelAnimClass_list_atexit_destructor.cpp",
       "population": "population-1600",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "VoxelAnimClass_list_atexit_destructor_0040ec80",
+      "semantic_name": "VoxelAnimClass_list_atexit_destructor",
       "source_order": 54428
     }
   ]

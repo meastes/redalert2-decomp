@@ -1,2 +1,2 @@
 // atexit destructor of MapTags (0x004D47A0, _$E): emitted by the definition in
-// unknown_tags_866238_init_004d4760.cpp; no source of its own.
+// MapTags_init.cpp; no source of its own.

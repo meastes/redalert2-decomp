@@ -128,7 +128,7 @@
    "verified": true
   },
   {
-   "source": "src/recovered/interpal/Int_statics_init_0051e7f0.cpp",
+   "source": "src/recovered/interpal/Int_statics_init.cpp",
    "old": "int BigInt::Error = 0;\nbool BigInt::Carry = false;\nbool BigInt::Borrow = false;\nBigInt BigInt::Remainder;",
    "new": "template<> int BigInt::Error = 0;\ntemplate<> bool BigInt::Carry = false;\ntemplate<> bool BigInt::Borrow = false;\ntemplate<> BigInt BigInt::Remainder{};",
    "why": "Defining Int<64>'s statics needs `template<>` in ISO C++ (VC6 accepted the bare form). `{}` keeps Remainder a definition (a bare explicit specialisation would only declare it); it runs the same default constructor (XMP_Init of 64 digits).",

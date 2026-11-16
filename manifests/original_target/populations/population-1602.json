@@ -4,8 +4,8 @@
     "id": "population-1602",
     "inventory_sha256": "737021072367e2c1f213b6986209b01aea4df9a42809c2dbf1dd36a9212329f2",
     "gaps_sha256": "32eec52765efc929cd255adb20c39fd65ec61b51efa7502ffab942e18404c98c",
-    "historical_population_sha256": "a713ba59f48e01d6eb56673b7e2c7f11ec7f69fe87907e449441ff1d59a6e733",
-    "historical_acceptance_sha256": "63d2785dfd28f68533bc9428855b24e70718141b2ffc58725ed36ea8bfb97b3c"
+    "historical_population_sha256": "db4f47e00673ac393fc5d1c4f8816a1e574de493a17d9135ec6f36fef2922919",
+    "historical_acceptance_sha256": "39e949ce8eeb9a068456452232a897da68407301fca8974e6a039c017cb3251d"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -4300,12 +4300,12 @@
         }
       ],
       "source_sha256": "932526c3a2e23fa400c8def7ec73a1f3546c929a474439357fd005545f58d205",
-      "source": "src/recovered/classes/WeaponTypeClass/WeaponTypeClass_list_init_0040f8f0.cpp",
+      "source": "src/recovered/classes/WeaponTypeClass/WeaponTypeClass_list_init.cpp",
       "population": "population-1602",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WeaponTypeClass_list_init_0040f8f0",
+      "semantic_name": "WeaponTypeClass_list_init",
       "source_order": 54455
     },
     {
@@ -4391,12 +4391,12 @@
         }
       ],
       "source_sha256": "7064b8ff31ce7bb561465d838932497434eee7608820e38a4b326735b22774c8",
-      "source": "src/recovered/classes/WeaponTypeClass/WeaponTypeClass_list_atexit_destructor_0040f930.cpp",
+      "source": "src/recovered/classes/WeaponTypeClass/WeaponTypeClass_list_atexit_destructor.cpp",
       "population": "population-1602",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WeaponTypeClass_list_atexit_destructor_0040f930",
+      "semantic_name": "WeaponTypeClass_list_atexit_destructor",
       "source_order": 54456
     }
   ]
