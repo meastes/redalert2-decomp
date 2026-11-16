@@ -155,8 +155,9 @@ def frames_after(text, marker):
 
 
 def toggle_script(play_w):
-    x = (play_w - 800) // 2 + 85
-    return ['s1+2500 tdown %d 588' % x, 's1+2580 tup %d 588' % x]
+    # The toggle by its control id (0x7F5E, port/src/user32.cpp; a red menu button above the bottom
+    # bar's left end since lane C23), wherever the menu lays it out on the wider surface.
+    return ['s1+2500 tdown @ctl=32606', 's1+2580 tup @ctl=32606']
 
 
 def is_save(path):
