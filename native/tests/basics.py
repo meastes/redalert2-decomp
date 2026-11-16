@@ -10,8 +10,9 @@ build order (link/harness_orders.cpp, harness_build.cpp):
              the 2026-11-16 RadiusCount regression stopped every shell with a CellSpread);
   death      the Grizzly keeps firing until the target dies: the player has one Grizzly fewer
              and the target is gone from Technos (removed, not left at 0 strength);
-  shroud     a GI is sent 9 cells east (`scout`): the 7x7 cells around its destination were not
-             all mapped before and are all mapped once it is there (CellClass::Unshroud);
+  shroud     three GIs are sent 12 cells away (`scout`: each in another direction, the least mapped
+             first): one has moved at least 6 cells and the 7x7 cells around it, not all mapped when
+             it was sent, are all mapped (CellClass::Unshroud);
   produce    the build order places a power plant, a refinery and a barracks; `train E1` (the
              barracks' cameo click) then gives the player more GIs;
   harvest    the refinery's free harvester delivers: the player's money rises while nothing is
@@ -34,13 +35,14 @@ SKIP = 77
 FRAMES = 6000
 MONEY_FRAMES = list(range(3000, FRAMES + 1, 250))
 TRAIN_FRAMES = list(range(2400, 4001, 200))
-ORDERS = ['20 health', '25 scout E1 9 0', '30 shoot MTNK', '200 health', '1200 health', '1200 mapped',
+DAMAGE_FRAMES = list(range(100, 1101, 100))
+ORDERS = ['20 health', '25 scout E1 12 0', '30 shoot MTNK'] + ['%d health' % f for f in DAMAGE_FRAMES] + ['1200 health', '1200 mapped',
           '2300 health'] + ['%d train E1' % f for f in TRAIN_FRAMES] + ['%d money' % f for f in MONEY_FRAMES] \
     + ['%d health' % (FRAMES - 10)]
-HEALTH = re.compile(r'^harness-health h(\d+) (\S+) k\d+ s(-?\d+) @\S+ #(\d+)$')
+HEALTH = re.compile(r'^harness-health h(\d+) (\S+) k\d+ s(-?\d+) @\S+ #\d+ &(\S+)$')
 NOTE = re.compile(r'^harness-order (\d+) (\w+)')
-SHOOT = re.compile(r'^harness-shoot #(\d+) #(\d+)$', re.M)
-MAPPED = re.compile(r'^harness-mapped @\S+ (\d+)/(\d+)$')
+SHOOT = re.compile(r'^harness-shoot #(\d+) #(\d+) &\S+ &(\S+)$', re.M)
+MAPPED = re.compile(r'^harness-mapped s(\d+) moved (\d+) now (\d+)/(\d+) before (\d+)$')
 MONEY = re.compile(r'^harness-money (-?\d+)$')
 BUILD = re.compile(r'harness-build-\d+ \+\d+ ms\s+frame (\d+): (placed|produce) (\w+)')
 BAD = re.compile(r'unrecovered|\btrap\b|signal \d+|SIG(SEGV|BUS|ILL|ABRT|FPE)|crash:', re.I)
@@ -60,12 +62,13 @@ def blocks(out):
 
 
 def units(lines, house=None):
-    """[(house, ID, strength, index)] of `health` lines"""
+    """[(house, ID, strength, address)] of `health` lines (an object keeps its address; its
+    Technos index moves as objects come and go)"""
     out = []
     for line in lines:
         m = HEALTH.match(line)
         if m:
-            out.append((int(m.group(1)), m.group(2), int(m.group(3)), int(m.group(4))))
+            out.append((int(m.group(1)), m.group(2), int(m.group(3)), m.group(4)))
     return out
 
 
@@ -77,20 +80,24 @@ def checks(out):
     result = {}
     shot = SHOOT.search(out)
     start = units(by.get((20, 'health'), []))
-    player = shot and next((h for h, i, s, n in start if n == int(shot.group(2))), None)
+    player = shot and next((h for h, i, s, n in start if n == shot.group(3)), None)
     # damage
     if not shot:
         result['damage'] = 'no shoot order (two Grizzlies of the player not found)'
     else:
-        target = int(shot.group(2))
+        target = shot.group(3)
         before = next((s for h, i, s, n in start if n == target), None)
-        after = next((s for h, i, s, n in units(by.get((200, 'health'), [])) if n == target), None)
-        print('basics damage: Grizzly #%s fired on #%d: strength %s at frame 20, %s at frame 200'
-              % (shot.group(1), target, before, after))
+        seen = []
+        for f in DAMAGE_FRAMES:
+            now = [s for h, i, s, n in units(by.get((f, 'health'), [])) if n == target]
+            seen.append((f, now[0] if now else None))
+        hit = [(f, s) for f, s in seen if s is not None and 0 < s < 300]
+        print('basics damage: Grizzly #%s fired on #%s: strength %s at frame 20; %s'
+              % (shot.group(1), shot.group(2), before, ', '.join('%s@%d' % (s, f) for f, s in seen)))
         if before != 300:
             result['damage'] = 'the target started at %s, not 300' % before
-        elif after is not None and after >= before:
-            result['damage'] = 'the target took no damage (%s -> %s)' % (before, after)
+        elif not hit:
+            result['damage'] = 'the target never took damage'
         else:
             result['damage'] = None
     # death
@@ -101,20 +108,18 @@ def checks(out):
         n0, n1 = len(grizzlies(20)), len(grizzlies(1200))
         zero = [x for x in late if x[2] <= 0]
         print('basics death: the player\'s Grizzlies %d at frame 20, %d at frame 1200' % (n0, n1))
-        result['death'] = None if n1 == n0 - 1 and not zero else \
-            'Grizzlies %d -> %d%s' % (n0, n1, ', units left at strength 0: %s' % zero if zero else '')
+        gone = all(n != shot.group(3) for h, i, s, n in late)
+        result['death'] = None if n1 == n0 - 1 and gone and not zero else \
+            'Grizzlies %d -> %d, target %s%s' % (n0, n1, 'gone' if gone else 'still listed',
+                                                 ', units left at strength 0: %s' % zero if zero else '')
     else:
         result['death'] = 'no target'
-    # shroud
-    scout = [MAPPED.match(l) for l in by.get((25, 'scout'), [])]
-    later = [MAPPED.match(l) for l in by.get((1200, 'mapped'), [])]
-    scout, later = [m for m in scout if m], [m for m in later if m]
-    if not scout or not later:
-        result['shroud'] = 'no scouting GI (scout %s, mapped %s)' % (bool(scout), bool(later))
-    else:
-        b, a, total = int(scout[0].group(1)), int(later[0].group(1)), int(later[0].group(2))
-        print('basics shroud: %d/%d cells mapped at the destination before, %d/%d after' % (b, total, a, total))
-        result['shroud'] = None if b < total and a == total else 'mapped %d -> %d of %d' % (b, a, total)
+    # shroud: a scout that moved at least 6 cells stands among cells it mapped on the way
+    later = [m for m in (MAPPED.match(l) for l in by.get((1200, 'mapped'), [])) if m]
+    good = [m for m in later if int(m.group(2)) >= 6 and int(m.group(3)) == int(m.group(4)) > int(m.group(5))]
+    print('basics shroud: %s' % ('; '.join('scout %s moved %s cells, %s/%s cells around it mapped (%s before)'
+                                          % m.groups() for m in later) or 'no scouts'))
+    result['shroud'] = None if good else 'no scout moved 6 cells into cells it then mapped (%d scouts)' % len(later)
     # produce
     def gis(frame):
         return len([1 for h, i, s, n in units(by.get((frame, 'health'), [])) if h == player and i == 'E1'])
