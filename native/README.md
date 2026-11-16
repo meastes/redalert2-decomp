@@ -1019,6 +1019,27 @@ mean 5.3 ms and 95th percentile 7.6 ms (2x: 3.4 and 5.4), the same 21 frames a s
 the budget, so the phone keeps 3x. The Windows build under Wine at -O0 takes 23-30 ms at 3x (2x:
 10 ms), so with the default budget it drops to 2x there; the ctests pass under Wine with the budget off.
 
+The mouse thread and the primary surface (lane C23, lane C22's LAN crash: SIGSEGV in Bit_Blit's row
+call from Mouse_Thread -> WWMouseClass::Low_Show_Mouse/Low_Hide_Mouse -> XSurface::Copy_From). The
+mouse thread (0x00771900, under MouseMutex) saves, draws and restores the cursor on the primary
+surface (VisibleSurface) while the main thread copies its frames to it; natively that copy takes the
+software path, so the main thread holds the primary locked often and long (with HD vehicles longer
+still: the 2x layer's copies lock it again). DSurface::Lock 0x004AAC80 skips the DirectDraw lock when
+LockLevel is already set and uses BufferPtr as it is; the main thread's last DSurface::Unlock
+0x004AAE40 set BufferPtr to null between the two, and the cursor was blitted through a null-based
+pointer (fault addresses 0x96320, 0x4B1C8: rows and columns of the cursor's rectangle; an
+instrumented build logged "Lock returns no buffer at lock level 2" just before). In the original the
+primary's lock is DirectDraw's, which keeps the two threads apart. Natively a primary surface's Lock
+and Unlock run under MouseMutex (port/fixups.json; the mutex is recursive, so the mouse thread's own
+nested locks pass), so the count and the pointer change together; and the HD layer work is the game
+thread's only (the cursor's copies need none: the 2x groups under a drawn cursor stop counting by
+their stamps and count again when the background is restored). ctest `native-cursor-stress`
+(`tests/cursor_stress.py`): a skirmish with HD vehicles 2x and Map zoom 1.5x, the cursor redrawn on
+every turn of the mouse thread (`RA2_NATIVE_TEST_CURSOR_JITTER=1`: GetCursorPos alternates by a pixel
+and the thread's delay is 1 ms instead of 16, link/app_hooks.cpp), the view scrolling, two
+backgrounds; before the fix 2 of 3 such runs crashed. `native-lan-background` runs with HD vehicles
+again.
+
 ### Mods (C16, levels 1 to 3)
 
 A mod is a folder of the game's own kinds of files: loose `rules.ini`, `art.ini`, string tables,
