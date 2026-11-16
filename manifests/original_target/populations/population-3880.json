@@ -4,8 +4,8 @@
     "id": "population-3880",
     "inventory_sha256": "f76ecb6524d00fc7dad17a76698b2b7883e62f8ad53a5af50b4999d80f78bcd6",
     "gaps_sha256": "65abb042d3265e6e1469d6f8e8f15b39872b21c2a71d1de2bdc59eddc2cca64c",
-    "historical_population_sha256": "fee1b0ce9fc1e4aefa64f1141d4c00d025ad232ad98eaa91f9119c98dfcb1d1e",
-    "historical_acceptance_sha256": "6a36dd88ffcde32afbe3ff7854a71cc1688779cc5ce9abcd327f07cd1b9eb592"
+    "historical_population_sha256": "e2479515672e7dd13112fdc115391b24f106ab7c202f05d5250332580843d5a2",
+    "historical_acceptance_sha256": "792a3770a1c6b2be2dc117160d1d08fabfffe60bffb33ed0e44dceb1fcd15a53"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8932,7 +8932,7 @@
     "?Get_Cursor_Position@WWMouseClass@@QAEXAAH0@Z": 7811424,
     "?Move_Cursor@WWMouseClass@@QAEXHH_N@Z": 7811488,
     "?Message_Box_Proc@@YGHPAUHWND__@@IIJ@Z": 5982400,
-    "?unknown_moving_736d80@@YI_NPAUHWND__@@IPAVRect@@@Z": 7564672,
+    "?On_WM_MOVING@@YI_NPAUHWND__@@IPAVRect@@@Z": 7564672,
     "?Message_Box_Command@@YIXPAUHWND__@@H0I@Z": 5982592,
     "?WestwoodOnline_Tournament@@3HA": 11708396,
     "?unknown_flag_a3d2b8@@3_NA": 10736312,

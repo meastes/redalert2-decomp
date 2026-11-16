@@ -171,7 +171,7 @@ void Focus_Restore()
 
 // Main game-window message dispatcher (WinStub.cpp).
 extern CCToolTip *ToolTips;
-bool __fastcall unknown_moving_736d80(HWND window, unsigned int message, class Rect *rect);
+bool __fastcall On_WM_MOVING(HWND window, unsigned int message, class Rect *rect);
 extern bool window_mouse_wheel_b263e9;
 extern bool window_scroll_coasting_8373fc;
 extern bool SurfacesRestored;
@@ -248,7 +248,7 @@ LRESULT WINAPI Windows_Procedure(HWND hwnd, UINT message, WPARAM wParam, LPARAM 
         window_scroll_coasting_8373fc = false;
         break;
     case 0x216:
-        return unknown_moving_736d80(hwnd, wParam, (Rect *)lParam);
+        return On_WM_MOVING(hwnd, wParam, (Rect *)lParam);
     case 0x20a:
         if (!window_mouse_wheel_b263e9) {
             window_mouse_wheel_b263e9 = true;

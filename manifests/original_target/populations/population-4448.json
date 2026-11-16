@@ -4,8 +4,8 @@
     "id": "population-4448",
     "inventory_sha256": "54098f3f0f8b93205801268038ebc6a7cfb4ac77d43853e5fcf7ca588ea27ba7",
     "gaps_sha256": "5995c87da0770257b119363f65e7f32bf0001937526baa0be2c03fc402bc725a",
-    "historical_population_sha256": "52c46b6a72edbe5d5018bf5584769a9b91531d47221d104cecfe3636321be3a6",
-    "historical_acceptance_sha256": "5164de0dc5eac3912b6259fae83bf31d0f491a4459c8a705b58fe32869a85b08"
+    "historical_population_sha256": "cca2970513edad898b1134918041f9329da6a4190eca5ff86520f86606057453",
+    "historical_acceptance_sha256": "08294b835581e2a413648c9c61c6e47db90b1c30582e6591b58d7c839094560a"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -10799,7 +10799,7 @@
     "?Get_Mouse_XY@WWMouseClass@@UBE?AUPoint2D@@XZ": 7812816,
     "?WWMouse@@3PAVMouse@@A": 8625256,
     "?Message_Box_Proc@@YGHPAUHWND__@@IIJ@Z": 5982400,
-    "?unknown_moving_736d80@@YI_NPAUHWND__@@IPAVRect@@@Z": 7564672,
+    "?On_WM_MOVING@@YI_NPAUHWND__@@IPAVRect@@@Z": 7564672,
     "?Message_Box_Command@@YIXPAUHWND__@@H0I@Z": 5982592,
     "?Is_Mouse_Key@WWKeyboardClass@@CIHG@Z": 5448336,
     "?Check@WWKeyboardClass@@QAEGXZ": 5448400,
