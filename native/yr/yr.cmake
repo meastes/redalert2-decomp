@@ -167,6 +167,14 @@ set_tests_properties(yr-native-skirmish-long PROPERTIES SKIP_RETURN_CODE 77 TIME
 add_test(NAME yr-native-original-layouts COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/original_layouts.py"
          --game yr --build "${CMAKE_CURRENT_BINARY_DIR}" --out "${CMAKE_CURRENT_BINARY_DIR}/yr_original_layouts_check.cpp" --check)
 
+# ctest yr-native-save (lane Y10): a skirmish saved in gamemd.exe's format at frame 500, loaded from the
+# menus and played 300 frames, saved again after the load and that loaded and played; a save of the
+# user's installed Yuri's Revenge loaded too when the data folder has one (yr/tests/yr_save_roundtrip.py).
+add_test(NAME yr-native-save COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/yr/tests/yr_save_roundtrip.py"
+         --binary $<TARGET_FILE:yr-native> --data-dir "${RA2_NATIVE_YR_DATA_DIR}"
+         --work "${CMAKE_CURRENT_BINARY_DIR}/yr-save")
+set_tests_properties(yr-native-save PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 700)
+
 # ctest yr-native-controls (lane Y8): Controls Classic / Modern and Queue five with Shift in a
 # skirmish (glue/yr_enhancements.cpp), one run with each setting
 add_test(NAME yr-native-controls COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/yr/tests/yr_controls.py"
