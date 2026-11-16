@@ -93,12 +93,12 @@ def main():
         if not sampled:
             failures.append("no pieces of game.exe's code or resources could be sampled")
         elif found:
-            failures.append("%d of %d sampled pieces of game.exe's code and resources are in the executable" % (found, sampled))
+            failures.append("%d of %d sampled pieces of %s's code and resources are in the executable" % (found, sampled, args.game_exe.name))
     if failures:
         sys.exit("iOS bundle audit FAILED:\n  " + "\n  ".join(failures))
     print("PASS iOS bundle audit: %d files (%s), SDK %s, no game files, no libraries outside the system%s" % (
         len(files), ", ".join(sorted(files)), info.get("DTSDKName", "?"),
-        "; none of %d sampled pieces of game.exe's code and resources in the executable" % sampled if sampled else ""))
+        "; none of %d sampled pieces of %s's code and resources in the executable" % (sampled, args.game_exe.name) if sampled else ""))
 
 
 if __name__ == "__main__":
