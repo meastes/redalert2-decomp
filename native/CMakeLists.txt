@@ -674,6 +674,13 @@ if(RA2_NATIVE_SDL)
                  --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
                  --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --log "${CMAKE_CURRENT_BINARY_DIR}/native-tank-damage.log")
         set_tests_properties(native-tank-damage PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 400)
+        # 12b'''. The basics (lane P2, fast tier): one uncapped skirmish, each check its own line:
+        #      a tank's shell damages a tank, the target dies and is removed, a scout lifts the
+        #      shroud, the barracks trains GIs, the refinery's harvester delivers (tests/basics.py).
+        add_test(NAME native-basics COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/basics.py"
+                 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --log "${CMAKE_CURRENT_BINARY_DIR}/native-basics.log")
+        set_tests_properties(native-basics PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)
         # 12c'. HD vehicles 3x (C17): the same skirmish at 3x (the 1x colour fill in the gaps the thirds
         #      leave), and the air-base case at 2x and 3x: a Patriot's voxel turret and two paradrops'
         #      cargo plane on screen, each kind shown at Nx (tests/hd_vehicles.py --case air-base).
@@ -747,7 +754,8 @@ set(ra2_static_tests native-core-check native-mod-layers native-asm-check native
     native-link-closure-selftest native-name-rules native-draw-selftest native-vqa-selftest)
 set(ra2_slow_tests native-lan-pair network native-lan-lobby network native-lan-background network
     native-campaign-allied campaign native-campaign-soviet campaign
-    native-original-save-write saves native-hd-air-base hd-aircraft native-hd-air-base-3x hd-aircraft)
+    native-original-save-write saves native-hd-air-base hd-aircraft native-hd-air-base-3x hd-aircraft
+    native-widescreen widescreen)
 get_property(ra2_all_tests DIRECTORY PROPERTY TESTS)
 set(ra2_tiered "")
 foreach(ra2_test IN LISTS ra2_static_tests)
