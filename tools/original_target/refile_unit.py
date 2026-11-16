@@ -1113,9 +1113,14 @@ def classify_split_rows(entries, read, catalog=None):
     unclassified). With `catalog` the rows the text does not decide are classed by their
     holding population (holder_class)."""
     facts = holder_facts(catalog) if catalog is not None else None
+    # A residual's recorded source goes stale when its file is renamed (address-free names): with
+    # the catalog the row's current source is read instead.
+    current = {r['entry']: r['source'] for r in catalog['regions']} if catalog is not None else {}
     out = []
     for entry in entries:
-        split = [r for r in entry.get('residuals', []) if r.get('kind') == 'split']
+        split = [dict(r, source=current.get(int(r['entry'], 16), r.get('source')))
+                 if isinstance(r.get('entry'), str) else r
+                 for r in entry.get('residuals', []) if r.get('kind') == 'split']
         if not split:
             continue
         module = read(entry['source']) if entry.get('source') else None
