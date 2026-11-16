@@ -277,8 +277,11 @@ int widescreen_lines = 0;           // the lines the player chose (the mode's he
 Uint64 window_resized_ms = 0;       // the window's last resize (a change waits until it has settled)
 bool widescreen_on()
 {
-    static const bool forced = getenv("RA2_NATIVE_WIDESCREEN") && *getenv("RA2_NATIVE_WIDESCREEN") == '1';
-    return widescreen || forced;
+    // RA2_NATIVE_WIDESCREEN=1 turns it on for a test run, =0 off for an app-mode test of the
+    // window's own layout (native-enhancements-newgame: the window widened for the sidebar column).
+    static const char *env = getenv("RA2_NATIVE_WIDESCREEN");
+    if (env && *env == '0') return false;
+    return widescreen || (env && *env == '1');
 }
 void fit_window(int width, int height)
 {
