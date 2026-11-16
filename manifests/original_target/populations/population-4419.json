@@ -4,8 +4,8 @@
     "id": "population-4419",
     "inventory_sha256": "ef49f203a8456d9af663cd1a776115a0e22673145d72f7d9dc2a0223d9bec385",
     "gaps_sha256": "361162abe062f779acd1edd6a0b1b84617fbd33c4a06c90d83ba151831048f4d",
-    "historical_population_sha256": "017ac54b67356be8b28988c417bb7cac440db5389d3567ea5cdb114278b2e283",
-    "historical_acceptance_sha256": "e75b023e459f21871dab04cb3a8eed847fe6d5e39832852eca73447543734735"
+    "historical_population_sha256": "1f2d0f3b241ed8a7692f29c4e525028a6cfd09a2ab3a36403342caa1831a8894",
+    "historical_acceptance_sha256": "d18a15d3e3697605d8e36bd3a431d95d8b96119591e69a8a4a8a47ca4a1c7284"
   },
   "references": {
     "?FUN_006f8a20@": 7309856,
@@ -11434,7 +11434,7 @@
     "?unknown_empty_00751120@": 7672096,
     "_DAT_00b264f8": 11691256,
     "?FUN_00752930@": 7678256,
-    "?FUN_00735b10@": 7559952,
+    "?WS_Top_Window@": 7559952,
     "?unknown_send_4dc_0075ca00@": 7719424,
     "?FUN_00765980@": 7756160,
     "?AddRef_00765b20@": 7756576,
@@ -13978,7 +13978,7 @@
     "?unknown_spaces_to_underscores_0073c040@seed_0073c040@@YIXI@Z": 7585856,
     "?unknown_empty_00751120@seed_00751120@@YAXXZ": 7672096,
     "?FUN_00752930@seed_00752930@@YAXXZ": 7678256,
-    "?FUN_00735b10@seed_005c2940@@YAIXZ": 7559952,
+    "?WS_Top_Window@seed_005c2940@@YAIXZ": 7559952,
     "?unknown_send_4dc_0075ca00@seed_0075ca00@@YAXXZ": 7719424,
     "?WS_Top_Window_00735b10@seed_0075ca00@@YAIXZ": 7559952,
     "?FUN_00765980@seed_00765980@@YAXXZ": 7756160,

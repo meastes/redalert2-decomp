@@ -1172,9 +1172,9 @@ __asm__(".globl _vtable_61bb00\n.set _vtable_61bb00, _base_dispatch_0061af90\n")
 // row	_array_extension_dispatch_00621fa0	0x007A8604	28	bytes	array_extension_dispatch_00621fa0	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0339[32] __asm__("_array_extension_dispatch_00621fa0");
 // row	_QuarryName	0x007A8620	48	ptrs	QuarryName	src/recovered/vqalib/drawer/UnVQ_Nop.cpp
-// row	_PTR_DAT_007a8620	0x007A8620	48	ptr	PTR_DAT_007a8620	src/recovered/004919b0.cpp
+// row	_QuarryName	0x007A8620	48	ptr	QuarryName	src/recovered/004919b0.cpp
 alignas(16) unsigned char ra2_orig_0340[96] __asm__("_QuarryName");
-__asm__(".globl _PTR_DAT_007a8620\n.set _PTR_DAT_007a8620, _QuarryName\n");
+__asm__(".globl _QuarryName\n.set _QuarryName, _QuarryName\n");
 // row	_vtable_635040	0x007A8824	28	bytes	vtable_635040	src/recovered/classes/VectorClass_BombClass_ptr/0040bad0.cpp
 alignas(16) unsigned char ra2_orig_0341[32] __asm__("_vtable_635040");
 // row	_vtable_6365a0	0x007A887C	64	bytes	vtable_6365a0	src/recovered/classes/VectorClass_BombClass_ptr/0040bad0.cpp
