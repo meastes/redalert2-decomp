@@ -1,4 +1,4 @@
-// void __fastcall Unknown_006F92A0(void *file, char *source, char *text, char *label, int limit) (0x006F92A0)
+// void __fastcall Unknown_Read_Text_Entry_006F92A0(void *file, char *source, char *text, char *label, int limit) (0x006F92A0)
 // Reads one entry of a text resource: first a quoted string (up to limit
 // characters; a backslash escapes the next one, a newline or white space
 // becomes a blank, the closing quote ends it) into text, then the label
@@ -25,7 +25,7 @@ static inline void Next_Character(void *file, char *&source, char &character)
     }
 }
 
-void __fastcall Unknown_006F92A0(void *file, char *source, char *text, char *label, int limit)
+void __fastcall Unknown_Read_Text_Entry_006F92A0(void *file, char *source, char *text, char *label, int limit)
 {
     int escaped = 0;
     int state = 0;

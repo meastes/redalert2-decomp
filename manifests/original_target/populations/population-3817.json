@@ -4,8 +4,8 @@
     "id": "population-3817",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "8bb697bf849a988fa73f5535b1f6df14ecad7dad03578049f358c0a2282354ca",
-    "historical_acceptance_sha256": "65658dfb06c0fbb71142233378eedb35468190b5ddee6404d58ea15e310587bd",
+    "historical_population_sha256": "4cc795ee5f9c832f9897a527775c7177dfa5028e545e700f362bcd2bc526d15b",
+    "historical_acceptance_sha256": "cc992e4659e16eb07f341d40e8daf5122a47cabb4aafb55e3614e0e68f3dc0eb",
     "separate_units": true
   },
   "references": {
@@ -3528,7 +3528,8 @@
     "?Draw_It@UnitClass@@UAEXABUPoint2D@@ABVRect@@@Z": 7343728,
     "?Draw_It@BulletClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4591824,
     "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096,
-    "_swprintf": 7878500
+    "_swprintf": 7878500,
+    "?ladder_number_format_007d1598@@3QBGB": 8197528
   },
   "regions": [
     {
@@ -4030,7 +4031,7 @@
         {
           "offset": 17,
           "kind": 6,
-          "symbol": "_unknown_format_number_007d1598",
+          "symbol": "?ladder_number_format_007d1598@@3QBGB",
           "target": 8197528,
           "addend": 0,
           "resolved": 8197528
@@ -4060,7 +4061,7 @@
           "resolved": 7972000
         }
       ],
-      "source_sha256": "5c547c32397abacb64a0285a79141a2ea13923e74583739052ea75cc4fe25222",
+      "source_sha256": "3a43f7c09bb4c6fb5b9ccecb73c2b8421c9d348ed163ba9bfbb0996204bb443b",
       "source": "src/recovered/0069a780.cpp",
       "population": "population-3817",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",

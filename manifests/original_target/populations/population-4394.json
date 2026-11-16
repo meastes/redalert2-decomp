@@ -4,8 +4,8 @@
     "id": "population-4394",
     "inventory_sha256": "82d76aac864d26e1a63b17341b43281aa316ce10c95f0d35474ebdba4d64c791",
     "gaps_sha256": "04d36338335bdd7e43e23bfbef070ac0785ff73d83cba2e18e0315fd2eb8d76f",
-    "historical_population_sha256": "6ff962d755182e4c2f92d3ac194182eb3b3a132d5379c923add3ddb87bf84731",
-    "historical_acceptance_sha256": "a4e6227239f05032305c811bc6a378386bcd8fa74bbec03ceabce0381b908309",
+    "historical_population_sha256": "ad18ee3338fa315ddd93d2edfa8e1d7de6842742bd240806588805271c2c6de9",
+    "historical_acceptance_sha256": "13f334362e2bf2b503eba7b70c63a9c2b699040a769a9929b7c0dfcdeea37fe1",
     "separate_units": true
   },
   "references": {
@@ -291,11 +291,11 @@
     "?unknown_wide_index_ad0460@@3HA": 11338848,
     "?Command_Planning_Mode_On@@YIX_N@Z": 7300304,
     "?Command_Planning_Mode_Off@@YIX_N@Z": 7300336,
-    "?Unknown_006F7650@@YAXXZ": 7304784,
-    "?Unknown_006F92A0@@YIXPAXPAD11H@Z": 7312032,
+    "?Unknown_Stopwatch_Start_006F7650@@YAXXZ": 7304784,
+    "?Unknown_Read_Text_Entry_006F92A0@@YIXPAXPAD11H@Z": 7312032,
     "?Unknown_006F9D90@@YAXXZ": 7314832,
     "?Load_String@StringTable@@SIPBGPBDPAD0H@Z": 7315136,
-    "?Unknown_006FA040@@YIHPAUHWND__@@PBG1I@Z": 7315520,
+    "?Unknown_Wide_Message_Box_006FA040@@YIHPAUHWND__@@PBG1I@Z": 7315520,
     "?Char_To_Wide_006fa0c0@@": 7315648,
     "?WideToCharString_006fa0f0@@YIXPADPBGH@Z": 7315696,
     "?Wide_To_Narrow_006fa120@@YIPADPBG@Z": 7315744,
@@ -3747,7 +3747,11 @@
     "__except_handler3": 7885524,
     "__except_list": 0,
     "__real@8@3ffefd70a3d70a3d7000": 7986552,
-    "__real@8@bff6b6db6db6db6db800": 8026880
+    "__real@8@bff6b6db6db6db6db800": 8026880,
+    "?Unknown_getc_00784a3c@seed_00784a3c@@YAXI@Z": 7883324,
+    "??_GWinModemClass@@UAEPAXI@Z": 7558672,
+    "??1WinModemClass@@UAE@XZ": 7553392,
+    "??_EWinModemClass@@UAEPAXI@Z": 7558672
   },
   "regions": [
     {
@@ -3881,8 +3885,8 @@
     {
       "entry": 7304784,
       "method": "006f7650",
-      "symbol": "?Unknown_006F7650@@YAXXZ",
-      "symbol_prefix": "?Unknown_006F7650@@YAXXZ",
+      "symbol": "?Unknown_Stopwatch_Start_006F7650@@YAXXZ",
+      "symbol_prefix": "?Unknown_Stopwatch_Start_006F7650@@YAXXZ",
       "options": [
         "/O2",
         "/Ob2",
@@ -3928,7 +3932,7 @@
           "resolved": 11277120
         }
       ],
-      "source_sha256": "efa11f8f40033fe8af1375d7faa488a949da337ee43b3c202b366155861540e4",
+      "source_sha256": "b2d9c894f504e9472e4a6a7ede91f41580f60273a489588e1a0ae74e4affc1ea",
       "source": "src/recovered/unowned/Unknown_Stopwatch_Start_006f7650.cpp",
       "population": "population-4394",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
@@ -3940,8 +3944,8 @@
     {
       "entry": 7312032,
       "method": "006f92a0",
-      "symbol": "?Unknown_006F92A0@@YIXPAXPAD11H@Z",
-      "symbol_prefix": "?Unknown_006F92A0@@YIXPAXPAD11H@Z",
+      "symbol": "?Unknown_Read_Text_Entry_006F92A0@@YIXPAXPAD11H@Z",
+      "symbol_prefix": "?Unknown_Read_Text_Entry_006F92A0@@YIXPAXPAD11H@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -3987,7 +3991,7 @@
           "resolved": 571172
         }
       ],
-      "source_sha256": "0ccc1781cd06acab4355e874f897de53e3648f805a041d0a241ac2a1116dfa84",
+      "source_sha256": "5726e5e502d86790847cdb7737edbff1fb4b8254001f0d95add0d49242c99da6",
       "source": "src/recovered/unowned/Unknown_Read_Text_Entry_006f92a0.cpp",
       "population": "population-4394",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4138,8 +4142,8 @@
     {
       "entry": 7315520,
       "method": "006fa040",
-      "symbol": "?Unknown_006FA040@@YIHPAUHWND__@@PBG1I@Z",
-      "symbol_prefix": "?Unknown_006FA040@@YIHPAUHWND__@@PBG1I@Z",
+      "symbol": "?Unknown_Wide_Message_Box_006FA040@@YIHPAUHWND__@@PBG1I@Z",
+      "symbol_prefix": "?Unknown_Wide_Message_Box_006FA040@@YIHPAUHWND__@@PBG1I@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -4177,7 +4181,7 @@
           "resolved": 7971964
         }
       ],
-      "source_sha256": "344956fb6431ea9d38249f35bd580c8b1cb02c75c777207966956498e1e8ef2e",
+      "source_sha256": "2fa80054dd44cc3cc31561307c025540f27b8c24c3f9aea44b918d49d2ff1eb4",
       "source": "src/recovered/unowned/Unknown_Wide_Message_Box_006fa040.cpp",
       "population": "population-4394",
       "padding_sha256": "aff312c80e826834eed3e424180d0b1150cd49ab4454e19d6d9cd884a2178915",

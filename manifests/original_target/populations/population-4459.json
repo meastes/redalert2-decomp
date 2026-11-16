@@ -4,8 +4,8 @@
     "id": "population-4459",
     "inventory_sha256": "3d0d879b3bbcfad1e039304ec20ce8983c620d6d0be785e6d612ec3a0db2bf12",
     "gaps_sha256": "3bc11a59e2e7e183a808a8ee4646c49fbd78008bccd07ec23c0bd1639291718f",
-    "historical_population_sha256": "26fcde9fc7fd9f680603401c622fdb4e87507f86d64c60ae1312958fa8aa0406",
-    "historical_acceptance_sha256": "a97a11423dc64162fd0b155a44f12c2885df592595c43609368923bcd967f270"
+    "historical_population_sha256": "0bc95b46ceab13a6b04a2715562e99f6a158f374658865437c06c6e00bb92f20",
+    "historical_acceptance_sha256": "093727de6793e76c14e4e597ed6f17c7287695419435adce4661c92c5037bace"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -11839,7 +11839,7 @@
     "?Last_Node@PlanningTokenClass@@QBEPAVPlanningNodeClass@@XZ": 6372432,
     "?Planning_Cell_Mission@@YI_NHVTargetClass@@@Z": 6380000,
     "?Planning_House@@YIHPAVTechnoClass@@@Z": 6358896,
-    "?Unknown_00615B60@PlanningNodeClass@@QAEXXZ": 6380384,
+    "?Unknown_Add_To_Node_List_00615B60@PlanningNodeClass@@QAEXXZ": 6380384,
     "?Is_At@PlanningNodeClass@@QBE_NUCoordStruct@@@Z": 6361872,
     "?Planning_Unlist_Techno@@YIXPAVTechnoClass@@@Z": 6374736,
     "?Planning_Refuse_Order@@YIXPBVEventClass@@@Z": 6385696,

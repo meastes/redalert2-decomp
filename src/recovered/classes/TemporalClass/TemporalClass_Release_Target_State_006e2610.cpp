@@ -2,7 +2,7 @@
 #include "shared/techno.hpp"
 void __fastcall unknown_temporal_thaw_0044d380(int building);
 
-void TemporalClass::Unknown_006E2610()
+void TemporalClass::Unknown_Release_Target_State_006E2610()
 {
     if(Target!=0) {
         Target->unknown_20c=0;

@@ -110,7 +110,7 @@ extern SessionClass unknown_session_a3d298;
 extern MapSeedClass unknown_map_seed_a6fd68;
 
 
-void __fastcall Unknown_006F92A0(void *file, char *source, char *text, char *label, int limit);   // 0x006F92A0
+void __fastcall Unknown_Read_Text_Entry_006F92A0(void *file, char *source, char *text, char *label, int limit);   // 0x006F92A0
 int __fastcall Read_CSF_File_006f9400(char const *name);                                        // 0x006F9400
 int __fastcall Read_Text_File_006f9790();                                                                   // 0x006F9790
 
@@ -203,7 +203,7 @@ int __fastcall String_Table_Init_006f8e30(char const *filename)
                 int length = strlen(unknown_line_acf410);
                 unknown_line_acf410[length] = '\n';
                 unknown_line_acf410[length + 1] = 0;
-                Unknown_006F92A0(unknown_text_file_ad0430, &unknown_line_acf410[1], unknown_text_ac3378, unknown_label_ac4380, 0x1000);
+                Unknown_Read_Text_Entry_006F92A0(unknown_text_file_ad0430, &unknown_line_acf410[1], unknown_text_ac3378, unknown_label_ac4380, 0x1000);
                 unknown_string_count_ad043c++;
                 continue;
             }
@@ -393,7 +393,7 @@ void __fastcall Reverse_String_006f9d50(char *start, char *end)
 extern "C" char *__cdecl fgets(char *buffer, int count, void *file);                           // 0x00785547
 extern "C" int __cdecl _stricmp(char const *left, char const *right);                          // 0x00781F20
 int __cdecl Unknown_isspace_00784aa8(short character);                                         // 0x00784AA8
-void __fastcall Unknown_006F92A0(void *file, char *source, char *text, char *label, int limit);   // 0x006F92A0
+void __fastcall Unknown_Read_Text_Entry_006F92A0(void *file, char *source, char *text, char *label, int limit);   // 0x006F92A0
 void __fastcall Reverse_String_006f9d50(char *start, char *end);                                 // 0x006F9D50
 
 // Converts a text-file string to wide characters, expanding its escapes; with the text option set, runs of
@@ -511,7 +511,7 @@ int __fastcall Read_Text_File_006f9790()
                 int line_length = strlen(unknown_line_acf410);
                 unknown_line_acf410[line_length] = '\n';
                 unknown_line_acf410[line_length + 1] = 0;
-                Unknown_006F92A0(unknown_text_file_ad0430, &unknown_line_acf410[1], unknown_text_ac3378, unknown_label_ac4380, 0x1000);
+                Unknown_Read_Text_Entry_006F92A0(unknown_text_file_ad0430, &unknown_line_acf410[1], unknown_text_ac3378, unknown_label_ac4380, 0x1000);
                 Convert_String(unknown_wide_text_ac93fc, unknown_text_ac3378);
                 Collapse_White_Space(unknown_wide_text_ac93fc);
                 int wide_length = wcslen(unknown_wide_text_ac93fc) + 1;
