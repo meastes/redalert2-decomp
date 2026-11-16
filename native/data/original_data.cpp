@@ -1174,7 +1174,6 @@ alignas(16) unsigned char ra2_orig_0339[32] __asm__("_array_extension_dispatch_0
 // row	_QuarryName	0x007A8620	48	ptrs	QuarryName	src/recovered/vqalib/drawer/UnVQ_Nop.cpp
 // row	_QuarryName	0x007A8620	48	ptr	QuarryName	src/recovered/004919b0.cpp
 alignas(16) unsigned char ra2_orig_0340[96] __asm__("_QuarryName");
-__asm__(".globl _QuarryName\n.set _QuarryName, _QuarryName\n");
 // row	_vtable_635040	0x007A8824	28	bytes	vtable_635040	src/recovered/classes/VectorClass_BombClass_ptr/0040bad0.cpp
 alignas(16) unsigned char ra2_orig_0341[32] __asm__("_vtable_635040");
 // row	_vtable_6365a0	0x007A887C	64	bytes	vtable_6365a0	src/recovered/classes/VectorClass_BombClass_ptr/0040bad0.cpp
@@ -5250,7 +5249,7 @@ extern "C" unsigned char ra2_place_2340[] __asm__("_unknown_flag_ab6833");
 extern "C" unsigned char ra2_place_2341[] __asm__("_unknown_rgb_ab6834");
 extern "C" unsigned char ra2_place_2342[] __asm__("_unknown_rgb_ab6839");
 extern "C" unsigned char ra2_place_2343[] __asm__("_unknown_rgb_ab683c");
-extern "C" unsigned char ra2_place_2344[] __asm__("_unknown_rgb_ab6841");
+extern "C" unsigned char ra2_place_2344[] __asm__("_BlackColor");
 extern "C" unsigned char ra2_place_2345[] __asm__("_unknown_rgb_ab6844");
 extern "C" unsigned char ra2_place_2346[] __asm__("_WhiteColor");
 extern "C" unsigned char ra2_place_2347[] __asm__("_unknown_rgb_ab684c");
