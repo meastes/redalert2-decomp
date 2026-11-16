@@ -11,8 +11,9 @@ build order (link/harness_orders.cpp, harness_build.cpp):
   death      the Grizzly keeps firing until the target dies: the player has one Grizzly fewer
              and the target is gone from Technos (removed, not left at 0 strength);
   shroud     three GIs are sent 12 cells away (`scout`: each in another direction, the least mapped
-             first): one has moved at least 6 cells and the 7x7 cells around it, not all mapped when
-             it was sent, are all mapped (CellClass::Unshroud);
+             first): one has moved at least 6 cells and mapped at least 20 of the 7x7 cells around
+             it that were not mapped when it was sent (CellClass::Unshroud; the RadiusCount
+             regression also revealed the wrong cells, Sight_From);
   produce    the build order places a power plant, a refinery and a barracks; `train E1` (the
              barracks' cameo click) then gives the player more GIs;
   harvest    the refinery's free harvester delivers: the player's money rises while nothing is
@@ -114,12 +115,13 @@ def checks(out):
                                                  ', units left at strength 0: %s' % zero if zero else '')
     else:
         result['death'] = 'no target'
-    # shroud: a scout that moved at least 6 cells stands among cells it mapped on the way
+    # shroud: a scout that moved at least 6 cells has mapped at least 20 of the 49 cells around it
+    # that were not mapped when it was sent (a GI's sight does not reach every corner of 7x7)
     later = [m for m in (MAPPED.match(l) for l in by.get((1200, 'mapped'), [])) if m]
-    good = [m for m in later if int(m.group(2)) >= 6 and int(m.group(3)) == int(m.group(4)) > int(m.group(5))]
+    good = [m for m in later if int(m.group(2)) >= 6 and int(m.group(3)) - int(m.group(5)) >= 20]
     print('basics shroud: %s' % ('; '.join('scout %s moved %s cells, %s/%s cells around it mapped (%s before)'
                                           % m.groups() for m in later) or 'no scouts'))
-    result['shroud'] = None if good else 'no scout moved 6 cells into cells it then mapped (%d scouts)' % len(later)
+    result['shroud'] = None if good else 'no scout moved 6 cells and mapped 20 new cells around it (%d scouts)' % len(later)
     # produce
     def gis(frame):
         return len([1 for h, i, s, n in units(by.get((frame, 'health'), [])) if h == player and i == 'E1'])
