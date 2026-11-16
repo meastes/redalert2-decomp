@@ -134,9 +134,9 @@ DynamicVectorClass<ParticleSystemTypeClass *> ParticleSystemTypes;
 // The unit's list of SuperWeaponTypeClass (0x00A40338; name is a hypothesis).
 DynamicVectorClass<SuperWeaponTypeClass *> SuperWeaponTypes;
 // The unit's list of SuperClass (0x00A35D28; name is a hypothesis).
-DynamicVectorClass<SuperClass *> Supers;
+DynamicVectorClass<SuperClass *> SuperWeapons;
 // The unit's list of SuperClass (0x00A35DB8; name is a hypothesis).
-DynamicVectorClass<SuperClass *> unknown_SuperClass_list_00a35db8;
+DynamicVectorClass<SuperClass *> TimedSuperWeapons;
 // The unit's list of TechnoClass (0x00A40C20; name is a hypothesis).
 DynamicVectorClass<TechnoClass *> Technos;
 // The unit's list of TechnoTypeClass (0x00A40AB8; name is a hypothesis).
@@ -809,8 +809,8 @@ DynamicVectorClass<AnimClass *> unknown_AnimClass_list_00a35e60;
 // @ref ?Sides@@3V?$DynamicVectorClass@PAVSideClass@@@@A=008661b0
 // @ref ?Smudges@@3V?$DynamicVectorClass@PAVSmudgeClass@@@@A=00a3d240
 // @ref ?SmudgeTypes@@3V?$DynamicVectorClass@PAVSmudgeTypeClass@@@@A=00a40bc8
-// @ref ?Supers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A=00a35d28
-// @ref ?unknown_SuperClass_list_00a35db8@@3V?$DynamicVectorClass@PAVSuperClass@@@@A=00a35db8
+// @ref ?SuperWeapons@@3V?$DynamicVectorClass@PAVSuperClass@@@@A=00a35d28
+// @ref ?TimedSuperWeapons@@3V?$DynamicVectorClass@PAVSuperClass@@@@A=00a35db8
 // @ref ?SuperWeaponTypes@@3V?$DynamicVectorClass@PAVSuperWeaponTypeClass@@@@A=00a40338
 // @ref ?TaskForces@@3V?$DynamicVectorClass@PAVTaskForceClass@@@@A=00a40890
 // @ref ?Teams@@3V?$DynamicVectorClass@PAVTeamClass@@@@A=00866178
