@@ -653,6 +653,13 @@ if(RA2_NATIVE_SDL)
                  --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --log "${CMAKE_CURRENT_BINARY_DIR}/native-hd-vehicles-zoom2.log"
                  ${ra2_wine_args_hdvox})
         set_tests_properties(native-hd-vehicles-zoom2 PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900)
+        # 12b''. Tank damage (C22, the user's LAN report of 2026-11-16: tanks never damaged each other):
+        #      a Grizzly fires on another and the target's strength drops (tests/tank_damage.py; the
+        #      RadiusCount table's native view, native_units.py).
+        add_test(NAME native-tank-damage COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/tank_damage.py"
+                 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                 --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --log "${CMAKE_CURRENT_BINARY_DIR}/native-tank-damage.log")
+        set_tests_properties(native-tank-damage PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 400)
         # 12c'. HD vehicles 3x (C17): the same skirmish at 3x (the 1x colour fill in the gaps the thirds
         #      leave), and the air-base case at 2x and 3x: a Patriot's voxel turret and two paradrops'
         #      cargo plane on screen, each kind shown at Nx (tests/hd_vehicles.py --case air-base).

@@ -638,6 +638,14 @@ BombClass 0x00435FB0, WDTState::Is_Valid).
   with `units` after the house index, that house's vehicles and infantry on the map
   instead: Soviet 2's destroyers at sea, Scout1236);
   `RA2_NATIVE_FORCE_END` entries fire at the first frame at or past them.
+  `<frame> health` logs every vehicle's and infantry's strength (`harness-health ... s<n> @x,y #<index>`)
+  and `<frame> shoot <ID>` has the player's first unit of that type fire on the second (lane C22).
+  ctest `native-tank-damage` (`tests/tank_damage.py`): a Grizzly fires on another and its strength
+  drops. The user's LAN game of 2026-11-16 had tanks that never damaged each other (GIs did): the
+  rename of 0d65d9378 (`MapClass_RadiusCount`) slipped past native_units.py's whole-table rule for
+  the RadiusCount table 0x007A5908, so Explosion_Damage's ring loop read 0 cells for any warhead with
+  a CellSpread (tank shells found nothing to damage; SA's centre cell still hit) and Sight_From
+  revealed from a 4-byte table; the rule takes the new name and a configure guard fails any other.
   `RA2_NATIVE_FILE_DUMP="<name>:<out path>[;...]"` (Scout1236) writes the named game
   files (read through CCFileClass, loose files then the mixes) at a game's first frame,
   so a campaign script can be planned from the mission INI's triggers.
