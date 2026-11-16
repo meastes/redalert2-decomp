@@ -4,8 +4,8 @@
     "id": "population-3678",
     "inventory_sha256": "18ded419f4613126bd119dc40ef1d386785e456dd5836f14c888eceba55e856d",
     "gaps_sha256": "c88ba09ac717ae2ecc9d33909fc5b1999ce2736427e1f89ccd13a04fbfe36255",
-    "historical_population_sha256": "e6e4e6130f0a6ed6c746670954ef84b0e2b13b3c9bbc565e2bef3a73c8102b27",
-    "historical_acceptance_sha256": "d4e65e1ad7ff604d381cdfe1961786461037f86358a397f89bc8f73698475df4"
+    "historical_population_sha256": "7247a7d0c5bc0c6fb361e65fd95cccb657a1016018d1f0380920c1a7948cb06e",
+    "historical_acceptance_sha256": "4b33d4f452de480cbe09a1a65207071032b630d8b7b2f2afa0ca897dc0aae1cf"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -7712,12 +7712,12 @@
         }
       ],
       "source_sha256": "b611540f5b03991282b0797f608a04a8fbdc5aae586a31a930410b3e7c6e565d",
-      "source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_init_0040f270.cpp",
+      "source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_init.cpp",
       "population": "population-3678",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WarheadTypeClass_list_init_0040f270",
+      "semantic_name": "WarheadTypeClass_list_init",
       "source_order": 162523
     },
     {
@@ -8271,12 +8271,12 @@
         }
       ],
       "source_sha256": "520d0226c43edb10ff33b6db93b5d0e878e2d0de15db0aed630e14b96ee5408e",
-      "source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_atexit_destructor_0040f2b0.cpp",
+      "source": "src/recovered/classes/WarheadTypeClass/WarheadTypeClass_list_atexit_destructor.cpp",
       "population": "population-3678",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "WarheadTypeClass_list_atexit_destructor_0040f2b0",
+      "semantic_name": "WarheadTypeClass_list_atexit_destructor",
       "source_order": 162524
     },
     {

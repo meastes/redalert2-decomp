@@ -4,8 +4,8 @@
     "id": "population-1617",
     "inventory_sha256": "70a6fac7efed53263bd12aabf01ec125da4f87e1896ffae3775e8cc5fce6f38e",
     "gaps_sha256": "98146749cb2920130bc2a148968817f3e0d1ee283c92d611e65b0cd36668c408",
-    "historical_population_sha256": "0911a3643e977212fcf762c0be17b8525b8391afe39fa20042c7e6896c228398",
-    "historical_acceptance_sha256": "7241d1ce758deb1cb1222e9789247d411305a0c986aa9b97ace6f1b0ecf0ab2d"
+    "historical_population_sha256": "0adaa4f87c122c734be6d0175cee34baa08e668debd1bfa0ec1a7b7fbd495f4b",
+    "historical_acceptance_sha256": "9e83117569d2c302616a36851e9be68805909bd4fefb81500094ecee5c4587ec"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -4370,12 +4370,12 @@
         }
       ],
       "source_sha256": "3fb2378560ed55058f49ebbb3062b7d8bf458343e2a7762bb5e7f7dffee74faf",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_init_0063b4f0.cpp",
+      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_init.cpp",
       "population": "population-1617",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_list_init_0063b4f0",
+      "semantic_name": "RadarEventClass_list_init",
       "source_order": 54773
     },
     {
@@ -4477,12 +4477,12 @@
         }
       ],
       "source_sha256": "c286a3c26a1830d6064bb2ec33db5c5be5974720f5d429de03848b583d12874d",
-      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_atexit_destructor_0063b530.cpp",
+      "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_atexit_destructor.cpp",
       "population": "population-1617",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "RadarEventClass_list_atexit_destructor_0063b530",
+      "semantic_name": "RadarEventClass_list_atexit_destructor",
       "source_order": 54774
     }
   ]

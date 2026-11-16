@@ -754,7 +754,7 @@
    "entry": "0063b4f0",
    "bytes": 61,
    "population": "population-1617",
-   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_init_0063b4f0.cpp",
+   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_init.cpp",
    "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E96)"
   },
   {
@@ -762,7 +762,7 @@
    "entry": "0063b530",
    "bytes": 88,
    "population": "population-1617",
-   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_atexit_destructor_0063b530.cpp",
+   "source": "src/recovered/classes/RadarEventClass/RadarEventClass_list_atexit_destructor.cpp",
    "cause": "held by population-1617; not joined: differs under the unit's state (Function symbol ambiguous/missing: _$E94)"
   },
   {
