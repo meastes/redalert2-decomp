@@ -9,16 +9,22 @@ option(RA2_NATIVE_COMBINED "Also build ra2yr-native, Red Alert 2 and Yuri's Reve
 if(NOT RA2_NATIVE_COMBINED)
   return()
 endif()
-if(NOT RA2_NATIVE_LINK_CLOSURE)
+if(NOT RA2_NATIVE_LINK_CLOSURE)   # (iOS: build-ios.command --one sets both)
   message(FATAL_ERROR "RA2_NATIVE_COMBINED needs RA2_NATIVE_LINK_CLOSURE=ON (the engines link as the games do)")
 endif()
 
 set(ra2_engine_link_options "LINKER:-exported_symbol,_ra2_engine_main")
 
-# Red Alert 2: ra2-native's objects (they are already weakened by its PRE_LINK: built after it).
+# Each game's SDL host compiled as an engine (main.cpp's main becomes ra2_engine_main).
 add_library(ra2_engine_host_objs OBJECT ${ra2_host_sources})
 target_link_libraries(ra2_engine_host_objs PRIVATE SDL3::SDL3 ra2_port)
 target_compile_definitions(ra2_engine_host_objs PRIVATE RA2_NATIVE_GAME=1 RA2_NATIVE_ENGINE=1)
+add_library(yr_engine_host_objs OBJECT ${ra2_host_sources})
+target_link_libraries(yr_engine_host_objs PRIVATE SDL3::SDL3 ra2_port)
+target_compile_definitions(yr_engine_host_objs PRIVATE RA2_NATIVE_GAME=1 RA2_NATIVE_YR=1 RA2_NATIVE_ENGINE=1)
+
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")   # bundles: the Mac's (iOS loads no bundle)
+# Red Alert 2: ra2-native's objects (they are already weakened by its PRE_LINK: built after it).
 add_library(ra2-engine MODULE $<TARGET_OBJECTS:ra2_engine_host_objs> $<TARGET_OBJECTS:ra2_recovered_objs>
             $<TARGET_OBJECTS:ra2_data> "${RA2_NATIVE_GEN}/link_closure.c")
 target_link_libraries(ra2-engine PRIVATE SDL3::SDL3 ra2_port ${ra2_host_frameworks})
@@ -29,9 +35,6 @@ set_target_properties(ra2-engine PROPERTIES PREFIX "" SUFFIX ".so")
 add_dependencies(ra2-engine ra2-native)
 
 # Yuri's Revenge: yr-native's objects (weakened and their initialisers deferred by its PRE_LINK).
-add_library(yr_engine_host_objs OBJECT ${ra2_host_sources})
-target_link_libraries(yr_engine_host_objs PRIVATE SDL3::SDL3 ra2_port)
-target_compile_definitions(yr_engine_host_objs PRIVATE RA2_NATIVE_GAME=1 RA2_NATIVE_YR=1 RA2_NATIVE_ENGINE=1)
 add_library(yr-engine MODULE $<TARGET_OBJECTS:yr_engine_host_objs> $<TARGET_OBJECTS:yr_units_objs>
             $<TARGET_OBJECTS:yr_data_obj> "${RA2_NATIVE_YR_GEN}/link_closure.c")
 target_link_libraries(yr-engine PRIVATE SDL3::SDL3 ra2_port ${ra2_host_frameworks})
@@ -54,6 +57,8 @@ add_test(NAME one-game-toggle COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURREN
          --binary $<TARGET_FILE:ra2yr-native> --data-dir "${RA2_NATIVE_YR_DATA_DIR}"
          --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/one-game-toggle")
 set_tests_properties(one-game-toggle PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
+
+endif()
 
 # One game in one executable (lane Y8; native/yr/README.md "iOS in one executable", stage 1 on the
 # Mac): the same two engines as relocatable objects instead of bundles, linked with the thin host
@@ -94,12 +99,22 @@ if(RA2_NATIVE_ONE_EXECUTABLE)
   set(ra2_one_alias_yr "${RA2_NATIVE_YR_GEN}/alias_list.txt")
   set(ra2_one_after_ra2 ra2-native)
   set(ra2_one_after_yr yr-native)
+  set(ra2_one_r_target "")
+  if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    if(CMAKE_OSX_SYSROOT MATCHES "[Ss]imulator")
+      set(ra2_one_r_target "--target=arm64-apple-ios${CMAKE_OSX_DEPLOYMENT_TARGET}-simulator")
+    else()
+      set(ra2_one_r_target "--target=arm64-apple-ios${CMAKE_OSX_DEPLOYMENT_TARGET}")
+    endif()
+    execute_process(COMMAND xcrun --sdk "${CMAKE_OSX_SYSROOT}" --show-sdk-path OUTPUT_VARIABLE ra2_one_sdk OUTPUT_STRIP_TRAILING_WHITESPACE)
+    list(APPEND ra2_one_r_target -isysroot "${ra2_one_sdk}")
+  endif()
   foreach(engine ra2 yr)
     set(out "${CMAKE_CURRENT_BINARY_DIR}/${engine}-engine-one.o")
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${engine}-engine-one.filelist"
          CONTENT "$<JOIN:${ra2_one_inputs_${engine}},\n>\n")
     add_custom_command(OUTPUT "${out}"
-      COMMAND "${CMAKE_CXX_COMPILER}" -arch arm64 -r -nostdlib -o "${out}"
+      COMMAND "${CMAKE_CXX_COMPILER}" -arch arm64 ${ra2_one_r_target} -r -nostdlib -o "${out}"
               "-Wl,-filelist,${CMAKE_CURRENT_BINARY_DIR}/${engine}-engine-one.filelist"
               "-Wl,-alias_list,${ra2_one_alias_${engine}}"
               "-Wl,-alias,_ra2_engine_main,_ra2_engine_main_${engine}"
@@ -117,8 +132,13 @@ if(RA2_NATIVE_ONE_EXECUTABLE)
   add_executable(ra2yr-one "${CMAKE_CURRENT_SOURCE_DIR}/yr/combined/one_game.cpp" ${ra2_one_engine_objects})
   target_compile_definitions(ra2yr-one PRIVATE RA2_NATIVE_ONE_EXECUTABLE=1)
   target_link_libraries(ra2yr-one PRIVATE SDL3::SDL3 ${ra2_host_frameworks})
+  if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    # The iOS app of the design (build-ios.command --one): its own bundle id for now, so the
+    # Simulator's RA2.app and YR.app and their data stay as they are.
+    ra2_ios_app(ra2yr-one RA2YR "io.github.ra2native.RA2YR" "Red Alert 2 + YR")
+  endif()
 endif()
-if(RA2_NATIVE_ONE_EXECUTABLE)
+if(RA2_NATIVE_ONE_EXECUTABLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
   # ctest one-exe-toggle (lane Y8): the one-game-toggle route on ra2yr-one (the second Red Alert 2
   # start is a reset of its data in place, not a fresh image).
   add_test(NAME one-exe-toggle COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/yr/tests/one_game_toggle.py"

@@ -332,6 +332,19 @@ the longer a game runs (each a trap, as on the Mac).
   --opponents N` now pick map 30 (a four-player map) for more than one opponent; `--trap-continue`
   lists every trap of a research run, `--enhancements` sets the settings for one run.
 
+* **Open: the sound driver's view of wpaudio (parked).** With sound on (every Mac test passes
+  `-noaudio`), Exit Game crashes in AudioCloseDown (and so does the one-game app's swap away from
+  Yuri's Revenge): drv_dsnd.cpp's header (auddsnd.h) spells the members of AudioSystem,
+  AudioDevice, AudioChannel, AudioSample, AudioServiceInfo and AudioSearch it does not use as
+  32-bit gaps, so natively its load writes numUnits = 1 over the low half of AudioSystem::master
+  (offset 0x18; the real numUnits, at 0x28, stays 0), and AudioUnloadAllSystems calls through
+  0x1_00000001. A consequence: wpaudio's device never opens natively (Audio_Open_Device finds no
+  unit), so whatever Yuri's Revenge plays through wpaudio is silent. Spelling the gaps as the real
+  members (a probe showed both views' offsets equal) opens the device, and Init_Game then faults in
+  AudioChannelStop under AudioStreamerStop (FUN_007531A0: a streamer whose channel the device did
+  not give): the device path has never run natively and needs its own lane. Reverted to the status
+  quo; the analysis and the fixup text are in this lane's hand-back.
+
 ctest `yr-native-controls` (yr/tests/yr_controls.py): a skirmish with Modern and Queue five (a double
 click on a tank selects the tanks on the screen, a right click on open ground gives a move, Shift
 with a click on the build icon queues five), the same with the defaults (none of those), and the
@@ -423,7 +436,7 @@ Fixed on the way: YR's exit freed the menu drawers with the vector deleting dest
   above: the thin host calls the engine's exported finaliser instead). The window and SDL3.dll
   are shared as on the Mac.
 
-### iOS in one executable: design (lane Y8, not built)
+### iOS in one executable: design (lane Y8; stage 1 built)
 
 The Mac's engines are bundles mapped afresh per start; iOS allows neither `dlopen` of app code nor
 writable-executable pages, so both games are linked into `RA2YR` (one app, bundle id to choose:
@@ -469,6 +482,23 @@ becomes a reset of its own data in place.
    signalled and waited for. Memory the game did not free stays allocated (as on the Mac).
 6. **Toggle, movies, saves.** Unchanged from the Mac (`ra2port::set_game_toggle`, `skip_intro`,
    `Documents/Game` and `Documents/Game/YR`).
+
+**Built so far (lane Y8).** Stage 1, `-DRA2_NATIVE_ONE_EXECUTABLE=ON` (with COMBINED): `ra2yr-one`
+on the Mac and `native/build-ios.command simulator --one` (`RA2YR.app`, bundle id
+`io.github.ra2native.RA2YR` for now). Items 1, 3, 4 and 5 as above, except that the thread stop is
+not done (a swap back to a game whose threads still run has not failed yet) and that item 2 is
+an interim: SDL is linked once (the engines leave it undefined), but each engine still has its
+own `host_apple.mm`, with Yuri's Revenge's three Objective-C classes renamed (`YRImportPicker`,
+`YRPassView`, `YRToolbar`) so the runtime has no duplicate. The markers: `__data`, `__bss` and
+`__common` (ld -r puts zero-fill there too: the closure's placeholders are built `-fno-common` so
+none stays a tentative definition the final link would merge between the games). ctest
+`one-exe-toggle` runs lane Y5's route on `ra2yr-one` (Red Alert 2 -> Yuri's Revenge -> Red Alert 2,
+the third start a reset of its data, then a skirmish): passes. Simulator: `ios_sim_skirmish.py
+--app build/ios-one-simulator/RA2YR.app --bundle io.github.ra2native.RA2YR --launch-arg=--game=yr
+[--toggle]`: a 180 s Yuri's Revenge skirmish against three computer players passes; `--toggle`
+(the YR main menu's toggle, then the play in Red Alert 2) found YR's exit crashing with sound on
+(lane Y8 section: open), so the swap is checked on the Mac (`-noaudio`) only. Not done: the import of both games' files in one flow (each engine imports what it
+needs), the thread stop, one host_apple copy, a device build.
 
 Size (lane time, one lane): the two `-r` objects with markers and the app link in CMake (iOS and
 the Mac, so the Mac can test it without bundles) 1 day; RA2's initialisers deferred, the pristine
