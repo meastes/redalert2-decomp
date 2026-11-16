@@ -2567,7 +2567,9 @@ void ra2_sdl_host_options(bool app, bool fullscreen, void (*on_quit)())
     app_mode = app;
     // Widescreen (lane Y8): the Mac app's game mode follows its window (iOS picks it from the
     // screen at start: app_mode.hpp game_resolution).
-    widescreen = app && !SDL_HasScreenKeyboardSupport();
+#if defined(__APPLE__)
+    widescreen = app && !SDL_HasScreenKeyboardSupport();     // the Mac app (Windows keeps its modes)
+#endif
     want_fullscreen = fullscreen;
     before_exit = on_quit;
     pause_on_focus_loss = app;
