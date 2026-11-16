@@ -4,8 +4,8 @@
     "id": "population-2332",
     "inventory_sha256": "76cc31bf2121336622675c652515b2450ff2311f3d67e038eecacdf30bb105dc",
     "gaps_sha256": "7073f14aea03992e6b55d6f6168945149e7932a55137855bd291b5e4fd7f09c5",
-    "historical_population_sha256": "7c7f85693af18052b85ee1562b6be1f710316447746dcd4ea98f2d58bab2253f",
-    "historical_acceptance_sha256": "a980dc25bc77408c7d78dc3211d875a4a6946986931fc02603f565af4d28bc4b",
+    "historical_population_sha256": "6cecf59cb2f1675e6d053817581d8fb739ad2767de704292b0e76a8a41e08105",
+    "historical_acceptance_sha256": "d8b218a58efda861a2ad904bee257a29f32a256aa9177e2fbc5e8e2f5a004b11",
     "separate_units": true
   },
   "references": {
@@ -147,8 +147,8 @@
     "?unknown_forward_4c1010@@YGXPAUUnknownTarget_006a9f50@@@Z": 6987600,
     "?Fade_Stream_006e8180@ThemeClass@@QAEXXZ": 7242112,
     "?unknown_clear_flag_ac1330@@YAXXZ": 7300704,
-    "?unknown_state_index_6f7ea0@@YIHH@Z": 7306912,
-    "?unknown_state_index_6f8190@@YIHH@Z": 7307664,
+    "?unknown_health_state_index_6f7ea0@@YIHH@Z": 7306912,
+    "?unknown_veterancy_rank_index_6f8190@@YIHH@Z": 7307664,
     "?Set_Text_Option_006f9fb0@@YIXH@Z": 7315376,
     "?Set_Text_Option_006f9fe0@@YIXH@Z": 7315424,
     "?unknown_percent@UnknownScaled_00713580@@QBEHXZ": 7419264,
@@ -8376,8 +8376,8 @@
     {
       "entry": 7306912,
       "method": "006f7ea0",
-      "symbol": "?unknown_state_index_6f7ea0@@YIHH@Z",
-      "symbol_prefix": "?unknown_state_index_6f7ea0@@YIHH@Z",
+      "symbol": "?unknown_health_state_index_6f7ea0@@YIHH@Z",
+      "symbol_prefix": "?unknown_health_state_index_6f7ea0@@YIHH@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -8390,7 +8390,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "7165a92baf5996974f5e9d0417539effb6ba49c69b3bccb86dd02daee0fcc0cc",
       "relocations": [],
-      "source_sha256": "b6fe93a26ad68f9b4c988be9f6763d72e465201677515c6b2d33a0146d4572b1",
+      "source_sha256": "55085da57a46eb22a1bd1640ee7fcf378c0584532b32f08819e0f1edf47d75b6",
       "source": "src/recovered/unowned/unknown_state_index_006f7ea0.cpp",
       "population": "population-2332",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
@@ -8401,8 +8401,8 @@
     {
       "entry": 7307664,
       "method": "006f8190",
-      "symbol": "?unknown_state_index_6f8190@@YIHH@Z",
-      "symbol_prefix": "?unknown_state_index_6f8190@@YIHH@Z",
+      "symbol": "?unknown_veterancy_rank_index_6f8190@@YIHH@Z",
+      "symbol_prefix": "?unknown_veterancy_rank_index_6f8190@@YIHH@Z",
       "options": [
         "/O2",
         "/Ob2",
@@ -8415,7 +8415,7 @@
       "full_extent_bytes": 32,
       "full_extent_sha256": "7165a92baf5996974f5e9d0417539effb6ba49c69b3bccb86dd02daee0fcc0cc",
       "relocations": [],
-      "source_sha256": "d9e961a3d98c1e42f1c84497c8b5cc8c4092ff740ad9f6273e2eb171c0da74af",
+      "source_sha256": "ebc9f2e28fad782dcb70d2812b7dfd45977e97ab938d95432388cfe12b75c9bc",
       "source": "src/recovered/unowned/unknown_state_index_006f8190.cpp",
       "population": "population-2332",
       "padding_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",

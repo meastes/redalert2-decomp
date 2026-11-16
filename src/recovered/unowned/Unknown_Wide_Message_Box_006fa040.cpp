@@ -1,4 +1,4 @@
-// int __fastcall Unknown_006FA040(HWND window, unsigned short const *text, unsigned short const *caption, unsigned int type) (0x006FA040)
+// int __fastcall Unknown_Wide_Message_Box_006FA040(HWND window, unsigned short const *text, unsigned short const *caption, unsigned int type) (0x006FA040)
 // Shows a message box for wide strings: both are narrowed with
 // WideCharToMultiByte (text into 0x1400 bytes, caption into 0x800) and
 // MessageBoxA shows them. The stack frame is probed first (0x00783850).
@@ -10,7 +10,7 @@ WIN32_IMPORT int __stdcall WideCharToMultiByte(unsigned int codepage, unsigned l
                                               char *narrow, int narrow_length, char const *default_char, int *used_default);
 WIN32_IMPORT int __stdcall MessageBoxA(HWND window, char const *text, char const *caption, unsigned int type);
 
-int __fastcall Unknown_006FA040(HWND window, unsigned short const *text, unsigned short const *caption, unsigned int type)
+int __fastcall Unknown_Wide_Message_Box_006FA040(HWND window, unsigned short const *text, unsigned short const *caption, unsigned int type)
 {
     char narrow_caption[0x800];
     char narrow_text[0x1400];

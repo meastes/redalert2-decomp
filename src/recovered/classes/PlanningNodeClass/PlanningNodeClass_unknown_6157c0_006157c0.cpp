@@ -1,4 +1,4 @@
-// void PlanningNodeClass::Unknown_006157C0() -- 0x006157C0
+// void PlanningNodeClass::Unknown_Add_To_Drawn_Nodes_006157C0() -- 0x006157C0
 // Purpose: appends this node to the static list unknown_list_00a766d8 (0x00A766D8; its growth
 // path expanded from DynamicVectorClass::Add).
 // Assumptions: the member's meaning (which planning state the list holds) is
@@ -11,12 +11,12 @@
 // Only the members used here (as the header-statics source declares them).
 class PlanningNodeClass {
 public:
-    void Unknown_006157C0();
+    void Unknown_Add_To_Drawn_Nodes_006157C0();
 
     static DynamicVectorClass<PlanningNodeClass *> unknown_list_00a766d8;   // 0x00A766D8
 };
 
-void PlanningNodeClass::Unknown_006157C0()
+void PlanningNodeClass::Unknown_Add_To_Drawn_Nodes_006157C0()
 {
     unknown_list_00a766d8.Add(this);
 }

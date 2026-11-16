@@ -4613,7 +4613,7 @@ bool TypeSelectCommandClass::unknown_slot7(int key) const
 // void TypeSelectCommandClass::Execute(int key) const -- 0x0051BB50
 // On release (0x800) redraws the stopwatch (0x006F7670), else starts it (0x006F7650).
 void __fastcall Unknown_006F7670();
-void Unknown_006F7650();
+void Unknown_Stopwatch_Start_006F7650();
 
 void TypeSelectCommandClass::Execute(int key) const
 {
@@ -4621,7 +4621,7 @@ void TypeSelectCommandClass::Execute(int key) const
         Unknown_006F7670();
         return;
     }
-    Unknown_006F7650();
+    Unknown_Stopwatch_Start_006F7650();
 }
 
 

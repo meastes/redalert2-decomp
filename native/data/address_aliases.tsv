@@ -322,7 +322,7 @@ __Z24unknown_matches_any_nameP11TechnoClassRK18DynamicVectorClassIPKcE	__Z24unkn
 __Z16Load_String_FilePKc	__Z26String_Table_Init_006f8e30PKc	0x006F8E30	function	same address, IR signature i32 (ptr)
 __ZN24UnknownObserver_006f9fb014unknown_6f8e30Ev	__Z26String_Table_Init_006f8e30PKc	0x006F8E30	function	same address, IR signature void (ptr)
 __ZN24UnknownObserver_006f9fe014unknown_6f8e30Ev	__Z26String_Table_Init_006f8e30PKc	0x006F8E30	function	same address, IR signature void (ptr)
-__Z16Wide_Message_BoxP6HWND__PKtS2_j	__Z16Unknown_006FA040P6HWND__PKtS2_j	0x006FA040	function	same address, IR signature i32 (ptr, ptr, ptr, i32)
+__Z16Wide_Message_BoxP6HWND__PKtS2_j	__Z33Unknown_Wide_Message_Box_006FA040P6HWND__PKtS2_j	0x006FA040	function	same address, IR signature i32 (ptr, ptr, ptr, i32)
 __Z23Narrow_To_Wide_006fa180PKc	__Z23Narrow_To_Wide_006fa180PKh	0x006FA180	function	same address, IR signature ptr (ptr)
 __ZN15UnknownUnitView19unknown_func_7049c0Ei	__ZN9UnitClass11Flag_AttachEi	0x007049C0	function	same address, IR signature zeroext i1 (ptr, i32)
 __ZN22UnknownUnitReleaseView19unknown_func_7049f0Ev	__ZN9UnitClass11Flag_RemoveEv	0x007049F0	function	same address, IR signature zeroext i1 (ptr)
