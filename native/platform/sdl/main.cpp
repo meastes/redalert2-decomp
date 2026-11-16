@@ -508,13 +508,8 @@ int main(int argc, char **argv)
         // file turns it off, as RA2_NATIVE_LAN=0 does for a test run: a Finder-launched app has no
         // environment of its own (packaging/README.md). lan=1, the old switch, changes nothing.
         if (app_settings.get("lan") == "0" && !getenv("RA2_NATIVE_LAN")) setenv("RA2_NATIVE_LAN", "0", 1);
-        // save_format=original in the settings file writes saves in the original game's format
-        // (lane C17; RA2_NATIVE_SAVE_FORMAT, storage.cpp), as the environment does for a test run:
-        // the iOS app has no environment. A temporary switch until that format is the default.
-        if (app_settings.get("save_format") == "original" && !getenv("RA2_NATIVE_SAVE_FORMAT")) {
-            setenv("RA2_NATIVE_SAVE_FORMAT", "original", 1);
-            fprintf(stderr, "app: saves are written in the original game's format (save_format=original)\n");
-        }
+        // Saves are always written in the original game's format (lane C20, storage.cpp); the
+        // settings file's old save_format switch (lane C17) is no longer read.
     }
 #endif
     if (data) ra2port::set_data_dir(data);
