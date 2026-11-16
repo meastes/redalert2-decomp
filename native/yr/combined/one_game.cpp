@@ -298,8 +298,7 @@ int main(int argc, char **argv)
         Engine e;
 #if RA2_NATIVE_ONE_EXECUTABLE
         (void)engine_dir;
-        start_linked(game);
-        e.main = linked[game].main;
+        e.main = linked[game].main;     // (its reset and initialisers: below, once its environment is set)
 #else
         if (!load_engine(engine_dir, game, serial, e)) return 71;
 #endif
@@ -328,6 +327,11 @@ int main(int argc, char **argv)
             for (char *&a : engine_args)
                 if (a && !strncmp(a, "--run-seconds=", 14)) a = seconds_arg;
         }
+#if RA2_NATIVE_ONE_EXECUTABLE
+        // The game's data reset and initialisers run now, after this start's environment (input
+        // script, window dump prefix) is set: initialisers read it, as at a process start.
+        start_linked(game);
+#endif
         int code = e.main((int)engine_args.size() - 1, engine_args.data(), &host);
         if (!host.swap) {
             fprintf(stderr, "one-game: %s ended (%d)\n", game_name(game), code);

@@ -354,7 +354,9 @@ the longer a game runs (each a trap, as on the Mac).
     records: BuildingTypeClass::Get_Draw_Rect and the overlays' radar colours read past it). The
     same cause as the shroud's SIGBUS above.
   With sound on and guard malloc, the smoke route (a skirmish, Abort Mission, back to the setup)
-  runs clean, and Exit Game returns from WinMain.
+  runs clean, and Exit Game returns from WinMain. Simulator (RA2YR.app, `--game=yr`, sound on):
+  600 s against three hard computer players, no trap, 62 frames a second, 122 MB; the toggle
+  from YR's main menu to Red Alert 2 and a skirmish there, with sound.
 
 ctest `yr-native-controls` (yr/tests/yr_controls.py): a skirmish with Modern and Queue five (a double
 click on a tank selects the tanks on the screen, a right click on open ground gives a move, Shift

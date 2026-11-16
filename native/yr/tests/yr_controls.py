@@ -44,7 +44,7 @@ s3+21150 click 313 158
 s3+23000 click 316 270
 s3+23600 key D
 s3+25000 drag 15 15 600 225
-s3+26000 rclick 180 120
+s3+26000 rclick 470 460
 s3+38000 keydown Left_Shift
 s3+38300 click 680 260
 s3+39000 keyup Left_Shift
