@@ -1145,7 +1145,7 @@ logs each conversion; a type read without a map is reported once on stderr
 (`original-save: no layout for ...`). `RA2_NATIVE_STG_LOG=1` logs the open of each
 original. All five of the user's saves (Allied 1, 2 twice, 3 twice) load from the
 menu and play on; saving then writes an original-format save that loads in a fresh process.
-Not supported: Yuri's Revenge, multiplayer saves, other internal versions.
+Not supported: multiplayer saves, other internal versions. Yuri's Revenge's saves (gamemd.exe's format, lane Y10) use the same machinery with `--game yr` maps and vtables found by RTTI name at run time: native/yr/README.md "Saves in gamemd.exe's format".
 
 **Writing the original's format (lane C17; the only format written since C20).** A save is
 written as the original game writes it, for the installed game to load: StgCreateDocfile's storage becomes a compound file (version 3,
