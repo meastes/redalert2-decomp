@@ -5641,6 +5641,14 @@
    "address": "008397f0"
   },
   {
+   "symbol": "?BuildingTypeClass_BuildingZShape@@3PAUShapeFileStruct@@A",
+   "address": "0085029c"
+  },
+  {
+   "symbol": "?BuildingTypeClass_WrenchShapes@@3PBXB",
+   "address": "008502a8"
+  },
+  {
    "symbol": "?BuildingTypes@@3V?$DynamicVectorClass@PAVBuildingTypeClass@@@@A",
    "address": "00a35cd8"
   },
@@ -6137,10 +6145,6 @@
    "address": "007cfc40"
   },
   {
-   "symbol": "?unknown_building_depth_shape_85029c@@3PAUShapeFileStruct@@A",
-   "address": "0085029c"
-  },
-  {
    "symbol": "?unknown_foundation_height_7cfcc8@@3QBHB",
    "address": "007cfcc8"
   },
@@ -6187,10 +6191,6 @@
   {
    "symbol": "?unknown_string_83c55c@@3PADA",
    "address": "0083c55c"
-  },
-  {
-   "symbol": "?unknown_wrench_shape_8502a8@@3PBXB",
-   "address": "008502a8"
   },
   {
    "symbol": "__CIpow",

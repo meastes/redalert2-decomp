@@ -118,7 +118,7 @@ extern DynamicVectorClass<AbstractClass *> EventActionPtrTracker;
 
 TActionClass::~TActionClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     AbstractTypePtrTracker.Delete((ObjectClass *)this);
     EventActionPtrTracker.Delete(this);
     Actions.Delete(this);

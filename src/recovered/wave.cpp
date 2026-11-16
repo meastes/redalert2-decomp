@@ -151,7 +151,7 @@ WaveClass::WaveClass() : Target(0), IsWaveActive(true), unknown_119(false), Wave
 
 WaveClass::~WaveClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Waves.Delete(this);
     Cells.Clear();
 }

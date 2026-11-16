@@ -4,8 +4,8 @@
     "id": "population-4304",
     "inventory_sha256": "8846afd6e81536f62a87eb1fd08d96e34907c9e41725b51187f53f93ac94a7d5",
     "gaps_sha256": "a5ae73248cbf6ad2c48cea37f365397a261dba8cc7ddee79b3bd82d572300466",
-    "historical_population_sha256": "a1cc53083146f08da864530975fd1a319c330133a3e9181dc39a15d57eb32183",
-    "historical_acceptance_sha256": "1f7d3c15153ebd3c3076a7c0b18462fade1847e7c1ffe4757dbc8838906b4b88"
+    "historical_population_sha256": "22cacf02dcef451a89115c6ea5c046ab673c819a61f0a567ef2b1a2756e75996",
+    "historical_acceptance_sha256": "0bf8d0866bf5db8d3feaae3617712e24ca23155a1d18eae996d1b7a1c31a3f9b"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -4365,7 +4365,7 @@
     "?Unknown_006D8FD0@@YIXPAVFootClass@@H@Z": 7180240,
     "?UpdateThreatInCell@TechnoClass@@QAEXPAVAbstractClass@@@Z": 7181840,
     "?Unknown_006E24C0@UnknownTechno208@@QAEXPAVAbstractClass@@@Z": 7218368,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Unknown_0070C490@UnknownHouseTracker@@QAEXH@Z": 7390352,
     "?Made_A_Kill@VeterancyClass@@QAEXHH@Z": 7418720,
     "?Voc_Play@@YIPAUAudioEvent@@HMHPAUAudioEventHandle@@@Z": 7421360,
@@ -8191,7 +8191,6 @@
     "_malloc": 7874096,
     "?WestwoodOnline_Tournament@@3HA": 11708396,
     "?unknown_name_a3d3a0@@3PADA": 10736544,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??0CaptureManagerClass@@QAE@PAVTechnoClass@@@Z": 4619696,
     "??_7CaptureManagerClass@@6BIPersistStream@@@": 7985080,
     "??_7CaptureManagerClass@@6BIRTTITypeInfo@@@": 7985052,

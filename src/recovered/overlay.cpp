@@ -155,7 +155,7 @@ OverlayClass::OverlayClass(OverlayTypeClass *ttype, Cell const &pos, int house) 
 
 OverlayClass::~OverlayClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Overlays.Delete(this);
     if (GameActive) {
         ObjectClass::Limbo();

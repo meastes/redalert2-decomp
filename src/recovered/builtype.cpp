@@ -413,7 +413,7 @@ BuildingTypeClass::~BuildingTypeClass()
         unknown_11b8 = 0;
         unknown_11bc = false;
     }
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     BuildingTypes.Delete(this);
 }
 

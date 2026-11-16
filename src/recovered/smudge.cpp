@@ -137,7 +137,7 @@ SmudgeClass::SmudgeClass(SmudgeTypeClass *type, CoordStruct const &pos, int hous
 
 SmudgeClass::~SmudgeClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Smudges.Delete(this);
     if (GameActive) {
         ObjectClass::Limbo();

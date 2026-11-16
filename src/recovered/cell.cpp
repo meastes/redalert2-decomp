@@ -1988,35 +1988,35 @@ void CellClass::Wall_Update(bool flag)
             if ((newcell.OverlayIndex == 2 || newcell.OverlayIndex == 0x1A) && (newcell.OverlayData == 0x30 || newcell.OverlayData == 0x20)) {
                 newcell.OverlayIndex = -1;
                 newcell.OverlayData = 0;
-                Unknown_006ECB90(&newcell, true);
+                Detach_This_From_All(&newcell, true);
                 recalc_around = true;
             }
             if (newcell.OverlayIndex == 0 && (newcell.OverlayData == 0x10 || newcell.OverlayData == 0x20)) {
                 newcell.OverlayIndex = -1;
                 newcell.OverlayData = 0;
                 newcell.unknown_50 = -1;
-                Unknown_006ECB90(&newcell, true);
+                Detach_This_From_All(&newcell, true);
                 recalc_around = true;
             }
             if (newcell.OverlayIndex == 1 && newcell.OverlayData == 0x20) {
                 newcell.OverlayIndex = -1;
                 newcell.OverlayData = 0;
                 newcell.unknown_50 = -1;
-                Unknown_006ECB90(&newcell, true);
+                Detach_This_From_All(&newcell, true);
                 recalc_around = true;
             }
             if (newcell.OverlayIndex == 0x16 && (newcell.OverlayData == 0x10 || newcell.OverlayData == 0x20)) {
                 newcell.OverlayIndex = -1;
                 newcell.OverlayData = 0;
                 newcell.unknown_50 = -1;
-                Unknown_006ECB90(&newcell, true);
+                Detach_This_From_All(&newcell, true);
                 recalc_around = true;
             }
             if (newcell.OverlayIndex == 3 && newcell.OverlayData == 0x10) {
                 newcell.OverlayIndex = -1;
                 newcell.OverlayData = 0;
                 newcell.unknown_50 = -1;
-                Unknown_006ECB90(&newcell, true);
+                Detach_This_From_All(&newcell, true);
                 recalc_around = true;
             }
 
@@ -2096,7 +2096,7 @@ int CellClass::Reduce_Wall(int damage)
                     ((CellClass &)((CellClass const *)this)->Adjacent_Cell(6)).Wall_Update(false);
                     ((CellClass &)((CellClass const *)this)->Adjacent_Cell(4)).Wall_Update(false);
                     Adjacent_Cell(2).Wall_Update(false);
-                    Unknown_006ECB90(this, true);
+                    Detach_This_From_All(this, true);
                     for (int facing = 0; facing < 8; facing++) {
                         Adjacent_Cell(facing).unknown_122--;
                     }

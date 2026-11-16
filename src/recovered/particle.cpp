@@ -210,7 +210,7 @@ ParticleClass::ParticleClass() :
 ParticleClass::~ParticleClass()
 {
     ObjectClass::Limbo();
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Class = 0;
     unknown_ParticleClass_list_00a35e28.Delete(this);
 }

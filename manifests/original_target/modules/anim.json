@@ -2196,6 +2196,10 @@
    "address": "0047e2c0"
   },
   {
+   "symbol": "?FPSCounter_CurrentFrameRate@@3IA",
+   "address": "00a6eb1c"
+  },
+  {
    "symbol": "?Fall_From_Height@ObjectClass@@UAEXXZ",
    "address": "005d2ac0"
   },
@@ -2536,6 +2540,10 @@
    "address": "00839630"
   },
   {
+   "symbol": "?Tactical_Z_Lepton_To_Pixel@@YIHH@Z",
+   "address": "006a2970"
+  },
+  {
    "symbol": "?Take_Damage@ObjectClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z",
    "address": "005d3d20"
   },
@@ -2586,10 +2594,6 @@
   {
    "symbol": "?Unknown_00688750@@YIXABUCoordStruct@@HH_N@Z",
    "address": "00688750"
-  },
-  {
-   "symbol": "?Unknown_006A2970@@YIHH@Z",
-   "address": "006a2970"
   },
   {
    "symbol": "?Unknown_006D7910@UnknownAnimTechno@@QAE_NH@Z",
@@ -2646,10 +2650,6 @@
   {
    "symbol": "?unknown_a40b2c@@3HA",
    "address": "00a40b2c"
-  },
-  {
-   "symbol": "?unknown_a6eb1c@@3IA",
-   "address": "00a6eb1c"
   },
   {
    "symbol": "?unknown_adjacent_851a70@@3QBVCell@@B",

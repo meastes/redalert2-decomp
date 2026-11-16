@@ -1958,6 +1958,18 @@
    "address": "00410210"
   },
   {
+   "symbol": "?IonStormClass_Ion_Storm_Begin@@YIXHHVCell@@PAVHouseClass@@@Z",
+   "address": "0051f930"
+  },
+  {
+   "symbol": "?IonStormClass_Ion_Storm_End@@YAXXZ",
+   "address": "0051fbb0"
+  },
+  {
+   "symbol": "?IonStormClass_Is_Ion_Storm_Active@@YA_NXZ",
+   "address": "0051fc50"
+  },
+  {
    "symbol": "?IsDirty@AbstractClass@@UAGJXZ",
    "address": "004101f0"
   },
@@ -2164,18 +2176,6 @@
   {
    "symbol": "?Unknown_004F52F0@HouseClass@@QAE_NXZ",
    "address": "004f52f0"
-  },
-  {
-   "symbol": "?Unknown_0051F930@@YIXHHVCell@@PAVHouseClass@@@Z",
-   "address": "0051f930"
-  },
-  {
-   "symbol": "?Unknown_0051FBB0@@YAXXZ",
-   "address": "0051fbb0"
-  },
-  {
-   "symbol": "?Unknown_0051FC50@@YA_NXZ",
-   "address": "0051fc50"
   },
   {
    "symbol": "?Unknown_0055A660@MapClass@@QAE_NABVCell@@_N@Z",

@@ -279,7 +279,7 @@ AnimClass::AnimClass() :
 
 AnimClass::~AnimClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     if (GameActive) {
         if (xObject != 0) {
             ObjectClass *object = xObject;

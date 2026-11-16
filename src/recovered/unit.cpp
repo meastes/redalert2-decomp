@@ -213,7 +213,7 @@ UnitClass::~UnitClass()
             unknown_5b4 = -1;
         }
     }
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Units.Delete(this);
     TargetTracker.Remove_Index(Fetch_ID());
     IsActive = false;

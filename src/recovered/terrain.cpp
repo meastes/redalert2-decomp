@@ -86,7 +86,7 @@
 
 TerrainClass::~TerrainClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     Terrains.Delete(this);
     if (GameActive && Class != 0) {
         IsActive = true;

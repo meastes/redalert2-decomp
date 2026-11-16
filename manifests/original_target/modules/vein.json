@@ -555,56 +555,56 @@
    "address": "007b3d18",
    "bytes": 24,
    "kind": "rtti",
-   "section": 138
+   "section": 139
   },
   {
    "symbol": "??_R1A@?0A@A@?$DynamicVectorClass@VCell@@@@8",
    "address": "007b3d30",
    "bytes": 24,
    "kind": "rtti",
-   "section": 139
+   "section": 134
   },
   {
    "symbol": "??_R2?$DynamicVectorClass@VCell@@@@8",
    "address": "007b3d48",
    "bytes": 9,
    "kind": "rtti",
-   "section": 140
+   "section": 135
   },
   {
    "symbol": "??_R3?$DynamicVectorClass@VCell@@@@8",
    "address": "007b3d58",
    "bytes": 16,
    "kind": "rtti",
-   "section": 141
+   "section": 136
   },
   {
    "symbol": "??_R4?$DynamicVectorClass@VCell@@@@6B@",
    "address": "007b3d68",
    "bytes": 20,
    "kind": "rtti",
-   "section": 143
+   "section": 138
   },
   {
    "symbol": "??_R2?$VectorClass@VCell@@@@8",
    "address": "007b3d7c",
    "bytes": 5,
    "kind": "rtti",
-   "section": 134
+   "section": 140
   },
   {
    "symbol": "??_R3?$VectorClass@VCell@@@@8",
    "address": "007b3d88",
    "bytes": 16,
    "kind": "rtti",
-   "section": 135
+   "section": 141
   },
   {
    "symbol": "??_R4?$VectorClass@VCell@@@@6B@",
    "address": "007b3d98",
    "bytes": 20,
    "kind": "rtti",
-   "section": 136
+   "section": 143
   },
   {
    "symbol": "??_R1A@?0A@A@?$VectorClass@PAVVeinholeMonsterClass@@@@8",
@@ -772,14 +772,14 @@
    "address": "007cf2e8",
    "bytes": 36,
    "kind": "rtti",
-   "section": 137
+   "section": 142
   },
   {
    "symbol": "??_R0?AV?$DynamicVectorClass@VCell@@@@@8",
    "address": "007cf310",
    "bytes": 43,
    "kind": "rtti",
-   "section": 142
+   "section": 137
   },
   {
    "symbol": "??_R0?AV?$VectorClass@PAVVeinholeMonsterClass@@@@@8",
@@ -1621,6 +1621,10 @@
    "address": "005680a0"
   },
   {
+   "symbol": "?IsometricTileTypeClass_RampStart@@3HA",
+   "address": "00a6e018"
+  },
+  {
    "symbol": "?Iterate@MapClass@@QAEPAVCellClass@@XZ",
    "address": "0055a490"
   },
@@ -1861,6 +1865,10 @@
    "address": "005d2d20"
   },
   {
+   "symbol": "?VeinholeMonsterClass_MonsterShape@@3PBXB",
+   "address": "00ad079c"
+  },
+  {
    "symbol": "?Weapon_Range@ObjectClass@@UAEHH@Z",
    "address": "005d2ce0"
   },
@@ -2015,14 +2023,6 @@
   {
    "symbol": "?unknown_sqrt_4ba410@@YANN@Z",
    "address": "004ba410"
-  },
-  {
-   "symbol": "?unknown_tileset_a6e018@@3HA",
-   "address": "00a6e018"
-  },
-  {
-   "symbol": "?unknown_veinhole_shape_ad079c@@3PBXB",
-   "address": "00ad079c"
   },
   {
    "symbol": "?unknown_veinhole_tiles_7f9508@@3QAY02$$CBEA",

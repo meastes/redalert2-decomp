@@ -4,8 +4,8 @@
     "id": "population-4091",
     "inventory_sha256": "a1f9a8bae13577d082a40ef750c2619d53b391924c9a1e479cfd653d9d0e15bd",
     "gaps_sha256": "dc4f592883e7e44dff8eef686b939e2dd63d9e18d62a925ff80ce2c10dc5a047",
-    "historical_population_sha256": "c8ffaaf221dcde2acbdc06d8cebb2f66c0d5e2aa8772eff8b788fc498f46520e",
-    "historical_acceptance_sha256": "6fd3dc871315c989fa4c027d7ad31944f77734d3de518536616c464c09ff20d5"
+    "historical_population_sha256": "4e1840da3fd05ecb7d349c869e8a67615cbad6f0cb533a89359d9b0165047489",
+    "historical_acceptance_sha256": "348cc40385212a65b94acc4e8d59f718e5541944d05dfde4963a575072043b70"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3642,7 +3642,7 @@
     "?Compute_CRC@MissionClass@@UBEXAAVWWCRCEngine@@@Z": 5853248,
     "?Compute_CRC@ObjectClass@@UBEXAAVWWCRCEngine@@@Z": 6114064,
     "?Init@UnknownAudioController@@QAEXXZ": 4217840,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?On_Ground@ObjectClass@@UBE_NXZ": 6116320,
     "?In_Air@ObjectClass@@UBE_NXZ": 6116368,
     "?PlayerPtr@@3PAVHouseClass@@A": 10706356,
@@ -7225,7 +7225,6 @@
     "??_7CampaignClass@@6BINoticeSink@@@": 7984764,
     "??_7CampaignClass@@6BINoticeSource@@@": 7984756,
     "??1CampaignClass@@UAE@XZ": 4609280,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??_GCampaignClass@@UAEPAXI@Z": 4610416,
     "??0RadSiteClass@@QAE@XZ": 6517408,
     "??_7RadSiteClass@@6BIPersistStream@@@": 8031184,

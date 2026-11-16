@@ -4,8 +4,8 @@
     "id": "population-3557",
     "inventory_sha256": "752a261389b056dfed654cc4a4fac90a3d2b678f8a512208296e3e146cb786d6",
     "gaps_sha256": "e92f0c6628efceee9aafa03e62dcf9e684cecbc02fa332ae065e6348040e27d1",
-    "historical_population_sha256": "d938b0485a04e57bf4047b4ade2a2988e8ad680f2fda3883a0b39b0906cacaff",
-    "historical_acceptance_sha256": "5a8ccda1d8053ce39d516e2b95fe83526a9791984a6e4412b5c8cd3ae9bdd4df"
+    "historical_population_sha256": "bf7f9cf021c0f8dc83327839a96627d27a6e4b990c6c8068759c7d467f68919e",
+    "historical_acceptance_sha256": "b078bf161211e0a259753aa31f57f3a935946b60a92f4c2b5377b0053b7cefd1"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3824,7 +3824,7 @@
     "?Distance_Squared@ObjectClass@@QBEHABUCoordStruct@@@Z": 6114816,
     "?Delete_Me@ObjectClass@@UAEXXZ": 6114960,
     "?Disarm@BombClass@@QAEXXZ": 4415408,
-    "?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z": 7261072,
+    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "?Set_Coord@ObjectClass@@UAEXABUCoordStruct@@@Z": 6115776,
     "?Get_Cell_Ptr@ObjectClass@@UAEPAVAbstractClass@@XZ": 6115808,
     "?Get_Target_Cell@ObjectClass@@UBE?AVCell@@XZ": 6115904,
@@ -11229,7 +11229,6 @@
     "?unknown_atan_step_817df8@@3MA": 8486392,
     "?unknown_atan_table_813df4@@3PAMA": 8470004,
     "?Normalize@Quaternion@@QAEXXZ": 6431136,
-    "?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z": 7261072,
     "??_7TaskForceClass@@6BIPersistStream@@@": 8046752,
     "??_7TaskForceClass@@6BIRTTITypeInfo@@@": 8046724,
     "??_7TaskForceClass@@6BINoticeSink@@@": 8046716,

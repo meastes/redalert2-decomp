@@ -110,7 +110,7 @@ VoxelAnimClass::VoxelAnimClass() :
 #pragma auto_inline(off)
 VoxelAnimClass::~VoxelAnimClass()
 {
-    Unknown_006ECB90(this, true);
+    Detach_This_From_All(this, true);
     VoxelAnims.Delete(this);
     if (unknown_f0 != 0) {
         unknown_f0->Delete_Me();
