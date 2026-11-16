@@ -619,6 +619,10 @@ has none (its saves are Red Alert 2's), so that part is reported as skipped; the
 Windows. ctest `one-game-saves` / `one-exe-saves` (yr/tests/one_game_saves.py): in the one-game app each
 game saves after the toggle (RA2 -> YR, YR -> RA2) and each save loads back in its game.
 
+iOS: the one-game app's Simulator route (`yr/tests/ios_sim_one_game.py`, "RA2 Duo Validation") now
+expects Yuri's Revenge's save in Documents/Game/YR after the toggle and loads it (step 3b): all checks
+pass (the save at frame 900, the loaded game at 62 frames a second; the iOS maps: 2,999).
+
 Not checked yet: the installed gamemd.exe loading a save the port wrote (needs Windows). A loaded game
 redraws its command bar only once the mouse passes over it.
 
