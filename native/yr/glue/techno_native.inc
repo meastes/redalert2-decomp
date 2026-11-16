@@ -226,15 +226,12 @@ void TechnoClass::Draw_Health_Bar(Point2D const & xpoint, Rect const & cliprect,
 		Point3D dim = TClass->Lepton_Dimensions();
 		Point3D half(dim.X / 2, dim.Y / 2, dim.Z / 2);
 		Coord coord(-(dim.X - half.X), dim.Y - half.Y, dim.Z);
-		Point2D p0 = TacticalMap->Coord_To_Pixel_Absolute(coord);
-		coord.X = -coord.X;
+		Point2D p0 = TacticalMap->Coord_To_Pixel_Absolute(coord);	// the top corner
 		coord.Y = -coord.Y;
-		Point2D p1 = TacticalMap->Coord_To_Pixel_Absolute(coord);
+		Point2D p1 = TacticalMap->Coord_To_Pixel_Absolute(coord);	// the left corner
 		coord.Z = 0;
 		coord.Y = -coord.Y;
-		coord.X = -coord.X;
-		coord.X = -coord.X;
-		Point2D p2 = TacticalMap->Coord_To_Pixel_Absolute(coord);
+		Point2D p2 = TacticalMap->Coord_To_Pixel_Absolute(coord);	// the top corner on the ground
 
 		int barlen = (p0.Y - p1.Y) / 2;
 		int n = (int)(HealthRatio * (double)barlen);
