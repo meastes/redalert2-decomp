@@ -350,8 +350,11 @@ click on a tank selects the tanks on the screen, a right click on open ground gi
 with a click on the build icon queues five), the same with the defaults (none of those), and the
 Options dialog -> Enhancements -> Enhanced -> Ok -> Main Menu.
 
-Simulator ("RA2 Duo Validation", 872x600, sound on): 600 s against three hard computer players
-without a trap or a fault (see the runs below), about 62 frames a second, 107-113 MB.
+Simulator ("RA2 Duo Validation", 872x600, sound on): 600 s against three hard computer players on
+map 30 without a trap or a fault (`--trap-continue`: none reached), about 62 frames a second,
+107-113 MB; 300 s with Modern and Queue five (the two-finger tap's move logged); two earlier 600 s
+runs (one opponent, map 0) also clean. Mac: `yr-native-skirmish-long` with three real opponents,
+600 s, no trap.
 
 ## One game (lane Y5, 2026-11-16): Red Alert 2 and Yuri's Revenge in one app
 
