@@ -61,7 +61,7 @@ def main():
         for k in ('RA2_NATIVE_ENHANCEMENTS', 'RA2_NATIVE_ORDERS', 'RA2_DATA_DIR'):
             env.pop(k, None)
         env.update({'HOME': os.path.join(work, 'home'), 'RA2_GAME_EXE': a.game_exe, 'RA2_NATIVE_LOG_STDERR': '1',
-                    'RA2_NATIVE_IGNORE_FOCUS': '1', 'RA2_NATIVE_ORDERS': '20 health; 30 shoot MTNK; 200 health'})
+                    'RA2_NATIVE_IGNORE_FOCUS': '1', 'RA2_NATIVE_MOVIE_SKIP': '1', 'RA2_NATIVE_ORDERS': '20 health; 30 shoot MTNK; 200 health'})
         cmd = [a.binary, '--data-dir', a.data_dir, '--run-to=frames', '--run-seconds=240',
                '--write-dir=' + os.path.join(work, 'write'), '--game-args=-noaudio -CD.', '--skirmish=#5',
                '--skirmish-frames=220']

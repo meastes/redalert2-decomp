@@ -47,16 +47,17 @@ def classify(path):
 # Slow-test areas: a changed path matching one of these (case-insensitive, anywhere in the path)
 # adds that area's slow tests to a fast run. Kept broad: a false match costs one slow test.
 AREAS = {
-    'network': r'(?:\blan|lan_|_lan|network|netw|ipx|udp|wsock|winsock|wol|session|lobby|nullmodem|connect|packet|event)',
+    'network': r'(?:\blan|lan_|_lan|network|netw|ipx|udp|wsock|winsock|wol|session|lobby|nullmodem|connect|packet|/event\.)',
     'campaign': r'(?:campaign|scenario|mission|score|briefing|movie|vqa|ending)',
     'saves': r'(?:save|load|swizzle|stream|persist|pipe|straw)',
     'hd-aircraft': r'(?:hd_vehicles|hd-vehicles|hdvox|voxel|vox|aircraft|air_base|paradrop|plane)',
+    'widescreen': r'(?:widescreen|aspect|resolution|native_map_zoom|window|display)',
 }
 # Each slow test's own script (a change to it runs it).
 SLOW_SCRIPTS = {
     'native/tests/lan_pair.py': 'network', 'native/tests/lan_lobby.py': 'network',
     'native/tests/campaign_chain.py': 'campaign', 'native/tests/original_save_write.py': 'saves',
-    'native/tests/hd_vehicles.py': 'hd-aircraft',
+    'native/tests/hd_vehicles.py': 'hd-aircraft', 'native/tests/widescreen.py': 'widescreen',
 }
 FULL_TIER_HOURS = 12.0
 
