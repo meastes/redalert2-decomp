@@ -4,8 +4,8 @@
     "id": "population-4398",
     "inventory_sha256": "8b535662116274dc5d511e9ba2471fe83d27b887344b8352e7f84c9316eb9a34",
     "gaps_sha256": "f824756eaf9954442945b1b72e7f1d05ac32893c2bdb011c3649c16f40c92d77",
-    "historical_population_sha256": "78e451b79ef33a69cba946977ef286b7591e5476e3511401c12f53b6267c9c58",
-    "historical_acceptance_sha256": "82d6b3988eea82f188deedae6be20ac0fa2a95b5e9d8f9d7c8e0ca9104e664ff"
+    "historical_population_sha256": "9139194a9f6614577b9b45cedf74b1b9be28dc21cb28c5b13256591dbb13f545",
+    "historical_acceptance_sha256": "122fee48cbe59c86b260544f47f8d4278b34e0e2c6b693959618002d48917aa6"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -6388,7 +6388,7 @@
     "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
     "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
     "?Inflate_Rect@@YIXPAVRect@@H@Z": 7281408,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "??1WaypointClass@@QAE@XZ": 7490304,
     "?RandomAICountryIndex@MultiplayerGameMode@@UAEHXZ": 5993680,
     "?ID@?$DynamicVectorClass@UWaypointClass@@@@UAEHABUWaypointClass@@@Z": 7493632,
@@ -6722,7 +6722,7 @@
     "?Partial_Adjust@PaletteClass@@QAEXHABV1@PA_N@Z": 6304096,
     "?MuteSWLaunches@@3HA": 10736968,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Decrement@CounterClass@@QAEHH@Z": 4791472,
     "?unknown_a3d3bc@@3HA": 10736572,
     "?Game_PlayerColor@@3HA": 10736564,

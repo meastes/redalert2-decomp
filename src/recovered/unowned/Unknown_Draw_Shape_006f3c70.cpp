@@ -1,4 +1,4 @@
-// void __fastcall Unknown_6F3C70(Surface *surface, Rect const &window) -- 0x6F3C70
+// void __fastcall Unknown_Draw_MP_Score_Backdrop_6F3C70(Surface *surface, Rect const &window) -- 0x6F3C70
 // Draws the backdrop shape at 0x00AC1104 (hypothesis).
 #include "shared/rect.hpp"
 // @ref ?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBUShapeFileStruct@@HABUPoint2D@@ABVRect@@HPBEHHH2HUPoint2D@@@Z=0049eea0
@@ -17,7 +17,7 @@ extern Point2D *unknown_point_ac11c0;
 extern ConvertClass *unknown_drawer_ac1170;
 extern ShapeFileStruct *unknown_shape_ac1104;
 
-void __fastcall Unknown_6F3C70(Surface *surface, Rect const &window)
+void __fastcall Unknown_Draw_MP_Score_Backdrop_6F3C70(Surface *surface, Rect const &window)
 {
     Point2D point(0, 0);
     point.X = unknown_point_ac11c0->X;

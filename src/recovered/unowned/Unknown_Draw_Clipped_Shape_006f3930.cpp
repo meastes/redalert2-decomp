@@ -1,4 +1,4 @@
-// void __fastcall Unknown_006F3930(Surface *surface, Rect const &window, ConvertClass *drawer,
+// void __fastcall Unknown_Draw_Clipped_Shape_006F3930(Surface *surface, Rect const &window, ConvertClass *drawer,
 //                                  ShapeFileStruct const *shape640, ShapeFileStruct const *shape) -- 0x006F3930
 // Draws one of two shapes (by whether the screen width at 0x008523E0 is 640) at the point
 // stored at 0x00AC11C0, clipped to the window with the part beyond 800 x 600 halved
@@ -17,7 +17,7 @@ void __fastcall CC_Draw_Shape(Surface *surface, ConvertClass *drawer, ShapeFileS
 extern Point2D *unknown_point_ac11c0;
 extern int VideoModeWidth;
 
-void __fastcall Unknown_006F3930(Surface *surface, Rect const &window, ConvertClass *drawer, ShapeFileStruct const *shape640, ShapeFileStruct const *shape)
+void __fastcall Unknown_Draw_Clipped_Shape_006F3930(Surface *surface, Rect const &window, ConvertClass *drawer, ShapeFileStruct const *shape640, ShapeFileStruct const *shape)
 {
     Point2D point(0, 0);
     Rect clip(window.X, window.Y, window.Width, window.Height);

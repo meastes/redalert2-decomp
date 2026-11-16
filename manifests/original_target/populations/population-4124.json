@@ -4,8 +4,8 @@
     "id": "population-4124",
     "inventory_sha256": "a7be540c1c460ae932a19863f842840e2c657a0e82a2702180c6bc08472a34ca",
     "gaps_sha256": "2065172265532754676ad1fa7214b0fda33ccb735ac88fcc91ff22c384f2f187",
-    "historical_population_sha256": "a079448596ebb4f4b47eca0174176a4ebb670d73b3f98eb9eef8d5b0038cab3b",
-    "historical_acceptance_sha256": "f0548daff5a43145a09d255b2f2c5b2a84ae817a3df682cfe20e8786bf16e088"
+    "historical_population_sha256": "9ccc7e4bceb60697ea446c0f3139eb53326d1331476d2b4bc6456b75517f5b15",
+    "historical_acceptance_sha256": "29b374646e1413d54576e81f22441040a6157020011970a486a9bbb54bc4e120"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -5789,7 +5789,7 @@
     "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
     "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
     "?Inflate_Rect@@YIXPAVRect@@H@Z": 7281408,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "??1WaypointClass@@QAE@XZ": 7490304,
     "?RandomAICountryIndex@MultiplayerGameMode@@UAEHXZ": 5993680,
     "?ID@?$DynamicVectorClass@UWaypointClass@@@@UAEHABUWaypointClass@@@Z": 7493632,
@@ -6249,7 +6249,7 @@
     "?Audio_Event_Create@@YIPAUAudioEvent@@PAUAudioEventType@@@Z": 4215152,
     "?Audio_Event_Apply_Keyword@@YIHPAIPBD@Z": 4221056,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Audio_Event_Type_Name@@YIPADPAUAudioEventType@@@Z": 4215120,
     "?Audio_Event_Handle_Stop@@YIXPAUAudioEventHandle@@@Z": 4218192,
     "?Audio_Event_Type_Set_Volume@@YIXPAUAudioEventType@@H@Z": 4220256,

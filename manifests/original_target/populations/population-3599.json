@@ -4,8 +4,8 @@
     "id": "population-3599",
     "inventory_sha256": "7e0f80636a58bd7c81cafb318475f89d1031edf63c3fe00abaa988ab31559e35",
     "gaps_sha256": "ff3c2e3ae0ca25c0a058d5eb25ffda2c3d6e7cefc14dd532795816be2c14c6da",
-    "historical_population_sha256": "22a38a2261eba00bff8e0eea0bd67a9605c50f0a4dc449be089c5b170f5774ad",
-    "historical_acceptance_sha256": "3c1e6e3e36c007c7dddc5608a2a12e542cb91c89b0b3b73fbf89a9fc3cf5e19a"
+    "historical_population_sha256": "6faeb75d2faf640135eec337fec405cb2247e5f6c8be8ce1c3e82da11ea4ae37",
+    "historical_acceptance_sha256": "3d1965ef1adc11706e9950fdea4634df0a9de20544730329ce741fed8a31ef88"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -5407,7 +5407,7 @@
     "?EventActionPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275416,
     "?WaypointPathPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275312,
     "?TeamPtrTracker@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A": 11275288,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "?Next@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV1@XZ": 7504688,
     "?Prev@?$VectorCursor@V?$rc_ptr@VGameOption@WorldDominationTour@@@@V?$DynamicVectorClass@V?$rc_ptr@VGameOption@WorldDominationTour@@@@@@@@UAEAAV1@XZ": 7504704,
     "?Set_Broadcast_Address@WinsockInterfaceClass@@UAEXPADG@Z": 7776768,
@@ -7158,7 +7158,7 @@
     "?Audio_Event_Create@@YIPAUAudioEvent@@PAUAudioEventType@@@Z": 4215152,
     "?Audio_Event_Apply_Keyword@@YIHPAIPBD@Z": 4221056,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Audio_Event_Type_Name@@YIPADPAUAudioEventType@@@Z": 4215120,
     "?Audio_Event_Handle_Stop@@YIXPAUAudioEventHandle@@@Z": 4218192,
     "?Audio_Event_Type_Set_Volume@@YIXPAUAudioEventType@@H@Z": 4220256,

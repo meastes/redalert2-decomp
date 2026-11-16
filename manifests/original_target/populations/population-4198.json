@@ -4,8 +4,8 @@
     "id": "population-4198",
     "inventory_sha256": "306e112bef3fac042712256d4d3afaed4243a54693993cae9c8f97f77228dd0b",
     "gaps_sha256": "811079cfdc960679047d708a2dbb17d3567141f9e2e3120d676e4cfdc0b71d8a",
-    "historical_population_sha256": "29b17869e26d49d22a73cea90c9c12da528ba53ad645c7727b5a827d8ada34f0",
-    "historical_acceptance_sha256": "cac06b66807c7f97253c80555a842630bee8089f3ca59f2c89563841a9d7bef2"
+    "historical_population_sha256": "9b4238e03b0106f125437bed15815cdc8141d8296bf29a3b604ef3a55c180ebb",
+    "historical_acceptance_sha256": "a82419a7f019064b9e0c970a8afda53bf2fd79d4e92866777e445f3fa02dcc39"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -1800,7 +1800,7 @@
     "?ID@?$VectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z": 7258256,
     "?ID@?$VectorClass@PAVToolTip@@@@UAEHPBQAVToolTip@@@Z": 7258320,
     "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z": 7258528,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "??0UnitTypeClass@@QAE@PBD@Z": 7382528,
     "?In_Which_Layer@VoxelAnimClass@@UBEHXZ": 7396768,
     "?Create_One_Of@VoxelAnimTypeClass@@UBEPAVObjectClass@@PAVHouseClass@@@Z": 7401024,
@@ -2837,7 +2837,7 @@
     "?Detach@BuildingLightClass@@UAEXPAVAbstractClass@@_N@Z": 4407696,
     "?Set@AudioLevel@@QAIXH@Z": 4223104,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Close_All_Port_Sockets@UDPInterfaceClass@@UAEXXZ": 7785664,
     "??_7TechnoClass@@6BIPersistStream@@@": 8047488,
     "??_7TechnoClass@@6BIRTTITypeInfo@@@": 8047460,

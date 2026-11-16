@@ -1,4 +1,4 @@
-// void Unknown_6F42D0() -- 0x006F42D0
+// void Unknown_Release_Shell_Palettes_6F42D0() -- 0x006F42D0
 // Releases the three art pairs 0x006F3E30 loads (hypothesis).
 // @ref ??3@YAXPAX@Z=00781d3b
 // @ref ?unknown_art_ac1184@@3PAXA=00ac1184
@@ -19,7 +19,7 @@ extern UnknownArtData_006f2390 *unknown_art_ac1190;
 extern void *unknown_art_ac1194;
 extern UnknownArtData_006f2390 *unknown_art_ac1198;
 
-void Unknown_6F42D0()
+void Unknown_Release_Shell_Palettes_6F42D0()
 {
     if (unknown_art_ac1184 != 0) {
         operator delete(unknown_art_ac1184);

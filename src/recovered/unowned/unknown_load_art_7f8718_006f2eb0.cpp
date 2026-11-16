@@ -1,4 +1,4 @@
-// void unknown_load_art_7f8718() -- 0x006F2EB0
+// void unknown_load_fs_screen_palette_6f2eb0() -- 0x006F2EB0
 // Purpose: loads 1 named art set through 0x006F1FA0.
 // Assumptions: 0x006F1FA0 (__fastcall) loads the named art into two
 // outputs (a shape and its companion data; hypothesis); the name and
@@ -13,7 +13,7 @@ extern char const * const unknown_name_7f8718;
 extern void *unknown_art_ac1178;
 extern void *unknown_art_ac117c;
 
-void unknown_load_art_7f8718()
+void unknown_load_fs_screen_palette_6f2eb0()
 {
     unknown_load_art_6f1fa0(unknown_name_7f8718, &unknown_art_ac1178, &unknown_art_ac117c);
 }

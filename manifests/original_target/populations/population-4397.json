@@ -4,8 +4,8 @@
     "id": "population-4397",
     "inventory_sha256": "7c04c27330bd1019d23a14109eba9c07ef36207c1975eab0ab710881987d066d",
     "gaps_sha256": "dc33680887897a9bdd793b6e2306894356787791eac454410a698a823137b7ea",
-    "historical_population_sha256": "ae28780cd922a6f46a049ccfb1fe36c2e7d363d536293ba4c665c16df6bc6541",
-    "historical_acceptance_sha256": "09108bb69550d3491dbb624a6dda54e585355638771fd27921c09ae5e9a89d28"
+    "historical_population_sha256": "91b6d4bbff78a356fecb5c120fa89e0478269941d3ef087f945ab376a4523f7e",
+    "historical_acceptance_sha256": "92acf37fa43ff2295105522773b9a35ab1957edc821864b134f78926921530a1"
   },
   "references": {
     "_audio_file_next_header_00a521d0": 10822096,
@@ -3029,7 +3029,7 @@
     "?ID@?$DynamicVectorClass@PAVToolTip@@@@UAEHABQAVToolTip@@@Z": 7258528,
     "?Fetch_Heap_ID@TriggerTypeClass@@UBEHXZ": 7270112,
     "?Inflate_Rect@@YIXPAVRect@@H@Z": 7281408,
-    "?Unknown_Get_Art_6f2490@@YAPAXXZ": 7283856,
+    "?Unknown_Get_Loading_Bar_Drawer_6f2490@@YAPAXXZ": 7283856,
     "??0UnitTypeClass@@QAE@PBD@Z": 7382528,
     "?Fetch_Heap_ID@UnitTypeClass@@UBEHXZ": 7386608,
     "?In_Which_Layer@VoxelAnimClass@@UBEHXZ": 7396768,
@@ -4148,7 +4148,7 @@
     "??_7VeinholeMonsterClass@@6BINoticeSink@@@": 8054652,
     "??_7VeinholeMonsterClass@@6BINoticeSource@@@": 8054644,
     "?Unknown_Free_Art_Sets_006F2510@@YIXXZ": 7283984,
-    "?Unknown_Free_Art_Pair_006F26D0@@YIXXZ": 7284432,
+    "?Unknown_Free_MP_Loading_Palette_006F26D0@@YIXXZ": 7284432,
     "?Close_All_Port_Sockets@UDPInterfaceClass@@UAEXXZ": 7785664,
     "??_7TechnoClass@@6BIPersistStream@@@": 8047488,
     "??_7TechnoClass@@6BIRTTITypeInfo@@@": 8047460,
