@@ -4,8 +4,8 @@
     "id": "population-4195",
     "inventory_sha256": "31d639dbaf9424d5a06d0d3dff0394405aaf49af7f8c2ec587c0c470a7bde64e",
     "gaps_sha256": "c39982183334853b1d09bc43d6f8f5b7a3ee17249bfc4054e8b26a97dfef201c",
-    "historical_population_sha256": "46dfa7f5d1d3dee47e80650cb481a5c1bbaed8d905d1ae44a62b121f5b24db6f",
-    "historical_acceptance_sha256": "07268fc9a493779d42066052e77e51966a841c64b41c7d5bb79e7f1e9e9bf284"
+    "historical_population_sha256": "3ac2b8c6aaa05e35f99557829f8030aea7df74895b51b83c12a12572990969da",
+    "historical_acceptance_sha256": "e1223c43134afe1b7675e07ad72204449689ac18ee8bb630b9f04ef9df68d288"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -9933,7 +9933,7 @@
     "?Broadcast@MSEngine@@QAEXH@Z": 5978112,
     "?Message_Box_Proc@@YGHPAUHWND__@@IIJ@Z": 5982400,
     "?Default_Dialog_Proc@@YIHPAUHWND__@@IIJ@Z": 6290176,
-    "?unknown_moving_736d80@@YI_NPAUHWND__@@IPAVRect@@@Z": 7564672,
+    "?On_WM_MOVING@@YI_NPAUHWND__@@IPAVRect@@@Z": 7564672,
     "?Message_Box_Command@@YIXPAUHWND__@@H0I@Z": 5982592,
     "??0ConnectionClass@@QAE@HHHGKKKH@Z": 4722208,
     "??_7ConnectionClass@@6B@": 7986636,
