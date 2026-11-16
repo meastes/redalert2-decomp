@@ -365,7 +365,12 @@ int main(int argc, char **argv)
     if (app_mode && (run_to || skirmish || smoke)) { fprintf(stderr, "--app is the interactive game: not with --run-to, --skirmish or --smoke-test\n"); return 64; }
     if (app_mode) {
         app::install_crash_handler();
-        if (!getenv("RA2_NATIVE_LOG_STDERR")) {
+#ifdef RA2_NATIVE_ENGINE
+        bool log_open = engine->skip_intro != 0;    // after a swap: the process's log is already open
+#else
+        bool log_open = false;
+#endif
+        if (!getenv("RA2_NATIVE_LOG_STDERR") && !log_open) {
             fprintf(stderr, "app: logging to %s/ra2-native.log\n", app::log_dir().c_str());
             app::open_log();
         }
