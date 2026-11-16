@@ -1920,7 +1920,7 @@ void UnknownComPtr<IPersistStream, &unknown_uuid_IPersistStream_7d5f38>::Release
 #pragma auto_inline(on)
 
 
-//  (0x004A4D20)
+// CDTimerClass_FrameTimerClass_Value_004a4d20 (0x004A4D20)
 
 extern "C" unsigned int Frame_00a40d2c;
 

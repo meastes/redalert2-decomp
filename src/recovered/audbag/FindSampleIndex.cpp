@@ -1,4 +1,4 @@
-//  (0x004015C0)
+// FindSampleIndex_004015c0 (0x004015C0)
 #include "shared/ghidra_types.hpp"
 
 extern void __cdecl stricmp_00781f20(void);

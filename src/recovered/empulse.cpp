@@ -264,7 +264,7 @@ HRESULT __stdcall EMPulseClass::GetClassID(GUID *retval)
 // 004b5510: emitted by this unit's use of its list
 
 
-//  (0x004B53D0)
+// Save_004b53d0 (0x004B53D0)
 
 extern unsigned int __stdcall Save_004100c0(int, int, int);
 

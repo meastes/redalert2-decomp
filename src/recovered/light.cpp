@@ -462,7 +462,7 @@ unsigned int Leaf_537c20::get() { return 0x36; }
 // VectorClass<LightSourceClass *>::Fetch (0x00537D30; VectorClass<LightSourceClass *> vtable 0x007a54d4 slot 6).
 
 
-//  (0x00537D40)
+// Clear_00537d40 (0x00537D40)
 
 extern void  operator_delete_00781d3b(unsigned int allocation_address);
 

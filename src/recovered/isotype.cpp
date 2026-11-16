@@ -2167,7 +2167,7 @@ bool IsometricTileTypeClass::Get_Tile_Image(int tile, unsigned char **buffer, in
 }
 
 
-//  (0x0052DF40)
+// World_To_Screen (0x0052DF40)
 
 void __fastcall World_To_Screen(int grid_x, int grid_y, int *pixel_x, int *pixel_y)
 {

@@ -130,7 +130,7 @@ float __cdecl Fast_Atan2(double y, double x)
 }
 
 
-//  (0x004BA6C0)
+// fastmath_blank_1_004ba6c0 (0x004BA6C0)
 
 void  fastmath_blank_1_004ba6c0(void)
 {
@@ -139,7 +139,7 @@ void  fastmath_blank_1_004ba6c0(void)
 
 
 
-//  (0x004BA6D0)
+// fastmath_blank_3_004ba6d0 (0x004BA6D0)
 
 void  fastmath_blank_3_004ba6d0(void)
 {
@@ -148,7 +148,7 @@ void  fastmath_blank_3_004ba6d0(void)
 
 
 
-//  (0x004BA6E0)
+// fastmath_blank_2_004ba6e0 (0x004BA6E0)
 
 void  fastmath_blank_2_004ba6e0(void)
 {

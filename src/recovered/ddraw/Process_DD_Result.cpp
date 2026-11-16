@@ -1,4 +1,4 @@
-//  (0x00495770)
+// Process_DD_Result_00495770 (0x00495770)
 #include "shared/ghidra_types.hpp"
 
 extern undefined4  sprintf_007820f4(int, int, int);

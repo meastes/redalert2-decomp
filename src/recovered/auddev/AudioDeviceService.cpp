@@ -1,4 +1,4 @@
-//  (0x00403810)
+// AudioDeviceService_00403810 (0x00403810)
 #include "shared/ghidra_types.hpp"
 
 void __fastcall AudioDeviceService_00403810(int device_address)

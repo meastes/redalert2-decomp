@@ -291,7 +291,7 @@ void __fastcall DelayTimerClass_End_Count_Down(int timer_address)
 
 
 
-//  (0x00496CE0)
+// End_Count_00496ce0 (0x00496CE0)
 
 void __fastcall End_Count_00496ce0(int timer_address)
 {

@@ -1,4 +1,4 @@
-//  (0x0040A6B0)
+// audioUnlock_0040a6b0 (0x0040A6B0)
 #include "shared/ghidra_types.hpp"
 
 extern "C" __declspec(dllimport) undefined4 __stdcall LeaveCriticalSection(int);  // @ref __imp__LeaveCriticalSection@4=0079a1e0

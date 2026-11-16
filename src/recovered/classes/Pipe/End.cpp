@@ -1,4 +1,4 @@
-//  (0x0046CB80)
+// End_0046cb80 (0x0046CB80)
 #include "shared/ghidra_types.hpp"
 
 void __fastcall End_0046cb80(int *pipe)

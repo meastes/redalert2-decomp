@@ -47,7 +47,7 @@
 #define VK_SCROLL 0x91
 
 
-//  (0x00532120)
+// unknown_empty_00532120 (0x00532120)
 
 void  unknown_empty_00532120(void)
 {

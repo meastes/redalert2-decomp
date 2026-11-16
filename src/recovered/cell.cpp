@@ -3566,7 +3566,7 @@ int CellClass::Bounce_Direction(CoordStruct const &xorigin) const
 }
 
 
-//  (0x00479C90)
+// Inc_Drawer_Ref_Count_00479c90 (0x00479C90)
 
 void __stdcall Inc_Drawer_Ref_Count_00479c90(int drawer)
 {
@@ -3576,7 +3576,7 @@ void __stdcall Inc_Drawer_Ref_Count_00479c90(int drawer)
 
 
 
-//  (0x00479CA0)
+// Dec_Drawer_Ref_Count_00479ca0 (0x00479CA0)
 
 extern "C" char GameActive_00a40958;
 
@@ -3679,7 +3679,7 @@ bool CellClass::Is_Near_Tunnel_ES()
 }
 
 
-//  (0x0047A120)
+// Can_Enter_Tunnel_0047a120 (0x0047A120)
 
 unsigned char __stdcall Can_Enter_Tunnel_0047a120(int unused_0)
 {
@@ -4656,7 +4656,7 @@ void CellClass::IncreaseShroudCounter()
 }
 
 
-//  (0x0047C900)
+// Unshroud_0047c900 (0x0047C900)
 
 void __fastcall Unshroud_0047c900(int self)
 {

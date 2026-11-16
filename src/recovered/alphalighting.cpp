@@ -114,7 +114,7 @@ AlphaLightingRemapClass::AlphaLightingRemapClass(int count)
 }
 
 
-//  (0x0041E600)
+// unknown_empty_0041e600 (0x0041E600)
 
 void  unknown_empty_0041e600(void)
 {
