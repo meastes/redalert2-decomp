@@ -959,6 +959,23 @@
    "old": "int RadarClass::RTacticalClass::Action(unsigned flags, KeyNumType & key, int modifier)\n{\n",
    "new": "unsigned Yr_Modern_Radar_Flags(unsigned flags);\nint RadarClass::RTacticalClass::Action(unsigned flags, KeyNumType & key, int modifier)\n{\n\tflags = Yr_Modern_Radar_Flags(flags);\n",
    "why": "lane Y8, Controls: Modern (native addition, not original behaviour; RA2's link/native_modern_controls.cpp rules on the YR tree's classes, glue/yr_enhancements.cpp). With Classic (the default and the Original preset) every Yr_Modern_* answer is the original's own value. This row: RadarClass::RTacticalClass::Action 0x006539D0: Modern swaps the radar's buttons (left centres the view, right orders)."
+  },
+  {
+   "file": "src/mainopt.cpp",
+   "append": "mainopt_native.inc",
+   "why": "The shell Options dialog's procedure FUN_0055FDB0 (0x0055FDB0) is unmatched in the YR tree (a trap: the main menu's Options crashed); a native draft from gamemd.exe's code with the RA2 twin's behaviour row as the text, and the native Enhancements page behind the port's ENHANCEMENTS button (lane Y8)."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "\tif (type == 0xd5) {\n\t\treturn id == 0x5ce ||\n\t\t\tid == 0x5cd;\n\t}\n",
+   "new": "\tif (type == 0xd5) {\n\t\treturn id == 0x5ce ||\n\t\t\tid == 0x5cd ||\n\t\t\tid == 0x7f80 ||\t// NATIVE (lane Y8): the Enhancements button\n\t\t\tid == 0x7f02 || id == 0x7f00 || id == 0x7f01;\t// NATIVE: the Enhancements page's Ok, Original, Enhanced\n\t}\n",
+   "why": "lane Y8, the Enhancements button and page in YR (native additions, not original behaviour; RA2's port/fixups.json row for 0x005E6860): this test lists, per dialog kind, the buttons of the right-hand column; for 0xD5 Keyboard 0x5CE and Network 0x5CD. The port appends the button 0x7F80 to 0xD5 and the page (created under 0xD5) has Ok, Original, Enhanced 0x7F02/0x7F00/0x7F01. No original id is affected."
+  },
+  {
+   "file": "src/ownrdraw.cpp",
+   "old": "\t\ttype == 0x10e) {\n\t\treturn id == 0x686;\n",
+   "new": "\t\ttype == 0x10e) {\n\t\treturn id == 0x686 || (type == 0xd5 && id == 0x7f03);\t// NATIVE (lane Y8): the Enhancements page's Cancel\n",
+   "why": "lane Y8 (native addition): the bottom slot of the right-hand column per dialog kind (RA2's 0x005E72C0 row); the Enhancements page, created under 0xD5, has its Cancel 0x7F03 there beside the Options dialog's Main Menu 0x686. No original dialog has a control 0x7F03."
   }
  ]
 }
