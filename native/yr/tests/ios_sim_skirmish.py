@@ -145,10 +145,10 @@ def score_script(play_w):
 SLOT_TYPE = {'hard': 4, 'normal': 5, 'easy': 6}
 
 
-def set_skirmish_slots(udid, opponents, difficulty):
+def set_skirmish_slots(udid, opponents, difficulty, bundle=BUNDLE):
     """The app's RA2MD.INI (its write folder, Documents/Game/YR) gets [Skirmish] SlotNN lines; the
     rest of the file (the app's [Video] lines, the game's own settings) is kept."""
-    data = simctl('get_app_container', udid, BUNDLE, 'data').stdout.strip()
+    data = simctl('get_app_container', udid, bundle, 'data').stdout.strip()
     folder = os.path.join(data, 'Documents', 'Game', 'YR')
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, 'RA2MD.INI')
@@ -215,7 +215,7 @@ def run(a, name, script_lines, seconds, extra_env):
     # The app as a player starts it (app mode: the import, the screen's resolution, the touch
     # controls); the input script plays through the host. The run ends after `seconds` from the
     # game's start (the "app: game folder" line, after the first run's import of about 2 GB).
-    cmd = ['xcrun', 'simctl', 'launch', '--console', '--terminate-running-process', a.udid, BUNDLE]
+    cmd = ['xcrun', 'simctl', 'launch', '--console', '--terminate-running-process', a.udid, a.bundle] + a.launch_arg
     stop = threading.Event()
     shooter = threading.Thread(target=shots, args=(a.udid, work, stop, a.shot_seconds), daemon=True)
     shooter.start()
@@ -239,7 +239,7 @@ def run(a, name, script_lines, seconds, extra_env):
     finally:
         stop.set()
         shooter.join()
-        simctl('terminate', a.udid, BUNDLE, check=False)
+        simctl('terminate', a.udid, a.bundle, check=False)
     with open(log_path, 'a') as log:
         log.write('harness: stopped: %s\n' % ('time limit' if alive else 'the app ended or failed first'))
     return open(os.path.join(work, 'run.log'), errors='replace').read(), work
@@ -258,6 +258,10 @@ def main():
     ap.add_argument('--keep-booted', action='store_true')
     ap.add_argument('--trap-continue', action='store_true',
                     help='research runs: RA2_NATIVE_TRAP_CONTINUE=1, every trap reached is listed (the run fails)')
+    ap.add_argument('--bundle', default=BUNDLE, help='the app (lane Y8: io.github.ra2native.RA2YR, ra2yr-one)')
+    ap.add_argument('--launch-arg', action='append', default=[], help='arguments to the app (ra2yr-one: --game=yr)')
+    ap.add_argument('--toggle', action='store_true',
+                    help='ra2yr-one: the first game\'s main menu toggle, then the play in the other game')
     ap.add_argument('--enhancements', default='', help='RA2_NATIVE_ENHANCEMENTS for the play run ("controls=modern,...")')
     ap.add_argument('--opponents', type=int, default=0, choices=range(0, 8), help='0: the setup as it is')
     ap.add_argument('--difficulty', default='hard', choices=sorted(SLOT_TYPE))
@@ -280,7 +284,7 @@ def main():
     try:
         simctl('install', a.udid, a.app)
         if a.opponents:
-            set_skirmish_slots(a.udid, a.opponents, a.difficulty)
+            set_skirmish_slots(a.udid, a.opponents, a.difficulty, a.bundle)
         play_ms = a.play_seconds * 1000
         # The play width the app picks from the screen (main.cpp, app::game_resolution) is in the
         # log; the first run's menu taps assume it from the Duo Simulator's points (872).
@@ -289,9 +293,23 @@ def main():
             extra['RA2_NATIVE_TRAP_CONTINUE'] = '1'
         if a.enhancements:
             extra['RA2_NATIVE_ENHANCEMENTS'] = a.enhancements
-        text, work = run(a, 'play', play_script(a.play_w, play_ms), a.play_seconds, extra)
+        lines = play_script(a.play_w, play_ms)
+        if a.toggle:
+            # ra2yr-one (lane Y8): one input script per engine start (one_game.cpp --engine-scripts):
+            # the first game's main menu toggle (its bottom bar's left end, the menus centred on the
+            # wider surface), then the play script in the other game.
+            os.makedirs(a.work, exist_ok=True)
+            toggle = os.path.join(a.work, 'toggle.script')
+            play = os.path.join(a.work, 'play-engine1.script')
+            with open(toggle, 'w') as f:
+                f.write('s1+2500 tdown %d 588\ns1+2580 tup %d 588\n' % ((a.play_w - 800) // 2 + 85, (a.play_w - 800) // 2 + 85))
+            with open(play, 'w') as f:
+                f.write('\n'.join(lines) + '\n')
+            a.launch_arg = a.launch_arg + ['--engine-scripts=%s,%s' % (toggle, play)]
+            lines = []
+        text, work = run(a, 'play', lines, a.play_seconds, extra)
         if a.opponents:
-            data = simctl('get_app_container', a.udid, BUNDLE, 'data', check=False).stdout.strip()
+            data = simctl('get_app_container', a.udid, a.bundle, 'data', check=False).stdout.strip()
             ini = os.path.join(data, 'Documents', 'Game', 'YR', 'RA2MD.INI')
             if data and os.path.exists(ini):
                 slots = [l.strip() for l in open(ini, errors='replace') if re.match(r'\s*slot0[1-7]\s*=', l, re.I)]
@@ -308,8 +326,11 @@ def main():
                                                                        stop[-1] if stop else 'no stop line'))
         if not stop or 'time limit' not in stop[-1]:
             failures.append('play: the run stopped early: %s' % (stop[-1] if stop else 'no stop line'))
-        if order[:3] != ['MainMenu', 'SinglePlayerMenu', 'SkirmishGame']:
+        expected = ['MainMenu', 'MainMenu', 'SinglePlayerMenu', 'SkirmishGame'] if a.toggle else ['MainMenu', 'SinglePlayerMenu', 'SkirmishGame']
+        if order[:len(expected)] != expected:
             failures.append('play: menus %s' % ' -> '.join(order))
+        if a.toggle and 'one-game: swap:' not in text:
+            failures.append('play: no swap through the toggle')
         if dumps < a.play_seconds // 5 // 2:
             failures.append('play: too few window presents (%d)' % dumps)
         checks = [('touch: pan from', 'the swipe pan'), ('touch: left down', 'a tap')]

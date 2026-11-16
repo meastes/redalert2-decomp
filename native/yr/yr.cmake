@@ -118,6 +118,7 @@ add_custom_command(TARGET yr-native PRE_LINK
 # Mac build; on iOS the Simulator runs (yr/tests/ios_sim_skirmish.py) are the check.
 if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
   ra2_ios_app(yr-native YR "io.github.ra2native.YR" "Yuri's Revenge" --yr)
+  include("${CMAKE_CURRENT_SOURCE_DIR}/yr/combined.cmake")   # lane Y8: ra2yr-one (--one)
   return()
 endif()
 

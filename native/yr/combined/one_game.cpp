@@ -20,7 +20,10 @@
 //
 //   ra2yr-native [--game=ra2|yr] [--engine-dir=<dir>] [--engine-scripts=<s0>,<s1>,...] <the game's options...>
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>      // iOS: SDL's UIKit start-up calls this file's main (ra2yr-one)
+#if !RA2_NATIVE_ONE_EXECUTABLE
 #include <copyfile.h>
+#endif
 #include <dlfcn.h>
 #include <errno.h>
 #include <mach-o/dyld.h>
@@ -130,6 +133,7 @@ struct Engine {
     const void *base = nullptr;     // its Mach-O header
 };
 
+#if !RA2_NATIVE_ONE_EXECUTABLE
 // A fresh image of the bundle: dyld maps a file once per process, so each start copies it.
 bool load_engine(std::string const &dir, int game, int serial, Engine &out)
 {
@@ -182,6 +186,7 @@ void finalize_engine(Engine const &e)
     }
     __cxa_finalize_ranges(ranges.data(), (unsigned)ranges.size());
 }
+#endif
 
 
 #if RA2_NATIVE_ONE_EXECUTABLE
