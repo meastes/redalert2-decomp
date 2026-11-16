@@ -1055,6 +1055,12 @@
    "old": "\tVoxNode * node = (VoxNode *)operator new(0x20);\n",
    "new": "\tVoxNode * node = (VoxNode *)operator new(sizeof(VoxNode));\t// NATIVE (lane Y8): 0x20 is the 32-bit size\n",
    "why": "lane Y8: the speech queue's node (VoxNode: a SoundLink, the VoxClass pointer and four ints) was allocated with its 32-bit size 0x20; natively it is larger and FUN_00752590's stores ran past the block (guard malloc, once the EVA stream existed: wpaudio's device opens since this lane)."
+  },
+  {
+   "file": "src/coopcamp.cpp",
+   "old": "\tItems = (void **)operator new(entry->MapCount << 2);\n",
+   "new": "\tItems = (void **)operator new(entry->MapCount * sizeof(void *));\t// NATIVE (lane Y8): << 2 is the 32-bit pointer size\n",
+   "why": "lane Y8: the co-op campaign's map-name table holds one pointer per map; allocated with MapCount << 2 (32-bit pointers) its stores ran past the block natively. Found while auditing fixed 32-bit allocation sizes (the speech queue's VoxNode); not on the skirmish path."
   }
  ]
 }
