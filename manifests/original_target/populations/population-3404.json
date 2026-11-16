@@ -4,8 +4,8 @@
     "id": "population-3404",
     "inventory_sha256": "9f56d266568bda21f516411a71773c44ead8b1ae164eb3f6f0b2a171e055a676",
     "gaps_sha256": "b7f82ca41a6a0cf94979d2f29b9748246b5b38e139a0a5297ab2be087e272dae",
-    "historical_population_sha256": "bb41b9801bb7e423a160d33b36449eb4977f2fb010b59ec35e14189ac39d9bff",
-    "historical_acceptance_sha256": "aadc28a20535eaccbc05027394520652a906f80d0b5d6ed485a3cdbb57b1fb90"
+    "historical_population_sha256": "328c1e0300315658e5ca49b8b0fbd847db0ae30b571dbe4fb1f66ab1c771b22a",
+    "historical_acceptance_sha256": "15dc5d968228482a005387c98e4cc72ac1384e52c6a204e167caa4e0506ec31b"
   },
   "references": {
     "_unknown_empty_rect": 8710576,
@@ -5594,7 +5594,25 @@
     "?Draw_It@BuildingLightClass@@UAEXABUPoint2D@@ABVRect@@@Z": 4404096,
     "?End@ProgressScreenClass@@QAEXXZ": 6417904,
     "?Remove@TeamClass@@QAE_NPAVFootClass@@H_N@Z": 7049136,
-    "?Set_Position@TagClass@@QAEXVCell@@@Z": 7028624
+    "?Set_Position@TagClass@@QAEXVCell@@@Z": 7028624,
+    "??_GCellClass@@UAEPAXI@Z": 4706208,
+    "?Clear@?$DynamicVectorClass@PAVEMPulseClass@@@@UAEXXZ": 4936880,
+    "??_GFoggedObjectClass@@UAEPAXI@Z": 4989056,
+    "??_GFootClass@@UAEPAXI@Z": 5037584,
+    "?Clear@?$DynamicVectorClass@PAVCCINIClass@@@@UAEXXZ": 5365920,
+    "?State@LocomotionClass@@UAGHXZ": 5494272,
+    "??1State@WorldDominationTour@@UAE@XZ": 7538912,
+    "??_7State@WorldDominationTour@@6B@": 8057804,
+    "?State@TunnelLocomotionClass@@UAGHXZ": 7279456,
+    "?Set_Position@ListClass@@UAEXHH@Z": 5480240,
+    "??0State@WorldDominationTour@@QAE@XZ": 7538672,
+    "??0State@WorldDominationTour@@QAE@ABV?$rc_ptr@VWDTState@@@@I@Z": 7538736,
+    "??_GState@WorldDominationTour@@UAEPAXI@Z": 7539024,
+    "?Explosion_Damage@@YIHABUCoordStruct@@HPAVTechnoClass@@PAVWarheadTypeClass@@_N@Z": 4711104,
+    "??_ECellClass@@UAEPAXI@Z": 4706208,
+    "??_EFoggedObjectClass@@UAEPAXI@Z": 4989056,
+    "??_EFootClass@@UAEPAXI@Z": 5037584,
+    "??_EState@WorldDominationTour@@UAEPAXI@Z": 7539024
   },
   "regions": [
     {
@@ -5649,12 +5667,12 @@
         }
       ],
       "source_sha256": "a724c6099777e1df2046909b85aa29b27b7a5db3cc3045f9bce4fbd04a2cb62d",
-      "source": "src/recovered/classes/BinkClass/BinkClass_globals_init_0042fe50.cpp",
+      "source": "src/recovered/classes/BinkClass/BinkClass_globals_init.cpp",
       "population": "population-3404",
       "padding_sha256": "f56642978961c41b24911838d549a9957c25a0dee0914c9230b5f17a3567418b",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "BinkClass_globals_init_0042fe50",
+      "semantic_name": "BinkClass_globals_init",
       "source_order": 150121
     },
     {

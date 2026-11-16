@@ -4,8 +4,8 @@
     "id": "population-3056",
     "inventory_sha256": "f6150dab555d7f27ae4e8c333f10271885f5fc28062053b092e96b863174e243",
     "gaps_sha256": "aa711cc35b13d2ea6f58112850d12f825aa9a4739ed90c1b25475c240129fbd6",
-    "historical_population_sha256": "a0ecf8a9e85608dd4072d0540f16b28709d1602da694ff8b3882f3e322498839",
-    "historical_acceptance_sha256": "e371f3f267fa6cb7c315187b10b26038981dd3b165671840b25ba187ec24505e"
+    "historical_population_sha256": "17c4c3c72a8323aa791b35c7de0456845174744470718fc2064a690805160e2f",
+    "historical_acceptance_sha256": "333ac5fa44f23a98f34ff0aebd9a0e7e95cf18503d639c8abaa1efd38b8a3fad"
   },
   "references": {
     "??3@YAXPAX@Z": 7871803,
@@ -10969,12 +10969,12 @@
         }
       ],
       "source_sha256": "3d656c849b4ed765371c7e927546e37c53fb7ebc72a15dd7e71f7c30abf98dfe",
-      "source": "src/recovered/classes/CaptureManagerClass/CaptureManagerClass_list_init_00467d30.cpp",
+      "source": "src/recovered/classes/CaptureManagerClass/CaptureManagerClass_list_init.cpp",
       "population": "population-3056",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "CaptureManagerClass_list_init_00467d30",
+      "semantic_name": "CaptureManagerClass_list_init",
       "source_order": 119401
     },
     {
@@ -11206,12 +11206,12 @@
         }
       ],
       "source_sha256": "581dcaac26be057c99d48b8012da6b9b54ee6700964900d19b13ca9f82fec0df",
-      "source": "src/recovered/classes/CaptureManagerClass/CaptureManagerClass_list_atexit_destructor_00467d70.cpp",
+      "source": "src/recovered/classes/CaptureManagerClass/CaptureManagerClass_list_atexit_destructor.cpp",
       "population": "population-3056",
       "padding_sha256": "18e800921eac4b6ea289ffc28abb7e2d58e7521d3568dcacd9e3aa55096f35de",
       "boundary_confidence": "Frozen independent analysis hypothesis; exact compiler extent, not certified function",
       "source_quality_family": "hand-written",
-      "semantic_name": "CaptureManagerClass_list_atexit_destructor_00467d70",
+      "semantic_name": "CaptureManagerClass_list_atexit_destructor",
       "source_order": 119402
     },
     {
