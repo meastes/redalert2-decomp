@@ -342,7 +342,12 @@ the longer a game runs (each a trap, as on the Mac).
   unit), so whatever Yuri's Revenge plays through wpaudio is silent. Spelling the gaps as the real
   members (a probe showed both views' offsets equal) opens the device, and Init_Game then faults in
   AudioChannelStop under AudioStreamerStop (FUN_007531A0: a streamer whose channel the device did
-  not give): the device path has never run natively and needs its own lane. Reverted to the status
+  not give): the device path has never run natively and needs its own lane. Debugged on the Mac
+  (sound on, lldb): the streamer's channel had CB_Stop at a heap address right after
+  AudioStreamerCreate, because audplay.cpp declares its own AudioChannel view with 32-bit byte pads
+  as well (padA0[0x10] over Control and Device, padB4[4] over CB_NextSample, padC4, pad17C): every
+  32-bit-padded view of wpaudio's structures (auddsnd.h, audplay.cpp, audchan.h's pads) has to be
+  spelled at native widths together before the device can open. Reverted to the status
   quo; the analysis and the fixup text are in this lane's hand-back.
 
 ctest `yr-native-controls` (yr/tests/yr_controls.py): a skirmish with Modern and Queue five (a double
