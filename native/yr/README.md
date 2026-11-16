@@ -540,3 +540,8 @@ and must be released per swap) and the executable's size (YR.app's is 14 MB, 7 M
    variables, union views with pointer members read at the same offsets.
 3. Init_Game's CD search when no search path is set (not drafted: the host always passes -CD.).
 4. Variant* and the other Win32 imports the port does not yet supply (the run lists them).
+5. (lane Y8) The one-game app on iOS: the engines' thread stop before a reset, one host_apple copy
+   in the thin host (the YR engine's classes are renamed for now), a device build of RA2YR.app and
+   its bundle id (keep RA2.app's, so its saves and settings carry over: the owner's call).
+6. (lane Y8) Map zoom, Zoom gestures, Game interface size and HD vehicles for Yuri's Revenge: a YR
+   copy of each native/link module and its fixups in the YR units (lane Y8 section: why).
