@@ -541,6 +541,16 @@
    "why": "ShapeSet::Get_Color is unmatched in the YR tree; TibSun's inline text (lane Y3)."
   },
   {
+   "file": "src/astar.cpp",
+   "append": "astar_native.inc",
+   "why": "AStarClass::Find_Path_Regular is unmatched in the YR tree; TibSun's text (lane Y4)."
+  },
+  {
+   "file": "src/walk.cpp",
+   "append": "walk_native.inc",
+   "why": "WalkLocomotionClass::Movement_AI is unmatched in the YR tree; TibSun's text (lane Y4)."
+  },
+  {
    "file": "src/foot.cpp",
    "append": "foot_native.inc",
    "why": "FootClass::Active_Click_With(ActionType, ObjectClass *, bool) is unmatched in the YR tree; TibSun's text with gamemd.exe's cases (lane Y4)."
