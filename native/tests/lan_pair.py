@@ -391,7 +391,8 @@ def main():
             f.write(inst.out)
 
     for inst in (alpha, bravo):
-        bad = [l for l in inst.out.splitlines() if BAD.search(l) and not l.startswith('net:')]
+        # (a game's own end, "progress: game-over  abort": Bravo leaving in --background, is no fault)
+        bad = [l for l in inst.out.splitlines() if BAD.search(l) and not l.startswith(('net:', 'progress: game-over'))]
         if inst.code not in (0, 'stopped') or bad:
             problems.append('%s: exit %s, %d bad lines%s' % (inst.name, inst.code, len(bad), (': ' + bad[0][:120]) if bad else ''))
         if 'Starting scnenario' not in inst.out:
