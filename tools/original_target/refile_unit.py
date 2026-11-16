@@ -1371,7 +1371,7 @@ def own_frozen_bound(config, row, parsed={}):
     return None
 
 
-def join_template_plan(catalog, config, item, read, closure, module=None, family='vector'):
+def join_template_plan(catalog, config, item, read, closure, module=None, family='vector', adopt_gr=False):
     """Container member rows of a re-filed unit that may try to join `module` (default the
     unit's file): (candidates {entry: row}, refused {entry: cause}, pid). Split and flipped
     residuals both count."""
@@ -1395,13 +1395,13 @@ def join_template_plan(catalog, config, item, read, closure, module=None, family
         if not FAMILIES[family]['member'](text) or row['population'] == pid:
             continue
         own = FAMILIES[family]['own'](text, state)
-        if row['options'] != options:
+        if row['options'] != options and not (adopt_gr and apply_rename.gr_only_difference(row['options'], options)):
             refused[row['entry']] = 'another option set (%s)' % ' '.join(row['options'])
         elif counts[row['source']] > 1:
             refused[row['entry']] = 'its file holds several rows (%s)' % row['source']
         elif {pid, row['population']} & policies:
             refused[row['entry']] = 'a closed compiler-output population'
-        elif own and not held:
+        elif own:
             refused[row['entry']] = 'needs header state the unit does not have: %s' % '; '.join(
                 ' '.join(l.split()) for l in own)[:200]
         elif own_frozen_bound(config, row):
@@ -1507,7 +1507,8 @@ def header_spec(copies):
     return dict(headers=dict(copies), header_base=base)
 
 
-def join_template(unit, config_path, dry_run=False, attempts=8, into=None, family='vector', header_copies=None):
+def join_template(unit, config_path, dry_run=False, attempts=8, into=None, family='vector', header_copies=None,
+                  adopt_gr=False):
     """Join a re-filed unit's container template member rows into its translation unit
     (`into`: another source of the unit, e.g. the file that defines its lists): only rows the
     unit's own use emits join, each with its description only. `header_copies` ({tree path:
@@ -1529,7 +1530,7 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None, famil
     headers = validate_headers(REPOSITORY, catalog)
     closure = include_closure(read(module).encode(), headers, {})
     state = module_state(read(module), closure)
-    candidates, refused, table, pid = join_template_plan(catalog, config, item, read, closure, module, family)
+    candidates, refused, table, pid = join_template_plan(catalog, config, item, read, closure, module, family, adopt_gr)
     members = sorted((r for r in catalog['regions'] if r['source'] == module), key=lambda r: r['entry'])
     unit_entries = [r['entry'] for r in members]
     print('%s: %d %s member rows: %d may try, %d refused before any compile' % (
@@ -1622,7 +1623,8 @@ def join_template(unit, config_path, dry_run=False, attempts=8, into=None, famil
         draft = attempt / Path(module).name
         catalog_io.write_text_lf(draft, text)
         spec_item = dict(draft=draft.relative_to(REPOSITORY).as_posix(), regions=['%08x' % e for e in unit_entries],
-                         joins=['%08x' % e for e in sorted(candidates)], joins_bound='own')
+                         joins=['%08x' % e for e in sorted(candidates)], joins_bound='own',
+                         **(dict(joins_options='unit_gr') if adopt_gr else {}))
         catalog_io.write_text_lf(attempt / 'spec.json', json.dumps(dict(
             name='join-template-%s-%02d' % (unit, applied), renames={}, modules={module: spec_item},
             **header_spec(header_copies)), indent=1) + '\n')
@@ -2050,7 +2052,7 @@ def own_join_plan(catalog, config, unit, item, read, closure, classes, fixups, a
             refused[row['entry']] = 'a closed compiler-output population'
         elif re.search(r'\b_?_asm\b', text):
             refused[row['entry']] = 'evidenced inline assembly keeps its per-file attribution'
-        elif own:
+        elif own and not held:
             refused[row['entry']] = 'needs header state the unit does not have: %s' % '; '.join(
                 ' '.join(l.split()) for l in own)[:200]
         elif own_frozen_bound(config, row):
@@ -2987,6 +2989,7 @@ def main():
     p = sub.add_parser('join-template'); p.add_argument('unit')
     p.add_argument('--into', help='another source of the unit to join into (e.g. the file that defines its lists)')
     p.add_argument('--dry-run', action='store_true', help='plan and screen compiles only; nothing is written')
+    p.add_argument('--adopt-gr', action='store_true', help='a member row frozen with the unit\'s options minus /GR joins under the unit\'s (DECISIONS: own-bound joins widened)')
     p.add_argument('--header', action='append', default=[], metavar='TREE=COPY',
                    help='the family header\'s new form (a copy made from HEAD): screened and applied with the join')
     p = sub.add_parser('join-template-batch'); p.add_argument('units', nargs='+')
@@ -3095,7 +3098,8 @@ def main():
         join_template_batch(args.units, args.config, family=args.family)
     elif args.command == 'join-template':
         copies = dict(item.split('=', 1) for item in args.header)
-        join_template(args.unit, args.config, args.dry_run, into=args.into, family=args.family, header_copies=copies)
+        join_template(args.unit, args.config, args.dry_run, into=args.into, family=args.family, header_copies=copies,
+                      adopt_gr=args.adopt_gr)
     elif args.command == 'maps':
         raise SystemExit(subprocess.call([sys.executable, '-B', str(Path(__file__).with_name('module_ledger.py')),
                                           str(args.build_dir), '--write', '--config', str(args.config)], cwd=REPOSITORY))
