@@ -1626,8 +1626,10 @@ WNDPROC predefined_proc(const std::string &cls)
 // game's name, above the left end of its bottom bar (0x695, the tool tip line). Since lane C23 (user
 // request 2026-11-16: the version-line clone of lane Y5 read as help text) it is a red menu button:
 // the game's own owner-draw button code paints it with the menu buttons' art and press feedback,
-// told so by the id kToggleId (RA2: link/behaviour_launch.cpp unknown_5e7eb0; YR: yr/fixups.json
-// ClassifyLayoutBand), at Exit Game's size after the game has laid the menu out. Its WM_COMMAND
+// told so by the id kToggleId (RA2: port/fixups.json, unknown_5e7eb0 0x005E7EB0; YR: yr/fixups.json,
+// ClassifyLayoutBand) and drawn again over each frame of the menu's movie (the statics' movie timer,
+// link/behaviour_m14_ownerdraw.cpp and yr/glue/ownrdraw_native.inc), at Exit Game's size after the
+// game has laid the menu out. Its WM_COMMAND
 // never reaches the game's procedure (it has no such control); a click ends the game through Exit
 // Game and the question's OK (0x5AE in the message box with the text 0x5B0, WWMessageBox::Process
 // 0x005B46B0), pressed by the port.

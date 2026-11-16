@@ -430,7 +430,9 @@ from the right-hand column. Lane C23 (user request 2026-11-16: the version-line 
 read as help text) made it a red menu button: the game's own owner-draw button code paints it with
 the menu buttons' art (SDBTNANM: normal, lit and pressed frames, the click sound), because the id
 is given the menu buttons' kind (WinData +0xB0 = 1) beside the column's listed ids: RA2 in
-link/behaviour_launch.cpp (unknown_5e7eb0), YR in yr/fixups.json (ClassifyLayoutBand). YR's button
+port/fixups.json (unknown_5e7eb0 0x005E7EB0), YR in yr/fixups.json (ClassifyLayoutBand, its twin).
+It stands over the menu's movie (the TV screen), whose frames draw on the surface under it, so the
+movie's timer has it drawn again after each frame (both games' static procedures). YR's button
 paint also takes the button's BST_PUSHED as pressed, as RA2's does (the port sends no WM_DRAWITEM),
 so both games' menu buttons show their press. The deeper menus are simply the running game's. The selection is the settings' `game=` line (the thin host
 writes it at every start and swap); the next start runs that game with its start-up movies.
@@ -441,7 +443,8 @@ menu -> a skirmish in RA2; the game chosen last (RA2) -> YR -> a skirmish in YR;
 last, starts with its movies. Checks the engine order, the skipped movies, the toggle in each
 menu, game frames in both skirmishes, the settings and that no process of the run is left. The
 toggle is clicked by its id (input script `@ctl=32606`), and window dumps before and during the
-press check that it is a red menu button (at least a quarter of its rectangle red) that changes
+press check that it is a red menu button (at least 15% of its rectangle red: 27-28% measured, the
+old version-line clone 0%) that changes
 while held (lane C23).
 
 Fixed on the way: YR's exit freed the menu drawers with the vector deleting destructor

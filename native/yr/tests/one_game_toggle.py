@@ -126,7 +126,7 @@ def toggle_look(text, work, name, failures):
         changed = sum(1 for p, q in zip(looks[0][0], looks[1][0]) if p != q) / max(1, len(looks[0][0]))
         print('%s: engine %d: toggle at %d,%d %dx%d: %.0f%% red, %.0f%% changed while pressed'
               % (name, e, x, y, w, h, share * 100, changed * 100))
-        if share < 0.25:
+        if share < 0.15:   # the button 27-28%, its frame and text the rest; the version-line clone 0%
             failures.append('%s: engine %d: the toggle is not a red menu button (%.0f%% red in its rectangle)' % (name, e, share * 100))
         if changed < 0.05:
             failures.append('%s: engine %d: the toggle shows no press (%.0f%% of it changed)' % (name, e, changed * 100))
