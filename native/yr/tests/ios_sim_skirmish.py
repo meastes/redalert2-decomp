@@ -144,6 +144,9 @@ def set_skirmish_slots(udid, opponents, difficulty):
     path = os.path.join(folder, 'RA2MD.INI')
     lines = open(path, errors='replace').read().splitlines() if os.path.exists(path) else []
     slots = ['Slot%02d=%d,-2,-2' % (i, SLOT_TYPE[difficulty] if i <= opponents else 1) for i in range(1, 8)]
+    # A four-player map for more than one opponent (yr_skirmish_long.py FOUR_PLAYER_SCEN: on map 0, a
+    # two-player map, the setup closes the slots past the first opponent).
+    slots.append('ScenIndex=%d' % (30 if opponents > 1 else 0))
     out, section, done = [], None, False
     for l in lines:
         m = re.match(r'\s*\[([^\]]*)\]', l)
@@ -152,7 +155,7 @@ def set_skirmish_slots(udid, opponents, difficulty):
                 out += slots
                 done = True
             section = m.group(1).strip().lower()
-        elif section == 'skirmish' and re.match(r'\s*slot\d\d\s*=', l, re.I):
+        elif section == 'skirmish' and re.match(r'\s*(slot\d\d|scenindex)\s*=', l, re.I):
             continue
         out.append(l)
     if section == 'skirmish' and not done:
@@ -245,6 +248,7 @@ def main():
     ap.add_argument('--keep-booted', action='store_true')
     ap.add_argument('--trap-continue', action='store_true',
                     help='research runs: RA2_NATIVE_TRAP_CONTINUE=1, every trap reached is listed (the run fails)')
+    ap.add_argument('--enhancements', default='', help='RA2_NATIVE_ENHANCEMENTS for the play run ("controls=modern,...")')
     ap.add_argument('--opponents', type=int, default=0, choices=range(0, 8), help='0: the setup as it is')
     ap.add_argument('--difficulty', default='hard', choices=sorted(SLOT_TYPE))
     a = ap.parse_args()
@@ -270,8 +274,18 @@ def main():
         play_ms = a.play_seconds * 1000
         # The play width the app picks from the screen (main.cpp, app::game_resolution) is in the
         # log; the first run's menu taps assume it from the Duo Simulator's points (872).
-        text, work = run(a, 'play', play_script(a.play_w, play_ms), a.play_seconds,
-                         {'RA2_NATIVE_TRAP_CONTINUE': '1'} if a.trap_continue else {})
+        extra = {}
+        if a.trap_continue:
+            extra['RA2_NATIVE_TRAP_CONTINUE'] = '1'
+        if a.enhancements:
+            extra['RA2_NATIVE_ENHANCEMENTS'] = a.enhancements
+        text, work = run(a, 'play', play_script(a.play_w, play_ms), a.play_seconds, extra)
+        if a.opponents:
+            data = simctl('get_app_container', a.udid, BUNDLE, 'data', check=False).stdout.strip()
+            ini = os.path.join(data, 'Documents', 'Game', 'YR', 'RA2MD.INI')
+            if data and os.path.exists(ini):
+                slots = [l.strip() for l in open(ini, errors='replace') if re.match(r'\s*slot0[1-7]\s*=', l, re.I)]
+                print('setup after the run: %s' % ' '.join(slots))
         traps = sorted(set(re.findall(r'unrecovered (.*) reached', text)))
         for t in traps:
             failures.append('play: trap %s' % t)

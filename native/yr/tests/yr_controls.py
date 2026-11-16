@@ -11,6 +11,10 @@ Mac through the real menus with scripted input, once with RA2_NATIVE_ENHANCEMENT
   sidebar's first build icon once the construction yard stands (Queue five: the PRODUCE event
   five times).
 
+A third run opens the shell Options dialog (glue/mainopt_native.inc), its Enhancements button, the
+Enhanced preset and Ok, then Options' Main Menu: the page accepts the preset (queue five on) and the
+main menu comes back.
+
 Checks: both runs reach the time limit without a trap or a fault; with Modern the right click gave
 an order ("modern-controls: right click: action 1", a move), the double click selected the tanks
 on the screen and the Shift click queued five
@@ -47,15 +51,27 @@ s3+39000 keyup Left_Shift
 """
 
 
-def run(a, name, enhancements):
+# The shell Options dialog (glue/mainopt_native.inc) and its Enhancements page: Options ->
+# Enhancements -> Enhanced (the preset) -> Ok -> Options' Main Menu.
+PAGE_SCRIPT = """\
+s1+1500 click 720 388
+s2+2500 click 720 304
+s3+2500 click 720 304
+s3+3500 click 720 220
+s3+5500 click 720 556
+"""
+
+
+def run(a, name, enhancements, script_text=SCRIPT):
     work = os.path.join(a.work, name)
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(os.path.join(work, 'w'))
     script = os.path.join(work, 'controls.script')
     with open(script, 'w') as f:
-        f.write(SCRIPT)
+        f.write(script_text)
     env = dict(os.environ, RA2_NATIVE_MOVIE_SKIP='1', RA2_NATIVE_IGNORE_FOCUS='1', RA2_NATIVE_DIALOG_LOG='1')
     env.pop('RA2_NATIVE_ENHANCEMENTS', None)
+    env['RA2_NATIVE_SETTINGS'] = os.path.join(work, 'settings')   # never the player's own settings file
     if enhancements:
         env['RA2_NATIVE_ENHANCEMENTS'] = enhancements
     cmd = [a.binary, '--data-dir', a.data_dir, '--run-to=never', '--run-seconds=%d' % a.seconds,
@@ -96,6 +112,19 @@ def main():
         else:
             if orders or five or double:
                 failures.append('classic: Modern or Queue five lines with the defaults')
+    # The page's run: RA2_NATIVE_ENHANCEMENTS keeps the settings unsaved (one run).
+    text = run(a, 'page', 'controls=classic', PAGE_SCRIPT)
+    stop = [l for l in text.splitlines() if 'stopped:' in l]
+    accepted = [l for l in text.splitlines() if l.startswith('enhancements: accepted')]
+    print('page: %s; %s' % (accepted[-1] if accepted else 'not accepted', stop[-1] if stop else 'no stop line'))
+    if not stop or 'time limit' not in stop[-1]:
+        failures.append('page: the run stopped early: %s' % (stop[-1] if stop else 'no stop line'))
+    if not accepted or 'queue five on' not in accepted[-1]:
+        failures.append('page: the Enhanced preset was not accepted through the page')
+    if 'enhancements: page closed (accept)' not in text:
+        failures.append('page: the page did not close with Ok')
+    if len([l for l in text.splitlines() if l.startswith('dialog shown #')]) < 4:
+        failures.append('page: the main menu did not come back after Options')
     for f in failures:
         print('FAIL: ' + f)
     print('%s (%s)' % ('FAIL' if failures else 'OK', a.work))
