@@ -493,6 +493,14 @@ extern "C" int32_t ra2port_original_write(ra2port_stream_write_fn stream_write, 
         if (size && size % 8 == 0) {
             return write_narrowed(stream_write, stream, buffer, size, written, kind == POINTER, kind == SIGNED_WIDE);
         }
+        if (size == 4) {
+            // One value written with VC6's 4-byte size (Yuri's Revenge's LayerClass::Save writes each
+            // object pointer with sizeof(int)): its 4-byte form, as the read takes size 4 (lane Y10).
+            uint32_t got = 0;
+            int32_t r = write_narrowed(stream_write, stream, buffer, 8, &got, kind == POINTER, kind == SIGNED_WIDE);
+            if (written) *written = got == 8 ? 4 : got;
+            return r;
+        }
         break;
     case OBJECT: {
         OriginalLayout const *s = layout(static_name(type_name));
