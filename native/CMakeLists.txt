@@ -608,6 +608,14 @@ if(RA2_NATIVE_SDL)
                    --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
                    --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/lan-pair")
           set_tests_properties(native-lan-pair PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 3600 RUN_SERIAL TRUE)
+          # A LAN game with Bravo as the iOS app plays it (C22, the user's LAN report of 2026-11-16):
+          # no broadcasts, a resign active and a short background that must not hold the game, then a
+          # background whose time runs out: Bravo leaves (EXIT) before it holds and Alpha plays on with
+          # no reconnect dialog; HD vehicles 3x chosen play 2x (tests/lan_pair.py --background).
+          add_test(NAME native-lan-background COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/lan_pair.py"
+                   --background --frames 7000 --binary $<TARGET_FILE:ra2-native> --data-dir "${RA2_NATIVE_CENSUS_DATA_DIR}"
+                   --game-exe "${RA2_NATIVE_CENSUS_GAME_EXE}" --work "${CMAKE_CURRENT_BINARY_DIR}/lan-background")
+          set_tests_properties(native-lan-background PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 1800 RUN_SERIAL TRUE)
           # The LAN lobby (C20, the user's reports of 2026-11-16): chat lines sent with Return
           # arrive both ways, and the host's game is seen and joined, with either side unable to
           # broadcast as the iOS app is (RA2_NATIVE_TEST_NO_BROADCAST); the main menu's Internet
