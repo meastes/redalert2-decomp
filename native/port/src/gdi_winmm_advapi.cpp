@@ -162,6 +162,25 @@ UINT timeKillEvent(UINT id)
     return 0;
 }
 
+// The timers the game left running when it ended (lane Y9, ra2port_stop_threads): stopped and
+// their threads joined, so none calls into a game whose data is reset for its next start.
+int ra2port_stop_timers()
+{
+    std::map<UINT, MMTimer *> left;
+    {
+        std::lock_guard<std::mutex> g(timer_lock);
+        left.swap(mm_timers);
+    }
+    for (auto &kv : left) kv.second->stop = true;
+    for (auto &kv : left) {
+        MMTimer *t = kv.second;
+        if (t->thread.get_id() == std::this_thread::get_id()) t->thread.detach();
+        else if (t->thread.joinable()) t->thread.join();
+        delete t;
+    }
+    return (int)left.size();
+}
+
 // ---- ADVAPI32 registry -----------------------------------------------------
 // Keys are paths; values are typed byte strings. The store starts with what
 // the installer wrote that the game needs (InstallPath = the data dir) and is

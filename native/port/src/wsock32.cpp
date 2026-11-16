@@ -32,6 +32,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <atomic>
 #include <thread>
 #include <unistd.h>
 #include <vector>
@@ -271,10 +272,12 @@ struct AsyncSelect { HWND window; UINT message; LONG events; };
 std::mutex async_lock;
 std::map<SOCKET, AsyncSelect> async_sockets;
 bool async_running = false;
+std::atomic<bool> async_stop{false};
+std::thread async_worker;
 
 void async_thread()
 {
-    for (;;) {
+    while (!async_stop) {
         std::vector<struct pollfd> fds;
         std::vector<AsyncSelect> targets;
         {
@@ -331,7 +334,7 @@ int WSAAsyncSelect(SOCKET s, HWND window, UINT message, LONG events)
     else {
         fcntl((int)s, F_SETFL, fcntl((int)s, F_GETFL) | O_NONBLOCK);
         async_sockets[s] = {window, message, events};
-        if (!async_running) { async_running = true; std::thread(async_thread).detach(); }
+        if (!async_running) { async_running = true; async_worker = std::thread(async_thread); }
     }
     return 0;
 }
@@ -584,3 +587,14 @@ uint16_t ra2_htons(uint16_t v) { return htons(v); }
 uint16_t ra2_ntohs(uint16_t v) { return ntohs(v); }
 
 }  // extern "C"
+
+// The WSAAsyncSelect thread ended (lane Y9, ra2port_stop_threads): true when one was running.
+bool ra2port_stop_async_select()
+{
+    if (!async_worker.joinable()) return false;
+    async_stop = true;
+    async_worker.join();
+    async_stop = false;
+    async_running = false;
+    return true;
+}
